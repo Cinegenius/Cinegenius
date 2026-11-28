@@ -1,3 +1,13 @@
+## Aktueller Gerätestand und Priorität · Native10 · 28. November 2026
+
+1. **Teams-Wiederaufnahme beheben — akuter offener Funktionsfehler vor Erweiterungen.** Native 1.0(10) ist installiert. Nach echtem Home und Resume ohne Terminieren um 18:31:03 UTC bleibt „Teams“ länger als 60 Sekunden beim Fortschritt, ohne Zurückknopf oder sichtbare Timeout-Fehleransicht. Echter Symboltap um 18:33 UTC reproduziert dies. Ursache und Behebung noch nicht am laufenden Gerät nachgewiesen; Konto-/Quell-/Origin-/Leaseprüfungen erhalten. Akute Datenschutz- und Datenverlustprobleme behalten ihren allgemeinen Vorrang.
+2. **Teams-Einstieg/Hintergrund — eng physisch bestätigt, keine Gesamtabnahme.** Work → Teams und Zurück → Work → Teams zeigen die korrekte Ladebezeichnung, laden die reale Übersicht und haben keine schwarze Kante. Kalter Neustart um 18:35:14 UTC stellte den bedienbaren Work-Start wieder her, um 18:36 UTC mit vier Kacheln/Kopf/Dock bestätigt. Dies nicht als erfolgreichen Resume umetikettieren.
+3. **Datenerhalt — vor Erststart belegt.** Frisch 209 Dateien aus sieben Ordnern gesichert und erneut gehasht; 192 Documents-/Application-Support-Dateien mit 0 Unterschieden und 13/13 Grundrissarchive bytegleich. Kein Reset oder Deinstallieren. [Native10-Bericht mit Source-/Archiv-/Review-/Installationshashes](app-team-reader-20261128.md).
+4. **Neue Analyseoptimierung — Kandidat, nicht neu veröffentlicht.** Kein bestätigter neuer Geschwindigkeits-/Qualitätserfolg aus Native10. Frühere d5-Veröffentlichungen und der offene Tageskopf-Befund bleiben separat erhalten. Den Resume-Fehler zuerst begrenzt abschließen; keine Erweiterung zu pauschalem Team-/KI-Gesamtpass.
+5. **Getrennte Erweiterungen bleiben offen.** Gemeinsame Teamdateien, dauerhafte Work-Löschung und Mailautomatik werden aus dieser Installation nicht aktiviert. Der veröffentlichte Teamformular-/Tastaturfix bleibt erhalten.
+
+Dieser aktuelle Nachtrag ersetzt nur widersprechende ältere Versions-/Abnahmeangaben; bestehende Anforderungen und frühere Belege unten bleiben erhalten.
+
 ## Teamformular bei Tastatur · 28. November 2026 · veröffentlicht und am iPhone geprüft
 
 Markus hat die Teamfeld-/Tastaturkorrektur mit „stell. live“ freigegeben. Runtime `6ae893d6370781082b82cc89f2eac10690e51eac` ist als `dpl_3NpRRP28bFA46NjXNUiFh2Q4Jedc` READY/production veröffentlicht; www.cinegenius.co und cinegenius.co separat durch Plattformabfrage bestätigt. Der reguläre Hosted-Next-/TypeScript-Build, Design22 und17 Kataloge mit11792 Schlüsseln bestanden. Beide zuvor separat veröffentlichten d5-Analysedateien sind bytegleich erhalten; deren offener Tageskopf-Befund wurde hier nicht geändert.

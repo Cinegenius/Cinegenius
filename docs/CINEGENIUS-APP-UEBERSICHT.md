@@ -1,3 +1,11 @@
+## Native10 installiert · Teams-Einstiege geprüft, Wiederaufnahme offen · 28. November 2026
+
+Installiert ist **1.0(10)** über der frisch bestätigten 1.0(9). Signierter Build und unabhängige Artefaktprüfung sind abgeschlossen: 443 Quelleingaben, 117 Bundle-Einträge mit 87 Dateien/30 Verzeichnissen, 45 öffentliche Ressourcen quellengleich. Frische private Sicherung: **209 Dateien aus sieben Ordnern**; vor Erststart **192 Dateien aus Documents/Application Support mit 0 Unterschieden und 13/13 Grundrissarchive bytegleich**. Keine Deinstallation oder Rücksetzung.
+
+Root hat am physischen iPhone **Work → Teams** und **Teams → Zurück → Work → Teams** geprüft: Ladebezeichnung „Teams“, danach reale Übersicht und bei beiden Einstiegen keine schwarze Hintergrundkante. **Home → Resume bleibt offen:** ab 18:31:03 UTC ohne Terminieren länger als 60 Sekunden Fortschritt ohne Zurück-/Timeoutansicht; echter Symboltap um 18:33 UTC reproduzierte dies. Kalter Neustart um 18:35:14 UTC stellte den normalen, bedienbaren Work-Start mit vier Kacheln, Kopf und Dock wieder her; um 18:36 UTC visuell bestätigt. Das ist ausschließlich Kaltstart-Wiederherstellung, kein erfolgreicher Resume und keine Gesamtabnahme von Teams oder App.
+
+Der Wiederaufnahmefehler hat vor Erweiterungen Vorrang. Die neue Analyseoptimierung bleibt Kandidat, ohne neue Live- oder Geschwindigkeitsabnahme; bereits veröffentlichte d5-Analysedateien und deren offener Tageskopf-Befund bleiben unverändert. Keine zusätzliche Team-Cloud-, Dauerlösch- oder Mailaktivierung. [Belege, genaue Hashbindungen und Abnahmegrenzen](app-team-reader-20261128.md). Ältere Installationsangaben unten bleiben zeitgebundene Historie und werden hinsichtlich des aktuellen Gerätestands durch diesen Abschnitt ersetzt.
+
 ## Teamformular bei Tastatur · 28. November 2026 · veröffentlicht und am iPhone geprüft
 
 Markus hat die Teamfeld-/Tastaturkorrektur mit „stell. live“ freigegeben. Runtime `6ae893d6370781082b82cc89f2eac10690e51eac` ist als `dpl_3NpRRP28bFA46NjXNUiFh2Q4Jedc` READY/production veröffentlicht; www.cinegenius.co und cinegenius.co separat durch Plattformabfrage bestätigt. Der reguläre Hosted-Next-/TypeScript-Build, Design22 und17 Kataloge mit11792 Schlüsseln bestanden. Beide zuvor separat veröffentlichten d5-Analysedateien sind bytegleich erhalten; deren offener Tageskopf-Befund wurde hier nicht geändert.
