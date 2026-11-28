@@ -1,6 +1,6 @@
 ## Teamformular und kurze Tastaturhöhe · 28. November 2026
 
-Standard-Nachrichten-/Teamformulare müssen bei kurzer sichtbarer Höhe als vollständiger Dialog scrollen können; Kopf und Fuß dürfen das aktive Feld nicht in einen unbenutzbaren Mittelstreifen drücken. Fokuskorrekturen ausschließlich am eigenen Dialog-Scroller vornehmen, keine äußere App-Navigation scrollen oder Felder neu fokussieren. Browse-/Swipe- und native Kopfwerkzeuge getrennt erhalten. Eingabeflächen müssen den gemeinsamen App-Look bei erkennbarer Kontur, Text und Fokus behalten, einschließlich Pure/Forced-Colors. Lokaler Korrekturstatus: docs/app-team-form-keyboard-20261128.md; daraus folgt keine Veröffentlichung oder Aktivierung.
+Standard-Nachrichten-/Teamformulare müssen bei kurzer sichtbarer Höhe als vollständiger Dialog scrollen können; Kopf und Fuß dürfen das aktive Feld nicht in einen unbenutzbaren Mittelstreifen drücken. Fokuskorrekturen ausschließlich am eigenen Dialog-Scroller vornehmen, keine äußere App-Navigation scrollen oder Felder neu fokussieren. Browse-/Swipe- und native Kopfwerkzeuge getrennt erhalten. Eingabeflächen müssen den gemeinsamen App-Look bei erkennbarer Kontur, Text und Fokus behalten, einschließlich Pure/Forced-Colors. Veröffentlichter enger Korrekturstand und physische Tastaturgegenprobe: docs/app-team-form-keyboard-20261128.md (Runtime6ae893d6/Deploymentdpl_3NpRRP28bFA46NjXNUiFh2Q4Jedc). Daraus folgt keine Aktivierung gemeinsamer Teamdateien oder dauerhafter Work-Löschung.
 
 ## Veröffentlichter App-Ortsfilter · Betriebsbefund 28. November 2026
 
