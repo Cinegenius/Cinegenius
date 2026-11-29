@@ -25,7 +25,8 @@ Neue Arten verlangen `floor-catalog-v2`, ausdrücklich gespeicherte Kabelfarben 
 - Die unveränderte Native12-Basis besteht separat ihre 48 Tests. Mit beiden tatsächlich kompilierten Lesern geprüft: neuer Leser erhält die Bytes eines von Native12 erzeugten Altarchivs; der echte Native12-Leser weist alle 36 synthetischen Archive mit den 30 neuen Arten/sechs Kabelfarben zurück.
 - Gemeinsame Sprachprüfung: **17 Kataloge, 11871 Schlüssel**, keine neuen unübersetzten Quelltexte. Alle bisherigen 2266 Werte pro neun nativen Basissprachen unverändert, plus 79 neue Werte.
 - Alle 98 kompilierten Vektorvarianten nach ihrem geschlossenen Datenvertrag geprüft und als synthetische Vergleichstafel betrachtet. Kein Ersatz für die native Darstellung.
-- Sechs geänderte UI-Quelldateien vom Swift-Parser akzeptiert. Das ist **keine** UIKit-/SwiftUI-Typprüfung oder Xcode-Gesamtabnahme.
-- Native SDK-/UI-Prüfung, vollständiger App-Build und physische iPhone-Gegenprobe sind gesondert. Keine neue Veröffentlichung oder Installation durch diesen Patch.
+- Sechs geänderte UI-Quelldateien vom Swift-Parser akzeptiert; dieser frühe Nachweis prüft ausschließlich die Syntax.
+- Der anschließende **vollständige unsignierte SDK-Bau** auf dem neuesten Continuity-Stand ist am29.November2026 um21:01:11UTC mit Exit0 bestanden. Alle461Eingaben blieben im Lauf unverändert. Der Mac-Beleg nennt review3 und Quellcommit `e6eca77d71492142e93736aa3c9b4cbf1ccc04fb`; die ursprüngliche Continuity-Fassung bleibt erhalten.
+- Native Bedienprüfung, signierter Installationsbuild und physische iPhone-Gegenprobe sind gesondert. Keine neue Veröffentlichung oder Installation durch diesen Patch.
 
 Vollständige lokale Belege: `/srv/cinegenius/handoffs/20261129-floor-scanner-implementation/`, eingefrorener Kandidat `review3/` mit `review3-manifest.json`. Die normale Website wurde nicht umgebaut.
