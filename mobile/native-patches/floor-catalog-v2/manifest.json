@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "base": "Native12 / sourceInputCount455",
+  "baseSourceReceiptSHA256": "b824fcc8cf0a0a3ce9bf9edd47134b7f9e3546de0db6f9161ed02de75f9e02f2",
+  "patchSHA256": "d9e0e1e8de801fd6dd96b5f5f92cac7357aa6578246d254fe6a1e0f9786318be",
+  "files": [
+    {
+      "path": "mobile/ios/App/App/RoomScanner/FilmPlanEquipmentFields.swift",
+      "baseSHA256": "de299ec4004eead88199e53419aa48edf980389c6a403899ec87c8e535a505b9",
+      "candidateSHA256": "e9e7091752d050973b3ffb66b9a4a76424bc78c35590359cc2fd6a6522c6f7de",
+      "bytes": 19790
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift",
+      "baseSHA256": "ff7a7100019d4007ee7ebb69fa5d31407467a0d59ae8f93fbfcbb206634799a8",
+      "candidateSHA256": "c2c9727612b1a80c8eb405234926838e2b250d7d7e939addbc914221f18ea318",
+      "bytes": 87252
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEditorViews.swift",
+      "baseSHA256": "a5d5cdf5b084b072c8839d46e45c13fd261f4770bf95bd9ba1be245bf3481c98",
+      "candidateSHA256": "30001b151a38bcf4556b03ccd41c65bcfbb4e04d19983af8534286c0fccc64a8",
+      "bytes": 106719
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEquipmentArtwork.swift",
+      "baseSHA256": "e7019ad4288776417cc5cdd609823b73457b8b588152608f94f97133f1df6d79",
+      "candidateSHA256": "fc28e5bb43436b0814f4a85c4be1da15c67939715e1fa3bfbaea4692f9ee96a7",
+      "bytes": 150436
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanOutdoorArtwork.swift",
+      "baseSHA256": "3a81cdb4b2be58105e6b860991282e808d489a2ee9914e420575e5d5c370c519",
+      "candidateSHA256": "e3e8f8a1384344eb7ea702de6da1a9028228dc6255b5c02f1ed9d62d89f90bc1",
+      "bytes": 22371
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceViews.swift",
+      "baseSHA256": "2433838ada32d0462dc7da5913ae70550360d109a97c6f7738fb14ebd6570afc",
+      "candidateSHA256": "491d818dfbe0aff4b6d76a3c5ccac3e4c9758682e0b38b9b3129b40b81c6f57a",
+      "bytes": 43036
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift",
+      "baseSHA256": "8c679e34290e34ad3f2026d23f2060cf3b4962cb1a0ed133cc04bc06e482f225",
+      "candidateSHA256": "26c9b63301189417946251ca3c528330024af62c06444dfcf57d808aedf0531f",
+      "bytes": 11219
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FloorPlan.swift",
+      "baseSHA256": "c274d22fde1b5428bcc0e7c7a117c048d285c3ef44a4f13342d20e0056ded91c",
+      "candidateSHA256": "ecafab93fa47c6d8812461ac8641b195182f2ffb7c988bd53e3194673c18f4d0",
+      "bytes": 16056
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanEditor.swift",
+      "baseSHA256": "0b6976ee8fb7d0497b8cb0bb6fa7e75dcc962d7a755ab6def5d693579f82d1af",
+      "candidateSHA256": "7e87c29d6d507944a9b21adfadcfa49d64ba8415fbee02a4612f8f599847b282",
+      "bytes": 68788
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/FilmPathsSafetyTests.swift",
+      "baseSHA256": "9d5e708c191f61e22298203a789c8e659c759fbb226c03322c2f484b684a4728",
+      "candidateSHA256": "b2ed262fe7826c81d15faca36c50985f7bfabc01c7607630fd65e25b7779614c",
+      "bytes": 13679
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/FilmPlanEquipmentTests.swift",
+      "baseSHA256": "54133cbed796f8e1dac0737a3c3d570724fd2c9c147b6e52c2f3e1b7bd5ed98f",
+      "candidateSHA256": "efe280013b2c0aa9764c31a4379a1700811700739db37cc8b30088efcadd309c",
+      "bytes": 13362
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/FloorCatalogueV2Tests.swift",
+      "baseSHA256": null,
+      "candidateSHA256": "ca1353ea2fba2cfaad810e57d697345d1d56609acd0c9309297f7c1efd1e4a58",
+      "bytes": 10173
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ProductionPlanningTests.swift",
+      "baseSHA256": "52288cbcfb326938513f38b3193bc689a53f0b838c4b9153dc499c1bd3bea377",
+      "candidateSHA256": "7d973abb4ff016ad68da2c8f6db3e60f92d940edc198028ed1fa6539fdc1c708",
+      "bytes": 9993
+    }
+  ],
+  "localeDeltaSHA256": "aa8bb96b979acdc72dd595abc963584f019e24ca184fe65972571c26dee8ff1e",
+  "scope": "Floor scanner only. Apply to latest Mac successor without replacing unrelated source; locale delta is additive."
+}

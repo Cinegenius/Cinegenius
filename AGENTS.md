@@ -1,3 +1,9 @@
+## Freigegebener Floor-Katalog · 29. November 2026 · Quellkandidat
+
+Markus hat die Floor-Vorschau mit „mach es so“ zur Umsetzung freigegeben und anschließend ausdrücklich Straßenlaternen sowie einen umfangreicheren Katalog verlangt. Kandidat: acht klare Kategorien,132Objekte einschließlich30neuer Möbel-/Versorgungs-/Straßenarten, direkte Starts ohne Innen-/Außen-Vorauswahl und speicherbare Kabelfarbe. Erdung bleibt manuell gesetzte Planung, keine Eignungs- oder Anschlussprüfung. Bestehende Raumtypen und Zweifinger-Gesten erhalten.
+
+Der gezielte native Patch liegt unter `mobile/native-patches/floor-catalog-v2/`, gebunden an unabhängig geprüfte Native12-Basisdateien. Auf dem Mac läuft ein neuerer Continuity-Nachfolger: diesen nicht durch eingefrorene Quellen oder Sprachressourcen zurücksetzen. Neue Texte ausschließlich additiv übernehmen.59Coretests und die17-Sprachkatalogprüfung bestanden; das ersetzt keine SDK-/iPhone-Abnahme. Kein neuer Veröffentlichungs-/Installationsauftrag. Details: [docs/app-floor-catalog-20261129.md](docs/app-floor-catalog-20261129.md). Ältere installierte Stände unten sind zeitgebundene Historie; Native12 ist die belegte Quelle dieses Katalogpatches.
+
 ## Installierter App-Stand · Native10 und offener Teams-Resume · 28. November 2026
 
 Native **1.0(10)** ist über 1.0(9) installiert. Frisch 209 Dateien/sieben Ordner gesichert; vor Erststart 192 Documents-/Application-Support-Dateien mit 0 Unterschieden und 13/13 Grundrissarchive bytegleich. Work → Teams sowie Zurück → Work → Teams sind eng physisch mit korrekter Ladebezeichnung, realer Übersicht und ohne schwarze Kante geprüft. **Echter Home → Resume hängt reproduzierbar; keine Gesamtabnahme.** Kalter Neustart stellte den normalen Work-Start wieder her, beweist aber keinen erfolgreichen Resume.

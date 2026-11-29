@@ -1,0 +1,31 @@
+# Floor Scanner · freigegebener Katalog, 29. November 2026
+
+Markus hat die Vorschau mit „mach es so“ zur Umsetzung freigegeben und anschließend Straßenlaternen sowie einen umfangreicheren Katalog beauftragt. Dieser gezielte native Patch ergänzt 30 Objektarten zu den bisherigen 102. Er ersetzt keinen vollständigen Mac-Quellstand.
+
+## Inhalt
+
+- Direkter Einstieg Scannen/Zeichnen/Hochladen; die drei vorgeschalteten Innen-/Außen-Knöpfe entfallen. Spätere Raumarten einschließlich Garten bleiben erhalten.
+- Acht Kategorien mit eindeutigen Untergruppen und globaler lokalisierter Suche über alle 132 Objekte. Kategoriezuordnung ist Darstellung, kein neuer gespeicherter Sichtbarkeits- oder Rechtevertrag.
+- Runde/ovale/hohe/kleine Tische, Sessel, Bank, Hocker und Regal. Runde Möbel behalten beim Ziehen und bei Maßänderung ihren Durchmesser.
+- Farbige Kabel, Kabelbrücken und manuell gesetzte Erdungspunkte. Bestehende Kabel ohne Farbangabe erscheinen orange, ohne allein durch Öffnen umgeschrieben zu werden. Farbe bezeichnet keine elektrische Eigenschaft.
+- Straßenlaternen (einfach/doppelt), Wandlampen, Ampeln, Schilder, Poller, Absperrungen, Leitkegel, Parkbänke, Mülleimer, Fahrradständer, Bushaltestellen, Parkscheinautomaten, Kanaldeckel, Hydranten, Außenwasserhähne, Stromsäulen, Brunnen, Sonnenschirme und Pflanzkübel.
+- Gemeinsame Vektoren für Baukasten, Plan und vorhandene PDF-/PNG-Ausgabe; 32 Katalogmotive und 17 Fahrzeugmotive, je zwei Varianten. Fahrzeuge unterscheiden sich nach Aufbau, Farbe und Beschriftung außerhalb der Grafik.
+
+## Herkunft und sichere Übernahme
+
+`manifest.json` bindet jede der 13 geänderten/neuen Swift-Dateien an Basis- und Zielhash. Basis ist der unabhängig geprüfte Auszug aus der installierten Native12-Fassung mit 455 Eingaben. Die vollständige Quellfassung mit laufenden Continuity-Änderungen besitzt der Mac-Auftrag. **Nicht die eingefrorenen Dateien über dessen neuesten Stand kopieren.** Den Patch zunächst auf eine isolierte Kopie des neuesten Stands anwenden; abweichende Dateien inhaltlich zusammenführen und anschließend neu prüfen. Der Patch wurde gegen seine belegte Basis angewandt und alle 13 Zielhashes erneut bestätigt.
+
+`translations.delta.json` enthält ausschließlich 79 neue Schlüssel je 17 gemeinsamen Sprachen. Auf dem Mac additiv in die aktuellen `NativeRoomScanner`-Scopes übernehmen. Bestehende Texte einschließlich der 73 Native12-Continuity-Schlüssel und späterer Erweiterungen erhalten. Die Native12-`messages`-/`www`-Snapshotkopien sind laut Mac-Beleg veraltet und dürfen keinen Generatorlauf speisen. Die neun tatsächlich eingebetteten vollständigen UI-Sprachen bleiben separat von den 17 gemeinsamen Sprachkatalogen ausgewiesen. Es wird keine vollständige native Oberfläche in 17 Sprachen behauptet.
+
+Neue Arten verlangen `floor-catalog-v2`, ausdrücklich gespeicherte Kabelfarben zusätzlich `cable-color-v1`. Geschlossene Dekodierung, bisherige Schema-/Quellen-/Kontoprüfungen, Originaldateien und Archiv-I/O bleiben erhalten. Keine automatische Migration, Freigabe oder Auswahl geeigneter Erdungspunkte.
+
+## Nachweise und Grenzen
+
+- Vollständiges aktuelles Core-Paket auf unabhängiger Swift6.2.3/Linux-Toolchain: **59 Tests bestanden**, darunter 48 bestehende und 11 neue Verhaltenstests. Die drei bestehenden Tests mit Gesamtkatalog-Zähler erwarten nun 132; ihre übrigen Aussagen bleiben erhalten.
+- Die unveränderte Native12-Basis besteht separat ihre 48 Tests. Mit beiden tatsächlich kompilierten Lesern geprüft: neuer Leser erhält die Bytes eines von Native12 erzeugten Altarchivs; der echte Native12-Leser weist alle 36 synthetischen Archive mit den 30 neuen Arten/sechs Kabelfarben zurück.
+- Gemeinsame Sprachprüfung: **17 Kataloge, 11871 Schlüssel**, keine neuen unübersetzten Quelltexte. Alle bisherigen 2266 Werte pro neun nativen Basissprachen unverändert, plus 79 neue Werte.
+- Alle 98 kompilierten Vektorvarianten nach ihrem geschlossenen Datenvertrag geprüft und als synthetische Vergleichstafel betrachtet. Kein Ersatz für die native Darstellung.
+- Sechs geänderte UI-Quelldateien vom Swift-Parser akzeptiert. Das ist **keine** UIKit-/SwiftUI-Typprüfung oder Xcode-Gesamtabnahme.
+- Native SDK-/UI-Prüfung, vollständiger App-Build und physische iPhone-Gegenprobe sind gesondert. Keine neue Veröffentlichung oder Installation durch diesen Patch.
+
+Vollständige lokale Belege: `/srv/cinegenius/handoffs/20261129-floor-scanner-implementation/`, eingefrorener Kandidat `review3/` mit `review3-manifest.json`. Die normale Website wurde nicht umgebaut.
