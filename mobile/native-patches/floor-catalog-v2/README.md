@@ -2,6 +2,8 @@
 
 Markus hat die Vorschau mit „mach es so“ zur Umsetzung freigegeben und anschließend Straßenlaternen sowie einen umfangreicheren Katalog beauftragt. Dieser gezielte native Patch ergänzt 30 Objektarten zu den bisherigen 102. Er ersetzt keinen vollständigen Mac-Quellstand.
 
+Nach gesonderter direkter Gerätefreigabe ist der kombinierte Nachfolger inzwischen als **1.0 (13)** auf dem iPhone installiert. Frische Sicherung und Vergleich vor Erststart:224Dateien in sieben Ordnern bytegleich,0Unterschiede,13/13Grundrissarchive erhalten. Work-Start und neue Continuity-Demo beobachtet; weitere Fernsteuerungsnavigation war nicht eindeutig, vollständige Floor-/Kamera-/Tastaturprüfung offen. [Installationsbelege und Grenzen](../../../docs/app-floor-catalog-20261129.md).
+
 ## Inhalt
 
 - Direkter Einstieg Scannen/Zeichnen/Hochladen; die drei vorgeschalteten Innen-/Außen-Knöpfe entfallen. Spätere Raumarten einschließlich Garten bleiben erhalten.
@@ -28,6 +30,6 @@ Neue Arten verlangen `floor-catalog-v2`, ausdrücklich gespeicherte Kabelfarben 
 - Sechs geänderte UI-Quelldateien vom Swift-Parser akzeptiert; dieser frühe Nachweis prüft ausschließlich die Syntax.
 - Der anschließende **vollständige unsignierte SDK-Bau** auf dem neuesten Continuity-Stand ist am29.November2026 um21:01:11UTC mit Exit0 bestanden. Alle461Eingaben blieben im Lauf unverändert. Der Mac-Beleg nennt review3 und Quellcommit `e6eca77d71492142e93736aa3c9b4cbf1ccc04fb`; die ursprüngliche Continuity-Fassung bleibt erhalten.
 - Die anschließende enge native Mac-Catalyst-Prüfung bestätigt Katalogöffnung, Kategorien, globale Straßenlaternen-Suche aus Möbeln, Suche leeren, Zurück und Scrollen im kurzen Bereich sowie ausgewählte Motive in Hell/Dunkel. Originaldeklarationen/Renderer laufen dabei mit synthetischem Zustand und Auswahlrückmeldung; das prüft keine echte Editorplatzierung, Archivspeicherung, iPhone-Tastatur oder Zweifinger-Gesten.
-- Der kombinierte Mac-Arbeitsstand ist über `work/continuity-organisation-20261129/current-combined.safe.json` gesichert. Alle 13 Patchzielhashes stimmen, bestehende 115 Continuity-Sprachwerte und 13 Continuity-Quellen sind erhalten. Signierter Installationsbuild und physische iPhone-Gegenprobe bleiben gesondert. Keine neue Veröffentlichung oder Installation durch diesen Patch.
+- Der kombinierte Mac-Arbeitsstand vor der Versionsvergabe ist über `work/continuity-organisation-20261129/current-combined.safe.json` gesichert. Alle 13 Patchzielhashes stimmen, bestehende 115 Continuity-Sprachwerte und 13 Continuity-Quellen sind erhalten. Der spätere signierte Native13-Build und seine Installation sind gesondert belegt; daraus folgt keine vollständige physische Editorabnahme oder Webveröffentlichung.
 
 Vollständige lokale Belege: `/srv/cinegenius/handoffs/20261129-floor-scanner-implementation/`, eingefrorener Kandidat `review3/` mit `review3-manifest.json`. Die normale Website wurde nicht umgebaut.

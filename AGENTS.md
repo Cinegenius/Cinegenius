@@ -1,4 +1,10 @@
-## Freigegebener Floor-Katalog · 29. November 2026 · SDK-Bau bestanden
+## Native13 tatsächlich installiert · 29. November 2026 · Geräteprüfung begrenzt
+
+Nach Markus’ direkter Freigabe im Mac-App-Auftrag ist **1.0 (13)** über **1.0 (12)** auf dem bekannten iPhone15Pro installiert. Signierter461-Dateien-Stand aus dem geprüften Continuity-/Floor-Kandidaten; laut Mac-Quellabgleich ausschließlich zwei Buildnummern12→13,459Eingaben unverändert. Vorher frische Sicherung aller sieben persistenten Ordner mit224Dateien; vor Erststart alle224Dateien bytegleich,0Unterschiede,207Documents-/Support-Dateien und13/13Grundrissarchive erhalten. Sechs kleine Abschlussbelege sind auf dem Server unter `/srv/cinegenius/handoffs/20261129-floor-scanner-implementation/mac-native13-installed/` angekommen und mit Hashes/Querverweisen geprüft. Keine Deinstallation, kein Reset, kein neuer Webrelease oder Providerzugriff.
+
+Home→kurz schwarzes Bild→normale Work-Startseite und anschließend neue Continuity-Demo/Beispielfoto physisch über DeviceHub beobachtet. Weitere Ansichtswechsel passten nicht durchgehend zu den Fernsteuerungszielen; App-, Eingabe- oder parallele Bedienursache ist nicht geklärt. Keine vollständige Navigations-/Kamera-/Tastatur-/Floor-Geräteabnahme. Keine Aufnahme, kein Import und keine Löschung im Abschlusscheck; weitere Geräteexploration beendet. Installation ist erledigt, keinen erneuten Installer daraus ableiten. Native13-Freeze und ältere Quellen/Belege erhalten. Details und Nachweisgrenzen: [docs/app-floor-catalog-20261129.md](docs/app-floor-catalog-20261129.md).
+
+## Freigegebener Floor-Katalog · Quellprüfung vor Native13 · 29. November 2026
 
 Markus hat die Floor-Vorschau mit „mach es so“ zur Umsetzung freigegeben und anschließend ausdrücklich Straßenlaternen sowie einen umfangreicheren Katalog verlangt. Kandidat: acht klare Kategorien,132Objekte einschließlich30neuer Möbel-/Versorgungs-/Straßenarten, direkte Starts ohne Innen-/Außen-Vorauswahl und speicherbare Kabelfarbe. Erdung bleibt manuell gesetzte Planung, keine Eignungs- oder Anschlussprüfung. Bestehende Raumtypen und Zweifinger-Gesten erhalten.
 
