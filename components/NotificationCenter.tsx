@@ -19,6 +19,7 @@ const typeIcons: Record<NotificationType, React.ComponentType<{ size?: number; c
   new_application:       Briefcase,
   application_sent:      Briefcase,
   review_request:        Star,
+  project_review:        FileCheck,
   payout_ready:          Wallet,
   verification_approved: ShieldCheck,
   verification_pending:  FileCheck,

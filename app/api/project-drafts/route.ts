@@ -10,9 +10,9 @@ export async function GET() {
   if (authResult instanceof NextResponse) return authResult;
   const { userId } = authResult;
   const { data, error } = await db.from("project_drafts")
-    .select("id, source_project_id, draft_data, created_at, updated_at")
+    .select("id, source_project_id, draft_data, created_at, updated_at, review_status, review_feedback")
     .eq("user_id", userId)
-    .is("published_project_id", null)
+    .is("published_project_id", null).neq("review_status", "deleted")
     .order("updated_at", { ascending: false });
   if (error) return NextResponse.json({ error: tResponse('System.m_de62e0d76fe6') }, { status: 500 });
   return NextResponse.json({ drafts: data ?? [] }, { headers: { "Cache-Control": "private, no-store" } });

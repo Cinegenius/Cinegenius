@@ -676,8 +676,8 @@
     "flowLabel": "Crear un proyecto",
     "stepFind": "Buscar",
     "stepDetails": "Datos",
-    "stepReview": "Revisar y publicar",
-    "publishingRules": "Los miembros pueden crear borradores privados y publicar sus proyectos. Solo los administradores de CineGenius marcan los datos como revisados. Añade únicamente información que puedas acreditar.",
+    "stepReview": "Revisar",
+    "publishingRules": "Los proyectos nuevos son privados hasta que un administrador los apruebe.",
     "verifyAction": "Verificar datos",
     "unverifyAction": "Retirar verificación",
     "verifyPrompt": "¿Has contrastado los datos actuales con fuentes fiables? Esto no confirma las participaciones individuales.",
@@ -688,7 +688,7 @@
     "editCredit": "Editar participación",
     "editProject": "Editar proyecto",
     "deleteProject": "Eliminar proyecto",
-    "draftNotice": "Solo tú puedes ver este borrador. Revisa los datos antes de publicar. Los cambios en un proyecto verificado requieren una nueva revisión.",
+    "draftNotice": "Los proyectos nuevos son privados hasta que un administrador los apruebe.",
     "publishConflict": "El borrador o el proyecto publicado ha cambiado. Tus datos se conservan. Carga la versión actual antes de continuar.",
     "viewPublished": "Abrir proyecto publicado",
     "verifyAuditReason": "Verificar datos",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "Verificación de tu perfil",
     "verificationApprovedBody": "Se ha aprobado la verificación de tu perfil.",
     "verificationRejectedBody": "Tu solicitud fue rechazada. Consulta tu perfil para ver los detalles y volver a solicitarla.",
-    "verificationRevokedBody": "Se ha retirado la verificación de tu perfil. Consulta tu perfil para ver los detalles."
+    "verificationRevokedBody": "Se ha retirado la verificación de tu perfil. Consulta tu perfil para ver los detalles.",
+    "projectReviewApproved": "Proyecto aprobado",
+    "projectReviewChanges": "Se requieren cambios en el proyecto",
+    "projectReviewRemoved": "Proyecto eliminado",
+    "projectReviewTitle": "Proyecto: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, en {value2}. Envía una consulta en CineGenius.",
@@ -14230,5 +14234,44 @@
     "saved": "Participación añadida – ver proyecto",
     "adminReason": "Motivo del cambio (5–500 caracteres)",
     "adminOnly": "Solo la administración puede modificar los proyectos publicados."
+  },
+  "ProjectReview": {
+    "queue": "Revisión de proyectos",
+    "notice": "Los proyectos nuevos son privados hasta que un administrador los apruebe.",
+    "search": "Buscar proyectos",
+    "status": "Estado",
+    "pending": "Pendiente de revisión",
+    "changes_requested": "Cambios solicitados",
+    "draft": "Borrador",
+    "approved": "Aprobado",
+    "deleted": "Eliminado",
+    "count": "{count} solicitudes",
+    "review": "Revisar",
+    "duplicates": "Posibles proyectos existentes",
+    "noDuplicates": "No se encontraron proyectos coincidentes.",
+    "checked": "Título y posibles duplicados revisados",
+    "reason": "Motivo / comentario para la persona",
+    "saveFirst": "Guarda primero los cambios.",
+    "confirmDelete": "¿Eliminar esta solicitud?",
+    "withdraw": "Retirar y editar",
+    "submit": "Enviar a revisión",
+    "publishChanges": "Publicar cambios",
+    "actions": {
+      "edit": "Guardar cambios",
+      "changes_requested": "Solicitar cambios",
+      "approve": "Aprobar",
+      "delete": "Eliminar"
+    },
+    "fields": {
+      "title": "Título completo",
+      "alt_title": "Título alternativo",
+      "type": "Tipo de proyecto",
+      "year": "Año de producción",
+      "director": "Dirección",
+      "production_company": "Productora",
+      "description": "Descripción"
+    },
+    "mySubmissions": "Mis solicitudes",
+    "allDetails": "Revisar todos los datos e imágenes"
   }
 }

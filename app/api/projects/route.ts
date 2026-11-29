@@ -45,7 +45,8 @@ export async function GET(req: NextRequest) {
     .limit(limit);
 
   if (q) {
-    query = query.ilike("title", `%${q}%`);
+    const term = q.slice(0, 150).replace(/[%,()"\\_*]/g, " ").trim();
+    if (term) query = query.or(`title.ilike.%${term}%,metadata->project_details->>alt_title.ilike.%${term}%`);
   }
 
   const { data, error } = await query;

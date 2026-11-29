@@ -695,8 +695,8 @@
     "flowLabel": "Utwórz projekt",
     "stepFind": "Znajdź",
     "stepDetails": "Szczegóły",
-    "stepReview": "Przejrzyj i opublikuj",
-    "publishingRules": "Członkowie mogą tworzyć prywatne wersje robocze i publikować własne projekty. Tylko administratorzy CineGenius zatwierdzają informacje o projekcie. Dodawaj tylko informacje, które możesz potwierdzić.",
+    "stepReview": "Sprawdź",
+    "publishingRules": "Nowe projekty pozostają prywatne do zatwierdzenia przez administratora.",
     "verifyAction": "Zweryfikuj szczegóły",
     "unverifyAction": "Usuń weryfikację",
     "verifyPrompt": "Czy sprawdziłeś aktualne szczegóły projektu w wiarygodnych źródłach? To nie potwierdza poszczególnych udziałów.",
@@ -707,7 +707,7 @@
     "editCredit": "Edytuj udział",
     "editProject": "Edytuj projekt",
     "deleteProject": "Usuń projekt",
-    "draftNotice": "Tylko Ty widzisz tę wersję roboczą. Sprawdź szczegóły przed publikacją. Zmiany w zweryfikowanym projekcie wymagają nowej weryfikacji.",
+    "draftNotice": "Nowe projekty pozostają prywatne do zatwierdzenia przez administratora.",
     "publishConflict": "Wersja robocza lub opublikowany projekt uległy zmianie. Twoje dane zostały zachowane. Załaduj aktualną wersję przed kontynuacją.",
     "viewPublished": "Otwórz opublikowany projekt",
     "verifyAuditReason": "Zweryfikuj szczegóły",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "Weryfikacja Twojego profilu",
     "verificationApprovedBody": "Weryfikacja Twojego profilu została zatwierdzona.",
     "verificationRejectedBody": "Twoja prośba została odrzucona. Sprawdź swój profil, aby poznać szczegóły i złożyć ponowną aplikację.",
-    "verificationRevokedBody": "Weryfikacja Twojego profilu została cofnięta. Sprawdź swój profil, aby poznać szczegóły."
+    "verificationRevokedBody": "Weryfikacja Twojego profilu została cofnięta. Sprawdź swój profil, aby poznać szczegóły.",
+    "projectReviewApproved": "Projekt zatwierdzony",
+    "projectReviewChanges": "Wymagane zmiany w projekcie",
+    "projectReviewRemoved": "Projekt usunięty",
+    "projectReviewTitle": "Projekt: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, z siedzibą w {value2}. Zapytaj teraz na CineGenius.",
@@ -14230,5 +14234,44 @@
     "saved": "Współpraca dodana – zobacz projekt",
     "adminReason": "Powód zmiany (5–500 znaków)",
     "adminOnly": "Opublikowane projekty mogą zmieniać tylko administratorzy."
+  },
+  "ProjectReview": {
+    "queue": "Weryfikacja projektów",
+    "notice": "Nowe projekty pozostają prywatne do zatwierdzenia przez administratora.",
+    "search": "Szukaj projektów",
+    "status": "Status",
+    "pending": "Oczekuje na weryfikację",
+    "changes_requested": "Wymagane zmiany",
+    "draft": "Szkic",
+    "approved": "Zatwierdzono",
+    "deleted": "Usunięto",
+    "count": "{count} zgłoszeń",
+    "review": "Sprawdź",
+    "duplicates": "Możliwe istniejące projekty",
+    "noDuplicates": "Nie znaleziono pasujących projektów.",
+    "checked": "Tytuł i możliwe duplikaty sprawdzone",
+    "reason": "Powód / informacja dla autora",
+    "saveFirst": "Najpierw zapisz zmiany.",
+    "confirmDelete": "Usunąć to zgłoszenie?",
+    "withdraw": "Wycofaj i edytuj",
+    "submit": "Prześlij do weryfikacji",
+    "publishChanges": "Opublikuj zmiany",
+    "actions": {
+      "edit": "Zapisz zmiany",
+      "changes_requested": "Poproś o zmiany",
+      "approve": "Zatwierdź",
+      "delete": "Usuń"
+    },
+    "fields": {
+      "title": "Pełny tytuł",
+      "alt_title": "Alternatywny tytuł",
+      "type": "Rodzaj projektu",
+      "year": "Rok produkcji",
+      "director": "Reżyseria",
+      "production_company": "Firma produkcyjna",
+      "description": "Opis"
+    },
+    "mySubmissions": "Moje zgłoszenia",
+    "allDetails": "Sprawdź wszystkie dane i zdjęcia"
   }
 }

@@ -676,8 +676,8 @@
     "flowLabel": "Project aanmaken",
     "stepFind": "Zoeken",
     "stepDetails": "Gegevens",
-    "stepReview": "Controleren en publiceren",
-    "publishingRules": "Leden kunnen privéconcepten maken en hun eigen projecten publiceren. Alleen CineGenius-beheerders markeren projectgegevens als gecontroleerd. Voeg alleen informatie toe die je kunt onderbouwen.",
+    "stepReview": "Controleren",
+    "publishingRules": "Nieuwe projecten blijven privé tot een beheerder ze goedkeurt.",
     "verifyAction": "Gegevens verifiëren",
     "unverifyAction": "Verificatie intrekken",
     "verifyPrompt": "Heb je de actuele projectgegevens aan betrouwbare bronnen getoetst? Hiermee bevestig je geen afzonderlijke bijdragen.",
@@ -688,7 +688,7 @@
     "editCredit": "Bijdrage bewerken",
     "editProject": "Project bewerken",
     "deleteProject": "Project verwijderen",
-    "draftNotice": "Alleen jij kunt dit concept zien. Controleer de gegevens voor publicatie. Wijzigingen aan een geverifieerd project vereisen een nieuwe controle.",
+    "draftNotice": "Nieuwe projecten blijven privé tot een beheerder ze goedkeurt.",
     "publishConflict": "Het concept of gepubliceerde project is gewijzigd. Je invoer blijft behouden. Laad de huidige versie voordat je verdergaat.",
     "viewPublished": "Gepubliceerd project openen",
     "verifyAuditReason": "Gegevens verifiëren",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "Je profielverificatie",
     "verificationApprovedBody": "Je profielverificatie is goedgekeurd.",
     "verificationRejectedBody": "Je aanvraag is afgewezen. Bekijk je profiel voor de details en een nieuwe aanvraag.",
-    "verificationRevokedBody": "Je profielverificatie is ingetrokken. Bekijk je profiel voor de details."
+    "verificationRevokedBody": "Je profielverificatie is ingetrokken. Bekijk je profiel voor de details.",
+    "projectReviewApproved": "Project goedgekeurd",
+    "projectReviewChanges": "Projectwijzigingen gevraagd",
+    "projectReviewRemoved": "Project verwijderd",
+    "projectReviewTitle": "Project: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1} uit {value2}. Vraag nu aan op CineGenius.",
@@ -14230,5 +14234,44 @@
     "saved": "Bijdrage toegevoegd – project bekijken",
     "adminReason": "Reden voor de wijziging (5–500 tekens)",
     "adminOnly": "Alleen beheerders kunnen gepubliceerde projecten wijzigen."
+  },
+  "ProjectReview": {
+    "queue": "Projectbeoordeling",
+    "notice": "Nieuwe projecten blijven privé tot een beheerder ze goedkeurt.",
+    "search": "Projecten zoeken",
+    "status": "Status",
+    "pending": "Wacht op beoordeling",
+    "changes_requested": "Wijzigingen gevraagd",
+    "draft": "Concept",
+    "approved": "Goedgekeurd",
+    "deleted": "Verwijderd",
+    "count": "{count} inzendingen",
+    "review": "Beoordelen",
+    "duplicates": "Mogelijk bestaande projecten",
+    "noDuplicates": "Geen overeenkomende projecten gevonden.",
+    "checked": "Titel en mogelijke dubbele vermeldingen gecontroleerd",
+    "reason": "Reden / feedback voor de indiener",
+    "saveFirst": "Sla eerst de wijzigingen op.",
+    "confirmDelete": "Deze inzending verwijderen?",
+    "withdraw": "Intrekken en bewerken",
+    "submit": "Indienen ter beoordeling",
+    "publishChanges": "Wijzigingen publiceren",
+    "actions": {
+      "edit": "Wijzigingen opslaan",
+      "changes_requested": "Wijzigingen vragen",
+      "approve": "Goedkeuren",
+      "delete": "Verwijderen"
+    },
+    "fields": {
+      "title": "Volledige titel",
+      "alt_title": "Alternatieve titel",
+      "type": "Projecttype",
+      "year": "Productiejaar",
+      "director": "Regie",
+      "production_company": "Productiebedrijf",
+      "description": "Beschrijving"
+    },
+    "mySubmissions": "Mijn inzendingen",
+    "allDetails": "Alle gegevens en afbeeldingen controleren"
   }
 }

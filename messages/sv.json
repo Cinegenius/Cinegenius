@@ -676,8 +676,8 @@
     "flowLabel": "Skapa projekt",
     "stepFind": "Sök",
     "stepDetails": "Uppgifter",
-    "stepReview": "Granska och publicera",
-    "publishingRules": "Medlemmar kan skapa privata utkast och publicera egna projekt. Endast CineGenius-administratörer markerar projektuppgifter som granskade. Lägg bara till uppgifter som du kan styrka.",
+    "stepReview": "Granska",
+    "publishingRules": "Nya projekt förblir privata tills en administratör godkänner dem.",
     "verifyAction": "Verifiera uppgifter",
     "unverifyAction": "Ta bort verifiering",
     "verifyPrompt": "Har du kontrollerat projektets aktuella uppgifter mot tillförlitliga källor? Detta bekräftar inte enskilda medverkanden.",
@@ -688,7 +688,7 @@
     "editCredit": "Redigera medverkan",
     "editProject": "Redigera projekt",
     "deleteProject": "Ta bort projekt",
-    "draftNotice": "Bara du kan se utkastet. Kontrollera uppgifterna före publicering. Ändringar i ett verifierat projekt kräver en ny granskning.",
+    "draftNotice": "Nya projekt förblir privata tills en administratör godkänner dem.",
     "publishConflict": "Utkastet eller det publicerade projektet har ändrats. Dina uppgifter finns kvar. Läs in den aktuella versionen innan du fortsätter.",
     "viewPublished": "Öppna publicerat projekt",
     "verifyAuditReason": "Verifiera uppgifter",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "Din profilverifiering",
     "verificationApprovedBody": "Din profilverifiering har godkänts.",
     "verificationRejectedBody": "Din ansökan avslogs. Se din profil för information och för att ansöka igen.",
-    "verificationRevokedBody": "Din profilverifiering har återkallats. Se din profil för information."
+    "verificationRevokedBody": "Din profilverifiering har återkallats. Se din profil för information.",
+    "projectReviewApproved": "Projekt godkänt",
+    "projectReviewChanges": "Projektändringar begärda",
+    "projectReviewRemoved": "Projekt borttaget",
+    "projectReviewTitle": "Projekt: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1} från {value2}. Skicka en förfrågan på CineGenius.",
@@ -14230,5 +14234,44 @@
     "saved": "Medverkan tillagd – visa projekt",
     "adminReason": "Orsak till ändringen (5–500 tecken)",
     "adminOnly": "Endast administratörer kan ändra publicerade projekt."
+  },
+  "ProjectReview": {
+    "queue": "Projektgranskning",
+    "notice": "Nya projekt förblir privata tills en administratör godkänner dem.",
+    "search": "Sök projekt",
+    "status": "Status",
+    "pending": "Väntar på granskning",
+    "changes_requested": "Ändringar begärda",
+    "draft": "Utkast",
+    "approved": "Godkänt",
+    "deleted": "Borttaget",
+    "count": "{count} inskickade projekt",
+    "review": "Granska",
+    "duplicates": "Möjliga befintliga projekt",
+    "noDuplicates": "Inga matchande projekt hittades.",
+    "checked": "Titel och möjliga dubbletter kontrollerade",
+    "reason": "Orsak / återkoppling till personen",
+    "saveFirst": "Spara ändringarna först.",
+    "confirmDelete": "Ta bort detta inskickade projekt?",
+    "withdraw": "Dra tillbaka och redigera",
+    "submit": "Skicka för granskning",
+    "publishChanges": "Publicera ändringar",
+    "actions": {
+      "edit": "Spara ändringar",
+      "changes_requested": "Begär ändringar",
+      "approve": "Godkänn",
+      "delete": "Ta bort"
+    },
+    "fields": {
+      "title": "Fullständig titel",
+      "alt_title": "Alternativ titel",
+      "type": "Projekttyp",
+      "year": "Produktionsår",
+      "director": "Regi",
+      "production_company": "Produktionsbolag",
+      "description": "Beskrivning"
+    },
+    "mySubmissions": "Mina inskickade projekt",
+    "allDetails": "Granska alla uppgifter och bilder"
   }
 }

@@ -665,8 +665,8 @@
     "flowLabel": "Créer un projet",
     "stepFind": "Rechercher",
     "stepDetails": "Détails",
-    "stepReview": "Vérifier & publier",
-    "publishingRules": "Les membres peuvent créer des brouillons privés et publier leurs propres projets. Seuls les administrateurs CineGenius valident les informations des projets. Ajoutez uniquement des informations vérifiables.",
+    "stepReview": "Vérifier",
+    "publishingRules": "Les nouveaux projets restent privés jusqu’à leur validation par un administrateur.",
     "verifyAction": "Vérifier les détails",
     "unverifyAction": "Retirer la vérification",
     "verifyPrompt": "Avez-vous vérifié les détails actuels du projet auprès de sources fiables ? Cela ne confirme pas les crédits individuels.",
@@ -677,7 +677,7 @@
     "editCredit": "Modifier la contribution",
     "editProject": "Modifier le projet",
     "deleteProject": "Supprimer le projet",
-    "draftNotice": "Ce brouillon est visible uniquement par vous. Vérifiez les détails avant publication. Toute modification d’un projet validé nécessite une nouvelle validation.",
+    "draftNotice": "Les nouveaux projets restent privés jusqu’à leur validation par un administrateur.",
     "publishConflict": "Le brouillon ou le projet publié a changé. Vos modifications sont conservées. Chargez la version actuelle avant de continuer.",
     "viewPublished": "Ouvrir le projet publié",
     "verifyAuditReason": "Vérifier les détails",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "Vérification de votre profil",
     "verificationApprovedBody": "La vérification de votre profil a été approuvée.",
     "verificationRejectedBody": "Votre demande a été refusée. Consultez votre profil pour les détails et pour postuler à nouveau.",
-    "verificationRevokedBody": "La vérification de votre profil a été retirée. Consultez votre profil pour les détails."
+    "verificationRevokedBody": "La vérification de votre profil a été retirée. Consultez votre profil pour les détails.",
+    "projectReviewApproved": "Projet approuvé",
+    "projectReviewChanges": "Modifications du projet demandées",
+    "projectReviewRemoved": "Projet supprimé",
+    "projectReviewTitle": "Projet: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, basé·e à {value2}. Contactez dès maintenant sur CineGenius.",
@@ -14230,5 +14234,44 @@
     "saved": "Participation ajoutée – voir le projet",
     "adminReason": "Motif de la modification (5–500 caractères)",
     "adminOnly": "Seule l’administration peut modifier les projets publiés."
+  },
+  "ProjectReview": {
+    "queue": "Vérification des projets",
+    "notice": "Les nouveaux projets restent privés jusqu’à leur validation par un administrateur.",
+    "search": "Rechercher des projets",
+    "status": "Statut",
+    "pending": "En attente de vérification",
+    "changes_requested": "Modifications demandées",
+    "draft": "Brouillon",
+    "approved": "Approuvé",
+    "deleted": "Supprimé",
+    "count": "{count} propositions",
+    "review": "Vérifier",
+    "duplicates": "Projets existants possibles",
+    "noDuplicates": "Aucun projet correspondant trouvé.",
+    "checked": "Titre et doublons possibles vérifiés",
+    "reason": "Motif / retour à la personne",
+    "saveFirst": "Enregistrez d’abord les modifications.",
+    "confirmDelete": "Supprimer cette proposition ?",
+    "withdraw": "Retirer et modifier",
+    "submit": "Soumettre à vérification",
+    "publishChanges": "Publier les modifications",
+    "actions": {
+      "edit": "Enregistrer les modifications",
+      "changes_requested": "Demander des modifications",
+      "approve": "Approuver",
+      "delete": "Supprimer"
+    },
+    "fields": {
+      "title": "Titre complet",
+      "alt_title": "Autre titre",
+      "type": "Type de projet",
+      "year": "Année de production",
+      "director": "Réalisation",
+      "production_company": "Société de production",
+      "description": "Description"
+    },
+    "mySubmissions": "Mes propositions",
+    "allDetails": "Vérifier tous les détails et images"
   }
 }

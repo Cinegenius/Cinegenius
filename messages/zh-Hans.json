@@ -695,8 +695,8 @@
     "flowLabel": "创建项目",
     "stepFind": "查找",
     "stepDetails": "详情",
-    "stepReview": "审核与发布",
-    "publishingRules": "会员可创建私人草稿并发布自己的项目。只有CineGenius管理员可标记项目信息为已审核。请仅添加您能证实的信息。",
+    "stepReview": "检查",
+    "publishingRules": "新项目在管理员批准前不会公开。",
     "verifyAction": "核实详情",
     "unverifyAction": "取消核实",
     "verifyPrompt": "您是否已根据可靠来源核对当前项目信息？此操作不确认单个贡献。",
@@ -707,7 +707,7 @@
     "editCredit": "编辑贡献",
     "editProject": "编辑项目",
     "deleteProject": "删除项目",
-    "draftNotice": "仅您可见此草稿。发布前请核对详情。对已核实项目的更改需重新审核。",
+    "draftNotice": "新项目在管理员批准前不会公开。",
     "publishConflict": "草稿或已发布项目已更改。您的输入已保留。请加载当前版本后继续。",
     "viewPublished": "打开已发布项目",
     "verifyAuditReason": "核实详情",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "您的资料验证",
     "verificationApprovedBody": "您的资料验证已通过。",
     "verificationRejectedBody": "您的请求被拒绝。请查看您的资料了解详情并重新申请。",
-    "verificationRevokedBody": "您的资料验证已被移除。请查看您的资料了解详情。"
+    "verificationRevokedBody": "您的资料验证已被移除。请查看您的资料了解详情。",
+    "projectReviewApproved": "项目已批准",
+    "projectReviewChanges": "项目需要修改",
+    "projectReviewRemoved": "项目已移除",
+    "projectReviewTitle": "项目: {title}"
   },
   "ServerCopy": {
     "s_dc8fca324cdb": "目标档案属于您的管理员账户。已阻止发送给自己。",
@@ -14230,5 +14234,44 @@
     "saved": "参与记录已添加 — 查看项目",
     "adminReason": "修改原因（5–500个字符）",
     "adminOnly": "只有管理员可以修改已发布的项目。"
+  },
+  "ProjectReview": {
+    "queue": "项目审核",
+    "notice": "新项目在管理员批准前不会公开。",
+    "search": "搜索项目",
+    "status": "状态",
+    "pending": "等待审核",
+    "changes_requested": "需要修改",
+    "draft": "草稿",
+    "approved": "已批准",
+    "deleted": "已移除",
+    "count": "{count} 个提交",
+    "review": "审核",
+    "duplicates": "可能已存在的项目",
+    "noDuplicates": "未找到匹配项目。",
+    "checked": "已检查标题及可能的重复项目",
+    "reason": "原因 / 给提交者的反馈",
+    "saveFirst": "请先保存修改。",
+    "confirmDelete": "移除此提交？",
+    "withdraw": "撤回并编辑",
+    "submit": "提交审核",
+    "publishChanges": "发布修改",
+    "actions": {
+      "edit": "保存修改",
+      "changes_requested": "要求修改",
+      "approve": "批准",
+      "delete": "删除"
+    },
+    "fields": {
+      "title": "完整标题",
+      "alt_title": "其他标题",
+      "type": "项目类型",
+      "year": "制作年份",
+      "director": "导演",
+      "production_company": "制作公司",
+      "description": "描述"
+    },
+    "mySubmissions": "我的提交",
+    "allDetails": "查看所有资料和图片"
   }
 }

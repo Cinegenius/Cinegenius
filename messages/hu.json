@@ -676,8 +676,8 @@
     "flowLabel": "Projekt létrehozása",
     "stepFind": "Keresés",
     "stepDetails": "Adatok",
-    "stepReview": "Ellenőrzés és közzététel",
-    "publishingRules": "A tagok privát piszkozatot készíthetnek, és közzétehetik saját projektjeiket. Az adatokat csak a CineGenius adminisztrátorai jelölhetik ellenőrzöttnek. Csak igazolható adatokat adj meg.",
+    "stepReview": "Ellenőrzés",
+    "publishingRules": "Az új projektek az adminisztrátor jóváhagyásáig privátak maradnak.",
     "verifyAction": "Adatok ellenőrzése",
     "unverifyAction": "Ellenőrzés visszavonása",
     "verifyPrompt": "Ellenőrizted a projekt aktuális adatait megbízható források alapján? Ez nem igazolja az egyes közreműködéseket.",
@@ -688,7 +688,7 @@
     "editCredit": "Közreműködés szerkesztése",
     "editProject": "Projekt szerkesztése",
     "deleteProject": "Projekt törlése",
-    "draftNotice": "Ezt a piszkozatot csak te látod. Közzététel előtt ellenőrizd az adatokat. Az ellenőrzött projekt módosítása új ellenőrzést igényel.",
+    "draftNotice": "Az új projektek az adminisztrátor jóváhagyásáig privátak maradnak.",
     "publishConflict": "A piszkozat vagy a közzétett projekt megváltozott. A beírt adatok megmaradnak. A folytatás előtt töltsd be az aktuális verziót.",
     "viewPublished": "Közzétett projekt megnyitása",
     "verifyAuditReason": "Adatok ellenőrzése",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "A profilod hitelesítése",
     "verificationApprovedBody": "A profilod hitelesítését jóváhagytuk.",
     "verificationRejectedBody": "A kérelmedet elutasítottuk. A részleteket és az új kérelem lehetőségét a profilodban találod.",
-    "verificationRevokedBody": "A profilod hitelesítését visszavontuk. A részleteket a profilodban találod."
+    "verificationRevokedBody": "A profilod hitelesítését visszavontuk. A részleteket a profilodban találod.",
+    "projectReviewApproved": "Projekt jóváhagyva",
+    "projectReviewChanges": "A projekt módosítása szükséges",
+    "projectReviewRemoved": "Projekt eltávolítva",
+    "projectReviewTitle": "Projekt: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, település: {value2}. Érdeklődj most a CineGeniuson.",
@@ -14230,5 +14234,44 @@
     "saved": "Közreműködés hozzáadva – projekt megtekintése",
     "adminReason": "A módosítás oka (5–500 karakter)",
     "adminOnly": "A közzétett projekteket csak az adminisztrátorok módosíthatják."
+  },
+  "ProjectReview": {
+    "queue": "Projektek ellenőrzése",
+    "notice": "Az új projektek az adminisztrátor jóváhagyásáig privátak maradnak.",
+    "search": "Projektek keresése",
+    "status": "Állapot",
+    "pending": "Ellenőrzésre vár",
+    "changes_requested": "Módosítás szükséges",
+    "draft": "Piszkozat",
+    "approved": "Jóváhagyva",
+    "deleted": "Eltávolítva",
+    "count": "{count} beküldés",
+    "review": "Ellenőrzés",
+    "duplicates": "Lehetséges meglévő projektek",
+    "noDuplicates": "Nincs megfelelő projekt.",
+    "checked": "A cím és az esetleges ismétlődések ellenőrizve",
+    "reason": "Indoklás / visszajelzés a beküldőnek",
+    "saveFirst": "Előbb mentse a módosításokat.",
+    "confirmDelete": "Eltávolítja ezt a beküldést?",
+    "withdraw": "Visszavonás és szerkesztés",
+    "submit": "Beküldés ellenőrzésre",
+    "publishChanges": "Módosítások közzététele",
+    "actions": {
+      "edit": "Módosítások mentése",
+      "changes_requested": "Módosítás kérése",
+      "approve": "Jóváhagyás",
+      "delete": "Törlés"
+    },
+    "fields": {
+      "title": "Teljes cím",
+      "alt_title": "Alternatív cím",
+      "type": "Projekt típusa",
+      "year": "Gyártási év",
+      "director": "Rendező",
+      "production_company": "Produkciós cég",
+      "description": "Leírás"
+    },
+    "mySubmissions": "Beküldéseim",
+    "allDetails": "Minden adat és kép ellenőrzése"
   }
 }

@@ -676,8 +676,8 @@
     "flowLabel": "Projekt anlegen",
     "stepFind": "Suchen",
     "stepDetails": "Angaben",
-    "stepReview": "Prüfen & veröffentlichen",
-    "publishingRules": "Mitglieder können Projekte als privaten Entwurf anlegen und selbst veröffentlichen. Nur CineGenius-Admins kennzeichnen Projektangaben als geprüft. Trage nur Angaben ein, die du belegen kannst.",
+    "stepReview": "Prüfen",
+    "publishingRules": "Neue Projekte bleiben bis zur Adminfreigabe privat.",
     "verifyAction": "Angaben verifizieren",
     "unverifyAction": "Verifizierung zurücknehmen",
     "verifyPrompt": "Hast du die aktuellen Projektangaben anhand verlässlicher Quellen geprüft? Einzelne Mitwirkungsangaben werden damit nicht bestätigt.",
@@ -688,7 +688,7 @@
     "editCredit": "Mitwirkung bearbeiten",
     "editProject": "Projekt bearbeiten",
     "deleteProject": "Projekt löschen",
-    "draftNotice": "Dieser Entwurf ist nur für dich sichtbar. Prüfe die Angaben vor der Veröffentlichung. Änderungen an einem geprüften Projekt benötigen anschließend eine neue Verifizierung.",
+    "draftNotice": "Neue Projekte bleiben bis zur Adminfreigabe privat.",
     "publishConflict": "Der Entwurf oder das veröffentlichte Projekt wurde inzwischen geändert. Deine Eingaben bleiben erhalten. Lade den aktuellen Stand, bevor du weiterarbeitest.",
     "viewPublished": "Veröffentlichtes Projekt öffnen",
     "verifyAuditReason": "Angaben verifizieren",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "Deine Profilverifizierung",
     "verificationApprovedBody": "Deine Profilverifizierung wurde bestätigt.",
     "verificationRejectedBody": "Deine Anfrage wurde abgelehnt. Die Einzelheiten und eine neue Anfrage findest du in deinem Profil.",
-    "verificationRevokedBody": "Deine Profilverifizierung wurde entfernt. Einzelheiten findest du in deinem Profil."
+    "verificationRevokedBody": "Deine Profilverifizierung wurde entfernt. Einzelheiten findest du in deinem Profil.",
+    "projectReviewApproved": "Projekt freigegeben",
+    "projectReviewChanges": "Projekt: Änderung nötig",
+    "projectReviewRemoved": "Projekt entfernt",
+    "projectReviewTitle": "Projekt: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} ist {value1} aus {value2}. Jetzt auf CineGenius anfragen.",
@@ -14230,5 +14234,44 @@
     "saved": "Mitarbeit übernommen – Projekt ansehen",
     "adminReason": "Grund für die Änderung (5–500 Zeichen)",
     "adminOnly": "Änderungen an veröffentlichten Projekten übernimmt die Administration."
+  },
+  "ProjectReview": {
+    "queue": "Projektprüfung",
+    "notice": "Neue Projekte bleiben bis zur Adminfreigabe privat.",
+    "search": "Projekte suchen",
+    "status": "Status",
+    "pending": "Zur Prüfung",
+    "changes_requested": "Änderung nötig",
+    "draft": "Entwurf",
+    "approved": "Freigegeben",
+    "deleted": "Entfernt",
+    "count": "{count, plural, one {# Einreichung} other {# Einreichungen}}",
+    "review": "Prüfen",
+    "duplicates": "Mögliche vorhandene Projekte",
+    "noDuplicates": "Keine passenden Projekte gefunden.",
+    "checked": "Titel und mögliche Doppeleinträge geprüft",
+    "reason": "Begründung / Rückmeldung an die Person",
+    "saveFirst": "Änderungen zuerst speichern.",
+    "confirmDelete": "Diese Einreichung entfernen?",
+    "withdraw": "Zurückziehen und bearbeiten",
+    "submit": "Zur Prüfung einreichen",
+    "publishChanges": "Änderungen veröffentlichen",
+    "actions": {
+      "edit": "Änderungen speichern",
+      "changes_requested": "Änderung anfordern",
+      "approve": "Freigeben",
+      "delete": "Löschen"
+    },
+    "fields": {
+      "title": "Vollständiger Titel",
+      "alt_title": "Alternativer Titel",
+      "type": "Projektart",
+      "year": "Produktionsjahr",
+      "director": "Regie",
+      "production_company": "Produktionsfirma",
+      "description": "Beschreibung"
+    },
+    "mySubmissions": "Meine Einreichungen",
+    "allDetails": "Alle Angaben und Bilder prüfen"
   }
 }

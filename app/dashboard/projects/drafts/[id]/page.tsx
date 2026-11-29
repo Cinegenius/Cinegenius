@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuth } from "@clerk/nextjs";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import MediaImage from "@/components/MediaImage";
 import ProjectMediaRightsFields from "@/components/ProjectMediaRightsFields";
@@ -19,7 +20,7 @@ import { ArrowLeft, Loader2, Send, Trash2, Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 
-type Draft = { can_edit?: boolean; id: string; source_project_id: string | null; published_project_id?: string | null; updated_at: string; draft_data: Record<string, unknown> };
+type Draft = { review_status?: string; review_feedback?: string | null; can_edit?: boolean; id: string; source_project_id: string | null; published_project_id?: string | null; updated_at: string; draft_data: Record<string, unknown> };
 const TYPES = ["Spielfilm", "Kurzfilm", "Serie", "Dokumentation", "Werbefilm", "Imagefilm", "Musikvideo", "Corporate", "Social Media", "Foto / Shooting", "Event", "Sonstiges"];
 const ROLES = [...new Set(departments.flatMap(department => department.roles))];
 const inputClass = "min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-elevated px-3 py-2 text-sm text-text-primary focus:border-gold focus:outline-none";
@@ -27,7 +28,8 @@ const buttonClass = "min-h-11 rounded-xl border border-border px-4 py-2 text-sm 
 
 export default function ProjectDraftPreviewPage() {
   const { id } = useParams<{ id: string }>();
-  return <ProjectDraftPreview key={id} id={id} />;
+  const { userId, isLoaded } = useAuth();
+  return isLoaded && userId ? <ProjectDraftPreview key={`${userId}:${id}`} id={id} /> : null;
 }
 
 function ProjectDraftPreview({ id }: { id: string }) {
@@ -110,10 +112,11 @@ function ProjectDraftPreview({ id }: { id: string }) {
     try {
       if (!await persist(data)) return;
       const response = await fetch(`/api/project-drafts/${id}/publish`, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ expectedUpdatedAt: draftRef.current?.updated_at, mediaRights: data.mediaRights, adminReason: data.adminReason }) });
+        body: JSON.stringify({ reviewFlow: 1, expectedUpdatedAt: draftRef.current?.updated_at, mediaRights: data.mediaRights, adminReason: data.adminReason }) });
       const json = await response.json();
       if (!response.ok) throw new Error(json.error || t("System.requestFailed"));
-      protection.complete(); router.push(`/projects/${json.projectId}`);
+      if (json.projectId) { protection.complete(); router.push(`/projects/${json.projectId}`); }
+      else { draftRef.current = json.draft; setDraft(json.draft); setEditing(false); }
     } catch (reason) { setError(uiErrorMessage(reason, t("System.requestFailed"))); }
     finally { setBusy(false); }
   }
@@ -161,7 +164,27 @@ function ProjectDraftPreview({ id }: { id: string }) {
           {crew.length > 0 && <section className="mt-6"><h2 className="mb-3 text-sm font-semibold text-text-primary">{t("projects.colCrew")}</h2><ul className="space-y-3">{crew.map((entry, index) => <li key={index} className="min-w-0 text-sm text-text-secondary">
             {editing ? <div className="grid min-w-0 gap-2 sm:grid-cols-2"><input aria-label={t("profile.fieldName")} value={entry.name} className={inputClass} onChange={event => change("crew_entries", crew.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} /><RoleDropdown value={entry.role} onChange={role => change("crew_entries", crew.map((item, i) => i === index ? { ...item, role } : item))} options={ROLES} /></div> : <>{entry.name} · {entry.role}</>}
           </li>)}</ul></section>}
-          {draft.can_edit === false && !draft.published_project_id && <div className="mt-4 space-y-3"><p className="text-sm text-text-muted">{t("ProjectCreditConsent.adminOnly")}</p><button onClick={removeDraft} disabled={busy} className={buttonClass}>{t.rich("Ui.text_8f874ba50a2326", { part1: () => <Trash2 size={15} /> })}</button></div>}
+          {!draft.source_project_id && <div className="mt-4 space-y-3" role="status">
+            <p className="font-semibold text-gold">{t(`ProjectReview.${draft.review_status || "draft"}`)}</p>
+            {draft.review_feedback && <p className="whitespace-pre-wrap break-words text-sm">{draft.review_feedback}</p>}
+            {draft.review_status === "pending" && <button disabled={busy} className={buttonClass} onClick={async () => {
+              setBusy(true); setError("");
+              try {
+                const response = await fetch(`/api/project-drafts/${id}/withdraw`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ expectedUpdatedAt: draft.updated_at }) });
+                const json = await response.json(); if (!response.ok) throw Error(json.error);
+                draftRef.current = json.draft; setDraft(json.draft); setEditing(true);
+              } catch (cause) { setError(uiErrorMessage(cause, t("System.requestFailed"))); } finally { setBusy(false); }
+            }}>{t("ProjectReview.withdraw")}</button>}
+            {error && draft.can_edit === false && <div>
+              <p role="alert" className="text-sm text-crimson-light">{error}</p>
+              <button type="button" disabled={busy} className={`${buttonClass} mt-2`} onClick={() => { setLoading(true); setAttempt(value => value + 1); }}>{t("FormDraft.reload")}</button>
+            </div>}
+          </div>}
+          {draft.source_project_id && draft.can_edit === false && !draft.published_project_id && <div className="mt-4 space-y-3">
+            <p className="text-sm text-text-muted">{t("ProjectCreditConsent.adminOnly")}</p>
+            <button onClick={removeDraft} disabled={busy} className={buttonClass}>{t.rich("Ui.text_8f874ba50a2326", { part1: () => <Trash2 size={15} /> })}</button>
+            {error && <p role="alert" className="text-sm text-crimson-light">{error}</p>}
+          </div>}
           {!draft.published_project_id && draft.can_edit !== false && <>
             {draft.source_project_id && <label className="mt-4 block text-sm text-text-primary">{t("ProjectCreditConsent.adminReason")}<textarea value={text("adminReason")} onChange={event => change("adminReason", event.target.value)} minLength={5} maxLength={500} rows={2} className={`${inputClass} mt-2 w-full`} /></label>}
             <button className={`${buttonClass} mt-5 inline-flex items-center gap-2`} disabled={busy} onClick={async () => { if (!editing || await persist(data)) setEditing(value => !value); }}><Pencil size={15} />{t(editing ? "projects.stepReview" : "projects.editProject")}</button>
@@ -171,7 +194,7 @@ function ProjectDraftPreview({ id }: { id: string }) {
             <p className="mt-5 text-xs leading-relaxed text-text-muted">{t("projects.creditsNotice")}</p>
             <div className="mt-6 flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-between">
               <button onClick={removeDraft} disabled={busy} className={`${buttonClass} inline-flex items-center justify-center gap-2`}>{t.rich("Ui.text_8f874ba50a2326", { part1: () => <Trash2 size={15} /> })}</button>
-              <button onClick={publish} disabled={busy || editing || !text("title").trim() || !text("type").trim()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-bg-primary disabled:opacity-50">{t.rich("Ui.text_c29814c8b13836", { value1: () => busy ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} /> })}</button>
+              <button onClick={publish} disabled={busy || editing || !text("title").trim() || !text("type").trim()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-bg-primary disabled:opacity-50">{busy ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}{t(draft.source_project_id ? "ProjectReview.publishChanges" : "ProjectReview.submit")}</button>
             </div>
           </>}
           {(draft.published_project_id || draft.source_project_id) && <Link href={`/projects/${draft.published_project_id || draft.source_project_id}`} className="mt-4 inline-flex min-h-11 items-center text-sm text-gold">{t("projects.viewPublished")}</Link>}

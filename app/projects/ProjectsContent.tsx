@@ -1,4 +1,5 @@
 "use client";
+import MyProjectSubmissions from "@/components/MyProjectSubmissions";
 import BrowseGeography,{ CountrySelect } from "@/components/BrowseGeography";
 import { prioritizeGeographically } from "@/lib/browse-geography";
 import { useBrowseGeography } from "@/lib/use-browse-geography";
@@ -78,6 +79,7 @@ export default function ProjectsContent({ projects, category = null }: { project
     </MobileBrowseControls>
 
     <div className="site-container pb-8 pt-4 sm:pb-12">
+      <MyProjectSubmissions />
 
 
       {filtered.length === 0 ? <div className="browse-card px-5 py-10 text-center">

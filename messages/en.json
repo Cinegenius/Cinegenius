@@ -676,8 +676,8 @@
     "flowLabel": "Create a project",
     "stepFind": "Find",
     "stepDetails": "Details",
-    "stepReview": "Review & publish",
-    "publishingRules": "Members can create private drafts and publish their own projects. Only CineGenius admins mark project information as reviewed. Add only information you can substantiate.",
+    "stepReview": "Review",
+    "publishingRules": "New projects stay private until approved by an admin.",
     "verifyAction": "Verify details",
     "unverifyAction": "Remove verification",
     "verifyPrompt": "Have you checked the current project details against reliable sources? This does not confirm individual credits.",
@@ -688,7 +688,7 @@
     "editCredit": "Edit contribution",
     "editProject": "Edit project",
     "deleteProject": "Delete project",
-    "draftNotice": "Only you can see this draft. Check the details before publishing. Changes to a verified project require a new review.",
+    "draftNotice": "New projects stay private until approved by an admin.",
     "publishConflict": "The draft or published project has changed. Your input is retained. Load the current version before continuing.",
     "viewPublished": "Open published project",
     "verifyAuditReason": "Verify details",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "Your profile verification",
     "verificationApprovedBody": "Your profile verification has been approved.",
     "verificationRejectedBody": "Your request was rejected. See your profile for details and to apply again.",
-    "verificationRevokedBody": "Your profile verification was removed. See your profile for details."
+    "verificationRevokedBody": "Your profile verification was removed. See your profile for details.",
+    "projectReviewApproved": "Project approved",
+    "projectReviewChanges": "Project changes requested",
+    "projectReviewRemoved": "Project removed",
+    "projectReviewTitle": "Project: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, based in {value2}. Enquire now on CineGenius.",
@@ -14230,5 +14234,44 @@
     "saved": "Credit added – view project",
     "adminReason": "Reason for the change (5–500 characters)",
     "adminOnly": "Only administrators can change published projects."
+  },
+  "ProjectReview": {
+    "queue": "Project review",
+    "notice": "New projects stay private until approved by an admin.",
+    "search": "Search projects",
+    "status": "Status",
+    "pending": "Awaiting review",
+    "changes_requested": "Changes requested",
+    "draft": "Draft",
+    "approved": "Approved",
+    "deleted": "Removed",
+    "count": "{count, plural, one {# submission} other {# submissions}}",
+    "review": "Review",
+    "duplicates": "Possible existing projects",
+    "noDuplicates": "No matching projects found.",
+    "checked": "Title and possible duplicates checked",
+    "reason": "Reason / feedback for the submitter",
+    "saveFirst": "Save your changes first.",
+    "confirmDelete": "Remove this submission?",
+    "withdraw": "Withdraw and edit",
+    "submit": "Submit for review",
+    "publishChanges": "Publish changes",
+    "actions": {
+      "edit": "Save changes",
+      "changes_requested": "Request changes",
+      "approve": "Approve",
+      "delete": "Delete"
+    },
+    "fields": {
+      "title": "Full title",
+      "alt_title": "Alternative title",
+      "type": "Project type",
+      "year": "Production year",
+      "director": "Director",
+      "production_company": "Production company",
+      "description": "Description"
+    },
+    "mySubmissions": "My submissions",
+    "allDetails": "Review all details and images"
   }
 }

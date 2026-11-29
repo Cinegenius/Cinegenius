@@ -592,5 +592,37 @@
     ],
     "legacy": "Deine Profilverifizierung wurde entfernt. Einzelheiten findest du in deinem Profil.",
     "template": "Deine Profilverifizierung wurde entfernt. Einzelheiten findest du in deinem Profil."
+  },
+  "projectReviewApproved": {
+    "field": "title",
+    "types": [
+      "project_review"
+    ],
+    "legacy": "Projekt freigegeben",
+    "template": "Projekt freigegeben"
+  },
+  "projectReviewChanges": {
+    "field": "title",
+    "types": [
+      "project_review"
+    ],
+    "legacy": "Projekt: Änderung nötig",
+    "template": "Projekt: Änderung nötig"
+  },
+  "projectReviewRemoved": {
+    "field": "title",
+    "types": [
+      "project_review"
+    ],
+    "legacy": "Projekt entfernt",
+    "template": "Projekt entfernt"
+  },
+  "projectReviewTitle": {
+    "field": "body",
+    "types": [
+      "project_review"
+    ],
+    "legacy": "Projekt: {title}",
+    "template": "Projekt: {title}"
   }
 }

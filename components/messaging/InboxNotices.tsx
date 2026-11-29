@@ -39,6 +39,7 @@ const typeIcons: Record<NotificationType, React.ComponentType<{ size?: number; c
   new_application:       Briefcase,
   application_sent:      Briefcase,
   review_request:        Star,
+  project_review:        FileCheck,
   payout_ready:          Wallet,
   verification_approved: ShieldCheck,
   verification_pending:  FileCheck,
@@ -65,7 +66,7 @@ function matchesFilter(type: NotificationType, filter: FilterId): boolean {
   if (filter === "job") return type === "new_application" || type === "application_sent";
   if (filter === "money") return type === "payout_ready";
   if (filter === "social") return type === "friend_request" || type === "friend_accepted";
-  if (filter === "system") return type === "verification_approved" || type === "verification_pending" || type === "review_request";
+  if (filter === "system") return type === "verification_approved" || type === "verification_pending" || type === "review_request" || type === "project_review";
   return false;
 }
 

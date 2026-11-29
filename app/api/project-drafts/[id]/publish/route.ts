@@ -18,7 +18,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const { id } = await params;
 
   const { data: draft, error: draftError } = await db.from("project_drafts")
-    .select("id, user_id, source_project_id, published_project_id, draft_data, updated_at")
+    .select("id, user_id, source_project_id, published_project_id, draft_data, updated_at, review_status")
     .eq("id", id).eq("user_id", userId).maybeSingle();
   if (draftError) return NextResponse.json({ error: tResponse('System.m_4bb7a67aea1b') }, { status: 500 });
   if (!draft) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
@@ -37,7 +37,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (typeof data.type !== "string" || !data.type.trim()) {
     return NextResponse.json({ error: tResponse('System.m_af547b8a0b13') }, { status: 400 });
   }
-  const parsedYear = data.year == null || data.year === "" ? null : Number.parseInt(String(data.year), 10);
+  const parsedYear = data.year == null || data.year === "" ? null : Number(data.year);
+  if (title.length > 500 || data.type.length > 500 || (parsedYear !== null && (!Number.isInteger(parsedYear) || parsedYear < 1800 || parsedYear > new Date().getFullYear() + 10))) {
+    return NextResponse.json({ error: tResponse("System.m_0e4698bf4051") }, { status: 400 });
+  }
   const baseProjectFields = {
     ...placeWriteFields(typeof data.location==="string"&&data.location.trim()?data.location:typeof data.country==="string"?data.country:"",data.selected_place_city_id),
     title,
@@ -51,6 +54,16 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   if (typeof body?.expectedUpdatedAt !== "string" || body.expectedUpdatedAt !== draft.updated_at) {
     return NextResponse.json({ error: tResponse("projects.publishConflict") }, { status: 409 });
+  }
+  if (!draft.source_project_id) {
+    // Older open tabs expect a public project ID. Never send them to /projects/undefined
+    // or silently treat submission as publication; saved input is safe to reload.
+    if (body?.reviewFlow !== 1) return NextResponse.json({ error: `${tResponse("ProjectReview.notice")} ${tResponse("FormDraft.reload")}` }, { status: 409 });
+    const { data: submitted, error } = await db.rpc("submit_project_draft", {
+      p_actor: userId, p_draft: id, p_revision: draft.updated_at, p_rights: rights,
+    });
+    if (error || !submitted) return NextResponse.json({ error: tResponse(error?.code === "PT409" ? "projects.publishConflict" : "System.requestFailed") }, { status: error?.code === "PT409" ? 409 : 503 });
+    return NextResponse.json({ status: "pending", draft: { ...submitted, can_edit: false } }, { headers: { "Cache-Control": "private, no-store" } });
   }
   const reason = validateAdminReason(body?.adminReason);
   if (draft.source_project_id && !reason) return NextResponse.json({ error: tResponse("ProjectCreditConsent.adminReason") }, { status: 400 });

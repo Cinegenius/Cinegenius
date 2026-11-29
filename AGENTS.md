@@ -1,3 +1,7 @@
+## Projektprüfung · Betreiberauftrag 29. November · unveröffentlichter Kandidat
+
+Neue Katalogprojekte müssen vor Veröffentlichung zur Adminprüfung. Der implementierte Prüfweg trennt private Entwürfe, Einreichung, konkrete Rückfrage, Adminfreigabe und Entfernung. Admins dürfen Metadaten korrigieren und veröffentlichte Projekte löschen; sie werden durch die Freigabe nicht zu Erstellern oder Mitwirkenden. Aktuelle Fassung, begründeter Auditbeleg, Medienrechte und private Fremdcredits bleiben zwingend. Rückfrage/Freigabe/Entfernung und persönliche CineGenius-Mitteilung sind atomar; keine E-Mail. Das frühere direkte Veröffentlichen neuer Mitgliedsentwürfe wird erst mit dieser gesonderten, noch nicht veröffentlichten Migration abgelöst. [Prüfbericht und Releasegrenzen](docs/test-reports/project-review-2026-11-29.md). Serien-/Jahresgruppierung und persönliche Mitwirkungszeiträume bleiben ausdrücklich offen; keine Bestandszusammenführung oder native Installation.
+
 ## Private Projektmitwirkungen · Betreiberentscheidung 29. November 2026
 
 Fremd eingetragene Personen bleiben einschließlich Namen, Rollenreihen und Zählern öffentlich unsichtbar. Nach der eigenen Profilerstellung kann ein exakt passender gespeicherter Name private Projektvorschläge liefern. Erst „Ja, das war ich“ ordnet genau diese Mitarbeit dem eigenen Profil zu; „Nein“ verwirft nur für dieses Konto, „Später“ schreibt nichts. Keine automatische Übernahme aller gleichnamigen Einträge, kein Verifizierungsabzeichen und keine Einladung. Profil-/Blockregeln gelten nach der Bestätigung weiter.

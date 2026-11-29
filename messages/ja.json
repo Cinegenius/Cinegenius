@@ -695,8 +695,8 @@
     "flowLabel": "プロジェクトを作成",
     "stepFind": "検索",
     "stepDetails": "詳細",
-    "stepReview": "確認＆公開",
-    "publishingRules": "メンバーは非公開のドラフトを作成し、自分のプロジェクトを公開できます。プロジェクト情報の検証はCineGenius管理者のみが行います。裏付けできる情報のみ追加してください。",
+    "stepReview": "確認",
+    "publishingRules": "新しいプロジェクトは管理者が承認するまで非公開です。",
     "verifyAction": "詳細を検証",
     "unverifyAction": "検証を解除",
     "verifyPrompt": "現在のプロジェクト詳細を信頼できる情報源と照合しましたか？これは個々のクレジットの確認を意味しません。",
@@ -707,7 +707,7 @@
     "editCredit": "貢献内容を編集",
     "editProject": "プロジェクトを編集",
     "deleteProject": "プロジェクトを削除",
-    "draftNotice": "このドラフトはあなただけが閲覧できます。公開前に詳細を確認してください。検証済みプロジェクトの変更は再検証が必要です。",
+    "draftNotice": "新しいプロジェクトは管理者が承認するまで非公開です。",
     "publishConflict": "ドラフトまたは公開済みプロジェクトが変更されました。入力内容は保持されています。続行前に最新バージョンを読み込んでください。",
     "viewPublished": "公開プロジェクトを開く",
     "verifyAuditReason": "詳細を検証",
@@ -12189,7 +12189,11 @@
     "verificationResultTitle": "プロフィールの認証状況",
     "verificationApprovedBody": "プロフィール認証が承認されました。",
     "verificationRejectedBody": "リクエストが却下されました。詳細と再申請はプロフィールをご確認ください。",
-    "verificationRevokedBody": "プロフィール認証が取り消されました。詳細はプロフィールをご覧ください。"
+    "verificationRevokedBody": "プロフィール認証が取り消されました。詳細はプロフィールをご覧ください。",
+    "projectReviewApproved": "プロジェクト承認済み",
+    "projectReviewChanges": "プロジェクトの修正依頼",
+    "projectReviewRemoved": "プロジェクト削除済み",
+    "projectReviewTitle": "プロジェクト: {title}"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}、{value2}拠点。CineGeniusで今すぐお問い合わせください。",
@@ -14230,5 +14234,44 @@
     "saved": "実績を追加しました — プロジェクトを見る",
     "adminReason": "変更理由（5～500文字）",
     "adminOnly": "公開済みのプロジェクトは管理者のみが変更できます。"
+  },
+  "ProjectReview": {
+    "queue": "プロジェクト審査",
+    "notice": "新しいプロジェクトは管理者が承認するまで非公開です。",
+    "search": "プロジェクトを検索",
+    "status": "状態",
+    "pending": "審査待ち",
+    "changes_requested": "修正が必要",
+    "draft": "下書き",
+    "approved": "承認済み",
+    "deleted": "削除済み",
+    "count": "{count} 件の申請",
+    "review": "審査する",
+    "duplicates": "既存の可能性があるプロジェクト",
+    "noDuplicates": "一致するプロジェクトはありません。",
+    "checked": "タイトルと重複の可能性を確認済み",
+    "reason": "理由 / 申請者へのフィードバック",
+    "saveFirst": "先に変更を保存してください。",
+    "confirmDelete": "この申請を削除しますか？",
+    "withdraw": "取り下げて編集",
+    "submit": "審査に提出",
+    "publishChanges": "変更を公開",
+    "actions": {
+      "edit": "変更を保存",
+      "changes_requested": "修正を依頼",
+      "approve": "承認",
+      "delete": "削除"
+    },
+    "fields": {
+      "title": "完全なタイトル",
+      "alt_title": "別タイトル",
+      "type": "プロジェクトの種類",
+      "year": "制作年",
+      "director": "監督",
+      "production_company": "制作会社",
+      "description": "説明"
+    },
+    "mySubmissions": "自分の申請",
+    "allDetails": "すべての情報と画像を確認"
   }
 }

@@ -12,13 +12,13 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   const { userId } = authResult;
   const { id } = await params;
   const { data, error } = await db.from("project_drafts")
-    .select("id, user_id, source_project_id, published_project_id, draft_data, created_at, updated_at")
+    .select("id, user_id, source_project_id, published_project_id, draft_data, created_at, updated_at, review_status, review_feedback, submitted_at")
     .eq("id", id)
     .eq("user_id", userId)
     .maybeSingle();
   if (error) return NextResponse.json({ error: tResponse('System.m_4bb7a67aea1b') }, { status: 500 });
   if (!data) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
-  return NextResponse.json({ draft: { ...data, can_edit: !data.source_project_id || isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) } }, { headers: { "Cache-Control": "private, no-store" } });
+  return NextResponse.json({ draft: { ...data, can_edit: ["draft", "changes_requested"].includes(data.review_status) && (!data.source_project_id || isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) } }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -31,13 +31,14 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (!body || typeof body !== "object") return NextResponse.json({ error: tResponse('System.m_0e4698bf4051') }, { status: 400 });
 
   const { data: existing, error: readError } = await db.from("project_drafts")
-    .select("id, source_project_id, draft_data, published_project_id, updated_at")
+    .select("id, source_project_id, draft_data, published_project_id, updated_at, review_status")
     .eq("id", id)
     .eq("user_id", userId)
     .maybeSingle();
   if (readError) return NextResponse.json({ error: tResponse('System.m_4bb7a67aea1b') }, { status: 500 });
   if (!existing) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
   if (existing.source_project_id && !isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) return NextResponse.json({ error: tResponse("System.m_cd2f7b0a21cd") }, { status: 403 });
+  if (!["draft", "changes_requested"].includes(existing.review_status)) return NextResponse.json({ error: tResponse("projects.publishConflict") }, { status: 409 });
   if (existing.published_project_id) return NextResponse.json({ error: tResponse('System.m_994f68946c5e') }, { status: 409 });
 
   if (typeof body.expectedUpdatedAt !== "string" || existing.updated_at !== body.expectedUpdatedAt) {
@@ -49,8 +50,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (JSON.stringify(draftData).length > 250_000) return NextResponse.json({ error: tResponse('System.m_cf20581bc065') }, { status: 413 });
   const { data, error } = await db.from("project_drafts")
     .update({ draft_data: draftData, updated_at: new Date().toISOString() })
-    .eq("id", id).eq("user_id", userId).eq("updated_at", existing.updated_at).is("published_project_id", null)
-    .select("id, source_project_id, draft_data, created_at, updated_at")
+    .eq("id", id).eq("user_id", userId).eq("updated_at", existing.updated_at).is("published_project_id", null).in("review_status", ["draft", "changes_requested"])
+    .select("id, source_project_id, draft_data, created_at, updated_at, review_status, review_feedback, submitted_at")
     .maybeSingle();
   if (!error && !data) return NextResponse.json({ error: tResponse("projects.publishConflict") }, { status: 409 });
   if (error) return NextResponse.json({ error: tResponse('System.m_6a45e8145d0e') }, { status: 500 });
@@ -64,7 +65,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
   const { userId } = authResult;
   const { id } = await params;
   const { data, error } = await db.from("project_drafts")
-    .delete().eq("id", id).eq("user_id", userId).is("published_project_id", null)
+    .delete().eq("id", id).eq("user_id", userId).is("published_project_id", null).in("review_status", ["draft", "changes_requested"])
     .select("id").maybeSingle();
   if (error) return NextResponse.json({ error: tResponse('System.m_7ceea2763bb6') }, { status: 500 });
   if (!data) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
