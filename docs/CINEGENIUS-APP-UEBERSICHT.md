@@ -1,3 +1,7 @@
+## Android-Vorbereitung · 29. November 2026 · begonnen
+
+Das vorhandene Android-Grundgerüst wurde auf Basis des aktuellen Hauptstands separat erfolgreich gebaut; APK-Signatur, drei Konfigurationstests und 17 mitgelieferte Offline-Sprachansichten sind geprüft. Es ist eine ältere Website-Vorschau und enthält die heutige native Work-/Dispo-/Scanner-Anbindung noch nicht. Gemeinsame Website und Serverdienste wiederverwenden; aktuelle Projekt-/Archivverträge über APP Entwicklung mit dem Mac-Stand abgleichen. Erster vollständiger Zielablauf: Anmeldung → Community/Work → Testprojekt → PDF/Analyse → sichere Wiederaufnahme. Kein Android-Gerät/Emulator geprüft, keine Veröffentlichung oder neue iPhone-Installation. [Bestand, Reihenfolge und Nachweisgrenzen](android-readiness-20261129.md).
+
 ## Zentrierter Teams-Kopf · 29. November 2026 · veröffentlicht, Glasstil erhalten
 
 Nach dem veröffentlichten Pfeil verlangt Markus zusätzlich einen mittigen Titel und einen ruhigen Wechsel in ein Team. Der eingebettete App-Kopf verwendet jetzt dieselbe Titelgröße, Grundlinie und seitlichen 44px-Bedienbereiche wie die Teamansicht. Der rechte Platz bleibt auch ohne Plus erhalten. Lange Teamnamen umbrechen vollständig, während Pfeil und Titel an ihrer Position bleiben. Übersicht → Team → Dateien → Zurück behält die vorhandenen Routen, Entwurfsprüfung und Kontobindung; normale Websiteübersicht und Teamdetails sind im Markup unverändert.

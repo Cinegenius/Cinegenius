@@ -1,5 +1,12 @@
 # CineGenius mobile preview
 
+Current status, 29 November 2026: the unchanged Android Debug shell was rebuilt
+and its APK signature/configuration verified; the generator now packages all
+17 canonical offline catalogs. This is still the old preview, not current iPhone
+Work feature parity. No Android runtime/device acceptance is claimed. See
+[Android readiness and next steps](../docs/android-readiness-20261129.md).
+The dated nine-language and iOS statements below describe the original increment.
+
 First development increment, 13 November 2026. This is an isolated Capacitor 8.6.2
 package with real iOS and Android projects. It loads the existing CineGenius site,
 including its server-rendered routes, shared design, nine languages and Clerk
