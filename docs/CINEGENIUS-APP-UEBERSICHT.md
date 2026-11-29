@@ -1,3 +1,11 @@
+## Einheitlicher Teams-Zurückpfeil · 29. November 2026 · geprüfter Kandidat
+
+Der eingebettete Teams-Kopf zeigt denselben einzelnen Linkspfeil wie die Teamdetailansicht: 20px Symbol, 44×44px Tippfläche, kein sichtbarer Zurück-Text und keine große gefüllte Knopffläche. Die vorhandene übersetzte Bezeichnung bleibt für Screenreader erhalten. Derselbe Kopf deckt Übersicht, Gespräch, Dateieinstieg sowie Lade-/Fehlerzustände ab. Zurück-Handler, Entwurfsschutz, aktuelle Konto-/Containerbindung und gewöhnliche Website sind unverändert.
+
+Geprüft: 38 kontrollierte Chromiumfälle mit tatsächlicher React-Komponente und globalem CSS; alle 17 Sprachen bei 320/393px, identische Pfeildarstellung in Übersicht/Team, Navigation einschließlich echtem Browser-Zurück, simulierter Entwurfsschutz und unverändertes Website-Markup.17 bestehende gezielte Prüfungen, 22 Designprüfungen und gezieltes ESLint bestanden. Konto/API/Bridge waren Testdaten, kein echter Login oder iPhone-Nachweis dieses Pfeils. Belege außerhalb des Repos: `/srv/cinegenius/handoffs/20261129-app-team-back-arrow/`. Noch nicht veröffentlicht; reguläre Releaseprüfungen und physische Gegenprobe folgen separat. Kein neuer nativer Build erforderlich.
+
+Separater Gerätestand: Native 1.0 (11) ist am 29. November installiert; 211 Dateien aus sieben Ordnern frisch gesichert, 194 Arbeitsdateien und 13/13 Grundrissarchive vor Erststart unverändert. Der Mac meldet nach echtem Home/Resume weiterhin einen Teams-Ladehänger. Der Pfeil behebt diesen Funktionsfehler nicht; Diagnose und native Belege bleiben bei APP. Serverbeleg: `/srv/cinegenius/handoffs/20261129-native11-installation/`. Die folgenden älteren Versionsangaben bleiben Historie.
+
 ## Native10 installiert · Teams-Einstiege geprüft, Wiederaufnahme offen · 28. November 2026
 
 Installiert ist **1.0(10)** über der frisch bestätigten 1.0(9). Signierter Build und unabhängige Artefaktprüfung sind abgeschlossen: 443 Quelleingaben, 117 Bundle-Einträge mit 87 Dateien/30 Verzeichnissen, 45 öffentliche Ressourcen quellengleich. Frische private Sicherung: **209 Dateien aus sieben Ordnern**; vor Erststart **192 Dateien aus Documents/Application Support mit 0 Unterschieden und 13/13 Grundrissarchive bytegleich**. Keine Deinstallation oder Rücksetzung.

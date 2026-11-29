@@ -1,3 +1,9 @@
+## Nachtrag 29. November · Native11 installiert, Teams-Pfeil vorbereitet
+
+Native 1.0 (11) ist nach frischer Sicherung installiert; 194 Arbeitsdateien und 13/13 Grundrisse unverändert. Der echte Home-/Teams-Resume hängt laut Mac-Geräteprüfung weiterhin und bleibt vor neuen Erweiterungen zu beheben. Die bestätigte Installation ist keine erfolgreiche Resume-Abnahme.
+
+Die ausdrücklich verlangte kleine Gestaltungskorrektur ist als App-Webkandidat vorbereitet: Im gemeinsamen eingebetteten Teams-Kopf derselbe einzelne Linkspfeil wie innerhalb eines Teams, 44px Ziel und übersetzter Accessibility-Name.38 kontrollierte Browserfälle, 17 gezielte bestehende Tests, 22 Designprüfungen und ESLint bestanden. Keine Veröffentlichung oder echte iPhone-Gegenprobe des Pfeils; kein weiterer nativer Build nötig. Gewöhnliche Website, Entwurfs-/Kontorechte sowie andere vorbereitete Module erhalten. [Umfang und Prüfgrenzen](CINEGENIUS-APP-UEBERSICHT.md).
+
 ## Aktueller Gerätestand und Priorität · Native10 · 28. November 2026
 
 1. **Teams-Wiederaufnahme beheben — akuter offener Funktionsfehler vor Erweiterungen.** Native 1.0(10) ist installiert. Nach echtem Home und Resume ohne Terminieren um 18:31:03 UTC bleibt „Teams“ länger als 60 Sekunden beim Fortschritt, ohne Zurückknopf oder sichtbare Timeout-Fehleransicht. Echter Symboltap um 18:33 UTC reproduziert dies. Ursache und Behebung noch nicht am laufenden Gerät nachgewiesen; Konto-/Quell-/Origin-/Leaseprüfungen erhalten. Akute Datenschutz- und Datenverlustprobleme behalten ihren allgemeinen Vorrang.
