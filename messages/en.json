@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Select a place from the suggestions.",
     "noMatches": "No matching places found.",
     "radiusUnavailable": "Radius is unavailable for this place."
+  },
+  "ProjectCreditConsent": {
+    "title": "Were you involved?",
+    "question": "Did you work on “{project}” as {role}?",
+    "privacy": "This credit is linked to your profile only after you confirm. Your visibility settings still apply.",
+    "yes": "Yes, that was me",
+    "no": "No",
+    "later": "Later",
+    "error": "Project credits could not be loaded or saved.",
+    "changed": "The entry has changed. Please review it again.",
+    "retry": "Reload",
+    "saved": "Credit added – view project",
+    "adminReason": "Reason for the change (5–500 characters)",
+    "adminOnly": "Only administrators can change published projects."
   }
 }

@@ -1,3 +1,4 @@
+import { visibleLinkedProfileIds } from "@/lib/linked-profile-access";
 import { countryCode } from "@/lib/places/core";
 import { projectRecordWithDetails } from "@/lib/project-record";
 import { db } from "@/lib/db";
@@ -27,10 +28,14 @@ export async function getBrowseProjects(): Promise<BrowseProject[]> {
   for (let start = 0; start < projects.length; start += 100) {
     const ids = projects.slice(start, start + 100).map(project => project.id);
     for (let offset = 0; ; offset += pageSize) {
-      const { data, error } = await db.from("project_credits").select("project_id")
+      const { data, error } = await db.from("project_credits").select("project_id, user_id")
         .in("project_id", ids).order("id").range(offset, offset + pageSize - 1);
       if (error) throw new Error("Unable to load public project credit counts.");
-      for (const credit of data ?? []) counts.set(credit.project_id, (counts.get(credit.project_id) ?? 0) + 1);
+      const visible = await visibleLinkedProfileIds((data ?? []).map(credit => credit.user_id));
+      const visibleProfiles = visible.size ? await db.from("profiles").select("user_id, display_name").in("user_id", [...visible]) : { data: [], error: null };
+      if (visibleProfiles.error) throw new Error("Unable to load public project participants.");
+      const named = new Set((visibleProfiles.data ?? []).filter(profile => profile.display_name?.trim()).map(profile => profile.user_id));
+      for (const credit of (data ?? []).filter(credit => named.has(credit.user_id))) counts.set(credit.project_id, (counts.get(credit.project_id) ?? 0) + 1);
       if (!data || data.length < pageSize) break;
     }
   }

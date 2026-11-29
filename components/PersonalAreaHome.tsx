@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
 import { ChevronRight, MessageSquarePlus, ShieldCheck } from "lucide-react";
+import ProjectCreditSuggestions from "@/components/ProjectCreditSuggestions";
 import NavigationIcon from "@/components/NavigationIcon";
 import { PERSONAL_ACTIVITY_ITEMS, PERSONAL_CONTENT_ITEMS } from "@/lib/site-navigation";
 import { ServerAdminContext } from "@/lib/server-admin-context";
@@ -22,6 +23,7 @@ export default function PersonalAreaHome() {
     { title: area("activity"), items: PERSONAL_ACTIVITY_ITEMS },
   ];
   return <div className="space-y-6">
+    <ProjectCreditSuggestions />
     {groups.map(group => <section key={group.title}>
       <h2 className="mb-2 px-1 text-sm font-semibold text-text-muted">{group.title}</h2>
       <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-bg-secondary">

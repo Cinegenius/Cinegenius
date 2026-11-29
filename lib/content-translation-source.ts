@@ -52,9 +52,9 @@ export async function translationSource(ref: ContentReference, viewerId: string 
     if (result.error) throw new Error("source_unavailable"); row = result.data;
     names = result.data?.display_name ? [result.data.display_name] : [];
   } else if (ref.kind === "person") {
-    const result = await db.from("unclaimed_profiles").select("name,bio").eq("id", ref.id).is("claimed_by", null).abortSignal(signal).maybeSingle();
-    if (result.error) throw new Error("source_unavailable"); row = result.data;
-    names = result.data?.name ? [result.data.name] : [];
+    // A third-party person entry has no subject-approved public identity.
+    // Refuse before any database, translation-cache or provider read.
+    return null;
   } else if (ref.kind === "project") {
     // Public projects and project_drafts are separate tables; never read drafts here.
     const result = await db.from("projects").select("description,metadata,title,director,created_by").eq("id", ref.id).abortSignal(signal).maybeSingle();

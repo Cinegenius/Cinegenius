@@ -22,7 +22,7 @@ type RawCredit = {
   created_at: string;
 };
 
-async function _getProject(id: string) {
+async function _getProject(id: string, viewerId: string | null = null) {
   const projectResult = await getProjectRecord(id);
   if (projectResult.kind === "not_found") return null;
   if (projectResult.kind === "error") {
@@ -37,13 +37,13 @@ async function _getProject(id: string) {
 
   const rawCredits = (credits ?? []) as RawCredit[];
 
-  const visibleIds = await visibleLinkedProfileIds(rawCredits.map((c) => c.user_id));
+  const visibleIds = await visibleLinkedProfileIds(rawCredits.map((c) => c.user_id), viewerId);
   const userIds = [...visibleIds];
 
   const profilesMap = userIds.length > 0
       ? await db.from("profiles").select("user_id, display_name, avatar_url, role, slug").in("user_id", userIds).then(
           ({ data }) => Object.fromEntries(
-            (data ?? []).map((p: { user_id: string; display_name: string; avatar_url: string | null; role: string | null; slug: string | null }) => [p.user_id, { display_name: p.display_name, avatar_url: p.avatar_url, role: p.role, slug: p.slug }])
+            (data ?? []).filter(p => p.display_name?.trim()).map((p: { user_id: string; display_name: string; avatar_url: string | null; role: string | null; slug: string | null }) => [p.user_id, { display_name: p.display_name, avatar_url: p.avatar_url, role: p.role, slug: p.slug }])
           )
         )
       : {} as Record<string, { display_name: string; avatar_url: string | null; role: string | null; slug: string | null }>;
@@ -88,14 +88,12 @@ export default async function ProjectPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const data = await getProject(id);
-  if (!data) notFound();
-
   const [{ userId }, isAdmin] = await Promise.all([auth(), isAdminSession()]);
+  const data = await getProject(id, userId);
+  if (!data) notFound();
   const myRawCredit = data.credits.find((c) => c.user_id && c.user_id === userId) ?? null;
-  const projectCreatorId = data.project.created_by as string | null;
   const publicProject = toPublicProjectRecord(data.project);
-  const publicCredits = data.credits.map((credit) => ({
+  const displayCredits = data.credits.map((credit) => ({
     id: credit.id,
     role: credit.role,
     created_at: credit.created_at,
@@ -103,7 +101,8 @@ export default async function ProjectPage({
     profile: credit.profile,
     ghost: credit.ghost,
   }));
-  const myCredit = myRawCredit ? publicCredits.find((credit) => credit.id === myRawCredit.id) ?? null : null;
+  const publicCredits = displayCredits.filter(credit => Boolean(credit.profile));
+  const myCredit = myRawCredit ? displayCredits.find((credit) => credit.id === myRawCredit.id) ?? null : null;
 
   let userPositions: string[] = [];
   let userProfile: { display_name: string | null; avatar_url: string | null } | null = null;
@@ -126,7 +125,6 @@ export default async function ProjectPage({
       credits={publicCredits}
       festivals={data.festivals}
       currentUserId={userId ?? null}
-      initialIsCreator={Boolean(userId && projectCreatorId === userId)}
       myCredit={myCredit}
       userPositions={roleOptions}
       userProfile={userProfile}

@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Selecione um local nas sugestões.",
     "noMatches": "Não foram encontrados locais correspondentes.",
     "radiusUnavailable": "O raio não está disponível para este local."
+  },
+  "ProjectCreditConsent": {
+    "title": "Participaste?",
+    "question": "Trabalhaste em «{project}» como {role}?",
+    "privacy": "Esta participação só fica associada ao teu perfil após confirmares. As tuas definições de visibilidade continuam a aplicar-se.",
+    "yes": "Sim, fui eu",
+    "no": "Não",
+    "later": "Mais tarde",
+    "error": "Não foi possível carregar ou guardar as participações.",
+    "changed": "A entrada foi alterada. Verifica-a novamente.",
+    "retry": "Recarregar",
+    "saved": "Participação adicionada – ver projeto",
+    "adminReason": "Motivo da alteração (5–500 caracteres)",
+    "adminOnly": "Só a administração pode alterar projetos publicados."
   }
 }

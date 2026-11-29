@@ -19,7 +19,7 @@ import { ArrowLeft, Loader2, Send, Trash2, Pencil } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 
-type Draft = { id: string; source_project_id: string | null; published_project_id?: string | null; updated_at: string; draft_data: Record<string, unknown> };
+type Draft = { can_edit?: boolean; id: string; source_project_id: string | null; published_project_id?: string | null; updated_at: string; draft_data: Record<string, unknown> };
 const TYPES = ["Spielfilm", "Kurzfilm", "Serie", "Dokumentation", "Werbefilm", "Imagefilm", "Musikvideo", "Corporate", "Social Media", "Foto / Shooting", "Event", "Sonstiges"];
 const ROLES = [...new Set(departments.flatMap(department => department.roles))];
 const inputClass = "min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-elevated px-3 py-2 text-sm text-text-primary focus:border-gold focus:outline-none";
@@ -57,7 +57,7 @@ function ProjectDraftPreview({ id }: { id: string }) {
       setStatus("error"); setError(t("System.m_0e4698bf4051")); return false;
     }
     const current = draftRef.current;
-    if (!current || current.id !== id || current.published_project_id) return false;
+    if (!current || current.id !== id || current.published_project_id || current.can_edit === false) return false;
     const token = generation.current;
     const request = (async () => {
       setStatus("saving");
@@ -78,7 +78,7 @@ function ProjectDraftPreview({ id }: { id: string }) {
     inFlight.current = request;
     try { return await request; } finally { if (inFlight.current === request) inFlight.current = null; }
   }, [id, t]);
-  const protection = useExistingDraftProtection({ value: data, ready: !!draft && !loading, busy, enabled: !draft?.published_project_id,
+  const protection = useExistingDraftProtection({ value: data, ready: !!draft && !loading, busy, enabled: !draft?.published_project_id && draft?.can_edit !== false,
     save: persist, saved: value => saved.current === JSON.stringify(value) });
 
   useEffect(() => {
@@ -98,19 +98,19 @@ function ProjectDraftPreview({ id }: { id: string }) {
   }, [id, attempt]);
 
   useEffect(() => {
-    if (!draft || loading || busy || draft.published_project_id || saved.current === JSON.stringify(data)) return;
+    if (!draft || loading || busy || draft.published_project_id || draft.can_edit === false || saved.current === JSON.stringify(data)) return;
     setStatus("pending");
     const timer = setTimeout(() => { void persist(data); }, 900);
     return () => clearTimeout(timer);
   }, [data, draft, loading, busy, persist]);
 
   async function publish() {
-    if (!draft || busy) return;
+    if (!draft || busy || draft.can_edit === false) return;
     setBusy(true); setError("");
     try {
       if (!await persist(data)) return;
       const response = await fetch(`/api/project-drafts/${id}/publish`, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ expectedUpdatedAt: draftRef.current?.updated_at, mediaRights: data.mediaRights }) });
+        body: JSON.stringify({ expectedUpdatedAt: draftRef.current?.updated_at, mediaRights: data.mediaRights, adminReason: data.adminReason }) });
       const json = await response.json();
       if (!response.ok) throw new Error(json.error || t("System.requestFailed"));
       protection.complete(); router.push(`/projects/${json.projectId}`);
@@ -161,7 +161,9 @@ function ProjectDraftPreview({ id }: { id: string }) {
           {crew.length > 0 && <section className="mt-6"><h2 className="mb-3 text-sm font-semibold text-text-primary">{t("projects.colCrew")}</h2><ul className="space-y-3">{crew.map((entry, index) => <li key={index} className="min-w-0 text-sm text-text-secondary">
             {editing ? <div className="grid min-w-0 gap-2 sm:grid-cols-2"><input aria-label={t("profile.fieldName")} value={entry.name} className={inputClass} onChange={event => change("crew_entries", crew.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} /><RoleDropdown value={entry.role} onChange={role => change("crew_entries", crew.map((item, i) => i === index ? { ...item, role } : item))} options={ROLES} /></div> : <>{entry.name} · {entry.role}</>}
           </li>)}</ul></section>}
-          {!draft.published_project_id && <>
+          {draft.can_edit === false && !draft.published_project_id && <div className="mt-4 space-y-3"><p className="text-sm text-text-muted">{t("ProjectCreditConsent.adminOnly")}</p><button onClick={removeDraft} disabled={busy} className={buttonClass}>{t.rich("Ui.text_8f874ba50a2326", { part1: () => <Trash2 size={15} /> })}</button></div>}
+          {!draft.published_project_id && draft.can_edit !== false && <>
+            {draft.source_project_id && <label className="mt-4 block text-sm text-text-primary">{t("ProjectCreditConsent.adminReason")}<textarea value={text("adminReason")} onChange={event => change("adminReason", event.target.value)} minLength={5} maxLength={500} rows={2} className={`${inputClass} mt-2 w-full`} /></label>}
             <button className={`${buttonClass} mt-5 inline-flex items-center gap-2`} disabled={busy} onClick={async () => { if (!editing || await persist(data)) setEditing(value => !value); }}><Pencil size={15} />{t(editing ? "projects.stepReview" : "projects.editProject")}</button>
             {projectMediaUrls(data).length > 0 && <ProjectMediaRightsFields value={normalizeProjectMediaRights(data.mediaRights)} onChange={value => change("mediaRights", value)} disabled={busy} />}
             <FormDraftStatus draft={{ status, error, loaded: true, flush: () => persist(data), reload: () => {} }} />

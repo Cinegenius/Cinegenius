@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Seleziona un luogo dai suggerimenti.",
     "noMatches": "Nessun luogo corrispondente trovato.",
     "radiusUnavailable": "Il raggio non è disponibile per questo luogo."
+  },
+  "ProjectCreditConsent": {
+    "title": "Hai partecipato?",
+    "question": "Hai lavorato a «{project}» come {role}?",
+    "privacy": "La partecipazione viene collegata al tuo profilo solo dopo la tua conferma. Restano valide le impostazioni di visibilità.",
+    "yes": "Sì, ero io",
+    "no": "No",
+    "later": "Più tardi",
+    "error": "Impossibile caricare o salvare le partecipazioni.",
+    "changed": "La voce è cambiata. Controllala di nuovo.",
+    "retry": "Ricarica",
+    "saved": "Partecipazione aggiunta – vedi progetto",
+    "adminReason": "Motivo della modifica (5–500 caratteri)",
+    "adminOnly": "Solo gli amministratori possono modificare i progetti pubblicati."
   }
 }

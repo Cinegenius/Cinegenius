@@ -1,3 +1,4 @@
+import { isConfiguredAdmin } from "@/lib/admin-policy";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { sanitizeProjectDraftData } from "@/lib/project-drafts";
@@ -17,7 +18,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     .maybeSingle();
   if (error) return NextResponse.json({ error: tResponse('System.m_4bb7a67aea1b') }, { status: 500 });
   if (!data) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
-  return NextResponse.json({ draft: data }, { headers: { "Cache-Control": "private, no-store" } });
+  return NextResponse.json({ draft: { ...data, can_edit: !data.source_project_id || isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) } }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -30,12 +31,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   if (!body || typeof body !== "object") return NextResponse.json({ error: tResponse('System.m_0e4698bf4051') }, { status: 400 });
 
   const { data: existing, error: readError } = await db.from("project_drafts")
-    .select("id, draft_data, published_project_id, updated_at")
+    .select("id, source_project_id, draft_data, published_project_id, updated_at")
     .eq("id", id)
     .eq("user_id", userId)
     .maybeSingle();
   if (readError) return NextResponse.json({ error: tResponse('System.m_4bb7a67aea1b') }, { status: 500 });
   if (!existing) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
+  if (existing.source_project_id && !isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) return NextResponse.json({ error: tResponse("System.m_cd2f7b0a21cd") }, { status: 403 });
   if (existing.published_project_id) return NextResponse.json({ error: tResponse('System.m_994f68946c5e') }, { status: 409 });
 
   if (typeof body.expectedUpdatedAt !== "string" || existing.updated_at !== body.expectedUpdatedAt) {

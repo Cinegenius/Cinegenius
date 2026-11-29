@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Välj en plats bland förslagen.",
     "noMatches": "Inga matchande platser hittades.",
     "radiusUnavailable": "Radie är inte tillgänglig för den här platsen."
+  },
+  "ProjectCreditConsent": {
+    "title": "Var du med?",
+    "question": "Arbetade du med ”{project}” som {role}?",
+    "privacy": "Medverkan kopplas till din profil först efter din bekräftelse. Dina synlighetsinställningar gäller fortfarande.",
+    "yes": "Ja, det var jag",
+    "no": "Nej",
+    "later": "Senare",
+    "error": "Det gick inte att läsa in eller spara projektmedverkan.",
+    "changed": "Uppgiften har ändrats. Kontrollera den igen.",
+    "retry": "Ladda om",
+    "saved": "Medverkan tillagd – visa projekt",
+    "adminReason": "Orsak till ändringen (5–500 tecken)",
+    "adminOnly": "Endast administratörer kan ändra publicerade projekt."
   }
 }

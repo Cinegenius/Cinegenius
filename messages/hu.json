@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Válassz helyet a javaslatok közül.",
     "noMatches": "Nincs megfelelő hely.",
     "radiusUnavailable": "Ehhez a helyhez nem érhető el körzet."
+  },
+  "ProjectCreditConsent": {
+    "title": "Részt vettél benne?",
+    "question": "Dolgoztál a(z) „{project}” projekten {role} szerepkörben?",
+    "privacy": "Ez a közreműködés csak a megerősítésed után kapcsolódik a profilodhoz. A láthatósági beállításaid továbbra is érvényesek.",
+    "yes": "Igen, én voltam",
+    "no": "Nem",
+    "later": "Később",
+    "error": "A közreműködéseket nem sikerült betölteni vagy menteni.",
+    "changed": "A bejegyzés megváltozott. Ellenőrizd újra.",
+    "retry": "Újratöltés",
+    "saved": "Közreműködés hozzáadva – projekt megtekintése",
+    "adminReason": "A módosítás oka (5–500 karakter)",
+    "adminOnly": "A közzétett projekteket csak az adminisztrátorok módosíthatják."
   }
 }

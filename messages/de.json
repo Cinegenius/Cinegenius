@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Wähle einen Ort aus den Vorschlägen.",
     "noMatches": "Keine passenden Orte gefunden.",
     "radiusUnavailable": "Für diesen Ort ist kein Umkreis verfügbar."
+  },
+  "ProjectCreditConsent": {
+    "title": "Warst du dabei?",
+    "question": "Hast du bei „{project}“ als {role} mitgearbeitet?",
+    "privacy": "Nur nach deinem Ja wird diese Mitarbeit deinem Profil zugeordnet. Deine Sichtbarkeitseinstellungen gelten weiterhin.",
+    "yes": "Ja, das war ich",
+    "no": "Nein",
+    "later": "Später",
+    "error": "Projektzuordnungen konnten nicht geladen oder gespeichert werden.",
+    "changed": "Der Eintrag hat sich geändert. Bitte erneut prüfen.",
+    "retry": "Erneut laden",
+    "saved": "Mitarbeit übernommen – Projekt ansehen",
+    "adminReason": "Grund für die Änderung (5–500 Zeichen)",
+    "adminOnly": "Änderungen an veröffentlichten Projekten übernimmt die Administration."
   }
 }

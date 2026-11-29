@@ -14,7 +14,9 @@ type DisplayCredit = {
   ghost?: { name: string; avatar_url: string | null; slug: string } | null;
 };
 
-export default function ProjectCredits({ credits }: { credits: DisplayCredit[] }) {
+export default function ProjectCredits({ credits: suppliedCredits }: { credits: DisplayCredit[] }) {
+  // A third-party name is a private note, not permission to publish an identity.
+  const credits = suppliedCredits.filter(credit => Boolean(credit.profile?.display_name?.trim()));
   const locale = useLocale();
   const t = useTranslations();
   const taxonomy = useTranslations("Taxonomy");
@@ -38,9 +40,9 @@ export default function ProjectCredits({ credits }: { credits: DisplayCredit[] }
           const parsed = splitProjectCreditRole(credit.role);
           const match = resolveProjectCreditRole(credit.role);
           const role = match ? getDepartmentRoleLabel(match.department.id, match.role, locale, animals, taxonomy) : parsed.role;
-          const name = credit.profile?.display_name ?? credit.ghost?.name ?? t("Ui.text_276ffa1fb4f970");
-          const avatar = credit.profile?.avatar_url ?? credit.ghost?.avatar_url;
-          const href = credit.profile?.slug ? `/profile/${credit.profile.slug}` : credit.ghost?.slug ? `/person/${credit.ghost.slug}` : null;
+          const name = credit.profile?.display_name ?? t("Ui.text_276ffa1fb4f970");
+          const avatar = credit.profile?.avatar_url;
+          const href = credit.profile?.slug ? `/profile/${credit.profile.slug}` : null;
           const identity = <>
             <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-bg-elevated text-gold">
               {avatar ? <MediaImage src={avatar} width={40} height={40} alt="" className="h-full w-full object-cover" /> : name.charAt(0).toUpperCase()}

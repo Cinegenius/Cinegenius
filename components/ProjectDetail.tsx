@@ -221,17 +221,15 @@ export default function ProjectDetail({
   credits: initialCredits,
   festivals: initialFestivals,
   currentUserId,
-  initialIsCreator = false,
   myCredit: initialMyCredit,
   userPositions = [],
   userProfile = null,
-  isAdmin = false,
+  isAdmin: initialIsAdmin = false,
 }: {
   project: Project;
   credits: Credit[];
   festivals: FestivalEntry[];
   currentUserId: string | null;
-  initialIsCreator?: boolean;
   myCredit: Credit | null;
   userPositions?: string[];
   userProfile?: { display_name: string | null; avatar_url: string | null } | null;
@@ -339,7 +337,8 @@ export default function ProjectDetail({
   const router = useRouter();
   const { userId: liveUserIdFromClerk, isLoaded } = useAuth();
   const liveUserId = isLoaded ? liveUserIdFromClerk ?? null : currentUserId;
-  const isCreator = initialIsCreator && (!isLoaded || liveUserId === currentUserId);
+  const isAdmin = initialIsAdmin && !!currentUserId && (!isLoaded || liveUserId === currentUserId);
+  const canManage = isAdmin;
   const isLoggedIn = !!liveUserId;
   const typeColor = project.type ? (TYPE_COLORS[project.type] ?? "bg-gold/10 text-gold border-gold/20") : "";
   const statusMeta = project.status ? STATUS_META[project.status] : null;
@@ -349,19 +348,21 @@ export default function ProjectDetail({
   const tvList: TvRelease[] = project.release_tv ?? [];
 
   const { leave: leaveProjectForm } = useFormNavigation();
-  const projectFormDraft = useFormDraft({ formKey: `project:${project.id}`, enabled: isCreator && (editing || editingTimeline || showFestivalForm || showStreamingForm || showTvForm || showJoin),
+  const projectFormDraft = useFormDraft({ formKey: `project:${project.id}`, enabled: canManage && (editing || editingTimeline || showFestivalForm || showStreamingForm || showTvForm || showJoin),
     value: { editForm, timelineForm, festivalForm, streamingForm, tvForm, joinRole, joinCharacter, joinNote, editing, editingTimeline, showFestivalForm, showStreamingForm, showTvForm, showJoin },
     busy: saving || savingTimeline || savingFestival || savingStreaming || savingTv || joining,
     restore: draft => { setEditForm(draft.editForm); setTimelineForm(draft.timelineForm); setFestivalForm(draft.festivalForm); setStreamingForm(draft.streamingForm); setTvForm(draft.tvForm); setJoinRole(draft.joinRole); setJoinCharacter(draft.joinCharacter); setJoinNote(draft.joinNote); },
   });
 
-  useUnsavedForm(!isCreator && showJoin && !!(joinRole || joinCharacter || joinNote));
+  useUnsavedForm(!canManage && showJoin && !!(joinRole || joinCharacter || joinNote));
 
   // ─── Handlers ────────────────────────────────────────────────────────────────
 
   const deleteProject = async () => {
     if (!confirm(uiText("Ui.text_acbca47969da1f"))) return;
-    const res = await fetch(`/api/projects/${project.id}`, { method: "DELETE" });
+    const reason = prompt(uiText("ProjectCreditConsent.adminReason"));
+    if (!reason || reason.trim().length < 5) return;
+    const res = await fetch(`/api/projects/${project.id}`, { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason, expectedUpdatedAt: project.updated_at }) });
     if (res.ok) {
       router.push("/projects");
     } else {
@@ -574,9 +575,9 @@ export default function ProjectDetail({
                   }
                 </div>
               </div>
-              {(isCreator || isAdmin) && !editing && (
+              {(canManage || isAdmin) && !editing && (
                 <div className="flex max-w-full flex-wrap items-center gap-1">
-                  {isCreator && (
+                  {canManage && (
                     <button onClick={() => setEditing(true)} aria-label={uiText("projects.editProject")} className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-muted hover:text-gold transition-colors">
                       <Pencil size={15} />
                     </button>
@@ -601,7 +602,7 @@ export default function ProjectDetail({
                       <ShieldCheck size={15} />{uiText(project.verified ? "projects.unverifyAction" : "projects.verifyAction")}
                     </button>
                   )}
-                  {isCreator && (
+                  {canManage && (
                     <button onClick={deleteProject} aria-label={uiText("projects.deleteProject")} className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-muted hover:text-red-400 transition-colors">
                       <Trash2 size={15} />
                     </button>
@@ -726,7 +727,7 @@ export default function ProjectDetail({
         {activeTab === "fotos" && (
           <div>
             <Link href="/bildrechte" className="mb-4 inline-flex min-h-11 items-center text-xs text-gold hover:underline">{mediaRightsText("reportLink")}</Link>
-            {isCreator && (
+            {canManage && (
               <div className="flex justify-end mb-5">{uiText.rich("Ui.text_cd28e2d98c97dd", { part1: chunks => (<span className="text-xs text-text-muted">{chunks}</span>) })}</div>
             )}
             {project.images.length === 0 ? (
@@ -740,7 +741,7 @@ export default function ProjectDetail({
                   <div key={url} className="relative group aspect-video rounded-xl overflow-hidden border border-border">
                     <button type="button" onClick={() => setLightboxIndex(i)} className="h-full w-full min-h-11" aria-label={uiText("Ui.text_31b5322f7aaa57", { value1: String(i + 1) })}><MediaImage width={320} height={180} src={url} alt={uiText("Ui.text_31b5322f7aaa57", { value1: String(i + 1) })} className="w-full h-full object-cover" /></button>
                     <div className="pointer-events-none absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><ImageIcon size={20} className="text-white" /></div>
-                    {isCreator && (
+                    {canManage && (
                       <button type="button" onClick={(e) => { e.stopPropagation(); removePhoto(url); }}
                         aria-label={uiText("Ui.text_e1d7608e0a6d0a")} className="absolute top-1 right-1 w-11 h-11 bg-black/70 rounded-full flex items-center justify-center text-white transition-colors hover:bg-crimson-light">
                         <X size={12} />
@@ -769,7 +770,7 @@ export default function ProjectDetail({
               </div>
             )}
             {!project.synopsis && !project.description && !project.logline && (
-              <p className="text-text-muted text-sm">{uiText.rich("Ui.text_94f61bb72f65ba", { value1: () => (isCreator && uiText("Ui.text_09092e7e952b15")) })}</p>
+              <p className="text-text-muted text-sm">{uiText.rich("Ui.text_94f61bb72f65ba", { value1: () => (canManage && uiText("Ui.text_09092e7e952b15")) })}</p>
             )}
             {safeLink(project.trailer_url) && (
               <div>
@@ -883,7 +884,7 @@ export default function ProjectDetail({
             </div>
 
             {/* Edit dates */}
-            {isCreator && !editingTimeline && (
+            {canManage && !editingTimeline && (
               <button onClick={() => setEditingTimeline(true)} className="flex items-center gap-2 px-4 py-2 text-sm text-text-muted border border-border rounded-xl hover:border-gold hover:text-gold transition-colors">{uiText.rich("Ui.text_589474e7c34e0a", { part1: () => (<Pencil size={13} />) })}</button>
             )}
             {editingTimeline && (
@@ -922,7 +923,7 @@ export default function ProjectDetail({
         {/* ════════ TAB: FESTIVALS & AWARDS ════════ */}
         {activeTab === "festivals" && (
           <div>
-            {isCreator && (
+            {canManage && (
               <div className="flex justify-end mb-5">
                 <button onClick={() => setShowFestivalForm((v) => !v)} className="flex items-center gap-2 px-4 py-2.5 bg-gold/10 border border-gold/20 text-gold text-sm font-semibold rounded-xl hover:bg-gold/20 transition-colors">{uiText.rich("Ui.text_966c04b453b780", { part1: () => (<Plus size={14} />) })}</button>
               </div>
@@ -949,7 +950,7 @@ export default function ProjectDetail({
               <div className="text-center py-20 text-text-muted">
                 <Award size={40} className="mx-auto mb-4 opacity-20" />
                 <p className="text-sm mb-1">{uiText("Ui.text_4076b36a280951")}</p>
-                {isCreator && <p className="text-xs opacity-60">{uiText("Ui.text_8d2d7d782225a9")}</p>}
+                {canManage && <p className="text-xs opacity-60">{uiText("Ui.text_8d2d7d782225a9")}</p>}
               </div>
             ) : (
               <div className="rounded-2xl border border-border overflow-hidden">
@@ -976,7 +977,7 @@ export default function ProjectDetail({
                               : <span className="text-xs text-text-muted">—</span>
                             }
                           </div>
-                          {isCreator && (
+                          {canManage && (
                             <button onClick={() => handleDeleteFestival(entry.id)} className="w-11 h-11 flex items-center justify-center text-text-muted hover:text-crimson-light transition-colors rounded-lg hover:bg-crimson-light/10">
                               <X size={12} />
                             </button>
@@ -1008,7 +1009,7 @@ export default function ProjectDetail({
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-text-muted">{uiText.rich("Ui.text_773c583e66c1cc", { value1: () => (isCreator && uiText("Ui.text_c87bdaf5675c62")) })}</p>
+                <p className="text-sm text-text-muted">{uiText.rich("Ui.text_773c583e66c1cc", { value1: () => (canManage && uiText("Ui.text_c87bdaf5675c62")) })}</p>
               )}
             </section>
 
@@ -1016,7 +1017,7 @@ export default function ProjectDetail({
             <section>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xs uppercase tracking-widest text-text-muted font-semibold flex items-center gap-2">{uiText.rich("Ui.text_2e9d385349f0b4", { part1: () => (<Play size={13} />) })}</h2>
-                {isCreator && (
+                {canManage && (
                   <button onClick={() => setShowStreamingForm((v) => !v)} className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-gold border border-gold/20 rounded-lg hover:bg-gold/10 transition-colors">{uiText.rich("Ui.text_d8c2126e8d292f", { part1: () => (<Plus size={11} />) })}</button>
                 )}
               </div>
@@ -1048,7 +1049,7 @@ export default function ProjectDetail({
                       {safeLink(s.url) && (
                         <a href={safeLink(s.url)!} target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-gold transition-colors"><ExternalLink size={13} /></a>
                       )}
-                      {isCreator && (
+                      {canManage && (
                         <button onClick={() => handleRemoveStreaming(i)} className="min-h-11 min-w-11 flex items-center justify-center text-text-muted hover:text-crimson-light transition-colors"><X size={13} /></button>
                       )}
                     </div>
@@ -1061,7 +1062,7 @@ export default function ProjectDetail({
             <section>
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-xs uppercase tracking-widest text-text-muted font-semibold flex items-center gap-2">{uiText.rich("Ui.text_a46e8a2ad89fe3", { part1: () => (<Tv size={13} />) })}</h2>
-                {isCreator && (
+                {canManage && (
                   <button onClick={() => setShowTvForm((v) => !v)} className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-gold border border-gold/20 rounded-lg hover:bg-gold/10 transition-colors">{uiText.rich("Ui.text_db6c72924e2dd4", { part1: () => (<Plus size={11} />) })}</button>
                 )}
               </div>
@@ -1090,7 +1091,7 @@ export default function ProjectDetail({
                         <p className="text-sm text-text-primary font-medium">{t.channel}</p>
                         <p className="text-xs text-text-muted">{t.date}{t.territory && uiText("Ui.text_f6b53f9c8ab3ef", { value1: String(t.territory) })}{t.notes && uiText("Ui.text_f6b53f9c8ab3ef", { value1: String(t.notes) })}</p>
                       </div>
-                      {isCreator && (
+                      {canManage && (
                         <button onClick={() => handleRemoveTv(i)} className="min-h-11 min-w-11 flex items-center justify-center text-text-muted hover:text-crimson-light transition-colors"><X size={13} /></button>
                       )}
                     </div>

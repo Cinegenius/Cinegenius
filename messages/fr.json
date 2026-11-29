@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Sélectionnez un lieu parmi les suggestions.",
     "noMatches": "Aucun lieu correspondant trouvé.",
     "radiusUnavailable": "Le rayon n’est pas disponible pour ce lieu."
+  },
+  "ProjectCreditConsent": {
+    "title": "As-tu participé ?",
+    "question": "As-tu travaillé sur « {project} » comme {role} ?",
+    "privacy": "Cette participation sera liée à ton profil uniquement après ta confirmation. Tes paramètres de visibilité restent applicables.",
+    "yes": "Oui, c’était moi",
+    "no": "Non",
+    "later": "Plus tard",
+    "error": "Impossible de charger ou d’enregistrer les participations.",
+    "changed": "Cette entrée a changé. Vérifie-la à nouveau.",
+    "retry": "Recharger",
+    "saved": "Participation ajoutée – voir le projet",
+    "adminReason": "Motif de la modification (5–500 caractères)",
+    "adminOnly": "Seule l’administration peut modifier les projets publiés."
   }
 }

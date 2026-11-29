@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { canViewProfile } from "@/lib/trust";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
+import { isConfiguredAdmin } from "@/lib/admin-policy";
 import { rateLimit } from "@/lib/rateLimit";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
@@ -10,7 +11,7 @@ import { getTranslations as getResponseTranslations } from "next-intl/server";
 
 // POST /api/project-credits
 // - Without unclaimed_profile_id: adds the authenticated user themselves
-// - With unclaimed_profile_id: adds a ghost profile (only project creator allowed)
+// - With unclaimed_profile_id: adds a ghost profile (admin only after publication)
 export async function POST(req: NextRequest) {
   const tResponse = await getResponseTranslations();
   const authResult = await requireAuth();
@@ -39,10 +40,15 @@ export async function POST(req: NextRequest) {
   let insertPayload: Record<string, unknown>;
 
   if (unclaimed_profile_id) {
-    // Adding a ghost profile — only the project creator may do this
-    if (project.created_by !== userId) {
+    // Adding a ghost profile — only administrators may do this after publication
+    if (!isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) {
       return NextResponse.json({ error: tResponse('System.m_e956f1d8d8c3') }, { status: 403 });
     }
+    if (typeof unclaimed_profile_id !== "string") return NextResponse.json({ error: tResponse("System.m_0e4698bf4051") }, { status: 400 });
+    const entry = await db.from("unclaimed_profiles").select("id")
+      .eq("id", unclaimed_profile_id).eq("created_by", userId).is("claimed_by", null).maybeSingle();
+    if (entry.error) return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 });
+    if (!entry.data) return NextResponse.json({ error: tResponse("System.m_621ca4c037d3") }, { status: 404 });
     insertPayload = { project_id, unclaimed_profile_id, role: role.trim() };
   } else {
     // Self-join

@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Selecciona un lugar de las sugerencias.",
     "noMatches": "No se encontraron lugares coincidentes.",
     "radiusUnavailable": "El radio no está disponible para este lugar."
+  },
+  "ProjectCreditConsent": {
+    "title": "¿Participaste?",
+    "question": "¿Trabajaste en «{project}» como {role}?",
+    "privacy": "Esta participación se vincula a tu perfil solo cuando confirmes. Se mantienen tus ajustes de visibilidad.",
+    "yes": "Sí, fui yo",
+    "no": "No",
+    "later": "Más tarde",
+    "error": "No se pudieron cargar o guardar las participaciones.",
+    "changed": "La entrada ha cambiado. Revísala de nuevo.",
+    "retry": "Volver a cargar",
+    "saved": "Participación añadida – ver proyecto",
+    "adminReason": "Motivo del cambio (5–500 caracteres)",
+    "adminOnly": "Solo la administración puede modificar los proyectos publicados."
   }
 }

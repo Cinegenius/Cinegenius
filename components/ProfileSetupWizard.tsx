@@ -1,4 +1,5 @@
 "use client";
+import ProjectCreditSuggestions from "@/components/ProjectCreditSuggestions";
 import ProfilePresentationPicker from "@/components/ProfilePresentationPicker";
 import { normalizeProfilePresentation, wantsProfileCover } from "@/lib/profile-presentation";
 import { selectQuickStartPresentation } from "@/lib/quick-start-flow";
@@ -834,6 +835,7 @@ function ProfileSetupContent() {
     <h1 className="font-display text-2xl font-bold sm:text-3xl">{finishedOffers.length && !finished.completed.profile && !finished.completed.company ? offersText("accountReady") : finished.completed.profile ? profilePublic ? uiText("Ui.text_90dcfa548fa27f") : uiText("Ui.text_7dbb1c94689383") : finished.completed.company ? uiText("Ui.text_b9fb2d98e35cc0") : finished.intents.every(intent => intent === "search") ? uiText("Ui.text_14e36d94e6b4ed") : uiText("Ui.text_34a8feea167284")}</h1>
     <p className="mt-4 text-sm leading-6 text-text-secondary">{finished.completed.profile ? profilePublic ? uiText("Ui.text_6486ba90a4a392") : uiText("Ui.text_38e0f62f3d81d2") : finished.completed.company ? uiText("Ui.text_b99e031b3668e1") : uiText("Ui.text_175d0b1d21a866")}</p>
     <div className="mt-6 space-y-3">
+      {finished.completed.profile && <ProjectCreditSuggestions />}
       {finishedOffers.length > 0 && <SetupCompletionOffers offers={finishedOffers} />}
       {finished.completed.profile && finished.intents.some(intent => intent === "location" || intent === "equipment") && <Link href="/inserat" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{providerText("addOffer")}<ArrowRight size={16} /></Link>}
 

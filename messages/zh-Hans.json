@@ -14216,5 +14216,19 @@
     "selectSuggestion": "请从建议中选择地点。",
     "noMatches": "未找到匹配的地点。",
     "radiusUnavailable": "此地点不支持半径筛选。"
+  },
+  "ProjectCreditConsent": {
+    "title": "你参与过吗？",
+    "question": "你是否以{role}的身份参与了“{project}”？",
+    "privacy": "只有在你确认后，这项参与记录才会关联到你的个人资料。你的可见性设置仍然适用。",
+    "yes": "是的，是我",
+    "no": "不是",
+    "later": "稍后",
+    "error": "无法加载或保存项目参与记录。",
+    "changed": "记录已更改，请重新确认。",
+    "retry": "重新加载",
+    "saved": "参与记录已添加 — 查看项目",
+    "adminReason": "修改原因（5–500个字符）",
+    "adminOnly": "只有管理员可以修改已发布的项目。"
   }
 }

@@ -9,8 +9,12 @@ export async function DELETE() {
   if (authResult instanceof NextResponse) return authResult;
   const { userId } = authResult;
 
-  // Delete all Supabase data for this user in parallel
+  // Shared projects outlive their submitter. Remove only this account’s drafts,
+  // participation and private responses; never other people’s credits or projects.
   await Promise.allSettled([
+    db.from("project_credit_responses").delete().eq("user_id", userId),
+    db.from("project_credits").delete().eq("user_id", userId),
+    db.from("project_drafts").delete().eq("user_id", userId),
     db.from("profiles").delete().eq("user_id", userId),
     db.from("listings").delete().eq("user_id", userId),
     db.from("conversations").delete().or(`sender_id.eq.${userId},receiver_id.eq.${userId}`),

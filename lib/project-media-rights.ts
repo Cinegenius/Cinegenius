@@ -19,10 +19,14 @@ export function projectMediaGrant(project: Record<string, unknown>, input: unkno
 /** Public projections never expose unconfirmed artwork or private licensing notes. No originals are deleted. */
 export function publicProjectMedia<T extends Record<string, unknown>>(project: T) {
   const grant = record(record(project.metadata).media_rights);
-  const valid = grant.version === 1 && !!text(grant.confirmed_by) && !!text(grant.confirmed_at) && !!text(grant.holder)
+  // v2 is minted only by the audited admin RPC; normal publication rejects it.
+  const authority = typeof project.created_by === "string" && (grant.version === 1
+    ? project.created_by === grant.confirmed_by
+    : grant.version === 2 && grant.approved_for === project.created_by && grant.project_id === project.id
+      && typeof grant.admin_audit_id === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(grant.admin_audit_id));
+  const valid = authority && !!text(grant.confirmed_by) && !!text(grant.confirmed_at) && !!text(grant.holder)
     && PROJECT_MEDIA_RIGHTS_BASES.includes(grant.basis as typeof PROJECT_MEDIA_RIGHTS_BASES[number])
-    && (grant.basis === "own" || !!text(grant.source))
-    && (typeof project.created_by === "string" && project.created_by === grant.confirmed_by);
+    && (grant.basis === "own" || !!text(grant.source));
   const allowed = new Set(valid && Array.isArray(grant.urls) ? grant.urls.filter((url): url is string => typeof url === "string") : []);
   const { metadata: _metadata, created_by: _creator, ...safe } = project;
   void _metadata; void _creator;

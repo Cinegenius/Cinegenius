@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Wybierz miejsce z podpowiedzi.",
     "noMatches": "Nie znaleziono pasujących miejsc.",
     "radiusUnavailable": "Promień jest niedostępny dla tego miejsca."
+  },
+  "ProjectCreditConsent": {
+    "title": "Czy to Twoja współpraca?",
+    "question": "Czy pracowałeś/pracowałaś przy „{project}” jako {role}?",
+    "privacy": "Ta współpraca zostanie przypisana do Twojego profilu dopiero po potwierdzeniu. Twoje ustawienia widoczności nadal obowiązują.",
+    "yes": "Tak, to ja",
+    "no": "Nie",
+    "later": "Później",
+    "error": "Nie udało się wczytać lub zapisać udziału w projektach.",
+    "changed": "Wpis się zmienił. Sprawdź go ponownie.",
+    "retry": "Wczytaj ponownie",
+    "saved": "Współpraca dodana – zobacz projekt",
+    "adminReason": "Powód zmiany (5–500 znaków)",
+    "adminOnly": "Opublikowane projekty mogą zmieniać tylko administratorzy."
   }
 }

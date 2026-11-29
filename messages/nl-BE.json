@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Selecteer een plaats uit de suggesties.",
     "noMatches": "Geen overeenkomende plaatsen gevonden.",
     "radiusUnavailable": "Voor deze plaats is geen straal beschikbaar."
+  },
+  "ProjectCreditConsent": {
+    "title": "Was jij erbij?",
+    "question": "Heb je aan “{project}” gewerkt als {role}?",
+    "privacy": "Deze bijdrage wordt pas na jouw bevestiging aan je profiel gekoppeld. Je zichtbaarheidsinstellingen blijven gelden.",
+    "yes": "Ja, dat was ik",
+    "no": "Nee",
+    "later": "Later",
+    "error": "Projectbijdragen konden niet worden geladen of opgeslagen.",
+    "changed": "De vermelding is gewijzigd. Controleer deze opnieuw.",
+    "retry": "Opnieuw laden",
+    "saved": "Bijdrage toegevoegd – project bekijken",
+    "adminReason": "Reden voor de wijziging (5–500 tekens)",
+    "adminOnly": "Alleen beheerders kunnen gepubliceerde projecten wijzigen."
   }
 }

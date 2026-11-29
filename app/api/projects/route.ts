@@ -25,13 +25,17 @@ export async function GET(req: NextRequest) {
     if (authResult instanceof NextResponse) return authResult;
     const { userId } = authResult;
 
-    const { data, error } = await db
-      .from("projects")
-      .select("id, title, year, type, director, poster_url")
-      .eq("created_by", userId)
-      .order("created_at", { ascending: false });
-    if (error) return privateNoStoreJson({ error: tResponse('System.requestFailed') }, 500);
-    return privateNoStoreJson({ projects: data ?? [] });
+    const columns = "id, title, year, type, director, poster_url, metadata, created_by";
+    const [created, participated] = await Promise.all([
+      db.from("projects").select(columns).eq("created_by", userId).order("created_at", { ascending: false }),
+      db.from("project_credits").select(`projects!inner(${columns})`).eq("user_id", userId).order("created_at", { ascending: false }),
+    ]);
+    if (created.error || participated.error) return privateNoStoreJson({ error: tResponse("System.requestFailed") }, 500);
+    const ownProjects = new Map<string, Record<string, unknown>>();
+    for (const row of [...(created.data ?? []), ...(participated.data ?? []).flatMap(credit => Array.isArray(credit.projects) ? credit.projects : [credit.projects])]) {
+      if (row && typeof row.id === "string") ownProjects.set(row.id, publicProjectMedia(row));
+    }
+    return privateNoStoreJson({ projects: [...ownProjects.values()] });
   }
 
   let query = db

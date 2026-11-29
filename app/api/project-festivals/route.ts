@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { requireAuth } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
 import { getTranslations as getResponseTranslations } from "next-intl/server";
 
@@ -23,9 +23,8 @@ export async function GET(req: NextRequest) {
 // POST /api/project-festivals
 export async function POST(req: NextRequest) {
   const tResponse = await getResponseTranslations();
-  const authResult = await requireAuth();
+  const authResult = await requireAdmin();
   if (authResult instanceof NextResponse) return authResult;
-  const { userId } = authResult;
 
   const body = await req.json();
   const { project_id, festival_name, year, section, status, award_name, notes } = body;
@@ -34,14 +33,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: tResponse('System.m_931da94b6c23') }, { status: 400 });
   }
 
-  // Verify the user owns this project
+  // Only administrators can change the shared project catalogue.
   const { data: project } = await db
     .from("projects")
-    .select("created_by")
+    .select("id")
     .eq("id", project_id)
     .single();
 
-  if (!project || project.created_by !== userId) {
+  if (!project) {
     return NextResponse.json({ error: tResponse('System.m_df847a54c928') }, { status: 403 });
   }
 

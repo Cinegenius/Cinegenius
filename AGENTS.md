@@ -1,3 +1,11 @@
+## Private Projektmitwirkungen · Betreiberentscheidung 29. November 2026
+
+Fremd eingetragene Personen bleiben einschließlich Namen, Rollenreihen und Zählern öffentlich unsichtbar. Nach der eigenen Profilerstellung kann ein exakt passender gespeicherter Name private Projektvorschläge liefern. Erst „Ja, das war ich“ ordnet genau diese Mitarbeit dem eigenen Profil zu; „Nein“ verwirft nur für dieses Konto, „Später“ schreibt nichts. Keine automatische Übernahme aller gleichnamigen Einträge, kein Verifizierungsabzeichen und keine Einladung. Profil-/Blockregeln gelten nach der Bestätigung weiter.
+
+Das Erstellen eines veröffentlichten Projekts verleiht keine administrativen Rechte. Änderungen/Löschung veröffentlichter Projektdaten sind echten CineGenius-Admins vorbehalten, einschließlich alter Bearbeitungsentwürfe. Eigene neue Entwürfe und die eigene Mitarbeit bleiben bearbeitbar. Bei Kontolöschung des Erstellers bleiben Projekte und fremde Credits bestehen. Alte private Bearbeitungsentwürfe bleiben lesbar und separat verwerfbar. Gemeinsamer Projektkatalog und Work-Teamrechte nicht verwechseln.
+
+Implementierung und beide gezielten Datenbankmigrationen sind ein **unveröffentlichter Kandidat**; keine Produktionsdaten geändert. Freigabe, Migrationsregister-/Signaturprüfung und geschützter sauberer Hauptstandsrelease bleiben erforderlich. [Umfang, Tests und Veröffentlichungsfolge](docs/test-reports/private-project-credits-2026-11-29.md). Native Quellen und Installationsstände werden von dieser Änderung nicht berührt.
+
 ## Installierter App-Stand · Native10 und offener Teams-Resume · 28. November 2026
 
 Native **1.0(10)** ist über 1.0(9) installiert. Frisch 209 Dateien/sieben Ordner gesichert; vor Erststart 192 Documents-/Application-Support-Dateien mit 0 Unterschieden und 13/13 Grundrissarchive bytegleich. Work → Teams sowie Zurück → Work → Teams sind eng physisch mit korrekter Ladebezeichnung, realer Übersicht und ohne schwarze Kante geprüft. **Echter Home → Resume hängt reproduzierbar; keine Gesamtabnahme.** Kalter Neustart stellte den normalen Work-Start wieder her, beweist aber keinen erfolgreichen Resume.

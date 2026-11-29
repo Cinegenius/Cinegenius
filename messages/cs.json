@@ -14216,5 +14216,19 @@
     "selectSuggestion": "Vyberte místo z návrhů.",
     "noMatches": "Žádná odpovídající místa nebyla nalezena.",
     "radiusUnavailable": "Pro toto místo není okruh dostupný."
+  },
+  "ProjectCreditConsent": {
+    "title": "Byl/a jsi u toho?",
+    "question": "Pracoval/a jsi na projektu „{project}“ jako {role}?",
+    "privacy": "Tato účast se propojí s tvým profilem až po tvém potvrzení. Tvé nastavení viditelnosti zůstává v platnosti.",
+    "yes": "Ano, byl/a jsem to já",
+    "no": "Ne",
+    "later": "Později",
+    "error": "Účasti na projektech se nepodařilo načíst nebo uložit.",
+    "changed": "Záznam se změnil. Zkontroluj ho znovu.",
+    "retry": "Načíst znovu",
+    "saved": "Účast přidána – zobrazit projekt",
+    "adminReason": "Důvod změny (5–500 znaků)",
+    "adminOnly": "Zveřejněné projekty mohou měnit pouze správci."
   }
 }

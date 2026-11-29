@@ -1,3 +1,5 @@
+import { isConfiguredAdmin, validateAdminReason } from "@/lib/admin-policy";
+import { startAdminAudit, finishAdminAudit } from "@/lib/admin-audit";
 import { placeWriteFields } from "@/lib/places/catalog";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
@@ -20,12 +22,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     .eq("id", id).eq("user_id", userId).maybeSingle();
   if (draftError) return NextResponse.json({ error: tResponse('System.m_4bb7a67aea1b') }, { status: 500 });
   if (!draft) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
+  if (draft.source_project_id && !isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) return NextResponse.json({ error: tResponse("System.m_cd2f7b0a21cd") }, { status: 403 });
   if (draft.published_project_id) return NextResponse.json({ projectId: draft.published_project_id, alreadyPublished: true });
 
   const data = (draft.draft_data ?? {}) as Record<string, unknown>;
   const body = await req.json().catch(() => null);
   const rights = projectMediaGrant(data, body?.mediaRights ?? data.mediaRights, userId);
-  if (projectMediaUrls(data).length && !rights) {
+  if (!draft.source_project_id && projectMediaUrls(data).length && !rights) {
     return NextResponse.json({ error: (await getTranslations("ProjectMediaRights"))("required") }, { status: 400 });
   }
   const publicationMetadata = { ...projectDraftMetadata(data, id), media_rights: rights };
@@ -49,14 +52,21 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (typeof body?.expectedUpdatedAt !== "string" || body.expectedUpdatedAt !== draft.updated_at) {
     return NextResponse.json({ error: tResponse("projects.publishConflict") }, { status: 409 });
   }
+  const reason = validateAdminReason(body?.adminReason);
+  if (draft.source_project_id && !reason) return NextResponse.json({ error: tResponse("ProjectCreditConsent.adminReason") }, { status: 400 });
+  const audit = draft.source_project_id ? await startAdminAudit({ actorUserId: userId, action: "projects.update", entityType: "project", entityId: draft.source_project_id, reason: reason! }) : null;
+  if (draft.source_project_id && !audit) return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 });
   const { data: projectId, error } = await db.rpc("publish_project_draft", {
     p_actor: userId, p_draft_id: id, p_expected_updated_at: draft.updated_at,
-    p_fields: baseProjectFields, p_metadata: publicationMetadata,
+    p_fields: baseProjectFields, p_metadata: publicationMetadata, p_admin_audit: audit?.id ?? null,
   });
   if (error || typeof projectId !== "string") {
+    // A transport failure may arrive after a committed transaction. Do not
+    // overwrite its atomic success receipt with a guessed failure.
+    if (audit && error?.code) await finishAdminAudit(audit, "failed");
     const conflict = error?.code === "PT409";
-    return NextResponse.json({ error: tResponse(conflict ? "projects.publishConflict" : "System.requestFailed") },
-      { status: conflict ? 409 : error?.code === "PT404" ? 404 : 503 });
+    return NextResponse.json({ error: tResponse(conflict ? "projects.publishConflict" : error?.code === "PT400" ? "ProjectMediaRights.required" : "System.requestFailed") },
+      { status: conflict ? 409 : error?.code === "PT404" ? 404 : error?.code === "PT403" ? 403 : error?.code === "PT400" ? 400 : 503 });
   }
 
   revalidatePath("/projects");
