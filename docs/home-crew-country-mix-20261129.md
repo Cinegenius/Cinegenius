@@ -1,8 +1,12 @@
 # Homepage Crew: country-wide mixture · 29 November 2026
 
-Status: implemented and locally checked; not published. Based on
-`f711c368d52d05033c2c638e8a6c8acae7bdc894`. The later production release and
-physical device acceptance require separate evidence.
+Status: published on 29 November 2026 at 13:38 UTC (14:38 Europe/Berlin),
+after Markus explicitly approved “Ja, jetzt live stellen”. Runtime commit
+`d9d32afe686c206f8138ad43afba8fcd975be055`, based on
+`f711c368d52d05033c2c638e8a6c8acae7bdc894`, is READY/production as
+`dpl_Atk6x72LwrA3wPwNbcNbvtafDpNB`. Both `www.cinegenius.co` and
+`cinegenius.co` were independently inspected and point to that deployment.
+Native installation and physical device acceptance remain separate.
 
 ## Request and cause
 
@@ -59,3 +63,23 @@ native Smart/directory ordering is not changed by this patch.
 
 Read-only evidence and final source/test status:
 `/srv/cinegenius/handoffs/20261129-home-crew-country-mix/`.
+
+## Production verification
+
+The guarded release ran from clean `main == origin/main` at the runtime commit,
+with the established project identity. Design22, all 17 localization catalogs,
+and the hosted Next.js/TypeScript build passed. The deployment API independently
+confirms the runtime commit. No database migration or account writes.
+
+The actual public homepage passed Chromium checks at 1440×1000 and 393×852:
+HTTP 200, title Crew, ten unique profile links with names, loaded visible images,
+no horizontal page overflow, no registration/newest labels and no page errors.
+Both screenshots were inspected. Anonymous settings requests remain 401 with
+`private, no-store`. The immediate runtime-error query returned zero records
+for 13:38:27–13:38:56 UTC; this is a short smoke-check window, not monitoring.
+
+The live browsers used this server's location. Mexico and the other country
+cases are covered by the selector/service tests and the six earlier local
+read-only candidate calls, not by physical visits in those countries. WebKit
+could not start because this server lacks its system libraries; the mobile
+check used Chromium. No new iPhone/Safari or native build acceptance is claimed.

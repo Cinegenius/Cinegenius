@@ -1,6 +1,6 @@
-## Gemeinsame Startseiten-Crew · 29. November 2026 · geprüft, noch nicht veröffentlicht
+## Gemeinsame Startseiten-Crew · 29. November 2026 · veröffentlicht
 
-Der Websitekandidat mischt die Crew landesweit ohne zusätzlichen Stadt-/Regionsvorrang. Ältere und neuere Profile haben dieselben Chancen; freiwillige Teilnahme und Sichtbarkeitsregeln bleiben erhalten. Die eingebettete Startseite nutzt dieselbe Auswahl. Native Smart-/Verzeichnislisten, Work, Android-Vorbereitung und gespeicherte Gerätedaten werden dadurch nicht geändert. 68 gezielte Auswahl-/Datenschutz-/Serverrenderingfälle und sechs lesende Aufrufe des lokalen Kandidaten am aktuellen Bestand bestanden. Keine neue native Fassung oder physische Geräteabnahme; Veröffentlichung bleibt offen. [Gemeinsamer Vertrag](home-crew-country-mix-20261129.md).
+Die veröffentlichte Website mischt die Crew landesweit ohne zusätzlichen Stadt-/Regionsvorrang. Ältere und neuere Profile haben dieselben Chancen; freiwillige Teilnahme und Sichtbarkeitsregeln bleiben erhalten. Die eingebettete Startseite nutzt dieselbe Auswahl. Native Smart-/Verzeichnislisten, Work, Android-Vorbereitung und gespeicherte Gerätedaten werden dadurch nicht geändert. 68 gezielte Auswahl-/Datenschutz-/Serverrenderingfälle und sechs lesende Aufrufe des lokalen Kandidaten am aktuellen Bestand bestanden. Der gemeinsame Websitepfad ist nach ausdrücklicher Freigabe als Runtime `d9d32afe` / `dpl_Atk6x72LwrA3wPwNbcNbvtafDpNB` live; beide .co-Adressen und die veröffentlichte Startseite bei 1440/393px geprüft. Keine neue native Fassung oder physische Geräteabnahme. [Gemeinsamer Vertrag](home-crew-country-mix-20261129.md).
 
 ## Native10 installiert · Teams-Einstiege geprüft, Wiederaufnahme offen · 28. November 2026
 

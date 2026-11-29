@@ -1,9 +1,10 @@
 # Homepage Crew · 21 November 2026
 
-29 November follow-up: the prepared [country-wide mixture](home-crew-country-mix-20261129.md)
+29 November follow-up: the published [country-wide mixture](home-crew-country-mix-20261129.md)
 replaces city/region priority in this rail with country-only priority. Rotation,
 equal treatment of old/new profiles and all opt-out/privacy rules remain. This
-follow-up is not yet published; the release details below describe the earlier version.
+follow-up is live as runtime `d9d32afe` / `dpl_Atk6x72LwrA3wPwNbcNbvtafDpNB`;
+the release details below describe the earlier version.
 
 Status: published on 21 November 2026 at 16:12 Europe/Berlin. Website/API commit
 `5cafc814b92f5ab9ab58c3c7936cfb7374c40535`; production deployment
