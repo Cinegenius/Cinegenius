@@ -1,6 +1,6 @@
 # Private Projektmitwirkungen und administrative Projektrechte
 
-Status: Kandidat auf `codex/private-project-credits-20261129`, noch keine Produktionsmigration oder Veröffentlichung. Ausgangspunkt: `b83953905233239c0dfedab163284dd6d48025e9` (`origin/main`, am 29.11. erneut abgeglichen). Keine native Quelldatei, Floor-Scanner-Fassung oder Geräteinstallation geändert.
+Status: Am 29.11.2026 nach Markus’ „stell live“ veröffentlicht. Runtime `50e913fd68f2e36596f89b8d42009cc9859d154f`, Vercel `dpl_B1brYCGUufTicfYXcxz9f4hBJqk5` READY; `www.cinegenius.co` und `cinegenius.co` zeigen nachweislich auf diese Fassung. Ausgangspunkt: `b83953905233239c0dfedab163284dd6d48025e9` (`origin/main`, vor dem sauberen Fast-forward erneut abgeglichen). Beide gezielten Migrationen sind angewandt. Keine native Quelldatei, Floor-Scanner-Fassung oder Geräteinstallation geändert.
 
 ## Betreiberentscheidung
 
@@ -39,16 +39,30 @@ Abschließende Ergebnisse:
 
 Dauerhafte Prüfbelege einschließlich Logs, Browserfällen, Screenshots und Quellen-Hashes: `/srv/cinegenius/handoffs/20261129-private-project-credits/`. Der zusätzliche Admin-Altentwurf wurde per API/TypeScript geprüft, nicht als eigener vollständiger Browserablauf.
 
-Das ist keine Prüfung echter Produktionskonten, keine iPhone-/Android-Geräteabnahme und keine bestätigte Migration des Produktionsschemas.
+Die obigen Kandidatenprüfungen sind keine Prüfung echter Produktionskonten und keine iPhone-/Android-Geräteabnahme. Die nachfolgend getrennt belegte Veröffentlichung bestätigt das Produktionsschema und anonyme Livefälle.
 
-## Veröffentlichung
+## Tatsächliche Veröffentlichung · 29.11.2026
 
-Erst nach Markus’ ausdrücklicher Freigabe und frischem Hauptstandsabgleich:
+- Zielidentität, sauberer `main == origin/main`, Git-Identität und aktuelle Produktionsfunktionen vorab geprüft. Veröffentlichung ausschließlich über `npm run deploy:production`; vollständiger Vercel-Build mit TypeScript, 17 Sprachkatalogen und den verpflichtenden 22 Designprüfungen erfolgreich. Kein lokal vorgebautes Deployment. Der Build protokollierte einmal `Recommendations unavailable` beim statischen Startseitenlauf; der anschließende Startseitenabruf lieferte HTTP 200, daraus folgt keine gesonderte Abnahme der Empfehlungsdaten.
+- Das bestehende Produktionsschema besitzt kein `supabase_migrations.schema_migrations`. Keine Registereinträge erfunden und kein pauschales `db push`: die beiden konkreten Migrationen wurden nach exaktem Funktionsabgleich in einer begrenzten, gesperrten Transaktion angewandt. Der externe Operationsbeleg hält die Quell- und Nutzlasthashes sowie das bestätigte COMMIT fest.
+- Vorher-/Nachher-Fingerprints der vorhandenen Datensätze sind innerhalb derselben Transaktion identisch: 107 Projekte, 156 Credits, 156 Entwürfe, 24 private Personeneinträge, 0 Festivalzeilen. Keine echten Namen, Zustimmungen, Credits oder Projekte umgeschrieben bzw. gelöscht. Neue Antworttabelle zunächst leer.
+- Nachprüfung: sechs Funktionskörper exakt zum Kandidaten, acht betroffene Tabellen mit RLS/serverseitigem Zugriff, keine Ausführungsrechte der neuen Funktionen für `anon`/`authenticated`. Der echte Serverzugang liefert für ein synthetisches, nicht existentes Konto eine leere Vorschlagsliste (HTTP 200); kein Produktionskonto dafür angenommen.
+- Um 23:25 Uhr Europe/Berlin 15/15 anonyme Liveprüfungen bestanden: Startseite/Katalog, zwei Projektseiten und deren APIs mit exakt erwarteten sichtbaren Credits, sieben geschützte Lese-/Schreibzugriffe, alter Personenlink und geschlossene Sammelübernahme. Insgesamt 14 externe Credits der beiden Projekte nicht öffentlich ausgegeben. Keine Nutzerdaten durch diese Prüfungen geschrieben.
+- Prüfskript korrigiert, nicht Produktverhalten: `Unbekannt` steht weiterhin als allgemeiner Text im unsichtbaren Übersetzungskatalog; geprüft wird der sichtbare Seiteninhalt plus vorhandene öffentliche Credit-IDs. Die bestehenden Clerk-Wachen für Projekt-PATCH/DELETE liefern eine gestreamte Nicht-gefunden-Seite mit HTTP 200. Nachgewiesen sind `signed-out`, `protect-rewrite` und `X-Matched-Path: /_not-found`; dies ist eine Sperre vor dem Handler, kein erfolgreicher Schreibzugriff. Die anfänglichen vier Prüfabweichungen bleiben im Originalbeleg erhalten.
+- Deploymentbezogene Fehler-/HTTP-5xx-Abfragen bis 23:25:51 Europe/Berlin lieferten jeweils 0 Einträge ohne ausgelassene Intervalle; nur die kurze Veröffentlichungs-/Prüfphase, keine Aussage über zukünftige oder andere Deployments.
+
+Dauerhafter Veröffentlichungsbeleg: `/srv/cinegenius/handoffs/20261129-private-project-credits/production-50e913fd/receipt.json`. Die Dokumentationsnachführung ist ein eigener Commit und keine weitere Runtime-Veröffentlichung.
+
+Offen bleibt der echte angemeldete Ablauf mit zwei ausdrücklich freigegebenen Konten (Vorschlag bestätigen und Adminänderung); dafür wurden keine fremden Sitzungen genutzt oder Beteiligungen probeweise übernommen. Lokale Transaktions-/Berechtigungsprüfungen und anonyme Livekontrollen ersetzen diese Abnahme nicht. Ebenso kein echter Kontolöschversuch und keine neue Geräteinstallation.
+
+## Veröffentlichungsfolge und verbleibende Abnahme
+
+Nach Markus’ ausdrücklicher Freigabe und frischem Hauptstandsabgleich:
 
 1. Produktions-Migrationsregister und aktuelle Definition von `publish_project_draft` gegen den Ausgangsstand prüfen. Keine pauschale Übernahme aller im Ordner vorhandenen Migrationen.
 2. Gezielt `20261129215007_private_project_credits.sql` und danach `20261129215009_admin_project_management.sql` anwenden. Die zweite Migration ersetzt die bisherige Fünf-Parameter-Publikationsfunktion durch eine kompatibel aufrufbare Signatur mit zusätzlichem optionalem Auditbeleg. Neue Projekte bleiben auch für den alten Serveraufruf publizierbar; alte Bearbeitungsversuche veröffentlichter Projekte werden geschlossen abgewiesen.
 3. Privilegien und Signaturen nachlesen: private Tabelle/Antworten/RPCs nicht für `anon`/`authenticated`, Ausführung nur durch den Server. Bestehende Projekte und Credits werden durch die Migration nicht umgeschrieben oder gelöscht.
 4. Geprüften Commit auf sauberem `main` identisch zu `origin/main` ausschließlich über den geschützten Veröffentlichungsweg veröffentlichen. Keine alte Appfassung, kein direktes Ad-hoc-Deployment.
-5. Öffentliche 404-/Listenfälle und einen ausdrücklich freigegebenen eigenen Kontoablauf prüfen. Keine fremden Credits probeweise übernehmen und keine fremden Konten löschen.
+5. Öffentliche Sperr-/Listenfälle sind geprüft. Ein ausdrücklich freigegebener eigener Kontoablauf bleibt separat offen. Keine fremden Credits probeweise übernehmen und keine fremden Konten löschen.
 
 Nicht auf eine alte Fassung zurückrollen, die unbestätigte Namen wieder veröffentlicht oder die alte pauschale Slug-Übernahme öffnet. Bei unerwarteten Problemen bleibt die private Zuordnung geschlossen, bis Ursache und Korrektur geprüft sind.
