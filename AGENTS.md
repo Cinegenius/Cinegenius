@@ -22,7 +22,7 @@ Bei neuer Stadteingabe die alte Orts-ID, Region, abgeleitetes Land, Umkreis und 
 
 Oben ein kompakter Bereichstitel mit kleinem Plus; direkt darunter Chats/Dateien/Mitglieder. Keine doppelte Überschrift oder zweites Plus. Kleine sichtbare Symbole bei weiterhin mindestens44px Bedienfläche. Mitglieder alphabetisch nach aktueller Sprache sortieren, alle geladenen Namen durchsuchen und je Statusgruppe zunächst30 anzeigen; Einladungen getrennt sichtbar halten. Die Darstellung wird mit langen synthetischen Listen geprüft, das bestehende Serverlimit50 wird dadurch nicht erweitert. Keine echten Einladungen aus UI-Prüfungen und keine Aktivierung der gemeinsamen Dateiablage.
 
-Betreiberkorrektur 29. November: Der eingebettete App-Teamkopf verwendet denselben einzelnen Linkspfeil wie innerhalb eines Teams, ohne sichtbaren Zurück-Text oder große Knopffläche. Mindestens 44px Tippziel, vorhandene lokalisierte Accessibility-Bezeichnung und unveränderte Entwurfs-/Konto-/Leaseprüfung erhalten. Der geprüfte App-Webkandidat ist noch nicht veröffentlicht; kein neuer nativer Build erforderlich.
+Betreiberkorrektur 29. November: Der eingebettete App-Teamkopf verwendet denselben einzelnen Linkspfeil wie innerhalb eines Teams, ohne sichtbaren Zurück-Text oder große Knopffläche. Mindestens 44px Tippziel, vorhandene lokalisierte Accessibility-Bezeichnung und unveränderte Entwurfs-/Konto-/Leaseprüfung erhalten. Nach ausdrücklicher Freigabe als App-Webruntime 4c9bea18 veröffentlicht und über beide .co-Adressen geprüft; kein neuer nativer Build erforderlich. Die physische Pfeil-Gegenprobe bleibt getrennt offen.
 
 ## Betreiberkorrektur · 27. November 2026 · gleicher App-Look
 

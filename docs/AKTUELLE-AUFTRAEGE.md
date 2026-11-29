@@ -1,8 +1,8 @@
-## Nachtrag 29. November · Native11 installiert, Teams-Pfeil vorbereitet
+## Nachtrag 29. November · Native11 installiert, Teams-Pfeil veröffentlicht
 
 Native 1.0 (11) ist nach frischer Sicherung installiert; 194 Arbeitsdateien und 13/13 Grundrisse unverändert. Der echte Home-/Teams-Resume hängt laut Mac-Geräteprüfung weiterhin und bleibt vor neuen Erweiterungen zu beheben. Die bestätigte Installation ist keine erfolgreiche Resume-Abnahme.
 
-Die ausdrücklich verlangte kleine Gestaltungskorrektur ist als App-Webkandidat vorbereitet: Im gemeinsamen eingebetteten Teams-Kopf derselbe einzelne Linkspfeil wie innerhalb eines Teams, 44px Ziel und übersetzter Accessibility-Name. 38 kontrollierte Browserfälle, 17 gezielte bestehende Tests, 22 Designprüfungen und ESLint bestanden. Keine Veröffentlichung oder echte iPhone-Gegenprobe des Pfeils; kein weiterer nativer Build nötig. Gewöhnliche Website, Entwurfs-/Kontorechte sowie andere vorbereitete Module erhalten. [Umfang und Prüfgrenzen](CINEGENIUS-APP-UEBERSICHT.md).
+Die ausdrücklich verlangte kleine Gestaltungskorrektur ist nach Freigabe als App-Webruntime `4c9bea18` / `dpl_Gch4NgYpZoMtiQcz3gZq7keypz5x` veröffentlicht: Im gemeinsamen eingebetteten Teams-Kopf derselbe einzelne Linkspfeil wie innerhalb eines Teams, 44px Ziel und übersetzter Accessibility-Name. 38 kontrollierte Browserfälle, 17 gezielte bestehende Tests, 22 Designprüfungen und ESLint bestanden. Beide .co-Adressen, regulärer Next-/TypeScript-Build, 17 Kataloge/11792 Schlüssel und fünf anonyme Liveprüfungen bestätigt. Physische Pfeil-Gegenprobe wegen geöffneter Projektanlage und ungeklärter gleichzeitiger Gerätebedienung noch offen; kein weiterer nativer Build nötig. Gewöhnliche Website, Entwurfs-/Kontorechte sowie andere vorbereitete Module erhalten. [Umfang und Prüfgrenzen](CINEGENIUS-APP-UEBERSICHT.md).
 
 ## Website: Crew-Mischung · 29. November 2026
 
