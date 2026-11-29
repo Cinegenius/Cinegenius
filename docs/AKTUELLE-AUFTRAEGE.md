@@ -1,3 +1,7 @@
+## Nachtrag 29. November · Teams-Titel mittig, ruhiger Übergang · Kandidat
+
+Enge Folgekorrektur auf Markus' Wunsch: Titel „Teams“ mittig und dieselbe Titel-/Pfeil-/Plusgeometrie beim Öffnen eines Teams, einschließlich leerem rechtem Platz ohne Plus und vollständig lesbaren langen Teamnamen. 41 kontrollierte Browserfälle über 17 Sprachen bei 320/393px sowie 17 Bestandstests, Design22 und ESLint bestanden. Gewöhnliche Website und bestehende Navigation unverändert. Gespeichert und geprüft, noch nicht veröffentlicht oder physisch am iPhone abgenommen; kein neuer nativer Build erforderlich. Der echte native Teams-Resume-Hänger bleibt separat vorrangig bei APP. [Details](CINEGENIUS-APP-UEBERSICHT.md).
+
 ## Nachtrag 29. November · Native11 installiert, Teams-Pfeil veröffentlicht
 
 Native 1.0 (11) ist nach frischer Sicherung installiert; 194 Arbeitsdateien und 13/13 Grundrisse unverändert. Der echte Home-/Teams-Resume hängt laut Mac-Geräteprüfung weiterhin und bleibt vor neuen Erweiterungen zu beheben. Die bestätigte Installation ist keine erfolgreiche Resume-Abnahme.

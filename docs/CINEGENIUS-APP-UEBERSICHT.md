@@ -1,3 +1,9 @@
+## Zentrierter Teams-Kopf · 29. November 2026 · geprüfter Kandidat
+
+Nach dem veröffentlichten Pfeil verlangt Markus zusätzlich einen mittigen Titel und einen ruhigen Wechsel in ein Team. Der eingebettete App-Kopf verwendet jetzt dieselbe Titelgröße, Grundlinie und seitlichen 44px-Bedienbereiche wie die Teamansicht. Der rechte Platz bleibt auch ohne Plus erhalten. Lange Teamnamen umbrechen vollständig, während Pfeil und Titel an ihrer Position bleiben. Übersicht → Team → Dateien → Zurück behält die vorhandenen Routen, Entwurfsprüfung und Kontobindung; normale Websiteübersicht und Teamdetails sind im Markup unverändert.
+
+41 kontrollierte Chromiumfälle bestanden, darunter 17 Sprachen bei 320/393px, tatsächliche Text-/Knopfgeometrie vor und nach Navigation, lange Namen ohne Admin-Plus, echter Browser-Zurückweg und simulierter Entwurfsschutz. Vorher: deutscher Titel bei 393px von x96,8/y22 auf x196,5/y12, Zurückpfeil von x16 auf x12; nachher sind Titelmitte, Titelhöhe und beide Knopfpositionen gleich. 17 bestehende gezielte Tests, Design22 und ESLint bestanden. Tatsächliche Komponente/CSS mit synthetischem Konto und API, kein echter Login oder physischer iPhone-Nachweis. Belege: `/srv/cinegenius/handoffs/20261129-app-team-centered-header/`. Noch nicht veröffentlicht; kein nativer Neubuild nötig. Der offene native Resume-Fehler bleibt ein separater Auftrag.
+
 ## Einheitlicher Teams-Zurückpfeil · 29. November 2026 · veröffentlicht
 
 Der eingebettete Teams-Kopf zeigt denselben einzelnen Linkspfeil wie die Teamdetailansicht: 20px Symbol, 44×44px Tippfläche, kein sichtbarer Zurück-Text und keine große gefüllte Knopffläche. Die vorhandene übersetzte Bezeichnung bleibt für Screenreader erhalten. Derselbe Kopf deckt Übersicht, Gespräch, Dateieinstieg sowie Lade-/Fehlerzustände ab. Zurück-Handler, Entwurfsschutz, aktuelle Konto-/Containerbindung und gewöhnliche Website sind unverändert.
