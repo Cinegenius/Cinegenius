@@ -1,7 +1,15 @@
+import { projectYears } from "./project-series";
 import { browsePlaceOptions, matchesPlace } from "./places/core";
 import { normalizedCatalogueSearch, projectTypeLabel, projectTypeOptions } from "./project-type-labels";
 
 export type BrowseProject = {
+  series_parent_id?: string | null;
+  season_number?: number | null;
+  episode_title?: string | null;
+  alt_title?: string | null;
+  series_years?: string;
+  matched_years?: number[];
+  series_crew_count?: number;
   place_country_code?: string | null;
   id: string;
   title: string;
@@ -29,7 +37,8 @@ export function projectBrowseSelection(
   projects: readonly BrowseProject[], filters: ProjectBrowseFilters, locale: string, translate: (key: string) => string,
 ) {
   const needle = normalizedCatalogueSearch(filters.query, locale);
-  const searched = projects.filter(project => !needle || [project.title, project.director ?? "", project.type ?? "", projectTypeLabel(project.type ?? "", translate)]
+  const byId = new Map(projects.map(project => [project.id, project]));
+  const searched = projects.filter(project => !needle || [project.title, project.episode_title ?? "", project.alt_title ?? "", byId.get(project.series_parent_id ?? "")?.title ?? "", byId.get(project.series_parent_id ?? "")?.alt_title ?? "", project.director ?? "", project.type ?? "", projectTypeLabel(project.type ?? "", translate)]
     .some(value => normalizedCatalogueSearch(value, locale).includes(needle)));
   const matches = (project: BrowseProject, selected: ProjectBrowseFilters, except?: keyof ProjectBrowseFilters) =>
     (except === "country" || matchesPlace(project, "country", selected.country)) &&
@@ -51,7 +60,7 @@ export function projectBrowseSelection(
     years: [...new Set(forFacet("year").flatMap(project => project.year === null ? [] : [project.year]))]
       .sort((a, b) => b - a).map(value => ({ value: String(value), label: String(value) })),
     countries: browsePlaceOptions(forFacet("country"), "country", locale),
-    projects: searched.filter(project => matches(project, selected)),
+    projects: collapseProjectSeries(searched.filter(project => matches(project, selected)), projects),
   };
 }
 
@@ -65,9 +74,32 @@ export function sortProjects(projects: readonly BrowseProject[], sort: ProjectSo
       // Unknown years belong last in both directions.
       if (a.year === null && b.year !== null) return 1;
       if (b.year === null && a.year !== null) return -1;
-      result = sort === "year_desc" ? (b.year ?? 0) - (a.year ?? 0) : (a.year ?? 0) - (b.year ?? 0);
+      const year = (p: BrowseProject) => p.matched_years?.length ? (sort === "year_desc" ? Math.max(...p.matched_years) : Math.min(...p.matched_years)) : p.year ?? 0;
+      result = sort === "year_desc" ? year(b) - year(a) : year(a) - year(b);
     }
     if (sort === "crew_desc") result = b.crew_count - a.crew_count;
     return result || collator.compare(a.title, b.title) || a.id.localeCompare(b.id);
+  });
+}
+
+/** Filter actual productions first, then fold their approved series. No title heuristics. */
+export function collapseProjectSeries(matches: readonly BrowseProject[], catalogue: readonly BrowseProject[]): BrowseProject[] {
+  const byId = new Map(catalogue.map(project => [project.id, project]));
+  const groups = new Map<string, BrowseProject[]>();
+  for (const project of matches) {
+    const key = project.series_parent_id && byId.has(project.series_parent_id) ? project.series_parent_id : project.id;
+    groups.set(key, [...(groups.get(key) ?? []), project]);
+  }
+  return [...groups].map(([id, members]) => {
+    const root = byId.get(id)!;
+    const all = catalogue.filter(project => project.id === id || project.series_parent_id === id);
+    if (all.length === 1) return members[0];
+    const years = members.flatMap(project => project.year === null ? [] : [project.year]);
+    const latest = [...members].sort((a, b) => Date.parse(b.updated_at ?? b.created_at ?? "") - Date.parse(a.updated_at ?? a.created_at ?? ""))[0];
+    return { ...root, place_country_code: members[0].place_country_code,
+      director: [...new Set(members.flatMap(project => project.director ? [project.director] : []))].join(" · ") || null,
+      year: years.length ? Math.max(...years) : null, matched_years: years,
+      series_years: projectYears(all.map(project => project.year)),
+      updated_at: latest.updated_at, crew_count: root.series_crew_count ?? root.crew_count };
   });
 }

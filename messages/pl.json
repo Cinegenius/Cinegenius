@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "Moje zgłoszenia",
     "allDetails": "Sprawdź wszystkie dane i zdjęcia"
+  },
+  "ProjectSeries": {
+    "heading": "Serial i poszczególne tytuły",
+    "explanation": "Filmy lub odcinki mogą mieć własne tytuły i ten sam rok. Numer sezonu jest opcjonalny.",
+    "parent": "Należy do serialu",
+    "standalone": "Samodzielny serial",
+    "unavailable": "Serial niedostępny",
+    "hasChildren": "Ten serial zawiera już wpisy. Przypisz je ponownie pojedynczo.",
+    "viewSeries": "Zobacz serial: {title}",
+    "episodeTitle": "Tytuł filmu / odcinka (opcjonalnie)",
+    "seasonOptional": "Numer sezonu (opcjonalnie)",
+    "chooseEntry": "Wybierz film, odcinek lub rok produkcji. Udział dotyczy tylko tego wpisu.",
+    "unknownYear": "Rok nieustalony",
+    "production": "Produkcja bez osobnego tytułu",
+    "season": "Sezon {number}",
+    "current": "Ten wpis",
+    "addEntry": "Dodaj film / odcinek / rok",
+    "manage": "Zarządzaj serialem i wpisami",
+    "preserve": "Grupowanie jest odwracalne. Udziały, prawa do zdjęć i dotychczasowe linki pozostają.",
+    "invalid": "Sprawdź serial, osobny tytuł i opcjonalny sezon.",
+    "changed": "Serial został zmieniony. Odśwież i sprawdź grupowanie."
   }
 }

@@ -1,4 +1,5 @@
 "use client";
+import ProjectCreditRows from "@/components/ProjectCreditRows";
 import { profilePresentationFromCrew, presentationPortrait } from "@/lib/profile-presentation";
 import { PresentationPhoto, PresentationCover } from "@/components/ProfilePresentationMedia";
 import { listingCurrency, formatOfferAmount } from "@/lib/currency";
@@ -872,19 +873,7 @@ function ActorProfile({ organizationSection, profile, isOwner, projectCredits, c
                   <div key={label}>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-lime mb-2">{label}</p>
                     <div className="border border-border rounded-lg overflow-hidden">
-                      {[...items].sort((a, b) => (b.projects?.year ?? 0) - (a.projects?.year ?? 0)).map((credit) => {
-                        const proj = credit.projects!;
-                        const collaborator = credit.role?.split("||")[1]?.trim() ?? null;
-                        return (
-                          <Link key={credit.id} href={`/projects/${credit.project_id}`}
-                            className="group flex items-center gap-3 px-3 py-2 border-b border-border/60 last:border-b-0 hover:bg-bg-elevated/60 transition-colors">
-                            <span className="text-[10px] tabular-nums text-gold font-bold shrink-0 w-8">{proj.year ?? "—"}</span>
-                            <span className="text-xs text-text-primary truncate flex-1 group-hover:text-gold transition-colors">{proj.title}</span>
-                            {collaborator && <span className="text-[10px] text-text-muted shrink-0 truncate max-w-[35%]">{uiText.rich("Ui.text_67b5a0f0600ce9", { value1: () => (collaborator) })}</span>}
-                            {normType(proj.type) && <span className="text-[10px] text-text-muted shrink-0 hidden sm:inline">{normType(proj.type)}</span>}
-                          </Link>
-                        );
-                      })}
+                      <ProjectCreditRows credits={items} />
                     </div>
                   </div>
                 ))}
@@ -1174,12 +1163,7 @@ function ModelProfile({ organizationSection, profile, isOwner, projectCredits = 
             <Divider />
             <SectionLabel>{uiText("Ui.text_9620ef01dde01d")}</SectionLabel>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pb-6">
-              {credits.map((credit) => (
-                <article key={credit.id} className="rounded-xl border border-border bg-bg-secondary p-4">
-                  <p className="font-semibold text-sm text-text-primary">{credit.projects!.title}</p>
-                  <p className="mt-1 text-xs text-text-muted">{[credit.role, credit.projects!.year, credit.projects!.type].filter(Boolean).join(" · ")}</p>
-                </article>
-              ))}
+              <div className="sm:col-span-2 lg:col-span-3"><ProjectCreditRows credits={credits} /></div>
               {films.map((film, index) => (
                 <article key={`${film.title}-${index}`} className="rounded-xl border border-border bg-bg-secondary p-4">
                   <p className="font-semibold text-sm text-text-primary">{film.title}</p>
@@ -1532,19 +1516,7 @@ function GenericProfile({ organizationSection, profile, isOwner, projectCredits,
                   <div key={label}>
                     <p className="text-[9px] font-bold uppercase tracking-widest text-lime mb-1.5">{label}</p>
                     <div className="border border-border rounded-lg overflow-hidden bg-bg-secondary">
-                      {[...items].sort((a, b) => (b.projects?.year ?? 0) - (a.projects?.year ?? 0)).map((credit) => {
-                        const proj = credit.projects!;
-                        const collaborator = credit.role?.split("||")[1]?.trim() ?? null;
-                        return (
-                          <Link key={credit.id} href={`/projects/${credit.project_id}`}
-                            className="group flex items-center gap-3 px-3 py-2 border-b border-border/60 last:border-b-0 hover:bg-bg-elevated/60 transition-colors">
-                            <span className="text-[10px] tabular-nums text-gold font-bold shrink-0 w-8">{proj.year ?? "—"}</span>
-                            <span className="text-xs text-text-primary truncate flex-1 group-hover:text-gold transition-colors">{proj.title}</span>
-                            {collaborator && <span className="text-[10px] text-text-muted shrink-0 truncate max-w-[35%]">{uiText.rich("Ui.text_67b5a0f0600ce9", { value1: () => (collaborator) })}</span>}
-                            {normType(proj.type) && <span className="text-[10px] text-text-muted shrink-0 hidden sm:inline">{normType(proj.type)}</span>}
-                          </Link>
-                        );
-                      })}
+                      <ProjectCreditRows credits={items} />
                     </div>
                   </div>
                 ))}

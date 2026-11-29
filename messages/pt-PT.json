@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "As minhas propostas",
     "allDetails": "Rever todos os dados e imagens"
+  },
+  "ProjectSeries": {
+    "heading": "Série e títulos individuais",
+    "explanation": "Filmes ou episódios podem ter títulos próprios e o mesmo ano. O número de temporada é opcional.",
+    "parent": "Pertence à série",
+    "standalone": "Série independente",
+    "unavailable": "Série indisponível",
+    "hasChildren": "Esta série já contém entradas. Reatribua-as individualmente.",
+    "viewSeries": "Ver série: {title}",
+    "episodeTitle": "Título do filme / episódio (opcional)",
+    "seasonOptional": "Número de temporada (opcional)",
+    "chooseEntry": "Escolha o filme, episódio ou ano de produção. Os créditos aplicam-se apenas a essa entrada.",
+    "unknownYear": "Ano por definir",
+    "production": "Produção sem título individual",
+    "season": "Temporada {number}",
+    "current": "Esta entrada",
+    "addEntry": "Adicionar filme / episódio / ano",
+    "manage": "Gerir série e entradas",
+    "preserve": "O agrupamento é reversível. Créditos, permissões de imagem e ligações são preservados.",
+    "invalid": "Verifique a série, o título individual e a temporada opcional.",
+    "changed": "A série foi alterada. Recarregue e verifique o agrupamento."
   }
 }

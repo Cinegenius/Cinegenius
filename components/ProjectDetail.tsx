@@ -1,4 +1,6 @@
 "use client";
+import ProjectSeriesPanel from "@/components/ProjectSeriesPanel";
+import type { ProjectSeries } from "@/lib/project-series";
 
 import { TranslatedText } from "@/components/ContentTranslation";
 
@@ -225,6 +227,7 @@ export default function ProjectDetail({
   userPositions = [],
   userProfile = null,
   isAdmin: initialIsAdmin = false,
+  series = null, initialEditing = false,
 }: {
   project: Project;
   credits: Credit[];
@@ -234,6 +237,7 @@ export default function ProjectDetail({
   userPositions?: string[];
   userProfile?: { display_name: string | null; avatar_url: string | null } | null;
   isAdmin?: boolean;
+  series?: ProjectSeries | null; initialEditing?: boolean;
 }) {
   const uiFormattingLocale = useLocale();
 
@@ -289,7 +293,7 @@ export default function ProjectDetail({
   const [showJoin, setShowJoin] = useState(false);
 
   // Header edit
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(initialIsAdmin && initialEditing);
   const [editForm, setEditForm] = useState({
     title:              project.title,
     year:               project.year ? String(project.year) : "",
@@ -541,6 +545,8 @@ export default function ProjectDetail({
         )}
         {draftError && <p role="alert" className="mb-5 text-sm text-red-400">{draftError}</p>}
 
+        {series && <ProjectSeriesPanel series={series} projectId={project.id} admin={isAdmin} />}
+
         {/* ════════ HEADER ════════ */}
         <div className="flex gap-8 mb-10 flex-col sm:flex-row">
           {project.poster_url && <div className="w-24 shrink-0 sm:w-40">
@@ -557,6 +563,7 @@ export default function ProjectDetail({
                       className="font-display text-3xl sm:text-4xl font-bold bg-bg-secondary border border-gold rounded-xl px-4 py-2 w-full focus:outline-none mb-3" />
                   : <h1 className="break-words font-display text-3xl sm:text-4xl font-bold text-text-primary mb-3 leading-tight">{project.title}</h1>
                 }
+                {series?.entries.find(entry => entry.id === project.id)?.episode_title && <p className="mb-3 text-lg text-text-secondary">{series.entries.find(entry => entry.id === project.id)?.episode_title}</p>}
                 <div className="flex items-center gap-2.5 flex-wrap mb-4">
                   {project.type && <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${typeColor}`}>{projectTypeLabel(project.type, uiText)}</span>}
                   {project.year && <span className="flex items-center gap-1.5 text-sm text-text-muted"><Calendar size={14} />{project.year}</span>}
@@ -578,8 +585,8 @@ export default function ProjectDetail({
               {(canManage || isAdmin) && !editing && (
                 <div className="flex max-w-full flex-wrap items-center gap-1">
                   {canManage && (
-                    <button onClick={() => setEditing(true)} aria-label={uiText("projects.editProject")} className="flex min-h-11 min-w-11 items-center justify-center p-2 text-text-muted hover:text-gold transition-colors">
-                      <Pencil size={15} />
+                    <button onClick={() => setEditing(true)} aria-label={uiText("projects.editProject")} className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-3 text-sm text-gold">
+                      <Pencil size={15} />{uiText("projects.editProject")}
                     </button>
                   )}
                   {isAdmin && (

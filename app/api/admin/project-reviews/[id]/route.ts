@@ -1,3 +1,4 @@
+import { seriesFields } from "@/lib/project-series";
 import { trustedMutationOrigin } from "@/lib/request-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
@@ -31,6 +32,15 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   }
   const patch = body.action === "edit" ? reviewProjectPatch(body.draftData) : {};
   if (!patch) return NextResponse.json({ error: t("System.m_0e4698bf4051") }, { status: 400 });
+  const series = seriesFields(draft.draft_data as Record<string, unknown>);
+  if (body.action === "approve" && !series) return NextResponse.json({ error: t("ProjectSeries.invalid") }, { status: 400 });
+  let parentRevision: string | null = null;
+  if (body.action === "approve" && series?.series_parent_id) {
+    const parent = await db.from("projects").select("updated_at").eq("id", series.series_parent_id).is("series_parent_id", null).maybeSingle();
+    if (parent.error) return NextResponse.json({ error: t("System.requestFailed") }, { status: 503 });
+    if (!parent.data) return NextResponse.json({ error: t("ProjectSeries.changed") }, { status: 409 });
+    parentRevision = parent.data.updated_at;
+  }
   const audit = await startAdminAudit({ actorUserId: admin.userId, action: body.action === "approve" ? "projects.approve" : `projects.review.${body.action}`,
     entityType: "project_draft", entityId: id, reason });
   if (!audit) return NextResponse.json({ error: t("System.requestFailed") }, { status: 503 });
@@ -39,6 +49,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     p_actor: admin.userId, p_draft_id: id, p_expected_updated_at: draft.updated_at, p_admin_audit: audit.id,
     p_fields: {
       ...placeWriteFields(typeof data.location === "string" && data.location.trim() ? data.location : typeof data.country === "string" ? data.country : "", data.selected_place_city_id),
+      series_parent_revision: parentRevision,
       title: data.title, type: data.type, year: data.year === "" || data.year == null ? null : Number(data.year),
       description: data.description || null, director: data.director || null, poster_url: data.poster_url || null, images: Array.isArray(data.images) ? data.images : [],
     }, p_metadata: projectDraftMetadata(data, id),

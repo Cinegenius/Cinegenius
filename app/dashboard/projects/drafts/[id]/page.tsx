@@ -1,4 +1,6 @@
 "use client";
+import ProjectSeriesFields from "@/components/ProjectSeriesFields";
+import { isSeriesProject } from "@/lib/project-series";
 
 import { useAuth } from "@clerk/nextjs";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
@@ -133,7 +135,7 @@ function ProjectDraftPreview({ id }: { id: string }) {
     finally { setBusy(false); }
   }
   const text = (key: string) => typeof data[key] === "string" || typeof data[key] === "number" ? String(data[key]) : "";
-  const change = (key: string, value: unknown) => setData(previous => ({ ...previous, [key]: value, ...(key === "productionCompany" ? { production_company: value } : {}) }));
+  const change = (key: string, value: unknown) => setData(previous => ({ ...previous, [key]: value, ...(key === "type" && !isSeriesProject(value) ? { series_parent_id: "", season_number: "", episode_title: "" } : {}), ...(key === "productionCompany" ? { production_company: value } : {}) }));
   const crew = Array.isArray(data.crew_entries) ? data.crew_entries.filter((entry): entry is { name: string; role: string } =>
     !!entry && typeof entry === "object" && typeof entry.name === "string" && typeof entry.role === "string") : [];
   const types = TYPES.includes(text("type")) || !text("type") ? TYPES : [text("type"), ...TYPES];
@@ -161,6 +163,8 @@ function ProjectDraftPreview({ id }: { id: string }) {
             <CountrySelect emptyLabel={t("Places.chooseCountry")} value={countryCode(text("country"))} onChange={value => change("country", value)} />
             <label className="min-w-0 text-sm text-text-secondary sm:col-span-2">{t("Ui.text_76caf76da0cfb2")}<textarea rows={5} value={text("description")} onChange={event => change("description", event.target.value)} className={`${inputClass} mt-1`} /></label>
           </fieldset> : text("description") && <p className="mt-5 whitespace-pre-wrap break-words text-sm leading-relaxed text-text-secondary">{text("description")}</p>}
+          {editing && !draft.source_project_id && <div className="mt-4"><ProjectSeriesFields type={text("type")} value={data} disabled={busy} onChange={patch => setData(previous => ({ ...previous, ...patch }))} /></div>}
+          {!editing && text("episode_title") && <p className="mt-3 text-sm">{t("ProjectSeries.episodeTitle")}: {text("episode_title")}</p>}
           {crew.length > 0 && <section className="mt-6"><h2 className="mb-3 text-sm font-semibold text-text-primary">{t("projects.colCrew")}</h2><ul className="space-y-3">{crew.map((entry, index) => <li key={index} className="min-w-0 text-sm text-text-secondary">
             {editing ? <div className="grid min-w-0 gap-2 sm:grid-cols-2"><input aria-label={t("profile.fieldName")} value={entry.name} className={inputClass} onChange={event => change("crew_entries", crew.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} /><RoleDropdown value={entry.role} onChange={role => change("crew_entries", crew.map((item, i) => i === index ? { ...item, role } : item))} options={ROLES} /></div> : <>{entry.name} · {entry.role}</>}
           </li>)}</ul></section>}

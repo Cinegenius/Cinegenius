@@ -2,7 +2,7 @@
 
 Markus verlangt vor dem Serien-/Jahresumbau einen verpflichtenden Admin-Prüfweg für neue Projekte sowie Bearbeiten, Rückfragen und Löschen. Dieser Kandidat ist umgesetzt und mit 253 kombinierten Fällen, finalen 8 API-/6 SQL-Fällen, 27 kontrollierten Browserfällen, Design22, i18n17 und vollständigem Next-/TypeScript-Build geprüft; noch nicht veröffentlicht. Einreichen bleibt privat, „Meine Einreichungen“ zeigt Rückmeldungen, administrative Aktionen benötigen aktuelle Fassung und Begründung. Vorheriger veröffentlichter Schutz privater Fremdnamen bleibt erhalten. [Prüfbericht](test-reports/project-review-2026-11-29.md).
 
-Danach weiterhin offen: gemeinsame Serienseite statt mehrfacher Jahrestitel; Staffeln/Produktionsjahre und persönliche Mitwirkungsjahre auseinanderhalten; administrative Gruppierung vorhandener Einträge mit Erhalt von Credits, Medienrechten und Links. Keine bestehende Serie automatisch zusammenführen. Der native Teams-Resume bleibt der separate vorrangige APP-Fehler.
+Der Folgeauftrag für Serien ist inzwischen als Kandidat umgesetzt: eine Serienzeile, einzelne benannte Filme/Folgen pro Jahr, freiwillige Staffelnummer und administrative umkehrbare Zuordnung. Neue Einträge bleiben in der Prüfung; eigene Mitwirkungsjahre und alte URLs/Credits/Medienrechte bleiben erhalten. Zusätzlich beschrifteter Bearbeiten-Knopf direkt in Admin → Projekte für alte Projekte. Vollständiger Next-/TypeScript-Build und gezieltes Lint bestanden; keine Produktivzuordnung oder Veröffentlichung. [Serienbericht](test-reports/project-series-2026-11-29.md). Der native Teams-Resume bleibt der separate vorrangige APP-Fehler.
 
 ## Nachtrag 29. November · Teams-Titel mittig, ruhiger Übergang · veröffentlicht
 

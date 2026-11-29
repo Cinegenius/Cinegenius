@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "我的提交",
     "allDetails": "查看所有资料和图片"
+  },
+  "ProjectSeries": {
+    "heading": "系列与单独作品",
+    "explanation": "电影或单集可以有独立标题，也可在同一年制作。季数为选填。",
+    "parent": "所属系列",
+    "standalone": "独立系列",
+    "unavailable": "系列不可用",
+    "hasChildren": "此系列已有作品，请逐一重新分组。",
+    "viewSeries": "查看系列：{title}",
+    "episodeTitle": "电影／单集标题（选填）",
+    "seasonOptional": "季数（选填）",
+    "chooseEntry": "选择电影、单集或制作年份。参与记录仅适用于该作品。",
+    "unknownYear": "年份未定",
+    "production": "无独立标题的制作记录",
+    "season": "第 {number} 季",
+    "current": "当前作品",
+    "addEntry": "添加电影／单集／年份",
+    "manage": "管理系列与作品",
+    "preserve": "分组可以撤销。参与记录、图片授权与原有链接均会保留。",
+    "invalid": "请检查系列、单独标题与选填的季数。",
+    "changed": "系列已更改。请重新加载并检查分组。"
   }
 }

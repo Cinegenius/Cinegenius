@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "Moje podání",
     "allDetails": "Zkontrolovat všechny údaje a obrázky"
+  },
+  "ProjectSeries": {
+    "heading": "Seriál a jednotlivé tituly",
+    "explanation": "Filmy či epizody mohou mít vlastní názvy a stejný rok. Číslo řady je volitelné.",
+    "parent": "Patří k seriálu",
+    "standalone": "Samostatný seriál",
+    "unavailable": "Seriál není dostupný",
+    "hasChildren": "Tento seriál již obsahuje záznamy. Přeřaďte je jednotlivě.",
+    "viewSeries": "Zobrazit seriál: {title}",
+    "episodeTitle": "Název filmu / epizody (volitelné)",
+    "seasonOptional": "Číslo řady (volitelné)",
+    "chooseEntry": "Vyberte film, epizodu nebo rok výroby. Účast platí pouze pro daný záznam.",
+    "unknownYear": "Rok zatím neurčen",
+    "production": "Produkce bez samostatného názvu",
+    "season": "Řada {number}",
+    "current": "Tento záznam",
+    "addEntry": "Přidat film / epizodu / rok",
+    "manage": "Spravovat seriál a záznamy",
+    "preserve": "Seskupení lze vrátit. Účast, práva k obrázkům a původní odkazy zůstanou zachovány.",
+    "invalid": "Zkontrolujte seriál, jednotlivý název a volitelnou řadu.",
+    "changed": "Seriál se změnil. Načtěte jej znovu a zkontrolujte seskupení."
   }
 }

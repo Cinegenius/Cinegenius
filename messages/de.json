@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "Meine Einreichungen",
     "allDetails": "Alle Angaben und Bilder prüfen"
+  },
+  "ProjectSeries": {
+    "heading": "Serie und Einzelteile",
+    "explanation": "Einzelne Filme oder Folgen können eigene Titel und dasselbe Jahr haben. Eine Staffelnummer ist freiwillig.",
+    "parent": "Gehört zur Serie",
+    "standalone": "Eigenständige Serie",
+    "unavailable": "Serie nicht verfügbar",
+    "hasChildren": "Diese Serie enthält bereits Teile. Ordne die Teile einzeln neu zu.",
+    "viewSeries": "Serie ansehen: {title}",
+    "episodeTitle": "Titel des Films / der Folge (optional)",
+    "seasonOptional": "Staffelnummer (optional)",
+    "chooseEntry": "Wähle den Film, die Folge oder das Produktionsjahr. Mitwirkungen gelten nur für den jeweiligen Eintrag.",
+    "unknownYear": "Jahr noch offen",
+    "production": "Produktion ohne Einzeltitel",
+    "season": "Staffel {number}",
+    "current": "Dieser Eintrag",
+    "addEntry": "Film / Folge / Jahr ergänzen",
+    "manage": "Serie und Teile verwalten",
+    "preserve": "Zuordnungen sind umkehrbar. Mitwirkungen, Bilderrechte und bisherige Links bleiben erhalten.",
+    "invalid": "Bitte Serienzuordnung, Einzeltitel und optionale Staffel prüfen.",
+    "changed": "Die Serie wurde inzwischen geändert. Neu laden und Zuordnung prüfen."
   }
 }

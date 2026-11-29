@@ -1,3 +1,4 @@
+import { getProjectSeries } from "@/lib/project-series-server";
 import { projectTypeLabel } from "@/lib/project-type-labels";
 import { getTranslations } from "next-intl/server";
 import { visibleLinkedProfileIds } from "@/lib/linked-profile-access";
@@ -83,9 +84,10 @@ export async function generateMetadata({
 }
 
 export default async function ProjectPage({
-  params,
+  params, searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ edit?: string }>;
 }) {
   const { id } = await params;
   const [{ userId }, isAdmin] = await Promise.all([auth(), isAdminSession()]);
@@ -93,6 +95,7 @@ export default async function ProjectPage({
   if (!data) notFound();
   const myRawCredit = data.credits.find((c) => c.user_id && c.user_id === userId) ?? null;
   const publicProject = toPublicProjectRecord(data.project);
+  const [series, search] = await Promise.all([getProjectSeries(data.project), searchParams]);
   const displayCredits = data.credits.map((credit) => ({
     id: credit.id,
     role: credit.role,
@@ -129,6 +132,8 @@ export default async function ProjectPage({
       userPositions={roleOptions}
       userProfile={userProfile}
       isAdmin={isAdmin}
+      series={series}
+      initialEditing={isAdmin && search.edit === "1"}
     />
   );
 }

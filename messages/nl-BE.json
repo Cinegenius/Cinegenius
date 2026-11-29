@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "Mijn inzendingen",
     "allDetails": "Alle gegevens en afbeeldingen controleren"
+  },
+  "ProjectSeries": {
+    "heading": "Serie en afzonderlijke titels",
+    "explanation": "Films of afleveringen kunnen eigen titels hebben en hetzelfde jaar delen. Een seizoennummer is optioneel.",
+    "parent": "Onderdeel van serie",
+    "standalone": "Zelfstandige serie",
+    "unavailable": "Serie niet beschikbaar",
+    "hasChildren": "Deze serie bevat al onderdelen. Wijs die afzonderlijk opnieuw toe.",
+    "viewSeries": "Serie bekijken: {title}",
+    "episodeTitle": "Film- / afleveringstitel (optioneel)",
+    "seasonOptional": "Seizoennummer (optioneel)",
+    "chooseEntry": "Kies de film, aflevering of het productiejaar. Credits gelden alleen voor dat onderdeel.",
+    "unknownYear": "Jaar nog onbekend",
+    "production": "Productie zonder afzonderlijke titel",
+    "season": "Seizoen {number}",
+    "current": "Dit onderdeel",
+    "addEntry": "Film / aflevering / jaar toevoegen",
+    "manage": "Serie en onderdelen beheren",
+    "preserve": "Groeperen is omkeerbaar. Credits, beeldrechten en bestaande links blijven behouden.",
+    "invalid": "Controleer de serie, afzonderlijke titel en het optionele seizoen.",
+    "changed": "De serie is gewijzigd. Laad opnieuw en controleer de groepering."
   }
 }

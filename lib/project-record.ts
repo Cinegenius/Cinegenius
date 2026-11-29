@@ -1,7 +1,7 @@
 import { publicProjectMedia } from "@/lib/project-media-rights";
 /** Columns guaranteed by supabase/migrations/projects.sql and project_drafts.sql. */
 export const PROJECT_RECORD_COLUMNS =
-  "id, title, year, type, description, director, poster_url, images, created_by, created_at, updated_at, metadata";
+  "id, title, year, type, description, director, poster_url, images, created_by, created_at, updated_at, metadata, series_parent_id, season_number, episode_title";
 
 /** Optional detail fields are kept in projects.metadata for schema compatibility. */
 export const PROJECT_DETAIL_METADATA_FIELDS = [
@@ -46,6 +46,9 @@ export type ProjectRecord = {
   created_at: string | null;
   updated_at: string | null;
   metadata: unknown;
+  series_parent_id?: string | null;
+  season_number?: number | null;
+  episode_title?: string | null;
   alt_title?: string | null;
   verified?: boolean | null;
   status?: string | null;

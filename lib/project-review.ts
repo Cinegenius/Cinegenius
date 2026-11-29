@@ -1,3 +1,4 @@
+import { seriesFields } from "@/lib/project-series";
 export const PROJECT_REVIEW_COLUMNS = "id, user_id, source_project_id, published_project_id, draft_data, created_at, updated_at, review_status, review_feedback, submitted_at";
 export type ProjectReviewDraft = {
   id: string; user_id: string; source_project_id: string | null; published_project_id: string | null;
@@ -18,5 +19,6 @@ export function reviewProjectPatch(input: unknown): Record<string, unknown> | nu
   if (!patch.title || !patch.type) return null;
   const year = value.year === "" || value.year == null ? null : Number(value.year);
   if (year !== null && (!Number.isInteger(year) || year < 1800 || year > new Date().getFullYear() + 10)) return null;
-  return { ...patch, year };
+  const series = seriesFields({ ...value, type: patch.type });
+  return series ? { ...patch, year, ...series } : null;
 }

@@ -356,6 +356,7 @@ export interface ProjectMetadata {
 }
 
 export interface ProjectCredit {
+  series?: import("./project-series").SeriesEntry | null;
   id: string;
   role: string;
   project_id: string;
@@ -366,6 +367,7 @@ export interface ProjectCredit {
     type: string | null;
     director: string | null;
     poster_url: string | null;
+    series_parent_id?: string | null; season_number?: number | null; episode_title?: string | null;
     metadata?: ProjectMetadata | null;
   } | null;
 }

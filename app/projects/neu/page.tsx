@@ -1,4 +1,6 @@
 "use client";
+import ProjectSeriesFields from "@/components/ProjectSeriesFields";
+import { isSeriesProject, type SeriesEntry } from "@/lib/project-series";
 import { CountrySelect } from "@/components/BrowseGeography";
 import { projectTypeLabel } from "@/lib/project-type-labels";
 import { useFormRouter as useRouter } from "@/lib/use-form-router";
@@ -38,7 +40,7 @@ type ExistingProject = {
   type: string | null;
   director: string | null;
   poster_url: string | null;
-  verified?: boolean;
+  verified?: boolean; series_years?: string;
 };
 
 export default function NeuesProjektPage() {
@@ -130,6 +132,7 @@ export default function NeuesProjektPage() {
     myRole: "",
     productionCompany: "",
     country: "",
+    series_parent_id: "", season_number: "", episode_title: "",
   });
 
   // Team members (ghost profiles)
@@ -160,6 +163,19 @@ export default function NeuesProjektPage() {
     restore: (draft) => { if (draft.requestKey) setRequestKey(draft.requestKey); setForm(draft.form); setTeamMembers(draft.teamMembers); setMemberName(draft.memberName); setMemberRole(draft.memberRole); setShowCreate(true); },
   });
 
+  useEffect(() => {
+    if (!projectDraft.loaded || showCreate || form.title) return;
+    const id = new URLSearchParams(window.location.search).get("series");
+    if (!id) return;
+    const controller = new AbortController();
+    fetch("/api/project-series", { signal: controller.signal }).then(async response => {
+      if (!response.ok) throw Error(); const data = await response.json();
+      const root = data.entries.find((entry: SeriesEntry) => entry.id === id && !entry.series_parent_id);
+      if (root && !controller.signal.aborted) { setForm(previous => ({ ...previous, title: root.title, type: "Serie", series_parent_id: root.id })); setShowCreate(true); }
+    }).catch(() => { if (!controller.signal.aborted) setSearchError(uiText("System.requestFailed")); });
+    return () => controller.abort();
+  }, [projectDraft.loaded, showCreate, form.title, uiText]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!projectDraft.loaded) return;
@@ -179,6 +195,9 @@ export default function NeuesProjektPage() {
           myRole: form.myRole.trim() || null,
           productionCompany: form.productionCompany.trim() || null,
           country: form.country || null,
+          series_parent_id: isSeriesProject(form.type) ? form.series_parent_id || null : null,
+          season_number: isSeriesProject(form.type) ? form.season_number || null : null,
+          episode_title: isSeriesProject(form.type) ? form.episode_title || null : null,
           crew_entries: teamMembers.map((member) => ({
             name: member.name,
             role: member.role,
@@ -240,7 +259,7 @@ export default function NeuesProjektPage() {
                   {results.map((p) => (
                     <button
                       key={p.id}
-                      onClick={() => { setJoinTarget(p); setJoining(p.id); }}
+                      onClick={() => { if (isSeriesProject(p.type)) { router.push(`/projects/${p.id}`); return; } setJoinTarget(p); setJoining(p.id); }}
                       className="w-full flex items-center gap-3 px-4 py-3 border-b border-border last:border-b-0 hover:bg-bg-elevated transition-colors text-left group"
                     >
                       <div className="w-8 h-12 rounded bg-bg-elevated border border-border shrink-0 flex items-center justify-center overflow-hidden">
@@ -259,7 +278,7 @@ export default function NeuesProjektPage() {
                           )}
                         </div>
                         <span className="text-xs text-text-muted">
-                          {[p.type ? projectTypeLabel(p.type, uiText) : p.type, p.year, p.director].filter(Boolean).join(" · ")}
+                          {[p.type ? projectTypeLabel(p.type, uiText) : p.type, p.series_years || p.year, p.director].filter(Boolean).join(" · ")}
                         </span>
                       </div>
                       <ChevronRight size={14} className="text-text-muted group-hover:text-gold transition-colors shrink-0" />
@@ -354,6 +373,7 @@ export default function NeuesProjektPage() {
               </div>
 
               <FormDraftStatus draft={projectDraft} /><form onSubmit={handleSubmit} className="space-y-5">
+              <ProjectSeriesFields type={form.type} value={form} disabled={saving} onChange={patch => setForm(previous => ({ ...previous, ...patch }))} />
                 <div>
                   <label className="block text-xs font-semibold text-text-secondary uppercase tracking-widest mb-2">{uiText.rich("Ui.text_021a7d57480275", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</label>
                   <input

@@ -1,3 +1,4 @@
+import { seriesFields } from "@/lib/project-series";
 import { isConfiguredAdmin, validateAdminReason } from "@/lib/admin-policy";
 import { startAdminAudit, finishAdminAudit } from "@/lib/admin-audit";
 import { placeWriteFields } from "@/lib/places/catalog";
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (typeof data.type !== "string" || !data.type.trim()) {
     return NextResponse.json({ error: tResponse('System.m_af547b8a0b13') }, { status: 400 });
   }
+  if (!draft.source_project_id && !seriesFields(data)) return NextResponse.json({ error: tResponse("ProjectSeries.invalid") }, { status: 400 });
   const parsedYear = data.year == null || data.year === "" ? null : Number(data.year);
   if (title.length > 500 || data.type.length > 500 || (parsedYear !== null && (!Number.isInteger(parsedYear) || parsedYear < 1800 || parsedYear > new Date().getFullYear() + 10))) {
     return NextResponse.json({ error: tResponse("System.m_0e4698bf4051") }, { status: 400 });

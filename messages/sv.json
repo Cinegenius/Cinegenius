@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "Mina inskickade projekt",
     "allDetails": "Granska alla uppgifter och bilder"
+  },
+  "ProjectSeries": {
+    "heading": "Serie och enskilda titlar",
+    "explanation": "Filmer eller avsnitt kan ha egna titlar och samma år. Säsongsnummer är valfria.",
+    "parent": "Tillhör serie",
+    "standalone": "Fristående serie",
+    "unavailable": "Serien är inte tillgänglig",
+    "hasChildren": "Serien innehåller redan poster. Flytta dem en i taget.",
+    "viewSeries": "Visa serie: {title}",
+    "episodeTitle": "Film- / avsnittstitel (valfritt)",
+    "seasonOptional": "Säsongsnummer (valfritt)",
+    "chooseEntry": "Välj film, avsnitt eller produktionsår. Medverkan gäller endast den posten.",
+    "unknownYear": "År ej angivet",
+    "production": "Produktion utan egen titel",
+    "season": "Säsong {number}",
+    "current": "Denna post",
+    "addEntry": "Lägg till film / avsnitt / år",
+    "manage": "Hantera serie och poster",
+    "preserve": "Grupperingen kan ångras. Medverkan, bildrättigheter och befintliga länkar bevaras.",
+    "invalid": "Kontrollera serie, enskild titel och valfri säsong.",
+    "changed": "Serien har ändrats. Ladda om och kontrollera grupperingen."
   }
 }

@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "Beküldéseim",
     "allDetails": "Minden adat és kép ellenőrzése"
+  },
+  "ProjectSeries": {
+    "heading": "Sorozat és egyedi címek",
+    "explanation": "A filmeknek vagy epizódoknak lehet saját címük és azonos évük. Az évadszám nem kötelező.",
+    "parent": "Ehhez a sorozathoz tartozik",
+    "standalone": "Önálló sorozat",
+    "unavailable": "A sorozat nem érhető el",
+    "hasChildren": "Ez a sorozat már tartalmaz bejegyzéseket. Egyenként rendeld át őket.",
+    "viewSeries": "Sorozat megtekintése: {title}",
+    "episodeTitle": "Film / epizód címe (nem kötelező)",
+    "seasonOptional": "Évadszám (nem kötelező)",
+    "chooseEntry": "Válaszd ki a filmet, epizódot vagy gyártási évet. A közreműködés csak erre a bejegyzésre vonatkozik.",
+    "unknownYear": "Az év még nincs megadva",
+    "production": "Egyedi cím nélküli produkció",
+    "season": "{number}. évad",
+    "current": "Ez a bejegyzés",
+    "addEntry": "Film / epizód / év hozzáadása",
+    "manage": "Sorozat és bejegyzések kezelése",
+    "preserve": "A csoportosítás visszavonható. A közreműködések, képjogok és hivatkozások megmaradnak.",
+    "invalid": "Ellenőrizd a sorozatot, az egyedi címet és az opcionális évadot.",
+    "changed": "A sorozat megváltozott. Töltsd be újra, és ellenőrizd a csoportosítást."
   }
 }

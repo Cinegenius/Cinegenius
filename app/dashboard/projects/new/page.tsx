@@ -1,4 +1,6 @@
 "use client";
+import ProjectSeriesFields from "@/components/ProjectSeriesFields";
+import { isSeriesProject } from "@/lib/project-series";
 
 import PlaceField from "@/components/PlaceField";
 import { useFormRouter as useRouter } from "@/lib/use-form-router";
@@ -244,7 +246,7 @@ export default function NewProjectPage() {
   const [form, setForm] = useState({
     title: "", type: "", year: "", director: "", myRole: "",
     genre: "", productionCompany: "", location: "", selected_place_city_id: "", description: "",
-    poster_url: "", link: "",
+    poster_url: "", link: "", series_parent_id: "", season_number: "", episode_title: "",
   });
 
   // Linked entities
@@ -336,6 +338,9 @@ export default function NewProjectPage() {
           requestKey,
           title: form.title,
           type: form.type || null,
+          series_parent_id: isSeriesProject(form.type) ? form.series_parent_id || null : null,
+          season_number: isSeriesProject(form.type) ? form.season_number || null : null,
+          episode_title: isSeriesProject(form.type) ? form.episode_title || null : null,
           year: form.year || null,
           director: form.director || null,
           myRole: form.myRole || null,
@@ -384,6 +389,7 @@ export default function NewProjectPage() {
         </div>
 
         <FormDraftStatus draft={projectDraft} /><form onSubmit={handleSubmit} className="space-y-5">
+          <ProjectSeriesFields type={form.type} value={form} disabled={saving} onChange={patch => setForm(previous => ({ ...previous, ...patch }))} />
 
           {/* Produktionsart */}
           <div>

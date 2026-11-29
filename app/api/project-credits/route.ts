@@ -1,3 +1,4 @@
+import { withProjectSeries } from "@/lib/project-series-server";
 import { publicProjectCredits } from "@/lib/project-media-rights";
 import { auth } from "@clerk/nextjs/server";
 import { canViewProfile } from "@/lib/trust";
@@ -143,10 +144,10 @@ export async function GET(req: NextRequest) {
 
   const { data: credits, error } = await db
     .from("project_credits")
-    .select("id, role, created_at, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by)")
+    .select("id, role, created_at, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by, series_parent_id, season_number, episode_title)")
     .eq("user_id", user_id)
     .order("created_at", { ascending: false });
 
   if (error) return NextResponse.json({ error: tResponse('System.requestFailed') }, { status: 500 });
-  return NextResponse.json({ credits: publicProjectCredits(credits ?? []) });
+  return NextResponse.json({ credits: await withProjectSeries(publicProjectCredits(credits ?? [])) });
 }

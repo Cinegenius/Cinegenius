@@ -1,4 +1,5 @@
 "use client";
+import ProjectCreditRows, { type FilmCredit } from "@/components/ProjectCreditRows";
 import { formatOfferAmount } from "@/lib/currency";
 
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
@@ -12,7 +13,7 @@ import {
   MessageSquare, ChevronRight, Users, Loader2,
   Lock,
   ExternalLink, Globe, Plane, Play, Quote, Pencil, Trash2,
-  AtSign, PlayCircle, Video, Clapperboard, Calendar,
+  AtSign, PlayCircle, Video, Clapperboard,
   Camera, Award, DollarSign,
 } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
@@ -89,14 +90,7 @@ function getEmbedUrl(url: string): string | null {
   return null;
 }
 
-const filmTypeColors: Record<string, string> = {
-  Spielfilm:    "bg-purple-500/10 border-purple-500/20 text-purple-400",
-  Kurzfilm:     "bg-blue-500/10 border-blue-500/20 text-blue-400",
-  Serie:        "bg-emerald-500/10 border-emerald-500/20 text-emerald-400",
-  Dokumentation:"bg-amber-500/10 border-amber-500/20 text-amber-400",
-  Werbefilm:    "bg-rose-500/10 border-rose-500/20 text-rose-400",
-  Musikvideo:   "bg-fuchsia-500/10 border-fuchsia-500/20 text-fuchsia-400",
-};
+
 
 type Recommendation = {
   id: string;
@@ -148,11 +142,7 @@ export default function CreatorDetail({
   const [lightboxIdx, setLightboxIdx] = useGallerySelection(creator.portfolio_images ?? []);
   const totalPortfolio = creator.portfolio_images?.length ?? 0;
 
-  type ProjectCredit = {
-    id: string; role: string; project_id: string;
-    projects: { id: string; title: string; year: number | null; type: string | null; director: string | null; poster_url: string | null };
-  };
-  const [projectCredits, setProjectCredits] = useState<ProjectCredit[]>([]);
+  const [projectCredits, setProjectCredits] = useState<FilmCredit[]>([]);
 
   useEffect(() => {
     fetch(`/api/project-credits?user_id=${creator.id}`)
@@ -420,41 +410,7 @@ export default function CreatorDetail({
               <section>
                 <SectionTitle icon={Clapperboard}>{uiText("profile.sectionFilmography")}</SectionTitle>
                 <div className="space-y-2">
-                  {[...projectCredits]
-                    .sort((a, b) => (b.projects?.year ?? 0) - (a.projects?.year ?? 0))
-                    .map((credit) => {
-                      const [roleLabel, collaborator] = credit.role?.split("||") ?? ["", ""];
-                      const typeClass = filmTypeColors[credit.projects?.type ?? ""] ?? "bg-bg-secondary border-border text-text-muted";
-                      return (
-                        <Link
-                          key={credit.id}
-                          href={`/projects/${credit.project_id}`}
-                          className="flex items-center gap-4 p-4 bg-bg-secondary border border-border rounded-xl hover:border-gold/30 transition-colors group"
-                        >
-                          <div className="w-12 text-center shrink-0">
-                            <span className="text-sm font-bold text-gold">{credit.projects?.year ?? "—"}</span>
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-semibold text-sm text-text-primary group-hover:text-gold transition-colors">
-                                {credit.projects?.title}
-                              </span>
-                              {credit.projects?.type && (
-                                <span className={`px-2 py-0.5 text-[10px] font-semibold rounded-full border ${typeClass}`}>
-                                  {credit.projects.type}
-                                </span>
-                              )}
-                            </div>
-                            <div className="text-xs text-text-muted mt-0.5 flex items-center gap-2">
-                              <span>{roleLabel}</span>
-                              {collaborator && <>{uiText.rich("Ui.text_819bd4bbf6cc4a", { part1: chunks => (<span>{chunks}</span>), value3: () => (collaborator), part2: chunks => (<span>{chunks}</span>) })}</>}
-                              {credit.projects?.director && <>{uiText.rich("Ui.text_38432540914b27", { part1: chunks => (<span>{chunks}</span>), value3: () => (credit.projects.director), part2: chunks => (<span>{chunks}</span>) })}</>}
-                            </div>
-                          </div>
-                          <Calendar size={14} className="text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
-                        </Link>
-                      );
-                    })}
+                  <ProjectCreditRows credits={projectCredits} />
                 </div>
               </section>
             )}

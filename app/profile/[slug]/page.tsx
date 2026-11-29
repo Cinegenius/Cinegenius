@@ -1,3 +1,4 @@
+import { withProjectSeries } from "@/lib/project-series-server";
 import { listingCurrency } from "@/lib/currency";
 import { occupationFormFromCrew, type OccupationForm } from "@/lib/occupation-form";
 import { profileAccessFor, filterPublicListings } from "@/lib/profile-privacy-server";
@@ -129,13 +130,13 @@ export async function generateMetadata(
 async function getProjectCredits(userId: string): Promise<ProjectCredit[]> {
   const { data, error } = await db
     .from("project_credits")
-    .select("id, role, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by)")
+    .select("id, role, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by, series_parent_id, season_number, episode_title)")
     .eq("user_id", userId)
     .order("created_at", { ascending: false })
     .limit(50);
   if (error || !data) return [];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return publicProjectCredits(data) as any;
+  return await withProjectSeries(publicProjectCredits(data)) as any;
 }
 
 function getExternalProfiles(userId: string): Promise<ExternalProfileRow[]> {

@@ -23,7 +23,7 @@ export default function ProjectBrowseResults({ projects, view }: {
     <ul className="browse-directory__items" role="list">
       {projects.map(project => <li key={project.id} className={view === "grid" ? "browse-card" : undefined}>
         <Link href={`/projects/${project.id}`} className="browse-directory__row">
-          <span className="browse-directory__year"><span className="sr-only">{t("colYear")}: </span>{project.year ?? "—"}</span>
+          <span className="browse-directory__year"><span className="sr-only">{t("colYear")}: </span>{project.series_years || project.year || "—"}</span>
           <div className="browse-directory__identity">
             <span className={`browse-directory__poster ${project.poster_url ? "" : "browse-directory__poster--empty"}`}>
               {project.poster_url
@@ -33,7 +33,7 @@ export default function ProjectBrowseResults({ projects, view }: {
             <div className="min-w-0">
               <h2 className="browse-directory__title">{project.title}</h2>
               <p className="browse-directory__facts">
-                {project.year !== null && <span>{project.year}</span>}
+                {project.year !== null && <span>{project.series_years || project.year}</span>}
                 {project.type && <span>{projectTypeLabel(project.type, ui)}</span>}
               </p>
             </div>
@@ -44,7 +44,7 @@ export default function ProjectBrowseResults({ projects, view }: {
               {project.director ? <><span className="browse-directory__director-label">{t("colDirector")}: </span>{project.director}</> : "—"}
             </span>
             <span className={`browse-directory__credits ${project.crew_count ? "" : "browse-directory__credits--empty"}`} title={t("creditsCountHint")}>
-              {project.crew_count ? t("creditCount", { count: project.crew_count }) : "—"}
+              {project.crew_count ? (project.series_years ? `${t("colCrew")}: ${project.crew_count}` : t("creditCount", { count: project.crew_count })) : "—"}
             </span>
           </div>
         </Link>

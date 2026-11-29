@@ -53,11 +53,11 @@ export default function NativeProjectResults({ projects, view }: { projects: Bro
             <div className={styles.metadata}>
             {project.type && <span className={styles.type}><Icon size={14} aria-hidden="true" /><span>{projectTypeLabel(project.type, ui)}</span></span>}
             {(project.year !== null || country) && <span className={styles.facts}>
-              {project.year !== null && <span><span className={styles.srOnly}>{t("colYear")}: </span>{project.year}</span>}
+              {project.year !== null && <span><span className={styles.srOnly}>{t("colYear")}: </span>{project.series_years || project.year}</span>}
               {country && <span>{ui.has(`CountryNames.${country}`) ? ui(`CountryNames.${country}`) : country}</span>}
             </span>}
             {project.director && <span className={styles.director}><span className={styles.label}>{t("colDirector")}: </span>{project.director}</span>}
-            {project.crew_count > 0 && <span className={styles.credits} title={t("creditsCountHint")}>{t("creditCount", { count: project.crew_count })}</span>}
+            {project.crew_count > 0 && <span className={styles.credits} title={t("creditsCountHint")}>{(project.series_years ? `${t("colCrew")}: ${project.crew_count}` : t("creditCount", { count: project.crew_count }))}</span>}
             </div>
           </div>
         </Link>

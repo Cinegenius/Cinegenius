@@ -14273,5 +14273,26 @@
     },
     "mySubmissions": "My submissions",
     "allDetails": "Review all details and images"
+  },
+  "ProjectSeries": {
+    "heading": "Series and individual titles",
+    "explanation": "Films or episodes can have their own titles and share a year. Season numbers are optional.",
+    "parent": "Part of series",
+    "standalone": "Standalone series",
+    "unavailable": "Series unavailable",
+    "hasChildren": "This series already contains entries. Reassign its entries individually.",
+    "viewSeries": "View series: {title}",
+    "episodeTitle": "Film / episode title (optional)",
+    "seasonOptional": "Season number (optional)",
+    "chooseEntry": "Choose the film, episode or production year. Credits apply only to that entry.",
+    "unknownYear": "Year not yet set",
+    "production": "Production without individual title",
+    "season": "Season {number}",
+    "current": "This entry",
+    "addEntry": "Add film / episode / year",
+    "manage": "Manage series and entries",
+    "preserve": "Grouping is reversible. Credits, image permissions and existing links are preserved.",
+    "invalid": "Check the series, individual title and optional season.",
+    "changed": "The series has changed. Reload and check the grouping."
   }
 }

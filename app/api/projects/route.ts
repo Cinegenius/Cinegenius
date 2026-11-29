@@ -1,3 +1,4 @@
+import { searchGroupedProjects } from "@/lib/project-search-server";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
@@ -38,20 +39,10 @@ export async function GET(req: NextRequest) {
     return privateNoStoreJson({ projects: [...ownProjects.values()] });
   }
 
-  let query = db
-    .from("projects")
-    .select("id, title, year, type, director, poster_url, metadata, created_by")
-    .order("year", { ascending: false })
-    .limit(limit);
+  try {
+    return privateNoStoreJson({ projects: await searchGroupedProjects(q, limit) });
+  } catch { return privateNoStoreJson({ error: tResponse("System.requestFailed") }, 503); }
 
-  if (q) {
-    const term = q.slice(0, 150).replace(/[%,()"\\_*]/g, " ").trim();
-    if (term) query = query.or(`title.ilike.%${term}%,metadata->project_details->>alt_title.ilike.%${term}%`);
-  }
-
-  const { data, error } = await query;
-  if (error) return NextResponse.json({ error: tResponse('System.requestFailed') }, { status: 500 });
-  return NextResponse.json({ projects: (data ?? []).map(project => publicProjectMedia(project)) }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
 }
 
 // POST /api/projects — create a private draft; publication is a separate action.
