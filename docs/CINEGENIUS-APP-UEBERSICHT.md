@@ -1,3 +1,7 @@
+## Gemeinsame Startseiten-Crew · 29. November 2026 · geprüft, noch nicht veröffentlicht
+
+Der Websitekandidat mischt die Crew landesweit ohne zusätzlichen Stadt-/Regionsvorrang. Ältere und neuere Profile haben dieselben Chancen; freiwillige Teilnahme und Sichtbarkeitsregeln bleiben erhalten. Die eingebettete Startseite nutzt dieselbe Auswahl. Native Smart-/Verzeichnislisten, Work, Android-Vorbereitung und gespeicherte Gerätedaten werden dadurch nicht geändert. 68 gezielte Auswahl-/Datenschutz-/Serverrenderingfälle und sechs lesende Aufrufe des lokalen Kandidaten am aktuellen Bestand bestanden. Keine neue native Fassung oder physische Geräteabnahme; Veröffentlichung bleibt offen. [Gemeinsamer Vertrag](home-crew-country-mix-20261129.md).
+
 ## Native10 installiert · Teams-Einstiege geprüft, Wiederaufnahme offen · 28. November 2026
 
 Installiert ist **1.0(10)** über der frisch bestätigten 1.0(9). Signierter Build und unabhängige Artefaktprüfung sind abgeschlossen: 443 Quelleingaben, 117 Bundle-Einträge mit 87 Dateien/30 Verzeichnissen, 45 öffentliche Ressourcen quellengleich. Frische private Sicherung: **209 Dateien aus sieben Ordnern**; vor Erststart **192 Dateien aus Documents/Application Support mit 0 Unterschieden und 13/13 Grundrissarchive bytegleich**. Keine Deinstallation oder Rücksetzung.

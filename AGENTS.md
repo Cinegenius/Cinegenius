@@ -272,8 +272,10 @@ Crew result row correction, 14 November 2026: Keep the compact count, Crew, Loca
 
 Homepage Crew discretion (operator update, 21 November 2026): label the homepage
 rail exactly „Crew“ and rotate eligible profiles without registration-date
-priority, superseding the earlier 24-hour rule. Preserve region-first ranking and
-the existing card design. `user_settings.show_in_home_crew` independently controls
+priority, superseding the earlier 24-hour rule. Operator correction, 29 November
+2026: prefer the visitor country but mix across all its cities and regions;
+do not let a same-city shortlist monopolize the homepage. Other countries fill
+remaining slots. Keep the existing card design. `user_settings.show_in_home_crew` independently controls
 participation in this rail, selectable during profile setup and later in privacy
 settings. Confirm this choice before publishing a setup profile. Never override
 Ghost or narrower audiences; do not interpret the switch as hiding the entire

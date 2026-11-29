@@ -1,8 +1,8 @@
-import { geographicRank, type BrowsePlace } from "./browse-geography";
+import type { BrowsePlace } from "./browse-geography";
 
 export const HOME_CREW_ROTATION_MS = 15 * 60 * 1000;
 
-type Candidate = { user_id: string };
+type Candidate = { user_id: string; place_country_code?: string | null };
 
 function rotationScore(id: string, epoch: number): number {
   let value = 2166136261;
@@ -14,7 +14,8 @@ function rotationScore(id: string, epoch: number): number {
   return (value ^ (value >>> 16)) >>> 0;
 }
 
-/** Registration dates never influence homepage exposure.
+/** Mix the whole preferred country, without a permanent city/region shortlist.
+ * Registration dates never influence homepage exposure.
  * Permissions/people eligibility must be checked before cards are serialized.
  * No timer changes a rail already open in the browser.
  */
@@ -23,7 +24,8 @@ export function orderHomeCrew<T extends Candidate>(profiles: readonly T[], now: 
   const unique = new Map<string, T>();
   for (const profile of profiles) if (profile.user_id && !unique.has(profile.user_id)) unique.set(profile.user_id, profile);
   const ranked = [...unique.values()].map(profile => ({ profile, score: rotationScore(profile.user_id, epoch) }));
-  ranked.sort((a, b) => (preferred ? geographicRank(a.profile, preferred) - geographicRank(b.profile, preferred) : 0)
+  const countryRank = (profile: T) => preferred?.country && profile.place_country_code === preferred.country ? 0 : 1;
+  ranked.sort((a, b) => countryRank(a.profile) - countryRank(b.profile)
     || a.score - b.score
     || (a.profile.user_id < b.profile.user_id ? -1 : a.profile.user_id > b.profile.user_id ? 1 : 0));
   return ranked.map(row => row.profile);

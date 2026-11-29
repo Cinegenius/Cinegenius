@@ -1,3 +1,9 @@
+## Website: Crew-Mischung · 29. November 2026
+
+Gemeldeter Auswahlfehler, vor neuen Website-Erweiterungen: Die bisherige Stadt-/Regionspriorität beschränkte die sichtbare Crew auf einen kleinen Kreis. Korrektur landesweit umgesetzt und mit 68 gezielten Fällen, Design22, 17 Sprachkatalogen sowie sechs lesenden Kandidatenaufrufen am aktuellen Bestand geprüft. Ältere/neue Profile gleichberechtigt, Land bevorzugt, Opt-out/Privatsphäre erhalten. Noch nicht veröffentlicht; Freigabe und guarded Release stehen aus. [Details](home-crew-country-mix-20261129.md).
+
+Der bereits offene native Teams-Wiederaufnahmefehler behält seine Priorität in APP Entwicklung. Die besprochene Android-Vorbereitung bleibt vor größeren neuen App-Funktionen einzuplanen; diese Websitekorrektur stoppt oder veröffentlicht keine App-Arbeit. Bestehende Analyse-/Datenbefunde bleiben separat offen.
+
 ## Aktueller Gerätestand und Priorität · Native10 · 28. November 2026
 
 1. **Teams-Wiederaufnahme beheben — akuter offener Funktionsfehler vor Erweiterungen.** Native 1.0(10) ist installiert. Nach echtem Home und Resume ohne Terminieren um 18:31:03 UTC bleibt „Teams“ länger als 60 Sekunden beim Fortschritt, ohne Zurückknopf oder sichtbare Timeout-Fehleransicht. Echter Symboltap um 18:33 UTC reproduziert dies. Ursache und Behebung noch nicht am laufenden Gerät nachgewiesen; Konto-/Quell-/Origin-/Leaseprüfungen erhalten. Akute Datenschutz- und Datenverlustprobleme behalten ihren allgemeinen Vorrang.
