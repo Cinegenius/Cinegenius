@@ -1,5 +1,11 @@
 ## Android-Vorbereitung · 29. November 2026 · begonnen
 
+## Android Work · 29. November 2026 · implementierter Kandidat
+
+Lokaler Work-Bereich mit Projekten, Dispos, Dateien, Notizen, verschlüsselter kontogetrennter Ablage, Android-Dateiauswahl und eigener PDF-Vorschau ist implementiert. Die persönliche Dispoanalyse bleibt ausdrücklich ausgelöst und an den bestehenden eingeschränkten Serververtrag gebunden. Kein automatischer Anbieterretry. Zurück, Eingaben bei Fehlern, Abbruch und Wiederaufnahme werden gezielt geprüft; 65 synthetische Browserfälle und 15 gemeinsame Navigationsfälle bestanden. Das ist noch keine echte Android-Geräte-, Login- oder Geschwindigkeitsabnahme.
+
+Nächste Reihenfolge: Android-Gerätedurchlauf und Hänger zuerst → freizugebendes gemeinsames Web-Transport-Delta → aktuelles iPhone-Archivmodell abgleichen → Floor-Editor/weitere Work-Module → Distribution. Android-v1-Projekte bleiben vorerst nur lokal; kein automatischer Import oder Sync. Team-Cloud/Mail/Löschung und der offene iPhone-Teams-Resume sind separat. Debug-Build 2, kein neuer Livegang oder Geräteinstallation. [Umfang, Prüfbelege und offene Module](android-work-20261129.md).
+
 Das vorhandene Android-Grundgerüst wurde auf Basis des aktuellen Hauptstands separat erfolgreich gebaut; APK-Signatur, drei Konfigurationstests und 17 mitgelieferte Offline-Sprachansichten sind geprüft. Es ist eine ältere Website-Vorschau und enthält die heutige native Work-/Dispo-/Scanner-Anbindung noch nicht. Gemeinsame Website und Serverdienste wiederverwenden; aktuelle Projekt-/Archivverträge über APP Entwicklung mit dem Mac-Stand abgleichen. Erster vollständiger Zielablauf: Anmeldung → Community/Work → Testprojekt → PDF/Analyse → sichere Wiederaufnahme. Kein Android-Gerät/Emulator geprüft, keine Veröffentlichung oder neue iPhone-Installation. [Bestand, Reihenfolge und Nachweisgrenzen](android-readiness-20261129.md).
 
 ## Zentrierter Teams-Kopf · 29. November 2026 · veröffentlicht, Glasstil erhalten

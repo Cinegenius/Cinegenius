@@ -1,5 +1,11 @@
 ## Android-Vorbereitung · 29. November 2026 · parallel abgegrenzt
 
+## Android Work · Umsetzung und nächste Reihenfolge · 29. November 2026
+
+Lokaler Work-Bereich mit Projekten, Dispos, Dateien, Notizen, verschlüsselter kontogetrennter Ablage, Android-Dateiauswahl und eigener PDF-Vorschau ist implementiert. Die persönliche Dispoanalyse bleibt ausdrücklich ausgelöst und an den bestehenden eingeschränkten Serververtrag gebunden. Kein automatischer Anbieterretry. Zurück, Eingaben bei Fehlern, Abbruch und Wiederaufnahme werden gezielt geprüft; 65 synthetische Browserfälle und 15 gemeinsame Navigationsfälle bestanden. Das ist noch keine echte Android-Geräte-, Login- oder Geschwindigkeitsabnahme.
+
+Nächste Reihenfolge: Android-Gerätedurchlauf und Hänger zuerst → freizugebendes gemeinsames Web-Transport-Delta → aktuelles iPhone-Archivmodell abgleichen → Floor-Editor/weitere Work-Module → Distribution. Android-v1-Projekte bleiben vorerst nur lokal; kein automatischer Import oder Sync. Team-Cloud/Mail/Löschung und der offene iPhone-Teams-Resume sind separat. Debug-Build 2, kein neuer Livegang oder Geräteinstallation. [Umfang, Prüfbelege und offene Module](android-work-20261129.md).
+
 Markus möchte an Android weiterarbeiten. Grundgerüst frisch gebaut und APK-Signatur/17 Offline-Sprachen geprüft; gemeinsame Web-/API-Verträge inventarisiert. APP Entwicklung gleicht die aktuellen nativen Quellen und Dateiverträge mit dem Mac-Owner ab. Danach einen vollständigen Ablauf Anmeldung → Community/Work → Projekt → Dispo bauen und auf Android bedienen. Der offene iPhone-Teams-Resume behält parallel seine Fehlerpriorität. Keine zweite parallele Android-Implementierung, kein ungeprüfter Frameworkwechsel, kein Produktions- oder Geräteupdate. [Konkrete Reihenfolge](android-readiness-20261129.md).
 
 ## Nachtrag 29. November · Teams-Titel mittig, ruhiger Übergang · veröffentlicht

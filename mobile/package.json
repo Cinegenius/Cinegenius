@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "description": "CineGenius iOS and Android development preview",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "prepare:preview": "node scripts/prepare-preview.mjs",
     "sync": "cap sync",
@@ -14,7 +16,10 @@
   "dependencies": {
     "@capacitor/android": "8.6.2",
     "@capacitor/core": "8.6.2",
-    "@capacitor/ios": "8.6.2"
+    "@capacitor/ios": "8.6.2",
+    "pdfjs-dist": "6.5.438"
   },
-  "devDependencies": { "@capacitor/cli": "8.6.2" }
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
 }

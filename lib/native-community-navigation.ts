@@ -9,10 +9,15 @@ const areas: readonly string[] = ["shots", "news", "smart", "projects"];
 export function installNativeCommunityNavigation(nav: HTMLElement, choose: (area: NativeCommunityArea) => void): () => void {
   const previous = nav.getAttribute(NATIVE_COMMUNITY_ROUTER_READY);
   const event = (value: Event) => {
-    const host = window as Window & { webkit?: { messageHandlers?: { cinegeniusWorkplace?: { postMessage?: unknown } } } };
+    const host = window as Window & {
+      webkit?: { messageHandlers?: { cinegeniusWorkplace?: { postMessage?: unknown } } };
+      CineGeniusAndroidWork?: { postMessage?: unknown };
+    };
+    const nativeHost = typeof host.webkit?.messageHandlers?.cinegeniusWorkplace?.postMessage === "function"
+      || typeof host.CineGeniusAndroidWork?.postMessage === "function";
     if (!(value instanceof CustomEvent) || !value.cancelable || value.target !== window || typeof value.detail !== "string"
       || !areas.includes(value.detail) || window.top !== window.self || location.protocol !== "https:"
-      || typeof host.webkit?.messageHandlers?.cinegeniusWorkplace?.postMessage !== "function"
+      || !nativeHost
       || document.documentElement.getAttribute("data-cg-native-community-appearance") !== "app"
       || !nav.isConnected || nav.getAttribute(NATIVE_COMMUNITY_ROUTER_READY) !== "v1"
       || nav.getAttribute("data-native-app-gesture-ready") !== "v1") return;

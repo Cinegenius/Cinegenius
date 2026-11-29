@@ -8,6 +8,7 @@ import { Clapperboard, Images, LayoutGrid, Newspaper, Sparkles } from "lucide-re
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { NATIVE_APP_NAV_ITEMS, nativeAppActiveArea, type NativeAppArea } from "@/lib/native-app-navigation";
 import styles from "./NativeAppBottomNav.module.css";
+import { openNativeWorkspace } from "@/lib/native-workspace-transport";
 import { installNativeCommunityNavigation, type NativeCommunityArea } from "@/lib/native-community-navigation";
 
 const icons = { shots: Images, workspace: LayoutGrid, smart: Sparkles, news: Newspaper, projects: Clapperboard };
@@ -98,22 +99,14 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
     leave(() => {
       if (document.hidden || location.pathname + location.search !== from) return;
       committed = true;
-      if (item.id === "workspace" && document.documentElement.getAttribute("data-cg-native-workspace-ready") === "v1" && window.top === window.self && location.protocol === "https:") {
-        const bridge = (window as Window & { webkit?: { messageHandlers?: { cinegeniusWorkplace?: { postMessage: (value: { action: string; locale: string }) => void } } } }).webkit?.messageHandlers?.cinegeniusWorkplace;
-        if (typeof bridge?.postMessage === "function") {
-          try {
-            bridge.postMessage({ action: "openWorkplace", locale });
-            // Continue toward Work while UIKit brings it in. Resetting to the
-            // source cell here made the indicator visibly bounce backwards.
-            settle(index, velocity);
-            motion.current.rollback = setTimeout(() => {
-              motion.current.rollback = undefined;
-              if (location.pathname + location.search === from) cancel();
-            }, 6000);
-            return;
-          }
-          catch { /* The real route remains usable when the native bridge disappears. */ }
-        }
+      if (item.id === "workspace" && openNativeWorkspace(locale)) {
+        // Stay inside the existing draft/leave guard on both installed hosts.
+        settle(index, velocity);
+        motion.current.rollback = setTimeout(() => {
+          motion.current.rollback = undefined;
+          if (location.pathname + location.search === from) cancel();
+        }, 6000);
+        return;
       }
       settle(index, velocity);
       if (from !== item.href) {

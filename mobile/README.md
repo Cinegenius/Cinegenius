@@ -1,10 +1,12 @@
 # CineGenius mobile preview
 
-Current status, 29 November 2026: the unchanged Android Debug shell was rebuilt
-and its APK signature/configuration verified; the generator now packages all
-17 canonical offline catalogs. This is still the old preview, not current iPhone
-Work feature parity. No Android runtime/device acceptance is claimed. See
-[Android readiness and next steps](../docs/android-readiness-20261129.md).
+Current status, 29 November 2026: Android Debug build 2 adds a packaged Work
+surface with local projects, notes, encrypted account-separated files, Android
+file import, PDF preview and an explicit adapter to the existing personal-dispo
+API. It is not iPhone archive compatibility or cloud sync. There is no Android
+runtime/device acceptance yet. The shared website transport changes are a separate
+unpublished candidate. See [Android Work scope and evidence](../docs/android-work-20261129.md)
+and the [earlier readiness inventory](../docs/android-readiness-20261129.md).
 The dated nine-language and iOS statements below describe the original increment.
 
 First development increment, 13 November 2026. This is an isolated Capacitor 8.6.2
@@ -115,3 +117,25 @@ After the explicitly requested current website release, this chat works on the
 app only. Future app changes reach the public website only after a new explicit
 request from Markus. Keep app development and website publication separate;
 see [the recorded decision](../docs/app-product-flows.md#arbeitsbereich-dieses-app-chats).
+
+## Android Work verification
+
+```sh
+npm run prepare:preview
+npx cap sync android
+npm test
+cd android
+./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+`tests/work-browser.mjs` tests the packaged UI in Chromium using a deliberately
+synthetic native adapter. Set `CG_PLAYWRIGHT_MODULE` to an installed Playwright
+ES module when it is outside this package and `CG_WORK_EVIDENCE` to an evidence
+directory. This test starts only a loopback server, uses synthetic documents and
+makes no Clerk, provider or production writes. It does not substitute for Android
+WebView/Keystore, physical keyboard, lifecycle or signed-in account testing.
+
+Work imports preserve the original bytes; PDFs use locally packaged PDF.js with
+its Apache-2.0 license. Work copy is generated from all 17 canonical catalogs.
+Release builds remain blocked. The server-only personal analysis allowance is
+unchanged; no provider credential is included in this app.
