@@ -2,7 +2,13 @@
 
 Native 1.0 (11) ist nach frischer Sicherung installiert; 194 Arbeitsdateien und 13/13 Grundrisse unverändert. Der echte Home-/Teams-Resume hängt laut Mac-Geräteprüfung weiterhin und bleibt vor neuen Erweiterungen zu beheben. Die bestätigte Installation ist keine erfolgreiche Resume-Abnahme.
 
-Die ausdrücklich verlangte kleine Gestaltungskorrektur ist als App-Webkandidat vorbereitet: Im gemeinsamen eingebetteten Teams-Kopf derselbe einzelne Linkspfeil wie innerhalb eines Teams, 44px Ziel und übersetzter Accessibility-Name.38 kontrollierte Browserfälle, 17 gezielte bestehende Tests, 22 Designprüfungen und ESLint bestanden. Keine Veröffentlichung oder echte iPhone-Gegenprobe des Pfeils; kein weiterer nativer Build nötig. Gewöhnliche Website, Entwurfs-/Kontorechte sowie andere vorbereitete Module erhalten. [Umfang und Prüfgrenzen](CINEGENIUS-APP-UEBERSICHT.md).
+Die ausdrücklich verlangte kleine Gestaltungskorrektur ist als App-Webkandidat vorbereitet: Im gemeinsamen eingebetteten Teams-Kopf derselbe einzelne Linkspfeil wie innerhalb eines Teams, 44px Ziel und übersetzter Accessibility-Name. 38 kontrollierte Browserfälle, 17 gezielte bestehende Tests, 22 Designprüfungen und ESLint bestanden. Keine Veröffentlichung oder echte iPhone-Gegenprobe des Pfeils; kein weiterer nativer Build nötig. Gewöhnliche Website, Entwurfs-/Kontorechte sowie andere vorbereitete Module erhalten. [Umfang und Prüfgrenzen](CINEGENIUS-APP-UEBERSICHT.md).
+
+## Website: Crew-Mischung · 29. November 2026
+
+Gemeldeter Auswahlfehler, vor neuen Website-Erweiterungen: Die bisherige Stadt-/Regionspriorität beschränkte die sichtbare Crew auf einen kleinen Kreis. Korrektur landesweit umgesetzt und mit 68 gezielten Fällen, Design22, 17 Sprachkatalogen sowie sechs lesenden Kandidatenaufrufen am aktuellen Bestand geprüft. Ältere/neue Profile gleichberechtigt, Land bevorzugt, Opt-out/Privatsphäre erhalten. Nach ausdrücklicher Freigabe live: Runtime `d9d32afe` / `dpl_Atk6x72LwrA3wPwNbcNbvtafDpNB`, beide .co-Adressen separat bestätigt. Regulärer Build und zwei echte Browserprüfungen der veröffentlichten Seite bei 1440/393px bestanden; keine neue native Geräteabnahme. [Details](home-crew-country-mix-20261129.md).
+
+Der bereits offene native Teams-Wiederaufnahmefehler behält seine Priorität in APP Entwicklung. Die besprochene Android-Vorbereitung bleibt vor größeren neuen App-Funktionen einzuplanen; diese Websitekorrektur stoppt oder veröffentlicht keine App-Arbeit. Bestehende Analyse-/Datenbefunde bleiben separat offen.
 
 ## Aktueller Gerätestand und Priorität · Native10 · 28. November 2026
 

@@ -29,10 +29,10 @@ export async function homeCrewProfiles(now: number, preferred: BrowsePlace | nul
   const signal = AbortSignal.timeout(8000);
   // Read a thin index across the pool. A newest-300 cap would
   // permanently exclude older members even when the visible selection rotates.
-  const pool = await collectFacetRows<{ user_id: string }>((from, to) => {
+  const pool = await collectFacetRows<{ user_id: string; place_country_code?: string | null }>((from, to) => {
     const table = db.from("profiles");
     const query = preferred
-      ? table.select("user_id,place_country_code,place_region_id,place_city_id")
+      ? table.select("user_id,place_country_code")
       : table.select("user_id");
     return query.not("display_name", "is", null).neq("display_name", "")
       .order("user_id").range(from, to).abortSignal(signal);
