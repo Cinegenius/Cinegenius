@@ -2,7 +2,7 @@
 
 Markus hat die Vorschau mit „mach es so“ zur Umsetzung freigegeben und anschließend Straßenlaternen sowie einen umfangreicheren Katalog beauftragt. Dieser gezielte native Patch ergänzt 30 Objektarten zu den bisherigen 102. Er ersetzt keinen vollständigen Mac-Quellstand.
 
-Nach gesonderter direkter Gerätefreigabe ist der kombinierte Nachfolger inzwischen als **1.0 (13)** auf dem iPhone installiert. Frische Sicherung und Vergleich vor Erststart:224Dateien in sieben Ordnern bytegleich,0Unterschiede,13/13Grundrissarchive erhalten. Work-Start und neue Continuity-Demo beobachtet; weitere Fernsteuerungsnavigation war nicht eindeutig, vollständige Floor-/Kamera-/Tastaturprüfung offen. [Installationsbelege und Grenzen](../../../docs/app-floor-catalog-20261129.md).
+Installiert ist inzwischen **1.0 (14)**; alle 13 Floor-Patchziele sind unverändert. Gegenüber Native13 wurden nur eine Kamera-Footer-Zeile und zwei Versionsdateien geändert. Frische Sicherung und Vergleich vor Erststart: 243 Dateien in sieben Ordnern bytegleich, 0 Unterschiede, 15/15 Grundrissarchive erhalten. Nach geschlossenem Device Hub bestätigt Markus Kamerabild und zwei gespeicherte Fotos; vollständige Floor-/Kamera-/Tastaturprüfung bleibt offen. Der neue direkte Kameraeinstieg ist ein separater, noch nicht auf dem iPhone nachgewiesener Nachfolger. [Installationsbelege und Grenzen](../../../docs/app-floor-catalog-20261129.md).
 
 ## Inhalt
 
