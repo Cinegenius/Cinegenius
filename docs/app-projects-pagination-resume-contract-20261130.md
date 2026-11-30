@@ -1,6 +1,8 @@
 # Projekte: echte Datenpaginierung und Wiederaufruf – Folgeentwurf, 30.11.2026
 
-Status: **Vertragsentwurf, nicht implementierter oder aktivierter Datenpfad.** Der getrennte Kandidat in `app-navigation-performance-20261130` bündelt frische Reads und begrenzt nur die gemounteten Appkarten. Er erfüllt noch nicht das gesamte Ziel „bereits besuchte Bereiche ohne vollständigen erneuten Aufbau“. Keine neue Migration, API, Client-Ergebnisspeicherung oder native Änderung wurde aktiviert.
+Status: **Historischer Vorentwurf. Der zweite Quellkandidat ist inzwischen implementiert, weiterhin unaktiviert.** Maßgeblich sind der [Umsetzungsbericht](test-reports/app-project-pages-2026-11-30.md) und seine ausdrücklich beschriebenen Abweichungen (revisionsfester Offset, begrenzter Remountspeicher statt verborgener Komponenten). Die folgenden ursprünglichen Lücken/Pläne sind keine Aussage über den neuen Implementierungsstand.
+
+Ursprünglicher Status: **Vertragsentwurf, nicht implementierter oder aktivierter Datenpfad.** Der getrennte Kandidat in `app-navigation-performance-20261130` bündelt frische Reads und begrenzt nur die gemounteten Appkarten. Er erfüllt noch nicht das gesamte Ziel „bereits besuchte Bereiche ohne vollständigen erneuten Aufbau“. Keine neue Migration, API, Client-Ergebnisspeicherung oder native Änderung wurde aktiviert.
 
 ## Konkrete Lücken des bestehenden Datenvertrags
 

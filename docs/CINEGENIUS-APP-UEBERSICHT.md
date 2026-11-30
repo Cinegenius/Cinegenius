@@ -1,3 +1,7 @@
+## App-Projekte: schnellere Rückkehr und Datenpaginierung · 30. November 2026 · unveröffentlichter Kandidat
+
+Teil1 `324eb592` ist geprüft und gesichert. Teil2 ergänzt24/48er-Projektseiten, vollständige Filter/Serien, transaktionale Revision, signierte Fortsetzung und einen begrenzten Konto-/Sitzungs-/Sprachspeicher für die App. Echte Haupttabwechsel dürfen normal remounten; der vorhandene direkte Work-Rückweg behält seinen DOM und prüft über die bestehenden nativen Ereignisse frisch. Alte Antworten werden sofort entwertet. Gewöhnliche Website, private Einreichungen und Medienberechtigungen behalten ihre eigenen Wege. Neues Schema, Flag und eigener Cursor-Schlüssel bleiben unaktiviert; keine Veröffentlichung oder native Änderung. News/Smart/Shots sind geprüft, aber unverändert; echte Geräteabnahme steht aus. [Umfang, Tradeoffs und Belege](test-reports/app-project-pages-2026-11-30.md).
+
 ## Zentrierter Teams-Kopf · 29. November 2026 · veröffentlicht, Glasstil erhalten
 
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht

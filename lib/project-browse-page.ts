@@ -1,0 +1,31 @@
+import { isAppLocale, type AppLocale } from "./i18n/locales";
+import { canonicalProjectCategoryId, type ProjectCategoryId } from "./project-category-filter";
+import type { BrowseProject, ProjectSort } from "./projects-browse";
+
+export type ProjectPageQuery = { locale: AppLocale; category: ProjectCategoryId | null; query: string; country: string; type: string; year: string; director: string; sort: ProjectSort; preferredCountry: string };
+export type ProjectPage = {
+  revision: string; query: ProjectPageQuery; queryKey: string; items: BrowseProject[]; total: number;
+  facets: { countries: { value: string; label: string }[]; types: { value: string; label: string }[]; years: { value: string; label: string }[]; directors: { value: string; label: string }[]; categories: ProjectCategoryId[] };
+  nextCursor: string | null; ticket: string;
+};
+export const projectPageQueryKey = (q: ProjectPageQuery) => JSON.stringify([q.locale, q.category, q.query, q.country, q.type, q.year, q.director, q.sort, q.preferredCountry]);
+export const projectPageScope = (user: string | null | undefined, session: string | null | undefined) => JSON.stringify([user ?? null, session ?? null]);
+export function parseProjectPageQuery(input: unknown): ProjectPageQuery | null {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return null;
+  const p = input as Record<string, unknown>;
+  if (!isAppLocale(p.locale) || !["recent", "year_desc", "year_asc", "title_asc", "crew_desc"].includes(String(p.sort))) return null;
+  const strings = ["query", "country", "type", "year", "director", "preferredCountry"] as const;
+  if (strings.some(key => typeof p[key] !== "string" || (p[key] as string).length > (key === "query" ? 150 : 300))) return null;
+  const category = canonicalProjectCategoryId(p.category);
+  if (p.category !== null && !category) return null;
+  if (p.preferredCountry && !/^[A-Z]{2}$/.test(String(p.preferredCountry))) return null;
+  return { locale: p.locale, category, query: p.query as string, country: p.country as string, type: p.type as string, year: p.year as string, director: p.director as string, sort: p.sort as ProjectSort, preferredCountry: p.preferredCountry as string };
+}
+
+/** Exact main-list allowlist. Never detail, edit, private submission or admin routes. */
+export function projectMainRoute(path: string): { category: ProjectCategoryId | null } | null {
+  if (path === "/projects" || path === "/projects/alle") return { category: null };
+  const slug = path.startsWith("/projects/") ? path.slice(10) : "";
+  const category = canonicalProjectCategoryId(slug);
+  return category && slug === category ? { category } : null;
+}

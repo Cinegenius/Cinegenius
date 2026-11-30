@@ -1,4 +1,9 @@
 "use client";
+import { setProjectRestore } from "@/lib/project-browse-memory";
+import { useProjectPages } from "@/lib/use-project-pages";
+import { appLocale } from "@/lib/i18n/locales";
+import { useProjectBrowseMemory, disableProjectAppHint } from "@/components/NativeProjectBrowseMemory";
+import { viewRecord } from "@/lib/navigation-context";
 import MyProjectSubmissions from "@/components/MyProjectSubmissions";
 import BrowseGeography,{ CountrySelect } from "@/components/BrowseGeography";
 import { prioritizeGeographically } from "@/lib/browse-geography";
@@ -19,11 +24,11 @@ import { PROJECT_RESULT_BATCH, projectResultLimit, type ProjectResultWindow } fr
 import { Clapperboard,LayoutGrid,LayoutList } from "lucide-react";
 import { useLocale,useTranslations } from "next-intl";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import { useEffect,useMemo } from "react";
 
-type ProjectsContentProps = { projects: BrowseProject[]; category?: ProjectCategoryId | null };
+type ProjectsContentProps = { projects: BrowseProject[]; category?: ProjectCategoryId | null; paged?: boolean };
 
 export default function ProjectsContent(props: ProjectsContentProps) {
   const nativeAppearance = useNativeAppAppearance();
@@ -35,12 +40,13 @@ export default function ProjectsContent(props: ProjectsContentProps) {
   return <ProjectsBrowser {...props} />;
 }
 
-export function ProjectsBrowser({ projects, category = null }: ProjectsContentProps) {
+export function ProjectsBrowser({ projects, category = null, paged = false }: ProjectsContentProps) {
   const nativeAppearance = useNativeAppAppearance();
   const t = useTranslations("projects");
   const ui = useTranslations();
   const locale = useLocale();
   const router = useRouter();
+  const path = usePathname(), memory = useProjectBrowseMemory();
   const { userId, sessionId, isLoaded } = useAuth();
   const [query, setQuery] = useViewState("projects.query", "");
   const [typeFilter, setTypeFilter] = useViewState("projects.typeFilter", "");
@@ -51,15 +57,48 @@ export function ProjectsBrowser({ projects, category = null }: ProjectsContentPr
   const geography = useBrowseGeography(sort === "year_desc" && !country);
   const [view, setView] = useViewState<"list" | "grid">("projects.view", "list");
   const [resultWindow, setResultWindow] = useViewState<ProjectResultWindow | null>("projects.resultWindow", null);
-  const categories = PROJECT_CATEGORIES.filter(item => projects.some(project => projectCategoryForType(project.type) === item.id)).map(item => ({ value: item.id, label: t(item.labelKey) }));
+  const waitingForPlace = paged && geography.enabled && geography.eligible && !geography.ready;
+  // A saved ordering preference is presentation only. Recheck it in parallel on
+  // return; do not first fetch an unpreferred list and immediately discard it.
+  const preferredCountry = geography.preferred?.country ?? (waitingForPlace ? memory?.page?.query.preferredCountry ?? "" : "");
+  const requestedKey = JSON.stringify([userId ?? null, sessionId ?? null, isLoaded, category, query, country, typeFilter, yearFilter, directorFilter, sort, locale]);
+  const remote = useProjectPages(paged && (!waitingForPlace || Boolean(memory?.page)), { locale: appLocale(locale) ?? "de", category, query, country, type: typeFilter, year: yearFilter, director: directorFilter, sort, preferredCountry }, projectResultLimit(resultWindow, requestedKey, 10000));
+  const categories = PROJECT_CATEGORIES.filter(item => paged ? remote.page?.facets.categories.includes(item.id) : projects.some(project => projectCategoryForType(project.type) === item.id)).map(item => ({ value: item.id, label: t(item.labelKey) }));
+  useEffect(() => {
+    if (!paged || !memory || remote.loading || !remote.page) return;
+    const capture = () => {
+      if (window.location.pathname !== path) return;
+      const record = viewRecord(history.state, path, userId ?? "guest");
+      const y = document.querySelector<HTMLElement>('main[data-native-app-surface="v1"]')?.scrollTop;
+      memory.views.set(path, { ...record, ...(y === undefined ? {} : { nativeScroll: { session: sessionId ?? null, y } }) });
+    };
+    capture();
+    document.addEventListener("click", capture, true); document.addEventListener("pointerdown", capture, true);
+    window.addEventListener("pagehide", capture);
+    return () => { document.removeEventListener("click", capture, true); document.removeEventListener("pointerdown", capture, true); window.removeEventListener("pagehide", capture); };
+  });
+  useEffect(() => {
+    if (!paged || !memory || remote.loading || remote.error || !remote.page) return;
+    const target = memory.restore;
+    if (!target || target.path !== path || target.session !== (sessionId ?? null)) return;
+    const frame = requestAnimationFrame(() => {
+      if (memory.restore !== target) return;
+      const scroller = document.querySelector<HTMLElement>('main[data-native-app-surface="v1"]');
+      if (scroller) scroller.scrollTop = target.y;
+      setProjectRestore(memory, null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [paged, memory, remote.loading, remote.error, remote.page, path, sessionId]);
+  useEffect(() => { if (paged && remote.unavailable) { disableProjectAppHint(); router.refresh(); } }, [paged, remote.unavailable, router]);
   const categoryProjects = useMemo(() => category ? projects.filter(project => projectCategoryForType(project.type) === category) : projects, [projects, category]);
   const selection = useMemo(() => projectBrowseSelection(categoryProjects, {
     query, country, type: typeFilter, year: yearFilter, director: directorFilter,
   }, locale, ui), [categoryProjects, query, country, typeFilter, yearFilter, directorFilter, locale, ui]);
-  const { types, years, directors, countries, director: activeDirector } = selection;
+  const { types, years, directors, countries } = paged ? remote.page?.facets ?? { types: [], years: [], directors: [], countries: [] } : selection;
+  const activeDirector = paged ? remote.page?.query.director ?? directorFilter : selection.director;
   useEffect(() => {
-    if (directorFilter !== activeDirector) setDirectorFilter(activeDirector);
-  }, [directorFilter, activeDirector, setDirectorFilter]);
+    if ((!paged || remote.page && !remote.checking) && directorFilter !== activeDirector) setDirectorFilter(activeDirector);
+  }, [directorFilter, activeDirector, setDirectorFilter, paged, remote.page, remote.checking]);
   const sortOptions = [
     { value: "recent", label: t("sortRecent") },
     { value: "year_desc", label: geography.preferred ? ui("BrowseGeography.recommended") : t("sortNewest") },
@@ -67,9 +106,11 @@ export function ProjectsBrowser({ projects, category = null }: ProjectsContentPr
     { value: "title_asc", label: t("sortAlpha") },
     { value: "crew_desc", label: t("sortCrew") },
   ];
-  const filtered = useMemo(() => prioritizeGeographically(sortProjects(selection.projects, sort, locale), geography.preferred), [selection.projects, sort, locale, geography.preferred]);
+  const localFiltered = useMemo(() => prioritizeGeographically(sortProjects(selection.projects, sort, locale), geography.preferred), [selection.projects, sort, locale, geography.preferred]);
+  const filtered = paged ? remote.page?.items ?? [] : localFiltered;
+  const total = paged ? remote.page?.total ?? 0 : filtered.length;
   const resultKey = JSON.stringify([userId ?? null, sessionId ?? null, isLoaded, category, query, country, typeFilter, yearFilter, activeDirector, sort, locale]);
-  const shown = projectResultLimit(resultWindow, resultKey, filtered.length);
+  const shown = projectResultLimit(resultWindow, resultKey, total);
   const visibleProjects = filtered.slice(0, shown);
 
   const changeCategory = (value: string) => { setTypeFilter(""); setYearFilter(""); setDirectorFilter(""); router.push(value ? `/projects/${value}` : "/projects/alle", { scroll: false }); };
@@ -92,16 +133,19 @@ export function ProjectsBrowser({ projects, category = null }: ProjectsContentPr
       sortValue={sort} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as ProjectSort); }}
       categoryLabel={ui("props.categoryBtn")} allCategoryLabel={ui("common.allProjects")} categories={categories} categoryValue={category ?? ""} onCategoryChange={changeCategory}
       nativeViewControls={<DirectoryViewControls value={view} onChange={value => { if (value !== "map") setView(value); }} unavailable={{map:ui("NativeBrowse.projectMapUnavailable")}} />}
-      resultCount={filtered.length} resultSummary={t("resultsCount", { count: filtered.length })} viewControls={views} filterCount={chips.length} chips={chips} onReset={reset} resetLabel={t("resetFilters")} showResultsLabel={ui("Ui.text_52ca04e867ebdc", { value1: String(filtered.length) })}>
+      resultCount={total} resultSummary={t("resultsCount", { count: total })} viewControls={views} filterCount={chips.length} chips={chips} onReset={reset} resetLabel={t("resetFilters")} showResultsLabel={ui("Ui.text_52ca04e867ebdc", { value1: String(total) })}>
 
       {fields.map(field => <MobileFilterField key={field.label} label={field.label}><MobileFilterSelect value={field.value} onChange={field.onChange} options={field.options} placeholder={ui("common.all")} label={field.label} /></MobileFilterField>)}
     </MobileBrowseControls>
 
     <div className="site-container pb-8 pt-4 sm:pb-12">
-      <MyProjectSubmissions />
+      {(!paged || !remote.checking && !remote.error) && <MyProjectSubmissions key={sessionId ?? "guest"} />}
+      {paged && remote.loading && <p role="status" className="py-5 text-text-muted">{ui("common.loading")}</p>}
+      {paged && remote.error && <div role="alert" className="py-5"><p>{ui("System.requestFailed")}</p><button type="button" className="min-h-11 text-gold" onClick={remote.retry}>{ui("setup.copy49")}</button></div>}
+      <div aria-hidden={paged && (remote.checking || remote.error) || undefined} style={paged && (remote.checking || remote.error) ? { visibility: "hidden", pointerEvents: "none" } : undefined} inert={paged && (remote.checking || remote.error) || undefined}>
 
 
-      {filtered.length === 0 ? <div className="browse-card px-5 py-10 text-center">
+      {filtered.length === 0 && !(paged && (remote.checking || remote.error)) ? <div className="browse-card px-5 py-10 text-center">
         <Clapperboard size={30} className="mx-auto mb-3 text-text-muted" aria-hidden="true" />
         <h2 className="text-lg font-semibold">{t("emptyTitle")}</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-text-muted">{hasFilters ? t("emptyFiltered") : t("emptyCategory")}</p>
@@ -109,9 +153,10 @@ export function ProjectsBrowser({ projects, category = null }: ProjectsContentPr
           {hasFilters ? <button type="button" onClick={reset} className="min-h-11 rounded-xl border border-border px-4 text-sm text-gold">{t("resetFilters")}</button> : <Link className="inline-flex min-h-11 items-center rounded-xl border border-border px-4 text-sm text-gold" href="/projects">{ui("common.allProjects")}</Link>}
           <Link className="inline-flex min-h-11 items-center rounded-xl bg-gold px-4 text-sm font-semibold text-bg-primary" href="/projects/neu">{t("addProject")}</Link>
         </div>
-      </div> : nativeAppearance ? <NativeProjectResults projects={visibleProjects} view={view} /> : <ProjectBrowseResults projects={filtered} view={view} />}
-      {nativeAppearance && shown < filtered.length && <div className="mt-5 flex justify-center">
-        <button type="button" className="min-h-11 rounded-xl border border-border bg-bg-elevated px-5 py-3 text-sm font-semibold text-gold" onClick={() => setResultWindow({ key: resultKey, count: shown + PROJECT_RESULT_BATCH })}>{t("showMore")}</button>
+      </div> : nativeAppearance ? <NativeProjectResults projects={visibleProjects} view={view} suspendMedia={paged && (remote.checking || remote.error)} /> : <ProjectBrowseResults projects={filtered} view={view} />}
+      </div>
+      {nativeAppearance && shown < total && <div className="mt-5 flex justify-center">
+        <button type="button" className="min-h-11 rounded-xl border border-border bg-bg-elevated px-5 py-3 text-sm font-semibold text-gold" disabled={paged && (remote.loading || remote.error)} onClick={() => setResultWindow({ key: resultKey, count: shown + PROJECT_RESULT_BATCH })}>{t("showMore")}</button>
       </div>}
     </div>
   </div>;

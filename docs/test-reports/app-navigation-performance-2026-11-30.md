@@ -1,5 +1,7 @@
 # App-Projekte: Abruf und Kartendarstellung – Kandidat 30.11.2026
 
+**Historischer Teil1-Beleg:** Der darauf aufbauende [Teil2-Kandidat](app-project-pages-2026-11-30.md) implementiert inzwischen den begrenzten Datenabruf und die geprüfte Rückkehr. Die unten beschriebenen offenen Implementierungspunkte beziehen sich auf Teil1; beide Teile bleiben unveröffentlicht und ohne Geräteabnahme.
+
 Basis `5a241e83` (frisch geprüftes origin/main), eigener Branch `codex/app-navigation-performance-20261130`. Kein Livegang, keine Migration, keine nativen Quellen/Geräteaktionen, keine bezahlten Anbieteraufrufe. Der veröffentlichte Stand mit kompakten Filmografien/Dublettenprüfung bleibt erhalten.
 
 ## Implementierter Teil
