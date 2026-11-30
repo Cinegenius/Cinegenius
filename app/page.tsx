@@ -3,6 +3,7 @@ import { occupationFormFromCrew } from "@/lib/occupation-form";
 import { profileOccupationPreview } from "@/lib/crew-occupations";
 import { homeCrewProfiles } from "@/lib/home-crew";
 import { homeMarketplaceOffers } from "@/lib/home-marketplace";
+import { homeCompanies } from "@/lib/home-companies";
 import { preferredBrowsePlace } from "@/lib/browse-preference-server";
 import { geographicTop } from "@/lib/browse-geography";
 import HomeOrganizations from "@/components/organizations/HomeOrganizations";
@@ -93,11 +94,7 @@ async function getHomeData() {
       return query.order("created_at", { ascending: false }).order("id").limit(limit);
     }, 4, preferred),
     homeMarketplaceOffers(currentTime, preferred),
-    geographicTop((clause, limit) => {
-      let query = db.from("companies").select("id,slug,name,logo_url,city,categories").eq("published", true);
-      if (clause) query = query.or(clause);
-      return query.order("created_at", { ascending: false }).order("id").limit(limit);
-    }, 6, preferred),
+    homeCompanies(currentTime, preferred),
     homeCrewProfiles(currentTime, preferred),
   ]);
   if (results.some(result => result.error)) throw new Error("Homepage recommendations unavailable");
