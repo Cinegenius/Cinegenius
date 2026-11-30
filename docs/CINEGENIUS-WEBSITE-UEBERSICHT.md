@@ -1,3 +1,7 @@
+## App-Projekte schneller öffnen · 30. November 2026 · unveröffentlichter Teilkandidat
+
+Gemeinsamer Projektabruf mit höchstens3 parallelen Batches und einmaliger frischer Sichtbarkeitsprüfung je Person; nur im App-Look zunächst24 Karten, vollständige Suche/Facetten/Serien davor, Umfang an echter History samt Konto/Sitzung/Sprache. Gewöhnliche Website-Darstellung erhalten. Kein Ergebnis-Cache, keine echte Datenpaginierung, keine Migration oder Veröffentlichung. Das gesamte Wiederaufrufziel bleibt offen; [Prüfbericht](test-reports/app-navigation-performance-2026-11-30.md) und [konkreter Folgevertrag](app-projects-pagination-resume-contract-20261130.md) unterscheiden implementierten Teil von nötiger RPC-/Revisions-/Retention-Arbeit. Native Quellen bleiben unverändert.
+
 ## Nachtrag 30. November · Kompakte Projekte und Dublettenprüfung live
 
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht

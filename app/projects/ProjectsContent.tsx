@@ -15,18 +15,33 @@ import { PROJECT_CATEGORIES,projectCategoryForType,type ProjectCategoryId } from
 import { projectTypeLabel } from "@/lib/project-type-labels";
 import { projectBrowseSelection,sortProjects,type BrowseProject,type ProjectSort } from "@/lib/projects-browse";
 import { useViewState } from "@/lib/use-view-state";
+import { PROJECT_RESULT_BATCH, projectResultLimit, type ProjectResultWindow } from "@/lib/project-result-window";
 import { Clapperboard,LayoutGrid,LayoutList } from "lucide-react";
 import { useLocale,useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@clerk/nextjs";
 import { useEffect,useMemo } from "react";
 
-export default function ProjectsContent({ projects, category = null }: { projects: BrowseProject[]; category?: ProjectCategoryId | null }) {
+type ProjectsContentProps = { projects: BrowseProject[]; category?: ProjectCategoryId | null };
+
+export default function ProjectsContent(props: ProjectsContentProps) {
+  const nativeAppearance = useNativeAppAppearance();
+  const { isLoaded, userId, sessionId } = useAuth();
+  const t = useTranslations("common");
+  // Do not overwrite a member's saved controls/extent with guest defaults while
+  // Clerk resolves the returning session. NavigationRestoration waits separately.
+  if (nativeAppearance && (!isLoaded || (userId && !sessionId))) return <p role="status" className="site-container py-6 text-text-secondary">{t("loading")}</p>;
+  return <ProjectsBrowser {...props} />;
+}
+
+export function ProjectsBrowser({ projects, category = null }: ProjectsContentProps) {
   const nativeAppearance = useNativeAppAppearance();
   const t = useTranslations("projects");
   const ui = useTranslations();
   const locale = useLocale();
   const router = useRouter();
+  const { userId, sessionId, isLoaded } = useAuth();
   const [query, setQuery] = useViewState("projects.query", "");
   const [typeFilter, setTypeFilter] = useViewState("projects.typeFilter", "");
   const [yearFilter, setYearFilter] = useViewState("projects.yearFilter", "");
@@ -35,6 +50,7 @@ export default function ProjectsContent({ projects, category = null }: { project
   const [country, setCountry] = useViewState("projects.country", "");
   const geography = useBrowseGeography(sort === "year_desc" && !country);
   const [view, setView] = useViewState<"list" | "grid">("projects.view", "list");
+  const [resultWindow, setResultWindow] = useViewState<ProjectResultWindow | null>("projects.resultWindow", null);
   const categories = PROJECT_CATEGORIES.filter(item => projects.some(project => projectCategoryForType(project.type) === item.id)).map(item => ({ value: item.id, label: t(item.labelKey) }));
   const categoryProjects = useMemo(() => category ? projects.filter(project => projectCategoryForType(project.type) === category) : projects, [projects, category]);
   const selection = useMemo(() => projectBrowseSelection(categoryProjects, {
@@ -52,6 +68,9 @@ export default function ProjectsContent({ projects, category = null }: { project
     { value: "crew_desc", label: t("sortCrew") },
   ];
   const filtered = useMemo(() => prioritizeGeographically(sortProjects(selection.projects, sort, locale), geography.preferred), [selection.projects, sort, locale, geography.preferred]);
+  const resultKey = JSON.stringify([userId ?? null, sessionId ?? null, isLoaded, category, query, country, typeFilter, yearFilter, activeDirector, sort, locale]);
+  const shown = projectResultLimit(resultWindow, resultKey, filtered.length);
+  const visibleProjects = filtered.slice(0, shown);
 
   const changeCategory = (value: string) => { setTypeFilter(""); setYearFilter(""); setDirectorFilter(""); router.push(value ? `/projects/${value}` : "/projects/alle", { scroll: false }); };
   const reset = () => { setQuery(""); setTypeFilter(""); setYearFilter(""); setDirectorFilter(""); setCountry(""); if (category) router.push("/projects/alle", { scroll: false }); };
@@ -90,7 +109,10 @@ export default function ProjectsContent({ projects, category = null }: { project
           {hasFilters ? <button type="button" onClick={reset} className="min-h-11 rounded-xl border border-border px-4 text-sm text-gold">{t("resetFilters")}</button> : <Link className="inline-flex min-h-11 items-center rounded-xl border border-border px-4 text-sm text-gold" href="/projects">{ui("common.allProjects")}</Link>}
           <Link className="inline-flex min-h-11 items-center rounded-xl bg-gold px-4 text-sm font-semibold text-bg-primary" href="/projects/neu">{t("addProject")}</Link>
         </div>
-      </div> : nativeAppearance ? <NativeProjectResults projects={filtered} view={view} /> : <ProjectBrowseResults projects={filtered} view={view} />}
+      </div> : nativeAppearance ? <NativeProjectResults projects={visibleProjects} view={view} /> : <ProjectBrowseResults projects={filtered} view={view} />}
+      {nativeAppearance && shown < filtered.length && <div className="mt-5 flex justify-center">
+        <button type="button" className="min-h-11 rounded-xl border border-border bg-bg-elevated px-5 py-3 text-sm font-semibold text-gold" onClick={() => setResultWindow({ key: resultKey, count: shown + PROJECT_RESULT_BATCH })}>{t("showMore")}</button>
+      </div>}
     </div>
   </div>;
 }

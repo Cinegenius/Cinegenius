@@ -43,7 +43,7 @@ export default function NativeProjectResults({ projects, view }: { projects: Bro
       const country = project.place_country_code;
       return <li key={project.id} className={styles.item} data-native-project-tone={tone}
         style={{ "--project-hue": hue, "--project-saturation": tone === "neutral" ? "0%" : "50%" } as CSSProperties}>
-        <Link href={`/projects/${project.id}`} className={styles.card} data-native-project-id={project.id}>
+        <Link prefetch={false} href={`/projects/${project.id}`} className={styles.card} data-native-project-id={project.id}>
           <span className={styles.poster} data-project-poster={project.poster_url ? "image" : "fallback"} aria-hidden="true">
             {project.poster_url ? <MediaImage src={project.poster_url} alt="" fill sizes={view === "grid" ? "(max-width: 639px) 50vw, 33vw" : "36px"} className={styles.posterImage} />
               : <span className={styles.fallback}><Icon size={20} aria-hidden="true" />{initials && <span>{initials}</span>}</span>}

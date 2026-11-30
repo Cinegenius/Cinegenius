@@ -714,7 +714,8 @@
     "unverifyAuditReason": "Usuń weryfikację",
     "colCredits": "Udziały",
     "creditCount": "{count} {count, plural, one {udział} other {udziałów}}",
-    "creditsCountHint": "Udziały zarejestrowane w CineGenius."
+    "creditsCountHint": "Udziały zarejestrowane w CineGenius.",
+    "showMore": "Pokaż więcej"
   },
   "companies": {
     "filterVerified": "Zweryfikowane",

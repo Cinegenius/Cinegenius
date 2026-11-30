@@ -695,7 +695,8 @@
     "unverifyAuditReason": "Ellenőrzés visszavonása",
     "colCredits": "Közreműködések",
     "creditCount": "{count} közreműködés",
-    "creditsCountHint": "A CineGeniuson rögzített közreműködések."
+    "creditsCountHint": "A CineGeniuson rögzített közreműködések.",
+    "showMore": "Továbbiak megjelenítése"
   },
   "companies": {
     "badge": "Cégek & Szolgáltatók",

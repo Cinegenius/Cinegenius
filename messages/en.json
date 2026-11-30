@@ -695,7 +695,8 @@
     "unverifyAuditReason": "Remove verification",
     "colCredits": "Credits",
     "creditCount": "{count} {count, plural, one {credit} other {credits}}",
-    "creditsCountHint": "Credits recorded on CineGenius."
+    "creditsCountHint": "Credits recorded on CineGenius.",
+    "showMore": "Show more"
   },
   "companies": {
     "badge": "Companies & Service Providers",

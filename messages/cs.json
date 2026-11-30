@@ -695,7 +695,8 @@
     "unverifyAuditReason": "Zrušit ověření",
     "colCredits": "Účasti",
     "creditCount": "{count} {count, plural, one {účast} few {účasti} other {účastí}}",
-    "creditsCountHint": "Účasti zaznamenané na CineGenius."
+    "creditsCountHint": "Účasti zaznamenané na CineGenius.",
+    "showMore": "Zobrazit další"
   },
   "companies": {
     "badge": "Firmy & Poskytovatelé",
