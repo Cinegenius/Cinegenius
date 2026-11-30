@@ -1506,7 +1506,13 @@
     "approvedWithWarnings": "Aprovado apesar destas notas: {details}.",
     "responsibleMismatch": "O contacto atribuído não é membro confirmado desta empresa. Corrija a atribuição primeiro.",
     "privateDecisionEffect": "Esta decisão mantém o registo não público. Pode aprová-lo mais tarde após nova revisão.",
-    "companyPublishEffect": "Esta aprovação publica explicitamente o perfil da empresa anteriormente privado e as imagens associadas. Outros rascunhos e associações permanecem inalterados. Reveja o conteúdo completo e a pessoa responsável primeiro."
+    "companyPublishEffect": "Esta aprovação publica explicitamente o perfil da empresa anteriormente privado e as imagens associadas. Outros rascunhos e associações permanecem inalterados. Reveja o conteúdo completo e a pessoa responsável primeiro.",
+    "draftHistoryNotice": "Este histórico também inclui operações concluídas. Os projetos enviados estão em Projetos → Revisão de projetos.",
+    "draftStates": {
+      "new": "Novo rascunho não enviado",
+      "edit": "Edição de um projeto existente",
+      "completed": "Concluído – projeto publicado"
+    }
   },
   "occupation": {
     "main": "Ocupação principal",
@@ -14294,5 +14300,9 @@
     "preserve": "O agrupamento é reversível. Créditos, permissões de imagem e ligações são preservados.",
     "invalid": "Verifique a série, o título individual e a temporada opcional.",
     "changed": "A série foi alterada. Recarregue e verifique o agrupamento."
+  },
+  "AdminAttention": {
+    "heading": "Para revisão",
+    "notice": "Primeiro as revisões pendentes. Rascunhos e operações concluídas não são contabilizados."
   }
 }

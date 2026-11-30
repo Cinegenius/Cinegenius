@@ -1526,7 +1526,13 @@
     "approvedWithWarnings": "Aprobado a pesar de estos avisos: {details}.",
     "responsibleMismatch": "La persona de contacto no es miembro confirmado de esta empresa. Corrige la vinculación.",
     "privateDecisionEffect": "Con esta decisión, el contenido no será público. Puedes aprobarlo más adelante tras revisarlo de nuevo.",
-    "companyPublishEffect": "Esta aprobación publica expresamente el perfil de empresa hasta ahora privado y sus imágenes asociadas. Los demás borradores y membresías no cambian. Revisa primero todo el contenido y la persona responsable."
+    "companyPublishEffect": "Esta aprobación publica expresamente el perfil de empresa hasta ahora privado y sus imágenes asociadas. Los demás borradores y membresías no cambian. Revisa primero todo el contenido y la persona responsable.",
+    "draftHistoryNotice": "Este historial también incluye tareas completadas. Los proyectos enviados están en Proyectos → Revisión de proyectos.",
+    "draftStates": {
+      "new": "Nuevo borrador sin enviar",
+      "edit": "Edición de un proyecto existente",
+      "completed": "Completado – proyecto publicado"
+    }
   },
   "MediaGallery": {
     "gallery": "Galería de fotos",
@@ -14294,5 +14300,9 @@
     "preserve": "La agrupación es reversible. Se conservan créditos, permisos de imagen y enlaces.",
     "invalid": "Revisa la serie, el título individual y la temporada opcional.",
     "changed": "La serie ha cambiado. Recarga y comprueba la agrupación."
+  },
+  "AdminAttention": {
+    "heading": "Pendiente de revisión",
+    "notice": "Primero las revisiones pendientes. No se incluyen borradores ni tareas completadas."
   }
 }

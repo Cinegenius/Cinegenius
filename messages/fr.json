@@ -1545,7 +1545,13 @@
     "approvedWithWarnings": "Approuvé malgré ces remarques : {details}.",
     "responsibleMismatch": "Le contact assigné n’est pas un membre confirmé de cette société. Corrigez d’abord l’assignation.",
     "privateDecisionEffect": "Cette décision maintient l’enregistrement non public. Vous pouvez l’approuver plus tard après un nouvel examen.",
-    "companyPublishEffect": "Cette approbation publie explicitement le profil d’entreprise auparavant privé et ses images associées. Les autres brouillons et adhésions restent inchangés. Vérifiez d’abord le contenu complet et la personne responsable."
+    "companyPublishEffect": "Cette approbation publie explicitement le profil d’entreprise auparavant privé et ses images associées. Les autres brouillons et adhésions restent inchangés. Vérifiez d’abord le contenu complet et la personne responsable.",
+    "draftHistoryNotice": "Cet historique inclut aussi les opérations terminées. Les projets soumis figurent dans Projets → Vérification des projets.",
+    "draftStates": {
+      "new": "Nouveau brouillon non soumis",
+      "edit": "Modification d’un projet existant",
+      "completed": "Terminé – projet publié"
+    }
   },
   "MediaGallery": {
     "gallery": "Galerie photo",
@@ -14294,5 +14300,9 @@
     "preserve": "Le regroupement est réversible. Crédits, droits des images et liens sont conservés.",
     "invalid": "Vérifiez la série, le titre individuel et la saison facultative.",
     "changed": "La série a changé. Rechargez et vérifiez le regroupement."
+  },
+  "AdminAttention": {
+    "heading": "À vérifier",
+    "notice": "Les vérifications en attente en premier. Les brouillons et opérations terminées ne sont pas comptés."
   }
 }

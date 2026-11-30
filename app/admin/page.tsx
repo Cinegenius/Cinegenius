@@ -1,4 +1,6 @@
 "use client";
+import AdminAttention from "@/components/admin/AdminAttention";
+import type { AdminAttentionShortcut } from "@/lib/admin-attention";
 import AdminProjectReviews from "@/components/AdminProjectReviews";
 import { formatOfferAmount } from "@/lib/currency";
 import OfferModerationStatus from "@/components/OfferModerationStatus";
@@ -272,6 +274,22 @@ function AdminContent() {
     url.searchParams.delete("supportThread");
     window.history.pushState(window.history.state, "", url.pathname + url.search + url.hash);
     setActiveTab(id);
+  });
+  const openAttention = (shortcut: AdminAttentionShortcut) => leaveAdminTab(() => {
+    if (!shortcut.tab) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", shortcut.tab);
+    url.searchParams.delete("supportThread");
+    for (const key of [...url.searchParams.keys()]) if (key.startsWith("news_")) url.searchParams.delete(key);
+    for (const [key, value] of Object.entries(shortcut.query ?? {})) url.searchParams.set(key, value);
+    const owner = reviewUserId || reviewOwner || "guest";
+    const record = viewRecord(window.history.state, "/admin", owner);
+    window.history.pushState(window.history.state, "", url.pathname + url.search);
+    writeViewRecord("/admin", owner, { fields: { ...record.fields, ...shortcut.fields, "admin.activeTab": shortcut.tab } });
+    if (shortcut.tab === "companies") setClarificationsPage(1);
+    if (shortcut.tab === "reports") { setReportsStatus("pending"); setReportsPage(1); }
+    if (shortcut.tab === "verifications") { setVerificationsStatus("pending"); setVerificationsPage(1); }
+    setActiveTab(shortcut.tab as TabId);
   });
   const [refreshKey, setRefreshKey] = useState(0);
   const [overview, setOverview] = useState<Overview | null>(null);
@@ -659,10 +677,10 @@ function AdminContent() {
 
   return (
     <div className="min-h-screen pt-16 lg:flex">
-      <aside className="fixed bottom-0 left-0 top-16 z-40 hidden w-56 flex-col border-r border-border bg-bg-secondary lg:flex">
-        <div className="border-b border-border p-4"><div className="flex items-center gap-2"><div className="flex h-8 w-8 items-center justify-center rounded-lg border border-crimson/30 bg-crimson/20"><Shield size={16} className="text-crimson-light" /></div><div><p className="text-sm font-semibold text-text-primary">{uiText("nav.adminArea")}</p><p className="text-xs text-text-muted">{uiText("AdminNewsletter.brandName")}</p></div></div></div>
+      <aside data-admin-sidebar className="fixed bottom-0 left-0 top-16 z-40 hidden w-56 flex-col border-r border-border bg-bg-secondary lg:flex">
+        <div className="shrink-0 border-b border-border p-4"><div className="flex items-center gap-2"><div className="flex h-8 w-8 items-center justify-center rounded-lg border border-crimson/30 bg-crimson/20"><Shield size={16} className="text-crimson-light" /></div><div><p className="text-sm font-semibold text-text-primary">{uiText("nav.adminArea")}</p><p className="text-xs text-text-muted">{uiText("AdminNewsletter.brandName")}</p></div></div></div>
         <AdminNavigation items={groupedItems} links={navLinks} activeTab={activeTab} onSelect={id => selectAdminTab(id as TabId)} />
-        <div className="border-t border-border p-3"><p className="px-3 text-xs text-text-muted">{uiText("Ui.text_ecbb4568b854da")}</p></div>
+        <div className="shrink-0 border-t border-border p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))]"><p className="px-3 text-xs text-text-muted">{uiText("Ui.text_ecbb4568b854da")}</p></div>
       </aside>
 
       <main className="min-w-0 flex-1 lg:ml-56">
@@ -674,22 +692,13 @@ function AdminContent() {
           {activeTab === "overview" && <div className="space-y-5">
             <button type="button" onClick={() => selectAdminTab("accounts")} className="flex min-h-11 w-full items-center gap-3 rounded-xl border border-border bg-bg-secondary p-4 text-left hover:border-gold"><Users size={20} className="shrink-0 text-gold" /><span className="min-w-0 flex-1"><span className="block font-semibold text-text-primary">{clarity("accountsTitle")}</span><span className="mt-1 block text-sm text-text-muted">{clarity("accountIntro")}</span></span><ChevronRight size={18} className="shrink-0 text-text-muted" /></button>
             {overviewError && <ErrorBox text={overviewError} onRetry={() => setRefreshKey((key) => key + 1)} />}
-            <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-              {[
-                { label: moderation("pendingCount"), value: overview?.counts.pendingOffers, tab: "reviews" as TabId, icon: List, urgent: (overview?.counts.pendingOffers ?? 0) > 0 },
-                { label: moderation("legacyCount"), value: overview?.counts.legacyOffers, tab: "reviews" as TabId, icon: List, urgent: (overview?.counts.legacyOffers ?? 0) > 0 },
-                { label: uiText("Ui.text_8c5b9a37f10f1e"), value: overview?.counts.pendingReports, tab: "reports" as TabId, icon: ClipboardList, urgent: pendingReports > 0 },
-                { label: uiText("Ui.text_b39c94aea8390f"), value: overview?.counts.pendingVerifications, tab: "verifications" as TabId, icon: ShieldCheck, urgent: pendingVerifications > 0 },
-                { label: uiText("Ui.text_11fb4985b1dbca"), value: overview?.counts.companyClarifications, tab: "companies" as TabId, icon: Building2, urgent: companyClarificationsCount > 0 },
-                { label: uiText("Ui.text_865adff6d948f4"), value: overview?.counts.draftListings, tab: "listings" as TabId, icon: List, urgent: false },
-              ].map(({ label, value, tab, icon: Icon, urgent }) => <button key={label} onClick={() => { if (label === moderation("legacyCount") || label === moderation("pendingCount")) { const owner = reviewUserId || reviewOwner || "guest"; const record = viewRecord(window.history.state, "/admin", owner); writeViewRecord("/admin", owner, { fields: { ...record.fields, reviewStatus: label === moderation("legacyCount") ? "legacy_review_required" : "pending", reviewKind: "listing", reviewPage: 1 } }); } setActiveTab(tab); }} className={`rounded-xl border p-4 text-left transition-colors hover:bg-bg-elevated ${urgent ? "border-gold/30 bg-gold/5" : "border-border bg-bg-secondary"}`}>{uiText.rich("Ui.text_41323be4f91608", { value3: () => (label), part2: chunks => (<span>{chunks}</span>), part4: () => (<Icon size={15} />), part1: chunks => (<span className="flex items-center justify-between gap-2 text-xs uppercase tracking-wide text-text-muted">{chunks}</span>), value6: () => (overviewLoading ? "…" : (value ?? 0)), part5: chunks => (<span className={`mt-2 block text-2xl font-bold font-display ${urgent ? "text-gold" : "text-text-primary"}`}>{chunks}</span>), part8: () => (<ChevronRight className="inline" size={12} />), part7: chunks => (<span className="mt-1 block text-xs text-text-muted">{chunks}</span>) })}</button>)}
-            </div>
+            <AdminAttention counts={overview?.counts} loading={overviewLoading} failed={!!overviewError} onSelect={openAttention} />
             <div className="grid gap-5 xl:grid-cols-[1.25fr_1fr]">
               <Panel className="overflow-hidden"><div className="border-b border-border p-4"><h2 className="font-semibold text-text-primary">{uiText("Ui.text_0971a32df77ed2")}</h2><p className="mt-1 text-xs text-text-muted">{uiText("Ui.text_4702ce46550e6b")}</p></div>
                 {overviewLoading ? <p className="p-6 text-sm text-text-muted">{uiText("Ui.text_437466ccf276d8")}</p> : !overview?.recentListings.length ? <p className="p-6 text-sm text-text-muted">{uiText("Ui.text_709cbabd135b9c")}</p> : <div className="divide-y divide-border">{overview.recentListings.map((item) => <div key={item.id} className="flex min-w-0 items-center gap-3 px-4 py-3"><div className="min-w-0 flex-1"><p className="truncate text-sm text-text-primary">{item.title}</p><p className="truncate text-xs text-text-muted">{typeLabels[item.type] ?? item.type} · {item.city || uiText("AdminOrganizations.noLocation")} · {new Date(item.created_at).toLocaleDateString(uiLocale)}</p></div><StatusBadge tone={item.published ? "success" : "muted"}>{item.published ? uiText("AdminAccounts.contentPublic") : uiText("OfferModeration.statuses.draft")}</StatusBadge></div>)}</div>}
               </Panel>
               <Panel className="p-4"><h2 className="font-semibold text-text-primary">{uiText("Ui.text_ae80902e590492")}</h2><div className="mt-3 grid grid-cols-2 gap-3 text-sm">{[
-                ["Profile", "profiles"], ["Firmen", "Unternehmen"], ["Inserate gesamt", "listings"], ["Locations", "locations"], ["Jobs", "jobs"], ["Crew / Talent", "crew"], ["Marktplatz", "marketplace"], ["Tiere", "animals"], ["Dienstleistungen", "services"], ["Projekte", "projects"], ["Aktuelle Aushänge", "communityPosts"], ["Buchungsanfragen", "bookings"], ["Bewertungen", "reviews"], ["Bewerbungen", "applications"],
+                ["Profile", "profiles"], ["Firmen", "companies"], ["Inserate gesamt", "listings"], ["Locations", "locations"], ["Jobs", "jobs"], ["Crew / Talent", "crew"], ["Marktplatz", "marketplace"], ["Tiere", "animals"], ["Dienstleistungen", "services"], ["Projekte", "projects"], ["Aktuelle Aushänge", "communityPosts"], ["Buchungsanfragen", "bookings"], ["Bewertungen", "reviews"], ["Bewerbungen", "applications"],
               ].map(([label, key]) => <div key={key} className="flex justify-between gap-2 border-b border-border/70 pb-2"><span className="text-text-muted">{(uiOptionLabels[label] ?? label)}</span><strong className="text-text-primary">{overviewLoading ? "…" : (overview?.counts[key] ?? "—")}</strong></div>)}</div><p className="mt-4 rounded-lg border border-border bg-bg-elevated p-3 text-xs leading-relaxed text-text-muted">{uiText("Ui.text_580cc9e38b682e")}</p></Panel>
             </div>
           </div>}

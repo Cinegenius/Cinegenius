@@ -1,5 +1,6 @@
 "use client";
 
+import { useViewState } from "@/lib/use-view-state";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
 import { isSeriesProject } from "@/lib/project-series";
 import { useEffect, useState } from "react";
@@ -17,9 +18,9 @@ const textFields = (draft: ProjectReviewDraft) => Object.fromEntries([...editabl
 
 export default function AdminProjectReviews({ onPublished }: { onPublished: () => void }) {
   const t = useTranslations();
-  const [status, setStatus] = useState("pending");
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
+  const [status, setStatus] = useViewState("projectReviewStatus", "pending");
+  const [page, setPage] = useViewState("projectReviewPage", 1);
+  const [search, setSearch] = useViewState("projectReviewSearch", "");
   const [refresh, setRefresh] = useState(0);
   const [rows, setRows] = useState<ProjectReviewDraft[]>([]);
   const [total, setTotal] = useState(0);

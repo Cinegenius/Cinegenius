@@ -1,5 +1,7 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {PLACE_REVIEW_TABLES} from '@/lib/admin-attention';
+import {Suspense,useEffect,useState} from 'react';
+import {useSearchParams} from 'next/navigation';
 import {useTranslations} from 'next-intl';
 import PlaceField from '@/components/PlaceField';
 import {PLACE_COLUMNS} from '@/lib/places/core';
@@ -7,8 +9,10 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 type Row=Record<string,unknown>;
 const projectSourceLabels={country:'projectCountry',shoot_locations:'projectShootLocations',metadata_location:'projectLocationLegacy',metadata_country:'projectCountryLegacy',metadata_shoot_locations:'projectShootLocationsLegacy'} as const;
 const sourceText=(value:unknown)=>typeof value==='string'&&value.trim()?value:'';
-export default function PlaceReviewPage(){
- const t=useTranslations('Places'),[table,setTable]=useState('profiles'),[rows,setRows]=useState<Row[]>([]),[error,setError]=useState(''),[refresh,setRefresh]=useState(0),[count,setCount]=useState(0),[page,setPage]=useState(0);
+function PlaceReviewContent(){
+ const t=useTranslations('Places'),[selectedTable,setTable]=useState(''),[rows,setRows]=useState<Row[]>([]),[error,setError]=useState(''),[refresh,setRefresh]=useState(0),[count,setCount]=useState(0),[page,setPage]=useState(0);
+ const params=useSearchParams(),requested=params.get('table');
+ const table=selectedTable||(PLACE_REVIEW_TABLES.some(value=>value===requested)?requested!:'profiles');
  useEffect(()=>{const controller=new AbortController();fetch(`/api/admin/places?table=${table}&page=${page}`,{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();const data=await r.json();if(!controller.signal.aborted){setError('');setRows(data.rows.map((row:Row)=>({...row,__placeTable:table})));setCount(data.count);}}).catch(()=>{if(!controller.signal.aborted)setError(t('unavailable'));});return()=>controller.abort();},[table,refresh,t,page]);
  return <main className="site-container min-h-screen pt-24 pb-32"><h1 className="font-display text-2xl">{t('reviewTitle')}</h1><p className="my-4 text-sm text-text-muted">{t('reviewHelp')}</p>{error&&<p role="alert">{error}</p>}<label>{t('area')}<select value={table} onChange={e=>{setTable(e.target.value);setPage(0);}} className="my-3 min-h-11 w-full rounded-lg border border-border bg-bg-secondary p-3">{['profiles','companies','listings','projects','organizations','organization_entries','community_posts'].map(value=><option key={value} value={value}>{t(`areas.${value}`)}</option>)}</select></label><p className="text-sm">{t('records',{count})}</p><div className="my-4 space-y-4">{rows.filter(row=>row.__placeTable===table).map(row=><ReviewRow key={String(row.user_id??row.id)} row={row} table={table} onSaved={()=>setRefresh(v=>v+1)}/>)}</div><div className="flex gap-3"><button className="min-h-11 rounded-lg border border-border px-4" disabled={!page} onClick={()=>setPage(v=>v-1)}>{t('previous')}</button><button className="min-h-11 rounded-lg border border-border px-4" disabled={(page+1)*50>=count} onClick={()=>setPage(v=>v+1)}>{t('next')}</button></div></main>;
 }
@@ -18,3 +22,5 @@ function ReviewRow({row,table,onSaved}:{row:Row;table:string;onSaved:()=>void}){
  async function save(){setBusy(true);setError('');try{const expected={...Object.fromEntries([...PLACE_COLUMNS.split(','),'place_original'].map(key=>[key,row[key]??null])),...(table==='profiles'?{profile_legacy:Object.fromEntries(['location_city','location_region','location_country'].map(key=>[key,row[key]??null]))}:table==='projects'?{project_sources:sources}:table==='organizations'?{organization_sources:{region:row.region??null}}:{})};const result=await fetch('/api/admin/places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({table,id:String(row.user_id??row.id),raw,proposed:value,cityId,expected})});const data=await result.json();if(!result.ok)throw Error(data.error);onSaved();}catch(e){setError(uiErrorMessage(e, t('unavailable')));}finally{setBusy(false);}}
  return <section className="rounded-xl border border-border bg-bg-secondary p-4"><p className="mb-4 break-words text-sm">{t('original')}: {raw}</p>{table==='profiles'&&[row.location_city,row.location_region,row.location_country].some(Boolean)&&<p className="mb-4 break-words text-sm text-text-muted">{[[t('country'),row.location_country],[t('region'),row.location_region],[t('city'),row.location_city]].filter(([,value])=>value).map(([label,value])=>`${label}: ${value}`).join(' · ')}</p>}{table==='organizations'&&typeof row.region==='string'&&row.region&&<p className="mb-4 break-words text-sm text-text-muted">{t('legacyArea')}: {row.region}</p>}{sources&&<dl className="mb-4 space-y-2 break-words text-sm text-text-muted">{Object.entries(projectSourceLabels).filter(([key])=>sources[key]!==null&&sources[key]!==undefined&&sources[key]!=='').map(([key,label])=><div key={key}><dt className="font-medium">{t(label)}</dt><dd>{typeof sources[key]==='string'?sources[key]:JSON.stringify(sources[key])}</dd></div>)}</dl>}<PlaceField value={value} onChange={value=>{setValue(value);setCityId('');}} onSelection={setCityId} required/>{error&&<p role="alert" className="mt-3 text-sm text-error">{error}</p>}<button type="button" disabled={busy} onClick={()=>void save()} className="mt-4 min-h-11 rounded-lg bg-gold px-4 text-sm font-semibold text-bg-primary disabled:opacity-50">{t('confirm')}</button></section>;
 }
+
+export default function PlaceReviewPage(){return <Suspense><PlaceReviewContent/></Suspense>;}

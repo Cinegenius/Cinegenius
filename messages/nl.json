@@ -1526,7 +1526,13 @@
     "approvedWithWarnings": "Goedgekeurd ondanks de volgende aandachtspunten: {details}.",
     "responsibleMismatch": "De opgegeven contactpersoon is geen bevestigd lid van dit bedrijf. Corrigeer de koppeling.",
     "privateDecisionEffect": "Door dit besluit blijft de vermelding niet openbaar. Je kunt deze later na een nieuwe controle goedkeuren.",
-    "companyPublishEffect": "Deze goedkeuring maakt het tot nu toe privé gehouden bedrijfsprofiel bewust openbaar, inclusief de gekoppelde bedrijfsafbeeldingen. Andere concepten en lidmaatschappen blijven ongewijzigd. Controleer vooraf de volledige inhoud en de verantwoordelijke persoon."
+    "companyPublishEffect": "Deze goedkeuring maakt het tot nu toe privé gehouden bedrijfsprofiel bewust openbaar, inclusief de gekoppelde bedrijfsafbeeldingen. Andere concepten en lidmaatschappen blijven ongewijzigd. Controleer vooraf de volledige inhoud en de verantwoordelijke persoon.",
+    "draftHistoryNotice": "Deze geschiedenis bevat ook afgeronde acties. Ingediende projecten staan onder Projecten → Projectbeoordeling.",
+    "draftStates": {
+      "new": "Nieuw, niet ingediend concept",
+      "edit": "Bewerking van een bestaand project",
+      "completed": "Afgerond – project gepubliceerd"
+    }
   },
   "MediaGallery": {
     "gallery": "Fotogalerij",
@@ -14294,5 +14300,9 @@
     "preserve": "Groeperen is omkeerbaar. Credits, beeldrechten en bestaande links blijven behouden.",
     "invalid": "Controleer de serie, afzonderlijke titel en het optionele seizoen.",
     "changed": "De serie is gewijzigd. Laad opnieuw en controleer de groepering."
+  },
+  "AdminAttention": {
+    "heading": "Te beoordelen",
+    "notice": "Open beoordelingen eerst. Concepten en afgeronde acties tellen niet mee."
   }
 }

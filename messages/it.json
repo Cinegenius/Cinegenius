@@ -1526,7 +1526,13 @@
     "approvedWithWarnings": "Approvato nonostante queste indicazioni: {details}.",
     "responsibleMismatch": "Il referente non è un membro confermato di questa azienda. Correggi il collegamento.",
     "privateDecisionEffect": "Con questa decisione il contenuto rimane non pubblico. Potrai approvarlo in seguito dopo una nuova verifica.",
-    "companyPublishEffect": "Questa approvazione pubblica esplicitamente il profilo aziendale finora privato e le immagini aziendali associate. Le altre bozze e appartenenze restano invariate. Controlla prima tutti i contenuti e la persona responsabile."
+    "companyPublishEffect": "Questa approvazione pubblica esplicitamente il profilo aziendale finora privato e le immagini aziendali associate. Le altre bozze e appartenenze restano invariate. Controlla prima tutti i contenuti e la persona responsabile.",
+    "draftHistoryNotice": "La cronologia include anche operazioni completate. I progetti inviati sono in Progetti → Verifica progetti.",
+    "draftStates": {
+      "new": "Nuova bozza non inviata",
+      "edit": "Modifica di un progetto esistente",
+      "completed": "Completato – progetto pubblicato"
+    }
   },
   "MediaGallery": {
     "gallery": "Galleria fotografica",
@@ -14294,5 +14300,9 @@
     "preserve": "Il raggruppamento è reversibile. Crediti, permessi delle immagini e link restano invariati.",
     "invalid": "Controlla serie, titolo individuale e stagione facoltativa.",
     "changed": "La serie è cambiata. Ricarica e verifica il raggruppamento."
+  },
+  "AdminAttention": {
+    "heading": "Da verificare",
+    "notice": "Prima le verifiche aperte. Bozze e operazioni completate sono escluse."
   }
 }

@@ -1545,7 +1545,13 @@
     "approvedWithWarnings": "尽管有以下备注，仍已批准：{details}。",
     "responsibleMismatch": "指定联系人非本公司确认成员。请先更正分配。",
     "privateDecisionEffect": "此决定保持记录非公开。您可稍后再次审核后批准。",
-    "companyPublishEffect": "此批准将明确发布之前私密的公司资料及相关公司图片。其他草稿和成员身份保持不变。请先审核完整内容及负责人。"
+    "companyPublishEffect": "此批准将明确发布之前私密的公司资料及相关公司图片。其他草稿和成员身份保持不变。请先审核完整内容及负责人。",
+    "draftHistoryNotice": "此记录也包含已完成事项。已提交的项目位于“项目 → 项目审核”。",
+    "draftStates": {
+      "new": "尚未提交的新草稿",
+      "edit": "编辑现有项目",
+      "completed": "已完成：项目已发布"
+    }
   },
   "MediaGallery": {
     "gallery": "照片库",
@@ -14294,5 +14300,9 @@
     "preserve": "分组可以撤销。参与记录、图片授权与原有链接均会保留。",
     "invalid": "请检查系列、单独标题与选填的季数。",
     "changed": "系列已更改。请重新加载并检查分组。"
+  },
+  "AdminAttention": {
+    "heading": "待审核",
+    "notice": "优先显示待审核事项，不计入草稿和已完成事项。"
   }
 }

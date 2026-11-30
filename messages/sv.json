@@ -1526,7 +1526,13 @@
     "approvedWithWarnings": "Godkänt trots följande anmärkningar: {details}.",
     "responsibleMismatch": "Den angivna kontaktpersonen är inte en bekräftad medlem i det här företaget. Korrigera kopplingen.",
     "privateDecisionEffect": "Med det här beslutet förblir posten icke-offentlig. Du kan godkänna den senare efter en ny granskning.",
-    "companyPublishEffect": "Det här godkännandet publicerar avsiktligt den hittills privata företagsprofilen och dess kopplade företagsbilder. Andra utkast och medlemskap ändras inte. Kontrollera först hela innehållet och den ansvariga personen."
+    "companyPublishEffect": "Det här godkännandet publicerar avsiktligt den hittills privata företagsprofilen och dess kopplade företagsbilder. Andra utkast och medlemskap ändras inte. Kontrollera först hela innehållet och den ansvariga personen.",
+    "draftHistoryNotice": "Historiken innehåller även avslutade ärenden. Inskickade projekt finns under Projekt → Projektgranskning.",
+    "draftStates": {
+      "new": "Nytt utkast, inte inskickat",
+      "edit": "Redigering av ett befintligt projekt",
+      "completed": "Klart – projektet publicerat"
+    }
   },
   "MediaGallery": {
     "gallery": "Fotogalleri",
@@ -14294,5 +14300,9 @@
     "preserve": "Grupperingen kan ångras. Medverkan, bildrättigheter och befintliga länkar bevaras.",
     "invalid": "Kontrollera serie, enskild titel och valfri säsong.",
     "changed": "Serien har ändrats. Ladda om och kontrollera grupperingen."
+  },
+  "AdminAttention": {
+    "heading": "Att granska",
+    "notice": "Öppna granskningar först. Utkast och avslutade ärenden räknas inte med."
   }
 }

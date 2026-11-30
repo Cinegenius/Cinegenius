@@ -1526,7 +1526,13 @@
     "approvedWithWarnings": "Freigegeben trotz folgender Hinweise: {details}.",
     "responsibleMismatch": "Die eingetragene Ansprechperson ist kein bestätigtes Mitglied dieser Firma. Bitte die Zuordnung korrigieren.",
     "privateDecisionEffect": "Mit dieser Entscheidung bleibt der Eintrag nicht öffentlich. Eine spätere Freigabe kannst du nach erneuter Prüfung vornehmen.",
-    "companyPublishEffect": "Diese Freigabe veröffentlicht bewusst das bisher private Firmenprofil einschließlich seiner zugeordneten Firmenbilder. Andere Entwürfe und Mitgliedschaften bleiben unverändert. Prüfe vorher den vollständigen Inhalt und die verantwortliche Person."
+    "companyPublishEffect": "Diese Freigabe veröffentlicht bewusst das bisher private Firmenprofil einschließlich seiner zugeordneten Firmenbilder. Andere Entwürfe und Mitgliedschaften bleiben unverändert. Prüfe vorher den vollständigen Inhalt und die verantwortliche Person.",
+    "draftHistoryNotice": "Dieser Verlauf enthält auch abgeschlossene Vorgänge. Eingereichte Projekte findest du unter Projekte → Projektprüfung.",
+    "draftStates": {
+      "new": "Neuer, nicht eingereichter Entwurf",
+      "edit": "Bearbeitung eines bestehenden Projekts",
+      "completed": "Abgeschlossen – Projekt veröffentlicht"
+    }
   },
   "MediaGallery": {
     "gallery": "Fotogalerie",
@@ -14294,5 +14300,9 @@
     "preserve": "Zuordnungen sind umkehrbar. Mitwirkungen, Bilderrechte und bisherige Links bleiben erhalten.",
     "invalid": "Bitte Serienzuordnung, Einzeltitel und optionale Staffel prüfen.",
     "changed": "Die Serie wurde inzwischen geändert. Neu laden und Zuordnung prüfen."
+  },
+  "AdminAttention": {
+    "heading": "Zur Prüfung",
+    "notice": "Offene Prüfungen zuerst. Entwürfe und abgeschlossene Vorgänge zählen nicht mit."
   }
 }

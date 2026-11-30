@@ -1526,7 +1526,13 @@
     "approvedWithWarnings": "Schváleno navzdory těmto upozorněním: {details}.",
     "responsibleMismatch": "Kontaktní osoba není potvrzeným členem této firmy. Oprav přiřazení.",
     "privateDecisionEffect": "Tímto rozhodnutím záznam zůstane neveřejný. Později jej můžeš po nové kontrole schválit.",
-    "companyPublishEffect": "Toto schválení výslovně zveřejní dosud soukromý firemní profil a přiřazené firemní obrázky. Ostatní koncepty a členství se nemění. Nejprve zkontrolujte celý obsah a odpovědnou osobu."
+    "companyPublishEffect": "Toto schválení výslovně zveřejní dosud soukromý firemní profil a přiřazené firemní obrázky. Ostatní koncepty a členství se nemění. Nejprve zkontrolujte celý obsah a odpovědnou osobu.",
+    "draftHistoryNotice": "Historie obsahuje i dokončené úkony. Odeslané projekty najdete v Projekty → Kontrola projektů.",
+    "draftStates": {
+      "new": "Nový neodeslaný koncept",
+      "edit": "Úprava existujícího projektu",
+      "completed": "Dokončeno – projekt zveřejněn"
+    }
   },
   "MediaGallery": {
     "gallery": "Fotogalerie",
@@ -14294,5 +14300,9 @@
     "preserve": "Seskupení lze vrátit. Účast, práva k obrázkům a původní odkazy zůstanou zachovány.",
     "invalid": "Zkontrolujte seriál, jednotlivý název a volitelnou řadu.",
     "changed": "Seriál se změnil. Načtěte jej znovu a zkontrolujte seskupení."
+  },
+  "AdminAttention": {
+    "heading": "Ke kontrole",
+    "notice": "Nejprve otevřené kontroly. Koncepty a dokončené úkony se nezapočítávají."
   }
 }

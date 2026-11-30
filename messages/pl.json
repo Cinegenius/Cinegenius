@@ -1545,7 +1545,13 @@
     "approvedWithWarnings": "Zatwierdzono pomimo następujących uwag: {details}.",
     "responsibleMismatch": "Przypisany kontakt nie jest potwierdzonym członkiem tej firmy. Najpierw popraw przypisanie.",
     "privateDecisionEffect": "Ta decyzja utrzymuje rekord jako niepubliczny. Możesz zatwierdzić go później po ponownym przeglądzie.",
-    "companyPublishEffect": "To zatwierdzenie wyraźnie publikuje wcześniej prywatny profil firmy oraz powiązane z nią zdjęcia. Inne szkice i członkostwa pozostają bez zmian. Najpierw przejrzyj pełną treść i osobę odpowiedzialną."
+    "companyPublishEffect": "To zatwierdzenie wyraźnie publikuje wcześniej prywatny profil firmy oraz powiązane z nią zdjęcia. Inne szkice i członkostwa pozostają bez zmian. Najpierw przejrzyj pełną treść i osobę odpowiedzialną.",
+    "draftHistoryNotice": "Historia zawiera również zakończone sprawy. Przesłane projekty znajdziesz w Projekty → Weryfikacja projektów.",
+    "draftStates": {
+      "new": "Nowy, niewysłany szkic",
+      "edit": "Edycja istniejącego projektu",
+      "completed": "Zakończono – projekt opublikowany"
+    }
   },
   "MediaGallery": {
     "gallery": "Galeria zdjęć",
@@ -14294,5 +14300,9 @@
     "preserve": "Grupowanie jest odwracalne. Udziały, prawa do zdjęć i dotychczasowe linki pozostają.",
     "invalid": "Sprawdź serial, osobny tytuł i opcjonalny sezon.",
     "changed": "Serial został zmieniony. Odśwież i sprawdź grupowanie."
+  },
+  "AdminAttention": {
+    "heading": "Do sprawdzenia",
+    "notice": "Najpierw otwarte zgłoszenia. Szkice i zakończone sprawy nie są wliczane."
   }
 }

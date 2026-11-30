@@ -1526,7 +1526,13 @@
     "approvedWithWarnings": "Approved despite these notes: {details}.",
     "responsibleMismatch": "The assigned contact is not a confirmed member of this company. Correct the assignment first.",
     "privateDecisionEffect": "This decision keeps the record non-public. You can approve it later after reviewing it again.",
-    "companyPublishEffect": "This approval explicitly publishes the previously private company profile and its associated company images. Other drafts and memberships remain unchanged. Review the complete content and responsible person first."
+    "companyPublishEffect": "This approval explicitly publishes the previously private company profile and its associated company images. Other drafts and memberships remain unchanged. Review the complete content and responsible person first.",
+    "draftHistoryNotice": "This history also includes completed work. Find submitted projects under Projects → Project review.",
+    "draftStates": {
+      "new": "New draft, not submitted",
+      "edit": "Editing an existing project",
+      "completed": "Completed – project published"
+    }
   },
   "MediaGallery": {
     "gallery": "Photo gallery",
@@ -14294,5 +14300,9 @@
     "preserve": "Grouping is reversible. Credits, image permissions and existing links are preserved.",
     "invalid": "Check the series, individual title and optional season.",
     "changed": "The series has changed. Reload and check the grouping."
+  },
+  "AdminAttention": {
+    "heading": "Awaiting review",
+    "notice": "Open reviews first. Drafts and completed work are not included."
   }
 }

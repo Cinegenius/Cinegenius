@@ -1,3 +1,4 @@
+import { PLACE_REVIEW_TABLES } from "@/lib/admin-attention";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/requireAdmin";
 import { NextResponse } from "next/server";
@@ -6,7 +7,7 @@ import { getTranslations as getResponseTranslations } from "next-intl/server";
 type CountFilter = { op: "eq" | "in" | "gt"; column: string; value: string | boolean | string[] };
 
 async function countRows(table: string, filter?: CountFilter) {
-  const query = db.from(table).select("id", { count: "exact", head: true });
+  const query = db.from(table).select("*", { count: "exact", head: true });
   const result = !filter
     ? await query
     : filter.op === "eq"
@@ -27,7 +28,20 @@ async function attentionCounts(includeOffers = false) {
     includeOffers ? countRows("listings", { op: "eq", column: "moderation_status", value: "pending" }) : Promise.resolve(0),
     includeOffers ? countRows("listings", { op: "eq", column: "moderation_status", value: "legacy_review_required" }) : Promise.resolve(0),
   ]);
-  return { pendingReports, pendingVerifications, companyClarifications, ...(includeOffers ? { pendingOffers, legacyOffers } : {}) };
+  if (!includeOffers) return { pendingReports, pendingVerifications, companyClarifications };
+  const pendingProjects = db.from("project_drafts").select("*", { count: "exact", head: true })
+    .is("source_project_id", null).is("published_project_id", null).eq("review_status", "pending");
+  const [projects, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, places] = await Promise.all([
+    pendingProjects,
+    countRows("company_equipment", { op: "eq", column: "moderation_status", value: "pending" }),
+    countRows("company_equipment", { op: "eq", column: "moderation_status", value: "legacy_review_required" }),
+    countRows("organizations", { op: "eq", column: "moderation_status", value: "submitted" }),
+    countRows("organization_entries", { op: "eq", column: "moderation_status", value: "submitted" }),
+    Promise.all(PLACE_REVIEW_TABLES.map(async table => [`places_${table}`, await countRows(table, { op: "eq", column: "place_status", value: "pending" })] as const)),
+  ]);
+  if (projects.error) throw new Error("Admin overview project reviews unavailable");
+  return { pendingReports, pendingVerifications, companyClarifications, pendingOffers, legacyOffers,
+    pendingProjects: projects.count ?? 0, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, ...Object.fromEntries(places) };
 }
 
 export async function GET(request: Request) {

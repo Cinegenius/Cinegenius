@@ -1,5 +1,6 @@
 "use client";
 
+import { useViewState } from "@/lib/use-view-state";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
@@ -107,7 +108,7 @@ function AdminOrganizationWorkspace() {
   const ot = (key: string) => organizationText(key as Parameters<typeof organizationText>[0]);
   const [payload, setPayload] = useState<Payload>({ organizations: [], entries: [] });
   const [search, setSearch] = useState("");
-  const [sectionMode, setSectionMode] = useState<'entries' | 'organizations'>('entries');
+  const [sectionMode, setSectionMode] = useViewState<'entries' | 'organizations'>('admin.organizationSection', 'entries');
   const [browserRevision, setBrowserRevision] = useState(0);
   const [opening, setOpening] = useState(false);
   const detailRequest = useRef<AbortController | null>(null);

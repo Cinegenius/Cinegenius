@@ -34,7 +34,7 @@ export function AdminNavigation({ items, links, activeTab, onSelect, mobile = fa
       })}{links.filter(link => link.group === group.id).map(link => <a key={link.href} href={link.href} className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm text-text-secondary hover:bg-bg-elevated hover:text-text-primary">{link.label}</a>)}</div>
     </section>)}
   </nav>;
-  if (!mobile) return <div className="min-h-0 flex-1 overflow-y-auto">{content}</div>;
+  if (!mobile) return <div data-admin-nav-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">{content}</div>;
   return <details ref={details} className="border-b border-border bg-bg-primary lg:hidden">
     <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm text-text-secondary [&::-webkit-details-marker]:hidden"><span>{t('navigation')} · {items.find(item => item.id === activeTab)?.label}</span><ChevronDown size={16} className="shrink-0" /></summary>
     {content}

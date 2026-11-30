@@ -19,6 +19,7 @@ import {nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWor
 export default function AppChrome({ children, initialIsSignedIn, initialAdminUserId = null }: { children: ReactNode; initialIsSignedIn: boolean; initialAdminUserId?: string | null }) {
   const pathname = usePathname();
   const nativeAppearance = useNativeAppAppearance();
+  const adminArea = pathname === "/admin" || pathname.startsWith("/admin/");
   const guidedSetup = pathname.startsWith("/profile-setup");
   const teamContainer=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer)&&pathname==="/work/teams";
   useLayoutEffect(()=>{
@@ -47,7 +48,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
       <LegalLanguageNotice />
       {children}
     </main>
-    {!nativeAppearance && pathname !== "/messages" && <Footer />}
+    {!nativeAppearance && !adminArea && pathname !== "/messages" && <Footer />}
     <BottomNav />
     <SiteNavigationMenu />
     </SiteNavigationProvider>
