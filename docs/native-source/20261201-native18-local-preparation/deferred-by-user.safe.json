@@ -1,0 +1,15 @@
+{
+  "status": "DEVICE_UPDATE_DEFERRED_UNTIL_USER_RESUMES",
+  "recordedAtUTC": "2026-11-30T23:12:58.406458+00:00",
+  "humanInstructions": [
+    "ich stecke das handy ab",
+    "bereite alles vpr",
+    "das machen wir dann morgen"
+  ],
+  "prepareLocalSignedBuild": true,
+  "backupAllowedNow": false,
+  "installAllowedNow": false,
+  "deviceLaunchAllowedNow": false,
+  "requiresNewHumanResume": true,
+  "automaticScheduleCreated": false
+}

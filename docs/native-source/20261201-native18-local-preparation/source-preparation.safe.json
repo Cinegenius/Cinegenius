@@ -1,0 +1,30 @@
+{
+  "status": "NATIVE18_SOURCE_BOUND_TO_PASSED_R8_ONLY_TWO_VERSION_DELTAS",
+  "createdAtUTC": "2026-11-30T22:51:11.725384+00:00",
+  "version": "1.0",
+  "build": "18",
+  "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-18/source",
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-18/signed-archive-18/CineGenius-18.xcarchive",
+  "sourceMapSHA256": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+  "inputCount": 480,
+  "unchangedVsSDK": 478,
+  "onlyChangedPathsVsSDK": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "sdkResultPath": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/sdk-r8-result.safe.json",
+  "sdkResultSHA256": "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537",
+  "sdkSourceManifestSHA256": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+  "versionDelta": {
+    "mobile/ios/TestFlight.xcconfig": {
+      "base": "f28db70bd32f7669e0090d9ca0502d6e7d2959d3155c623368bba50717e5f112",
+      "target": "d0e4e7af135a9ea922c260fcc4f2eb1343e89c29595454db399a1b485fc3ca39"
+    },
+    "mobile/ios/testflight-metadata.json": {
+      "base": "d2106fc9d1619757554b4d651644f4c5661bb06f8380e9111b52221c54386673",
+      "target": "8005dcdfea71b2472f5cfdad561a156f6d0bde4e5db413d6501a4f1fd63cfb78"
+    }
+  },
+  "installation": false,
+  "upload": false
+}

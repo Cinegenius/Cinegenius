@@ -1,0 +1,21 @@
+{
+  "atUTC": "2026-11-30T23:20:42.409814+00:00",
+  "scope": "Documentation only; read-only metadata and hash bindings. Actual signed app/source/profile remain on Mac.",
+  "artifactFilesVerified": 10,
+  "artifactManifestSHA256": "0243bdf9c61349557a1ae039eacbc994ed6bdb4c715609a38444b5c6685064fa",
+  "sourceMapEntries": 480,
+  "unchangedMapEntriesVsR8": 478,
+  "changedPathsVsR8": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "signedBundleMapEntries": 91,
+  "nativeCatalogsReportedByMac": 9,
+  "signatureCheckedHere": false,
+  "actualMacSourceOrBundleRehashedHere": false,
+  "serverBuildInputsUnchanged": 2101,
+  "deviceQueries": false,
+  "installation": false,
+  "deployment": false,
+  "userDeferralPreserved": true
+}

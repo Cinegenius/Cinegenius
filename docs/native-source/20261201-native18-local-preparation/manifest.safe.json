@@ -1,0 +1,11 @@
+{
+  "README.md": "a7e7a1e1cb34c5e2d371cbdaeac551febf5e52659877c35980278cf9832ce44d",
+  "STATE.safe.json": "1a8cc684bc7f6b941510d662bb14a0d943e2250672a8d6d12f72eaa82327f204",
+  "archive18.safe.json": "e5d78ffa7595fba21319b7f9e6846da2ce0c3573bed2a6c8665f294fb6072403",
+  "bundle-pin.safe.json": "0b5364d72f213d41bbb75cd4d2d06f232918cebc64840432360b957f0cc49ab7",
+  "deferred-by-user.safe.json": "3303eb342f2860cecc6dc473774d9edfa9b6d68554b96d827500136076ba13d7",
+  "independent-signed18.safe.json": "7faf3abba8e03da21a7c350849af363cb4314b231c9b4090b2bef71da7410bcd",
+  "readiness.safe.json": "6560128b37177bcb05d17198f01576b08e850d0bc8d08c4e7aa7dfff09c95b2d",
+  "source-manifest.safe.json": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+  "source-preparation.safe.json": "4bd6e0a4ec9255e246e0a1c7ffaaf0ee528a6ac28e2982e867c1026787367d19"
+}
