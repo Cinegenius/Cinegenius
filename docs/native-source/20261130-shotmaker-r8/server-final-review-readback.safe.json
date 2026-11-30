@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-11-30T22:43:04.794392+00:00",
+  "manifestSHA256": "1a6bdfcbe59c6e0943ab01c545fe14c70465caa2cfdd3161fb4d945de1065e77",
+  "artifactFilesMatched": 16,
+  "sdkMapMatchesPreviouslyBound480": true,
+  "all129UIPinsMatchSDK": true,
+  "uiInputCount": 159,
+  "sourceFileRehashOnMacPerformedHere": false,
+  "pdfChecksClaimedByProducer": 12,
+  "pdfPagesClaimedByProducer": 4,
+  "pdfHashBindingConsistent": true,
+  "PDFOrScreenshotsViewedOnServer": false,
+  "serverReviewReceiptMatches": true,
+  "nativeGUIOrSDKExecutedHere": false,
+  "liveOrDeviceAction": false,
+  "runtimeProductChanged": false
+}

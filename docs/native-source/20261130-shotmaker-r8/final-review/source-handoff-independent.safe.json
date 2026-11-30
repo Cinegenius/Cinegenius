@@ -1,0 +1,67 @@
+{
+  "all69ReconstructedBytesMatchFrozenTargetSHA": true,
+  "artifactReceiptHashes": {
+    "README.md": true,
+    "base-native17-manifest.safe.json": true,
+    "manifest.safe.json": true,
+    "sdk-r8-binding.safe.json": true,
+    "source-delta.patch": true,
+    "target-sdk-r8-manifest.safe.json": true,
+    "verification.safe.json": true,
+    "verify-source-handoff.py": true
+  },
+  "atUTC": "2026-11-30T22:14:34.211853+00:00",
+  "counts": {
+    "added": 15,
+    "deltaFiles": 69,
+    "modified": 54,
+    "removed": 0,
+    "unchanged": 411
+  },
+  "countsMatchManifest": true,
+  "exactFrozenSourceChecks": [
+    {
+      "files": 465,
+      "match": true,
+      "side": "base"
+    },
+    {
+      "files": 480,
+      "match": true,
+      "side": "target"
+    }
+  ],
+  "handoffRoot": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/final-source-handoff",
+  "historyPendingHashes": {
+    "README.md": true,
+    "handoff-receipt.safe.json": true,
+    "manifest.safe.json": true
+  },
+  "independentPatchReconstructedTargetFiles": 69,
+  "kind": "INDEPENDENT_READ_ONLY_NATIVE_SOURCE_HANDOFF_REVIEW",
+  "patchBytes": 657667,
+  "patchSHA256": "bf41de8472209931062c0f99c3d8850b6ea8defb782d95a76c512a694c1de3cb",
+  "scope": [
+    "SDKr8 unsigned build evidence only; no new compiler/test started",
+    "UIr2r6 remains separate; UIr3 pending Root at handoff time",
+    "Physical installed Native17 remains separate; no device read/installation/signing",
+    "Independent in-memory patch parser used; owner verifier and Git apply were NOT invoked",
+    "Report stored beside handoff; handoff/base/frozen target read-only"
+  ],
+  "sdkExit": 0,
+  "sdkInputMapMatchesTargetMap": true,
+  "sdkInputMapSHA256": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+  "sdkInputs": 480,
+  "sdkInputsUnchanged": true,
+  "sdkResultHashMatchesBinding": true,
+  "sdkResultSHA256": "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537",
+  "sdkStatus": "SHOTMAKER_UNSIGNED_SDK_PASSED",
+  "writes": {
+    "GUI": 0,
+    "Git": 0,
+    "compiler": 0,
+    "frozenSource": 0,
+    "product": 0,
+    "reportOnly": true
+  }
+}

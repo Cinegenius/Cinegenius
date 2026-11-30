@@ -1,0 +1,32 @@
+{
+  "status": "FINAL_SERVER_CONTRACT_READ_ONLY_BOUND_NATIVE_UNCHANGED",
+  "atUTC": "2026-11-30T21:17:16.331955+00:00",
+  "serverCommit": "5cec77f915b40df5a3812d9b426e1e1abf092a95",
+  "serverHEADIndependentlyMatched": true,
+  "contractFromCommitSHA256": "518ee841880c21d6a91fffabdc8c18f545dfd87384c8453e25209957ee5e33f3",
+  "localContractSHA256": "518ee841880c21d6a91fffabdc8c18f545dfd87384c8453e25209957ee5e33f3",
+  "previousHostTestContractSHA256": "e6ca8565ef42ac51fdca41a7be62a635a291783716040a81d517329680096617",
+  "diffScope": "One documentation sentence explicitly states canonical lowercase hexadecimal UUIDs, already enforced by unchanged shared Wire.uuid.",
+  "canonicalUUIDHelperSHA256": "7e85241fa63597cd8f301da6daed0f225e4e594bf28f3c54817d9f9d3562baac",
+  "checks": {
+    "rootTeamUsesCanonicalUUID": true,
+    "uploadUsesCanonicalUUID": true,
+    "originFolderFileVersionUseCanonicalUUID": true,
+    "committedVersionUsesCanonicalUUID": true,
+    "outgoingTeamAndUploadLowercase": true,
+    "knownIDsBoundToOriginal": true,
+    "productHashesUnchanged": true
+  },
+  "productTargets": {
+    "WorkplaceContinuityTransferClient.swift": "c67f4ebe80534ba20f57b493e8775f1ce5fa964753d25afe5a9cfe76f72d7471",
+    "WorkplaceContinuityTransfers.swift": "738af61e8018c4d79bbb58eaf1e163ff3d767107daa78e1c3a63bcc3b7daae61",
+    "WorkplaceContinuityTransferCoordinator.swift": "a54f83e51cdcfbf66e0a815399bdf2947342059d08511c5fe55d49794d29f800",
+    "WorkplaceShotmakerTransfer.swift": "c4c1ebed2985a41c7dc7b546c8f025b7b811448d95b54921452b658f3376e419"
+  },
+  "historical27TestResultSHA256": "5ff06a946ff216b239c0e01c93608dd339abaae9b9ca68d074c2686ed250d860",
+  "compilerRunsInFollowup": 0,
+  "testsRunInFollowup": 0,
+  "SDKBuildsInFollowup": 0,
+  "productEditsInFollowup": 0,
+  "deviceActions": 0
+}

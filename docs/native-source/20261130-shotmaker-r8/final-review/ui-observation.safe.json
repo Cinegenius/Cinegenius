@@ -1,0 +1,42 @@
+{
+  "status": "ROOT_ACTUAL_OFFLINE_R3_UI_OBSERVED_WITH_LIMITS",
+  "atUTC": "2026-11-30T22:34:39.200904+00:00",
+  "frozenSDK": 8,
+  "sdkResultSHA256": "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537",
+  "inputManifestSHA256": "1ffdcf74531992dbaafb107bed149209d7fba2bb02c5cdc785682569dddf9535",
+  "all159InputsUnchanged": true,
+  "all129ProductPinsUnchanged": true,
+  "observed": [
+    "Root launched actual R3 through CUA. Synthetic root/diagnostics and terminal rows clearly marked SYNTHETIC V2 RECEIPTS / NO SERVER.",
+    "Actual R8 exporter Diagnostics created fourpagePDF/12checksAllPassed. Root read receipt and personally viewed rendered contact sheet: Ablue/Bgreen camera bodies, blue Dolly arrow, complete long CJK headings/captions.",
+    "Labelled synthetic Floor archive boundary: original9177EC30 duplicated twice via actual PlanArchive; firstcopyE4FBBCA1-75C5-4117-990C-1A30891883B3 and secondcopyED5D3A9F-4003-4A95-BCC7-86BA797981B1. Root chose FIRSTcopy, exactvisibleUseReceipt confirmedE4FBBCA1, not latest.",
+    "Actual transfer history showed both controlled local v2 terminal rows: not transferred/safely ended vs original version transferred/currentfile mayhavechanged. Both PDFpreview/localremove, neither Retry. No deletion.",
+    "History Done did not immediately disappear in CUA; Escape returned to root. No general cause or physicaliPhone behavior inferred.",
+    "Continuity root camera needed project because none selected. After selecting synthetic project, selector remained visible during boundedAX/coordinate attempts. Escape revealed camera already beneath; immediate root-to-camera modal sequencing NOT accepted.",
+    "Preview visibly simulated. After initial loading capture enabled. First bundled testimage captured WITHOUTdescription, counter0to1. Kurzbeschriften then showed Foto1von1, small separate episode/image fields and caption.",
+    "Entered Kragen links · nach der Aufnahme ergänzt AFTER firstcapture; NextPhoto returned to capture count1. Second capture withoutcaption count1to2. Done returned projectfolders.",
+    "FolderMaraBerg displayed savedfirstcaption plus second uncaptioned photo. Opened second later→Kurzbeschriften→entered Zweites Foto · später im Ordner ergänzt→Save. Returned detail displayed exactsavedtext.",
+    "Final sheet closed with Escape. Actual folder list displayed BOTH persisted captions. Then CommandQ yielded explicit CUA Appquit; ownharness ended. No real phone/DeviceHub/Safari action."
+  ],
+  "limits": [
+    "Own synthetic account and marker-bound runtime only. Bundled testimage bytes, NO physicalcamera/photolibrary claim.",
+    "Controlledlocalv2proofs are NOT realserverresponses/uploads/teamrights.",
+    "Floorboundary testsactualarchive+exactcallback, NOT ScannerModel/NativeWorkplaceView/RoomPlan/native-save-route.",
+    "Catalyst cannot establish physicaliPhone keyboard/gesture/lifecycle/camera; modalDone/selectionsequence remain explicitdevicecheckpoints.",
+    "UIr2 staysr6; actualr8/R3checksnot reassignedbackward."
+  ],
+  "device": false,
+  "network": false,
+  "installation": false,
+  "productionActivation": false,
+  "sourceEdits": false,
+  "artifacts": {
+    "build.safe.json": "633059a87bc2fcd49947d19ddb07431bfb4fc12173da2c4e7a7278d9e2c8f80f",
+    "input-manifest.safe.json": "1ffdcf74531992dbaafb107bed149209d7fba2bb02c5cdc785682569dddf9535",
+    "actual-pdf-probe.safe.json": "9627a426840c668b688bd0369b35d195931478415e14f385083b9ece84b7ce07",
+    "synthetic-v2-receipts-NO-SERVER.safe.json": "18394c7fb20e1127b32c824671eb6a79f7a17165df037c1937a1584db661f88c",
+    "pdf-render/visual-review.safe.json": "23cbfb6d73fa89e57a3debcbb8d78cb6ae8e19e7c7828a472efcb83f3dbd4cff"
+  },
+  "ownHarnessQuitObserved": true,
+  "updatedAtUTC": "2026-11-30T22:38:48.235974+00:00"
+}

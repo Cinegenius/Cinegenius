@@ -1,0 +1,61 @@
+{
+  "status": "IMPLEMENTED_BUILT_AND_BOUNDED_OFFLINE_REVIEW_COMPLETE_NOT_ACTIVATED",
+  "atUTC": "2026-11-30T22:38:48.241699+00:00",
+  "nativeInputs": 480,
+  "serverInputs": 2101,
+  "nativeSourceManifestSHA256": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+  "serverProductCommit": "66fa78cdd04ef9664f29359012326fa77ca74c23",
+  "serverDocumentationSuccessor": "ad9d628eca7a478c09b5cc54224eaf89bf4f2866",
+  "installedVersion": "1.0(17)",
+  "newNativeInstallation": false,
+  "migrationApplied": false,
+  "productionPublished": false,
+  "productionFlagsChanged": false,
+  "testFlightUploaded": false,
+  "sourcePackageBackedUpOnServerGit": true,
+  "references": {
+    "nativeSDKResult": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/sdk-r8-result.safe.json",
+      "sha256": "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537"
+    },
+    "native480Inputs": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/sdk-r8-input-manifest.safe.json",
+      "sha256": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7"
+    },
+    "nativeSourceHandoff": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/final-source-handoff/handoff-receipt.safe.json",
+      "sha256": "444cbdef14115b77fb12dd662f5714a100d4914a672451a67f3793d6a86fe727"
+    },
+    "independentNativePatchReview": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/final-source-handoff-independent-review.safe.json",
+      "sha256": "13d852d17e6068d9aa5149f4bfe9e0b6feffe54fea4499d01bcd6d2f42d452b2"
+    },
+    "nativeHost27": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/native-v2-reconcile/host-r1/result.safe.json",
+      "sha256": "5ff06a946ff216b239c0e01c93608dd339abaae9b9ca68d074c2686ed250d860"
+    },
+    "nativeUIr3": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/ui-review-r3/root-observation.safe.json",
+      "sha256": "69b0ae886dd75e0ab36d8d8369b828c6baca21e62622e150b0a3721005cac518"
+    },
+    "nativeR8PDFVisual": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/ui-review-r3/pdf-render/visual-review.safe.json",
+      "sha256": "23cbfb6d73fa89e57a3debcbb8d78cb6ae8e19e7c7828a472efcb83f3dbd4cff"
+    },
+    "serverCombinedReview": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/build-everything-20261130/server-combined-review/review.safe.json",
+      "sha256": "831e7064f2a69c1391552f9dfb0026876b3f4059b5945b49b29d113aec7f43eb"
+    },
+    "nativePrivacyInventory": {
+      "path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/build-everything-20261130/app-store-native-inventory/inventory.safe.json",
+      "sha256": "145edbf4bfdc62f6d535a180b6165b8d3823c705f207f1d3017bf16bef5c3a65"
+    }
+  },
+  "remaining": [
+    "Explicit production provisioning/review:9missingSQLmigrations,privatebuckets/policies,allrequireddeletion/expiryworkeroperationandschema-before-writerdependencies.",
+    "New signed archive/version/TestFlight/deviceupdate with freshuserdata backup and beforefirstlaunchcomparison.",
+    "PhysicaliPhone camera,keyboard,gestures,lifecycle and real two-account teamtransfer/receipt cases; CatalystmodalDone/projectselector sequencing not accepted as physical behavior.",
+    "FullAppStore privacy/consent/disclosures/moderationoperations and signedPrivacyReport;8partialpurposetextlocalizationsremainpreexistingopenwork."
+  ],
+  "noFalseAggregateTestCount": true
+}

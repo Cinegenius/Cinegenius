@@ -1,0 +1,276 @@
+{
+  "branch": "codex/app-server-integration-20261130",
+  "compilerOrTestsStarted": false,
+  "concreteLimits": [
+    "No new implementation-source defect found in this bounded binding/merge review. This is not a security audit or release approval.",
+    "797 initial run had766 pass/31 fail. All31 distinct failure titles from job-project-localization now occur among61 targeted rerun passes. No single complete green797 rerun occurred; none was performed by reviewer.",
+    "Two owner-source exceptions were inspected as test-only changes: missing ordinary-list fixture adapters added without removing assertions; account bridge fixture adds real project migration and invalidation assertions.",
+    "The34-column preflight output lacks its explicit34-name list; independently reselected per-column coverage is not claimed. Hash/query/catalog/summary are bound; five recorded function MD5 values are independently compared across the two bound artifacts.",
+    "Schema-before-code still holds even if Team flags are off, and central Account requests are not protected by those feature flags. Missing policy/provider/retention/structure/writer/cleanup and deployment approvals still block live rollout.",
+    "Browser14/design22/local tests/build are existing owner results, examined but not rerun. No fresh hosted authentication/upload, independent-session PostgreSQL race/load, production storage timing or native/device acceptance.",
+    "Existing safe live/catalog artifacts were read as historical producer evidence only. No reviewer live API/DB/Storage/provider request, secret read, Git mutation, deployment, flag or device action."
+  ],
+  "kind": "INDEPENDENT_READ_ONLY_COMBINED_SERVER_SOURCE_AND_EXISTING_EVIDENCE_REVIEW",
+  "liveDBOrStorageAccess": false,
+  "metadataPreflight": {
+    "databaseWasNotQueriedByReviewer": true,
+    "fiveExistingFunctionMD5sMatchRecordedCatalog": true,
+    "fiveFunctions": [
+      {
+        "compareMatchesCatalog": true,
+        "compareReceiptMD5": "26d0e0f3cdc5fa10c7baca270c30ad69",
+        "hostedCatalogMD5s": [
+          "26d0e0f3cdc5fa10c7baca270c30ad69"
+        ],
+        "name": "workspace_teams_v1",
+        "receiptClaimsLocalDefinitionEqual": true
+      },
+      {
+        "compareMatchesCatalog": true,
+        "compareReceiptMD5": "ee18ed4073a2c99966c6899d8edddd8f",
+        "hostedCatalogMD5s": [
+          "ee18ed4073a2c99966c6899d8edddd8f"
+        ],
+        "name": "workspace_team_draft_access",
+        "receiptClaimsLocalDefinitionEqual": true
+      },
+      {
+        "compareMatchesCatalog": true,
+        "compareReceiptMD5": "f5a7404646ca12aa0cec0cb593ddd63b",
+        "hostedCatalogMD5s": [
+          "f5a7404646ca12aa0cec0cb593ddd63b"
+        ],
+        "name": "messaging_operation_replay",
+        "receiptClaimsLocalDefinitionEqual": true
+      },
+      {
+        "compareMatchesCatalog": true,
+        "compareReceiptMD5": "79bc9fc29d18515cbcab9fd50c549b70",
+        "hostedCatalogMD5s": [
+          "79bc9fc29d18515cbcab9fd50c549b70"
+        ],
+        "name": "workspace_team_right",
+        "receiptClaimsLocalDefinitionEqual": true
+      },
+      {
+        "compareMatchesCatalog": true,
+        "compareReceiptMD5": "7c1d7d8021fd63ac9c89267b878bbe3c",
+        "hostedCatalogMD5s": [
+          "7c1d7d8021fd63ac9c89267b878bbe3c"
+        ],
+        "name": "workspace_team_context",
+        "receiptClaimsLocalDefinitionEqual": true
+      }
+    ],
+    "missingRequiredColumnsReported": [],
+    "newTableNameCount39": 39,
+    "newTableNamesAbsentInRecordedCatalog": true,
+    "ninePrerequisiteMigrationSourcesNotAppliedEvidence": "Recorded catalog has no new39 table names, relevant private schemas/revision/reconcile RPCs absent, migration registry absent; no reviewer DB call and no invented history.",
+    "policyNotAssumedEnabled": true,
+    "recordedReadOnly": "on",
+    "requiredColumnChecklistLimit": "The preflight artifact records checkedCount34/missing[] but not the explicit34-name list; review binds this result to hashed catalog/query and does not invent an independent per-column checklist.",
+    "requiredColumnsReported": 34,
+    "sourceArtifactQueryHashMatches": true
+  },
+  "parents": [
+    "b5faffd0a43f666e67d9e4df11e02ea6786ce938",
+    "db5dd4d9cc76223c900ee89c2d7646bce83a9bc3"
+  ],
+  "priorReviews": [
+    {
+      "path": "work/build-everything-20261130/server-final-review/review.safe.json",
+      "reuse": "historical independent review only; not newly executed",
+      "sha256": "f28d35bde45756b23f6d52811afb464e8a288503e2e10dc7528b8db9dcadd87f"
+    },
+    {
+      "path": "work/build-everything-20261130/server-final-review/native-config-followup/review.safe.json",
+      "reuse": "historical independent review only; not newly executed",
+      "sha256": "b3d04d749c3ec48a18ccf9595d6170a9f80b2bb3869dd7ec9f4b02bc133269e4"
+    }
+  ],
+  "productEdits": false,
+  "receiptSHA256": "54707acda06352207b0364f371ccd9185b534316a86b99e3211265c84fa1f281",
+  "releaseApproved": false,
+  "reviewedAtUTC": "2026-11-30T22:13:07.302188+00:00",
+  "reviewedCommit": "66fa78cdd04ef9664f29359012326fa77ca74c23",
+  "sourceMigrations": [
+    {
+      "commitSHA256": "e84f0e971f70dfa1b7f208dbf2d59c324a4b21fc1a6199afb44428cf5d003a48",
+      "currentSHA256": "e84f0e971f70dfa1b7f208dbf2d59c324a4b21fc1a6199afb44428cf5d003a48",
+      "expected": "e84f0e971f70dfa1b7f208dbf2d59c324a4b21fc1a6199afb44428cf5d003a48",
+      "path": "supabase/migrations/20261118231930_shots_ephemeral_v1.sql"
+    },
+    {
+      "commitSHA256": "8ea59306c891779b4ea1572cf6d8442bff31c13db5e7109667f372e2859fa034",
+      "currentSHA256": "8ea59306c891779b4ea1572cf6d8442bff31c13db5e7109667f372e2859fa034",
+      "expected": "8ea59306c891779b4ea1572cf6d8442bff31c13db5e7109667f372e2859fa034",
+      "path": "supabase/migrations/20261125165142_account_erasure_requests.sql"
+    },
+    {
+      "commitSHA256": "704f834558d8f6a303bce883f84539749af30705c6e49da7ace55a2177dc1411",
+      "currentSHA256": "704f834558d8f6a303bce883f84539749af30705c6e49da7ace55a2177dc1411",
+      "expected": "704f834558d8f6a303bce883f84539749af30705c6e49da7ace55a2177dc1411",
+      "path": "supabase/migrations/20261126084543_workspace_team_files.sql"
+    },
+    {
+      "commitSHA256": "d52cdc252c0c39192473b3865e29c7ab87964ad3e56a8006e1b339db9b2decbf",
+      "currentSHA256": "d52cdc252c0c39192473b3865e29c7ab87964ad3e56a8006e1b339db9b2decbf",
+      "expected": "d52cdc252c0c39192473b3865e29c7ab87964ad3e56a8006e1b339db9b2decbf",
+      "path": "supabase/migrations/20261126130731_workspace_team_file_erasure_addon.sql"
+    },
+    {
+      "commitSHA256": "5661b0413d9f140a6db6be8996266f2cf05f613ecfc8978ca6a96eab19b161be",
+      "currentSHA256": "5661b0413d9f140a6db6be8996266f2cf05f613ecfc8978ca6a96eab19b161be",
+      "expected": "5661b0413d9f140a6db6be8996266f2cf05f613ecfc8978ca6a96eab19b161be",
+      "path": "supabase/migrations/20261127113835_workspace_team_file_permanent_delete.sql"
+    },
+    {
+      "commitSHA256": "ade8fe68ee514ba45be87929091e14da4cf641d4dcdb41cf6d093b7b85476ae5",
+      "currentSHA256": "ade8fe68ee514ba45be87929091e14da4cf641d4dcdb41cf6d093b7b85476ae5",
+      "expected": "ade8fe68ee514ba45be87929091e14da4cf641d4dcdb41cf6d093b7b85476ae5",
+      "path": "supabase/migrations/20261130190416_app_project_browse_pages.sql"
+    },
+    {
+      "commitSHA256": "bedcfdb9c7483d6a1c7b1c40d7d8237bec1eb0c8d9aa0cd1eb330c262e83e094",
+      "currentSHA256": "bedcfdb9c7483d6a1c7b1c40d7d8237bec1eb0c8d9aa0cd1eb330c262e83e094",
+      "expected": "bedcfdb9c7483d6a1c7b1c40d7d8237bec1eb0c8d9aa0cd1eb330c262e83e094",
+      "path": "supabase/migrations/20261130195935_shots_private_archive_v2.sql"
+    },
+    {
+      "commitSHA256": "b5016b4f8eea7621e997896894aa0d310b621e76a3ef19d0e422374d84642a0e",
+      "currentSHA256": "b5016b4f8eea7621e997896894aa0d310b621e76a3ef19d0e422374d84642a0e",
+      "expected": "b5016b4f8eea7621e997896894aa0d310b621e76a3ef19d0e422374d84642a0e",
+      "path": "supabase/migrations/20261130203354_account_erasure_shots_bridge.sql"
+    },
+    {
+      "commitSHA256": "b91855d54ebea184b2fdedb32c88ce48795c945c070de3d3b152e2581c02214d",
+      "currentSHA256": "b91855d54ebea184b2fdedb32c88ce48795c945c070de3d3b152e2581c02214d",
+      "expected": "b91855d54ebea184b2fdedb32c88ce48795c945c070de3d3b152e2581c02214d",
+      "path": "supabase/migrations/20261130205757_workspace_team_file_reconcile_v2.sql"
+    }
+  ],
+  "successorObservedWhileReviewing": {
+    "174ManifestCurrentDifferencesAreThreeExpectedDocumentationFiles": [
+      "AGENTS.md",
+      "docs/AKTUELLE-AUFTRAEGE.md",
+      "docs/CINEGENIUS-APP-UEBERSICHT.md"
+    ],
+    "commitMetadata": "2026-11-30T22:10:23+00:00\ndocs(app): preserve verified native Shotmaker r8 source handoff",
+    "directParent": "66fa78cdd04ef9664f29359012326fa77ca74c23",
+    "head": "ad9d628eca7a478c09b5cc54224eaf89bf4f2866",
+    "onlyDocumentationAndNativeSourceHandoffEvidence": true,
+    "sourceClaimScope": "174 hashes match reviewed66fa Git objects and matched worktree at initial source check. Current ad9d adds native source handoff docs and updates three docs/indexes; do not claim current HEAD is still66fa. All2101 runtime inputs remain identical.",
+    "workingTreeClean": true
+  },
+  "verified": {
+    "174CommitPathsAndHashesMatch": {
+      "blockedPrivatePath": [],
+      "commitMismatch": [],
+      "count": 174,
+      "mismatch": [],
+      "missing": [],
+      "outside": []
+    },
+    "174ManifestIsExactBaseDelta": true,
+    "17CatalogueMerges": {
+      "allCurrentMatchGit": true,
+      "conflictPaths": 0,
+      "count": 17,
+      "emptyObjectLeavesSeparate": [
+        {
+          "path": "UnifiedSearch.conditions",
+          "type": "dict"
+        },
+        {
+          "path": "AccountActivity.states",
+          "type": "dict"
+        },
+        {
+          "path": "AccountActivity.dates",
+          "type": "dict"
+        },
+        {
+          "path": "ProfileLayout",
+          "type": "dict"
+        }
+      ],
+      "englishTranslationStringCount": 12001,
+      "mergeMethod": "For every leaf compare common base, Team parent, Performance parent, merged Git document; retain each independently changed value and reject conflicting changes. No writes.",
+      "unexpectedMergedPaths": 0
+    },
+    "2101BuildInputHashesInitiallyMatch": {
+      "blockedPrivatePath": [],
+      "commitMismatch": [],
+      "count": 2101,
+      "mismatch": [],
+      "missing": [],
+      "outside": []
+    },
+    "2101BuildInputHashesStillMatchAfterDocsSuccessor": true,
+    "all20DirectEvidenceHashesMatch": true,
+    "browserScenarios": {
+      "notPhysicalOrHostedSignIn": true,
+      "projects": 6,
+      "synthetic": true,
+      "teamErrors": [],
+      "teamExternal": [],
+      "teamFiles": 8,
+      "total": 14
+    },
+    "buildLogMarkers": {
+      "compile": true,
+      "staticPages": true,
+      "typescript": true
+    },
+    "designExistingLog22Pass0Fail": true,
+    "existingBuildResult": {
+      "changedInputs": [],
+      "exitCode": 0,
+      "inputCount": 2101,
+      "name": "build",
+      "seconds": 284.2
+    },
+    "initialHeadParentsAndBranchMatch": true,
+    "mainUnchangedAtInitialSnapshot": true,
+    "nineMigrationPinsAllMatchCommitAndCurrent": true,
+    "ownerSourcePreservation": {
+      "performance": {
+        "exactPreserved": 25,
+        "mismatchedPaths": [
+          "lib/job-project-localization.test.mjs"
+        ],
+        "sourcePaths": 26
+      },
+      "teamFiles": {
+        "exactPreserved": 114,
+        "mismatchedPaths": [
+          "lib/account-shots-bridge.test.mjs"
+        ],
+        "sourcePaths": 115
+      }
+    },
+    "sixCompiledRouteBindingsMatch": true,
+    "testEvidence": {
+      "atUTC": "2026-11-30T22:10:12.512229+00:00",
+      "failureSourceFiles": [
+        "lib/job-project-localization.test.mjs"
+      ],
+      "failureSourceLocations": 31,
+      "initialFailureTitlesNotPassingInRerun": [],
+      "initialSummary": {
+        "fail": 31,
+        "pass": 766,
+        "tests": 797
+      },
+      "initialUniqueFailureTitles": 31,
+      "interpretation": "766 initial passing cases plus all31 initially failing titles passing in targeted61 rerun; no entire797 green rerun.",
+      "rerunSummary": {
+        "fail": 0,
+        "pass": 61,
+        "tests": 61
+      },
+      "rerunUniquePassTitles": 61,
+      "single797GreenRun": false
+    }
+  }
+}

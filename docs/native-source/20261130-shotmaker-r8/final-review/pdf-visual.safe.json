@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "status": "R8_SYNTHETIC_PDF_VISUAL_CHECK_PASSED",
+  "atUTC": "2026-11-30T22:20:01.371920+00:00",
+  "originalPDF": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-ui-r3/RuntimeFixtures/CineGeniusShotmakerR3Fixtures/36F60C8C-ED3B-49A8-A8EE-2C8C5162221E/ShotmakerPDFProbe/F2E55E2E-AEEC-4B7E-AFB7-66226FE1A41E/selected-setup-two-shots.pdf",
+  "originalSHA256": "b347d1018e8353307c4dbb4e4e8611eb587475a7e70690f9f6542a5cfb5999ec",
+  "originalBytes": 61125,
+  "originalUnmodified": true,
+  "pageCount": 4,
+  "dpi": 144,
+  "imagesActuallyViewed": [
+    "contact-sheet.png",
+    "page-1.png",
+    "page-2.png",
+    "page-3.png",
+    "page-4.png"
+  ],
+  "bindingCheckSHA256": "9c25f32c03ba4ff8cc76f564096495feaf0694e6068c5b5f99def3640f6e5cb2",
+  "renderReceiptSHA256": "fb203e62592d96b9fe9926746d347fb29cbf90d8c43dece98579dc91f4a3fa72",
+  "sourceBindingVerified": {
+    "frozenSDKRevision": 8,
+    "sourceManifestSHA256": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+    "sdkResultSHA256": "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537",
+    "harnessInputManifestSHA256": "1ffdcf74531992dbaafb107bed149209d7fba2bb02c5cdc785682569dddf9535",
+    "all159HarnessInputsMatched": true,
+    "all129ProductPinsMatched": true,
+    "fiveInlineProbeProductHashesMatched": true,
+    "tenCriticalR8SourcesMatched": true,
+    "twoR7ToR8CameraChangesBound": [
+      "mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift",
+      "mobile/ios/App/App/RoomScanner/PlanEquipmentArtwork.swift"
+    ]
+  },
+  "visualFindings": {
+    "page1": "Long Japanese/Latin document and project headings wrap inside margins; setup/room diagram fits. A camera body/badge/text are blue; B camera body outline, badge, guide and text are green.",
+    "page2": "Shot1 A/Dolly/forward motion/35mm fields and blue movement arrow are visible. Diagram, notice and beginning of long caption have no apparent overlap or clipping.",
+    "page3": "Caption continuation and notes show readable representative Japanese glyphs. DESCRIPTION PROBE COMPLETE and CAPTION PROBE COMPLETE are both visible inside margins.",
+    "page4": "Shot2 B/50mm fields, green B camera-body contour/badge/guide/text, diagram and description/notes are legible and inside margins."
+  },
+  "checks": {
+    "BCameraBodyOutlineNowGreenOnPages1And4": true,
+    "ACameraBodyOutlineBlue": true,
+    "BlueDollyArrowVisible": true,
+    "ABIdentitiesDistinct": true,
+    "NoApparentClippedTextOrDiagrams": true,
+    "NoApparentOverlappingText": true,
+    "RepresentativeJapaneseGlyphsReadable": true,
+    "LongHeadersWrap": true,
+    "BothLongTextCompletionMarkersVisible": true,
+    "PageNumbers1Through4Visible": true
+  },
+  "resolvedPriorVisualNote": "R2 output had a blue B camera-body contour; this actual SDKr8-bound output shows it green. Historical R2 PDF and review were not changed.",
+  "textProbeKeptSeparate": {
+    "allPassed": true,
+    "checks": 12,
+    "visualApprovalWasNotInferredFromTextChecks": true
+  },
+  "limits": [
+    "Synthetic offline actual exporter output, not a real user document or cloud transfer.",
+    "Does not establish native share-button behavior, real server receipts, actual printer results, every language glyph or physical iPhone behavior.",
+    "Parent root CUA v2-row/Floor-boundary observations are separate; no ScannerModel/NativeWorkplaceView/RoomPlan acceptance is claimed here."
+  ],
+  "compilerInvocations": 0,
+  "GUIOrCUAActionsByThisAgent": 0,
+  "device": false,
+  "networkOrProvider": false,
+  "productEdits": false,
+  "newOrRegeneratedPDF": false
+}

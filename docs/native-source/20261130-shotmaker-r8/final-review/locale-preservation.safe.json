@@ -1,0 +1,485 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_PRE_R7_INTEGRATION_AND_LOCALES_PASSED",
+  "startedAtUTC": "2026-11-30T21:21:54.130507+00:00",
+  "endedAtUTC": "2026-11-30T21:21:54.944076+00:00",
+  "currentSourceRoot": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/shotplanner-v1-20261130/candidate/source",
+  "frozenR6Root": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-sdk-r6/source",
+  "native17SourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-continuity-simple-17/source",
+  "r6InputManifestSHA256": "d028b78adc626854fc9e7066cccb59aa33fb4b93d62b7457f707269e67a4cf8e",
+  "native17BaselineManifestSHA256": "160c766e682478c2521fc42a45188b6d9fae67cb7760277d66778f27bfc71757",
+  "currentManifest": "work/shotplanner-v1-20261130/native-v2-reconcile/ui-locales/integration-pre-r7-current-manifest.safe.json",
+  "currentManifestSHA256": "18f106feae1120fb4d17715c08c7c341f6f28673f53b917030440939adb7cd3f",
+  "currentFileCount": 480,
+  "frozenR6FileCount": 480,
+  "added": [],
+  "removed": [],
+  "changedCount": 41,
+  "unchangedCount": 439,
+  "changedSwiftCount": 6,
+  "changedCatalogueAndMirrorCount": 35,
+  "changed": {
+    "messages/cs.json": {
+      "r6SHA256": "a050bed646784a49deb2226c1cd72825d5069545cee9abaf1b639ca93032fb34",
+      "currentSHA256": "73d30b25d248925e7e7c6f8e4b29ee0a13111803fd154b82c3397d8b0102c18f"
+    },
+    "messages/de.json": {
+      "r6SHA256": "e186702c72a05345415bd5a405519082d9291439dd6917d3268e2aa4be700ae3",
+      "currentSHA256": "eee5a3e6e5dd027e4cc199558ca0bbfa07d17ef85415c6cca4749647465813ba"
+    },
+    "messages/en.json": {
+      "r6SHA256": "ee55feb71d87a5a20682825d3cc8fe3fa7e3e738e444566ee8a7d1088f9cfc1e",
+      "currentSHA256": "303e0475238ef7553e17119c1b830ee9b3782236c32267dc480d3e993e0daac9"
+    },
+    "messages/es.json": {
+      "r6SHA256": "ab2f7bc8aa67e59ff6a05dc9adf2f378492a31d337c1fb50e6de9a2515fe2012",
+      "currentSHA256": "f26123ea323f82fe6f3411a187359122d3313691ffe6f00a6b2fd45881ec8285"
+    },
+    "messages/fr.json": {
+      "r6SHA256": "32f56606abe8a63b0cfa8dafc21f181b1a9b5bfe406532589309968c588918e2",
+      "currentSHA256": "2ff5c88853cc1aa3fe0542b8c4d076d0952c4d633f9ae7b8387e485491aeac0d"
+    },
+    "messages/hu.json": {
+      "r6SHA256": "c42a901fa56a8db6d715940815b76f1d9daf8a193914f412b596e047bea8148e",
+      "currentSHA256": "3b082b3c7b32657c32841b3bd0cb468fe136415a957a8a61f37ca631ebf3f9b1"
+    },
+    "messages/it.json": {
+      "r6SHA256": "c34b1a479edcb3a4f78cd4c9f6bebdda3502d6a29b457c5d667048b7b9c734a8",
+      "currentSHA256": "a9c5ed0d258eed00bc25351a89bc321cd9981e29f76e26ac3f63c505b0f08c80"
+    },
+    "messages/ja.json": {
+      "r6SHA256": "4c4251c2be1e748dccc2ca9411dd1485ff288f9d8bd5965117fd0f85c0701afb",
+      "currentSHA256": "b056b9cb2e27c34267491cd4738d5c86daa6bc54cd806207b92c159324accbff"
+    },
+    "messages/ko.json": {
+      "r6SHA256": "a4869ec9e79a69d69433a6425b0c52e5c98afad2a354fd1dd2e029a9fc948880",
+      "currentSHA256": "421a94b87be039ff01c240c18653bfd70373125c13bdbe402089d1fd874f0c9c"
+    },
+    "messages/nl-BE.json": {
+      "r6SHA256": "a8ff8111439a378e74361dccc221721caa00bd2c4ae91e64586d655aa6c8cef6",
+      "currentSHA256": "f8cefd8201d8c88ee88687f0b68abbf1d469a4abf36b2fcdd26432f1f0c13b0f"
+    },
+    "messages/nl.json": {
+      "r6SHA256": "1fef1b9c3bd685319e262bbe5c4082b24d0d7728940176aa37fe42004d212317",
+      "currentSHA256": "4c9b19bfe3305c859ded35e52d8462d05a6ef1e4bf0d7f3e0747b5c153207cec"
+    },
+    "messages/pl.json": {
+      "r6SHA256": "c785ce33c26ace2b0e0e26ad0e8369fe420c54186538a150add6d2aab7971c39",
+      "currentSHA256": "eeda22f443fee699ff780f132ec82a23d7e3cc5fa49602c650da7d2ffc64c4ea"
+    },
+    "messages/pt-PT.json": {
+      "r6SHA256": "9f43d9fc3b5469c32f915ce0f902081aabb50c9e42f729bbc5138059848ace2e",
+      "currentSHA256": "bcb1cda4e2351dcf8abaf1a9a1eef9685dd7ffda76cead8a0478ee68feecc8ab"
+    },
+    "messages/ru.json": {
+      "r6SHA256": "c8840afc3b79abc16d93eed032cc6d0ca573c0c2819192e3d6e632012137be2a",
+      "currentSHA256": "407761852e1214e8750c2d76998422efbff010b7e6d1580c2d30e7f9445a6a2a"
+    },
+    "messages/sv.json": {
+      "r6SHA256": "9d7271776d7397f4448ab772210cdb4f390908082208a56cb999f26fb38dc11f",
+      "currentSHA256": "4129d5d1608eef590c0466326045d0f96345905a08cae7ce3c95dedc4b99610f"
+    },
+    "messages/uk.json": {
+      "r6SHA256": "52daa098868a4380e65f0ad2b57ac3967a48b2e434b73a02d497270bd954f255",
+      "currentSHA256": "faf5c9324ad827fa9254baaafaaa7133169e73bc50d89c7e40557a18df8114bf"
+    },
+    "messages/zh-Hans.json": {
+      "r6SHA256": "610ba47f7fc74009a1f7c4e68f5cb2e65ff76f3ef18698aa720a2ad409b60449",
+      "currentSHA256": "08723aa1217505b67827835f0e71e79d1141192763254b6a5f485183b8f44482"
+    },
+    "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransferClient.swift": {
+      "r6SHA256": "77878a440c191e448c40224cb9de40150d5a406a02d76593e19e7017d67087ec",
+      "currentSHA256": "c67f4ebe80534ba20f57b493e8775f1ce5fa964753d25afe5a9cfe76f72d7471"
+    },
+    "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransferCoordinator.swift": {
+      "r6SHA256": "3df52840ee69fc627459e4203fb5897e79bc60cf4f614e803e6ee7e85539bc2e",
+      "currentSHA256": "a54f83e51cdcfbf66e0a815399bdf2947342059d08511c5fe55d49794d29f800"
+    },
+    "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransfers.swift": {
+      "r6SHA256": "4cb6e8f53d6125666fbd20e84b4f8ad15c94c5e2c678a6cb4545844523d4b622",
+      "currentSHA256": "738af61e8018c4d79bbb58eaf1e163ff3d767107daa78e1c3a63bcc3b7daae61"
+    },
+    "mobile/ios/App/App/RoomScanner/WorkplaceContinuityViews.swift": {
+      "r6SHA256": "d8fe49c4a02a77323d26469a272f6f15b3953a20a784b99e52dfb93c79ad3e61",
+      "currentSHA256": "ef917451ec2e4e26d216552fc76118256c11ad1a70d4b8e8a2003de0b8f33d09"
+    },
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift": {
+      "r6SHA256": "6a77f54fc8811957c61f1b27ef7a3eccda813c477306164a0e580cb96fea7938",
+      "currentSHA256": "e6a1c1d5a96ac470bd2bd880bdaa869f690c96e781dfd29ea372f1cdd7fd7ab1"
+    },
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTransfer.swift": {
+      "r6SHA256": "a1516b7f9e4327b2b052ba6c9cb694bcf859a61c8de45d8640d80260784f4857",
+      "currentSHA256": "c4c1ebed2985a41c7dc7b546c8f025b7b811448d95b54921452b658f3376e419"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/cs.json": {
+      "r6SHA256": "6dfcd53534b10b45762aa7543e6039e28656fcac05f235ca1cf389a11d6d0e14",
+      "currentSHA256": "e65a8f1d3d25474be524d73f1ea58fe60e6d7dd63ed51f037cb7fc28d43c5f49"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/de.json": {
+      "r6SHA256": "f40073462a65a839a0a0b5458f68b32cec59c07bb4e5d3c29889d36573b23976",
+      "currentSHA256": "467d64a4f909e5849eaa6410c6b98989d79f177baf02717a1c396f0acf0802a0"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/en.json": {
+      "r6SHA256": "70958af3132336a3969a829bf34b01b24b62ff8d18c0fb6ef4577640fc1ec257",
+      "currentSHA256": "3a3003354abf12c2e1cf76c2c2fd51fedb8071e763b9bd363f0ae9e63909d666"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/es.json": {
+      "r6SHA256": "706a46b6ae7398da818b08d40d9aad81f975a9a1598750f321aaf1d0279907d2",
+      "currentSHA256": "00601fbf2c4bf8d501d29629149b6d460305b66e1c493284c16ab1808c6c32bd"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/hu.json": {
+      "r6SHA256": "60724e195f0aabe0a3bf7448eb7e37dd64d577cf6b44e9ce736ddaf507aba4ff",
+      "currentSHA256": "d5a7071beb8e9004dcee648c3269333d47591006c588e81d2bef4988a5d54a6f"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/it.json": {
+      "r6SHA256": "2b0be92f9de187ecffcf48f58a890a2f1ee4c5178c104ecc48a44c13f8fa4bd4",
+      "currentSHA256": "aac4ab4d6a62fd7bc1318e11303278bbbce170dd6464fd1cc31a5d319caca8f6"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl-BE.json": {
+      "r6SHA256": "53346b91b374a596074555f4575899f2260c8315c225ac5e1d32d9d3cff184d2",
+      "currentSHA256": "118f05bf8f22486a8d9c7aa628db29a0487f686b2bb538897cbf1ccb06bf3aa4"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl.json": {
+      "r6SHA256": "429aadcc58418cb3663e4c49b5d0ed11ab505293d6ee19ea354cc66d93671c34",
+      "currentSHA256": "b11f5fb384030f198ffc84f60890802ae375dfb9471f28166c32d6fc61573cf4"
+    },
+    "mobile/ios/App/App/public/native-room-scanner/sv.json": {
+      "r6SHA256": "57036506a94243d929d821679bb3d14b60a49c2bf1b535c4814dc5cb052863ea",
+      "currentSHA256": "870da560801f451c45975d747ea1d885f4a24c58f10c656ffe3681797c7584ab"
+    },
+    "mobile/www/native-room-scanner/cs.json": {
+      "r6SHA256": "6dfcd53534b10b45762aa7543e6039e28656fcac05f235ca1cf389a11d6d0e14",
+      "currentSHA256": "e65a8f1d3d25474be524d73f1ea58fe60e6d7dd63ed51f037cb7fc28d43c5f49"
+    },
+    "mobile/www/native-room-scanner/de.json": {
+      "r6SHA256": "f40073462a65a839a0a0b5458f68b32cec59c07bb4e5d3c29889d36573b23976",
+      "currentSHA256": "467d64a4f909e5849eaa6410c6b98989d79f177baf02717a1c396f0acf0802a0"
+    },
+    "mobile/www/native-room-scanner/en.json": {
+      "r6SHA256": "70958af3132336a3969a829bf34b01b24b62ff8d18c0fb6ef4577640fc1ec257",
+      "currentSHA256": "3a3003354abf12c2e1cf76c2c2fd51fedb8071e763b9bd363f0ae9e63909d666"
+    },
+    "mobile/www/native-room-scanner/es.json": {
+      "r6SHA256": "706a46b6ae7398da818b08d40d9aad81f975a9a1598750f321aaf1d0279907d2",
+      "currentSHA256": "00601fbf2c4bf8d501d29629149b6d460305b66e1c493284c16ab1808c6c32bd"
+    },
+    "mobile/www/native-room-scanner/hu.json": {
+      "r6SHA256": "60724e195f0aabe0a3bf7448eb7e37dd64d577cf6b44e9ce736ddaf507aba4ff",
+      "currentSHA256": "d5a7071beb8e9004dcee648c3269333d47591006c588e81d2bef4988a5d54a6f"
+    },
+    "mobile/www/native-room-scanner/it.json": {
+      "r6SHA256": "2b0be92f9de187ecffcf48f58a890a2f1ee4c5178c104ecc48a44c13f8fa4bd4",
+      "currentSHA256": "aac4ab4d6a62fd7bc1318e11303278bbbce170dd6464fd1cc31a5d319caca8f6"
+    },
+    "mobile/www/native-room-scanner/nl-BE.json": {
+      "r6SHA256": "53346b91b374a596074555f4575899f2260c8315c225ac5e1d32d9d3cff184d2",
+      "currentSHA256": "118f05bf8f22486a8d9c7aa628db29a0487f686b2bb538897cbf1ccb06bf3aa4"
+    },
+    "mobile/www/native-room-scanner/nl.json": {
+      "r6SHA256": "429aadcc58418cb3663e4c49b5d0ed11ab505293d6ee19ea354cc66d93671c34",
+      "currentSHA256": "b11f5fb384030f198ffc84f60890802ae375dfb9471f28166c32d6fc61573cf4"
+    },
+    "mobile/www/native-room-scanner/sv.json": {
+      "r6SHA256": "57036506a94243d929d821679bb3d14b60a49c2bf1b535c4814dc5cb052863ea",
+      "currentSHA256": "870da560801f451c45975d747ea1d885f4a24c58f10c656ffe3681797c7584ab"
+    }
+  },
+  "frozenR6All480StillMatchManifest": true,
+  "candidateAll480UnchangedDuringReadReview": true,
+  "native17SourceFilesCheckedAgainstBaselineHashes": [
+    "messages/cs.json",
+    "mobile/www/native-room-scanner/cs.json",
+    "mobile/ios/App/App/public/native-room-scanner/cs.json",
+    "messages/it.json",
+    "mobile/www/native-room-scanner/it.json",
+    "mobile/ios/App/App/public/native-room-scanner/it.json",
+    "messages/es.json",
+    "mobile/www/native-room-scanner/es.json",
+    "mobile/ios/App/App/public/native-room-scanner/es.json",
+    "messages/hu.json",
+    "mobile/www/native-room-scanner/hu.json",
+    "mobile/ios/App/App/public/native-room-scanner/hu.json",
+    "messages/nl.json",
+    "mobile/www/native-room-scanner/nl.json",
+    "mobile/ios/App/App/public/native-room-scanner/nl.json",
+    "messages/nl-BE.json",
+    "mobile/www/native-room-scanner/nl-BE.json",
+    "mobile/ios/App/App/public/native-room-scanner/nl-BE.json",
+    "messages/sv.json",
+    "mobile/www/native-room-scanner/sv.json",
+    "mobile/ios/App/App/public/native-room-scanner/sv.json",
+    "messages/fr.json",
+    "messages/pl.json",
+    "messages/pt-PT.json",
+    "messages/ru.json",
+    "messages/uk.json",
+    "messages/zh-Hans.json",
+    "messages/ja.json",
+    "messages/ko.json",
+    "messages/de.json",
+    "mobile/www/native-room-scanner/de.json",
+    "mobile/ios/App/App/public/native-room-scanner/de.json",
+    "messages/en.json",
+    "mobile/www/native-room-scanner/en.json",
+    "mobile/ios/App/App/public/native-room-scanner/en.json"
+  ],
+  "locales": {
+    "cs": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/cs.json",
+        "mobile/ios/App/App/public/native-room-scanner/cs.json"
+      ]
+    },
+    "it": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/it.json",
+        "mobile/ios/App/App/public/native-room-scanner/it.json"
+      ]
+    },
+    "es": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/es.json",
+        "mobile/ios/App/App/public/native-room-scanner/es.json"
+      ]
+    },
+    "hu": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/hu.json",
+        "mobile/ios/App/App/public/native-room-scanner/hu.json"
+      ]
+    },
+    "nl": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/nl.json",
+        "mobile/ios/App/App/public/native-room-scanner/nl.json"
+      ]
+    },
+    "nl-BE": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/nl-BE.json",
+        "mobile/ios/App/App/public/native-room-scanner/nl-BE.json"
+      ]
+    },
+    "sv": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/sv.json",
+        "mobile/ios/App/App/public/native-room-scanner/sv.json"
+      ]
+    },
+    "fr": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "pl": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "pt-PT": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "ru": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "uk": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "zh-Hans": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "ja": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "ko": {
+      "native17OldKeys": 500,
+      "r6OldKeys": 618,
+      "currentKeys": 620,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": []
+    },
+    "de": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/de.json",
+        "mobile/ios/App/App/public/native-room-scanner/de.json"
+      ]
+    },
+    "en": {
+      "native17OldKeys": 2444,
+      "r6OldKeys": 2562,
+      "currentKeys": 2564,
+      "native17AndR6OldValuesPreserved": true,
+      "allOtherCatalogueScopesUnchangedVsNative17AndR6": true,
+      "combinedCompletionKeysMatched": 45,
+      "v2AdditionsVsR6": 2,
+      "placeholderChecks": 45,
+      "existingMirrorPaths": [
+        "mobile/www/native-room-scanner/en.json",
+        "mobile/ios/App/App/public/native-room-scanner/en.json"
+      ]
+    }
+  },
+  "sourceLocaleCount": 17,
+  "existingWWWFullScopes": 9,
+  "existingAppPublicFullScopes": 9,
+  "newLocaleOrMirrorFiles": 0,
+  "combinedCompletionKeyCount": 45,
+  "combinedDeltaSHA256": "5b7460e952c7aef8d7640af40719d3152dd6ba0315268e690ebd60a788763df8",
+  "placeholderChecks": 765,
+  "publicLocaleListUnchangedVsNative17AndR6": true,
+  "allNewUIAPIReferencesStaticallyResolved": {
+    "jobDeliveryAPIOnBothTypes": true,
+    "jobNoCommitAPIOnBothTypes": true,
+    "jobSettledAPIOnBothTypes": true,
+    "jobDiscardAPIOnBothTypes": true,
+    "shotRowUsesDomainDeliveryAPI": true,
+    "shotRowUsesPositiveNoCommitAPI": true,
+    "shotRowDoesNotInferDeliveryFromLegacyAck": true,
+    "shotRowHidesRetryForSettled": true,
+    "shotRowUsesDiscardCapability": true,
+    "continuityReceiptFlagsDeclared": true,
+    "continuityReceiptFlagsPopulated": true,
+    "continuitySeriesReceiptQualifier": true,
+    "continuityPDFReceiptQualifier": true,
+    "clientReconciliationTypeAndMethod": true,
+    "queueReconciliationPersistence": true,
+    "shotReconciliationPersistence": true,
+    "v2StatusKeysInAll17Catalogues": true
+  },
+  "allSixChangedSwiftFilesAlreadyInUnchangedPBXSourceList": true,
+  "previousUILocaleReceiptsCurrent": true,
+  "domainCompletionReceiptSHA256": "0eadaee4eaf00f57f06b968330040d4d05c4fb4125c5d925ecf8c1e5ab602725",
+  "uiCompletionReceiptSHA256": "d076b33e3432af1a5051ebe0325c327c8bcc812fdd6459f9efa90a859a9fc49f",
+  "localeReceiptSHA256": "b5e2746648e134f3ee456343d8a1fdd6afb68d393719d77be5ee7c83187d8b70",
+  "compilerInvocations": 0,
+  "SDKBuilds": 0,
+  "nativeGUIRuns": 0,
+  "deviceActions": 0,
+  "networkOrProvider": false,
+  "productEdits": false,
+  "limits": [
+    "Static reference/declaration/build-list and value/hash review only; compilation and runtime behavior are not established by this check.",
+    "Prior SDK r6 result is a baseline record; no SDK r7 success is claimed.",
+    "Native coverage remains nine full scopes; eight other source scopes remain partial."
+  ]
+}

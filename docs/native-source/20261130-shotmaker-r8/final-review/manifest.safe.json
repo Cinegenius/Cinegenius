@@ -1,0 +1,17 @@
+{
+  "completion.safe.json": "6a28beface00736200375b5afd5aeb74397c4f54229157e2d2f821dd834cb2d6",
+  "locale-preservation.safe.json": "fc101efa3608d2f70df7799d59984f28cc5899ba8a0cb4187ebbde57e01a4b30",
+  "native-v2-host27.safe.json": "5ff06a946ff216b239c0e01c93608dd339abaae9b9ca68d074c2686ed250d860",
+  "native-v2-server-binding.safe.json": "04580104f1e4351d9adcc0e4e4fd31ff6e32b334e1585c4d24d6f8036ab12707",
+  "pdf-probe.safe.json": "9627a426840c668b688bd0369b35d195931478415e14f385083b9ece84b7ce07",
+  "pdf-visual.safe.json": "23cbfb6d73fa89e57a3debcbb8d78cb6ae8e19e7c7828a472efcb83f3dbd4cff",
+  "privacy-inventory.safe.json": "145edbf4bfdc62f6d535a180b6165b8d3823c705f207f1d3017bf16bef5c3a65",
+  "sdk-inputs.safe.json": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+  "sdk-result.safe.json": "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537",
+  "server-combined-independent.safe.json": "831e7064f2a69c1391552f9dfb0026876b3f4059b5945b49b29d113aec7f43eb",
+  "source-handoff-independent.safe.json": "13d852d17e6068d9aa5149f4bfe9e0b6feffe54fea4499d01bcd6d2f42d452b2",
+  "status.md": "4b3f62e6d77ead427b6e8e2d7bdf645fa165e8c5f4122040aea71e1e6b18f091",
+  "ui-build.safe.json": "633059a87bc2fcd49947d19ddb07431bfb4fc12173da2c4e7a7278d9e2c8f80f",
+  "ui-inputs.safe.json": "1ffdcf74531992dbaafb107bed149209d7fba2bb02c5cdc785682569dddf9535",
+  "ui-observation.safe.json": "69b0ae886dd75e0ab36d8d8369b828c6baca21e62622e150b0a3721005cac518"
+}

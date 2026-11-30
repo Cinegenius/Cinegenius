@@ -1,0 +1,51 @@
+{
+  "allPassed" : true,
+  "bytes" : 61125,
+  "checks" : {
+    "boundedPageCount" : true,
+    "cameraALabelExtracts" : true,
+    "cameraBLabelExtracts" : true,
+    "captionEndExtracts" : true,
+    "descriptionEndExtracts" : true,
+    "dollyLabelExtracts" : true,
+    "fullDocumentHeaderExtracts" : true,
+    "fullProjectHeaderExtracts" : true,
+    "noInternalIDsInText" : true,
+    "PDFDecoded" : true,
+    "snapshotOwnerAndRevision" : true,
+    "sourceHasABColorsAndDolly" : true
+  },
+  "device" : false,
+  "documentID" : "A53C3A26-CA59-4790-A851-4B749B5C7907",
+  "kind" : "ACTUAL_SHOTMAKER_PDF_RENDERER_PROBE",
+  "libraryRevision" : 2,
+  "limits" : [
+    "Text extraction\/source-color checks are not visual clipping, glyph or color approval",
+    "Source binding refers to the exact frozen SDK revision and harness manifest; no online success is simulated"
+  ],
+  "network" : false,
+  "pageCount" : 4,
+  "pdfPath" : "\/Users\/markusmueller\/Library\/Developer\/CineGeniusDeviceHub\/20261130-shotmaker-ui-r3\/RuntimeFixtures\/CineGeniusShotmakerR3Fixtures\/36F60C8C-ED3B-49A8-A8EE-2C8C5162221E\/ShotmakerPDFProbe\/F2E55E2E-AEEC-4B7E-AFB7-66226FE1A41E\/selected-setup-two-shots.pdf",
+  "realAccount" : false,
+  "selectedSetups" : 1,
+  "selectedShots" : 2,
+  "sha256" : "b347d1018e8353307c4dbb4e4e8611eb587475a7e70690f9f6542a5cfb5999ec",
+  "sourceBinding" : {
+    "frozenSDKRevision" : 8,
+    "harnessOnly" : true,
+    "minimumSDKRevision" : 8,
+    "network" : false,
+    "productHashes" : {
+      "mobile\/ios\/App\/App\/RoomScanner\/WorkplaceShotmakerController.swift" : "1359cb5902c8b7820524892309b1c273a6e3823bb6addbdbaba09db0ff1b8964",
+      "mobile\/ios\/App\/App\/RoomScanner\/WorkplaceShotmakerExport.swift" : "c91c0f37a223d2741ff1029d52dcfb29ab1a40d685baa938387faa19f300e7b3",
+      "mobile\/ios\/App\/App\/RoomScanner\/WorkplaceShotmakerTransfer.swift" : "c4c1ebed2985a41c7dc7b546c8f025b7b811448d95b54921452b658f3376e419",
+      "mobile\/ios\/RoomScannerCore\/Sources\/RoomScannerCore\/PlanArchive.swift" : "efacaca2e5ae94ea505ff3c307971bb83f641f77b6617aaad6381a0bbad6a4f2",
+      "mobile\/ios\/RoomScannerCore\/Sources\/RoomScannerCore\/Shotmaker.swift" : "2f584be541c2cad27f76d9b3aea681df189f076d5c0c59b11604e293002321e1"
+    },
+    "sdkResultSHA256" : "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537",
+    "sourceManifestSHA256" : "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+    "version" : 1
+  },
+  "UIButtonsExercised" : false,
+  "visualReviewRequired" : true
+}
