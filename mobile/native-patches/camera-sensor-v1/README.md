@@ -8,6 +8,8 @@ Nativer Umsetzungskandidat nach Markus’ Auftrag „dann lass das implementiere
 - Der bisherige manuelle Winkel bleibt gespeichert. Zeichnung und bestehender PDF-/PNG-Renderer verwenden denselben berechneten horizontalen Winkel. Größen/Rotation/Quellen-/Kontorechte und übriger Katalog bleiben erhalten.
 - Neue Archive tragen `camera-sensor-v1`. Geschlossene Dekodierung verhindert stilles Ignorieren neuer Angaben durch ältere Leser. Keine automatische Migration vorhandener Dateien.
 
+86 Core-/Entwurfs-/Sprachzahlen-/Kompatibilitätsprüfungen und der vollständige unsignierte iOS-SDK-Bau auf dem aktuellen kombinierten Mac-Stand sind bestanden. 465 Eingaben vor/nach unverändert; alle sechs Kameraziele entsprechen dem Patch. Native Inspector- und iPhone-Bedienung sind noch nicht abgenommen; installiert bleibt Native15. Details und Belege unten.
+
 ## Gebundene Übernahme
 
 `manifest.json` bindet fünf vorhandene Swiftdateien und einen neuen Coretest an die frische Mac-Quellübergabe mit 464 Eingaben (Continuity SDK R3; Gerät separat Native15). Die Basishashes aller Ziele müssen passen. Den Patch zuerst auf eine isolierte Kopie des **neuesten** Mac-Kandidaten anwenden und seine Zielhashes prüfen. Bei Abweichung inhaltlich zusammenführen und neu prüfen. Keine vollständigen historischen Quellbäume, `ScannerModel`, `PlanArchive`, `LocalWorkDeletionFence`, Continuity- oder Profilnavigation ersetzen. Kein Xcode-Projektdatei-Delta nötig; neue Typen stehen in der bestehenden `FilmPlanEquipment.swift`.

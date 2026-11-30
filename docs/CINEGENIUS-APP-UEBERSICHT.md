@@ -1,6 +1,6 @@
 ## Kamera-/Sensorkatalog · 30. November 2026 · nativer Kandidat
 
-Nach Markus’ ausdrücklichem Umsetzungsauftrag: drei Kameramodelle/25 belegte Aufnahmemodi, eigene Sensorfläche, gespeicherte Maße und bewusst berechneter Blickwinkel im vorhandenen Planeditor. 86 Core-, tatsächliche Entwurfs- und Kompatibilitätsprüfungen bestanden; 16 neue Texte in 17 gemeinsamen Katalogen. Aktueller Mac-Stand frisch abgeglichen, gezielter Patch statt vollständigem Quellenersatz. Vollständiger SDK-Bau und physische Bedienprüfung separat; noch nicht installiert/veröffentlicht. Installiert laut aktuellem Mac-Beleg Native15. [Umfang, Quellen und Nachweisgrenzen](app-camera-sensor-20261130.md).
+Nach Markus’ ausdrücklichem Umsetzungsauftrag: drei Kameramodelle/25 belegte Aufnahmemodi, eigene Sensorfläche, gespeicherte Maße und bewusst berechneter Blickwinkel im vorhandenen Planeditor. 86 Core-, tatsächliche Entwurfs- und Kompatibilitätsprüfungen bestanden; 16 neue Texte in 17 gemeinsamen Katalogen. Aktueller Mac-Stand frisch abgeglichen, gezielter Patch statt vollständigem Quellenersatz. Vollständiger unsignierter SDK-Bau auf 465 unveränderten Eingaben bestanden, sechs Kameraziele separat abgeglichen. Native Inspector-/physische Bedienprüfung offen; noch nicht installiert/veröffentlicht. Installiert laut aktuellem Mac-Beleg Native15. [Umfang, Quellen und Nachweisgrenzen](app-camera-sensor-20261130.md).
 
 ## ShotPlan-Referenz · 30. November 2026 · Bestandsaufnahme, keine neue Appfunktion
 
