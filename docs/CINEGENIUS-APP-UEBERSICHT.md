@@ -1,5 +1,9 @@
 ## Zentrierter Teams-Kopf · 29. November 2026 · veröffentlicht, Glasstil erhalten
 
+## Native17 und TestFlight · 30. November 2026 · abgeschlossen
+
+Version 1.0(17) ist auf Markus’ iPhone installiert;283 Dateien/7 Ordner vor Erststart unverändert,16 Grundrisse sowie24 Continuityoriginale/24 Thumbnails/2 Indizes erhalten. Apple bestätigt den Prozessstart; echte Startansicht/Kamera bleiben ungeprüft. Die vereinfachte Continuity-Übersicht und Kamera stammen aus dem freigegebenen separaten Mac-Kandidaten. TestFlight17 ist in der bestehenden externen Gruppe **Im Test**; Mathias’ Einladung erneut ausgelöst, für Marietta über ihre bestehende Teilnahme verfügbar. Empfang/Installation 17/Genie-Nutzung durch die Tester nicht bestätigt.13 Abschlussbelege und24 Querverweise auf dem Server geprüft;465 Dateipfade,460 Manifestwerte gegenüber 16 identisch. Genie-Serverfreigabe bleibt separat. [Details und Prüfumfang](app-native17-testflight-20261130.md).
+
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht
 
 Veröffentlicht als Runtime `1d1899d3` / Deployment `dpl_8GAYHzbcvvihusntSBqbADG2hAfe`; READY und beide .co-Adressen geprüft. Exakt zwei bestätigte Konten erhalten persönliche Genie-Qualität ohne Tageslimit, bestehende Dispo-/Work-Analyse und Smart. Bestehender Owner, Adminliste, Native-Flag, Minutenlimits und private Datenrechte bleiben erhalten. 218 gezielte Tests, 68 Browserfälle über 17 Sprachen, 22 Designfälle, vollständiger Next-/TypeScript-Bau und 11 anonyme Livefälle bestanden. Echte Tester-Anmeldung/KI-Ausgabe sowie native Geräteprüfung bleiben offen; kein nativer Build oder TestFlight-Versand in diesem Serverumfang. [Vertrag und Belege](app-genie-beta-access-20261130.md).
