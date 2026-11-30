@@ -15,19 +15,81 @@ export function groupFilmCredits(credits: readonly FilmCredit[]) {
   }
   return [...groups.values()].sort((a, b) => Math.max(...b.credits.map(c => c.projects?.year ?? 0)) - Math.max(...a.credits.map(c => c.projects?.year ?? 0)));
 }
-export default function ProjectCreditRows({ credits }: { credits: readonly FilmCredit[] }) {
+function CreditRow({ projectId, years, title, type, detail, nested = false }: {
+  projectId: string;
+  years: string;
+  title: string;
+  type?: string;
+  detail?: string;
+  nested?: boolean;
+}) {
+  return (
+    <Link
+      href={`/projects/${projectId}`}
+      className="group grid min-h-11 grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-2 px-3 py-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-x-3 hover:bg-white/[0.03] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold"
+    >
+      <span className={`text-xs leading-5 [overflow-wrap:anywhere] ${nested ? "text-text-muted" : "font-semibold text-gold"}`}>{years || "—"}</span>
+      <span className="min-w-0 [overflow-wrap:anywhere]">
+        <span className="flex flex-wrap items-baseline gap-x-3">
+          <span className={`${nested ? "text-xs text-text-secondary" : "text-sm font-semibold text-text-primary"} leading-5 group-hover:text-gold`}>{title}</span>
+          {type && <span className="text-xs leading-5 text-text-muted">{type}</span>}
+        </span>
+        {detail && <span className="block text-xs leading-5 text-text-secondary">{detail}</span>}
+      </span>
+    </Link>
+  );
+}
+
+export default function ProjectCreditRows({ credits, headingRole }: { credits: readonly FilmCredit[]; headingRole?: string }) {
   const t = useTranslations("ProjectSeries"), ui = useTranslations();
-  return <div className="space-y-2">{groupFilmCredits(credits).map(group => <div key={group.root.id} className="rounded-xl border border-border bg-bg-secondary p-3">
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      <span className="text-xs font-semibold text-gold">{projectYears(group.credits.map(c => c.projects?.year)) || "—"}</span>
-      <Link className="min-h-11 inline-flex items-center break-words text-sm font-semibold hover:text-gold" href={`/projects/${group.root.id}`}>{group.root.title}</Link>
-      {group.root.type && <span className="text-xs text-text-muted">{projectTypeLabel(group.root.type, ui)}</span>}
-    </div>
-    <ul>{group.credits.map(credit => <li key={credit.id}><Link href={`/projects/${credit.project_id}`} className="flex min-h-11 flex-wrap items-center gap-x-2 break-words text-xs text-text-secondary hover:text-gold">
-      {group.credits.length > 1 && <span>{credit.projects?.year ?? "—"}</span>}
-      {credit.projects && seriesEntryName(credit.projects, group.root.title) && <span>{seriesEntryName(credit.projects, group.root.title)} ·</span>}
-      {credit.projects?.season_number != null && <span>{t("season", { number: credit.projects.season_number })} ·</span>}
-      <span>{credit.role?.split("||").map(part => part.trim()).filter(Boolean).join(" · ")}</span>
-    </Link></li>)}</ul>
-  </div>)}</div>;
+  const groups = groupFilmCredits(credits);
+  if (!groups.length) return null;
+
+  function creditDetails(credit: FilmCredit) {
+    const parts = credit.role?.split("||").map(part => part.trim()).filter(Boolean) ?? [];
+    // Only omit an exact repetition of the occupation heading; retain specialisms and collaborators.
+    if (headingRole && parts[0]?.toLowerCase() === headingRole.trim().toLowerCase()) parts.shift();
+    return [
+      credit.projects?.season_number != null ? t("season", { number: credit.projects.season_number }) : "",
+      ...parts,
+    ].filter(Boolean).join(" · ");
+  }
+
+  return (
+    <ul className="overflow-hidden rounded-lg border border-border bg-bg-secondary">
+      {groups.map(group => {
+        const hasProductions = group.credits.some(credit => credit.project_id !== group.root.id);
+        const detail = hasProductions ? "" : [...new Set(group.credits.map(credit => [
+          credit.projects ? seriesEntryName(credit.projects, group.root.title) : "",
+          creditDetails(credit),
+        ].filter(Boolean).join(" · ")))].filter(Boolean).join(" · ");
+        return (
+          <li key={group.root.id} className="border-b border-border last:border-b-0">
+            <CreditRow
+              projectId={group.root.id}
+              years={projectYears(group.credits.map(credit => credit.projects?.year))}
+              title={group.root.title}
+              type={group.root.type ? projectTypeLabel(group.root.type, ui) : undefined}
+              detail={detail}
+            />
+            {hasProductions && (
+              <ul className="ms-3 border-s border-border">
+                {group.credits.map(credit => (
+                  <li key={credit.id}>
+                    <CreditRow
+                      projectId={credit.project_id}
+                      years={credit.projects?.year?.toString() ?? ""}
+                      title={(credit.projects && seriesEntryName(credit.projects, group.root.title)) || credit.projects?.title || group.root.title}
+                      detail={creditDetails(credit)}
+                      nested
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 }

@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Zur Prüfung",
     "notice": "Offene Prüfungen zuerst. Entwürfe und abgeschlossene Vorgänge zählen nicht mit."
+  },
+  "ProjectDuplicate": {
+    "question": "Ist das dieses Projekt?",
+    "notice": "Bitte nutze den vorhandenen Eintrag, statt das Projekt erneut anzulegen.",
+    "open": "Ja, dieses Projekt öffnen"
   }
 }

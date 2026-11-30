@@ -545,8 +545,6 @@ export default function ProjectDetail({
         )}
         {draftError && <p role="alert" className="mb-5 text-sm text-red-400">{draftError}</p>}
 
-        {series && <ProjectSeriesPanel series={series} projectId={project.id} admin={isAdmin} />}
-
         {/* ════════ HEADER ════════ */}
         <div className="flex gap-8 mb-10 flex-col sm:flex-row">
           {project.poster_url && <div className="w-24 shrink-0 sm:w-40">
@@ -582,6 +580,7 @@ export default function ProjectDetail({
                   }
                 </div>
               </div>
+              {series && <ProjectSeriesPanel series={series} projectId={project.id} admin={isAdmin} />}
               {(canManage || isAdmin) && !editing && (
                 <div className="flex max-w-full flex-wrap items-center gap-1">
                   {canManage && (

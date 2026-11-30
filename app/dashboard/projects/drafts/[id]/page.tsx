@@ -1,5 +1,6 @@
 "use client";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
+import ProjectDuplicateCheck from "@/components/ProjectDuplicateCheck";
 import { isSeriesProject } from "@/lib/project-series";
 
 import { useAuth } from "@clerk/nextjs";
@@ -163,6 +164,12 @@ function ProjectDraftPreview({ id }: { id: string }) {
             <CountrySelect emptyLabel={t("Places.chooseCountry")} value={countryCode(text("country"))} onChange={value => change("country", value)} />
             <label className="min-w-0 text-sm text-text-secondary sm:col-span-2">{t("Ui.text_76caf76da0cfb2")}<textarea rows={5} value={text("description")} onChange={event => change("description", event.target.value)} className={`${inputClass} mt-1`} /></label>
           </fieldset> : text("description") && <p className="mt-5 whitespace-pre-wrap break-words text-sm leading-relaxed text-text-secondary">{text("description")}</p>}
+          {!draft.source_project_id && !draft.published_project_id && draft.can_edit !== false && <div className="mt-4">
+            <ProjectDuplicateCheck candidate={data} disabled={busy} onUseSeries={project => {
+              setData(previous => ({ ...previous, title: project.title, type: "Serie", series_parent_id: project.id }));
+              setEditing(true); setError("");
+            }} />
+          </div>}
           {editing && !draft.source_project_id && <div className="mt-4"><ProjectSeriesFields type={text("type")} value={data} disabled={busy} onChange={patch => setData(previous => ({ ...previous, ...patch }))} /></div>}
           {!editing && text("episode_title") && <p className="mt-3 text-sm">{t("ProjectSeries.episodeTitle")}: {text("episode_title")}</p>}
           {crew.length > 0 && <section className="mt-6"><h2 className="mb-3 text-sm font-semibold text-text-primary">{t("projects.colCrew")}</h2><ul className="space-y-3">{crew.map((entry, index) => <li key={index} className="min-w-0 text-sm text-text-secondary">

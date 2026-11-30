@@ -1,5 +1,6 @@
 "use client";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
+import ProjectDuplicateCheck from "@/components/ProjectDuplicateCheck";
 import { isSeriesProject, type SeriesEntry } from "@/lib/project-series";
 import { CountrySelect } from "@/components/BrowseGeography";
 import { projectTypeLabel } from "@/lib/project-type-labels";
@@ -255,7 +256,7 @@ export default function NeuesProjektPage() {
               {/* Results */}
               {searched && results.length > 0 && !joining && (
                 <div className="border border-border rounded-xl overflow-hidden bg-bg-secondary mb-6">
-                  <p className="px-4 py-2.5 text-[10px] uppercase tracking-widest text-text-muted font-semibold border-b border-border">{uiText("Ui.text_8296bde358a2ac")}</p>
+                  <p className="px-4 py-2.5 text-[10px] uppercase tracking-widest text-text-muted font-semibold border-b border-border">{uiText("ProjectDuplicate.question")}</p>
                   {results.map((p) => (
                     <button
                       key={p.id}
@@ -372,7 +373,12 @@ export default function NeuesProjektPage() {
                 <p className="text-xs text-amber-300">{uiText.rich("Ui.text_cb835b6411725a", { part1: chunks => (<strong>{chunks}</strong>) })}</p>
               </div>
 
-              <FormDraftStatus draft={projectDraft} /><form onSubmit={handleSubmit} className="space-y-5">
+              <FormDraftStatus draft={projectDraft} />
+              <ProjectDuplicateCheck candidate={form} disabled={saving} onUseSeries={project => {
+                setForm(previous => ({ ...previous, title: project.title, type: "Serie", series_parent_id: project.id }));
+                setCreateError("");
+              }} />
+              <form onSubmit={handleSubmit} className="space-y-5 [overflow-wrap:anywhere]">
               <ProjectSeriesFields type={form.type} value={form} disabled={saving} onChange={patch => setForm(previous => ({ ...previous, ...patch }))} />
                 <div>
                   <label className="block text-xs font-semibold text-text-secondary uppercase tracking-widest mb-2">{uiText.rich("Ui.text_021a7d57480275", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</label>

@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "待审核",
     "notice": "优先显示待审核事项，不计入草稿和已完成事项。"
+  },
+  "ProjectDuplicate": {
+    "question": "是这个项目吗？",
+    "notice": "请使用现有条目，不要重复创建项目。",
+    "open": "是，打开此项目"
   }
 }

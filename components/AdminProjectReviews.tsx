@@ -2,6 +2,7 @@
 
 import { useViewState } from "@/lib/use-view-state";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
+import ProjectDuplicateCheck from "@/components/ProjectDuplicateCheck";
 import { isSeriesProject } from "@/lib/project-series";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -106,6 +107,10 @@ function Review({ draft, onDone }: { draft: ProjectReviewDraft; onDone: () => vo
           <input type={key === "year" ? "number" : "text"} className={inputClass} value={fields[key]} onChange={event => setFields(previous => ({ ...previous, [key]: event.target.value, ...(key === "type" && !isSeriesProject(event.target.value) ? { series_parent_id: "", season_number: "", episode_title: "" } : {}) }))} />}
       </label>)}</fieldset>
       <ProjectSeriesFields type={fields.type} value={fields} disabled={busy} onChange={patch => setFields(value => ({ ...value, ...patch }))} />
+      <ProjectDuplicateCheck candidate={fields} disabled={busy} onUseSeries={project => {
+        setFields(previous => ({ ...previous, title: project.title, type: "Serie", series_parent_id: project.id }));
+        setChecked(false); setError("");
+      }} />
       {images.length > 0 && <div className="flex flex-wrap gap-2">{[...new Set(images)].map(url => <MediaImage key={url} src={url} alt="" width={96} height={96} className="h-24 w-24 rounded-lg object-contain" />)}</div>}
       <section className="rounded-xl border border-border p-3 text-sm">
         <h3 className="font-semibold">{t("ProjectReview.duplicates")}</h3>

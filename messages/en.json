@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Awaiting review",
     "notice": "Open reviews first. Drafts and completed work are not included."
+  },
+  "ProjectDuplicate": {
+    "question": "Is this the project?",
+    "notice": "Please use the existing entry instead of creating the project again.",
+    "open": "Yes, open this project"
   }
 }

@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Da verificare",
     "notice": "Prima le verifiche aperte. Bozze e operazioni completate sono escluse."
+  },
+  "ProjectDuplicate": {
+    "question": "È questo il progetto?",
+    "notice": "Usa la voce esistente invece di creare nuovamente il progetto.",
+    "open": "Sì, apri questo progetto"
   }
 }

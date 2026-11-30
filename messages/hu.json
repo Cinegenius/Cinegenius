@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Ellenőrzésre vár",
     "notice": "Először a nyitott ellenőrzések. A piszkozatok és a lezárt ügyek nem számítanak bele."
+  },
+  "ProjectDuplicate": {
+    "question": "Erről a projektről van szó?",
+    "notice": "A projekt újbóli létrehozása helyett használd a meglévő bejegyzést.",
+    "open": "Igen, projekt megnyitása"
   }
 }

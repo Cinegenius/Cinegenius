@@ -1,4 +1,5 @@
 import { seriesFields } from "@/lib/project-series";
+import { findProjectDuplicates } from "@/lib/project-duplicates-server";
 import { isConfiguredAdmin, validateAdminReason } from "@/lib/admin-policy";
 import { startAdminAudit, finishAdminAudit } from "@/lib/admin-audit";
 import { placeWriteFields } from "@/lib/places/catalog";
@@ -61,6 +62,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // Older open tabs expect a public project ID. Never send them to /projects/undefined
     // or silently treat submission as publication; saved input is safe to reload.
     if (body?.reviewFlow !== 1) return NextResponse.json({ error: `${tResponse("ProjectReview.notice")} ${tResponse("FormDraft.reload")}` }, { status: 409 });
+    try {
+      const projects = await findProjectDuplicates(data);
+      if (projects.length) return NextResponse.json({ error: tResponse("ProjectDuplicate.notice"), code: "project_duplicate", projects }, { status: 409 });
+    } catch { return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 }); }
     const { data: submitted, error } = await db.rpc("submit_project_draft", {
       p_actor: userId, p_draft: id, p_revision: draft.updated_at, p_rights: rights,
     });

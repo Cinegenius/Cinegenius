@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "À vérifier",
     "notice": "Les vérifications en attente en premier. Les brouillons et opérations terminées ne sont pas comptés."
+  },
+  "ProjectDuplicate": {
+    "question": "Est-ce ce projet ?",
+    "notice": "Utilisez la fiche existante au lieu de créer à nouveau le projet.",
+    "open": "Oui, ouvrir ce projet"
   }
 }

@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Do sprawdzenia",
     "notice": "Najpierw otwarte zgłoszenia. Szkice i zakończone sprawy nie są wliczane."
+  },
+  "ProjectDuplicate": {
+    "question": "Czy to ten projekt?",
+    "notice": "Skorzystaj z istniejącego wpisu zamiast ponownie tworzyć projekt.",
+    "open": "Tak, otwórz ten projekt"
   }
 }

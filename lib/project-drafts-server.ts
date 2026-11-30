@@ -3,6 +3,7 @@ import { isConfiguredAdmin } from "@/lib/admin-policy";
 import { db } from "@/lib/db";
 import { sanitizeProjectDraftData } from "@/lib/project-drafts";
 import { PROJECT_RECORD_COLUMNS, projectRecordWithDetails } from "@/lib/project-record";
+import { findProjectDuplicates } from "@/lib/project-duplicates-server";
 
 export async function saveProjectDraft(userId: string, input: {
   sourceProjectId?: string | null;
@@ -55,6 +56,12 @@ export async function saveProjectDraft(userId: string, input: {
     return { error: translate("System.draftTitleRequired"), status: 400 as const };
   }
   if (JSON.stringify(draftData).length > 250_000) return { error: translate("System.draftTooLarge"), status: 413 as const };
+  if (!input.sourceProjectId) {
+    try {
+      const projects = await findProjectDuplicates(draftData);
+      if (projects.length) return { error: translate("ProjectDuplicate.notice"), projects, status: 409 as const };
+    } catch { return { error: translate("System.requestFailed"), status: 503 as const }; }
+  }
 
   const values = {
     user_id: userId,

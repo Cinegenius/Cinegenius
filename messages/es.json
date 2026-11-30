@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Pendiente de revisión",
     "notice": "Primero las revisiones pendientes. No se incluyen borradores ni tareas completadas."
+  },
+  "ProjectDuplicate": {
+    "question": "¿Es este el proyecto?",
+    "notice": "Utiliza la entrada existente en lugar de crear el proyecto de nuevo.",
+    "open": "Sí, abrir este proyecto"
   }
 }

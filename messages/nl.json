@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Te beoordelen",
     "notice": "Open beoordelingen eerst. Concepten en afgeronde acties tellen niet mee."
+  },
+  "ProjectDuplicate": {
+    "question": "Is dit het project?",
+    "notice": "Gebruik de bestaande vermelding in plaats van het project opnieuw aan te maken.",
+    "open": "Ja, dit project openen"
   }
 }

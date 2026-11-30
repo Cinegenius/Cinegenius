@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Ke kontrole",
     "notice": "Nejprve otevřené kontroly. Koncepty a dokončené úkony se nezapočítávají."
+  },
+  "ProjectDuplicate": {
+    "question": "Je to tento projekt?",
+    "notice": "Použijte prosím existující záznam místo opětovného vytvoření projektu.",
+    "open": "Ano, otevřít tento projekt"
   }
 }

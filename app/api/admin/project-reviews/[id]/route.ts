@@ -1,4 +1,6 @@
 import { seriesFields } from "@/lib/project-series";
+import { findProjectDuplicates } from "@/lib/project-duplicates-server";
+import { isProjectDuplicateError } from "@/lib/project-duplicates";
 import { trustedMutationOrigin } from "@/lib/request-origin";
 import { NextRequest, NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
@@ -34,6 +36,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!patch) return NextResponse.json({ error: t("System.m_0e4698bf4051") }, { status: 400 });
   const series = seriesFields(draft.draft_data as Record<string, unknown>);
   if (body.action === "approve" && !series) return NextResponse.json({ error: t("ProjectSeries.invalid") }, { status: 400 });
+  if (body.action === "approve") {
+    try {
+      const projects = await findProjectDuplicates(draft.draft_data);
+      if (projects.length) return NextResponse.json({ error: t("ProjectDuplicate.notice"), code: "project_duplicate", projects }, { status: 409 });
+    } catch { return NextResponse.json({ error: t("System.requestFailed") }, { status: 503 }); }
+  }
   let parentRevision: string | null = null;
   if (body.action === "approve" && series?.series_parent_id) {
     const parent = await db.from("projects").select("updated_at").eq("id", series.series_parent_id).is("series_parent_id", null).maybeSingle();
@@ -59,6 +67,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   });
   if (result.error || !result.data) {
     if (result.error?.code) await finishAdminAudit(audit, "failed");
+    if (isProjectDuplicateError(result.error)) return NextResponse.json({ error: t("ProjectDuplicate.notice"), code: "project_duplicate" }, { status: 409 });
     return NextResponse.json({ error: t(result.error?.code === "PT409" ? "projects.reviewChanged" : "System.requestFailed") },
       { status: result.error?.code === "PT409" ? 409 : result.error?.code === "PT400" ? 400 : 503 });
   }

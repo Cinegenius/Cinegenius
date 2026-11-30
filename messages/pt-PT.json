@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Para revisão",
     "notice": "Primeiro as revisões pendentes. Rascunhos e operações concluídas não são contabilizados."
+  },
+  "ProjectDuplicate": {
+    "question": "É este o projeto?",
+    "notice": "Utiliza o registo existente em vez de criar o projeto novamente.",
+    "open": "Sim, abrir este projeto"
   }
 }

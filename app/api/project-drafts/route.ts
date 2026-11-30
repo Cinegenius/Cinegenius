@@ -30,6 +30,6 @@ export async function POST(req: NextRequest) {
     sourceProjectId: typeof body.sourceProjectId === "string" ? body.sourceProjectId : null,
     draftData: body.draftData,
   });
-  if (result.error) return NextResponse.json({ error: result.error }, { status: result.status });
+  if (result.error) return NextResponse.json({ error: result.error, ...("projects" in result ? { code: "project_duplicate", projects: result.projects } : {}) }, { status: result.status });
   return NextResponse.json({ draft: result.draft }, { status: 201 });
 }

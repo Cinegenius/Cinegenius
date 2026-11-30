@@ -14304,5 +14304,10 @@
   "AdminAttention": {
     "heading": "Att granska",
     "notice": "Öppna granskningar först. Utkast och avslutade ärenden räknas inte med."
+  },
+  "ProjectDuplicate": {
+    "question": "Är det här projektet?",
+    "notice": "Använd den befintliga posten i stället för att skapa projektet på nytt.",
+    "open": "Ja, öppna det här projektet"
   }
 }

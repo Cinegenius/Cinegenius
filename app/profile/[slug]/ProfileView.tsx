@@ -869,12 +869,10 @@ function ActorProfile({ organizationSection, profile, isOwner, projectCredits, c
               <Divider />
               <SectionLabel>{uiText("nav.projects")}</SectionLabel>
               <div className="space-y-5">
-                {groups.map(({ label, items }) => (
+                {groups.map(({ label, items, isPosition }) => (
                   <div key={label}>
                     <p className="text-[10px] font-bold uppercase tracking-widest text-lime mb-2">{label}</p>
-                    <div className="border border-border rounded-lg overflow-hidden">
-                      <ProjectCreditRows credits={items} />
-                    </div>
+                    <ProjectCreditRows credits={items} headingRole={isPosition ? label : undefined} />
                   </div>
                 ))}
               </div>
@@ -1503,21 +1501,19 @@ function GenericProfile({ organizationSection, profile, isOwner, projectCredits,
               unmatched.push(c);
             }
           }
-          const groups: { label: string; items: typeof credits }[] = [
-            ...positions.filter(p => matched[p]?.length).map(p => ({ label: p, items: matched[p] })),
-            ...(unmatched.length ? [{ label: uiText("Ui.text_aa61ce5c8994fa"), items: unmatched }] : []),
+          const groups: { label: string; items: typeof credits; isPosition: boolean }[] = [
+            ...positions.filter(p => matched[p]?.length).map(p => ({ label: p, items: matched[p], isPosition: true })),
+            ...(unmatched.length ? [{ label: uiText("Ui.text_aa61ce5c8994fa"), items: unmatched, isPosition: false }] : []),
           ];
           if (!groups.length) return null;
           return (
             <div className="mb-12">
               <SectionLabel>{uiText("nav.projects")}</SectionLabel>
               <div className="space-y-5">
-                {groups.map(({ label, items }) => (
+                {groups.map(({ label, items, isPosition }) => (
                   <div key={label}>
                     <p className="text-[9px] font-bold uppercase tracking-widest text-lime mb-1.5">{label}</p>
-                    <div className="border border-border rounded-lg overflow-hidden bg-bg-secondary">
-                      <ProjectCreditRows credits={items} />
-                    </div>
+                    <ProjectCreditRows credits={items} headingRole={isPosition ? label : undefined} />
                   </div>
                 ))}
               </div>
