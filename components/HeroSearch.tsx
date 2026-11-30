@@ -3,7 +3,7 @@
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import SmartSearchPreview from "@/components/SmartSearchPreview";
 import SmartSearchExamples from "@/components/SmartSearchExamples";
-import { ServerAdminContext } from "@/lib/server-admin-context";
+import { ServerSmartContext } from "@/lib/server-smart-context";
 import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { Search, MapPin } from "lucide-react";
@@ -33,8 +33,8 @@ export default function HeroSearch() {
   const queryInput = useRef<HTMLInputElement>(null);
   const memberHintId = useId();
   const hint = useRef<HTMLDivElement>(null);
-  const serverAdminId = useContext(ServerAdminContext);
-  const canUseSmart = isLoaded && !!userId && serverAdminId === userId;
+  const serverSmartId = useContext(ServerSmartContext);
+  const canUseSmart = isLoaded && !!userId && serverSmartId === userId;
   const showMemberHint = memberHintOpen && !canUseSmart;
 
   useEffect(() => {

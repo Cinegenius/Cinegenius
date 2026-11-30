@@ -4,6 +4,7 @@ import {auth} from "@clerk/nextjs/server";
 import {getCurrentUser} from "@/lib/auth";
 import {trustedMutationOrigin} from "@/lib/request-origin";
 import {genieConfiguration,reserveGenieUsage} from "@/lib/genie-server";
+import {hasPersonalGenieAccess} from "@/lib/genie-access";
 import {verifyNativePushSession} from "@/lib/native-push-server";
 import {rateLimit} from "@/lib/rateLimit";
 import {createNativeGenieEngine,nativeGenieEngineError,validateNativeGenieInput} from "@/lib/native-genie-engine.mjs";
@@ -67,7 +68,7 @@ export async function nativeGenieRoute(request:Request,kind:string):Promise<Resp
   actor=(await getCurrentUser())?.userId??null;
   const identity=await auth();
   if(!actor||identity.userId!==actor||!identity.sessionId)fail("unauthorized",401);
-  if(!/^user_[A-Za-z0-9]{1,128}$/.test(actor)||actor!==process.env.GENIE_UNLIMITED_USER_ID?.trim())fail("unauthorized",403);
+  if(!/^user_[A-Za-z0-9]{1,128}$/.test(actor)||!hasPersonalGenieAccess(actor,process.env.GENIE_UNLIMITED_USER_ID,process.env.GENIE_BETA_USER_IDS))fail("unauthorized",403);
   if(request.headers.get("X-CineGenius-Genie-Account")!==actor)fail("unauthorized",409);
   if(request.headers.get("X-CineGenius-Genie-Contract")!==NATIVE_GENIE_CONTRACT)fail("invalid_request",400);
   if(process.env.GENIE_NATIVE_TEST_ENABLED?.trim().toLowerCase()!=="true")fail("unavailable");
@@ -75,7 +76,7 @@ export async function nativeGenieRoute(request:Request,kind:string):Promise<Resp
   if(!config.personalQuality)fail("unauthorized",403);
   const verify=async()=>{
    request.signal.throwIfAborted();
-   if(actor!==process.env.GENIE_UNLIMITED_USER_ID?.trim()||process.env.GENIE_NATIVE_TEST_ENABLED?.trim().toLowerCase()!=="true"||process.env.GENIE_ENABLED?.trim().toLowerCase()==="false")fail("unauthorized",403);
+   if(!hasPersonalGenieAccess(actor,process.env.GENIE_UNLIMITED_USER_ID,process.env.GENIE_BETA_USER_IDS)||process.env.GENIE_NATIVE_TEST_ENABLED?.trim().toLowerCase()!=="true"||process.env.GENIE_ENABLED?.trim().toLowerCase()==="false")fail("unauthorized",403);
    const state=await verifyNativePushSession(actor!,identity.sessionId!);
    if(state!=="active")fail(state==="revoked"?"unauthorized":"unavailable",state==="revoked"?401:503);
   };

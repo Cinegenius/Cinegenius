@@ -3,7 +3,7 @@
 import NativeSmartLanding from "@/components/app/NativeSmartLanding";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import SmartSearchPreview from "@/components/SmartSearchPreview";
-import { ServerAdminContext } from "@/lib/server-admin-context";
+import { ServerSmartContext } from "@/lib/server-smart-context";
 import { useAuth } from "@clerk/nextjs";
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -34,16 +34,16 @@ export default function UnifiedSearchResults() {
   const t = useTranslations("UnifiedSearch");
   const common = useTranslations("common");
   const { userId, isLoaded } = useAuth();
-  const serverAdminId = useContext(ServerAdminContext);
+  const serverSmartId = useContext(ServerSmartContext);
   const nativeAppearance = useNativeAppAppearance();
   const entryParams = useSearchParams();
   const [deniedUserId, setDeniedUserId] = useState<string | null>(null);
   const denyAccess = useCallback(() => setDeniedUserId(userId ?? null), [userId]);
   if (nativeAppearance && !entryParams.has("plan") && !entryParams.get("q")?.trim() && !entryParams.has("context")) {
     return <NativeSmartLanding key={userId ?? "guest"} accountId={userId ?? null} loaded={isLoaded}
-      allowed={!!isLoaded && !!userId && serverAdminId === userId && deniedUserId !== userId} onUnavailable={denyAccess} />;
+      allowed={!!isLoaded && !!userId && serverSmartId === userId && deniedUserId !== userId} onUnavailable={denyAccess} />;
   }
-  if (!isLoaded || !userId || serverAdminId !== userId || deniedUserId === userId) {
+  if (!isLoaded || !userId || serverSmartId !== userId || deniedUserId === userId) {
     return <main className="min-h-screen pt-16 pb-28 xl:pb-12"><div className="site-container py-7 sm:py-10">
       <h1 className="font-serif text-3xl text-text-primary sm:text-4xl">{t("title")}</h1>
       <p role="status" className="mt-3 text-sm text-text-secondary">{isLoaded ? t("inDevelopment") : common("loading")}</p>

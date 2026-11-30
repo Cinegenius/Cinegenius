@@ -1,5 +1,11 @@
 # Genie — configuration, voice and release notes
 
+30 November 2026: the targeted `GENIE_BETA_USER_IDS` candidate extends the existing
+personal quality/daily exemption to two explicitly selected verified accounts,
+without changing the owner, admin policy, provider configuration or minute guards.
+It also grants Smart independently of admin status. The former single-account
+descriptions below are historical. See [scope, activation and checks](app-genie-beta-access-20261130.md).
+
 Genie remains visible to guests, but chat advice and inline description assistance through `POST /api/genie` require a valid signed-in account. The server uses the verified Clerk identity; a client-supplied user ID, cookie string or authorization header cannot replace that verification. It can prepare validated, read-only cross-directory search links. It has no private-data lookup, publishing, messaging or shared-plan mutation. OpenAI is called only after an explicit search/chat send, writing request or completed browser recording.
 
 After the origin check, the route rejects missing or expired sessions with `401 {"error":"unauthorized"}` before reading the body, inspecting provider configuration, reserving durable quota or calling OpenAI. The same gate covers both chat and the writing assistant. Authentication service errors fail closed with the sanitized `503 unavailable` response; they never fall back to guest access. Responses remain private and uncached, with no automatic redirect.

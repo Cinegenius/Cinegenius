@@ -17,7 +17,7 @@ export async function GET(request: Request) {
     const user = await getCurrentUser();
     if (!user) return json({ error: "unauthorized" }, 401);
     // The app marker/endpoint/header never grants Smart or map permissions.
-    if (!unifiedSearchAccess(user.userId, process.env.ADMIN_USER_IDS).canReadResults) return json({ error: "in_development" }, 403);
+    if (!unifiedSearchAccess(user.userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS).canReadResults) return json({ error: "in_development" }, 403);
     if (request.headers.get("X-CineGenius-Native-Discovery") !== NATIVE_DISCOVERY_CONTRACT) return json({ error: "invalid_request" }, 400);
     if (request.headers.get("X-Native-Account") !== user.userId) return json({ error: "account_changed" }, 409);
     const params = new URL(request.url).searchParams;

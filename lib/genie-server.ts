@@ -10,6 +10,7 @@ import { UNIFIED_SEARCH_INSTRUCTIONS, unifiedSearchLinks } from "@/lib/unified-s
 import { rateLimit } from "@/lib/rateLimit";
 import { unifiedSearchAccess } from "@/lib/unified-search-access";
 import { GenieError } from "@/lib/genie-error";
+import { hasPersonalGenieAccess } from "@/lib/genie-access";
 export { GenieError } from "@/lib/genie-error";
 
 export const GENIE_BODY_MAX_BYTES = 40 * 1024;
@@ -21,13 +22,13 @@ type GenieRequest = Extract<ReturnType<typeof validateGenieRequest>, { ok: true 
 export type GenieConfiguration = { apiKey: string; personalQuality: boolean; smartSearch: boolean };
 
 function isPersonalGenieAccount(userId: string | null): boolean {
-  return !!userId && userId === process.env.GENIE_UNLIMITED_USER_ID?.trim();
+  return hasPersonalGenieAccess(userId, process.env.GENIE_UNLIMITED_USER_ID, process.env.GENIE_BETA_USER_IDS);
 }
 
 export function genieConfiguration(userId: string | null = null): GenieConfiguration {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey || process.env.GENIE_ENABLED?.trim().toLowerCase() === "false") throw new GenieError("unavailable", 503);
-  return { apiKey, personalQuality: isPersonalGenieAccount(userId), smartSearch: unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS).canInterpret };
+  return { apiKey, personalQuality: isPersonalGenieAccount(userId), smartSearch: unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS).canInterpret };
 }
 
 /** Bound actual streamed bytes, including requests without Content-Length. */
@@ -80,7 +81,7 @@ export async function reserveGenieUsage(request: Request, userId: string | null,
   const identity = userId ? digest(`genie:user:${userId}`) : ip;
   const actor = userId ? "member" : "guest";
   const day = new Date().toISOString().slice(0, 10);
-  // Only the operator-selected, verified account is exempt from daily ceilings.
+  // Only operator-selected, verified personal/beta accounts skip daily ceilings.
   // Minute guards remain; neither admin status nor client claims grant this.
   const unlimited = isPersonalGenieAccount(userId);
   const reservations: [string, number, number][] = unlimited ? [

@@ -1,5 +1,12 @@
 # Persönlicher dauerhafter KI-Testzugang
 
+Ergänzung 30. November 2026: Der gezielte Zwei-Konten-Betakandidat ergänzt
+`GENIE_BETA_USER_IDS` neben der unveränderten Einzelkonto-Einstellung. Derselbe
+serverseitige Abgleich gilt für Einstieg und Wiederholungsprüfungen; Native-Flag,
+Sitzung, Vertrag, Quellen, Minutenlimits und Kontotrennung bleiben erhalten.
+[Umfang, Aktivierungsstand und Nachweisgrenzen](app-genie-beta-access-20261130.md).
+Die folgenden Einzelkonto-Aussagen dokumentieren den früheren Stand.
+
 Stand: 22. November 2026. Lokal implementiert und mit synthetischen Quellen geprüft; noch kein neuer Live-/Geräte- oder kostenpflichtiger Providernachweis.
 
 Markus hat den bisherigen serverseitigen Providerzugang zur Wiederverwendung und den persönlichen Test ohne monatlichen App-Kostenbetrag, Testablaufzeit oder Zehn-Analysen-Gesamtzähler freigegeben. Bestehende Provider-Projekt-, Leistungs- und Sicherheitsgrenzen werden nicht erhöht. Dies ist keine allgemeine KI-Freischaltung und keine Online-Teamfunktion.

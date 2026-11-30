@@ -1,5 +1,13 @@
 # Smart development access and member preview
 
+30 November 2026: the targeted two-account beta candidate adds the server-only
+`GENIE_BETA_USER_IDS` product grant alongside the existing admin policy. It grants
+Smart, never administration. The current-account-only `ServerSmartContext`
+controls presentation; APIs remain authoritative. Ordinary membership, quota
+ownership and client claims still grant no Smart access. See
+[scope, activation status and checks](app-genie-beta-access-20261130.md).
+The original admin-only checkpoint below is historical.
+
 Operator decision, 16 November 2026. Smart is temporarily available only to
 configured CineGenius admins. Signing in or paying does not unlock it.
 

@@ -10,6 +10,8 @@ import { clientMessages } from "@/lib/i18n/client-messages";
 import "./globals.css";
 import AppChrome from "@/components/AppChrome";
 import { isConfiguredAdmin } from "@/lib/admin-policy";
+import { unifiedSearchAccess } from "@/lib/unified-search-access";
+import { ServerSmartProvider } from "@/lib/server-smart-context";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import GlobalEffects from "@/components/GlobalEffects";
 import PresencePing from "@/components/PresencePing";
@@ -154,7 +156,9 @@ export default async function RootLayout({
                 <GlobalEffects />
                 <PresencePing />
                 <GlobalSearch />
-                <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null}>{children}</AppChrome>
+                <ServerSmartProvider userId={unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS).canReadResults ? userId : null}>
+                  <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null}>{children}</AppChrome>
+                </ServerSmartProvider>
                 <CookieBanner />
                 <ProductAnalytics />
                 <Genie />
