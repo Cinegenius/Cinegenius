@@ -714,7 +714,8 @@
     "unverifyAuditReason": "検証を解除",
     "colCredits": "クレジット",
     "creditCount": "{count} 件のクレジット",
-    "creditsCountHint": "CineGeniusに記録されたクレジットです。"
+    "creditsCountHint": "CineGeniusに記録されたクレジットです。",
+    "showMore": "さらに表示"
   },
   "companies": {
     "badge": "企業＆サービス提供者",

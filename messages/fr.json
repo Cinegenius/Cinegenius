@@ -684,7 +684,8 @@
     "unverifyAuditReason": "Retirer la vérification",
     "colCredits": "Crédits",
     "creditCount": "{count} {count, plural, one {crédit} other {crédits}}",
-    "creditsCountHint": "Crédits enregistrés sur CineGenius."
+    "creditsCountHint": "Crédits enregistrés sur CineGenius.",
+    "showMore": "Afficher plus"
   },
   "about": {
     "heroBadge": "À propos de CineGenius",

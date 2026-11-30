@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import PageHeader from "@/components/PageHeader";
 import DirectoryPage from "@/components/DirectoryPage";
-import ProjectsContent from "@/app/projects/ProjectsContent";
-import { getBrowseProjects } from "@/lib/projects-browse-server";
+import ProjectBrowseEntry from "@/components/ProjectBrowseEntry";
+import { projectBrowseEntry } from "@/lib/project-browse-entry-server";
 import { canonicalProjectCategoryId } from "@/lib/project-category-filter";
 
 export interface CategoryConfig {
@@ -18,10 +18,10 @@ export interface CategoryConfig {
 }
 
 export default async function ProjectCategoryPage({ config }: { config: CategoryConfig }) {
-  const [t, projects] = await Promise.all([getTranslations(), getBrowseProjects()]);
+  const [t, entry] = await Promise.all([getTranslations(), projectBrowseEntry()]);
   return <DirectoryPage area="projects">
     <PageHeader withBackdrop={false} badge={config.badge} title={config.headline} titleHighlight={config.highlight} description={config.description}
       cta={{ label: t("projects.addProject"), href: "/projects/neu" }} ctaSecondary={{ label: t("common.allProjects"), href: "/projects" }} />
-    <ProjectsContent projects={projects} category={canonicalProjectCategoryId(config.slug)} />
+    <ProjectBrowseEntry {...entry} category={canonicalProjectCategoryId(config.slug)} />
   </DirectoryPage>;
 }

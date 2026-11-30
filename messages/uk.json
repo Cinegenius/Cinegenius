@@ -684,7 +684,8 @@
     "unverifyAuditReason": "Видалити перевірку",
     "colCredits": "Внески",
     "creditCount": "{count} {count, plural, one {внесок} other {внесків}}",
-    "creditsCountHint": "Внески, зафіксовані на CineGenius."
+    "creditsCountHint": "Внески, зафіксовані на CineGenius.",
+    "showMore": "Показати ще"
   },
   "about": {
     "heroBadge": "Про CineGenius",
