@@ -1,6 +1,6 @@
 # Smart development access and member preview
 
-30 November 2026: the targeted two-account beta candidate adds the server-only
+30 November 2026: the targeted two-account beta release adds the server-only
 `GENIE_BETA_USER_IDS` product grant alongside the existing admin policy. It grants
 Smart, never administration. The current-account-only `ServerSmartContext`
 controls presentation; APIs remain authoritative. Ordinary membership, quota

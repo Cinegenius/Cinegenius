@@ -1,8 +1,8 @@
 ## Zentrierter Teams-Kopf · 29. November 2026 · veröffentlicht, Glasstil erhalten
 
-## Genie-Betazugang · 30. November 2026 · Kandidat
+## Genie-Betazugang · 30. November 2026 · veröffentlicht
 
-Für zwei ausdrücklich ausgewählte bestätigte Konten: persönliche Genie-Qualität ohne Tageslimit, bestehende Dispo-/Work-Analyse und Smart. Die gemeinsame Serverfreigabe ist von Adminrechten, privaten Daten und Teammitgliedschaften getrennt. Eigentümer, Native-Flag, Minutenlimits und Quellenprüfung erhalten. Kein nativer Build oder TestFlight-Versand in diesem Serverumfang. Veröffentlichung und echte Tester-/Geräteprüfung separat belegen. [Vertrag, Prüfungen und Aktivierungsstatus](app-genie-beta-access-20261130.md).
+Veröffentlicht als Runtime `1d1899d3` / Deployment `dpl_8GAYHzbcvvihusntSBqbADG2hAfe`; READY und beide .co-Adressen geprüft. Exakt zwei bestätigte Konten erhalten persönliche Genie-Qualität ohne Tageslimit, bestehende Dispo-/Work-Analyse und Smart. Bestehender Owner, Adminliste, Native-Flag, Minutenlimits und private Datenrechte bleiben erhalten. 218 gezielte Tests, 68 Browserfälle über 17 Sprachen, 22 Designfälle, vollständiger Next-/TypeScript-Bau und 11 anonyme Livefälle bestanden. Echte Tester-Anmeldung/KI-Ausgabe sowie native Geräteprüfung bleiben offen; kein nativer Build oder TestFlight-Versand in diesem Serverumfang. [Vertrag und Belege](app-genie-beta-access-20261130.md).
 
 Nach dem veröffentlichten Pfeil verlangt Markus zusätzlich einen mittigen Titel und einen ruhigen Wechsel in ein Team. Der eingebettete App-Kopf verwendet jetzt dieselbe Titelgröße, Grundlinie und seitlichen 44px-Bedienbereiche wie die Teamansicht. Der rechte Platz bleibt auch ohne Plus erhalten. Lange Teamnamen umbrechen vollständig, während Pfeil und Titel an ihrer Position bleiben. Übersicht → Team → Dateien → Zurück behält die vorhandenen Routen, Entwurfsprüfung und Kontobindung; normale Websiteübersicht und Teamdetails sind im Markup unverändert.
 

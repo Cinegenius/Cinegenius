@@ -9,9 +9,12 @@ vom Nutzer bestätigt. E-Mail-Adressen und Kontokennungen stehen ausschließlich
 im privaten Betriebsbeleg. TestFlight-Versand und native Builds bleiben beim
 bestehenden Mac-App-Auftrag.
 
-Die Umsetzung liegt als gezielter Kandidat auf dem aktuellen Hauptstand nach
-`b3f0e6f7` vor. Veröffentlichung und tatsächliche Einstellung werden getrennt im
-Abschlussbeleg festgehalten; dieser Quellbericht allein behauptet keine Aktivierung.
+Veröffentlicht am 30. November 2026 um 14:46 Uhr Europe/Berlin: Runtime `1d1899d3` / Deployment `dpl_8GAYHzbcvvihusntSBqbADG2hAfe`.
+Beide .co-Adressen sind auf diese READY-Produktion geprüft. Die sensible neue
+Produktionsliste enthält exakt die zwei frisch verifizierten App-Konten; alle
+23 bisherigen Einstellungen sind unverändert. Hauptstand `b3f0e6f7` einschließlich
+Projektarbeit und Adminfooter erhalten. Abschlussbeleg: `receipt.safe.json` im
+unten genannten Nachweisverzeichnis. Kein nativer Build oder TestFlight-Upload.
 
 ## Gemeinsamer Web-/App-Vertrag
 
@@ -50,7 +53,10 @@ dem Integrationslauf sowie die 20 anschließend vollständig nachgeprüften
 Homepage-Suchziele. Dazu 22 verpflichtende Designprüfungen, gezieltes ESLint und
 17 Sprachkataloge mit 11.869 Schlüsseln. Die Browsermatrix enthält 68 bestandene
 Fälle ohne Konsolenfehler oder zusätzliche Netzwerkanfragen. Der komplette
-Next-/TypeScript-Bau wird gesondert im Abschlussbeleg nachgewiesen.
+Next-/TypeScript-Bau ist lokal und im regulären gehosteten Produktionsweg
+bestanden. Elf anonyme Livefälle bestätigen private 401-Antworten der Genie-/
+Smart-/Native-APIs, Admin-Anmeldeschutz, erreichbare Einstiegseiten und die
+kanonische Weiterleitung. Kein echter Tester oder Provider wurde dafür verwendet.
 Die festen synthetischen Konten `user_BetaA` und `user_BetaB` sind ausschließlich
 Testdaten. Tests prüfen beide Konten, gewöhnliche Mitglieder, Gäste, unveränderten
 Eigentümer/Admin, ungültige Listen, gefälschte Header, Kontowechsel, Widerruf vor
@@ -70,8 +76,8 @@ Warten auf den React-Abmelde-Render statt einer vorzeitigen Momentaufnahme.
 
 Echte Anmeldung der beiden Tester, produktive KI-Ausgabe, Sprachqualität,
 Providerlaufzeiten und physische iPhone-Bedienung sind damit nicht nachgewiesen.
-Die tatsächliche Aktivierung muss mit Commit, Deployment, Domain-Zuordnung und
-Metadaten der gezielten Einstellung dokumentiert werden. Werte der bestehenden
+Die tatsächliche Aktivierung ist mit Commit, Deployment, Domain-Zuordnung und
+Metadaten der gezielten Einstellung in `receipt.safe.json` dokumentiert. Werte der bestehenden
 geschützten Einstellungen werden weder exportiert noch verändert.
 
 Umgebungsänderungen gelten erst für eine neu gebaute Veröffentlichung. Das Entfernen

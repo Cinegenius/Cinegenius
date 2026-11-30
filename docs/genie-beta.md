@@ -1,6 +1,6 @@
 # Genie — configuration, voice and release notes
 
-30 November 2026: the targeted `GENIE_BETA_USER_IDS` candidate extends the existing
+30 November 2026: the targeted `GENIE_BETA_USER_IDS` release extends the existing
 personal quality/daily exemption to two explicitly selected verified accounts,
 without changing the owner, admin policy, provider configuration or minute guards.
 It also grants Smart independently of admin status. The former single-account

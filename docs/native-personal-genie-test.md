@@ -1,6 +1,6 @@
 # Persönlicher dauerhafter KI-Testzugang
 
-Ergänzung 30. November 2026: Der gezielte Zwei-Konten-Betakandidat ergänzt
+Ergänzung 30. November 2026: Der veröffentlichte gezielte Zwei-Konten-Betazugang ergänzt
 `GENIE_BETA_USER_IDS` neben der unveränderten Einzelkonto-Einstellung. Derselbe
 serverseitige Abgleich gilt für Einstieg und Wiederholungsprüfungen; Native-Flag,
 Sitzung, Vertrag, Quellen, Minutenlimits und Kontotrennung bleiben erhalten.
