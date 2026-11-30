@@ -12,6 +12,9 @@ ui=(source/'mobile/ios/App/App/RoomScanner/FilmPlanEquipmentFields.swift').read_
 start=ui.index('struct FilmPlanEquipmentFormDraft:')
 end=ui.index('\nenum FilmPlanCablePickerPresentation:',start)
 draft=ui[start:end]
+strings=(source/'mobile/ios/App/App/RoomScanner/ScannerStrings.swift').read_text()
+parser=strings[strings.index('    func parseNumber('):strings.index('    func summary(')]
+parser='struct CameraSensorLocaleParser { var locale:String\n'+parser+'}\n'
 tests=Path(__file__).with_name('equipment-draft-tests.swift').read_text()
-(output/'Tests/RoomScannerCoreTests/CameraSensorDraftTests.swift').write_text('import Foundation\nimport XCTest\n@testable import RoomScannerCore\n'+draft+tests)
+(output/'Tests/RoomScannerCoreTests/CameraSensorDraftTests.swift').write_text('import Foundation\nimport XCTest\n@testable import RoomScannerCore\n'+draft+parser+tests)
 raise SystemExit(subprocess.run(['swift','test','--package-path',str(output)]).returncode)

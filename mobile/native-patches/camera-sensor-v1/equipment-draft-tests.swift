@@ -78,3 +78,29 @@ final class CameraSensorDraftTests:XCTestCase {
         XCTAssertEqual(result.value?.craneArmLengthMetres,12.5)
     }
 }
+
+final class CameraSensorLocaleTests:XCTestCase {
+    let locales=["de","en","es","it","fr","cs","hu","nl","nl-BE","sv","pl","pt-PT","zh-Hans","ja","ko","ru","uk"]
+    func testActualParserAndDraftKeepPrecisionInAll17Locales()throws {
+        for locale in locales {
+            let strings=CameraSensorLocaleParser(locale:locale)
+            let separator=Locale(identifier:locale).decimalSeparator ?? "."
+            var d=FilmPlanEquipmentFormDraft()
+            d.chooseBody(FilmPlanEquipmentFormDraft.custom)
+            d.sensorWidth="35"+separator+"640123";d.sensorHeight="20"+separator+"050456"
+            let result=d.resolved(for:.camera,parse:strings.parseNumber)
+            XCTAssertTrue(result.valid,locale)
+            XCTAssertEqual(try XCTUnwrap(result.value?.camera?.sensor?.widthMM),35.640123,accuracy:0.00000001,locale)
+            XCTAssertEqual(try XCTUnwrap(result.value?.camera?.sensor?.heightMM),20.050456,accuracy:0.00000001,locale)
+        }
+    }
+    func testActualParserRejectsIncompleteTrailingAndMixedNumericText()throws {
+        for locale in locales {
+            let strings=CameraSensorLocaleParser(locale:locale)
+            let separator=Locale(identifier:locale).decimalSeparator ?? "."
+            for invalid in ["",separator,"35"+separator,"35mm","35x24","NaN","Infinity","1,2.3"] {
+                XCTAssertNil(strings.parseNumber(invalid),locale+" / "+invalid)
+            }
+        }
+    }
+}
