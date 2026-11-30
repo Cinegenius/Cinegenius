@@ -1,13 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { ShotAudience } from "@/lib/shots-client";
+import type { ShotFeedScope } from "@/lib/shots-client";
 import { useNativeSegmentDrag } from "@/lib/use-native-segment-drag";
 import styles from "./ShotsExperience.module.css";
 
-const audiences = ["community", "homies"] as const;
+const audiences = ["community", "homies", "archive"] as const;
 
-export default function ShotsAudienceControl({ value, onChange }: { value: ShotAudience; onChange: (value: ShotAudience) => void }) {
+export default function ShotsAudienceControl({ value, onChange }: { value: ShotFeedScope; onChange: (value: ShotFeedScope) => void }) {
   const t = useTranslations("AppShots");
   const drag = useNativeSegmentDrag(`${value}:${t("community")}:${t("homies")}`, index => onChange(audiences[index]));
   return <div {...drag} className={styles.audiences} role="group" aria-label={t("showShots")}>

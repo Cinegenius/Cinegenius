@@ -1,3 +1,4 @@
+import { eraseShotsForAccount } from "@/lib/shots-account";
 import {emailLayout, emailButton} from "@/lib/email-layout";
 import {getTranslations} from "next-intl/server";
 import {recipientEmailLocale} from "@/lib/i18n/email-locale";
@@ -45,6 +46,11 @@ export async function POST(req: Request) {
     }) as typeof event;
   } catch {
     return new Response("Invalid signature", { status: 400 });
+  }
+
+  if(event.type==="user.deleted"){
+    if(typeof event.data.id!=="string")return new Response("Invalid account event",{status:400});
+    try{await eraseShotsForAccount(event.data.id);return new Response("OK",{status:200})}catch{return new Response("Cleanup unavailable",{status:503})}
   }
 
   // Clerk verification/invitation emails — fired when "Delivered by Clerk" is OFF

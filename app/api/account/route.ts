@@ -1,13 +1,23 @@
+import { eraseShotsForAccount } from "@/lib/shots-account";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { clerkClient } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import { getTranslations } from "next-intl/server";
 
 // DELETE /api/account — delete all user data and Clerk account
 export async function DELETE() {
   const authResult = await requireAuth();
   if (authResult instanceof NextResponse) return authResult;
   const { userId } = authResult;
+
+  // Secure a durable archive cleanup before the identity disappears.
+  try {
+    await eraseShotsForAccount(userId);
+  } catch {
+    const t = await getTranslations("System");
+    return NextResponse.json({ error: t("requestFailed"), code: "shots_unavailable" }, { status: 503 });
+  }
 
   // Shared projects outlive their submitter. Remove only this account’s drafts,
   // participation and private responses; never other people’s credits or projects.
