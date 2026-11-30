@@ -1,6 +1,10 @@
 # Firmenauswahl auf der Startseite · 30. November 2026
 
-Status: lokaler Kandidat; keine Veröffentlichung beauftragt oder ausgeführt.
+Status: nach Markus’ ausdrücklichem „ja“ veröffentlicht. Runtime
+`97c77a1746dc747c5414083b344eabaa7de252b4`, Deployment
+`dpl_EW3Z6t4hbCPwASFLtG5oJEQkourx`, READY und auf `www.cinegenius.co` sowie
+`cinegenius.co` geprüft. Veröffentlichung über den geschützten normalen
+Produktionsweg aus sauberem `main = origin/main`; keine Datenbankänderung.
 
 ## Auftrag und Verhalten
 
@@ -69,10 +73,31 @@ ausgegeben; die bestehende Startseiten-Fehleranzeige bleibt zuständig.
 
 Belege: `/srv/cinegenius/handoffs/20261130-home-company-mix/`.
 
+## Produktionsprüfung
+
+Der Produktionsbuild und seine eingebauten Design-/Sprachprüfungen bestanden.
+Projektidentität, Runtime-Commit, READY und beide .co-Zuordnungen stimmen überein.
+Zehn anonyme HTTP-Fälle bestanden: beide Startseiten, die sechs tatsächlich
+ausgewählten Firmenprofile, Firmenverzeichnis und Alkedo aus Pisa. Auf beiden
+Startseiten enthält genau der Firmenabschnitt sechs eindeutige Karten; ihre
+Reihenfolge stimmt mit dem freigegebenen Selektor und dem aktuellen öffentlichen
+Bestand für den Anfragezeitraum überein. Die ausgehende Serveranfrage entspricht
+dem Ergänzungsfall ohne Firmen im bevorzugten Land; dies ist keine Messung des
+Standorts eines Mitglieds. Die vier/zwei-Verteilung anderer Länder ist zusätzlich
+durch die oben dokumentierten lokalen Bestands-/Browserfälle belegt.
+
+Die erste HTTP-Prüfung zählte fälschlich alle Firmenlinks der gesamten Startseite,
+einschließlich anderer Abschnitte. Nach Eingrenzung auf den tatsächlichen
+Firmenabschnitt bestanden beide Adressen; kein zusätzlicher Produktivpatch nötig.
+Im ersten neuen, auf dieses Deployment begrenzten Logfenster wurden null
+Runtime-Fehler und null HTTP-5xx-Einträge geliefert. Das ist keine Garantie für
+spätere Zeiträume. Keine angemeldeten Aktionen, E-Mails oder Datenänderungen zur
+Liveprüfung. Die anschließende Dokumentationskorrektur benötigt keinen neuen Build.
+
 ## App-Abgleich
 
 Änderung ausschließlich an der serverseitigen Firmenauswahl der Website-Startseite.
-Die eingebettete Startseite erhält nach einem gesondert freigegebenen Webrelease
+Die eingebettete Startseite erhält über die veröffentlichte Webruntime
 dieselben sechs Karten. Keine nativen Quellen, API-Verträge, Sprachen, Smartfilter,
 Firmenverzeichnisse oder Gerätedaten geändert. Browserprüfungen mit synthetischen
 Daten sind kein Nachweis einer echten iPhone-/Android-Installation.
