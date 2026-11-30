@@ -1,3 +1,7 @@
+## Gemeinsame Grundlage für App-Teamdateien · 30. November · unveröffentlicht
+
+Der vorbereitete App-Teamdateianschluss berührt auch den gemeinsamen geschützten Bildwriter und die zentrale Kontolöschung. Diese Abhängigkeiten werden gegen den aktuellen Website-Hauptstand geprüft; normale Uploads und fremde Projekt-/Dateidaten müssen erhalten bleiben. Websiteoberflächen wurden dafür nicht geändert. [Zuständigkeit, Reihenfolge und Prüfplan](app-team-files-integration-20261130.md). Noch keine Übernahme der Laufzeitdateien, Datenbankmigration, Aktivierung oder neue Funktionsabnahme.
+
 ## Nachtrag 30. November · Kompakte Projekte und Dublettenprüfung live
 
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht

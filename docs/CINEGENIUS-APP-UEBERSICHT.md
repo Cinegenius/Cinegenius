@@ -1,3 +1,7 @@
+## Teamdateien für Plan-/PDF-Exporte · 30. November · Anschluss in Vorbereitung
+
+Die native Zielauswahl kann den dokumentierten Team-/Ordner-/Reserve-/PUT-/Commit-Vertrag nutzen; der gemeinsame Server-Dateiweg ist noch nicht live. APP-Server hat den bestehenden Kandidaten gegen den aktuellen Hauptstand eingeordnet. Zusätzliche Abhängigkeiten sind zentrale Kontolöschung, Writer-Protokoll und dauerhafte Dateisperren; zehn Vertragsdateien allein reichen nicht. [Integrationsplan](app-team-files-integration-20261130.md) und [API-Vertrag](app-shotmaker-team-files-contract-20261130.md). Kein neuer nativer Build oder Gerätetest aus dieser Dokumentation, keine automatische Übernahme privater Archive.
+
 ## Zentrierter Teams-Kopf · 29. November 2026 · veröffentlicht, Glasstil erhalten
 
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht
