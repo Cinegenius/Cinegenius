@@ -1,0 +1,13 @@
+{
+  "status": "SOURCE_HANDOFF_VERIFIED",
+  "baseCount": 465,
+  "targetCount": 480,
+  "deltaFiles": 69,
+  "modified": 54,
+  "added": 15,
+  "removed": 0,
+  "writes": 0,
+  "baseExact": true,
+  "targetExact": true,
+  "patchReconstructsEveryTargetHash": true
+}

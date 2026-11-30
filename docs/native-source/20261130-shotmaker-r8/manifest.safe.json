@@ -1,0 +1,685 @@
+{
+  "status": "SOURCE_DELTA_SDK_R8_PASSED_UI_DEVICE_SEPARATE",
+  "atUTC": "2026-11-30T21:44:26.506766+00:00",
+  "scope": "Source/resource delta only. Not release, installation, device QA or current UI proof.",
+  "base": {
+    "label": "Installed Native17 frozen source",
+    "root": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-continuity-simple-17/source",
+    "fileCount": 465,
+    "manifest": "base-native17-manifest.safe.json",
+    "manifestSHA256": "160c766e682478c2521fc42a45188b6d9fae67cb7760277d66778f27bfc71757"
+  },
+  "target": {
+    "label": "Frozen unsigned SDKr8 source",
+    "root": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-sdk-r8/source",
+    "fileCount": 480,
+    "manifest": "target-sdk-r8-manifest.safe.json",
+    "manifestSHA256": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+    "rootSDKInputManifestSHA256": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+    "exactSDKInputMapMatch": true
+  },
+  "counts": {
+    "modified": 54,
+    "added": 15,
+    "removed": 0,
+    "unchanged": 411,
+    "deltaFiles": 69
+  },
+  "delta": [
+    {
+      "path": "messages/cs.json",
+      "operation": "modify",
+      "baseSHA256": "3d7696b7a85feb26654bd38f15b86f304618e01a2d264714677e14f5a28fded1",
+      "targetSHA256": "73d30b25d248925e7e7c6f8e4b29ee0a13111803fd154b82c3397d8b0102c18f",
+      "baseBytes": 653769,
+      "targetBytes": 660469,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/de.json",
+      "operation": "modify",
+      "baseSHA256": "0ee7f9fdda89011c96552d1389c0a96fa93eb8c0895a694d7dc2f4ec612557fc",
+      "targetSHA256": "eee5a3e6e5dd027e4cc199558ca0bbfa07d17ef85415c6cca4749647465813ba",
+      "baseBytes": 659110,
+      "targetBytes": 665942,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/en.json",
+      "operation": "modify",
+      "baseSHA256": "9a2396e82caba46258a198ff5197404f64b6d9c5dfed3ed4fcb2da7019951f8c",
+      "targetSHA256": "303e0475238ef7553e17119c1b830ee9b3782236c32267dc480d3e993e0daac9",
+      "baseBytes": 616684,
+      "targetBytes": 622923,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/es.json",
+      "operation": "modify",
+      "baseSHA256": "be146cf1b4e1009747267cb7c51792a6d021229b105cbdfd1dbe5f0f7d9a5fe3",
+      "targetSHA256": "f26123ea323f82fe6f3411a187359122d3313691ffe6f00a6b2fd45881ec8285",
+      "baseBytes": 672574,
+      "targetBytes": 679584,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/fr.json",
+      "operation": "modify",
+      "baseSHA256": "a176796d9db947fc981d3cfad7342bbff84357f8b9370ca0505c60776bf106f3",
+      "targetSHA256": "2ff5c88853cc1aa3fe0542b8c4d076d0952c4d633f9ae7b8387e485491aeac0d",
+      "baseBytes": 810365,
+      "targetBytes": 817647,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/hu.json",
+      "operation": "modify",
+      "baseSHA256": "a9e2d7db25cf4be10eb6359d36fb0d2c1130b8fb39476c1563615cdc31b47ea9",
+      "targetSHA256": "3b082b3c7b32657c32841b3bd0cb468fe136415a957a8a61f37ca631ebf3f9b1",
+      "baseBytes": 683317,
+      "targetBytes": 690256,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/it.json",
+      "operation": "modify",
+      "baseSHA256": "cc1db294cd6690ee231402c2e206dc7da89e7b94c790d3073bb01014305c60c1",
+      "targetSHA256": "a9c5ed0d258eed00bc25351a89bc321cd9981e29f76e26ac3f63c505b0f08c80",
+      "baseBytes": 673148,
+      "targetBytes": 680074,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/ja.json",
+      "operation": "modify",
+      "baseSHA256": "38bc774104eeefd2c3aaffd903e4b50064be35cf7aa2c128ca63f6d94a8bbf58",
+      "targetSHA256": "b056b9cb2e27c34267491cd4738d5c86daa6bc54cd806207b92c159324accbff",
+      "baseBytes": 875288,
+      "targetBytes": 882988,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/ko.json",
+      "operation": "modify",
+      "baseSHA256": "4c5918f505022547674a3085173d0f921abb76fe483c695908f276983fda15e7",
+      "targetSHA256": "421a94b87be039ff01c240c18653bfd70373125c13bdbe402089d1fd874f0c9c",
+      "baseBytes": 791966,
+      "targetBytes": 799137,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/nl-BE.json",
+      "operation": "modify",
+      "baseSHA256": "8603dc0845d7a461f1bcb4c6e540e23d500283401899485e5e38a1ee90f933d4",
+      "targetSHA256": "f8cefd8201d8c88ee88687f0b68abbf1d469a4abf36b2fcdd26432f1f0c13b0f",
+      "baseBytes": 651009,
+      "targetBytes": 657756,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/nl.json",
+      "operation": "modify",
+      "baseSHA256": "ec68245a9a5fd20fe50fdeb5bd1e86eee9293dcb07c0cc7e6d04cd250831b2c0",
+      "targetSHA256": "4c9b19bfe3305c859ded35e52d8462d05a6ef1e4bf0d7f3e0747b5c153207cec",
+      "baseBytes": 651030,
+      "targetBytes": 657790,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/pl.json",
+      "operation": "modify",
+      "baseSHA256": "a41339f443ead47a0aa65f5453fea87ab9385026a669b2e5a07f2a4b13035548",
+      "targetSHA256": "eeda22f443fee699ff780f132ec82a23d7e3cc5fa49602c650da7d2ffc64c4ea",
+      "baseBytes": 783479,
+      "targetBytes": 790184,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/pt-PT.json",
+      "operation": "modify",
+      "baseSHA256": "8a33d77d138bd55c0c344e4c7a8be3570c2ac47dba77634bdbff3d8fd7fa3c18",
+      "targetSHA256": "bcb1cda4e2351dcf8abaf1a9a1eef9685dd7ffda76cead8a0478ee68feecc8ab",
+      "baseBytes": 789258,
+      "targetBytes": 796211,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/ru.json",
+      "operation": "modify",
+      "baseSHA256": "82e5697cbefc959436d618348158af44350f8ee858dd66a3a5c21b310d10733d",
+      "targetSHA256": "407761852e1214e8750c2d76998422efbff010b7e6d1580c2d30e7f9445a6a2a",
+      "baseBytes": 1082801,
+      "targetBytes": 1092001,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/sv.json",
+      "operation": "modify",
+      "baseSHA256": "52406a6314816a9fd70e942448b604d8130778921f17f1524f01d453da5bd34c",
+      "targetSHA256": "4129d5d1608eef590c0466326045d0f96345905a08cae7ce3c95dedc4b99610f",
+      "baseBytes": 646514,
+      "targetBytes": 653204,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/uk.json",
+      "operation": "modify",
+      "baseSHA256": "1a1b3d35d4180d5e2513ed7df645551fcadda6202901e6b9639672a801413470",
+      "targetSHA256": "faf5c9324ad827fa9254baaafaaa7133169e73bc50d89c7e40557a18df8114bf",
+      "baseBytes": 1075440,
+      "targetBytes": 1084619,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "messages/zh-Hans.json",
+      "operation": "modify",
+      "baseSHA256": "204424fb6c0282d72c3765b2ead29cee451eadb7f9e30015b6ffc48530f8a84c",
+      "targetSHA256": "08723aa1217505b67827835f0e71e79d1141192763254b6a5f485183b8f44482",
+      "baseBytes": 685783,
+      "targetBytes": 692103,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App.xcodeproj/project.pbxproj",
+      "operation": "modify",
+      "baseSHA256": "d4fb93bd9411c4f15bbba7aedf53913a584049b5af8237c8e0c7101d1aa7a50a",
+      "targetSHA256": "9e86fbd3a23ecc5b8ff8cc6d885333baa3bf28e32ebf25f48c8c11c53180d28e",
+      "baseBytes": 109449,
+      "targetBytes": 115043,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/FilmPlanEquipmentFields.swift",
+      "operation": "modify",
+      "baseSHA256": "7bd22d4929cade9077ba7d30b6c128fec85e6d2d8b957c76eb3c491769be2f3a",
+      "targetSHA256": "729d552ac19ddca846f50cf6a7f0a65acb59f60fbd027b15d1906d8b8c0f6c57",
+      "baseBytes": 25024,
+      "targetBytes": 25947,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift",
+      "operation": "modify",
+      "baseSHA256": "1a14f64af8b00f02ba527c134f66726cf94239e8b4b4ee42b54caf14fe9868bc",
+      "targetSHA256": "c67b5f81b107aef6f0f664d696672c31a179d437c895ca49981446372dee59e2",
+      "baseBytes": 87261,
+      "targetBytes": 89565,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEditorViews.swift",
+      "operation": "modify",
+      "baseSHA256": "ce71267c5b0c9cc32471dbb4396bfd9064a9762221aaf0f80bc26c5eae4b9471",
+      "targetSHA256": "ea67c82748455680d4f7a9d72edd1a3cd34ee002d8bde173be0fdcd967ae202e",
+      "baseBytes": 107333,
+      "targetBytes": 112503,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEquipmentArtwork.swift",
+      "operation": "modify",
+      "baseSHA256": "fc28e5bb43436b0814f4a85c4be1da15c67939715e1fa3bfbaea4692f9ee96a7",
+      "targetSHA256": "9cb7164f81be9bc659ae0659a31def75bb649c1e9c6bc879b97538be1a772d85",
+      "baseBytes": 150436,
+      "targetBytes": 150540,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanShotListsView.swift",
+      "operation": "modify",
+      "baseSHA256": "c32985f41cbd0ac9552097b9dd93647f66d64c4c93a96b58fea7156940e87312",
+      "targetSHA256": "b53f8c4b85bbffbc7fda37d4c8100b32f381f1808e22a253c931ffb59d2a616a",
+      "baseBytes": 9416,
+      "targetBytes": 10133,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/ScannerModel.swift",
+      "operation": "modify",
+      "baseSHA256": "4e7cc14ac6c29d022e83032f1f97d0d55e7c95e7c8dec5afd30fa368879be80e",
+      "targetSHA256": "09730811afbf93ddf7e3cc13da8f85e88a670a10f93fb2c55875aa53afcf61ea",
+      "baseBytes": 31461,
+      "targetBytes": 35249,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityCamera.swift",
+      "operation": "modify",
+      "baseSHA256": "f6e1aaa0fadefa6fa7477d310da78ef9be546ad24b9751209bebd3970a309afb",
+      "targetSHA256": "b45d9795cc02fea97327f24195e15aaa571bff2ce1a83afd1cac654e5368b899",
+      "baseBytes": 23595,
+      "targetBytes": 24839,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTeams.swift",
+      "operation": "modify",
+      "baseSHA256": "31a74bad4f0042d8d9493ea6f057f93d6b2c5785ada7f7b9ce3bc29887fbcff9",
+      "targetSHA256": "0cd31ad65e6a7452641a2dba292f0da9a17a509b0b6a1e60e822326318eedb3b",
+      "baseBytes": 6684,
+      "targetBytes": 7437,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransferClient.swift",
+      "operation": "modify",
+      "baseSHA256": "77878a440c191e448c40224cb9de40150d5a406a02d76593e19e7017d67087ec",
+      "targetSHA256": "c67f4ebe80534ba20f57b493e8775f1ce5fa964753d25afe5a9cfe76f72d7471",
+      "baseBytes": 32541,
+      "targetBytes": 44002,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransferCoordinator.swift",
+      "operation": "modify",
+      "baseSHA256": "3df52840ee69fc627459e4203fb5897e79bc60cf4f614e803e6ee7e85539bc2e",
+      "targetSHA256": "a54f83e51cdcfbf66e0a815399bdf2947342059d08511c5fe55d49794d29f800",
+      "baseBytes": 31023,
+      "targetBytes": 33839,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransfers.swift",
+      "operation": "modify",
+      "baseSHA256": "4cb6e8f53d6125666fbd20e84b4f8ad15c94c5e2c678a6cb4545844523d4b622",
+      "targetSHA256": "738af61e8018c4d79bbb58eaf1e163ff3d767107daa78e1c3a63bcc3b7daae61",
+      "baseBytes": 62513,
+      "targetBytes": 64302,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityViews.swift",
+      "operation": "modify",
+      "baseSHA256": "1398dd24e837e3880908fe1631bfe645b981b70465bdc40833685c58098deee5",
+      "targetSHA256": "ef917451ec2e4e26d216552fc76118256c11ad1a70d4b8e8a2003de0b8f33d09",
+      "baseBytes": 162804,
+      "targetBytes": 163530,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift",
+      "operation": "modify",
+      "baseSHA256": "74fbc55e8c919a9bcb2afcc1cb49783ea96703309c9347bc29a3f9e4b0dae5b7",
+      "targetSHA256": "103def69a2f32e06e84982a0dc45fa53caa4af1bee3f808a9cba092058884261",
+      "baseBytes": 50648,
+      "targetBytes": 51725,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerCamera.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "bbae409034b51557ffe8ccda4e9614295f6f389ab44e103af0fb03e175c87d50",
+      "baseBytes": 0,
+      "targetBytes": 21371,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerController.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "1359cb5902c8b7820524892309b1c273a6e3823bb6addbdbaba09db0ff1b8964",
+      "baseBytes": 0,
+      "targetBytes": 4840,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExport.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "c91c0f37a223d2741ff1029d52dcfb29ab1a40d685baa938387faa19f300e7b3",
+      "baseBytes": 0,
+      "targetBytes": 15395,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "e6a1c1d5a96ac470bd2bd880bdaa869f690c96e781dfd29ea372f1cdd7fd7ab1",
+      "baseBytes": 0,
+      "targetBytes": 27292,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerGrouping.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "619317f99b4ffe21b4e2d4cf610ab39a735372b4214742cd00adc79812c3aac2",
+      "baseBytes": 0,
+      "targetBytes": 7778,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerProfiles.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "a5bdc5d9889d92e3f90f9c00cf20f8e67000b632209c61320611aff28475393f",
+      "baseBytes": 0,
+      "targetBytes": 11930,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "35492be505793dd74c7931e7aee62405dce93988a13248053dd49db49e542f21",
+      "baseBytes": 0,
+      "targetBytes": 29645,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTransfer.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "c4c1ebed2985a41c7dc7b546c8f025b7b811448d95b54921452b658f3376e419",
+      "baseBytes": 0,
+      "targetBytes": 32487,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "737930647fc1df588a01e05787c43c6a4af7c48bf7a4cd1d78c61bd8c41bcb24",
+      "baseBytes": 0,
+      "targetBytes": 26235,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift",
+      "operation": "modify",
+      "baseSHA256": "93f8d6c81bf25c05779891c15cbe65d0efdb923f3ded1265ebf65980f1eeb651",
+      "targetSHA256": "24cda7d1f80a57e869917b2e50051adcd2ab43c9aa08069bebffc581b2547fcd",
+      "baseBytes": 58044,
+      "targetBytes": 59008,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceViews.swift",
+      "operation": "modify",
+      "baseSHA256": "963c0261b69389ba2a8db9047de79800bbb449045b3997c0f069202fcebcbeb6",
+      "targetSHA256": "10a6547c68f1f12cd52b6e45674664923df6288f1f141bf7c2bd319dd920feb4",
+      "baseBytes": 43094,
+      "targetBytes": 44951,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/cs.json",
+      "operation": "modify",
+      "baseSHA256": "75f0aa40f7912200fc33c50414e22ff1e64b96e57784c5d491fba74423131482",
+      "targetSHA256": "e65a8f1d3d25474be524d73f1ea58fe60e6d7dd63ed51f037cb7fc28d43c5f49",
+      "baseBytes": 151355,
+      "targetBytes": 157815,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/de.json",
+      "operation": "modify",
+      "baseSHA256": "fc30cdcac7ed1eb964cfba7cf3d7198bd616053f735cf81a6f6e176e3a0e5c76",
+      "targetSHA256": "467d64a4f909e5849eaa6410c6b98989d79f177baf02717a1c396f0acf0802a0",
+      "baseBytes": 150445,
+      "targetBytes": 157037,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/en.json",
+      "operation": "modify",
+      "baseSHA256": "cf69f92f96deef0f8dcdc61d3583d144e9f5a8ea349d36ffa7e348ee0cdb2cba",
+      "targetSHA256": "3a3003354abf12c2e1cf76c2c2fd51fedb8071e763b9bd363f0ae9e63909d666",
+      "baseBytes": 141097,
+      "targetBytes": 147096,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/es.json",
+      "operation": "modify",
+      "baseSHA256": "641c8d716e4557aeb9676d2a8a9bfc02beeb156cef2dcc4a6269cb96f47ddbe9",
+      "targetSHA256": "00601fbf2c4bf8d501d29629149b6d460305b66e1c493284c16ab1808c6c32bd",
+      "baseBytes": 155031,
+      "targetBytes": 161801,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/hu.json",
+      "operation": "modify",
+      "baseSHA256": "4ce27f63d45ef25b0b91f9fad38ec5d46e16407731a0387211e474a827ee144c",
+      "targetSHA256": "d5a7071beb8e9004dcee648c3269333d47591006c588e81d2bef4988a5d54a6f",
+      "baseBytes": 158677,
+      "targetBytes": 165376,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/it.json",
+      "operation": "modify",
+      "baseSHA256": "76d78dc6bfb647298b57f6513f5d74cd43fb6aaf210071b2b7d16ad01fe983c6",
+      "targetSHA256": "aac4ab4d6a62fd7bc1318e11303278bbbce170dd6464fd1cc31a5d319caca8f6",
+      "baseBytes": 154643,
+      "targetBytes": 161329,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/nl-BE.json",
+      "operation": "modify",
+      "baseSHA256": "1653bc3e03dad2bb62b35e43cb850af66667acb4e5c46c15689bf4902869a633",
+      "targetSHA256": "118f05bf8f22486a8d9c7aa628db29a0487f686b2bb538897cbf1ccb06bf3aa4",
+      "baseBytes": 150115,
+      "targetBytes": 156622,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/nl.json",
+      "operation": "modify",
+      "baseSHA256": "a667c9faa208a844addca03a0c54959bfc6aed5e36ad44b7e059de389def094d",
+      "targetSHA256": "b11f5fb384030f198ffc84f60890802ae375dfb9471f28166c32d6fc61573cf4",
+      "baseBytes": 150183,
+      "targetBytes": 156703,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/sv.json",
+      "operation": "modify",
+      "baseSHA256": "75c9b5a5bd71c0ccae8307816308ceeb980ef14a416bf6e13fa54fd998b2890b",
+      "targetSHA256": "870da560801f451c45975d747ea1d885f4a24c58f10c656ffe3681797c7584ab",
+      "baseBytes": 146498,
+      "targetBytes": 152948,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift",
+      "operation": "modify",
+      "baseSHA256": "9dbe0f9110fe5f7c1303bc6c72eda14bc394c3025cad51d1c5a23abcce417b73",
+      "targetSHA256": "e36650e8e4a8539c0f49deac28f94ccb5d66990685bc3d3e7b5a073f4069dacd",
+      "baseBytes": 19756,
+      "targetBytes": 24507,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanArchive.swift",
+      "operation": "modify",
+      "baseSHA256": "3f6ad78a09a8657814e5530cba68aeb8b4824d41b2a2e6c6adf6a6c9868dcdad",
+      "targetSHA256": "efacaca2e5ae94ea505ff3c307971bb83f641f77b6617aaad6381a0bbad6a4f2",
+      "baseBytes": 8479,
+      "targetBytes": 10444,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "2f584be541c2cad27f76d9b3aea681df189f076d5c0c59b11604e293002321e1",
+      "baseBytes": 0,
+      "targetBytes": 32061,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerArchive.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "d4537e09a0ce570e6c2c3068ffaeee9091c3a0665e4c3478312754262d99d0d8",
+      "baseBytes": 0,
+      "targetBytes": 6712,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/CameraSensorTests.swift",
+      "operation": "modify",
+      "baseSHA256": "1b0d9a59a55da56a998244d4499a5234add1524f6be4eb2a3d70c2d36f824543",
+      "targetSHA256": "b3d9c482f24dd210b51d55e51d5d6fe5f02225988eaa87b316873a500e92e028",
+      "baseBytes": 10360,
+      "targetBytes": 13472,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/PlanArchiveDuplicateTests.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "56622395332fcedb17a049142d0d365928ab782c83a47fb70b284f62356d37e3",
+      "baseBytes": 0,
+      "targetBytes": 9999,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerCameraTests.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "87dfde8901a5e978f92f2ab47317c8fc1b5c398bf507dd8664449e2d8bb2b53c",
+      "baseBytes": 0,
+      "targetBytes": 12781,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerSimultaneousTests.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "b2d5c41d6f5b441c10216450c62d24c45bc57e8b726e2ca0c0b29af3e6387497",
+      "baseBytes": 0,
+      "targetBytes": 10605,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerTests.swift",
+      "operation": "add",
+      "baseSHA256": null,
+      "targetSHA256": "5dc1fd2e6cbbdc3c6d67810802a8a244b085e47ba60e1c95f41bd25228a5a11a",
+      "baseBytes": 0,
+      "targetBytes": 12209,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/cs.json",
+      "operation": "modify",
+      "baseSHA256": "75f0aa40f7912200fc33c50414e22ff1e64b96e57784c5d491fba74423131482",
+      "targetSHA256": "e65a8f1d3d25474be524d73f1ea58fe60e6d7dd63ed51f037cb7fc28d43c5f49",
+      "baseBytes": 151355,
+      "targetBytes": 157815,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/de.json",
+      "operation": "modify",
+      "baseSHA256": "fc30cdcac7ed1eb964cfba7cf3d7198bd616053f735cf81a6f6e176e3a0e5c76",
+      "targetSHA256": "467d64a4f909e5849eaa6410c6b98989d79f177baf02717a1c396f0acf0802a0",
+      "baseBytes": 150445,
+      "targetBytes": 157037,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/en.json",
+      "operation": "modify",
+      "baseSHA256": "cf69f92f96deef0f8dcdc61d3583d144e9f5a8ea349d36ffa7e348ee0cdb2cba",
+      "targetSHA256": "3a3003354abf12c2e1cf76c2c2fd51fedb8071e763b9bd363f0ae9e63909d666",
+      "baseBytes": 141097,
+      "targetBytes": 147096,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/es.json",
+      "operation": "modify",
+      "baseSHA256": "641c8d716e4557aeb9676d2a8a9bfc02beeb156cef2dcc4a6269cb96f47ddbe9",
+      "targetSHA256": "00601fbf2c4bf8d501d29629149b6d460305b66e1c493284c16ab1808c6c32bd",
+      "baseBytes": 155031,
+      "targetBytes": 161801,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/hu.json",
+      "operation": "modify",
+      "baseSHA256": "4ce27f63d45ef25b0b91f9fad38ec5d46e16407731a0387211e474a827ee144c",
+      "targetSHA256": "d5a7071beb8e9004dcee648c3269333d47591006c588e81d2bef4988a5d54a6f",
+      "baseBytes": 158677,
+      "targetBytes": 165376,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/it.json",
+      "operation": "modify",
+      "baseSHA256": "76d78dc6bfb647298b57f6513f5d74cd43fb6aaf210071b2b7d16ad01fe983c6",
+      "targetSHA256": "aac4ab4d6a62fd7bc1318e11303278bbbce170dd6464fd1cc31a5d319caca8f6",
+      "baseBytes": 154643,
+      "targetBytes": 161329,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/nl-BE.json",
+      "operation": "modify",
+      "baseSHA256": "1653bc3e03dad2bb62b35e43cb850af66667acb4e5c46c15689bf4902869a633",
+      "targetSHA256": "118f05bf8f22486a8d9c7aa628db29a0487f686b2bb538897cbf1ccb06bf3aa4",
+      "baseBytes": 150115,
+      "targetBytes": 156622,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/nl.json",
+      "operation": "modify",
+      "baseSHA256": "a667c9faa208a844addca03a0c54959bfc6aed5e36ad44b7e059de389def094d",
+      "targetSHA256": "b11f5fb384030f198ffc84f60890802ae375dfb9471f28166c32d6fc61573cf4",
+      "baseBytes": 150183,
+      "targetBytes": 156703,
+      "encoding": "UTF-8"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/sv.json",
+      "operation": "modify",
+      "baseSHA256": "75c9b5a5bd71c0ccae8307816308ceeb980ef14a416bf6e13fa54fd998b2890b",
+      "targetSHA256": "870da560801f451c45975d747ea1d885f4a24c58f10c656ffe3681797c7584ab",
+      "baseBytes": 146498,
+      "targetBytes": 152948,
+      "encoding": "UTF-8"
+    }
+  ],
+  "patch": {
+    "file": "source-delta.patch",
+    "sha256": "bf41de8472209931062c0f99c3d8850b6ea8defb782d95a76c512a694c1de3cb",
+    "bytes": 657667,
+    "allDeltaFilesUTF8": true,
+    "changedBinaries": 0
+  },
+  "gates": {
+    "rootSDKr8Passed": true,
+    "rootSDKr8ObservedStatusAtPreparation": "SHOTMAKER_UNSIGNED_SDK_RUNNING",
+    "UIr2BoundTo": "r6",
+    "UIr2ProvesR8": false,
+    "UIr3BoundToR8": "pending Root",
+    "physicalInstalledVersion": "Native17",
+    "newSigning": false,
+    "installation": false,
+    "release": false,
+    "rootSDKr8ObservedStatusAtBinding": "SHOTMAKER_UNSIGNED_SDK_PASSED",
+    "rootSDKr8ResultSHA256": "a3fb120e804064bcbfde3b06f642e1ceca421e13cf80876d13a8cfcaaa8d5537",
+    "rootSDKr8InputCount": 480,
+    "rootSDKr8InputsUnchanged": true,
+    "rootSDKr8StartedAtUTC": "2026-11-30T21:36:22.393747+00:00",
+    "rootSDKr8EndedAtUTC": "2026-11-30T22:01:39.481306+00:00",
+    "sdkBindingEvidence": "sdk-r8-binding.safe.json",
+    "sdkBindingEvidenceSHA256": "eca75714c30f20b32b7847f5dc11a8be8119878a7fa3ca206d7a612eef1ea6de"
+  },
+  "preservation": {
+    "baseAndFrozenTargetReadOnly": true,
+    "noVersionBump": true,
+    "noGitMutation": true,
+    "noCompiler": true,
+    "noLogsPrivateArchivesPhotosBuildProductsIncluded": true
+  },
+  "updatedAtUTC": "2026-11-30T22:03:46.469551+00:00"
+}

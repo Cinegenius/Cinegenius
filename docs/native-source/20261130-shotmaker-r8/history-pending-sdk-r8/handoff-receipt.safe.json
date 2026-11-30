@@ -1,0 +1,29 @@
+{
+  "status": "SOURCE_ONLY_HANDOFF_PREPARED_SDK_R8_GATE_PENDING",
+  "atUTC": "2026-11-30T21:45:09.797974+00:00",
+  "counts": {
+    "modified": 54,
+    "added": 15,
+    "removed": 0,
+    "unchanged": 411,
+    "deltaFiles": 69
+  },
+  "baseFiles": 465,
+  "targetFiles": 480,
+  "artifacts": {
+    "source-delta.patch": "bf41de8472209931062c0f99c3d8850b6ea8defb782d95a76c512a694c1de3cb",
+    "manifest.safe.json": "140f5f7d73554d0b8968328e0a0e0a53d03fff79466069e7f987364846ed310c",
+    "base-native17-manifest.safe.json": "160c766e682478c2521fc42a45188b6d9fae67cb7760277d66778f27bfc71757",
+    "target-sdk-r8-manifest.safe.json": "18bed477761009f1d90f3cbe9aea7b7c648c5722d5c9cc28167343b8ad977df7",
+    "verify-source-handoff.py": "f11c5ded404cd3ae0e7b93b3c248287cb05db692051db478100bd5a68f1de56d",
+    "verification.safe.json": "e389cbfbd157fc74c6af6c55e2f48849437ecb9a17bc7082bf26748e91a46197",
+    "README.md": "0b38ad54c04f2ab42c594936e6296fcfa134926cd4818698e76cd717b00b26ef"
+  },
+  "readOnlyPatchReconstructsAllTargetHashes": true,
+  "compilerRuns": 0,
+  "GitMutations": 0,
+  "productSourceEdits": 0,
+  "frozenSourceWrites": 0,
+  "deviceActions": 0,
+  "releaseReady": false
+}
