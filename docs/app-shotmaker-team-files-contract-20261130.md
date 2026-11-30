@@ -20,6 +20,20 @@ Die letzte SQL-Funktionsdefinition aus der dritten Migration wurde mitgelesen;
 ältere Protokollnotizen sind kein Ersatz für diesen Quellenstand.
 Keine neue Datenbank-/Storage-Prüfung, Migration, Aktivierung oder Geräteaktion.
 
+## Additiver Native-v1-Konfigurationsanschluss · 30. November 2026
+
+Nach dem integrierten Kandidaten `5cec77f9` zeigte der tatsächliche Native17-Leser einen vorgeschalteten Konfigurationsbedarf, der im alten Archivvertrag fehlte. Der separate neue Endpoint `GET /api/work/team-files/config?team=<kanonische UUID>` ergänzt ihn ohne Änderung des nativen Vertrauensmodells. `X-Team-Account` und frische Anmeldung sind erforderlich; der bestehende Dateiflag bleibt erforderlich/deaktiviert. Antwort mit exakt neun Feldern:
+
+```text
+{version:1, accountId, teamId, teamRevision, filesRevision,
+ storageOrigin, bucket:'workspace-team-files',
+ maxFileBytes:26214400, providerTokenSeconds:7200}
+```
+
+Konto/Team und beide positiven Revisionen stammen aus dem aktuellen kanonischen `workspace_team_files_v1`-Listenaufruf mit denselben aktiven Mitgliedschafts-/Kontosperren. Bucket/Größe/TTL stammen aus den gemeinsamen Konstanten. storageOrigin kommt ausschließlich aus derselben serverseitigen `NEXT_PUBLIC_SUPABASE_URL` wie der Storageclient: kanonischer HTTPS-Origin, optional abschließender `/`, ohne Zugangsdaten, Pfad, Suchparameter oder Fragment. Fehlend/ungültig bedeutet503, kein Ersatz aus Request, signierter URL oder Clientvorgabe. Keine signierten Tickets, Datei-/Ordnernamen oder Speichergeheimnisse in der Antwort. Alle Antworten verwenden die vorhandenen privaten/no-store-Header und lokalisierten Fehler.
+
+Die nachfolgende Ordnerliste bleibt der bestehende GET-Listenweg. Native-v1 prüft dieselbe Konto-/Team-/Revisionspaarung; zwischenzeitliche Änderungen verlangen einen neuen konsistenten Lesevorgang, niemals ignorierte Revisionen. Der Endpoint erteilt keine Uploadrechte und ändert keine Daten. Er verwendet genau einen begrenzten bestehenden Listen-RPC statt eines zweiten Rechtesystems; dessen Ergebnisinhalte werden nicht mit ausgeliefert. Kein neues SQL, keine Flag-/Provideränderung. Sechs echte lokale HTTP-/SQL-Gegenproben bestanden; abschließender Build-/Commitbeleg im [Prüfbericht](test-reports/app-team-files-integration-2026-11-30.md). Echte Anmeldung, gehosteter Speicher und iPhone bleiben separat.
+
 ## Team und Ordner wählen
 
 **Live-Teamvertrag:** `GET /api/work/teams` mit `X-Team-Account: <aktuelles Konto>`
