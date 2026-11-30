@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": "Current Mac Continuity candidate 464 inputs, SDK R3; installed Native15",
+  "baseSourceManifestSHA256": "0ecc8e4f380fae627661d8b61187e5997daeb816afa21d05067c22e2bc924e24",
+  "patchSHA256": "f11fc15963798be76d7d720f03842841995a0dca997e579d600e0b5993dfceda",
+  "translationsSHA256": "ccf1022b1577971ed88a4b7330a96d3a0c289e07359fd541ad1ff695ed2b844a",
+  "files": [
+    {
+      "path": "mobile/ios/App/App/RoomScanner/FilmPlanEquipmentFields.swift",
+      "baseSHA256": "e9e7091752d050973b3ffb66b9a4a76424bc78c35590359cc2fd6a6522c6f7de",
+      "candidateSHA256": "7bd22d4929cade9077ba7d30b6c128fec85e6d2d8b957c76eb3c491769be2f3a"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift",
+      "baseSHA256": "c2c9727612b1a80c8eb405234926838e2b250d7d7e939addbc914221f18ea318",
+      "candidateSHA256": "1a14f64af8b00f02ba527c134f66726cf94239e8b4b4ee42b54caf14fe9868bc"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEditorViews.swift",
+      "baseSHA256": "30001b151a38bcf4556b03ccd41c65bcfbb4e04d19983af8534286c0fccc64a8",
+      "candidateSHA256": "ce71267c5b0c9cc32471dbb4396bfd9064a9762221aaf0f80bc26c5eae4b9471"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift",
+      "baseSHA256": "26c9b63301189417946251ca3c528330024af62c06444dfcf57d808aedf0531f",
+      "candidateSHA256": "9dbe0f9110fe5f7c1303bc6c72eda14bc394c3025cad51d1c5a23abcce417b73"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FloorPlan.swift",
+      "baseSHA256": "ecafab93fa47c6d8812461ac8641b195182f2ffb7c988bd53e3194673c18f4d0",
+      "candidateSHA256": "e881df74c486a7b43e1003137bfa5e81c1bf494569733f8c078d7dd919b5bdc6"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/CameraSensorTests.swift",
+      "baseSHA256": null,
+      "candidateSHA256": "1b0d9a59a55da56a998244d4499a5234add1524f6be4eb2a3d70c2d36f824543"
+    }
+  ]
+}

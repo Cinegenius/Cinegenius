@@ -1,3 +1,7 @@
+## Kamera-/Sensorkatalog · 30. November 2026 · nativer Kandidat
+
+Nach Markus’ ausdrücklichem Umsetzungsauftrag: drei Kameramodelle/25 belegte Aufnahmemodi, eigene Sensorfläche, gespeicherte Maße und bewusst berechneter Blickwinkel im vorhandenen Planeditor. 84 Core-, tatsächliche Entwurfs- und Kompatibilitätsprüfungen bestanden; 16 neue Texte in 17 gemeinsamen Katalogen. Aktueller Mac-Stand frisch abgeglichen, gezielter Patch statt vollständigem Quellenersatz. Vollständiger SDK-Bau und physische Bedienprüfung separat; noch nicht installiert/veröffentlicht. Installiert laut aktuellem Mac-Beleg Native15. [Umfang, Quellen und Nachweisgrenzen](app-camera-sensor-20261130.md).
+
 ## ShotPlan-Referenz · 30. November 2026 · Bestandsaufnahme, keine neue Appfunktion
 
 Markus hat die Untersuchung der eigenständigen ShotPlan-App auf seinem iPhone beauftragt, einschließlich Aufbau, Werkzeugen und sämtlicher zugänglicher Kameraeinstellungen. Tatsächliche Geräteansichten und der Vergleich mit dem vorhandenen CineGenius-Floor-Quellstand werden getrennt dokumentiert. Der bestehende Scanner, die 132 Katalogobjekte, Gesten, Archive und CineGenius-Gestaltung bleiben die Grundlage. Empfehlungen sind noch keine umgesetzten Funktionen oder neue Geräteabnahme. [Beobachtungen, Kameraabgleich und vorgeschlagene Reihenfolge](app-shotplan-reference-20261130.md).

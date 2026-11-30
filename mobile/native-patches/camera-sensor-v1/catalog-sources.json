@@ -1,0 +1,13 @@
+{
+  "revision": "2026-11-30-v1",
+  "verifiedOn": "2026-11-30",
+  "units": "mm",
+  "area": "active sensor image area, not file container or total sensor",
+  "sources": [
+    {"cameraID":"arri-alexa-35","url":"https://www.arri.com/en/cine-systems/cine-cameras/legacy-cine-cameras/alexa-35","section":"Technical Data: Sensor Active Image Area (dimensions)","modes":9},
+    {"cameraID":"arri-alexa-mini-lf","url":"https://www.arri.com/en/cine-systems/cine-cameras/alexa-mini-lf","section":"Technical Data: Sensor Active Image Area (dimensions)","modes":9},
+    {"cameraID":"sony-burano","url":"https://pro.sony/s3/2024/02/22094311/FL85-BURANO-Recording-Poster_A1_V12.pdf","section":"Recording Formats BURANO, updated with v2.0, X-OCN (LT) rows only","modes":7}
+  ],
+  "equationSource":"https://www.edmundoptics.com/knowledge-center/application-notes/imaging/understanding-focal-length-and-field-of-view/",
+  "approximation":"Rectilinear spherical lens at infinity; no image circle, distortion, near-focus or anamorphic inference."
+}

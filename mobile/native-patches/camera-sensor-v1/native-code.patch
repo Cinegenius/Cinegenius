@@ -1,0 +1,547 @@
+--- a/mobile/ios/App/App/RoomScanner/FilmPlanEquipmentFields.swift
++++ b/mobile/ios/App/App/RoomScanner/FilmPlanEquipmentFields.swift
+@@ -22,6 +22,15 @@
+     var armInput = ""
+     var edited = false
+     var cameraEdited = false
++    var sensorEdited = false
++    var bodyChoice = ""
++    var modeChoice = ""
++    var bodyInput = ""
++    var modeInput = ""
++    var sensorWidth = ""
++    var sensorHeight = ""
++    var calculatedFOV = false
++
+ 
+     init() {}
+     init(_ equipment: FilmPlanEquipment?, display: (Double) -> String) {
+@@ -39,6 +48,13 @@
+         seriesInput = camera.series ?? ""
+         focalInput = camera.focalLengthMM.map(display) ?? ""
+         lensType = camera.lensType
++        calculatedFOV = camera.fovMode == .calculated
++        if let sensor = camera.sensor {
++            bodyChoice = sensor.catalogMode == nil ? Self.custom:(sensor.cameraID ?? "")
++            modeChoice = sensor.modeID ?? ""
++            bodyInput = sensor.cameraModel ?? ""; modeInput = sensor.recordingMode ?? ""
++            sensorWidth = display(sensor.widthMM); sensorHeight = display(sensor.heightMM)
++        }
+         if let id = camera.catalogID, let known = FilmPlanLensCatalog.lookup(id) {
+             manufacturerChoice = known.manufacturer
+             seriesChoice = known.id
+@@ -49,6 +65,17 @@
+             seriesChoice = camera.series == nil ? "":Self.custom
+             focalChoice = camera.focalLengthMM == nil ? "":Self.custom
+         }
++    }
++
++    var selectedBody: FilmPlanCameraBody? { FilmPlanCameraCatalog.lookup(bodyChoice) }
++    mutating func chooseBody(_ choice: String) {
++        guard choice != bodyChoice else { return }
++        bodyChoice = choice; modeChoice = ""
++        bodyInput = ""; modeInput = ""; sensorWidth = ""; sensorHeight = ""
++        sensorEdited = true; edited = true
++    }
++    mutating func chooseMode(_ choice: String) {
++        modeChoice = choice; sensorEdited = true; edited = true
+     }
+ 
+     var selectedSeries: FilmPlanLensSeries? { FilmPlanLensCatalog.lookup(seriesChoice) }
+@@ -119,6 +146,21 @@
+             }
+             value.camera = camera.isEmpty ? nil:camera
+         }
++        if kind.supportsFilmCameraSettings {
++            var camera = value.camera ?? FilmPlanCameraSettings()
++            if sensorEdited {
++                if bodyChoice.isEmpty {camera.sensor = nil}
++                else if bodyChoice == Self.custom {
++                    guard let w = parse(sensorWidth), let h = parse(sensorHeight) else {return (nil, false)}
++                    camera.sensor = .init(cameraModel:Self.text(bodyInput),recordingMode:Self.text(modeInput),widthMM:w,heightMM:h)
++                } else {
++                    guard let sensor = selectedBody?.snapshot(modeID:modeChoice) else {return (nil, false)}
++                    camera.sensor = sensor
++                }
++            }
++            camera.fovMode = calculatedFOV ? .calculated:nil
++            value.camera = camera.isEmpty ? nil:camera
++        }
+         if kind.supportsFilmCraneSettings {
+             if let text = Self.text(armInput) {
+                 guard let arm = parse(text), arm.isFinite else { return (nil, false) }
+@@ -162,7 +204,7 @@
+     var body: some View {
+         Group {
+             if kind.supportsFilmCableSettings { cableSection }
+-            if kind.supportsFilmCameraSettings { cameraSection }
++            if kind.supportsFilmCameraSettings { sensorSection; cameraSection }
+             if kind.supportsFilmCraneSettings {
+                 Section(strings.text("cameraCrane")) {
+                     numberField("planFilmCraneArmLength", unit: "m", text: textBinding(\.armInput))
+@@ -232,8 +274,57 @@
+         }
+     }
+ 
++    private var sensorSection: some View {
++        Section(strings.text("sensorCamera")) {
++            FilmPlanEquipmentChoiceLink(title:strings.text("sensorCamera"),
++                options:choices(FilmPlanCameraCatalog.cameras.map {.init(id:$0.id,title:$0.title)}),
++                selection:Binding(get:{draft.bodyChoice},set:{value in update {$0.chooseBody(value)}}),strings:strings)
++            if let body = draft.selectedBody {
++                FilmPlanEquipmentChoiceLink(title:strings.text("sensorMode"),
++                    options:[.init(id:"",title:strings.text("planFilmNotSpecified"))] + body.modes.map {.init(id:$0.id,title:$0.title)},
++                    selection:Binding(get:{draft.modeChoice},set:{value in update {$0.chooseMode(value)}}),strings:strings)
++            } else if draft.bodyChoice == FilmPlanEquipmentFormDraft.custom {
++                textField("sensorCamera",text:sensorBinding(\.bodyInput))
++                textField("sensorMode",text:sensorBinding(\.modeInput))
++                numberField("sensorWidth",unit:"mm",text:sensorBinding(\.sensorWidth))
++                numberField("sensorHeight",unit:"mm",text:sensorBinding(\.sensorHeight))
++            }
++            if let sensor = draftSensor {
++                Text(strings.text("sensorActiveArea")+": "+strings.number(sensor.widthMM)+" × "+strings.number(sensor.heightMM)+" mm")
++                    .font(.footnote)
++                if let url = sensor.manufacturerSourceURL {
++                    Link(strings.text("sensorSource"),destination:url).frame(minHeight:44)
++                } else {
++                    Text(strings.text("sensorSavedValues")).font(.footnote).foregroundColor(WorkplaceTheme.secondary)
++                }
++            }
++            if !draft.bodyChoice.isEmpty {
++                Text(strings.text("sensorModeHelp")).font(.footnote).foregroundColor(WorkplaceTheme.secondary)
++            }
++        }
++    }
++    private var draftSensor: FilmPlanSensorSnapshot? {
++        guard !draft.sensorEdited else {
++            if draft.bodyChoice == FilmPlanEquipmentFormDraft.custom,
++               let w = strings.parseNumber(draft.sensorWidth),let h = strings.parseNumber(draft.sensorHeight) {
++                let value = FilmPlanSensorSnapshot(widthMM:w,heightMM:h)
++                return value.valid ? value:nil
++            }
++            return draft.selectedBody?.snapshot(modeID:draft.modeChoice)
++        }
++        return draft.original?.camera?.sensor
++    }
++    private var canCalculate: Bool {
++        var manual = draft; manual.calculatedFOV = false; manual.edited = true
++        let result = manual.resolved(for:kind,parse:strings.parseNumber)
++        return result.valid && result.value?.camera?.opticalFieldOfView != nil
++    }
++    private func sensorBinding(_ path:WritableKeyPath<FilmPlanEquipmentFormDraft,String>)->Binding<String> {
++        Binding(get:{draft[keyPath:path]},set:{value in update {$0[keyPath:path]=value;$0.sensorEdited=true}})
++    }
++
+     private var cameraSection: some View {
+-        Section(strings.text("planCamera")) {
++        Section(strings.text("sensorOptics")) {
+             FilmPlanEquipmentChoiceLink(title: strings.text("planFilmLensMaker"),
+                 options: choices(FilmPlanLensCatalog.manufacturers.map { .init(id: $0, title: $0) }),
+                 selection: Binding(get: { draft.manufacturerChoice }, set: { value in update { $0.chooseManufacturer(value) } }), strings: strings)
+@@ -263,7 +354,10 @@
+                     Text(strings.text(lensTypeKey(value))).tag(Optional(value))
+                 }
+             }.pickerStyle(.navigationLink).frame(minHeight: 44)
+-            Text(strings.text("filmFOVIndependentHelp")).font(.footnote).foregroundColor(WorkplaceTheme.secondary)
++            Toggle(strings.text("sensorCalculate"),isOn:Binding(get:{draft.calculatedFOV},set:{value in update {$0.calculatedFOV=value}}))
++                .tint(WorkplaceTheme.accent).frame(minHeight:44).disabled(!draft.calculatedFOV && !canCalculate)
++            Text(strings.text(draft.calculatedFOV && canCalculate ? "sensorApproximation":"sensorCalculationHelp"))
++                .font(.footnote).foregroundColor(WorkplaceTheme.secondary)
+         }
+     }
+     private var unspecified: Text { Text(strings.text("planFilmNotSpecified")) }
+--- a/mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift
++++ b/mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift
+@@ -1094,7 +1094,7 @@
+             }
+         }
+         if object.kind.supportsFieldOfView {
+-            let half = object.fieldOfView * .pi/360, r = max(object.width,object.depth)*2
++            let half = object.effectiveFieldOfView * .pi/360, r = max(object.width,object.depth)*2
+             let a = point(PlanPoint(object.center.x+r*cos(angle-half),object.center.z+r*sin(angle-half)))
+             let b = point(PlanPoint(object.center.x+r*cos(angle+half),object.center.z+r*sin(angle+half)))
+             context.setLineDash(phase:0,lengths:[3,3]); context.setStrokeColor(ink.withAlphaComponent(0.4).cgColor)
+--- a/mobile/ios/App/App/RoomScanner/PlanEditorViews.swift
++++ b/mobile/ios/App/App/RoomScanner/PlanEditorViews.swift
+@@ -1118,9 +1118,17 @@
+                     }
+                 }
+                 if original.kind.supportsFieldOfView {
+-                    Section(strings.text("planCamera")) {
+-                        Text(strings.text("planFieldOfView")+": "+strings.number(fieldOfView)+"°")
+-                        Slider(value:$fieldOfView,in:1...179,step:1).accessibilityLabel(strings.text("planFieldOfView"))
++                    Section(strings.text("planFieldOfView")) {
++                        if !filmEquipmentValid {
++                            Text(strings.text("sensorIncomplete")).foregroundColor(WorkplaceTheme.secondary)
++                        } else if filmEquipment?.camera?.fovMode == .calculated,
++                                  let angle = filmEquipment?.camera?.opticalFieldOfView {
++                            Text(strings.text("sensorHorizontal")+": "+strings.number(angle.horizontal)+"°")
++                            Text(strings.text("sensorVertical")+": "+strings.number(angle.vertical)+"°")
++                        } else {
++                            Text(strings.text("sensorManual")+": "+strings.number(fieldOfView)+"°")
++                            Slider(value:$fieldOfView,in:1...179,step:1).accessibilityLabel(strings.text("planFieldOfView"))
++                        }
+                     }
+                 }
+                 Section(strings.text(original.kind == .safetyArea ? "objectDetails":"positionMetres")) {
+--- a/mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift
++++ b/mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift
+@@ -82,15 +82,20 @@
+     public var series:String?
+     public var focalLengthMM:Double?
+     public var lensType:FilmPlanLensType?
++    public var sensor:FilmPlanSensorSnapshot?
++    /// nil preserves the existing manually planned angle.
++    public var fovMode:FilmPlanFOVMode?
+     public init(manufacturer:String?=nil,series:String?=nil,catalogID:String?=nil,
+-                focalLengthMM:Double?=nil,lensType:FilmPlanLensType?=nil) {
++                focalLengthMM:Double?=nil,lensType:FilmPlanLensType?=nil,
++                sensor:FilmPlanSensorSnapshot?=nil,fovMode:FilmPlanFOVMode?=nil) {
+         self.manufacturer=manufacturer;self.series=series;self.catalogID=catalogID
+-        self.focalLengthMM=focalLengthMM;self.lensType=lensType
+-    }
+-    public var isEmpty:Bool {catalogID==nil && manufacturer==nil && series==nil && focalLengthMM==nil && lensType==nil}
++        self.focalLengthMM=focalLengthMM;self.lensType=lensType;self.sensor=sensor;self.fovMode=fovMode
++    }
++    public var isEmpty:Bool {catalogID==nil && manufacturer==nil && series==nil && focalLengthMM==nil && lensType==nil && sensor==nil && fovMode==nil}
+     public var valid:Bool {
+         guard FilmPlanEquipmentCoding.text(manufacturer),FilmPlanEquipmentCoding.text(series),
+               series == nil || manufacturer != nil,
++              sensor?.valid ?? true, fovMode == nil || opticalFieldOfView != nil,
+               focalLengthMM.map({$0.isFinite && (1...2000).contains($0)}) ?? true else{return false}
+         guard let catalogID else{return true}
+         guard catalogID.range(of:"^[a-z0-9][a-z0-9-]{0,99}$",options:.regularExpression) != nil,
+@@ -102,7 +107,7 @@
+             && (focalLengthMM.map(selected.focalLengthsMM.contains) ?? true)
+             && (lensType == nil || lensType == .prime)
+     }
+-    private enum CodingKeys:String,CodingKey,CaseIterable {case catalogID,manufacturer,series,focalLengthMM,lensType}
++    private enum CodingKeys:String,CodingKey,CaseIterable {case catalogID,manufacturer,series,focalLengthMM,lensType,sensor,fovMode}
+     public init(from decoder:Decoder)throws {
+         try FilmPlanEquipmentCoding.check(decoder,keys:CodingKeys.allCases.map(\.rawValue))
+         let c=try decoder.container(keyedBy:CodingKeys.self)
+@@ -111,11 +116,13 @@
+         series=try c.decodeIfPresent(String.self,forKey:.series)
+         focalLengthMM=try c.decodeIfPresent(Double.self,forKey:.focalLengthMM)
+         lensType=try c.decodeIfPresent(FilmPlanLensType.self,forKey:.lensType)
++        sensor=try c.decodeIfPresent(FilmPlanSensorSnapshot.self,forKey:.sensor)
++        fovMode=try c.decodeIfPresent(FilmPlanFOVMode.self,forKey:.fovMode)
+         guard valid else{throw PlanError.invalidArchive}
+     }
+ }
+ 
+-/// Optional per-object envelope. Existing object geometry/FOV are independent.
++/// Optional per-object envelope. Camera optics only affect FOV after explicit selection.
+ public struct FilmPlanEquipment:Codable,Equatable,Sendable {
+     public let version:Int
+     public var cable:FilmPlanCableSettings?
+@@ -191,3 +198,138 @@
+     public static func series(forManufacturer manufacturer:String)->[FilmPlanLensSeries] {series.filter{$0.manufacturer==manufacturer}}
+     public static func lookup(_ id:String)->FilmPlanLensSeries? {series.first{$0.id==id}}
+ }
++
++
++public enum FilmPlanFOVMode:String,Codable,Sendable {case calculated}
++
++/// Immutable active image area saved with the plan, not the full sensor or output pixels.
++/// Future catalog revisions never reinterpret an existing snapshot.
++public struct FilmPlanSensorSnapshot:Codable,Equatable,Sendable {
++    public let cameraID:String?
++    public let modeID:String?
++    public let revision:String?
++    public let cameraModel:String?
++    public let recordingMode:String?
++    public let widthMM:Double
++    public let heightMM:Double
++    public init(cameraModel:String?=nil,recordingMode:String?=nil,widthMM:Double,heightMM:Double,
++                cameraID:String?=nil,modeID:String?=nil,revision:String?=nil) {
++        self.cameraModel=cameraModel;self.recordingMode=recordingMode
++        self.widthMM=widthMM;self.heightMM=heightMM
++        self.cameraID=cameraID;self.modeID=modeID;self.revision=revision
++    }
++    public var valid:Bool {
++        guard widthMM.isFinite,heightMM.isFinite,(0.1...100).contains(widthMM),(0.1...100).contains(heightMM),
++              FilmPlanEquipmentCoding.text(cameraModel),FilmPlanEquipmentCoding.text(recordingMode) else{return false}
++        let ids=[cameraID,modeID,revision]
++        if ids.allSatisfy({$0 == nil}) {return true}
++        guard ids.allSatisfy({$0?.range(of:"^[a-z0-9][a-z0-9-]{0,99}$",options:.regularExpression) != nil}),
++              cameraModel != nil,recordingMode != nil else{return false}
++        // Known editions are immutable. Unknown editions remain bounded saved
++        // values; they never receive the current catalog's manufacturer-source label.
++        if revision == FilmPlanCameraCatalog.revision {return catalogMode != nil}
++        return true
++    }
++    public var catalogMode:FilmPlanRecordingMode? {
++        guard revision == FilmPlanCameraCatalog.revision,
++              let body=FilmPlanCameraCatalog.lookup(cameraID ?? ""),
++              let mode=body.modes.first(where:{$0.id==modeID}),
++              cameraModel==body.title,recordingMode==mode.title,
++              widthMM==mode.widthMM,heightMM==mode.heightMM else{return nil}
++        return mode
++    }
++    public var manufacturerSourceURL:URL? {
++        guard catalogMode != nil else{return nil}
++        return FilmPlanCameraCatalog.lookup(cameraID ?? "")?.sourceURL
++    }
++    private enum CodingKeys:String,CodingKey,CaseIterable {case cameraID,modeID,revision,cameraModel,recordingMode,widthMM,heightMM}
++    public init(from decoder:Decoder)throws {
++        try FilmPlanEquipmentCoding.check(decoder,keys:CodingKeys.allCases.map(\.rawValue))
++        let c=try decoder.container(keyedBy:CodingKeys.self)
++        cameraID=try c.decodeIfPresent(String.self,forKey:.cameraID)
++        modeID=try c.decodeIfPresent(String.self,forKey:.modeID)
++        revision=try c.decodeIfPresent(String.self,forKey:.revision)
++        cameraModel=try c.decodeIfPresent(String.self,forKey:.cameraModel)
++        recordingMode=try c.decodeIfPresent(String.self,forKey:.recordingMode)
++        widthMM=try c.decode(Double.self,forKey:.widthMM);heightMM=try c.decode(Double.self,forKey:.heightMM)
++        guard valid else{throw PlanError.invalidArchive}
++    }
++}
++
++public extension FilmPlanCameraSettings {
++    /// Rectilinear, spherical-lens approximation at infinity, in degrees.
++    /// No lens coverage, distortion, near-focus or anamorphic squeeze inference.
++    var opticalFieldOfView:(horizontal:Double,vertical:Double)? {
++        guard let sensor,sensor.valid,let focal=focalLengthMM,focal.isFinite,(1...2000).contains(focal),
++              lensType == .prime || lensType == .zoom else{return nil}
++        return (2*atan(sensor.widthMM/(2*focal))*180 / .pi,2*atan(sensor.heightMM/(2*focal))*180 / .pi)
++    }
++}
++
++public extension PlanObject {
++    /// Canvas and exports share this value; the saved manual angle is never overwritten.
++    var effectiveFieldOfView:Double {
++        guard kind.supportsFieldOfView,let camera=filmEquipment?.camera,camera.valid,
++              camera.fovMode == .calculated,let angle=camera.opticalFieldOfView else{return fieldOfView}
++        return angle.horizontal
++    }
++}
++
++public struct FilmPlanRecordingMode:Identifiable,Equatable,Sendable {
++    public let id:String
++    public let title:String
++    public let widthMM:Double
++    public let heightMM:Double
++}
++public struct FilmPlanCameraBody:Identifiable,Sendable {
++    public let id:String
++    public let title:String
++    public let sourceURL:URL
++    public let modes:[FilmPlanRecordingMode]
++    public func snapshot(modeID:String)->FilmPlanSensorSnapshot? {
++        guard let mode=modes.first(where:{$0.id==modeID}) else{return nil}
++        return .init(cameraModel:title,recordingMode:mode.title,widthMM:mode.widthMM,heightMM:mode.heightMM,
++                     cameraID:id,modeID:mode.id,revision:FilmPlanCameraCatalog.revision)
++    }
++}
++
++/// Offline factual catalog, verified 2026-11-30. Dimensions retain the precision
++/// published by the manufacturer. Availability depends on the actual camera/mode.
++/// Keep this edition immutable when adding a later catalog revision.
++public enum FilmPlanCameraCatalog {
++    public static let revision="2026-11-30-v1"
++    public static let cameras:[FilmPlanCameraBody]=[
++        .init(id:"arri-alexa-35",title:"ARRI ALEXA 35",sourceURL:URL(string:"https://www.arri.com/en/cine-systems/cine-cameras/legacy-cine-cameras/alexa-35")!,modes:[
++            .init(id:"46k-open-gate",title:"4.6K 3:2 Open Gate",widthMM:28,heightMM:19.2),
++            .init(id:"46k-16-9",title:"4.6K 16:9",widthMM:28,heightMM:15.7),
++            .init(id:"4k-16-9",title:"4K 16:9",widthMM:24.9,heightMM:14),
++            .init(id:"4k-2-1",title:"4K 2:1",widthMM:24.9,heightMM:12.4),
++            .init(id:"38k-16-9",title:"3.8K 16:9",widthMM:23.3,heightMM:13.1),
++            .init(id:"33k-6-5",title:"3.3K 6:5",widthMM:20.22,heightMM:16.95),
++            .init(id:"3k-1-1",title:"3K 1:1",widthMM:18.7,heightMM:18.7),
++            .init(id:"27k-8-9",title:"2.7K 8:9",widthMM:16.7,heightMM:18.7),
++            .init(id:"2k-s16",title:"2K 16:9 S16",widthMM:12.4,heightMM:7)
++        ]),
++        .init(id:"arri-alexa-mini-lf",title:"ARRI ALEXA Mini LF",sourceURL:URL(string:"https://www.arri.com/en/cine-systems/cine-cameras/alexa-mini-lf")!,modes:[
++            .init(id:"45k-open-gate",title:"4.5K LF 3:2 Open Gate",widthMM:36.7,heightMM:25.54),
++            .init(id:"45k-239-1",title:"4.5K LF 2.39:1",widthMM:36.7,heightMM:15.31),
++            .init(id:"43k-16-9",title:"4.3K LF 16:9",widthMM:35.64,heightMM:20.05),
++            .init(id:"38k-16-9",title:"3.8K LF 16:9",widthMM:31.68,heightMM:17.82),
++            .init(id:"28k-1-1",title:"2.8K LF 1:1",widthMM:23.76,heightMM:23.76),
++            .init(id:"34k-s35-3-2",title:"3.4K S35 3:2",widthMM:28.25,heightMM:18.16),
++            .init(id:"32k-s35-16-9",title:"3.2K S35 16:9",widthMM:26.4,heightMM:14.85),
++            .init(id:"28k-s35-4-3",title:"2.8K S35 4:3",widthMM:23.76,heightMM:17.81),
++            .init(id:"28k-s35-16-9",title:"2.8K S35 16:9",widthMM:23.76,heightMM:13.36)
++        ]),
++        .init(id:"sony-burano",title:"Sony BURANO",sourceURL:URL(string:"https://pro.sony/s3/2024/02/22094311/FL85-BURANO-Recording-Poster_A1_V12.pdf")!,modes:[
++            .init(id:"ff-86k-16-9",title:"X-OCN LT · FF 8.6K 16:9",widthMM:35.9,heightMM:20.2),
++            .init(id:"ff-86k-17-9",title:"X-OCN LT · FF 8.6K 17:9",widthMM:35.9,heightMM:18.9),
++            .init(id:"ffc-6k-16-9",title:"X-OCN LT · FFc 6K 16:9",widthMM:33.6,heightMM:18.9),
++            .init(id:"ffc-6k-17-9",title:"X-OCN LT · FFc 6K 17:9",widthMM:33.6,heightMM:17.7),
++            .init(id:"s35-58k-16-9",title:"X-OCN LT · S35 5.8K 16:9",widthMM:24,heightMM:13.5),
++            .init(id:"s35-58k-17-9",title:"X-OCN LT · S35 5.8K 17:9",widthMM:24,heightMM:12.6),
++            .init(id:"s35c-4k-17-9",title:"X-OCN LT · S35c 4K 17:9",widthMM:17,heightMM:9)
++        ]),
++    ]
++    public static func lookup(_ id:String)->FilmPlanCameraBody? {cameras.first{$0.id==id}}
++}
+--- a/mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FloorPlan.swift
++++ b/mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FloorPlan.swift
+@@ -191,6 +191,7 @@
+         if objects.contains(where:{$0.filmEquipment?.cable?.color != nil}) {result.append("cable-color-v1")}
+         if objects.contains(where:{$0.geometry != nil}) {result.append("outdoor-geometry-v1")}
+         if objects.contains(where:{$0.filmEquipment != nil}) {result.append("film-equipment-v1")}
++        if objects.contains(where:{$0.filmEquipment?.camera?.sensor != nil || $0.filmEquipment?.camera?.fovMode != nil}) {result.append("camera-sensor-v1")}
+         if objects.contains(where:{$0.kind.requiresProductionPlanningFeature}) {result.append("film-production-planning-v1")}
+         if objects.contains(where:{$0.kind.isStuntMarker || $0.isSafetyPolygon}) {result.append("film-stunt-planning-v1")}
+         if !editorState.shotLists.isEmpty || editorState.shots.contains(where:{$0.listID != nil}) {result.append("shot-lists-v1")}
+--- /dev/null
++++ b/mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/CameraSensorTests.swift
+@@ -0,0 +1,158 @@
++import Foundation
++import XCTest
++@testable import RoomScannerCore
++
++/// Entirely synthetic plans; no account, provider, photo or device access.
++final class CameraSensorTests:XCTestCase {
++    private func data<T:Encodable>(_ value:T)throws->Data {let e=JSONEncoder();e.outputFormatting=[.sortedKeys];return try e.encode(value)}
++    private func json<T:Encodable>(_ value:T)throws->[String:Any] {try XCTUnwrap(JSONSerialization.jsonObject(with:data(value)) as? [String:Any])}
++    private func decode<T:Decodable>(_ type:T.Type,_ raw:[String:Any])throws->T {try JSONDecoder().decode(type,from:JSONSerialization.data(withJSONObject:raw))}
++    private func sensor(_ body:String="arri-alexa-35",_ mode:String="4k-16-9")throws->FilmPlanSensorSnapshot {
++        try XCTUnwrap(FilmPlanCameraCatalog.lookup(body)?.snapshot(modeID:mode))
++    }
++    private func camera(calculated:Bool=true)throws->FilmPlanCameraSettings {
++        .init(manufacturer:"ARRI",series:"Signature Prime",catalogID:"arri-signature-prime",focalLengthMM:35,lensType:.prime,sensor:try sensor(),fovMode:calculated ? .calculated:nil)
++    }
++    private func object()throws->PlanObject {
++        var object=PlanObject(kind:.camera,center:.init(2,3));object.fieldOfView=73
++        object.filmEquipment=FilmPlanEquipment(camera:try camera());return object
++    }
++    private func record(_ object:PlanObject)throws->SavedFloorPlan {
++        try SavedFloorPlan(name:"Synthetic optics test",localProject:"",plan:FloorPlan(source:.manual,segments:[]),ownerID:"user_Synthetic",objects:[object])
++    }
++    func testCatalogHasUniqueBoundedModesWithOfficialSources()throws {
++        XCTAssertEqual(FilmPlanCameraCatalog.cameras.count,3)
++        XCTAssertEqual(FilmPlanCameraCatalog.cameras.flatMap(\.modes).count,25)
++        XCTAssertEqual(Set(FilmPlanCameraCatalog.cameras.map(\.id)).count,3)
++        for body in FilmPlanCameraCatalog.cameras {
++            XCTAssertEqual(body.sourceURL.scheme,"https")
++            XCTAssertTrue(["www.arri.com","pro.sony"].contains(body.sourceURL.host!))
++            XCTAssertEqual(Set(body.modes.map(\.id)).count,body.modes.count)
++            for mode in body.modes {
++                let value=try XCTUnwrap(body.snapshot(modeID:mode.id))
++                XCTAssertTrue(value.valid);XCTAssertEqual(value.catalogMode,mode)
++                XCTAssertEqual(value.manufacturerSourceURL,body.sourceURL)
++                XCTAssertEqual(try JSONDecoder().decode(FilmPlanSensorSnapshot.self,from:data(value)),value)
++            }
++        }
++        XCTAssertNil(FilmPlanCameraCatalog.lookup("not-a-camera"))
++        XCTAssertNil(FilmPlanCameraCatalog.cameras[0].snapshot(modeID:"not-a-mode"))
++    }
++    func testPublishedActiveAreasNotContainerPixels()throws {
++        let lf=try sensor("arri-alexa-mini-lf","43k-16-9")
++        XCTAssertEqual(lf.widthMM,35.64);XCTAssertEqual(lf.heightMM,20.05)
++        let crop=try sensor("sony-burano","s35c-4k-17-9")
++        XCTAssertEqual(crop.widthMM,17);XCTAssertEqual(crop.heightMM,9)
++        XCTAssertNotEqual(lf.widthMM,36);XCTAssertNotEqual(crop.widthMM,35.9)
++    }
++    func testKnownEditionRejectsWrongBodyModeNamesAndDimensions()throws {
++        let good=try json(sensor())
++        for (key,value):(String,Any) in [("cameraID","sony-burano"),("modeID","4k-other"),("cameraModel","Other"),("recordingMode","Other"),("widthMM",36),("heightMM",24)] {
++            var raw=good;raw[key]=value
++            XCTAssertThrowsError(try decode(FilmPlanSensorSnapshot.self,raw),key)
++        }
++        for key in ["cameraID","modeID","revision","cameraModel","recordingMode","widthMM","heightMM"] {
++            var raw=good;raw.removeValue(forKey:key)
++            XCTAssertThrowsError(try decode(FilmPlanSensorSnapshot.self,raw),key)
++        }
++    }
++    func testUnknownEditionRetainsSnapshotWithoutClaimingCurrentProvenance()throws {
++        var raw=try json(sensor());raw["revision"]="2027-01-v1";raw["widthMM"]=31.25
++        let value=try decode(FilmPlanSensorSnapshot.self,raw)
++        XCTAssertTrue(value.valid);XCTAssertNil(value.catalogMode);XCTAssertNil(value.manufacturerSourceURL)
++        XCTAssertEqual(value.widthMM,31.25)
++        XCTAssertEqual(try JSONDecoder().decode(FilmPlanSensorSnapshot.self,from:data(value)),value)
++        let camera=FilmPlanCameraSettings(focalLengthMM:50,lensType:.zoom,sensor:value,fovMode:.calculated)
++        XCTAssertEqual(try XCTUnwrap(camera.opticalFieldOfView).horizontal,34.70804927252264,accuracy:0.000001)
++    }
++    func testCustomDimensionsBoundsAndClosedPayload()throws {
++        for invalid in [0.0,-1,0.09,100.01,.infinity,.nan] {
++            XCTAssertFalse(FilmPlanSensorSnapshot(widthMM:invalid,heightMM:24).valid)
++            XCTAssertFalse(FilmPlanSensorSnapshot(widthMM:36,heightMM:invalid).valid)
++        }
++        XCTAssertTrue(FilmPlanSensorSnapshot(widthMM:36,heightMM:24).valid)
++        XCTAssertFalse(FilmPlanSensorSnapshot(cameraModel:" bad",widthMM:36,heightMM:24).valid)
++        var raw=try json(sensor());raw["sourceURL"]="https://untrusted.invalid"
++        XCTAssertThrowsError(try decode(FilmPlanSensorSnapshot.self,raw))
++        var partial=try json(sensor());partial["revision"]="2027-v1";partial["modeID"]="bad id"
++        XCTAssertThrowsError(try decode(FilmPlanSensorSnapshot.self,partial))
++    }
++    func testReferenceGeometryAndVerticalAngle()throws {
++        let c=FilmPlanCameraSettings(focalLengthMM:18,lensType:.prime,sensor:.init(widthMM:36,heightMM:24),fovMode:.calculated)
++        let angle=try XCTUnwrap(c.opticalFieldOfView)
++        XCTAssertEqual(angle.horizontal,90,accuracy:1e-10)
++        XCTAssertEqual(angle.vertical,67.38013505195957,accuracy:1e-10)
++        XCTAssertTrue(c.valid)
++    }
++    func testLongLensIsNotClampedToManualSliderMinimum()throws {
++        let c=FilmPlanCameraSettings(focalLengthMM:2000,lensType:.zoom,sensor:.init(widthMM:12.4,heightMM:7),fovMode:.calculated)
++        XCTAssertTrue(c.valid);XCTAssertLessThan(try XCTUnwrap(c.opticalFieldOfView).horizontal,1)
++        var o=try object();o.filmEquipment?.camera=c
++        XCTAssertEqual(o.effectiveFieldOfView,try XCTUnwrap(c.opticalFieldOfView).horizontal)
++    }
++    func testIncompleteOrAnamorphicNeverGetsCalculatedLabel()throws {
++        var c=try camera();c.focalLengthMM=nil;XCTAssertNil(c.opticalFieldOfView);XCTAssertFalse(c.valid)
++        c=try camera();c.sensor=nil;XCTAssertFalse(c.valid)
++        c=try camera();c.lensType=nil;XCTAssertFalse(c.valid)
++        c=try camera();c.catalogID=nil;c.lensType = .anamorphic
++        XCTAssertNil(c.opticalFieldOfView);XCTAssertFalse(c.valid)
++        c.fovMode=nil;XCTAssertTrue(c.valid)
++        var raw=try json(camera());raw["fovMode"]="auto"
++        XCTAssertThrowsError(try decode(FilmPlanCameraSettings.self,raw))
++    }
++    func testExplicitCalculationPreservesManualAngleAcrossModeChanges()throws {
++        var o=try object();let manual=o.fieldOfView;let full=o.effectiveFieldOfView
++        o.filmEquipment?.camera?.sensor=try sensor("arri-alexa-35","2k-s16")
++        XCTAssertLessThan(o.effectiveFieldOfView,full);XCTAssertEqual(o.fieldOfView,manual)
++        o.filmEquipment?.camera?.fovMode=nil
++        XCTAssertEqual(o.effectiveFieldOfView,73)
++        o.filmEquipment?.camera?.fovMode = .calculated
++        XCTAssertLessThan(o.effectiveFieldOfView,full)
++        XCTAssertEqual(o.center,.init(2,3));XCTAssertEqual(o.rotation,0)
++    }
++    func testModeHeightChangesVerticalOnly()throws {
++        var c=try camera();c.sensor=try sensor("arri-alexa-mini-lf","45k-open-gate")
++        let open=try XCTUnwrap(c.opticalFieldOfView)
++        c.sensor=try sensor("arri-alexa-mini-lf","45k-239-1")
++        let wide=try XCTUnwrap(c.opticalFieldOfView)
++        XCTAssertEqual(open.horizontal,wide.horizontal);XCTAssertGreaterThan(open.vertical,wide.vertical)
++    }
++    func testLegacyCameraJSONHasNoNewKeysAndRetainsFOV()throws {
++        let raw:[String:Any] = ["manufacturer":"Own","series":"Lens","focalLengthMM":35,"lensType":"prime"]
++        let c=try decode(FilmPlanCameraSettings.self,raw)
++        XCTAssertNil(c.sensor);XCTAssertNil(c.fovMode)
++        let out=try json(c);XCTAssertEqual(Set(out.keys),Set(raw.keys))
++        var o=try object();o.filmEquipment?.camera=c
++        XCTAssertEqual(o.effectiveFieldOfView,73)
++    }
++    func testNewArchiveRoundTripsWithFeatureAndCannotHideIt()throws {
++        let r=try record(object());XCTAssertTrue(r.requiredFeatures!.contains("camera-sensor-v1"))
++        let read=try JSONDecoder().decode(SavedFloorPlan.self,from:data(r))
++        XCTAssertEqual(read,r);XCTAssertEqual(read.objects[0].effectiveFieldOfView,r.objects[0].effectiveFieldOfView)
++        for features in [["film-equipment-v1"],["film-equipment-v1","camera-sensor-v1","camera-sensor-v1"],[]] {
++            var raw=try json(r);raw["requiredFeatures"]=features
++            XCTAssertThrowsError(try decode(SavedFloorPlan.self,raw))
++        }
++        for schema in [1,2,3,4] {
++            var raw=try json(r);raw["schemaVersion"]=schema;raw.removeValue(forKey:"requiredFeatures")
++            XCTAssertThrowsError(try decode(SavedFloorPlan.self,raw))
++        }
++    }
++    func testManualWithSensorStillRequiresFeatureAndHistoryIsReversible()throws {
++        var o=try object();o.filmEquipment?.camera?.fovMode=nil
++        XCTAssertTrue(try record(o).requiredFeatures!.contains("camera-sensor-v1"))
++        var history=PlanEditHistory([o]);o.filmEquipment?.camera?.fovMode = .calculated
++        try history.apply([o]);history.undo();XCTAssertEqual(history.objects[0].effectiveFieldOfView,73)
++        history.redo();XCTAssertEqual(history.objects[0].effectiveFieldOfView,o.effectiveFieldOfView)
++        o.filmEquipment?.camera?.sensor=nil
++        XCTAssertThrowsError(try history.apply([o]));XCTAssertNotNil(history.objects[0].filmEquipment?.camera?.sensor)
++    }
++    func testCameraMetadataCannotAttachToFurnitureAndMovesKeepOptics()throws {
++        var o=try object();let moved=try o.moved(by:.init(3,4)).rotated(by:90)
++        XCTAssertEqual(moved.filmEquipment,o.filmEquipment);XCTAssertEqual(moved.effectiveFieldOfView,o.effectiveFieldOfView)
++        var table=PlanObject(kind:.table,center:.init(0,0));table.filmEquipment=o.filmEquipment
++        XCTAssertFalse(table.valid)
++        o.filmEquipment?.camera?.sensor=nil;o.filmEquipment?.camera?.fovMode=nil
++        XCTAssertEqual(try record(o).requiredFeatures,["film-equipment-v1"])
++    }
++}
