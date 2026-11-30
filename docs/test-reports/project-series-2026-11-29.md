@@ -1,5 +1,12 @@
 # Serien, benannte Einzelteile und sichtbarer Admin-Einstieg
 
+## Veröffentlichungsnachtrag · 30. November
+
+Veröffentlicht am 30. November 2026 nach Markus’ „stell live“: Runtime `8b9fda4c` / Deployment `dpl_EdbSDhoUW2rZfwzjza14aZ1Nb7tP`, READY und www/apex geprüft. Beide gezielten Projektmigrationen sind atomar angewandt; 107 Projekte, 157 Mitwirkungen, 156 Entwürfe, 24 private Personen und 1147 Medienbestände behielten ihre ursprünglichen Werte. 145 abgeschlossene Entwürfe wurden als abgeschlossen eingeordnet, 11 bleiben privat; keine Bestandsserie automatisch gruppiert. 13 Funktionsrechte und acht Tabellenrechte nachgeprüft. 22 anonyme Livefälle bestanden. Echter angemeldeter Adminentscheid und native Geräteabnahme bleiben separat; keine produktiven Freigaben oder Nachrichten zu Testzwecken. Belege: `/srv/cinegenius/handoffs/20261130-admin-release/`.
+
+Die folgenden Kandidatenangaben dokumentieren den Stand vor dieser Veröffentlichung.
+
+
 Stand: vorbereiteter Kandidat auf `codex/project-series-20261129`, aufbauend auf der noch nicht veröffentlichten Projektprüfung `f0bb247d`. Keine Produktivmigration, keine Bestandszuordnung und kein Livegang vorgenommen.
 
 ## Verhalten
