@@ -51,7 +51,7 @@ export async function nativeGenieRoute(request:Request,kind:string):Promise<Resp
     const stage=typeof rawStage==="string"&&["compact_wire","canonical_validation","recovery","provider","unknown"].includes(rawStage)?rawStage:"unknown";
     const reason=typeof rawReason==="string"&&["duplicate_key","wire_schema_mismatch","invalid_union","wire_configuration","canonical_schema","recovery_schema","other"].includes(rawReason)?rawReason:"other";
     const area=typeof rawArea==="string"&&["root","day","people","times","locations","notes","contacts","unknown"].includes(rawArea)?rawArea:"unknown";
-    const rule=stage==='canonical_validation'&&code==='invalid_schema'&&typeof rawRule==='string'&&['record_id_invalid','record_id_duplicate','audience_form','audience_duplicate_reference','unknown'].includes(rawRule)?rawRule:'unknown';
+    const rule=['canonical_validation','recovery'].includes(stage)&&code==='invalid_schema'&&typeof rawRule==='string'&&['record_id_invalid','record_id_duplicate','audience_form','audience_duplicate_reference','location_kind','location_order_kind','location_order_value','location_order_sequence','unknown'].includes(rawRule)?rawRule:'unknown';
     rejectionStage=stage;rejectionReason=reason;rejectionArea=area;rejectionRule=rule;
    }catch{/* Diagnostic access must not change the HTTP response. */}
    try{console.error(JSON.stringify({rejectionStage,rejectionReason,rejectionArea,rejectionRule,event:"native_genie_failure",kind:["personal-dispo","work-task","analyze"].includes(kind)?kind:"unknown",phase,code,status,elapsedMs:Math.max(0,Date.now()-started)}));}catch{}
