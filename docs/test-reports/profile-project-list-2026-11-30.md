@@ -1,5 +1,12 @@
 # Kompakte Projekte, Serienauswahl und Dublettenschutz · 30. November 2026
 
+## Veröffentlichungsnachtrag
+
+Nach Markus’ „stell live“ am 30. November 2026 veröffentlicht: Runtime `a8e7cfc9` / Deployment `dpl_7cgWoYs1ta5euHaNAvrB6X21SWw3`, READY und beide .co-Adressen auf diese Fassung geprüft. Die gezielte Migration `20261130101214_project_creation_duplicates.sql` wurde atomar vor dem Webstand angewandt. 107 Projekte, 157 Mitwirkungen, 156 Entwürfe, 24 private Personen und 1156 Medienbestände behielten alle bisherigen Werte; keine bestehende Serie wurde gruppiert. 13 Funktionsrechte und acht Tabellenrechte nachgeprüft. Die neue PostgREST-Abfrage findet vorhandene Serien bei normalisierter Schreibweise und unabhängig vom Jahr; direkter anonymer Zugriff bleibt gesperrt. Regulärer Produktionsbuild, 15 anonyme HTTP-Fälle und acht echte Live-Renderfälle in Chromium/WebKit bei 393/1280px bestanden. Der einzelne Serienbereich misst 44px; zwölf vorhandene Profil-Projektzeilen sind kompakt und mindestens 44px bedienbar. Ein echter angemeldeter Neuerstellungs-/Adminentscheid wurde nicht produktiv ausgeführt. Belege: `/srv/cinegenius/handoffs/20261130-profile-project-list/production/`.
+
+Die folgenden Abschnitte dokumentieren die Vorbereitung vor diesem Livegang.
+
+
 ## Auftrag und Ausgangspunkt
 
 Markus verlangt kompakte Projektlisten statt großer Karten im Profil, eine deutlich kleinere Serienauswahl unter dem Projekttitel und Schutz vor erneut angelegten Projekten: Bei „Die Chefin“ soll zuerst der bestehende Eintrag angeboten werden; weitere Jahre oder benannte Produktionen müssen ergänzbar sein. Basis ist Hauptstand `87ebce17` einschließlich der veröffentlichten Projektprüfung, Serien und Firmenauswahl. Kein älterer Gesamtstand wurde wiederhergestellt.
@@ -54,3 +61,9 @@ Die Produktionsvorprüfung bestätigt PostgreSQL 17.6/UTF8 und den bestehenden `
 Belege liegen unter `/srv/cinegenius/handoffs/20261130-profile-project-list/`. Browserprüfungen rendern tatsächliche Komponenten, tatsächliche Projekt-Neuerstellung/Detailansicht und die gemeinsamen CSS-Regeln mit synthetischen Daten. Identität, nicht betroffene Widgets, private Entwurfsspeicherung und Router-Hooks sind adaptiert; Links verwenden normale Anker. Dies ist kein angemeldeter Live-/Gerätenachweis. Der Browser-Plugin-Zugang war nicht verfügbar; vorhandenes Playwright mit der eingerichteten Chromium-/WebKit-Umgebung verwendet. Keine neue Browserinstallation.
 
 Der aktuelle origin/main wurde vor Abschluss erneut abgeholt und entspricht weiterhin der Basis `87ebce17`. Für diesen neuen Umfang ist eine eigene ausdrückliche Livefreigabe nötig. Danach die genau bezeichnete Migration atomar vor dem abhängigen Webstand anwenden und Rechte, Bestandswerte sowie PostgREST-Verfügbarkeit nachprüfen; kein pauschales `db push` oder Nachfüllen historischer Migrationsregister. Frischen sauberen Hauptstand und origin/main abgleichen und den geschützten Veröffentlichungsweg verwenden. Keine Änderung nativer Quellen oder Installation.
+
+## Nachprüfungen und Prüfgrenzen der Veröffentlichung
+
+Der erste HTTP-Lauf erwartete an der Hauptadresse ohne www direkt HTTP 200. Der tatsächliche bestehende kanonische 308 auf https://www.cinegenius.co/ und anschließend HTTP 200 wurden gezielt bestätigt; keine Websiteänderung dafür. Beide Adresszuordnungen zeigen auf das oben gebundene Deployment. Der erste WebKit-Livelauf konnte wegen eines im Testprozess fehlenden GIO-TLS-Modulpfads keine HTTPS-Seite öffnen. Mit dem bereits installierten Modul als prozesslokalem `GIO_EXTRA_MODULES` sind beide Browser bei beiden Breiten bestanden; keine Browserinstallation oder Lockerung der Zertifikatsprüfung. Anfangsbelege bleiben erhalten.
+
+Die Datenbankberatung enthält fünf bestehende Suchpfadwarnungen an anderen Funktionen (`community_image_entries`, `community_production_images`, `community_decode_path`, `community_direct_image_entries`, `place_record_key`), keine an den vier neuen Funktionen. Bestehende fremde Funktionen wurden nicht geändert. Der gesamte Prüfweg erzeugte keine Projekte, Zuordnungen, Adminentscheidungen oder Nachrichten zu Testzwecken. Reale angemeldete Bedienabläufe und physische Geräte bleiben separat. Der dokumentierende Folgecommit ändert nur Markdown; die ausgelieferte Laufzeit bleibt der oben genannte Commit.
