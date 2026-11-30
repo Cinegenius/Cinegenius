@@ -1,5 +1,13 @@
 # App Shots: prepared ephemeral-media contract
 
+> Historical v1 contract. Superseded on 30 November 2026 by the explicit human
+> decision: 24 hours publicly visible, then retain the owner's photos/videos
+> privately. The unactivated v2 candidate and separate activation order are in
+> [the current contract](shots-activation-20261130.md) and
+> [its evidence](test-reports/shots-readiness-2026-11-30.md). Do not activate the
+> v1 hard-expiry deletion worker or interpret the old no-archive wording below
+> as current authorization. The original record is retained as implementation history.
+
 This is source preparation for the app branch. The migration has **not** been applied, no scheduler was installed, and no photo was published to a real account. Existing profile, gallery, listing and message media are unchanged. The old BTS gallery is not this feature.
 
 ## Ownership and lifetime

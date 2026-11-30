@@ -135,6 +135,7 @@ export async function GET(req: NextRequest) {
       const href = segment && target ? `/${segment}/${target.id}` : target?.company_id && companySlugById.has(target.company_id) ? `/companies/${companySlugById.get(target.company_id)}` : null;
       return { ...row, reporter_name: reporter?.display_name ?? null, target_name: target?.title ?? null, target_href: href, target_excerpt: null };
     }
+    if(row.target_type==="shot")return {...row,reporter_name:reporter?.display_name??null,target_name:"Shot",target_href:`/admin/shots/${encodeURIComponent(row.target_id)}`,target_excerpt:null};
     const target = reviewById.get(row.target_id);
     const targetProfile = target?.target_type === "user" ? profileById.get(target.target_id) : null;
     const targetListing = target?.target_type === "listing" ? listingById.get(target.target_id) : null;

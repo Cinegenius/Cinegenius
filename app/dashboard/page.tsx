@@ -1,5 +1,6 @@
 "use client";
 import CurrencySelect from "@/components/CurrencySelect";
+import AccountErasurePanel from "@/components/AccountErasurePanel";
 import { listingCurrency, formatOfferAmount } from "@/lib/currency";
 import PersonalSettings from "@/components/PersonalSettings";
 import PersonalAreaHome from "@/components/PersonalAreaHome";
@@ -43,7 +44,7 @@ import Link from "next/link";
 import {
   Calendar, MessageSquare, BarChart2, Plus, Briefcase, CheckCircle, ChevronRight,
   ExternalLink, Pencil, Save, Loader2, Upload, Check, X, Clock, ShieldCheck,
-  Building2, AlertCircle, FileText, ArrowLeft,
+  Building2, FileText, ArrowLeft,
 } from "lucide-react";
 import { useUser } from "@clerk/nextjs";
 import { compressImage, MAX_FUNCTION_UPLOAD_BYTES } from "@/lib/compressImage";
@@ -1291,27 +1292,7 @@ function DashboardContent() {
                 )}
               </div>
               )}
-              dangerZone={(
-<div className="p-5 rounded-xl border border-red-500/30 bg-red-500/5">
-                <h3 className="font-semibold text-red-400 mb-1 text-sm flex items-center gap-2">{uiText.rich("Ui.text_206d32a820ac8e", { part1: () => (<AlertCircle size={15} />) })}</h3>
-                <p className="text-xs text-text-muted mb-4 leading-relaxed">{uiText("Ui.text_2d70493dc36394")}</p>
-                <button
-                  onClick={async () => {
-                    const confirmed = window.confirm(
-                      uiText("Ui.text_da4afae146f61c")
-                    );
-                    if (!confirmed) return;
-                    const res = await fetch("/api/account", { method: "DELETE" });
-                    if (res.ok) {
-                      window.location.href = "/";
-                    } else {
-                      alert(uiText("Ui.text_4049adacc8fd2f"));
-                    }
-                  }}
-                  className="px-4 py-2 text-xs font-semibold border border-red-500/40 text-red-400 hover:bg-red-500/15 rounded-lg transition-colors"
-                >{uiText("Ui.text_73fc53cbf7c175")}</button>
-              </div>
-              )}
+              dangerZone={<AccountErasurePanel />}
             />
           </div>}
         </div>

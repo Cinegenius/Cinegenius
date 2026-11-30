@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import "server-only";
 import { db } from "@/lib/db";
 import { PROTECTED_MEDIA_BUCKET, protectedMediaKey, protectedMediaUrl } from "@/lib/protected-media";
+import { withTeamFileMediaWrite } from "@/lib/team-file-media-write-server";
 
 /** Every file/derivative request rechecks its canonical parent's current state. */
 export async function readableProtectedMedia(reference: string, viewerId: string | null) {
@@ -28,23 +29,25 @@ export async function storeProtectedMedia(ownerId: string, path: string, buffer:
     if (!bytes || createHash("sha256").update(bytes).digest("hex") !== sha) throw new Error("Stored media could not be confirmed");
     return url;
   }
-  const { error } = await bucket.upload(path, buffer, { contentType: mime, upsert: false, cacheControl: "0" });
-  if (error) {
-    // A lost storage acknowledgement can still have stored the file. Recover
-    // only the caller's exact immutable upload, never overwrite another file.
-    const existing = await bucket.download(path);
-    const bytes = existing.data && !existing.error ? new Uint8Array(await existing.data.arrayBuffer()) : null;
-    if (!bytes || createHash("sha256").update(bytes).digest("hex") !== sha) throw new Error("Private media upload failed");
-  }
-  const saved = await db.from("media_assets").insert({ storage_path: path, owner_user_id: ownerId, reference_url: url, mime_type: mime, content_sha256: sha });
-  if (saved.error) {
-    // A lost write response is ambiguous: confirm before removing any bytes.
-    const confirmed = await db.from("media_assets").select("owner_user_id, reference_url, content_sha256").eq("storage_path", path).maybeSingle();
-    if (!confirmed.error && confirmed.data?.owner_user_id === ownerId && confirmed.data.reference_url === url && confirmed.data.content_sha256 === sha) return url;
-    if (!confirmed.error && !confirmed.data) await bucket.remove([path]);
-    throw new Error("Private media association failed");
-  }
-  return url;
+  return withTeamFileMediaWrite(path, sha, mime, async () => {
+    const { error } = await bucket.upload(path, buffer, { contentType: mime, upsert: false, cacheControl: "0" });
+    if (error) {
+      // A lost storage acknowledgement can still have stored the file. Recover
+      // only the caller's exact immutable upload, never overwrite another file.
+      const existing = await bucket.download(path);
+      const bytes = existing.data && !existing.error ? new Uint8Array(await existing.data.arrayBuffer()) : null;
+      if (!bytes || createHash("sha256").update(bytes).digest("hex") !== sha) throw new Error("Private media upload failed");
+    }
+    const saved = await db.from("media_assets").insert({ storage_path: path, owner_user_id: ownerId, reference_url: url, mime_type: mime, content_sha256: sha });
+    if (saved.error) {
+      // A lost write response is ambiguous: confirm before removing any bytes.
+      const confirmed = await db.from("media_assets").select("owner_user_id, reference_url, content_sha256").eq("storage_path", path).maybeSingle();
+      if (!confirmed.error && confirmed.data?.owner_user_id === ownerId && confirmed.data.reference_url === url && confirmed.data.content_sha256 === sha) return url;
+      if (!confirmed.error && !confirmed.data) await bucket.remove([path]);
+      throw new Error("Private media association failed");
+    }
+    return url;
+  });
 }
 
 export async function downloadProtectedMedia(reference: string, viewerId: string | null) {

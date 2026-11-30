@@ -1,7 +1,7 @@
 /** Volatile presentation capability installed only by the native Team reader.
  * It grants no identity, membership or data access; every existing server check remains.
  */
-export type NativeWorkTeamContainer={version:1;nonce:string;leaseId:string;accountId:string;teamId:string|null;linking:boolean};
+export type NativeWorkTeamContainer={version:1;nonce:string;leaseId:string;accountId:string;teamId:string|null;linking:boolean;files?:'v1'};
 type NativeTeamWindow=Window&{__cgNativeWorkTeamContainer?:NativeWorkTeamContainer;__cgNativeWorkTeamLease?:string;webkit?:{messageHandlers?:{cinegeniusWorkTeamContainer?:{postMessage:(value:unknown)=>void}}}};
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function nativeWorkTeamContainer():NativeWorkTeamContainer|null {

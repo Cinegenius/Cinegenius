@@ -153,3 +153,8 @@ Belege: `/srv/cinegenius/handoffs/20261130-shotmaker-team-files-contract/` mit
 `production-current.safe.json`, `candidate-source-binding.safe.json` und
 `anonymous-http.safe.json`. Native17, TestFlight, Diagnosekandidat `7b7d6964`
 und sämtliche Aktivierungsgrenzen bleiben unverändert.
+
+
+## Gezielter Integrationsnachtrag: lesender Reconcile-v2
+
+Der gezielte Serverkandidat integriert inzwischen den vollständigen erforderlichen Verbund; noch keine Veröffentlichung oder Aktivierung. Zwei zusätzliche SQL-Gegenproben belegen ausdrücklich die v1-Grenzen: ursprüngliche committedVersionId zusammen mit neuerem Dateikopf sowie404 bei neuer Clerk-Sitzung für alte Reservierungen. Native-v1 muss beides weiterhin geschlossen behandeln. Der [additive v2-Vertrag](app-team-files-reconcile-20261130.md) ergänzt ausschließlich ein an aktuelles Konto/aktive Teamrechte gebundenes Lesen der ursprünglichen Reservierung und Version. Keine neue Sitzung erhält alte PUT-/Commitrechte; unbekannte Belege bleiben unbekannt. NotCommitted benötigt positive Bereinigung und eine irreversible Commit-Sperre. Der neue Mac-Client und reale Transfers bleiben getrennt zu prüfen. [Integrationsstand und vollständige Abhängigkeiten](app-team-files-integration-20261130.md).

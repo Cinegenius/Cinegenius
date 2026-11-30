@@ -25,6 +25,7 @@ export function reviewPath(kind: ReviewKind, id: string) {
   return `/admin/review/${kind}/${encodeURIComponent(id)}`;
 }
 export function reportReviewPath(kind: string, id: string): string | null {
+  if(kind === "shot" && /^[0-9a-f-]{36}$/.test(id))return `/admin/shots/${id}`;
   const mapped = ({ user: "profile", post: "community_post", listing: "listing", project: "project", company: "company", profile: "profile" } as Record<string, ReviewKind>)[kind];
   return mapped ? reviewPath(mapped, id) : null;
 }
