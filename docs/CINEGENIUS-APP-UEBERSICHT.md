@@ -1,3 +1,7 @@
+## ShotPlan-Referenz · 30. November 2026 · Bestandsaufnahme, keine neue Appfunktion
+
+Markus hat die Untersuchung der eigenständigen ShotPlan-App auf seinem iPhone beauftragt, einschließlich Aufbau, Werkzeugen und sämtlicher zugänglicher Kameraeinstellungen. Tatsächliche Geräteansichten und der Vergleich mit dem vorhandenen CineGenius-Floor-Quellstand werden getrennt dokumentiert. Der bestehende Scanner, die 132 Katalogobjekte, Gesten, Archive und CineGenius-Gestaltung bleiben die Grundlage. Empfehlungen sind noch keine umgesetzten Funktionen oder neue Geräteabnahme. [Beobachtungen, Kameraabgleich und vorgeschlagene Reihenfolge](app-shotplan-reference-20261130.md).
+
 ## Zentrierter Teams-Kopf · 29. November 2026 · veröffentlicht, Glasstil erhalten
 
 Nach dem veröffentlichten Pfeil verlangt Markus zusätzlich einen mittigen Titel und einen ruhigen Wechsel in ein Team. Der eingebettete App-Kopf verwendet jetzt dieselbe Titelgröße, Grundlinie und seitlichen 44px-Bedienbereiche wie die Teamansicht. Der rechte Platz bleibt auch ohne Plus erhalten. Lange Teamnamen umbrechen vollständig, während Pfeil und Titel an ihrer Position bleiben. Übersicht → Team → Dateien → Zurück behält die vorhandenen Routen, Entwurfsprüfung und Kontobindung; normale Websiteübersicht und Teamdetails sind im Markup unverändert.
