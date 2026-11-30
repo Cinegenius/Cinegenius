@@ -28,6 +28,23 @@ Zweikontenliste. Beide Konten besitzen aktive Sitzungen. Daraus lässt sich nich
 ableiten, welches Konto im konkreten Appfenster verwendet wird. Keine automatische
 Zusammenführung, neue Freigabe oder Ableitung von Identität aus Anzeigenamen.
 
+### Nachträgliche menschliche Bestätigung
+
+Markus hat im Mac-App-Auftrag inzwischen ausdrücklich bestätigt, dass Mathias
+in der **CineGenius-App mit dem bereits freigegebenen GMX-Konto** angemeldet ist.
+Die vorherige Hypothese eines aktuellen Firmenkonto-Logins erklärt seinen
+gemeldeten Fehler damit nicht. Die rein serverseitige Momentaufnahme oben
+behält ihren früheren Erkenntnisstand; diese Ergänzung ist eine menschliche
+Bestätigung, keine zusätzliche Geräte- oder Sitzungsprüfung.
+
+Den genauen Fehlertext und Zeitpunkt kennt Markus nicht. Der vorhandene 502
+wird dadurch weiterhin nicht eindeutig Mathias zugeordnet. Keine wiederholte
+gleichartige Nachfrage, Kontoumbindung, Zusatzfreigabe oder automatische
+Neuanalyse. Der Diagnosekandidat `7b7d6964` bleibt unveröffentlicht. Der separate
+Shotmaker-/Kabel-/Continuity-Nachfolger bleibt beim Mac-App-Auftrag und ist keine
+installierte Fassung. Nachweis dieses Nachtrags außerhalb von Git:
+`login-confirmation.safe.json` im unten genannten Belegverzeichnis.
+
 ## Tatsächlicher Analysefehler
 
 Die vollständige Plattformabfrage für 14:00–17:10 UTC liefert einen
