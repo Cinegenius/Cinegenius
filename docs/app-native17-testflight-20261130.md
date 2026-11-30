@@ -88,3 +88,26 @@ Er ist keine unabhängige erneute Apple-UI-, Geräte-, Originaldaten-, Signatur-
 SDK-Prüfung. Fotos, private Archive und App-Binaries wurden nicht übertragen.
 Keine weitere Installation, Veröffentlichung, Einladung oder Serveraktivierung
 aus diesem Abschluss ableiten; native Aktionen bleiben beim bestehenden Mac-Owner.
+
+## Späterer Einladungsnachtrag · 30. November 2026
+
+Nach Markus’ Rückmeldung meldet der Mac-App-Auftrag eine zusätzliche TestFlight-
+Einladung an Mathias’ bereits bestätigte GMX-Anmeldeadresse. Apple zeigte dort
+„1 Tester wurde dieser Gruppe hinzugefügt“ und den Status „Eingeladen“.
+Die Gruppe enthält damit laut dieser späteren Beobachtung **4 Testereinträge**
+bei weiterhin 3 Builds. Zwei Einträge gehören zu Mathias’ unterschiedlichen
+Adressen; daraus folgen weder vier verschiedene Personen noch ein neues
+CineGenius-App-Konto. Der bisherige Geschäftseintrag und alle bisherigen
+Mitglieder bleiben erhalten.
+
+Markus bestätigt seinen eigenen E-Mail-Empfang. Mathias’ Empfang, Annahme und
+Installation bleiben unbestätigt. Keine neue Geräteaktion, Administratorfreigabe
+oder öffentlicher Einladungslink. Der historische Abschluss mit drei Einträgen
+und seine 13 übertragenen Belege bleiben unverändert.
+
+Quelle dieses Nachtrags ist der abgeschlossene Mac-App-Auftrag, Turn
+`01a22d1d-0877-7ae0-aada-7d379835d0ff`, mit dem dort gespeicherten Folgebeleg
+`work/native17-continuity-simple-20261130/mathias-gmx-invitation.safe.json`.
+Der Folgebeleg ist noch nicht auf den Server übertragen oder hier gehasht;
+dieser Nachtrag ist ausdrücklich keine zusätzliche unabhängige Apple-UI-
+oder Zustellprüfung.

@@ -2,6 +2,8 @@
 
 ## Native17 und TestFlight · 30. November 2026 · abgeschlossen
 
+Späterer Nachtrag laut Mac-App-Auftrag: Mathias zusätzlich an seiner bestätigten GMX-Adresse eingeladen. Die bestehende Gruppe hat jetzt4 Testereinträge, darunter zwei Adressen desselben Testers; kein neues CineGenius-Konto. Empfang/Annahme/Installation bleiben offen. Dieser neue Mac-Beleg ist noch nicht serverseitig übertragen/gehasht; der folgende Abschluss und seine13 geprüften Belege behalten ihren früheren Zeitpunkt. [Nachtrag und Nachweisgrenzen](app-native17-testflight-20261130.md#späterer-einladungsnachtrag--30-november-2026).
+
 Version 1.0(17) ist auf Markus’ iPhone installiert;283 Dateien/7 Ordner vor Erststart unverändert,16 Grundrisse sowie24 Continuityoriginale/24 Thumbnails/2 Indizes erhalten. Apple bestätigt den Prozessstart; echte Startansicht/Kamera bleiben ungeprüft. Die vereinfachte Continuity-Übersicht und Kamera stammen aus dem freigegebenen separaten Mac-Kandidaten. TestFlight17 ist in der bestehenden externen Gruppe **Im Test**; Mathias’ Einladung erneut ausgelöst, für Marietta über ihre bestehende Teilnahme verfügbar. Empfang/Installation 17/Genie-Nutzung durch die Tester nicht bestätigt.13 Abschlussbelege und24 Querverweise auf dem Server geprüft;465 Dateipfade,460 Manifestwerte gegenüber 16 identisch. Genie-Serverfreigabe bleibt separat. [Details und Prüfumfang](app-native17-testflight-20261130.md).
 
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht
