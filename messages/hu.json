@@ -13347,7 +13347,15 @@
       "searchHere": "Keresés itt",
       "applyMapArea": "Szűkítés erre a térképterületre"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Szakma, kategória vagy modell keresése",
+      "choose_terms": "Válassz területet és konkrét keresőkifejezéseket. Ezután állítsd be a helyet és a többi feltételt a szűrőkben.",
+      "choose_place": "A hely nem egyértelmű. Előbb keress szakmát vagy tárgyat, majd válaszd ki a helyet a szűrőben.",
+      "choose_scope": "Válaszd ki kifejezetten a keresendő területet és kifejezéseket.",
+      "limits": "A fel nem ismert feltételeket nem alkalmazzuk. Használd a szűrőket; az elérhetőség és a darabszám nincs ellenőrizve.",
+      "rateLimited": "Túl sok keresés. Várj egy kicsit, majd próbáld újra."
+    }
   },
   "PublicReport": {
     "metaTitle": "Jogi probléma bejelentése",

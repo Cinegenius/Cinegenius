@@ -13347,7 +13347,15 @@
       "searchHere": "Hier suchen",
       "applyMapArea": "Auf diesen Ausschnitt begrenzen"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Beruf, Kategorie oder Modell suchen",
+      "choose_terms": "Wähle den Bereich und konkrete Suchbegriffe. Ort und weitere Bedingungen setzt du anschließend in den Filtern.",
+      "choose_place": "Der Ort ist nicht eindeutig. Suche zuerst nach Beruf oder Gegenstand und wähle danach den Ort im Filter.",
+      "choose_scope": "Wähle ausdrücklich, welchen Bereich und welche Begriffe du suchen möchtest.",
+      "limits": "Nicht erkannte Bedingungen werden nicht angewendet. Bitte nutze die Filter; Verfügbarkeit und Stückzahl bleiben ungeprüft.",
+      "rateLimited": "Zu viele Suchanfragen. Bitte warte kurz und versuche es erneut."
+    }
   },
   "PublicReport": {
     "metaTitle": "Rechtsverstoß melden",

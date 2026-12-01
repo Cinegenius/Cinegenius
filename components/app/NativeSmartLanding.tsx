@@ -201,7 +201,7 @@ function AccountNativeSmartLanding({ accountId, sessionId, loaded, allowed, onUn
         request.current?.abort();
         router.push(`/search?${new URLSearchParams({ smart: "1", q: input.trim() })}`, { scroll: false });
       }}>
-        <input aria-label={search("title")} value={input} maxLength={2000} onChange={event => setInput(event.target.value)} placeholder={search("placeholder")} />
+        <input aria-label={search("title")} value={input} maxLength={500} onChange={event => setInput(event.target.value)} placeholder={search("classic.placeholder")} />
         <button type="submit" aria-label={search("submit")} disabled={!input.trim()}><ArrowUp size={20} aria-hidden="true" /></button>
       </form>{authenticated && <NativeCreateMenu disabled={!loaded} onOpen={() => { if (focusDetails.current) focusDetails.current.open = false; }} />}</div>
       {!allowed && <nav className={styles.directories} aria-label={t("directories")}>

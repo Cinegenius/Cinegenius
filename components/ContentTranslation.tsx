@@ -17,6 +17,12 @@ const Context = createContext<TranslationContext>({client: null, original: false
 const noSubscribe = () => () => {};
 const noSnapshot = () => undefined;
 
+const originalContent: TranslationContext = {client: null, original: true, setOriginal: () => {}, enabled: false};
+/** A local product boundary, without changing the user's site-wide preference. */
+export function OriginalContent({children}: {children: ReactNode}) {
+  return <Context.Provider value={originalContent}>{children}</Context.Provider>;
+}
+
 export function ContentTranslationProvider({children, enabled, initialOriginal, initialUserId}: {children: ReactNode; enabled: boolean; initialOriginal: boolean; initialUserId: string | null}) {
   const locale = useLocale();
   const pathname = usePathname();

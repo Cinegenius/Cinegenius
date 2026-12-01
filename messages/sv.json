@@ -13347,7 +13347,15 @@
       "searchHere": "Sök här",
       "applyMapArea": "Begränsa till detta kartområde"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Sök efter yrke, kategori eller modell",
+      "choose_terms": "Välj ett område och konkreta sökord. Ange sedan plats och övriga villkor i filtren.",
+      "choose_place": "Platsen är tvetydig. Sök först efter ett yrke eller föremål och välj sedan plats i filtret.",
+      "choose_scope": "Välj uttryckligen vilket område och vilka termer du vill söka efter.",
+      "limits": "Villkor som inte känns igen tillämpas inte. Använd filtren; tillgänglighet och antal är fortfarande obekräftade.",
+      "rateLimited": "För många sökningar. Vänta en stund och försök igen."
+    }
   },
   "PublicReport": {
     "metaTitle": "Rapportera ett juridiskt problem",

@@ -1,3 +1,5 @@
+> Client-Nachtrag vom1. Dezember2026: Die native App-Smart-Oberfläche ist inzwischen als getrennt geprüfter, noch unveröffentlichter Kandidat angeschlossen. [Aktueller Clientumfang und Nachweise](app-smart-classic-client-20261201.md). Die folgenden Aussagen „Client noch offen“ dokumentieren den ursprünglichen Servercheckpoint; gewöhnliche Website und native Dispo bleiben getrennt.
+
 # KI-freier Smart-Anschluss · 1. Dezember 2026
 
 ## Auftrag und getrennte Quellen

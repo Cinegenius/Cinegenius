@@ -1,7 +1,9 @@
 "use client";
 
+import NativeClassicSearch from "@/components/app/NativeClassicSearch";
+import { OriginalContent } from "@/components/ContentTranslation";
 import NativeSmartLanding from "@/components/app/NativeSmartLanding";
-import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
+import { useNativeAppAppearance, nativeAppAppearanceSnapshot } from "@/lib/use-native-app-appearance";
 import SmartSearchPreview from "@/components/SmartSearchPreview";
 import { ServerSmartContext } from "@/lib/server-smart-context";
 import { useAuth } from "@clerk/nextjs";
@@ -13,9 +15,7 @@ import { ArrowUp, Loader2 } from "lucide-react";
 import { useFormRouter } from "@/lib/use-form-router";
 import { decodeSearchPlan, searchPlanFromHref, type SearchPlan, type SearchGroup } from "@/lib/unified-search";
 import DirectoryPage from "@/components/DirectoryPage";
-import SmartSearchExplorer, { type SmartSearchControls } from "@/components/SmartSearchExplorer";
-import { useViewState } from "@/lib/use-view-state";
-import { emptyDiscoveryFilters } from "@/lib/smart-discovery";
+import SmartSearchExplorer from "@/components/SmartSearchExplorer";
 import SmartSearchExamples from "@/components/SmartSearchExamples";
 import SmartSearchClarification from "@/components/SmartSearchClarification";
 import SmartSearchWishes from "@/components/SmartSearchWishes";
@@ -23,12 +23,6 @@ import { searchQueryTitle } from "@/lib/unified-search-areas";
 
 const SEARCH_ERROR = { invalid: "invalid", unavailable: "unavailable", unauthorized: "unauthorized" } as const;
 type Clarification = { question: string; scope: string; retry: number } | null;
-
-/** Only native result views retain controls on the existing account-owned entry. */
-function NativeControlledSearchExplorer(props: { plan: SearchPlan; initialGroups: SearchGroup[]; initialMapGroups?: SearchGroup[]; onUnavailable: () => void }) {
-  const [controls, setControls] = useViewState<SmartSearchControls>("smart.controls", { scope: "", filters: emptyDiscoveryFilters(), mapOpen: true, limits: {} });
-  return <SmartSearchExplorer {...props} stored={controls} setStored={setControls} />;
-}
 
 export default function UnifiedSearchResults() {
   const t = useTranslations("UnifiedSearch");
@@ -40,8 +34,8 @@ export default function UnifiedSearchResults() {
   const [deniedUserId, setDeniedUserId] = useState<string | null>(null);
   const denyAccess = useCallback(() => setDeniedUserId(userId ?? null), [userId]);
   if (nativeAppearance && !entryParams.has("plan") && !entryParams.get("q")?.trim() && !entryParams.has("context")) {
-    return <NativeSmartLanding key={userId ?? "guest"} accountId={userId ?? null} loaded={isLoaded}
-      allowed={!!isLoaded && !!userId && serverSmartId === userId && deniedUserId !== userId} onUnavailable={denyAccess} />;
+    return <OriginalContent><NativeSmartLanding key={userId ?? "guest"} accountId={userId ?? null} loaded={isLoaded}
+      allowed={!!isLoaded && !!userId && serverSmartId === userId && deniedUserId !== userId} onUnavailable={denyAccess} /></OriginalContent>;
   }
   if (!isLoaded || !userId || serverSmartId !== userId || deniedUserId === userId) {
     return <main className="min-h-screen pt-16 pb-28 xl:pb-12"><div className="site-container py-7 sm:py-10">
@@ -50,11 +44,11 @@ export default function UnifiedSearchResults() {
       {isLoaded && userId && <SmartSearchPreview />}
     </div></main>;
   }
+  if (nativeAppearance) return <OriginalContent><NativeClassicSearch onUnavailable={denyAccess} /></OriginalContent>;
   return <AccessibleUnifiedSearchResults key={userId} onUnavailable={denyAccess} />;
 }
 
 function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () => void }) {
-  const nativeAppearance = useNativeAppAppearance();
   const t = useTranslations("UnifiedSearch");
   const genie = useTranslations("Genie");
   const taxonomy = useTranslations("Taxonomy");
@@ -90,6 +84,9 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
     active.current = controller;
     // A deferred start avoids duplicate paid requests during React's effect replay.
     const timer = setTimeout(async () => {
+      // During hydration the native marker can precede the React subscription.
+      // Never start the legacy website interpreter in that interval.
+      if (nativeAppAppearanceSnapshot()) return;
       setResultScope(scope);
       setGroups([]); setMapGroups(undefined); setError("");
       const decoded = decodeSearchPlan(encodedPlan);
@@ -184,9 +181,7 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
       </div>
     </div>
     {resultScope === scope && !loading && !error && <div className="site-container pb-5">
-      {plan && userId && (nativeAppearance
-        ? <NativeControlledSearchExplorer key={scope} plan={plan} initialGroups={groups} initialMapGroups={mapGroups} onUnavailable={onUnavailable} />
-        : <SmartSearchExplorer key={scope} plan={plan} initialGroups={groups} initialMapGroups={mapGroups} onUnavailable={onUnavailable} />)}
+      {plan && userId && <SmartSearchExplorer key={scope} plan={plan} initialGroups={groups} initialMapGroups={mapGroups} onUnavailable={onUnavailable} />}
     </div>}
   </main></DirectoryPage>;
 }

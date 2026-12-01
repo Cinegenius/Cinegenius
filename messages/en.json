@@ -13347,7 +13347,15 @@
       "searchHere": "Search here",
       "applyMapArea": "Limit to this map area"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Search for a profession, category or model",
+      "choose_terms": "Choose an area and specific search terms. Then set the place and other conditions in the filters.",
+      "choose_place": "The place is ambiguous. Search for a profession or item first, then choose the place in the filter.",
+      "choose_scope": "Choose explicitly which area and terms you want to search.",
+      "limits": "Unrecognized conditions are not applied. Please use the filters; availability and stock quantities remain unverified.",
+      "rateLimited": "Too many searches. Please wait a moment and try again."
+    }
   },
   "PublicReport": {
     "metaTitle": "Report a legal issue",

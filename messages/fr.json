@@ -13347,7 +13347,15 @@
       "searchHere": "Chercher ici",
       "applyMapArea": "Limiter à cette zone de la carte"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Rechercher un métier, une catégorie ou un modèle",
+      "choose_terms": "Choisissez une rubrique et des termes précis. Définissez ensuite le lieu et les autres critères dans les filtres.",
+      "choose_place": "Le lieu est ambigu. Recherchez d’abord un métier ou un objet, puis choisissez le lieu dans le filtre.",
+      "choose_scope": "Choisissez explicitement la rubrique et les termes à rechercher.",
+      "limits": "Les critères non reconnus ne sont pas appliqués. Utilisez les filtres ; la disponibilité et les quantités restent à vérifier.",
+      "rateLimited": "Trop de recherches. Patientez un instant et réessayez."
+    }
   },
   "PublicReport": {
     "errors": {

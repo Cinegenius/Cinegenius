@@ -13347,7 +13347,15 @@
       "searchHere": "Hledat zde",
       "applyMapArea": "Omezit na tuto oblast mapy"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Hledat profesi, kategorii nebo model",
+      "choose_terms": "Vyberte oblast a konkrétní hledané výrazy. Poté nastavte místo a další podmínky ve filtrech.",
+      "choose_place": "Místo není jednoznačné. Nejprve vyhledejte profesi nebo předmět a poté vyberte místo ve filtru.",
+      "choose_scope": "Výslovně vyberte oblast a výrazy, které chcete hledat.",
+      "limits": "Nerozpoznané podmínky se nepoužijí. Použijte filtry; dostupnost a počet kusů zůstávají neověřené.",
+      "rateLimited": "Příliš mnoho hledání. Chvíli počkejte a zkuste to znovu."
+    }
   },
   "PublicReport": {
     "metaTitle": "Nahlásit právní problém",

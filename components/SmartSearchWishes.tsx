@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Pencil, X } from "lucide-react";
+import { NATIVE_SMART_PRIMARY } from "@/lib/native-smart-controls";
 import { COUNTRY_CODES } from "@/lib/places/countries";
 import { readSearchPlan, unifiedSearchHref, SEARCH_AREAS, type SearchPlan, type SearchWish } from "@/lib/unified-search";
 import { searchQueryTitle } from "@/lib/unified-search-areas";
@@ -11,7 +12,8 @@ import SmartSearchClarification from "./SmartSearchClarification";
 
 const field = "min-h-11 min-w-0 w-full rounded-lg border border-border bg-bg-elevated px-3 text-base text-text-primary";
 
-function WishEditor({ plan, index, onUnauthorized }: { plan: SearchPlan; index: number; onUnauthorized: () => void }) {
+type ClassicEditor = { onPlanChange: (plan: SearchPlan) => void };
+function WishEditor({ plan, index, onUnauthorized, classic }: { plan: SearchPlan; index: number; onUnauthorized: () => void; classic?: ClassicEditor }) {
   const t = useTranslations("UnifiedSearch"), taxonomy = useTranslations("Taxonomy"), locale = useLocale(), router = useFormRouter();
   const [wish, setWish] = useState<SearchWish>(() => structuredClone(plan.searches[index]));
   const [error, setError] = useState(false);
@@ -20,7 +22,8 @@ function WishEditor({ plan, index, onUnauthorized }: { plan: SearchPlan; index: 
   const save = () => {
     const next = readSearchPlan({ version: 2, searches: plan.searches.map((item, i) => i === index ? wish : item) });
     if (!next) { setError(true); return; }
-    router.replace(unifiedSearchHref(next), { scroll: false });
+    if (classic) classic.onPlanChange(next);
+    else router.replace(unifiedSearchHref(next), { scroll: false });
   };
   return <div className="space-y-3 border-t border-border pt-3">
     <form className="space-y-3" onSubmit={event => { event.preventDefault(); save(); }}>
@@ -30,7 +33,7 @@ function WishEditor({ plan, index, onUnauthorized }: { plan: SearchPlan; index: 
             onChange={event => update({ query: event.target.value, department: "" })} /></label>
         <label className="min-w-0 text-xs text-text-muted">{t("editArea")}
           <select className={field} value={wish.area} onChange={event => update({ area: event.target.value as SearchWish["area"], department: "", query: wish.query || taxonomy(`departments.${wish.department}`), places: wish.places.map(place => ({ ...place, radiusKm: event.target.value === "crew" ? place.radiusKm : 0 })) })}>
-            <option value="all">{t("allAreas")}</option>{SEARCH_AREAS.map(area => <option key={area} value={area}>{t(`areas.${area}`)}</option>)}
+            <option value="all">{t("allAreas")}</option>{(classic ? NATIVE_SMART_PRIMARY : SEARCH_AREAS).map(area => <option key={area} value={area}>{t(`areas.${area}`)}</option>)}
           </select></label>
         <label className="min-w-0 text-xs text-text-muted">{t("quantityLabel")}
           <input className={field} type="number" min={1} max={999} inputMode="numeric" value={wish.quantity ?? ""} onChange={event => update({ quantity: event.target.value ? Number(event.target.value) : undefined })} /></label>
@@ -45,15 +48,15 @@ function WishEditor({ plan, index, onUnauthorized }: { plan: SearchPlan; index: 
       <div className="flex flex-wrap items-center gap-3">
         {wish.places.length < 4 && <button type="button" className="min-h-11 text-sm text-gold" onClick={() => update({ places: [...wish.places, { city: "", country: "", continent: "", radiusKm: 0 }] })}>{t("addPlace")}</button>}
         <button className="min-h-11 rounded-lg border border-border px-4 text-sm text-gold" type="submit">{t("applyWish")}</button>
-        {plan.searches.length > 1 && <button type="button" className="min-h-11 text-sm text-text-muted" onClick={() => router.replace(unifiedSearchHref({ ...plan, searches: plan.searches.filter((_, i) => i !== index) }), { scroll: false })}>{t("removeWish")}</button>}
+        {plan.searches.length > 1 && <button type="button" className="min-h-11 text-sm text-text-muted" onClick={() => { const next = { ...plan, searches: plan.searches.filter((_, i) => i !== index) }; if (classic) classic.onPlanChange(next); else router.replace(unifiedSearchHref(next), { scroll: false }); }}>{t("removeWish")}</button>}
       </div>
       {error && <p role="alert" className="text-sm text-text-secondary">{t("editInvalid")}</p>}
     </form>
-    <SmartSearchClarification question={t("refineWish")} requestText="" searchContext={{ plan, wishIndex: index }} onUnauthorized={onUnauthorized} />
+    {!classic && <SmartSearchClarification question={t("refineWish")} requestText="" searchContext={{ plan, wishIndex: index }} onUnauthorized={onUnauthorized} />}
   </div>;
 }
 
-export default function SmartSearchWishes({ plan, onUnauthorized, compact = false }: { plan: SearchPlan; onUnauthorized: () => void; compact?: boolean }) {
+export default function SmartSearchWishes({ plan, onUnauthorized, compact = false, classic }: { plan: SearchPlan; onUnauthorized: () => void; compact?: boolean; classic?: ClassicEditor }) {
   const t = useTranslations("UnifiedSearch"), taxonomy = useTranslations("Taxonomy"), locale = useLocale();
   const [opened, setOpened] = useState<number[]>([]);
   const [refineOpened, setRefineOpened] = useState(false);
@@ -72,11 +75,11 @@ export default function SmartSearchWishes({ plan, onUnauthorized, compact = fals
           {!!wish.exclude?.length && <span className="block text-xs text-text-muted">{t("excluded", { values: wish.exclude.join(" · ") })}</span>}
         </span><Pencil size={16} aria-hidden="true" /><span className="sr-only">{t("editWish")}</span>
       </summary>
-      {opened.includes(index) && <WishEditor plan={plan} index={index} onUnauthorized={onUnauthorized} />}
+      {opened.includes(index) && <WishEditor plan={plan} index={index} onUnauthorized={onUnauthorized} classic={classic} />}
     </details>)}
     {plan.searches.some(wish => wish.quantity) && <p className="text-xs text-text-muted">{t("quantityNotice")}</p>}
-    <details onToggle={event => { if (event.currentTarget.open) setRefineOpened(true); }}><summary className="flex min-h-11 cursor-pointer items-center text-sm text-gold">{t("refineSearch")}</summary>
+    {!classic && <details onToggle={event => { if (event.currentTarget.open) setRefineOpened(true); }}><summary className="flex min-h-11 cursor-pointer items-center text-sm text-gold">{t("refineSearch")}</summary>
       {refineOpened && <SmartSearchClarification question={t("refineHint")} requestText="" searchContext={{ plan }} onUnauthorized={onUnauthorized} />}
-    </details>
+    </details>}
   </div></details>;
 }

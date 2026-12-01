@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "base": "e61bfb5c1a9dbf24a2c34efc61d08231186f7bbe",
+  "cases": [
+    "native catalogue query \u2192 resolve \u2192 unified; no Genie/translation/transcription",
+    "empty native discovery: original content only",
+    "specific model explicit terms: no broadening",
+    "unknown/place/scope selection: original input preserved; explicit area and terms",
+    "status 401/403/429/400/503 + retry without losing input",
+    "stale replies after typing/query/locale/account/session change discarded",
+    "structured corrections keep other wishes; no conversational fallback",
+    "filters/view/map/count/pagination share existing plan and browse filters",
+    "real history Back retains controls/draft/scroll; no private rows in history",
+    "17 locale controls; 320/393/1280px keyboard/scroll and images",
+    "ordinary website still Genie; separate assistant unchanged"
+  ],
+  "sources": {
+    "components/UnifiedSearchResults.tsx": "bd0138dc83c0c187d48eb618e0833614a9d966a4dfb073fde1bdcde23d81a75a",
+    "components/SmartSearchWishes.tsx": "1f21bba8ecd9cb808311bb050670211c5d0ad32ad156a1bf696574354a2dc431",
+    "components/ContentTranslation.tsx": "a88632f326b613ede5e511b51000d194ca2f34f3b7650e2b4e279430fd4eb8c2",
+    "components/app/NativeSmartLanding.tsx": "3a780541ff4f8b5cdedc12765135838529a0adb7e03655efc0b7d4d63242dcf8"
+  }
+}

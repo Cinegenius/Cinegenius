@@ -13347,7 +13347,15 @@
       "searchHere": "Hier zoeken",
       "applyMapArea": "Beperk tot dit kaartgebied"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Zoek een beroep, categorie of model",
+      "choose_terms": "Kies een onderdeel en concrete zoektermen. Stel daarna de plaats en andere voorwaarden in via de filters.",
+      "choose_place": "De plaats is niet eenduidig. Zoek eerst een beroep of voorwerp en kies daarna de plaats in het filter.",
+      "choose_scope": "Kies uitdrukkelijk welk onderdeel en welke termen je wilt zoeken.",
+      "limits": "Niet herkende voorwaarden worden niet toegepast. Gebruik de filters; beschikbaarheid en aantallen blijven ongecontroleerd.",
+      "rateLimited": "Te veel zoekopdrachten. Wacht even en probeer opnieuw."
+    }
   },
   "PublicReport": {
     "metaTitle": "Juridisch probleem melden",

@@ -13347,7 +13347,15 @@
       "searchHere": "Buscar aquí",
       "applyMapArea": "Limitar a esta zona del mapa"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Buscar profesión, categoría o modelo",
+      "choose_terms": "Elige un área y términos concretos. Después establece el lugar y las demás condiciones en los filtros.",
+      "choose_place": "El lugar no es inequívoco. Busca primero una profesión u objeto y luego elige el lugar en el filtro.",
+      "choose_scope": "Elige expresamente el área y los términos que quieres buscar.",
+      "limits": "Las condiciones no reconocidas no se aplican. Usa los filtros; la disponibilidad y las cantidades quedan sin verificar.",
+      "rateLimited": "Demasiadas búsquedas. Espera un momento y vuelve a intentarlo."
+    }
   },
   "PublicReport": {
     "metaTitle": "Denunciar un problema legal",

@@ -13347,7 +13347,15 @@
       "searchHere": "Szukaj tutaj",
       "applyMapArea": "Ogranicz do tego obszaru mapy"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "Szukaj zawodu, kategorii lub modelu",
+      "choose_terms": "Wybierz obszar i konkretne hasła. Następnie ustaw miejsce i pozostałe warunki w filtrach.",
+      "choose_place": "Miejsce jest niejednoznaczne. Najpierw wyszukaj zawód lub przedmiot, a potem wybierz miejsce w filtrze.",
+      "choose_scope": "Wybierz świadomie obszar i hasła do wyszukania.",
+      "limits": "Nierozpoznane warunki nie są stosowane. Użyj filtrów; dostępność i liczba sztuk pozostają niezweryfikowane.",
+      "rateLimited": "Zbyt wiele wyszukiwań. Poczekaj chwilę i spróbuj ponownie."
+    }
   },
   "PublicReport": {
     "errors": {

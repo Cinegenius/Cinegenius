@@ -13347,7 +13347,15 @@
       "searchHere": "搜索这里",
       "applyMapArea": "仅显示此地图区域内的结果"
     },
-    "conditions": {}
+    "conditions": {},
+    "classic": {
+      "placeholder": "搜索职业、类别或型号",
+      "choose_terms": "请选择领域和具体搜索词，然后在筛选器中设置地点及其他条件。",
+      "choose_place": "地点不明确。请先搜索职业或物品，再在筛选器中选择地点。",
+      "choose_scope": "请明确选择要搜索的领域和搜索词。",
+      "limits": "未识别的条件不会应用。请使用筛选器；可用时间和库存数量仍未经核实。",
+      "rateLimited": "搜索请求过多。请稍等片刻后重试。"
+    }
   },
   "PublicReport": {
     "errors": {
