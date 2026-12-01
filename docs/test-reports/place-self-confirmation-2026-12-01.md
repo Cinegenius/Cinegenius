@@ -1,5 +1,14 @@
 # Orte selbst bestätigen · 1. Dezember 2026
 
+## Veröffentlichungsnachtrag
+
+Nach Markus’ „stell live“ am 1. Dezember 2026 veröffentlicht: Runtime `2a0b4889` / Deployment `dpl_7XREpwUkgVwNbD8nupbdmEbFvsms`, READY und beide .co-Adressen unabhängig auf diese Fassung geprüft. Die gemeinsame Ortsbestätigung ist bei Einrichtung und späterer Bearbeitung erreichbar; bestätigte Zuordnungen verlassen nach dem Speichern die bestehende Ortsprüfliste. Noch ungeklärte Altbestände bleiben unverändert. Inlinevorschläge verschieben beim Pointer-Fokuswechsel den nachfolgenden Speichern-Knopf nicht mehr. Regulärer Produktionsbuild einschließlich 17 Sprachkatalogen und 22 Designprüfungen, 20 anonyme Live-HTTP-Fälle und zwölf Live-Browserfälle in Chromium/WebKit bei 393/1280px bestanden. Metadaten aller 24 bestehenden Umgebungswerte unverändert; keine Datenbankmigration, Bestandskorrektur, neue Freigabe, KI-Verarbeitung oder native Änderung. Die Live-Browserprüfung umfasst Anmeldung/Registrierung und geschützte Formulareinstiege; ein echter angemeldeter Speichervorgang bleibt separat. Beleg: `/srv/cinegenius/handoffs/20261201-place-self-confirm/production/receipt.safe.json`.
+
+Die erste HTTP-Prüfung erwartete für einen anonymen Firmen-POST pauschal JSON 401. Der unveränderte bestehende `auth.protect()`-Zweig liefert dort stattdessen eine HTML-Not-found-Antwort (HTTP 200, `x-matched-path=/_not-found`) vor dem Handler. Die Leseberechtigung eigener Firmen wurde danach am tatsächlichen GET-Vertrag `?mine=true` mit 401 und ausschließlich Fehlerdaten geprüft; dieser bestehende Fehlerzweig setzt kein ausdrückliches `no-store`. Proxy, Firmen-API und Auth-Helfer sind gegenüber der Basis unverändert. Keine Daten geschrieben oder Berechtigungen gelockert. Die ersten beiden WebKit-Läufe navigierten unmittelbar nach den statischen Formularfeldern beziehungsweise nach Clerk-Initialisierung weiter und protokollierten dabei abgebrochene Clerk-Ladevorgänge. Der isolierte Aufruf bestätigte vollständige Clerk-Bereitschaft und fehlerfreie Providerantworten; mit abgewartetem vollständigem Ladevorgang bestanden anschließend alle zwölf Fälle ohne Seitenskriptfehler. Anfangsbelege bleiben erhalten, keine Websiteänderung oder Zertifikatsausnahme dafür.
+
+Die folgenden Abschnitte dokumentieren den Kandidaten und die Prüfungen vor dieser Veröffentlichung.
+
+
 Unveröffentlichter Kandidat ab `5a241e83` (frisches `origin/main`), eigener Zweig `codex/place-self-confirm-20261201`. Markus beauftragt die Umsetzung nach der Erklärung, warum eingetippte Ortsangaben im Adminbereich landen. Eine neue Livefreigabe liegt für diesen Umfang noch nicht vor.
 
 ## Verhalten und Umfang
