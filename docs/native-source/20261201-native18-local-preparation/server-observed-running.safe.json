@@ -1,0 +1,32 @@
+{
+  "provenance": {
+    "kind": "Observed Mac-owner command output; no independent server-side device or UI access",
+    "sourceThread": "01a1d38d-d672-7941-8033-30d87821d882",
+    "sourceTurn": "01a2307b-8deb-79a0-84ff-370ae65cdad2",
+    "commandExitCode": 0
+  },
+  "running": {
+    "status": "NATIVE18_ALREADY_RUNNING_AFTER_VERIFIED_UPDATE",
+    "atUTC": "2026-12-01T07:38:22.817430+00:00",
+    "version": "1.0",
+    "build": "18",
+    "installReceiptSHA256": "178bb47f2b3ce56154a34e894de16460ae4b2fa89a5e2536918ba2a307c89d1b",
+    "versionVerifiedBeforePlannedLaunch": true,
+    "workspaceBackupWaivedByHuman": true,
+    "backupPerformed": false,
+    "byteComparisonPerformed": false,
+    "dataPreservationIndependentlyVerified": false,
+    "launchInvoked": false,
+    "launched": true,
+    "deviceHub": false,
+    "phoneUITaps": false,
+    "screenObserved": false,
+    "cameraTested": false,
+    "arguments": [],
+    "runnerSHA256": "10eabbd7869d08b83a310a48e796d1dd1301f7dc64888128a3926f31bbbeef14",
+    "alreadyRunning": true,
+    "processIdentifier": 20972,
+    "completedAtUTC": "2026-12-01T07:38:49.475171+00:00",
+    "transport": "wired"
+  }
+}

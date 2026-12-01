@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "kind": "Observed Mac-owner command output; no independent server-side device access",
+    "sourceThread": "01a1d38d-d672-7941-8033-30d87821d882",
+    "sourceTurn": "01a2307b-8deb-79a0-84ff-370ae65cdad2",
+    "commandExitCode": 0
+  },
+  "installation": {
+    "status": "NATIVE18_IN_PLACE_INSTALLED_VERSION_VERIFIED_BACKUP_WAIVED",
+    "startedAtUTC": "2026-12-01T07:33:31.755554+00:00",
+    "version": "1.0",
+    "build": "18",
+    "archiveReceiptSHA256": "e5d78ffa7595fba21319b7f9e6846da2ce0c3573bed2a6c8665f294fb6072403",
+    "humanResumeSHA256": "2d8e7a220851010ce966a01793a59ef1b536d7738e8235bfe716cba5fd55532d",
+    "sourceMapSHA256": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+    "binarySHA256": "0380c396459b2e29d82dbc9099914abbb01204af823d8acbc768cc89b41c024c",
+    "runnerSHA256": "a6b54a4aa72e333c24219bebe69f318437b5af55ebe8cfeb74af5537d8b9bd88",
+    "workspaceBackupWaivedByHuman": true,
+    "backupWaiverScope": "workspace test data",
+    "backupPerformed": false,
+    "containerExportPerformed": false,
+    "byteComparisonPerformed": false,
+    "dataPreservationIndependentlyVerified": false,
+    "installed": true,
+    "installationAttempted": true,
+    "launched": false,
+    "uninstalled": false,
+    "reset": false,
+    "dataDeletedByRunner": false,
+    "rawLogsPrivate": true,
+    "priorBuild": "17",
+    "priorVersion": "1.0",
+    "knownDeviceVerified": true,
+    "transport": "wired",
+    "unlocked": true,
+    "sourceAndBundlePinned": true,
+    "signatureVerified": true,
+    "priorOwnProcessAbsentBeforeInstall": true,
+    "versionVerifiedBeforePlannedLaunch": true,
+    "ownAppAlreadyRunningBeforePlannedLaunch": false,
+    "completedAtUTC": "2026-12-01T07:33:37.233831+00:00"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "recordedAtUTC": "2026-12-01T07:22:28.588247+00:00",
+  "sourceThread": "01a1d174-0c82-7df3-9c11-ab963e3222e5",
+  "kind": "DIRECT_HUMAN_RESUME_AND_HOME_CONFIRMATION",
+  "humanResume": "handy ist angesteckt. daten muss man nichts vom workspace sicher waren nur test sachen",
+  "homeQuestion": "Ist das iPhone entsperrt und auf dem Home-Bildschirm, sodass das Update jetzt starten kann?",
+  "humanHomeAnswer": "Ja, entsperrt und auf Home",
+  "workspaceBackupNotRequiredByHuman": true,
+  "deletionOrUninstallAuthorized": false,
+  "intendedNativeBuild": "18",
+  "soleDeviceOwnerThread": "01a1d38d-d672-7941-8033-30d87821d882",
+  "handoffSent": true,
+  "installationCompleted": false,
+  "serverOrTestFlightPublicationAuthorized": false
+}
