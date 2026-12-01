@@ -1,0 +1,27 @@
+{
+  "status": "PASSED",
+  "startedAtUTC": "2026-12-01T11:23:13.992536+00:00",
+  "compilerOwner": "Root",
+  "synthetic": true,
+  "inputMap": {
+    "Package.swift": "bedb04221856f2dc5c4ee652ea173f151a83a0dd968a352094349ba12d5059f9",
+    "Sources/DispoStoreHost/BoundStorageSupport.swift": "2b4c1a00ddd45b40c325ec37fe8a709cebe43ddc8b227c45acfbebfdd529d5b3",
+    "Sources/DispoStoreHost/LocalWorkDeletionFence.swift": "f5375e8606f11e9e8e78d88ad9bc942f47ab784c826e7faa319aee35992765c2",
+    "Sources/DispoStoreHost/SourceDocument.swift": "f2e9c876e3395613cbb3f3375c24016306fba1dff3598424a1cd9791cde0930f",
+    "Sources/DispoStoreHost/WorkplacePersonalDispoModels.swift": "857762e88221f4f6ebcecd66feb0e4c133507cd1e7490c3bb0ef5a823d4e6886",
+    "Sources/DispoStoreHost/WorkplacePersonalDispoProjection.swift": "ebf38cc924d1d66659f71a24814ced8b742d47fe1b1e940baf2e3c5a526f2bd8",
+    "Sources/DispoStoreHost/WorkplacePersonalDispoStore.swift": "6bcff0d9e8d5cf50f4077a69b63cd22d4bbb3848bb07afd9c5db90527e6cc8f6",
+    "Sources/LegacyStoreHost/BoundStorageSupport.swift": "2b4c1a00ddd45b40c325ec37fe8a709cebe43ddc8b227c45acfbebfdd529d5b3",
+    "Sources/LegacyStoreHost/Bridge.swift": "6f08f750ad304cbd080a4bdcf1ac14a62daa19d26fc498a10fcfcf33df4705e5",
+    "Sources/LegacyStoreHost/LocalWorkDeletionFence.swift": "f5375e8606f11e9e8e78d88ad9bc942f47ab784c826e7faa319aee35992765c2",
+    "Sources/LegacyStoreHost/SourceDocument.swift": "f2e9c876e3395613cbb3f3375c24016306fba1dff3598424a1cd9791cde0930f",
+    "Sources/LegacyStoreHost/WorkplacePersonalDispoModels.swift": "87eae93f1d505e1d9e4eb62c6fbf2ebe7afe99a250358f549da9a591e293f4d0",
+    "Sources/LegacyStoreHost/WorkplacePersonalDispoProjection.swift": "40c498e6c4a8d3479bf38e1a65a5ba108e6350ba740b9cb6d07a37b89990ade7",
+    "Sources/LegacyStoreHost/WorkplacePersonalDispoStore.swift": "d9157d784e13580a42755f83c4e1e18a370062ecc6d82610763314f76e44a83e",
+    "Tests/DispoStoreTests/StoreTests.swift": "a681379c681dd216b4c12cb5546d80e3f2f99e7dfba7b17ed57211410006ea72"
+  },
+  "endedAtUTC": "2026-12-01T11:23:36.519496+00:00",
+  "exitCode": 0,
+  "inputsUnchanged": true,
+  "logSHA256": "bf376afe46239b3eaa4a601d35687532c2aac0dd67c1a33809e4e979811ee343"
+}

@@ -1,0 +1,53 @@
+{
+  "status": "SOURCE_AND_FULL_UNSIGNED_SDK_PASSED_UI_PENDING",
+  "atUTC": "2026-12-01T11:43:46.343988+00:00",
+  "files": {
+    "README.md": {
+      "sha256": "c5a67a24d1131dc3e57cc6a9b843846bbfb0a98eebd777d24484179bee1b13fb",
+      "bytes": 3527
+    },
+    "base481-manifest.safe.json": {
+      "sha256": "07c999ba5cbf1259d819f25f2a0cd07d4b04cbf77fef9a706df4ad69a0f6b801",
+      "bytes": 64850
+    },
+    "core27-result.safe.json": {
+      "sha256": "94725c6fd05913413791f31cfa77e6fe87d9a883aee269b63112264a0da63dcd",
+      "bytes": 1096
+    },
+    "independent-source-review.safe.json": {
+      "sha256": "196023f3e0864a995dfc6784286ead9892fa8537fe6eff1155cb305219437d2f",
+      "bytes": 23382
+    },
+    "localization-preservation.safe.json": {
+      "sha256": "2339892675b2685a6bebd3faca919525945f05dadf9be5fdd415d80496aa0215",
+      "bytes": 17536
+    },
+    "sdk-result.safe.json": {
+      "sha256": "e201413d3bf3a4d267dee9408e4ce067025ef51948d9d54d181c3007183d012e",
+      "bytes": 1343
+    },
+    "shotmaker-r4-to-dispo-local.patch": {
+      "sha256": "165c5e4d42590d17ef65285c5b8151d037796500cf434bfc33b393d0e704d568",
+      "bytes": 235718
+    },
+    "store14-result.safe.json": {
+      "sha256": "39f94fb5d4ba641b54edfade80875f300380093c32b70b99a6aa2f97241923e0",
+      "bytes": 2191
+    },
+    "target481-manifest.safe.json": {
+      "sha256": "82e6beb385f58c13af69fe4d3c98de2b29b5914db0cfe8cd13973cc6e1f983ed",
+      "bytes": 64850
+    },
+    "targets.safe.json": {
+      "sha256": "0b5509fd8299ec55ffcea87a03e6a04ed44800d0c8fcb90da20ec39e153292c8",
+      "bytes": 2306
+    },
+    "translations.delta.json": {
+      "sha256": "f6da768554c03f60d989bf9cc2556b49cb765c33b4b29e172e9dc26ab1572f41",
+      "bytes": 39744
+    }
+  },
+  "installation": false,
+  "productionRelease": false,
+  "privateUserData": false
+}

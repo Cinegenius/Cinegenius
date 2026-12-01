@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "PACKAGE_BYTES_AND_REFERENCE_BINDINGS_VERIFIED_UI_PENDING",
+  "atUTC": "2026-12-01T11:50:20.625257+00:00",
+  "parentCommit": "f382f0b67fafee452b0021e2718fe7995782232a",
+  "packageManifestSHA256": "26eb1585779d60a7f96d6403f83e288f3824f56dfd20608fd2d96b3846988419",
+  "packagePayloadFiles": 11,
+  "packageFilesIncludingManifest": 12,
+  "separateIndependentReviewSHA256": "adc59f33648a923338c5a15f22ba02392f546b6d29c93f9bf8c2377eda49b0aa",
+  "originalFilesCopiedUnchanged": 13,
+  "files": {
+    "README.md": {
+      "sha256": "c5a67a24d1131dc3e57cc6a9b843846bbfb0a98eebd777d24484179bee1b13fb",
+      "bytes": 3527
+    },
+    "base481-manifest.safe.json": {
+      "sha256": "07c999ba5cbf1259d819f25f2a0cd07d4b04cbf77fef9a706df4ad69a0f6b801",
+      "bytes": 64850
+    },
+    "core27-result.safe.json": {
+      "sha256": "94725c6fd05913413791f31cfa77e6fe87d9a883aee269b63112264a0da63dcd",
+      "bytes": 1096
+    },
+    "independent-source-review.safe.json": {
+      "sha256": "196023f3e0864a995dfc6784286ead9892fa8537fe6eff1155cb305219437d2f",
+      "bytes": 23382
+    },
+    "localization-preservation.safe.json": {
+      "sha256": "2339892675b2685a6bebd3faca919525945f05dadf9be5fdd415d80496aa0215",
+      "bytes": 17536
+    },
+    "manifest.safe.json": {
+      "sha256": "26eb1585779d60a7f96d6403f83e288f3824f56dfd20608fd2d96b3846988419",
+      "bytes": 1823
+    },
+    "sdk-result.safe.json": {
+      "sha256": "e201413d3bf3a4d267dee9408e4ce067025ef51948d9d54d181c3007183d012e",
+      "bytes": 1343
+    },
+    "shotmaker-r4-to-dispo-local.patch": {
+      "sha256": "165c5e4d42590d17ef65285c5b8151d037796500cf434bfc33b393d0e704d568",
+      "bytes": 235718
+    },
+    "store14-result.safe.json": {
+      "sha256": "39f94fb5d4ba641b54edfade80875f300380093c32b70b99a6aa2f97241923e0",
+      "bytes": 2191
+    },
+    "target481-manifest.safe.json": {
+      "sha256": "82e6beb385f58c13af69fe4d3c98de2b29b5914db0cfe8cd13973cc6e1f983ed",
+      "bytes": 64850
+    },
+    "targets.safe.json": {
+      "sha256": "0b5509fd8299ec55ffcea87a03e6a04ed44800d0c8fcb90da20ec39e153292c8",
+      "bytes": 2306
+    },
+    "translations.delta.json": {
+      "sha256": "f6da768554c03f60d989bf9cc2556b49cb765c33b4b29e172e9dc26ab1572f41",
+      "bytes": 39744
+    },
+    "mac-source-independent-review.safe.json": {
+      "sha256": "adc59f33648a923338c5a15f22ba02392f546b6d29c93f9bf8c2377eda49b0aa",
+      "bytes": 17441
+    }
+  },
+  "sourceBindings": {
+    "baseManifestSHA256": "07c999ba5cbf1259d819f25f2a0cd07d4b04cbf77fef9a706df4ad69a0f6b801",
+    "previousShotmakerR4ManifestByteIdentical": true,
+    "targetManifestSHA256": "82e6beb385f58c13af69fe4d3c98de2b29b5914db0cfe8cd13973cc6e1f983ed",
+    "baseCount": 481,
+    "targetCount": 481,
+    "changed": 46,
+    "swiftChanged": 11,
+    "jsonChanged": 35,
+    "unchanged": 435,
+    "added": 0,
+    "removed": 0,
+    "patchPaths": 46,
+    "patchHunks": 89,
+    "criticalUnchangedManifestBindings": 69
+  },
+  "localizationBindings": {
+    "sourceScopes": 17,
+    "nativeWWWBundles": 9,
+    "nativeAppBundles": 9,
+    "keysPerScope": 33,
+    "catalogFiles": 35,
+    "baseTargetHashesAndDeltaVerified": true,
+    "oldTextByteComparisonExecutedOnServer": false
+  },
+  "macEvidence": {
+    "sdkResultSHA256": "e201413d3bf3a4d267dee9408e4ce067025ef51948d9d54d181c3007183d012e",
+    "sdkStatus": "DISPO_LOCAL_UNSIGNED_SDK_PASSED",
+    "sdkInputsUnchanged": true,
+    "coreResultSHA256": "94725c6fd05913413791f31cfa77e6fe87d9a883aee269b63112264a0da63dcd",
+    "storeResultSHA256": "39f94fb5d4ba641b54edfade80875f300380093c32b70b99a6aa2f97241923e0",
+    "coreCasesReported": 27,
+    "storeCasesReported": 14,
+    "sourceReconstructionReportedByMacReviewer": true
+  },
+  "serverChecks": {
+    "packageHashAndSizeMismatches": [],
+    "copiedFileByteMismatches": [],
+    "integrationProductInputsChecked": 2101,
+    "integrationProductInputMismatches": [],
+    "patchApplied": false,
+    "fullNativeSourceReconstructionExecuted": false,
+    "compilerOrTestsRun": false,
+    "deviceActions": false,
+    "signing": false,
+    "installation": false,
+    "productionRelease": false,
+    "flagsOrDatabaseChanged": false
+  },
+  "limits": "Immutable source/SDK intermediate checkpoint. Server verifies artifact bytes, manifests, path/hunk counts and cross-references; complete native reconstruction, old-string preservation, Core/Store tests and unsigned SDK execution are Mac evidence, not independently rerun. No UI or physical-device acceptance; later GUI evidence requires a separate additive packet.",
+  "verificationScriptSHA256": "7582e96585c184f6ded137d6f9bbc39bdd5f50bcfd939474603f544010deb7e5"
+}

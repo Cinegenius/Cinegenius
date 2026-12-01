@@ -1,0 +1,19 @@
+{
+  "status": "PASSED",
+  "startedAtUTC": "2026-12-01T11:22:51.730567+00:00",
+  "compilerOwner": "Root",
+  "synthetic": true,
+  "inputMap": {
+    "Package.swift": "5eae780d5b23ec82678c40f1665a1eb875660d78325f3b86b12d5f7f21b19589",
+    "Sources/DispoLocalHost/Document.swift": "f2e9c876e3395613cbb3f3375c24016306fba1dff3598424a1cd9791cde0930f",
+    "Sources/DispoLocalHost/Models.swift": "857762e88221f4f6ebcecd66feb0e4c133507cd1e7490c3bb0ef5a823d4e6886",
+    "Sources/LegacyDispoHost/Bridge.swift": "32ddf8f37e002136b7e23ea8c809ee00cb84371e63dae03c807a646a6af11781",
+    "Sources/LegacyDispoHost/Document.swift": "f2e9c876e3395613cbb3f3375c24016306fba1dff3598424a1cd9791cde0930f",
+    "Sources/LegacyDispoHost/Models.swift": "87eae93f1d505e1d9e4eb62c6fbf2ebe7afe99a250358f549da9a591e293f4d0",
+    "Tests/DispoLocalTests/LocalDispoTests.swift": "23ea8fb43f5248ddbfade22828637a38eb8163ad32d21e4e1829ff8e3c2acded"
+  },
+  "endedAtUTC": "2026-12-01T11:23:13.990800+00:00",
+  "exitCode": 0,
+  "inputsUnchanged": true,
+  "logSHA256": "0d5f8ca9e50893a0703a2d359b1b9230590526527f6c8b60425676bba86347ec"
+}

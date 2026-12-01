@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "status": "DISPO_LOCAL33_ADDITIVE_LOCALIZATION_APPLIED_VALIDATED",
+  "atUTC": "2026-12-01T10:52:21.709350+00:00",
+  "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local/source",
+  "baselineCatalogRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-shotmaker-simple/sdk-r4/source",
+  "UIContractLabelsSHA256": "f377325bd2b6c6dc459e36c76907722a2737b0febfb6a3bcd9ef650cbaa45da7",
+  "keys": [
+    "wpDispoLocalReviewTitle",
+    "wpDispoLocalAnalyze",
+    "wpDispoLocalReading",
+    "wpDispoLocalHelp",
+    "wpDispoLocalLegacy",
+    "wpDispoLocalLegacyHelp",
+    "wpDispoLocalReviewHelp",
+    "wpDispoLocalPrepared",
+    "wpDispoLocalConfirmed",
+    "wpDispoLocalManualPerson",
+    "wpDispoLocalNoPeople",
+    "wpDispoLocalManual",
+    "wpDispoLocalFromSource",
+    "wpDispoLocalNoSource",
+    "wpDispoLocalOriginalValue",
+    "wpDispoLocalAddTime",
+    "wpDispoLocalAddPlace",
+    "wpDispoLocalAddContact",
+    "wpDispoLocalAddNote",
+    "wpDispoLocalTimeValue",
+    "wpDispoLocalTimeType",
+    "wpDispoLocalChoosePerson",
+    "wpDispoLocalChooseDate",
+    "wpDispoLocalChooseZone",
+    "wpDispoLocalDeviceZone",
+    "wpDispoLocalChangeSelectionTitle",
+    "wpDispoLocalChangeSelectionBody",
+    "wpDispoLocalChangeSelection",
+    "wpDispoLocalSaveFailed",
+    "wpDispoLocalInvalid",
+    "wpDispoLocalScopeHelp",
+    "wpDispoLocalTextRequired",
+    "wpDispoLocalUseNewFlow"
+  ],
+  "messageScopes": 17,
+  "wwwNativeLocales": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hu",
+    "it",
+    "nl",
+    "nl-BE",
+    "sv"
+  ],
+  "appNativeLocales": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hu",
+    "it",
+    "nl",
+    "nl-BE",
+    "sv"
+  ],
+  "catalogFileCount": 35,
+  "sourceDEENContractPreservedExactly": true,
+  "allOldRawBytesPreservedBySingleInsertion": true,
+  "oldNativeScopedStringsPreserved": 74643,
+  "oldNativePlaceholderOccurrencesPreserved": 3499,
+  "otherNamespacesUntouched": true,
+  "newPlaceholderNames": [],
+  "nativeLocaleExpansion": false,
+  "unsupportedEightNativeLocalesClaimedComplete": false,
+  "ScannerStringsChanged": false,
+  "compilerOrTestsRun": false,
+  "deviceOrGUIActions": false,
+  "providerNetworkCalls": false,
+  "files": {
+    "messages/de.json": {
+      "baseSHA256": "49138a09def3f0218a07ebc4410422a0ba3b6dea8f8c3293814e5899a17ea00f",
+      "targetSHA256": "6bafdf9856745132b96b3a72cbd86b51bb7bc72727506ba5fa4b33e08d2c79ac",
+      "oldRawPrefixBytes": 666506,
+      "oldRawSuffixBytes": 71,
+      "insertedBytes": 2168,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/de.json": {
+      "baseSHA256": "8618d0246e94383a085b8c9dbab7a5237a9ad6a1494d16a599278404c298bfd7",
+      "targetSHA256": "bbba5903036804e00835cfd52249574565988468ae235e0fcb1c31ba649f17bb",
+      "oldRawPrefixBytes": 157643,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2102,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/de.json": {
+      "baseSHA256": "8618d0246e94383a085b8c9dbab7a5237a9ad6a1494d16a599278404c298bfd7",
+      "targetSHA256": "bbba5903036804e00835cfd52249574565988468ae235e0fcb1c31ba649f17bb",
+      "oldRawPrefixBytes": 157643,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2102,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/en.json": {
+      "baseSHA256": "6bc13e2998ccf34a2d74b87ee8c61c77f43f6a7d34b6ac5d71d67c70ac561460",
+      "targetSHA256": "502519434cfc86b14d1c2b86d3b3f20ddcb347f0c716fce89ca8c1bbd2f97e2b",
+      "oldRawPrefixBytes": 623461,
+      "oldRawSuffixBytes": 73,
+      "insertedBytes": 2014,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/en.json": {
+      "baseSHA256": "8f30d1bfd756f0c7979486686ea4c68890be3b704fca15822957cec583716523",
+      "targetSHA256": "9362dd07b1a17fc97e414e9a0ae1d91b368b1b061f37433908589390bd372022",
+      "oldRawPrefixBytes": 147678,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 1948,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/en.json": {
+      "baseSHA256": "8f30d1bfd756f0c7979486686ea4c68890be3b704fca15822957cec583716523",
+      "targetSHA256": "9362dd07b1a17fc97e414e9a0ae1d91b368b1b061f37433908589390bd372022",
+      "oldRawPrefixBytes": 147678,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 1948,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/cs.json": {
+      "baseSHA256": "8f16eeec21df12f774d29e0d793158fee1d88def7ef8a7d5063316de876fa910",
+      "targetSHA256": "3912ad14b0b25cad740fc2a227adf2982a65a28fc46f65c1ff30508a025b3846",
+      "oldRawPrefixBytes": 661026,
+      "oldRawSuffixBytes": 74,
+      "insertedBytes": 2195,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/cs.json": {
+      "baseSHA256": "e60e1be0e0da812c51afec9d1fd40d6da834d2a78ee4410a93546da070b42dee",
+      "targetSHA256": "d415d93de731d325141815ec2374c602b3b296fe426ce73ee0582bbc5713928f",
+      "oldRawPrefixBytes": 158417,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2129,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/cs.json": {
+      "baseSHA256": "e60e1be0e0da812c51afec9d1fd40d6da834d2a78ee4410a93546da070b42dee",
+      "targetSHA256": "d415d93de731d325141815ec2374c602b3b296fe426ce73ee0582bbc5713928f",
+      "oldRawPrefixBytes": 158417,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2129,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/es.json": {
+      "baseSHA256": "9d5ff3f59e695d6283b270af34feeb979ff37053327c690700b054cd7703a4bb",
+      "targetSHA256": "d23b5094288e7c4b89f6516dce0ad81858feb025a398249e50d542426e926848",
+      "oldRawPrefixBytes": 680164,
+      "oldRawSuffixBytes": 75,
+      "insertedBytes": 2210,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/es.json": {
+      "baseSHA256": "8f453ec20700ccddc4a8f0da1a14a0d6f8056f06244246c7861165e8c7957ae3",
+      "targetSHA256": "da8d34f442ccd3d63708508df80770b22c91ff9cee85eff96b01f01da627f6a1",
+      "oldRawPrefixBytes": 162427,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2144,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/es.json": {
+      "baseSHA256": "8f453ec20700ccddc4a8f0da1a14a0d6f8056f06244246c7861165e8c7957ae3",
+      "targetSHA256": "da8d34f442ccd3d63708508df80770b22c91ff9cee85eff96b01f01da627f6a1",
+      "oldRawPrefixBytes": 162427,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2144,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/fr.json": {
+      "baseSHA256": "ce7877d81f113e5a2d2b1f0190919e5a62d234905a3dac58da3253a39cbbfc35",
+      "targetSHA256": "86d780a400e9013a1b81ca11eb238cb2320d8147214f41f480f914ea09ca94b9",
+      "oldRawPrefixBytes": 793964,
+      "oldRawSuffixBytes": 24332,
+      "insertedBytes": 2382,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/hu.json": {
+      "baseSHA256": "575611d8bdf2162920c6a823cf135bec9b2652f91aa7e36948644b6433535dfe",
+      "targetSHA256": "78e1083b310e33f976ece8ea09f4273486dc8b99050ecf9236b9e0ba3bd11a58",
+      "oldRawPrefixBytes": 690856,
+      "oldRawSuffixBytes": 78,
+      "insertedBytes": 2341,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/hu.json": {
+      "baseSHA256": "60386c1fc33650e3b8f855dc715dfa3c8c52afbfadf16d9cd1063f9eb43d6621",
+      "targetSHA256": "c21bc20ef6cd8352ab236778482fa2d1200c3e48f194b7a75990509b79218862",
+      "oldRawPrefixBytes": 166025,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2275,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/hu.json": {
+      "baseSHA256": "60386c1fc33650e3b8f855dc715dfa3c8c52afbfadf16d9cd1063f9eb43d6621",
+      "targetSHA256": "c21bc20ef6cd8352ab236778482fa2d1200c3e48f194b7a75990509b79218862",
+      "oldRawPrefixBytes": 166025,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2275,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/it.json": {
+      "baseSHA256": "e5d00fa5e0ef2984d1f6126c86c0fa9d494e051c3f42d25493cc2d9922bb1cf9",
+      "targetSHA256": "32d9259c49a9f106181a5c7914569c5a6f594655a581501d4088b809df78b522",
+      "oldRawPrefixBytes": 680692,
+      "oldRawSuffixBytes": 73,
+      "insertedBytes": 2229,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/it.json": {
+      "baseSHA256": "88683285ac736bbc9a8211f2d0bfe992ff141554df66fd47ebcf9b7b2990792c",
+      "targetSHA256": "244409fc2546b0cd42fdee87250a9c9e47433f9b08fabd4115416137078d647f",
+      "oldRawPrefixBytes": 161991,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2163,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/it.json": {
+      "baseSHA256": "88683285ac736bbc9a8211f2d0bfe992ff141554df66fd47ebcf9b7b2990792c",
+      "targetSHA256": "244409fc2546b0cd42fdee87250a9c9e47433f9b08fabd4115416137078d647f",
+      "oldRawPrefixBytes": 161991,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2163,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/ja.json": {
+      "baseSHA256": "86d5c7d7cb8ba1777af9fc5fad4b6215261a94a962b8862f576997920a216895",
+      "targetSHA256": "4537a4c730ab45da88f884fef2d63faabde46dd3e85978d95bf10c0441823702",
+      "oldRawPrefixBytes": 857086,
+      "oldRawSuffixBytes": 26671,
+      "insertedBytes": 2494,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/ko.json": {
+      "baseSHA256": "2ffd677fd14d370a200e9a8c31a29c6fc83ead7b08b644949899255926145761",
+      "targetSHA256": "c6cf3b89a9964274d801ff12355c69369f0f56d6ba71080090d41c186f9fc20d",
+      "oldRawPrefixBytes": 775056,
+      "oldRawSuffixBytes": 24752,
+      "insertedBytes": 2305,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/nl.json": {
+      "baseSHA256": "b6f955dfb977a2ed1295af8fd9b5331e801461fdd4ced12adeb05cf12847b6b0",
+      "targetSHA256": "52d48c49f3a205807537b1c4df212e0465f06b96c55b40b094ab71b59a4db00b",
+      "oldRawPrefixBytes": 658373,
+      "oldRawSuffixBytes": 73,
+      "insertedBytes": 2212,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/nl.json": {
+      "baseSHA256": "d2c7460acd518bac2c0ad756d2e609eee373ec80a31df7f2c63d6ae6e2905498",
+      "targetSHA256": "43b902eadd6b1885afc499df0e5364f9fc35639f770a0b720f107733a51d9d75",
+      "oldRawPrefixBytes": 157330,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2146,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl.json": {
+      "baseSHA256": "d2c7460acd518bac2c0ad756d2e609eee373ec80a31df7f2c63d6ae6e2905498",
+      "targetSHA256": "43b902eadd6b1885afc499df0e5364f9fc35639f770a0b720f107733a51d9d75",
+      "oldRawPrefixBytes": 157330,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2146,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/pl.json": {
+      "baseSHA256": "48e8f816397d96308ebfecacdb2972e3f8ed5c3d525f327242ecb9dbf5f87d81",
+      "targetSHA256": "2047efb64127a6c6031e8a733b16f4ea66295208a7bc9887c0a999d17250ba0a",
+      "oldRawPrefixBytes": 767644,
+      "oldRawSuffixBytes": 23183,
+      "insertedBytes": 2189,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/pt-PT.json": {
+      "baseSHA256": "8cdeabf7fe80df1b10db4a63b40e5b3fd9412052b387f44dc3bf64ecb858a37b",
+      "targetSHA256": "6e3cd5c77894691e2569cc206133fb6d47b5e7affd5428f36f02af387c30a7f4",
+      "oldRawPrefixBytes": 773403,
+      "oldRawSuffixBytes": 23466,
+      "insertedBytes": 2220,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/ru.json": {
+      "baseSHA256": "f2f7f05bbae9738dc3d2f7b7888f7821089fc93f0596efd6e3082e51cac79bfb",
+      "targetSHA256": "d8ab74de225ffdeef89041f8eb3d69a5d626f37fe8c7676c50a2d8ba6ac246f9",
+      "oldRawPrefixBytes": 1060010,
+      "oldRawSuffixBytes": 32861,
+      "insertedBytes": 3051,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/sv.json": {
+      "baseSHA256": "f84d6db30074fd7eec7cb96abbf7e39dd72b75c33cf31430aa563523b00cbdda",
+      "targetSHA256": "a8bbd8dd53a1bd58d240d4378bf84157fbab8b64176a82dfb80680c1570e15fa",
+      "oldRawPrefixBytes": 653779,
+      "oldRawSuffixBytes": 72,
+      "insertedBytes": 2148,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/sv.json": {
+      "baseSHA256": "585fb25a2fe42b34505c118163e7d0ca85d6bd52edfad3960d4c878a47b5a0c4",
+      "targetSHA256": "ad5d5eeb64a918375632c49963d2f8c503db7a18ed5cb02f975a9306c54e0792",
+      "oldRawPrefixBytes": 153566,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2082,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/sv.json": {
+      "baseSHA256": "585fb25a2fe42b34505c118163e7d0ca85d6bd52edfad3960d4c878a47b5a0c4",
+      "targetSHA256": "ad5d5eeb64a918375632c49963d2f8c503db7a18ed5cb02f975a9306c54e0792",
+      "oldRawPrefixBytes": 153566,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2082,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "messages/uk.json": {
+      "baseSHA256": "ee8d475201c5bba8efc11a8b4e66b633a09404d8a34c242c33def7d22a48e65f",
+      "targetSHA256": "1399a936d6c0d24950b621c913cd5f6fa8dd11f6f3215609822db969f3dec607",
+      "oldRawPrefixBytes": 1052364,
+      "oldRawSuffixBytes": 33143,
+      "insertedBytes": 3063,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/zh-Hans.json": {
+      "baseSHA256": "86661ebcf6cc2a07d379a5575e9a6f13ad836fec4bebb8db6b34d202ef31668b",
+      "targetSHA256": "e930a773c3e03c22955d9c1efa5b9b481b3b357a35d7e770536876618fefa82c",
+      "oldRawPrefixBytes": 671754,
+      "oldRawSuffixBytes": 20970,
+      "insertedBytes": 2062,
+      "oldStringCount": 633,
+      "addedKeys": 33
+    },
+    "messages/nl-BE.json": {
+      "baseSHA256": "cef90af7177a9674f8f212979dd9a1407cfc6481009943724ca61d4fa20dbac5",
+      "targetSHA256": "e7207274eb506da82772f6d24ecdbe45ab34b7bc3dfaef769a8a85603a1ae4ca",
+      "oldRawPrefixBytes": 658339,
+      "oldRawSuffixBytes": 73,
+      "insertedBytes": 2209,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/www/native-room-scanner/nl-BE.json": {
+      "baseSHA256": "1c3b267fa20dc03c4b621428306341601942d96dfdc7b8d558ac2d691ad2875e",
+      "targetSHA256": "2a7986ea0e0f737db06523e73f65afff5426d59ae06d386d20aad361f00a8cb0",
+      "oldRawPrefixBytes": 157249,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2143,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl-BE.json": {
+      "baseSHA256": "1c3b267fa20dc03c4b621428306341601942d96dfdc7b8d558ac2d691ad2875e",
+      "targetSHA256": "2a7986ea0e0f737db06523e73f65afff5426d59ae06d386d20aad361f00a8cb0",
+      "oldRawPrefixBytes": 157249,
+      "oldRawSuffixBytes": 3,
+      "insertedBytes": 2143,
+      "oldStringCount": 2577,
+      "addedKeys": 33
+    }
+  },
+  "deltaSHA256": "f6da768554c03f60d989bf9cc2556b49cb765c33b4b29e172e9dc26ab1572f41",
+  "scriptSHA256": "2b92b44244530c3f9d30b075d58f762330978a2ce0aafa2f0909c4cb2928748b",
+  "longestStringsByLength": [
+    [
+      96,
+      "it",
+      "wpDispoLocalScopeHelp",
+      "Il tuo reparto restringe la scelta delle persone. L’ordine del giorno completo viene conservato."
+    ],
+    [
+      95,
+      "fr",
+      "wpDispoLocalScopeHelp",
+      "Votre département limite les personnes proposées. La feuille de service complète est conservée."
+    ],
+    [
+      94,
+      "fr",
+      "wpDispoLocalReviewHelp",
+      "Vos informations vérifiées ne sont appliquées qu’en choisissant « Utiliser pour Aujourd’hui »."
+    ],
+    [
+      92,
+      "fr",
+      "wpDispoLocalTextRequired",
+      "Ce fichier ne contient aucun texte lisible. Utilisez un PDF avec du texte, un TXT ou un CSV."
+    ],
+    [
+      88,
+      "nl-BE",
+      "wpDispoLocalReviewHelp",
+      "Je gecontroleerde gegevens worden pas overgenomen als je ‘Gebruiken voor Vandaag’ kiest."
+    ],
+    [
+      88,
+      "nl",
+      "wpDispoLocalReviewHelp",
+      "Je gecontroleerde gegevens worden pas overgenomen als je ‘Gebruiken voor Vandaag’ kiest."
+    ],
+    [
+      88,
+      "es",
+      "wpDispoLocalScopeHelp",
+      "Tu departamento limita las opciones de personas. Se conserva la hoja de rodaje completa."
+    ],
+    [
+      87,
+      "hu",
+      "wpDispoLocalTextRequired",
+      "Ez a fájl nem tartalmaz olvasható szöveget. Használj szöveges PDF-et, TXT-t vagy CSV-t."
+    ],
+    [
+      86,
+      "pt-PT",
+      "wpDispoLocalScopeHelp",
+      "O teu departamento limita a escolha de pessoas. A folha de serviço completa é mantida."
+    ],
+    [
+      84,
+      "uk",
+      "wpDispoLocalTextRequired",
+      "Цей файл не містить читабельного тексту. Використовуйте PDF із текстом, TXT або CSV."
+    ]
+  ],
+  "layoutLimits": "Text/key/placeholder preservation checked only. 17 source scopes do not imply17 native UI languages; only existing9 bundles populated. Long instructions and titles require wrapping; no physical or graphical layout claim."
+}
