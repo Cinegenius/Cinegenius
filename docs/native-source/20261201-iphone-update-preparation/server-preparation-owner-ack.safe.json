@@ -1,0 +1,16 @@
+{
+  "atUTC": "2026-12-01T11:59:34.748934+00:00",
+  "source": "direct Mac APP coordination reply",
+  "status": "PREPARATION_ACCEPTED_BY_MAC_OWNER",
+  "signedCandidateReady": false,
+  "installation": false,
+  "currentInstalledBuildLastObserved": "1.0(18)",
+  "separateWebCandidatesRemainUnpublished": true,
+  "ownerReportsNoServerPrerequisite": true,
+  "uiGaps": [
+    "CUA cgWindowNotFound",
+    "synthetic fixture startup registry-save/fence.unsafePath; cause under investigation"
+  ],
+  "productGuardsWeakened": false,
+  "scope": "Signed native successor with simplified multi-camera Shotmaker and local Dispo; exact new version and readiness evidence still pending."
+}

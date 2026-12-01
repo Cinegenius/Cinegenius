@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-01T11:54:13.530868+00:00",
+  "status": "PREPARATION_REQUESTED_NOT_YET_SIGNED_OR_INSTALLED",
+  "directUserRequest": [
+    "dann bereite alles vor",
+    "zum rüber laden"
+  ],
+  "target": "next local iPhone update after installed 1.0(18)",
+  "nativeOwnerThread": "01a1d38d-d672-7941-8033-30d87821d882",
+  "requestedNativeContents": [
+    "simplified multi-camera Shotmaker",
+    "local Dispo with explicit manual review and Today selection"
+  ],
+  "currentGUIGap": "Dispo Catalyst harness compiled, CUA window access unavailable; actual UI acceptance pending",
+  "preparationScope": "Freeze the current compatible native source, assign a distinct verified build number, build and independently verify a signed development artifact, prepare bounded in-place installation and launch checks. No new device installation started by this request.",
+  "separateWebCandidates": [
+    "Smart classic resolver and client b10e353ef97c81b295a26b6089f8207d5e686666",
+    "server integration 66fa78cdd04ef9664f29359012326fa77ca74c23"
+  ],
+  "runtimePublicationAuthorizedByThisRequest": false,
+  "testFlightUploadAuthorizedByThisRequest": false,
+  "sourceEvidence": {
+    "dispoSource": {
+      "path": "/srv/cinegenius/handoffs/20261201-dispo-local/mac-source/manifest.safe.json",
+      "sha256": "26eb1585779d60a7f96d6403f83e288f3824f56dfd20608fd2d96b3846988419",
+      "bytes": 1823
+    },
+    "dispoReadback": {
+      "path": "/srv/cinegenius/handoffs/20261201-dispo-local/server-package-readback.safe.json",
+      "sha256": "ef87ee0cb6d054274f9fb37dc3a5a7c988ee289eb5f2372f5dddde49ea49f46c",
+      "bytes": 4647
+    },
+    "shotmakerFinal": {
+      "path": "/srv/cinegenius/handoffs/20261201-shotmaker-simple/mac-final-review/manifest.safe.json",
+      "sha256": "fcdebec6211722f748b5afc34cb786353685f33b54715cb704dba0054c936be3",
+      "bytes": 4163
+    },
+    "smartClient": {
+      "path": "/srv/cinegenius/handoffs/20261201-smart-classic-client/receipt.safe.json",
+      "sha256": "620db1670940468ca06a0d25b2fe50e4a3be6b28599a63cbd869172a690e2b1c",
+      "bytes": 2347
+    }
+  },
+  "open": [
+    "signed artifact and new build number",
+    "signature/profile/source binding",
+    "readiness receipt",
+    "actual GUI and physical iPhone feature acceptance"
+  ]
+}
