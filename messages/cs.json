@@ -2558,6 +2558,10 @@
     "unavailable": "Není k dispozici"
   },
   "Places": {
+    "confirmPlaceTitle": "Je toto vaše obec?",
+    "confirmPlace": "Potvrdit: {place}",
+    "showAllPlaces": "Zobrazit další místa",
+    "confirmLater": "Místo můžete potvrdit i později při úpravě.",
     "countryUnassigned": "Země neuvedena",
     "location": "Místo",
     "country": "Země",

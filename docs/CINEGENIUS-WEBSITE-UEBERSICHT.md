@@ -1,3 +1,7 @@
+## Ortszuordnung durch Mitglieder · 1. Dezember 2026 · unveröffentlichter Kandidat
+
+Markus beauftragt die direkte eigene Ortsbestätigung, damit bestätigte Orte keine Adminnacharbeit benötigen. Das gemeinsame Ortsfeld bietet die bewusste Auswahl auch nach Fokusverlust und beim späteren Bearbeiten an; gespeicherte Auswahl-IDs werden in den bestehenden Formularen weitergereicht. Unbekannte Orte und Abfragefehler bleiben mit den bisherigen Pflichtfeldern speicherbar. Keine automatische Identität aus Text, keine Bestandsmassenänderung und keine neue Veröffentlichung oder Anbieterfreigabe. Suchfilter, native Quellen, Datenbank und der separate App-/Smart-Verbund bleiben unverändert. [Umfang, Prüfungen und Grenzen](test-reports/place-self-confirmation-2026-12-01.md).
+
 ## Nachtrag 30. November · Kompakte Projekte und Dublettenprüfung live
 
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht

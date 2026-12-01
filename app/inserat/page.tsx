@@ -1874,7 +1874,7 @@ export default function InseratPage() {
                 <label className="block text-xs font-semibold text-text-muted uppercase tracking-widest mb-2">
                   {isJob ? uiText("Ui.text_85c04c4052dde9") : uiText("Ui.text_a7f3095e67f2ba")}
                 </label>
-                <PlaceField value={form.city} onChange={(value, cityId) => setForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }))} required />
+                <PlaceField value={form.city} selectedCityId={form.selected_place_city_id} onChange={(value, cityId) => setForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }))} required />
               </div>
             </div>
 

@@ -43,6 +43,9 @@ export default function PlaceField({ value, onChange, id, required = false, sele
   const selectionId = selectedCityId ?? (picked?.raw === value ? picked.id : '');
   const selectedCity = selectionId ? cities.find(option => option.id === selectionId) : null;
   const showSuggestions = open && cities.length > 0 && !regionOnly;
+  // Keep an explicit choice reachable after blur and when editing a saved
+  // unresolved place. Search filters have their own selection-only contract.
+  const needsConfirmation = !onFilterChange && !selectionId && !open && city.trim().length >= 2 && cities.length > 0 && !regionOnly;
   const active = showSuggestions && activeIndex >= 0 && activeIndex < cities.length ? activeIndex : -1;
   const listId = `${base}-suggestions`;
   const optionId = (index: number) => `${base}-suggestion-${index}`;
@@ -62,6 +65,7 @@ export default function PlaceField({ value, onChange, id, required = false, sele
 
   function choose(option: CityOption) {
     const raw = [option.name, option.region, code].join(', ');
+    cityInput.current?.focus();
     setPicked({ id: option.id, raw });
     setOpen(false);
     setActiveIndex(-1);
@@ -143,7 +147,13 @@ export default function PlaceField({ value, onChange, id, required = false, sele
   const input = 'min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-secondary px-3 py-2.5 text-sm text-text-primary outline-none focus:border-gold';
   const manual = !selectionId && city.trim().length >= 2 && !!matchingResult && !cities.length && !regionOnly;
   return <fieldset className="min-w-0 space-y-3" onBlur={event => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) { setOpen(false); setActiveIndex(-1); }
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      // These choices are in normal document flow. Collapsing them between
+      // pointerdown and click moves the following save/continue button away.
+      // Keep member forms stable; Escape, Tab and selection still close them.
+      if (onFilterChange) setOpen(false);
+      setActiveIndex(-1);
+    }
   }}>
     <legend className="mb-2 text-sm font-medium text-text-primary">{t('location')}</legend>
     <div><label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-country`}>{t('country')}</label><div className="relative">
@@ -184,8 +194,22 @@ export default function PlaceField({ value, onChange, id, required = false, sele
           </button>)}
         </div>
       </div>}
+      {needsConfirmation && <div className="rounded-xl border border-border bg-bg-primary p-3" aria-labelledby={`${base}-confirm-label`}>
+        <p id={`${base}-confirm-label`} className="text-sm font-medium text-text-primary">{t('confirmPlaceTitle')}</p>
+        <div className="mt-2 space-y-1">
+          {cities.slice(0, 3).map(option => <button key={option.id} type="button" onClick={() => choose(option)}
+            className="flex min-h-11 w-full items-center gap-2 rounded-lg border border-border px-3 py-2 text-left text-sm text-text-primary hover:bg-bg-elevated focus-visible:outline-gold">
+            <Check size={16} aria-hidden="true" className="shrink-0 text-gold" />
+            <span className="min-w-0 break-words">{t('confirmPlace', { place: [option.name, option.district, option.region, countryText(code)].filter(Boolean).join(', ') })}</span>
+          </button>)}
+          {cities.length > 3 && <button type="button" onClick={() => { cityInput.current?.focus(); setOpen(true); }}
+            className="min-h-11 rounded-lg px-3 py-2 text-left text-sm text-gold focus-visible:outline-gold">{t('showAllPlaces')}</button>}
+        </div>
+        <p className="mt-2 text-xs leading-5 text-text-muted">{t('confirmLater')}</p>
+      </div>}
       <p id={`${base}-help`} className="text-xs leading-5 text-text-muted">{t('citySearchHelp')}</p>
       {(manual || failed) && <p className="text-xs leading-5 text-text-muted">{t('manualHelp')}</p>}
+      {!onFilterChange && !selectionId && (manual || failed) && <p className="text-xs leading-5 text-text-muted">{t('confirmLater')}</p>}
     </>}
     {!code && value && <p className="break-words text-xs text-text-muted">{t('legacy', { value })}</p>}
     <p className="text-xs text-text-muted"><a href="https://www.geonames.org/" target="_blank" rel="noreferrer">{t('source')}</a>{' · '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">{t('sourceLicense')}</a>{' · '}{t('sourceChanges')}</p>

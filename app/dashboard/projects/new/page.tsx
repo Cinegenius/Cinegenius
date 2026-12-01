@@ -461,7 +461,7 @@ export default function NewProjectPage() {
           {/* Drehort */}
           <div>
             <label className="block text-xs font-semibold text-text-secondary mb-1.5 uppercase tracking-wide">{cfg.locationLabel}</label>
-            <PlaceField value={form.location} onChange={(value, cityId) => setForm(current => ({ ...current, location: value, selected_place_city_id: cityId || "" }))} />
+            <PlaceField value={form.location} selectedCityId={form.selected_place_city_id} onChange={(value, cityId) => setForm(current => ({ ...current, location: value, selected_place_city_id: cityId || "" }))} />
           </div>
 
           {/* Beschreibung */}

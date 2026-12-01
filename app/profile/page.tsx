@@ -2482,7 +2482,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                         </div>
                         <div>
                           <label className="text-[10px] uppercase tracking-widest text-text-muted font-semibold block mb-1">{t("labelLocation")}</label>
-                          <PlaceField value={newProject.location} onChange={(value,cityId) => setNewProject(p => ({...p,location:value,selected_place_city_id:cityId??""}))} />
+                          <PlaceField value={newProject.location} selectedCityId={newProject.selected_place_city_id} onChange={(value,cityId) => setNewProject(p => ({...p,location:value,selected_place_city_id:cityId??""}))} />
                         </div>
                         <div>
                           <label className="text-[10px] uppercase tracking-widest text-text-muted font-semibold block mb-1">{t("labelLink")}</label>

@@ -2558,6 +2558,10 @@
     "unavailable": "Nem elérhető"
   },
   "Places": {
+    "confirmPlaceTitle": "Ez a településed?",
+    "confirmPlace": "Megerősítés: {place}",
+    "showAllPlaces": "További települések",
+    "confirmLater": "A települést később, szerkesztéskor is megerősítheted.",
     "countryUnassigned": "Ország nincs megadva",
     "location": "Hely",
     "country": "Ország",

@@ -2476,6 +2476,10 @@
     "parentRequired": "関連組織を先に承認してください。"
   },
   "Places": {
+    "confirmPlaceTitle": "お住まいの市区町村はこちらですか？",
+    "confirmPlace": "確認：{place}",
+    "showAllPlaces": "他の候補を表示",
+    "confirmLater": "場所は後から編集時に確認することもできます。",
     "canton": "カントン",
     "region": "地域",
     "city": "市区町村",

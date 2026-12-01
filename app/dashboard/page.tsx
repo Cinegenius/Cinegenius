@@ -932,7 +932,7 @@ function DashboardContent() {
                       </div>
                       <div>
                         <label className="text-xs uppercase tracking-widest text-text-muted font-semibold block mb-1">{uiText("Ui.text_a7f3095e67f2ba")}</label>
-                        <PlaceField value={editForm.city} onChange={(value, cityId) => setEditForm(p => ({ ...p, city: value, selected_place_city_id: cityId || "" }))} required />
+                        <PlaceField value={editForm.city} selectedCityId={editForm.selected_place_city_id} onChange={(value, cityId) => setEditForm(p => ({ ...p, city: value, selected_place_city_id: cityId || "" }))} required />
                       </div>
                     </div>
                     <div>

@@ -2558,6 +2558,10 @@
     "unavailable": "Недоступний"
   },
   "Places": {
+    "confirmPlaceTitle": "Це ваш населений пункт?",
+    "confirmPlace": "Підтвердити: {place}",
+    "showAllPlaces": "Показати інші місця",
+    "confirmLater": "Місце можна підтвердити й пізніше під час редагування.",
     "countryUnassigned": "Країна не вказана",
     "location": "Місцезнаходження",
     "country": "Країна",

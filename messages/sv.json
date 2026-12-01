@@ -2558,6 +2558,10 @@
     "unavailable": "Inte tillgänglig"
   },
   "Places": {
+    "confirmPlaceTitle": "Är det här din ort?",
+    "confirmPlace": "Bekräfta: {place}",
+    "showAllPlaces": "Visa fler orter",
+    "confirmLater": "Du kan också bekräfta din ort senare när du redigerar.",
     "countryUnassigned": "Land ej angivet",
     "location": "Plats",
     "country": "Land",

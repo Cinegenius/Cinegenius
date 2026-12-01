@@ -2558,6 +2558,10 @@
     "unavailable": "Non disponibile"
   },
   "Places": {
+    "confirmPlaceTitle": "È questa la tua località?",
+    "confirmPlace": "Conferma: {place}",
+    "showAllPlaces": "Mostra altre località",
+    "confirmLater": "Puoi confermare la località anche in seguito, durante la modifica.",
     "countryUnassigned": "Paese non specificato",
     "location": "Località",
     "country": "Paese",

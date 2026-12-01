@@ -2558,6 +2558,10 @@
     "unavailable": "Niet beschikbaar"
   },
   "Places": {
+    "confirmPlaceTitle": "Is dit jouw plaats?",
+    "confirmPlace": "Bevestigen: {place}",
+    "showAllPlaces": "Meer plaatsen tonen",
+    "confirmLater": "Je kunt je plaats ook later tijdens het bewerken bevestigen.",
     "countryUnassigned": "Land niet opgegeven",
     "location": "Locatie",
     "country": "Land",

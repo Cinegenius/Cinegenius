@@ -2558,6 +2558,10 @@
     "unavailable": "Недоступен"
   },
   "Places": {
+    "confirmPlaceTitle": "Это ваш населённый пункт?",
+    "confirmPlace": "Подтвердить: {place}",
+    "showAllPlaces": "Показать другие места",
+    "confirmLater": "Место можно подтвердить и позже при редактировании.",
     "countryUnassigned": "Страна не указана",
     "location": "Местоположение",
     "country": "Страна",

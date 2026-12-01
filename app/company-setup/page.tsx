@@ -591,7 +591,7 @@ export default function CompanySetupPage() {
                       <input id="company-name" autoComplete="organization" value={name} onChange={(e) => setName(e.target.value)} placeholder={uiText("Ui.text_8a17fdf51500a7")} required className="w-full rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm focus:border-gold focus:outline-none" />
                     </Field>
                     <Field label={uiText("setup.copy12")} required>
-                      <PlaceField id="company-city" value={city} onChange={(value, cityId) => { setCity(value); setSelectedPlaceCityId(cityId || ""); }} required />
+                      <PlaceField id="company-city" value={city} selectedCityId={selectedPlaceCityId} onChange={(value, cityId) => { setCity(value); setSelectedPlaceCityId(cityId || ""); }} required />
                     </Field>
                     <fieldset className="space-y-3">
                       <legend className="text-sm font-medium text-text-primary">{uiText.rich("Ui.text_48ee398d531da5", { part1: chunks => (<span className="text-text-muted">{chunks}</span>) })}</legend>
@@ -722,7 +722,7 @@ export default function CompanySetupPage() {
               <Field label={uiText("Ui.text_7cc93b7395130c")} required>
                 <div className="flex items-center gap-2 bg-bg-secondary border border-border rounded-xl px-3.5 focus-within:border-gold transition-colors">
                   <MapPin size={15} className="text-text-muted shrink-0" />
-                  <PlaceField id="company-city" value={city} onChange={(value, cityId) => { setCity(value); setSelectedPlaceCityId(cityId || ""); }} required />
+                  <PlaceField id="company-city" value={city} selectedCityId={selectedPlaceCityId} onChange={(value, cityId) => { setCity(value); setSelectedPlaceCityId(cityId || ""); }} required />
                   {city && <CheckCircle size={15} className="text-success shrink-0" />}
                 </div>
               </Field>

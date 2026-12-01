@@ -2558,6 +2558,10 @@
     "unavailable": "사용 불가"
   },
   "Places": {
+    "confirmPlaceTitle": "이 지역이 맞나요?",
+    "confirmPlace": "확인: {place}",
+    "showAllPlaces": "다른 지역 보기",
+    "confirmLater": "나중에 수정할 때 지역을 확인할 수도 있습니다.",
     "countryUnassigned": "국가 미지정",
     "location": "위치",
     "country": "국가",

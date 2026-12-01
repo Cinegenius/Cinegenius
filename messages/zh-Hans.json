@@ -2558,6 +2558,10 @@
     "unavailable": "不可用"
   },
   "Places": {
+    "confirmPlaceTitle": "这是你所在的城市或城镇吗？",
+    "confirmPlace": "确认：{place}",
+    "showAllPlaces": "显示更多地点",
+    "confirmLater": "你也可以稍后在编辑时确认地点。",
     "countryUnassigned": "未指定国家",
     "location": "地点",
     "country": "国家",
