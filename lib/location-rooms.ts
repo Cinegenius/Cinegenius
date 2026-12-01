@@ -1,3 +1,4 @@
+import { ADDITIONAL_LOCATION_CATEGORIES } from "./location-categories";
 /** Shared stable room IDs from the existing location editor. Labels never become stored IDs. */
 export const LOCATION_ROOMS: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
   "Wohnen": [
@@ -120,11 +121,16 @@ const ROOM_LABEL_KEYS: Readonly<Record<string, string>> = {
 
 /** Resolve category-specific labels first; keep unknown or ambiguous legacy text intact. */
 export function locationRoomLabel(room: string, category: string, translate: (key: string) => string): string {
-  const categoryRooms = Object.hasOwn(LOCATION_ROOMS, category) ? LOCATION_ROOMS[category] : [];
+  const categoryRooms = locationRooms(category);
   const exact = categoryRooms.find(([id]) => id === room)?.[1];
   const candidates = exact ? [exact] : [...new Set(Object.values(LOCATION_ROOMS).flatMap(entries =>
     entries.filter(([id]) => id === room).map(([, label]) => label)))];
   if (candidates.length !== 1) return room;
   const label = candidates[0];
   return Object.hasOwn(ROOM_LABEL_KEYS, label) ? translate(ROOM_LABEL_KEYS[label]) : room;
+}
+
+/** New motives offer generic optional areas; old room IDs and custom values remain untouched. */
+export function locationRooms(category: string): readonly (readonly [string, string])[] {
+  return Object.hasOwn(LOCATION_ROOMS, category) ? LOCATION_ROOMS[category] : (ADDITIONAL_LOCATION_CATEGORIES.some(item => item.value === category) ? LOCATION_ROOMS.Speziallocation : []);
 }

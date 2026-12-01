@@ -1,4 +1,5 @@
 "use client";
+import { LOCATION_CATEGORIES } from "@/lib/location-categories";
 
 import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -36,7 +37,7 @@ export default function NativeSmartFilters({ groups, count, busy, failed = false
   const updateLocation = (patch: NonNullable<SearchBrowseFilters["location"]>) => update({ location: { ...location, ...patch } });
   const reset = () => { setResetEpoch(value=>value+1); onChange({ ...filters, hiddenAreas: [], hiddenWishes: [], departments: [], marketplace: [], bounds: null, placeLabel:"", browse: { version: 1 } }); };
   const choices = (field: "departments" | "marketplace" | "locationTypes" | "companyCategories" | "jobTypes", label: string, options: {value:string;label:string}[]) => <fieldset className="min-w-0"><legend className="sr-only">{label}</legend><NativeFilterChoices label={label} options={options} selected={browse[field] ?? []} onChange={value => update({ [field]: flip(browse[field], value) })} /></fieldset>;
-  const locationTypes = [...new Set(["Wohnen","Villa","Studio","Fotostudio","Büro","Industrie","Gastronomie","Natur","Speziallocation",...groups.flatMap(group => group.results.flatMap(result => result.facets?.locationType ? [result.facets.locationType] : [])),...(browse.locationTypes ?? [])])];
+  const locationTypes = [...new Set([...LOCATION_CATEGORIES.map(category => category.value),...groups.flatMap(group => group.results.flatMap(result => result.facets?.locationType ? [result.facets.locationType] : [])),...(browse.locationTypes ?? [])])];
   const active = AREAS.filter(area => !filters.hiddenAreas.includes(area));
   const section = (area:typeof AREAS[number],label:string,children:React.ReactNode,filtered:boolean) => <details data-smart-filter-area={area} open={active.length===1||filtered} className="border-b border-border pb-2"><summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold"><span className="min-w-0 flex-1">{t(`areas.${area}`)} · {label}</span><ChevronDown size={16} aria-hidden="true"/></summary>{children}</details>;
   const currentPlace = { country: browse.country ?? "", region: browse.region ?? "", city: browse.city ?? "" };

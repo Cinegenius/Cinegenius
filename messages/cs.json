@@ -232,7 +232,24 @@
     "jobPhotography": "Fotografie",
     "jobPhotographyDesc": "Móda, Produkt, Akce, Portrét",
     "jobPhotoPost": "Fotografická postprodukce",
-    "jobPhotoPostDesc": "Retuš, Zpracování obrazu"
+    "jobPhotoPostDesc": "Retuš, Zpracování obrazu",
+    "locationTypes": {
+      "hotel": "Hotely, riády a ubytování",
+      "historic": "Historické budovy a paláce",
+      "culture": "Kultura, divadla a muzea",
+      "education": "Školy a univerzity",
+      "medical": "Nemocnice a zdravotnická prostředí",
+      "sports": "Sport a volný čas",
+      "retail": "Obchody a tržiště",
+      "transport": "Doprava a infrastruktura",
+      "farm": "Farmy a zemědělství",
+      "water": "Pláže a vodní plochy",
+      "forest": "Lesy a parky",
+      "mountain": "Hory a skály",
+      "desert": "Pouště a duny",
+      "rooftop": "Střechy a terasy",
+      "vacant": "Prázdné budovy a zříceniny"
+    }
   },
   "common": {
     "viewAll": "Zobrazit vše",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX a praktické efekty",
       "studio": "Studio, jeviště a pozadí",
       "fahrzeuge": "Vozidla a mobilní jednotky",
-      "dienstleistungen": "Služby"
+      "dienstleistungen": "Služby",
+      "stunts": "Kaskadérství a akce"
     },
     "subcategories": {
       "licht-quellen": "Světla a svítidla",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Produkce a služby pro štáb",
       "dienstleistungen-postproduktion": "Postprodukce a obsah",
       "dienstleistungen-catering": "Catering a stravování štábu",
-      "dienstleistungen-sonstige": "Další služby"
+      "dienstleistungen-sonstige": "Další služby",
+      "stunts-matten": "Kaskadérské matrace a ochrana proti pádu",
+      "stunts-airbags": "Kaskadérské airbagy a záchytné systémy",
+      "stunts-rigging": "Kaskadérský rigging a lanové systémy",
+      "stunts-schutz": "Chrániče a ochranné vybavení",
+      "stunts-training": "Vybavení pro trénink a bojovou choreografii",
+      "stunts-requisiten": "Měkké a rozbitné kaskadérské rekvizity",
+      "stunts-other": "Další kaskadérské vybavení",
+      "dienstleistungen-stunts": "Kaskadérství a bojová choreografie",
+      "dienstleistungen-sfx": "Praktické efekty a pyrotechnika",
+      "dienstleistungen-locations": "Vyhledávání a správa lokací",
+      "dienstleistungen-transport": "Doprava a logistika natáčení",
+      "dienstleistungen-barrierefreiheit": "Titulky a audiopopis"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Je to tento projekt?",
     "notice": "Použijte prosím existující záznam místo opětovného vytvoření projektu.",
     "open": "Ano, otevřít tento projekt"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Produkční služby a fixeři",
+      "film-tv-studio": "Filmové a televizní studio",
+      "virtual-production": "Virtuální produkce",
+      "animationsstudio": "Animační studio",
+      "motion-design": "Pohyblivá grafika",
+      "setbau-dekorbau": "Stavba dekorací",
+      "sfx-pyrotechnik": "Speciální efekty a pyrotechnika",
+      "stunt-service": "Kaskadérské služby",
+      "produktionslogistik": "Produkční logistika",
+      "transportservice": "Dopravní služby",
+      "mobile-setversorgung": "Mobilní zázemí natáčení",
+      "schnittstudio": "Střihové studio",
+      "color-grading": "Barevné korekce",
+      "tonpostproduktion": "Zvuková postprodukce",
+      "synchronstudio": "Dabingové studio",
+      "untertitelung": "Titulkování",
+      "audiodeskription": "Audiopopis",
+      "filmverleih": "Filmová distribuce",
+      "filmvertrieb": "Mezinárodní prodej filmů"
+    },
+    "groups": {
+      "production": "Produkce",
+      "rental": "Půjčovny a technika",
+      "studios": "Studia a hudba",
+      "post": "Postprodukce",
+      "agencies": "Agentury",
+      "art": "Rekvizity, dekorace a efekty",
+      "services": "Zázemí a logistika",
+      "animals": "Filmová zvířata",
+      "distribution": "Distribuce a média",
+      "other": "Další oblasti"
+    },
+    "search": "Hledat firemní služby",
+    "selected": "Vybráno: {count}",
+    "empty": "Žádná shoda. Zkraťte hledání nebo vyberte „Ostatní“."
   }
 }

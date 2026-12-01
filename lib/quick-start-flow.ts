@@ -1,3 +1,4 @@
+import { LOCATION_CATEGORIES } from "./location-categories";
 import { isProfilePresentation, normalizeProfilePresentation, type ProfilePresentation } from "./profile-presentation";
 import { storedCurrency } from './currency';
 import { isOccupationForm, normalizeOccupationForm, type OccupationForm } from "./occupation-form";
@@ -108,15 +109,7 @@ export const QUICK_START_INTENT_LABELS: Record<QuickStartIntent, string> = {
 };
 
 export const QUICK_START_CATEGORIES = {
-  location: [
-    { label: "Wohnung oder Haus", value: "Wohnen", example: "Innenräume, Garten oder Terrasse" },
-    { label: "Café oder Gastronomie", value: "Gastronomie", example: "Café, Restaurant, Bar oder Küche" },
-    { label: "Büro oder Gewerberaum", value: "Büro", example: "Arbeitsräume, Laden oder Werkstatt" },
-    { label: "Außenfläche oder Grundstück", value: "Natur", example: "Hof, Garten, Feld oder freie Fläche" },
-    { label: "Filmstudio", value: "Studio", example: "Studio oder Produktionsfläche" },
-    { label: "Fotostudio", value: "Fotostudio", example: "Studio für Foto- und Videoaufnahmen" },
-    { label: "Etwas anderes", value: "Speziallocation", example: "Ein anderer passender Ort" },
-  ],
+  location: LOCATION_CATEGORIES.map(({value}) => ({label: value, value, example: value})),
   equipment: DEPARTMENTS.flatMap(department=>deptValues(department).map(value=>({value,label:department.groups.find(g=>g.id===value)?.label??department.label,example:department.label}))),
   company: COMPANY_CATEGORIES.map(({ label, id, examples }) => ({ label, value: id, example: examples })),
 } as const;

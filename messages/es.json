@@ -232,7 +232,24 @@
     "jobPhotography": "Fotografía",
     "jobPhotographyDesc": "Moda, Producto, Evento, Retrato",
     "jobPhotoPost": "Post-foto",
-    "jobPhotoPostDesc": "Retoque, Edición de Imagen"
+    "jobPhotoPostDesc": "Retoque, Edición de Imagen",
+    "locationTypes": {
+      "hotel": "Hoteles, riads y alojamiento",
+      "historic": "Edificios históricos y palacios",
+      "culture": "Cultura, teatros y museos",
+      "education": "Escuelas y universidades",
+      "medical": "Hospitales y entornos médicos",
+      "sports": "Deporte y ocio",
+      "retail": "Tiendas y mercados",
+      "transport": "Transporte e infraestructura",
+      "farm": "Granjas y agricultura",
+      "water": "Playas y cuerpos de agua",
+      "forest": "Bosques y parques",
+      "mountain": "Montañas y rocas",
+      "desert": "Desiertos y dunas",
+      "rooftop": "Azoteas y terrazas",
+      "vacant": "Edificios vacíos y ruinas"
+    }
   },
   "common": {
     "viewAll": "Ver todo",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX y efectos prácticos",
       "studio": "Estudio, escenario y fondos",
       "fahrzeuge": "Vehículos y unidades móviles",
-      "dienstleistungen": "Servicios"
+      "dienstleistungen": "Servicios",
+      "stunts": "Dobles y acción"
     },
     "subcategories": {
       "licht-quellen": "Focos y luminarias",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Producción y servicios para Crew",
       "dienstleistungen-postproduktion": "Posproducción y contenido",
       "dienstleistungen-catering": "Catering y alimentación del Crew",
-      "dienstleistungen-sonstige": "Otros servicios"
+      "dienstleistungen-sonstige": "Otros servicios",
+      "stunts-matten": "Colchonetas y protección contra caídas",
+      "stunts-airbags": "Airbags y sistemas de recepción para acrobacias",
+      "stunts-rigging": "Rigging y sistemas de cables para acrobacias",
+      "stunts-schutz": "Protecciones y equipo de seguridad",
+      "stunts-training": "Equipo de entrenamiento y coreografía de lucha",
+      "stunts-requisiten": "Utilería blanda y rompible para acrobacias",
+      "stunts-other": "Otros equipos de acrobacias",
+      "dienstleistungen-stunts": "Dobles de acción y coreografía de lucha",
+      "dienstleistungen-sfx": "Efectos prácticos y pirotecnia",
+      "dienstleistungen-locations": "Búsqueda y gestión de locaciones",
+      "dienstleistungen-transport": "Transporte y logística de rodaje",
+      "dienstleistungen-barrierefreiheit": "Subtítulos y audiodescripción"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "¿Es este el proyecto?",
     "notice": "Utiliza la entrada existente en lugar de crear el proyecto de nuevo.",
     "open": "Sí, abrir este proyecto"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Servicios de producción y fixers",
+      "film-tv-studio": "Estudio de cine y televisión",
+      "virtual-production": "Producción virtual",
+      "animationsstudio": "Estudio de animación",
+      "motion-design": "Diseño de movimiento",
+      "setbau-dekorbau": "Construcción de decorados",
+      "sfx-pyrotechnik": "Efectos especiales y pirotecnia",
+      "stunt-service": "Servicios de dobles de acción",
+      "produktionslogistik": "Logística de producción",
+      "transportservice": "Servicios de transporte",
+      "mobile-setversorgung": "Instalaciones móviles de rodaje",
+      "schnittstudio": "Estudio de montaje",
+      "color-grading": "Etalonaje",
+      "tonpostproduktion": "Posproducción de sonido",
+      "synchronstudio": "Estudio de doblaje",
+      "untertitelung": "Subtitulación",
+      "audiodeskription": "Audiodescripción",
+      "filmverleih": "Distribución cinematográfica",
+      "filmvertrieb": "Ventas internacionales de cine"
+    },
+    "groups": {
+      "production": "Producción",
+      "rental": "Alquiler y equipos",
+      "studios": "Estudios y música",
+      "post": "Posproducción",
+      "agencies": "Agencias",
+      "art": "Utilería, decorados y efectos",
+      "services": "Instalaciones y logística",
+      "animals": "Animales para cine",
+      "distribution": "Distribución y medios",
+      "other": "Otras áreas"
+    },
+    "search": "Buscar servicios de empresas",
+    "selected": "Seleccionados: {count}",
+    "empty": "No hay coincidencias. Acorta la búsqueda o elige «Otros»."
   }
 }

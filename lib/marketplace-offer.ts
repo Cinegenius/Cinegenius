@@ -12,6 +12,7 @@ export const MARKETPLACE_SPECS: Record<string, string[]> = {
   ton: ['connectors','channels','frequency'], video: ['connectors','formats','capacity','protocols'],
   kostuem: ['size','dimensions','era','material'], maske: ['dimensions','equipment','packaging','expiry'],
   requisiten: ['dimensions','weight','material','era'], produktion:['dimensions','weight','load','equipment'],
+  stunts: ['dimensions','weight','material','load','equipment'],
   catering: ['dimensions','capacity','power','equipment'], sfx: ['power','protocols','material'],
   studio: ['dimensions','material','equipment'], fahrzeuge: [],
 };

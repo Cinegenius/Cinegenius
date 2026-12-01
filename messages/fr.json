@@ -251,7 +251,24 @@
     "jobPhotography": "Photographie",
     "jobPhotographyDesc": "Mode, produit, événement, portrait",
     "jobPhotoPost": "Postproduction photo",
-    "jobPhotoPostDesc": "Retouche, traitement d’image"
+    "jobPhotoPostDesc": "Retouche, traitement d’image",
+    "locationTypes": {
+      "hotel": "Hôtels, riads et hébergements",
+      "historic": "Bâtiments historiques et palais",
+      "culture": "Culture, théâtres et musées",
+      "education": "Écoles et universités",
+      "medical": "Hôpitaux et lieux médicaux",
+      "sports": "Sport et loisirs",
+      "retail": "Commerces et marchés",
+      "transport": "Transports et infrastructures",
+      "farm": "Fermes et agriculture",
+      "water": "Plages et plans d’eau",
+      "forest": "Forêts et parcs",
+      "mountain": "Montagnes et rochers",
+      "desert": "Déserts et dunes",
+      "rooftop": "Toits et terrasses",
+      "vacant": "Bâtiments vacants et ruines"
+    }
   },
   "common": {
     "viewAll": "Voir tout",
@@ -1765,7 +1782,8 @@
       "sfx": "Effets spéciaux & pratiques",
       "studio": "Studio, scène & décors",
       "fahrzeuge": "Véhicules & unités mobiles",
-      "dienstleistungen": "Services"
+      "dienstleistungen": "Services",
+      "stunts": "Cascades et action"
     },
     "subcategories": {
       "licht-quellen": "Sources lumineuses et projecteurs",
@@ -1892,7 +1910,19 @@
       "studio-other": "Autres accessoires",
       "fahrzeuge-bild": "Véhicules image",
       "fahrzeuge-produktion": "Véhicules de production et transport",
-      "fahrzeuge-technik": "Véhicules lumière, machinerie, caméra et son"
+      "fahrzeuge-technik": "Véhicules lumière, machinerie, caméra et son",
+      "stunts-matten": "Matelas de cascade et protection antichute",
+      "stunts-airbags": "Airbags et systèmes de réception de cascade",
+      "stunts-rigging": "Rigging et systèmes de câbles pour cascades",
+      "stunts-schutz": "Protections et équipement de sécurité",
+      "stunts-training": "Matériel d’entraînement et de chorégraphie de combat",
+      "stunts-requisiten": "Accessoires souples et cassables de cascade",
+      "stunts-other": "Autres équipements de cascade",
+      "dienstleistungen-stunts": "Cascades et chorégraphie de combat",
+      "dienstleistungen-sfx": "Effets pratiques et pyrotechnie",
+      "dienstleistungen-locations": "Repérage et gestion des lieux de tournage",
+      "dienstleistungen-transport": "Transport et logistique de plateau",
+      "dienstleistungen-barrierefreiheit": "Sous-titres et audiodescription"
     }
   },
   "MarketplacePublishing": {
@@ -14313,5 +14343,43 @@
     "question": "Est-ce ce projet ?",
     "notice": "Utilisez la fiche existante au lieu de créer à nouveau le projet.",
     "open": "Oui, ouvrir ce projet"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Services de production et fixeurs",
+      "film-tv-studio": "Studio de cinéma et télévision",
+      "virtual-production": "Production virtuelle",
+      "animationsstudio": "Studio d’animation",
+      "motion-design": "Motion design",
+      "setbau-dekorbau": "Construction de décors",
+      "sfx-pyrotechnik": "Effets spéciaux et pyrotechnie",
+      "stunt-service": "Services de cascades",
+      "produktionslogistik": "Logistique de production",
+      "transportservice": "Services de transport",
+      "mobile-setversorgung": "Installations mobiles de tournage",
+      "schnittstudio": "Studio de montage",
+      "color-grading": "Étalonnage",
+      "tonpostproduktion": "Postproduction sonore",
+      "synchronstudio": "Studio de doublage",
+      "untertitelung": "Sous-titrage",
+      "audiodeskription": "Audiodescription",
+      "filmverleih": "Distribution de films",
+      "filmvertrieb": "Ventes internationales de films"
+    },
+    "groups": {
+      "production": "Production",
+      "rental": "Location et matériel",
+      "studios": "Studios et musique",
+      "post": "Postproduction",
+      "agencies": "Agences",
+      "art": "Accessoires, décors et effets",
+      "services": "Services et logistique",
+      "animals": "Animaux de cinéma",
+      "distribution": "Distribution et médias",
+      "other": "Autres domaines"
+    },
+    "search": "Rechercher des services d’entreprise",
+    "selected": "Sélectionnés : {count}",
+    "empty": "Aucun résultat. Raccourcissez la recherche ou choisissez « Autres »."
   }
 }

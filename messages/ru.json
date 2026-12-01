@@ -251,7 +251,24 @@
     "jobPhotography": "Фотография",
     "jobPhotographyDesc": "Мода, продукт, событие, портрет",
     "jobPhotoPost": "Фотообработка",
-    "jobPhotoPostDesc": "Ретушь, редактирование изображений"
+    "jobPhotoPostDesc": "Ретушь, редактирование изображений",
+    "locationTypes": {
+      "hotel": "Отели, риады и жильё",
+      "historic": "Исторические здания и дворцы",
+      "culture": "Культура, театры и музеи",
+      "education": "Школы и университеты",
+      "medical": "Больницы и медицинские объекты",
+      "sports": "Спорт и отдых",
+      "retail": "Магазины и рынки",
+      "transport": "Транспорт и инфраструктура",
+      "farm": "Фермы и сельское хозяйство",
+      "water": "Пляжи и водоёмы",
+      "forest": "Леса и парки",
+      "mountain": "Горы и скалы",
+      "desert": "Пустыни и дюны",
+      "rooftop": "Крыши и террасы",
+      "vacant": "Пустующие здания и руины"
+    }
   },
   "common": {
     "viewAll": "Показать все",
@@ -1778,7 +1795,8 @@
       "sfx": "Спецэффекты и практические эффекты",
       "studio": "Студия, сцена и фоны",
       "fahrzeuge": "Транспорт и мобильные блоки",
-      "dienstleistungen": "Услуги"
+      "dienstleistungen": "Услуги",
+      "stunts": "Каскадёры и экшен"
     },
     "subcategories": {
       "licht-quellen": "Осветительные приборы и светильники",
@@ -1905,7 +1923,19 @@
       "dienstleistungen-produktion": "Производство и услуги съёмочной группы",
       "dienstleistungen-postproduktion": "Постпродакшн и контент",
       "dienstleistungen-catering": "Кейтеринг для команды и питание",
-      "dienstleistungen-sonstige": "Прочие услуги"
+      "dienstleistungen-sonstige": "Прочие услуги",
+      "stunts-matten": "Каскадёрские маты и защита от падений",
+      "stunts-airbags": "Каскадёрские подушки и системы улавливания",
+      "stunts-rigging": "Каскадёрский риггинг и тросовые системы",
+      "stunts-schutz": "Протекторы и защитное снаряжение",
+      "stunts-training": "Оборудование для тренировок и постановки боёв",
+      "stunts-requisiten": "Мягкий и разрушаемый каскадёрский реквизит",
+      "stunts-other": "Другое каскадёрское оборудование",
+      "dienstleistungen-stunts": "Каскадёры и постановка боёв",
+      "dienstleistungen-sfx": "Практические эффекты и пиротехника",
+      "dienstleistungen-locations": "Поиск и сопровождение локаций",
+      "dienstleistungen-transport": "Транспорт и логистика площадки",
+      "dienstleistungen-barrierefreiheit": "Субтитры и тифлокомментирование"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Это тот проект?",
     "notice": "Используйте существующую запись вместо повторного создания проекта.",
     "open": "Да, открыть этот проект"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Производственные услуги и фиксеры",
+      "film-tv-studio": "Кино- и телестудия",
+      "virtual-production": "Виртуальное производство",
+      "animationsstudio": "Анимационная студия",
+      "motion-design": "Моушн-дизайн",
+      "setbau-dekorbau": "Строительство декораций",
+      "sfx-pyrotechnik": "Спецэффекты и пиротехника",
+      "stunt-service": "Каскадёрские услуги",
+      "produktionslogistik": "Производственная логистика",
+      "transportservice": "Транспортные услуги",
+      "mobile-setversorgung": "Мобильная инфраструктура площадки",
+      "schnittstudio": "Монтажная студия",
+      "color-grading": "Цветокоррекция",
+      "tonpostproduktion": "Постобработка звука",
+      "synchronstudio": "Студия дубляжа",
+      "untertitelung": "Субтитры",
+      "audiodeskription": "Тифлокомментирование",
+      "filmverleih": "Кинопрокат",
+      "filmvertrieb": "Международные продажи фильмов"
+    },
+    "groups": {
+      "production": "Производство",
+      "rental": "Аренда и техника",
+      "studios": "Студии и музыка",
+      "post": "Постпродакшн",
+      "agencies": "Агентства",
+      "art": "Реквизит, декорации и эффекты",
+      "services": "Обеспечение и логистика",
+      "animals": "Животные для кино",
+      "distribution": "Дистрибуция и медиа",
+      "other": "Другие направления"
+    },
+    "search": "Поиск услуг компаний",
+    "selected": "Выбрано: {count}",
+    "empty": "Ничего не найдено. Сократите запрос или выберите «Другое»."
   }
 }

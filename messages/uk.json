@@ -251,7 +251,24 @@
     "jobPhotography": "Фотографія",
     "jobPhotographyDesc": "Мода, продукт, події, портрет",
     "jobPhotoPost": "Фотообробка",
-    "jobPhotoPostDesc": "Ретуш, редагування зображень"
+    "jobPhotoPostDesc": "Ретуш, редагування зображень",
+    "locationTypes": {
+      "hotel": "Готелі, ріади й житло",
+      "historic": "Історичні будівлі й палаци",
+      "culture": "Культура, театри й музеї",
+      "education": "Школи й університети",
+      "medical": "Лікарні й медичні об’єкти",
+      "sports": "Спорт і відпочинок",
+      "retail": "Магазини й ринки",
+      "transport": "Транспорт та інфраструктура",
+      "farm": "Ферми й сільське господарство",
+      "water": "Пляжі й водойми",
+      "forest": "Ліси й парки",
+      "mountain": "Гори й скелі",
+      "desert": "Пустелі й дюни",
+      "rooftop": "Дахи й тераси",
+      "vacant": "Порожні будівлі й руїни"
+    }
   },
   "common": {
     "viewAll": "Переглянути всі",
@@ -1778,7 +1795,8 @@
       "sfx": "Спецефекти та практичні ефекти",
       "studio": "Студія, сцена та фони",
       "fahrzeuge": "Транспорт та мобільні блоки",
-      "dienstleistungen": "Послуги"
+      "dienstleistungen": "Послуги",
+      "stunts": "Каскадери й екшен"
     },
     "subcategories": {
       "licht-quellen": "Світильники та прилади",
@@ -1905,7 +1923,19 @@
       "dienstleistungen-produktion": "Виробництво та послуги знімальної групи",
       "dienstleistungen-postproduktion": "Постпродакшн і контент",
       "dienstleistungen-catering": "Кейтеринг для знімальної групи та їжа",
-      "dienstleistungen-sonstige": "Інші послуги"
+      "dienstleistungen-sonstige": "Інші послуги",
+      "stunts-matten": "Каскадерські мати й захист від падіння",
+      "stunts-airbags": "Каскадерські подушки й системи уловлювання",
+      "stunts-rigging": "Каскадерський ригінг і тросові системи",
+      "stunts-schutz": "Протектори й захисне спорядження",
+      "stunts-training": "Обладнання для тренувань і постановки боїв",
+      "stunts-requisiten": "М’який і руйнівний каскадерський реквізит",
+      "stunts-other": "Інше каскадерське обладнання",
+      "dienstleistungen-stunts": "Каскадери й постановка боїв",
+      "dienstleistungen-sfx": "Практичні ефекти й піротехніка",
+      "dienstleistungen-locations": "Пошук і супровід локацій",
+      "dienstleistungen-transport": "Транспорт і логістика майданчика",
+      "dienstleistungen-barrierefreiheit": "Субтитри й аудіодескрипція"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Це той проєкт?",
     "notice": "Скористайтеся наявним записом замість повторного створення проєкту.",
     "open": "Так, відкрити цей проєкт"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Виробничі послуги та фіксери",
+      "film-tv-studio": "Кіно- й телестудія",
+      "virtual-production": "Віртуальне виробництво",
+      "animationsstudio": "Анімаційна студія",
+      "motion-design": "Моушн-дизайн",
+      "setbau-dekorbau": "Будівництво декорацій",
+      "sfx-pyrotechnik": "Спецефекти та піротехніка",
+      "stunt-service": "Каскадерські послуги",
+      "produktionslogistik": "Виробнича логістика",
+      "transportservice": "Транспортні послуги",
+      "mobile-setversorgung": "Мобільна інфраструктура майданчика",
+      "schnittstudio": "Монтажна студія",
+      "color-grading": "Кольорокорекція",
+      "tonpostproduktion": "Постобробка звуку",
+      "synchronstudio": "Студія дубляжу",
+      "untertitelung": "Субтитрування",
+      "audiodeskription": "Аудіодескрипція",
+      "filmverleih": "Кінопрокат",
+      "filmvertrieb": "Міжнародні продажі фільмів"
+    },
+    "groups": {
+      "production": "Виробництво",
+      "rental": "Оренда й техніка",
+      "studios": "Студії та музика",
+      "post": "Постпродакшн",
+      "agencies": "Агенції",
+      "art": "Реквізит, декорації та ефекти",
+      "services": "Забезпечення й логістика",
+      "animals": "Тварини для кіно",
+      "distribution": "Дистрибуція та медіа",
+      "other": "Інші напрями"
+    },
+    "search": "Пошук послуг компаній",
+    "selected": "Вибрано: {count}",
+    "empty": "Нічого не знайдено. Скоротіть запит або виберіть «Інше»."
   }
 }

@@ -1,3 +1,4 @@
+import { LOCATION_CATEGORIES } from "./location-categories";
 import { isCurrencyCode, listingCurrency } from "./currency";
 import { placeKey, placeSearchMatches } from "./places/core";
 import { LOCATION_DETAIL_PARAMS, matchesLocationDetails, readLocationDetailFilters, type LocationDetailFilters } from "./location-browse-details";
@@ -15,7 +16,7 @@ export const DEFAULT_LOCATION_LANDING_FILTERS: LocationLandingFilters = Object.f
 
 const PARAMS = ["q", "cityText", "country", "region", "city", "type", "currency", "min", "max", "sort", "lage", "power", "instant", "verified", ...LOCATION_DETAIL_PARAMS] as const;
 const SORTS = new Set(["featured", "price-asc", "price-desc", "rating"]);
-const KNOWN_TYPES = ["Wohnen", "Villa", "Büro", "Industrie", "Natur", "Gastronomie", "Studio", "Fotostudio", "Speziallocation"];
+const KNOWN_TYPES = LOCATION_CATEGORIES.map(category => category.value);
 const textKey = (value: string) => value.normalize("NFKC").toLowerCase();
 
 function first(value: string | string[] | undefined): string {

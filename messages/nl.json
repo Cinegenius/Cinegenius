@@ -232,7 +232,24 @@
     "jobPhotography": "Fotografie",
     "jobPhotographyDesc": "Mode, product, evenement, portret",
     "jobPhotoPost": "Fotobewerking",
-    "jobPhotoPostDesc": "Retouche, beeldbewerking"
+    "jobPhotoPostDesc": "Retouche, beeldbewerking",
+    "locationTypes": {
+      "hotel": "Hotels, riads en accommodaties",
+      "historic": "Historische gebouwen en paleizen",
+      "culture": "Cultuur, theaters en musea",
+      "education": "Scholen en universiteiten",
+      "medical": "Ziekenhuizen en medische locaties",
+      "sports": "Sport en vrije tijd",
+      "retail": "Winkels en markten",
+      "transport": "Vervoer en infrastructuur",
+      "farm": "Boerderijen en landbouw",
+      "water": "Stranden en wateren",
+      "forest": "Bossen en parken",
+      "mountain": "Bergen en rotsen",
+      "desert": "Woestijnen en duinen",
+      "rooftop": "Daken en terrassen",
+      "vacant": "Leegstaande gebouwen en ruïnes"
+    }
   },
   "common": {
     "viewAll": "Alles bekijken",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX en praktische effecten",
       "studio": "Studio, podium en achtergronden",
       "fahrzeuge": "Voertuigen en mobiele units",
-      "dienstleistungen": "Diensten"
+      "dienstleistungen": "Diensten",
+      "stunts": "Stunts en actie"
     },
     "subcategories": {
       "licht-quellen": "Schijnwerpers en lampen",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Productie en crewdiensten",
       "dienstleistungen-postproduktion": "Postproductie en content",
       "dienstleistungen-catering": "Crewcatering en maaltijden",
-      "dienstleistungen-sonstige": "Overige diensten"
+      "dienstleistungen-sonstige": "Overige diensten",
+      "stunts-matten": "Stuntmatten en valbescherming",
+      "stunts-airbags": "Stuntairbags en opvangsystemen",
+      "stunts-rigging": "Stuntrigging en kabelsystemen",
+      "stunts-schutz": "Beschermers en veiligheidsuitrusting",
+      "stunts-training": "Trainings- en vechtchoreografie-uitrusting",
+      "stunts-requisiten": "Zachte stunt- en breekrekwisieten",
+      "stunts-other": "Overige stuntuitrusting",
+      "dienstleistungen-stunts": "Stunts en vechtchoreografie",
+      "dienstleistungen-sfx": "Praktische effecten en pyrotechniek",
+      "dienstleistungen-locations": "Locatiescouting en locatiebeheer",
+      "dienstleistungen-transport": "Transport en setlogistiek",
+      "dienstleistungen-barrierefreiheit": "Ondertitels en audiodescriptie"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Is dit het project?",
     "notice": "Gebruik de bestaande vermelding in plaats van het project opnieuw aan te maken.",
     "open": "Ja, dit project openen"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Productieservice en fixers",
+      "film-tv-studio": "Film- en tv-studio",
+      "virtual-production": "Virtuele productie",
+      "animationsstudio": "Animatiestudio",
+      "motion-design": "Motion design",
+      "setbau-dekorbau": "Decorbouw",
+      "sfx-pyrotechnik": "Speciale effecten en pyrotechniek",
+      "stunt-service": "Stuntdiensten",
+      "produktionslogistik": "Productielogistiek",
+      "transportservice": "Transportservice",
+      "mobile-setversorgung": "Mobiele setvoorzieningen",
+      "schnittstudio": "Montagestudio",
+      "color-grading": "Kleurcorrectie",
+      "tonpostproduktion": "Audiopostproductie",
+      "synchronstudio": "Nasynchronisatiestudio",
+      "untertitelung": "Ondertiteling",
+      "audiodeskription": "Audiodescriptie",
+      "filmverleih": "Filmdistributie",
+      "filmvertrieb": "Internationale filmverkoop"
+    },
+    "groups": {
+      "production": "Productie",
+      "rental": "Verhuur en techniek",
+      "studios": "Studio’s en muziek",
+      "post": "Postproductie",
+      "agencies": "Bureaus",
+      "art": "Rekwisieten, decors en effecten",
+      "services": "Voorzieningen en logistiek",
+      "animals": "Filmdieren",
+      "distribution": "Distributie en media",
+      "other": "Overige gebieden"
+    },
+    "search": "Bedrijfsdiensten zoeken",
+    "selected": "Geselecteerd: {count}",
+    "empty": "Geen resultaten. Zoek korter of kies ‘Overige’."
   }
 }

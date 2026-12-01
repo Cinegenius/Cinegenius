@@ -5,6 +5,7 @@ import GenieWritingAssistant from "@/components/GenieWritingAssistant";
 
 import { placeInputValue } from "@/lib/places/core";
 
+import CompanyCategoryPicker from "@/components/CompanyCategoryPicker";
 import PlaceField from "@/components/PlaceField";
 import ContentUsageNotice from "@/components/ContentUsageNotice";
 import { useFormRouter as useRouter } from "@/lib/use-form-router";
@@ -155,7 +156,6 @@ export default function CompanySetupPage() {
 
   // Categories
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [animalDetails, setAnimalDetails] = useState(() => normalizeAnimalCompanyDetails(null));
   const [cateringDetails, setCateringDetails] = useState<CateringCompanyDetails>(EMPTY_CATERING_COMPANY_DETAILS);
 
@@ -595,12 +595,7 @@ export default function CompanySetupPage() {
                     </Field>
                     <fieldset className="space-y-3">
                       <legend className="text-sm font-medium text-text-primary">{uiText.rich("Ui.text_48ee398d531da5", { part1: chunks => (<span className="text-text-muted">{chunks}</span>) })}</legend>
-                      <div className="flex flex-wrap gap-2">
-                        {COMPANY_CATEGORIES.map((category) => {
-                          const active = selectedCategories.includes(category.id);
-                          return <button key={category.id} type="button" aria-pressed={active} onClick={() => toggleCategory(category.id)} className={`min-h-11 rounded-full border px-3 py-2 text-sm transition-colors ${active ? "border-gold/50 bg-gold/10 text-gold" : "border-border bg-bg-secondary text-text-secondary hover:border-gold/40"}`}>{categoryLabel(category.id, category.label)}</button>;
-                        })}
-                      </div>
+                      <CompanyCategoryPicker value={selectedCategories} onToggle={toggleCategory} label={categoryLabel} />
                       <p className="text-xs text-text-muted">{uiText("Ui.text_e80e3f0d7810bd")}</p>
                     </fieldset>
                     {isAnimalCompany(selectedCategories) && <AnimalCompanyFields value={animalDetails} onChange={setAnimalDetails} />}
@@ -733,54 +728,7 @@ export default function CompanySetupPage() {
               <SectionDivider label={uiText("Ui.text_055b8f9b9e5064")} />
               <p className="text-xs text-text-muted">{uiText("Ui.text_26c907eca66660")}</p>
 
-              {selectedCategories.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 p-3 bg-gold/5 border border-gold/20 rounded-xl">
-                  {selectedCategories.map((id) => {
-                    const cat = COMPANY_CATEGORIES.find((c) => c.id === id);
-                    if (!cat) return null;
-                    return (
-                      <span key={id} className={`flex items-center gap-1 px-2.5 py-1 ${cat.bg} text-xs ${cat.color} rounded-full font-medium border`}>
-                        {categoryLabel(cat.id, cat.label)}
-                        <button type="button" onClick={() => toggleCategory(id)} className="hover:opacity-70 ml-0.5">
-                          <X size={10} />
-                        </button>
-                      </span>
-                    );
-                  })}
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setCategoriesOpen((o) => !o)}
-                className="w-full flex items-center justify-between px-4 py-3 bg-bg-secondary border border-border rounded-xl hover:border-gold transition-colors text-left"
-              >{uiText.rich("Ui.text_8a85a55073893e", { part1: chunks => (<span className="text-sm text-text-secondary">{chunks}</span>), value2: () => (categoriesOpen ? <ChevronUp size={15} className="text-text-muted" /> : <ChevronDown size={15} className="text-text-muted" />) })}</button>
-
-              {categoriesOpen && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-3 bg-bg-elevated border border-border rounded-xl">
-                  {COMPANY_CATEGORIES.map((cat) => {
-                    const isSelected = selectedCategories.includes(cat.id);
-                    return (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        onClick={() => toggleCategory(cat.id)}
-                        className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition-all border text-left ${
-                          isSelected
-                            ? `${cat.bg} ${cat.color} border-current`
-                            : "border-border text-text-secondary hover:border-border-hover hover:text-text-primary"
-                        }`}
-                      >
-                        <div>
-                          <div className="font-semibold">{categoryLabel(cat.id, cat.label)}</div>
-                          <div className="text-[10px] opacity-70 mt-0.5">{isAnimalCompany([cat.id]) ? animals("description") : taxonomyLabel(cat.examples, uiText)}</div>
-                        </div>
-                        {isSelected && <CheckCircle size={13} className="shrink-0 ml-2" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
+              <CompanyCategoryPicker value={selectedCategories} onToggle={toggleCategory} label={categoryLabel} />
               {isAnimalCompany(selectedCategories) && <AnimalCompanyFields value={animalDetails} onChange={setAnimalDetails} />}
               {selectedCategories.includes(SAFETY_MEDICAL_COMPANY_CATEGORY_ID) && <SafetyMedicalServiceFields value={services} onChange={setServices} />}
               {selectedCategories.includes(CATERING_COMPANY_CATEGORY.id) && <>

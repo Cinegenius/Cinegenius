@@ -1,4 +1,5 @@
 "use client";
+import { LOCATION_CATEGORIES } from "@/lib/location-categories";
 import { fetchSetup } from "@/lib/setup-fetch";
 import { storedCurrency } from "@/lib/currency";
 import CurrencySelect from "@/components/CurrencySelect";
@@ -54,17 +55,7 @@ const initial: Draft = {
 
 function getLocalizedOptions(translate: (key: string) => string): Record<Kind, { label: string; category: string; help: string }[]> {
   return ({
-  location: [
-    { label: translate("Ui.text_24e4df32fb5119"), category: "Wohnen", help: translate("Ui.text_5e8a4235aba343") },
-    { label: translate("Ui.text_cd7d5c905a64e2"), category: "Villa", help: translate("Ui.text_1a2d31d6b1a779") },
-    { label: translate("Ui.text_a5328f2bbf0e12"), category: "Gastronomie", help: translate("Ui.text_703786d2214e4c") },
-    { label: translate("Ui.text_9534867a47e416"), category: "Büro", help: translate("Ui.text_20a2c51597fc0f") },
-    { label: translate("Ui.text_add8b805ff44bc"), category: "Industrie", help: translate("Ui.text_4dffe3e7ddd4fe") },
-    { label: translate("Ui.text_302fbc18a9fd1c"), category: "Natur", help: translate("Ui.text_457345fc538608") },
-    { label: translate("menu.locFilmStudio"), category: "Studio", help: translate("Ui.text_3d07274566dd50") },
-    { label: translate("menu.locPhotoStudio"), category: "Fotostudio", help: translate("Ui.text_c33df18f459bc1") },
-    { label: translate("Ui.text_472b1cc732230e"), category: "Speziallocation", help: translate("Ui.text_a38760b45e28b7") },
-  ],
+  location: LOCATION_CATEGORIES.map(({value, messageKey}) => ({label: translate(`menu.${messageKey}`), category: value, help: ""})),
   equipment: [
     { label: translate("Ui.text_cc36de65a905b5"), category: "Kameraequipment", help: translate("Ui.text_c0c1f544a7969d") },
     { label: translate("menu.crewLight"), category: "Lichttechnik", help: translate("Ui.text_b6b4189873e361") },

@@ -251,7 +251,24 @@
     "jobPhotography": "Fotografia",
     "jobPhotographyDesc": "Moda, produto, evento, retrato",
     "jobPhotoPost": "Pós-produção fotográfica",
-    "jobPhotoPostDesc": "Retoque, edição de imagem"
+    "jobPhotoPostDesc": "Retoque, edição de imagem",
+    "locationTypes": {
+      "hotel": "Hotéis, riads e alojamento",
+      "historic": "Edifícios históricos e palácios",
+      "culture": "Cultura, teatros e museus",
+      "education": "Escolas e universidades",
+      "medical": "Hospitais e espaços médicos",
+      "sports": "Desporto e lazer",
+      "retail": "Lojas e mercados",
+      "transport": "Transportes e infraestruturas",
+      "farm": "Quintas e agricultura",
+      "water": "Praias e massas de água",
+      "forest": "Florestas e parques",
+      "mountain": "Montanhas e rochas",
+      "desert": "Desertos e dunas",
+      "rooftop": "Coberturas e terraços",
+      "vacant": "Edifícios devolutos e ruínas"
+    }
   },
   "common": {
     "viewAll": "Ver tudo",
@@ -1778,7 +1795,8 @@
       "sfx": "SFX e efeitos práticos",
       "studio": "Estúdio, palco e fundos",
       "fahrzeuge": "Veículos e unidades móveis",
-      "dienstleistungen": "Serviços"
+      "dienstleistungen": "Serviços",
+      "stunts": "Duplos e ação"
     },
     "subcategories": {
       "licht-quellen": "Luzes e acessórios",
@@ -1905,7 +1923,19 @@
       "studio-other": "Outros acessórios",
       "fahrzeuge-bild": "Veículos de imagem",
       "fahrzeuge-produktion": "Veículos de produção e transporte",
-      "fahrzeuge-technik": "Veículos de iluminação, grip, câmara e som"
+      "fahrzeuge-technik": "Veículos de iluminação, grip, câmara e som",
+      "stunts-matten": "Colchões de quedas e proteção",
+      "stunts-airbags": "Airbags e sistemas de receção para duplos",
+      "stunts-rigging": "Rigging e sistemas de cabos para duplos",
+      "stunts-schutz": "Proteções e equipamento de segurança",
+      "stunts-training": "Equipamento de treino e coreografia de luta",
+      "stunts-requisiten": "Adereços macios e quebráveis para duplos",
+      "stunts-other": "Outro equipamento para duplos",
+      "dienstleistungen-stunts": "Duplos e coreografia de luta",
+      "dienstleistungen-sfx": "Efeitos práticos e pirotecnia",
+      "dienstleistungen-locations": "Pesquisa e gestão de locais de rodagem",
+      "dienstleistungen-transport": "Transporte e logística de rodagem",
+      "dienstleistungen-barrierefreiheit": "Legendas e audiodescrição"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "É este o projeto?",
     "notice": "Utiliza o registo existente em vez de criar o projeto novamente.",
     "open": "Sim, abrir este projeto"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Serviços de produção e fixers",
+      "film-tv-studio": "Estúdio de cinema e televisão",
+      "virtual-production": "Produção virtual",
+      "animationsstudio": "Estúdio de animação",
+      "motion-design": "Motion design",
+      "setbau-dekorbau": "Construção de cenários",
+      "sfx-pyrotechnik": "Efeitos especiais e pirotecnia",
+      "stunt-service": "Serviços de duplos",
+      "produktionslogistik": "Logística de produção",
+      "transportservice": "Serviços de transporte",
+      "mobile-setversorgung": "Instalações móveis de rodagem",
+      "schnittstudio": "Estúdio de montagem",
+      "color-grading": "Correção de cor",
+      "tonpostproduktion": "Pós-produção de som",
+      "synchronstudio": "Estúdio de dobragem",
+      "untertitelung": "Legendagem",
+      "audiodeskription": "Audiodescrição",
+      "filmverleih": "Distribuição cinematográfica",
+      "filmvertrieb": "Vendas internacionais de filmes"
+    },
+    "groups": {
+      "production": "Produção",
+      "rental": "Aluguer e equipamento",
+      "studios": "Estúdios e música",
+      "post": "Pós-produção",
+      "agencies": "Agências",
+      "art": "Adereços, cenários e efeitos",
+      "services": "Serviços e logística",
+      "animals": "Animais para cinema",
+      "distribution": "Distribuição e media",
+      "other": "Outras áreas"
+    },
+    "search": "Pesquisar serviços de empresas",
+    "selected": "Selecionados: {count}",
+    "empty": "Sem resultados. Encurte a pesquisa ou escolha «Outros»."
   }
 }

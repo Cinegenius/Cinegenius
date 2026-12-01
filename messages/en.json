@@ -232,7 +232,24 @@
     "jobPhotography": "Photography",
     "jobPhotographyDesc": "Fashion, product, event, portrait",
     "jobPhotoPost": "Photo post",
-    "jobPhotoPostDesc": "Retouching, image editing"
+    "jobPhotoPostDesc": "Retouching, image editing",
+    "locationTypes": {
+      "hotel": "Hotels, riads & accommodation",
+      "historic": "Historic buildings & palaces",
+      "culture": "Culture, theatres & museums",
+      "education": "Schools & universities",
+      "medical": "Hospitals & medical settings",
+      "sports": "Sports & leisure",
+      "retail": "Shops & markets",
+      "transport": "Transport & infrastructure",
+      "farm": "Farms & agriculture",
+      "water": "Beaches & bodies of water",
+      "forest": "Forests & parks",
+      "mountain": "Mountains & rocks",
+      "desert": "Deserts & dunes",
+      "rooftop": "Rooftops & terraces",
+      "vacant": "Vacant buildings & ruins"
+    }
   },
   "common": {
     "viewAll": "View all",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX & practical effects",
       "studio": "Studio, stage & backgrounds",
       "fahrzeuge": "Vehicles & mobile units",
-      "dienstleistungen": "Services"
+      "dienstleistungen": "Services",
+      "stunts": "Stunts & action"
     },
     "subcategories": {
       "licht-quellen": "Lights and fixtures",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Production & crew services",
       "dienstleistungen-postproduktion": "Post-production & content",
       "dienstleistungen-catering": "Crew catering & food",
-      "dienstleistungen-sonstige": "Other services"
+      "dienstleistungen-sonstige": "Other services",
+      "stunts-matten": "Stunt mats & fall protection",
+      "stunts-airbags": "Stunt airbags & catch systems",
+      "stunts-rigging": "Stunt rigging & wire systems",
+      "stunts-schutz": "Pads & protective equipment",
+      "stunts-training": "Training & fight choreography equipment",
+      "stunts-requisiten": "Soft stunt & breakaway props",
+      "stunts-other": "Other stunt equipment",
+      "dienstleistungen-stunts": "Stunts & fight choreography",
+      "dienstleistungen-sfx": "Practical effects & pyrotechnics",
+      "dienstleistungen-locations": "Location scouting & management",
+      "dienstleistungen-transport": "Transport & set logistics",
+      "dienstleistungen-barrierefreiheit": "Subtitles & audio description"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Is this the project?",
     "notice": "Please use the existing entry instead of creating the project again.",
     "open": "Yes, open this project"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Production services & fixers",
+      "film-tv-studio": "Film & TV studio",
+      "virtual-production": "Virtual production",
+      "animationsstudio": "Animation studio",
+      "motion-design": "Motion design",
+      "setbau-dekorbau": "Set construction",
+      "sfx-pyrotechnik": "SFX & pyrotechnics",
+      "stunt-service": "Stunt services",
+      "produktionslogistik": "Production logistics",
+      "transportservice": "Transport services",
+      "mobile-setversorgung": "Mobile set facilities",
+      "schnittstudio": "Editing studio",
+      "color-grading": "Color grading",
+      "tonpostproduktion": "Audio postproduction",
+      "synchronstudio": "Dubbing studio",
+      "untertitelung": "Subtitling",
+      "audiodeskription": "Audio description",
+      "filmverleih": "Film distribution",
+      "filmvertrieb": "International film sales"
+    },
+    "groups": {
+      "production": "Production",
+      "rental": "Rental & equipment",
+      "studios": "Studios & music",
+      "post": "Postproduction",
+      "agencies": "Agencies",
+      "art": "Props, sets & effects",
+      "services": "Facilities & logistics",
+      "animals": "Film animals",
+      "distribution": "Distribution & media",
+      "other": "Other areas"
+    },
+    "search": "Search company services",
+    "selected": "Selected: {count}",
+    "empty": "No matching area. Try a shorter search or choose “Other”."
   }
 }

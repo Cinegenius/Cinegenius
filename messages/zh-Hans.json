@@ -251,7 +251,24 @@
     "jobPhotography": "摄影",
     "jobPhotographyDesc": "时尚，产品，活动，肖像",
     "jobPhotoPost": "照片后期",
-    "jobPhotoPostDesc": "修图，图像编辑"
+    "jobPhotoPostDesc": "修图，图像编辑",
+    "locationTypes": {
+      "hotel": "酒店、里亚德庭院旅馆与住宿",
+      "historic": "历史建筑与宫殿",
+      "culture": "文化场所、剧院与博物馆",
+      "education": "学校与大学",
+      "medical": "医院与医疗场所",
+      "sports": "体育与休闲",
+      "retail": "商店与市场",
+      "transport": "交通与基础设施",
+      "farm": "农场与农业",
+      "water": "海滩与水域",
+      "forest": "森林与公园",
+      "mountain": "山地与岩石",
+      "desert": "沙漠与沙丘",
+      "rooftop": "屋顶与露台",
+      "vacant": "空置建筑与遗址"
+    }
   },
   "common": {
     "viewAll": "查看全部",
@@ -1778,7 +1795,8 @@
       "sfx": "特效与实景效果",
       "studio": "摄影棚、舞台与背景",
       "fahrzeuge": "车辆与移动单元",
-      "dienstleistungen": "服务"
+      "dienstleistungen": "服务",
+      "stunts": "特技与动作"
     },
     "subcategories": {
       "licht-quellen": "灯具与光源",
@@ -1905,7 +1923,19 @@
       "dienstleistungen-produktion": "制片与剧组服务",
       "dienstleistungen-postproduktion": "后期制作与内容",
       "dienstleistungen-catering": "剧组餐饮与食品",
-      "dienstleistungen-sonstige": "其他服务"
+      "dienstleistungen-sonstige": "其他服务",
+      "stunts-matten": "特技垫与防坠落保护",
+      "stunts-airbags": "特技气垫与承接系统",
+      "stunts-rigging": "特技吊挂与钢丝系统",
+      "stunts-schutz": "护具与防护装备",
+      "stunts-training": "训练与动作编排器材",
+      "stunts-requisiten": "软质特技道具与易碎道具",
+      "stunts-other": "其他特技器材",
+      "dienstleistungen-stunts": "特技与打斗编排",
+      "dienstleistungen-sfx": "实景特效与烟火",
+      "dienstleistungen-locations": "选景与场地管理",
+      "dienstleistungen-transport": "运输与片场后勤",
+      "dienstleistungen-barrierefreiheit": "字幕与口述影像"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "是这个项目吗？",
     "notice": "请使用现有条目，不要重复创建项目。",
     "open": "是，打开此项目"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "制片服务与当地协调",
+      "film-tv-studio": "影视摄影棚",
+      "virtual-production": "虚拟制作",
+      "animationsstudio": "动画工作室",
+      "motion-design": "动态图形设计",
+      "setbau-dekorbau": "布景搭建",
+      "sfx-pyrotechnik": "实景特效与烟火",
+      "stunt-service": "特技服务",
+      "produktionslogistik": "制片后勤",
+      "transportservice": "运输服务",
+      "mobile-setversorgung": "移动拍摄配套设施",
+      "schnittstudio": "剪辑工作室",
+      "color-grading": "调色",
+      "tonpostproduktion": "声音后期",
+      "synchronstudio": "配音工作室",
+      "untertitelung": "字幕制作",
+      "audiodeskription": "口述影像",
+      "filmverleih": "电影发行",
+      "filmvertrieb": "国际电影销售"
+    },
+    "groups": {
+      "production": "制片",
+      "rental": "器材租赁与技术",
+      "studios": "摄影棚与音乐",
+      "post": "后期制作",
+      "agencies": "经纪与代理",
+      "art": "道具、布景与特效",
+      "services": "配套服务与后勤",
+      "animals": "影视动物",
+      "distribution": "发行与媒体",
+      "other": "其他领域"
+    },
+    "search": "搜索公司服务",
+    "selected": "已选：{count}",
+    "empty": "没有匹配的领域。请缩短搜索词或选择“其他”。"
   }
 }

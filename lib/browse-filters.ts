@@ -1,3 +1,4 @@
+import { LOCATION_CATEGORIES } from "./location-categories";
 import { departments } from './departments';
 import { selectedCrewOccupations } from './crew-occupations';
 import { DEPARTMENTS, marketplaceCategory } from './marketplaceCategories';
@@ -20,7 +21,7 @@ export type SearchBrowseFilters = {
 };
 export type PublicBrowseFacets = { departments?: string[]; marketplace?: string; locationType?: string; companyCategories?: string[]; jobType?: string; projectType?: string;
   place?: { country: string; region: string; city: string; cityName: string; regionName: string } };
-export const BROWSE_LOCATION_TYPES = ['Wohnen', 'Villa', 'Büro', 'Industrie', 'Natur', 'Gastronomie', 'Studio', 'Fotostudio', 'Speziallocation'] as const;
+export const BROWSE_LOCATION_TYPES = LOCATION_CATEGORIES.map(category => category.value);
 export const BROWSE_PROJECT_TYPES = ['Spielfilm', 'Kurzfilm', 'Serie', 'Werbung', 'Musikvideo', 'Dokumentation'] as const;
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const keys = (v: Record<string, unknown>, allowed: readonly string[]) => Object.keys(v).every(k => allowed.includes(k));

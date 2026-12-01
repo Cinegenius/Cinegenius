@@ -251,7 +251,24 @@
     "jobPhotography": "写真撮影",
     "jobPhotographyDesc": "ファッション、商品、イベント、ポートレート",
     "jobPhotoPost": "写真編集",
-    "jobPhotoPostDesc": "レタッチ、画像編集"
+    "jobPhotoPostDesc": "レタッチ、画像編集",
+    "locationTypes": {
+      "hotel": "ホテル・リヤド・宿泊施設",
+      "historic": "歴史的建造物・宮殿",
+      "culture": "文化施設・劇場・博物館",
+      "education": "学校・大学",
+      "medical": "病院・医療施設",
+      "sports": "スポーツ・レジャー",
+      "retail": "店舗・市場",
+      "transport": "交通・インフラ",
+      "farm": "農場・農業",
+      "water": "海岸・水辺",
+      "forest": "森林・公園",
+      "mountain": "山・岩場",
+      "desert": "砂漠・砂丘",
+      "rooftop": "屋上・テラス",
+      "vacant": "空き建物・廃墟"
+    }
   },
   "common": {
     "postJob": "求人を掲載する",
@@ -1778,7 +1795,8 @@
       "sfx": "特殊効果＆実践効果",
       "studio": "スタジオ、ステージ＆背景",
       "fahrzeuge": "車両＆移動ユニット",
-      "dienstleistungen": "サービス"
+      "dienstleistungen": "サービス",
+      "stunts": "スタント・アクション"
     },
     "subcategories": {
       "licht-quellen": "ライト＆照明器具",
@@ -1905,7 +1923,19 @@
       "dienstleistungen-produktion": "制作・クルーサービス",
       "dienstleistungen-postproduktion": "ポストプロダクション・コンテンツ",
       "dienstleistungen-catering": "クルーケータリング・食事",
-      "dienstleistungen-sonstige": "その他のサービス"
+      "dienstleistungen-sonstige": "その他のサービス",
+      "stunts-matten": "スタントマット・落下保護",
+      "stunts-airbags": "スタント用エアバッグ・着地システム",
+      "stunts-rigging": "スタントリギング・ワイヤーシステム",
+      "stunts-schutz": "プロテクター・保護具",
+      "stunts-training": "トレーニング・殺陣用機材",
+      "stunts-requisiten": "軟質スタント小道具・壊れ物小道具",
+      "stunts-other": "その他のスタント機材",
+      "dienstleistungen-stunts": "スタント・殺陣",
+      "dienstleistungen-sfx": "実写特殊効果・火薬効果",
+      "dienstleistungen-locations": "ロケハン・ロケ地管理",
+      "dienstleistungen-transport": "輸送・撮影物流",
+      "dienstleistungen-barrierefreiheit": "字幕・音声ガイド"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "このプロジェクトですか？",
     "notice": "プロジェクトを重複して作成せず、既存の項目をご利用ください。",
     "open": "はい、このプロジェクトを開く"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "制作サービス・フィクサー",
+      "film-tv-studio": "映画・テレビスタジオ",
+      "virtual-production": "バーチャルプロダクション",
+      "animationsstudio": "アニメーションスタジオ",
+      "motion-design": "モーションデザイン",
+      "setbau-dekorbau": "美術セット施工",
+      "sfx-pyrotechnik": "特殊効果・火薬効果",
+      "stunt-service": "スタントサービス",
+      "produktionslogistik": "制作ロジスティクス",
+      "transportservice": "輸送サービス",
+      "mobile-setversorgung": "移動式撮影設備",
+      "schnittstudio": "編集スタジオ",
+      "color-grading": "カラーグレーディング",
+      "tonpostproduktion": "音声ポストプロダクション",
+      "synchronstudio": "吹替スタジオ",
+      "untertitelung": "字幕制作",
+      "audiodeskription": "音声ガイド",
+      "filmverleih": "映画配給",
+      "filmvertrieb": "海外映画セールス"
+    },
+    "groups": {
+      "production": "制作",
+      "rental": "機材レンタル・技術",
+      "studios": "スタジオ・音楽",
+      "post": "ポストプロダクション",
+      "agencies": "エージェンシー",
+      "art": "小道具・セット・特殊効果",
+      "services": "設備・ロジスティクス",
+      "animals": "撮影用動物",
+      "distribution": "配給・メディア",
+      "other": "その他の分野"
+    },
+    "search": "企業のサービスを検索",
+    "selected": "選択済み：{count}",
+    "empty": "該当する分野がありません。検索語を短くするか「その他」を選んでください。"
   }
 }

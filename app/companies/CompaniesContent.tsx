@@ -3,7 +3,7 @@ import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
 import { matchesBrowsePlace } from "@/lib/browse-radius";
 import { useNativeBrowseRadius } from "@/lib/use-native-browse-radius";
-import { companyMatchesService } from "@/lib/company-service-filter";
+import { companyMatchesService, canonicalCompanyServiceIds } from "@/lib/company-service-filter";
 import BrowseGeography from "@/components/BrowseGeography";
 import { prioritizeGeographically } from "@/lib/browse-geography";
 import { useBrowseGeography } from "@/lib/use-browse-geography";
@@ -25,7 +25,7 @@ import { useViewState } from "@/lib/use-view-state";
 import CompanyLogo from "@/components/CompanyLogo";
 import MobileBrowseControls,{ type BrowseChip } from "@/components/MobileBrowseControls";
 import { CATERING_COMPANY_CATEGORY,getCateringCompanySearchTerms,normalizeCateringCompanyDetails } from "@/lib/catering-taxonomy";
-import { COMPANY_CATEGORIES,COMPANY_CATEGORY_BY_ID } from "@/lib/companyCategories";
+import { COMPANY_CATEGORIES,COMPANY_CATEGORY_BY_ID,companyCategoryMatchesQuery } from "@/lib/companyCategories";
 import { taxonomyLabel } from "@/lib/departments";
 import { safetyMedicalCompanyCategoryLabel } from "@/lib/safety-medical-taxonomy";
 import {
@@ -100,7 +100,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         c.description.toLowerCase().includes(q) ||
         (c.city.toLowerCase().includes(q) || placeSearchMatches(c,q)) ||
         c.services.some((s) => s.toLowerCase().includes(q)) ||
-        c.categories.some((id) => (COMPANY_CATEGORY_BY_ID[id]?.label ?? id).toLowerCase().includes(q)) ||
+        [...new Set([...c.categories, ...canonicalCompanyServiceIds(c)])].some((id) => companyCategoryMatchesQuery(id, q, taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText))) ||
         cateringSearchText(c).includes(q) || (isAnimalCompany(c.categories) && animalCompanySearchText(c.animal_details, c.categories).toLowerCase().includes(q))
       );
     }
@@ -110,7 +110,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
     if (sortKey === "newest") result = [...result].sort((a, b) => b.created_at.localeCompare(a.created_at));
     if (sortKey === "name") result = [...result].sort((a, b) => a.name.localeCompare(b.name, locale));
     return prioritizeGeographically(result, geography.preferred);
-  }, [initialCompanies, search, selectedCategory, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, locale, geography.preferred, radius]);
+  }, [initialCompanies, search, selectedCategory, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, locale, geography.preferred, radius, companyCategoryLabel, uiText]);
 
   const filterKey = JSON.stringify([search, selectedCategory, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, geography.key, radius]);
   const map = useDirectoryMap("companies", filterKey, filtered, viewMode === "map");

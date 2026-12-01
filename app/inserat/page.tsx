@@ -1,4 +1,5 @@
 "use client";
+import { ADDITIONAL_LOCATION_CATEGORIES } from "@/lib/location-categories";
 import { fetchSetup } from "@/lib/setup-fetch";
 import CurrencySelect from "@/components/CurrencySelect";
 import { storedCurrency } from "@/lib/currency";
@@ -6,7 +7,7 @@ import { storedCurrency } from "@/lib/currency";
 import GenieWritingAssistant from "@/components/GenieWritingAssistant";
 
 import PlaceField from "@/components/PlaceField";
-import { LOCATION_ROOMS } from "@/lib/location-rooms";
+import { locationRooms } from "@/lib/location-rooms";
 import { getDepartmentRoleFormLabels, getOccupationSearchTerms, resolveDepartmentOccupation, taxonomyLabel } from "@/lib/departments";
 import { projectTypeLabel, roleOptionMatchesSearch } from "@/lib/project-type-labels";
 import ContentUsageNotice from "@/components/ContentUsageNotice";
@@ -132,6 +133,7 @@ function getLocalizedGroups(translate: (key: string) => string): Group[] {
       { id: "loc_gastro",        label: translate("Ui.text_4dd54056e2ab61"),icon: Coffee,      type: "location", category: "Gastronomie",   color: "text-amber-400",   bg: "bg-amber-500/10 border-amber-500/20" },
       { id: "loc_studio",        label: translate("menu.locFilmStudio"),            icon: Clapperboard, type: "location", category: "Studio",        color: "text-violet-400",  bg: "bg-violet-500/10 border-violet-500/20" },
       { id: "loc_fotostudio",    label: translate("menu.locPhotoStudio"),            icon: Aperture,     type: "location", category: "Fotostudio",    color: "text-cyan-400",    bg: "bg-cyan-500/10 border-cyan-500/20" },
+      ...ADDITIONAL_LOCATION_CATEGORIES.map(({value, messageKey}) => ({id: `loc_${value}`, label: translate(`menu.${messageKey}`), icon: MapPin, type: "location" as const, category: value, color: "text-sky-400", bg: "bg-sky-500/10 border-sky-500/20"})),
       { id: "loc_special",       label: translate("menu.locSpecial"),       icon: MapPin,       type: "location", category: "Speziallocation",color: "text-fuchsia-400", bg: "bg-fuchsia-500/10 border-fuchsia-500/20" },
     ],
   },
@@ -1449,11 +1451,11 @@ export default function InseratPage() {
                 </div>
 
                 {/* Räume — kategoriespezifisch */}
-                {selected?.category && LOCATION_ROOMS[selected.category] && (
+                {selected?.category && locationRooms(selected.category).length > 0 && (
                   <div>
                     <label className="block text-xs font-semibold text-text-muted uppercase tracking-widest mb-3">{uiText("Ui.text_78ff90932bddd6")}</label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                      {LOCATION_ROOMS[selected.category].map(([id, label]) => {
+                      {locationRooms(selected.category).map(([id, label]) => {
                         const active = locRooms.includes(id);
                         return (
                           <button key={id} type="button"

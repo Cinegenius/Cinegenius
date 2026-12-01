@@ -232,7 +232,24 @@
     "jobPhotography": "Fotografie",
     "jobPhotographyDesc": "Mode, Produkt, Event, Portrait",
     "jobPhotoPost": "Foto-Post",
-    "jobPhotoPostDesc": "Retouche, Bildbearbeitung"
+    "jobPhotoPostDesc": "Retouche, Bildbearbeitung",
+    "locationTypes": {
+      "hotel": "Hotels, Riads & Unterkünfte",
+      "historic": "Historische Gebäude & Paläste",
+      "culture": "Kultur, Theater & Museen",
+      "education": "Schulen & Hochschulen",
+      "medical": "Kliniken & Medizin",
+      "sports": "Sport & Freizeit",
+      "retail": "Läden & Märkte",
+      "transport": "Verkehr & Infrastruktur",
+      "farm": "Höfe & Landwirtschaft",
+      "water": "Strände & Gewässer",
+      "forest": "Wälder & Parks",
+      "mountain": "Berge & Felsen",
+      "desert": "Wüsten & Dünen",
+      "rooftop": "Dächer & Terrassen",
+      "vacant": "Leerstand & Ruinen"
+    }
   },
   "common": {
     "viewAll": "Alle anzeigen",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX & Praktische Effekte",
       "studio": "Studio, Bühne & Hintergründe",
       "fahrzeuge": "Fahrzeuge & Mobile Einheiten",
-      "dienstleistungen": "Dienstleistungen"
+      "dienstleistungen": "Dienstleistungen",
+      "stunts": "Stunts & Action"
     },
     "subcategories": {
       "licht-quellen": "Scheinwerfer und Leuchten",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Produktion & Crew-Service",
       "dienstleistungen-postproduktion": "Postproduktion & Content",
       "dienstleistungen-catering": "Crew-Catering & Verpflegung",
-      "dienstleistungen-sonstige": "Weitere Dienstleistungen"
+      "dienstleistungen-sonstige": "Weitere Dienstleistungen",
+      "stunts-matten": "Stuntmatten & Fallschutz",
+      "stunts-airbags": "Stunt-Airbags & Auffangsysteme",
+      "stunts-rigging": "Stunt-Rigging & Seilsysteme",
+      "stunts-schutz": "Protektoren & Schutzausrüstung",
+      "stunts-training": "Trainings- & Kampfchoreografie-Zubehör",
+      "stunts-requisiten": "Weiche Stunt- & Bruchrequisiten",
+      "stunts-other": "Weiteres Stunt-Zubehör",
+      "dienstleistungen-stunts": "Stunts & Kampfchoreografie",
+      "dienstleistungen-sfx": "Praktische Effekte & Pyrotechnik",
+      "dienstleistungen-locations": "Location Scouting & Motivbetreuung",
+      "dienstleistungen-transport": "Transport & Setlogistik",
+      "dienstleistungen-barrierefreiheit": "Untertitel & Audiodeskription"
     }
   },
   "MarketplaceOffer": {
@@ -6410,7 +6440,7 @@
         "r_bca9201a3794": "2nd Assistant Costume Designer",
         "r_570a76c15c34": "3rd Assistant Costume Designer",
         "r_75358a18f698": "Key Costumer",
-        "r_df59c1f51566": "Set Costumer / Garderobier",
+        "r_df59c1f51566": "Setkostüm",
         "r_7d1eb3e51b50": "Additional Set Costumer",
         "r_aa38c8f5acdd": "Setkostüm Assistent",
         "r_85a93499fa51": "Crowd Costume Supervisor",
@@ -6444,7 +6474,7 @@
         "r_6e84493aa620": "Kostümberater*in",
         "r_7673a5020856": "Kostümbildassistent*in",
         "r_1ca2128245c1": "Kostümdepartment Koordinator*in",
-        "r_f707bb1f5992": "Setkostüm (Garderobier*e)",
+        "r_f707bb1f5992": "Setkostüm",
         "r_cc15942423ce": "Setkostüm Assistent*in",
         "r_fa17db9ddd73": "Stylist*in",
         "r_510b1830a8a9": "Stylingassistent*in",
@@ -6453,7 +6483,7 @@
         "r_c90f0f14aa1d": "Herren Maßschneider*in",
         "r_b02e861df06e": "Hutmacher*in",
         "r_f4d2f92c7063": "Korsettmacher*in",
-        "r_60b06eb1a3e5": "Garderobier*in",
+        "r_60b06eb1a3e5": "Setkostüm",
         "r_b57d7945c2e1": "Kostümassistenz",
         "r_2ac825cfa903": "Schneider*in",
         "r_f5c79a825c6d": "Kostümfahrer*in",
@@ -9242,9 +9272,9 @@
           "neutral": "Key Costumer"
         },
         "r_df59c1f51566": {
-          "masculine": "Set Costumer (Garderobier)",
-          "feminine": "Set Costumer (Garderobiere)",
-          "neutral": "Set Costumer / Garderobier"
+          "masculine": "Setkostüm",
+          "feminine": "Setkostüm",
+          "neutral": "Setkostüm"
         },
         "r_7d1eb3e51b50": {
           "masculine": "Additional Set Costumer",
@@ -9412,9 +9442,9 @@
           "neutral": "Kostümdepartment Koordination"
         },
         "r_f707bb1f5992": {
-          "masculine": "Setkostüm (Garderobier)",
-          "feminine": "Setkostüm (Garderobiere)",
-          "neutral": "Setkostüm / Garderobe"
+          "masculine": "Setkostüm",
+          "feminine": "Setkostüm",
+          "neutral": "Setkostüm"
         },
         "r_cc15942423ce": {
           "masculine": "Setkostümassistent",
@@ -9457,9 +9487,9 @@
           "neutral": "Korsettmacherei"
         },
         "r_60b06eb1a3e5": {
-          "masculine": "Garderobier",
-          "feminine": "Garderobiere",
-          "neutral": "Garderobe"
+          "masculine": "Setkostüm",
+          "feminine": "Setkostüm",
+          "neutral": "Setkostüm"
         },
         "r_b57d7945c2e1": {
           "masculine": "Kostümassistenz",
@@ -14313,5 +14343,43 @@
     "question": "Ist das dieses Projekt?",
     "notice": "Bitte nutze den vorhandenen Eintrag, statt das Projekt erneut anzulegen.",
     "open": "Ja, dieses Projekt öffnen"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Produktionsservice & Fixer",
+      "film-tv-studio": "Film- & TV-Studio",
+      "virtual-production": "Virtual Production",
+      "animationsstudio": "Animationsstudio",
+      "motion-design": "Motion Design",
+      "setbau-dekorbau": "Setbau & Dekorbau",
+      "sfx-pyrotechnik": "SFX & Pyrotechnik",
+      "stunt-service": "Stunt-Service",
+      "produktionslogistik": "Produktionslogistik",
+      "transportservice": "Transportservice",
+      "mobile-setversorgung": "Mobile Setversorgung",
+      "schnittstudio": "Schnittstudio",
+      "color-grading": "Color Grading",
+      "tonpostproduktion": "Tonpostproduktion",
+      "synchronstudio": "Synchronstudio",
+      "untertitelung": "Untertitelungsservice",
+      "audiodeskription": "Audiodeskription",
+      "filmverleih": "Filmverleih",
+      "filmvertrieb": "Filmvertrieb & Weltvertrieb"
+    },
+    "groups": {
+      "production": "Produktion",
+      "rental": "Verleih & Technik",
+      "studios": "Studios & Musik",
+      "post": "Postproduktion",
+      "agencies": "Agenturen",
+      "art": "Ausstattung, Setbau & Effekte",
+      "services": "Versorgung & Logistik",
+      "animals": "Filmtiere",
+      "distribution": "Vertrieb & Medien",
+      "other": "Weitere Bereiche"
+    },
+    "search": "Firmenbereiche suchen",
+    "selected": "Ausgewählt: {count}",
+    "empty": "Kein passender Bereich gefunden. Suche kürzer oder wähle „Sonstiges“."
   }
 }

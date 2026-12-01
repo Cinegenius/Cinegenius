@@ -251,7 +251,24 @@
     "jobPhotography": "Fotografia",
     "jobPhotographyDesc": "Moda, produkt, event, portret",
     "jobPhotoPost": "Postprodukcja zdjęć",
-    "jobPhotoPostDesc": "Retusz, edycja zdjęć"
+    "jobPhotoPostDesc": "Retusz, edycja zdjęć",
+    "locationTypes": {
+      "hotel": "Hotele, riady i noclegi",
+      "historic": "Budynki historyczne i pałace",
+      "culture": "Kultura, teatry i muzea",
+      "education": "Szkoły i uczelnie",
+      "medical": "Szpitale i miejsca medyczne",
+      "sports": "Sport i rekreacja",
+      "retail": "Sklepy i targowiska",
+      "transport": "Transport i infrastruktura",
+      "farm": "Gospodarstwa i rolnictwo",
+      "water": "Plaże i zbiorniki wodne",
+      "forest": "Lasy i parki",
+      "mountain": "Góry i skały",
+      "desert": "Pustynie i wydmy",
+      "rooftop": "Dachy i tarasy",
+      "vacant": "Pustostany i ruiny"
+    }
   },
   "common": {
     "viewAll": "Zobacz wszystko",
@@ -1778,7 +1795,8 @@
       "sfx": "Efekty specjalne i praktyczne",
       "studio": "Studio, scena i tła",
       "fahrzeuge": "Pojazdy i jednostki mobilne",
-      "dienstleistungen": "Usługi"
+      "dienstleistungen": "Usługi",
+      "stunts": "Kaskaderstwo i akcja"
     },
     "subcategories": {
       "licht-quellen": "Lampy i oprawy",
@@ -1905,7 +1923,19 @@
       "studio-other": "Inne akcesoria",
       "fahrzeuge-bild": "Pojazdy do zdjęć",
       "fahrzeuge-produktion": "Pojazdy produkcyjne i transportowe",
-      "fahrzeuge-technik": "Pojazdy oświetleniowe, grip, kamery i dźwiękowe"
+      "fahrzeuge-technik": "Pojazdy oświetleniowe, grip, kamery i dźwiękowe",
+      "stunts-matten": "Materace kaskaderskie i ochrona przed upadkiem",
+      "stunts-airbags": "Poduszki kaskaderskie i systemy przechwytujące",
+      "stunts-rigging": "Rigging kaskaderski i systemy linowe",
+      "stunts-schutz": "Ochraniacze i sprzęt ochronny",
+      "stunts-training": "Sprzęt do treningu i choreografii walk",
+      "stunts-requisiten": "Miękkie i łamliwe rekwizyty kaskaderskie",
+      "stunts-other": "Pozostały sprzęt kaskaderski",
+      "dienstleistungen-stunts": "Kaskaderstwo i choreografia walk",
+      "dienstleistungen-sfx": "Efekty praktyczne i pirotechnika",
+      "dienstleistungen-locations": "Wyszukiwanie i obsługa lokacji",
+      "dienstleistungen-transport": "Transport i logistyka planu",
+      "dienstleistungen-barrierefreiheit": "Napisy i audiodeskrypcja"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Czy to ten projekt?",
     "notice": "Skorzystaj z istniejącego wpisu zamiast ponownie tworzyć projekt.",
     "open": "Tak, otwórz ten projekt"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Usługi produkcyjne i fixerzy",
+      "film-tv-studio": "Studio filmowe i telewizyjne",
+      "virtual-production": "Produkcja wirtualna",
+      "animationsstudio": "Studio animacji",
+      "motion-design": "Motion design",
+      "setbau-dekorbau": "Budowa dekoracji",
+      "sfx-pyrotechnik": "Efekty specjalne i pirotechnika",
+      "stunt-service": "Usługi kaskaderskie",
+      "produktionslogistik": "Logistyka produkcji",
+      "transportservice": "Usługi transportowe",
+      "mobile-setversorgung": "Mobilne zaplecze planu",
+      "schnittstudio": "Studio montażowe",
+      "color-grading": "Korekcja barwna",
+      "tonpostproduktion": "Postprodukcja dźwięku",
+      "synchronstudio": "Studio dubbingowe",
+      "untertitelung": "Napisy",
+      "audiodeskription": "Audiodeskrypcja",
+      "filmverleih": "Dystrybucja filmów",
+      "filmvertrieb": "Międzynarodowa sprzedaż filmów"
+    },
+    "groups": {
+      "production": "Produkcja",
+      "rental": "Wynajem i technika",
+      "studios": "Studia i muzyka",
+      "post": "Postprodukcja",
+      "agencies": "Agencje",
+      "art": "Rekwizyty, dekoracje i efekty",
+      "services": "Zaplecze i logistyka",
+      "animals": "Zwierzęta filmowe",
+      "distribution": "Dystrybucja i media",
+      "other": "Pozostałe obszary"
+    },
+    "search": "Szukaj usług firm",
+    "selected": "Wybrano: {count}",
+    "empty": "Brak wyników. Skróć wyszukiwanie lub wybierz „Inne”."
   }
 }

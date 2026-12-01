@@ -1710,7 +1710,13 @@
       "Setgarderobier",
       "Setgarderobiere",
       "Set Costumer (Garderobier)",
-      "Set Costumer (Garderobiere)"
+      "Set Costumer (Garderobiere)",
+      "Camareiro",
+      "Camareira",
+      "Guarda-roupeiro",
+      "Guarda-roupeira",
+      "Encargado de vestuario en set",
+      "Encargada de vestuario en set"
     ],
     "Additional Set Costumer": [],
     "Setkostüm Assistent": [
@@ -1896,7 +1902,9 @@
       "Garderobiere",
       "Garderobierin",
       "Setkostüm (Garderobier)",
-      "Setkostüm (Garderobiere)"
+      "Setkostüm (Garderobiere)",
+      "Habilleur plateau",
+      "Habilleuse plateau"
     ],
     "Setkostüm Assistent*in": [
       "Setkostüm Assistenz",
@@ -1954,7 +1962,9 @@
       "Garderobier / Garderobiere",
       "Garderobier",
       "Garderobiere",
-      "Garderobierin"
+      "Garderobierin",
+      "Garderober",
+      "Garderoberin"
     ],
     "Kostümassistenz": [
       "Kostümassistentin"

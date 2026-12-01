@@ -1,10 +1,11 @@
+import { ADDITIONAL_COMPANY_DIRECTIONS, COMPANY_DIRECTION_ALIASES } from "./company-directions";
 import { ANIMAL_COMPANY_CATEGORIES } from "@/lib/animal-taxonomy";
 /**
  * CineGenius — Firmen-Kategorien
  * Single source of truth für alle Dienstleistungsbereiche von Firmen.
  */
 
-import { CATERING_COMPANY_CATEGORY } from "@/lib/catering-taxonomy";
+import { CATERING_COMPANY_CATEGORY, getCateringCompanySearchTerms } from "@/lib/catering-taxonomy";
 import { SAFETY_MEDICAL_COMPANY_CATEGORY_ID } from "@/lib/safety-medical-taxonomy";
 
 export type CompanyCategory = {
@@ -40,6 +41,7 @@ export const COMPANY_CATEGORIES: CompanyCategory[] = [
   { id: "drohnen",           label: "Drohnen & Aerial",     color: "text-sky-300",     bg: "bg-sky-400/10 border-sky-400/20",         examples: "UAV, Helikopter, Kran" },
   { id: "musikproduktion",   label: "Musikproduktion",      color: "text-violet-300",  bg: "bg-violet-400/10 border-violet-400/20",   examples: "Score, Soundtrack, Jingle" },
   { id: "onlinemedien",      label: "Online & Digital",     color: "text-cyan-300",    bg: "bg-cyan-400/10 border-cyan-400/20",       examples: "Webseite, Plattform, Streaming" },
+  ...ADDITIONAL_COMPANY_DIRECTIONS.map(([id, label]) => ({id, label, examples: label, color: "text-violet-400", bg: "bg-violet-500/10 border-violet-500/20"})),
   { id: "sonstiges",         label: "Sonstiges",            color: "text-zinc-400",    bg: "bg-zinc-500/10 border-zinc-500/20",       examples: "Andere Filmdienstleistungen" },
 ];
 
@@ -49,3 +51,14 @@ export const COMPANY_CATEGORY_BY_ID = Object.fromEntries(
 
 /** Für Navbar-Dropdown & Suche */
 export const COMPANY_CATEGORY_LABELS = COMPANY_CATEGORIES.map((c) => c.label);
+
+/** Search display labels/aliases, without changing persisted categories. */
+export function companyCategorySearchText(id: string, displayLabel = ""): string {
+  const category = COMPANY_CATEGORY_BY_ID[id];
+  return [id, category?.label, category?.examples, displayLabel, ...(id === CATERING_COMPANY_CATEGORY.id ? getCateringCompanySearchTerms() : []), ...(COMPANY_DIRECTION_ALIASES[id] ?? [])].filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+export function companyCategoryMatchesQuery(id: string, query: string, displayLabel = ""): boolean {
+  const words = query.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().split(/\s+/);
+  const haystack = companyCategorySearchText(id, displayLabel);
+  return words.every(word => haystack.includes(word));
+}

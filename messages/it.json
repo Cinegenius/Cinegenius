@@ -232,7 +232,24 @@
     "jobPhotography": "Fotografia",
     "jobPhotographyDesc": "Moda, Prodotto, Evento, Ritratto",
     "jobPhotoPost": "Post-Foto",
-    "jobPhotoPostDesc": "Ritocco, Fotoritocco"
+    "jobPhotoPostDesc": "Ritocco, Fotoritocco",
+    "locationTypes": {
+      "hotel": "Hotel, riad e alloggi",
+      "historic": "Edifici storici e palazzi",
+      "culture": "Cultura, teatri e musei",
+      "education": "Scuole e università",
+      "medical": "Ospedali e ambienti medici",
+      "sports": "Sport e tempo libero",
+      "retail": "Negozi e mercati",
+      "transport": "Trasporti e infrastrutture",
+      "farm": "Fattorie e agricoltura",
+      "water": "Spiagge e specchi d’acqua",
+      "forest": "Boschi e parchi",
+      "mountain": "Montagne e rocce",
+      "desert": "Deserti e dune",
+      "rooftop": "Tetti e terrazze",
+      "vacant": "Edifici vuoti e rovine"
+    }
   },
   "common": {
     "viewAll": "Vedi tutto",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX ed effetti pratici",
       "studio": "Studio, palco e fondali",
       "fahrzeuge": "Veicoli e unità mobili",
-      "dienstleistungen": "Servizi"
+      "dienstleistungen": "Servizi",
+      "stunts": "Stunt e azione"
     },
     "subcategories": {
       "licht-quellen": "Fari e luci",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Produzione e servizi alla troupe",
       "dienstleistungen-postproduktion": "Post-produzione e contenuti",
       "dienstleistungen-catering": "Catering e pasti per la troupe",
-      "dienstleistungen-sonstige": "Altri servizi"
+      "dienstleistungen-sonstige": "Altri servizi",
+      "stunts-matten": "Materassi stunt e protezione dalle cadute",
+      "stunts-airbags": "Airbag e sistemi di atterraggio stunt",
+      "stunts-rigging": "Rigging stunt e sistemi di cavi",
+      "stunts-schutz": "Protezioni ed equipaggiamento di sicurezza",
+      "stunts-training": "Attrezzature per allenamento e coreografie di combattimento",
+      "stunts-requisiten": "Oggetti di scena morbidi e frangibili per stunt",
+      "stunts-other": "Altre attrezzature stunt",
+      "dienstleistungen-stunts": "Stunt e coreografie di combattimento",
+      "dienstleistungen-sfx": "Effetti pratici e pirotecnica",
+      "dienstleistungen-locations": "Ricerca e gestione delle location",
+      "dienstleistungen-transport": "Trasporto e logistica del set",
+      "dienstleistungen-barrierefreiheit": "Sottotitoli e audiodescrizione"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "È questo il progetto?",
     "notice": "Usa la voce esistente invece di creare nuovamente il progetto.",
     "open": "Sì, apri questo progetto"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Servizi di produzione e fixer",
+      "film-tv-studio": "Studio cinematografico e televisivo",
+      "virtual-production": "Produzione virtuale",
+      "animationsstudio": "Studio di animazione",
+      "motion-design": "Motion design",
+      "setbau-dekorbau": "Costruzione scenografie",
+      "sfx-pyrotechnik": "Effetti speciali e pirotecnica",
+      "stunt-service": "Servizi stunt",
+      "produktionslogistik": "Logistica di produzione",
+      "transportservice": "Servizi di trasporto",
+      "mobile-setversorgung": "Servizi mobili per il set",
+      "schnittstudio": "Studio di montaggio",
+      "color-grading": "Color grading",
+      "tonpostproduktion": "Postproduzione audio",
+      "synchronstudio": "Studio di doppiaggio",
+      "untertitelung": "Sottotitolazione",
+      "audiodeskription": "Audiodescrizione",
+      "filmverleih": "Distribuzione cinematografica",
+      "filmvertrieb": "Vendite cinematografiche internazionali"
+    },
+    "groups": {
+      "production": "Produzione",
+      "rental": "Noleggio e attrezzature",
+      "studios": "Studi e musica",
+      "post": "Postproduzione",
+      "agencies": "Agenzie",
+      "art": "Oggetti di scena, scenografie ed effetti",
+      "services": "Servizi e logistica",
+      "animals": "Animali per il cinema",
+      "distribution": "Distribuzione e media",
+      "other": "Altri settori"
+    },
+    "search": "Cerca servizi aziendali",
+    "selected": "Selezionati: {count}",
+    "empty": "Nessun risultato. Accorcia la ricerca o scegli «Altro»."
   }
 }

@@ -3,7 +3,7 @@ export type MarketplaceItem = { label: string; value: string };
 export type MarketplaceGroup = { id: string; label: string; items: MarketplaceItem[] };
 export type MarketplaceDept = { id: string; label: string; iconName: string; color: string; legacyValues: string[]; groups: MarketplaceGroup[] };
 export const DEPARTMENTS: MarketplaceDept[] = [
-  {"id": "dienstleistungen", "label": "Dienstleistungen", "iconName": "Wrench", "color": "slate", "legacyValues": [], "groups": [{"id": "dienstleistungen-kamera", "label": "Kamera, Steadicam & Fotografie", "items": [{"label": "Kamera, Steadicam & Fotografie", "value": "dienstleistungen-kamera"}]}, {"id": "dienstleistungen-licht", "label": "Licht, Pultbedienung & Grip", "items": [{"label": "Licht, Pultbedienung & Grip", "value": "dienstleistungen-licht"}]}, {"id": "dienstleistungen-ton", "label": "Ton & Audio", "items": [{"label": "Ton & Audio", "value": "dienstleistungen-ton"}]}, {"id": "dienstleistungen-kostuem-maske", "label": "Kostüm, Maske & Styling", "items": [{"label": "Kostüm, Maske & Styling", "value": "dienstleistungen-kostuem-maske"}]}, {"id": "dienstleistungen-handwerk", "label": "Handwerk & Setbau", "items": [{"label": "Handwerk & Setbau", "value": "dienstleistungen-handwerk"}]}, {"id": "dienstleistungen-produktion", "label": "Produktion & Crew-Service", "items": [{"label": "Produktion & Crew-Service", "value": "dienstleistungen-produktion"}]}, {"id": "dienstleistungen-postproduktion", "label": "Postproduktion & Content", "items": [{"label": "Postproduktion & Content", "value": "dienstleistungen-postproduktion"}]}, {"id": "dienstleistungen-catering", "label": "Crew-Catering & Verpflegung", "items": [{"label": "Crew-Catering & Verpflegung", "value": "dienstleistungen-catering"}]}, {"id": "dienstleistungen-sonstige", "label": "Weitere Dienstleistungen", "items": [{"label": "Weitere Dienstleistungen", "value": "dienstleistungen-sonstige"}]}]},
+  {"id": "dienstleistungen", "label": "Dienstleistungen", "iconName": "Wrench", "color": "slate", "legacyValues": [], "groups": [{"id": "dienstleistungen-kamera", "label": "Kamera, Steadicam & Fotografie", "items": [{"label": "Kamera, Steadicam & Fotografie", "value": "dienstleistungen-kamera"}]}, {"id": "dienstleistungen-licht", "label": "Licht, Pultbedienung & Grip", "items": [{"label": "Licht, Pultbedienung & Grip", "value": "dienstleistungen-licht"}]}, {"id": "dienstleistungen-ton", "label": "Ton & Audio", "items": [{"label": "Ton & Audio", "value": "dienstleistungen-ton"}]}, {"id": "dienstleistungen-kostuem-maske", "label": "Kostüm, Maske & Styling", "items": [{"label": "Kostüm, Maske & Styling", "value": "dienstleistungen-kostuem-maske"}]}, {"id": "dienstleistungen-handwerk", "label": "Handwerk & Setbau", "items": [{"label": "Handwerk & Setbau", "value": "dienstleistungen-handwerk"}]}, {"id": "dienstleistungen-produktion", "label": "Produktion & Crew-Service", "items": [{"label": "Produktion & Crew-Service", "value": "dienstleistungen-produktion"}]}, {"id": "dienstleistungen-postproduktion", "label": "Postproduktion & Content", "items": [{"label": "Postproduktion & Content", "value": "dienstleistungen-postproduktion"}]}, {"id": "dienstleistungen-catering", "label": "Crew-Catering & Verpflegung", "items": [{"label": "Crew-Catering & Verpflegung", "value": "dienstleistungen-catering"}]}, {"id": "dienstleistungen-stunts", "label": "Stunts & Kampfchoreografie", "items": [{"label": "Stunts & Kampfchoreografie", "value": "dienstleistungen-stunts"}]}, {"id": "dienstleistungen-sfx", "label": "Praktische Effekte & Pyrotechnik", "items": [{"label": "Praktische Effekte & Pyrotechnik", "value": "dienstleistungen-sfx"}]}, {"id": "dienstleistungen-locations", "label": "Location Scouting & Motivbetreuung", "items": [{"label": "Location Scouting & Motivbetreuung", "value": "dienstleistungen-locations"}]}, {"id": "dienstleistungen-transport", "label": "Transport & Setlogistik", "items": [{"label": "Transport & Setlogistik", "value": "dienstleistungen-transport"}]}, {"id": "dienstleistungen-barrierefreiheit", "label": "Untertitel & Audiodeskription", "items": [{"label": "Untertitel & Audiodeskription", "value": "dienstleistungen-barrierefreiheit"}]}, {"id": "dienstleistungen-sonstige", "label": "Weitere Dienstleistungen", "items": [{"label": "Weitere Dienstleistungen", "value": "dienstleistungen-sonstige"}]}]},
   { id: "licht", label: "Licht & Lichtsteuerung", iconName: "Lightbulb", color: "amber", legacyValues: [], groups: [
     {"id": "licht-quellen", "label": "Scheinwerfer und Leuchten", "items": [{"label": "Scheinwerfer und Leuchten", "value": "licht-quellen"}]},
     {"id": "licht-steuerung", "label": "Lichtpulte und DMX-Steuerung", "items": [{"label": "Lichtpulte und DMX-Steuerung", "value": "licht-steuerung"}]},
@@ -121,6 +121,7 @@ export const DEPARTMENTS: MarketplaceDept[] = [
     {"id": "catering-transport", "label": "Cateringmöbel und Transportbehälter", "items": [{"label": "Cateringmöbel und Transportbehälter", "value": "catering-transport"}]},
     {"id": "catering-other", "label": "Weiteres Zubehör", "items": [{"label": "Weiteres Zubehör", "value": "catering-other"}]},
   ] },
+  {"id": "stunts", "label": "Stunts & Action", "iconName": "ShieldCheck", "color": "red", "legacyValues": [], "groups": [{"id": "stunts-matten", "label": "Stuntmatten & Fallschutz", "items": [{"label": "Stuntmatten & Fallschutz", "value": "stunts-matten"}]}, {"id": "stunts-airbags", "label": "Stunt-Airbags & Auffangsysteme", "items": [{"label": "Stunt-Airbags & Auffangsysteme", "value": "stunts-airbags"}]}, {"id": "stunts-rigging", "label": "Stunt-Rigging & Seilsysteme", "items": [{"label": "Stunt-Rigging & Seilsysteme", "value": "stunts-rigging"}]}, {"id": "stunts-schutz", "label": "Protektoren & Schutzausrüstung", "items": [{"label": "Protektoren & Schutzausrüstung", "value": "stunts-schutz"}]}, {"id": "stunts-training", "label": "Trainings- & Kampfchoreografie-Zubehör", "items": [{"label": "Trainings- & Kampfchoreografie-Zubehör", "value": "stunts-training"}]}, {"id": "stunts-requisiten", "label": "Weiche Stunt- & Bruchrequisiten", "items": [{"label": "Weiche Stunt- & Bruchrequisiten", "value": "stunts-requisiten"}]}, {"id": "stunts-other", "label": "Weiteres Stunt-Zubehör", "items": [{"label": "Weiteres Stunt-Zubehör", "value": "stunts-other"}]}]},
   { id: "sfx", label: "SFX & Praktische Effekte", iconName: "Package", color: "red", legacyValues: [], groups: [
     {"id": "sfx-nebel", "label": "Nebel, Haze und Rauch", "items": [{"label": "Nebel, Haze und Rauch", "value": "sfx-nebel"}]},
     {"id": "sfx-wind", "label": "Windmaschinen", "items": [{"label": "Windmaschinen", "value": "sfx-wind"}]},
@@ -150,6 +151,7 @@ export const DEPARTMENTS: MarketplaceDept[] = [
   ] },
 ];
 const LEGACY_ALIASES: Record<string, {department:string;subcategory:string|null}> = {
+  "stunts": {"department": "stunts", "subcategory": null},
   dienstleistungen: { department: "dienstleistungen", subcategory: null },
   "Crew Catering": { department: "dienstleistungen", subcategory: "dienstleistungen-catering" },
   "Steadicam Operator": { department: "dienstleistungen", subcategory: "dienstleistungen-kamera" },
@@ -432,6 +434,30 @@ export function marketplaceMatches(category:unknown,department:string|null,subca
 }
 export function marketplaceSearchTerms(category:string):string {const resolved=marketplaceCategory(category);const d=DEPARTMENTS.find(d=>d.id===resolved?.department);return [category,d?.label,d?.groups.find(g=>g.id===resolved?.subcategory)?.label,...Object.entries(SEARCH_SYNONYMS).filter(([,values])=>values.some(v=>{const r=marketplaceCategory(v);return r?.subcategory && r.subcategory===resolved?.subcategory;})).map(([key])=>key)].filter(Boolean).join(' ');}
 export const SEARCH_SYNONYMS: Record<string, string[]> = {
+  "stunt": ["stunts"],
+  "stunts": ["stunts"],
+  "dublê": ["stunts", "dienstleistungen-stunts"],
+  "dublês": ["stunts", "dienstleistungen-stunts"],
+  "cascades": ["stunts", "dienstleistungen-stunts"],
+  "dobles": ["stunts", "dienstleistungen-stunts"],
+  "action": ["stunts"],
+  "crashmat": ["stunts-matten"],
+  "crashmats": ["stunts-matten"],
+  "fallmatte": ["stunts-matten"],
+  "airbag": ["stunts-airbags"],
+  "airbags": ["stunts-airbags"],
+  "harness": ["stunts-rigging"],
+  "protektoren": ["stunts-schutz"],
+  "breakaway": ["stunts-requisiten"],
+  "foam": ["stunts-requisiten"],
+  "utilería": ["requisiten"],
+  "adereços": ["requisiten"],
+  "acervo": ["requisiten", "kostuem"],
+  "figurinos": ["kostuem"],
+  "fixer": ["dienstleistungen-produktion"],
+  "scouting": ["dienstleistungen-locations"],
+  "subtitulos": ["dienstleistungen-barrierefreiheit"],
+  "legendagem": ["dienstleistungen-barrierefreiheit"],
   "kameramann": ["dienstleistungen-kamera"],
   "kamerafrau": ["dienstleistungen-kamera"],
   "kameraoperator": ["dienstleistungen-kamera"],

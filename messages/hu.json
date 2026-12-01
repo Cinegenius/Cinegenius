@@ -232,7 +232,24 @@
     "jobPhotography": "Fotográfia",
     "jobPhotographyDesc": "Divat, Termék, Esemény, Portré",
     "jobPhotoPost": "Fotós utómunka",
-    "jobPhotoPostDesc": "Retusálás, Képszerkesztés"
+    "jobPhotoPostDesc": "Retusálás, Képszerkesztés",
+    "locationTypes": {
+      "hotel": "Szállodák, riádok és szállások",
+      "historic": "Történelmi épületek és paloták",
+      "culture": "Kultúra, színházak és múzeumok",
+      "education": "Iskolák és egyetemek",
+      "medical": "Kórházak és orvosi helyszínek",
+      "sports": "Sport és szabadidő",
+      "retail": "Üzletek és piacok",
+      "transport": "Közlekedés és infrastruktúra",
+      "farm": "Gazdaságok és mezőgazdaság",
+      "water": "Strandok és vízfelületek",
+      "forest": "Erdők és parkok",
+      "mountain": "Hegyek és sziklák",
+      "desert": "Sivatagok és dűnék",
+      "rooftop": "Tetők és teraszok",
+      "vacant": "Üres épületek és romok"
+    }
   },
   "common": {
     "viewAll": "Összes megtekintése",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX és gyakorlati effektek",
       "studio": "Stúdió, színpad és hátterek",
       "fahrzeuge": "Járművek és mobil egységek",
-      "dienstleistungen": "Szolgáltatások"
+      "dienstleistungen": "Szolgáltatások",
+      "stunts": "Kaszkadőrök és akció"
     },
     "subcategories": {
       "licht-quellen": "Lámpák és fényforrások",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Gyártás és stábszolgáltatások",
       "dienstleistungen-postproduktion": "Utómunka és tartalom",
       "dienstleistungen-catering": "Stábcatering és étkeztetés",
-      "dienstleistungen-sonstige": "További szolgáltatások"
+      "dienstleistungen-sonstige": "További szolgáltatások",
+      "stunts-matten": "Kaszkadőrmatracok és leesés elleni védelem",
+      "stunts-airbags": "Kaszkadőrlégzsákok és felfogórendszerek",
+      "stunts-rigging": "Kaszkadőrrigging és kötélrendszerek",
+      "stunts-schutz": "Protektorok és védőfelszerelések",
+      "stunts-training": "Edzés- és harci koreográfiai felszerelések",
+      "stunts-requisiten": "Puha és törhető kaszkadőrkellékek",
+      "stunts-other": "Egyéb kaszkadőrfelszerelések",
+      "dienstleistungen-stunts": "Kaszkadőrök és harci koreográfia",
+      "dienstleistungen-sfx": "Gyakorlati effektusok és pirotechnika",
+      "dienstleistungen-locations": "Helyszínkeresés és helyszínkezelés",
+      "dienstleistungen-transport": "Szállítás és forgatási logisztika",
+      "dienstleistungen-barrierefreiheit": "Feliratok és audionarráció"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Erről a projektről van szó?",
     "notice": "A projekt újbóli létrehozása helyett használd a meglévő bejegyzést.",
     "open": "Igen, projekt megnyitása"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Gyártási szolgáltatások és fixerek",
+      "film-tv-studio": "Film- és tévéstúdió",
+      "virtual-production": "Virtuális gyártás",
+      "animationsstudio": "Animációs stúdió",
+      "motion-design": "Mozgógrafika",
+      "setbau-dekorbau": "Díszletépítés",
+      "sfx-pyrotechnik": "Speciális effektusok és pirotechnika",
+      "stunt-service": "Kaszkadőrszolgáltatások",
+      "produktionslogistik": "Gyártási logisztika",
+      "transportservice": "Szállítási szolgáltatások",
+      "mobile-setversorgung": "Mobil forgatási létesítmények",
+      "schnittstudio": "Vágóstúdió",
+      "color-grading": "Fényelés",
+      "tonpostproduktion": "Hangutómunka",
+      "synchronstudio": "Szinkronstúdió",
+      "untertitelung": "Feliratozás",
+      "audiodeskription": "Audionarráció",
+      "filmverleih": "Filmforgalmazás",
+      "filmvertrieb": "Nemzetközi filmértékesítés"
+    },
+    "groups": {
+      "production": "Gyártás",
+      "rental": "Kölcsönzés és technika",
+      "studios": "Stúdiók és zene",
+      "post": "Utómunka",
+      "agencies": "Ügynökségek",
+      "art": "Kellékek, díszletek és effektusok",
+      "services": "Ellátás és logisztika",
+      "animals": "Filmes állatok",
+      "distribution": "Forgalmazás és média",
+      "other": "Egyéb területek"
+    },
+    "search": "Céges szolgáltatások keresése",
+    "selected": "Kiválasztva: {count}",
+    "empty": "Nincs találat. Rövidítsd a keresést, vagy válaszd az „Egyéb” lehetőséget."
   }
 }

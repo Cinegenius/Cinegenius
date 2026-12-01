@@ -232,7 +232,24 @@
     "jobPhotography": "Fotografi",
     "jobPhotographyDesc": "Mode, produkt, evenemang, porträtt",
     "jobPhotoPost": "Efterbearbetning av foto",
-    "jobPhotoPostDesc": "Retuschering och bildbearbetning"
+    "jobPhotoPostDesc": "Retuschering och bildbearbetning",
+    "locationTypes": {
+      "hotel": "Hotell, riader och boenden",
+      "historic": "Historiska byggnader och palats",
+      "culture": "Kultur, teatrar och museer",
+      "education": "Skolor och universitet",
+      "medical": "Sjukhus och medicinska miljöer",
+      "sports": "Sport och fritid",
+      "retail": "Butiker och marknader",
+      "transport": "Transport och infrastruktur",
+      "farm": "Gårdar och jordbruk",
+      "water": "Stränder och vattenmiljöer",
+      "forest": "Skogar och parker",
+      "mountain": "Berg och klippor",
+      "desert": "Öknar och sanddyner",
+      "rooftop": "Tak och terrasser",
+      "vacant": "Tomma byggnader och ruiner"
+    }
   },
   "common": {
     "viewAll": "Visa alla",
@@ -1759,7 +1776,8 @@
       "sfx": "SFX och praktiska effekter",
       "studio": "Studio, scen och bakgrunder",
       "fahrzeuge": "Fordon och mobila enheter",
-      "dienstleistungen": "Tjänster"
+      "dienstleistungen": "Tjänster",
+      "stunts": "Stunts och action"
     },
     "subcategories": {
       "licht-quellen": "Strålkastare och lampor",
@@ -1886,7 +1904,19 @@
       "dienstleistungen-produktion": "Produktion och teamtjänster",
       "dienstleistungen-postproduktion": "Efterbearbetning och innehåll",
       "dienstleistungen-catering": "Catering och mat till teamet",
-      "dienstleistungen-sonstige": "Övriga tjänster"
+      "dienstleistungen-sonstige": "Övriga tjänster",
+      "stunts-matten": "Stuntmattor och fallskydd",
+      "stunts-airbags": "Stuntairbags och fångsystem",
+      "stunts-rigging": "Stuntriggning och vajersystem",
+      "stunts-schutz": "Skydd och säkerhetsutrustning",
+      "stunts-training": "Tränings- och kampkoreografiutrustning",
+      "stunts-requisiten": "Mjuk stuntrekvisita och brytrekvisita",
+      "stunts-other": "Övrig stuntutrustning",
+      "dienstleistungen-stunts": "Stunts och kampkoreografi",
+      "dienstleistungen-sfx": "Praktiska effekter och pyroteknik",
+      "dienstleistungen-locations": "Platsletning och inspelningsplatsledning",
+      "dienstleistungen-transport": "Transport och inspelningslogistik",
+      "dienstleistungen-barrierefreiheit": "Undertexter och syntolkning"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "Är det här projektet?",
     "notice": "Använd den befintliga posten i stället för att skapa projektet på nytt.",
     "open": "Ja, öppna det här projektet"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "Produktionsservice och fixare",
+      "film-tv-studio": "Film- och tv-studio",
+      "virtual-production": "Virtuell produktion",
+      "animationsstudio": "Animationsstudio",
+      "motion-design": "Motion design",
+      "setbau-dekorbau": "Scenbygge",
+      "sfx-pyrotechnik": "Specialeffekter och pyroteknik",
+      "stunt-service": "Stunttjänster",
+      "produktionslogistik": "Produktionslogistik",
+      "transportservice": "Transporttjänster",
+      "mobile-setversorgung": "Mobila inspelningsfaciliteter",
+      "schnittstudio": "Klippstudio",
+      "color-grading": "Färgkorrigering",
+      "tonpostproduktion": "Ljudefterbearbetning",
+      "synchronstudio": "Dubbningsstudio",
+      "untertitelung": "Undertextning",
+      "audiodeskription": "Syntolkning",
+      "filmverleih": "Filmdistribution",
+      "filmvertrieb": "Internationell filmförsäljning"
+    },
+    "groups": {
+      "production": "Produktion",
+      "rental": "Uthyrning och teknik",
+      "studios": "Studior och musik",
+      "post": "Efterbearbetning",
+      "agencies": "Agenturer",
+      "art": "Rekvisita, scenografi och effekter",
+      "services": "Service och logistik",
+      "animals": "Filmdjur",
+      "distribution": "Distribution och medier",
+      "other": "Övriga områden"
+    },
+    "search": "Sök företagstjänster",
+    "selected": "Valda: {count}",
+    "empty": "Inga träffar. Förkorta sökningen eller välj ”Övrigt”."
   }
 }

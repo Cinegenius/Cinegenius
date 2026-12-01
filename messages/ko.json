@@ -251,7 +251,24 @@
     "jobPhotography": "사진 촬영",
     "jobPhotographyDesc": "패션, 제품, 이벤트, 인물",
     "jobPhotoPost": "사진 후반 작업",
-    "jobPhotoPostDesc": "리터칭, 이미지 편집"
+    "jobPhotoPostDesc": "리터칭, 이미지 편집",
+    "locationTypes": {
+      "hotel": "호텔·리아드·숙박 시설",
+      "historic": "역사 건축물 및 궁전",
+      "culture": "문화 시설·극장·박물관",
+      "education": "학교 및 대학교",
+      "medical": "병원 및 의료 시설",
+      "sports": "스포츠 및 여가",
+      "retail": "상점 및 시장",
+      "transport": "교통 및 기반 시설",
+      "farm": "농장 및 농업",
+      "water": "해변 및 수역",
+      "forest": "숲 및 공원",
+      "mountain": "산 및 바위",
+      "desert": "사막 및 사구",
+      "rooftop": "옥상 및 테라스",
+      "vacant": "빈 건물 및 폐허"
+    }
   },
   "common": {
     "viewAll": "모두 보기",
@@ -1778,7 +1795,8 @@
       "sfx": "특수 효과 및 실용 효과",
       "studio": "스튜디오, 무대 및 배경",
       "fahrzeuge": "차량 및 이동 유닛",
-      "dienstleistungen": "서비스"
+      "dienstleistungen": "서비스",
+      "stunts": "스턴트 및 액션"
     },
     "subcategories": {
       "licht-quellen": "조명 및 기구",
@@ -1905,7 +1923,19 @@
       "studio-other": "기타 액세서리",
       "fahrzeuge-bild": "촬영 차량",
       "fahrzeuge-produktion": "제작 및 운송 차량",
-      "fahrzeuge-technik": "조명, 그립, 카메라 및 사운드 차량"
+      "fahrzeuge-technik": "조명, 그립, 카메라 및 사운드 차량",
+      "stunts-matten": "스턴트 매트 및 추락 보호",
+      "stunts-airbags": "스턴트 에어백 및 착지 시스템",
+      "stunts-rigging": "스턴트 리깅 및 와이어 시스템",
+      "stunts-schutz": "보호대 및 보호 장비",
+      "stunts-training": "훈련 및 액션 안무 장비",
+      "stunts-requisiten": "연질 스턴트 소품 및 파손용 소품",
+      "stunts-other": "기타 스턴트 장비",
+      "dienstleistungen-stunts": "스턴트 및 액션 안무",
+      "dienstleistungen-sfx": "실물 특수효과 및 화약효과",
+      "dienstleistungen-locations": "로케이션 섭외 및 관리",
+      "dienstleistungen-transport": "운송 및 촬영장 물류",
+      "dienstleistungen-barrierefreiheit": "자막 및 화면 해설"
     }
   },
   "MarketplaceOffer": {
@@ -14313,5 +14343,43 @@
     "question": "이 프로젝트가 맞나요?",
     "notice": "프로젝트를 다시 만들지 말고 기존 항목을 이용해 주세요.",
     "open": "네, 이 프로젝트 열기"
+  },
+  "CompanyDirections": {
+    "categories": {
+      "produktionsservice": "제작 서비스 및 현지 코디네이터",
+      "film-tv-studio": "영화·TV 스튜디오",
+      "virtual-production": "버추얼 프로덕션",
+      "animationsstudio": "애니메이션 스튜디오",
+      "motion-design": "모션 디자인",
+      "setbau-dekorbau": "세트 제작",
+      "sfx-pyrotechnik": "특수효과 및 화약효과",
+      "stunt-service": "스턴트 서비스",
+      "produktionslogistik": "제작 물류",
+      "transportservice": "운송 서비스",
+      "mobile-setversorgung": "이동식 촬영 지원 시설",
+      "schnittstudio": "편집 스튜디오",
+      "color-grading": "색 보정",
+      "tonpostproduktion": "음향 후반작업",
+      "synchronstudio": "더빙 스튜디오",
+      "untertitelung": "자막 제작",
+      "audiodeskription": "화면 해설",
+      "filmverleih": "영화 배급",
+      "filmvertrieb": "해외 영화 판매"
+    },
+    "groups": {
+      "production": "제작",
+      "rental": "장비 대여 및 기술",
+      "studios": "스튜디오 및 음악",
+      "post": "후반작업",
+      "agencies": "에이전시",
+      "art": "소품·세트·특수효과",
+      "services": "지원 시설 및 물류",
+      "animals": "촬영 동물",
+      "distribution": "배급 및 미디어",
+      "other": "기타 분야"
+    },
+    "search": "업체 서비스 검색",
+    "selected": "선택됨: {count}",
+    "empty": "일치하는 분야가 없습니다. 검색어를 줄이거나 ‘기타’를 선택하세요."
   }
 }
