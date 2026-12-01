@@ -1,0 +1,26 @@
+{
+  "status": "ALL_THREE_PRIOR_NATIVE_CHECKPOINTS_BYTE_IDENTICAL",
+  "atUTC": "2026-12-01T12:17:24.156960+00:00",
+  "checkpoints": {
+    "installedNative18": {
+      "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-18/source",
+      "inputCount": 480,
+      "manifestSHA256": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+      "allActualHashesMatch": true
+    },
+    "passedShotmakerR4": {
+      "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-shotmaker-simple/sdk-r4/source",
+      "inputCount": 481,
+      "manifestSHA256": "07c999ba5cbf1259d819f25f2a0cd07d4b04cbf77fef9a706df4ad69a0f6b801",
+      "allActualHashesMatch": true
+    },
+    "passedDispoR2": {
+      "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local/sdk-r2/source",
+      "inputCount": 481,
+      "manifestSHA256": "82e6beb385f58c13af69fe4d3c98de2b29b5914db0cfe8cd13973cc6e1f983ed",
+      "allActualHashesMatch": true
+    }
+  },
+  "productMutations": false,
+  "deviceDataRead": false
+}

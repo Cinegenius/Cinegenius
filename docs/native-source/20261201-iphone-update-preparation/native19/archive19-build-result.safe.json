@@ -1,0 +1,20 @@
+{
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/CineGenius-19.xcarchive",
+  "build": "19",
+  "device": false,
+  "endedAtUTC": "2026-12-01T12:11:56.067390+00:00",
+  "exitCode": 0,
+  "export": false,
+  "inputCount": 481,
+  "installation": false,
+  "logSHA256": "f6d3de1ea40ff65b875cecd4a7ed4296d5229e6c95489435e26829f14e426b6b",
+  "onlyVersionDeltaFromPassedSDK": true,
+  "runnerSHA256": "7d31cbc0a4e97c928287b416a74d09e7d19769244c268b6203f81ebbfc13567c",
+  "serverActivation": false,
+  "sourceMapSHA256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497",
+  "sourcePreparationSHA256": "1d6b5d8b73c3a2dc922c85f76ddc12fd5756d06bc3f6c0a91c83a7e737042622",
+  "sourceUnchanged": true,
+  "startedAtUTC": "2026-12-01T12:06:27.640922+00:00",
+  "upload": false,
+  "version": "1.0"
+}

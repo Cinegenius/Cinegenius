@@ -1,0 +1,9 @@
+{
+  "status": "TEMPLATE_NOT_AUTHORIZATION",
+  "archiveReceiptSHA256": null,
+  "confirmedAtUTC": null,
+  "directInstallationRequest": false,
+  "newHumanRequestMessageID": null,
+  "newHomeConfirmationMessageID": null,
+  "backupMode": "fresh_seven_folders"
+}

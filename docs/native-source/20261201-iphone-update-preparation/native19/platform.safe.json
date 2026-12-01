@@ -1,0 +1,18 @@
+{
+  "status": "PHYSICAL_IOS_ARM64_SIGNED_APP",
+  "atUTC": "2026-12-01T12:18:18.238498+00:00",
+  "architectures": [
+    "arm64"
+  ],
+  "platform": "iphoneos",
+  "supportedPlatforms": [
+    "iPhoneOS"
+  ],
+  "minimumOS": "15.0",
+  "binarySHA256": "b2ce866e7ab42522cfd8ba7670ad111958f0f8af816c70963b6ffaddb4507aa4",
+  "infoPlistSHA256": "f4e72769a821652e3f3572efeba69871f50f70b3528ca7407135d158bef0f231",
+  "binaryBytes": 22482848,
+  "publicResourceFiles": 45,
+  "installation": false,
+  "launch": false
+}

@@ -1,0 +1,56 @@
+{
+  "status": "DISPO_GUI_NOT_ACCEPTED",
+  "atUTC": "2026-12-01T12:10:07.021704+00:00",
+  "ownHarnessBuilt": true,
+  "actualProductUIObserved": false,
+  "actualOriginalImportReached": false,
+  "cuaFailures": [
+    "cgWindowNotFound"
+  ],
+  "ownSyntheticFixtureFailures": [
+    {
+      "sha256": "9569b15711045a124359410bbf14ff859c384c45f4d7ac8bfe5a597373756fad",
+      "phase": "registry-save",
+      "failure": "fence.unsafePath"
+    },
+    {
+      "sha256": "2c552a6a836ef95403b63dcd02bc2a1778f3518c3cadd2b34dde718303bf933e",
+      "phase": "registry-save",
+      "failure": "fence.unsafePath"
+    },
+    {
+      "sha256": "61b925e79e876a29075a3c4eb8f2c28b89eb3d890c910e960d51e147262a7fb7",
+      "phase": "registry-save",
+      "failure": "fence.unsafePath"
+    },
+    {
+      "sha256": "6ad95e8a918c355058ebac444eab34b0fb838e0c7cfa64e82426cdef04027822",
+      "phase": "registry-save",
+      "failure": "fence.unsafePath"
+    }
+  ],
+  "innerFenceCauseProven": false,
+  "productGuardModified": false,
+  "productChangeForHarness": false,
+  "fixtureAuditOnly": true,
+  "evidence": {
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local-ui-r3/build-evidence/attempt-20261201T114206351674Z/build.safe.json": {
+      "sha256": "b84db1c87dcb526a419ac12be0e49450dc6d04312a025c2260f4f4caacadf8d8",
+      "bytes": 2393
+    },
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local/evidence/ui-r3-build-binding-review/receipt.safe.json": {
+      "sha256": "719190c1348aae669dd69af066ec78e7f1a833c347fc0e73769dfa46cc4219be",
+      "bytes": 4870
+    },
+    "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/dispo-local-20261201/ui-harness-prep/r3-registry-failure-audit/receipt.safe.json": {
+      "sha256": "ab4b4adc4a70b4d3688b41fa276f6cbf8130a0967682543a19cfe998cdae91e9",
+      "bytes": 5278
+    },
+    "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/dispo-local-20261201/ui-harness-prep/r3-registry-failure-audit/AUDIT.md": {
+      "sha256": "be17571492d680488f0cc84526c4300f422ae0f114c8884c53c911f955a23729",
+      "bytes": 2365
+    }
+  },
+  "physicalDeviceUI": false,
+  "installation": false
+}

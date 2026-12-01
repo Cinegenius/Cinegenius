@@ -1,0 +1,18 @@
+{
+  "createdAtUTC": "2026-12-01T12:08:01.685215+00:00",
+  "originalInstallerSHA256": "3030b1a79210b5408f1298984c246bd204a33ef38e6a518732f04e0b8c69159e",
+  "preparedInstallerSHA256": "09744cca05ed6f513720939eec0d75d8bd3e5c39530572ea41e1062f7b34a3a9",
+  "status": "PREPARED_UNEXECUTED_BLOCKED",
+  "freshPriorBuild": "18",
+  "targetBuild": "19",
+  "backupFolders": 7,
+  "beforeFirstLaunchByteComparison": true,
+  "historicalBackupWaiverReused": false,
+  "humanReadyFileExists": false,
+  "preparationBlockExists": true,
+  "installation": false,
+  "installerExecuted": false,
+  "finalIndependentReviewSHA256": "c77714a4246dc03a6ffe2ddb6f431afba01d5ea8dae2ca8350d4ac29e19b4a34",
+  "homeFreshnessRecheckedAfterBackup": true,
+  "updatedAtUTC": "2026-12-01T12:12:52.123158+00:00"
+}

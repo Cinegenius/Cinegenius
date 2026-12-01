@@ -1,0 +1,78 @@
+{
+  "UIAcceptanceClaimed": false,
+  "atUTC": "2026-12-01T12:11:49.522329+00:00",
+  "baseSDKMapSHA256": "82e6beb385f58c13af69fe4d3c98de2b29b5914db0cfe8cd13973cc6e1f983ed",
+  "baseSDKResultSHA256": "e201413d3bf3a4d267dee9408e4ce067025ef51948d9d54d181c3007183d012e",
+  "certificateExtractionWritesOnlyPrivateTemporaryEvidence": false,
+  "changedPaths": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "compilerExecutedByVerifier": false,
+  "deviceCommandsExecuted": false,
+  "historicalMapContext": {
+    "Native17": {
+      "inputCount": 465,
+      "mapPath": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/native17-continuity-simple-20261130/source-manifest.safe.json",
+      "mapSHA256": "160c766e682478c2521fc42a45188b6d9fae67cb7760277d66778f27bfc71757",
+      "pathsAbsentFromCurrent": [],
+      "pathsAddedToCurrent": [
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerCamera.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerController.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExport.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerGrouping.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerProfiles.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTransfer.swift",
+        "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift",
+        "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+        "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerArchive.swift",
+        "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/PlanArchiveDuplicateTests.swift",
+        "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerCameraTests.swift",
+        "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerLogicalTests.swift",
+        "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerSimultaneousTests.swift",
+        "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerTests.swift"
+      ],
+      "sameHashesOnSharedPaths": 399,
+      "scope": "Named historical map comparison only; not a reconstruction or rehash of its previous source tree."
+    },
+    "Native18": {
+      "inputCount": 480,
+      "mapPath": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/native18-shotmaker-20261130/source-manifest.safe.json",
+      "mapSHA256": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+      "pathsAbsentFromCurrent": [],
+      "pathsAddedToCurrent": [
+        "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerLogicalTests.swift"
+      ],
+      "sameHashesOnSharedPaths": 426,
+      "scope": "Named historical map comparison only; not a reconstruction or rehash of its previous source tree."
+    }
+  },
+  "inputCount": 481,
+  "installation": false,
+  "launch": false,
+  "onlyTwoExactVersionLiteralChanges": true,
+  "phase": "source",
+  "privateIdentifiersPrinted": false,
+  "profileOrKeychainContentsPrinted": false,
+  "receiptWritesOnlyUnder": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/native19-preparation-20261201/independent-review",
+  "sameInputs": 479,
+  "schemaVersion": 1,
+  "scriptHashes": {
+    "archive19.py": "7d31cbc0a4e97c928287b416a74d09e7d19769244c268b6203f81ebbfc13567c",
+    "prepare19.py": "1f6b3a640ba30b376ec7cd2cdd5d5c0b1db2fe7f4b889175b06fe974799b1f98"
+  },
+  "serverActivation": false,
+  "signingExecutedByVerifier": false,
+  "smartClassicIncluded": false,
+  "source481PackageManifestSHA256": "26eb1585779d60a7f96d6403f83e288f3824f56dfd20608fd2d96b3846988419",
+  "sourceAndBaseActualMapsMatch": true,
+  "sourceMapSHA256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497",
+  "sourcePreparationSHA256": "1d6b5d8b73c3a2dc922c85f76ddc12fd5756d06bc3f6c0a91c83a7e737042622",
+  "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/source",
+  "sourceUIBoundary": "OPEN_CUA_cgWindowNotFound_AND_SYNTHETIC_REGISTRY_SAVE_fence.unsafePath",
+  "status": "INDEPENDENT_NATIVE19_SOURCE_PREPARATION_VERIFIED_NOT_INSTALLED",
+  "upload": false,
+  "verifierSHA256": "fb85ea1e92a07fc61414e2b28edc584eb4e4cfdb06487f34350ca776fad6837e"
+}

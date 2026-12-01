@@ -1,0 +1,188 @@
+{
+  "app": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/CineGenius-19.xcarchive/Products/Applications/App.app",
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/CineGenius-19.xcarchive",
+  "archiveDurationSeconds": 328.426468,
+  "archivePassed": true,
+  "atUTC": "2026-12-01T12:19:31.896458+00:00",
+  "backupPerformedFor19": false,
+  "binarySHA256": "b2ce866e7ab42522cfd8ba7670ad111958f0f8af816c70963b6ffaddb4507aa4",
+  "build": "19",
+  "bundleFiles": 91,
+  "bundledNativeLocales": 9,
+  "bundledPublicResources": 45,
+  "currentInstalledBuildReadOnlyObserved": "18",
+  "dataPreservationForFutureInstallClaimed": false,
+  "deviceUITaps": false,
+  "dispoGUIAccepted": false,
+  "dispoGUIBoundaries": [
+    "CUA cgWindowNotFound",
+    "own synthetic registry-save/fence.unsafePath before OriginalImport"
+  ],
+  "exactDevelopmentEntitlements": true,
+  "futureBeforeFirstLaunchByteComparisonPrepared": true,
+  "futureInstallDefaultBackupFolders": 7,
+  "inputCount": 481,
+  "installation": false,
+  "installationAuthorizedNow": false,
+  "installerPreparedAndBlocked": true,
+  "knownPhoneProvisioned": true,
+  "launchInvoked": false,
+  "launcherPreparedAndBlocked": true,
+  "leafSigningCertificateMatchesProfile": true,
+  "localCoreCasesPassed": 27,
+  "localDispoScope": "Explicitly labelled DE/EN text PDF/TXT/CSV, rule parser plus manual review; image-only PDF not supported",
+  "localStoreProjectionCasesPassed": 14,
+  "onlyVersionFilesChanged": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "optionalGenieRemoved": false,
+  "physicalIOSArm64": true,
+  "physicalUIAccepted": false,
+  "previousHomeOrBackupWaiverReused": false,
+  "priorCheckpointsPreserved": true,
+  "references": {
+    "archive19-build-result.safe.json": {
+      "bytes": 865,
+      "sha256": "a2862d0e2da31a4317926ef81b236230cc734f87dcfb84bce4e5d99b9fc78248"
+    },
+    "archive19.py": {
+      "bytes": 7761,
+      "sha256": "7d31cbc0a4e97c928287b416a74d09e7d19769244c268b6203f81ebbfc13567c"
+    },
+    "archive19.safe.json": {
+      "bytes": 1503,
+      "sha256": "6e0a358cd5d6230621a4e36653ab7986712aa1ab00eaa775cc1b34c8a419e403"
+    },
+    "base-manifest.safe.json": {
+      "bytes": 64850,
+      "sha256": "82e6beb385f58c13af69fe4d3c98de2b29b5914db0cfe8cd13973cc6e1f983ed"
+    },
+    "build-settings.safe.json": {
+      "bytes": 469,
+      "sha256": "ee66c08a46c31833689d09e2a053a9148af9683ef5cc8f938db9e6a7eef443d7"
+    },
+    "bundle-pin.safe.json": {
+      "bytes": 10098,
+      "sha256": "1eaad06110d262d8071e84da78f1f41c7917339f2c14a6248e4d57d889d87e0c"
+    },
+    "checkpoint-preservation.safe.json": {
+      "bytes": 1098,
+      "sha256": "be1a5bce35bcec262723cd3c6678d0311e4537b2a723a0c240dabb9dfdd1f019"
+    },
+    "dispo-ui-boundary.safe.json": {
+      "bytes": 2213,
+      "sha256": "66e9cb4fb0f6b9c40683f931d167267dddcfa6e033eba910daa62331d40150a9"
+    },
+    "human-ready.template.json": {
+      "bytes": 256,
+      "sha256": "c89d8aa618120a190a402cab451ca1214bcb6f97aaf6fc241c9ba499ff9a4501"
+    },
+    "human-scope.safe.json": {
+      "bytes": 661,
+      "sha256": "825aa06c0687c237de9d6df684b0c566d33ae0011f90993bc14e81e06a3fffe5"
+    },
+    "independent-review/archive-attempt-r1-failed.safe.json": {
+      "bytes": 539,
+      "sha256": "191813da0fae28eb3784da6a998ba47ea0576f79e351ee122721e35cf7303fa6"
+    },
+    "independent-review/archive-receipt.safe.json": {
+      "bytes": 5987,
+      "sha256": "d0ec7c89adf4a7aafc18485a8816f8e988407e34367086749a1cfd13826225a0"
+    },
+    "independent-review/extraction-argument-fix-r2.safe.json": {
+      "bytes": 1739,
+      "sha256": "0d679757c09329de774369ca596ebef7b12b13684de25dc0bf5643c6c1e1d29a"
+    },
+    "independent-review/source-receipt.safe.json": {
+      "bytes": 4419,
+      "sha256": "ed6e3e531af725bb1362bb7f9e1575dca930ac54733b185b4ece5652cb8524f5"
+    },
+    "independent-review/verify19-r2.py": {
+      "bytes": 12386,
+      "sha256": "0b20fa20ac721b4c3c279ae0c43ac85dd52219472f360cc92a9657c3293915fd"
+    },
+    "independent-review/verify19.py": {
+      "bytes": 12385,
+      "sha256": "fb85ea1e92a07fc61414e2b28edc584eb4e4cfdb06487f34350ca776fad6837e"
+    },
+    "install19.py": {
+      "bytes": 10410,
+      "sha256": "09744cca05ed6f513720939eec0d75d8bd3e5c39530572ea41e1062f7b34a3a9"
+    },
+    "installed-app-preflight.safe.json": {
+      "bytes": 407,
+      "sha256": "f2e983d7ff34b5c354ace84df86a7f9f5033f8440b8451c027803b27dc25fc41"
+    },
+    "installer-preparation.safe.json": {
+      "bytes": 773,
+      "sha256": "c3f52a1e7957a1b42fb58417652f082024b5167a2d30c841018ff7ec1f4a9e9f"
+    },
+    "installer-review/final-launcher-review.safe.json": {
+      "bytes": 2363,
+      "sha256": "62cf5818682541f4808713dc90fd0bec123621e5ef0af0f0b9c33d942e1d5c8d"
+    },
+    "installer-review/independent-installer19-final.safe.json": {
+      "bytes": 1045,
+      "sha256": "c77714a4246dc03a6ffe2ddb6f431afba01d5ea8dae2ca8350d4ac29e19b4a34"
+    },
+    "installer-review/independent-installer19.safe.json": {
+      "bytes": 3250,
+      "sha256": "9515490513022f86fc0daff02db5c9bb456f98b44c3235a235289db8b1b55551"
+    },
+    "launch19.py": {
+      "bytes": 5549,
+      "sha256": "68c6b440e1c09fc6c4f5454a0c973a6edc8f7a305457d54f6d9ad33c7ca63f61"
+    },
+    "launcher-preparation.safe.json": {
+      "bytes": 469,
+      "sha256": "ceece0d7bde4a9025701e2de9f53767da2cdc32cdd85d0ba28b07331fa425995"
+    },
+    "number-device-preflight.safe.json": {
+      "bytes": 4004,
+      "sha256": "336b15b823603aea65e61a4ebaac7fb6b9042fa01c49cffd66f4b9e9edd179c3"
+    },
+    "platform.safe.json": {
+      "bytes": 503,
+      "sha256": "54950788383da9bee7701d30a5eba4fefea1fe5dfede2f603dbffeca7068c4f5"
+    },
+    "preparation-only.safe.json": {
+      "bytes": 576,
+      "sha256": "6a334750829f8554cc079fefc3cae920f35ef2840221653fe370bec7ca77173c"
+    },
+    "prepare19.py": {
+      "bytes": 3841,
+      "sha256": "1f6b3a640ba30b376ec7cd2cdd5d5c0b1db2fe7f4b889175b06fe974799b1f98"
+    },
+    "profile-binding.safe.json": {
+      "bytes": 402,
+      "sha256": "92a22d3e9e9797ef59eecb66040c490afad27533f64c02e25a6f1309e4d3fb22"
+    },
+    "source-manifest.safe.json": {
+      "bytes": 64850,
+      "sha256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497"
+    },
+    "source-preparation.safe.json": {
+      "bytes": 1761,
+      "sha256": "1d6b5d8b73c3a2dc922c85f76ddc12fd5756d06bc3f6c0a91c83a7e737042622"
+    },
+    "version-only.patch": {
+      "bytes": 519,
+      "sha256": "be34ecb7a14b92bfd07f88cbbf30cc9cd7e68010c018c17ff20243fb4bb210a6"
+    }
+  },
+  "reset": false,
+  "schemaVersion": 1,
+  "serverCandidatesActivated": false,
+  "shotmakerUI": "Bounded preceding R3 Mac actions, R4 one hint delta and observed hint; no physical iPhone acceptance",
+  "signatureVerifiedIndependently": true,
+  "smartClassicIncluded": false,
+  "sourceMapSHA256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497",
+  "status": "SIGNED_NATIVE19_TEST_CANDIDATE_READY_GUI_ACCEPTANCE_OPEN_NOT_INSTALLED",
+  "storeUpload": false,
+  "testCountsAreSeparateScopesNotAnEndToEndAcceptance": true,
+  "testFlightUpload": false,
+  "unchangedVsPassedSDK": 479,
+  "uninstall": false,
+  "version": "1.0"
+}

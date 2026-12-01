@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "NATIVE19_INDEPENDENT_VERIFIER_R2_SINGLE_CERTIFICATE_ARGUMENT_FIX_NOT_EXECUTED",
+  "atUTC": "2026-12-01T12:14:35.175038+00:00",
+  "r1Path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/native19-preparation-20261201/independent-review/verify19.py",
+  "r1SHA256": "fb85ea1e92a07fc61414e2b28edc584eb4e4cfdb06487f34350ca776fad6837e",
+  "r1PreservedByteForByte": true,
+  "r2Path": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/native19-preparation-20261201/independent-review/verify19-r2.py",
+  "r2SHA256": "0b20fa20ac721b4c3c279ae0c43ac85dd52219472f360cc92a9657c3293915fd",
+  "onlyByteReplacement": {
+    "old": "run(['codesign','-d','--extract-certificates',str(prefix),str(app)])",
+    "new": "run(['codesign','-d','--extract-certificates='+str(prefix),str(app)])",
+    "count": 1
+  },
+  "allOtherChecksByteIdentical": true,
+  "failureAndSourceSidecarsUnchanged": {
+    "archive-attempt-r1-failed.safe.json": {
+      "sha256": "191813da0fae28eb3784da6a998ba47ea0576f79e351ee122721e35cf7303fa6",
+      "bytes": 539
+    },
+    "source-receipt.safe.json": {
+      "sha256": "ed6e3e531af725bb1362bb7f9e1575dca930ac54733b185b4ece5652cb8524f5",
+      "bytes": 4419
+    }
+  },
+  "rootReportedProbe": "Root reports equals-attached extract-certificates prefix returned Exit0 and produced DER leaf; not rerun by this agent.",
+  "rootReportedArchiveUnchangedNoRebuild": true,
+  "verifierExecutedByThisAgent": false,
+  "codesignOrProfileCommandsExecutedByThisAgent": false,
+  "compilerOrGUIOrDeviceActions": false,
+  "productSourceOrArchiveEdited": false,
+  "fixedVerifierSHA256": "0b20fa20ac721b4c3c279ae0c43ac85dd52219472f360cc92a9657c3293915fd"
+}

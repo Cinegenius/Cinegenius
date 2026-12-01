@@ -1,0 +1,12 @@
+{
+  "atUTC": "2026-12-01T12:05:50.162029+00:00",
+  "exitCode": 0,
+  "bundleIdentifier": "co.cinegenius.app.preview",
+  "onlyBundleQueried": true,
+  "installation": false,
+  "launch": false,
+  "sourceBindingSHA256": "181103f810392a4f94a6cace4311407988941c1e36bba4b7f8d40232ed43dbaa",
+  "version": "1.0",
+  "build": "18",
+  "resultSHA256": "329f8770736120e4ede407ebdab33b7f9cbcc610c147e0bede91bf1313e90cd9"
+}

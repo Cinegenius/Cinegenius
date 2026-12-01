@@ -1,0 +1,104 @@
+{
+  "checkedAtUTC": "2026-12-01T12:05:21.527540+00:00",
+  "matchingLocalArchives": [
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261127-team-chat-9/signed-archive-9/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "9"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261127-team-chat-9/style-final-signed-archive-9/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "9"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261126-work-search-8/signed-archive-8/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "8"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261126-team-files-6/signed-archive-6/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "6"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261129-continuity-13/signed-archive-13/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "13"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261129-continuity-camera-14/signed-archive-14/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "14"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261126-page-consistency-5/signed-archive-5/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "5"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261129-continuity-12/signed-archive-12/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "12"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261128-team-reader-11/signed-archive-11/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "11"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-profile-camera-16/signed-archive-16/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "16"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261128-team-reader-10/signed-archive-10/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "10"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261126-film-editor-7/signed-archive-7/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "7"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-continuity-direct-15-r3/signed-archive-15/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "15"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-continuity-simple-17/signed-archive-17/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "17"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261124-auth-safari-return-4/signed-archive-4/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "4"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261124-testflight-3-current/signed-archive-3/CineGenius.xcarchive",
+      "version": "1.0",
+      "build": "3"
+    },
+    {
+      "path": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-18/signed-archive-18/CineGenius-18.xcarchive",
+      "version": "1.0",
+      "build": "18"
+    }
+  ],
+  "chosenBuild": "19",
+  "localArchive19Collision": false,
+  "notAnAppStoreConnectBuildInventory": true,
+  "knownPhoneMatched": true,
+  "physical": true,
+  "model": "iPhone 15 Pro",
+  "pairingState": "paired",
+  "transportType": "localNetwork",
+  "tunnelState": "disconnected",
+  "sourceMapSHA256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497",
+  "deviceInventorySHA256": "77f858e159d88f28bf8f25ad538e9d409b53e87950b4d9996a23b97b7589e92a",
+  "deviceControl": false,
+  "installation": false,
+  "currentHomeOrDraftStateObserved": false
+}

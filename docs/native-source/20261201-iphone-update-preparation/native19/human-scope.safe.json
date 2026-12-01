@@ -1,0 +1,20 @@
+{
+  "status": "DIRECT_HUMAN_PREPARATION_ONLY_READ_IN_APP_THREAD",
+  "atUTC": "2026-12-01T12:09:11.210388+00:00",
+  "sourceThreadID": "01a1d174-0c82-7df3-9c11-ab963e3222e5",
+  "sourceHostID": "remote-ssh-discovered:cinegenius-server",
+  "messages": [
+    {
+      "id": "01a23173-9c03-7763-96df-f42ce3218870",
+      "text": "dann bereite alles vor"
+    },
+    {
+      "id": "01a23173-a7d5-7462-a26d-e7805b0b7dc4",
+      "text": "zum rüber laden"
+    }
+  ],
+  "authorized": "prepare signed local successor artifact and future installation procedure",
+  "installationNowAuthorized": false,
+  "earlierHomeStateReused": false,
+  "earlierBackupWaiverReused": false
+}

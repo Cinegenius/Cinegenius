@@ -1,0 +1,60 @@
+{
+  "status": "READ_ONLY_REVIEW_ONE_NARROW_GAP",
+  "atUTC": "2026-12-01T12:10:43.198260+00:00",
+  "runner": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/native19-preparation-20261201/install19.py",
+  "runnerSHA256": "05f01f88b19d5d59f877873cf11bb17d338f580e73d0fa373c9b857f41bfb844",
+  "historicalRunnerSHA256": "3030b1a79210b5408f1298984c246bd204a33ef38e6a518732f04e0b8c69159e",
+  "diffSHA256": "4c13dacd8443923bdc30f0d9ef4fc753e4e102e2752321c7fd3904d16684e440",
+  "helperPath": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/continuity-camera-20261129/native15-direct-r3/device-update/backup_iphone_persistent_fresh.py",
+  "helperSHA256": "3e00955be8e1a64df42eb4a5bace2594b7c916baed6128b6fe558e067397ce84",
+  "helperKnownPhoneBundleMatchesPinnedIdentity": true,
+  "identityBindingSHA256": "181103f810392a4f94a6cace4311407988941c1e36bba4b7f8d40232ed43dbaa",
+  "persistentFolders": [
+    "Documents",
+    "Library/Application Support",
+    "Library/Preferences",
+    "Library/WebKit",
+    "Library/Cookies",
+    "Library/kvstore",
+    "Library/Saved Application State"
+  ],
+  "checks": {
+    "ordinaryPrior18Target19": true,
+    "source481ActualHashesMatch": true,
+    "onlyTwoVersionDeltasVsPassedSDK": true,
+    "noOptimizeGuardBeforeAssertions": true,
+    "preparationOnlyBlocksBeforeArchiveOrDevice": true,
+    "historicalDeferralGuardPreserved": true,
+    "newDirectHumanRequestAndHomeMessageIDsRequired": true,
+    "humanReadyArchiveBindingAndAfterArchiveRequired": true,
+    "homeAge0To900SecondsAtStartRequired": true,
+    "oldNative18WaiverNotReused": true,
+    "sameUpdaterLockPreserved": true,
+    "sameBundlePinBinaryAndCodesignVerificationPreserved": true,
+    "sameKnownPairedUnlockedDeviceFresh18BeforeAnd19After": true,
+    "freshCompleteSevenFolderBackupAndLocalRehashRequired": true,
+    "backupAgeAtInstallMaximum90Seconds": true,
+    "beforeFirstLaunchSevenFolderComparisonAndFloorArchiveCountPreserved": true,
+    "noLaunchUninstallResetCommands": true,
+    "privateRawLogScopePreserved": true
+  },
+  "finding": {
+    "priority": "NARROW_GUARD_GAP",
+    "location": "install19.py immediate-preinstall stage",
+    "case": "Human-ready age may pass900 seconds during up-to1250-second backup; only backup age is rechecked immediately before install.",
+    "requestedFix": "Repeat existing human-ready 0..900s age guard at immediate-preinstall directly before installationAttempted.",
+    "sentToRoot": true
+  },
+  "observedCurrentGate": {
+    "preparationBlockExists": true,
+    "humanReadyExists": false,
+    "installReceiptExists": false
+  },
+  "signingStatus": "Archive19 runner reviewed for Info1.0(19),exact development entitlements/team/profile/known-phone and expiry binding; completed signed artifact not independently verified by this installer review.",
+  "limits": [
+    "No installer/helper/archive runner executed, including fail-fast tests.",
+    "No device commands, GUI, compiler, process control, backup/install/start/upload/production action.",
+    "Source/device helper read only; private phone identifiers omitted from receipt.",
+    "Ordinary first launch requires separate gated runner after a future successful install/data comparison."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/CineGenius-19.xcarchive",
+  "build": "19",
+  "createdAtUTC": "2026-12-01T12:04:51.899464+00:00",
+  "dispoGUI": "OPEN_CUA_cgWindowNotFound_AND_SYNTHETIC_REGISTRY_SAVE_fence.unsafePath",
+  "humanPreparationMessages": [
+    "01a23173-9c03-7763-96df-f42ce3218870",
+    "01a23173-a7d5-7462-a26d-e7805b0b7dc4"
+  ],
+  "inputCount": 481,
+  "installation": false,
+  "onlyChangedPathsVsSDK": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "sdkResultPath": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local/evidence/sdk-r2-result.safe.json",
+  "sdkResultSHA256": "e201413d3bf3a4d267dee9408e4ce067025ef51948d9d54d181c3007183d012e",
+  "sdkSourceManifestSHA256": "82e6beb385f58c13af69fe4d3c98de2b29b5914db0cfe8cd13973cc6e1f983ed",
+  "serverActivation": false,
+  "smartClassicIncluded": false,
+  "sourceMapSHA256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497",
+  "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/source",
+  "status": "NATIVE19_SOURCE_PREPARED_ONLY_TWO_VERSION_DELTAS",
+  "unchangedVsSDK": 479,
+  "upload": false,
+  "version": "1.0",
+  "versionDelta": {
+    "mobile/ios/TestFlight.xcconfig": {
+      "base": "d0e4e7af135a9ea922c260fcc4f2eb1343e89c29595454db399a1b485fc3ca39",
+      "target": "996c0de629f3a4c8a1b164366b1f477cc1d9b789666bde08afe46e10169d1778"
+    },
+    "mobile/ios/testflight-metadata.json": {
+      "base": "8005dcdfea71b2472f5cfdad561a156f6d0bde4e5db413d6501a4f1fd63cfb78",
+      "target": "f87407a931a21fcc3dcf46b602fb5460459da77db4b9d8379c2e5d09ae46cb3e"
+    }
+  }
+}

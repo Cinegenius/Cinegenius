@@ -1,0 +1,17 @@
+--- a/mobile/ios/TestFlight.xcconfig
++++ b/mobile/ios/TestFlight.xcconfig
+@@ -5,4 +5,4 @@
+ CAPACITOR_DEBUG = false
+ CINEGENIUS_TESTFLIGHT_TEAM = CQY788C732
+ CINEGENIUS_TESTFLIGHT_VERSION = 1.0
+-CINEGENIUS_TESTFLIGHT_BUILD = 18
++CINEGENIUS_TESTFLIGHT_BUILD = 19
+--- a/mobile/ios/testflight-metadata.json
++++ b/mobile/ios/testflight-metadata.json
+@@ -4,5 +4,5 @@
+   "teamID": "CQY788C732",
+   "bundleIdentifier": "co.cinegenius.app.preview",
+   "marketingVersion": "1.0",
+-  "buildNumber": "18"
++  "buildNumber": "19"
+ }

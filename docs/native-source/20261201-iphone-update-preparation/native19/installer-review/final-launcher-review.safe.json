@@ -1,0 +1,42 @@
+{
+  "status": "READ_ONLY_LAUNCHER_REVIEW_PASSED_PREPARATION_ONLY",
+  "atUTC": "2026-12-01T12:17:17.953974+00:00",
+  "launcherSHA256": "68c6b440e1c09fc6c4f5454a0c973a6edc8f7a305457d54f6d9ad33c7ca63f61",
+  "historicalLauncherSHA256": "5845b82b5f7037c7511a191483d46b7d0aae1af1fa2a7f069b8b0a8a72faffb3",
+  "launcherPreparationSHA256": "ceece0d7bde4a9025701e2de9f53767da2cdc32cdd85d0ba28b07331fa425995",
+  "installerSHA256": "09744cca05ed6f513720939eec0d75d8bd3e5c39530572ea41e1062f7b34a3a9",
+  "installerPreparationSHA256": "c3f52a1e7957a1b42fb58417652f082024b5167a2d30c841018ff7ec1f4a9e9f",
+  "diffSHA256": "3181e1fee06828cbd7777b5bf34c5e2efb2d6481e367bf6569d8ce0442ae49df",
+  "checks": {
+    "realNoOptimizeGuardBeforeAssertions": true,
+    "preparationAndHistoricalDeferralBeforeInstallReceiptOrDevice": true,
+    "exactPassedInstallReceiptSHAArgumentRequired": true,
+    "installReceiptVersion1Build19Required": true,
+    "installReceiptArchiveSHAEqualsCurrentArchive19": true,
+    "allSevenFoldersZeroDiffPreFirstLaunchAndFloorCountRequired": true,
+    "sameKnownPhoneIdentitySHAAndExactBundle": true,
+    "sameUpdaterLock": true,
+    "freshPairedConnectedUnlockedVersion19InventoryBeforeLaunch": true,
+    "alreadyRunningNoRestartAndNoUIClaim": true,
+    "normalCLIOptionsThenBundleLastNoAppArguments": true,
+    "launchAcknowledgementPIDAndExactOwnProcessBinding": true,
+    "noDeviceHubOrUITapsScreenshotsCameraTest": true,
+    "privateRawLogsAndSafeReceipt": true
+  },
+  "actualCurrentGate": {
+    "preparationMarkerExists": true,
+    "humanReadyFileExists": false,
+    "installReceiptExists": false,
+    "firstLaunchReceiptExists": false,
+    "bothInstallAndLaunchBlocked": true
+  },
+  "executionAuthorizedNow": false,
+  "runnerOrDeviceCommandsExecuted": false,
+  "compilerRuns": 0,
+  "limits": [
+    "Only launcher source, static AST and exact local artifact hashes were checked.",
+    "No installer/launcher/archive/helper execution or fail-fast run, no phone query, no process action, no GUI, no compiler.",
+    "Root reports signed archive/signature/provisioning completed separately; this review does not duplicate or claim that independent artifact inspection.",
+    "Any future ordinary launch still requires the actual successful current install/data-comparison receipt and removal of preparation block only after a new direct human request."
+  ]
+}

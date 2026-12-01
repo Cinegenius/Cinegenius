@@ -1,4 +1,34 @@
-# Nächstes iPhone-Update · Vorbereitung am 1. Dezember 2026
+# iPhone-Update 1.0(19) · signierter Testkandidat vorbereitet
+
+## Tatsächlicher Abschluss am 1. Dezember 2026
+
+**Version1.0(19) liegt als signierter nativer Testkandidat bereit, ist aber noch nicht installiert.** Enthalten sind der vereinfachte Mehrkamera-Shotmaker und die lokale Dispo. Der Status lautet `SIGNED_NATIVE19_TEST_CANDIDATE_READY_GUI_ACCEPTANCE_OPEN_NOT_INSTALLED`; daraus folgt keine vollständige Bedienungsabnahme. Die ausschließlich lesende Geräteinventur um13:05:50 Uhr Europe/Berlin bestätigte weiterhin die installierte1.0(18). TestFlight bleibt17; kein Upload oder Serverrelease.
+
+Der vollständige optimierte Entwicklungsarchivbau lief von **13:06:27 bis13:11:56 Uhr Europe/Berlin** mit Exit0. Alle481 Baueingaben blieben unverändert. Die eingefrorene Kopie unterscheidet sich vom bestandenen Dispo-SDKr2 nur durch die Buildnummer18→19 in `TestFlight.xcconfig` und `testflight-metadata.json`;479 Dateien sind bytegleich. Die ursprünglichen Native18-/Shotmaker-r4-/Dispo-r2-Bäume sind laut separatem Mac-Nachvergleich erhalten. Das TestFlight-Schema wird als Entwicklungsarchiv gebaut und bedeutet keinen TestFlight-Upload.
+
+Das konkrete App-Artefakt liegt ausschließlich auf dem Mac unter `/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/CineGenius-19.xcarchive/Products/Applications/App.app`. Es ist für ARM64/iPhoneOS gebaut.91 Bundledateien,45 öffentliche Ressourcen und neun native Sprachkataloge sind gebunden. Quellen, Bundle, strenge Signaturprüfung, exakt drei Entwicklungsberechtigungen, Profilgültigkeit bis24.11.2027, bekanntes iPhone15Pro und Zugehörigkeit des tatsächlich extrahierten Signierzertifikats zum Profil sind Mac-seitig geprüft.
+
+Der unabhängige Prüfercode stammt von einem anderen Agenten und wurde vom Mac-Buildowner ausgeführt. Sein erster Archivprüflauf scheiterte an der Syntax der Zertifikatextraktion; Originalprüfer und Fehlbeleg sind erhalten. R2 ändert exakt ein Argument und besteht die unveränderten übrigen Prüfungen. Kein Produktumbau oder neuer Archivbau für diese Prüfskriptkorrektur. Serverseitig wurde auch dieses einzige Byte-Delta zwischen den beiden Prüferfassungen nachgerechnet; die eigentliche Signaturprüfung wurde hier nicht erneut ausgeführt.
+
+| Beleg | SHA256 |
+| --- | --- |
+| [Unverändertes Paketmanifest](native-source/20261201-iphone-update-preparation/native19/manifest.safe.json) | `5ace7ef49c035a0c358884aaef7bcf934f3b28fb47ee8b919f883b7312b3378a` |
+| [Bereitschaft](native-source/20261201-iphone-update-preparation/native19/readiness.safe.json) | `c8b39e5caa241f0ac84f07bae916ffc428248de86dd790ddf797ec25ca677638` |
+| [481 native Quellen](native-source/20261201-iphone-update-preparation/native19/source-manifest.safe.json) | `9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497` |
+| [Unabhängige Archivprüfung](native-source/20261201-iphone-update-preparation/native19/independent-review/archive-receipt.safe.json) | `d0ec7c89adf4a7aafc18485a8816f8e988407e34367086749a1cfd13826225a0` |
+| App-Binärdatei, nur auf dem Mac | `b2ce866e7ab42522cfd8ba7670ad111958f0f8af816c70963b6ffaddb4507aa4` |
+
+Das Originalpaket umfasst35 Nutzdateien plus Manifest, also **36 unveränderte Dateien**, ergänzt um einen [eigenen Server-Lesebeleg](native-source/20261201-iphone-update-preparation/native19/server-readback.safe.json). Alle Hashes/Längen, kopierten Bytes,32 Bereitschaftsreferenzen,481 Basis-/Zielbindungen, die beiden Versionsänderungen sowie Archiv-/Bundle-/Profil-/Prüfer-/Installer-/Launcher-Verweise passen. Drei Vorgängermanifeste stimmen mit den bereits gesicherten Originalen überein. Die tatsächlichen Mac-Quellen, Binärdatei, Profile, Zertifikate und Nutzerdaten wurden nicht auf den Server übertragen; Aussagen über deren reale Prüfung stammen aus den getrennten Mac-Belegen. Alle2101 Produktbaueingaben des gemeinsamen Serverkandidaten bleiben unverändert.
+
+**Weiter offen:** Dispo-GUI wegen `cgWindowNotFound` sowie synthetischem `registry-save/fence.unsafePath` vor dem Originalimport. Der begrenzte Audit konnte die innere Ursache nicht beweisen; keine Produktwächter gelockert und kein vermuteter Fix eingebaut.27 Core-/14 Storefälle, SDK-Bau und signiertes Archiv ersetzen diese fehlende Bedienprüfung nicht. Die begrenzte Shotmaker-r3-Mac-Prüfung und der separat gesehene r4-Hinweis bleiben getrennt; echte iPhone-/Kamera-/Touchabnahme dieser neuen Fassung fehlt. Neun gebündelte Kataloge beweisen keine vollständige native17-Sprachen-Oberfläche.
+
+Installer19 und gewöhnlicher Launcher19 sind vorbereitet, unabhängig im Quelltext geprüft und durch den Vorbereitungsmarker sowie die fehlende aktuelle Gerätebestätigung gesperrt. Kein Installer/Launcher ausgeführt, keine App geschlossen, keine neue Sicherung, Installation, Deinstallation oder Rücksetzung. Der vorbereitete Standardablauf sichert frisch sieben Ordner, aktualisiert die vorhandene App und vergleicht vor Erststart alle sieben Ordner sowie Grundrissarchive. Noch kein Datenerhaltsnachweis eines zukünftigen Updates. Die damalige Home-Bestätigung und der Sicherungsverzicht für18 wurden nicht für19 wiederverwendet. Der aktuelle Auftrag ist mit der Vorbereitung erfüllt; eine tatsächliche Übertragung bleibt ein eigener nächster Schritt.
+
+Externe Originale und eigene Verifikation: `/srv/cinegenius/handoffs/20261201-iphone-update-preparation/mac-native19/`, daneben `verify-native19-server.py` und `server-native19-readback.safe.json`. Die separate Smart-/Server-Veröffentlichungsgrenze bleibt unverändert.
+
+## Historischer Vorbereitungsbeginn
+
+Die folgenden Angaben dokumentieren den früheren Auftrag und die damals noch ausstehenden Belege. Der aktuelle Abschluss steht oben; Originalstatus und frühere Nachrichten werden nicht nachträglich umetikettiert.
 
 Markus beauftragt direkt im APP-Server-Chat: „dann bereite alles vor“ und „zum rüber laden“. Der Mac-Owner APP erhält den Auftrag, die neueste kompatible native Fassung bis zum geprüften signierten Installationspaket vorzubereiten. Dieser Vorbereitungsauftrag startet keine weitere Installation und veröffentlicht weder Website noch TestFlight. Die frühere Home-Bestätigung beschreibt den damaligen Installationszeitpunkt und wird nicht als aktuelle Gerätesituation ausgegeben.
 
