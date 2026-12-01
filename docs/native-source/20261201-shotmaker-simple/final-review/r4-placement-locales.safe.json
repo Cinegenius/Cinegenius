@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "status": "R4_PLACEMENT_HELP_ONLY_LOCALIZED",
+  "atUTC": "2026-12-01T10:14:38.094193+00:00",
+  "editableSourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-shotmaker-simple/source",
+  "frozenSDKr3Root": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-shotmaker-simple/sdk-r3/source",
+  "baseR3ManifestSHA256": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+  "messageScopes": 17,
+  "nativeBundleLocales": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "hu",
+    "it",
+    "nl",
+    "nl-BE",
+    "sv"
+  ],
+  "catalogFilesChanged": 35,
+  "newKeys": [],
+  "onlyChangedKey": "smCameraPlacementHelp",
+  "otherNativeScopedStringsPreserved": 74608,
+  "otherMessageNamespacesPreserved": true,
+  "placeholdersIntroduced": false,
+  "frozenSDKr3FilesReverifiedUnchanged": 481,
+  "historicalSourceHandoff12Unchanged": {
+    "independent-source-review.safe.json": "a98f38c501f8fa848861549184bf3015649244a2ab95b379cc7516a04ff82958",
+    "target481-manifest.safe.json": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+    "translations.delta.json": "9030505f618b7564253fa555506cd0d5c31e53bff1cf946c3568353f4781cd79",
+    "localization-preservation.safe.json": "b9a9eb3fe72e88b28466590bb77e53c941e96ee6b08c6f7cd17cfb95a6082f93",
+    "sdk-result.safe.json": "462ca2755aa31b22dc2d99afd6874be16b582742bd9097ffe7763b7c2aa7c18d",
+    "core-result.safe.json": "a40ac95516d8cdd3a3542e650024520eee7431deba6f46c96db550b7b5a4d43e",
+    "targets.safe.json": "9ee3a86fe6b497b470ac5edd194224154c54fff7f1a10c47707c864f8efe84ce",
+    "manifest.safe.json": "55caf52d253bb7af9f06efda6f54b41f9c5e4bfb0a15818ca7929fe1d8a4e2da",
+    "export-core-result.safe.json": "5313f686928da2aeba2a493909ff9a37eef90daef302e2ccd17495c87f9014b9",
+    "README.md": "5d5f7eec5f0d94c295fef1678899ee12472ae60f8cb661951dccd003a17029a2",
+    "base480-manifest.safe.json": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+    "native18-to-simple.patch": "9fae11b2bf8177de22961aadf2a727de15a6aedd66ff3c8fa73d8574995e27bc"
+  },
+  "compiled": false,
+  "gui": false,
+  "device": false,
+  "files": {
+    "messages/de.json": {
+      "baseR3SHA256": "db2fea1d31af7146998aeb288e758e1450192a1f57dd02754191ee725225f900",
+      "targetSHA256": "49138a09def3f0218a07ebc4410422a0ba3b6dea8f8c3293814e5899a17ea00f",
+      "key": "smCameraPlacementHelp",
+      "before": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
+      "after": "Tippe in den Plan, um die Kamera zu platzieren."
+    },
+    "mobile/www/native-room-scanner/de.json": {
+      "baseR3SHA256": "1570aa266d4c71d89f2f2aaf437b96488ae5473f0a9d88dd4065d44d2cbaf86f",
+      "targetSHA256": "8618d0246e94383a085b8c9dbab7a5237a9ad6a1494d16a599278404c298bfd7",
+      "key": "smCameraPlacementHelp",
+      "before": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
+      "after": "Tippe in den Plan, um die Kamera zu platzieren."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/de.json": {
+      "baseR3SHA256": "1570aa266d4c71d89f2f2aaf437b96488ae5473f0a9d88dd4065d44d2cbaf86f",
+      "targetSHA256": "8618d0246e94383a085b8c9dbab7a5237a9ad6a1494d16a599278404c298bfd7",
+      "key": "smCameraPlacementHelp",
+      "before": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
+      "after": "Tippe in den Plan, um die Kamera zu platzieren."
+    },
+    "messages/en.json": {
+      "baseR3SHA256": "ac9852ba215393da2d4091457998a8937a9c166d598a2c9a4c81c764af6db071",
+      "targetSHA256": "6bc13e2998ccf34a2d74b87ee8c61c77f43f6a7d34b6ac5d71d67c70ac561460",
+      "key": "smCameraPlacementHelp",
+      "before": "Tap or drag a camera. Adjust its direction directly.",
+      "after": "Tap the plan to place the camera."
+    },
+    "mobile/www/native-room-scanner/en.json": {
+      "baseR3SHA256": "8ad132ad2bae87146e72470ce8757c6f500e78987fcc8375d04c44c8749c19ba",
+      "targetSHA256": "8f30d1bfd756f0c7979486686ea4c68890be3b704fca15822957cec583716523",
+      "key": "smCameraPlacementHelp",
+      "before": "Tap or drag a camera. Adjust its direction directly.",
+      "after": "Tap the plan to place the camera."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/en.json": {
+      "baseR3SHA256": "8ad132ad2bae87146e72470ce8757c6f500e78987fcc8375d04c44c8749c19ba",
+      "targetSHA256": "8f30d1bfd756f0c7979486686ea4c68890be3b704fca15822957cec583716523",
+      "key": "smCameraPlacementHelp",
+      "before": "Tap or drag a camera. Adjust its direction directly.",
+      "after": "Tap the plan to place the camera."
+    },
+    "messages/cs.json": {
+      "baseR3SHA256": "ae5b70f548d6974a2462feadef560ef658276c7dcf15984f9d1c700f5b9978b1",
+      "targetSHA256": "8f16eeec21df12f774d29e0d793158fee1d88def7ef8a7d5063316de876fa910",
+      "key": "smCameraPlacementHelp",
+      "before": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
+      "after": "Umísti kameru klepnutím do plánu."
+    },
+    "mobile/www/native-room-scanner/cs.json": {
+      "baseR3SHA256": "0951fefbca94523f1797c6f741d6509774c5967d2001c9cb642cc86679d4e829",
+      "targetSHA256": "e60e1be0e0da812c51afec9d1fd40d6da834d2a78ee4410a93546da070b42dee",
+      "key": "smCameraPlacementHelp",
+      "before": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
+      "after": "Umísti kameru klepnutím do plánu."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/cs.json": {
+      "baseR3SHA256": "0951fefbca94523f1797c6f741d6509774c5967d2001c9cb642cc86679d4e829",
+      "targetSHA256": "e60e1be0e0da812c51afec9d1fd40d6da834d2a78ee4410a93546da070b42dee",
+      "key": "smCameraPlacementHelp",
+      "before": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
+      "after": "Umísti kameru klepnutím do plánu."
+    },
+    "messages/es.json": {
+      "baseR3SHA256": "d059d6559c69ca41a7e9132add49c7982c235c7d85b191eae0292a3eeb8830aa",
+      "targetSHA256": "9d5ff3f59e695d6283b270af34feeb979ff37053327c690700b054cd7703a4bb",
+      "key": "smCameraPlacementHelp",
+      "before": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
+      "after": "Toca el plano para colocar la cámara."
+    },
+    "mobile/www/native-room-scanner/es.json": {
+      "baseR3SHA256": "a275dcfdfa68334f9e9471f895bb806a012c60d30bc651614994ccd5557d21a1",
+      "targetSHA256": "8f453ec20700ccddc4a8f0da1a14a0d6f8056f06244246c7861165e8c7957ae3",
+      "key": "smCameraPlacementHelp",
+      "before": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
+      "after": "Toca el plano para colocar la cámara."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/es.json": {
+      "baseR3SHA256": "a275dcfdfa68334f9e9471f895bb806a012c60d30bc651614994ccd5557d21a1",
+      "targetSHA256": "8f453ec20700ccddc4a8f0da1a14a0d6f8056f06244246c7861165e8c7957ae3",
+      "key": "smCameraPlacementHelp",
+      "before": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
+      "after": "Toca el plano para colocar la cámara."
+    },
+    "messages/fr.json": {
+      "baseR3SHA256": "72c05f78a52f4c9abdc8e07fc9422b235ab247dcbd73dcbacae2f66fb6ced014",
+      "targetSHA256": "ce7877d81f113e5a2d2b1f0190919e5a62d234905a3dac58da3253a39cbbfc35",
+      "key": "smCameraPlacementHelp",
+      "before": "Touchez ou faites glisser une caméra. Ajustez directement sa direction.",
+      "after": "Touchez le plan pour placer la caméra."
+    },
+    "messages/hu.json": {
+      "baseR3SHA256": "5b8630f6550facf17e59938119350a8b8fb804d9c180872a4a23f3916f679dbd",
+      "targetSHA256": "575611d8bdf2162920c6a823cf135bec9b2652f91aa7e36948644b6433535dfe",
+      "key": "smCameraPlacementHelp",
+      "before": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
+      "after": "Koppints az alaprajzra a kamera elhelyezéséhez."
+    },
+    "mobile/www/native-room-scanner/hu.json": {
+      "baseR3SHA256": "24b6df44b63d2ecac3323561ee193c540b318fec75c04fa90ed4d7fb2e413ad9",
+      "targetSHA256": "60386c1fc33650e3b8f855dc715dfa3c8c52afbfadf16d9cd1063f9eb43d6621",
+      "key": "smCameraPlacementHelp",
+      "before": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
+      "after": "Koppints az alaprajzra a kamera elhelyezéséhez."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/hu.json": {
+      "baseR3SHA256": "24b6df44b63d2ecac3323561ee193c540b318fec75c04fa90ed4d7fb2e413ad9",
+      "targetSHA256": "60386c1fc33650e3b8f855dc715dfa3c8c52afbfadf16d9cd1063f9eb43d6621",
+      "key": "smCameraPlacementHelp",
+      "before": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
+      "after": "Koppints az alaprajzra a kamera elhelyezéséhez."
+    },
+    "messages/it.json": {
+      "baseR3SHA256": "5d8c224a6914ae705a9f9b3a502f0ae42e1af46525871eb41d737995aea9f3b4",
+      "targetSHA256": "e5d00fa5e0ef2984d1f6126c86c0fa9d494e051c3f42d25493cc2d9922bb1cf9",
+      "key": "smCameraPlacementHelp",
+      "before": "Tocca o trascina una camera. Regolane direttamente la direzione.",
+      "after": "Tocca la pianta per posizionare la camera."
+    },
+    "mobile/www/native-room-scanner/it.json": {
+      "baseR3SHA256": "f866665a67651a3bf3d91fee54addbf0d9efbd251df96a648fdeb6efffc70f7a",
+      "targetSHA256": "88683285ac736bbc9a8211f2d0bfe992ff141554df66fd47ebcf9b7b2990792c",
+      "key": "smCameraPlacementHelp",
+      "before": "Tocca o trascina una camera. Regolane direttamente la direzione.",
+      "after": "Tocca la pianta per posizionare la camera."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/it.json": {
+      "baseR3SHA256": "f866665a67651a3bf3d91fee54addbf0d9efbd251df96a648fdeb6efffc70f7a",
+      "targetSHA256": "88683285ac736bbc9a8211f2d0bfe992ff141554df66fd47ebcf9b7b2990792c",
+      "key": "smCameraPlacementHelp",
+      "before": "Tocca o trascina una camera. Regolane direttamente la direzione.",
+      "after": "Tocca la pianta per posizionare la camera."
+    },
+    "messages/ja.json": {
+      "baseR3SHA256": "48e8baf1c39af9eaa05f1ebf2f4f0d3a7cde609006aad8e33c3e2f304d301b0b",
+      "targetSHA256": "86d5c7d7cb8ba1777af9fc5fad4b6215261a94a962b8862f576997920a216895",
+      "key": "smCameraPlacementHelp",
+      "before": "カメラをタップまたはドラッグし、向きを直接調整できます。",
+      "after": "平面図をタップしてカメラを配置します。"
+    },
+    "messages/ko.json": {
+      "baseR3SHA256": "67b5509555c75b3f14f1211006e070b641a4ce1657c1792e519d0b2f3707e027",
+      "targetSHA256": "2ffd677fd14d370a200e9a8c31a29c6fc83ead7b08b644949899255926145761",
+      "key": "smCameraPlacementHelp",
+      "before": "카메라를 탭하거나 드래그하세요. 방향을 바로 조정할 수 있습니다.",
+      "after": "평면도를 탭해 카메라를 배치하세요."
+    },
+    "messages/nl.json": {
+      "baseR3SHA256": "9516915449eb993db9e55d7bc6cf2059712a50999799edee448a9552a11d0810",
+      "targetSHA256": "b6f955dfb977a2ed1295af8fd9b5331e801461fdd4ced12adeb05cf12847b6b0",
+      "key": "smCameraPlacementHelp",
+      "before": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
+      "after": "Tik op de plattegrond om de camera te plaatsen."
+    },
+    "mobile/www/native-room-scanner/nl.json": {
+      "baseR3SHA256": "aea725e2de5a65e65936c2dcbcb7a1cb89bbd6b140ec7683629824902ff9ef7e",
+      "targetSHA256": "d2c7460acd518bac2c0ad756d2e609eee373ec80a31df7f2c63d6ae6e2905498",
+      "key": "smCameraPlacementHelp",
+      "before": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
+      "after": "Tik op de plattegrond om de camera te plaatsen."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl.json": {
+      "baseR3SHA256": "aea725e2de5a65e65936c2dcbcb7a1cb89bbd6b140ec7683629824902ff9ef7e",
+      "targetSHA256": "d2c7460acd518bac2c0ad756d2e609eee373ec80a31df7f2c63d6ae6e2905498",
+      "key": "smCameraPlacementHelp",
+      "before": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
+      "after": "Tik op de plattegrond om de camera te plaatsen."
+    },
+    "messages/nl-BE.json": {
+      "baseR3SHA256": "4cd654ab4c9d5d26ef758d3c77cb36633402af33e4685d29ead4e0f14944b772",
+      "targetSHA256": "cef90af7177a9674f8f212979dd9a1407cfc6481009943724ca61d4fa20dbac5",
+      "key": "smCameraPlacementHelp",
+      "before": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
+      "after": "Tik op het grondplan om de camera te plaatsen."
+    },
+    "mobile/www/native-room-scanner/nl-BE.json": {
+      "baseR3SHA256": "66767269ca437df11209dcb42cef6561c7d1a88f7692c7ff9656349cddef3d98",
+      "targetSHA256": "1c3b267fa20dc03c4b621428306341601942d96dfdc7b8d558ac2d691ad2875e",
+      "key": "smCameraPlacementHelp",
+      "before": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
+      "after": "Tik op het grondplan om de camera te plaatsen."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl-BE.json": {
+      "baseR3SHA256": "66767269ca437df11209dcb42cef6561c7d1a88f7692c7ff9656349cddef3d98",
+      "targetSHA256": "1c3b267fa20dc03c4b621428306341601942d96dfdc7b8d558ac2d691ad2875e",
+      "key": "smCameraPlacementHelp",
+      "before": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
+      "after": "Tik op het grondplan om de camera te plaatsen."
+    },
+    "messages/pl.json": {
+      "baseR3SHA256": "5638b7afa4ff31a95bfb892d03144dbc60f3eda3576e6e177ccc12ad0b68634e",
+      "targetSHA256": "48e8f816397d96308ebfecacdb2972e3f8ed5c3d525f327242ecb9dbf5f87d81",
+      "key": "smCameraPlacementHelp",
+      "before": "Dotknij kamery lub ją przeciągnij. Zmień kierunek bezpośrednio.",
+      "after": "Dotknij planu, aby ustawić kamerę."
+    },
+    "messages/pt-PT.json": {
+      "baseR3SHA256": "1067cdca9b2e28f8c216ab33b159e6fc031887aca932971b448cbcadcb514d32",
+      "targetSHA256": "8cdeabf7fe80df1b10db4a63b40e5b3fd9412052b387f44dc3bf64ecb858a37b",
+      "key": "smCameraPlacementHelp",
+      "before": "Toca ou arrasta uma câmara. Ajusta a direção diretamente.",
+      "after": "Toca na planta para posicionar a câmara."
+    },
+    "messages/ru.json": {
+      "baseR3SHA256": "44e1fccc170aac16347b0860f0e57f793aa6338afd82a115150bccb4eb22997a",
+      "targetSHA256": "f2f7f05bbae9738dc3d2f7b7888f7821089fc93f0596efd6e3082e51cac79bfb",
+      "key": "smCameraPlacementHelp",
+      "before": "Нажмите на камеру или перетащите её. Направление можно изменить прямо на плане.",
+      "after": "Нажмите на план, чтобы разместить камеру."
+    },
+    "messages/sv.json": {
+      "baseR3SHA256": "f73e78279c1de054ffca130f06df7dcf65e485ec814ccf8d9b9aa6a081c21617",
+      "targetSHA256": "f84d6db30074fd7eec7cb96abbf7e39dd72b75c33cf31430aa563523b00cbdda",
+      "key": "smCameraPlacementHelp",
+      "before": "Tryck på eller dra en kamera. Justera riktningen direkt.",
+      "after": "Tryck på planritningen för att placera kameran."
+    },
+    "mobile/www/native-room-scanner/sv.json": {
+      "baseR3SHA256": "1680b1350c71548c4e452903eb019b4c42fc6a1bd9e86bd9fc050213794c4f92",
+      "targetSHA256": "585fb25a2fe42b34505c118163e7d0ca85d6bd52edfad3960d4c878a47b5a0c4",
+      "key": "smCameraPlacementHelp",
+      "before": "Tryck på eller dra en kamera. Justera riktningen direkt.",
+      "after": "Tryck på planritningen för att placera kameran."
+    },
+    "mobile/ios/App/App/public/native-room-scanner/sv.json": {
+      "baseR3SHA256": "1680b1350c71548c4e452903eb019b4c42fc6a1bd9e86bd9fc050213794c4f92",
+      "targetSHA256": "585fb25a2fe42b34505c118163e7d0ca85d6bd52edfad3960d4c878a47b5a0c4",
+      "key": "smCameraPlacementHelp",
+      "before": "Tryck på eller dra en kamera. Justera riktningen direkt.",
+      "after": "Tryck på planritningen för att placera kameran."
+    },
+    "messages/uk.json": {
+      "baseR3SHA256": "fc554e136857a281f308dc24e6e6159efad93a59f3f60deb25a1977acdad26bf",
+      "targetSHA256": "ee8d475201c5bba8efc11a8b4e66b633a09404d8a34c242c33def7d22a48e65f",
+      "key": "smCameraPlacementHelp",
+      "before": "Торкніться камери або перетягніть її. Напрямок можна змінити просто на плані.",
+      "after": "Торкніться плану, щоб розмістити камеру."
+    },
+    "messages/zh-Hans.json": {
+      "baseR3SHA256": "5cd5b91a10abd81211fdba5956e5370cb35629f4b44808b13efc76030f21b0b8",
+      "targetSHA256": "86661ebcf6cc2a07d379a5575e9a6f13ad836fec4bebb8db6b34d202ef31668b",
+      "key": "smCameraPlacementHelp",
+      "before": "轻点或拖动摄影机，直接调整朝向。",
+      "after": "轻点平面图以放置摄影机。"
+    }
+  },
+  "verificationScriptSHA256": "13425da5da7306e7ceb0326b4bd0c8d6d4e37994236ee0cd2a0c351b0449ebea",
+  "limits": "Copy-only localization correction after the placement-mode UI observation supplied by Root. Reviewer did not observe the UI or run a compiler. SDKr3 and historical handoff remain unchanged."
+}

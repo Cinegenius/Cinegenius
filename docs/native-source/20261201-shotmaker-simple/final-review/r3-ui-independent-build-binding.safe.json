@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_SDKR3_UIR1B_BUILD_BINDING_VALIDATED",
+  "atUTC": "2026-12-01T09:57:43.361878+00:00",
+  "sdkResultSHA256": "462ca2755aa31b22dc2d99afd6874be16b582742bd9097ffe7763b7c2aa7c18d",
+  "sdkInputManifestSHA256": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+  "sdkLogSHA256": "3449d8ff66d00e7924dad26ee06fa7c643e2f7e95f1673e78950efcf686d725d",
+  "sdkBuildExitCode": 0,
+  "sdkBuildSucceededMarkerRead": true,
+  "frozenAndCurrentProductFilesVerified": 481,
+  "sourceHandoff12ArtifactsUnchanged": {
+    "README.md": "5d5f7eec5f0d94c295fef1678899ee12472ae60f8cb661951dccd003a17029a2",
+    "base480-manifest.safe.json": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+    "core-result.safe.json": "a40ac95516d8cdd3a3542e650024520eee7431deba6f46c96db550b7b5a4d43e",
+    "export-core-result.safe.json": "5313f686928da2aeba2a493909ff9a37eef90daef302e2ccd17495c87f9014b9",
+    "independent-source-review.safe.json": "a98f38c501f8fa848861549184bf3015649244a2ab95b379cc7516a04ff82958",
+    "localization-preservation.safe.json": "b9a9eb3fe72e88b28466590bb77e53c941e96ee6b08c6f7cd17cfb95a6082f93",
+    "native18-to-simple.patch": "9fae11b2bf8177de22961aadf2a727de15a6aedd66ff3c8fa73d8574995e27bc",
+    "sdk-result.safe.json": "462ca2755aa31b22dc2d99afd6874be16b582742bd9097ffe7763b7c2aa7c18d",
+    "target481-manifest.safe.json": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+    "targets.safe.json": "9ee3a86fe6b497b470ac5edd194224154c54fff7f1a10c47707c864f8efe84ce",
+    "translations.delta.json": "9030505f618b7564253fa555506cd0d5c31e53bff1cf946c3568353f4781cd79",
+    "manifest.safe.json": "55caf52d253bb7af9f06efda6f54b41f9c5e4bfb0a15818ca7929fe1d8a4e2da"
+  },
+  "uiBuildResultSHA256": "903947707f20f52244a9838890d5851689c838fec3d04e2f5c9df206efbb090a",
+  "uiInputManifestSHA256": "4ba036c4b298b5244a985cd38fc6b13064abc747c5cc59986987540477325f98",
+  "uiBuildLogSHA256": "336f411d7c921f2120cbca4656d7ff8a51e78040028a46f840aaccdeeb26d875",
+  "uiBuildExitCode": 0,
+  "uiBuildSucceededMarkerRead": true,
+  "uiInputsVerified": 159,
+  "uiProductPinsVerified": 129,
+  "uiActualProductTargets": [
+    {
+      "source": "mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift",
+      "target": "BoundSources/PlanEditorCanvas.swift",
+      "sha256": "78389ac41c313b4b635989e9985132c6e5a088d4463c83f1c96ee5bb8fc5f2e5"
+    },
+    {
+      "source": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExport.swift",
+      "target": "BoundSources/WorkplaceShotmakerExport.swift",
+      "sha256": "f64f958b87126af5b2321deb63424362cf5412423ff1fca5fefc810396d1df9c"
+    },
+    {
+      "source": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift",
+      "target": "BoundSources/WorkplaceShotmakerExportViews.swift",
+      "sha256": "9de84aef58ac2c7e6ba4cca14f22db4458e6cd509c53585cc5dd242bb45fed95"
+    },
+    {
+      "source": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift",
+      "target": "BoundSources/WorkplaceShotmakerViews.swift",
+      "sha256": "16e67f8724a058f4ea8a6eb003e495d71ee435d59b67b4c027e9246b515f5c4e"
+    },
+    {
+      "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+      "target": "BoundCore/Shotmaker.swift",
+      "sha256": "74f5ac4c0719ca3065a302cc6d6a80fe6301df272156a214bd4c8174566d6b4e"
+    },
+    {
+      "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+      "target": "Dependencies/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+      "sha256": "74f5ac4c0719ca3065a302cc6d6a80fe6301df272156a214bd4c8174566d6b4e"
+    }
+  ],
+  "cameraPrefix": {
+    "bytes": 29863,
+    "sha256": "02a2eb05338838fa60d43b83a82d3f9838599724e300dfd2782c4affa73f79b9",
+    "byteIdentical": true,
+    "syntheticFloorBridgeSuffixMatchesTemplate": true
+  },
+  "completeCoreSourceFiles": 13,
+  "coreByteExactCopies": 26,
+  "nativeCatalogsByteExact": [
+    "de",
+    "en",
+    "es",
+    "it",
+    "cs",
+    "hu",
+    "nl",
+    "nl-BE",
+    "sv"
+  ],
+  "probeResourceProductHashesVerified": 9,
+  "compiledArtifact": {
+    "bundleID": "co.cinegenius.shotmaker.simple.synthetic.r1",
+    "executableSHA256": "36bbefd3df54414dbf86483f3d95c198fcb77d8f7af4701825f0c3a5e1ecd6f4",
+    "infoPlistSHA256": "491dd3414cb3d8ed1b85566d38dc19e19ffac7e395c88542ca4cd75f47657f87",
+    "bytes": 41099992,
+    "launchedByReviewer": false
+  },
+  "metadataBoundaries": [
+    "binding.safe.json and cable-fixture-repair.safe.json retain historical scaffold provenance; current explicit input-manifest and adaptation bindings were used instead",
+    "input-manifest revision label still says simple-r1-sdk-pending-root-build; explicit SDKr3 result/hash and both actual completed build logs determine the verified build state"
+  ],
+  "limitations": [
+    "Actual new Shotmaker Camera/Views/Canvas/Export/ExportViews and complete Core bound to passed immutable simple SDKr3; preparation/build is not a UI observation",
+    "Own new bundle/account/root only; R3 fixture/controller/PDF diagnostics reused under a new synthetic account, with current source bindings",
+    "Two SYNTHETIC V2 RECEIPTS / NO SERVER jobs remain controlled local proof fixtures, not real uploads or live access",
+    "Floor bridge remains the exact marked synthetic archive boundary; no ScannerModel/RoomPlan or physical iPhone acceptance",
+    "Three marked synthetic camera ports remain; no real camera/permission capture",
+    "Nil Web session/private offline boundary remains; no real account, network/provider or Team operation",
+    "Only 9 existing native JSON scopes are bundled; 17 source-catalogue correctness belongs to the separately bound SDK/i18n receipt",
+    "Root must actually observe inline plan, simultaneous camera selection/placement, per-camera inspector and next/duplicate isolation; none are claimed passed by this script"
+  ],
+  "scopeLimit": "Read existing artifacts and byte/hash bindings only. Root CUA interaction currently in progress was not observed by this reviewer. No functional UI, camera, device, network or production acceptance claimed.",
+  "reviewerCompilerOrTestsRun": false,
+  "reviewerGUIOrDeviceActions": false,
+  "productFilesChanged": false,
+  "verificationScriptSHA256": "5364d8fa2a0875e2c23155fa10db81e4979e0af1cf82e8e59658d62262f47cfa"
+}

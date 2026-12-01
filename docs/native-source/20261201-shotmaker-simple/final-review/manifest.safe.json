@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "status": "SDK_R4_PASSED_R3_BOUNDED_UI_PASSED_R4_HINT_OBSERVED",
+  "atUTC": "2026-12-01T10:29:11.742509+00:00",
+  "files": {
+    "README.md": {
+      "sha256": "70b41cd215818845ac29d6405fdf57424f3b3dee7674f01dad59c82cba78be74",
+      "bytes": 2393
+    },
+    "camera-b-short-fields.png": {
+      "sha256": "2278f8c70553d7b9c0d340582c518f437629c93223c37a446acbacb42b009862",
+      "bytes": 60192
+    },
+    "duplicate-number-rejected.png": {
+      "sha256": "7a7b17a1f98da3b845a6827280d1fdfe24930de479f21e7897bc3e160908d645",
+      "bytes": 51552
+    },
+    "export-current-group.png": {
+      "sha256": "07e87d4525a09ab11c3e05edc9c24b979520353f9cb144f0f5666221e639e75e",
+      "bytes": 79800
+    },
+    "new-room-two-camera-shot.png": {
+      "sha256": "8b696101287985406b8c9d520c3523bca25884f9068f35bf4d86c6af1b1981b8",
+      "bytes": 236908
+    },
+    "pdf-two-cameras.png": {
+      "sha256": "fc1a4a34b0d77c3a1987734d7d28a7f52d1b11e8fb3e532c1291031057b90956",
+      "bytes": 67903
+    },
+    "post-ui-integrity.safe.json": {
+      "sha256": "24d0c1f4a8e4c25a31b6a17e6a8d911d2176884b5a1f0394d9e514cb20c17f65",
+      "bytes": 360
+    },
+    "r3-r4-text-only-binding.safe.json": {
+      "sha256": "9737d1ad2c3f5acff70cff8cd7d4bdf321effc7333cf5a9f0c4474301194877f",
+      "bytes": 1939
+    },
+    "r3-root-ui-observation.safe.json": {
+      "sha256": "72ba522faddad7c6ecd9ce88ed06a0d2874af3da36547ed4c40fba5ec623454b",
+      "bytes": 6741
+    },
+    "r3-ui-behavior-source481.safe.json": {
+      "sha256": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+      "bytes": 64850
+    },
+    "r3-ui-build.safe.json": {
+      "sha256": "903947707f20f52244a9838890d5851689c838fec3d04e2f5c9df206efbb090a",
+      "bytes": 2473
+    },
+    "r3-ui-independent-build-binding.safe.json": {
+      "sha256": "6f61663103d49be02fa224bbd7865c58d7dc19ceb7169bc325e181cd1adc2001",
+      "bytes": 6321
+    },
+    "r3-ui-input159.safe.json": {
+      "sha256": "4ba036c4b298b5244a985cd38fc6b13064abc747c5cc59986987540477325f98",
+      "bytes": 52434
+    },
+    "r4-final-source481.safe.json": {
+      "sha256": "07c999ba5cbf1259d819f25f2a0cd07d4b04cbf77fef9a706df4ad69a0f6b801",
+      "bytes": 64850
+    },
+    "r4-independent-source-review.safe.json": {
+      "sha256": "69d0dca121b2808e071609bbceaa244b341e0f74c6084a24991d403a12f71201",
+      "bytes": 5385
+    },
+    "r4-placement-locales.safe.json": {
+      "sha256": "49638b9fefead5873d113775b1df6279b56e24ee50f43ed040eee5deb4c330b7",
+      "bytes": 17173
+    },
+    "r4-placement-translations.delta.json": {
+      "sha256": "0315bbe44c18761c8bd82e44cb9cb54bbf466859fcb6af9fae52f63e4c1e2667",
+      "bytes": 1607
+    },
+    "r4-root-hint-observation.safe.json": {
+      "sha256": "ba2de93fb29ed25758824a9bcad1ca086a5c1f1910d9a2be61fed7584a685964",
+      "bytes": 1616
+    },
+    "r4-sdk-result.safe.json": {
+      "sha256": "d456891ea146098885c04411032196c1feb6afe363c8af7771cdd52059b0fabe",
+      "bytes": 1356
+    },
+    "r4-ui-build.safe.json": {
+      "sha256": "8f75f673d2930604fb000a5e4bfb7dd161f41c1aecc2962122553456b7cb70b0",
+      "bytes": 2471
+    },
+    "r4-ui-input159.safe.json": {
+      "sha256": "f1d8e87fe97e65aa0aa9b8934a7450ee3402041801bc0b559ed97440bfe43bfc",
+      "bytes": 52463
+    },
+    "sdk-r3-to-r4-placement-text.patch": {
+      "sha256": "7d11f1dc4fef97d7b353497abbb5e970c8f5528e9e700c8ebfdd450cf3a001a9",
+      "bytes": 22039
+    },
+    "shared-shot-fields-saved.png": {
+      "sha256": "c247dee5a74b96db1b2fc022dbe16b31b9f680e709769a79010ab79c1a2184c4",
+      "bytes": 48201
+    },
+    "shot1-preserved.png": {
+      "sha256": "669841337cad06238fd2016b7148d51f9178187f969e15363ac5acb101a06392",
+      "bytes": 246676
+    }
+  },
+  "sourceHandoffManifestSHA256": "55caf52d253bb7af9f06efda6f54b41f9c5e4bfb0a15818ca7929fe1d8a4e2da",
+  "finalSourceManifestSHA256": "07c999ba5cbf1259d819f25f2a0cd07d4b04cbf77fef9a706df4ad69a0f6b801",
+  "sdkR4ResultSHA256": "d456891ea146098885c04411032196c1feb6afe363c8af7771cdd52059b0fabe",
+  "privateUserData": false,
+  "screenshotsSyntheticAppOnly": true,
+  "deviceActions": false,
+  "installation": false,
+  "release": false
+}

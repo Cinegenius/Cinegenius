@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "status": "ROOT_OBSERVED_BOUNDED_ACTUAL_COMPONENT_UI_PASSED",
+  "recordedAtUTC": "2026-12-01T10:17:10.035110+00:00",
+  "observer": "Root via CUA native AX and fresh screenshots; no subagent UI observation",
+  "appBundleID": "co.cinegenius.shotmaker.simple.synthetic.r1",
+  "platform": "Mac Catalyst on local Mac, synthetic account and fixture only",
+  "sdkAttempt": "r3",
+  "sdkManifestSHA256": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+  "sdkResultSHA256": "462ca2755aa31b22dc2d99afd6874be16b582742bd9097ffe7763b7c2aa7c18d",
+  "uiBuildResultSHA256": "903947707f20f52244a9838890d5851689c838fec3d04e2f5c9df206efbb090a",
+  "uiInputManifestSHA256": "4ba036c4b298b5244a985cd38fc6b13064abc747c5cc59986987540477325f98",
+  "independentBindingReceiptSHA256": "6f61663103d49be02fa224bbd7865c58d7dc19ceb7169bc325e181cd1adc2001",
+  "observations": [
+    {
+      "id": "existing-room",
+      "result": "Opened saved synthetic document directly into inline Wohnung plan and Plan/Shotliste; both A blue35mm and B green50mm shown under a shared Shot1."
+    },
+    {
+      "id": "camera-transform",
+      "result": "Selected B; moved B in actual Canvas, then rotated from210deg to displayed92.13deg. A stayed at its original position/30deg."
+    },
+    {
+      "id": "next-shot",
+      "result": "One Nächster Shot click made Shot7, inherited same room and A/B positions/lenses, shared description empty."
+    },
+    {
+      "id": "next-isolation",
+      "result": "Moved A only in Shot7, typed SYNTHETIC Shot7 A+B separat, switched Shotliste. Its row appeared; reopened Shot1 showed original A position/30deg and original Nora description; B retained its earlier deliberate movement."
+    },
+    {
+      "id": "camera-only-inspector",
+      "result": "Opened Kamera B short inspector. Visible lens(mm)/size, rig/movement, draw-path, expandable camera details/notes; shared number/episode/scene/setup/profile fields absent from this short sheet."
+    },
+    {
+      "id": "lens-independence",
+      "result": "Initial AX replacement attempt left6550 invalid; actual form showed Bitte prüfe die Angaben and stayed open. Coordinate triple-click replacement to65 succeeded; after Done main screen showed A35mm/B65mm."
+    },
+    {
+      "id": "duplicate",
+      "result": "Duplizieren produced Shot8 with both A35/B65 and Nora shared description retained, same room/positions."
+    },
+    {
+      "id": "pdf",
+      "result": "Opened Auswahl exportieren; current Shot8 group preselected, setup count0/shot count1. Generated local PDF and opened real PDF preview. First plan page showed blue A and green B together; AX text included A35mm, B65mm and both preserved distinct legacy descriptions. Output spanned2pages; no share/upload."
+    },
+    {
+      "id": "new-room",
+      "result": "Back saved doc at7logical shots. New list opened in inline Raum wählen; one click on synthetic room opened Plan and automatically entered A placement mode without separate Camera+ action."
+    },
+    {
+      "id": "tap-multicam",
+      "result": "One plan tap placed A; explicit +B entered B placement, another plan tap placed B while A remained. Same shared Shot1. Both new camera defaults35mm."
+    },
+    {
+      "id": "room-retained",
+      "result": "Nächster Shot made Shot2 with both cameras and same room, no repeated room picker. Back showed2Shots; reopen showed Shot1 and both saved placements."
+    },
+    {
+      "id": "shared-fields",
+      "result": "Shared Shot form with small number/episode/scene fields. Duplicate number2 rejected visibly with Bitte prüfe die Angaben. Valid10A/Folge2/Szene14B saved; after CUA restart refreshed app showed Shot10A and reopened form showed exact3values."
+    }
+  ],
+  "interactionLimits": [
+    "Several native AX clicks/setValue/selectText and AX-target scroll attempts did not drive the visible intended input; fresh screenshot coordinates/tripleclick and coordinate scroll succeeded. These attempts are retained as tool behavior, not asserted product failures.",
+    "One CUA call returned input_required did not complete within10MRTRrounds, followed by kernel reset. Outcome was not inferred; reselected exact own app and visibly verified Shot10A and all saved fields.",
+    "Initial quit-menu AX attempt left app running. Fresh observed native sheet Raise then Escape+CommandQ ended window; CUA returned noWindowsAvailable and exact own executable pgrep subsequently returned1/no match."
+  ],
+  "applicationEnded": true,
+  "terminationMethod": "normal native quit, no process kill",
+  "screenshots": {
+    "camera-b-short-fields.png": {
+      "sha256": "2278f8c70553d7b9c0d340582c518f437629c93223c37a446acbacb42b009862",
+      "bytes": 60192
+    },
+    "duplicate-number-rejected.png": {
+      "sha256": "7a7b17a1f98da3b845a6827280d1fdfe24930de479f21e7897bc3e160908d645",
+      "bytes": 51552
+    },
+    "export-current-group.png": {
+      "sha256": "07e87d4525a09ab11c3e05edc9c24b979520353f9cb144f0f5666221e639e75e",
+      "bytes": 79800
+    },
+    "new-room-two-camera-shot.png": {
+      "sha256": "8b696101287985406b8c9d520c3523bca25884f9068f35bf4d86c6af1b1981b8",
+      "bytes": 236908
+    },
+    "pdf-two-cameras.png": {
+      "sha256": "fc1a4a34b0d77c3a1987734d7d28a7f52d1b11e8fb3e532c1291031057b90956",
+      "bytes": 67903
+    },
+    "shared-shot-fields-saved.png": {
+      "sha256": "c247dee5a74b96db1b2fc022dbe16b31b9f680e709769a79010ab79c1a2184c4",
+      "bytes": 48201
+    },
+    "shot1-preserved.png": {
+      "sha256": "669841337cad06238fd2016b7148d51f9178187f969e15363ac5acb101a06392",
+      "bytes": 246676
+    }
+  },
+  "sourceChangesDuringUI": false,
+  "followup": {
+    "kind": "one placement hint text only, no Swift changes",
+    "sdk": "r4 in progress",
+    "de": "Tippe in den Plan, um die Kamera zu platzieren.",
+    "priorR3ArtifactsPreserved": true
+  },
+  "limits": [
+    "Synthetic Floor archive bridge replaces real ScannerModel/RoomPlan integration boundary. No real Floor creation/edit/refresh or real project/account chooser acceptance.",
+    "Nil Web session; offline synthetic Team destinations and receipt fixtures do not prove online Team upload, permissions, ACK or reconcile.",
+    "No physical iPhone, camera capture, keyboard/touch/safe-area acceptance, Android or TestFlight installation.",
+    "German large Catalyst window observed; not17language/native DynamicType or320pt keyboard acceptance.",
+    "Actual nested camera sensor-detail menus and path drawing not re-exercised in this round. Core/export helper tests and earlier evidence stay separately scoped.",
+    "New placement text is a separately built successor; these behavioral observations bind to frozen SDKr3 code. No production/release/AI change."
+  ]
+}

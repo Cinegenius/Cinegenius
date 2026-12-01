@@ -1,0 +1,53 @@
+{
+  "de": {
+    "smCameraPlacementHelp": "Tippe in den Plan, um die Kamera zu platzieren."
+  },
+  "en": {
+    "smCameraPlacementHelp": "Tap the plan to place the camera."
+  },
+  "cs": {
+    "smCameraPlacementHelp": "Umísti kameru klepnutím do plánu."
+  },
+  "es": {
+    "smCameraPlacementHelp": "Toca el plano para colocar la cámara."
+  },
+  "fr": {
+    "smCameraPlacementHelp": "Touchez le plan pour placer la caméra."
+  },
+  "hu": {
+    "smCameraPlacementHelp": "Koppints az alaprajzra a kamera elhelyezéséhez."
+  },
+  "it": {
+    "smCameraPlacementHelp": "Tocca la pianta per posizionare la camera."
+  },
+  "ja": {
+    "smCameraPlacementHelp": "平面図をタップしてカメラを配置します。"
+  },
+  "ko": {
+    "smCameraPlacementHelp": "평면도를 탭해 카메라를 배치하세요."
+  },
+  "nl": {
+    "smCameraPlacementHelp": "Tik op de plattegrond om de camera te plaatsen."
+  },
+  "nl-BE": {
+    "smCameraPlacementHelp": "Tik op het grondplan om de camera te plaatsen."
+  },
+  "pl": {
+    "smCameraPlacementHelp": "Dotknij planu, aby ustawić kamerę."
+  },
+  "pt-PT": {
+    "smCameraPlacementHelp": "Toca na planta para posicionar a câmara."
+  },
+  "ru": {
+    "smCameraPlacementHelp": "Нажмите на план, чтобы разместить камеру."
+  },
+  "sv": {
+    "smCameraPlacementHelp": "Tryck på planritningen för att placera kameran."
+  },
+  "uk": {
+    "smCameraPlacementHelp": "Торкніться плану, щоб розмістити камеру."
+  },
+  "zh-Hans": {
+    "smCameraPlacementHelp": "轻点平面图以放置摄影机。"
+  }
+}

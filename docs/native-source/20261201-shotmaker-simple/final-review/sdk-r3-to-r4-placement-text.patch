@@ -1,0 +1,385 @@
+--- a/messages/cs.json
++++ b/messages/cs.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Společný popis",
+     "smNextShotHelp": "Místnost a kamery zůstanou vybrané.",
+     "smNoRoom": "Nejprve vyber místnost.",
+-    "smCameraPlacementHelp": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
++    "smCameraPlacementHelp": "Umísti kameru klepnutím do plánu.",
+     "smShotCameraRemove": "Odebrat kameru z tohoto záběru",
+     "smShotCameraRequired": "V záběru ponech alespoň jednu kameru.",
+     "smShotViews": "Pohledy kamer",
+--- a/messages/de.json
++++ b/messages/de.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Gemeinsame Beschreibung",
+     "smNextShotHelp": "Raum und Kameras bleiben gewählt.",
+     "smNoRoom": "Wähle einmal einen Raum aus.",
+-    "smCameraPlacementHelp": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
++    "smCameraPlacementHelp": "Tippe in den Plan, um die Kamera zu platzieren.",
+     "smShotCameraRemove": "Kamera aus diesem Shot entfernen",
+     "smShotCameraRequired": "Mindestens eine Kamera bleibt im Shot.",
+     "smShotViews": "Kamerasichten",
+--- a/messages/en.json
++++ b/messages/en.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Shared description",
+     "smNextShotHelp": "Room and cameras stay selected.",
+     "smNoRoom": "Choose a room once to get started.",
+-    "smCameraPlacementHelp": "Tap or drag a camera. Adjust its direction directly.",
++    "smCameraPlacementHelp": "Tap the plan to place the camera.",
+     "smShotCameraRemove": "Remove camera from this shot",
+     "smShotCameraRequired": "Keep at least one camera in the shot.",
+     "smShotViews": "Camera views",
+--- a/messages/es.json
++++ b/messages/es.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Descripción compartida",
+     "smNextShotHelp": "El espacio y las cámaras siguen seleccionados.",
+     "smNoRoom": "Elige un espacio para empezar.",
+-    "smCameraPlacementHelp": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
++    "smCameraPlacementHelp": "Toca el plano para colocar la cámara.",
+     "smShotCameraRemove": "Quitar cámara de este plano",
+     "smShotCameraRequired": "Mantén al menos una cámara en el plano.",
+     "smShotViews": "Vistas de cámara",
+--- a/messages/fr.json
++++ b/messages/fr.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "Description commune",
+     "smNextShotHelp": "La pièce et les caméras restent sélectionnées.",
+     "smNoRoom": "Choisissez une pièce pour commencer.",
+-    "smCameraPlacementHelp": "Touchez ou faites glisser une caméra. Ajustez directement sa direction.",
++    "smCameraPlacementHelp": "Touchez le plan pour placer la caméra.",
+     "smShotCameraRemove": "Retirer la caméra de ce plan",
+     "smShotCameraRequired": "Gardez au moins une caméra dans le plan.",
+     "smShotViews": "Vues caméra",
+--- a/messages/hu.json
++++ b/messages/hu.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Közös leírás",
+     "smNextShotHelp": "A helyiség és a kamerák kijelölve maradnak.",
+     "smNoRoom": "A kezdéshez válassz egy helyiséget.",
+-    "smCameraPlacementHelp": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
++    "smCameraPlacementHelp": "Koppints az alaprajzra a kamera elhelyezéséhez.",
+     "smShotCameraRemove": "Kamera eltávolítása ebből a snittből",
+     "smShotCameraRequired": "Legalább egy kamera maradjon a snittben.",
+     "smShotViews": "Kameranézetek",
+--- a/messages/it.json
++++ b/messages/it.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Descrizione condivisa",
+     "smNextShotHelp": "Ambiente e camere restano selezionati.",
+     "smNoRoom": "Scegli un ambiente per iniziare.",
+-    "smCameraPlacementHelp": "Tocca o trascina una camera. Regolane direttamente la direzione.",
++    "smCameraPlacementHelp": "Tocca la pianta per posizionare la camera.",
+     "smShotCameraRemove": "Rimuovi camera da questa inquadratura",
+     "smShotCameraRequired": "Mantieni almeno una camera nell’inquadratura.",
+     "smShotViews": "Viste delle camere",
+--- a/messages/ja.json
++++ b/messages/ja.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "共通の説明",
+     "smNextShotHelp": "部屋とカメラの選択は引き継がれます。",
+     "smNoRoom": "最初に部屋を選んでください。",
+-    "smCameraPlacementHelp": "カメラをタップまたはドラッグし、向きを直接調整できます。",
++    "smCameraPlacementHelp": "平面図をタップしてカメラを配置します。",
+     "smShotCameraRemove": "このショットからカメラを外す",
+     "smShotCameraRequired": "ショットには少なくとも1台のカメラを残してください。",
+     "smShotViews": "カメラビュー",
+--- a/messages/ko.json
++++ b/messages/ko.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "공통 설명",
+     "smNextShotHelp": "공간과 카메라 선택이 유지됩니다.",
+     "smNoRoom": "먼저 공간을 한 번 선택하세요.",
+-    "smCameraPlacementHelp": "카메라를 탭하거나 드래그하세요. 방향을 바로 조정할 수 있습니다.",
++    "smCameraPlacementHelp": "평면도를 탭해 카메라를 배치하세요.",
+     "smShotCameraRemove": "이 숏에서 카메라 제외",
+     "smShotCameraRequired": "숏에 카메라를 한 대 이상 남겨 두세요.",
+     "smShotViews": "카메라 뷰",
+--- a/messages/nl-BE.json
++++ b/messages/nl-BE.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Gemeenschappelijke beschrijving",
+     "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
+     "smNoRoom": "Kies eerst een ruimte.",
+-    "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
++    "smCameraPlacementHelp": "Tik op het grondplan om de camera te plaatsen.",
+     "smShotCameraRemove": "Camera uit dit shot verwijderen",
+     "smShotCameraRequired": "Behoud minstens één camera in het shot.",
+     "smShotViews": "Camerabeelden",
+--- a/messages/nl.json
++++ b/messages/nl.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Gezamenlijke beschrijving",
+     "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
+     "smNoRoom": "Kies eerst een ruimte.",
+-    "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
++    "smCameraPlacementHelp": "Tik op de plattegrond om de camera te plaatsen.",
+     "smShotCameraRemove": "Camera uit dit shot verwijderen",
+     "smShotCameraRequired": "Behoud ten minste één camera in het shot.",
+     "smShotViews": "Camerabeelden",
+--- a/messages/pl.json
++++ b/messages/pl.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "Wspólny opis",
+     "smNextShotHelp": "Pomieszczenie i kamery pozostają wybrane.",
+     "smNoRoom": "Na początek wybierz pomieszczenie.",
+-    "smCameraPlacementHelp": "Dotknij kamery lub ją przeciągnij. Zmień kierunek bezpośrednio.",
++    "smCameraPlacementHelp": "Dotknij planu, aby ustawić kamerę.",
+     "smShotCameraRemove": "Usuń kamerę z tego ujęcia",
+     "smShotCameraRequired": "Pozostaw co najmniej jedną kamerę w ujęciu.",
+     "smShotViews": "Widoki kamer",
+--- a/messages/pt-PT.json
++++ b/messages/pt-PT.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "Descrição partilhada",
+     "smNextShotHelp": "O espaço e as câmaras mantêm-se selecionados.",
+     "smNoRoom": "Escolhe um espaço para começar.",
+-    "smCameraPlacementHelp": "Toca ou arrasta uma câmara. Ajusta a direção diretamente.",
++    "smCameraPlacementHelp": "Toca na planta para posicionar a câmara.",
+     "smShotCameraRemove": "Remover câmara deste plano",
+     "smShotCameraRequired": "Mantém pelo menos uma câmara no plano.",
+     "smShotViews": "Vistas das câmaras",
+--- a/messages/ru.json
++++ b/messages/ru.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "Общее описание",
+     "smNextShotHelp": "Помещение и камеры остаются выбранными.",
+     "smNoRoom": "Сначала выберите помещение.",
+-    "smCameraPlacementHelp": "Нажмите на камеру или перетащите её. Направление можно изменить прямо на плане.",
++    "smCameraPlacementHelp": "Нажмите на план, чтобы разместить камеру.",
+     "smShotCameraRemove": "Убрать камеру из этого кадра",
+     "smShotCameraRequired": "Оставьте в кадре хотя бы одну камеру.",
+     "smShotViews": "Ракурсы камер",
+--- a/messages/sv.json
++++ b/messages/sv.json
+@@ -10687,7 +10687,7 @@
+     "smSharedDescription": "Gemensam beskrivning",
+     "smNextShotHelp": "Rum och kameror förblir valda.",
+     "smNoRoom": "Välj ett rum för att börja.",
+-    "smCameraPlacementHelp": "Tryck på eller dra en kamera. Justera riktningen direkt.",
++    "smCameraPlacementHelp": "Tryck på planritningen för att placera kameran.",
+     "smShotCameraRemove": "Ta bort kameran från den här tagningen",
+     "smShotCameraRequired": "Behåll minst en kamera i tagningen.",
+     "smShotViews": "Kameravyer",
+--- a/messages/uk.json
++++ b/messages/uk.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "Спільний опис",
+     "smNextShotHelp": "Приміщення й камери залишаються вибраними.",
+     "smNoRoom": "Спочатку виберіть приміщення.",
+-    "smCameraPlacementHelp": "Торкніться камери або перетягніть її. Напрямок можна змінити просто на плані.",
++    "smCameraPlacementHelp": "Торкніться плану, щоб розмістити камеру.",
+     "smShotCameraRemove": "Прибрати камеру з цього кадру",
+     "smShotCameraRequired": "Залиште в кадрі щонайменше одну камеру.",
+     "smShotViews": "Ракурси камер",
+--- a/messages/zh-Hans.json
++++ b/messages/zh-Hans.json
+@@ -14128,7 +14128,7 @@
+     "smSharedDescription": "共用描述",
+     "smNextShotHelp": "保留所选空间和摄影机。",
+     "smNoRoom": "请先选择一个空间。",
+-    "smCameraPlacementHelp": "轻点或拖动摄影机，直接调整朝向。",
++    "smCameraPlacementHelp": "轻点平面图以放置摄影机。",
+     "smShotCameraRemove": "从此镜头中移除摄影机",
+     "smShotCameraRequired": "镜头中至少保留一台摄影机。",
+     "smShotViews": "摄影机视角",
+--- a/mobile/ios/App/App/public/native-room-scanner/cs.json
++++ b/mobile/ios/App/App/public/native-room-scanner/cs.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Společný popis",
+   "smNextShotHelp": "Místnost a kamery zůstanou vybrané.",
+   "smNoRoom": "Nejprve vyber místnost.",
+-  "smCameraPlacementHelp": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
++  "smCameraPlacementHelp": "Umísti kameru klepnutím do plánu.",
+   "smShotCameraRemove": "Odebrat kameru z tohoto záběru",
+   "smShotCameraRequired": "V záběru ponech alespoň jednu kameru.",
+   "smShotViews": "Pohledy kamer",
+--- a/mobile/ios/App/App/public/native-room-scanner/de.json
++++ b/mobile/ios/App/App/public/native-room-scanner/de.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gemeinsame Beschreibung",
+   "smNextShotHelp": "Raum und Kameras bleiben gewählt.",
+   "smNoRoom": "Wähle einmal einen Raum aus.",
+-  "smCameraPlacementHelp": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
++  "smCameraPlacementHelp": "Tippe in den Plan, um die Kamera zu platzieren.",
+   "smShotCameraRemove": "Kamera aus diesem Shot entfernen",
+   "smShotCameraRequired": "Mindestens eine Kamera bleibt im Shot.",
+   "smShotViews": "Kamerasichten",
+--- a/mobile/ios/App/App/public/native-room-scanner/en.json
++++ b/mobile/ios/App/App/public/native-room-scanner/en.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Shared description",
+   "smNextShotHelp": "Room and cameras stay selected.",
+   "smNoRoom": "Choose a room once to get started.",
+-  "smCameraPlacementHelp": "Tap or drag a camera. Adjust its direction directly.",
++  "smCameraPlacementHelp": "Tap the plan to place the camera.",
+   "smShotCameraRemove": "Remove camera from this shot",
+   "smShotCameraRequired": "Keep at least one camera in the shot.",
+   "smShotViews": "Camera views",
+--- a/mobile/ios/App/App/public/native-room-scanner/es.json
++++ b/mobile/ios/App/App/public/native-room-scanner/es.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Descripción compartida",
+   "smNextShotHelp": "El espacio y las cámaras siguen seleccionados.",
+   "smNoRoom": "Elige un espacio para empezar.",
+-  "smCameraPlacementHelp": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
++  "smCameraPlacementHelp": "Toca el plano para colocar la cámara.",
+   "smShotCameraRemove": "Quitar cámara de este plano",
+   "smShotCameraRequired": "Mantén al menos una cámara en el plano.",
+   "smShotViews": "Vistas de cámara",
+--- a/mobile/ios/App/App/public/native-room-scanner/hu.json
++++ b/mobile/ios/App/App/public/native-room-scanner/hu.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Közös leírás",
+   "smNextShotHelp": "A helyiség és a kamerák kijelölve maradnak.",
+   "smNoRoom": "A kezdéshez válassz egy helyiséget.",
+-  "smCameraPlacementHelp": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
++  "smCameraPlacementHelp": "Koppints az alaprajzra a kamera elhelyezéséhez.",
+   "smShotCameraRemove": "Kamera eltávolítása ebből a snittből",
+   "smShotCameraRequired": "Legalább egy kamera maradjon a snittben.",
+   "smShotViews": "Kameranézetek",
+--- a/mobile/ios/App/App/public/native-room-scanner/it.json
++++ b/mobile/ios/App/App/public/native-room-scanner/it.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Descrizione condivisa",
+   "smNextShotHelp": "Ambiente e camere restano selezionati.",
+   "smNoRoom": "Scegli un ambiente per iniziare.",
+-  "smCameraPlacementHelp": "Tocca o trascina una camera. Regolane direttamente la direzione.",
++  "smCameraPlacementHelp": "Tocca la pianta per posizionare la camera.",
+   "smShotCameraRemove": "Rimuovi camera da questa inquadratura",
+   "smShotCameraRequired": "Mantieni almeno una camera nell’inquadratura.",
+   "smShotViews": "Viste delle camere",
+--- a/mobile/ios/App/App/public/native-room-scanner/nl-BE.json
++++ b/mobile/ios/App/App/public/native-room-scanner/nl-BE.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gemeenschappelijke beschrijving",
+   "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
+   "smNoRoom": "Kies eerst een ruimte.",
+-  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
++  "smCameraPlacementHelp": "Tik op het grondplan om de camera te plaatsen.",
+   "smShotCameraRemove": "Camera uit dit shot verwijderen",
+   "smShotCameraRequired": "Behoud minstens één camera in het shot.",
+   "smShotViews": "Camerabeelden",
+--- a/mobile/ios/App/App/public/native-room-scanner/nl.json
++++ b/mobile/ios/App/App/public/native-room-scanner/nl.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gezamenlijke beschrijving",
+   "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
+   "smNoRoom": "Kies eerst een ruimte.",
+-  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
++  "smCameraPlacementHelp": "Tik op de plattegrond om de camera te plaatsen.",
+   "smShotCameraRemove": "Camera uit dit shot verwijderen",
+   "smShotCameraRequired": "Behoud ten minste één camera in het shot.",
+   "smShotViews": "Camerabeelden",
+--- a/mobile/ios/App/App/public/native-room-scanner/sv.json
++++ b/mobile/ios/App/App/public/native-room-scanner/sv.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gemensam beskrivning",
+   "smNextShotHelp": "Rum och kameror förblir valda.",
+   "smNoRoom": "Välj ett rum för att börja.",
+-  "smCameraPlacementHelp": "Tryck på eller dra en kamera. Justera riktningen direkt.",
++  "smCameraPlacementHelp": "Tryck på planritningen för att placera kameran.",
+   "smShotCameraRemove": "Ta bort kameran från den här tagningen",
+   "smShotCameraRequired": "Behåll minst en kamera i tagningen.",
+   "smShotViews": "Kameravyer",
+--- a/mobile/www/native-room-scanner/cs.json
++++ b/mobile/www/native-room-scanner/cs.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Společný popis",
+   "smNextShotHelp": "Místnost a kamery zůstanou vybrané.",
+   "smNoRoom": "Nejprve vyber místnost.",
+-  "smCameraPlacementHelp": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
++  "smCameraPlacementHelp": "Umísti kameru klepnutím do plánu.",
+   "smShotCameraRemove": "Odebrat kameru z tohoto záběru",
+   "smShotCameraRequired": "V záběru ponech alespoň jednu kameru.",
+   "smShotViews": "Pohledy kamer",
+--- a/mobile/www/native-room-scanner/de.json
++++ b/mobile/www/native-room-scanner/de.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gemeinsame Beschreibung",
+   "smNextShotHelp": "Raum und Kameras bleiben gewählt.",
+   "smNoRoom": "Wähle einmal einen Raum aus.",
+-  "smCameraPlacementHelp": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
++  "smCameraPlacementHelp": "Tippe in den Plan, um die Kamera zu platzieren.",
+   "smShotCameraRemove": "Kamera aus diesem Shot entfernen",
+   "smShotCameraRequired": "Mindestens eine Kamera bleibt im Shot.",
+   "smShotViews": "Kamerasichten",
+--- a/mobile/www/native-room-scanner/en.json
++++ b/mobile/www/native-room-scanner/en.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Shared description",
+   "smNextShotHelp": "Room and cameras stay selected.",
+   "smNoRoom": "Choose a room once to get started.",
+-  "smCameraPlacementHelp": "Tap or drag a camera. Adjust its direction directly.",
++  "smCameraPlacementHelp": "Tap the plan to place the camera.",
+   "smShotCameraRemove": "Remove camera from this shot",
+   "smShotCameraRequired": "Keep at least one camera in the shot.",
+   "smShotViews": "Camera views",
+--- a/mobile/www/native-room-scanner/es.json
++++ b/mobile/www/native-room-scanner/es.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Descripción compartida",
+   "smNextShotHelp": "El espacio y las cámaras siguen seleccionados.",
+   "smNoRoom": "Elige un espacio para empezar.",
+-  "smCameraPlacementHelp": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
++  "smCameraPlacementHelp": "Toca el plano para colocar la cámara.",
+   "smShotCameraRemove": "Quitar cámara de este plano",
+   "smShotCameraRequired": "Mantén al menos una cámara en el plano.",
+   "smShotViews": "Vistas de cámara",
+--- a/mobile/www/native-room-scanner/hu.json
++++ b/mobile/www/native-room-scanner/hu.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Közös leírás",
+   "smNextShotHelp": "A helyiség és a kamerák kijelölve maradnak.",
+   "smNoRoom": "A kezdéshez válassz egy helyiséget.",
+-  "smCameraPlacementHelp": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
++  "smCameraPlacementHelp": "Koppints az alaprajzra a kamera elhelyezéséhez.",
+   "smShotCameraRemove": "Kamera eltávolítása ebből a snittből",
+   "smShotCameraRequired": "Legalább egy kamera maradjon a snittben.",
+   "smShotViews": "Kameranézetek",
+--- a/mobile/www/native-room-scanner/it.json
++++ b/mobile/www/native-room-scanner/it.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Descrizione condivisa",
+   "smNextShotHelp": "Ambiente e camere restano selezionati.",
+   "smNoRoom": "Scegli un ambiente per iniziare.",
+-  "smCameraPlacementHelp": "Tocca o trascina una camera. Regolane direttamente la direzione.",
++  "smCameraPlacementHelp": "Tocca la pianta per posizionare la camera.",
+   "smShotCameraRemove": "Rimuovi camera da questa inquadratura",
+   "smShotCameraRequired": "Mantieni almeno una camera nell’inquadratura.",
+   "smShotViews": "Viste delle camere",
+--- a/mobile/www/native-room-scanner/nl-BE.json
++++ b/mobile/www/native-room-scanner/nl-BE.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gemeenschappelijke beschrijving",
+   "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
+   "smNoRoom": "Kies eerst een ruimte.",
+-  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
++  "smCameraPlacementHelp": "Tik op het grondplan om de camera te plaatsen.",
+   "smShotCameraRemove": "Camera uit dit shot verwijderen",
+   "smShotCameraRequired": "Behoud minstens één camera in het shot.",
+   "smShotViews": "Camerabeelden",
+--- a/mobile/www/native-room-scanner/nl.json
++++ b/mobile/www/native-room-scanner/nl.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gezamenlijke beschrijving",
+   "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
+   "smNoRoom": "Kies eerst een ruimte.",
+-  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
++  "smCameraPlacementHelp": "Tik op de plattegrond om de camera te plaatsen.",
+   "smShotCameraRemove": "Camera uit dit shot verwijderen",
+   "smShotCameraRequired": "Behoud ten minste één camera in het shot.",
+   "smShotViews": "Camerabeelden",
+--- a/mobile/www/native-room-scanner/sv.json
++++ b/mobile/www/native-room-scanner/sv.json
+@@ -2571,7 +2571,7 @@
+   "smSharedDescription": "Gemensam beskrivning",
+   "smNextShotHelp": "Rum och kameror förblir valda.",
+   "smNoRoom": "Välj ett rum för att börja.",
+-  "smCameraPlacementHelp": "Tryck på eller dra en kamera. Justera riktningen direkt.",
++  "smCameraPlacementHelp": "Tryck på planritningen för att placera kameran.",
+   "smShotCameraRemove": "Ta bort kameran från den här tagningen",
+   "smShotCameraRequired": "Behåll minst en kamera i tagningen.",
+   "smShotViews": "Kameravyer",

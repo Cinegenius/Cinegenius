@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "status": "ROOT_OBSERVED_FINAL_PLACEMENT_HINT",
+  "atUTC": "2026-12-01T10:29:11.380412+00:00",
+  "observer": "Root actual CUA AX and screenshot",
+  "bundleID": "co.cinegenius.shotmaker.simple.synthetic.r2",
+  "sdkResultSHA256": "d456891ea146098885c04411032196c1feb6afe363c8af7771cdd52059b0fabe",
+  "inputManifestSHA256": "f1d8e87fe97e65aa0aa9b8934a7450ee3402041801bc0b559ed97440bfe43bfc",
+  "uiBuildResultSHA256": "8f75f673d2930604fb000a5e4bfb7dd161f41c1aecc2962122553456b7cb70b0",
+  "observed": [
+    "Fresh independent R2 synthetic app opened",
+    "Shotmaker actual components → New list → one synthetic room click",
+    "Inline Plan selected, empty canvas, automatic A placement, +B available, A35mm default",
+    "AX and screenshot both displayed exactly: Tippe in den Plan, um die Kamera zu platzieren."
+  ],
+  "limits": [
+    "Bounded exact-text successor check only. Broad camera/next/edit/PDF behavioral checks remain previous SDKr3 UIr1b receipt; explicit35file onehint delta connects them.",
+    "Attempt to persist second screenshot and repeat placement returned cgWindowNotFound; subsequent two read/reselection attempts same error. No repeated placement result or saved final screenshot claimed. Tool-rendered screenshot/AX was observed before error.",
+    "App remained listed running; normal CUA CommandQ succeeded, then CUA inventory returned empty target list. No forced process kill.",
+    "No iPhone/network/real camera/Team/RoomPlan acceptance. German large Mac Catalyst only."
+  ],
+  "normalQuitConfirmedByCUAInventory": true,
+  "furtherPlacementClaimed": false
+}

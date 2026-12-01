@@ -1,3 +1,19 @@
+## Nachtrag: Shotmaker final-r4 · 1. Dezember 2026 · begrenzte UI-Prüfung übergeben
+
+Das getrennte finale Paket ist unverändert unter [final-review](native-source/20261201-shotmaker-simple/final-review/README.md) gesichert:24 Nutzartefakte plus Übergabemanifest, alle Hashes/Bytes hier nachgeprüft,0 Abweichungen. Manifest `fcdebec6211722f748b5afc34cb786353685f33b54715cb704dba0054c936be3`. Die zwölf ursprünglichen Source-/SDK-Belege einschließlich des damaligen UI-offen-Status bleiben bytegleich erhalten.
+
+Finaler unsignierter SDKr4-Bau:481 unveränderte Eingaben; Manifest `07c999ba5cbf1259d819f25f2a0cd07d4b04cbf77fef9a706df4ad69a0f6b801`, SDK-Ergebnis `d456891ea146098885c04411032196c1feb6afe363c8af7771cdd52059b0fabe`; Originaldateien und Server-Lesebeleg sind archiviert. Gegen r3 wurde ausschließlich der Platzierungshinweis in35 JSON-Dateien geändert;446 Eingaben einschließlich aller193 Swift-Dateien bleiben identisch. Der zusätzliche35-Hunk-Textpatch ist getrennt gesichert. Beide Patches nur auf der exakt passenden Native18-Basis anwenden; keine Anwendung auf dem Serverprodukt.
+
+Der Mac-Owner hat die synthetische Catalyst-Prüfhülle r1b tatsächlich bedient: Plan/Shotliste, zwei Kameras gleichzeitig, neue Kamera per Plan-Tipp, Ziehen/Drehen, Nächster Shot mit unabhängigen Positionen, Kopie, separate Brennweiten, gemeinsame Beschreibungen, Zurück/Wiederöffnen, lokale PDF-Vorschau und abgewiesene doppelte Shotnummer. Sieben Originalscreenshots zeigen ausschließlich Testinhalte. Die UIr1b-Bindung umfasst159 Eingaben und129 gebundene Produktdateien. Der unabhängige Prüfer bestätigt Quellen-/Baubindungen, keine eigene GUI-Bedienung.137 Corefälle und144 erweiterte Fälle überlappen weiterhin.
+
+Für r4 ist auch die neue UIr2-Prüfhülle gebaut (159/129), und der korrigierte deutsche Hinweis wurde nach Neue Liste→Raum tatsächlich gesehen. Danach scheiterten Screenshotpersistenz und weiterer Zugriff mit `cgWindowNotFound`; weder ein gespeicherter r4-Screenshot noch eine erneute volle r4-Verhaltensprüfung wird daraus behauptet. Die breite Bedienbeobachtung bleibt an r3 plus das ausdrücklich gebundene einzelne Textdelta gebunden. Nach der UI-Prüfung sind alle481 Produktinputs und beide159er-UI-Maps unverändert; normales Beenden ist dokumentiert.
+
+Keine physische iPhone-, echte Floor-/RoomPlan-, Konto-/Online-Team-, Kamera- oder17-Sprachen-Tastaturabnahme. Kein Signing, Installieren, neuer TestFlight-Upload, Serverrelease oder Provideraufruf. iPhone bleibt beim vorherigen Native1.0(18), TestFlight bei17. Der Servernachtrag ändert ausschließlich Dokumente/Originalbelege; App-Smart-Client und lokale Dispo bleiben getrennte Aufträge.
+
+---
+
+## Historischer Quellen-/SDK-Zwischencheckpoint
+
 # Shotmaker: vereinfachter Mehrkamera-Stand, Quellen und SDK gesichert
 
 Stand: 1. Dezember 2026, Europe/Berlin. **Unveröffentlichter nativer Kandidat; neue UI-Prüfung noch offen.** Das tatsächlich installierte iPhone bleibt auf dem zuvor bestätigten Native1.0(18), TestFlight nach Mac-Meldung auf17. Der neue Kandidat trägt noch dieselbe Versionsangabe18, ist aber nicht dessen installierter Binärstand. Keine neue Signierung, Installation, App-Store-/TestFlight-Veröffentlichung oder Serveraktivierung aus dieser Übergabe.

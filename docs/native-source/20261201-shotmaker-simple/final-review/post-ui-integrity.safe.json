@@ -1,0 +1,15 @@
+{
+  "status": "POST_UI_INPUTS_UNCHANGED",
+  "atUTC": "2026-12-01T10:29:11.737743+00:00",
+  "verifiedCounts": {
+    "r3": 481,
+    "r4": 481,
+    "current": 481,
+    "20261201-shotmaker-simple-ui-r1b": 159,
+    "20261201-shotmaker-simple-ui-r2": 159,
+    "historicalSourceHandoffFiles": 12
+  },
+  "installation": false,
+  "signing": false,
+  "release": false
+}
