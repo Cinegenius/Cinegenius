@@ -1,0 +1,35 @@
+{
+  "status": "MAC_NATIVE20_SIGNED_ARCHIVE_OBSERVED_PASSED_DEVICE_STEP_PENDING",
+  "observedAtUTC": "2026-12-01T14:05:45.482246+00:00",
+  "macThreadID": "01a1d38d-d672-7941-8033-30d87821d882",
+  "version": "1.0",
+  "build": "20",
+  "archiveLogObservation": {
+    "toolItemID": "exec-1e35c211-67dd-463a-aea6-280cc1fe3d9c",
+    "exitCode": 0,
+    "output": "ARCHIVE SUCCEEDED"
+  },
+  "signatureVerifierObservation": {
+    "toolItemID": "exec-5bf4c5c1-842e-472f-9eed-aeb0dd939ee4",
+    "exitCode": 0,
+    "status": "INDEPENDENT_NATIVE20_SIGNED_ARCHIVE_VERIFIED_NOT_INSTALLED",
+    "receiptSHA256": "2c587a08c76e29f68f0b2f9e5601da332278f6360ddd6a51ea3528dc59c6ae88",
+    "inputCount": 481,
+    "unchangedVsNative19": 476
+  },
+  "macReportedHashes": {
+    "sourceMap": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+    "archiveReceipt": "5e6b149d9ae09a358f7a8699f38fe3bd254aec4dd07c30d287a3d0880deab6a5",
+    "verifierScript": "16d69a6c5be993db76b4c27ec9321dcb5c1f7ae2b829bc1e2c6b22826ff14bdd",
+    "blockedInstaller": "b6165330307d8d9d17d531fa5e8d4663cca30be18449a4d7d6dac43a253c2e48",
+    "blockedLauncher": "3d075356752a2a3f8a820e150b6cd391d76ac510f987a96e576efbc8f6e3a84a"
+  },
+  "serverHasCopiedAndVerifiedCompleteNative20BuildPackage": false,
+  "functionalPackageAlreadyIndependentlyVerifiedAndCommitted": "1ee4bcb287ae8dde034a97a58384289a9c715d2f",
+  "currentDeviceBuild": "19",
+  "newHumanReadyConfirmation": "PENDING_UNANSWERED",
+  "installation": false,
+  "physicalProjectCreationAcceptance": false,
+  "serverProductChanged": false,
+  "publication": false
+}
