@@ -1,0 +1,224 @@
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift
+@@ -1,18 +1,25 @@
+ #if (CINEGENIUS_WORKSPACE || (DEBUG && (targetEnvironment(simulator) || CINEGENIUS_DEVICE_PREVIEW)))
+ import SwiftUI
+ import Combine
++
++enum WorkplaceLocalProjectsLoadState: Equatable { case idle, loading, loaded, failed }
+ 
+ @available(iOS 16.0, *)
+ @MainActor final class WorkplaceLocalProjectsController: ObservableObject {
+     @Published private(set) var index = WorkplaceLocalProjectIndex()
+     @Published private(set) var ready = false
+     @Published private(set) var busy = false
++    @Published private(set) var loadState: WorkplaceLocalProjectsLoadState = .idle
++    @Published private(set) var hasLoadedIndex = false
+     @Published var noticeKey: String?
+     private let context: WorkplaceWorkspaceContext?
+     private let archive: WorkplaceLocalProjectArchive
+     private var canSave = false
++    private var loadedGeneration: UUID?
++    private var loadingGeneration: UUID?
+     private var reloadPending = false
+     private var changes: AnyCancellable?
++    private var authorizationChanges: AnyCancellable?
+     init(archive: WorkplaceLocalProjectArchive? = nil, context:WorkplaceWorkspaceContext? = nil) {
+         self.context = context
+         self.archive = archive ?? context?.projectsArchive ?? .shared
+@@ -20,24 +27,42 @@
+             .receive(on:DispatchQueue.main).sink { [weak self] _ in
+                 Task { @MainActor [weak self] in await self?.load() }
+             }
++        if let context {
++            authorizationChanges = NotificationCenter.default.publisher(for:.workplaceWorkspaceAuthorizationChanged,object:context.authorization)
++                .receive(on:DispatchQueue.main).sink { [weak self] _ in
++                    Task { @MainActor [weak self] in
++                        guard let self,self.hasLoadedIndex,context.presentationIsAuthorized else{return}
++                        let generation=context.authorization.generation()
++                        guard self.loadedGeneration != generation,self.loadingGeneration != generation else{return}
++                        await self.load()
++                    }
++                }
++        }
+     }
+     var projects: [WorkplaceLocalProject] { index.activeProjects.sorted { $0.createdAt > $1.createdAt } }
+     var trashedProjects: [WorkplaceLocalProject] { index.trashedProjects.sorted { ($0.trashedAt ?? $0.updatedAt) > ($1.trashedAt ?? $1.updatedAt) } }
+     var current: WorkplaceLocalProject? { index.activeProjects.first { $0.id == index.currentProjectID } }
+     var canSaveReady: Bool { ready && canSave && !busy }
++    var canDisplayLoadedProjects: Bool {
++        guard hasLoadedIndex, loadState != .failed else { return false }
++        guard let context else { return true }
++        return context.presentationIsAuthorized && loadedGeneration == context.authorization.generation()
++    }
+     func load() async {
+-        guard !busy else { reloadPending = true; return }; busy = true
+-        defer { ready = true; finishOperation() }
++        guard !busy else { reloadPending = true; return }; busy = true; loadState = .loading
++        loadingGeneration = context?.authorization.generation()
++        defer { ready = true; loadingGeneration = nil; finishOperation() }
+         do {
+             return try await WorkplaceStorageOperation.run(context:context) { try await context?.authorize()
+                 if let context {
+                     let deletion=WorkplacePermanentLocalDeletion(registryRoot:context.registryRoot,applicationSupport:context.applicationSupport,accountID:context.accountID,authorization:context.authorization)
+                     try await deletion.resumePending()
+                 }
+-                index = try await archive.load(); try context?.check(); canSave = true; noticeKey = nil 
+-            }
+-        }
+-        catch { canSave = false; noticeKey = (error as? WorkplaceLocalProjectError)?.titleKey ?? "wpLocalProjectSaveFailed" }
++                index = try await archive.load(); try context?.check(); canSave = true; noticeKey = nil
++                loadedGeneration = context?.authorization.generation(); hasLoadedIndex = true; loadState = .loaded
++            }
++        }
++        catch { canSave = false; loadState = .failed; noticeKey = "wpWorkLoadFailed" }
+     }
+     func create(name: String, company: String, startsAt: Date?, endsAt: Date?, makeCurrent: Bool) async -> WorkplaceLocalProject? {
+         guard ready, canSave, !busy else { return nil }
+@@ -292,7 +317,7 @@
+         ScrollView {
+             VStack(alignment:.leading,spacing:16) {
+                 Text(strings.text("wpLocalProjectOnly")).font(.footnote).foregroundColor(WorkplaceTheme.secondary)
+-                if controller.projects.isEmpty { Text(strings.text("wpLocalProjectsEmpty")).foregroundColor(WorkplaceTheme.secondary) }
++                if controller.loadState == .loaded, controller.projects.isEmpty { Text(strings.text("wpLocalProjectsEmpty")).foregroundColor(WorkplaceTheme.secondary) }
+                 ForEach(controller.projects) { project in
+                     VStack(alignment:.leading,spacing:8) {
+                         NavigationLink { WorkplaceLocalProjectHost(project:project,strings:strings,openFloorPlans:openFloorPlans).id(project.id) } label: {
+--- a/mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift
+@@ -161,19 +161,105 @@
+         try LocalWorkDeletionFence.withExclusiveRegistryAccess(registry) {
+             let ledger=LocalWorkDeletionFence.ledger(registry)
+             guard exists(ledger) else{return};try safe(ledger,directory:true)
+-            let all=try directChildren(ledger)
++            let all=try directChildren(ledger).sorted{$0.lastPathComponent<$1.lastPathComponent}
++            guard all.count<=10_000 else{throw Failure.tooLarge}
+             for path in all{guard path.pathExtension=="json",path.lastPathComponent.hasPrefix("project-") || path.lastPathComponent.hasPrefix("document-") || path.lastPathComponent.hasPrefix("scope-plan-") else{throw Failure.invalid}}
++            var scopePlanProjectIDs=Set<UUID>()
++            var scopePlans:[UUID:(projectID:UUID,sha256:String)]=[:]
++            for path in all where path.lastPathComponent.hasPrefix("scope-plan-") {
++                let id=String(path.deletingPathExtension().lastPathComponent.dropFirst("scope-plan-".count))
++                guard let planID=UUID(uuidString:id),planID.uuidString==id else{throw Failure.invalid}
++                let manifest:ProjectManifest=try decode(path,maximum:16*1024*1024)
++                guard manifest.version==1,manifest.namespace==namespace,
++                      manifest.entries.count<=100_000 else{throw Failure.invalid}
++                scopePlanProjectIDs.insert(manifest.projectID)
++                scopePlans[planID]=(manifest.projectID,Self.digest(try bytes(path,maximum:16*1024*1024)))
++            }
+             let paths=all.filter{!$0.lastPathComponent.hasPrefix("scope-plan-")}
+             guard paths.count<=10_000 else{throw Failure.tooLarge}
++            var pending:[Intent]=[]
++            // Classify the entire ledger before any replay. A final foreign-root
++            // project marker can only deny reuse of its ID; it never proves
++            // ownership or authorizes cleanup under this container's root.
+             for path in paths {
+                 let intent:Intent=try decode(path,maximum:4096)
+-                guard validIntent(intent),intent.namespace==namespace,path==intentURL(intent),
++                guard validIntent(intent),path==intentURL(intent),
+                       (intent.kind == .project)==(intent.documentID==nil) else{throw Failure.invalid}
+-                if !intent.completed{try finish(intent)}
++                if intent.namespace != namespace {
++                    try validateDenyOnlyProjectMarker(intent,path:path,scopePlanProjectIDs:scopePlanProjectIDs)
++                }else if !intent.completed{
++                    if intent.kind == .project,!intent.cleanupVerified {
++                        guard let id=intent.planID,let plan=scopePlans[id],
++                              plan.projectID==intent.projectID,plan.sha256==intent.planSHA256 else{throw Failure.invalid}
++                    }
++                    pending.append(intent)
++                }
++            }
++            for intent in pending {
++                try checkAuthorization()
++                try checkedNamespace()
++                try finish(intent)
+             }
+         }
+     
+         }
++    }
++    /// This is not a namespace migration. The original marker remains byte-for-
++    /// byte intact and the presence fence continues to reject its project ID.
++    /// Unrelated current-account metadata may be used only after current access
++    /// and the absence of all target-ID data/references have been proved.
++    private func validateDenyOnlyProjectMarker(_ value:Intent,path:URL,scopePlanProjectIDs:Set<UUID>)throws {
++        try checkAuthorization()
++        let current=support.appendingPathComponent("CineGeniusAccountWorkspace",isDirectory:true)
++            .appendingPathComponent(accountKey,isDirectory:true).appendingPathComponent("LocalProjects",isDirectory:true)
++        guard registry==current,registry.path==registry.resolvingSymlinksInPath().standardizedFileURL.path,
++              value.kind == .project,value.documentID == nil,value.completed,value.cleanupVerified,
++              value.planID == nil,value.planSHA256 == nil,value.libraryRecordIDs == nil,value.libraryStorageIDs == nil,
++              value.namespace.range(of:"^[a-f0-9]{64}$",options:.regularExpression) != nil else{throw Failure.invalid}
++        let raw=try JSONSerialization.jsonObject(with:bytes(path,maximum:4096))
++        let allowed:Set<String>=["version","requiredFeatures","namespace","kind","projectID","documentID","completed","cleanupVerified","planID","planSHA256","libraryRecordIDs","libraryStorageIDs"]
++        guard let fields=raw as? [String:Any],Set(fields.keys).isSubset(of:allowed) else{throw Failure.invalid}
++        // Include trashed entries: none may silently be restored or erased.
++        guard try !registryIndex().projects.contains(where:{$0.id==value.projectID}) else{throw Failure.conflict}
++        for name in ["project","continuity","transfers"] {
++            guard try !strictMetadataPresence(namespaceRoot(name,value.projectID)) else{throw Failure.conflict}
++        }
++        try WorkplaceContinuityExportSessions.assertNoActive(accountKey:accountKey,projectID:value.projectID)
++        try assertNoLibraryExports(value.projectID)
++        for legacy in [support.appendingPathComponent("CineGeniusDesignPreview/GenieWork/"+value.projectID.uuidString),
++                       support.appendingPathComponent("CineGeniusDesignPreview/LocalProjects/data/"+value.projectID.uuidString)] {
++            guard try !strictMetadataPresence(legacy) else{throw Failure.unsupportedScope}
++        }
++        for name in ["teams-v1.json","personal-folders-v1.json","team-folders-v1.json"] {
++            _ = try strictMetadataPresence(teams.appendingPathComponent(name))
++        }
++        guard try referenceCount(projectID:value.projectID,documentID:nil)==0 else{throw Failure.conflict}
++        guard !scopePlanProjectIDs.contains(value.projectID) else{throw Failure.conflict}
++        try checkAuthorization()
++    }
++    /// A new absence proof must not turn I/O, access failures, ENOTDIR or a
++    /// symbolic ancestor into an empty scope. Inspect every existing ancestor.
++    private func strictMetadataPresence(_ path:URL)throws->Bool {
++        guard path.isFileURL,path.path==path.standardizedFileURL.path,
++              path.path.hasPrefix(support.path+"/") else{throw Failure.invalid}
++        try safe(support,directory:true)
++        let relative=String(path.path.dropFirst(support.path.count+1)).split(separator:"/",omittingEmptySubsequences:false)
++        guard !relative.isEmpty,relative.allSatisfy({!$0.isEmpty && $0 != "." && $0 != ".."}) else{throw Failure.invalid}
++        var item=support
++        for (position,part) in relative.enumerated() {
++            item=item.appendingPathComponent(String(part))
++            var info=stat()
++            if Darwin.lstat(item.path,&info) != 0 {
++                guard errno==ENOENT else{throw Failure.invalid}
++                return false
++            }
++            guard item.path==item.resolvingSymlinksInPath().standardizedFileURL.path,info.st_uid==getuid(),
++                  (info.st_mode&S_IFMT) != S_IFLNK else{throw Failure.invalid}
++            if position < relative.count-1 {
++                guard (info.st_mode&S_IFMT)==S_IFDIR else{throw Failure.invalid}
++            }else{return true}
++        }
++        throw Failure.invalid
+     }
+     private func finish(_ original:Intent)throws {
+         if original.kind == .project{return try withProjectArchiveLocks(original.projectID){try finishLocked(original)}}
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift
+@@ -633,9 +633,9 @@
+     var body:some View {
+         ScrollView {
+             LazyVStack(alignment:.leading,spacing:8) {
+-                if !projects.ready {ProgressView(strings.text("loading")).frame(maxWidth:.infinity)}
+-                if projects.ready,projects.projects.isEmpty {WorkplaceSmallEmpty(strings:strings,symbol:"folder",titleKey:"wpLocalProjectsEmpty",detailKey:"wpSmallCreateFirst")}
+-                ForEach(projects.projects.filter{query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)}) {project in
++                if (projects.loadState == .idle || projects.loadState == .loading) && !projects.canDisplayLoadedProjects {ProgressView(strings.text("loading")).frame(maxWidth:.infinity)}
++                if projects.loadState == .loaded,projects.projects.isEmpty {WorkplaceSmallEmpty(strings:strings,symbol:"folder",titleKey:"wpLocalProjectsEmpty",detailKey:"wpSmallCreateFirst")}
++                ForEach(projects.canDisplayLoadedProjects ? projects.projects.filter{query.isEmpty || $0.name.localizedCaseInsensitiveContains(query)} : []) {project in
+                     HStack(spacing:0) {
+                         NavigationLink{destination(project)}label:{
+                             HStack(spacing:10) {
+@@ -655,6 +655,11 @@
+                     }.padding(.horizontal,12).padding(.vertical,6).modifier(WorkplaceApprovedSurface(highlighted:projects.current?.id == project.id))
+                 }
+                 if let key=projects.noticeKey{Text(strings.text(key)).font(.footnote).foregroundColor(.red)}
++                if projects.loadState == .failed {
++                    Button(strings.text("retry")){Task{await projects.load()}}
++                        .frame(maxWidth:.infinity,minHeight:44).disabled(projects.busy)
++                        .accessibilityIdentifier("wp.small.projects.retry")
++                }
+                 Button{panel = .create}label:{Label(strings.text("wpSmallNewProject"),systemImage:"plus").frame(maxWidth:.infinity,minHeight:44)}.buttonStyle(.bordered).disabled(!projects.canSaveReady)
+             }.padding(20).frame(maxWidth:680).frame(maxWidth:.infinity)
+         }.background{WorkplaceMenuBackground()}.navigationTitle(strings.text(mode == .folder ? "wpSmallAllProjects":"wpSmallChooseProject")).navigationBarTitleDisplayMode(.inline)

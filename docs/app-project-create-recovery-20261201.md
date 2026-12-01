@@ -1,0 +1,47 @@
+# App-Projektanlage nach Native19 · 1. Dezember 2026
+
+## Gemeldeter Fehler und tatsächlich installierter Stand
+
+Markus meldet nach der Installation von **1.0(19)** im nativen Work-Projektwähler einen gesperrten Knopf „Neues Projekt“. Gleichzeitig erscheinen „Noch keine Projekte angelegt“ und eine Speichern-Fehlermeldung. Das Bildschirmfoto zeigt den Zustand um13:55Europe/Berlin. Der [Installationsbeleg](app-iphone-update-preparation-20261201.md) bleibt gültig; eine erfolgreiche Installation war keine Abnahme der Projektanlage.
+
+Die Fehlerbehebung liegt beim Mac-App-Auftrag. APP-Server prüft die übergebenen Originalquellen und Nachweise unabhängig. Die Server-Produktquellen, die gemeinsame Website, Datenbank und Veröffentlichungsflags werden dafür nicht geändert.
+
+## Eingegrenzte Ursache
+
+Der Controller führt vor dem Laden der Projektliste die Wiederaufnahme lokaler Löschvorgänge aus. Im installierten Quellstand lehnt diese jeden Verwaltungseintrag ab, dessen Namespace nicht dem aktuellen Konto plus absolutem Ablagepfad entspricht. Die Prüfung gilt auch für bereits vollständig abgeschlossene Projektlöschungen. Nach einem Wechsel des App-Containers kann damit die gesamte Liste gesperrt bleiben, obwohl ein abgeschlossener Eintrag nichts mehr auszuführen hat.
+
+Der Mac-Owner fand in der lokalen Sicherung zwei vollständig abgeschlossene Projektmarker. Ihre gespeicherten Namespaces passen nicht zum frisch gelesenen aktuellen Containerpfad; auch die untersuchte alternative Pfadschreibweise passte nicht. Es gibt keinen rekonstruierten Nachweis des alten Rootpfads. Das ist keine Erlaubnis, alte Befehle umzubinden oder auszuführen. Eine aktive Anmeldung ist weiterhin unabhängig zu prüfen.
+
+Der bisherige Ladefehler setzte `ready` auf true, ließ die Standardliste leer und deaktivierte das Anlegen. Der kleine Projektwähler deutete dies als echte leere Liste; eine allgemeine Speichermeldung und ein fehlender Wiederholungsweg verdeckten den tatsächlichen Ladefehler.
+
+## Enger Korrekturvertrag
+
+Ein fremd gebundener, exakt bekannter, vollständig finalisierter Projektmarker darf ausschließlich als unveränderte Sperre seiner eigenen Projekt-ID bestehen bleiben. Er liefert keine Eigentums- oder Löschberechtigung. Erst der aktuelle berechtigte Kontokontext erlaubt das Laden unabhängiger heutiger Projekte und die Anlage einer neuen ID.
+
+Der enge Fall erfordert einen kanonischen Konto-Root, bekannte Version und Features, vollständigen Abschluss ohne Plan-/Bibliotheksreste sowie die nachgewiesene Abwesenheit der alten ID aus dem gesamten Register einschließlich Papierkorb, Datenwurzeln, Verweisen, alten Ablagen und aktiven Exporten. Dateityp-, Besitzer-, Link-, Größen-, Feld- und Generationsprüfungen bleiben erhalten. Nur tatsächliches Nichtvorhandensein gilt als leer; Zugriffs- oder Lesefehler gelten nicht als Abwesenheit.
+
+Alle Marker werden vor einer bestehenden Wiederaufnahme klassifiziert. Fremde offene, teilweise abgeschlossene oder unbekannte Vorgänge bleiben gesperrt. Kein fremder Marker wird umgeschrieben, gelöscht, wiedergegeben oder zur Freigabe seiner alten ID benutzt. Bestehende aktuelle Wiederaufnahme- und Schreibsperren bleiben bestehen.
+
+Der Projektwähler unterscheidet erstes Laden, erfolgreiche leere Liste und Ladefehler. Fehler erhalten einen beschrifteten Wiederholungsweg; bestehende, weiterhin berechtigte Zeilen bleiben bei gewöhnlicher Aktualisierung sichtbar. Ein Konto-/Generationswechsel gibt keine alte Liste frei.
+
+## Prüfstand
+
+Der erste Drei-Dateien-Kandidat wurde anhand des eingefrorenen Native19-Quellstands unabhängig auf übereinstimmende Basis- und Kandidatenhashes geprüft. Die erste Quellprüfung verlangte zusätzlich den Erhalt der Liste beim normalen Aktualisieren, einen beschrifteten Ladezustand auch beim Wiederholen sowie den ausdrücklichen Nachweis der Exportsperre. Die ältere große Projektliste besitzt bereits einen Wiederholungsweg.
+
+Der Mac-Testlauf `test-r6.log` besteht mit **27 Fällen und null Fehlern**: zwölf Fälle zur verschobenen Projektablage, neun bestehende Lösch-/Wiederaufnahmefälle und sechs bestehende Projektablagefälle. Der tatsächliche frühere Wiederaufnahmepfad scheitert am synthetischen finalisierten Fremdmarker; der neue Pfad erlaubt unabhängiges Laden, Anlegen und erneutes Laden bei unverändertem Marker. Zusätzliche Fälle prüfen unter anderem Kontentrennung, fremde offene Vorgänge, aktive Exporte, Restdaten, unsichere Dateien und fehlerhafte Pläne vor einer Wiederaufnahme. Vorherige erfolgreiche Testläufe sind Teilmengen, keine zusätzlich zu summierenden Fälle.
+
+APP-Server hat alle **69 Originaldateien** des endgültigen Prüfpakets nach Größe und Hash verifiziert. Der funktionale481er-Quellvergleich enthält genau drei Änderungen und478 identische Einträge. Der Patch wurde aus den exakten alten und neuen Dateien unabhängig bytegleich rekonstruiert. Alle60 Testeingaben, die beiden tatsächlich getesteten alten/neuen Controller-Auszüge, der vollständige Löschaktor mit unverändertem umbenannten Vergleichspfad sowie45 weitere vollständige Quelldateien sind geprüft. Die fünf zusätzlichen Helferauszüge und ein für Foundation angepasster Helfer sind an das Paket gebunden, aber hier nicht aus ihren vollständigen Originalen rekonstruiert. Die nicht ausgeführte Oberflächentext-Grenze bricht bei Nutzung ab; sie täuscht keinen Speichererfolg vor.
+
+Die geforderten Korrekturen sind im endgültigen Patch enthalten: stabile berechtigte Zeilen bei Aktualisierung, beschriftetes erstes Laden/Wiederholen, ausdrückliche Exportsperre sowie strikte Prüfung aller bekannten Löschpläne vor einer Wiederaufnahme. Die neue Generationsbeobachtung lädt nach erneuter Berechtigung frisch und ist im entsprechenden Test enthalten. Keine weiteren blockierenden Befunde am engen Quellpatch. Der Linux-Server hat kein Swift ausgeführt; die27 Tests liefen auf dem Mac. Dieser Bericht bescheinigt weder einen vollständigen neuen App-Build noch eine iPhone-Gegenprobe oder Installation der Korrektur. Synthetische Prüfdaten sind keine echten Nutzerprojekte.
+
+Die externen Originalbelege liegen unter `/srv/cinegenius/handoffs/20261201-project-create-fix/`: `native19-source/source-manifest.safe.json`, `server-source-review.safe.json`, `server-deny-only-contract-review.md`, `candidate-review/` und `server-candidate-review-r1.safe.json`. Der erste Kandidat und seine Prüfung bleiben zeitgebundene Nachweise; spätere Änderungen müssen erneut gebunden werden.
+
+Das endgültige Originalpaket liegt zusätzlich bytegleich unter [docs/native-source/20261201-project-create-recovery/final-review-r2](native-source/20261201-project-create-recovery/final-review-r2/manifest.safe.json). Der [unabhängige Quell-/Testabgleich](native-source/20261201-project-create-recovery/server-final-source-review.safe.json) trennt lokale Prüfungen, Mac-Ausführung und offene Geräteschritte. Paketmanifest: `fca522c70810b70abee5191f43f3ed99cd5989aca50019eea5ea232cd0508a3e`; funktionaler Quellstand: `fe651233627d4d6f2cd2ea169e556183dabe5ffb7f095663ee6785ed3678c2a3`; Mac-Testbeleg: `c9c71eabad1f7b92677b25ed734df7ba774ff54d4500d64a47f58d7ebeb7a128`.
+
+## Vorbereitung von1.0(20)
+
+Der Mac hat eine getrennte Kopie der geprüften Fassung für einen vollständigen signierten Folgebau angelegt. Nur die beiden bisherigen Versionsdateien wechseln19→20; die drei geprüften Funktionsdateien bleiben identisch. Der neue481er-Quellstand `2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753` enthält gegenüber Native19 damit fünf Änderungen und476 gleiche Eingaben. Ein erfolgreicher vollständiger Archivbau oder eine geprüfte Signatur sind zum Zeitpunkt dieses Quellcheckpoints noch nicht belegt.
+
+## Grenzen
+
+Installiert bleibt **1.0(19)**. Keine Veröffentlichung, neue Installation, Kontenübernahme oder Datenbereinigung folgt aus diesem Bericht. Alte Builds können die erhaltenen Marker weiterhin als Ladefehler behandeln. Offene Löschvorgänge nach einem Containerwechsel bleiben ein gesonderter, bewusst nicht automatisch reparierter Fall.

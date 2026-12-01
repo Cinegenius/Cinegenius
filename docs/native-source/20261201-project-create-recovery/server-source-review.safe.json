@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "status": "EXACT_NATIVE19_SOURCE_REVIEW_UI_DEAD_END_CONFIRMED_STORAGE_CAUSE_OPEN",
+  "atUTC": "2026-12-01T13:04:30.811639+00:00",
+  "sourceManifestSHA256": "ad8c8e578f8644c8dd7a8632fc5682333c15d4e6845a9f6a74e49fd0fa18ee07",
+  "native19SourceMapSHA256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497",
+  "filesChecked": 10,
+  "allHashesAndBytesMatch": true,
+  "uiFindings": [
+    {
+      "file": "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift",
+      "line": 637,
+      "finding": "Picker renders empty state from default empty index after a failed load because ready means finished, not successfully read."
+    },
+    {
+      "file": "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift",
+      "line": 658,
+      "finding": "Create is correctly guarded by canSaveReady, but picker has no retry action next to noticeKey. Keep save guard and add explicit retry through existing account/storage authorization."
+    },
+    {
+      "file": "mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift",
+      "line": 40,
+      "finding": "Load failure uses a save-error message; resumePending and archive.load are inside this catch. Screenshot alone does not locate the failing filesystem stage."
+    }
+  ],
+  "requestedRegressionCases": [
+    "Failed first load -> visible loading error rather than empty inventory -> explicit retry -> existing project restored",
+    "Valid empty account -> create -> persist and reload same project",
+    "Save failure keeps draft; successful retry does not create duplicate",
+    "Busy/account-generation transitions retain existing write authorization guards"
+  ],
+  "storageCause": "Unconfirmed. Simple fresh/existing Registry Fence probe reportedly passes on Mac; do not infer full existing data, namespace, pending deletion or backup-metadata correctness. No root-guard bypass or data mutation permitted by this review.",
+  "nativeEdits": false,
+  "nativeTestsExecutedOnServer": false,
+  "privateUserFilesRead": false,
+  "userFailureFixed": false,
+  "followupHypotheses": [
+    {
+      "stage": "resumePending.namespace",
+      "source": "WorkplacePermanentLocalDeletion.swift:63,170",
+      "fact": "Persisted namespace hashes accountID and absolute registry path; current root is validated even for completed intents.",
+      "limit": "No proof of changed iPhone container path or intent mismatch; no authorization to skip or rewrite intents."
+    },
+    {
+      "stage": "archive.metadataParents",
+      "source": "WorkplaceLocalProjects.swift:626",
+      "fact": "An existing backup-excluded Support/Workspace/Account ancestor rejects loading.",
+      "limit": "Actual iPhone ancestor flags not observed; clean Darwin Host load/save success does not cover persisted metadata."
+    }
+  ]
+}

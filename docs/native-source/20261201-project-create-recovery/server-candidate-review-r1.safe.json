@@ -1,0 +1,73 @@
+{
+  "reviewedAtUTC": "2026-12-01T13:30:43.522285+00:00",
+  "status": "PRELIMINARY_SOURCE_REVIEW_CHANGES_REQUESTED",
+  "manifestSHA256": "3f164e1600ba52297e17b21faf7d9cf394afeeaa2c2ebbdfbe9d278cf7ca848f",
+  "patchSHA256": "f39413dccd5f88b78f07a3f8e1b38294090697e8d689f2cb444219cccde06562",
+  "files": [
+    {
+      "file": "WorkplaceLocalProjectViews.swift",
+      "baseSHA256": "18498f7f95d4e5124d6824d860ba3b5330952489b949b4c6859e3febdd4533e9",
+      "candidateSHA256": "701cd248b3ba7bbdc90aa3a83d4782ec8858867b65d29b827041f3eba149eec0",
+      "match": true
+    },
+    {
+      "file": "WorkplaceSmallWorkspaceViews.swift",
+      "baseSHA256": "24cda7d1f80a57e869917b2e50051adcd2ab43c9aa08069bebffc581b2547fcd",
+      "candidateSHA256": "0c5cba82c8b35b7820da84666491f582d0a3165d4450a8537478e2055c3a5d15",
+      "match": true
+    },
+    {
+      "file": "WorkplacePermanentLocalDeletion.swift",
+      "baseSHA256": "e95de020c19810c593141668804281a6c222dbecfeb8e407e16b1a1f31079bb6",
+      "candidateSHA256": "b73f133d6300cf153f60f52d423b1254f7fbdb51e378ac91c593a7ed6c0f1c18",
+      "match": true
+    }
+  ],
+  "confirmed": [
+    "Foreign finalized project markers are never rebound or replayed; only current-account canonical registry can use the exception.",
+    "Existing validIntent/exact roundtrip decode/filename checks remain; project index including trash, all three target roots, legacy paths, team references and matching scope plans block acceptance.",
+    "New absence proof accepts only ENOENT and checks intermediate paths.",
+    "Entire intent list is classified before replay of current-bound pending intents.",
+    "Small-picker load failure now has an explicit retry and no false empty-project state."
+  ],
+  "requestedChanges": [
+    {
+      "id": "R1",
+      "severity": "medium",
+      "finding": "Every notification-driven refresh sets loading and removes all existing SmallPicker rows via an empty ForEach. Retain freshly authorized same-account rows during normal refresh; keep initial/failure/revocation paths closed.",
+      "evidence": "loadState assignment in controller load; notification subscription; SmallPicker ForEach condition",
+      "notEstablished": "Actual SwiftUI navigation pop or scroll position loss has not been reproduced by server."
+    },
+    {
+      "id": "R2",
+      "severity": "low",
+      "finding": "Restore localized loading label removed from ProgressView."
+    },
+    {
+      "id": "R3",
+      "severity": "contract-check",
+      "finding": "Agreed deny-only contract includes no active exports; helper lacks explicit in-memory export-session check. Require proof that target-root absence plus existing fences is sufficient, or use existing read-only export checks."
+    }
+  ],
+  "clarifications": [
+    "Older LocalProjectsList already contains retry; the earlier exploratory concern was corrected immediately.",
+    "Re-reading all reference metadata and scope manifests per final marker is a potential cost, not a measured regression."
+  ],
+  "executionLimits": [
+    "Source review only on Linux; no Swift execution or actual device/UI acceptance.",
+    "Mac sole native owner is preparing actual Foundation controller and actor tests; candidate is still changing."
+  ],
+  "unchanged": [
+    "installed native1.0(19)",
+    "native19 original source",
+    "device data",
+    "server product sources",
+    "production configuration"
+  ],
+  "doesNotAuthorize": [
+    "device installation",
+    "production publication",
+    "namespace migration",
+    "deletion or replay of foreign markers"
+  ]
+}

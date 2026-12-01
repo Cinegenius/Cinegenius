@@ -1,0 +1,84 @@
+Building for debugging...
+[1 / 4]
+[2 / 5] App
+[3 / 6] App
+[9 / 12] App
+[11 / 13] App
+[12 / 14] ProjectHostTests-product
+[14 / 16] ProjectHostTests-product
+[18 / 20] ProjectHostTests-product
+[21 / 21] ProjectHostTests-product
+Build complete! (4,99 Sek.)
+Test Suite 'All tests' started at 2026-12-01 14:48:58.388.
+Test Suite 'ProjectHostTests.xctest' started at 2026-12-01 14:48:58.389.
+Test Suite 'RelocatedProjectRegistryTests' started at 2026-12-01 14:48:58.389.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testActiveExportAndRevokedGenerationNeverGainRecoveryAccess]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testActiveExportAndRevokedGenerationNeverGainRecoveryAccess]' passed (0.061 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testEmptyReappearedDirectoriesAndTrashedIndexEntriesAreConflicts]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testEmptyReappearedDirectoriesAndTrashedIndexEntriesAreConflicts]' passed (0.037 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testExistingReferencesBlockWithoutRewritingThem]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testExistingReferencesBlockWithoutRewritingThem]' passed (0.030 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testForeignAccountCopyCannotExposeItsOtherProjectsOrReuseTheMarkerID]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testForeignAccountCopyCannotExposeItsOtherProjectsOrReuseTheMarkerID]' passed (0.037 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testForeignNamespaceGivesOnlyADenyAndNeverReplayAuthority]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testForeignNamespaceGivesOnlyADenyAndNeverReplayAuthority]' passed (0.035 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testForeignOrUnknownEntryScopePlansBlockBeforeAnyPendingReplay]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testForeignOrUnknownEntryScopePlansBlockBeforeAnyPendingReplay]' passed (0.038 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testIncompleteUnknownOrNonProjectMarkersFailClosed]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testIncompleteUnknownOrNonProjectMarkersFailClosed]' passed (0.039 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testLinksAndUnreadableOrNonDirectoryAncestorsAreNotAbsence]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testLinksAndUnreadableOrNonDirectoryAncestorsAreNotAbsence]' passed (0.034 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testMixedPendingAndInvalidLedgersHaveNoPayloadEffectsInEitherSortOrder]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testMixedPendingAndInvalidLedgersHaveNoPayloadEffectsInEitherSortOrder]' passed (0.037 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testNative19ControllerFailsThenCurrentControllerLoadsCreatesAndReloadsWithoutMarkerMutation]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testNative19ControllerFailsThenCurrentControllerLoadsCreatesAndReloadsWithoutMarkerMutation]' passed (0.054 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testPreviewRootCannotUseTheDenyOnlyException]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testPreviewRootCannotUseTheDenyOnlyException]' passed (0.029 seconds).
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testRelocatedPendingStillCannotReplayUnderANewRoot]' started.
+Test Case '-[ProjectHostTests.RelocatedProjectRegistryTests testRelocatedPendingStillCannotReplayUnderANewRoot]' passed (0.024 seconds).
+Test Suite 'RelocatedProjectRegistryTests' passed at 2026-12-01 14:48:58.847.
+	 Executed 12 tests, with 0 failures (0 unexpected) in 0.457 (0.458) seconds
+Test Suite 'WorkplacePermanentLocalDeletionTests' started at 2026-12-01 14:48:58.847.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testChangedSnapshotDoesNotAcceptIntent]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testChangedSnapshotDoesNotAcceptIntent]' passed (0.012 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testDocumentDeletionPreservesOtherOriginal]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testDocumentDeletionPreservesOtherOriginal]' passed (0.030 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testFullProjectAlsoRemovesContinuityAndTransferSiblingsOnlyForSelectedID]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testFullProjectAlsoRemovesContinuityAndTransferSiblingsOnlyForSelectedID]' passed (0.047 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testHistoricalTrashNeverAutomaticallyPurged]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testHistoricalTrashNeverAutomaticallyPurged]' passed (0.007 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testInterruptedDeletionResumesOnlyItsApprovedManifest]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testInterruptedDeletionResumesOnlyItsApprovedManifest]' passed (0.044 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testNewFileAfterAcceptedIntentIsNeverSweptIntoRetry]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testNewFileAfterAcceptedIntentIsNeverSweptIntoRetry]' passed (0.016 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testRegrantCannotReviveOldDeletionGeneration]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testRegrantCannotReviveOldDeletionGeneration]' passed (0.021 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testUnknownProjectChildBlocksWithoutDeletion]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testUnknownProjectChildBlocksWithoutDeletion]' passed (0.010 seconds).
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testUnscopedLegacyReportBlocksBeforeIntent]' started.
+Test Case '-[ProjectHostTests.WorkplacePermanentLocalDeletionTests testUnscopedLegacyReportBlocksBeforeIntent]' passed (0.007 seconds).
+Test Suite 'WorkplacePermanentLocalDeletionTests' passed at 2026-12-01 14:48:59.043.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.195 (0.196) seconds
+Test Suite 'WorkplaceProjectFactoryRepairTests' started at 2026-12-01 14:48:59.043.
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testExistingUnprovenDocumentIndexRemainsReadableWithoutExportDirectory]' started.
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testExistingUnprovenDocumentIndexRemainsReadableWithoutExportDirectory]' passed (0.004 seconds).
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testInventedProjectIDWithRealContextDoesNotCreateAnArchive]' started.
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testInventedProjectIDWithRealContextDoesNotCreateAnArchive]' passed (0.003 seconds).
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testOldTaskCannotWriteAfterSameAccountRegrant]' started.
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testOldTaskCannotWriteAfterSameAccountRegrant]' passed (0.005 seconds).
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testOpeningUnprovenLegacyLibrariesDoesNotCreateDataDirectories]' started.
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testOpeningUnprovenLegacyLibrariesDoesNotCreateDataDirectories]' passed (0.003 seconds).
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testTypedPersonalContextUsesSameAccountNamespace]' started.
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testTypedPersonalContextUsesSameAccountNamespace]' passed (0.008 seconds).
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testTypedWorkspaceSavesOnlyToItsExistingAccountProject]' started.
+Test Case '-[ProjectHostTests.WorkplaceProjectFactoryRepairTests testTypedWorkspaceSavesOnlyToItsExistingAccountProject]' passed (0.005 seconds).
+Test Suite 'WorkplaceProjectFactoryRepairTests' passed at 2026-12-01 14:48:59.071.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.028 (0.028) seconds
+Test Suite 'ProjectHostTests.xctest' passed at 2026-12-01 14:48:59.071.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.679 (0.683) seconds
+Test Suite 'All tests' passed at 2026-12-01 14:48:59.071.
+	 Executed 27 tests, with 0 failures (0 unexpected) in 0.679 (0.684) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

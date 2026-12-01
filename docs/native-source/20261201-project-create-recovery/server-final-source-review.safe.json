@@ -1,0 +1,49 @@
+{
+  "status": "SOURCE_AND_TEST_ARTIFACT_REVIEW_PASSED",
+  "reviewedAtUTC": "2026-12-01T13:57:35.536625+00:00",
+  "packageManifestSHA256": "fca522c70810b70abee5191f43f3ed99cd5989aca50019eea5ea232cd0508a3e",
+  "originalPackageFiles": 69,
+  "payloadsHashAndSizeVerified": 68,
+  "functionalMapSHA256": "fe651233627d4d6f2cd2ea169e556183dabe5ffb7f095663ee6785ed3678c2a3",
+  "functionalMapEntries": 481,
+  "functionalChanges": 3,
+  "unchangedMapEntriesAgainstNative19": 478,
+  "patchIndependentlyReconstructed": true,
+  "functionalPatchSHA256": "3491334f4f8eb4bf581cb7399d7048b2719ebfd1db4ff97a6da74b3cca7c1295",
+  "hostResultSHA256": "c9c71eabad1f7b92677b25ed734df7ba774ff54d4500d64a47f58d7ebeb7a128",
+  "testInputsVerified": 60,
+  "testMethodsObservedPassed": 27,
+  "testFailuresObserved": 0,
+  "independentlyReconstructed": [
+    "exact old controller load/create/save slice with renamed comparator",
+    "exact final controller load/create/save slice",
+    "entire final deletion actor plus exact renamed old resume method"
+  ],
+  "otherCompleteTestSourcesMatchedToFunctionalMap": 45,
+  "auxiliaryTestBoundaries": [
+    "Five extracted helper sources and one Foundation-adapted helper are package-bound but not independently reconstructed from their full original files in this source subset.",
+    "LocalizationBoundary traps if used; empty RoomScannerCore namespace exists only for import shape. Actual Core data/storage types compile in App."
+  ],
+  "reviewFindingsResolved": [
+    "Current authorized same-generation rows remain during ordinary refresh.",
+    "Localized loading label visible on initial and retry loads; load errors have retry and no false-empty state.",
+    "Active exports explicitly checked.",
+    "Scope plans use exact known roundtrip form and current namespace before any replay; pending project binding/hash checked.",
+    "Authorization renewal triggers generation-bound list reload without repeated same-generation loop."
+  ],
+  "scopePreserved": [
+    "Foreign finalized markers immutable deny-only; old project ID remains fenced.",
+    "Pending/partial/foreign document or library entries and uncertain filesystem states remain closed.",
+    "No root rebinding, migration, reset or deletion for recovery."
+  ],
+  "remainingLimits": [
+    "No Swift execution on Linux; actual Darwin execution reported by Mac and artifact-verified here.",
+    "No actual SwiftUI gesture/navigation/UI acceptance.",
+    "Full iPhone SDK/signature/build still separate.",
+    "No native20 installation or physical acceptance.",
+    "Old18/19 may still reject unchanged foreign finalized markers; relocated pending intents remain blocked."
+  ],
+  "productSourceEditsOnServer": false,
+  "productionPublication": false,
+  "deviceAction": false
+}
