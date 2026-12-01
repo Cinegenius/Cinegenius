@@ -1,0 +1,35 @@
+{
+  "status": "PROJECT_REGISTRY_FULL_FOUNDATION_HOST_PASSED",
+  "atUTC": "2026-12-01T13:52:36.762442+00:00",
+  "exitCodeObserved": 0,
+  "testMethods": 27,
+  "newRegistryTests": 12,
+  "existingDeletionFactoryRegressionTests": 15,
+  "testInputManifestSHA256": "a832dd63feef8b7e2de9f6426c3529317d3ebf284f284882febc6f39bf3b2a39",
+  "testLogSHA256": "9e6b3b42a0f10728c7d7aa9c235fb8d2bebf45a2eb90d500b8bd8a1e3b2904e3",
+  "allInputsUnchanged": true,
+  "functionalMapSHA256": "fe651233627d4d6f2cd2ea169e556183dabe5ffb7f095663ee6785ed3678c2a3",
+  "functionalInputCount": 481,
+  "functionalChanges": [
+    "mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift"
+  ],
+  "functionalTargets": {
+    "mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift": "5393c0f6d7de0a0b63926ffd4dea457dcf4efa1859470f6a656ca6ec9baaac40",
+    "mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift": "617f3b550d4481c0438cd7ca83f93dd1b7a131843fb178845ed9854f50befa40",
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift": "14274fbf42c38d78bd58fd7f9a278ec7ef22aff4d5a36521280b24e963fda93a"
+  },
+  "native19Comparator": "Exact old resumePending body renamed only, called by exact old load/create/save controller extraction. It fails on relocated synthetic finalized ledger; new full controller succeeds.",
+  "boundaries": [
+    "Darwin Foundation host, no device/GUI/provider",
+    "Real actor/registry/authorization/fences/filesystem; no storage or deletion success stubs",
+    "Current and Native19 controller load/create/save slices; other unexercised UI management methods omitted",
+    "Fail-closed unused formatting boundary and empty import namespace; real Core types compile in App",
+    "New tests include foreign-account denial, revoked/regranted generation, strict schema/links/I/O, mixed-ledger zero payload changes and malformed/foreign scope-plan preclassification"
+  ],
+  "UIAcceptance": false,
+  "device": false,
+  "installation": false,
+  "providerCalls": 0
+}

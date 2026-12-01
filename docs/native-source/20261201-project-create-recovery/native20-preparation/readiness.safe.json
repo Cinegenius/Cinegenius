@@ -1,0 +1,115 @@
+{
+  "UIOrPhysicalFunctionAcceptance": false,
+  "app": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native20-project-create/signed-archive-20/CineGenius-20.xcarchive/Products/Applications/App.app",
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native20-project-create/signed-archive-20/CineGenius-20.xcarchive",
+  "atUTC": "2026-12-01T14:06:37.863188+00:00",
+  "binarySHA256": "efaee6130a84171303ae2c4cefe948ea29b0dda653d9d1d5b3a53915c799332c",
+  "build": "20",
+  "developmentBuild": true,
+  "foreignFinalizedMarkersOnlyDenyTargetIDs": true,
+  "foreignPendingReplayAfterContainerChangeStillBlocked": true,
+  "fullSignedIPhoneSDKArchivePassed": true,
+  "functionalDeltaFiles": 3,
+  "functionalMapSHA256": "fe651233627d4d6f2cd2ea169e556183dabe5ffb7f095663ee6785ed3678c2a3",
+  "functionalReviewManifestSHA256": "fca522c70810b70abee5191f43f3ed99cd5989aca50019eea5ea232cd0508a3e",
+  "hostTestsPassed": 27,
+  "installation": false,
+  "knownPhoneProvisioned": true,
+  "lastObservedInstalledBuild": "19",
+  "native19ArchiveUnchanged": true,
+  "newDeviceAccessSinceContainerMetadataDiagnosis": false,
+  "noMarkerOrPayloadWritesFromDenyOnlyRecognition": true,
+  "oldMarkerOwnershipOrMigrationClaimed": false,
+  "older19MayStillRejectSameOldMarkers": true,
+  "preparedInstallAndLaunchRemainBlocked": true,
+  "references": {
+    "archive20-build-result.safe.json": {
+      "bytes": 1074,
+      "sha256": "63e57c905e3bb420a455a568d5d4fed1f4c937bd8e56634357036b3265a0c880"
+    },
+    "archive20.py": {
+      "bytes": 8722,
+      "sha256": "47ffd15b900679d4c49d805a85d21417eb19426ced18fbbbb3aaea000191b352"
+    },
+    "archive20.safe.json": {
+      "bytes": 1715,
+      "sha256": "5e6b149d9ae09a358f7a8699f38fe3bd254aec4dd07c30d287a3d0880deab6a5"
+    },
+    "build-settings.safe.json": {
+      "bytes": 469,
+      "sha256": "3b3179ca47e93e6e6aaaa0543b1ca36c7a104840d7113b89e8c2abd215ebfd7c"
+    },
+    "bundle-pin.safe.json": {
+      "bytes": 10101,
+      "sha256": "5299e48d230f9d517283eb68875fac8a3ba882a4a83bbfe1475bcd8129b81cee"
+    },
+    "cache-policy.safe.json": {
+      "bytes": 782,
+      "sha256": "b09568a249b1fc5c9da23b1cee0f3099a02cad65879726239b165ec350b82aa7"
+    },
+    "helpers-preparation.safe.json": {
+      "bytes": 801,
+      "sha256": "56a717209e1f5b81a1a03835064706b520cf057317a08084045ff2792d1e74bd"
+    },
+    "host-tests.safe.json": {
+      "bytes": 2150,
+      "sha256": "c9c71eabad1f7b92677b25ed734df7ba774ff54d4500d64a47f58d7ebeb7a128"
+    },
+    "independent-review/archive-receipt.safe.json": {
+      "bytes": 3198,
+      "sha256": "2c587a08c76e29f68f0b2f9e5601da332278f6360ddd6a51ea3528dc59c6ae88"
+    },
+    "independent-review/verify20.py": {
+      "bytes": 9841,
+      "sha256": "16d69a6c5be993db76b4c27ec9321dcb5c1f7ae2b829bc1e2c6b22826ff14bdd"
+    },
+    "install20.py": {
+      "bytes": 10410,
+      "sha256": "b6165330307d8d9d17d531fa5e8d4663cca30be18449a4d7d6dac43a253c2e48"
+    },
+    "install20.py.delta.patch": {
+      "bytes": 9422,
+      "sha256": "a473ea38c81338e7621e147bf2d9c048d7c759fd19055ecc6fa9318d68b9d41d"
+    },
+    "launch20.py": {
+      "bytes": 5549,
+      "sha256": "3d075356752a2a3f8a820e150b6cd391d76ac510f987a96e576efbc8f6e3a84a"
+    },
+    "launch20.py.delta.patch": {
+      "bytes": 5282,
+      "sha256": "184699989efc60988dc71dd7ab11313e16889097161b95444509f91748194398"
+    },
+    "platform.safe.json": {
+      "bytes": 215,
+      "sha256": "80b82e4d668fd0905d42a186523eded28e95483397eb10e5ed3bd173708783ae"
+    },
+    "preparation-only.safe.json": {
+      "bytes": 183,
+      "sha256": "f22660801f7bfde2f3ab84a74f83dcb1ca2ff638becf4fce3bc22cc21fd613dc"
+    },
+    "profile-binding.safe.json": {
+      "bytes": 402,
+      "sha256": "92a22d3e9e9797ef59eecb66040c490afad27533f64c02e25a6f1309e4d3fb22"
+    },
+    "source-manifest.safe.json": {
+      "bytes": 64850,
+      "sha256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753"
+    },
+    "source-preparation.safe.json": {
+      "bytes": 1695,
+      "sha256": "09b79aea11dae70157c6ad73c3e46d64f113510346f848dbee816637e60696d5"
+    }
+  },
+  "requiresNewInstallationRequestAndSavedUnlockedHomeConfirmation": true,
+  "sameVsNative19": 476,
+  "signatureProfileAndLeafRecheckPassed": true,
+  "signatureVerifierOrigin": "Independent Native19 recipe by another agent; Root adapts source/version bindings for20; cryptographic/profile routine preserved.",
+  "sourceAndTestPackageServerReviewed": true,
+  "sourceInputCount": 481,
+  "sourceInputsUnchangedDuringBuild": true,
+  "sourceMapSHA256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+  "status": "SIGNED_NATIVE20_PROJECT_CREATE_FIX_READY_NOT_INSTALLED_UI_OPEN",
+  "version": "1.0",
+  "versionDeltaFiles": 2,
+  "webDBFlagsOrTestFlightStoreAction": false
+}

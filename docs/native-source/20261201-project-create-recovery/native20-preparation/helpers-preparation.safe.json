@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_UNEXECUTED_BLOCKED",
+  "atUTC": "2026-12-01T14:06:37.861638+00:00",
+  "install20SHA256": "b6165330307d8d9d17d531fa5e8d4663cca30be18449a4d7d6dac43a253c2e48",
+  "launch20SHA256": "3d075356752a2a3f8a820e150b6cd391d76ac510f987a96e576efbc8f6e3a84a",
+  "priorInstall19SHA256": "09744cca05ed6f513720939eec0d75d8bd3e5c39530572ea41e1062f7b34a3a9",
+  "priorLaunch19SHA256": "68c6b440e1c09fc6c4f5454a0c973a6edc8f7a305457d54f6d9ad33c7ca63f61",
+  "sourceInputs": 481,
+  "beforeBuild": "19",
+  "afterBuild": "20",
+  "backupFolders": 7,
+  "beforeFirstAgentLaunchByteComparison": true,
+  "noUninstallOrReset": true,
+  "homeConfirmationMaxAgeSecondsBeforeAndAfterBackup": 900,
+  "preparationOnlyMarkerPresent": true,
+  "humanReadyExists": false,
+  "executed": false,
+  "deviceContact": false
+}

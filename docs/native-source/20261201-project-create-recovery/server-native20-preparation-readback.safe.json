@@ -1,0 +1,47 @@
+{
+  "status": "NATIVE20_PREPARATION_PACKAGE_AND_HELPERS_VERIFIED_NOT_INSTALLED",
+  "reviewedAtUTC": "2026-12-01T14:13:38.983258+00:00",
+  "originalFiles": 22,
+  "payloadsVerified": 21,
+  "packageManifestSHA256": "4d544f4bd7f8f38398cf35d3cb8bb2ec9a7c8d47ca5c039153600e8d13feba59",
+  "readinessSHA256": "825832608947852ef36f21e7351529d479888c7ff1870e02e3f984e80ba52739",
+  "archiveReceiptSHA256": "5e6b149d9ae09a358f7a8699f38fe3bd254aec4dd07c30d287a3d0880deab6a5",
+  "signatureReceiptSHA256": "2c587a08c76e29f68f0b2f9e5601da332278f6360ddd6a51ea3528dc59c6ae88",
+  "sourceMapSHA256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+  "sourceInputs": 481,
+  "functionalDeltaFiles": [
+    "mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift"
+  ],
+  "pureVersionDeltaFiles": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "unchangedVsNative19": 476,
+  "functionallyTestedSourcesPreserved": true,
+  "hostTests": 27,
+  "bundleFilesReportedAndMapCounted": 91,
+  "binarySHA256": "efaee6130a84171303ae2c4cefe948ea29b0dda653d9d1d5b3a53915c799332c",
+  "preparedHelperDeltasIndependentlyReconstructed": true,
+  "preparedHelpersOnlyMechanicalVersionAdaptation": true,
+  "pythonScriptsSyntaxParsed": 4,
+  "installerGuardReview": [
+    "preparation-only and deferred-by-user blocks before any device command",
+    "new direct human confirmation tied to exact20 archive, saved/unlocked/Home, maximum900seconds, checked again immediately before install",
+    "known paired device and exact prior19 bundle; exclusive installer lock",
+    "fresh seven-folder backup rehashed; maximum90seconds backup age",
+    "in-place installation only, no uninstall/reset",
+    "all seven-folder bytes and floor-plan archives compared before agent launch",
+    "launcher accepts exact verified20 installation receipt, current20 bundle, starts only if not already running"
+  ],
+  "signatureProofOrigin": "Mac executes adapted independent19 verifier recipe; Linux reviews script and bound receipts, does not execute codesign or compile.",
+  "fullSignedSDKBuildReportedPassed": true,
+  "sourceAndSignerChecksReportedPassed": true,
+  "noNewNative20ExecutionOnServer": true,
+  "serverProductInputsUnchanged": 2101,
+  "humanReadyConfirmation": "PENDING_UNANSWERED",
+  "deviceInstallation": false,
+  "physicalProjectCreationAcceptance": false,
+  "webOrDatabasePublication": false
+}

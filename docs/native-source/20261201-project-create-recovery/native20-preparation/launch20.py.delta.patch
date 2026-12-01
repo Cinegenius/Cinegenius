@@ -1,0 +1,63 @@
+--- launch19.py
++++ launch20.py
+@@ -1,4 +1,4 @@
+-"""Root-only ordinary launch after the verified Native19 in-place update."""
++"""Root-only ordinary launch after the verified Native20 in-place update."""
+ from pathlib import Path
+ from urllib.parse import urlparse,unquote
+ import datetime,fcntl,hashlib,json,os,subprocess,sys
+@@ -11,12 +11,12 @@
+ stamp=lambda:datetime.datetime.now(datetime.timezone.utc)
+ assert not (task/'preparation-only.safe.json').exists(),'Preparation only: no current device launch authorization'
+ assert not (task/'deferred-by-user.safe.json').exists(),'Human deferred device update; wait for explicit resume'
+-ip=task/'iphone-install-19.safe.json'
++ip=task/'iphone-install-20.safe.json'
+ assert sha(ip)==sys.argv[2]
+ installed=json.loads(ip.read_text())
+-assert installed['version']=='1.0' and installed['build']=='19'
+-assert installed['archiveReceiptSHA256']==sha(task/'archive19.safe.json')
+-assert installed['status']=='NATIVE19_INSTALLED_ALL_SEVEN_FOLDERS_VERIFIED_BEFORE_FIRST_LAUNCH'
++assert installed['version']=='1.0' and installed['build']=='20'
++assert installed['archiveReceiptSHA256']==sha(task/'archive20.safe.json')
++assert installed['status']=='NATIVE20_INSTALLED_ALL_SEVEN_FOLDERS_VERIFIED_BEFORE_FIRST_LAUNCH'
+ assert installed['installed'] and installed['dataPreserved'] and installed['verifiedBeforeFirstLaunch']
+ assert installed['differingFiles']==0 and len(installed['filesCheckedByFolder'])==7
+ assert installed['persistentFilesChecked']>0 and installed['savedPlanArchivesPreserved']
+@@ -26,9 +26,9 @@
+ identity=json.loads(identityPath.read_text());device=identity['identifier'];bundle='co.cinegenius.app.preview'
+ root=Path('/Users/markusmueller/Library/Application Support/CineGeniusPhoneUpdates')
+ lock=(root/'native-build-install.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-private=root/(stamp().strftime('%Y%m%dT%H%M%S%fZ')+'-native19-first-launch');private.mkdir(mode=0o700)
+-receipt=task/'first-launch19.safe.json';assert not receipt.exists()
+-record={'status':'NATIVE19_FIRST_LAUNCH_PREFLIGHT','atUTC':stamp().isoformat(),'version':'1.0','build':'19','installReceiptSHA256':sha(ip),'verifiedBeforeFirstLaunch':True,'priorSevenFolderDifferences':0,'launchInvoked':False,'launched':False,'deviceHub':False,'phoneUITaps':False,'screenObserved':False,'cameraTested':False,'arguments':[],'runnerSHA256':sha(Path(__file__))}
++private=root/(stamp().strftime('%Y%m%dT%H%M%S%fZ')+'-native20-first-launch');private.mkdir(mode=0o700)
++receipt=task/'first-launch20.safe.json';assert not receipt.exists()
++record={'status':'NATIVE20_FIRST_LAUNCH_PREFLIGHT','atUTC':stamp().isoformat(),'version':'1.0','build':'20','installReceiptSHA256':sha(ip),'verifiedBeforeFirstLaunch':True,'priorSevenFolderDifferences':0,'launchInvoked':False,'launched':False,'deviceHub':False,'phoneUITaps':False,'screenObserved':False,'cameraTested':False,'arguments':[],'runnerSHA256':sha(Path(__file__))}
+ def save():receipt.write_text(json.dumps(record,indent=2)+'\n')
+ counter=0
+ def dc(label,args):
+@@ -51,12 +51,12 @@
+  assert connection['tunnelState']=='connected' and connection['transportType'] in ['wired','localNetwork']
+  assert dc('lock',['device','info','lockState'])['passcodeRequired'] is False
+  apps=dc('app',['device','info','apps','--bundle-id',bundle])['apps'];rows=[a for a in apps if a['bundleIdentifier']==bundle]
+- assert len(rows)==1 and rows[0]['version']=='1.0' and str(rows[0]['bundleVersion'])=='19'
++ assert len(rows)==1 and rows[0]['version']=='1.0' and str(rows[0]['bundleVersion'])=='20'
+  executable=devicePath(rows[0]['url']).rstrip('/')+'/App'
+  def ownProcesses():return [p for p in dc('processes',['device','info','processes']).get('runningProcesses',[]) if devicePath(p.get('executable',''))==executable]
+  mine=ownProcesses();assert len(mine)<=1
+  if mine:
+-  record.update(status='NATIVE19_ALREADY_RUNNING_AFTER_VERIFIED_UPDATE',alreadyRunning=True,processIdentifier=mine[0]['processIdentifier'],launched=True)
++  record.update(status='NATIVE20_ALREADY_RUNNING_AFTER_VERIFIED_UPDATE',alreadyRunning=True,processIdentifier=mine[0]['processIdentifier'],launched=True)
+  else:
+   resultPath=private/'launch.private.json'
+   command=['xcrun','devicectl','device','process','launch','--device',device,'--timeout','30','--json-output',str(resultPath),'--quiet',bundle]
+@@ -68,7 +68,7 @@
+   assert isinstance(pid,int) and not isinstance(pid,bool) and pid>0
+   record.update(appleLaunchAcknowledged=True,processIdentifier=pid);save()
+   mine=ownProcesses();assert len(mine)==1 and mine[0]['processIdentifier']==pid
+-  record.update(status='NATIVE19_CLI_START_ACKNOWLEDGED_RUNNING_NO_UI_OBSERVATION',launched=True,alreadyRunning=False)
++  record.update(status='NATIVE20_CLI_START_ACKNOWLEDGED_RUNNING_NO_UI_OBSERVATION',launched=True,alreadyRunning=False)
+  record.update(completedAtUTC=stamp().isoformat(),transport=connection['transportType']);save();print(json.dumps(record,indent=2))
+ except Exception as error:
+- record.update(status='NATIVE19_FIRST_LAUNCH_REVIEW_REQUIRED',failureClass=type(error).__name__,completedAtUTC=stamp().isoformat());save();raise
++ record.update(status='NATIVE20_FIRST_LAUNCH_REVIEW_REQUIRED',failureClass=type(error).__name__,completedAtUTC=stamp().isoformat());save();raise

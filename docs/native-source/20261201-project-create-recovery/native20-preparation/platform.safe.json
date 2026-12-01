@@ -1,0 +1,10 @@
+{
+  "architectures": [
+    "arm64"
+  ],
+  "platform": "iphoneos",
+  "version": "1.0",
+  "build": "20",
+  "publicResources": 45,
+  "binarySHA256": "efaee6130a84171303ae2c4cefe948ea29b0dda653d9d1d5b3a53915c799332c"
+}

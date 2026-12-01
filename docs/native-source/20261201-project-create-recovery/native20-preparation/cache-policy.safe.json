@@ -1,0 +1,16 @@
+{
+  "status": "EXISTING_CACHES_REUSED_NO_PRODUCT_REMOVAL",
+  "archiveDerivedData": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/DerivedData",
+  "hostScratchReusedAcrossAllAttempts": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-project-create-fix/host-tests/build",
+  "derivedDataCopiesCreated": 0,
+  "oldUnusedIndicesChecked": [
+    "20261201-dispo-local/sdk-r1/DerivedData/Index.noindex",
+    "20261201-dispo-local-ui-r2/DerivedData/Index.noindex"
+  ],
+  "bothOldIndicesAlreadyAbsent": true,
+  "removedPaths": [],
+  "currentReusableCacheRetained": true,
+  "productionReviewAndPhoneBuildsOffloadRootsTouched": false,
+  "processesStopped": false,
+  "sourceArchivesProductsOrDataRemoved": false
+}

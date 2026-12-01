@@ -1,0 +1,68 @@
+--- install19.py
++++ install20.py
+@@ -6,8 +6,8 @@
+ os.umask(0o077);task=Path(__file__).resolve().parent;sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();stamp=lambda:datetime.datetime.now(datetime.timezone.utc)
+ assert not (task/'preparation-only.safe.json').exists(),'Preparation only: a new direct human installation request is required'
+ assert not (task/'deferred-by-user.safe.json').exists(),'Human deferred device update; wait for explicit resume'
+-archiveReceipt=task/'archive19.safe.json';assert sha(archiveReceipt)==sys.argv[2]
+-a=json.loads(archiveReceipt.read_text());assert a['status']=='SIGNED_NATIVE19_ARCHIVE_VERIFIED_NOT_INSTALLED' and a['signatureVerified'] and a['sourceUnchanged'] and a['knownPhoneProvisioned']
++archiveReceipt=task/'archive20.safe.json';assert sha(archiveReceipt)==sys.argv[2]
++a=json.loads(archiveReceipt.read_text());assert a['status']=='SIGNED_NATIVE20_ARCHIVE_VERIFIED_NOT_INSTALLED' and a['signatureVerified'] and a['sourceUnchanged'] and a['knownPhoneProvisioned']
+ readyPath=task/'human-ready.safe.json'
+ ready=json.loads(readyPath.read_text())
+ assert ready['status']=='HUMAN_CONFIRMED_SAVED_UNLOCKED_HOME' and ready['archiveReceiptSHA256']==sha(archiveReceipt)
+@@ -28,9 +28,9 @@
+ identityPath=Path('/Users/markusmueller/Library/Application Support/CineGeniusPhoneUpdates/Bindings/20261124T140626436197Z-known-iphone-2218.private.json');assert sha(identityPath)=='181103f810392a4f94a6cace4311407988941c1e36bba4b7f8d40232ed43dbaa';identity=json.loads(identityPath.read_text());device=identity['identifier'];bundle='co.cinegenius.app.preview'
+ helper=Path('work/continuity-camera-20261129/native15-direct-r3/device-update/backup_iphone_persistent_fresh.py').resolve();assert sha(helper)=='3e00955be8e1a64df42eb4a5bace2594b7c916baed6128b6fe558e067397ce84'
+ privateRoot=Path('/Users/markusmueller/Library/Application Support/CineGeniusPhoneUpdates');lock=(privateRoot/'native-build-install.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-private=privateRoot/(stamp().strftime('%Y%m%dT%H%M%S%fZ')+'-iphone-install-19');private.mkdir(mode=0o700)
+-receipt=task/'iphone-install-19.safe.json';assert not receipt.exists();folders=['Documents','Library/Application Support','Library/Preferences','Library/WebKit','Library/Cookies','Library/kvstore','Library/Saved Application State']
+-r={'status':'NATIVE19_INSTALL_PREFLIGHT','startedAtUTC':stamp().isoformat(),'version':'1.0','build':'19','archiveReceiptSHA256':sha(archiveReceipt),'sourceMapSHA256':sha(task/'source-manifest.safe.json'),'binarySHA256':a['binarySHA256'],'installed':False,'installationAttempted':False,'launched':False,'uninstalled':False,'reset':False,'dataPreserved':False,'rawDataPrivate':True}
++private=privateRoot/(stamp().strftime('%Y%m%dT%H%M%S%fZ')+'-iphone-install-20');private.mkdir(mode=0o700)
++receipt=task/'iphone-install-20.safe.json';assert not receipt.exists();folders=['Documents','Library/Application Support','Library/Preferences','Library/WebKit','Library/Cookies','Library/kvstore','Library/Saved Application State']
++r={'status':'NATIVE20_INSTALL_PREFLIGHT','startedAtUTC':stamp().isoformat(),'version':'1.0','build':'20','archiveReceiptSHA256':sha(archiveReceipt),'sourceMapSHA256':sha(task/'source-manifest.safe.json'),'binarySHA256':a['binarySHA256'],'installed':False,'installationAttempted':False,'launched':False,'uninstalled':False,'reset':False,'dataPreserved':False,'rawDataPrivate':True}
+ def save():receipt.write_text(json.dumps(r,indent=2)+'\n')
+ def command(label,args,timeout=40):
+  q=subprocess.run(args,capture_output=True,timeout=timeout);(private/(label+'.private.log')).write_bytes(q.stdout+q.stderr);assert q.returncode==0,label;return q
+@@ -46,7 +46,7 @@
+ def processes(label):return dc(label,['device','info','processes','--timeout','20']).get('runningProcesses',[])
+ save();stage='fresh-device'
+ try:
+- transport,old=fresh('18');r.update(priorBuild='18',priorVersion='1.0',knownDeviceVerified=True,transport=transport,unlocked=True);save()
++ transport,old=fresh('19');r.update(priorBuild='19',priorVersion='1.0',knownDeviceVerified=True,transport=transport,unlocked=True);save()
+  # The human freshly confirmed drafts saved and Home. Terminate only this
+  # installed bundle's exact executable when the device inventory provides it.
+  from urllib.parse import urlparse,unquote
+@@ -62,7 +62,7 @@
+   assert not [p for p in processes('after-stop') if device_path(p.get('executable',''))==path]
+   r['priorProcessAbsentBeforeBackup']=True
+  else:raise RuntimeError('installed_executable_path_unavailable')
+- stage='fresh-seven-folder-backup';r['status']='NATIVE19_FRESH_BACKUP_RUNNING';save();print('Fresh backup of all seven persistent folders started.',flush=True)
++ stage='fresh-seven-folder-backup';r['status']='NATIVE20_FRESH_BACKUP_RUNNING';save();print('Fresh backup of all seven persistent folders started.',flush=True)
+  copy=private/helper.name;copy.write_bytes(helper.read_bytes());assert sha(copy)==sha(helper);command('fresh-backup',[sys.executable,str(copy)],1250)
+  br=private/'fresh-persistent-backup-iphone-tf4.safe.json';b=json.loads(br.read_text());assert b['complete'] and b['localExportRehashed'] and b['fileCount']>0 and b['supportFileCount']>0 and not b['absentFolders'] and {v['folder'] for v in b['folderResults'] if v['complete']}==set(folders)
+  root=Path(b['privateDirectory']).resolve();assert root.is_relative_to(Path('/Users/markusmueller/Library/Application Support/CineGeniusPhoneBackups').resolve());mf=root/'file-manifest.private.json';assert sha(mf)==b['manifestSHA256'];files=json.loads(mf.read_text())['files'];assert len(files)==b['fileCount']
+@@ -70,11 +70,11 @@
+   rel=PurePosixPath(n);assert not rel.is_absolute() and '..' not in rel.parts and '\\' not in n;p=root/'app-container'/n;assert p.resolve().is_relative_to((root/'app-container').resolve()) and sha(p)==v['sha256'] and p.stat().st_size==v['bytes']
+  plans=[n for n in files if n.startswith('Library/Application Support/') and 'FloorPlans' in PurePosixPath(n).parts and n.endswith('.json')]
+  r.update(backupFiles=len(files),backupFolders=7,backupReceiptSHA256=sha(br),backupManifestSHA256=sha(mf),savedPlanArchivesBefore=len(plans),deviceAtomicSnapshot=False);save()
+- stage='immediate-preinstall';fresh('18');assert hashes(app)==pin['files'] and sha(archiveReceipt)==sys.argv[2]
++ stage='immediate-preinstall';fresh('19');assert hashes(app)==pin['files'] and sha(archiveReceipt)==sys.argv[2]
+  assert 0<=(stamp()-datetime.datetime.fromisoformat(ready['confirmedAtUTC'])).total_seconds()<=900
+  age=(stamp()-datetime.datetime.fromisoformat(b['completedAtUTC'])).total_seconds();assert 0<=age<=90
+- r.update(status='NATIVE19_INSTALLING',backupAgeSecondsAtInstall=age,installationAttempted=True);save();print('Fresh backup verified; installing the signed in-place update.',flush=True)
+- stage='install';dc('install',['device','install','app',str(app),'--timeout','150'],165);r.update(installed=True,status='NATIVE19_INSTALLED_COMPARING_BEFORE_FIRST_LAUNCH');save();fresh('19')
++ r.update(status='NATIVE20_INSTALLING',backupAgeSecondsAtInstall=age,installationAttempted=True);save();print('Fresh backup verified; installing the signed in-place update.',flush=True)
++ stage='install';dc('install',['device','install','app',str(app),'--timeout','150'],165);r.update(installed=True,status='NATIVE20_INSTALLED_COMPARING_BEFORE_FIRST_LAUNCH');save();fresh('20')
+  stage='postinstall-data-comparison';different=[];checked={};afterMaps={}
+  for folder in folders:
+   dest=private/('after-'+folder.replace('/','-'));dest.mkdir(mode=0o700);dc('copy-after',['device','copy','from','--domain-type','appDataContainer','--domain-identifier',bundle,'--source',folder,'--destination',str(dest),'--timeout','150'],165)
+@@ -84,6 +84,6 @@
+  preserved=sum(afterMaps['Library/Application Support'].get(n[len('Library/Application Support/') :])==files[n]['sha256'] for n in plans)
+  (private/'comparison.private.json').write_text(json.dumps({'differences':different,'byFolder':checked},indent=2)+'\n');r.update(persistentFilesChecked=sum(checked.values()),filesCheckedByFolder=checked,documentsAndSupportFilesChecked=checked['Documents']+checked['Library/Application Support'],differingFiles=len(different),dataPreserved=not different,savedPlanArchivesAfter=preserved,savedPlanArchivesPreserved=preserved==len(plans));save()
+  assert not different and sum(checked.values())==len(files) and preserved==len(plans)
+- fresh('19');r.update(status='NATIVE19_INSTALLED_ALL_SEVEN_FOLDERS_VERIFIED_BEFORE_FIRST_LAUNCH',verifiedBeforeFirstLaunch=True,completedAtUTC=stamp().isoformat());save();print(json.dumps(r,indent=2),flush=True)
++ fresh('20');r.update(status='NATIVE20_INSTALLED_ALL_SEVEN_FOLDERS_VERIFIED_BEFORE_FIRST_LAUNCH',verifiedBeforeFirstLaunch=True,completedAtUTC=stamp().isoformat());save();print(json.dumps(r,indent=2),flush=True)
+ except Exception as e:
+- r.update(status='NATIVE19_UPDATE_STOPPED_REQUIRES_REVIEW',failedStage=stage,failureClass=type(e).__name__,failureCode=str(e) if isinstance(e,RuntimeError) else 'private_detail',completedAtUTC=stamp().isoformat());save();print(json.dumps(r,indent=2));raise
++ r.update(status='NATIVE20_UPDATE_STOPPED_REQUIRES_REVIEW',failedStage=stage,failureClass=type(e).__name__,failureCode=str(e) if isinstance(e,RuntimeError) else 'private_detail',completedAtUTC=stamp().isoformat());save();print(json.dumps(r,indent=2));raise
