@@ -4,7 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getLocale } from "next-intl/server";
 import { getCurrentUser } from "@/lib/auth";
 import { trustedMutationOrigin } from "@/lib/request-origin";
-import { GenieError, readGenieBody } from "@/lib/genie-server";
+import { GenieError } from "@/lib/genie-error";
+import { readSearchBody, SearchRequestError } from "@/lib/search-request-body";
 import { validateResolvedSearchPlan } from "@/lib/unified-search-plan-server";
 import { executeUnifiedSearch, validSearchCursor, type SearchCursor } from "@/lib/unified-search-server";
 import { unifiedSearchAccess } from "@/lib/unified-search-access";
@@ -26,7 +27,7 @@ export async function POST(request: NextRequest) {
     if (!userId) return json({ error: "unauthorized" }, 401);
     if (!unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS).canReadResults) return json({ error: "in_development" }, 403);
     if (!(await rateLimit(`unified-search:${userId}`, 40, 60)).allowed) return json({ error: "rate_limited" }, 429);
-    const body = await readGenieBody(request);
+    const body = await readSearchBody(request);
     if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).some(key => !["plan", "cursor", "view", "discoverySeed", "browseFilters"].includes(key))) return json({ error: "invalid_request" }, 400);
     const { plan: rawPlan, cursor, view, discoverySeed, browseFilters: rawFilters } = body as { plan: unknown; cursor?: SearchCursor; view?: unknown; discoverySeed?: unknown; browseFilters?: unknown };
     const browseFilters = rawFilters === undefined ? undefined : readSearchBrowseFilters(rawFilters);
@@ -43,6 +44,7 @@ export async function POST(request: NextRequest) {
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(20_000)]);
     return json(await executeUnifiedSearch(plan, await getLocale(), userId, signal, cursor, view === "combined" ? "combined" : view === "map" ? "map" : "list", discoverySeed as string | undefined, browseFilters));
   } catch (error) {
-    return json({ error: error instanceof GenieError ? error.code : "unavailable" }, error instanceof GenieError ? error.status : 503);
+    const known = error instanceof GenieError || error instanceof SearchRequestError;
+    return json({ error: known ? error.code : "unavailable" }, known ? error.status : 503);
   }
 }

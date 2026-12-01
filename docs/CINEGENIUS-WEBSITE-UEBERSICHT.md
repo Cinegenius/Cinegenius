@@ -1,3 +1,7 @@
+## KI-freier Smart-Anschluss · 1. Dezember 2026 · isolierter Serverkandidat
+
+Markus hat die besprochene KI-freie Dispo-/Smart-Umstellung im Mac-Chat bestätigt. APP-Server hat den eigenen deterministischen Suchresolver ohne Provider-Key/KI-Kontingent vorbereitet; bestehende Treffer-/Orts-/Rechtelogik erhalten. 165 gezielte Funktions-/API-Fälle, Design22, alle17 Kataloge und vollständiger Next-/TypeScript-Bau mit2002 unveränderten Eingaben bestanden. Separater Branch ab main, keine Team-/Account-/Shots-Integration, keine Native-/Sprachkatalogänderungen. Die bisherigen Clients sind noch nicht umgestellt; Dispo bleibt nach Shotmaker beim Mac. Keine Veröffentlichung, Migration oder Aktivierung. [Vertrag, Prüfungen und offene App-Schritte](app-smart-classic-20261201.md).
+
 ## Nachtrag 30. November · Kompakte Projekte und Dublettenprüfung live
 
 ## Genie-Betazugang · 30. November 2026 · veröffentlicht
