@@ -14381,5 +14381,59 @@
     "search": "Search company services",
     "selected": "Selected: {count}",
     "empty": "No matching area. Try a shorter search or choose “Other”."
+  },
+  "ListingProduction": {
+    "title": "Production details",
+    "help": "Optional public information. Leave unknown details blank. Do not enter an exact address, access codes or private contact details.",
+    "notSpecified": "Not specified",
+    "supplierValues": "Information supplied by the provider. Agree use, services and costs directly.",
+    "invalid": "Please check the additional details and their length.",
+    "groups": {
+      "access": "Access & transport",
+      "power": "Power & generator",
+      "sound": "Sound & surroundings",
+      "equipment": "Equipment & crew",
+      "handover": "Collection & delivery",
+      "terms": "Hire terms & costs"
+    },
+    "options": {
+      "yes": "Yes",
+      "no": "No",
+      "arrangement": "By arrangement",
+      "unknown": "Unknown",
+      "quiet": "Quiet",
+      "variable": "Variable",
+      "loud": "Loud",
+      "included": "Included in the price",
+      "extra": "At extra cost",
+      "unavailable": "Not offered"
+    },
+    "fields": {
+      "floor": "Floor / level",
+      "door_width": "Usable door width (cm)",
+      "entrance_height": "Usable entrance height (cm)",
+      "freight_lift": "Goods lift: dimensions and load capacity",
+      "truck_access": "Lorry access possible",
+      "unloading_distance": "Distance from unloading to set (m)",
+      "power_connections": "Connections, voltage and circuit ratings",
+      "generator_space": "Generator space available",
+      "generator_conditions": "Conditions for generator use",
+      "noise_level": "Noise level",
+      "noise_sources": "Noise sources and quiet periods",
+      "ventilation_switchable": "Ventilation can be switched off",
+      "compatibility": "Compatibility / connections",
+      "required_accessories": "Additional accessories required",
+      "operator": "Operator",
+      "setup": "Setup and dismantling",
+      "pickup_hours": "Collection and return times",
+      "delivery_area": "Delivery area",
+      "minimum_hire": "Minimum hire period",
+      "deposit_conditions": "Deposit: amount, currency and terms",
+      "setup_days": "Setup and dismantling days: charges",
+      "cleaning_costs": "Cleaning: cost and currency",
+      "overtime_costs": "Overtime: cost and currency",
+      "cancellation": "Cancellation terms",
+      "insurance": "Insurance: requirements or included cover"
+    }
   }
 }

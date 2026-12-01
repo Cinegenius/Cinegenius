@@ -14381,5 +14381,59 @@
     "search": "Rechercher des services d’entreprise",
     "selected": "Sélectionnés : {count}",
     "empty": "Aucun résultat. Raccourcissez la recherche ou choisissez « Autres »."
+  },
+  "ListingProduction": {
+    "title": "Détails de production",
+    "help": "Informations publiques facultatives. Laissez vides les informations inconnues. Ne saisissez ni adresse exacte, ni code d’accès, ni coordonnées privées.",
+    "notSpecified": "Non précisé",
+    "supplierValues": "Informations du prestataire. Convenez directement de l’usage, des services et des frais.",
+    "invalid": "Vérifiez les informations supplémentaires et leur longueur.",
+    "groups": {
+      "access": "Accès et transport",
+      "power": "Électricité et groupe électrogène",
+      "sound": "Son et environnement",
+      "equipment": "Matériel et personnel",
+      "handover": "Retrait et livraison",
+      "terms": "Conditions et frais de location"
+    },
+    "options": {
+      "yes": "Oui",
+      "no": "Non",
+      "arrangement": "Sur accord",
+      "unknown": "Inconnu",
+      "quiet": "Calme",
+      "variable": "Variable",
+      "loud": "Bruyant",
+      "included": "Compris dans le prix",
+      "extra": "Avec supplément",
+      "unavailable": "Non proposé"
+    },
+    "fields": {
+      "floor": "Étage / niveau",
+      "door_width": "Largeur utile de porte (cm)",
+      "entrance_height": "Hauteur utile d’entrée (cm)",
+      "freight_lift": "Monte-charge : dimensions et charge utile",
+      "truck_access": "Accès poids lourds possible",
+      "unloading_distance": "Distance du déchargement au plateau (m)",
+      "power_connections": "Prises, tension et protections électriques",
+      "generator_space": "Emplacement pour groupe électrogène",
+      "generator_conditions": "Conditions d’utilisation du groupe électrogène",
+      "noise_level": "Niveau sonore",
+      "noise_sources": "Sources de bruit et plages calmes",
+      "ventilation_switchable": "Ventilation désactivable",
+      "compatibility": "Compatibilité / connectique",
+      "required_accessories": "Accessoires supplémentaires nécessaires",
+      "operator": "Opérateur",
+      "setup": "Montage et démontage",
+      "pickup_hours": "Horaires de retrait et de retour",
+      "delivery_area": "Zone de livraison",
+      "minimum_hire": "Durée minimale de location",
+      "deposit_conditions": "Caution : montant, devise et conditions",
+      "setup_days": "Jours de montage et démontage : facturation",
+      "cleaning_costs": "Nettoyage : coût et devise",
+      "overtime_costs": "Heures supplémentaires : coût et devise",
+      "cancellation": "Conditions d’annulation",
+      "insurance": "Assurance : exigences ou couverture incluse"
+    }
   }
 }

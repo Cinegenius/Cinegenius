@@ -1,3 +1,4 @@
+import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { isCurrencyCode } from "@/lib/currency";
 import { legacyPlaceQuery } from "@/lib/places/core";
 import { jobSchedule } from "@/lib/job-metadata";
@@ -201,6 +202,7 @@ export async function POST(req: Request) {
   }
 
   if (type === "job" && metadata?.job !== undefined && !jobSchedule(metadata.job)) return privateNoStoreJson({ error: tResponse("System.requestFailed") }, 400);
+  if (productionDetailsError(metadata?.production_details, productionContext(type, category, metadata?.marketplace?.mode ?? (metadata?.rental_type === 'kauf' ? 'sale' : undefined)))) return privateNoStoreJson({error:(await getTranslations('ListingProduction'))('invalid'),field:'production_details'},400);
   const marketplace = type === "prop" || type === "vehicle";
   if(marketplace){const issue=validateMarketplaceOffer(category,type,metadata?.marketplace,draft!==true);if(issue)return privateNoStoreJson({error:(await getTranslations("MarketplaceOffer"))(issue),field:"marketplace"},400);}
   else if(metadata?.marketplace !== undefined)return privateNoStoreJson({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},400);
@@ -214,6 +216,7 @@ export async function POST(req: Request) {
   // rental_type column doesn't exist — store it inside metadata
   const mergedMetadata = {
     ...(type === "animal" ? animalData : metadata ?? {}),
+    ...(metadata?.production_details !== undefined && { production_details: mergeProductionDetails(undefined, metadata.production_details) }),
     ...(typeof onboarding_request_key === "string" && { onboarding_request_key }),
     ...(type !== "animal" && rental_type !== undefined && { rental_type }),
   };

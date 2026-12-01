@@ -14381,5 +14381,59 @@
     "search": "Cerca servizi aziendali",
     "selected": "Selezionati: {count}",
     "empty": "Nessun risultato. Accorcia la ricerca o scegli «Altro»."
+  },
+  "ListingProduction": {
+    "title": "Dettagli per la produzione",
+    "help": "Informazioni pubbliche facoltative. Lascia vuoti i dati sconosciuti. Non inserire indirizzi esatti, codici di accesso o contatti privati.",
+    "notSpecified": "Non specificato",
+    "supplierValues": "Informazioni del fornitore. Concorda direttamente utilizzo, servizi e costi.",
+    "invalid": "Controlla i dettagli aggiuntivi e la loro lunghezza.",
+    "groups": {
+      "access": "Accesso e trasporto",
+      "power": "Elettricità e generatore",
+      "sound": "Suono e dintorni",
+      "equipment": "Attrezzatura e personale",
+      "handover": "Ritiro e consegna",
+      "terms": "Condizioni e costi di noleggio"
+    },
+    "options": {
+      "yes": "Sì",
+      "no": "No",
+      "arrangement": "Da concordare",
+      "unknown": "Sconosciuto",
+      "quiet": "Silenzioso",
+      "variable": "Variabile",
+      "loud": "Rumoroso",
+      "included": "Incluso nel prezzo",
+      "extra": "Con supplemento",
+      "unavailable": "Non offerto"
+    },
+    "fields": {
+      "floor": "Piano / livello",
+      "door_width": "Larghezza utile della porta (cm)",
+      "entrance_height": "Altezza utile dell’ingresso (cm)",
+      "freight_lift": "Montacarichi: dimensioni e portata",
+      "truck_access": "Accesso per camion",
+      "unloading_distance": "Distanza dallo scarico al set (m)",
+      "power_connections": "Prese, tensione e protezioni elettriche",
+      "generator_space": "Spazio per generatore",
+      "generator_conditions": "Condizioni di utilizzo del generatore",
+      "noise_level": "Livello di rumore",
+      "noise_sources": "Fonti di rumore e orari tranquilli",
+      "ventilation_switchable": "Ventilazione disattivabile",
+      "compatibility": "Compatibilità / collegamenti",
+      "required_accessories": "Accessori aggiuntivi necessari",
+      "operator": "Operatore",
+      "setup": "Montaggio e smontaggio",
+      "pickup_hours": "Orari di ritiro e restituzione",
+      "delivery_area": "Zona di consegna",
+      "minimum_hire": "Durata minima del noleggio",
+      "deposit_conditions": "Cauzione: importo, valuta e condizioni",
+      "setup_days": "Giorni di montaggio e smontaggio: tariffe",
+      "cleaning_costs": "Pulizia: costo e valuta",
+      "overtime_costs": "Ore extra: costo e valuta",
+      "cancellation": "Condizioni di cancellazione",
+      "insurance": "Assicurazione: requisiti o copertura inclusa"
+    }
   }
 }

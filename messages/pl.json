@@ -14381,5 +14381,59 @@
     "search": "Szukaj usług firm",
     "selected": "Wybrano: {count}",
     "empty": "Brak wyników. Skróć wyszukiwanie lub wybierz „Inne”."
+  },
+  "ListingProduction": {
+    "title": "Szczegóły produkcyjne",
+    "help": "Opcjonalne informacje publiczne. Nieznane dane pozostaw puste. Nie wpisuj dokładnego adresu, kodów dostępu ani prywatnych danych kontaktowych.",
+    "notSpecified": "Nie podano",
+    "supplierValues": "Informacje od dostawcy. Ustal bezpośrednio sposób użycia, usługi i koszty.",
+    "invalid": "Sprawdź dodatkowe informacje i ich długość.",
+    "groups": {
+      "access": "Dostęp i transport",
+      "power": "Prąd i generator",
+      "sound": "Dźwięk i otoczenie",
+      "equipment": "Sprzęt i personel",
+      "handover": "Odbiór i dostawa",
+      "terms": "Warunki i koszty wynajmu"
+    },
+    "options": {
+      "yes": "Tak",
+      "no": "Nie",
+      "arrangement": "Do uzgodnienia",
+      "unknown": "Nie wiadomo",
+      "quiet": "Cicho",
+      "variable": "Zmiennie",
+      "loud": "Głośno",
+      "included": "W cenie",
+      "extra": "Za dopłatą",
+      "unavailable": "Niedostępne"
+    },
+    "fields": {
+      "floor": "Piętro / poziom",
+      "door_width": "Użytkowa szerokość drzwi (cm)",
+      "entrance_height": "Użytkowa wysokość wjazdu (cm)",
+      "freight_lift": "Winda towarowa: wymiary i udźwig",
+      "truck_access": "Dostęp dla ciężarówek",
+      "unloading_distance": "Odległość od rozładunku do planu (m)",
+      "power_connections": "Przyłącza, napięcie i zabezpieczenia",
+      "generator_space": "Miejsce na generator",
+      "generator_conditions": "Warunki używania generatora",
+      "noise_level": "Poziom hałasu",
+      "noise_sources": "Źródła hałasu i spokojne godziny",
+      "ventilation_switchable": "Możliwość wyłączenia wentylacji",
+      "compatibility": "Kompatybilność / złącza",
+      "required_accessories": "Wymagane dodatkowe akcesoria",
+      "operator": "Operator",
+      "setup": "Montaż i demontaż",
+      "pickup_hours": "Godziny odbioru i zwrotu",
+      "delivery_area": "Obszar dostawy",
+      "minimum_hire": "Minimalny okres wynajmu",
+      "deposit_conditions": "Kaucja: kwota, waluta i warunki",
+      "setup_days": "Dni montażu i demontażu: opłaty",
+      "cleaning_costs": "Sprzątanie: koszt i waluta",
+      "overtime_costs": "Nadgodziny: koszt i waluta",
+      "cancellation": "Warunki anulowania",
+      "insurance": "Ubezpieczenie: wymagania lub ochrona w cenie"
+    }
   }
 }

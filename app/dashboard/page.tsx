@@ -1,4 +1,6 @@
 "use client";
+import ListingProductionFields from '@/components/ListingProductionFields';
+import { productionDetailsDraft, mergeProductionDetails, type ProductionDetails } from '@/lib/listing-production-details';
 import CurrencySelect from "@/components/CurrencySelect";
 import { listingCurrency, formatOfferAmount } from "@/lib/currency";
 import PersonalSettings from "@/components/PersonalSettings";
@@ -222,6 +224,7 @@ function DashboardContent() {
   const [editBlockedDates, setEditBlockedDates] = useState<string[]>([]);
   const [newBlockedDate, setNewBlockedDate] = useState("");
   const [editLocationMeta, setEditLocationMeta] = useState({
+    production_details: {} as ProductionDetails,
     indoor_outdoor: "innen", sqm: "", ceiling_height_m: "", max_crew: "", parking_spots: "",
     power_available: false, power_details: "", natural_light: false, blackout_possible: false,
     loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", price_on_request: true, price_negotiable: false,
@@ -242,7 +245,7 @@ function DashboardContent() {
         setEditJob(draft.job ?? jobEditValue(draft.form.description, listing.metadata));
         setEditForm({ ...draft.form, description: draft.job ? draft.form.description : parseJobDescription(draft.form.description).description });
       } else setEditForm(draft.form);
-      if(draft.marketplace)setEditMarketplace(draft.marketplace); setEditResponsible(draft.responsible); setEditGallery(draft.gallery); setEditBlockedDates(draft.blockedDates); setEditLocationMeta(draft.locationMeta);
+      if(draft.marketplace)setEditMarketplace(draft.marketplace); setEditResponsible(draft.responsible); setEditGallery(draft.gallery); setEditBlockedDates(draft.blockedDates); setEditLocationMeta({...draft.locationMeta, production_details: productionDetailsDraft(draft.locationMeta?.production_details, "location")});
       if (draft.animalMeta) setEditAnimalMeta(draft.animalMeta); setNewBlockedDate(draft.newBlockedDate); },
   });
 
@@ -259,6 +262,7 @@ function DashboardContent() {
     setEditMarketplace(marketplaceDraft(l.category??"",l.price,meta));
     setEditAnimalMeta({training_level:String(meta.training_level ?? ""),special_skills:String(meta.special_skills ?? ""),count:String(meta.count ?? "1"),handler_included:meta.handler_included === true});
     setEditLocationMeta({
+      production_details: productionDetailsDraft(meta.production_details, "location"),
       indoor_outdoor: typeof meta.indoor_outdoor === "string" ? meta.indoor_outdoor : "innen",
       sqm: meta.sqm == null ? "" : String(meta.sqm),
       ceiling_height_m: meta.ceiling_height_m == null ? "" : String(meta.ceiling_height_m),
@@ -349,6 +353,7 @@ function DashboardContent() {
           ...(usesGallery ? { extra_images: editGallery.slice(1) } : {}),
           ...(editingListing?.type === "location" ? { blocked_dates: editBlockedDates } : {}),
           ...(editingListing?.type === "location" ? { metadata: {
+            production_details: editLocationMeta.production_details,
             indoor_outdoor: editLocationMeta.indoor_outdoor,
             sqm: editLocationMeta.sqm ? Number(editLocationMeta.sqm) : null,
             ceiling_height_m: editLocationMeta.ceiling_height_m ? Number(editLocationMeta.ceiling_height_m) : null,
@@ -384,7 +389,8 @@ function DashboardContent() {
               city: savedListing?.city ?? placeEdit.city ?? l.city,
               price: ["location", "prop", "vehicle"].includes(l.type) && editLocationMeta.price_on_request ? 0 : parseFloat(editForm.price) || 0,
               ...(l.type === "location" ? { metadata: {
-                ...(l.metadata ?? {}),
+                ...(savedListing?.metadata ?? l.metadata ?? {}),
+                production_details: savedListing?.metadata?.production_details ?? mergeProductionDetails(l.metadata?.production_details, editLocationMeta.production_details),
                 indoor_outdoor: editLocationMeta.indoor_outdoor,
                 sqm: editLocationMeta.sqm ? Number(editLocationMeta.sqm) : null,
                 ceiling_height_m: editLocationMeta.ceiling_height_m ? Number(editLocationMeta.ceiling_height_m) : null,
@@ -936,6 +942,7 @@ function DashboardContent() {
                       </div>
                     </div>
                     <div>
+                      {l.type === "location" && <ListingProductionFields context="location" value={editLocationMeta.production_details} onChange={value=>setEditLocationMeta(current=>({...current,production_details:value}))} />}
                       {["prop","vehicle"].includes(l.type) && <MarketplaceOfferFields value={editMarketplace} vehicleOnly={l.type === "vehicle"} onChange={setEditMarketplace} />}
                       {["location", "job", "creator"].includes(l.type) && <CurrencySelect value={editForm.currency} onChange={currency => setEditForm(p => ({...p, currency}))} />}
                       {l.type === "location" && <ListingPriceOptions onRequest={editLocationMeta.price_on_request} negotiable={editLocationMeta.price_negotiable} onChange={value=>setEditLocationMeta(current=>({...current,price_on_request:value.priceOnRequest,price_negotiable:value.priceNegotiable}))} />}

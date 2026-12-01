@@ -1,3 +1,4 @@
+import { publicProductionDetails } from '@/lib/listing-production-details';
 import { listingCurrency } from "@/lib/currency";
 import { publicListingIds } from "@/lib/profile-privacy-server";
 import { readPublicLocationArea } from "@/lib/location-privacy";
@@ -60,6 +61,7 @@ async function getLocation(slug: string, viewerId: string | null = null) {
         ? rawMetadata[key].filter((entry: unknown) => !entry || typeof entry !== "object" || ((entry as { visibility?: string }).visibility !== "private" && (entry as { public?: boolean }).public !== false))
         : rawMetadata[key]])
   );
+  publicMetadata.production_details = publicProductionDetails(rawMetadata.production_details, "location");
   const focalPoint = rawMetadata.focal_point && typeof rawMetadata.focal_point === "object"
     ? rawMetadata.focal_point as { x?: unknown; y?: unknown }
     : null;

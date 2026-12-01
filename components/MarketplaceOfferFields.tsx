@@ -1,4 +1,6 @@
 'use client';
+import ListingProductionFields from '@/components/ListingProductionFields';
+import { productionContext } from '@/lib/listing-production-details';
 
 import CurrencySelect from '@/components/CurrencySelect';
 import { useId, useRef, useState } from 'react';
@@ -58,6 +60,7 @@ export default function MarketplaceOfferFields({value,onChange,vehicleOnly=false
    {v.mode!=='sale'&&<div className="grid gap-3 sm:grid-cols-2"><label className="text-sm text-text-secondary">{t(service?'serviceUnit':'unit')}<select className={`${inputClass} mt-1`} value={v.unit} onChange={event=>set('unit',event.target.value)}>{['hour','day','week','month','project'].map(unit=><option key={unit} value={unit}>{t(unit)}</option>)}</select></label></div>}
   </div>}
   {details&&<>
+   <ListingProductionFields context={productionContext('prop',value.category,v.mode)!} value={value.productionDetails ?? {}} onChange={productionDetails=>onChange({...value,productionDetails})} />
    <details className="rounded-xl border border-border p-3"><summary className="min-h-11 cursor-pointer content-center text-sm font-medium">{t(service?'serviceOptional':'optional')}</summary><div className="mt-3 grid gap-3 sm:grid-cols-2">{!service&&<label className="text-sm text-text-secondary">{t('bundle')}<select className={`${inputClass} mt-1`} value={v.bundle} onChange={event=>set('bundle',event.target.value)}>{['single','set','package'].map(bundle=><option key={bundle} value={bundle}>{t(bundle)}</option>)}</select></label>}{marketplaceCommonFields(value.category).filter(key=>!(v.mode==='sale'&&['minimum_rental','deposit'].includes(key))).map(key=>field(key))}{!service&&<div className="flex flex-wrap gap-3 sm:col-span-2">{['pickup','shipping','delivery'].map(kind=><label key={kind} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={(v.fulfilment??'').split(',').includes(kind)} onChange={event=>{const current=new Set((v.fulfilment??'').split(',').filter(Boolean));if(event.target.checked)current.add(kind);else current.delete(kind);set('fulfilment',[...current].join(','));}}/>{t(kind)}</label>)}</div>}</div></details>
    {marketplaceSpecFields(value.category).length>0&&<details className="rounded-xl border border-border p-3"><summary className="min-h-11 cursor-pointer content-center text-sm font-medium">{t('technical')}</summary><p className="my-3 text-xs leading-5 text-text-muted">{t('supplierValues')}</p><div className="grid gap-3 sm:grid-cols-2">{marketplaceSpecFields(value.category).map(key=>field(key,true))}</div></details>}
   </>}

@@ -14381,5 +14381,59 @@
     "search": "搜索公司服务",
     "selected": "已选：{count}",
     "empty": "没有匹配的领域。请缩短搜索词或选择“其他”。"
+  },
+  "ListingProduction": {
+    "title": "拍摄详情",
+    "help": "可选的公开信息。不清楚的内容可留空。请勿填写详细地址、门禁密码或私人联系方式。",
+    "notSpecified": "未填写",
+    "supplierValues": "信息由提供方填写。用途、服务及费用请直接协商。",
+    "invalid": "请检查补充信息及其长度。",
+    "groups": {
+      "access": "通行与运输",
+      "power": "供电与发电机",
+      "sound": "声音与周边环境",
+      "equipment": "设备与人员",
+      "handover": "自取与配送",
+      "terms": "租赁条款与费用"
+    },
+    "options": {
+      "yes": "是",
+      "no": "否",
+      "arrangement": "协商确定",
+      "unknown": "不清楚",
+      "quiet": "安静",
+      "variable": "不固定",
+      "loud": "嘈杂",
+      "included": "已包含在价格中",
+      "extra": "另行收费",
+      "unavailable": "不提供"
+    },
+    "fields": {
+      "floor": "楼层",
+      "door_width": "可用门宽（厘米）",
+      "entrance_height": "可用入口高度（厘米）",
+      "freight_lift": "货梯：尺寸与载重",
+      "truck_access": "货车可通行",
+      "unloading_distance": "卸货点至拍摄点距离（米）",
+      "power_connections": "接口、电压及电路保护规格",
+      "generator_space": "可放置发电机",
+      "generator_conditions": "发电机使用条件",
+      "noise_level": "噪音水平",
+      "noise_sources": "噪音来源及安静时段",
+      "ventilation_switchable": "通风系统可关闭",
+      "compatibility": "兼容性及接口",
+      "required_accessories": "另需配件",
+      "operator": "操作人员",
+      "setup": "搭建与拆除",
+      "pickup_hours": "领取与归还时间",
+      "delivery_area": "配送范围",
+      "minimum_hire": "最短租期",
+      "deposit_conditions": "押金：金额、币种及条件",
+      "setup_days": "搭建与拆除日计费",
+      "cleaning_costs": "清洁：费用及币种",
+      "overtime_costs": "超时：费用及币种",
+      "cancellation": "取消条款",
+      "insurance": "保险：要求或所含保障"
+    }
   }
 }

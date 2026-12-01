@@ -1,4 +1,6 @@
 "use client";
+import ListingProductionFields from '@/components/ListingProductionFields';
+import { productionDetailsDraft, type ProductionDetails } from '@/lib/listing-production-details';
 import { ADDITIONAL_LOCATION_CATEGORIES } from "@/lib/location-categories";
 import { fetchSetup } from "@/lib/setup-fetch";
 import CurrencySelect from "@/components/CurrencySelect";
@@ -553,6 +555,7 @@ export default function InseratPage() {
   const [calMonth, setCalMonth] = useState(() => new Date().getMonth());
 
   const [form, setForm] = useState({
+    production_details: {} as ProductionDetails,
     title: "",
     description: "",
     price: "", currency: "EUR",
@@ -641,6 +644,7 @@ export default function InseratPage() {
             setStep(2);
             setForm((current) => ({
               ...current,
+              production_details: productionDetailsDraft(savedForm.production_details, "location"),
               title: text("title"), description: text("description"), city: text("city"), selected_place_city_id: text("selected_place_city_id"), price: text("price"), currency: storedCurrency(savedForm.currency),
               sqm: text("sqm"), ceiling_height: text("ceiling_height"), max_crew: text("max_crew"),
               indoor_outdoor: ["innen", "außen", "beides"].includes(String(savedForm.indoor_outdoor)) ? savedForm.indoor_outdoor as "innen" | "außen" | "beides" : "innen",
@@ -686,7 +690,7 @@ export default function InseratPage() {
     enabled: !createdId,
     busy: uploading || articleGalleryState.uploading || articleGalleryState.failed > 0 || locationGalleryState.uploading || locationGalleryState.failed > 0 || locFloorUploading || !!pendingImageFile || loading,
     restore: (draft) => {
-      setForm(draft.form); setResponsible(responsiblePersonDraft(draft.responsible));
+      setForm({...draft.form, production_details: productionDetailsDraft(draft.form.production_details, "location")}); setResponsible(responsiblePersonDraft(draft.responsible));
       setSelected(groups.flatMap(group => group.items).find(item => item.id === draft.categoryId) ?? (draft.marketplace?.category ? marketplaceItem(draft.marketplace.category) : null));
       setActiveGroup(draft.activeGroup); setStep(draft.step); setCatMeta(draft.catMeta);
       if(draft.marketplace)setMarketplace(draft.marketplace);
@@ -782,6 +786,7 @@ export default function InseratPage() {
         price: locPriceOnRequest ? 0 : parseFloat(form.price) || 0,
         city: form.city,
         metadata: {
+          production_details: form.production_details,
           sqm: form.sqm ? parseFloat(form.sqm) : null,
           ceiling_height_m: form.ceiling_height ? parseFloat(form.ceiling_height) : null,
           max_crew: form.max_crew ? parseInt(form.max_crew) : null,
@@ -1360,6 +1365,7 @@ export default function InseratPage() {
             {isLocation && (
               <div className="space-y-5">
 
+                <ListingProductionFields context="location" value={form.production_details} onChange={value => setForm(current => ({...current, production_details:value}))} />
                 {/* Grunddaten */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <div>
@@ -2047,7 +2053,7 @@ export default function InseratPage() {
               setPendingImageFile(null);
               setCreatedId(null);
               setCreatedIsDraft(false); setCreatedPublished(false);
-              setForm({ title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", make: "", model: "", year: "", fuel_type: "", license_class: "", condition: "", vehicle_subtype: "", sqm: "", ceiling_height: "", max_crew: "", indoor_outdoor: "innen", power_available: false, power_details: "", parking_spots: "", natural_light: false, blackout_possible: false, loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", company: "", projectType: "", employment_type: "", shoot_start: "", shoot_end: "", pay_type: "", role_label: "", urgent: false, content_nudity: false, content_violence: false, content_stunts: false, delivery: false, rental_type: "miete", dimensions: "", safety_note: "", skills: "", experience: "", animal_training: "", animal_handler: true, animal_count: "1", animal_skills: "" });
+              setForm({ production_details: {}, title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", make: "", model: "", year: "", fuel_type: "", license_class: "", condition: "", vehicle_subtype: "", sqm: "", ceiling_height: "", max_crew: "", indoor_outdoor: "innen", power_available: false, power_details: "", parking_spots: "", natural_light: false, blackout_possible: false, loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", company: "", projectType: "", employment_type: "", shoot_start: "", shoot_end: "", pay_type: "", role_label: "", urgent: false, content_nudity: false, content_violence: false, content_stunts: false, delivery: false, rental_type: "miete", dimensions: "", safety_note: "", skills: "", experience: "", animal_training: "", animal_handler: true, animal_count: "1", animal_skills: "" });
               setLocAmenities([]); setLocBlockedDates([]); setLocExtraImages([]); setLocFloorPlanUrl(null); setLocFloorPlanPreview(null);
               setLocRooms([]); setLocPriceOnRequest(true); setPriceNegotiable(false); setSelectedCompanyId(""); setFocalPoint(null);
               setArticleImages([]); setLocationGalleryState({ uploading: false, failed: 0 }); setArticleGalleryState({ uploading: false, failed: 0 });

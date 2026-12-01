@@ -14381,5 +14381,59 @@
     "search": "Sök företagstjänster",
     "selected": "Valda: {count}",
     "empty": "Inga träffar. Förkorta sökningen eller välj ”Övrigt”."
+  },
+  "ListingProduction": {
+    "title": "Produktionsdetaljer",
+    "help": "Frivilliga offentliga uppgifter. Lämna okända uppgifter tomma. Ange inte exakt adress, portkoder eller privata kontaktuppgifter.",
+    "notSpecified": "Ej angivet",
+    "supplierValues": "Uppgifter från leverantören. Kom överens om användning, tjänster och kostnader direkt.",
+    "invalid": "Kontrollera de extra uppgifterna och deras längd.",
+    "groups": {
+      "access": "Tillträde och transport",
+      "power": "El och generator",
+      "sound": "Ljud och omgivning",
+      "equipment": "Utrustning och personal",
+      "handover": "Hämtning och leverans",
+      "terms": "Hyresvillkor och kostnader"
+    },
+    "options": {
+      "yes": "Ja",
+      "no": "Nej",
+      "arrangement": "Enligt överenskommelse",
+      "unknown": "Okänt",
+      "quiet": "Tyst",
+      "variable": "Varierande",
+      "loud": "Bullrigt",
+      "included": "Ingår i priset",
+      "extra": "Mot extra kostnad",
+      "unavailable": "Erbjuds inte"
+    },
+    "fields": {
+      "floor": "Våning / plan",
+      "door_width": "Fri dörrbredd (cm)",
+      "entrance_height": "Fri infartshöjd (cm)",
+      "freight_lift": "Varuhiss: mått och lastkapacitet",
+      "truck_access": "Tillträde för lastbil",
+      "unloading_distance": "Avstånd från lossning till inspelningsplats (m)",
+      "power_connections": "Anslutningar, spänning och säkringar",
+      "generator_space": "Plats för generator",
+      "generator_conditions": "Villkor för generatoranvändning",
+      "noise_level": "Ljudnivå",
+      "noise_sources": "Bullerkällor och lugna tider",
+      "ventilation_switchable": "Ventilation kan stängas av",
+      "compatibility": "Kompatibilitet / anslutningar",
+      "required_accessories": "Extra tillbehör som behövs",
+      "operator": "Operatör",
+      "setup": "Montering och nedmontering",
+      "pickup_hours": "Hämtnings- och återlämningstider",
+      "delivery_area": "Leveransområde",
+      "minimum_hire": "Kortaste hyrestid",
+      "deposit_conditions": "Deposition: belopp, valuta och villkor",
+      "setup_days": "Upp- och nedriggningsdagar: kostnader",
+      "cleaning_costs": "Städning: kostnad och valuta",
+      "overtime_costs": "Övertid: kostnad och valuta",
+      "cancellation": "Avbokningsvillkor",
+      "insurance": "Försäkring: krav eller inkluderat skydd"
+    }
   }
 }

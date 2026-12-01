@@ -14381,5 +14381,59 @@
     "search": "Pesquisar serviços de empresas",
     "selected": "Selecionados: {count}",
     "empty": "Sem resultados. Encurte a pesquisa ou escolha «Outros»."
+  },
+  "ListingProduction": {
+    "title": "Detalhes para a produção",
+    "help": "Informações públicas opcionais. Deixe em branco o que desconhece. Não indique moradas exatas, códigos de acesso ou contactos privados.",
+    "notSpecified": "Não especificado",
+    "supplierValues": "Informações do fornecedor. Combine diretamente a utilização, os serviços e os custos.",
+    "invalid": "Verifique os detalhes adicionais e o seu comprimento.",
+    "groups": {
+      "access": "Acesso e transporte",
+      "power": "Eletricidade e gerador",
+      "sound": "Som e envolvente",
+      "equipment": "Equipamento e pessoal",
+      "handover": "Recolha e entrega",
+      "terms": "Condições e custos de aluguer"
+    },
+    "options": {
+      "yes": "Sim",
+      "no": "Não",
+      "arrangement": "A combinar",
+      "unknown": "Desconhecido",
+      "quiet": "Silencioso",
+      "variable": "Variável",
+      "loud": "Ruidoso",
+      "included": "Incluído no preço",
+      "extra": "Com custo adicional",
+      "unavailable": "Não disponibilizado"
+    },
+    "fields": {
+      "floor": "Piso / andar",
+      "door_width": "Largura útil da porta (cm)",
+      "entrance_height": "Altura útil da entrada (cm)",
+      "freight_lift": "Monta-cargas: dimensões e capacidade",
+      "truck_access": "Acesso para camiões",
+      "unloading_distance": "Distância da descarga ao cenário (m)",
+      "power_connections": "Ligações, tensão e proteção elétrica",
+      "generator_space": "Espaço para gerador",
+      "generator_conditions": "Condições de utilização do gerador",
+      "noise_level": "Nível de ruído",
+      "noise_sources": "Fontes de ruído e períodos tranquilos",
+      "ventilation_switchable": "Ventilação desligável",
+      "compatibility": "Compatibilidade / ligações",
+      "required_accessories": "Acessórios adicionais necessários",
+      "operator": "Operador",
+      "setup": "Montagem e desmontagem",
+      "pickup_hours": "Horários de recolha e devolução",
+      "delivery_area": "Área de entrega",
+      "minimum_hire": "Período mínimo de aluguer",
+      "deposit_conditions": "Caução: valor, moeda e condições",
+      "setup_days": "Dias de montagem e desmontagem: custos",
+      "cleaning_costs": "Limpeza: custo e moeda",
+      "overtime_costs": "Horas extra: custo e moeda",
+      "cancellation": "Condições de cancelamento",
+      "insurance": "Seguro: requisitos ou cobertura incluída"
+    }
   }
 }

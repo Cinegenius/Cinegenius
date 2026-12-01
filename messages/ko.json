@@ -14381,5 +14381,59 @@
     "search": "업체 서비스 검색",
     "selected": "선택됨: {count}",
     "empty": "일치하는 분야가 없습니다. 검색어를 줄이거나 ‘기타’를 선택하세요."
+  },
+  "ListingProduction": {
+    "title": "촬영 상세 정보",
+    "help": "선택 입력하는 공개 정보입니다. 모르는 항목은 비워 두세요. 정확한 주소, 출입 코드 또는 개인 연락처는 입력하지 마세요.",
+    "notSpecified": "미입력",
+    "supplierValues": "제공자가 작성한 정보입니다. 이용, 서비스 및 비용은 직접 협의하세요.",
+    "invalid": "추가 정보와 글자 수를 확인해 주세요.",
+    "groups": {
+      "access": "접근 및 운송",
+      "power": "전력 및 발전기",
+      "sound": "소음 및 주변 환경",
+      "equipment": "장비 및 인력",
+      "handover": "수령 및 배송",
+      "terms": "대여 조건 및 비용"
+    },
+    "options": {
+      "yes": "예",
+      "no": "아니요",
+      "arrangement": "협의 가능",
+      "unknown": "모름",
+      "quiet": "조용함",
+      "variable": "상황에 따라 다름",
+      "loud": "시끄러움",
+      "included": "가격에 포함",
+      "extra": "추가 비용",
+      "unavailable": "제공하지 않음"
+    },
+    "fields": {
+      "floor": "층수",
+      "door_width": "사용 가능한 문 너비(cm)",
+      "entrance_height": "사용 가능한 진입 높이(cm)",
+      "freight_lift": "화물용 엘리베이터: 크기 및 적재량",
+      "truck_access": "트럭 진입 가능",
+      "unloading_distance": "하역 장소에서 촬영장까지 거리(m)",
+      "power_connections": "연결 단자, 전압 및 차단기 용량",
+      "generator_space": "발전기 설치 공간",
+      "generator_conditions": "발전기 사용 조건",
+      "noise_level": "소음 수준",
+      "noise_sources": "소음원 및 조용한 시간대",
+      "ventilation_switchable": "환기 장치 끄기 가능",
+      "compatibility": "호환성 및 연결 단자",
+      "required_accessories": "추가로 필요한 액세서리",
+      "operator": "운용 인력",
+      "setup": "설치 및 철거",
+      "pickup_hours": "수령 및 반납 시간",
+      "delivery_area": "배송 지역",
+      "minimum_hire": "최소 대여 기간",
+      "deposit_conditions": "보증금: 금액, 통화 및 조건",
+      "setup_days": "설치일 및 철거일 요금",
+      "cleaning_costs": "청소: 비용 및 통화",
+      "overtime_costs": "초과 시간: 비용 및 통화",
+      "cancellation": "취소 조건",
+      "insurance": "보험: 요구 사항 또는 포함된 보장"
+    }
   }
 }

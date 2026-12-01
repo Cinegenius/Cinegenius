@@ -1,3 +1,5 @@
+import ListingProductionSummary from '@/components/ListingProductionSummary';
+import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
 import { publicListingIds } from "@/lib/profile-privacy-server";
 import { getTranslations as getPageTranslations } from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
@@ -67,6 +69,7 @@ async function getVehicle(slug: string, viewerId?: string | null) {
     location: placeDisplay(placeReadFields(data.city??"",data,locale),data.city??"",locale),
     vendor: ownerName,
     dailyRate: data.price ?? 0,
+    productionDetails: publicProductionDetails(rawMetadata.production_details, productionContext('vehicle',data.category,listingPriceMetadata(rawMetadata).marketplace?.mode ?? (rawMetadata.rental_type === 'kauf' ? 'sale' : undefined))!),
     pricing: listingPriceMetadata(rawMetadata),
       marketplaceCategory:data.category ?? "Bild-Fahrzeug",
     image: data.image_url ?? "",
@@ -215,6 +218,7 @@ export default async function VehicleDetailPage({
             </div>
 
             <MarketplaceOfferSummary category={vehicle.marketplaceCategory} price={vehicle.dailyRate} metadata={vehicle.pricing} />
+            <ListingProductionSummary context={productionContext("vehicle",vehicle.marketplaceCategory,vehicle.pricing.marketplace?.mode ?? (vehicle.pricing.rental_type === "kauf" ? "sale" : undefined))!} value={vehicle.productionDetails} />
 
             {(vehicle.make || vehicle.model || vehicle.year > 0 || vehicle.color) && (
               <div className="p-5 rounded-xl border border-border bg-bg-secondary">

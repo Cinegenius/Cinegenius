@@ -1,3 +1,4 @@
+import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { jobSchedule } from "@/lib/job-metadata";
 import { cityWriteFields } from "@/lib/places/catalog";
 import { isMarketplaceService, validateMarketplaceOffer } from "@/lib/marketplace-offer";
@@ -66,6 +67,8 @@ export async function PATCH(
   const marketplace = current.type === "prop" || current.type === "vehicle";
   const nextCategory = body.category ?? current.category;
   if(body.category !== undefined && (!marketplace || metadata?.marketplace === undefined))return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},{status:400});
+  const productionMode = metadata?.marketplace?.mode ?? (current.metadata as {marketplace?:{mode?:string};rental_type?:string}|null)?.marketplace?.mode ?? ((current.metadata as {rental_type?:string}|null)?.rental_type === 'kauf' ? 'sale' : undefined);
+  if (productionDetailsError(metadata?.production_details, productionContext(current.type, nextCategory, productionMode))) return NextResponse.json({error:(await getTranslations('ListingProduction'))('invalid'),field:'production_details'},{status:400});
   if(marketplace){const issue=validateMarketplaceOffer(nextCategory,current.type,metadata?.marketplace !== undefined ? metadata.marketplace : isMarketplaceService(nextCategory) ? (current.metadata as Record<string,unknown> | null)?.marketplace : undefined,current.published===true&&published!==false);if(issue)return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))(issue),field:"marketplace"},{status:400});}
   else if(metadata?.marketplace !== undefined)return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},{status:400});
   const updates: Record<string, unknown> = {};
@@ -143,7 +146,8 @@ export async function PATCH(
       const merged = current.metadata && typeof current.metadata === "object" && !Array.isArray(current.metadata)
         ? { ...(current.metadata as Record<string, unknown>) }
         : {};
-      if (current.type !== "location" && Object.keys(incoming).some(key => !["price_negotiable", "price_on_request", "price_currency", "marketplace", "rental_type"].includes(key))) return NextResponse.json({ error: tResponse('System.m_edc5de5cf373') }, { status: 400 });
+      if (current.type !== "location" && Object.keys(incoming).some(key => !["price_negotiable", "price_on_request", "price_currency", "marketplace", "rental_type", "production_details"].includes(key))) return NextResponse.json({ error: tResponse('System.m_edc5de5cf373') }, { status: 400 });
+      if ("production_details" in incoming) merged.production_details = mergeProductionDetails(merged.production_details, incoming.production_details);
       if ("price_currency" in incoming) merged.price_currency = incoming.price_currency;
       const numericFields: Record<string, number> = { sqm: 1000000, ceiling_height_m: 1000, max_crew: 100000, parking_spots: 100000 };
       for (const [key, maximum] of Object.entries(numericFields)) {

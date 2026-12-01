@@ -4,6 +4,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { ArrowLeft, Check, Loader2, RefreshCw, ShieldCheck } from "lucide-react";
+import ListingProductionSummary from '@/components/ListingProductionSummary';
+import { productionContext } from '@/lib/listing-production-details';
+import { reviewObject } from '@/lib/admin-review';
 import MarketplaceOfferSummary from "@/components/MarketplaceOfferSummary";
 import ListingPhotoGallery from "@/components/ListingPhotoGallery";
 import { SupportMessageAction } from "@/components/admin/SupportMessageAction";
@@ -26,12 +29,15 @@ export default function AdminReviewDetail({ review }: { review: AdminReview }) {
   const lock = useRef(false);
   const reasonInput = useRef<HTMLTextAreaElement>(null);
   const fieldLabel = (key: string) => t.has("fields." + key) ? t("fields." + key) : key;
+  const productionMetadata = reviewObject(review.fields.find(field => field.key === "details")?.value);
+  const productionType = review.kind === "listing" ? String(review.fields.find(field => field.key === "type")?.value ?? "") : "";
+  const production = productionContext(productionType, String(review.fields.find(field => field.key === "category")?.value ?? ""), reviewObject(productionMetadata.marketplace).mode ?? (productionMetadata.rental_type === "kauf" ? "sale" : undefined));
   function value(item: unknown, depth = 0): React.ReactNode {
     if (item === null || item === undefined || item === "") return "—";
     if (typeof item === "boolean") return t(item ? "yes" : "no");
     if (typeof item === "number") return format.number(item);
     if (Array.isArray(item)) return <ul className="list-inside list-disc space-y-1">{item.map((entry, index) => <li key={index}>{value(entry, depth + 1)}</li>)}</ul>;
-    if (typeof item === "object") return depth > 4 ? <pre className="whitespace-pre-wrap break-words">{JSON.stringify(item, null, 2)}</pre> : <dl className="space-y-2">{Object.entries(item).map(([key, entry]) => <div key={key}><dt className="text-xs text-text-muted">{fieldLabel(key)}</dt><dd>{value(entry, depth + 1)}</dd></div>)}</dl>;
+    if (typeof item === "object") return depth > 4 ? <pre className="whitespace-pre-wrap break-words">{JSON.stringify(item, null, 2)}</pre> : <dl className="space-y-2">{Object.entries(item).map(([key, entry]) => <div key={key}>{key === "production_details" && production ? <ListingProductionSummary context={production} value={entry} /> : <><dt className="text-xs text-text-muted">{fieldLabel(key)}</dt><dd>{value(entry, depth + 1)}</dd></>}</div>)}</dl>;
     return String(item);
   }
   async function transition() {

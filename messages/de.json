@@ -14381,5 +14381,59 @@
     "search": "Firmenbereiche suchen",
     "selected": "Ausgewählt: {count}",
     "empty": "Kein passender Bereich gefunden. Suche kürzer oder wähle „Sonstiges“."
+  },
+  "ListingProduction": {
+    "title": "Details für die Produktion",
+    "help": "Freiwillige öffentliche Angaben. Unbekanntes kannst du offenlassen. Bitte keine genaue Adresse, Zugangscodes oder privaten Kontaktdaten eintragen.",
+    "notSpecified": "Keine Angabe",
+    "supplierValues": "Angaben des Anbieters. Einsatz, Leistungen und Kosten direkt abstimmen.",
+    "invalid": "Bitte prüfe die zusätzlichen Angaben und ihre Länge.",
+    "groups": {
+      "access": "Zufahrt & Transport",
+      "power": "Strom & Generator",
+      "sound": "Ton & Umgebung",
+      "equipment": "Ausstattung & Personal",
+      "handover": "Abholung & Lieferung",
+      "terms": "Mietbedingungen & Kosten"
+    },
+    "options": {
+      "yes": "Ja",
+      "no": "Nein",
+      "arrangement": "Nach Absprache",
+      "unknown": "Unbekannt",
+      "quiet": "Ruhig",
+      "variable": "Wechselnd",
+      "loud": "Laut",
+      "included": "Im Preis enthalten",
+      "extra": "Gegen Aufpreis",
+      "unavailable": "Nicht angeboten"
+    },
+    "fields": {
+      "floor": "Etage / Geschoss",
+      "door_width": "Nutzbare Türbreite (cm)",
+      "entrance_height": "Nutzbare Einfahrtshöhe (cm)",
+      "freight_lift": "Lastenaufzug: Maße und Traglast",
+      "truck_access": "LKW-Zufahrt möglich",
+      "unloading_distance": "Entfernung vom Entladen zum Motiv (m)",
+      "power_connections": "Anschlüsse, Spannung und Absicherung",
+      "generator_space": "Generatorstellplatz vorhanden",
+      "generator_conditions": "Bedingungen für Generatorbetrieb",
+      "noise_level": "Geräuschpegel",
+      "noise_sources": "Lärmquellen und ruhige Zeitfenster",
+      "ventilation_switchable": "Lüftung abschaltbar",
+      "compatibility": "Kompatibilität / Anschlüsse",
+      "required_accessories": "Zusätzlich benötigtes Zubehör",
+      "operator": "Bedienpersonal",
+      "setup": "Auf- und Abbau",
+      "pickup_hours": "Abhol- und Rückgabezeiten",
+      "delivery_area": "Liefergebiet",
+      "minimum_hire": "Mindestmietdauer",
+      "deposit_conditions": "Kaution: Betrag, Währung und Bedingungen",
+      "setup_days": "Auf- und Abbautage: Berechnung",
+      "cleaning_costs": "Reinigung: Kosten und Währung",
+      "overtime_costs": "Mehrstunden: Kosten und Währung",
+      "cancellation": "Stornierungsbedingungen",
+      "insurance": "Versicherung: Anforderungen oder enthaltene Leistungen"
+    }
   }
 }

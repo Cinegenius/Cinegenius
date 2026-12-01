@@ -1,4 +1,5 @@
 "use client";
+import ListingProductionSummary from '@/components/ListingProductionSummary';
 import { listingCurrency } from "@/lib/currency";
 
 import { TranslatedText } from "@/components/ContentTranslation";
@@ -37,6 +38,7 @@ import ListingPhotoGallery from "@/components/ListingPhotoGallery";
 import type { ListingProvider } from "@/lib/listing-provider";
 
 interface LocationMeta {
+  production_details?: unknown;
   sqm?: number | null;
   ceiling_height_m?: number | null;
   max_crew?: number | null;
@@ -386,6 +388,7 @@ export default function LocationDetail({ location }: { location: Location }) {
               </div>
             )}
 
+            <ListingProductionSummary context="location" value={meta.production_details} />
             {/* Grundriss */}
             {location.floor_plan_url && (
               <div className="mb-8">

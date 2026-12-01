@@ -14381,5 +14381,59 @@
     "search": "Céges szolgáltatások keresése",
     "selected": "Kiválasztva: {count}",
     "empty": "Nincs találat. Rövidítsd a keresést, vagy válaszd az „Egyéb” lehetőséget."
+  },
+  "ListingProduction": {
+    "title": "Produkciós részletek",
+    "help": "Nem kötelező, nyilvános adatok. Az ismeretlen adatokat hagyd üresen. Ne adj meg pontos címet, belépőkódot vagy személyes elérhetőséget.",
+    "notSpecified": "Nincs megadva",
+    "supplierValues": "A szolgáltató adatai. A használatot, szolgáltatásokat és költségeket közvetlenül egyeztessétek.",
+    "invalid": "Ellenőrizd a további adatokat és azok hosszát.",
+    "groups": {
+      "access": "Megközelítés és szállítás",
+      "power": "Áram és generátor",
+      "sound": "Hang és környezet",
+      "equipment": "Felszerelés és személyzet",
+      "handover": "Átvétel és kiszállítás",
+      "terms": "Bérleti feltételek és költségek"
+    },
+    "options": {
+      "yes": "Igen",
+      "no": "Nem",
+      "arrangement": "Egyeztetés szerint",
+      "unknown": "Ismeretlen",
+      "quiet": "Csendes",
+      "variable": "Változó",
+      "loud": "Zajos",
+      "included": "Az ár tartalmazza",
+      "extra": "Felár ellenében",
+      "unavailable": "Nem elérhető"
+    },
+    "fields": {
+      "floor": "Emelet / szint",
+      "door_width": "Használható ajtószélesség (cm)",
+      "entrance_height": "Használható behajtási magasság (cm)",
+      "freight_lift": "Teherlift: méretek és teherbírás",
+      "truck_access": "Teherautós megközelítés",
+      "unloading_distance": "Távolság a lerakodástól a forgatásig (m)",
+      "power_connections": "Csatlakozók, feszültség és biztosítékok",
+      "generator_space": "Generátor elhelyezhető",
+      "generator_conditions": "Generátorhasználat feltételei",
+      "noise_level": "Zajszint",
+      "noise_sources": "Zajforrások és csendes időszakok",
+      "ventilation_switchable": "Kikapcsolható szellőzés",
+      "compatibility": "Kompatibilitás / csatlakozók",
+      "required_accessories": "További szükséges tartozékok",
+      "operator": "Kezelőszemélyzet",
+      "setup": "Felállítás és bontás",
+      "pickup_hours": "Átvételi és visszaadási időpontok",
+      "delivery_area": "Kiszállítási terület",
+      "minimum_hire": "Minimális bérleti idő",
+      "deposit_conditions": "Kaució: összeg, pénznem és feltételek",
+      "setup_days": "Építési és bontási napok díja",
+      "cleaning_costs": "Takarítás: költség és pénznem",
+      "overtime_costs": "Túlóra: költség és pénznem",
+      "cancellation": "Lemondási feltételek",
+      "insurance": "Biztosítás: elvárások vagy tartalmazott fedezet"
+    }
   }
 }

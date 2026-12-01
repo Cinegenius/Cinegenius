@@ -14381,5 +14381,59 @@
     "search": "Bedrijfsdiensten zoeken",
     "selected": "Geselecteerd: {count}",
     "empty": "Geen resultaten. Zoek korter of kies ‘Overige’."
+  },
+  "ListingProduction": {
+    "title": "Productiedetails",
+    "help": "Vrijwillige openbare informatie. Laat onbekende gegevens leeg. Vermeld geen exact adres, toegangscodes of privécontactgegevens.",
+    "notSpecified": "Niet opgegeven",
+    "supplierValues": "Informatie van de aanbieder. Spreek gebruik, diensten en kosten rechtstreeks af.",
+    "invalid": "Controleer de aanvullende gegevens en hun lengte.",
+    "groups": {
+      "access": "Toegang en transport",
+      "power": "Stroom en generator",
+      "sound": "Geluid en omgeving",
+      "equipment": "Apparatuur en personeel",
+      "handover": "Ophalen en bezorgen",
+      "terms": "Huurvoorwaarden en kosten"
+    },
+    "options": {
+      "yes": "Ja",
+      "no": "Nee",
+      "arrangement": "In overleg",
+      "unknown": "Onbekend",
+      "quiet": "Stil",
+      "variable": "Wisselend",
+      "loud": "Luid",
+      "included": "Inbegrepen in de prijs",
+      "extra": "Tegen meerprijs",
+      "unavailable": "Niet aangeboden"
+    },
+    "fields": {
+      "floor": "Verdieping / niveau",
+      "door_width": "Bruikbare deurbreedte (cm)",
+      "entrance_height": "Bruikbare doorrijhoogte (cm)",
+      "freight_lift": "Goederenlift: afmetingen en draagvermogen",
+      "truck_access": "Toegang voor vrachtwagens",
+      "unloading_distance": "Afstand van lossen tot de set (m)",
+      "power_connections": "Aansluitingen, spanning en zekeringen",
+      "generator_space": "Ruimte voor generator",
+      "generator_conditions": "Voorwaarden voor generatorgebruik",
+      "noise_level": "Geluidsniveau",
+      "noise_sources": "Geluidsbronnen en rustige tijden",
+      "ventilation_switchable": "Ventilatie uitschakelbaar",
+      "compatibility": "Compatibiliteit / aansluitingen",
+      "required_accessories": "Extra benodigde accessoires",
+      "operator": "Bedienend personeel",
+      "setup": "Opbouw en afbouw",
+      "pickup_hours": "Ophaal- en terugbrengtijden",
+      "delivery_area": "Bezorggebied",
+      "minimum_hire": "Minimale huurperiode",
+      "deposit_conditions": "Borg: bedrag, valuta en voorwaarden",
+      "setup_days": "Opbouw- en afbouwdagen: kosten",
+      "cleaning_costs": "Schoonmaak: kosten en valuta",
+      "overtime_costs": "Extra uren: kosten en valuta",
+      "cancellation": "Annuleringsvoorwaarden",
+      "insurance": "Verzekering: eisen of inbegrepen dekking"
+    }
   }
 }

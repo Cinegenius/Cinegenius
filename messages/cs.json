@@ -14381,5 +14381,59 @@
     "search": "Hledat firemní služby",
     "selected": "Vybráno: {count}",
     "empty": "Žádná shoda. Zkraťte hledání nebo vyberte „Ostatní“."
+  },
+  "ListingProduction": {
+    "title": "Podrobnosti pro produkci",
+    "help": "Nepovinné veřejné údaje. Neznámé údaje nechte prázdné. Nezadávejte přesnou adresu, přístupové kódy ani soukromé kontakty.",
+    "notSpecified": "Neuvedeno",
+    "supplierValues": "Údaje poskytovatele. Použití, služby a náklady dohodněte přímo.",
+    "invalid": "Zkontrolujte doplňující údaje a jejich délku.",
+    "groups": {
+      "access": "Přístup a doprava",
+      "power": "Elektřina a generátor",
+      "sound": "Zvuk a okolí",
+      "equipment": "Vybavení a personál",
+      "handover": "Vyzvednutí a doručení",
+      "terms": "Podmínky a náklady pronájmu"
+    },
+    "options": {
+      "yes": "Ano",
+      "no": "Ne",
+      "arrangement": "Po dohodě",
+      "unknown": "Neznámé",
+      "quiet": "Tiché",
+      "variable": "Proměnlivé",
+      "loud": "Hlučné",
+      "included": "V ceně",
+      "extra": "Za příplatek",
+      "unavailable": "Nenabízeno"
+    },
+    "fields": {
+      "floor": "Patro / podlaží",
+      "door_width": "Průchozí šířka dveří (cm)",
+      "entrance_height": "Průjezdná výška vjezdu (cm)",
+      "freight_lift": "Nákladní výtah: rozměry a nosnost",
+      "truck_access": "Přístup pro nákladní vozidla",
+      "unloading_distance": "Vzdálenost od vykládky k natáčení (m)",
+      "power_connections": "Přípojky, napětí a jištění",
+      "generator_space": "Místo pro generátor",
+      "generator_conditions": "Podmínky použití generátoru",
+      "noise_level": "Hladina hluku",
+      "noise_sources": "Zdroje hluku a klidná období",
+      "ventilation_switchable": "Možnost vypnutí ventilace",
+      "compatibility": "Kompatibilita / připojení",
+      "required_accessories": "Další potřebné příslušenství",
+      "operator": "Obsluha",
+      "setup": "Montáž a demontáž",
+      "pickup_hours": "Časy vyzvednutí a vrácení",
+      "delivery_area": "Oblast doručení",
+      "minimum_hire": "Minimální doba pronájmu",
+      "deposit_conditions": "Kauce: částka, měna a podmínky",
+      "setup_days": "Dny montáže a demontáže: účtování",
+      "cleaning_costs": "Úklid: cena a měna",
+      "overtime_costs": "Přesčasy: cena a měna",
+      "cancellation": "Storno podmínky",
+      "insurance": "Pojištění: požadavky nebo zahrnuté krytí"
+    }
   }
 }

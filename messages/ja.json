@@ -14381,5 +14381,59 @@
     "search": "企業のサービスを検索",
     "selected": "選択済み：{count}",
     "empty": "該当する分野がありません。検索語を短くするか「その他」を選んでください。"
+  },
+  "ListingProduction": {
+    "title": "撮影に関する詳細",
+    "help": "任意の公開情報です。不明な項目は空欄にできます。詳細な住所、入室コード、個人の連絡先は入力しないでください。",
+    "notSpecified": "未記入",
+    "supplierValues": "提供者による情報です。利用内容、サービス、料金は直接ご相談ください。",
+    "invalid": "追加情報と文字数をご確認ください。",
+    "groups": {
+      "access": "アクセス・搬入",
+      "power": "電源・発電機",
+      "sound": "音・周辺環境",
+      "equipment": "機材・スタッフ",
+      "handover": "受取・配送",
+      "terms": "レンタル条件・料金"
+    },
+    "options": {
+      "yes": "はい",
+      "no": "いいえ",
+      "arrangement": "応相談",
+      "unknown": "不明",
+      "quiet": "静か",
+      "variable": "時間帯などにより変動",
+      "loud": "騒がしい",
+      "included": "料金に含む",
+      "extra": "追加料金",
+      "unavailable": "提供なし"
+    },
+    "fields": {
+      "floor": "階数",
+      "door_width": "有効ドア幅（cm）",
+      "entrance_height": "有効入口高さ（cm）",
+      "freight_lift": "貨物用エレベーター：寸法・耐荷重",
+      "truck_access": "トラックで進入可能",
+      "unloading_distance": "荷下ろし場所から撮影場所までの距離（m）",
+      "power_connections": "接続端子・電圧・ブレーカー容量",
+      "generator_space": "発電機設置スペース",
+      "generator_conditions": "発電機の使用条件",
+      "noise_level": "騒音レベル",
+      "noise_sources": "騒音源・静かな時間帯",
+      "ventilation_switchable": "換気設備を停止可能",
+      "compatibility": "互換性・接続端子",
+      "required_accessories": "別途必要な付属品",
+      "operator": "オペレーター",
+      "setup": "設営・撤去",
+      "pickup_hours": "受取・返却時間",
+      "delivery_area": "配送エリア",
+      "minimum_hire": "最低レンタル期間",
+      "deposit_conditions": "保証金：金額・通貨・条件",
+      "setup_days": "設営日・撤去日の料金",
+      "cleaning_costs": "清掃：料金・通貨",
+      "overtime_costs": "延長：料金・通貨",
+      "cancellation": "キャンセル条件",
+      "insurance": "保険：必要条件・含まれる補償"
+    }
   }
 }

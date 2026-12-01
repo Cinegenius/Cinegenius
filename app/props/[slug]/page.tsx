@@ -1,3 +1,4 @@
+import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
 import { publicListingIds } from "@/lib/profile-privacy-server";
 import { getTranslations as getPageTranslations } from "next-intl/server";
 import {getLocale, getTranslations } from "next-intl/server";
@@ -51,7 +52,8 @@ async function getProp(slug: string, viewerId?: string | null) {
       location: data.city ?? "",
       ...placeReadFields(data.city ?? "",data),
       dailyRate: data.price ?? 0,
-    pricing: listingPriceMetadata(rawMetadata),
+      productionDetails: publicProductionDetails(rawMetadata.production_details, productionContext('prop',data.category,listingPriceMetadata(rawMetadata).marketplace?.mode ?? (rawMetadata.rental_type === 'kauf' ? 'sale' : undefined))!),
+      pricing: listingPriceMetadata(rawMetadata),
       image: data.image_url ?? "",
       condition: listingPriceMetadata(rawMetadata).marketplace?.condition || (typeof rawMetadata.condition === "string" ? rawMetadata.condition : ""),
       era: typeof rawMetadata.era === "string" ? rawMetadata.era : null,

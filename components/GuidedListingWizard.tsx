@@ -1,4 +1,8 @@
 "use client";
+import { useUser } from '@clerk/nextjs';
+import { createGuidedListingRecovery } from '@/lib/guided-listing-recovery';
+import ListingProductionFields from '@/components/ListingProductionFields';
+import { productionDetailsDraft, type ProductionDetails } from '@/lib/listing-production-details';
 import { LOCATION_CATEGORIES } from "@/lib/location-categories";
 import { fetchSetup } from "@/lib/setup-fetch";
 import { storedCurrency } from "@/lib/currency";
@@ -34,6 +38,7 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 
 type Kind = "location" | "equipment";
 type Draft = {
+  productionDetails?: ProductionDetails;
   responsible?: ResponsiblePerson;
   type: Kind; step: number; category: string; city: string; selected_place_city_id?: string; title: string; description: string;
   price: string; currency: string; priceOnRequest: boolean; priceNegotiable?: boolean; imageUrls: string[];
@@ -86,13 +91,14 @@ function marketplaceForDraft(input: Partial<Draft>): MarketplaceDraft {
   if (!saved || typeof saved !== "object" || Array.isArray(saved)) return legacy;
   const specs = saved.specsByCategory && typeof saved.specsByCategory === "object" && !Array.isArray(saved.specsByCategory)
     ? Object.fromEntries(Object.entries(saved.specsByCategory).map(([key, value]) => [key, stringValues(value)])) : {};
-  return { category: canonicalCategory, values: { ...legacy.values, ...stringValues(saved.values) }, specsByCategory: { ...legacy.specsByCategory, ...specs } };
+  return { productionDetails: productionDetailsDraft(saved.productionDetails), category: canonicalCategory, values: { ...legacy.values, ...stringValues(saved.values) }, specsByCategory: { ...legacy.specsByCategory, ...specs } };
 }
 
 function normalizeDraft(value: unknown, kind: Kind): Draft {
   const input = value && typeof value === "object" ? value as Partial<Draft> : {};
   return {
     responsible: input.responsible ? responsiblePersonDraft(input.responsible) : { ...NEW_RESPONSIBLE_PERSON },
+    productionDetails: productionDetailsDraft(input.productionDetails, 'location'),
     type: kind, step: Math.max(1, Math.min(6, Number(input.step) || 1)),
     category: typeof input.category === "string" ? input.category.slice(0, 100) : "",
     requestKey: typeof input.requestKey === "string" && /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(input.requestKey) ? input.requestKey : undefined,
@@ -162,7 +168,7 @@ export default function GuidedListingWizard() {
   const kind: Kind = params.get("type") === "equipment" ? "equipment" : "location";
   const [form, setForm] = useState<Draft>({ ...initial, type: kind });
   const [ready, setReady] = useState(false);
-  const [loadedKind, setLoadedKind] = useState<Kind | null>(null);
+  const [loadedKind, setLoadedKind] = useState<string | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [saveState, setSaveState] = useState("idle");
   const [responsibleErrors, setResponsibleErrors] = useState<Record<string, string>>({});
@@ -179,39 +185,41 @@ export default function GuidedListingWizard() {
 
   useEffect(() => { uiTextRef.current = uiText; }, [uiText]);
 
+  const { user, isLoaded } = useUser();
+  const { controller: recovery } = useMemo(() => ({
+    attempt: loadAttempt,
+    controller: createGuidedListingRecovery(kind, user?.id ?? "", fetchSetup),
+  }), [kind, user?.id, loadAttempt]);
   useEffect(() => {
+    if (!isLoaded || !user?.id) return;
+    recovery.start();
     let active = true;
-    fetchSetup("/api/onboarding", { cache: "no-store" }).then(async (response) => {
-      const data = await response.json();
-      if (!response.ok || !data || !Object.hasOwn(data, "draft")) throw new Error(data?.error ?? uiTextRef.current("Ui.text_26d738d49085c7"));
-      return data.draft?.listingDrafts?.[kind] ?? (data.draft?.listingDraft?.type === kind ? data.draft.listingDraft : null);
-    }).then((saved) => {
+    recovery.load().then(saved => {
       if (!active) return;
       setForm(saved?.type === kind ? normalizeDraft(saved, kind) : { ...initial, type: kind });
-      setLoadedKind(kind);
+      setLoadedKind(recovery.owner);
+      setCreatedId(null); setPublished(false); setPublicNow(false); setCleanupFailed(false);
+      setSavingListing(false); operationInFlight.current = false; setError("");
       setReady(true);
-    }).catch((cause) => {
+    }).catch(cause => {
       if (active) { setError(uiErrorMessage(cause, uiTextRef.current("Ui.text_ccc99e9b5da8ea"))); setReady(true); }
     });
-    return () => { active = false; };
-  }, [kind, loadAttempt]);
+    return () => { active = false; recovery.stop(); };
+  }, [kind, recovery, isLoaded, user?.id]);
 
   const saveDraft = useCallback(async (draft: Draft) => {
+    if (!recovery.active) return false;
     setSaveState("saving");
     try {
-      const body = JSON.stringify({ intent: kind, setupComplete: false, listingDraft: draft, updatedAt: new Date().toISOString() });
-      // The existing private onboarding store has a 7,000-byte request ceiling.
-      // Refuse an oversized snapshot without truncating it or replacing recovery.
-      if (new TextEncoder().encode(body).byteLength > 7000) throw new Error(uiTextRef.current("System.m_699cf9afdb02"));
-      const response = await fetchSetup("/api/onboarding", { method: "PUT", headers: { "Content-Type": "application/json" }, body });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.saved !== true) throw new Error(data.error ?? uiTextRef.current("Ui.text_dfb7e42ffb81ab"));
+      await recovery.save(draft);
+      if (!recovery.active) return false;
       setSaveState("saved");
       return true;
     } catch (cause) {
-      setSaveState("error"); setError(uiErrorMessage(cause, uiTextRef.current("Ui.text_fd69a5ec9a3af7"))); return false;
+      if (recovery.active) { setSaveState("error"); setError(cause instanceof Error && cause.message === "draft_conflict" ? uiTextRef.current("FormDraft.conflict") : cause instanceof Error && cause.message === "draft_too_large" ? uiTextRef.current("System.m_699cf9afdb02") : uiErrorMessage(cause, uiTextRef.current("Ui.text_fd69a5ec9a3af7"))); }
+      return false;
     }
-  }, [kind]);
+  }, [recovery]);
   const saveQueue = useMemo(() => {
     // Queue construction stays pure; attach the ref-reading transport after
     // commit. Locale changes update the translator without replacing this queue.
@@ -219,20 +227,21 @@ export default function GuidedListingWizard() {
     return {
       ...createOnboardingSaveQueue<Draft>(draft => writer.run ? writer.run(draft) : Promise.resolve(false)),
       kind,
+      owner: recovery.owner,
       setWriter(run: (draft: Draft) => Promise<boolean>) { writer.run = run; },
     };
-  }, [kind]);
+  }, [kind, recovery]);
   useEffect(() => { saveQueue.setWriter(saveDraft); }, [saveQueue, saveDraft]);
   const persist = useCallback((snapshot: Draft) => saveQueue.save(snapshot), [saveQueue]);
 
-  const draftProtection = useExistingDraftProtection({ value: form, ready: ready && loadedKind === kind, busy: galleryState.uploading || galleryState.failed > 0 || savingListing, save: persist, saved: saveQueue.matches, enabled: !createdId });
+  const draftProtection = useExistingDraftProtection({ value: form, ready: ready && loadedKind === recovery.owner, busy: galleryState.uploading || galleryState.failed > 0 || savingListing, save: persist, saved: saveQueue.matches, enabled: !createdId });
 
   useEffect(() => {
-    if (!ready || loadedKind !== kind || createdId || savingListing) return;
+    if (!ready || loadedKind !== recovery.owner || createdId || savingListing) return;
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => { void persist(form); }, 600);
     return () => { if (timer.current) clearTimeout(timer.current); };
-  }, [form, ready, loadedKind, kind, persist, createdId, savingListing]);
+  }, [form, ready, loadedKind, kind, recovery, persist, createdId, savingListing]);
 
   function update<K extends keyof Draft>(key: K, value: Draft[K]) {
     setForm((previous) => ({ ...previous, [key]: value })); setError("");
@@ -261,7 +270,7 @@ export default function GuidedListingWizard() {
     await go(Math.min(6, form.step + 1));
   }
   async function saveListing() {
-    if (operationInFlight.current || createdId || loadedKind !== kind) return;
+    if (operationInFlight.current || createdId || loadedKind !== recovery.owner) return;
     if (!form.category || !hasPlaceCity(form.city) || !form.title.trim()) { setError(uiText("Ui.text_acb93cefe7b6a3")); return; }
     if (galleryState.uploading || galleryState.failed > 0) { setError(galleryState.uploading ? uiText("Ui.text_d729b5228d72f5") : uiText("Ui.text_c2bba14675a560")); return; }
     if (kind === "equipment") {
@@ -273,10 +282,12 @@ export default function GuidedListingWizard() {
     try {
       if (timer.current) clearTimeout(timer.current);
       await saveQueue.settle();
+      if (!recovery.active) return;
       const snapshot = form.requestKey ? form : { ...form, requestKey: crypto.randomUUID() };
       setForm(snapshot);
       // Persist the stable key before creation so a lost response can be retried.
       if (!saveQueue.matches(snapshot) && !await persist(snapshot)) return;
+      if (!recovery.active) return;
       const vehicle = kind === "equipment" && marketplaceCategory(marketplace.category)?.department === "fahrzeuge";
       const response = await fetchSetup("/api/listings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         type: vehicle ? "vehicle" : kind === "location" ? "location" : "prop", category: kind === "equipment" ? marketplace.category : form.category,
@@ -288,6 +299,7 @@ export default function GuidedListingWizard() {
         responsible_person: form.responsible,
         metadata: kind === "location" ? {
           price_currency: form.currency, price_negotiable: form.priceNegotiable === true, price_on_request: form.priceOnRequest,
+          production_details: form.productionDetails ?? {},
           sqm: form.sqm ? Number(form.sqm) : null,
           ceiling_height_m: form.ceilingHeight ? Number(form.ceilingHeight) : null,
           max_crew: form.maxCrew ? Number(form.maxCrew) : null,
@@ -304,39 +316,44 @@ export default function GuidedListingWizard() {
         } : marketplaceMetadataPatch(marketplace),
       }) });
       const data = await response.json().catch(() => ({}));
+      if (!recovery.active) return;
       if (!response.ok || !data.data?.id) throw new Error(data.error ?? uiText("Ui.text_7b1ab451381653"));
       draftProtection.complete();
       setCreatedId(data.data.id);
       if (data.data.published === true) { setPublished(true); setPublicNow(true); }
       else if (data.data.moderation_status === "pending") setPublished(true);
       try {
-        const cleared = await fetchSetup(`/api/onboarding?type=${kind}`, { method: "DELETE" });
+        await recovery.clear();
+        if (!recovery.active) return;
+        const cleared = await fetchSetup(`/api/onboarding?type=${kind}`, { method: "DELETE", headers: { "X-Profile-Account": user?.id ?? "" } });
         if (!cleared.ok) throw new Error("draft_cleanup_failed");
       } catch {
-        setSaveState("error"); setCleanupFailed(true);
+        if (recovery.active) { setSaveState("error"); setCleanupFailed(true); }
       }
-    } catch (cause) { setError(uiErrorMessage(cause, uiText("Ui.text_7b1ab451381653"))); }
-    finally { operationInFlight.current = false; setSavingListing(false); }
+    } catch (cause) { if (recovery.active) setError(uiErrorMessage(cause, uiText("Ui.text_7b1ab451381653"))); }
+    finally { if (recovery.active) { operationInFlight.current = false; setSavingListing(false); } }
   }
   async function publish() {
-    if (!createdId || operationInFlight.current) return;
+    if (!createdId || operationInFlight.current || loadedKind !== recovery.owner || !recovery.active) return;
     const errors = kind === "equipment" ? marketplaceResponsibleErrors(form.responsible) : responsiblePersonErrors(form.responsible); setResponsibleErrors(errors);
     if (Object.keys(errors).length) { focusResponsiblePerson(); return; }
     operationInFlight.current = true;
     setSavingListing(true); setError("");
     try {
       const saved = await fetchSetup(`/api/listings/${createdId}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ responsible_person: form.responsible }) });
+      if (!recovery.active) return;
       if (!saved.ok) { const result = await saved.json(); throw new Error(result.error); }
       const response = await fetchSetup(`/api/listings/${createdId}/publish`, { method: "POST" });
       const data = await response.json().catch(() => ({}));
+      if (!recovery.active) return;
       if (!response.ok || data.success !== true || !(data.published === true || data.submitted === true || data.moderation_status === "pending")) throw new Error(data.error ?? uiText("Ui.text_b8a82d14926aed"));
       setPublished(true); setPublicNow(data.published === true);
-    } catch (cause) { setError(uiErrorMessage(cause, uiText("Ui.text_b8a82d14926aed"))); }
-    finally { operationInFlight.current = false; setSavingListing(false); }
+    } catch (cause) { if (recovery.active) setError(uiErrorMessage(cause, uiText("Ui.text_b8a82d14926aed"))); }
+    finally { if (recovery.active) { operationInFlight.current = false; setSavingListing(false); } }
   }
 
   if (!ready) return <main className="min-h-screen bg-bg-primary px-4 pt-32 text-center text-sm text-text-muted">{uiText.rich("Ui.text_87e90ec4d2d8a6", { part1: () => (<Loader2 className="mx-auto mb-3 animate-spin" />) })}</main>;
-  if (loadedKind !== kind) return <main className="min-h-screen bg-bg-primary px-4 pt-32 text-center"><p role="alert" className="mb-4 text-sm text-red-300">{error || uiText("Ui.text_ccc99e9b5da8ea")}</p><button type="button" onClick={() => { setError(""); setReady(false); setLoadAttempt(previous => previous + 1); }} className="min-h-12 rounded-xl border border-border px-5 text-sm text-text-primary">{uiText("setup.copy49")}</button></main>;
+  if (loadedKind !== recovery.owner) return <main className="min-h-screen bg-bg-primary px-4 pt-32 text-center"><p role="alert" className="mb-4 text-sm text-red-300">{error || uiText("Ui.text_ccc99e9b5da8ea")}</p><button type="button" onClick={() => { setError(""); setReady(false); setLoadAttempt(previous => previous + 1); }} className="min-h-12 rounded-xl border border-border px-5 text-sm text-text-primary">{uiText("setup.copy49")}</button></main>;
   if (createdId) return <main className="min-h-[75vh] bg-bg-primary px-4 pb-24 pt-28"><section className="mx-auto max-w-xl rounded-3xl border border-border bg-bg-secondary p-6 text-center sm:p-9"><CheckCircle2 size={42} className="mx-auto mb-4 text-gold" /><h1 className="mb-2 font-display text-3xl font-bold text-text-primary">{publicNow ? marketplaceText("publishedTitle") : published ? moderation("statuses.pending") : completionText("states.draft")}</h1><p className="mb-6 text-sm leading-6 text-text-muted">{publicNow ? marketplaceText("published") : moderation(published ? "submitted" : "privateNotice")}</p>{kind === "location" && !published && <PrivateLocationEditor key={createdId} id={createdId} />}{!published && <ResponsiblePersonFields value={form.responsible ?? NEW_RESPONSIBLE_PERSON} onChange={value => update("responsible", value)} errors={responsibleErrors} accountPrefill compactWhenProfile={kind === "equipment"} />}{(error || cleanupFailed) && <p role="alert" className="mb-4 text-sm text-red-300">{error || navigationText("draftCleanupFailed")}</p>}{!published ? <div className="flex flex-col justify-center gap-3 sm:flex-row"><button disabled={savingListing} onClick={() => void publish()} className="min-h-12 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{!savingListing && kind === "equipment" && form.responsible?.profileName ? marketplaceText("publish") : moderation(savingListing ? "submitting" : "submit")}</button><button onClick={() => router.push("/dashboard?tab=inserate")} className="min-h-12 rounded-xl border border-border px-5 text-sm text-text-primary">{uiText("Ui.text_6f3ba904af0104")}</button></div> : <button onClick={() => router.push("/dashboard?tab=listings")} className="min-h-12 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{moderation("myOffers")}</button>}</section></main>;
 
   const heading = kind === "location" ? uiText("home.offerLocationAction") : uiText("Ui.text_bc4e17f7ec92f5");
@@ -351,6 +368,7 @@ export default function GuidedListingWizard() {
       {form.step === 2 && <><p className="mb-4 text-sm leading-6 text-text-muted">{uiText("Ui.text_aac2e6903f35be")}</p><label htmlFor="city" className="mb-2 block text-sm font-medium text-text-primary">{uiText.rich("Ui.text_f95a1f19f341ce", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</label><PlaceField value={form.city} selectedCityId={form.selected_place_city_id} onChange={(value, cityId) => setForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }))} required />{kind === "location" && <p className="mt-3 text-xs text-text-muted">{uiText("Ui.text_5004f67dfeb4e7")}</p>}</>}
       {form.step === 3 && <><p className="mb-4 text-sm leading-6 text-text-muted">{optionalMedia("galleryHelp", { count: kind === "location" ? MAX_LOCATION_IMAGES : MAX_LISTING_IMAGES })}</p><ListingImageManager value={form.imageUrls} maxImages={kind === "location" ? MAX_LOCATION_IMAGES : MAX_LISTING_IMAGES} label={kind === "location" ? uiText("Ui.text_fdff84960c7129") : uiText("Ui.text_9f761f60e783ae")} onChange={(imageUrls) => update("imageUrls", imageUrls)} onStatusChange={setGalleryState} /><ContentUsageNotice context="offer" visibility="configured" /></>}
       {form.step === 4 && <div className="space-y-5"><p className="text-sm leading-6 text-text-muted">{uiText("Ui.text_09721293f49bb0")}</p><div><label htmlFor="title" className="mb-2 block text-sm font-medium text-text-primary">{uiText.rich("Ui.text_78c1a52ec8f3ee", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</label><input id="title" maxLength={200} value={form.title} onChange={(event) => update("title", event.target.value)} placeholder={kind === "location" ? uiText("Ui.text_e4e77f0bd4d21e") : uiText("Ui.text_d55cb9291e7b66")} className="min-h-12 w-full rounded-xl border border-border bg-bg-primary px-4 text-sm text-text-primary outline-none focus:border-gold" /></div><div><label htmlFor="description" className="mb-2 block text-sm font-medium text-text-primary">{uiText.rich("Ui.text_717ac9cf70b6b9", { part1: chunks => (<span className="text-text-muted">{chunks}</span>) })}</label><textarea id="description" rows={5} maxLength={3000} value={form.description} onChange={(event) => update("description", event.target.value)} placeholder={kind === "location" ? uiText("Ui.text_ef8ee43810e517") : uiText("Ui.text_b6e68f42fd1cd5")} className="w-full rounded-xl border border-border bg-bg-primary p-4 text-sm text-text-primary outline-none focus:border-gold" /><GenieWritingAssistant area={kind === "location" ? "location" : "marketplace"} value={form.description} onApply={(text) => update("description", text)} maxLength={3000} contextKey={`guided-listing:${kind}:description`} disabled={galleryState.uploading || savingListing} /></div>{kind === "location" && <div className="space-y-4 rounded-xl border border-border bg-bg-primary p-4"><h2 className="text-sm font-semibold text-text-primary">{uiText.rich("Ui.text_d0b2ec02ba7738", { part1: chunks => (<span className="font-normal text-text-muted">{chunks}</span>) })}</h2><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{([["sqm", "Fläche (m²)"], ["ceilingHeight", "Deckenhöhe (m)"], ["maxCrew", "Crewgröße"], ["parkingSpots", "Parkplätze"]] as const).map(([key, label]) => <label key={key} className="text-xs text-text-muted">{(uiOptionLabels[label] ?? label)}<input type="number" min="0" step={key === "ceilingHeight" ? "0.1" : "1"} value={form[key]} onChange={(event) => update(key, event.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary" /></label>)}</div><label className="block text-xs text-text-muted">{uiText("Ui.text_e10b1dcf3d4dea")}<select value={form.indoorOutdoor} onChange={(event) => update("indoorOutdoor", event.target.value as Draft["indoorOutdoor"])} className="mt-1 min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary"><option value="innen">{uiText("locations.filterInnen")}</option><option value="außen">{uiText("locations.filterAussen")}</option><option value="beides">{uiText("locations.filterInnenAussen")}</option></select></label><div className="flex flex-wrap gap-2">{([["powerAvailable", "Strom"], ["naturalLight", "Tageslicht"], ["blackoutPossible", "Verdunkelbar"], ["loadingAccess", "Be-/Entladung"]] as const).map(([key, label]) => <button key={key} type="button" aria-pressed={form[key]} onClick={() => update(key, !form[key])} className={`min-h-10 rounded-lg border px-3 text-xs ${form[key] ? "border-gold bg-gold/10 text-gold" : "border-border text-text-secondary"}`}>{form[key] ? "✓ " : ""}{(uiOptionLabels[label] ?? label)}</button>)}</div><input maxLength={160} value={form.shootingHours} onChange={(event) => update("shootingHours", event.target.value)} placeholder={uiText("AdminReview.fields.shooting_hours")} className="min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary" /><input maxLength={240} value={form.accessNotes} onChange={(event) => update("accessNotes", event.target.value)} placeholder={uiText("Ui.text_01231d096c526a")} className="min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary" /><textarea maxLength={500} rows={2} value={form.availabilityNotes} onChange={(event) => update("availabilityNotes", event.target.value)} placeholder={uiText("Ui.text_e6c48894da484b")} className="w-full rounded-lg border border-border bg-bg-secondary p-3 text-sm text-text-primary" /></div>}</div>}
+      {form.step === 4 && kind === "location" && <ListingProductionFields context="location" value={form.productionDetails ?? {}} onChange={value=>update("productionDetails",value)} />}
       {form.step === 4 && kind === "equipment" && <MarketplaceOfferFields value={marketplace} onChange={updateMarketplace} category={false} prices={false} />}
       {form.step === 5 && kind === "equipment" && <MarketplaceOfferFields value={marketplace} onChange={updateMarketplace} category={false} details={false} />}
       {form.step === 5 && kind === "location" && <><p className="mb-5 text-sm leading-6 text-text-muted">{uiText("Ui.text_93b398e9998d25")}</p><div className="space-y-3"><CurrencySelect value={form.currency} onChange={value => update("currency", value)} /><ListingPriceOptions onRequest={form.priceOnRequest} negotiable={form.priceNegotiable === true} onChange={value => setForm(previous => ({...previous, ...value}))} />{!form.priceOnRequest && <div><label htmlFor="price" className="mb-2 block text-sm font-medium text-text-primary">{uiText("Regional.pricePerDay")}</label><input id="price" type="number" min="0" step="1" value={form.price} onChange={(event) => update("price", event.target.value)} placeholder={uiText("setup.copy44")} className="min-h-12 w-full rounded-xl border border-border bg-bg-primary px-4 text-sm text-text-primary outline-none focus:border-gold" /></div>}</div></>}

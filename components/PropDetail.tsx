@@ -1,4 +1,6 @@
 "use client";
+import ListingProductionSummary from '@/components/ListingProductionSummary';
+import { productionContext } from '@/lib/listing-production-details';
 
 import { TranslatedText } from "@/components/ContentTranslation";
 
@@ -35,6 +37,7 @@ type Prop = {
   location: string;
   dailyRate: number;
   pricing?: ListingPriceMetadata;
+  productionDetails?: Record<string,string>;
   image: string;
   condition: string;
   era: string | null;
@@ -215,6 +218,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
             </div>
 
             <MarketplaceOfferSummary category={prop.category} price={prop.dailyRate} metadata={prop.pricing} />
+            <ListingProductionSummary context={productionContext("prop",prop.category,prop.pricing?.marketplace?.mode ?? (prop.pricing?.rental_type === "kauf" ? "sale" : undefined))!} value={prop.productionDetails} />
 
 
             <ProductionCreditsDisplay credits={prop.productionCredits ?? []} heading={uiText("Ui.text_92fc4f28b0bd15")} />
