@@ -1,0 +1,55 @@
+{
+  "atUTC": "2026-12-01T09:42:52.805287+00:00",
+  "status": "ARTIFACT_HASH_AND_REFERENCE_BINDINGS_VERIFIED_UI_PENDING",
+  "artifactHashes": {
+    "README.md": "5d5f7eec5f0d94c295fef1678899ee12472ae60f8cb661951dccd003a17029a2",
+    "base480-manifest.safe.json": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+    "core-result.safe.json": "a40ac95516d8cdd3a3542e650024520eee7431deba6f46c96db550b7b5a4d43e",
+    "export-core-result.safe.json": "5313f686928da2aeba2a493909ff9a37eef90daef302e2ccd17495c87f9014b9",
+    "independent-source-review.safe.json": "a98f38c501f8fa848861549184bf3015649244a2ab95b379cc7516a04ff82958",
+    "localization-preservation.safe.json": "b9a9eb3fe72e88b28466590bb77e53c941e96ee6b08c6f7cd17cfb95a6082f93",
+    "native18-to-simple.patch": "9fae11b2bf8177de22961aadf2a727de15a6aedd66ff3c8fa73d8574995e27bc",
+    "sdk-result.safe.json": "462ca2755aa31b22dc2d99afd6874be16b582742bd9097ffe7763b7c2aa7c18d",
+    "target481-manifest.safe.json": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+    "targets.safe.json": "9ee3a86fe6b497b470ac5edd194224154c54fff7f1a10c47707c864f8efe84ce",
+    "translations.delta.json": "9030505f618b7564253fa555506cd0d5c31e53bff1cf946c3568353f4781cd79",
+    "manifest.safe.json": "55caf52d253bb7af9f06efda6f54b41f9c5e4bfb0a15818ca7929fe1d8a4e2da"
+  },
+  "counts": {
+    "base": 480,
+    "target": 481,
+    "changedExisting": 41,
+    "added": 1,
+    "unchanged": 439,
+    "removed": 0,
+    "patchTargets": 42,
+    "patchHunks": 67,
+    "criticalUnchanged": 18
+  },
+  "native18BaseManifestByteEqual": true,
+  "newFileIndependentlyReconstructed": [
+    "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerLogicalTests.swift"
+  ],
+  "existingFileReconstruction": "Mac independent-source-review; not repeated here because server product is not Native18 base",
+  "serverBaseCompatibility": {
+    "same": 16,
+    "different": 23,
+    "missing": 441
+  },
+  "localizedNewKeys": 13,
+  "localeScopes": 17,
+  "nativeBundleFiles": 18,
+  "exportCoreBindingsToSDK": 26,
+  "exportCoreExtraFixturePaths": [
+    "export-projection-preparation.safe.json",
+    "Tests/RoomScannerCoreTests/ExportLogicalProjectionTests.swift"
+  ],
+  "sdkResultHashVerified": "462ca2755aa31b22dc2d99afd6874be16b582742bd9097ffe7763b7c2aa7c18d",
+  "sdkSourceManifestHash": "f895befc8f905220822d292876026fd072dea53453511bf7c5ef85e037f2b616",
+  "sdkRunBy": "Mac owner, not server",
+  "uiAcceptance": false,
+  "deviceActions": false,
+  "sourcePatchApplied": false,
+  "productionWrites": false,
+  "paidRequests": false
+}

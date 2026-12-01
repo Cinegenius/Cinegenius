@@ -1,0 +1,19 @@
+{
+  "status": "PASSED",
+  "startedAtUTC": "2026-12-01T08:49:37.391541+00:00",
+  "inputs": 26,
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-shotmaker-simple/core-r1/RoomScannerCore",
+    "--scratch-path",
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-shotmaker-simple/core-r1/build",
+    "-j",
+    "1"
+  ],
+  "device": false,
+  "exitCode": 0,
+  "endedAtUTC": "2026-12-01T08:50:07.686986+00:00",
+  "inputsUnchanged": true
+}

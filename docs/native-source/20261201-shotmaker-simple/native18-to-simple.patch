@@ -1,0 +1,2497 @@
+--- a/messages/cs.json
++++ b/messages/cs.json
+@@ -10678,7 +10678,20 @@
+     "smExportTargetChoose": "Vybrat složku týmu",
+     "smTransferEmpty": "Zatím žádné uložené přenosy",
+     "wpTeamTransferNotCommitted": "Nepřeneseno. Původní pokus je bezpečně ukončen.",
+-    "wpTeamTransferCommittedReceipt": "Původní verze byla přenesena. Týmový soubor se mezitím mohl změnit."
++    "wpTeamTransferCommittedReceipt": "Původní verze byla přenesena. Týmový soubor se mezitím mohl změnit.",
++    "smPlan": "Plán",
++    "smRoomChoose": "Vybrat místnost",
++    "smRoomChooseHelp": "Půdorysy z tohoto projektu",
++    "smCamerasInShot": "Kamery v záběru",
++    "smNextShot": "Další záběr",
++    "smSharedDescription": "Společný popis",
++    "smNextShotHelp": "Místnost a kamery zůstanou vybrané.",
++    "smNoRoom": "Nejprve vyber místnost.",
++    "smCameraPlacementHelp": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
++    "smShotCameraRemove": "Odebrat kameru z tohoto záběru",
++    "smShotCameraRequired": "V záběru ponech alespoň jednu kameru.",
++    "smShotViews": "Pohledy kamer",
++    "smShotList": "Seznam záběrů"
+   },
+   "companyTeam": {
+     "leadership": "Zakladatelé a vedení"
+--- a/messages/de.json
++++ b/messages/de.json
+@@ -10678,7 +10678,20 @@
+     "smLegacyShotLists": "Bestehende Shotlisten",
+     "smTransferEmpty": "Noch keine gespeicherten Übertragungen",
+     "wpTeamTransferNotCommitted": "Nicht übertragen. Der ursprüngliche Vorgang ist sicher beendet.",
+-    "wpTeamTransferCommittedReceipt": "Ursprüngliche Version übertragen. Die Teamdatei kann inzwischen geändert sein."
++    "wpTeamTransferCommittedReceipt": "Ursprüngliche Version übertragen. Die Teamdatei kann inzwischen geändert sein.",
++    "smPlan": "Plan",
++    "smRoomChoose": "Raum wählen",
++    "smRoomChooseHelp": "Grundrisse aus diesem Projekt",
++    "smCamerasInShot": "Kameras im Shot",
++    "smNextShot": "Nächster Shot",
++    "smSharedDescription": "Gemeinsame Beschreibung",
++    "smNextShotHelp": "Raum und Kameras bleiben gewählt.",
++    "smNoRoom": "Wähle einmal einen Raum aus.",
++    "smCameraPlacementHelp": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
++    "smShotCameraRemove": "Kamera aus diesem Shot entfernen",
++    "smShotCameraRequired": "Mindestens eine Kamera bleibt im Shot.",
++    "smShotViews": "Kamerasichten",
++    "smShotList": "Shotliste"
+   },
+   "companyTeam": {
+     "leadership": "Gründung & Leitung"
+--- a/messages/en.json
++++ b/messages/en.json
+@@ -10678,7 +10678,20 @@
+     "smLegacyShotLists": "Existing shotlists",
+     "smTransferEmpty": "No saved transfers yet",
+     "wpTeamTransferNotCommitted": "Not transferred. The original attempt is safely closed.",
+-    "wpTeamTransferCommittedReceipt": "Original version transferred. The team file may have changed since."
++    "wpTeamTransferCommittedReceipt": "Original version transferred. The team file may have changed since.",
++    "smPlan": "Plan",
++    "smRoomChoose": "Choose room",
++    "smRoomChooseHelp": "Floor plans from this project",
++    "smCamerasInShot": "Cameras in this shot",
++    "smNextShot": "Next shot",
++    "smSharedDescription": "Shared description",
++    "smNextShotHelp": "Room and cameras stay selected.",
++    "smNoRoom": "Choose a room once to get started.",
++    "smCameraPlacementHelp": "Tap or drag a camera. Adjust its direction directly.",
++    "smShotCameraRemove": "Remove camera from this shot",
++    "smShotCameraRequired": "Keep at least one camera in the shot.",
++    "smShotViews": "Camera views",
++    "smShotList": "Shot list"
+   },
+   "companyTeam": {
+     "leadership": "Founders & leadership"
+--- a/messages/es.json
++++ b/messages/es.json
+@@ -10678,7 +10678,20 @@
+     "smExportTargetChoose": "Elegir carpeta del equipo",
+     "smTransferEmpty": "Todavía no hay transferencias guardadas",
+     "wpTeamTransferNotCommitted": "No se ha transferido. El intento original se ha cerrado de forma segura.",
+-    "wpTeamTransferCommittedReceipt": "Se ha transferido la versión original. El archivo del equipo puede haber cambiado desde entonces."
++    "wpTeamTransferCommittedReceipt": "Se ha transferido la versión original. El archivo del equipo puede haber cambiado desde entonces.",
++    "smPlan": "Planta",
++    "smRoomChoose": "Elegir espacio",
++    "smRoomChooseHelp": "Planos de este proyecto",
++    "smCamerasInShot": "Cámaras en este plano",
++    "smNextShot": "Siguiente plano",
++    "smSharedDescription": "Descripción compartida",
++    "smNextShotHelp": "El espacio y las cámaras siguen seleccionados.",
++    "smNoRoom": "Elige un espacio para empezar.",
++    "smCameraPlacementHelp": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
++    "smShotCameraRemove": "Quitar cámara de este plano",
++    "smShotCameraRequired": "Mantén al menos una cámara en el plano.",
++    "smShotViews": "Vistas de cámara",
++    "smShotList": "Lista de planos"
+   },
+   "companyTeam": {
+     "leadership": "Fundación y dirección"
+--- a/messages/fr.json
++++ b/messages/fr.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "Choisir un dossier d’équipe",
+     "smTransferEmpty": "Aucun transfert enregistré pour le moment",
+     "wpTeamTransferNotCommitted": "Non transféré. La tentative initiale est close en toute sécurité.",
+-    "wpTeamTransferCommittedReceipt": "Version d’origine transférée. Le fichier de l’équipe a pu changer depuis."
++    "wpTeamTransferCommittedReceipt": "Version d’origine transférée. Le fichier de l’équipe a pu changer depuis.",
++    "smPlan": "Plan",
++    "smRoomChoose": "Choisir une pièce",
++    "smRoomChooseHelp": "Plans de ce projet",
++    "smCamerasInShot": "Caméras de ce plan",
++    "smNextShot": "Plan suivant",
++    "smSharedDescription": "Description commune",
++    "smNextShotHelp": "La pièce et les caméras restent sélectionnées.",
++    "smNoRoom": "Choisissez une pièce pour commencer.",
++    "smCameraPlacementHelp": "Touchez ou faites glisser une caméra. Ajustez directement sa direction.",
++    "smShotCameraRemove": "Retirer la caméra de ce plan",
++    "smShotCameraRequired": "Gardez au moins une caméra dans le plan.",
++    "smShotViews": "Vues caméra",
++    "smShotList": "Liste des plans"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/messages/hu.json
++++ b/messages/hu.json
+@@ -10678,7 +10678,20 @@
+     "smExportTargetChoose": "Csapatmappa kiválasztása",
+     "smTransferEmpty": "Még nincsenek mentett átvitelek",
+     "wpTeamTransferNotCommitted": "Nem lett továbbítva. Az eredeti kísérlet biztonságosan lezárult.",
+-    "wpTeamTransferCommittedReceipt": "Az eredeti verzió továbbítva. A csapatfájl azóta megváltozhatott."
++    "wpTeamTransferCommittedReceipt": "Az eredeti verzió továbbítva. A csapatfájl azóta megváltozhatott.",
++    "smPlan": "Alaprajz",
++    "smRoomChoose": "Helyiség választása",
++    "smRoomChooseHelp": "A projekt alaprajzai",
++    "smCamerasInShot": "Kamerák a snittben",
++    "smNextShot": "Következő snitt",
++    "smSharedDescription": "Közös leírás",
++    "smNextShotHelp": "A helyiség és a kamerák kijelölve maradnak.",
++    "smNoRoom": "A kezdéshez válassz egy helyiséget.",
++    "smCameraPlacementHelp": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
++    "smShotCameraRemove": "Kamera eltávolítása ebből a snittből",
++    "smShotCameraRequired": "Legalább egy kamera maradjon a snittben.",
++    "smShotViews": "Kameranézetek",
++    "smShotList": "Snittlista"
+   },
+   "companyTeam": {
+     "leadership": "Alapítók és vezetőség"
+--- a/messages/it.json
++++ b/messages/it.json
+@@ -10678,7 +10678,20 @@
+     "smExportTargetChoose": "Scegli cartella del team",
+     "smTransferEmpty": "Non ci sono ancora trasferimenti salvati",
+     "wpTeamTransferNotCommitted": "Non trasferito. Il tentativo originale è chiuso in modo sicuro.",
+-    "wpTeamTransferCommittedReceipt": "Versione originale trasferita. Il file del team potrebbe essere cambiato nel frattempo."
++    "wpTeamTransferCommittedReceipt": "Versione originale trasferita. Il file del team potrebbe essere cambiato nel frattempo.",
++    "smPlan": "Pianta",
++    "smRoomChoose": "Scegli ambiente",
++    "smRoomChooseHelp": "Planimetrie di questo progetto",
++    "smCamerasInShot": "Camere in questa inquadratura",
++    "smNextShot": "Prossima inquadratura",
++    "smSharedDescription": "Descrizione condivisa",
++    "smNextShotHelp": "Ambiente e camere restano selezionati.",
++    "smNoRoom": "Scegli un ambiente per iniziare.",
++    "smCameraPlacementHelp": "Tocca o trascina una camera. Regolane direttamente la direzione.",
++    "smShotCameraRemove": "Rimuovi camera da questa inquadratura",
++    "smShotCameraRequired": "Mantieni almeno una camera nell’inquadratura.",
++    "smShotViews": "Viste delle camere",
++    "smShotList": "Elenco inquadrature"
+   },
+   "companyTeam": {
+     "leadership": "Fondatori e direzione"
+--- a/messages/ja.json
++++ b/messages/ja.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "チームフォルダを選択",
+     "smTransferEmpty": "保存済みの転送はまだありません",
+     "wpTeamTransferNotCommitted": "転送されていません。元の試行は安全に終了しました。",
+-    "wpTeamTransferCommittedReceipt": "元のバージョンは転送済みです。チームのファイルはその後変更されている可能性があります。"
++    "wpTeamTransferCommittedReceipt": "元のバージョンは転送済みです。チームのファイルはその後変更されている可能性があります。",
++    "smPlan": "平面図",
++    "smRoomChoose": "部屋を選ぶ",
++    "smRoomChooseHelp": "このプロジェクトの平面図",
++    "smCamerasInShot": "このショットのカメラ",
++    "smNextShot": "次のショット",
++    "smSharedDescription": "共通の説明",
++    "smNextShotHelp": "部屋とカメラの選択は引き継がれます。",
++    "smNoRoom": "最初に部屋を選んでください。",
++    "smCameraPlacementHelp": "カメラをタップまたはドラッグし、向きを直接調整できます。",
++    "smShotCameraRemove": "このショットからカメラを外す",
++    "smShotCameraRequired": "ショットには少なくとも1台のカメラを残してください。",
++    "smShotViews": "カメラビュー",
++    "smShotList": "ショットリスト"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/messages/ko.json
++++ b/messages/ko.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "팀 폴더 선택",
+     "smTransferEmpty": "아직 저장된 전송이 없습니다",
+     "wpTeamTransferNotCommitted": "전송되지 않았습니다. 원래 시도는 안전하게 종료되었습니다.",
+-    "wpTeamTransferCommittedReceipt": "원래 버전이 전송되었습니다. 팀 파일은 이후 변경되었을 수 있습니다."
++    "wpTeamTransferCommittedReceipt": "원래 버전이 전송되었습니다. 팀 파일은 이후 변경되었을 수 있습니다.",
++    "smPlan": "평면도",
++    "smRoomChoose": "공간 선택",
++    "smRoomChooseHelp": "이 프로젝트의 평면도",
++    "smCamerasInShot": "이 숏의 카메라",
++    "smNextShot": "다음 숏",
++    "smSharedDescription": "공통 설명",
++    "smNextShotHelp": "공간과 카메라 선택이 유지됩니다.",
++    "smNoRoom": "먼저 공간을 한 번 선택하세요.",
++    "smCameraPlacementHelp": "카메라를 탭하거나 드래그하세요. 방향을 바로 조정할 수 있습니다.",
++    "smShotCameraRemove": "이 숏에서 카메라 제외",
++    "smShotCameraRequired": "숏에 카메라를 한 대 이상 남겨 두세요.",
++    "smShotViews": "카메라 뷰",
++    "smShotList": "숏 목록"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/messages/nl-BE.json
++++ b/messages/nl-BE.json
+@@ -10678,7 +10678,20 @@
+     "smExportTargetChoose": "Teammap kiezen",
+     "smTransferEmpty": "Nog geen opgeslagen overdrachten",
+     "wpTeamTransferNotCommitted": "Niet overgedragen. De oorspronkelijke poging is veilig afgesloten.",
+-    "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd."
++    "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd.",
++    "smPlan": "Grondplan",
++    "smRoomChoose": "Ruimte kiezen",
++    "smRoomChooseHelp": "Grondplannen uit dit project",
++    "smCamerasInShot": "Camera’s in dit shot",
++    "smNextShot": "Volgende shot",
++    "smSharedDescription": "Gemeenschappelijke beschrijving",
++    "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
++    "smNoRoom": "Kies eerst een ruimte.",
++    "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
++    "smShotCameraRemove": "Camera uit dit shot verwijderen",
++    "smShotCameraRequired": "Behoud minstens één camera in het shot.",
++    "smShotViews": "Camerabeelden",
++    "smShotList": "Shotlijst"
+   },
+   "companyTeam": {
+     "leadership": "Oprichters en leiding"
+--- a/messages/nl.json
++++ b/messages/nl.json
+@@ -10678,7 +10678,20 @@
+     "smExportTargetChoose": "Teammap kiezen",
+     "smTransferEmpty": "Nog geen opgeslagen overdrachten",
+     "wpTeamTransferNotCommitted": "Niet overgedragen. De oorspronkelijke poging is veilig afgesloten.",
+-    "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd."
++    "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd.",
++    "smPlan": "Plattegrond",
++    "smRoomChoose": "Ruimte kiezen",
++    "smRoomChooseHelp": "Plattegronden uit dit project",
++    "smCamerasInShot": "Camera’s in dit shot",
++    "smNextShot": "Volgende shot",
++    "smSharedDescription": "Gezamenlijke beschrijving",
++    "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
++    "smNoRoom": "Kies eerst een ruimte.",
++    "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
++    "smShotCameraRemove": "Camera uit dit shot verwijderen",
++    "smShotCameraRequired": "Behoud ten minste één camera in het shot.",
++    "smShotViews": "Camerabeelden",
++    "smShotList": "Shotlijst"
+   },
+   "companyTeam": {
+     "leadership": "Oprichters en leiding"
+--- a/messages/pl.json
++++ b/messages/pl.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "Wybierz folder zespołu",
+     "smTransferEmpty": "Nie ma jeszcze zapisanych przesłań",
+     "wpTeamTransferNotCommitted": "Nie przesłano. Pierwotna próba została bezpiecznie zakończona.",
+-    "wpTeamTransferCommittedReceipt": "Przesłano pierwotną wersję. Plik zespołu mógł się od tego czasu zmienić."
++    "wpTeamTransferCommittedReceipt": "Przesłano pierwotną wersję. Plik zespołu mógł się od tego czasu zmienić.",
++    "smPlan": "Plan",
++    "smRoomChoose": "Wybierz pomieszczenie",
++    "smRoomChooseHelp": "Plany z tego projektu",
++    "smCamerasInShot": "Kamery w tym ujęciu",
++    "smNextShot": "Następne ujęcie",
++    "smSharedDescription": "Wspólny opis",
++    "smNextShotHelp": "Pomieszczenie i kamery pozostają wybrane.",
++    "smNoRoom": "Na początek wybierz pomieszczenie.",
++    "smCameraPlacementHelp": "Dotknij kamery lub ją przeciągnij. Zmień kierunek bezpośrednio.",
++    "smShotCameraRemove": "Usuń kamerę z tego ujęcia",
++    "smShotCameraRequired": "Pozostaw co najmniej jedną kamerę w ujęciu.",
++    "smShotViews": "Widoki kamer",
++    "smShotList": "Lista ujęć"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/messages/pt-PT.json
++++ b/messages/pt-PT.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "Escolher pasta da equipa",
+     "smTransferEmpty": "Ainda não há transferências guardadas",
+     "wpTeamTransferNotCommitted": "Não transferido. A tentativa original foi encerrada em segurança.",
+-    "wpTeamTransferCommittedReceipt": "Versão original transferida. O ficheiro da equipa pode ter sido alterado entretanto."
++    "wpTeamTransferCommittedReceipt": "Versão original transferida. O ficheiro da equipa pode ter sido alterado entretanto.",
++    "smPlan": "Planta",
++    "smRoomChoose": "Escolher espaço",
++    "smRoomChooseHelp": "Plantas deste projeto",
++    "smCamerasInShot": "Câmaras neste plano",
++    "smNextShot": "Próximo plano",
++    "smSharedDescription": "Descrição partilhada",
++    "smNextShotHelp": "O espaço e as câmaras mantêm-se selecionados.",
++    "smNoRoom": "Escolhe um espaço para começar.",
++    "smCameraPlacementHelp": "Toca ou arrasta uma câmara. Ajusta a direção diretamente.",
++    "smShotCameraRemove": "Remover câmara deste plano",
++    "smShotCameraRequired": "Mantém pelo menos uma câmara no plano.",
++    "smShotViews": "Vistas das câmaras",
++    "smShotList": "Lista de planos"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/messages/ru.json
++++ b/messages/ru.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "Выбрать папку команды",
+     "smTransferEmpty": "Пока нет сохранённых передач",
+     "wpTeamTransferNotCommitted": "Не передано. Исходная попытка безопасно завершена.",
+-    "wpTeamTransferCommittedReceipt": "Исходная версия передана. Файл команды с тех пор мог измениться."
++    "wpTeamTransferCommittedReceipt": "Исходная версия передана. Файл команды с тех пор мог измениться.",
++    "smPlan": "План",
++    "smRoomChoose": "Выбрать помещение",
++    "smRoomChooseHelp": "Планы этого проекта",
++    "smCamerasInShot": "Камеры в этом кадре",
++    "smNextShot": "Следующий кадр",
++    "smSharedDescription": "Общее описание",
++    "smNextShotHelp": "Помещение и камеры остаются выбранными.",
++    "smNoRoom": "Сначала выберите помещение.",
++    "smCameraPlacementHelp": "Нажмите на камеру или перетащите её. Направление можно изменить прямо на плане.",
++    "smShotCameraRemove": "Убрать камеру из этого кадра",
++    "smShotCameraRequired": "Оставьте в кадре хотя бы одну камеру.",
++    "smShotViews": "Ракурсы камер",
++    "smShotList": "Список кадров"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/messages/sv.json
++++ b/messages/sv.json
+@@ -10678,7 +10678,20 @@
+     "smExportTargetChoose": "Välj teammapp",
+     "smTransferEmpty": "Inga sparade överföringar ännu",
+     "wpTeamTransferNotCommitted": "Inte överfört. Det ursprungliga försöket har avslutats säkert.",
+-    "wpTeamTransferCommittedReceipt": "Ursprunglig version överförd. Teamfilen kan ha ändrats sedan dess."
++    "wpTeamTransferCommittedReceipt": "Ursprunglig version överförd. Teamfilen kan ha ändrats sedan dess.",
++    "smPlan": "Planritning",
++    "smRoomChoose": "Välj rum",
++    "smRoomChooseHelp": "Planritningar från detta projekt",
++    "smCamerasInShot": "Kameror i tagningen",
++    "smNextShot": "Nästa tagning",
++    "smSharedDescription": "Gemensam beskrivning",
++    "smNextShotHelp": "Rum och kameror förblir valda.",
++    "smNoRoom": "Välj ett rum för att börja.",
++    "smCameraPlacementHelp": "Tryck på eller dra en kamera. Justera riktningen direkt.",
++    "smShotCameraRemove": "Ta bort kameran från den här tagningen",
++    "smShotCameraRequired": "Behåll minst en kamera i tagningen.",
++    "smShotViews": "Kameravyer",
++    "smShotList": "Bildlista"
+   },
+   "companyTeam": {
+     "leadership": "Grundare och ledning"
+--- a/messages/uk.json
++++ b/messages/uk.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "Вибрати папку команди",
+     "smTransferEmpty": "Збережених передавань ще немає",
+     "wpTeamTransferNotCommitted": "Не передано. Початкову спробу безпечно завершено.",
+-    "wpTeamTransferCommittedReceipt": "Початкову версію передано. Файл команди відтоді міг змінитися."
++    "wpTeamTransferCommittedReceipt": "Початкову версію передано. Файл команди відтоді міг змінитися.",
++    "smPlan": "План",
++    "smRoomChoose": "Вибрати приміщення",
++    "smRoomChooseHelp": "Плани цього проєкту",
++    "smCamerasInShot": "Камери в цьому кадрі",
++    "smNextShot": "Наступний кадр",
++    "smSharedDescription": "Спільний опис",
++    "smNextShotHelp": "Приміщення й камери залишаються вибраними.",
++    "smNoRoom": "Спочатку виберіть приміщення.",
++    "smCameraPlacementHelp": "Торкніться камери або перетягніть її. Напрямок можна змінити просто на плані.",
++    "smShotCameraRemove": "Прибрати камеру з цього кадру",
++    "smShotCameraRequired": "Залиште в кадрі щонайменше одну камеру.",
++    "smShotViews": "Ракурси камер",
++    "smShotList": "Список кадрів"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/messages/zh-Hans.json
++++ b/messages/zh-Hans.json
+@@ -14119,7 +14119,20 @@
+     "smExportTargetChoose": "选择团队文件夹",
+     "smTransferEmpty": "暂无已保存的传输",
+     "wpTeamTransferNotCommitted": "未传输。原传输尝试已安全结束。",
+-    "wpTeamTransferCommittedReceipt": "原始版本已传输。团队文件此后可能已更改。"
++    "wpTeamTransferCommittedReceipt": "原始版本已传输。团队文件此后可能已更改。",
++    "smPlan": "平面图",
++    "smRoomChoose": "选择空间",
++    "smRoomChooseHelp": "此项目的平面图",
++    "smCamerasInShot": "此镜头中的摄影机",
++    "smNextShot": "下一个镜头",
++    "smSharedDescription": "共用描述",
++    "smNextShotHelp": "保留所选空间和摄影机。",
++    "smNoRoom": "请先选择一个空间。",
++    "smCameraPlacementHelp": "轻点或拖动摄影机，直接调整朝向。",
++    "smShotCameraRemove": "从此镜头中移除摄影机",
++    "smShotCameraRequired": "镜头中至少保留一台摄影机。",
++    "smShotViews": "摄影机视角",
++    "smShotList": "镜头列表"
+   },
+   "AccountActivity": {
+     "states": {},
+--- a/mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift
++++ b/mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift
+@@ -50,6 +50,8 @@
+     var solarPreview: PlanSunSettings?
+     var choosingSunAnchor = false
+     var onSunAnchor: ((PlanPoint) -> Void)?
++    /// Optional camera-placement mode; nil preserves every existing editor.
++    var onPlacement: ((PlanPoint) -> Void)?
+     var onSketchValidationFailure: (() -> Void)?
+     var onSketch: (([PlanPoint]) -> Void)?
+     var commitEditorState: ((PlanEditorState) -> Void)?
+@@ -65,7 +67,7 @@
+         view.updateEditorState(editorState); view.selectedRoomID=roomSelection?.wrappedValue;view.editingVertices=editingVertices;view.sketching = sketching; view.sketchShape = sketchShape; view.onSketch = onSketch; view.onEditorState = commitEditorState
+         view.sketchSessionID=sketchSessionID;view.sketchSafetyCircle=sketchSafetyCircle;view.pointSketchMode=pointSketchMode
+         view.sketchPointByPoint=sketchPointByPoint;view.onSketchPointCount=onSketchPointCount
+-        view.solarPreview=solarPreview;view.choosingSunAnchor=choosingSunAnchor;view.onSunAnchor=onSunAnchor
++        view.solarPreview=solarPreview;view.choosingSunAnchor=choosingSunAnchor;view.onSunAnchor=onSunAnchor;view.onPlacement=onPlacement
+         view.onSketchValidationFailure=onSketchValidationFailure
+         view.strings = strings
+         view.onViewport = { viewport = $0 }
+@@ -76,7 +78,7 @@
+         view.coordinatesEditorScroll=coordinatesEditorScroll
+         view.accessibilityLabel = strings.text("floorPlan")
+         view.accessibilityHint = strings.text(editorState.sun?.needsAnchorReset(in:editorState) == true ? "planSolarAnchorMissing":choosingSunAnchor ? "planSolarChooseAnchorHelp":"gestureHelp")
+-        view.accessibilityTraits = choosingSunAnchor ? [.image,.button]:.image
++        view.accessibilityTraits = choosingSunAnchor || onPlacement != nil ? [.image,.button]:.image
+         view.refreshSolarDay()
+         view.consumeSketchFinish(sketchFinishRequest)
+         view.setNeedsDisplay()
+@@ -170,6 +172,7 @@
+     var strings: ScannerStrings?
+     var onViewport: ((PlanViewport) -> Void)?
+     var onSelection: ((UUID?) -> Void)?
++    var onPlacement: ((PlanPoint) -> Void)? { didSet { if (oldValue == nil) != (onPlacement == nil) { clearGesture() } } }
+     var onCommit: (([PlanObject]) -> Void)?
+     var onRotatePlan: ((Double) -> Void)?
+     var coordinatesEditorScroll=false
+@@ -413,7 +416,7 @@
+     override func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+         if recognizer === planRotation { return !sketching && onRotatePlan != nil }
+         if recognizer === objectPan {
+-            if choosingSunAnchor || sketching && sketchPointByPoint{return false}
++            if onPlacement != nil || choosingSunAnchor || sketching && sketchPointByPoint{return false}
+             let start = objectDragStart(objectPan)
+             return recognizer.numberOfTouches == 1 && (sketching || templateHit(start) != nil || handle(at:start) != nil || hit(start) != nil || roomHit(start) != nil)
+         }
+@@ -444,6 +447,12 @@
+         if choosingSunAnchor,!sketching,isUserInteractionEnabled,UIApplication.shared.applicationState == .active,editorState.sun != nil {
+             let point=planTransform.world(self.p(p));if point.valid{onSunAnchor?(point)};return
+         }
++        if let onPlacement, !choosingSunAnchor, !sketching, isUserInteractionEnabled,
++           UIApplication.shared.applicationState == .active, sourceID != nil, accountID != nil {
++            let point=planTransform.world(self.p(p))
++            if point.valid { onPlacement(point) }
++            return
++        }
+         if sketching,sketchPointByPoint{appendSketchPoint(p);return}
+         if sketching || handle(at:p) != nil || roomHandle(at:p) != nil {return}
+         if let object=hit(p) {selection=object.id;selectedRoomID=nil}
+@@ -451,6 +460,11 @@
+         onSelection?(selection);onRoomSelection?(selectedRoomID);setNeedsDisplay()
+     }
+     override func accessibilityActivate()->Bool {
++        if let onPlacement,!choosingSunAnchor,!sketching,isUserInteractionEnabled,
++           UIApplication.shared.applicationState == .active,sourceID != nil,accountID != nil {
++            let point=planTransform.world(.init(bounds.midX,bounds.midY));guard point.valid else{return false}
++            onPlacement(point);return true
++        }
+         guard choosingSunAnchor,!sketching,isUserInteractionEnabled,UIApplication.shared.applicationState == .active,
+               sourceID != nil,accountID != nil,editorState.sun != nil else{return super.accessibilityActivate()}
+         let point=planTransform.world(.init(bounds.midX,bounds.midY));guard point.valid else{return false}
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerCamera.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerCamera.swift
+@@ -21,6 +21,7 @@
+     let initial:ShotmakerShot
+     let setups:[ShotmakerSetup]
+     let document:ShotmakerDocument
++    let cameraOnly:Bool
+     @ObservedObject var strings:ScannerStrings
+     let onSave:(ShotmakerShot)async->Bool
+     @Environment(\.dismiss) private var dismiss
+@@ -31,8 +32,8 @@
+     @State private var error=false
+     @State private var panel:Panel?
+     private enum Panel:String,Identifiable {case setup,camera,position,rig,movement,route;var id:String{rawValue}}
+-    init(initial:ShotmakerShot,setups:[ShotmakerSetup],document:ShotmakerDocument,strings:ScannerStrings,onSave:@escaping(ShotmakerShot)async->Bool) {
+-        self.initial=initial;self.setups=setups;self.document=document;self.strings=strings;self.onSave=onSave
++    init(initial:ShotmakerShot,setups:[ShotmakerSetup],document:ShotmakerDocument,cameraOnly:Bool = false,strings:ScannerStrings,onSave:@escaping(ShotmakerShot)async->Bool) {
++        self.initial=initial;self.setups=setups;self.document=document;self.cameraOnly=cameraOnly;self.strings=strings;self.onSave=onSave
+         _shot=State(initialValue:initial)
+         let formatter=NumberFormatter();formatter.locale=Locale(identifier:strings.locale);formatter.maximumFractionDigits=10;formatter.usesGroupingSeparator=false
+         _focal=State(initialValue:initial.cameraSettings?.focalLengthMM.flatMap{formatter.string(from:NSNumber(value:$0))} ?? "")
+@@ -41,6 +42,7 @@
+         NavigationStack {
+             ScrollView {
+                 VStack(alignment:.leading,spacing:14) {
++                    if !cameraOnly {
+                     pair {ShotmakerEntryField(title:strings.text("smNumber"),text:$shot.number);ShotmakerEntryField(title:strings.text("wpContinuityEpisode"),text:$shot.episode)}
+                     pair {ShotmakerEntryField(title:strings.text("wpContinuityScene"),text:$shot.scene);HStack(alignment:.bottom,spacing:0){ShotmakerEntryField(title:strings.text("planCamera"),text:$shot.cameraName);Button{panel = .position}label:{Image(systemName:"camera").frame(width:44,height:44)}.accessibilityLabel(strings.text("smCameraPlan"))}}
+                     if !document.profiles.isEmpty {
+@@ -49,6 +51,7 @@
+                         }
+                     }
+                     ShotmakerEntryField(title:strings.text("wpTemplateFieldDescription"),text:$shot.description)
++                    }
+                     pair {ShotmakerEntryField(title:strings.text("planFilmFocalLength")+" · mm",text:$focal,keyboard:.decimalPad);ShotmakerEntryField(title:strings.text("smSize"),text:$shot.size)}
+                     pair {
+                         quickButton(strings.text("smRig"),value:shot.rig.map{strings.text($0.titleKey)} ?? strings.text("planFilmNotSpecified")){panel = .rig}
+@@ -58,19 +61,20 @@
+                     Button{panel = .route}label:{Label(strings.text("smDrawMovement"),systemImage:"arrow.right").frame(minHeight:44)}
+                     if shot.movementPath != nil {Button(role:.destructive){shot.movementPath=nil}label:{Label(strings.text("smClearPath"),systemImage:"trash").font(.caption).frame(minHeight:44)}}
+                     HStack(spacing:8) {
+-                        Button{panel = .setup}label:{Label(setups.first{$0.id == shot.setupID}?.title ?? strings.text("wpContinuitySetup"),systemImage:"camera").frame(minHeight:44)}
++                        if !cameraOnly {Button{panel = .setup}label:{Label(setups.first{$0.id == shot.setupID}?.title ?? strings.text("wpContinuitySetup"),systemImage:"camera").frame(minHeight:44)}}
+                         Spacer(minLength:0)
+                         Button{panel = .camera}label:{Image(systemName:"slider.horizontal.3").frame(width:44,height:44)}.accessibilityLabel(strings.text("smDetails"))
+                     }
+                     DisclosureGroup(strings.text("wpContinuityNotes")){ShotmakerEntryField(title:strings.text("wpContinuityNotes"),text:$shot.notes)}
+                     if error{Text(strings.text("smInvalid")).font(.footnote).foregroundColor(.red)}
+                 }.padding(16).frame(maxWidth:680).frame(maxWidth:.infinity)
+-            }.scrollDismissesKeyboard(.interactively).workplaceScreenBackground().navigationTitle(strings.text("smNumber")+" "+shot.number).navigationBarTitleDisplayMode(.inline)
++            }.scrollDismissesKeyboard(.interactively).workplaceScreenBackground().navigationTitle(cameraOnly ? strings.text("planCamera")+" "+(document.cameraProfile(for:shot.cameraProfileID)?.name ?? shot.cameraName):strings.text("smNumber")+" "+shot.number).navigationBarTitleDisplayMode(.inline)
+                 .toolbar {
+                     ToolbarItem(placement:.cancellationAction){Button(strings.text("cancel")){dismiss()}.disabled(saving)}
+                     ToolbarItem(placement:.confirmationAction){Button(strings.text("done")){Task{await finish()}}.disabled(saving)}
+                 }
+         }.tint(WorkplaceTheme.accent).interactiveDismissDisabled(true)
++            .accessibilityIdentifier(cameraOnly ? "sm.camera-only.form":"sm.shot.form")
+             .onChange(of:shot.cameraName){value in if let profile=document.cameraProfile(for:shot.cameraProfileID),value != profile.name{shot.cameraProfileID=nil}}
+             .sheet(item:$panel){item in
+                 switch item {
+@@ -82,7 +86,7 @@
+                 }
+                 case .rig:ShotmakerQuickChoice(title:strings.text("smRig"),values:ShotmakerCameraRig.allCases.map{($0,strings.text($0.titleKey))},selected:shot.rig,strings:strings){shot.rig=$0}
+                 case .movement:ShotmakerQuickChoice(title:strings.text("smMovement"),values:ShotmakerMovement.allCases.map{($0,strings.text($0.titleKey))},selected:shot.movementPreset,strings:strings){shot.movementPreset=$0}
+-                case .route:if let record=try? document.renderedPlan(for:shot.setupID){ShotmakerRouteScreen(record:record,initial:shot.movementPath,color:document.cameraProfile(for:shot.cameraProfileID)?.color ?? .blue,strings:strings){shot.movementPath=$0}}
++                case .route:if let record=shotmakerRoutePreview(document:document,shot:shot,logical:cameraOnly){ShotmakerRouteScreen(record:record,initial:shot.movementPath,color:document.cameraProfile(for:shot.cameraProfileID)?.color ?? .blue,strings:strings){shot.movementPath=$0}}
+                 case .position:ShotmakerChoiceScreen(title:strings.text("smCameraPlan"),values:(setups.first{$0.id == shot.setupID}?.cameras ?? []).filter{$0.kind.supportsFilmCameraSettings}.map{($0.id,$0.label.isEmpty ? strings.text("planCamera"):$0.label)},strings:strings,clearAction:{shot.cameraObjectID=nil},onSelect:{id in
+                     shot.cameraObjectID=id
+                     if let profileID=setups.first(where:{$0.id == shot.setupID})?.profileID(for:id),let profile=document.cameraProfile(for:profileID){chooseProfile(profile,positionID:id)}
+@@ -125,6 +129,18 @@
+     }
+ }
+ 
++/// Read-only route context. The route screen draws the active path itself;
++/// keep other views visible without drawing the selected path twice.
++private func shotmakerRoutePreview(document:ShotmakerDocument,shot:ShotmakerShot,logical:Bool)->SavedFloorPlan? {
++    let source:SavedFloorPlan?
++    if logical {source=try? document.renderedLogicalShot(for:shot.id)}else{source=try? document.renderedPlan(for:shot.setupID)}
++    guard let record=source else{return nil}
++    return try? SavedFloorPlan(id:record.id,createdAt:record.createdAt,name:record.name,localProject:record.localProject,
++        plan:record.plan,capturedRoomData:record.capturedRoomData,ownerID:record.ownerID,locationID:record.locationID,
++        locationType:record.locationType,documentDetails:record.documentDetails,revision:record.revision,
++        objects:record.objects.filter{$0.id != shot.motionPathID},rotationDegrees:record.rotationDegrees,editorState:record.editorState)
++}
++
+ @available(iOS 16.0, *)
+ @MainActor private struct ShotmakerCameraDetails:View {
+     @State private var equipment:FilmPlanEquipment?
+@@ -147,72 +163,218 @@
+     let setupID:UUID
+     @ObservedObject var strings:ScannerStrings
+     let onSave:(ShotmakerDocument)async->Bool
++    @State private var saving=false
++    @State private var failed=false
++    @Environment(\.dismiss) private var dismiss
++    var body:some View {
++        NavigationStack {
++            VStack(spacing:8) {
++                ShotmakerCameraEditor(document:$document,setupID:setupID,activeShotID:.constant(nil),strings:strings)
++                if failed {Text(strings.text("smInvalid")).font(.footnote).foregroundColor(.red)}
++            }.padding(16).workplaceScreenBackground()
++                .navigationTitle(strings.text("smCameraPlan")).navigationBarTitleDisplayMode(.inline)
++                .toolbar {
++                    ToolbarItem(placement:.cancellationAction){Button(strings.text("cancel")){dismiss()}.disabled(saving)}
++                    ToolbarItem(placement:.confirmationAction){Button(strings.text("save")){Task{await save()}}.disabled(saving)}
++                }
++        }.tint(WorkplaceTheme.accent).interactiveDismissDisabled(true).disabled(saving)
++    }
++    private func save()async {
++        guard !saving else{return};saving=true
++        failed = !(await onSave(document));saving=false
++        if !failed{dismiss()}
++    }
++}
++
++/// Edits the parent's document draft directly. Persistence/acknowledgement and
++/// the compact Shot/Camera fields belong to the containing document screen.
++/// A nonnil activeShotID is one camera view of a logical multi-camera shot;
++/// nil retains the explicit legacy setup editor used by the old sheet.
++@available(iOS 16.0, *)
++@MainActor struct ShotmakerCameraEditor:View {
++    @Binding var document:ShotmakerDocument
++    let setupID:UUID
++    @Binding var activeShotID:UUID?
++    @ObservedObject var strings:ScannerStrings
++    let onChange:()->Void
++    @Environment(\.horizontalSizeClass) private var widthClass
+     @State private var viewport=PlanViewport()
+     @State private var selection:UUID?
+     @State private var addingProfileID:UUID?
+-    @State private var cameraInspection:PlanObject?
+-    @State private var saving=false
+-    @State private var error=false
+-    @Environment(\.dismiss) private var dismiss
+-    private var setup:ShotmakerSetup? {document.setups.first{$0.id == setupID}}
++    @State private var placing=false
++    @State private var failed=false
++    @State private var panel:Panel?
++    private enum Panel:Identifiable {
++        case details(PlanObject,UUID?),route(UUID)
++        var id:String {switch self{case .details(let object,_):return "camera-"+object.id.uuidString;case .route(let id):return "route-"+id.uuidString}}
++    }
++    init(document:Binding<ShotmakerDocument>,setupID:UUID,activeShotID:Binding<UUID?>,strings:ScannerStrings,onChange:@escaping()->Void = {}) {
++        self._document=document;self.setupID=setupID;self._activeShotID=activeShotID;self.strings=strings;self.onChange=onChange
++        let initialShot=activeShotID.wrappedValue.flatMap{id in document.wrappedValue.shots.first{$0.id == id}}
++        _placing=State(initialValue:initialShot.map{$0.cameraObjectID == nil} ?? false)
++    }
++    private var activeShot:ShotmakerShot? {activeShotID.flatMap{id in document.shots.first{$0.id == id}}}
++    private var logicalShotID:UUID? {activeShotID.flatMap{document.logicalShotRepresentative(for:$0)?.id}}
++    private var needsPlacement:Bool {activeShot.map{$0.cameraObjectID == nil} ?? false}
++    // A per-camera mutation may clone a setup to protect previous shots.
++    private var currentSetupID:UUID {activeShot?.setupID ?? setupID}
++    private var setup:ShotmakerSetup? {document.setups.first{$0.id == currentSetupID}}
++    private var viewportContext:UUID {setup?.baseID ?? currentSetupID}
++    private var cameraMapping:[UUID:UUID] {activeShotID.map{document.logicalShotCameraMapping(for:$0)} ?? [:]}
++    private var record:SavedFloorPlan? {
++        if let activeShotID {return try? document.renderedLogicalShot(for:activeShotID)}
++        return try? document.renderedPlan(for:setupID)
++    }
++    private var editableIDs:Set<UUID> {activeShotID != nil ? Set(cameraMapping.keys):Set(setup?.cameras.map(\.id) ?? [])}
++    private var colors:[UUID:UInt32] {activeShotID.map{document.logicalShotCameraColors(for:$0)} ?? document.cameraColors(for:setupID)}
++    private var badges:[UUID:String] {activeShotID.map{document.logicalShotCameraBadges(for:$0)} ?? document.cameraBadges(for:setupID)}
++    private var selectedObject:PlanObject? {record?.objects.first{$0.id == selection && editableIDs.contains($0.id)}}
+     var body:some View {
+-        NavigationStack {
+-            VStack(spacing:10) {
+-                if !document.profiles.isEmpty {ShotmakerProfileChips(profiles:document.profiles,selected:addingProfileID ?? selection.flatMap{setup?.profileID(for:$0)},strings:strings){profile in
++        VStack(spacing:8) {
++            if activeShotID == nil,!document.profiles.isEmpty {
++                ShotmakerProfileChips(profiles:document.profiles,selected:addingProfileID ?? selection.flatMap{setup?.profileID(for:$0)},strings:strings){profile in
+                     addingProfileID=profile.id
+-                    if let selection {do{try document.assignCameraProfile(profile.id,to:selection,in:setupID)}catch{self.error=true}}
+-                }}
+-                if let setup,let record=try? document.renderedPlan(for:setupID) {
+-                    PlanEditorCanvas(plan:record.plan,objects:record.objects,editorState:record.editorState,rotationDegrees:record.rotationDegrees,
+-                        viewport:$viewport,selection:$selection,strings:strings,editable:true,sourceID:setup.id,accountID:document.ownerID,
+-                        editableObjectIDs:Set(setup.cameras.map(\.id)),objectColors:document.cameraColors(for:setupID),objectBadges:document.cameraBadges(for:setupID),commit:{objects in
+-                            var value=setup;let ids=Set(setup.cameras.map(\.id));value.cameras=objects.filter{ids.contains($0.id)}
+-                            if (try? document.replaceSetup(value)) == nil{error=true}
+-                        })
+-                    HStack(spacing:12) {
+-                        Button{addCamera()}label:{Label(strings.text("smAddCamera"),systemImage:"camera").frame(minHeight:44)}
++                    if let selection {_ = change{try $0.assignCameraProfile(profile.id,to:selection,in:setupID)}}
++                }
++            }
++            if let record,let setup {
++                if activeShotID != nil {
++                    canvas(record:record,setup:setup)
++                        .frame(height:widthClass == .compact ? 240:360)
++                        .clipShape(RoundedRectangle(cornerRadius:14))
++                        .overlay(alignment:.topTrailing){
++                            Button{placing.toggle();failed=false}label:{
++                                Image(systemName:placing ? "xmark":"camera").frame(width:44,height:44)
++                                    .background(.regularMaterial,in:RoundedRectangle(cornerRadius:10))
++                            }.buttonStyle(.plain).foregroundColor(WorkplaceTheme.accent).padding(8)
++                                .accessibilityLabel(strings.text(placing ? "cancel":"smCameraPlan"))
++                                .accessibilityIdentifier("sm.simple.camera.place")
++                        }
++                        .accessibilityIdentifier("sm.simple.plan")
++                }else{
++                    canvas(record:record,setup:setup)
++                        .frame(minHeight:320,idealHeight:400)
++                        .clipShape(RoundedRectangle(cornerRadius:14))
++                        .accessibilityIdentifier("sm.simple.plan")
++                    HStack(spacing:8) {
++                        Button{addLegacyCamera(record:record)}label:{Label(strings.text("smAddCamera"),systemImage:"camera").frame(minHeight:44)}
+                         Spacer(minLength:0)
+-                        Button{duplicateCamera()}label:{Image(systemName:"doc.on.doc").frame(width:44,height:44)}.disabled(selection == nil).accessibilityLabel(strings.text("smCopy"))
+-                        Button{cameraInspection=setup.cameras.first{$0.id == selection}}label:{Image(systemName:"slider.horizontal.3").frame(width:44,height:44)}.disabled(selection == nil).accessibilityLabel(strings.text("smDetails"))
+-                        Button{removeCamera()}label:{Image(systemName:"trash").frame(width:44,height:44)}.disabled(selection == nil).accessibilityLabel(strings.text("wpPermanentDeleteAction"))
+-                    }
+-                    Text(strings.text("gestureHelp")).font(.caption).foregroundColor(WorkplaceTheme.secondary)
+-                    if error{Text(strings.text("smInvalid")).font(.footnote).foregroundColor(.red)}
+-                }
+-            }.padding(16).workplaceScreenBackground().navigationTitle(strings.text("smCameraPlan")).navigationBarTitleDisplayMode(.inline)
+-                .toolbar {
+-                    ToolbarItem(placement:.cancellationAction){Button(strings.text("cancel")){dismiss()}.disabled(saving)}
+-                    ToolbarItem(placement:.confirmationAction){Button(strings.text("save")){Task{saving=true;error = !(await onSave(document));saving=false;if !error{dismiss()}}}.disabled(saving)}
+-                }
+-        }.tint(WorkplaceTheme.accent).interactiveDismissDisabled(true)
+-            .onChange(of:selection){id in addingProfileID=id.flatMap{setup?.profileID(for:$0)}}
+-            .sheet(item:$cameraInspection){camera in ShotmakerCameraObjectForm(initial:camera,strings:strings){updated in
+-                guard var value=self.setup,let i=value.cameras.firstIndex(where:{$0.id == updated.id}) else{return}
+-                value.cameras[i]=updated
+-                do{try document.replaceSetup(value)}catch{self.error=true}
+-            }}
+-    }
+-    private func addCamera() {
++                        Button{duplicateCamera()}label:{Image(systemName:"doc.on.doc").frame(width:44,height:44)}
++                            .disabled(selectedObject == nil).accessibilityLabel(strings.text("smCopy"))
++                        Button{if let object=selectedObject{panel = .details(object,nil)}}label:{Image(systemName:"slider.horizontal.3").frame(width:44,height:44)}
++                            .disabled(selectedObject == nil).accessibilityLabel(strings.text("smDetails"))
++                            .accessibilityIdentifier("sm.simple.camera.details")
++                        Button{removeCamera()}label:{Image(systemName:"trash").frame(width:44,height:44)}
++                            .disabled(selectedObject == nil).accessibilityLabel(strings.text("wpPermanentDeleteAction"))
++                    }.buttonStyle(.plain).foregroundColor(WorkplaceTheme.accent)
++                }
++                if placing {Text(strings.text("smCameraPlacementHelp")).font(.caption).foregroundColor(WorkplaceTheme.secondary).frame(maxWidth:.infinity,alignment:.leading)}
++                else if activeShotID == nil {Text(strings.text("gestureHelp")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
++            }else {Text(strings.text("smInvalid")).font(.footnote).foregroundColor(.red)}
++            if failed {Text(strings.text("smInvalid")).font(.footnote).foregroundColor(.red).accessibilityIdentifier("sm.simple.camera.error")}
++        }
++        .onAppear{placing=needsPlacement;syncSelection()}
++        .onChange(of:activeShotID){_ in placing=needsPlacement;syncSelection()}
++        .onChange(of:needsPlacement){placing=$0}
++        .onChange(of:setupID){_ in placing=needsPlacement;syncSelection()}
++        .onChange(of:viewportContext){_ in placing=needsPlacement;viewport=PlanViewport();syncSelection()}
++        .onChange(of:cameraMapping){_ in syncSelection()}
++        .onChange(of:selection){id in
++            if activeShotID == nil {addingProfileID=id.flatMap{setup?.profileID(for:$0)}}
++            else if !placing,let id,let viewID=cameraMapping[id],viewID != activeShotID {activeShotID=viewID}
++        }
++        .sheet(item:$panel){item in
++            switch item {
++            case .details(let camera,let viewID):
++                ShotmakerCameraObjectForm(initial:camera,strings:strings){updated in
++                    if let viewID {
++                        guard let current=try? document.renderedLogicalShot(for:viewID),current.objects.contains(camera) else{failed=true;return false}
++                        let changed=change{try $0.replaceCameraObject(for:viewID,object:updated)}
++                        syncSelection();return changed
++                    }else{
++                        guard let current=setup,current.cameras.contains(camera),let index=current.cameras.firstIndex(where:{$0.id == updated.id}) else{failed=true;return false}
++                        var value=current;value.cameras[index]=updated
++                        return change{try $0.replaceSetup(value)}
++                    }
++                }
++            case .route(let viewID):
++                if let shot=document.shots.first(where:{$0.id == viewID}),let routeRecord=routeRecord(for:shot) {
++                    ShotmakerRouteScreen(record:routeRecord,initial:shot.movementPath,color:document.cameraProfile(for:shot.cameraProfileID)?.color ?? .blue,strings:strings){path in
++                        guard var current=document.shots.first(where:{$0.id == viewID}),current.movementPath == shot.movementPath else{failed=true;return}
++                        current.movementPath=path
++                        _ = change{try $0.replaceShot(current)}
++                    }
++                }
++            }
++        }
++    }
++    private func canvas(record:SavedFloorPlan,setup:ShotmakerSetup)->some View {
++        let expected=document,viewID=activeShotID,logicalID=logicalShotID,mapping=cameraMapping,allowed=editableIDs
++        return PlanEditorCanvas(plan:record.plan,objects:record.objects,editorState:record.editorState,rotationDegrees:record.rotationDegrees,
++            viewport:$viewport,selection:$selection,strings:strings,editable:true,sourceID:logicalID ?? setup.id,accountID:document.ownerID,
++            editableObjectIDs:allowed,objectColors:colors,objectBadges:badges,
++            onPlacement:placing ? {point in placeCamera(at:point,record:record,expected:expected,viewID:viewID)}:nil,
++            coordinatesEditorScroll:true,commit:{objects in
++                guard document == expected,logicalShotID == logicalID,currentSetupID == setup.id else{failed=true;return}
++                if logicalID != nil {
++                    let changed=objects.filter{object in allowed.contains(object.id) && record.objects.first(where:{$0.id == object.id}) != object}
++                    guard !changed.isEmpty else{return}
++                    guard changed.count == 1,let object=changed.first,let target=mapping[object.id] else{failed=true;return}
++                    _ = change{try $0.replaceCameraObject(for:target,object:object)}
++                    syncSelection()
++                }else{
++                    var value=setup;value.cameras=objects.filter{allowed.contains($0.id)}
++                    _ = change{try $0.replaceSetup(value)}
++                }
++            })
++    }
++    @discardableResult private func change(_ edit:(inout ShotmakerDocument)throws->Void)->Bool {
++        var next=document
++        do{try edit(&next);guard next.valid else{throw PlanError.invalidArchive};if next != document{document=next;onChange()};failed=false;return true}
++        catch{failed=true;return false}
++    }
++    private func syncSelection() {
++        if let activeShotID {selection=cameraMapping.first(where:{$0.value == activeShotID})?.key}
++        else if let selection,setup?.cameras.contains(where:{$0.id == selection}) != true {self.selection=nil}
++    }
++    private func placeCamera(at point:PlanPoint,record:SavedFloorPlan,expected:ShotmakerDocument,viewID:UUID?) {
++        guard point.valid,document == expected,activeShotID == viewID else{placing=false;failed=true;return}
++        if let viewID,let shot=document.shots.first(where:{$0.id == viewID}) {
++            let existingID=cameraMapping.first(where:{$0.value == viewID})?.key
++            var camera=existingID.flatMap{id in record.objects.first{$0.id == id}} ?? PlanObject(kind:.camera,center:point)
++            camera.center=point
++            if camera.label.isEmpty{camera.label=document.cameraProfile(for:shot.cameraProfileID)?.name ?? shot.cameraName}
++            if let settings=shot.cameraSettings {var equipment=camera.filmEquipment ?? .init();equipment.camera=settings;camera.filmEquipment=equipment}
++            if change({try $0.replaceCameraObject(for:viewID,object:camera)}){placing=false;syncSelection()}
++        }else if viewID == nil {
++            addCamera(at:point)
++        }else{placing=false;failed=true}
++    }
++    private func addLegacyCamera(record:SavedFloorPlan) {
++        let points=record.plan.drawingPoints()+record.editorState.roomPoints
++        let center=PlanPoint(((points.map(\.x).min() ?? 0)+(points.map(\.x).max() ?? 0))/2,
++                             ((points.map(\.z).min() ?? 0)+(points.map(\.z).max() ?? 0))/2)
++        addCamera(at:center)
++    }
++    private func addCamera(at point:PlanPoint) {
+         guard var value=setup else{return}
+-        let record=try? document.renderedPlan(for:setupID)
+-        let points=(record?.plan.drawingPoints() ?? [])+(record?.editorState.roomPoints ?? [])
+-        let center=PlanPoint(((points.map(\.x).min() ?? 0)+(points.map(\.x).max() ?? 0))/2,((points.map(\.z).min() ?? 0)+(points.map(\.z).max() ?? 0))/2)
+         let profile=document.cameraProfile(for:addingProfileID) ?? document.profiles.first
+-        var camera=PlanObject(kind:.camera,center:center);camera.label=profile?.name ?? nextCameraLabel(value)
++        var camera=PlanObject(kind:.camera,center:point);camera.label=profile?.name ?? nextCameraLabel(value)
+         if let settings=profile?.defaultSettings{camera.filmEquipment = .init(camera:settings)}
+         value.cameras.append(camera)
+-        do{try document.replaceSetup(value);if let profile{try document.assignCameraProfile(profile.id,to:camera.id,in:setupID)};selection=camera.id}catch{self.error=true}
++        if change({next in try next.replaceSetup(value);if let profile{try next.assignCameraProfile(profile.id,to:camera.id,in:setupID)}}){selection=camera.id;placing=false}
+     }
+     private func duplicateCamera() {
+-        guard var value=setup,var camera=value.cameras.first(where:{$0.id == selection}) else{return}
++        guard activeShotID == nil,var value=setup,var camera=selectedObject else{return}
+         let profileID=value.profileID(for:camera.id)
+         camera.id=UUID();camera.sourceID=nil;camera.label=document.cameraProfile(for:profileID)?.name ?? nextCameraLabel(value);camera.center = .init(camera.center.x+0.2,camera.center.z+0.2);value.cameras.append(camera)
+-        do{try document.replaceSetup(value);if let profileID{try document.assignCameraProfile(profileID,to:camera.id,in:setupID)};selection=camera.id}catch{self.error=true}
++        if change({next in try next.replaceSetup(value);if let profileID{try next.assignCameraProfile(profileID,to:camera.id,in:setupID)}}){selection=camera.id}
+     }
+     private func removeCamera() {
+-        guard var value=setup else{return};value.cameras.removeAll{$0.id == selection}
+-        do{try document.replaceSetup(value);selection=nil}catch{self.error=true}
+-    }
++        guard activeShotID == nil,var value=setup else{return};value.cameras.removeAll{$0.id == selection}
++        if change({try $0.replaceSetup(value)}){selection=nil}
++    }
++    private func routeRecord(for shot:ShotmakerShot)->SavedFloorPlan? {shotmakerRoutePreview(document:document,shot:shot,logical:true)}
+     private func nextCameraLabel(_ setup:ShotmakerSetup)->String {
+         let labels=Set(setup.cameras.map(\.label));var n=1
+         while labels.contains(String(n)){n += 1};return String(n)
+@@ -223,14 +385,14 @@
+ @MainActor private struct ShotmakerCameraObjectForm:View {
+     let initial:PlanObject
+     @ObservedObject var strings:ScannerStrings
+-    let onSave:(PlanObject)->Void
++    let onSave:(PlanObject)->Bool
+     @State private var label:String
+     @State private var fov:String
+     @State private var equipment:FilmPlanEquipment?
+     @State private var valid=true
+     @State private var failed=false
+     @Environment(\.dismiss) private var dismiss
+-    init(initial:PlanObject,strings:ScannerStrings,onSave:@escaping(PlanObject)->Void) {
++    init(initial:PlanObject,strings:ScannerStrings,onSave:@escaping(PlanObject)->Bool) {
+         self.initial=initial;self.strings=strings;self.onSave=onSave
+         _label=State(initialValue:initial.label);_fov=State(initialValue:strings.number(initial.fieldOfView));_equipment=State(initialValue:initial.filmEquipment)
+     }
+@@ -246,7 +408,7 @@
+     private func save() {
+         var value=initial;value.label=label;value.filmEquipment=equipment
+         if fov != strings.number(initial.fieldOfView) {guard let angle=strings.parseNumber(fov),(1...179).contains(angle) else{failed=true;return};value.fieldOfView=angle}
+-        guard value.valid else{failed=true;return};onSave(value);dismiss()
++        guard value.valid else{failed=true;return};failed = !onSave(value);if !failed{dismiss()}
+     }
+ }
+ 
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExport.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExport.swift
+@@ -54,12 +54,26 @@
+ 
+ @available(iOS 16.0, *)
+ @MainActor enum WorkplaceShotmakerExporter {
++    /// Projection only. Selection and payload identity retain the exact raw
++    /// camera-view IDs. A partial legacy choice must never widen to its group.
++    static func selectedCameraViewGroups(document:ShotmakerDocument,selection:ShotmakerExportSelection)throws->[[ShotmakerShot]] {
++        try document.validate();try selection.validate(in:document)
++        let selected=Set(selection.shotIDs);var used=Set<UUID>(),result:[[ShotmakerShot]]=[]
++        for id in selection.shotIDs where !used.contains(id) {
++            guard let shot=document.shots.first(where:{$0.id==id}) else{throw PlanError.invalidArchive}
++            let members=document.cameraViews(for:id)
++            let group=members.count>1 && members.allSatisfy({selected.contains($0.id)}) ? members:[shot]
++            result.append(group);used.formUnion(group.map(\.id))
++        }
++        return result
++    }
+     /// UI passes the already-saved document and its confirmed library revision.
+     /// PDF creation has no filesystem, provider or server side effects.
+     static func prepare(document:ShotmakerDocument,libraryRevision:Int,projectName:String,strings:ScannerStrings,selection:ShotmakerExportSelection)throws->ShotmakerExportPayload {
+         try document.validate();try selection.validate(in:document)
+         let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys]
+         let sourceHash=ShotmakerExportPayload.hash(try encoder.encode(document))
++        let selectedGroups=try selectedCameraViewGroups(document:document,selection:selection)
+         let page=CGRect(x:0,y:0,width:595,height:842),margin:CGFloat=32,bottom:CGFloat=797
+         let format=UIGraphicsPDFRendererFormat()
+         format.documentInfo=[kCGPDFContextTitle as String:document.title,kCGPDFContextCreator as String:"CineGenius Shotmaker"]
+@@ -148,10 +162,12 @@
+                 }
+                 if settings.fovMode != nil{paragraph(strings.text("sensorApproximation"),size:8)}
+             }
+-            func diagram(_ setupID:UUID,_ shotID:UUID?)throws {
++            func diagram(_ setupID:UUID,_ shotID:UUID?,logical:Bool=false)throws {
+                 if y+420>bottom{nextPage()}
+                 guard failure==nil else{throw PlanError.invalidArchive}
+-                let record=try document.renderedPlan(for:setupID,shotID:shotID)
++                let record:SavedFloorPlan
++                if logical,let shotID {record=try document.renderedLogicalShot(for:shotID)}
++                else{record=try document.renderedPlan(for:setupID,shotID:shotID)}
+                 let objects=record.objects.filter{!$0.isHidden},frame=CGRect(x:margin,y:y,width:page.width-2*margin,height:420)
+                 let context=renderer.cgContext;context.saveGState()
+                 context.setFillColor(UIColor.white.cgColor);context.fill(frame);context.clip(to:frame)
+@@ -163,7 +179,9 @@
+                     context.setStrokeColor(PlanLineStyle.pdfColor(segment.kind).cgColor);context.setLineWidth(segment.kind == .wall ? 2:1)
+                     context.setLineDash(phase:0,lengths:PlanLineStyle.dash(segment.kind));context.move(to:projection.point(segment.start));context.addLine(to:projection.point(segment.end));context.strokePath()
+                 };context.setLineDash(phase:0,lengths:[])
+-                let colors=document.cameraColors(for:setupID,shotID:shotID),badges=document.cameraBadges(for:setupID,shotID:shotID)
++                let colors:[UUID:UInt32],badges:[UUID:String]
++                if logical,let shotID {colors=document.logicalShotCameraColors(for:shotID);badges=document.logicalShotCameraBadges(for:shotID)}
++                else{colors=document.cameraColors(for:setupID,shotID:shotID);badges=document.cameraBadges(for:setupID,shotID:shotID)}
+                 for (i,object) in objects.enumerated() {
+                     let tint=colors[object.id].map{UIColor(red:CGFloat(($0>>16)&255)/255,green:CGFloat(($0>>8)&255)/255,blue:CGFloat($0&255)/255,alpha:1)}
+                     PlanObjectDrawing.draw(object,number:i+1,context:context,point:projection.point,dark:false,tint:tint,badge:badges[object.id])
+@@ -173,8 +191,28 @@
+             for id in selection.setupIDs where failure==nil {
+                 do {nextPage();guard failure==nil else{break};paragraph(document.setups.first{$0.id==id}!.title,bold:true,size:13);try diagram(id,nil)}catch{failure=error}
+             }
+-            for id in selection.shotIDs where failure==nil {
+-                guard let shot=document.shots.first(where:{$0.id==id}) else{failure=PlanError.invalidArchive;break}
++            for views in selectedGroups where failure==nil {
++                guard let shot=views.first else{failure=PlanError.invalidArchive;break}
++                if views.count>1 {
++                    nextPage();guard failure==nil else{break}
++                    paragraph(strings.text("smNumber")+": "+shot.number,bold:true,size:13)
++                    let commonEpisode=views.allSatisfy{$0.episode==shot.episode},commonScene=views.allSatisfy{$0.scene==shot.scene},commonDescription=views.allSatisfy{$0.description==shot.description}
++                    if commonEpisode,!shot.episode.isEmpty{paragraph(strings.text("wpContinuityEpisode")+": "+shot.episode)}
++                    if commonScene,!shot.scene.isEmpty{paragraph(strings.text("wpContinuityScene")+": "+shot.scene)}
++                    if commonDescription{paragraph(shot.description)}
++                    do {try diagram(shot.setupID,shot.id,logical:true)}catch{failure=error;break}
++                    for view in views where failure==nil {
++                        let camera=document.cameraProfile(for:view.cameraProfileID)?.name ?? view.cameraName
++                        let detailNumber=view.number==shot.number ? "":" · "+strings.text("smNumber")+": "+view.number
++                        paragraph(strings.text("planCamera")+": "+camera+detailNumber,bold:true,size:11)
++                        let movement=combined([view.movementPreset.map{strings.text($0.titleKey)} ?? "",view.movement])
++                        for (key,value) in [("wpContinuityEpisode",commonEpisode ? "":view.episode),("wpContinuityScene",commonScene ? "":view.scene),("smSize",view.size),("smRig",view.rig.map{strings.text($0.titleKey)} ?? ""),("smMovement",movement)] where !value.isEmpty {paragraph(strings.text(key)+": "+value)}
++                        if let settings=actualCameraSettings(view){cameraSummary(settings)}
++                        if !commonDescription{paragraph(view.description)}
++                        if !view.notes.isEmpty{paragraph(strings.text("wpContinuityNotes")+": "+view.notes)}
++                    }
++                    continue
++                }
+                 nextPage();guard failure==nil else{break}
+                 paragraph(strings.text("smNumber")+": "+shot.number,bold:true,size:13)
+                 let camera=document.cameraProfile(for:shot.cameraProfileID)?.name ?? shot.cameraName
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift
+@@ -20,7 +20,6 @@
+     @StateObject private var transfers:WorkplaceShotmakerTransferCoordinator
+     @State private var selectedSetups:Set<UUID>
+     @State private var selectedShots:Set<UUID> = []
+-    @State private var expandedSetups:Set<UUID>
+     @State private var prepared:ShotmakerExportPayload?
+     @State private var preparedSource:ShotmakerDocument?
+     @State private var destination:ShotmakerTeamDestination?
+@@ -37,12 +36,13 @@
+         case preview(ShotmakerExportPayload),share(ShotmakerExportPayload),target
+         var id:String {switch self{case .preview(let p):return "preview-"+p.digest;case .share(let p):return "share-"+p.digest;case .target:return "target"}}
+     }
+-    init(document:ShotmakerDocument,libraryRevision:Int,activeSetupID:UUID,project:WorkplaceLocalProject,accountID:String,strings:ScannerStrings,isCurrent:@escaping @MainActor()->Bool,onSaveDestination:@escaping(ShotmakerTeamDestination)async->Bool) {
++    init(document:ShotmakerDocument,libraryRevision:Int,activeSetupID:UUID,project:WorkplaceLocalProject,accountID:String,strings:ScannerStrings,isCurrent:@escaping @MainActor()->Bool,initialShotID:UUID?=nil,onSaveDestination:@escaping(ShotmakerTeamDestination)async->Bool) {
+         self.document=document;self.libraryRevision=libraryRevision;self.activeSetupID=activeSetupID
+         self.project=project;self.accountID=accountID;self.strings=strings;self.isCurrent=isCurrent;self.onSaveDestination=onSaveDestination
+         _transfers=StateObject(wrappedValue:.init(project:project,accountID:accountID,isCurrent:isCurrent))
+-        let initial=document.setups.contains{$0.id == activeSetupID} ? Set([activeSetupID]):Set<UUID>()
+-        _selectedSetups=State(initialValue:initial);_expandedSetups=State(initialValue:initial)
++        let initial=initialShotID == nil && document.setups.contains{$0.id == activeSetupID} ? Set([activeSetupID]):Set<UUID>()
++        _selectedSetups=State(initialValue:initial)
++        _selectedShots=State(initialValue:Set(initialShotID.map{document.cameraViews(for:$0).map(\.id)} ?? []))
+         _destination=State(initialValue:document.teamDestination.flatMap{$0.valid && $0.accountID == accountID ? $0:nil})
+     }
+     private var selection:ShotmakerExportSelection {
+@@ -65,7 +65,7 @@
+             List {
+                 Section {
+                     Text(strings.text(prepared == nil ? "smExportHelp":"smExportPreparedHelp")).font(.footnote).foregroundColor(WorkplaceTheme.secondary)
+-                    counts(prepared?.selection ?? selection)
++                    counts(prepared?.selection ?? selection,source:preparedSource ?? document)
+                     if prepared == nil{Text(strings.text("smExportSelectionLimits")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
+                 }
+                 if let payload=prepared {preparedSection(payload)}else{selectionSections}
+@@ -109,19 +109,13 @@
+             }
+         }
+         Section(strings.text("smExportShots")) {
+-            ForEach(document.setups){setup in
+-                let shots=document.shots.filter{$0.setupID == setup.id}
+-                if !shots.isEmpty {
+-                    DisclosureGroup(isExpanded:Binding(get:{expandedSetups.contains(setup.id)},set:{if $0{expandedSetups.insert(setup.id)}else{expandedSetups.remove(setup.id)}})){
+-                        ForEach(shots){shot in
+-                            Button {
+-                                if selectedShots.contains(shot.id){selectedShots.remove(shot.id)}else{selectedShots.insert(shot.id)}
+-                                failed=false
+-                            }label:{HStack(alignment:.top,spacing:10){checkmark(selectedShots.contains(shot.id));shotDescription(shot)}.frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())}
+-                                .buttonStyle(.plain).disabled(!editing || !canAct()).accessibilityAddTraits(selectedShots.contains(shot.id) ? .isSelected:[])
+-                        }
+-                    }label:{Text(setup.title).foregroundColor(WorkplaceTheme.ink).frame(minHeight:44)}
+-                }
++            ForEach(document.logicalShots){shot in
++                let ids=Set(document.cameraViews(for:shot.id).map(\.id)),chosen=Set(document.cameraViews(for:shot.id).map(\.id)).isSubset(of:selectedShots)
++                Button {
++                    if chosen{selectedShots.subtract(ids)}else{selectedShots.formUnion(ids)}
++                    failed=false
++                }label:{HStack(alignment:.top,spacing:10){checkmark(chosen);cameraGroupDescription(document.cameraViews(for:shot.id),source:document)}.frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())}
++                    .buttonStyle(.plain).disabled(!editing || !canAct() || ids.isEmpty).accessibilityAddTraits(chosen ? .isSelected:[])
+             }
+         }
+         Section {
+@@ -138,7 +132,8 @@
+             Text(payload.name).font(.caption).foregroundColor(WorkplaceTheme.secondary).textSelection(.enabled)
+             Text(strings.text("smTransferRevision",["revision":String(payload.libraryRevision)])).font(.caption).foregroundColor(WorkplaceTheme.secondary)
+             ForEach(source.setups.filter{payload.selection.setupIDs.contains($0.id)}){setup in Label(setup.title,systemImage:"square.stack").fixedSize(horizontal:false,vertical:true)}
+-            ForEach(source.shots.filter{payload.selection.shotIDs.contains($0.id)}){shot in shotDescription(shot,source:source)}
++            let groups=(try? WorkplaceShotmakerExporter.selectedCameraViewGroups(document:source,selection:payload.selection)) ?? []
++            ForEach(groups.indices,id:\.self){index in cameraGroupDescription(groups[index],source:source)}
+             Button{panel = .preview(payload)}label:{Label(strings.text("smExportPreview"),systemImage:"doc.text.magnifyingglass").frame(minHeight:44)}.disabled(!canAct())
+             Button{panel = .share(payload)}label:{Label(strings.text("smExportShare"),systemImage:"square.and.arrow.up").frame(minHeight:44)}.disabled(!canAct())
+             Button{prepared=nil;preparedSource=nil;failed=false}label:{Label(strings.text("smExportChangeSelection"),systemImage:"checklist").frame(minHeight:44)}.disabled(transfers.running || !canAct())
+@@ -160,8 +155,9 @@
+     private func jobRow(_ job:ShotmakerTransferJob)->some View {
+         ShotmakerStoredTransferRow(job:job,strings:strings,busy:transfers.running || previewing != nil,allowed:canAct(),onPreview:{preview(job.id)},onRetry:{Task{guard canAct() else{return};await transfers.retry(jobID:job.id)}},onDiscard:{removing=job.id})
+     }
+-    private func counts(_ value:ShotmakerExportSelection)->some View {
+-        Text(strings.text("smExportSetups")+": "+String(value.setupIDs.count)+" · "+strings.text("smExportShots")+": "+String(value.shotIDs.count))
++    private func counts(_ value:ShotmakerExportSelection,source:ShotmakerDocument)->some View {
++        let count=(try? WorkplaceShotmakerExporter.selectedCameraViewGroups(document:source,selection:value).count) ?? value.shotIDs.count
++        return Text(strings.text("smExportSetups")+": "+String(value.setupIDs.count)+" · "+strings.text("smExportShots")+": "+String(count))
+             .font(.caption).foregroundColor(WorkplaceTheme.secondary).fixedSize(horizontal:false,vertical:true)
+     }
+     private func checkRow(_ title:String,selected:Bool,action:@escaping()->Void)->some View {
+@@ -182,6 +178,26 @@
+             let context=[shot.episode.isEmpty ? "":strings.text("wpContinuityEpisode")+" "+shot.episode,shot.scene.isEmpty ? "":strings.text("wpContinuityScene")+" "+shot.scene].filter{!$0.isEmpty}.joined(separator:" · ")
+             if !context.isEmpty{Text(context).font(.caption).foregroundColor(WorkplaceTheme.secondary).fixedSize(horizontal:false,vertical:true)}
+         }.frame(maxWidth:.infinity,alignment:.leading)
++    }
++    @ViewBuilder private func cameraGroupDescription(_ views:[ShotmakerShot],source:ShotmakerDocument)->some View {
++        if let first=views.first {
++            if views.count==1 {shotDescription(first,source:source)}
++            else {
++                VStack(alignment:.leading,spacing:4){
++                    Text(strings.text("smNumber")+" "+first.number).font(.subheadline.weight(.medium)).foregroundColor(WorkplaceTheme.ink)
++                    ForEach(views){view in
++                        let profile=source.cameraProfile(for:view.cameraProfileID),name=source.cameraProfile(for:view.cameraProfileID)?.name ?? view.cameraName
++                        HStack(alignment:.firstTextBaseline,spacing:6){
++                            if let profile{Circle().fill(profile.color.swiftUIColor).frame(width:10,height:10).overlay(Circle().stroke(WorkplaceTheme.ink.opacity(0.6),lineWidth:1))}
++                            Text(strings.text("planCamera")+" "+name).fixedSize(horizontal:false,vertical:true)
++                            if let focal=view.cameraSettings?.focalLengthMM{Text(strings.number(focal)+" mm").fixedSize(horizontal:false,vertical:true)}
++                        }.font(.caption).foregroundColor(WorkplaceTheme.secondary)
++                    }
++                    let context=[first.episode.isEmpty ? "":strings.text("wpContinuityEpisode")+" "+first.episode,first.scene.isEmpty ? "":strings.text("wpContinuityScene")+" "+first.scene].filter{!$0.isEmpty}.joined(separator:" · ")
++                    if !context.isEmpty{Text(context).font(.caption).foregroundColor(WorkplaceTheme.secondary).fixedSize(horizontal:false,vertical:true)}
++                }.frame(maxWidth:.infinity,alignment:.leading)
++            }
++        }
+     }
+     private func targetName(_ target:ShotmakerTeamDestination)->String {
+         let value=[target.teamName,target.folderName].filter{!$0.isEmpty}.joined(separator:" / ")
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift
+@@ -27,7 +27,7 @@
+                             NavigationLink {ShotmakerDocumentScreen(initial:document,controller:controller,strings:strings)} label:{
+                                 HStack(spacing:12) {
+                                     Image(systemName:"list.bullet").foregroundColor(WorkplaceTheme.accent).frame(width:24)
+-                                    VStack(alignment:.leading,spacing:4){Text(document.title).font(.headline);Text("\(document.shots.count) "+strings.text("planShots")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
++                                    VStack(alignment:.leading,spacing:4){Text(document.title).font(.headline);Text("\(document.logicalShots.count) "+strings.text("planShots")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
+                                     Spacer(minLength:0);Image(systemName:"chevron.right").font(.caption)
+                                 }.frame(maxWidth:.infinity,minHeight:54,alignment:.leading).contentShape(Rectangle())
+                             }.buttonStyle(.plain)
+@@ -67,179 +67,506 @@
+ }
+ 
+ @available(iOS 16.0, *)
+-@MainActor private struct ShotmakerDocumentScreen:View {
+-    let initial:ShotmakerDocument
+-    @ObservedObject var controller:WorkplaceShotmakerController
+-    @ObservedObject var strings:ScannerStrings
++@MainActor private struct ShotmakerDocumentScreen: View {
++    let initial: ShotmakerDocument
++    @ObservedObject var controller: WorkplaceShotmakerController
++    @ObservedObject var strings: ScannerStrings
+     @Environment(\.dismiss) private var dismiss
+-    @State private var document:ShotmakerDocument
+-    @State private var persistedDocument:ShotmakerDocument
+-    @State private var activeSetupID:UUID
++    @Environment(\.scenePhase) private var phase
+     @Environment(\.dynamicTypeSize) private var typeSize
+-    @State private var compare=false
+-    @State private var panel:Panel?
+-    @State private var editingFloor=false
+-    @State private var choosingCreatedFloor=false
+-    @State private var createFloorAfterChoice=false
+-    @State private var dirty=false
+-    @State private var showLeave=false
+-    @State private var deletingShot:UUID?
+-    private enum Panel:Identifiable {
+-        case shot(ShotmakerShot),floor,setup,rename,map,cameras,teams,group(UUID),export
+-        var id:String{switch self{case .shot(let s):return s.id.uuidString;case .floor:return "floor";case .setup:return "setup";case .rename:return "rename";case .map:return "map";case .cameras:return "cameras";case .teams:return "teams";case .group(let id):return "group-"+id.uuidString;case .export:return "export"}}
+-    }
+-    init(initial:ShotmakerDocument,controller:WorkplaceShotmakerController,strings:ScannerStrings) {
+-        self.initial=initial;self.controller=controller;self.strings=strings
+-        _document=State(initialValue:initial);_persistedDocument=State(initialValue:initial);_activeSetupID=State(initialValue:initial.setups[0].id)
+-    }
+-    private var setup:ShotmakerSetup {document.setups.first{$0.id == activeSetupID} ?? document.setups[0]}
+-    private var base:ShotmakerBase? {setup.baseID.flatMap{id in document.bases.first{$0.id == id}}}
+-    var body:some View {
++    @State private var document: ShotmakerDocument
++    @State private var persistedDocument: ShotmakerDocument
++    @State private var activeSetupID: UUID
++    @State private var activeShotID: UUID?
++    @State private var showingList = false
++    @State private var compare = false
++    @State private var panel: Panel?
++    @State private var panelBaseline: ShotmakerDocument?
++    @State private var editingFloor = false
++    @State private var choosingCreatedFloor = false
++    @State private var createFloorAfterChoice = false
++    @State private var working = false
++    @State private var dirty = false
++    @State private var saveFailed = false
++    @State private var showLeave = false
++    @State private var deletingShot: UUID?
++    @State private var debounce: Task<Void,Never>?
++    // This task is independent of the cancellable debounce timer. Once an
++    // archive commit starts, another keystroke cannot cancel its acknowledgement.
++    @State private var commitTask: Task<Bool,Never>?
++    private enum Panel: Identifiable {
++        case shot(ShotmakerShot), shared(UUID), floor, setup, rename, map, cameras, teams, group(UUID), export
++        var id: String {
++            switch self {
++            case .shot(let shot): return "camera-"+shot.id.uuidString
++            case .shared(let id): return "shared-"+id.uuidString
++            case .group(let id): return "group-"+id.uuidString
++            case .floor: return "floor"
++            case .setup: return "setup"
++            case .rename: return "rename"
++            case .map: return "map"
++            case .cameras: return "cameras"
++            case .teams: return "teams"
++            case .export: return "export"
++            }
++        }
++    }
++    init(initial: ShotmakerDocument, controller: WorkplaceShotmakerController, strings: ScannerStrings) {
++        self.initial=initial; self.controller=controller; self.strings=strings
++        _document=State(initialValue:initial); _persistedDocument=State(initialValue:initial)
++        _activeShotID=State(initialValue:initial.logicalShots.first?.id)
++        _activeSetupID=State(initialValue:initial.logicalShots.first?.setupID ?? initial.setups[0].id)
++    }
++    private var activeShot: ShotmakerShot? { document.shots.first{$0.id == activeShotID} }
++    private var representative: ShotmakerShot? { activeShotID.flatMap{document.logicalShotRepresentative(for:$0)} }
++    private var setup: ShotmakerSetup { document.setups.first{$0.id == activeShot?.setupID} ?? document.setups.first{$0.id == activeSetupID} ?? document.setups[0] }
++    private var base: ShotmakerBase? { setup.baseID.flatMap{id in document.bases.first{$0.id == id}} }
++    private var cameraViews: [ShotmakerShot] { activeShotID.map{document.cameraViews(for:$0)} ?? [] }
++    private var usable: Bool { controller.ready && controller.callerMatches && phase == .active }
++
++    var body: some View {
+         ScrollView {
+             VStack(alignment:.leading,spacing:12) {
+-                if controller.callerMatches {
+-                    setupBar
+-                    HStack(spacing:10){
+-                        Button{panel = .cameras}label:{Label(strings.text("smCameras"),systemImage:"camera").frame(minHeight:44)}
+-                        Spacer(minLength:0)
+-                        Button{panel = .teams}label:{Label(document.teamDestination.map{[$0.teamName,$0.folderName].filter{!$0.isEmpty}.joined(separator:" / ")} ?? strings.text("smTeamTarget"),systemImage:"folder").lineLimit(2).frame(minHeight:44)}
+-                    }.font(.subheadline)
+-                    HStack(spacing:8) {
+-                        Button{panel = .floor}label:{Label(base?.snapshot.name ?? strings.text("smImportFloor"),systemImage:"square.dashed").lineLimit(1).frame(minHeight:44)}
+-                        Spacer(minLength:0)
+-                        if base != nil {Button{Task{if dirty {guard await save() else{return}};editingFloor=true}}label:{Image(systemName:"pencil").frame(width:44,height:44)}.accessibilityLabel(strings.text("smEditFloor"))}
+-                    }.font(.subheadline)
+-                    if let base {
+-                        HStack(spacing:8){
+-                            Text(strings.text("smFloorHelp")).font(.caption).foregroundColor(WorkplaceTheme.secondary)
+-                            Button{Task{await refresh(base.id)}}label:{Image(systemName:"arrow.clockwise").frame(width:44,height:44)}.accessibilityLabel(strings.text("smRefreshFloor"))
+-                        }
++                if controller.ready && controller.callerMatches {
++                    if base == nil { roomChoices }
++                    else {
++                        roomHeader
++                        HStack(spacing:4) {
++                            workspaceTab("smPlan",list:false)
++                            workspaceTab("smShotList",list:true)
++                        }.padding(4).background(WorkplaceTheme.ink.opacity(0.08),in:RoundedRectangle(cornerRadius:12))
++                            .accessibilityIdentifier("wp.shotmaker.workspace-mode")
++                        if showingList { shotList }
++                        else { planEditor }
+                     }
+-                    HStack(spacing:10) {
+-                        Picker(strings.text("planShots"),selection:$compare){Label(strings.text("smList"),systemImage:"list.bullet").tag(false);Label(strings.text("smCompare"),systemImage:"square.grid.2x2").tag(true)}.pickerStyle(.segmented)
+-                        Button{newShot()}label:{Image(systemName:"plus").frame(width:44,height:44)}.accessibilityLabel(strings.text("planAddShot")).accessibilityIdentifier("wp.shotmaker.add-shot")
++                    if let key=controller.noticeKey {
++                        Text(strings.text(key)).font(.footnote).foregroundColor(.red)
+                     }
+-                    if document.shots.isEmpty {Text(strings.text("smNoShots")).font(.subheadline).foregroundColor(WorkplaceTheme.secondary).frame(maxWidth:.infinity,minHeight:80)}
+-                    LazyVGrid(columns:compare && !typeSize.isAccessibilitySize ? [GridItem(.flexible(),spacing:8),GridItem(.flexible(),spacing:8)]:[GridItem(.flexible())],alignment:.leading,spacing:8) {
+-                        ForEach(document.shots) {shot in shotCard(shot)}
++                    if saveFailed {
++                        Button(strings.text("retry")){Task{saveFailed=false;_ = await save()}}
++                            .frame(minHeight:44).disabled(working || !usable)
+                     }
+-                    if dirty {Button{Task{_ = await save()}}label:{Label(strings.text("save"),systemImage:"arrow.clockwise").frame(maxWidth:.infinity,minHeight:44)}.buttonStyle(.bordered)}
+-                    if let key=controller.noticeKey{Text(strings.text(key)).font(.footnote).foregroundColor(.red)}
++                } else { ProgressView().frame(maxWidth:.infinity,minHeight:120) }
++            }.padding(16).frame(maxWidth:1100).frame(maxWidth:.infinity)
++        }
++        .scrollDismissesKeyboard(.interactively)
++        .workplaceScreenBackground()
++        .navigationTitle(document.title).navigationBarTitleDisplayMode(.inline)
++        .navigationBarBackButtonHidden(true).interactiveDismissDisabled(dirty || working)
++        .safeAreaInset(edge:.bottom,spacing:0) {
++            if base != nil,!showingList,representative != nil,controller.ready,controller.callerMatches {
++                shotActions.padding(.horizontal,16).padding(.vertical,8).background(WorkplaceTheme.surface.opacity(0.98))
++                    .disabled(working || !usable)
++            }
++        }
++        .toolbar {
++            ToolbarItem(placement:.navigationBarLeading) {
++                Button{Task{await leave()}}label:{Image(systemName:"chevron.left").frame(width:44,height:44)}
++                    .accessibilityLabel(strings.text("back")).disabled(working)
++            }
++            ToolbarItem(placement:.navigationBarTrailing) { moreMenu }
++        }
++        .disabled(working || !controller.ready || !controller.callerMatches)
++        .sheet(item:$panel,onDismiss:afterPanelDismiss) { item in
++            panelView(item).workplaceWorkspaceProtected(strings:strings)
++        }
++        .sheet(isPresented:$editingFloor,onDismiss:{choosingCreatedFloor=false;Task{await controller.reload()}}) {
++            ShotmakerFloorBridge(project:controller.project,accountID:controller.accountID,
++                planID:choosingCreatedFloor ? nil:base?.id,strings:strings,onUseSavedPlan:useCreatedFloor)
++        }
++        .confirmationDialog(strings.text("smUnsaved"),isPresented:$showLeave,titleVisibility:.visible) {
++            Button(strings.text("save")){Task{saveFailed=false;if await save(){dismiss()}}}
++            Button(strings.text("discard"),role:.destructive){debounce?.cancel();dismiss()}
++            Button(strings.text("cancel"),role:.cancel){}
++        }
++        .alert(strings.text("wpPermanentDeleteTitle"),isPresented:Binding(get:{deletingShot != nil},set:{if !$0{deletingShot=nil}})) {
++            Button(strings.text("wpPermanentDeleteAction"),role:.destructive) {
++                if let id=deletingShot { apply { try $0.removeLogicalShot(id) }; activeShotID=document.logicalShots.first?.id }
++            }
++            Button(strings.text("cancel"),role:.cancel){}
++        }
++        .onChange(of:controller.library.revision){_ in reconcileStoredDocument()}
++        .onChange(of:controller.ready){ready in if ready{reconcileStoredDocument()}else{debounce?.cancel()}}
++        .onChange(of:controller.busy){busy in if !busy,commitTask == nil{reconcileStoredDocument()}}
++        .onChange(of:phase){value in if value != .active{debounce?.cancel()}else{reconcileStoredDocument()}}
++        .onDisappear{debounce?.cancel()}
++        .workplaceWorkspaceProtected(strings:strings)
++    }
++
++    private var roomHeader: some View {
++        Button{Task{await open(.floor)}}label:{
++            HStack(spacing:10) {
++                Image(systemName:"map").foregroundColor(WorkplaceTheme.accent)
++                Text(base?.snapshot.name ?? strings.text("smRoomChoose")).font(.headline).lineLimit(2)
++                Spacer(minLength:8);Image(systemName:"chevron.down").font(.caption)
++            }.frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
++        }.buttonStyle(.plain).accessibilityIdentifier("wp.shotmaker.room")
++    }
++    private var roomChoices: some View {
++        VStack(alignment:.leading,spacing:12) {
++            Text(strings.text("smRoomChoose")).font(.title2.bold())
++            Text(strings.text("smRoomChooseHelp")).font(.subheadline).foregroundColor(WorkplaceTheme.secondary)
++            ForEach(controller.floors) { floor in
++                Button{Task{await chooseFloor(floor.id)}}label:{
++                    VStack(alignment:.leading,spacing:8) {
++                        ShotmakerPlanPreview(record:floor,strings:strings).frame(height:190).clipShape(RoundedRectangle(cornerRadius:10))
++                        HStack{Text(floor.name).font(.headline);Spacer();Image(systemName:"arrow.right").foregroundColor(WorkplaceTheme.accent)}
++                    }.padding(10).contentShape(Rectangle())
++                }.buttonStyle(.plain).modifier(WorkplaceApprovedSurface(cornerRadius:14))
++            }
++            if controller.floors.isEmpty {Text(strings.text("smNoRoom")).foregroundColor(WorkplaceTheme.secondary)}
++            Button{Task{await startFloorCreation()}}label:{Label(strings.text("wpSmallMineNewPlan"),systemImage:"plus").frame(minHeight:44)}
++        }
++    }
++    private var planEditor: some View {
++        VStack(alignment:.leading,spacing:10) {
++            if activeShotID != nil {
++                ShotmakerCameraEditor(document:$document,setupID:setup.id,activeShotID:$activeShotID,strings:strings,onChange:changed)
++                    .accessibilityIdentifier("wp.shotmaker.inline-plan")
++                if let shot=representative {
++                    HStack {
++                        Button{Task{await open(.shared(shot.id))}}label:{HStack{Text(strings.text("smNumber")+" "+shot.number).font(.headline);Image(systemName:"pencil").font(.caption)}.frame(minHeight:44)}.buttonStyle(.plain)
++                        Spacer(minLength:8)
++                    }
++                    camerasSection
++                    ShotmakerEntryField(title:strings.text("smSharedDescription"),text:sharedDescription)
++
+                 }
+-            }.padding(16).frame(maxWidth:1100).frame(maxWidth:.infinity)
+-        }.workplaceScreenBackground().navigationTitle(document.title).navigationBarTitleDisplayMode(.inline)
+-            .navigationBarBackButtonHidden(true).interactiveDismissDisabled(dirty)
+-            .toolbar {
+-                ToolbarItem(placement:.navigationBarLeading){Button{if dirty{showLeave=true}else{dismiss()}}label:{Image(systemName:"chevron.left").frame(width:44,height:44)}.accessibilityLabel(strings.text("back"))}
+-                ToolbarItem(placement:.navigationBarTrailing){Menu {
+-                    Button{panel = .rename}label:{Label(strings.text("planShotListRename"),systemImage:"pencil")}
+-                    Button{Task{if dirty{guard await save() else{return}};guard controller.library.documents.first(where:{$0.id == document.id}) == document else{controller.noticeKey="smConflict";return};panel = .export}}label:{Label(strings.text("smExportTitle"),systemImage:"square.and.arrow.up")}
+-                }label:{Image(systemName:"ellipsis").frame(width:44,height:44)}.accessibilityLabel(strings.text("wpManageMore"))}
+-            }
+-            .disabled(controller.busy || !controller.ready || !controller.callerMatches)
+-            .sheet(item:$panel,onDismiss:{if createFloorAfterChoice{createFloorAfterChoice=false;Task{if dirty{guard await save() else{return}};choosingCreatedFloor=true;editingFloor=true}}}){item in panelView(item).workplaceWorkspaceProtected(strings:strings)}
+-            .sheet(isPresented:$editingFloor,onDismiss:{choosingCreatedFloor=false;Task{await controller.reload()}}){ShotmakerFloorBridge(project:controller.project,accountID:controller.accountID,planID:choosingCreatedFloor ? nil:base?.id,strings:strings,onUseSavedPlan:useCreatedFloor)}
+-            .confirmationDialog(strings.text("smUnsaved"),isPresented:$showLeave,titleVisibility:.visible){
+-                Button(strings.text("save")){Task{if await save(){dismiss()}}}
+-                Button(strings.text("discard"),role:.destructive){dismiss()}
+-                Button(strings.text("cancel"),role:.cancel){}
+-            }
+-            .alert(strings.text("wpPermanentDeleteTitle"),isPresented:Binding(get:{deletingShot != nil},set:{if !$0{deletingShot=nil}})) {
+-                Button(strings.text("wpPermanentDeleteAction"),role:.destructive){if let id=deletingShot{apply{try $0.removeShot(id)}}}
+-                Button(strings.text("cancel"),role:.cancel){}
+-            }
+-            .workplaceWorkspaceProtected(strings:strings)
+-    }
+-    private var setupBar:some View {
+-        HStack(spacing:8) {
+-            Button{panel = .setup}label:{HStack{Image(systemName:"camera");Text(setup.title).lineLimit(1);Image(systemName:"chevron.down").font(.caption)}.frame(minHeight:44)}
+-            Spacer(minLength:0)
+-            Button{panel = .map}label:{Image(systemName:"camera.viewfinder").frame(width:44,height:44)}.accessibilityLabel(strings.text("smCameraPlan"))
+-            Button{apply{activeSetupID = try $0.duplicateSetup(setup.id,named:strings.text("planShotListCopyName",["name":String(setup.title.prefix(80))]),includingShots:true)}}label:{Image(systemName:"doc.on.doc").frame(width:44,height:44)}.accessibilityLabel(strings.text("smCopy"))
+-        }
+-    }
+-    private func shotCard(_ shot:ShotmakerShot)->some View {
++            } else {
++                if let base { ShotmakerPlanPreview(record:base.snapshot,strings:strings).frame(height:280).clipShape(RoundedRectangle(cornerRadius:12)) }
++                Button{Task{await nextShot()}}label:{Label(strings.text("planAddShot"),systemImage:"plus").frame(maxWidth:.infinity,minHeight:48)}.buttonStyle(.borderedProminent)
++            }
++        }
++    }
++    private func workspaceTab(_ key:String,list:Bool)->some View {
++        Button{showingList=list;compare=false}label:{
++            Text(strings.text(key)).font(.subheadline.weight(.medium)).multilineTextAlignment(.center)
++                .fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,minHeight:44)
++                .background(showingList == list ? WorkplaceTheme.ink.opacity(0.12):.clear,in:RoundedRectangle(cornerRadius:9))
++        }.buttonStyle(.plain).accessibilityAddTraits(showingList == list ? .isSelected:[])
++    }
++    private var shotActions:some View {
++        HStack(spacing:10) {
++            Button{if let shot=representative{Task{await copyShot(shot.id)}}}label:{Label(strings.text("smCopy"),systemImage:"doc.on.doc").fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,minHeight:44)}.buttonStyle(.bordered)
++            Button{Task{await nextShot()}}label:{Label(strings.text("smNextShot"),systemImage:"plus").fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,minHeight:44)}.buttonStyle(.borderedProminent)
++        }
++    }
++    private var camerasSection: some View {
+         VStack(alignment:.leading,spacing:6) {
+-            Button{panel = .shot(shot)}label:{
+-                VStack(alignment:.leading,spacing:8) {
+-                    if compare,let record=try? document.renderedPlan(for:shot.setupID,shotID:shot.id) {ShotmakerPlanPreview(record:record,strings:strings,colors:document.cameraColors(for:shot.setupID,shotID:shot.id),badges:document.cameraBadges(for:shot.setupID,shotID:shot.id)).frame(height:128).clipShape(RoundedRectangle(cornerRadius:10))}
+-                    HStack(alignment:.firstTextBaseline){if let profile=document.cameraProfile(for:shot.cameraProfileID){Circle().fill(profile.color.swiftUIColor).frame(width:10,height:10).overlay(Circle().stroke(WorkplaceTheme.ink.opacity(0.5),lineWidth:1))};Text(shot.number).font(.headline).foregroundColor(WorkplaceTheme.accent);Spacer(minLength:0);Text([document.cameraProfile(for:shot.cameraProfileID)?.name ?? shot.cameraName,shot.cameraSettings?.focalLengthMM.map{strings.number($0)+" mm"} ?? ""].filter{!$0.isEmpty}.joined(separator:" · ")).font(.caption).lineLimit(2)}
+-                    Text(shot.description.isEmpty ? strings.text("wpTemplateFieldDescription"):shot.description).font(.subheadline).lineLimit(compare ? 3:2).frame(maxWidth:.infinity,alignment:.leading)
+-                    Text([shot.episode,shot.scene,shot.size,shot.rig.map{strings.text($0.titleKey)} ?? "",shot.movementPreset.map{strings.text($0.titleKey)} ?? "",shot.movement].filter{!$0.isEmpty}.joined(separator:" · ")).font(.caption).foregroundColor(WorkplaceTheme.secondary).lineLimit(2)
+-                    if shot.simultaneousGroupID != nil {Label(document.simultaneousShots(for:shot.id).map(\.number).joined(separator:" · "),systemImage:"link").font(.caption).foregroundColor(WorkplaceTheme.secondary).accessibilityLabel(strings.text("smSimultaneousTitle"))}
+-                }.contentShape(Rectangle())
++            HStack {
++                Text(strings.text("smCamerasInShot")).font(.caption).foregroundColor(WorkplaceTheme.secondary)
++                Spacer(minLength:8)
++                Button{Task{await open(.cameras)}}label:{Label(strings.text("smAddCamera"),systemImage:"plus").font(.caption).frame(minHeight:44)}
++            }
++            ForEach(cameraViews) { view in cameraRow(view) }
++            // Existing A/B packages can be activated in one tap, without first
++            // navigating through global camera management or a setup chooser.
++            let inactive=document.profiles.filter{profile in !cameraViews.contains{$0.cameraProfileID == profile.id}}
++            if !inactive.isEmpty {
++                ViewThatFits(in:.horizontal) {
++                    HStack(spacing:8){ForEach(Array(inactive.prefix(3))){profile in addCameraButton(profile)}}
++                    VStack(alignment:.leading,spacing:6){ForEach(Array(inactive.prefix(3))){profile in addCameraButton(profile)}}
++                }
++            }
++        }
++    }
++    private func addCameraButton(_ profile:ShotmakerCameraProfile)->some View {
++        Button{addCamera(profile)}label:{Label(profile.name,systemImage:"plus").frame(minWidth:44,minHeight:44)}
++            .buttonStyle(.bordered).tint(profile.color.swiftUIColor)
++    }
++    private func cameraRow(_ view:ShotmakerShot)->some View {
++        let profile=document.cameraProfile(for:view.cameraProfileID)
++        return HStack(spacing:8) {
++            Button{removeCamera(view.id)}label:{Image(systemName:"checkmark.square.fill").foregroundColor(profile?.color.swiftUIColor ?? WorkplaceTheme.accent).frame(width:44,height:44)}
++                .accessibilityLabel(strings.text("smShotCameraRemove")+" "+(profile?.name ?? view.cameraName)).disabled(cameraViews.count<=1)
++            Button{activeShotID=view.id}label:{
++                Text(profile?.name ?? (view.cameraName.isEmpty ? strings.text("planCamera"):view.cameraName)).font(.headline)
++                    .foregroundColor(profile?.color.swiftUIColor ?? WorkplaceTheme.accent).frame(minWidth:36,minHeight:44)
++            }.buttonStyle(.plain).accessibilityAddTraits(activeShotID == view.id ? .isSelected:[])
++            Button{Task{await open(.shot(view))}}label:{
++                HStack(spacing:8) {
++                    Text(view.cameraSettings?.focalLengthMM.map{strings.number($0)+" mm"} ?? strings.text("smDetails")).font(.subheadline)
++                    Spacer(minLength:4)
++                    Text(view.size).font(.subheadline).foregroundColor(WorkplaceTheme.secondary).lineLimit(2)
++                    Image(systemName:"chevron.right").font(.caption)
++                }.frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
++            }.buttonStyle(.plain).accessibilityLabel(strings.text("smDetails")+" "+(profile?.name ?? view.cameraName))
++        }.padding(.horizontal,6).background(WorkplaceTheme.ink.opacity(activeShotID == view.id ? 0.10:0.05),in:RoundedRectangle(cornerRadius:10))
++    }
++    private var sharedDescription: Binding<String> {
++        Binding(get:{representative?.description ?? ""},set:{value in
++            guard let shot=representative else{return}
++            apply{try $0.updateSharedFields(for:shot.id,number:shot.number,episode:shot.episode,scene:shot.scene,description:value)}
++        })
++    }
++    private var shotList: some View {
++        VStack(alignment:.leading,spacing:10) {
++            Text("\(document.logicalShots.count) "+strings.text("planShots")).font(.caption).foregroundColor(WorkplaceTheme.secondary)
++            LazyVGrid(columns:compare && !typeSize.isAccessibilitySize ? [GridItem(.flexible(),spacing:8),GridItem(.flexible(),spacing:8)]:[GridItem(.flexible())],spacing:8) {
++                ForEach(document.logicalShots){shot in logicalShotRow(shot)}
++            }
++            Button{Task{await nextShot()}}label:{Label(strings.text("planAddShot"),systemImage:"plus").frame(maxWidth:.infinity,minHeight:48)}.buttonStyle(.borderedProminent)
++        }
++    }
++    private func logicalShotRow(_ shot:ShotmakerShot)->some View {
++        HStack(alignment:.top,spacing:10) {
++            Button{activeShotID=shot.id;showingList=false;compare=false}label:{
++                HStack(alignment:.top,spacing:10) {
++                    if let record=try? document.renderedLogicalShot(for:shot.id) {
++                        ShotmakerPlanPreview(record:record,strings:strings,colors:document.logicalShotCameraColors(for:shot.id),badges:document.logicalShotCameraBadges(for:shot.id))
++                            .frame(width:compare ? 70:88,height:88).clipShape(RoundedRectangle(cornerRadius:8))
++                    }
++                    VStack(alignment:.leading,spacing:6) {
++                        Text(strings.text("smNumber")+" "+shot.number).font(.headline)
++                        Text(document.cameraViews(for:shot.id).map{view in
++                            [document.cameraProfile(for:view.cameraProfileID)?.name ?? view.cameraName,view.cameraSettings?.focalLengthMM.map{strings.number($0)+" mm"} ?? ""].filter{!$0.isEmpty}.joined(separator:" ")
++                        }.joined(separator:" · ")).font(.caption).foregroundColor(WorkplaceTheme.secondary)
++                        Text(shot.description.isEmpty ? strings.text("wpTemplateFieldDescription"):shot.description).font(.subheadline).lineLimit(3)
++                    }.frame(maxWidth:.infinity,alignment:.leading)
++                }.frame(maxWidth:.infinity,alignment:.leading).contentShape(Rectangle())
+             }.buttonStyle(.plain)
+-            HStack {
+-                Text(document.setups.first{$0.id == shot.setupID}?.title ?? "").font(.caption2).lineLimit(1).foregroundColor(WorkplaceTheme.secondary)
+-                Spacer(minLength:0)
+-                Menu {
+-                    Button{panel = .shot(shot)}label:{Label(strings.text("wpTemplateFieldDescription"),systemImage:"pencil")}
+-                    Button{apply{_ = try $0.duplicateShot(shot.id)}}label:{Label(strings.text("smCopy"),systemImage:"doc.on.doc")}
+-                    Button{panel = .group(shot.id)}label:{Label(strings.text("smSimultaneousTitle"),systemImage:"link")}
+-                    Button{apply{try $0.moveShot(shot.id,by:-1)}}label:{Label(strings.text("smMoveUp"),systemImage:"arrow.up")}.disabled(document.shots.first?.id == shot.id)
+-                    Button{apply{try $0.moveShot(shot.id,by:1)}}label:{Label(strings.text("smMoveDown"),systemImage:"arrow.down")}.disabled(document.shots.last?.id == shot.id)
+-                    Button(role:.destructive){deletingShot=shot.id}label:{Label(strings.text("wpPermanentDeleteAction"),systemImage:"trash")}
+-                }label:{Image(systemName:"ellipsis").frame(width:44,height:44)}.accessibilityLabel(strings.text("wpManageMore"))
+-            }
+-        }.padding(12).modifier(WorkplaceApprovedSurface(cornerRadius:16))
++            Menu {
++                Button{Task{await copyShot(shot.id)}}label:{Label(strings.text("smCopy"),systemImage:"doc.on.doc")}
++                Button{apply{try $0.moveLogicalShot(shot.id,by:-1)}}label:{Label(strings.text("smMoveUp"),systemImage:"arrow.up")}
++                    .disabled(document.logicalShots.first?.id == shot.id)
++                Button{apply{try $0.moveLogicalShot(shot.id,by:1)}}label:{Label(strings.text("smMoveDown"),systemImage:"arrow.down")}
++                    .disabled(document.logicalShots.last?.id == shot.id)
++                Button(role:.destructive){deletingShot=shot.id}label:{Label(strings.text("wpPermanentDeleteAction"),systemImage:"trash")}
++            }label:{Image(systemName:"ellipsis").frame(width:44,height:44)}.accessibilityLabel(strings.text("wpManageMore"))
++        }.padding(10).modifier(WorkplaceApprovedSurface(cornerRadius:12))
++    }
++    private var moreMenu: some View {
++        Menu {
++            Button{Task{await open(.rename)}}label:{Label(strings.text("planShotListRename"),systemImage:"pencil")}
++            Button{Task{await open(.cameras)}}label:{Label(strings.text("smCameras"),systemImage:"camera")}
++            Button{Task{await open(.teams)}}label:{Label(strings.text("smTeamTarget"),systemImage:"folder")}
++            Button{Task{await open(.export)}}label:{Label(strings.text("smExportTitle"),systemImage:"square.and.arrow.up")}
++            Button{showingList=true;compare.toggle()}label:{Label(strings.text("smCompare"),systemImage:"square.grid.2x2")}
++            if base != nil {
++                Button{Task{await editFloor()}}label:{Label(strings.text("smEditFloor"),systemImage:"pencil")}
++                Button{Task{await refreshFloor()}}label:{Label(strings.text("smRefreshFloor"),systemImage:"arrow.clockwise")}
++            }
++            if let id=representative?.id {Button{Task{await open(.group(id))}}label:{Label(strings.text("smSimultaneousTitle"),systemImage:"link")}}
++            Button{Task{await open(.setup)}}label:{Label(strings.text("smSetups"),systemImage:"square.stack")}
++        }label:{Image(systemName:"ellipsis").frame(width:44,height:44)}.accessibilityLabel(strings.text("wpManageMore"))
+     }
+     @ViewBuilder private func panelView(_ item:Panel)->some View {
+         switch item {
+-        case .shot(let shot):ShotmakerShotForm(initial:shot,setups:document.setups,document:document,strings:strings){value in
+-            var updated=document
+-            do {if updated.shots.contains(where:{$0.id == value.id}){try updated.replaceShot(value)}else{updated.shots.append(value);try updated.validate()}}
+-            catch{controller.noticeKey="smInvalid";return false}
+-            document=updated;dirty=true;return await save()
+-        }
++        case .shot(let shot):
++            ShotmakerShotForm(initial:shot,setups:document.setups,document:document,cameraOnly:true,strings:strings){value in
++                guard panelIsCurrent,document.shots.first(where:{$0.id == value.id}) == shot else{controller.noticeKey="smConflict";return false}
++                guard apply({try $0.replaceShot(value)}) else{return false}
++                return await save()
++            }
++        case .shared(let id):
++            if let shot=document.logicalShotRepresentative(for:id) {
++                ShotmakerSharedShotForm(shot:shot,strings:strings){number,episode,scene in
++                    guard panelIsCurrent,let current=document.logicalShotRepresentative(for:id),current == shot else{controller.noticeKey="smConflict";return false}
++                    guard apply({try $0.updateSharedFields(for:id,number:number,episode:episode,scene:scene,description:current.description)}) else{return false}
++                    return await save()
++                }
++            }
+         case .floor:
+-            ShotmakerChoiceScreen(title:strings.text("smImportFloor"),values:controller.floors.map{($0.id,$0.name)},strings:strings,newAction:{createFloorAfterChoice=true},newTitle:strings.text("wpSmallMineNewPlan")){id in
+-                guard let floor=controller.floors.first(where:{$0.id == id}) else{return}
+-                Task{do{let current=try await controller.currentFloor(floor.id);apply{try $0.useFloorPlan(current,for:setup.id)}}catch{controller.noticeKey="loadFailed"}}
+-            }
++            ShotmakerChoiceScreen(title:strings.text("smRoomChoose"),values:controller.floors.map{($0.id,$0.name)},strings:strings,newAction:{createFloorAfterChoice=true},newTitle:strings.text("wpSmallMineNewPlan")){id in guard panelIsCurrent else{controller.noticeKey="smConflict";return};Task{await chooseFloor(id)}}
+         case .setup:
+             ShotmakerChoiceScreen(title:strings.text("smSetups"),values:document.setups.map{($0.id,$0.title)},strings:strings,newAction:{
+-                let setup=ShotmakerSetup(title:strings.text("wpContinuitySetup")+" \(document.setups.count+1)",baseID:self.setup.baseID)
+-                apply{$0.setups.append(setup);try $0.validate();activeSetupID=setup.id}
+-            },onRename:{id,name in apply{value in guard let i=value.setups.firstIndex(where:{$0.id == id}) else{throw PlanError.conflict};value.setups[i].title=name}},onRemove:{id in
+-                let removedActive=activeSetupID == id
+-                apply{value in try value.removeSetup(id,includingShots:true);if removedActive{activeSetupID=value.setups[0].id}}
+-            }){activeSetupID=$0}
+-        case .rename:ShotmakerNameForm(name:document.title,title:strings.text("planShotListRename"),strings:strings){name in document.title=name;dirty=true;return await save()}
+-        case .cameras:ShotmakerCameraProfilesScreen(document:document,strings:strings){updated in document=updated;dirty=true;return await save()}
+-        case .teams:ShotmakerTeamTargetScreen(project:controller.project,accountID:controller.accountID,strings:strings,initial:document.teamDestination){target in document.teamDestination=target;dirty=true;return await save()}
+-        case .map:ShotmakerCameraScreen(document:document,setupID:setup.id,strings:strings){updated in document=updated;dirty=true;return await save()}
+-        case .group(let id):ShotmakerGroupingScreen(document:document,shotID:id,strings:strings){updated in document=updated;dirty=true;return await save()}
+-        case .export:ShotmakerExportScreen(document:document,libraryRevision:controller.library.revision,activeSetupID:activeSetupID,project:controller.project,accountID:controller.accountID,strings:strings,isCurrent:{controller.callerMatches}){target in document.teamDestination=target;dirty=true;return await save()}
+-        }
+-    }
+-    private func newShot() {
+-        var copy=document
+-        do{let id=try copy.addShot(setupID:setup.id,following:copy.shots.last?.id);if let shot=copy.shots.first(where:{$0.id == id}){panel = .shot(shot)}}
+-        catch{controller.noticeKey="smInvalid"}
+-    }
+-    private func apply(_ action:(inout ShotmakerDocument)throws->Void) {
+-        do{var next=document;try action(&next);try next.validate();document=next;dirty=true;Task{_ = await save()}}
+-        catch{controller.noticeKey="smInvalid"}
+-    }
+-    private func save()async->Bool {let value=document;if await controller.save(value,replacing:persistedDocument){persistedDocument=value;if document == value{dirty=false};return true};return false}
+-    private func refresh(_ id:UUID)async {
+-        do{let current=try await controller.currentFloor(id);apply{try $0.refreshFloorPlan(current)}}catch{controller.noticeKey="loadFailed"}
++                let value=ShotmakerSetup(title:strings.text("wpContinuitySetup")+" \(document.setups.count+1)")
++                guard panelIsCurrent else{controller.noticeKey="smConflict";return}
++                if apply({$0.setups.append(value);try $0.validate()}){activeShotID=nil;activeSetupID=value.id;showingList=false}
++            },onRename:{id,name in guard panelIsCurrent else{controller.noticeKey="smConflict";return};_ = apply{value in guard let i=value.setups.firstIndex(where:{$0.id == id})else{throw PlanError.conflict};value.setups[i].title=name}},onRemove:{id in
++                guard panelIsCurrent else{controller.noticeKey="smConflict";return}
++                if apply({try $0.removeSetup(id,includingShots:true)}){activeShotID=document.logicalShots.first?.id;activeSetupID=document.setups[0].id}
++            }){id in
++                activeSetupID=id;activeShotID=document.logicalShots.first{$0.setupID == id}?.id;showingList=false
++            }
++        case .rename:
++            ShotmakerNameForm(name:document.title,title:strings.text("planShotListRename"),strings:strings){value in guard panelIsCurrent else{controller.noticeKey="smConflict";return false};guard apply({$0.title=value})else{return false};return await save()}
++        case .cameras:
++            ShotmakerCameraProfilesScreen(document:document,strings:strings){value in
++                guard panelIsCurrent else{controller.noticeKey="smConflict";return false}
++                document=value;changed();return await save()
++            }
++        case .teams:
++            ShotmakerTeamTargetScreen(project:controller.project,accountID:controller.accountID,strings:strings,initial:document.teamDestination){value in
++                guard panelIsCurrent else{controller.noticeKey="smConflict";return false}
++                document.teamDestination=value;changed();return await save()
++            }
++        case .map:
++            ShotmakerCameraScreen(document:document,setupID:setup.id,strings:strings){value in guard panelIsCurrent else{controller.noticeKey="smConflict";return false};document=value;changed();return await save()}
++        case .group(let id):
++            ShotmakerGroupingScreen(document:document,shotID:id,strings:strings){value in guard panelIsCurrent else{controller.noticeKey="smConflict";return false};document=value;changed();return await save()}
++        case .export:
++            ShotmakerExportScreen(document:document,libraryRevision:controller.library.revision,activeSetupID:setup.id,project:controller.project,accountID:controller.accountID,strings:strings,isCurrent:{controller.callerMatches},initialShotID:activeShotID){target in
++                guard panelIsCurrent else{controller.noticeKey="smConflict";return false}
++                document.teamDestination=target;changed();return await save()
++            }
++        }
++    }
++    private func changed() {
++        dirty=document != persistedDocument
++        scheduleSave()
++    }
++    @discardableResult private func apply(_ action:(inout ShotmakerDocument)throws->Void)->Bool {
++        guard usable else{return false}
++        do {var value=document;try action(&value);try value.validate();document=value;changed();return true}
++        catch {controller.noticeKey="smInvalid";return false}
++    }
++    private func scheduleSave() {
++        debounce?.cancel()
++        guard dirty,!saveFailed,usable else{return}
++        debounce=Task{try? await Task.sleep(nanoseconds:300_000_000);guard !Task.isCancelled else{return};_ = await save()}
++    }
++    private func save()async->Bool {
++        // Await one uncancelled writer, then flush any newer local value.
++        while let running=commitTask {guard await running.value else{return false}}
++        guard usable,!saveFailed else{return false}
++        if document == persistedDocument {dirty=false;return true}
++        guard !controller.busy else{return false}
++        let value=document,expected=persistedDocument
++        let task=Task { @MainActor in
++            let ok=await controller.save(value,replacing:expected)
++            if ok {
++                persistedDocument=value;dirty=document != value
++                if panelBaseline == expected {panelBaseline=value}
++            }
++            else {saveFailed=true}
++            commitTask=nil
++            return ok
++        }
++        commitTask=task
++        guard await task.value else{return false}
++        if document != persistedDocument {return await save()}
++        return true
++    }
++    private func reconcileStoredDocument() {
++        guard usable,commitTask == nil,let current=controller.library.documents.first(where:{$0.id == document.id}) else{return}
++        if current == document {persistedDocument=current;dirty=false;saveFailed=false}
++        else if !dirty {document=current;persistedDocument=current;saveFailed=false}
++        else if current != persistedDocument {saveFailed=true;controller.noticeKey="smConflict"}
++        else if !saveFailed {scheduleSave()}
++    }
++    private func leave()async {
++        working=true;defer{working=false}
++        if await save(){dismiss()}else{showLeave=true}
++    }
++    private func open(_ item:Panel)async {
++        working=true;defer{working=false}
++        guard await save(),usable,document == persistedDocument else{return}
++        panelBaseline=document
++        if case .shot(let stale)=item {
++            guard let fresh=document.shots.first(where:{$0.id == stale.id}) else{return}
++            panel = .shot(fresh)
++        } else {panel=item}
++    }
++    private var panelIsCurrent:Bool {usable && panelBaseline == document && document == persistedDocument}
++    private func nextShot()async {
++        working=true;defer{working=false}
++        guard await save() else{return}
++        var id:UUID?
++        guard apply({id=try $0.addLogicalShot(setupID:setup.id,following:representative?.id ?? document.logicalShots.last(where:{$0.setupID == setup.id})?.id)}) else{return}
++        activeShotID=id;showingList=false;compare=false
++        _ = await save()
++    }
++    private func copyShot(_ id:UUID)async {
++        working=true;defer{working=false}
++        guard await save() else{return}
++        var newID:UUID?
++        guard apply({newID=try $0.duplicateLogicalShot(id)})else{return}
++        activeShotID=newID;showingList=false;compare=false
++        _ = await save()
++    }
++    private func addCamera(_ profile:ShotmakerCameraProfile) {
++        guard let id=representative?.id else{return}
++        var viewID:UUID?
++        if apply({viewID=try $0.addCameraView(to:id,profileID:profile.id)}){activeShotID=viewID}
++    }
++    private func removeCamera(_ id:UUID) {
++        var surviving:UUID?
++        if apply({surviving=try $0.removeCameraView(id)}){activeShotID=surviving}
++    }
++    private func chooseFloor(_ id:UUID)async {
++        working=true;defer{working=false}
++        guard await save() else{return}
++        let expected=document,targetShot=activeShotID,targetSetup=setup.id
++        do {
++            let current=try await controller.currentFloor(id)
++            guard usable,document == expected,activeShotID == targetShot,setup.id == targetSetup else{throw PlanError.conflict}
++            guard apply({value in
++                if let targetShot {try value.useFloorPlan(current,forLogicalShot:targetShot)}
++                else {try value.useFloorPlan(current,for:targetSetup)}
++            }) else{return}
++            if activeShotID == nil {
++                var next:UUID?
++                guard apply({next=try $0.addLogicalShot(setupID:targetSetup)}) else{return}
++                activeShotID=next
++            }
++            showingList=false;_ = await save()
++        } catch {controller.noticeKey="loadFailed"}
++    }
++    private func startFloorCreation()async {
++        working=true;defer{working=false}
++        guard await save() else{return}
++        choosingCreatedFloor=true;editingFloor=true
++    }
++    private func editFloor()async {
++        working=true;defer{working=false}
++        guard await save() else{return}
++        editingFloor=true
++    }
++    private func refreshFloor()async {
++        working=true;defer{working=false}
++        guard let id=base?.id,await save() else{return}
++        let expected=document
++        do {let current=try await controller.currentFloor(id);guard usable,document == expected else{throw PlanError.conflict};if apply({try $0.refreshFloorPlan(current)}){_ = await save()}}
++        catch {controller.noticeKey="loadFailed"}
++    }
++    private func afterPanelDismiss() {
++        panelBaseline=nil
++        guard createFloorAfterChoice else{return}
++        createFloorAfterChoice=false
++        Task{await startFloorCreation()}
+     }
+     private var useCreatedFloor:((SavedFloorPlan)->Void)? {
+         guard choosingCreatedFloor else{return nil}
+         return { selected in
+-            let targetSetupID=activeSetupID
+             Task {
+-                do {
+-                    let current=try await controller.currentFloor(selected.id)
+-                    guard current == selected else{throw PlanError.conflict}
+-                    var next=document
+-                    try next.useFloorPlan(current,for:targetSetupID)
+-                    guard await controller.save(next,replacing:persistedDocument) else{return}
+-                    document=next;persistedDocument=next;dirty=false;editingFloor=false
+-                } catch {controller.noticeKey="loadFailed"}
+-            }
+-        }
++                guard controller.callerMatches else{return}
++                let current=try? await controller.currentFloor(selected.id)
++                guard let current,current == selected else{controller.noticeKey="loadFailed";return}
++                await chooseFloor(current.id)
++                if !dirty && !saveFailed {editingFloor=false}
++            }
++        }
++    }
++}
++
++@available(iOS 16.0, *)
++@MainActor private struct ShotmakerSharedShotForm: View {
++    @State var number:String
++    @State var episode:String
++    @State var scene:String
++    @ObservedObject var strings:ScannerStrings
++    let onSave:(String,String,String)async->Bool
++    @State private var saving=false
++    @State private var failed=false
++    @Environment(\.dismiss) private var dismiss
++    init(shot:ShotmakerShot,strings:ScannerStrings,onSave:@escaping(String,String,String)async->Bool) {
++        _number=State(initialValue:shot.number);_episode=State(initialValue:shot.episode);_scene=State(initialValue:shot.scene)
++        self.strings=strings;self.onSave=onSave
++    }
++    var body:some View {
++        NavigationStack {
++            Form {
++                ShotmakerEntryField(title:strings.text("smNumber"),text:$number)
++                ShotmakerEntryField(title:strings.text("wpContinuityEpisode"),text:$episode)
++                ShotmakerEntryField(title:strings.text("wpContinuityScene"),text:$scene)
++                if failed {Text(strings.text("smInvalid")).font(.footnote).foregroundColor(.red)}
++            }.scrollContentBackground(.hidden).workplaceScreenBackground().navigationTitle(strings.text("smNumber"))
++                .toolbar {
++                    ToolbarItem(placement:.cancellationAction){Button(strings.text("cancel")){dismiss()}.disabled(saving)}
++                    ToolbarItem(placement:.confirmationAction){Button(strings.text("done")){Task{saving=true;failed = !(await onSave(number,episode,scene));saving=false;if !failed{dismiss()}}}.disabled(saving || !ShotmakerRules.text(number,maximum:40,required:true))}
++                }
++        }.tint(WorkplaceTheme.accent).interactiveDismissDisabled(saving)
+     }
+ }
+ 
+--- a/mobile/ios/App/App/public/native-room-scanner/cs.json
++++ b/mobile/ios/App/App/public/native-room-scanner/cs.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Vybrat složku týmu",
+   "smTransferEmpty": "Zatím žádné uložené přenosy",
+   "wpTeamTransferNotCommitted": "Nepřeneseno. Původní pokus je bezpečně ukončen.",
+-  "wpTeamTransferCommittedReceipt": "Původní verze byla přenesena. Týmový soubor se mezitím mohl změnit."
++  "wpTeamTransferCommittedReceipt": "Původní verze byla přenesena. Týmový soubor se mezitím mohl změnit.",
++  "smPlan": "Plán",
++  "smRoomChoose": "Vybrat místnost",
++  "smRoomChooseHelp": "Půdorysy z tohoto projektu",
++  "smCamerasInShot": "Kamery v záběru",
++  "smNextShot": "Další záběr",
++  "smSharedDescription": "Společný popis",
++  "smNextShotHelp": "Místnost a kamery zůstanou vybrané.",
++  "smNoRoom": "Nejprve vyber místnost.",
++  "smCameraPlacementHelp": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
++  "smShotCameraRemove": "Odebrat kameru z tohoto záběru",
++  "smShotCameraRequired": "V záběru ponech alespoň jednu kameru.",
++  "smShotViews": "Pohledy kamer",
++  "smShotList": "Seznam záběrů"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/de.json
++++ b/mobile/ios/App/App/public/native-room-scanner/de.json
+@@ -2562,5 +2562,18 @@
+   "smLegacyShotLists": "Bestehende Shotlisten",
+   "smTransferEmpty": "Noch keine gespeicherten Übertragungen",
+   "wpTeamTransferNotCommitted": "Nicht übertragen. Der ursprüngliche Vorgang ist sicher beendet.",
+-  "wpTeamTransferCommittedReceipt": "Ursprüngliche Version übertragen. Die Teamdatei kann inzwischen geändert sein."
++  "wpTeamTransferCommittedReceipt": "Ursprüngliche Version übertragen. Die Teamdatei kann inzwischen geändert sein.",
++  "smPlan": "Plan",
++  "smRoomChoose": "Raum wählen",
++  "smRoomChooseHelp": "Grundrisse aus diesem Projekt",
++  "smCamerasInShot": "Kameras im Shot",
++  "smNextShot": "Nächster Shot",
++  "smSharedDescription": "Gemeinsame Beschreibung",
++  "smNextShotHelp": "Raum und Kameras bleiben gewählt.",
++  "smNoRoom": "Wähle einmal einen Raum aus.",
++  "smCameraPlacementHelp": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
++  "smShotCameraRemove": "Kamera aus diesem Shot entfernen",
++  "smShotCameraRequired": "Mindestens eine Kamera bleibt im Shot.",
++  "smShotViews": "Kamerasichten",
++  "smShotList": "Shotliste"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/en.json
++++ b/mobile/ios/App/App/public/native-room-scanner/en.json
+@@ -2562,5 +2562,18 @@
+   "smLegacyShotLists": "Existing shotlists",
+   "smTransferEmpty": "No saved transfers yet",
+   "wpTeamTransferNotCommitted": "Not transferred. The original attempt is safely closed.",
+-  "wpTeamTransferCommittedReceipt": "Original version transferred. The team file may have changed since."
++  "wpTeamTransferCommittedReceipt": "Original version transferred. The team file may have changed since.",
++  "smPlan": "Plan",
++  "smRoomChoose": "Choose room",
++  "smRoomChooseHelp": "Floor plans from this project",
++  "smCamerasInShot": "Cameras in this shot",
++  "smNextShot": "Next shot",
++  "smSharedDescription": "Shared description",
++  "smNextShotHelp": "Room and cameras stay selected.",
++  "smNoRoom": "Choose a room once to get started.",
++  "smCameraPlacementHelp": "Tap or drag a camera. Adjust its direction directly.",
++  "smShotCameraRemove": "Remove camera from this shot",
++  "smShotCameraRequired": "Keep at least one camera in the shot.",
++  "smShotViews": "Camera views",
++  "smShotList": "Shot list"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/es.json
++++ b/mobile/ios/App/App/public/native-room-scanner/es.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Elegir carpeta del equipo",
+   "smTransferEmpty": "Todavía no hay transferencias guardadas",
+   "wpTeamTransferNotCommitted": "No se ha transferido. El intento original se ha cerrado de forma segura.",
+-  "wpTeamTransferCommittedReceipt": "Se ha transferido la versión original. El archivo del equipo puede haber cambiado desde entonces."
++  "wpTeamTransferCommittedReceipt": "Se ha transferido la versión original. El archivo del equipo puede haber cambiado desde entonces.",
++  "smPlan": "Planta",
++  "smRoomChoose": "Elegir espacio",
++  "smRoomChooseHelp": "Planos de este proyecto",
++  "smCamerasInShot": "Cámaras en este plano",
++  "smNextShot": "Siguiente plano",
++  "smSharedDescription": "Descripción compartida",
++  "smNextShotHelp": "El espacio y las cámaras siguen seleccionados.",
++  "smNoRoom": "Elige un espacio para empezar.",
++  "smCameraPlacementHelp": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
++  "smShotCameraRemove": "Quitar cámara de este plano",
++  "smShotCameraRequired": "Mantén al menos una cámara en el plano.",
++  "smShotViews": "Vistas de cámara",
++  "smShotList": "Lista de planos"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/hu.json
++++ b/mobile/ios/App/App/public/native-room-scanner/hu.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Csapatmappa kiválasztása",
+   "smTransferEmpty": "Még nincsenek mentett átvitelek",
+   "wpTeamTransferNotCommitted": "Nem lett továbbítva. Az eredeti kísérlet biztonságosan lezárult.",
+-  "wpTeamTransferCommittedReceipt": "Az eredeti verzió továbbítva. A csapatfájl azóta megváltozhatott."
++  "wpTeamTransferCommittedReceipt": "Az eredeti verzió továbbítva. A csapatfájl azóta megváltozhatott.",
++  "smPlan": "Alaprajz",
++  "smRoomChoose": "Helyiség választása",
++  "smRoomChooseHelp": "A projekt alaprajzai",
++  "smCamerasInShot": "Kamerák a snittben",
++  "smNextShot": "Következő snitt",
++  "smSharedDescription": "Közös leírás",
++  "smNextShotHelp": "A helyiség és a kamerák kijelölve maradnak.",
++  "smNoRoom": "A kezdéshez válassz egy helyiséget.",
++  "smCameraPlacementHelp": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
++  "smShotCameraRemove": "Kamera eltávolítása ebből a snittből",
++  "smShotCameraRequired": "Legalább egy kamera maradjon a snittben.",
++  "smShotViews": "Kameranézetek",
++  "smShotList": "Snittlista"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/it.json
++++ b/mobile/ios/App/App/public/native-room-scanner/it.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Scegli cartella del team",
+   "smTransferEmpty": "Non ci sono ancora trasferimenti salvati",
+   "wpTeamTransferNotCommitted": "Non trasferito. Il tentativo originale è chiuso in modo sicuro.",
+-  "wpTeamTransferCommittedReceipt": "Versione originale trasferita. Il file del team potrebbe essere cambiato nel frattempo."
++  "wpTeamTransferCommittedReceipt": "Versione originale trasferita. Il file del team potrebbe essere cambiato nel frattempo.",
++  "smPlan": "Pianta",
++  "smRoomChoose": "Scegli ambiente",
++  "smRoomChooseHelp": "Planimetrie di questo progetto",
++  "smCamerasInShot": "Camere in questa inquadratura",
++  "smNextShot": "Prossima inquadratura",
++  "smSharedDescription": "Descrizione condivisa",
++  "smNextShotHelp": "Ambiente e camere restano selezionati.",
++  "smNoRoom": "Scegli un ambiente per iniziare.",
++  "smCameraPlacementHelp": "Tocca o trascina una camera. Regolane direttamente la direzione.",
++  "smShotCameraRemove": "Rimuovi camera da questa inquadratura",
++  "smShotCameraRequired": "Mantieni almeno una camera nell’inquadratura.",
++  "smShotViews": "Viste delle camere",
++  "smShotList": "Elenco inquadrature"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/nl-BE.json
++++ b/mobile/ios/App/App/public/native-room-scanner/nl-BE.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Teammap kiezen",
+   "smTransferEmpty": "Nog geen opgeslagen overdrachten",
+   "wpTeamTransferNotCommitted": "Niet overgedragen. De oorspronkelijke poging is veilig afgesloten.",
+-  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd."
++  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd.",
++  "smPlan": "Grondplan",
++  "smRoomChoose": "Ruimte kiezen",
++  "smRoomChooseHelp": "Grondplannen uit dit project",
++  "smCamerasInShot": "Camera’s in dit shot",
++  "smNextShot": "Volgende shot",
++  "smSharedDescription": "Gemeenschappelijke beschrijving",
++  "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
++  "smNoRoom": "Kies eerst een ruimte.",
++  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
++  "smShotCameraRemove": "Camera uit dit shot verwijderen",
++  "smShotCameraRequired": "Behoud minstens één camera in het shot.",
++  "smShotViews": "Camerabeelden",
++  "smShotList": "Shotlijst"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/nl.json
++++ b/mobile/ios/App/App/public/native-room-scanner/nl.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Teammap kiezen",
+   "smTransferEmpty": "Nog geen opgeslagen overdrachten",
+   "wpTeamTransferNotCommitted": "Niet overgedragen. De oorspronkelijke poging is veilig afgesloten.",
+-  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd."
++  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd.",
++  "smPlan": "Plattegrond",
++  "smRoomChoose": "Ruimte kiezen",
++  "smRoomChooseHelp": "Plattegronden uit dit project",
++  "smCamerasInShot": "Camera’s in dit shot",
++  "smNextShot": "Volgende shot",
++  "smSharedDescription": "Gezamenlijke beschrijving",
++  "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
++  "smNoRoom": "Kies eerst een ruimte.",
++  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
++  "smShotCameraRemove": "Camera uit dit shot verwijderen",
++  "smShotCameraRequired": "Behoud ten minste één camera in het shot.",
++  "smShotViews": "Camerabeelden",
++  "smShotList": "Shotlijst"
+ }
+--- a/mobile/ios/App/App/public/native-room-scanner/sv.json
++++ b/mobile/ios/App/App/public/native-room-scanner/sv.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Välj teammapp",
+   "smTransferEmpty": "Inga sparade överföringar ännu",
+   "wpTeamTransferNotCommitted": "Inte överfört. Det ursprungliga försöket har avslutats säkert.",
+-  "wpTeamTransferCommittedReceipt": "Ursprunglig version överförd. Teamfilen kan ha ändrats sedan dess."
++  "wpTeamTransferCommittedReceipt": "Ursprunglig version överförd. Teamfilen kan ha ändrats sedan dess.",
++  "smPlan": "Planritning",
++  "smRoomChoose": "Välj rum",
++  "smRoomChooseHelp": "Planritningar från detta projekt",
++  "smCamerasInShot": "Kameror i tagningen",
++  "smNextShot": "Nästa tagning",
++  "smSharedDescription": "Gemensam beskrivning",
++  "smNextShotHelp": "Rum och kameror förblir valda.",
++  "smNoRoom": "Välj ett rum för att börja.",
++  "smCameraPlacementHelp": "Tryck på eller dra en kamera. Justera riktningen direkt.",
++  "smShotCameraRemove": "Ta bort kameran från den här tagningen",
++  "smShotCameraRequired": "Behåll minst en kamera i tagningen.",
++  "smShotViews": "Kameravyer",
++  "smShotList": "Bildlista"
+ }
+--- a/mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift
++++ b/mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift
+@@ -518,3 +518,213 @@
+         guard next.valid else{throw PlanError.invalidArchive};self=next
+     }
+ }
++
++// Logical multicamera editing is a projection over the existing v1 records.
++// No read path normalizes old numbers, descriptions, identities or geometry.
++public extension ShotmakerShot {
++    /// Transient drawing identity, reversible and stable for this camera view.
++    var cameraViewObjectID:UUID {
++        let b=id.uuid
++        return UUID(uuid:(b.0 ^ 0x43,b.1 ^ 0x41,b.2 ^ 0x4d,b.3 ^ 0x56,b.4 ^ 0x49,b.5 ^ 0x45,b.6 ^ 0x57,b.7 ^ 0x53,b.8 ^ 0x91,b.9 ^ 0xa2,b.10 ^ 0xb3,b.11 ^ 0xc4,b.12 ^ 0xd5,b.13 ^ 0xe6,b.14 ^ 0xf7,b.15 ^ 0x18))
++    }
++}
++
++public extension ShotmakerDocument {
++    /// First occurrence represents an explicit group; ungrouped records remain
++    /// independent. The archived individual numbers and IDs are not rewritten.
++    var logicalShots:[ShotmakerShot] {
++        var seen=Set<UUID>();return shots.filter { shot in
++            guard let group=shot.simultaneousGroupID else{return true}
++            return seen.insert(group).inserted
++        }
++    }
++    func cameraViews(for shotID:UUID)->[ShotmakerShot] {
++        guard let shot=shots.first(where:{$0.id==shotID}) else{return []}
++        guard let group=shot.simultaneousGroupID else{return [shot]}
++        return shots.filter{$0.simultaneousGroupID==group && $0.setupID==shot.setupID}
++    }
++    func logicalShotRepresentative(for shotID:UUID)->ShotmakerShot? {cameraViews(for:shotID).first}
++    /// Drawing IDs identify individual views even in a legacy group that used
++    /// one stored marker twice. Unplaced views have no invented canvas position.
++    func logicalShotCameraMapping(for shotID:UUID)->[UUID:UUID] {
++        var result:[UUID:UUID]=[:]
++        for view in cameraViews(for:shotID) where view.cameraObjectID != nil {
++            guard result[view.cameraViewObjectID]==nil else{return [:]};result[view.cameraViewObjectID]=view.id
++        };return result
++    }
++    func logicalShotCameraColors(for shotID:UUID)->[UUID:UInt32] {
++        var result:[UUID:UInt32]=[:]
++        for view in cameraViews(for:shotID) {
++            guard let profile=cameraProfile(for:logicalProfileID(view)) else{continue}
++            if view.cameraObjectID != nil{result[view.cameraViewObjectID]=profile.color.rgb}
++            if view.movementPath != nil{result[view.motionPathID]=profile.color.rgb}
++        };return result
++    }
++    func logicalShotCameraBadges(for shotID:UUID)->[UUID:String] {
++        var result:[UUID:String]=[:]
++        for view in cameraViews(for:shotID) {
++            let name=cameraProfile(for:logicalProfileID(view))?.name ?? view.cameraName
++            if view.cameraObjectID != nil{result[view.cameraViewObjectID]=name}
++            if view.movementPath != nil{result[view.motionPathID]=name}
++        };return result
++    }
++    /// Same shared architecture, all explicitly linked camera views and each
++    /// view's own lens/path. The returned drawing never mutates the document.
++    func renderedLogicalShot(for shotID:UUID)throws->SavedFloorPlan {
++        try validate();let views=cameraViews(for:shotID)
++        guard let first=views.first,let setup=setups.first(where:{$0.id==first.setupID}) else{throw PlanError.conflict}
++        let base=setup.baseID.flatMap{id in bases.first{$0.id==id}},snapshot=base?.snapshot
++        var objects=base?.objects ?? [],state=snapshot?.editorState ?? .init();state.shots=[];state.shotLists=[]
++        for view in views {
++            if let cameraID=view.cameraObjectID {
++                guard var camera=setup.cameras.first(where:{$0.id==cameraID}) else{throw PlanError.conflict}
++                camera.id=view.cameraViewObjectID;camera.sourceID=nil;camera.isHidden=false
++                if let settings=view.cameraSettings {var equipment=camera.filmEquipment ?? .init();equipment.camera=settings;camera.filmEquipment=equipment}
++                objects.append(camera)
++            }
++            if let path=try view.motionPathObject(){objects.append(path)}
++        }
++        guard Set(objects.map(\.id)).count==objects.count else{throw PlanError.conflict}
++        return try SavedFloorPlan(id:setup.id,createdAt:snapshot?.createdAt ?? createdAt,name:setup.title,localProject:"",plan:snapshot?.plan ?? FloorPlan(source:.manual,segments:[]),ownerID:ownerID,documentDetails:snapshot?.documentDetails ?? .init(),objects:objects,rotationDegrees:snapshot?.rotationDegrees ?? 0,editorState:state)
++    }
++    /// Place/update exactly one camera view. A fresh object is accepted only for
++    /// an unplaced view; an existing view accepts its own stored/drawing ID.
++    /// Shared setup/marker geometry is copied before changing it.
++    mutating func replaceCameraObject(for shotID:UUID,object:PlanObject)throws {
++        try validate();guard let original=shots.first(where:{$0.id==shotID}),object.valid,object.kind.supportsFilmCameraSettings,ShotmakerRules.cameraKind(object.kind) else{throw PlanError.conflict}
++        if let stored=original.cameraObjectID {
++            guard object.id==stored || object.id==original.cameraViewObjectID else{throw PlanError.conflict}
++        }else {
++            let occupied=setups.flatMap(\.cameras).map(\.id)+bases.flatMap{$0.snapshot.objects.map(\.id)}
++                + shots.filter{$0.id != shotID}.map(\.cameraViewObjectID) + shots.map(\.motionPathID)
++            guard object.id==original.cameraViewObjectID || !occupied.contains(object.id) else{throw PlanError.conflict}
++        }
++        var next=self;try next.makeLogicalSetupPrivate(for:shotID)
++        guard let i=next.shots.firstIndex(where:{$0.id==shotID}),let si=next.setups.firstIndex(where:{$0.id==next.shots[i].setupID}) else{throw PlanError.conflict}
++        let current=next.shots[i],stored=current.cameraObjectID
++        let shared=stored.map{id in next.shots.contains{$0.id != shotID && $0.setupID==current.setupID && $0.cameraObjectID==id}} ?? false
++        var value=object;value.id=(stored != nil && !shared) ? stored!:UUID();value.sourceID=nil
++        if let existing=next.setups[si].cameras.firstIndex(where:{$0.id==value.id}) {next.setups[si].cameras[existing]=value}
++        else{next.setups[si].cameras.append(value)}
++        let profileID=next.logicalProfileID(current)
++        var assignments=next.setups[si].cameraAssignments ?? [];assignments.removeAll{$0.cameraObjectID==value.id}
++        if let profileID {assignments.append(.init(cameraObjectID:value.id,cameraProfileID:profileID))}
++        next.setups[si].cameraAssignments=assignments.isEmpty ? nil:assignments
++        next.shots[i].cameraObjectID=value.id;next.shots[i].cameraSettings=value.filmEquipment?.camera
++        try next.validate();self=next
++    }
++    /// New logical shot. A next/duplicate gets a private copy of the entire
++    /// camera setup, while baseID still links to the once-chosen shared room.
++    @discardableResult mutating func addLogicalShot(setupID:UUID,following previousID:UUID?=nil)throws->UUID {
++        try validate();guard let setup=setups.first(where:{$0.id==setupID}) else{throw PlanError.conflict}
++        if let previousID {
++            guard let previous=shots.first(where:{$0.id==previousID}),let previousSetup=setups.first(where:{$0.id==previous.setupID}),previous.setupID==setupID || (setup.baseID != nil && setup.baseID==previousSetup.baseID) else{throw PlanError.conflict}
++            var next=self;let id=try next.duplicateLogicalShot(previousID)
++            guard let previousCommon=logicalShotRepresentative(for:previousID),let copied=next.logicalShotRepresentative(for:id) else{throw PlanError.conflict}
++            try next.updateSharedFields(for:id,number:copied.number,episode:previousCommon.episode,scene:previousCommon.scene,description:"")
++            try next.validate();self=next;return id
++        }
++        var next=self;var target=setupID
++        if shots.contains(where:{$0.setupID==setupID}){target=try next.duplicateSetup(setupID,named:setup.title,includingShots:false)}
++        let id=try next.addShot(setupID:target)
++        if let i=next.shots.firstIndex(where:{$0.id==id}),next.shots[i].cameraSettings==nil {next.shots[i].cameraSettings = .init(focalLengthMM:35)}
++        try next.validate();self=next;return id
++    }
++    @discardableResult mutating func addCameraView(to shotID:UUID,profileID:UUID)throws->UUID {
++        try validate();guard let first=logicalShotRepresentative(for:shotID),let profile=cameraProfile(for:profileID),!cameraViews(for:shotID).contains(where:{logicalProfileID($0)==profileID}) else{throw PlanError.conflict}
++        var next=self;try next.makeLogicalSetupPrivate(for:shotID)
++        let members=next.cameraViews(for:shotID);guard let anchor=members.first,let setup=next.setups.first(where:{$0.id==anchor.setupID}),let insertion=next.shots.lastIndex(where:{members.map(\.id).contains($0.id)}) else{throw PlanError.conflict}
++        var view=ShotmakerShot(number:next.cameraViewNumber(primary:first.number,name:profile.name,episode:first.episode,scene:first.scene),setupID:anchor.setupID)
++        view.episode=first.episode;view.scene=first.scene;view.description=first.description;view.cameraName=profile.name;view.cameraProfileID=profileID
++        view.cameraObjectID=setup.cameraAssignments?.first{$0.cameraProfileID==profileID}?.cameraObjectID
++        view.cameraSettings=profile.defaultSettings ?? .init(focalLengthMM:35)
++        let group=anchor.simultaneousGroupID ?? UUID();view.simultaneousGroupID=group
++        let ids=Set(members.map(\.id));for i in next.shots.indices where ids.contains(next.shots[i].id){next.shots[i].simultaneousGroupID=group}
++        next.shots.insert(view,at:insertion+1);try next.validate();self=next;return view.id
++    }
++    /// Choose a different room for this logical shot only. Updating an already
++    /// linked room revision is a separate explicit refreshFloorPlan operation.
++    mutating func useFloorPlan(_ current:SavedFloorPlan,forLogicalShot shotID:UUID)throws {
++        try validate();try current.validate()
++        guard let shot=shots.first(where:{$0.id==shotID}),let setup=setups.first(where:{$0.id==shot.setupID}),current.ownerID==ownerID else{throw PlanError.conflict}
++        if let existing=bases.first(where:{$0.id==current.id}) {
++            guard existing.snapshot==current else{throw PlanError.conflict}
++            if setup.baseID==current.id{return}
++        }
++        var next=self;try next.makeLogicalSetupPrivate(for:shotID)
++        guard let privateShot=next.shots.first(where:{$0.id==shotID}) else{throw PlanError.conflict}
++        try next.useFloorPlan(current,for:privateShot.setupID);try next.validate();self=next
++    }
++    /// Explicitly remove only this camera view, never the final view. Geometry
++    /// remains in the setup, and unrelated/historical shots are untouched.
++    @discardableResult mutating func removeCameraView(_ shotID:UUID)throws->UUID {
++        try validate();let members=cameraViews(for:shotID)
++        guard members.count>1,let first=members.first,let survivor=members.first(where:{$0.id != shotID}) else{throw PlanError.conflict}
++        var next=self;try next.removeShot(shotID)
++        if first.id==shotID,let i=next.shots.firstIndex(where:{$0.id==survivor.id}),!next.shots.contains(where:{$0.id != survivor.id && $0.episode==survivor.episode && $0.scene==survivor.scene && $0.number==first.number}) {next.shots[i].number=first.number}
++        try next.validate();self=next;return survivor.id
++    }
++    /// Only explicit common-field edits synchronize the selected group. Old
++    /// differing legacy values stay byte-for-byte intact when merely opened.
++    mutating func updateSharedFields(for shotID:UUID,number:String,episode:String,scene:String,description:String)throws {
++        try validate();let members=cameraViews(for:shotID);guard let primary=members.first else{throw PlanError.conflict}
++        let ids=Set(members.map(\.id));guard !shots.contains(where:{!ids.contains($0.id) && $0.number==number && $0.episode==episode && $0.scene==scene}) else{throw PlanError.conflict}
++        var next=self
++        for i in next.shots.indices where ids.contains(next.shots[i].id) {next.shots[i].episode=episode;next.shots[i].scene=scene;next.shots[i].description=description;if next.shots[i].id==primary.id{next.shots[i].number=number}}
++        for member in members.dropFirst() {
++            guard let i=next.shots.firstIndex(where:{$0.id==member.id}) else{throw PlanError.conflict}
++            let name=next.cameraProfile(for:next.logicalProfileID(member))?.name ?? member.cameraName
++            next.shots[i].number=next.cameraViewNumber(primary:number,name:name.isEmpty ? "Camera":name,episode:episode,scene:scene,excluding:member.id)
++        }
++        try next.validate();self=next
++    }
++    @discardableResult mutating func duplicateLogicalShot(_ shotID:UUID)throws->UUID {
++        try validate();let members=cameraViews(for:shotID)
++        guard let first=members.first,let setup=setups.first(where:{$0.id==first.setupID}),let insertion=shots.lastIndex(where:{members.map(\.id).contains($0.id)}) else{throw PlanError.conflict}
++        var next=self;let setupID=try next.duplicateSetup(setup.id,named:setup.title,includingShots:false)
++        guard let copySetup=next.setups.first(where:{$0.id==setupID}) else{throw PlanError.conflict}
++        let mapping=Dictionary(uniqueKeysWithValues:zip(setup.cameras,copySetup.cameras).map{($0.0.id,$0.1.id)})
++        let number=next.nextNumber(),group=members.count>1 ? UUID():nil;var copies:[ShotmakerShot]=[]
++        for (index,member) in members.enumerated() {
++            var copy=member;copy.id=UUID();copy.setupID=setupID;copy.cameraObjectID=member.cameraObjectID.flatMap{mapping[$0]};copy.simultaneousGroupID=group
++            if index==0{copy.number=number}else{let name=cameraProfile(for:logicalProfileID(member))?.name ?? member.cameraName;copy.number=next.cameraViewNumber(primary:number,name:name.isEmpty ? String(index+1):name,episode:copy.episode,scene:copy.scene)}
++            next.shots.append(copy);copies.append(copy)
++        }
++        let copiedIDs=Set(copies.map(\.id));next.shots.removeAll{copiedIDs.contains($0.id)};next.shots.insert(contentsOf:copies,at:insertion+1)
++        try next.validate();self=next;return copies[0].id
++    }
++    mutating func moveLogicalShot(_ shotID:UUID,by offset:Int)throws {
++        try validate();guard [-1,1].contains(offset),let representative=logicalShotRepresentative(for:shotID),let index=logicalShots.firstIndex(where:{$0.id==representative.id}),logicalShots.indices.contains(index+offset) else{throw PlanError.conflict}
++        let adjacent=Set(cameraViews(for:logicalShots[index+offset].id).map(\.id)),moving=cameraViews(for:shotID),ids=Set(moving.map(\.id));var next=self
++        next.shots.removeAll{ids.contains($0.id)}
++        let insertion=offset<0 ? next.shots.firstIndex(where:{adjacent.contains($0.id)}):next.shots.lastIndex(where:{adjacent.contains($0.id)}).map{$0+1}
++        guard let insertion else{throw PlanError.conflict};next.shots.insert(contentsOf:moving,at:insertion);try next.validate();self=next
++    }
++    mutating func removeLogicalShot(_ shotID:UUID)throws {
++        try validate();let ids=Set(cameraViews(for:shotID).map(\.id));guard !ids.isEmpty else{throw PlanError.conflict}
++        var next=self;next.shots.removeAll{ids.contains($0.id)};try next.validate();self=next
++    }
++    private func logicalProfileID(_ shot:ShotmakerShot)->UUID? {
++        shot.cameraProfileID ?? shot.cameraObjectID.flatMap{id in setups.first{$0.id==shot.setupID}?.profileID(for:id)}
++    }
++    /// Internal view numbers preserve the v1 uniqueness rule without consuming
++    /// the next logical shot's integer. They are not new shared archive fields.
++    private func cameraViewNumber(primary:String,name:String,episode:String,scene:String,excluding:UUID?=nil)->String {
++        let used=Set(shots.filter{$0.id != excluding && $0.episode==episode && $0.scene==scene}.map(\.number));let label=String(name.trimmingCharacters(in:.whitespacesAndNewlines).prefix(24))
++        var n=1
++        while true {
++            let suffix=" "+(label.isEmpty ? "Camera":label)+(n==1 ? "":" "+String(n));let candidate=String(primary.prefix(max(1,40-suffix.count)))+suffix
++            if !used.contains(candidate){return candidate};n+=1
++        }
++    }
++    /// A private setup is a camera arrangement over the same shared room. Move
++    /// the whole current group together, preserving its IDs and optics snapshots.
++    private mutating func makeLogicalSetupPrivate(for shotID:UUID)throws {
++        let members=cameraViews(for:shotID);guard let first=members.first,let setup=setups.first(where:{$0.id==first.setupID}) else{throw PlanError.conflict}
++        let ids=Set(members.map(\.id));guard shots.contains(where:{$0.setupID==setup.id && !ids.contains($0.id)}) else{return}
++        let setupID=try duplicateSetup(setup.id,named:setup.title,includingShots:false)
++        guard let copy=setups.first(where:{$0.id==setupID}) else{throw PlanError.conflict}
++        let mapping=Dictionary(uniqueKeysWithValues:zip(setup.cameras,copy.cameras).map{($0.0.id,$0.1.id)})
++        for i in shots.indices where ids.contains(shots[i].id){shots[i].setupID=setupID;shots[i].cameraObjectID=shots[i].cameraObjectID.flatMap{mapping[$0]}}
++    }
++}
+--- /dev/null
++++ b/mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerLogicalTests.swift
+@@ -0,0 +1,152 @@
++import Foundation
++import XCTest
++@testable import RoomScannerCore
++
++final class ShotmakerLogicalTests:XCTestCase {
++    let owner="user_LogicalMulticamSynthetic",project=UUID()
++    func encoded<T:Encodable>(_ value:T)throws->Data {let e=JSONEncoder();e.outputFormatting=[.sortedKeys];return try e.encode(value)}
++    func fixture()throws->(ShotmakerDocument,[ShotmakerCameraProfile],[PlanObject]) {
++        var d=ShotmakerDocument(ownerID:owner,projectID:project,title:"Shared shot",setupTitle:"Room")
++        let profiles=[ShotmakerCameraProfile(name:"A",color:.blue,defaultSettings:.init(focalLengthMM:35)),.init(name:"B",color:.green,defaultSettings:.init(focalLengthMM:85)),.init(name:"C",color:.red,defaultSettings:.init(focalLengthMM:50))]
++        for profile in profiles{try d.putCameraProfile(profile)}
++        let cameras=[PlanObject(kind:.camera,center:.init(1,2)),PlanObject(kind:.cameraTripod,center:.init(4,3))]
++        d.setups[0].cameras=cameras
++        for (camera,profile) in zip(cameras,profiles){try d.assignCameraProfile(profile.id,to:camera.id,in:d.setups[0].id)}
++        let floor=try SavedFloorPlan(name:"Selected room",localProject:"",plan:.example,ownerID:owner,objects:[.init(kind:.outdoorTree,center:.init(8,8))])
++        try d.useFloorPlan(floor,for:d.setups[0].id)
++        return(d,profiles,cameras)
++    }
++    func pair()throws->(ShotmakerDocument,UUID,UUID,[ShotmakerCameraProfile]) {
++        var (d,profiles,_)=try fixture();let a=try d.addLogicalShot(setupID:d.setups[0].id);let b=try d.addCameraView(to:a,profileID:profiles[1].id);return(d,a,b,profiles)
++    }
++    func testLogicalProjectionNeverNormalizesLegacyDifferentFieldsOrNumbers()throws {
++        var (d,_,_)=try fixture();let a=try d.addShot(setupID:d.setups[0].id),b=try d.addShot(setupID:d.setups[0].id)
++        var other=d.shots[1];other.description="Historical B text";other.scene="Other scene";try d.replaceShot(other);_ = try d.groupShots([a,b])
++        let before=try encoded(d);XCTAssertEqual(d.logicalShots.count,1);XCTAssertEqual(d.cameraViews(for:b).map(\.id),[a,b]);XCTAssertEqual(d.logicalShotRepresentative(for:b)?.id,a)
++        _ = try d.renderedLogicalShot(for:b);_ = d.logicalShotCameraColors(for:a);_ = d.logicalShotCameraBadges(for:a)
++        XCTAssertEqual(try encoded(d),before);XCTAssertEqual(d.shots[1].description,"Historical B text");XCTAssertEqual(d.shots.map(\.number),["1","2"])
++    }
++    func testOneLogicalShotHasSeparateNamedColoredAndOpticalViews()throws {
++        var (d,a,b,profiles)=try pair();try d.updateSharedFields(for:b,number:"12",episode:"2",scene:"42",description:"Both cameras cover the entrance")
++        XCTAssertEqual(d.logicalShots.count,1);XCTAssertEqual(d.cameraViews(for:a).map(\.id),[a,b]);XCTAssertEqual(d.shots.map(\.number),["12","12 B"])
++        XCTAssertTrue(d.shots.allSatisfy{$0.description=="Both cameras cover the entrance" && $0.scene=="42" && $0.episode=="2"})
++        XCTAssertEqual(d.shots[0].cameraSettings?.focalLengthMM,35);XCTAssertEqual(d.shots[1].cameraSettings?.focalLengthMM,85)
++        let record=try d.renderedLogicalShot(for:a),mapping=d.logicalShotCameraMapping(for:b)
++        XCTAssertEqual(mapping.count,2);XCTAssertEqual(Set(mapping.values),Set([a,b]));XCTAssertTrue(record.objects.contains{$0.kind == .outdoorTree})
++        for shot in d.cameraViews(for:a) {XCTAssertTrue(record.objects.contains{$0.id==shot.cameraViewObjectID && !$0.isHidden})}
++        XCTAssertEqual(d.logicalShotCameraColors(for:a)[d.shots[0].cameraViewObjectID],profiles[0].color.rgb)
++        XCTAssertEqual(d.logicalShotCameraColors(for:a)[d.shots[1].cameraViewObjectID],profiles[1].color.rgb)
++        XCTAssertEqual(d.logicalShotCameraBadges(for:a)[d.shots[1].cameraViewObjectID],"B")
++    }
++    func testNextLogicalShotCopiesRoomAndEveryCameraWithoutHistoricalBackMutation()throws {
++        var (d,a,b,_)=try pair();var view=d.shots.first{$0.id==b}!
++        view.rig = .dolly;view.movementPreset = .pushIn;view.movement="slow";view.size="CU";view.notes="B only";view.movementPath=[.init(4,3),.init(5,4)];try d.replaceShot(view)
++        try d.updateSharedFields(for:a,number:"1",episode:"",scene:"10",description:"Original description")
++        let oldMembers=d.cameraViews(for:a),oldSetup=d.setups.first{$0.id==oldMembers[0].setupID}!,oldBase=d.bases
++        let nextID=try d.addLogicalShot(setupID:oldSetup.id,following:b),newMembers=d.cameraViews(for:nextID)
++        XCTAssertEqual(d.logicalShots.count,2);XCTAssertEqual(newMembers.count,2);XCTAssertEqual(newMembers[0].number,"2")
++        XCTAssertTrue(newMembers.allSatisfy{$0.description.isEmpty && $0.scene=="10"})
++        XCTAssertNotEqual(newMembers[0].setupID,oldSetup.id);XCTAssertEqual(d.setups.first{$0.id==newMembers[0].setupID}?.baseID,oldSetup.baseID);XCTAssertEqual(d.bases,oldBase)
++        XCTAssertTrue(Set(newMembers.map(\.id)).isDisjoint(with:Set(oldMembers.map(\.id))))
++        XCTAssertTrue(Set(newMembers.compactMap(\.cameraObjectID)).isDisjoint(with:Set(oldMembers.compactMap(\.cameraObjectID))))
++        XCTAssertNotEqual(newMembers[0].simultaneousGroupID,oldMembers[0].simultaneousGroupID)
++        XCTAssertEqual(newMembers.map(\.cameraProfileID),oldMembers.map(\.cameraProfileID));XCTAssertEqual(newMembers[1].movementPath,oldMembers[1].movementPath);XCTAssertEqual(newMembers[1].rig,.dolly);XCTAssertEqual(newMembers[1].size,"CU");XCTAssertEqual(newMembers[1].notes,"B only")
++        var moved=try XCTUnwrap(try d.renderedLogicalShot(for:nextID).objects.first{$0.id==newMembers[1].cameraViewObjectID});moved.center = .init(9,9);moved.rotation=120;try d.replaceCameraObject(for:newMembers[1].id,object:moved)
++        XCTAssertEqual(d.cameraViews(for:a),oldMembers);XCTAssertEqual(d.setups.first{$0.id==oldSetup.id},oldSetup)
++        XCTAssertEqual(try d.renderedLogicalShot(for:nextID).objects.first{$0.id==newMembers[1].cameraViewObjectID}?.center,.init(9,9))
++    }
++    func testEditingLegacySharedSetupCopiesWholeGroupOnlyAndPreservesForeignGroup()throws {
++        var (d,profiles,_)=try fixture();let setup=d.setups[0].id
++        let a=try d.addShot(setupID:setup),b=try d.addShot(setupID:setup);try d.selectCameraProfile(profiles[1].id,for:b);_ = try d.groupShots([a,b])
++        let c=try d.addShot(setupID:setup),e=try d.addShot(setupID:setup);_ = try d.groupShots([c,e])
++        let foreign=d.cameraViews(for:c),originalSetup=d.setups[0],group=d.shots[0].simultaneousGroupID
++        var marker=try XCTUnwrap(try d.renderedLogicalShot(for:b).objects.first{$0.id==d.shots.first{$0.id==b}!.cameraViewObjectID});marker.center = .init(12,4);try d.replaceCameraObject(for:b,object:marker)
++        XCTAssertEqual(d.cameraViews(for:c),foreign);XCTAssertEqual(d.setups.first{$0.id==setup},originalSetup)
++        XCTAssertTrue(d.cameraViews(for:a).allSatisfy{$0.setupID != setup && $0.simultaneousGroupID==group});XCTAssertEqual(Set(d.cameraViews(for:a).map(\.setupID)).count,1)
++        XCTAssertEqual(try d.renderedLogicalShot(for:b).objects.first{$0.id==d.shots.first{$0.id==b}!.cameraViewObjectID}?.center,.init(12,4))
++    }
++    func testLegacySharedStoredMarkerMapsToIndependentViewsAndSplitsOnOneMove()throws {
++        var (d,_,_)=try fixture();let a=try d.addShot(setupID:d.setups[0].id),b=try d.addShot(setupID:d.setups[0].id);_ = try d.groupShots([a,b])
++        XCTAssertEqual(d.shots[0].cameraObjectID,d.shots[1].cameraObjectID)
++        let beforeA=d.shots[0],record=try d.renderedLogicalShot(for:a);XCTAssertEqual(d.logicalShotCameraMapping(for:a).count,2)
++        var moved=try XCTUnwrap(record.objects.first{$0.id==d.shots[1].cameraViewObjectID});moved.center = .init(20,20);try d.replaceCameraObject(for:b,object:moved)
++        XCTAssertEqual(d.shots[0],beforeA);XCTAssertNotEqual(d.shots[0].cameraObjectID,d.shots[1].cameraObjectID)
++        XCTAssertEqual(try d.renderedLogicalShot(for:a).objects.first{$0.id==beforeA.cameraViewObjectID}?.center,.init(1,2))
++    }
++    func testFirstPlacementIsExplicitAndForeignObjectIDIsRejectedAtomically()throws {
++        var d=ShotmakerDocument(ownerID:owner,projectID:project,title:"Empty",setupTitle:"Room");let profile=ShotmakerCameraProfile(name:"A",color:.blue);try d.putCameraProfile(profile)
++        let id=try d.addLogicalShot(setupID:d.setups[0].id);let before=d
++        XCTAssertTrue(try d.renderedLogicalShot(for:id).objects.isEmpty);XCTAssertTrue(d.logicalShotCameraMapping(for:id).isEmpty);XCTAssertEqual(d,before)
++        let camera=PlanObject(kind:.camera,center:.init(3,5));try d.replaceCameraObject(for:id,object:camera)
++        XCTAssertNotNil(d.shots[0].cameraObjectID);XCTAssertEqual(try d.renderedLogicalShot(for:id).objects.first?.center,.init(3,5))
++        let original=d;var wrong=camera;wrong.id=UUID();XCTAssertThrowsError(try d.replaceCameraObject(for:id,object:wrong));XCTAssertEqual(d,original)
++        var tree=PlanObject(kind:.outdoorTree,center:.init(4,5));tree.id=d.shots[0].cameraViewObjectID;XCTAssertThrowsError(try d.replaceCameraObject(for:id,object:tree));XCTAssertEqual(d,original)
++    }
++    func testUnplacedCameraCannotAccidentallyConsumeAnotherViewsDrawingIdentity()throws {
++        var (d,a,_,profiles)=try pair();let c=try d.addCameraView(to:a,profileID:profiles[2].id)
++        XCTAssertNil(d.shots.first{$0.id==c}?.cameraObjectID)
++        let original=d;var foreign=try XCTUnwrap(try d.renderedLogicalShot(for:a).objects.first{$0.id==d.shots.first{$0.id==a}!.cameraViewObjectID})
++        XCTAssertThrowsError(try d.replaceCameraObject(for:c,object:foreign));XCTAssertEqual(d,original)
++        foreign.id=UUID();try d.replaceCameraObject(for:c,object:foreign)
++        XCTAssertNotNil(d.shots.first{$0.id==c}?.cameraObjectID);XCTAssertEqual(d.shots.first{$0.id==a},original.shots.first{$0.id==a})
++    }
++    func testInspectorOpticsAndIndependentMovementSnapshotRemainAuthoritative()throws {
++        var (d,a,b,_)=try pair();let beforeA=d.shots.first{$0.id==a}!
++        var marker=try XCTUnwrap(try d.renderedLogicalShot(for:b).objects.first{$0.id==d.shots.first{$0.id==b}!.cameraViewObjectID})
++        var equipment=marker.filmEquipment ?? .init();equipment.camera = .init(focalLengthMM:135,lensType:.prime);marker.filmEquipment=equipment;try d.replaceCameraObject(for:b,object:marker)
++        XCTAssertEqual(d.shots.first{$0.id==b}?.cameraSettings?.focalLengthMM,135);XCTAssertEqual(d.shots.first{$0.id==a},beforeA)
++        XCTAssertEqual(try d.renderedLogicalShot(for:b).objects.first{$0.id==d.shots.first{$0.id==b}!.cameraViewObjectID}?.filmEquipment?.camera?.focalLengthMM,135)
++        var view=d.shots.first{$0.id==b}!;view.movementPath=[.init(1,1),.init(2,4)];view.movementPreset = .arc;try d.replaceShot(view)
++        let record=try d.renderedLogicalShot(for:b);XCTAssertEqual(record.objects.filter{$0.kind == .movementPath}.count,1);XCTAssertEqual(d.logicalShotCameraBadges(for:b)[view.motionPathID],"B");XCTAssertNil(d.shots.first{$0.id==a}?.movementPath)
++    }
++    func testAddingRemovingCamerasPreservesHistoryAndLastViewCannotDisappear()throws {
++        var (d,a,b,profiles)=try pair();let history=try d.duplicateLogicalShot(a),historicalMembers=d.cameraViews(for:history),historicalSetup=d.setups.first{$0.id==historicalMembers[0].setupID}
++        let c=try d.addCameraView(to:a,profileID:profiles[2].id);XCTAssertEqual(d.cameraViews(for:a).count,3);XCTAssertEqual(d.cameraViews(for:history),historicalMembers)
++        let before=d;XCTAssertThrowsError(try d.addCameraView(to:a,profileID:profiles[0].id));XCTAssertEqual(d,before)
++        _ = try d.removeCameraView(c);let active=try d.removeCameraView(a);XCTAssertEqual(active,b);XCTAssertEqual(d.cameraViews(for:b).count,1);XCTAssertEqual(d.shots.first{$0.id==b}?.number,"1")
++        let last=d;XCTAssertThrowsError(try d.removeCameraView(b));XCTAssertEqual(d,last);XCTAssertEqual(d.cameraViews(for:history),historicalMembers);XCTAssertEqual(d.setups.first{$0.id==historicalSetup?.id},historicalSetup)
++    }
++    func testExplicitSharedEditAndInvalidCollisionNeverTouchForeignShots()throws {
++        var (d,a,b,_)=try pair();let other=try d.addLogicalShot(setupID:d.shots[0].setupID);let foreign=d.shots.first{$0.id==other}!
++        try d.updateSharedFields(for:b,number:"27",episode:"3",scene:"11B",description:"Shared new text")
++        XCTAssertEqual(d.shots.first{$0.id==other},foreign);XCTAssertTrue(d.cameraViews(for:a).allSatisfy{$0.description=="Shared new text"})
++        let before=d;XCTAssertThrowsError(try d.updateSharedFields(for:a,number:foreign.number,episode:foreign.episode,scene:foreign.scene,description:"Collision"));XCTAssertEqual(d,before)
++        XCTAssertThrowsError(try d.updateSharedFields(for:a,number:"",episode:"",scene:"",description:"Invalid"));XCTAssertEqual(d,before)
++    }
++    func testMoveAndDeleteActOnOneLogicalGroupAndRetainRoomSource()throws {
++        var (d,a,_,_)=try pair();let next=try d.duplicateLogicalShot(a),base=d.bases,first=d.cameraViews(for:a),second=d.cameraViews(for:next)
++        try d.moveLogicalShot(second[1].id,by:-1);XCTAssertEqual(d.logicalShots.map(\.id),[next,a]);XCTAssertEqual(d.cameraViews(for:a),first);XCTAssertEqual(d.cameraViews(for:next),second)
++        try d.removeLogicalShot(second[1].id);XCTAssertEqual(d.shots,first);XCTAssertEqual(d.bases,base);XCTAssertTrue(d.valid)
++    }
++    func testOnlyNewLogicalViewsGetProfileOrExplicitManual35mmDefault()throws {
++        var d=ShotmakerDocument(ownerID:owner,projectID:project,title:"Defaults",setupTitle:"Room")
++        let a=ShotmakerCameraProfile(name:"A",color:.blue),b=ShotmakerCameraProfile(name:"B",color:.green,defaultSettings:.init(focalLengthMM:85))
++        try d.putCameraProfile(a);try d.putCameraProfile(b)
++        let old=try d.addShot(setupID:d.setups[0].id),oldRecord=d.shots[0];XCTAssertNil(oldRecord.cameraSettings)
++        let fresh=try d.addLogicalShot(setupID:d.setups[0].id)
++        XCTAssertEqual(d.shots.first{$0.id==old},oldRecord);XCTAssertEqual(d.shots.first{$0.id==fresh}?.cameraSettings?.focalLengthMM,35)
++        XCTAssertNil(d.shots.first{$0.id==fresh}?.cameraSettings?.fovMode)
++        let second=try d.addCameraView(to:fresh,profileID:b.id);XCTAssertEqual(d.shots.first{$0.id==second}?.cameraSettings?.focalLengthMM,85)
++        var c=ShotmakerCameraProfile(name:"C",color:.red);c.defaultSettings=nil;try d.putCameraProfile(c)
++        let third=try d.addCameraView(to:fresh,profileID:c.id);XCTAssertEqual(d.shots.first{$0.id==third}?.cameraSettings?.focalLengthMM,35)
++        XCTAssertNil(d.shots.first{$0.id==third}?.cameraSettings?.fovMode);XCTAssertEqual(d.shots.first{$0.id==old},oldRecord)
++    }
++    func testRoomChangeCopiesOnlyActiveLegacyGroupAndSharedRefreshIsExplicit()throws {
++        var (d,_,_)=try fixture();let setup=d.setups[0].id,a=try d.addShot(setupID:setup),b=try d.addShot(setupID:setup);_ = try d.groupShots([a,b])
++        let foreign=try d.addShot(setupID:setup),foreignRecord=d.shots.first{$0.id==foreign}!,originalSetup=d.setups[0],originalBase=d.bases[0]
++        let other=try SavedFloorPlan(name:"Other room",localProject:"",plan:.example,ownerID:owner,objects:[.init(kind:.outdoorRock,center:.init(3,3))])
++        try d.useFloorPlan(other,forLogicalShot:b)
++        XCTAssertEqual(d.shots.first{$0.id==foreign},foreignRecord);XCTAssertEqual(d.setups.first{$0.id==setup},originalSetup);XCTAssertEqual(d.bases.first{$0.id==originalBase.id},originalBase)
++        let newSetup=try XCTUnwrap(d.setups.first{$0.id==d.shots.first{$0.id==a}?.setupID});XCTAssertEqual(newSetup.baseID,other.id);XCTAssertNotEqual(newSetup.id,setup)
++        let unchanged=d;try d.useFloorPlan(other,forLogicalShot:a);XCTAssertEqual(d,unchanged)
++        let updated=try SavedFloorPlan(id:other.id,createdAt:other.createdAt,name:other.name,localProject:other.localProject,plan:other.plan,ownerID:owner,revision:other.revision+1,objects:other.objects+[.init(kind:.parkBench,center:.init(5,5))])
++        XCTAssertThrowsError(try d.useFloorPlan(updated,forLogicalShot:a));XCTAssertEqual(d,unchanged)
++        try d.refreshFloorPlan(updated);XCTAssertEqual(d.bases.first{$0.id==other.id}?.snapshot,updated)
++    }
++    func testUnmodifiedV1ArchiveAcceptsNewHelperOutputAndDecodingDoesNotAddKeys()throws {
++        var (d,a,_,_)=try pair();_ = try d.duplicateLogicalShot(a);var lib=ShotmakerLibrary(ownerID:owner,projectID:project);try lib.put(d)
++        let data=try encoded(lib),decoded=try ShotmakerArchive.decode(data);XCTAssertEqual(decoded,lib);XCTAssertEqual(try encoded(decoded),data)
++        let json=try XCTUnwrap(JSONSerialization.jsonObject(with:data) as? [String:Any]);XCTAssertEqual(Set(json.keys),Set(["version","requiredFeatures","ownerID","projectID","revision","documents","deletedIDs"]))
++        XCTAssertEqual(decoded.version,1);XCTAssertEqual(decoded.requiredFeatures,["shotmaker-v1"])
++    }
++}
+--- a/mobile/www/native-room-scanner/cs.json
++++ b/mobile/www/native-room-scanner/cs.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Vybrat složku týmu",
+   "smTransferEmpty": "Zatím žádné uložené přenosy",
+   "wpTeamTransferNotCommitted": "Nepřeneseno. Původní pokus je bezpečně ukončen.",
+-  "wpTeamTransferCommittedReceipt": "Původní verze byla přenesena. Týmový soubor se mezitím mohl změnit."
++  "wpTeamTransferCommittedReceipt": "Původní verze byla přenesena. Týmový soubor se mezitím mohl změnit.",
++  "smPlan": "Plán",
++  "smRoomChoose": "Vybrat místnost",
++  "smRoomChooseHelp": "Půdorysy z tohoto projektu",
++  "smCamerasInShot": "Kamery v záběru",
++  "smNextShot": "Další záběr",
++  "smSharedDescription": "Společný popis",
++  "smNextShotHelp": "Místnost a kamery zůstanou vybrané.",
++  "smNoRoom": "Nejprve vyber místnost.",
++  "smCameraPlacementHelp": "Klepni na kameru nebo ji přetáhni. Směr záběru uprav přímo.",
++  "smShotCameraRemove": "Odebrat kameru z tohoto záběru",
++  "smShotCameraRequired": "V záběru ponech alespoň jednu kameru.",
++  "smShotViews": "Pohledy kamer",
++  "smShotList": "Seznam záběrů"
+ }
+--- a/mobile/www/native-room-scanner/de.json
++++ b/mobile/www/native-room-scanner/de.json
+@@ -2562,5 +2562,18 @@
+   "smLegacyShotLists": "Bestehende Shotlisten",
+   "smTransferEmpty": "Noch keine gespeicherten Übertragungen",
+   "wpTeamTransferNotCommitted": "Nicht übertragen. Der ursprüngliche Vorgang ist sicher beendet.",
+-  "wpTeamTransferCommittedReceipt": "Ursprüngliche Version übertragen. Die Teamdatei kann inzwischen geändert sein."
++  "wpTeamTransferCommittedReceipt": "Ursprüngliche Version übertragen. Die Teamdatei kann inzwischen geändert sein.",
++  "smPlan": "Plan",
++  "smRoomChoose": "Raum wählen",
++  "smRoomChooseHelp": "Grundrisse aus diesem Projekt",
++  "smCamerasInShot": "Kameras im Shot",
++  "smNextShot": "Nächster Shot",
++  "smSharedDescription": "Gemeinsame Beschreibung",
++  "smNextShotHelp": "Raum und Kameras bleiben gewählt.",
++  "smNoRoom": "Wähle einmal einen Raum aus.",
++  "smCameraPlacementHelp": "Kamera antippen oder ziehen. Blickrichtung direkt ändern.",
++  "smShotCameraRemove": "Kamera aus diesem Shot entfernen",
++  "smShotCameraRequired": "Mindestens eine Kamera bleibt im Shot.",
++  "smShotViews": "Kamerasichten",
++  "smShotList": "Shotliste"
+ }
+--- a/mobile/www/native-room-scanner/en.json
++++ b/mobile/www/native-room-scanner/en.json
+@@ -2562,5 +2562,18 @@
+   "smLegacyShotLists": "Existing shotlists",
+   "smTransferEmpty": "No saved transfers yet",
+   "wpTeamTransferNotCommitted": "Not transferred. The original attempt is safely closed.",
+-  "wpTeamTransferCommittedReceipt": "Original version transferred. The team file may have changed since."
++  "wpTeamTransferCommittedReceipt": "Original version transferred. The team file may have changed since.",
++  "smPlan": "Plan",
++  "smRoomChoose": "Choose room",
++  "smRoomChooseHelp": "Floor plans from this project",
++  "smCamerasInShot": "Cameras in this shot",
++  "smNextShot": "Next shot",
++  "smSharedDescription": "Shared description",
++  "smNextShotHelp": "Room and cameras stay selected.",
++  "smNoRoom": "Choose a room once to get started.",
++  "smCameraPlacementHelp": "Tap or drag a camera. Adjust its direction directly.",
++  "smShotCameraRemove": "Remove camera from this shot",
++  "smShotCameraRequired": "Keep at least one camera in the shot.",
++  "smShotViews": "Camera views",
++  "smShotList": "Shot list"
+ }
+--- a/mobile/www/native-room-scanner/es.json
++++ b/mobile/www/native-room-scanner/es.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Elegir carpeta del equipo",
+   "smTransferEmpty": "Todavía no hay transferencias guardadas",
+   "wpTeamTransferNotCommitted": "No se ha transferido. El intento original se ha cerrado de forma segura.",
+-  "wpTeamTransferCommittedReceipt": "Se ha transferido la versión original. El archivo del equipo puede haber cambiado desde entonces."
++  "wpTeamTransferCommittedReceipt": "Se ha transferido la versión original. El archivo del equipo puede haber cambiado desde entonces.",
++  "smPlan": "Planta",
++  "smRoomChoose": "Elegir espacio",
++  "smRoomChooseHelp": "Planos de este proyecto",
++  "smCamerasInShot": "Cámaras en este plano",
++  "smNextShot": "Siguiente plano",
++  "smSharedDescription": "Descripción compartida",
++  "smNextShotHelp": "El espacio y las cámaras siguen seleccionados.",
++  "smNoRoom": "Elige un espacio para empezar.",
++  "smCameraPlacementHelp": "Toca o arrastra una cámara. Ajusta su dirección directamente.",
++  "smShotCameraRemove": "Quitar cámara de este plano",
++  "smShotCameraRequired": "Mantén al menos una cámara en el plano.",
++  "smShotViews": "Vistas de cámara",
++  "smShotList": "Lista de planos"
+ }
+--- a/mobile/www/native-room-scanner/hu.json
++++ b/mobile/www/native-room-scanner/hu.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Csapatmappa kiválasztása",
+   "smTransferEmpty": "Még nincsenek mentett átvitelek",
+   "wpTeamTransferNotCommitted": "Nem lett továbbítva. Az eredeti kísérlet biztonságosan lezárult.",
+-  "wpTeamTransferCommittedReceipt": "Az eredeti verzió továbbítva. A csapatfájl azóta megváltozhatott."
++  "wpTeamTransferCommittedReceipt": "Az eredeti verzió továbbítva. A csapatfájl azóta megváltozhatott.",
++  "smPlan": "Alaprajz",
++  "smRoomChoose": "Helyiség választása",
++  "smRoomChooseHelp": "A projekt alaprajzai",
++  "smCamerasInShot": "Kamerák a snittben",
++  "smNextShot": "Következő snitt",
++  "smSharedDescription": "Közös leírás",
++  "smNextShotHelp": "A helyiség és a kamerák kijelölve maradnak.",
++  "smNoRoom": "A kezdéshez válassz egy helyiséget.",
++  "smCameraPlacementHelp": "Koppints a kamerára, vagy húzd arrébb. Az irányát közvetlenül módosíthatod.",
++  "smShotCameraRemove": "Kamera eltávolítása ebből a snittből",
++  "smShotCameraRequired": "Legalább egy kamera maradjon a snittben.",
++  "smShotViews": "Kameranézetek",
++  "smShotList": "Snittlista"
+ }
+--- a/mobile/www/native-room-scanner/it.json
++++ b/mobile/www/native-room-scanner/it.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Scegli cartella del team",
+   "smTransferEmpty": "Non ci sono ancora trasferimenti salvati",
+   "wpTeamTransferNotCommitted": "Non trasferito. Il tentativo originale è chiuso in modo sicuro.",
+-  "wpTeamTransferCommittedReceipt": "Versione originale trasferita. Il file del team potrebbe essere cambiato nel frattempo."
++  "wpTeamTransferCommittedReceipt": "Versione originale trasferita. Il file del team potrebbe essere cambiato nel frattempo.",
++  "smPlan": "Pianta",
++  "smRoomChoose": "Scegli ambiente",
++  "smRoomChooseHelp": "Planimetrie di questo progetto",
++  "smCamerasInShot": "Camere in questa inquadratura",
++  "smNextShot": "Prossima inquadratura",
++  "smSharedDescription": "Descrizione condivisa",
++  "smNextShotHelp": "Ambiente e camere restano selezionati.",
++  "smNoRoom": "Scegli un ambiente per iniziare.",
++  "smCameraPlacementHelp": "Tocca o trascina una camera. Regolane direttamente la direzione.",
++  "smShotCameraRemove": "Rimuovi camera da questa inquadratura",
++  "smShotCameraRequired": "Mantieni almeno una camera nell’inquadratura.",
++  "smShotViews": "Viste delle camere",
++  "smShotList": "Elenco inquadrature"
+ }
+--- a/mobile/www/native-room-scanner/nl-BE.json
++++ b/mobile/www/native-room-scanner/nl-BE.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Teammap kiezen",
+   "smTransferEmpty": "Nog geen opgeslagen overdrachten",
+   "wpTeamTransferNotCommitted": "Niet overgedragen. De oorspronkelijke poging is veilig afgesloten.",
+-  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd."
++  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd.",
++  "smPlan": "Grondplan",
++  "smRoomChoose": "Ruimte kiezen",
++  "smRoomChooseHelp": "Grondplannen uit dit project",
++  "smCamerasInShot": "Camera’s in dit shot",
++  "smNextShot": "Volgende shot",
++  "smSharedDescription": "Gemeenschappelijke beschrijving",
++  "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
++  "smNoRoom": "Kies eerst een ruimte.",
++  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting rechtstreeks aan.",
++  "smShotCameraRemove": "Camera uit dit shot verwijderen",
++  "smShotCameraRequired": "Behoud minstens één camera in het shot.",
++  "smShotViews": "Camerabeelden",
++  "smShotList": "Shotlijst"
+ }
+--- a/mobile/www/native-room-scanner/nl.json
++++ b/mobile/www/native-room-scanner/nl.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Teammap kiezen",
+   "smTransferEmpty": "Nog geen opgeslagen overdrachten",
+   "wpTeamTransferNotCommitted": "Niet overgedragen. De oorspronkelijke poging is veilig afgesloten.",
+-  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd."
++  "wpTeamTransferCommittedReceipt": "Oorspronkelijke versie overgedragen. Het teambestand kan intussen zijn gewijzigd.",
++  "smPlan": "Plattegrond",
++  "smRoomChoose": "Ruimte kiezen",
++  "smRoomChooseHelp": "Plattegronden uit dit project",
++  "smCamerasInShot": "Camera’s in dit shot",
++  "smNextShot": "Volgende shot",
++  "smSharedDescription": "Gezamenlijke beschrijving",
++  "smNextShotHelp": "Ruimte en camera’s blijven geselecteerd.",
++  "smNoRoom": "Kies eerst een ruimte.",
++  "smCameraPlacementHelp": "Tik op een camera of versleep deze. Pas de kijkrichting direct aan.",
++  "smShotCameraRemove": "Camera uit dit shot verwijderen",
++  "smShotCameraRequired": "Behoud ten minste één camera in het shot.",
++  "smShotViews": "Camerabeelden",
++  "smShotList": "Shotlijst"
+ }
+--- a/mobile/www/native-room-scanner/sv.json
++++ b/mobile/www/native-room-scanner/sv.json
+@@ -2562,5 +2562,18 @@
+   "smExportTargetChoose": "Välj teammapp",
+   "smTransferEmpty": "Inga sparade överföringar ännu",
+   "wpTeamTransferNotCommitted": "Inte överfört. Det ursprungliga försöket har avslutats säkert.",
+-  "wpTeamTransferCommittedReceipt": "Ursprunglig version överförd. Teamfilen kan ha ändrats sedan dess."
++  "wpTeamTransferCommittedReceipt": "Ursprunglig version överförd. Teamfilen kan ha ändrats sedan dess.",
++  "smPlan": "Planritning",
++  "smRoomChoose": "Välj rum",
++  "smRoomChooseHelp": "Planritningar från detta projekt",
++  "smCamerasInShot": "Kameror i tagningen",
++  "smNextShot": "Nästa tagning",
++  "smSharedDescription": "Gemensam beskrivning",
++  "smNextShotHelp": "Rum och kameror förblir valda.",
++  "smNoRoom": "Välj ett rum för att börja.",
++  "smCameraPlacementHelp": "Tryck på eller dra en kamera. Justera riktningen direkt.",
++  "smShotCameraRemove": "Ta bort kameran från den här tagningen",
++  "smShotCameraRequired": "Behåll minst en kamera i tagningen.",
++  "smShotViews": "Kameravyer",
++  "smShotList": "Bildlista"
+ }

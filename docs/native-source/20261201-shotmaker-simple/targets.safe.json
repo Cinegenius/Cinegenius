@@ -1,0 +1,220 @@
+{
+  "base": "Native18 source480",
+  "target": "Shotmaker simplified r3 source481",
+  "targets": [
+    {
+      "path": "messages/cs.json",
+      "baseSHA256": "73d30b25d248925e7e7c6f8e4b29ee0a13111803fd154b82c3397d8b0102c18f",
+      "targetSHA256": "ae5b70f548d6974a2462feadef560ef658276c7dcf15984f9d1c700f5b9978b1"
+    },
+    {
+      "path": "messages/de.json",
+      "baseSHA256": "eee5a3e6e5dd027e4cc199558ca0bbfa07d17ef85415c6cca4749647465813ba",
+      "targetSHA256": "db2fea1d31af7146998aeb288e758e1450192a1f57dd02754191ee725225f900"
+    },
+    {
+      "path": "messages/en.json",
+      "baseSHA256": "303e0475238ef7553e17119c1b830ee9b3782236c32267dc480d3e993e0daac9",
+      "targetSHA256": "ac9852ba215393da2d4091457998a8937a9c166d598a2c9a4c81c764af6db071"
+    },
+    {
+      "path": "messages/es.json",
+      "baseSHA256": "f26123ea323f82fe6f3411a187359122d3313691ffe6f00a6b2fd45881ec8285",
+      "targetSHA256": "d059d6559c69ca41a7e9132add49c7982c235c7d85b191eae0292a3eeb8830aa"
+    },
+    {
+      "path": "messages/fr.json",
+      "baseSHA256": "2ff5c88853cc1aa3fe0542b8c4d076d0952c4d633f9ae7b8387e485491aeac0d",
+      "targetSHA256": "72c05f78a52f4c9abdc8e07fc9422b235ab247dcbd73dcbacae2f66fb6ced014"
+    },
+    {
+      "path": "messages/hu.json",
+      "baseSHA256": "3b082b3c7b32657c32841b3bd0cb468fe136415a957a8a61f37ca631ebf3f9b1",
+      "targetSHA256": "5b8630f6550facf17e59938119350a8b8fb804d9c180872a4a23f3916f679dbd"
+    },
+    {
+      "path": "messages/it.json",
+      "baseSHA256": "a9c5ed0d258eed00bc25351a89bc321cd9981e29f76e26ac3f63c505b0f08c80",
+      "targetSHA256": "5d8c224a6914ae705a9f9b3a502f0ae42e1af46525871eb41d737995aea9f3b4"
+    },
+    {
+      "path": "messages/ja.json",
+      "baseSHA256": "b056b9cb2e27c34267491cd4738d5c86daa6bc54cd806207b92c159324accbff",
+      "targetSHA256": "48e8baf1c39af9eaa05f1ebf2f4f0d3a7cde609006aad8e33c3e2f304d301b0b"
+    },
+    {
+      "path": "messages/ko.json",
+      "baseSHA256": "421a94b87be039ff01c240c18653bfd70373125c13bdbe402089d1fd874f0c9c",
+      "targetSHA256": "67b5509555c75b3f14f1211006e070b641a4ce1657c1792e519d0b2f3707e027"
+    },
+    {
+      "path": "messages/nl-BE.json",
+      "baseSHA256": "f8cefd8201d8c88ee88687f0b68abbf1d469a4abf36b2fcdd26432f1f0c13b0f",
+      "targetSHA256": "4cd654ab4c9d5d26ef758d3c77cb36633402af33e4685d29ead4e0f14944b772"
+    },
+    {
+      "path": "messages/nl.json",
+      "baseSHA256": "4c9b19bfe3305c859ded35e52d8462d05a6ef1e4bf0d7f3e0747b5c153207cec",
+      "targetSHA256": "9516915449eb993db9e55d7bc6cf2059712a50999799edee448a9552a11d0810"
+    },
+    {
+      "path": "messages/pl.json",
+      "baseSHA256": "eeda22f443fee699ff780f132ec82a23d7e3cc5fa49602c650da7d2ffc64c4ea",
+      "targetSHA256": "5638b7afa4ff31a95bfb892d03144dbc60f3eda3576e6e177ccc12ad0b68634e"
+    },
+    {
+      "path": "messages/pt-PT.json",
+      "baseSHA256": "bcb1cda4e2351dcf8abaf1a9a1eef9685dd7ffda76cead8a0478ee68feecc8ab",
+      "targetSHA256": "1067cdca9b2e28f8c216ab33b159e6fc031887aca932971b448cbcadcb514d32"
+    },
+    {
+      "path": "messages/ru.json",
+      "baseSHA256": "407761852e1214e8750c2d76998422efbff010b7e6d1580c2d30e7f9445a6a2a",
+      "targetSHA256": "44e1fccc170aac16347b0860f0e57f793aa6338afd82a115150bccb4eb22997a"
+    },
+    {
+      "path": "messages/sv.json",
+      "baseSHA256": "4129d5d1608eef590c0466326045d0f96345905a08cae7ce3c95dedc4b99610f",
+      "targetSHA256": "f73e78279c1de054ffca130f06df7dcf65e485ec814ccf8d9b9aa6a081c21617"
+    },
+    {
+      "path": "messages/uk.json",
+      "baseSHA256": "faf5c9324ad827fa9254baaafaaa7133169e73bc50d89c7e40557a18df8114bf",
+      "targetSHA256": "fc554e136857a281f308dc24e6e6159efad93a59f3f60deb25a1977acdad26bf"
+    },
+    {
+      "path": "messages/zh-Hans.json",
+      "baseSHA256": "08723aa1217505b67827835f0e71e79d1141192763254b6a5f485183b8f44482",
+      "targetSHA256": "5cd5b91a10abd81211fdba5956e5370cb35629f4b44808b13efc76030f21b0b8"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/PlanEditorCanvas.swift",
+      "baseSHA256": "c67b5f81b107aef6f0f664d696672c31a179d437c895ca49981446372dee59e2",
+      "targetSHA256": "78389ac41c313b4b635989e9985132c6e5a088d4463c83f1c96ee5bb8fc5f2e5"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerCamera.swift",
+      "baseSHA256": "bbae409034b51557ffe8ccda4e9614295f6f389ab44e103af0fb03e175c87d50",
+      "targetSHA256": "19959e75c87bab759b56b5c8454f3a3befa278d3f1f01352d8a89fe62cd91800"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExport.swift",
+      "baseSHA256": "c91c0f37a223d2741ff1029d52dcfb29ab1a40d685baa938387faa19f300e7b3",
+      "targetSHA256": "f64f958b87126af5b2321deb63424362cf5412423ff1fca5fefc810396d1df9c"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift",
+      "baseSHA256": "e6a1c1d5a96ac470bd2bd880bdaa869f690c96e781dfd29ea372f1cdd7fd7ab1",
+      "targetSHA256": "9de84aef58ac2c7e6ba4cca14f22db4458e6cd509c53585cc5dd242bb45fed95"
+    },
+    {
+      "path": "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift",
+      "baseSHA256": "737930647fc1df588a01e05787c43c6a4af7c48bf7a4cd1d78c61bd8c41bcb24",
+      "targetSHA256": "16e67f8724a058f4ea8a6eb003e495d71ee435d59b67b4c027e9246b515f5c4e"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/cs.json",
+      "baseSHA256": "e65a8f1d3d25474be524d73f1ea58fe60e6d7dd63ed51f037cb7fc28d43c5f49",
+      "targetSHA256": "0951fefbca94523f1797c6f741d6509774c5967d2001c9cb642cc86679d4e829"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/de.json",
+      "baseSHA256": "467d64a4f909e5849eaa6410c6b98989d79f177baf02717a1c396f0acf0802a0",
+      "targetSHA256": "1570aa266d4c71d89f2f2aaf437b96488ae5473f0a9d88dd4065d44d2cbaf86f"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/en.json",
+      "baseSHA256": "3a3003354abf12c2e1cf76c2c2fd51fedb8071e763b9bd363f0ae9e63909d666",
+      "targetSHA256": "8ad132ad2bae87146e72470ce8757c6f500e78987fcc8375d04c44c8749c19ba"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/es.json",
+      "baseSHA256": "00601fbf2c4bf8d501d29629149b6d460305b66e1c493284c16ab1808c6c32bd",
+      "targetSHA256": "a275dcfdfa68334f9e9471f895bb806a012c60d30bc651614994ccd5557d21a1"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/hu.json",
+      "baseSHA256": "d5a7071beb8e9004dcee648c3269333d47591006c588e81d2bef4988a5d54a6f",
+      "targetSHA256": "24b6df44b63d2ecac3323561ee193c540b318fec75c04fa90ed4d7fb2e413ad9"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/it.json",
+      "baseSHA256": "aac4ab4d6a62fd7bc1318e11303278bbbce170dd6464fd1cc31a5d319caca8f6",
+      "targetSHA256": "f866665a67651a3bf3d91fee54addbf0d9efbd251df96a648fdeb6efffc70f7a"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/nl-BE.json",
+      "baseSHA256": "118f05bf8f22486a8d9c7aa628db29a0487f686b2bb538897cbf1ccb06bf3aa4",
+      "targetSHA256": "66767269ca437df11209dcb42cef6561c7d1a88f7692c7ff9656349cddef3d98"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/nl.json",
+      "baseSHA256": "b11f5fb384030f198ffc84f60890802ae375dfb9471f28166c32d6fc61573cf4",
+      "targetSHA256": "aea725e2de5a65e65936c2dcbcb7a1cb89bbd6b140ec7683629824902ff9ef7e"
+    },
+    {
+      "path": "mobile/ios/App/App/public/native-room-scanner/sv.json",
+      "baseSHA256": "870da560801f451c45975d747ea1d885f4a24c58f10c656ffe3681797c7584ab",
+      "targetSHA256": "1680b1350c71548c4e452903eb019b4c42fc6a1bd9e86bd9fc050213794c4f92"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+      "baseSHA256": "2f584be541c2cad27f76d9b3aea681df189f076d5c0c59b11604e293002321e1",
+      "targetSHA256": "74f5ac4c0719ca3065a302cc6d6a80fe6301df272156a214bd4c8174566d6b4e"
+    },
+    {
+      "path": "mobile/ios/RoomScannerCore/Tests/RoomScannerCoreTests/ShotmakerLogicalTests.swift",
+      "baseSHA256": null,
+      "targetSHA256": "5783159e478aa6a43b236dc5166f7e2a3f0166b8217d6e8d8837656e8e9b7af1"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/cs.json",
+      "baseSHA256": "e65a8f1d3d25474be524d73f1ea58fe60e6d7dd63ed51f037cb7fc28d43c5f49",
+      "targetSHA256": "0951fefbca94523f1797c6f741d6509774c5967d2001c9cb642cc86679d4e829"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/de.json",
+      "baseSHA256": "467d64a4f909e5849eaa6410c6b98989d79f177baf02717a1c396f0acf0802a0",
+      "targetSHA256": "1570aa266d4c71d89f2f2aaf437b96488ae5473f0a9d88dd4065d44d2cbaf86f"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/en.json",
+      "baseSHA256": "3a3003354abf12c2e1cf76c2c2fd51fedb8071e763b9bd363f0ae9e63909d666",
+      "targetSHA256": "8ad132ad2bae87146e72470ce8757c6f500e78987fcc8375d04c44c8749c19ba"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/es.json",
+      "baseSHA256": "00601fbf2c4bf8d501d29629149b6d460305b66e1c493284c16ab1808c6c32bd",
+      "targetSHA256": "a275dcfdfa68334f9e9471f895bb806a012c60d30bc651614994ccd5557d21a1"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/hu.json",
+      "baseSHA256": "d5a7071beb8e9004dcee648c3269333d47591006c588e81d2bef4988a5d54a6f",
+      "targetSHA256": "24b6df44b63d2ecac3323561ee193c540b318fec75c04fa90ed4d7fb2e413ad9"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/it.json",
+      "baseSHA256": "aac4ab4d6a62fd7bc1318e11303278bbbce170dd6464fd1cc31a5d319caca8f6",
+      "targetSHA256": "f866665a67651a3bf3d91fee54addbf0d9efbd251df96a648fdeb6efffc70f7a"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/nl-BE.json",
+      "baseSHA256": "118f05bf8f22486a8d9c7aa628db29a0487f686b2bb538897cbf1ccb06bf3aa4",
+      "targetSHA256": "66767269ca437df11209dcb42cef6561c7d1a88f7692c7ff9656349cddef3d98"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/nl.json",
+      "baseSHA256": "b11f5fb384030f198ffc84f60890802ae375dfb9471f28166c32d6fc61573cf4",
+      "targetSHA256": "aea725e2de5a65e65936c2dcbcb7a1cb89bbd6b140ec7683629824902ff9ef7e"
+    },
+    {
+      "path": "mobile/www/native-room-scanner/sv.json",
+      "baseSHA256": "870da560801f451c45975d747ea1d885f4a24c58f10c656ffe3681797c7584ab",
+      "targetSHA256": "1680b1350c71548c4e452903eb019b4c42fc6a1bd9e86bd9fc050213794c4f92"
+    }
+  ],
+  "removed": [],
+  "unchanged": 439,
+  "productVersionUnchanged": "1.0(18), unsigned candidate only; not installed",
+  "copyWholeTreeToServerProduct": false
+}

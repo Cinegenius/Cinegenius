@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "status": "ADDITIVE_LOCALIZATION_VALIDATED_NO_UI_BUILD",
+  "atUTC": "2026-12-01T08:53:23.646029+00:00",
+  "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-shotmaker-simple/source",
+  "baseRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261130-shotmaker-18/source",
+  "newKeys": [
+    "smPlan",
+    "smRoomChoose",
+    "smRoomChooseHelp",
+    "smCamerasInShot",
+    "smNextShot",
+    "smSharedDescription",
+    "smNextShotHelp",
+    "smNoRoom",
+    "smCameraPlacementHelp",
+    "smShotCameraRemove",
+    "smShotCameraRequired",
+    "smShotViews",
+    "smShotList"
+  ],
+  "messageScopes": 17,
+  "wwwBundles": 9,
+  "appPublicBundles": 9,
+  "oldValuesPreserved": true,
+  "otherNamespacesPreserved": true,
+  "newPlaceholders": [],
+  "ScannerStringsChanged": false,
+  "newFiles": false,
+  "physicalLayoutVerified": false,
+  "files": {
+    "messages/de.json": {
+      "sha256": "db2fea1d31af7146998aeb288e758e1450192a1f57dd02754191ee725225f900",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/de.json": {
+      "sha256": "1570aa266d4c71d89f2f2aaf437b96488ae5473f0a9d88dd4065d44d2cbaf86f",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/de.json": {
+      "sha256": "1570aa266d4c71d89f2f2aaf437b96488ae5473f0a9d88dd4065d44d2cbaf86f",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/en.json": {
+      "sha256": "ac9852ba215393da2d4091457998a8937a9c166d598a2c9a4c81c764af6db071",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/en.json": {
+      "sha256": "8ad132ad2bae87146e72470ce8757c6f500e78987fcc8375d04c44c8749c19ba",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/en.json": {
+      "sha256": "8ad132ad2bae87146e72470ce8757c6f500e78987fcc8375d04c44c8749c19ba",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/cs.json": {
+      "sha256": "ae5b70f548d6974a2462feadef560ef658276c7dcf15984f9d1c700f5b9978b1",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/cs.json": {
+      "sha256": "0951fefbca94523f1797c6f741d6509774c5967d2001c9cb642cc86679d4e829",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/cs.json": {
+      "sha256": "0951fefbca94523f1797c6f741d6509774c5967d2001c9cb642cc86679d4e829",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/es.json": {
+      "sha256": "d059d6559c69ca41a7e9132add49c7982c235c7d85b191eae0292a3eeb8830aa",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/es.json": {
+      "sha256": "a275dcfdfa68334f9e9471f895bb806a012c60d30bc651614994ccd5557d21a1",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/es.json": {
+      "sha256": "a275dcfdfa68334f9e9471f895bb806a012c60d30bc651614994ccd5557d21a1",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/fr.json": {
+      "sha256": "72c05f78a52f4c9abdc8e07fc9422b235ab247dcbd73dcbacae2f66fb6ced014",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    },
+    "messages/hu.json": {
+      "sha256": "5b8630f6550facf17e59938119350a8b8fb804d9c180872a4a23f3916f679dbd",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/hu.json": {
+      "sha256": "24b6df44b63d2ecac3323561ee193c540b318fec75c04fa90ed4d7fb2e413ad9",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/hu.json": {
+      "sha256": "24b6df44b63d2ecac3323561ee193c540b318fec75c04fa90ed4d7fb2e413ad9",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/it.json": {
+      "sha256": "5d8c224a6914ae705a9f9b3a502f0ae42e1af46525871eb41d737995aea9f3b4",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/it.json": {
+      "sha256": "f866665a67651a3bf3d91fee54addbf0d9efbd251df96a648fdeb6efffc70f7a",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/it.json": {
+      "sha256": "f866665a67651a3bf3d91fee54addbf0d9efbd251df96a648fdeb6efffc70f7a",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/ja.json": {
+      "sha256": "48e8baf1c39af9eaa05f1ebf2f4f0d3a7cde609006aad8e33c3e2f304d301b0b",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    },
+    "messages/ko.json": {
+      "sha256": "67b5509555c75b3f14f1211006e070b641a4ce1657c1792e519d0b2f3707e027",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    },
+    "messages/nl.json": {
+      "sha256": "9516915449eb993db9e55d7bc6cf2059712a50999799edee448a9552a11d0810",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/nl.json": {
+      "sha256": "aea725e2de5a65e65936c2dcbcb7a1cb89bbd6b140ec7683629824902ff9ef7e",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl.json": {
+      "sha256": "aea725e2de5a65e65936c2dcbcb7a1cb89bbd6b140ec7683629824902ff9ef7e",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/nl-BE.json": {
+      "sha256": "4cd654ab4c9d5d26ef758d3c77cb36633402af33e4685d29ead4e0f14944b772",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/nl-BE.json": {
+      "sha256": "66767269ca437df11209dcb42cef6561c7d1a88f7692c7ff9656349cddef3d98",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/nl-BE.json": {
+      "sha256": "66767269ca437df11209dcb42cef6561c7d1a88f7692c7ff9656349cddef3d98",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/pl.json": {
+      "sha256": "5638b7afa4ff31a95bfb892d03144dbc60f3eda3576e6e177ccc12ad0b68634e",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    },
+    "messages/pt-PT.json": {
+      "sha256": "1067cdca9b2e28f8c216ab33b159e6fc031887aca932971b448cbcadcb514d32",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    },
+    "messages/ru.json": {
+      "sha256": "44e1fccc170aac16347b0860f0e57f793aa6338afd82a115150bccb4eb22997a",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    },
+    "messages/sv.json": {
+      "sha256": "f73e78279c1de054ffca130f06df7dcf65e485ec814ccf8d9b9aa6a081c21617",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/www/native-room-scanner/sv.json": {
+      "sha256": "1680b1350c71548c4e452903eb019b4c42fc6a1bd9e86bd9fc050213794c4f92",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "mobile/ios/App/App/public/native-room-scanner/sv.json": {
+      "sha256": "1680b1350c71548c4e452903eb019b4c42fc6a1bd9e86bd9fc050213794c4f92",
+      "existingStringCount": 2564,
+      "addedKeys": 13
+    },
+    "messages/uk.json": {
+      "sha256": "fc554e136857a281f308dc24e6e6159efad93a59f3f60deb25a1977acdad26bf",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    },
+    "messages/zh-Hans.json": {
+      "sha256": "5cd5b91a10abd81211fdba5956e5370cb35629f4b44808b13efc76030f21b0b8",
+      "existingStringCount": 620,
+      "addedKeys": 13
+    }
+  },
+  "longestByKey": {
+    "smPlan": [
+      "nl",
+      11,
+      "Plattegrond"
+    ],
+    "smRoomChoose": [
+      "pl",
+      21,
+      "Wybierz pomieszczenie"
+    ],
+    "smRoomChooseHelp": [
+      "sv",
+      32,
+      "Planritningar från detta projekt"
+    ],
+    "smCamerasInShot": [
+      "it",
+      29,
+      "Camere in questa inquadratura"
+    ],
+    "smNextShot": [
+      "it",
+      21,
+      "Prossima inquadratura"
+    ],
+    "smSharedDescription": [
+      "nl-BE",
+      31,
+      "Gemeenschappelijke beschrijving"
+    ],
+    "smNextShotHelp": [
+      "es",
+      46,
+      "El espacio y las cámaras siguen seleccionados."
+    ],
+    "smNoRoom": [
+      "fr",
+      36,
+      "Choisissez une pièce pour commencer."
+    ],
+    "smCameraPlacementHelp": [
+      "ru",
+      79,
+      "Нажмите на камеру или перетащите её. Направление можно изменить прямо на плане."
+    ],
+    "smShotCameraRemove": [
+      "sv",
+      38,
+      "Ta bort kameran från den här tagningen"
+    ],
+    "smShotCameraRequired": [
+      "it",
+      45,
+      "Mantieni almeno una camera nell’inquadratura."
+    ],
+    "smShotViews": [
+      "it",
+      18,
+      "Viste delle camere"
+    ],
+    "smShotList": [
+      "it",
+      19,
+      "Elenco inquadrature"
+    ]
+  },
+  "native18BaselineMessageScopesVerified": 17,
+  "native18BaselineCatalogFilesVerified": 35,
+  "base480ManifestSHA256": "41ccdb4b61d46c486d074eb56eed087978b416c5de6f79a34ce2b2296e47b8dd",
+  "oldPlaceholdersPreserved": true,
+  "preservationCounts": {
+    "existingStrings": 74188,
+    "existingPlaceholderOccurrences": 3499,
+    "messages": 17,
+    "www": 9,
+    "appPublic": 9
+  },
+  "verificationScriptSHA256": "564df4297d01030143b3e7023a27fce8d1ab7f4e86f46d49a80e473c45793563"
+}
