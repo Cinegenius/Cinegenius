@@ -13,6 +13,8 @@ import {
   Loader2, ArrowRight, User, Building2, PawPrint,
 } from "lucide-react";
 import MediaImage from "@/components/MediaImage";
+import CompanyLogo from "@/components/CompanyLogo";
+import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import ListingImage from "@/components/ListingImage";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import styles from "./GlobalSearch.module.css";
@@ -26,6 +28,7 @@ type Result = {
   price: number;
   priceLabel?: string;
   image: string | null;
+  logoBackground?: CompanyLogoBackground;
   available: boolean | null;
 };
 
@@ -270,7 +273,7 @@ export default function GlobalSearch() {
                         isSelected ? "bg-gold/15" : "hover:bg-gold/10"
                       }`}
                     >
-                      {r.image ? (
+                      {r.type === "company" ? <CompanyLogo src={r.image} name={r.title} background={r.logoBackground} className="h-9 w-9 shrink-0 border border-border" /> : r.image ? (
                         <PreviewImage src={r.image} alt="" width={36} height={36} mediaSize="thumbnail"
                           className={`w-9 h-9 object-cover shrink-0 border border-border ${isProfile ? "rounded-full" : "rounded-lg"}`}
                         />

@@ -14435,5 +14435,14 @@
       "cancellation": "Annuleringsvoorwaarden",
       "insurance": "Verzekering: eisen of inbegrepen dekking"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Logoachtergrond",
+    "auto": "Automatisch",
+    "light": "Licht",
+    "dark": "Donker",
+    "none": "Zonder achtergrond",
+    "hint": "Je keuze geldt overal waar je bedrijfslogo wordt getoond. De kleuren van het logo blijven ongewijzigd.",
+    "invalid": "Kies een geldige logoachtergrond."
   }
 }

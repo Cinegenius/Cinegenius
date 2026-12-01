@@ -1,3 +1,4 @@
+import { companyLogoBackground } from "@/lib/company-logo-background";
 import { createHash } from "node:crypto";
 import { isDiscoverySeed, validDiscoveryCursor, type DiscoveryCursor } from "./discovery-seed";
 import { nativeDiscoveryPlan } from "./native-smart-discovery";
@@ -72,7 +73,7 @@ function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categorie
     const filters = patterns(["name", "description"]);
     if (categories.length) filters.push(`categories.ov.{${categories.map(filterLiteral).join(",")}}`);
     if (terms.length) filters.push(`services.ov.{${terms.map(filterLiteral).join(",")}}`);
-    return filtered(db.from("companies").select(`${PLACE_COLUMNS},id,slug,name,city,logo_url${evidence || cateringSearch(wish.query) || browse ? ",description,categories,services" : ""}${cateringSearch(wish.query) ? ",catering_details" : ""}`)
+    return filtered(db.from("companies").select(`${PLACE_COLUMNS},id,slug,name,city,logo_url,logo_background${evidence || cateringSearch(wish.query) || browse ? ",description,categories,services" : ""}${cateringSearch(wish.query) ? ",catering_details" : ""}`)
       .eq("published", true), filters).order("id");
   }
   // Published projects and private working copies are separate tables.
@@ -154,6 +155,7 @@ async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, 
       image: String(row.avatar_url ?? row.logo_url ?? row.poster_url ?? row.image_url ?? "") || null,
       available: typeof row.available === "boolean" ? row.available : null,
     };
+    if (area === "companies") result.logoBackground = companyLogoBackground(row.logo_background);
     // Only public, canonical search facts leave the permission-projected row.
     if (area === "crew") {
       result.verified = row.verified === true;

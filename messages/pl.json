@@ -14435,5 +14435,14 @@
       "cancellation": "Warunki anulowania",
       "insurance": "Ubezpieczenie: wymagania lub ochrona w cenie"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Tło logo",
+    "auto": "Automatyczne",
+    "light": "Jasne",
+    "dark": "Ciemne",
+    "none": "Bez podkładu",
+    "hint": "Wybór obowiązuje wszędzie, gdzie wyświetlane jest logo Twojej firmy. Kolory logo pozostają bez zmian.",
+    "invalid": "Wybierz prawidłowe tło logo."
   }
 }

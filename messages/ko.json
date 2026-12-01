@@ -14435,5 +14435,14 @@
       "cancellation": "취소 조건",
       "insurance": "보험: 요구 사항 또는 포함된 보장"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "로고 배경",
+    "auto": "자동",
+    "light": "밝게",
+    "dark": "어둡게",
+    "none": "배경 없음",
+    "hint": "회사 로고가 표시되는 모든 곳에 적용됩니다. 로고의 원래 색상은 유지됩니다.",
+    "invalid": "올바른 로고 배경을 선택해 주세요."
   }
 }

@@ -1,3 +1,4 @@
+import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import { COUNTRY_CODES } from "./places/countries";
 import type { DiscoveryCursor } from "./discovery-seed";
 import type { PublicBrowseFacets } from "./browse-filters";
@@ -73,6 +74,7 @@ export function searchPlanFromHref(href: string): SearchPlan | null {
 
 export type SearchResult = { id: string; sourceId?: string; title: string; subtitle: string; type: string; price: number; priceLabel?: string; image: string | null; available: boolean | null;
   /** Already localized public facts; separate from the website's longer subtitle. */
+  logoBackground?: CompanyLogoBackground;
   verified?: boolean;
   crewPreview?: { occupation: string; place: string };
   facets?: PublicBrowseFacets;

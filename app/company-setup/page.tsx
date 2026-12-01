@@ -1,4 +1,6 @@
 "use client";
+import CompanyLogoBackgroundField from "@/components/CompanyLogoBackgroundField";
+import { companyLogoBackground, type CompanyLogoBackground } from "@/lib/company-logo-background";
 import { fetchSetup } from "@/lib/setup-fetch";
 
 import GenieWritingAssistant from "@/components/GenieWritingAssistant";
@@ -135,6 +137,7 @@ export default function CompanySetupPage() {
 
   // Logo
   const [logoUrl, setLogoUrl] = useState("");
+  const [logoBackground, setLogoBackground] = useState<CompanyLogoBackground>("auto");
   const [logoPreview, setLogoPreview] = useState("");
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [logoProgress, setLogoProgress] = useState(0);
@@ -230,6 +233,7 @@ export default function CompanySetupPage() {
           setEmailPublic(c.email_public === true);
           setPhonePublic(c.phone_public === true);
           setHqAddressPublic(c.hq_address_public === true);
+          setLogoBackground(companyLogoBackground(c.logo_background));
           setLogoUrl(c.logo_url ?? "");
           setLogoPreview(c.logo_url ?? "");
           setCoverUrl(c.cover_url ?? "");
@@ -285,6 +289,7 @@ export default function CompanySetupPage() {
         setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setDescription(draft.description ?? "");
         setWebsite(draft.website ?? ""); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
         setEmailPublic(draft.emailPublic === true); setPhonePublic(draft.phonePublic === true); setHqAddressPublic(draft.hqAddressPublic === true);
+        setLogoBackground(companyLogoBackground(draft.logoBackground));
         setLogoUrl(draft.logoUrl ?? ""); setLogoPreview(draft.logoUrl ?? "");
         setCoverUrl(draft.coverUrl ?? ""); setCoverPreview(draft.coverUrl ?? "");
         setPortfolioImages(draft.portfolioImages ?? []); setSelectedCategories(draft.selectedCategories ?? []);
@@ -305,7 +310,7 @@ export default function CompanySetupPage() {
 
   const companyDraft = useFormDraft({
     formKey: `company:${existingId ?? "new"}`,
-    value: { creationKey, responsible, name, city, selectedPlaceCityId, description, website, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, coverUrl, portfolioImages, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
+    value: { creationKey, responsible, name, city, selectedPlaceCityId, description, website, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, logoBackground, coverUrl, portfolioImages, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
     ready: !loading && !loadError && (!guidedSetup || !!existingId || companyDraftLoaded),
     busy: uploadingLogo || uploadingCover || uploadingPortfolio || portfolioUploads.some(entry => entry.status === "failed") || saving,
     restore: (draft) => {
@@ -314,6 +319,7 @@ export default function CompanySetupPage() {
         setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setDescription(draft.description ?? "");
         setWebsite(draft.website ?? ""); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
         setEmailPublic(draft.emailPublic === true); setPhonePublic(draft.phonePublic === true); setHqAddressPublic(draft.hqAddressPublic === true);
+        setLogoBackground(companyLogoBackground(draft.logoBackground));
         setLogoUrl(draft.logoUrl ?? ""); setLogoPreview(draft.logoUrl ?? "");
         setCoverUrl(draft.coverUrl ?? ""); setCoverPreview(draft.coverUrl ?? "");
         setPortfolioImages(draft.portfolioImages ?? []); setSelectedCategories(draft.selectedCategories ?? []);
@@ -504,6 +510,7 @@ export default function CompanySetupPage() {
           name, city, selected_place_city_id: selectedPlaceCityId || undefined, description, website, email, phone,
           email_public: emailPublic, phone_public: phonePublic, hq_address_public: hqAddressPublic,
           logo_url: logoUrl || null,
+          logo_background: logoBackground,
           categories: selectedCategories,
           services,
           animal_details: animalDetails,
@@ -537,6 +544,36 @@ export default function CompanySetupPage() {
       operationInFlight.current = false; setPreparing(false); setSaving(false);
     }
   };
+
+  const logoEditor = <>
+{/* Logo */}
+            <div className="flex flex-col items-center gap-3">
+              <input id="logo-upload" ref={logoRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/svg+xml" className="sr-only" onChange={(event) => { void handleSingleImageUpload(event.target.files?.[0], "logo"); event.currentTarget.value = ""; }} />
+              <label
+                htmlFor="logo-upload"
+                className="relative w-full max-w-sm h-36 rounded-2xl border-2 border-dashed border-border hover:border-gold transition-colors group overflow-hidden bg-bg-secondary cursor-pointer block"
+              >
+                {logoPreview ? (
+                  <CompanyLogo src={logoPreview} background={logoBackground} name={name || optionalMedia("logoUpload")} className="h-full w-full" />
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full gap-1.5">
+                    <Upload size={22} className="text-text-muted group-hover:text-gold transition-colors" />
+                    <span className="text-[10px] text-text-muted group-hover:text-gold">{optionalMedia("logoUpload")}</span>
+                  </div>
+                )}
+                {uploadingLogo && <div className="absolute inset-0 bg-bg-primary/80 flex flex-col items-center justify-center gap-2"><Loader2 size={18} className="animate-spin text-gold" /><span className="text-[10px] text-text-primary">{logoProgress}%</span></div>}
+              </label>
+              {logoPreview && (
+                <button
+                  type="button"
+                  onClick={() => { setLogoPreview(""); setLogoUrl(""); }}
+                  className="text-xs text-text-muted hover:text-crimson-light flex items-center gap-1 transition-colors"
+                >{uiText.rich("Ui.text_958330d18739f1", { part1: () => (<X size={11} />) })}</button>
+              )}
+              <CompanyLogoBackgroundField value={logoBackground} onChange={setLogoBackground} />
+              <p className="text-xs text-text-muted">{uiText("Ui.text_98143a2cc8df02")}</p>
+            </div>
+  </>;
 
   if (!isLoaded || loading) {
     return (
@@ -609,6 +646,7 @@ export default function CompanySetupPage() {
 
                 {companyStep === 2 && (
                   <section className="space-y-5" aria-labelledby="company-step-two">
+                    {logoEditor}
                     <div><h2 id="company-step-two" className="font-display text-2xl text-text-primary">{uiText("Ui.text_88f5758b34637d")}</h2><p className="mt-1 text-sm text-text-secondary">{uiText("Ui.text_7fad91e357c037")}</p></div>
                     <Field label={uiText("Ui.text_0b8cacfbadd89b")}>
                       <textarea rows={3} value={bioShort} onChange={(e) => setBioShort(e.target.value)} maxLength={160} placeholder={uiText("Ui.text_701302f697c78e")} className="w-full resize-y rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm focus:border-gold focus:outline-none" />
@@ -652,32 +690,7 @@ export default function CompanySetupPage() {
               <>
 
             <ContentUsageNotice context="company" visibility="configured" />
-            {/* Logo */}
-            <div className="flex flex-col items-center gap-3">
-              <input id="logo-upload" ref={logoRef} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/svg+xml" className="sr-only" onChange={(event) => { void handleSingleImageUpload(event.target.files?.[0], "logo"); event.currentTarget.value = ""; }} />
-              <label
-                htmlFor="logo-upload"
-                className="relative w-full max-w-sm h-36 rounded-2xl border-2 border-dashed border-border hover:border-gold transition-colors group overflow-hidden bg-bg-secondary cursor-pointer block"
-              >
-                {logoPreview ? (
-                  <CompanyLogo src={logoPreview} name={name || "Firmenlogo"} className="h-full w-full" />
-                ) : (
-                  <div className="flex flex-col items-center justify-center h-full gap-1.5">
-                    <Upload size={22} className="text-text-muted group-hover:text-gold transition-colors" />
-                    <span className="text-[10px] text-text-muted group-hover:text-gold">{optionalMedia("logoUpload")}</span>
-                  </div>
-                )}
-                {uploadingLogo && <div className="absolute inset-0 bg-bg-primary/80 flex flex-col items-center justify-center gap-2"><Loader2 size={18} className="animate-spin text-gold" /><span className="text-[10px] text-text-primary">{logoProgress}%</span></div>}
-              </label>
-              {logoPreview && (
-                <button
-                  type="button"
-                  onClick={() => { setLogoPreview(""); setLogoUrl(""); }}
-                  className="text-xs text-text-muted hover:text-crimson-light flex items-center gap-1 transition-colors"
-                >{uiText.rich("Ui.text_958330d18739f1", { part1: () => (<X size={11} />) })}</button>
-              )}
-              <p className="text-xs text-text-muted">{uiText("Ui.text_98143a2cc8df02")}</p>
-            </div>
+            {logoEditor}
 
             {/* Company cover image */}
             <div className="space-y-3">

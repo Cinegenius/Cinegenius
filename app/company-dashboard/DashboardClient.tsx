@@ -1,4 +1,6 @@
 "use client";
+import CompanyLogo from "@/components/CompanyLogo";
+import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import CurrencySelect from "@/components/CurrencySelect";
 import { storedCurrency, formatOfferAmount } from "@/lib/currency";
 import { useTranslations , useLocale } from "next-intl";
@@ -8,7 +10,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  Building2, LayoutDashboard, Package, Users, Settings,
+  LayoutDashboard, Package, Users, Settings,
   ExternalLink, Plus, Pencil, Trash2, Loader2, X, Check,
   Truck, Shield, CheckCircle,
   Clock, UserMinus, Crown, ArrowUpRight, ToggleLeft, ToggleRight,
@@ -25,7 +27,7 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type Company = {
-  id: string; slug: string; name: string; logo_url: string | null;
+  id: string; slug: string; name: string; logo_url: string | null; logo_background?: CompanyLogoBackground;
   city: string; categories: string[]; published: boolean;
   tagline: string | null; description: string | null;
   social_links: Record<string, string> | null;
@@ -95,10 +97,7 @@ export default function DashboardClient({ company, permissionRole, companyOption
         <div className="p-4 border-b border-border">
           <div className="flex items-center gap-3">
             <div className="w-14 h-9 rounded-lg bg-bg-elevated border border-border overflow-hidden flex items-center justify-center shrink-0">
-              {company.logo_url
-                ? <img src={company.logo_url} alt="" className="w-full h-full object-contain p-1" /> // eslint-disable-line @next/next/no-img-element
-                : <Building2 size={16} className="text-text-muted" />
-              }
+              <CompanyLogo src={company.logo_url} name={company.name} background={company.logo_background} className="h-full w-full" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-text-primary truncate">{company.name}</p>

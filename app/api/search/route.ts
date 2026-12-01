@@ -1,3 +1,4 @@
+import { companyLogoBackground } from "@/lib/company-logo-background";
 import { auth } from "@clerk/nextjs/server";
 import { taxonomyLabel } from "@/lib/departments";
 import { occupationSearchValues } from "@/lib/occupation-search";
@@ -95,7 +96,7 @@ export async function GET(req: NextRequest) {
     wantCompanies
       ? db
           .from("companies")
-          .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, categories")
+          .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, logo_background, categories")
           .eq("published", true)
           .or(`name.ilike.${like},city.ilike.${like},description.ilike.${like}${geoFilter?`,${geoFilter}`:""}`)
           .limit(type === "all" ? 4 : 24)
@@ -112,17 +113,17 @@ export async function GET(req: NextRequest) {
 
     searchCateringCompanies
       ? db.from("companies")
-          .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, categories")
+          .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, logo_background, categories")
           .eq("published", true)
           .contains("categories", [CATERING_COMPANY_CATEGORY.id])
           .limit(type === "all" ? 8 : 24)
       : Promise.resolve({ data: [] }),
     animalValues.length ? publicProfileMatches(userId, (from, to) => db.from("profiles").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,user_id, display_name, location, bio, role, positions, crew, avatar_url, available, verified").overlaps("positions", animalValues).order("user_id").range(from, to)) : Promise.resolve({data: []}),
     animalValues.length ? publicProfileMatches(userId, (from, to) => db.from("profiles").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,user_id, display_name, location, bio, role, positions, crew, avatar_url, available, verified").in("role", animalValues).order("user_id").range(from, to)) : Promise.resolve({data: []}),
-    wantCompanies && animalCompanySearchFilter(raw) ? db.from("companies").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, categories").eq("published",true).or(animalCompanySearchFilter(raw)).limit(24) : Promise.resolve({data: []}),
+    wantCompanies && animalCompanySearchFilter(raw) ? db.from("companies").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, logo_background, categories").eq("published",true).or(animalCompanySearchFilter(raw)).limit(24) : Promise.resolve({data: []}),
     safetyMedicalValues.length ? publicProfileMatches(userId, (from, to) => db.from("profiles").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,user_id, display_name, location, bio, role, positions, crew, avatar_url, available, verified").overlaps("positions", safetyMedicalValues).order("user_id").range(from, to)) : Promise.resolve({data: []}),
     safetyMedicalValues.length ? publicProfileMatches(userId, (from, to) => db.from("profiles").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,user_id, display_name, location, bio, role, positions, crew, avatar_url, available, verified").in("role", safetyMedicalValues).order("user_id").range(from, to)) : Promise.resolve({data: []}),
-    searchSafetyMedicalCompanies ? db.from("companies").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, categories").eq("published", true).contains("categories", [SAFETY_MEDICAL_COMPANY_CATEGORY_ID]).limit(24) : Promise.resolve({data: []}),
+    searchSafetyMedicalCompanies ? db.from("companies").select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, city, logo_url, logo_background, categories").eq("published", true).contains("categories", [SAFETY_MEDICAL_COMPANY_CATEGORY_ID]).limit(24) : Promise.resolve({data: []}),
   ]);
 
   for (const result of [companiesRes, cateringCompaniesRes, animalCompaniesRes, safetyMedicalCompaniesRes]) {
@@ -187,6 +188,7 @@ export async function GET(req: NextRequest) {
     type: "company",
     price: 0,
     image: c.logo_url as string | null,
+    logoBackground: companyLogoBackground(c.logo_background),
     available: null as boolean | null,
   }));
 

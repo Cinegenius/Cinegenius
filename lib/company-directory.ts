@@ -1,9 +1,10 @@
+import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import { db } from "@/lib/db";
 import { placeReadFields } from "@/lib/places/catalog";
 import { publicMapPoint } from "@/lib/places/public-map-point";
 
 export type DirectoryCompany = {
-  id: string; slug: string; name: string; logo_url: string | null;
+  id: string; slug: string; name: string; logo_url: string | null; logo_background?: CompanyLogoBackground;
   description: string; city: string; categories: string[]; services: string[];
   catering_details?: unknown; animal_details?: unknown; verified: boolean;
   created_at: string; lat: number | null; lng: number | null;
@@ -15,7 +16,7 @@ export async function getDirectoryCompanies(locale: string): Promise<DirectoryCo
   const pageSize = 250;
   for (let offset = 0; ; offset += pageSize) {
     const { data, error } = await db.from("companies")
-      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id,slug,name,logo_url,description,city,categories,services,catering_details,animal_details,verified,created_at")
+      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id,slug,name,logo_url,logo_background,description,city,categories,services,catering_details,animal_details,verified,created_at")
       .eq("published", true).order("created_at", { ascending: false }).order("id")
       .range(offset, offset + pageSize - 1);
     if (error) throw new Error("Unable to load the public company directory.");

@@ -14435,5 +14435,14 @@
       "cancellation": "Cancellation terms",
       "insurance": "Insurance: requirements or included cover"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Logo background",
+    "auto": "Automatic",
+    "light": "Light",
+    "dark": "Dark",
+    "none": "No backing",
+    "hint": "Your choice applies wherever your company logo is shown. The logo colours stay unchanged.",
+    "invalid": "Please choose a valid logo background."
   }
 }

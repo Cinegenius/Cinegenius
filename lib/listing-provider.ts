@@ -1,3 +1,4 @@
+import { companyLogoBackground, type CompanyLogoBackground } from "@/lib/company-logo-background";
 import { ghostProfileIds } from "@/lib/profile-privacy-server";
 import { publicResponsiblePerson, responsibleForCompany, type PublicResponsiblePerson } from "@/lib/responsible-person-server";
 import "server-only";
@@ -10,6 +11,7 @@ export type ListingProvider = {
   name: string;
   href: string | null;
   imageUrl: string | null;
+  logoBackground?: CompanyLogoBackground;
   contactUserId: string | null;
 };
 
@@ -31,7 +33,7 @@ export async function getListingProvider(
   if (companyId) {
     const { data: company, error } = await db
       .from("companies")
-      .select("id, slug, name, logo_url, owner_user_id, published")
+      .select("id, slug, name, logo_url, logo_background, owner_user_id, published")
       .eq("id", companyId)
       .maybeSingle();
     if (error || !company || company.published !== true || !company.slug || !company.name) return UNASSIGNED_PROVIDER;
@@ -42,6 +44,7 @@ export async function getListingProvider(
       name: company.name,
       href: `/companies/${company.slug}`,
       imageUrl: company.logo_url ?? null,
+      logoBackground: companyLogoBackground(company.logo_background),
       contactUserId: company.owner_user_id,
       responsible,
     };

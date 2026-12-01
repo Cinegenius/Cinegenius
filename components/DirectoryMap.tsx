@@ -1,4 +1,6 @@
 "use client";
+import CompanyLogo from "@/components/CompanyLogo";
+import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 
 import { TranslatedText } from "@/components/ContentTranslation";
 
@@ -6,7 +8,7 @@ import { TranslatedText } from "@/components/ContentTranslation";
 import { useCallback, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { Building2, Info, MapPin, RotateCcw, UserRound } from "lucide-react";
+import { Info, MapPin, RotateCcw, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import VerifiedBadge from "./VerifiedBadge";
 import MediaImage from "./MediaImage";
@@ -22,6 +24,7 @@ const LocationMap = dynamic(() => import("./LocationMap"), { ssr: false, loading
 
 export type DirectoryMapItem = {
   id: string; title: string; city: string; subtitle: string; href: string; image: string;
+  logoBackground?: CompanyLogoBackground;
   verified?: boolean; priceLabel?: string; focalPoint?: { x: number; y: number } | null;
   lat?: number | null; lng?: number | null;
 };
@@ -52,7 +55,7 @@ export default function DirectoryMap({ items, kind, bounds, onBoundsChange, comp
           if (!item) return null;
           return <Link href={item.href} className="block overflow-hidden rounded-xl p-3 focus-visible:outline-2 focus-visible:outline-gold">
             <div className="flex min-w-0 items-start gap-3">
-              <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-bg-elevated">{item.image ? <PreviewImage src={item.image} alt="" fill mediaSize="thumbnail" sizes="48px" className={kind === "companies" ? "object-contain p-1" : "object-cover"} style={{ objectPosition: item.focalPoint ? `${item.focalPoint.x}% ${item.focalPoint.y}%` : "50% 50%" }} /> : <div className="flex h-full items-center justify-center text-text-muted">{kind === "crew" ? <UserRound size={22} aria-hidden="true" /> : kind === "companies" ? <Building2 size={22} aria-hidden="true" /> : <MapPin size={22} aria-hidden="true" />}</div>}</div>
+              <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-bg-elevated">{kind === "companies" ? <CompanyLogo src={item.image} name={item.title} background={item.logoBackground} className="h-full w-full" /> : item.image ? <PreviewImage src={item.image} alt="" fill mediaSize="thumbnail" sizes="48px" className="object-cover" style={{ objectPosition: item.focalPoint ? `${item.focalPoint.x}% ${item.focalPoint.y}%` : "50% 50%" }} /> : <div className="flex h-full items-center justify-center text-text-muted">{kind === "crew" ? <UserRound size={22} aria-hidden="true" />  : <MapPin size={22} aria-hidden="true" />}</div>}</div>
               <div className="min-w-0 flex-1 space-y-1 [overflow-wrap:anywhere]">
                 <h3 className="line-clamp-2 pr-8 text-sm font-semibold text-text-primary" title={item.title}>{kind === "marketplace" ? <TranslatedText kind="listing" id={item.id} field="title">{item.title}</TranslatedText> : item.title}{kind === "crew" && <VerifiedBadge verified={item.verified} label={common("verified")} />}</h3>
                 <p className="line-clamp-2 text-xs text-text-muted" title={item.subtitle}>{item.subtitle}</p>

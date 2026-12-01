@@ -67,7 +67,7 @@ export default function ResultCard({ result, compact = false, showEvidence = fal
       className={`${styles.card} ${styles.rowCard} ${nativeCrew ? styles.crewRowCard : ""} ${isCompany ? styles.companyRowCard : ""} directory-entry group`}>
       <div data-result-image={isCompany ? "logo" : "photo"} className={styles.rowPhoto}>
         {nativeCrew ? <ProfileCardPhoto src={result.image ?? ""} name={result.title} className="h-full w-full rounded-full border border-border/60" sizes="36px" />
-          : isCompany ? <CompanyLogo src={result.image} name={result.title} className="h-full w-full" />
+          : isCompany ? <CompanyLogo src={result.image} name={result.title} background={result.logoBackground} className="h-full w-full" />
           : result.image ? <PreviewImage src={result.image} alt={result.title} fill mediaSize="thumbnail" sizes="64px" className="object-cover" />
           : <div data-result-placeholder className="flex h-full items-center justify-center text-text-muted"><Icon size={24} aria-hidden="true" /></div>}
       </div>
@@ -116,7 +116,7 @@ export default function ResultCard({ result, compact = false, showEvidence = fal
       data-native-smart-area={nativeArea ?? undefined} data-result-layout="grid"
       style={nativeArea ? nativeSmartColorStyle(nativeArea) as CSSProperties : undefined}
       className={`${styles.card} ${styles.companyBrowseCard} browse-card directory-entry directory-company group`}>
-      <div data-result-image="logo"><CompanyLogo src={result.image} name={result.title} className="h-full w-full" /></div>
+      <div data-result-image="logo"><CompanyLogo src={result.image} name={result.title} background={result.logoBackground} className="h-full w-full" /></div>
       <div className="directory-entry-body">
         <h3 data-result-title className="directory-entry-title" title={result.title}><SearchResultTitle result={result} /></h3>
         {result.subtitle && <p data-result-subtitle className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={result.subtitle}>{result.subtitle}</span></p>}
@@ -156,7 +156,7 @@ export default function ResultCard({ result, compact = false, showEvidence = fal
     >
       {/* Image */}
       <div data-result-image={result.type === "company" || result.type === "organization" ? "logo" : "photo"} className={`${row && isProfile ? "smart-result-portrait" : ""} relative bg-bg-elevated overflow-hidden ${compact ? "flex h-12 w-12 shrink-0 items-center justify-center rounded-md" : "aspect-video"}`}>
-        {result.image ? (
+        {result.type === "company" ? <CompanyLogo src={result.image} name={result.title} background={result.logoBackground} className="h-full w-full" /> : result.image ? (
           <PreviewImage
             {...(compact ? { width: 48, height: 48 } : { fill: true })}
             sizes={compact ? "48px" : "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, (max-width: 1279px) 25vw, 240px"} mediaSize="thumbnail"

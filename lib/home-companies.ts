@@ -14,7 +14,7 @@ export async function homeCompanies(now: number, preferred: BrowsePlace | null =
   const chosen = selectHomeCompanies(pool, now, preferred);
   if (!chosen.length) return { data: [], error: null };
   // Recheck publication rather than reusing a cached visibility decision.
-  const result = await db.from("companies").select("id,slug,name,logo_url,city,categories")
+  const result = await db.from("companies").select("id,slug,name,logo_url,logo_background,city,categories")
     .in("id", chosen.map(row => row.id)).eq("published", true).abortSignal(signal);
   const byId = new Map((result.data ?? []).map(row => [row.id, row]));
   return { ...result, data: result.error ? [] : chosen.flatMap(row => {

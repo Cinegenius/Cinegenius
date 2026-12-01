@@ -1,4 +1,5 @@
 "use client";
+import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 
 import Link from "next/link";
 import { useEffect, useRef, type PointerEvent } from "react";
@@ -8,7 +9,7 @@ import CompanyLogo from "@/components/CompanyLogo";
 import { isLogoDragClick, logoDragAngle, logoDragVelocity, logoGestureAxis, logoSpinAngle, logoSpinPlan } from "@/lib/company-logo-motion";
 import styles from "./HomeCompanyPartners.module.css";
 
-type Partner = { id: string; href: string; name: string; logo: string | null; category?: string; city: string };
+type Partner = { id: string; href: string; name: string; logo: string | null; logoBackground?: CompanyLogoBackground; category?: string; city: string };
 type Gesture = { id: number; x: number; y: number; lastX: number; time: number; origin: number; width: number; velocity: number; dragging: boolean; vertical: boolean; canSpin: boolean };
 type Motion = { rotor: HTMLElement; angle: number; frame: number; gesture: Gesture | null };
 
@@ -184,8 +185,8 @@ export default function HomeCompanyPartners({ companies }: { companies: Partner[
             }
           }}>
           <div className={styles.rotor} data-logo-rotor>
-            <div className={styles.face} aria-hidden="true"><CompanyLogo src={company.logo} name={company.name} className="h-full w-full" /></div>
-            {company.logo && <div className={`${styles.face} ${styles.back}`} aria-hidden="true"><CompanyLogo src={company.logo} name={company.name} className="h-full w-full" /></div>}
+            <div className={styles.face} aria-hidden="true"><CompanyLogo src={company.logo} name={company.name} background={company.logoBackground} className="h-full w-full" /></div>
+            {company.logo && <div className={`${styles.face} ${styles.back}`} aria-hidden="true"><CompanyLogo src={company.logo} name={company.name} background={company.logoBackground} className="h-full w-full" /></div>}
           </div>
         </div>
         <div className="min-w-0 w-full">

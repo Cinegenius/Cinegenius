@@ -14435,5 +14435,14 @@
       "cancellation": "取消条款",
       "insurance": "保险：要求或所含保障"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "标志背景",
+    "auto": "自动",
+    "light": "浅色",
+    "dark": "深色",
+    "none": "无底色",
+    "hint": "此设置适用于所有展示公司标志的位置。标志原有颜色保持不变。",
+    "invalid": "请选择有效的标志背景。"
   }
 }

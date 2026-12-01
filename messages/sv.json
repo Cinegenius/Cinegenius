@@ -14435,5 +14435,14 @@
       "cancellation": "Avbokningsvillkor",
       "insurance": "Försäkring: krav eller inkluderat skydd"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Logotypens bakgrund",
+    "auto": "Automatisk",
+    "light": "Ljus",
+    "dark": "Mörk",
+    "none": "Utan bakgrund",
+    "hint": "Ditt val gäller överallt där företagets logotyp visas. Logotypens färger förblir oförändrade.",
+    "invalid": "Välj en giltig bakgrund för logotypen."
   }
 }

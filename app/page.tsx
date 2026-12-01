@@ -1,3 +1,4 @@
+import { companyLogoBackground } from "@/lib/company-logo-background";
 import { TranslatedText } from "@/components/ContentTranslation";
 import { occupationFormFromCrew } from "@/lib/occupation-form";
 import { profileOccupationPreview } from "@/lib/crew-occupations";
@@ -163,11 +164,12 @@ async function getHomeData() {
     created_at: (p.created_at ?? "") as string,
   }));
 
-  const companies = (liveCompanies ?? []).map((c: { id: string; slug: string | null; name: string; logo_url: string | null; city: string | null; categories: string[] | null }) => ({
+  const companies = (liveCompanies ?? []).map((c: { id: string; slug: string | null; name: string; logo_url: string | null; logo_background?: unknown; city: string | null; categories: string[] | null }) => ({
     id: c.id,
     slug: c.slug,
     name: c.name,
     logo: c.logo_url,
+    logoBackground: companyLogoBackground(c.logo_background),
     city: (c.city ?? "").split(",")[0]?.trim() ?? "",
     category: Array.isArray(c.categories) && c.categories.length > 0 ? c.categories[0] : null,
   }));
@@ -343,7 +345,7 @@ async function HomePartnersAndLocations({ dataPromise }: { dataPromise: HomeData
     {companies.length > 0 && <section className="home-section-divider min-w-0" aria-labelledby="home-companies-title">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><div><p className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold">{t("companiesLabel")}</p><h2 id="home-companies-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("companiesTitle")}</h2></div><Link href="/companies" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{tc("viewAll")} <ArrowRight size={13} /></Link></div>
       <HomeCompanyPartners companies={companies.map(c => ({
-        id: c.id, href: `/companies/${c.slug ?? c.id}`, name: c.name, logo: c.logo, city: c.city,
+        id: c.id, href: `/companies/${c.slug ?? c.id}`, name: c.name, logo: c.logo, logoBackground: c.logoBackground, city: c.city,
         category: taxonomyLabel(COMPANY_CATEGORIES.find(category => category.id === c.category)?.label ?? "", uiText) || undefined,
       }))} />
     </section>}

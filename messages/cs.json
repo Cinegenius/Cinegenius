@@ -14435,5 +14435,14 @@
       "cancellation": "Storno podmínky",
       "insurance": "Pojištění: požadavky nebo zahrnuté krytí"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Pozadí loga",
+    "auto": "Automaticky",
+    "light": "Světlé",
+    "dark": "Tmavé",
+    "none": "Bez podkladu",
+    "hint": "Volba platí všude, kde se zobrazuje logo vaší firmy. Barvy loga zůstanou beze změny.",
+    "invalid": "Vyberte platné pozadí loga."
   }
 }

@@ -14435,5 +14435,14 @@
       "cancellation": "Condiciones de cancelación",
       "insurance": "Seguro: requisitos o cobertura incluida"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Fondo del logotipo",
+    "auto": "Automático",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "none": "Sin fondo",
+    "hint": "Tu elección se aplica donde aparezca el logotipo de tu empresa. Los colores del logotipo no cambian.",
+    "invalid": "Elige un fondo válido para el logotipo."
   }
 }

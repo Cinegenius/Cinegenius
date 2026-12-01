@@ -1080,6 +1080,15 @@ input:-webkit-autofill:active {
 .directory-list .directory-entry-favorite { flex-shrink: 0; border-color: transparent; background: transparent; backdrop-filter: none; }
 .directory-cards .directory-entry-favorite { position: absolute; top: 3px; right: 3px; z-index: 1; }
 .directory-company-logo { background: transparent; }
+.company-logo[data-logo-surface="light"] { background-color: #f3f4f6; color: #171b24; }
+.company-logo[data-logo-surface="dark"] { background-color: #171b24; color: #f3f4f6; }
+.company-logo[data-logo-surface="neutral"] { background-color: #757575; color: #fff; }
+.company-logo[data-logo-surface="none"] { background-color: transparent; }
+.company-logo[data-logo-surface] { border-radius: 0.625rem; }
+@media (forced-colors: active) {
+  /* Keep the original brand pixels and their matching backing together. */
+  .company-logo[data-logo-surface] { forced-color-adjust: none; }
+}
 .directory-cards .directory-company { min-height: 154px; padding: 12px; }
 .directory-cards .directory-company .directory-entry-link { gap: 10px; }
 .directory-cards .directory-company-logo { height: 44px; width: 120px; max-width: 100%; }
@@ -1292,7 +1301,7 @@ html[data-cg-native-work-team-container="v1"][data-cg-app-theme="pure"] {
 }
 :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) :is(
   [class*="rounded"][class*="bg-bg-"],.browse-card,.browse-popup-surface,dialog
-) {
+):not(.company-logo) {
   background:var(--cg-app-material-highlight),var(--cg-app-material-fill) !important;
   border-color:var(--color-border);
   box-shadow:var(--cg-app-material-shadow);

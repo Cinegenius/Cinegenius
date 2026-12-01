@@ -14435,5 +14435,14 @@
       "cancellation": "Lemondási feltételek",
       "insurance": "Biztosítás: elvárások vagy tartalmazott fedezet"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Logó háttere",
+    "auto": "Automatikus",
+    "light": "Világos",
+    "dark": "Sötét",
+    "none": "Háttér nélkül",
+    "hint": "A beállítás mindenhol érvényes, ahol a céged logója megjelenik. A logó színei változatlanok maradnak.",
+    "invalid": "Válassz érvényes hátteret a logóhoz."
   }
 }

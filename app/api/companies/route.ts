@@ -1,3 +1,4 @@
+import { isCompanyLogoBackground } from "@/lib/company-logo-background";
 import { legacyPlaceQuery } from "@/lib/places/core";
 import { cityWriteFields } from "@/lib/places/catalog";
 import { normalizeAnimalCompanyDetails, animalCompanySearchFilter } from "@/lib/animal-taxonomy";
@@ -33,14 +34,14 @@ function generateSlug(name: string): string {
 
 // Full company data — needed for the company editor/dashboard.
 const COMPANY_COLS_FULL =
-  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, owner_user_id, responsible_person, name, logo_url, cover_url, description, city, website, email, phone, " +
+  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, email, phone, " +
   "categories, services, portfolio_images, tagline, bio_short, usp, founded_year, " +
   "legal_form, hq_address, countries, industry_focus, social_links, catering_details, animal_details, published, " +
   "email_public, phone_public, hq_address_public, created_at, updated_at";
 
 // Lighter set for public directory listings.
 const COMPANY_COLS_PUBLIC =
-  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, logo_url, description, city, categories, services, tagline, " +
+  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, logo_url, logo_background, description, city, categories, services, tagline, " +
   "founded_year, catering_details, animal_details, published, created_at";
 
 // GET — list published companies (with optional filters)
@@ -170,7 +171,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const {
-    id, name, logo_url, cover_url, description, city, website, email, phone,
+    id, name, logo_url, logo_background, cover_url, description, city, website, email, phone,
     categories, services, portfolio_images, owner_title, owner_titles,
     tagline, bio_short, usp, founded_year, legal_form, hq_address, countries, industry_focus,
     email_public, phone_public, hq_address_public,
@@ -178,6 +179,10 @@ export async function POST(req: NextRequest) {
     catering_details, animal_details,
     onboarding_request_key,
   } = body;
+
+  if (logo_background !== undefined && !isCompanyLogoBackground(logo_background)) {
+    return NextResponse.json({ error: tResponse("CompanyLogoBackground.invalid"), field: "logo_background" }, { status: 400 });
+  }
 
   if (!name?.trim() || (typeof city !== "string" || !cityWriteFields(city, body.selected_place_city_id).city.trim())) {
     return NextResponse.json({ error: tResponse('System.m_ad57e76d7073') }, { status: 400 });
@@ -239,6 +244,7 @@ export async function POST(req: NextRequest) {
         ...((userId === responsibleAccountId || userId === existing.owner_user_id) && { responsible_person: responsible.person }),
         name: name.trim(),
         logo_url: nextLogo ?? null,
+        ...(logo_background !== undefined && { logo_background }),
         cover_url: nextCover ?? null,
         description: description?.trim() ?? "",
         ...cityWriteFields(city.trim(), body.selected_place_city_id),
@@ -335,6 +341,7 @@ export async function POST(req: NextRequest) {
       slug,
       name: name.trim(),
       logo_url: logo_url ?? null,
+      logo_background: logo_background ?? "auto",
       cover_url: cover_url ?? null,
       description: description?.trim() ?? "",
       ...cityWriteFields(city.trim(), body.selected_place_city_id),

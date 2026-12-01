@@ -1,4 +1,5 @@
 "use client";
+import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
@@ -12,7 +13,7 @@ export type CompanyMembership = {
   title: string | null;
   public_titles: string[];
   is_company_owner: boolean;
-  companies: { id: string; slug: string; name: string; logo_url: string | null; categories: string[] | null };
+  companies: { id: string; slug: string; name: string; logo_url: string | null; logo_background?: CompanyLogoBackground; categories: string[] | null };
 };
 export type CompanyMemberships = CompanyMembership[] | null;
 
@@ -33,7 +34,7 @@ export default function ProfileCompanyLinks({ membership }: { membership: Compan
         const category = COMPANY_CATEGORIES.find(item => item.id === company.categories?.[0]);
 
         return <Link key={entry.id} href={`/companies/${encodeURIComponent(company.slug)}`} className="profile-company-link group flex min-h-24 min-w-0 items-start gap-3 rounded-xl border border-border/70 bg-bg-primary/40 p-3 transition-colors hover:border-gold/40 hover:bg-bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-          <CompanyLogo src={company.logo_url} name={company.name} className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-bg-primary/60" />
+          <CompanyLogo src={company.logo_url} name={company.name} background={company.logo_background} className="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-bg-primary/60" />
           <div className="min-w-0 flex-1 space-y-1 text-left [overflow-wrap:anywhere]">
             <p className="break-words text-sm font-semibold leading-snug text-text-primary group-hover:text-gold">{company.name}</p>
             {category && <p className="text-[11px] leading-relaxed text-gold/80">{taxonomyLabel(category.label, t)}</p>}

@@ -118,7 +118,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   const mapItems = useMemo(() => filtered.map(company => ({
     id: company.id, title: company.name, city: placeDisplay(company, company.city, locale),
     subtitle: company.categories.map(id => taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText)).join(" · "),
-    href: `/companies/${company.slug}`, image: company.logo_url ?? "", lat: company.lat, lng: company.lng,
+    href: `/companies/${company.slug}`, image: company.logo_url ?? "", logoBackground: company.logo_background, lat: company.lat, lng: company.lng,
   })), [filtered, locale, companyCategoryLabel, uiText]);
   const resultKey = JSON.stringify([filterKey, viewMode === "map" ? map.bounds : null]);
   const page = pageState.filterKey === resultKey ? pageState.page : 1;
@@ -249,7 +249,7 @@ function CompanyIdentity({ company }: { company: Company }) {
 function CompanyCard({ company }: { company: Company }) {
   return <article className="browse-card directory-entry directory-company">
     <Link href={`/companies/${company.slug}`} className="directory-entry-link">
-      <CompanyLogo src={company.logo_url} name={company.name} className="directory-company-logo" />
+      <CompanyLogo src={company.logo_url} name={company.name} background={company.logo_background} className="directory-company-logo" />
       <CompanyIdentity company={company} />
     </Link>
   </article>;
@@ -258,7 +258,7 @@ function CompanyCard({ company }: { company: Company }) {
 function CompanyListRow({ company }: { company: Company }) {
   return <article className="directory-entry directory-company">
     <Link href={`/companies/${company.slug}`} className="directory-entry-link">
-      <CompanyLogo src={company.logo_url} name={company.name} className="directory-company-logo" />
+      <CompanyLogo src={company.logo_url} name={company.name} background={company.logo_background} className="directory-company-logo" />
       <CompanyIdentity company={company} />
     </Link>
   </article>;

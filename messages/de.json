@@ -14435,5 +14435,14 @@
       "cancellation": "Stornierungsbedingungen",
       "insurance": "Versicherung: Anforderungen oder enthaltene Leistungen"
     }
+  },
+  "CompanyLogoBackground": {
+    "label": "Logo-Hintergrund",
+    "auto": "Automatisch",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "none": "Ohne Unterlage",
+    "hint": "Die Auswahl gilt überall, wo dein Firmenlogo angezeigt wird. Die Logofarben bleiben unverändert.",
+    "invalid": "Bitte wähle einen gültigen Logo-Hintergrund."
   }
 }
