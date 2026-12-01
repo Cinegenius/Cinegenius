@@ -202,7 +202,10 @@ export async function POST(req: Request) {
   }
 
   if (type === "job" && metadata?.job !== undefined && !jobSchedule(metadata.job)) return privateNoStoreJson({ error: tResponse("System.requestFailed") }, 400);
-  if (productionDetailsError(metadata?.production_details, productionContext(type, category, metadata?.marketplace?.mode ?? (metadata?.rental_type === 'kauf' ? 'sale' : undefined)))) return privateNoStoreJson({error:(await getTranslations('ListingProduction'))('invalid'),field:'production_details'},400);
+  // Match the later metadata merge: the top-level legacy value overrides the
+  // stored legacy value; a canonical marketplace mode takes precedence over both.
+  const effectiveRentalType = rental_type !== undefined ? rental_type : metadata?.rental_type;
+  if (productionDetailsError(metadata?.production_details, productionContext(type, category, metadata?.marketplace?.mode ?? (effectiveRentalType === 'kauf' ? 'sale' : undefined)))) return privateNoStoreJson({error:(await getTranslations('ListingProduction'))('invalid'),field:'production_details'},400);
   const marketplace = type === "prop" || type === "vehicle";
   if(marketplace){const issue=validateMarketplaceOffer(category,type,metadata?.marketplace,draft!==true);if(issue)return privateNoStoreJson({error:(await getTranslations("MarketplaceOffer"))(issue),field:"marketplace"},400);}
   else if(metadata?.marketplace !== undefined)return privateNoStoreJson({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},400);
