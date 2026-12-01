@@ -1,0 +1,21 @@
+{
+  "status": "NATIVE19_ALREADY_RUNNING_AFTER_VERIFIED_UPDATE",
+  "atUTC": "2026-12-01T12:54:26.936469+00:00",
+  "version": "1.0",
+  "build": "19",
+  "installReceiptSHA256": "f61bdca1d6a2ee0c35f13a120e96fc7fb31312c11c4aa87386ed588da19f8ae1",
+  "verifiedBeforeFirstLaunch": true,
+  "priorSevenFolderDifferences": 0,
+  "launchInvoked": false,
+  "launched": true,
+  "deviceHub": false,
+  "phoneUITaps": false,
+  "screenObserved": false,
+  "cameraTested": false,
+  "arguments": [],
+  "runnerSHA256": "68c6b440e1c09fc6c4f5454a0c973a6edc8f7a305457d54f6d9ad33c7ca63f61",
+  "alreadyRunning": true,
+  "processIdentifier": 22065,
+  "completedAtUTC": "2026-12-01T12:54:27.912379+00:00",
+  "transport": "wired"
+}

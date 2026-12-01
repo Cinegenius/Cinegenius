@@ -1,4 +1,16 @@
-# iPhone-Update 1.0(19) · signierter Testkandidat vorbereitet
+# iPhone-Update 1.0(19) · installiert, Projektanlagefehler offen
+
+## Installation und anschließend gemeldeter Fehler
+
+Nach Markus' direktem „kannst insterlieren“, „handy ist dran“ und der frischen Bestätigung „Ja, entsperrt auf Home und alles gespeichert“ hat der Mac allein das unveränderte vorbereitete1.0(19)-Paket installiert. Die neuen Aussagen sind separat dokumentiert; die frühere18-Home-Bestätigung und der damalige Sicherungsverzicht wurden nicht wiederverwendet. Die Vorbereitungssperre wurde nachvollziehbar durch den neuen Auftrag ersetzt, ihr ursprünglicher Beleg blieb erhalten.
+
+Das Update auf dem bekannten per USB verbundenen iPhone15Pro endete am1. Dezember um **13:53:59 Uhr Europe/Berlin**. Frische Sicherung aller sieben Ordner und anschließender Vergleich: **269 Dateien,0 Unterschiede,14 Grundrissarchive erhalten**. Keine Deinstallation oder Rücksetzung. Die Startprüfung um13:54:26–27 fand die exakt installierte App bereits laufend (PID22065); kein zweiter Startaufruf und keine Gerätebedienung. Wichtig: Der Vergleich geschah vor der Startprüfung des Agenten. Ein tatsächlicher physischer Erststart wurde nicht beobachtet, und die Sicherung ist kein atomarer Geräteschnappschuss. Die sicheren Mac-Metadaten belegen den Vergleichszeitpunkt; private Sicherungsbytes bleiben auf dem Mac.
+
+**Keine Funktionsabnahme:** Markus meldet anschließend mit Screenshot13:55 „man kann kein projekt anlegen“. Work→Projekt auswählen zeigt eine leere Liste, „Das Projekt konnte nicht gespeichert werden. Bitte erneut versuchen.“ und einen ausgegrauten „Neues Projekt“-Knopf. Der native Owner untersucht den Registry-/Anlage-/Ladewiederholungsweg auf einer exakten19-Kopie. Der vorherige synthetische `registry-save/fence.unsafePath`-Fehler ist eine relevante Hypothese, keine bereits bewiesene gleiche Ursache. Konto-/Pfad-/Versions-/Löschwächter bleiben erhalten; keine Leerzustände aus Lesefehlern als erfolgreicher Leerbestand behandeln und keine Daten löschen oder automatisch übernehmen. Neue Fehlerkorrekturen benötigen einen eigenen geprüften Kandidaten. Installations- und Sicherungserfolg werden nicht als Nachweis funktionierender Projektanlage verwendet.
+
+Elf unveränderte [Mac-Nachtragsdateien](native-source/20261201-iphone-update-preparation/installation19/manifest.safe.json) sind gesichert, zusätzlich die direkte menschliche Erklärung und ein [eigener Server-Lesebeleg](native-source/20261201-iphone-update-preparation/installation19/server-readback.safe.json). Paketmanifest `c530425d567b23086956db3e9b1a29f766d4452ea0d04ecce7c06e8ab3e2ab9e`, Abschlussbeleg `d4536dcfdbca0639616c49d00e4cc9c79da1ac3644825383c3403fc75bdd7482`. Alle Hashes/Längen und Bezüge zum unveränderten36er-Vorbereitungspaket, frischer Signaturprüfung, Auftrag, Sicherung, Vergleich und Prozessnachweis sind serverseitig geprüft. Keine Geräte- oder Signaturprüfung auf dem Server wiederholt.2101 Serverprodukteingaben unverändert, kein Web-/DB-/Flag-/Store-/TestFlight-Release.
+
+Originale: `/srv/cinegenius/handoffs/20261201-iphone-update-preparation/mac-native19-installation/`. Eigener Nachweis daneben `server-native19-install-readback.safe.json`. Frühere Vorbereitungsangaben unten sind zeitgebundene Historie.
 
 ## Tatsächlicher Abschluss am 1. Dezember 2026
 

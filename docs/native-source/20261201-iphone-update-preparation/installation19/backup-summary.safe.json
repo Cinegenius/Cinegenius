@@ -1,0 +1,22 @@
+{
+  "status": "FRESH_SEVEN_FOLDER_BACKUP_VERIFIED",
+  "backupReceiptSHA256": "f325f19fb565387a1ab8c36e6a684037a4d916e1f35e1d23893baf7aa79840db",
+  "manifestSHA256": "06d8dc8495179bd43edbee0476639483c6a9e29c39ac575cfce20669db420542",
+  "complete": true,
+  "localExportRehashed": true,
+  "fileCount": 269,
+  "supportFileCount": 252,
+  "absentFolders": [],
+  "folderNames": [
+    "Documents",
+    "Library/Application Support",
+    "Library/Preferences",
+    "Library/WebKit",
+    "Library/Cookies",
+    "Library/kvstore",
+    "Library/Saved Application State"
+  ],
+  "savedPlanArchives": 14,
+  "privateBytesRemainLocal": true,
+  "fileNamesOrPrivateContentExported": false
+}

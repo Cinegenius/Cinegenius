@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-01T12:51:35.103732+00:00",
+  "status": "DIRECT_HUMAN_INSTALL_REQUEST_AND_CURRENT_HOME_CONFIRMATION",
+  "source": "human user in APP-Server thread",
+  "installationMessages": [
+    "kannst insterlieren",
+    "handy ist dran"
+  ],
+  "currentQuestion": "Ist dein iPhone jetzt entsperrt auf dem Home-Bildschirm und sind offene Entwürfe gespeichert? Das braucht der vorbereitete Ablauf vor dem Update; die Bestätigung vom letzten Update ist dafür zu alt.",
+  "currentAnswer": "Ja, entsperrt auf Home und alles gespeichert",
+  "targetVersion": "1.0(19)",
+  "readinessSHA256": "c8b39e5caa241f0ac84f07bae916ffc428248de86dd790ddf797ec25ca677638",
+  "nativeOwnerThread": "01a1d38d-d672-7941-8033-30d87821d882",
+  "standardFreshBackupRequired": true,
+  "previousNative18BackupWaiverReused": false,
+  "scope": "Fresh artifact/signature/profile/device checks; seven-folder backup; in-place update; before-first-launch byte comparison including floor archives; ordinary start. No reset/uninstall or new server/Store/TestFlight release.",
+  "installationObserved": false,
+  "deviceReadByServer": false
+}

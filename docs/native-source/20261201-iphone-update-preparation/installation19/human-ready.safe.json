@@ -1,0 +1,23 @@
+{
+  "status": "HUMAN_CONFIRMED_SAVED_UNLOCKED_HOME",
+  "archiveReceiptSHA256": "6e0a358cd5d6230621a4e36653ab7986712aa1ab00eaa775cc1b34c8a419e403",
+  "confirmedAtUTC": "2026-12-01T12:50:54+00:00",
+  "confirmationTimestampMeaning": "Conservative lower bound: containing human turn start, not a claimed exact answer timestamp. Answer was received before 12:51:20 UTC. Used to enforce an earlier expiration.",
+  "observedAtUTC": "2026-12-01T12:53:32.123010+00:00",
+  "directInstallationRequest": true,
+  "newHumanRequestMessageID": "01a231a8-7829-77d0-a17a-bc94e284a103",
+  "connectedMessageID": "01a231a8-7ecb-7ea2-b616-024ecb6e3351",
+  "newHomeConfirmationMessageID": "01a231a8-b03a-73d2-bb2d-f31656f6c385",
+  "directUserTexts": [
+    "kannst insterlieren",
+    "handy ist dran",
+    "Ja, entsperrt auf Home und alles gespeichert"
+  ],
+  "questionItemId": "[\"request_user_input_async\",\"call_e21f578c9f2b4790a161e56ebb92f159\",0]",
+  "sourceThreadID": "01a1d174-0c82-7df3-9c11-ab963e3222e5",
+  "sourceHostID": "remote-ssh-discovered:cinegenius-server",
+  "backupMode": "fresh_seven_folders",
+  "oldNative18WaiverReused": false,
+  "freshSignatureReviewSHA256": "6164b549bade78dbd431f9f2de74fece92524636cd9bc3c8792fc09cc9bdb7e1",
+  "noSourceOrBinaryChange": true
+}

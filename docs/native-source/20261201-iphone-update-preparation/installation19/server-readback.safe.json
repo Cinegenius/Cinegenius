@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-01T12:58:10.821518+00:00",
+  "status": "INSTALLATION_METADATA_ARCHIVED_USER_PROJECT_CREATION_FAILURE_OPEN",
+  "packageManifestSHA256": "c530425d567b23086956db3e9b1a29f766d4452ea0d04ecce7c06e8ab3e2ab9e",
+  "completionSHA256": "d4536dcfdbca0639616c49d00e4cc9c79da1ac3644825383c3403fc75bdd7482",
+  "originalFilesCopied": 11,
+  "originalFilesByteIdentical": true,
+  "originalFiles": {
+    "human-ready.safe.json": {
+      "bytes": 1263,
+      "sha256": "e0bbf8ac1c3a24cbf7ea93734e08cb2b9815977f05ee7e1a863747949447feb9"
+    },
+    "preparation-only-replaced-by-human.safe.json": {
+      "bytes": 576,
+      "sha256": "6a334750829f8554cc079fefc3cae920f35ef2840221653fe370bec7ca77173c"
+    },
+    "authorization-transition.safe.json": {
+      "bytes": 728,
+      "sha256": "430735f194573de4881b3ed057af5da46027a38b56e26c8ae42fb360a8f02063"
+    },
+    "fresh-signature-review.safe.json": {
+      "bytes": 5987,
+      "sha256": "6164b549bade78dbd431f9f2de74fece92524636cd9bc3c8792fc09cc9bdb7e1"
+    },
+    "README.md": {
+      "bytes": 1542,
+      "sha256": "32675527fa650ec6280bb0d9edf02d3f32073044f484b7ddfc4ed59871dc5840"
+    },
+    "comparison-summary.safe.json": {
+      "bytes": 653,
+      "sha256": "c9119123452dab1996215c33236e610fd945c73043a094deb824250061041b77"
+    },
+    "completion.safe.json": {
+      "bytes": 2723,
+      "sha256": "d4536dcfdbca0639616c49d00e4cc9c79da1ac3644825383c3403fc75bdd7482"
+    },
+    "iphone-install-19.safe.json": {
+      "bytes": 1617,
+      "sha256": "f61bdca1d6a2ee0c35f13a120e96fc7fb31312c11c4aa87386ed588da19f8ae1"
+    },
+    "first-launch19.safe.json": {
+      "bytes": 701,
+      "sha256": "2c8ad17743a1f1261ce6d9de65946e0ba5b0c67e6f38289bf42a3c97e9d0aaa9"
+    },
+    "backup-summary.safe.json": {
+      "bytes": 672,
+      "sha256": "a3fa34ae296e8ea8bf7f130300159e862aa2874ffd3234a272f23c2bf71da1d1"
+    },
+    "manifest.safe.json": {
+      "bytes": 1391,
+      "sha256": "c530425d567b23086956db3e9b1a29f766d4452ea0d04ecce7c06e8ab3e2ab9e"
+    }
+  },
+  "directHumanRequestSHA256": "7458961009968a5e13c3cae06a1a9c05713d06a7bdeb476f25eb9c8511eed188",
+  "build": "19",
+  "installedReportedByMac": true,
+  "sourceInputs": 481,
+  "filesComparedReportedByMac": 269,
+  "folders": 7,
+  "differencesReportedByMac": 0,
+  "floorArchivesReportedPreserved": 14,
+  "alreadyRunningProcessReported": 22065,
+  "agentInvokedLaunch": false,
+  "physicalFirstLaunchObserved": false,
+  "deviceAtomicSnapshot": false,
+  "serverScope": "Metadata bytes and reference bindings only. Signature, installation, backup comparison and process inventory executed on Mac; private backup bytes remain there. No device command executed here.",
+  "old36FilePreparationPackageUnchanged": true,
+  "serverProductInputsUnchanged": 2101,
+  "userReportedDefect": "Project creation fails with save error and disabled New Project action; direct screenshot13:55Europe/Berlin. Native owner investigating exact19 sources. Installation success is not functional acceptance.",
+  "screenOrCameraAccepted": false,
+  "newRelease": false
+}

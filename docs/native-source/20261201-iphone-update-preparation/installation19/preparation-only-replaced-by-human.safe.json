@@ -1,0 +1,15 @@
+{
+  "status": "PREPARATION_ONLY_NO_CURRENT_INSTALLATION_AUTHORIZATION",
+  "atUTC": "2026-12-01T12:08:01.684359+00:00",
+  "requestedActions": [
+    "prepare_signed_update"
+  ],
+  "installation": false,
+  "oldHomeConfirmationReusable": false,
+  "oldNative18BackupWaiverReusable": false,
+  "futureInstallRequires": "new direct request, saved drafts/unlocked/Home confirmation and fresh source/signature/device checks; default fresh seven-folder backup",
+  "humanPreparationMessages": [
+    "01a23173-9c03-7763-96df-f42ce3218870",
+    "01a23173-a7d5-7462-a26d-e7805b0b7dc4"
+  ]
+}

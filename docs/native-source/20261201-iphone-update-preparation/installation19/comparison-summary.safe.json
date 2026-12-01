@@ -1,0 +1,21 @@
+{
+  "status": "ALL_SEVEN_FOLDERS_MATCH_BEFORE_AGENT_LAUNCH",
+  "comparisonPrivateSHA256": "191d817424248a6ec70012f278869e478bc5ec6a607d14912d373a18b252cd4e",
+  "byFolder": {
+    "Documents": 0,
+    "Library/Application Support": 252,
+    "Library/Preferences": 1,
+    "Library/WebKit": 12,
+    "Library/Cookies": 1,
+    "Library/kvstore": 2,
+    "Library/Saved Application State": 1
+  },
+  "checkedFiles": 269,
+  "differences": 0,
+  "savedFloorPlanArchivesBefore": 14,
+  "savedFloorPlanArchivesAfter": 14,
+  "planArchivesPreserved": true,
+  "deviceAtomicSnapshot": false,
+  "physicalFirstLaunchObserved": false,
+  "agentLaunchHadNotBeenInvoked": true
+}
