@@ -8,5 +8,5 @@ export default async function TeamsPage({searchParams}:{searchParams:Promise<{ac
   const {userId}=await auth();
   if(!userId)redirect('/sign-in?redirect_url='+encodeURIComponent('/work/teams'+(requested?'?account='+encodeURIComponent(requested):'')));
   // A native presentation is bound to the account it was opened for.
-  return <Suspense><WorkTeams key={userId} accountId={userId} accountMatches={!requested||requested===userId} filesEnabled={process.env.WORK_TEAM_FILES_ENABLED==='true'}/></Suspense>;
+  return <Suspense><WorkTeams key={userId} accountId={userId} accountMatches={!requested||requested===userId} filesEnabled={process.env.WORK_TEAM_FILES_ENABLED==='true'} documentsEnabled={process.env.WORK_TEAM_DOCUMENTS_ENABLED==='true'}/></Suspense>;
 }

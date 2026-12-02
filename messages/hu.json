@@ -14450,6 +14450,12 @@
     "deleteComplete": "A tartalom véglegesen törölve lett.",
     "deleteChanged": "A tartalom megváltozott. Ellenőrizd az aktuális tartalmat, és erősítsd meg újra a törlést.",
     "deleteUnconfirmed": "A törlés eredménye nincs megerősítve. Újabb megerősítés előtt ellenőrizd az állapotot.",
-    "deleteRecheck": "Újraellenőrzés és megerősítés"
+    "deleteRecheck": "Újraellenőrzés és megerősítés",
+    "search": "Mappák és fájlok keresése",
+    "openDocument": "{name} megnyitása",
+    "editableRevision": "Szerkeszthető · Változat: {version}",
+    "emptySearch": "Nincs megfelelő mappa vagy fájl.",
+    "floorplan": "Alaprajz",
+    "shotmaker": "Shotmaker"
   }
 }

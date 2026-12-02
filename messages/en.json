@@ -14450,6 +14450,12 @@
     "deleteComplete": "The content was permanently deleted.",
     "deleteChanged": "The content changed. Review the current scope and confirm deletion again.",
     "deleteUnconfirmed": "The deletion outcome is unconfirmed. Check its status before confirming again.",
-    "deleteRecheck": "Review and confirm again"
+    "deleteRecheck": "Review and confirm again",
+    "search": "Search folders and files",
+    "openDocument": "Open {name}",
+    "editableRevision": "Editable · Revision {version}",
+    "emptySearch": "No matching folders or files.",
+    "floorplan": "Floor plan",
+    "shotmaker": "Shotmaker"
   }
 }

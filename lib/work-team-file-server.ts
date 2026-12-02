@@ -5,6 +5,13 @@ import {storeProtectedMedia} from '@/lib/protected-media-server';
 import {TEAM_FILE_BUCKET,TEAM_FILE_MAX_BYTES,TEAM_FILE_STORAGE_TOKEN_SECONDS,teamFileUUID,teamFileHash,type TeamFile} from './work-team-files';
 import {validateTeamFileContent} from './work-team-file-content';
 import {TeamFileError,teamFileRPC,type TeamFileCaller} from './work-team-file-api';
+import {teamDocumentMime} from './work-team-document-types';
+import {requireTeamDocuments} from './work-team-document-api';
+
+function checkDocumentGate(value:Record<string,unknown>) {
+ const file=value.file as {mime?:unknown}|undefined;
+ if(teamDocumentMime(value.mime)||teamDocumentMime(file?.mime))requireTeamDocuments();
+}
 
 type Pending={state:'pending';version:1;accountId:string;teamId:string;uploadId:string;fileId:string;versionId:string;folderId:string;name:string;mime:string;size:number;sha256:string;path:string;commitUntil:string;storageUntil:string};
 function pending(value:Record<string,unknown>,caller:TeamFileCaller,teamId:string):Pending {
@@ -17,6 +24,7 @@ function publicPending(value:Pending) {
 /** The URL is upload-only for a single immutable object, never a readable URL. */
 export async function teamFileUploadTicket(caller:TeamFileCaller,teamId:string,uploadId:string) {
  const state=await teamFileRPC(caller,'upload_ticket',{teamId,uploadId});
+ checkDocumentGate(state);
  if(state.state==='committed')return state;
  const value=pending(state,caller,teamId);
  const ticket=await db.storage.from(TEAM_FILE_BUCKET).createSignedUploadUrl(value.path,{upsert:false});
@@ -39,6 +47,7 @@ async function downloadBytes(bucket:string,path:string) {
 /** Unknown transport outcome is resolved by this same reservation, not a duplicate upload. */
 export async function teamFileCommit(caller:TeamFileCaller,teamId:string,uploadId:string,key:string) {
  const state=await teamFileRPC(caller,'inspect_upload',{teamId,uploadId});
+ checkDocumentGate(state);
  if(state.state==='committed')return state;
  const value=pending(state,caller,teamId),bytes=await downloadBytes(TEAM_FILE_BUCKET,value.path);
  if(bytes.length!==value.size||createHash('sha256').update(bytes).digest('hex')!==value.sha256)throw new TeamFileError('invalid',400);
@@ -53,16 +62,23 @@ export async function teamFileCommit(caller:TeamFileCaller,teamId:string,uploadI
  // after byte validation/storage. A revoked member cannot publish the staged object.
  return teamFileRPC(caller,'commit_upload',{teamId,uploadId,key,verifiedSha256:value.sha256,verifiedSize:bytes.length,verifiedMime:value.mime,bucket,path});
 }
-export async function teamFileDownload(caller:TeamFileCaller,teamId:string,fileId:string) {
+export type TeamFileDownloadSelection={versionId:string;revision:number};
+/** A selected editable original must not silently become a newer head. */
+export async function teamFileDownload(caller:TeamFileCaller,teamId:string,fileId:string,selection?:TeamFileDownloadSelection,documentOnly=false) {
+ if(documentOnly){requireTeamDocuments();if(!selection)throw new TeamFileError('invalid',400);}
+ if(selection&&(!teamFileUUID(selection.versionId)||!Number.isSafeInteger(selection.revision)||selection.revision<1))throw new TeamFileError('invalid',400);
  const first=await teamFileRPC(caller,'read_file',{teamId,fileId}),file=first.file as TeamFile|undefined,object=first.object as {bucket?:string;path?:string}|undefined;
  if(!file||file.id!==fileId||file.teamId!==teamId||!teamFileUUID(file.versionId)||!teamFileHash(file.sha256)||!Number.isSafeInteger(file.size)||file.size<1||file.size>TEAM_FILE_MAX_BYTES||!object||!['protected-media',TEAM_FILE_BUCKET].includes(object.bucket??'')||typeof object.path!=='string')throw new TeamFileError();
+ if(teamDocumentMime(file.mime)!==documentOnly)throw new TeamFileError('notFound',404);
+ if(selection&&(file.versionId!==selection.versionId||file.revision!==selection.revision))throw new TeamFileError('changed',409);
  const bytes=await downloadBytes(object.bucket!,object.path);
  if(bytes.length!==file.size||createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw new TeamFileError();
  const fresh=await teamFileRPC(caller,'read_file',{teamId,fileId}),current=fresh.file as TeamFile|undefined;
- if(!current||current.versionId!==file.versionId||current.revision!==file.revision)throw new TeamFileError('changed',409);
+ if(!current||current.versionId!==file.versionId||current.revision!==file.revision||selection&&(current.versionId!==selection.versionId||current.revision!==selection.revision))throw new TeamFileError('changed',409);
  return {bytes,file:current};
 }
 export async function teamFileInspect(caller:TeamFileCaller,teamId:string,uploadId:string) {
  const state=await teamFileRPC(caller,'inspect_upload',{teamId,uploadId});
+ checkDocumentGate(state);
  return state.state==='pending'?publicPending(pending(state,caller,teamId)):state;
 }

@@ -14450,6 +14450,12 @@
     "deleteComplete": "Zawartość została trwale usunięta.",
     "deleteChanged": "Zawartość się zmieniła. Sprawdź aktualny zakres i ponownie potwierdź usunięcie.",
     "deleteUnconfirmed": "Wynik usunięcia nie jest potwierdzony. Sprawdź stan przed ponownym potwierdzeniem.",
-    "deleteRecheck": "Sprawdź i potwierdź ponownie"
+    "deleteRecheck": "Sprawdź i potwierdź ponownie",
+    "search": "Szukaj folderów i plików",
+    "openDocument": "Otwórz {name}",
+    "editableRevision": "Do edycji · Wersja {version}",
+    "emptySearch": "Brak pasujących folderów lub plików.",
+    "floorplan": "Rzut",
+    "shotmaker": "Shotmaker"
   }
 }

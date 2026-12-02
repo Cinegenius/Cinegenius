@@ -14450,6 +14450,12 @@
     "deleteComplete": "Der Inhalt wurde endgültig gelöscht.",
     "deleteChanged": "Der Inhalt hat sich geändert. Prüfe den aktuellen Umfang und bestätige die Löschung erneut.",
     "deleteUnconfirmed": "Das Ergebnis der Löschung ist nicht bestätigt. Prüfe den Status, bevor du erneut bestätigst.",
-    "deleteRecheck": "Erneut prüfen und bestätigen"
+    "deleteRecheck": "Erneut prüfen und bestätigen",
+    "search": "Ordner und Dateien durchsuchen",
+    "openDocument": "{name} öffnen",
+    "editableRevision": "Bearbeitbar · Stand {version}",
+    "emptySearch": "Keine passenden Ordner oder Dateien.",
+    "floorplan": "Grundriss",
+    "shotmaker": "Shotmaker"
   }
 }

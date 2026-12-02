@@ -14450,6 +14450,12 @@
     "deleteComplete": "内容は完全に削除されました。",
     "deleteChanged": "内容が変更されました。現在の対象範囲を確認し、削除をもう一度確定してください。",
     "deleteUnconfirmed": "削除結果が未確認です。再度確定する前に状態を確認してください。",
-    "deleteRecheck": "再確認して確定"
+    "deleteRecheck": "再確認して確定",
+    "search": "フォルダとファイルを検索",
+    "openDocument": "{name}を開く",
+    "editableRevision": "編集可能 · リビジョン {version}",
+    "emptySearch": "一致するフォルダやファイルはありません。",
+    "floorplan": "間取り図",
+    "shotmaker": "Shotmaker"
   }
 }

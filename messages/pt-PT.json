@@ -14450,6 +14450,12 @@
     "deleteComplete": "O conteúdo foi eliminado permanentemente.",
     "deleteChanged": "O conteúdo foi alterado. Revê o âmbito atual e confirma novamente a eliminação.",
     "deleteUnconfirmed": "O resultado da eliminação não está confirmado. Verifica o estado antes de confirmar novamente.",
-    "deleteRecheck": "Rever e confirmar novamente"
+    "deleteRecheck": "Rever e confirmar novamente",
+    "search": "Pesquisar pastas e ficheiros",
+    "openDocument": "Abrir {name}",
+    "editableRevision": "Editável · Revisão {version}",
+    "emptySearch": "Não foram encontradas pastas ou ficheiros.",
+    "floorplan": "Planta",
+    "shotmaker": "Shotmaker"
   }
 }

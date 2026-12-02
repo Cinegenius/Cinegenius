@@ -14450,6 +14450,12 @@
     "deleteComplete": "Obsah byl trvale smazán.",
     "deleteChanged": "Obsah se změnil. Zkontroluj aktuální rozsah a znovu potvrď smazání.",
     "deleteUnconfirmed": "Výsledek smazání není potvrzen. Před dalším potvrzením zkontroluj stav.",
-    "deleteRecheck": "Znovu zkontrolovat a potvrdit"
+    "deleteRecheck": "Znovu zkontrolovat a potvrdit",
+    "search": "Hledat složky a soubory",
+    "openDocument": "Otevřít {name}",
+    "editableRevision": "Upravitelné · Revize {version}",
+    "emptySearch": "Žádné odpovídající složky ani soubory.",
+    "floorplan": "Půdorys",
+    "shotmaker": "Shotmaker"
   }
 }

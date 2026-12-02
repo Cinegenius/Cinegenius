@@ -14450,6 +14450,12 @@
     "deleteComplete": "De inhoud is definitief verwijderd.",
     "deleteChanged": "De inhoud is gewijzigd. Controleer de huidige omvang en bevestig de verwijdering opnieuw.",
     "deleteUnconfirmed": "Het resultaat van de verwijdering is niet bevestigd. Controleer de status voordat je opnieuw bevestigt.",
-    "deleteRecheck": "Opnieuw controleren en bevestigen"
+    "deleteRecheck": "Opnieuw controleren en bevestigen",
+    "search": "Mappen en bestanden doorzoeken",
+    "openDocument": "{name} openen",
+    "editableRevision": "Bewerkbaar · Revisie {version}",
+    "emptySearch": "Geen overeenkomende mappen of bestanden.",
+    "floorplan": "Plattegrond",
+    "shotmaker": "Shotmaker"
   }
 }

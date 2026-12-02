@@ -14450,6 +14450,12 @@
     "deleteComplete": "Innehållet har raderats permanent.",
     "deleteChanged": "Innehållet har ändrats. Granska den aktuella omfattningen och bekräfta raderingen igen.",
     "deleteUnconfirmed": "Raderingens resultat är inte bekräftat. Kontrollera status innan du bekräftar igen.",
-    "deleteRecheck": "Granska och bekräfta igen"
+    "deleteRecheck": "Granska och bekräfta igen",
+    "search": "Sök mappar och filer",
+    "openDocument": "Öppna {name}",
+    "editableRevision": "Redigerbar · Revision {version}",
+    "emptySearch": "Inga matchande mappar eller filer.",
+    "floorplan": "Planritning",
+    "shotmaker": "Shotmaker"
   }
 }

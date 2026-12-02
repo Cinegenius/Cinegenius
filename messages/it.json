@@ -14450,6 +14450,12 @@
     "deleteComplete": "Il contenuto è stato eliminato definitivamente.",
     "deleteChanged": "Il contenuto è cambiato. Verifica l’ambito attuale e conferma di nuovo l’eliminazione.",
     "deleteUnconfirmed": "L’esito dell’eliminazione non è confermato. Controlla lo stato prima di confermare di nuovo.",
-    "deleteRecheck": "Verifica e conferma di nuovo"
+    "deleteRecheck": "Verifica e conferma di nuovo",
+    "search": "Cerca cartelle e file",
+    "openDocument": "Apri {name}",
+    "editableRevision": "Modificabile · Revisione {version}",
+    "emptySearch": "Nessuna cartella o file corrispondente.",
+    "floorplan": "Planimetria",
+    "shotmaker": "Shotmaker"
   }
 }

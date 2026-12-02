@@ -1,6 +1,8 @@
 import sharp from 'sharp';
 import {inflateRawSync} from 'node:zlib';
 import {TEAM_FILE_MAX_BYTES,teamFileType} from './work-team-files';
+import {teamDocumentFormat} from './work-team-document-types';
+import {validateTeamDocumentContent} from './work-team-document-content';
 
 type XMLRecord={tag:string;attributes:Record<string,string>};
 /** Strict, flat OOXML metadata only. No DTD, entity resolver or generic XML execution. */
@@ -72,6 +74,7 @@ function office(bytes:Buffer,required:string,mainType:string) {
 }
 /** Exact originals are private downloads; no active HTML/SVG, macros or execution. */
 export async function validateTeamFileContent(bytes:Buffer,name:string,mime:string) {
+ if(teamDocumentFormat(name,mime)){validateTeamDocumentContent(bytes,name,mime);return;}
  if(!bytes.length||bytes.length>TEAM_FILE_MAX_BYTES||teamFileType(name)!==mime)throw new Error('invalid');
  if(mime.startsWith('image/')) {
   const wanted=mime==='image/jpeg'?'jpeg':mime.slice(6);

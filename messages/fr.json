@@ -14450,6 +14450,12 @@
     "deleteComplete": "Le contenu a été définitivement supprimé.",
     "deleteChanged": "Le contenu a changé. Vérifie le périmètre actuel et confirme à nouveau la suppression.",
     "deleteUnconfirmed": "Le résultat de la suppression n’est pas confirmé. Vérifie son état avant de confirmer à nouveau.",
-    "deleteRecheck": "Vérifier et confirmer à nouveau"
+    "deleteRecheck": "Vérifier et confirmer à nouveau",
+    "search": "Rechercher des dossiers et fichiers",
+    "openDocument": "Ouvrir {name}",
+    "editableRevision": "Modifiable · Révision {version}",
+    "emptySearch": "Aucun dossier ou fichier correspondant.",
+    "floorplan": "Plan au sol",
+    "shotmaker": "Shotmaker"
   }
 }

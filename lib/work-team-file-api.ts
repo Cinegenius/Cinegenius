@@ -8,6 +8,7 @@ import {db} from '@/lib/db';
 import {rateLimit} from '@/lib/rateLimit';
 import {MESSAGING_HEADERS,messagingAccountId} from '@/lib/messaging-backend';
 import {teamFileUUID,teamFileKey,teamFileHash,teamFileName,teamFileType,TEAM_FILE_MAX_BYTES} from './work-team-files';
+import {teamDocumentFormat} from './work-team-document-types';
 export const TEAM_FILE_HEADERS={...MESSAGING_HEADERS,'X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'};
 export class TeamFileError extends Error {constructor(readonly code='unavailable',readonly status=503){super(code);}}
 export type TeamFileCaller={userId:string;sessionHash:string};
@@ -45,7 +46,7 @@ export async function teamFileBody(request:Request) {
  let value;try{const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}value=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{throw new TeamFileError('invalid',400);}
  if(!value||typeof value!=='object'||Array.isArray(value))throw new TeamFileError('invalid',400);return value as Record<string,unknown>;
 }
-export function teamFileMutation(value:Record<string,unknown>,account:string) {
+export function teamFileMutation(value:Record<string,unknown>,account:string,allowDocuments=false) {
  if(value.accountId!==account)throw new TeamFileError('accountChanged',403);
  const p=value.p as Record<string,unknown>|null,action=value.action;
  if(!p||typeof p!=='object'||Array.isArray(p)||!teamFileUUID(p.teamId)||!teamFileKey(p.key)||!Number.isSafeInteger(p.teamRevision)||Number(p.teamRevision)<1)throw new TeamFileError('invalid',400);
@@ -56,6 +57,7 @@ export function teamFileMutation(value:Record<string,unknown>,account:string) {
  if(['move_folder','rename_folder','rename_file','move_file','trash_file','restore_file'].includes(action)&&(!Number.isSafeInteger(p.revision)||Number(p.revision)<1))throw new TeamFileError('invalid',400);
  if(action.endsWith('_file')&&!teamFileUUID(p.fileId))throw new TeamFileError('invalid',400);
  if(action==='move_file'&&!teamFileUUID(p.folderId))throw new TeamFileError('invalid',400);
- if(action==='reserve'&&(!teamFileUUID(p.folderId)||!teamFileName(p.name)||teamFileType(String(p.name))!==p.mime||!Number.isSafeInteger(p.size)||Number(p.size)<1||Number(p.size)>TEAM_FILE_MAX_BYTES||!teamFileHash(p.sha256)||!Number.isSafeInteger(p.folderRevision)||Number(p.folderRevision)<1||p.fileId!==null&&!teamFileUUID(p.fileId)||!Number.isSafeInteger(p.fileRevision)||Number(p.fileRevision)<0))throw new TeamFileError('invalid',400);
+ const expectedMime=typeof p.name==='string'?(teamFileType(p.name)??(allowDocuments?teamDocumentFormat(p.name)?.mime:null)):null;
+ if(action==='reserve'&&(!teamFileUUID(p.folderId)||!teamFileName(p.name)||expectedMime!==p.mime||!Number.isSafeInteger(p.size)||Number(p.size)<1||Number(p.size)>TEAM_FILE_MAX_BYTES||!teamFileHash(p.sha256)||!Number.isSafeInteger(p.folderRevision)||Number(p.folderRevision)<1||p.fileId!==null&&!teamFileUUID(p.fileId)||!Number.isSafeInteger(p.fileRevision)||Number(p.fileRevision)<0))throw new TeamFileError('invalid',400);
  return {action,p};
 }

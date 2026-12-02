@@ -14450,6 +14450,12 @@
     "deleteComplete": "内容已永久删除。",
     "deleteChanged": "内容已更改。请查看当前范围并再次确认删除。",
     "deleteUnconfirmed": "删除结果尚未确认。再次确认前请检查状态。",
-    "deleteRecheck": "重新查看并确认"
+    "deleteRecheck": "重新查看并确认",
+    "search": "搜索文件夹和文件",
+    "openDocument": "打开{name}",
+    "editableRevision": "可编辑 · 修订版 {version}",
+    "emptySearch": "没有匹配的文件夹或文件。",
+    "floorplan": "平面图",
+    "shotmaker": "Shotmaker"
   }
 }
