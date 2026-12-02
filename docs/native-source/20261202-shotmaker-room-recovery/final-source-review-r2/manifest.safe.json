@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "files": {
+    "REVIEW.md": {
+      "sha256": "d544a33abb3f6a56d8874ccbc862b94bc5840c67827b21fa92f6346da0c8da32",
+      "bytes": 4321
+    },
+    "candidate21/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift": {
+      "sha256": "9444b85f4032a0e7b6954343353c5ee361d7217024834507040a2d9e46fe290e",
+      "bytes": 30360
+    },
+    "candidate21/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift": {
+      "sha256": "1dd19443a6b8b2ce78f187298b2d39c8e9c200c1fb4d40e55584b93723fe502d",
+      "bytes": 30319
+    },
+    "candidate21/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift": {
+      "sha256": "3c133320e8198e0d3a6a7ce30ec01f5cf8ef3f5402e98d58697db934fed8f817",
+      "bytes": 44123
+    },
+    "candidate21/mobile/ios/App/App/RoomScanner/WorkplaceSmallDispoSelectionViews.swift": {
+      "sha256": "8e990cb0e6692828361081baa54e45e47d39a1402863a768349873448aca06ab",
+      "bytes": 68042
+    },
+    "functional-code.patch": {
+      "sha256": "cd73d16797893e1bf9e4283acc905b4c88d0bf410886139813c67ebc4bf9ab75",
+      "bytes": 26041
+    },
+    "native20/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift": {
+      "sha256": "9de84aef58ac2c7e6ba4cca14f22db4458e6cd509c53585cc5dd242bb45fed95",
+      "bytes": 29012
+    },
+    "native20/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift": {
+      "sha256": "35492be505793dd74c7931e7aee62405dce93988a13248053dd49db49e542f21",
+      "bytes": 29645
+    },
+    "native20/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift": {
+      "sha256": "16e67f8724a058f4ea8a6eb003e495d71ee435d59b67b4c027e9246b515f5c4e",
+      "bytes": 41958
+    },
+    "native20/mobile/ios/App/App/RoomScanner/WorkplaceSmallDispoSelectionViews.swift": {
+      "sha256": "a1fbd8fb66e074fe957f283ba1ed2427bba40fbc647eff9944ed480d52a73e3c",
+      "bytes": 61834
+    },
+    "source-manifest.safe.json": {
+      "sha256": "df190a15654eef7a0e269c08efce27bf95e6de7bb56415d4bda46b3ceb9c0597",
+      "bytes": 64850
+    },
+    "source-preparation.safe.json": {
+      "sha256": "14d968a1252c583102949c032310617378c77ba8deff1ff60ffbdaaeffbd3388",
+      "bytes": 1814
+    },
+    "ui-checkpoint.safe.json": {
+      "sha256": "fa11c8ba32bd0096b632917c1eda469c8f36eaba467641e91c104c59f1e504d7",
+      "bytes": 1069
+    },
+    "unchanged-native20-chain/mobile/ios/App/App/RoomScanner/WorkplaceEntry.swift": {
+      "sha256": "7daa36315454d5d84438760e1a03eba25feca4005b146f58df344c27406ebdc9",
+      "bytes": 85889
+    },
+    "unchanged-native20-chain/mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectScope.swift": {
+      "sha256": "ab0d68ca970e8e21dcf897b2c3bc25a65534153e69a14bd2ad436dc898645039",
+      "bytes": 2927
+    },
+    "unchanged-native20-chain/mobile/ios/App/App/RoomScanner/WorkplaceLocalProjects.swift": {
+      "sha256": "cafd46f6d0463fb3cf50c4c6a7284df228ced27b5fc4fbfb736b48b14244512b",
+      "bytes": 38686
+    },
+    "unchanged-native20-chain/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerController.swift": {
+      "sha256": "1359cb5902c8b7820524892309b1c273a6e3823bb6addbdbaba09db0ff1b8964",
+      "bytes": 4840
+    }
+  }
+}

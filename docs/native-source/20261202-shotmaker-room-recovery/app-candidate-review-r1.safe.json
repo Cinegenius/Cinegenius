@@ -1,0 +1,39 @@
+{
+  "reviewedAtUTC": "2026-12-02T12:52:38.847663+00:00",
+  "status": "DRAFT_REVIEW_WITH_OPEN_LIFECYCLE_AND_AUTOSAVE_CHECKS",
+  "manifestSHA256": "c4fa08046a9331a227197ce6193c316808ca1f685c47fe23e4cb27afaa521bd1",
+  "verifiedPayloads": 9,
+  "native20BaseFilesMatchedTrusted481Map": true,
+  "patchIndependentlyReconstructedByteIdentical": true,
+  "candidateSources": {
+    "WorkplaceEntry.swift": "bf1b1a4c5e9c6b864ab42c688998779b8cf4cfe505be3cbfc50b4815b8c3f01a",
+    "WorkplaceShotmakerViews.swift": "4f6a573878166b6a1add7c22867abc0ffee1e7e8a12272759fb390a4ab76cb4f"
+  },
+  "preservedSourceChecks": [
+    "Shotmaker usable still requires ready/callerMatches/active",
+    "save/apply/panel-baseline checks and mutation methods unchanged",
+    "scene identity tested against the attached reader window rather than global activity alone"
+  ],
+  "openItems": [
+    {
+      "id": "lifecycle-event-order",
+      "source": "candidate/WorkplaceEntry.swift",
+      "scope": "Reader.didMoveToWindow/scheduleRefresh and window.isHidden",
+      "finding": "Window loss is deferred until queued task; visibility checked only on refresh. Need actual UIKit detach/hide/replacement and pre-transition notification sequence proof, not only resolved() snapshots.",
+      "runtimeReproducedByReviewer": false
+    },
+    {
+      "id": "autosave-interaction",
+      "source": "candidate/WorkplaceShotmakerViews.swift:169",
+      "scope": "Entire editor disabled/overlaid for controller.busy",
+      "finding": "If background save toggles busy, 300ms autosave may disable ongoing typing/drag and flash loading. Full bound controller requested to establish which operations set busy and original-component interaction check requested.",
+      "runtimeReproducedByReviewer": false
+    }
+  ],
+  "originalComponentAcceptance": false,
+  "fullCandidateSDKAcceptance": false,
+  "physicalDeviceAcceptance": false,
+  "nativeSourceEditByReviewer": false,
+  "deviceActionByReviewer": false,
+  "installation": false
+}

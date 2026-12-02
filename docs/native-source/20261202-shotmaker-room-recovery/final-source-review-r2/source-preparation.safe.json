@@ -1,0 +1,36 @@
+{
+  "UIAcceptance": "Partial real-component Mac Catalyst flow; physical and limited CUA checks open",
+  "UICheckpointSHA256": "fa11c8ba32bd0096b632917c1eda469c8f36eaba467641e91c104c59f1e504d7",
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-native21-shotmaker-dispo/signed-archive-21/CineGenius-21.xcarchive",
+  "atUTC": "2026-12-02T13:13:25.318481+00:00",
+  "baselineMapSHA256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+  "build": "21",
+  "externalActivation": false,
+  "functionalChanges": [
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallDispoSelectionViews.swift"
+  ],
+  "generationAccountScopeArchiveGuardsUnchanged": true,
+  "inputCount": 481,
+  "installation": false,
+  "languageFilesUnchanged": true,
+  "localParserAndArchiveSchemasUnchanged": true,
+  "onlyChangedPathsVsNative20": [
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallDispoSelectionViews.swift",
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "priorSigned20Preserved": true,
+  "pureVersionChanges": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "sourceMapSHA256": "df190a15654eef7a0e269c08efce27bf95e6de7bb56415d4bda46b3ceb9c0597",
+  "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-native21-shotmaker-dispo/source",
+  "version": "1.0"
+}

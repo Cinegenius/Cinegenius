@@ -1,0 +1,17 @@
+{
+  "kind": "R2_UNCHANGED_ACCOUNT_PROTECTION_CHAIN_ADDON",
+  "native20MapSHA256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+  "native21MapSHA256": "df190a15654eef7a0e269c08efce27bf95e6de7bb56415d4bda46b3ceb9c0597",
+  "files": {
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallDispoController.swift": {
+      "sha256": "0c98e1ab1a78c0ab7de227aedcfecac5ee3b634499f4a28bdace1da37f3b6f69",
+      "bytes": 45381,
+      "unchangedNative20Native21": true
+    },
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift": {
+      "sha256": "14274fbf42c38d78bd58fd7f9a278ec7ef22aff4d5a36521280b24e963fda93a",
+      "bytes": 59462,
+      "unchangedNative20Native21": true
+    }
+  }
+}

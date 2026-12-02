@@ -1,0 +1,69 @@
+{
+  "reviewedAtUTC": "2026-12-02T13:30:48.776737+00:00",
+  "status": "NARROW_R2_SOURCE_REVIEW_NO_BLOCKING_FINDING",
+  "packet": "final-source-review-r2",
+  "manifestSHA256": "90d1f49d5fb7e150ad62b9e28c0b11ca64cf3a2c54bb3b867a2d65c63e9b5737",
+  "verifiedPayloads": 17,
+  "native20BaseFilesBoundToTrustedMap": 8,
+  "candidate21FunctionalFilesBoundToMap": 4,
+  "inputMapEntries": 481,
+  "unchangedMapEntriesVs20": 475,
+  "functionalDeltas": 4,
+  "versionDeltasReportedByMap": 2,
+  "patchIndependentlyReconstructedByteIdentical": true,
+  "unchangedRegions": [
+    {
+      "file": "WorkplaceSmallDispoSelectionViews.swift",
+      "region": "valid",
+      "sha256": "79ecde633c432c0e241754e706fd217a8df6fb0f047c384639ec35b3e648e689"
+    },
+    {
+      "file": "WorkplaceSmallDispoSelectionViews.swift",
+      "region": "scalar and detached sources",
+      "sha256": "21fc1dd0c780e48e9fe1bdfda39480c8f11ddb055071c58aa186694d69515ab9"
+    },
+    {
+      "file": "WorkplaceSmallDispoSelectionViews.swift",
+      "region": "selection and confirmation",
+      "sha256": "5ce4c6ed90eaf030e05fe52bc379ad2d642506e93cbb58aaa7e6ac5117ac6f39"
+    },
+    {
+      "file": "WorkplaceShotmakerViews.swift",
+      "region": "mutations and saves",
+      "sha256": "f29f32f4db164482313dc38b8132d0b7b3c6a2e59b1d69b5f49884525527ad13"
+    }
+  ],
+  "sourceConclusions": [
+    "Live host visibility capability checks the current own window, key/hidden status, foreground scene, modal host identity and app activity without deferred cache.",
+    "Non-null context cannot fall back to SwiftUI active; absent context retains legacy fallback.",
+    "Five phase consumers retain separate account/generation/project/root/revision validation.",
+    "willResignActive cancels pending debounce or pauses export/team operations; visible notification requires exact context identity and live host capability.",
+    "Global editor disabled/spinner excludes controller.busy; explicit working actions still disable.",
+    "Dispo compact summary retains source evidence and manual row indications; device timezone is assigned only by explicit tap and marked changedByUser.",
+    "UI valid, source/person/day/unit selection, confirm and mutation paths remain byte-identical.",
+    "Dispo confirmLocalReview rechecks original document and management revisions, local analysis fingerprint, source validity and CAS under current storage/account scope, then checks context/cancellation before updating Today.",
+    "Whole unchanged Protection modifier hides content and accessibility, blocks hit testing, covers on resign-active, suspends on background and requires matching context plus fresh/current account proof on recovery."
+  ],
+  "ownerReportedGUI": "Room selection, A/B placement in same shot and typing beyond autosave in synthetic UIKit-host component; not independently replayed on server.",
+  "openEvidence": [
+    "Mac reports separate Native21 signing/bundle verifier success; signed artifact packet not yet independently read back on server.",
+    "GUI close/reopen and dragging across autosave unavailable after CUA failure.",
+    "Dispo compact UI not exercised.",
+    "Real iPhone21 behavior not tested; installed version remains20."
+  ],
+  "nativeSourceEditByReviewer": false,
+  "deviceActionByReviewer": false,
+  "installation": false,
+  "publication": false,
+  "physicalDeviceAcceptance": false,
+  "supersedesInterimSHA256": "3c4cc56f4be2d4275785fbb5f84fc15f77080c1c5a2011edce232e63bb50667e",
+  "unchangedProtectionAddon": {
+    "manifestSHA256": "3fbc94d6ae165cac3555af5b44846086b0e0c7b57e16ce7b3bcf2caf44044d1e",
+    "wholeOriginalsVerified": 2,
+    "native20And21BindingsMatched": true
+  },
+  "r1FindingsDisposition": {
+    "lifecycle-event-order": "R1 cached observer/forwarder removed; R2 uses live existing own-host/window capability. Actual UIKit lifecycle permutations remain a runtime test boundary.",
+    "autosave-interaction": "R1 global controller.busy editor lock removed; explicit working actions alone get the lock/spinner. Owner reports typing across autosave; drag and reopen remain open."
+  }
+}

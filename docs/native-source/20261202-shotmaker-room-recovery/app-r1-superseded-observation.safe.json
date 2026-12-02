@@ -1,0 +1,14 @@
+{
+  "recordedAtUTC": "2026-12-02T12:59:35.532405+00:00",
+  "status": "R1_WITHDRAWN_BY_MAC_OWNER_R2_NOT_YET_RECEIVED",
+  "supersededDraftManifest": "c4fa08046a9331a227197ce6193c316808ca1f685c47fe23e4cb27afaa521bd1",
+  "supersededReview": "app-candidate-review-r1.safe.json",
+  "reportedReason": "Actual UIKit root active but NavigationDestination still background; environment bridge not a complete fix",
+  "reportedNewApproach": "Existing live project.workspaceContext.presentationMayRecover host capability; original Entry restored; five phase consumers; nil-context retains phase fallback",
+  "reportedAutosaveCorrection": "No controller.busy condition around entire editor or overlay; explicit working only",
+  "independentNewCandidateReview": false,
+  "native20SourceChangedByReviewer": false,
+  "newSDKOrPhysicalAcceptance": false,
+  "deviceActionsByReviewer": false,
+  "installation": false
+}

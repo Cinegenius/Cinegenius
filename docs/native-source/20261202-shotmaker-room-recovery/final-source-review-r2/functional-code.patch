@@ -1,0 +1,317 @@
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerExportViews.swift
+@@ -15,7 +15,8 @@
+     let onSaveDestination:(ShotmakerTeamDestination)async->Bool
+     @Environment(\.workplaceTeamWebSession) private var session
+     @Environment(\.workplaceSmallAccountID) private var callerID
+-    @Environment(\.scenePhase) private var phase
++    @Environment(\.scenePhase) private var systemPhase
++    private var phase:ScenePhase {ShotmakerPresentationLifecycle.phase(context:project.workspaceContext,fallback:systemPhase)}
+     @Environment(\.dismiss) private var dismiss
+     @StateObject private var transfers:WorkplaceShotmakerTransferCoordinator
+     @State private var selectedSetups:Set<UUID>
+@@ -88,6 +89,12 @@
+         .environment(\.workplaceWorkspaceContext,project.workspaceContext).workplaceWorkspaceProtected(strings:strings)
+         .task(id:sessionIdentity){transfers.bind(session:session);if canAct(){await transfers.load()}}
+         .onDisappear{pause()}
++        .onReceive(NotificationCenter.default.publisher(for:UIApplication.willResignActiveNotification)){_ in pause()}
++        .onReceive(NotificationCenter.default.publisher(for:.workplaceWorkspacePresentationBecameVisible)){notification in
++            guard systemPhase != .active,let context=project.workspaceContext,
++                  notification.object as? WorkplaceWorkspaceContext === context,context.presentationMayRecover else{return}
++            transfers.bind(session:session);Task{if canAct(){await transfers.load()}}
++        }
+         .onChange(of:phase){value in
+             if value != .active{pause()}else{transfers.bind(session:session);Task{if canAct(){await transfers.load()}}}
+         }
+@@ -256,7 +263,8 @@
+     let isCurrent:@MainActor()->Bool
+     @Environment(\.workplaceTeamWebSession) private var session
+     @Environment(\.workplaceSmallAccountID) private var callerID
+-    @Environment(\.scenePhase) private var phase
++    @Environment(\.scenePhase) private var systemPhase
++    private var phase:ScenePhase {ShotmakerPresentationLifecycle.phase(context:project.workspaceContext,fallback:systemPhase)}
+     @Environment(\.dismiss) private var dismiss
+     @StateObject private var transfers:WorkplaceShotmakerTransferCoordinator
+     @State private var preview:ShotmakerStoredPDFPreview?
+@@ -298,6 +306,12 @@
+             .environment(\.workplaceWorkspaceContext,project.workspaceContext).workplaceWorkspaceProtected(strings:strings)
+             .task(id:sessionIdentity){transfers.bind(session:session);if canAct(){await transfers.load()}}
+             .onDisappear{pause()}
++        .onReceive(NotificationCenter.default.publisher(for:UIApplication.willResignActiveNotification)){_ in pause()}
++        .onReceive(NotificationCenter.default.publisher(for:.workplaceWorkspacePresentationBecameVisible)){notification in
++            guard systemPhase != .active,let context=project.workspaceContext,
++                  notification.object as? WorkplaceWorkspaceContext === context,context.presentationMayRecover else{return}
++            transfers.bind(session:session);Task{if canAct(){await transfers.load()}}
++        }
+             .onChange(of:phase){value in if value != .active{pause()}else{transfers.bind(session:session);Task{if canAct(){await transfers.load()}}}}
+             .onChange(of:callerID){_ in if !scopeValid(){pause();preview=nil;removing=nil}}
+             .onReceive(NotificationCenter.default.publisher(for:.workplaceWorkspaceAuthorizationChanged)){_ in if !scopeValid(){pause();preview=nil;removing=nil}}
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerTeams.swift
+@@ -306,7 +306,8 @@
+     let onSave:(ShotmakerTeamDestination)async->Bool
+     @Environment(\.workplaceTeamWebSession) private var session
+     @Environment(\.dismiss) private var dismiss
+-    @Environment(\.scenePhase) private var phase
++    @Environment(\.scenePhase) private var systemPhase
++    private var phase:ScenePhase {ShotmakerPresentationLifecycle.phase(context:project.workspaceContext,fallback:systemPhase)}
+     @StateObject private var model:ShotmakerTeamTargetModel
+     @State private var folderName=""
+     @State private var creating=false
+@@ -372,6 +373,12 @@
+                 .disabled(model.busy).interactiveDismissDisabled(model.busy)
+         }.tint(WorkplaceTheme.accent).environment(\.workplaceWorkspaceContext,project.workspaceContext).workplaceWorkspaceProtected(strings:strings)
+             .onAppear{model.open(session:session,initial:initial)}.onDisappear{model.pause()}
++            .onReceive(NotificationCenter.default.publisher(for:UIApplication.willResignActiveNotification)){_ in model.pause()}
++            .onReceive(NotificationCenter.default.publisher(for:.workplaceWorkspacePresentationBecameVisible)){notification in
++                guard systemPhase != .active,let context=project.workspaceContext,
++                      notification.object as? WorkplaceWorkspaceContext === context,context.presentationMayRecover else{return}
++                model.open(session:session,initial:initial)
++            }
+             .onChange(of:phase){value in if value != .active{model.pause()}else{model.open(session:session,initial:initial)}}
+             .alert(strings.text("wpAnalysisNewFolder"),isPresented:$creating){
+                 TextField(strings.text("wpAnalysisFolderName"),text:$folderName)
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceShotmakerViews.swift
+@@ -1,5 +1,18 @@
+ #if (CINEGENIUS_WORKSPACE || (DEBUG && (targetEnvironment(simulator) || CINEGENIUS_DEVICE_PREVIEW)))
+ import SwiftUI
++import UIKit
++
++/// UIKit-owned Workspace presentations already expose their own current host /
++/// window / scene proof through this context. Do not authorize from the SwiftUI
++/// scenePhase default, and do not create a second, asynchronously cached proof.
++@available(iOS 16.0, *)
++@MainActor enum ShotmakerPresentationLifecycle {
++    static func phase(context:WorkplaceWorkspaceContext?,fallback:ScenePhase)->ScenePhase {
++        guard let context else{return fallback}
++        if UIApplication.shared.applicationState == .background {return .background}
++        return context.presentationMayRecover ? .active:.inactive
++    }
++}
+ 
+ @available(iOS 16.0, *)
+ @MainActor struct WorkplaceShotmakerScreen:View {
+@@ -8,7 +21,8 @@
+     let initialFloorID:UUID?
+     @ObservedObject var strings:ScannerStrings
+     @Environment(\.workplaceSmallAccountID) private var callerID
+-    @Environment(\.scenePhase) private var phase
++    @Environment(\.scenePhase) private var systemPhase
++    private var phase:ScenePhase {ShotmakerPresentationLifecycle.phase(context:controller.project.workspaceContext,fallback:systemPhase)}
+     @StateObject private var controller:WorkplaceShotmakerController
+     @State private var selected:ShotmakerDocument?
+     @State private var deleting:ShotmakerDocument?
+@@ -48,6 +62,12 @@
+             .task{controller.setCaller(callerID);await controller.reload()}
+             .onChange(of:callerID){controller.setCaller($0);Task{await controller.reload()}}
+             .onChange(of:phase){if $0 == .background{controller.lock()}else if $0 == .active{controller.setCaller(callerID);Task{await controller.reload()}}}
++            .onReceive(NotificationCenter.default.publisher(for:UIApplication.didEnterBackgroundNotification)){_ in controller.lock()}
++            .onReceive(NotificationCenter.default.publisher(for:.workplaceWorkspacePresentationBecameVisible)){notification in
++                guard systemPhase != .active,let context=project.workspaceContext,
++                      notification.object as? WorkplaceWorkspaceContext === context,context.presentationMayRecover else{return}
++                controller.setCaller(callerID);Task{await controller.reload()}
++            }
+             .navigationDestination(isPresented:Binding(get:{selected != nil},set:{if !$0{selected=nil}})){if let selected{ShotmakerDocumentScreen(initial:selected,controller:controller,strings:strings)}}
+             .alert(strings.text("wpPermanentDeleteTitle"),isPresented:Binding(get:{deleting != nil},set:{if !$0{deleting=nil}})) {
+                 Button(strings.text("wpPermanentDeleteAction"),role:.destructive){if let deleting{Task{_ = await controller.remove(deleting)}}}
+@@ -72,7 +92,8 @@
+     @ObservedObject var controller: WorkplaceShotmakerController
+     @ObservedObject var strings: ScannerStrings
+     @Environment(\.dismiss) private var dismiss
+-    @Environment(\.scenePhase) private var phase
++    @Environment(\.scenePhase) private var systemPhase
++    private var phase:ScenePhase {ShotmakerPresentationLifecycle.phase(context:controller.project.workspaceContext,fallback:systemPhase)}
+     @Environment(\.dynamicTypeSize) private var typeSize
+     @State private var document: ShotmakerDocument
+     @State private var persistedDocument: ShotmakerDocument
+@@ -166,7 +187,13 @@
+             }
+             ToolbarItem(placement:.navigationBarTrailing) { moreMenu }
+         }
+-        .disabled(working || !controller.ready || !controller.callerMatches)
++        .disabled(working || !usable)
++        .overlay {
++            if working {
++                ProgressView(strings.text("loading")).padding(20)
++                    .modifier(WorkplaceApprovedSurface(cornerRadius:16))
++            }
++        }
+         .sheet(item:$panel,onDismiss:afterPanelDismiss) { item in
+             panelView(item).workplaceWorkspaceProtected(strings:strings)
+         }
+@@ -189,6 +216,12 @@
+         .onChange(of:controller.ready){ready in if ready{reconcileStoredDocument()}else{debounce?.cancel()}}
+         .onChange(of:controller.busy){busy in if !busy,commitTask == nil{reconcileStoredDocument()}}
+         .onChange(of:phase){value in if value != .active{debounce?.cancel()}else{reconcileStoredDocument()}}
++        .onReceive(NotificationCenter.default.publisher(for:UIApplication.willResignActiveNotification)){_ in debounce?.cancel()}
++        .onReceive(NotificationCenter.default.publisher(for:.workplaceWorkspacePresentationBecameVisible)){notification in
++            guard systemPhase != .active,let context=controller.project.workspaceContext,
++                  notification.object as? WorkplaceWorkspaceContext === context,context.presentationMayRecover else{return}
++            reconcileStoredDocument()
++        }
+         .onDisappear{debounce?.cancel()}
+         .workplaceWorkspaceProtected(strings:strings)
+     }
+--- a/mobile/ios/App/App/RoomScanner/WorkplaceSmallDispoSelectionViews.swift
++++ b/mobile/ios/App/App/RoomScanner/WorkplaceSmallDispoSelectionViews.swift
+@@ -188,6 +188,7 @@
+     @State private var changingSelection=false
+     @State private var saving=false
+     @State private var saveFailed=false
++    @State private var editingDetails=false
+     @Environment(\.dismiss) private var dismiss
+     @Environment(\.dynamicTypeSize) private var typeSize
+     private enum Chooser:Identifiable {
+@@ -203,6 +204,13 @@
+     private var day:WorkplacePersonalDispoDay?{context.record.analysis.days.first{$0.id == review.dayID}}
+     private var person:WorkplacePersonalDispoPerson?{day?.people.first{$0.id == review.personID}}
+     private var dirty:Bool{review != baseline}
++    private var hasChosenIdentity:Bool {person != nil || manualEntry}
++    private var validationMessage:String? {
++        if !hasChosenIdentity || (manualEntry && !(review.manualPersonName.map{WorkplacePersonalDispoAnalysis.validText($0,200)} ?? false)) {return "wpDispoLocalChoosePerson"}
++        if !(review.dateISO.map(WorkplacePersonalDispoAnalysis.validDate) ?? false) {return "wpDispoLocalChooseDate"}
++        if !(review.timeZoneID.map{TimeZone(identifier:$0) != nil} ?? false) {return "wpDispoLocalChooseZone"}
++        return valid ? nil:"wpDispoLocalInvalid"
++    }
+     private var columns:[GridItem]{Array(repeating:GridItem(.flexible(),spacing:10),count:typeSize.isAccessibilitySize ? 1:2)}
+     private var people:[WorkplacePersonalDispoPerson]{
+         let values=day?.people ?? []
+@@ -227,10 +235,19 @@
+             VStack(alignment:.leading,spacing:18){
+                 Text(strings.text("wpDispoLocalReviewHelp")).font(.footnote).foregroundColor(WorkplaceTheme.secondary)
+                 identitySection
+-                timesSection
+-                placesSection
+-                contactsSection
+-                notesSection
++                if hasChosenIdentity {
++                    Button {editingDetails.toggle()} label:{
++                        Label(strings.text(editingDetails ? "done":"wpDocsMetadata"),systemImage:editingDetails ? "checkmark":"pencil")
++                            .frame(maxWidth:.infinity,minHeight:44,alignment:.leading)
++                    }.buttonStyle(.plain).foregroundColor(WorkplaceTheme.accent)
++                        .accessibilityIdentifier("wp.local.review.edit-details")
++                    if editingDetails {
++                        timesSection
++                        placesSection
++                        contactsSection
++                        notesSection
++                    } else { compactSummary }
++                }
+                 if saveFailed {Text(strings.text("wpDispoLocalSaveFailed")).font(.footnote).foregroundColor(.red).accessibilityIdentifier("wp.local.review.save-failed")}
+                 if let key=model.noticeKey {Text(strings.text(key)).font(.footnote).foregroundColor(.red)}
+             }.padding(16).frame(maxWidth:760,alignment:.leading).frame(maxWidth:.infinity)
+@@ -239,8 +256,8 @@
+             .navigationTitle(strings.text("wpDispoLocalReviewTitle")).navigationBarTitleDisplayMode(.inline)
+             .toolbar{ToolbarItem(placement:.cancellationAction){WorkplaceModalDismissButton(strings:strings){if dirty{discarding=true}else{dismiss()}}.disabled(saving || model.busy)}}
+             .safeAreaInset(edge:.bottom){VStack(spacing:6){
+-                if !valid{Text(strings.text("wpDispoLocalInvalid")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
+-                Button{Task{await confirm()}}label:{HStack{Spacer();if saving{ProgressView()};Text(strings.text("wpSmallUseToday")).fontWeight(.semibold);Spacer()}.frame(minHeight:48)}.buttonStyle(.borderedProminent).tint(WorkplaceTheme.accent).foregroundStyle(Color.black).disabled(!valid || saving || model.busy).accessibilityIdentifier("wp.local.review.confirm")
++                if let validationMessage{Text(strings.text(validationMessage)).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
++                Button{Task{await confirm()}}label:{HStack{Spacer();if saving{ProgressView()};Text(strings.text("wpSmallUseToday")).fontWeight(.semibold);Spacer()}.frame(minHeight:48)}.buttonStyle(.borderedProminent).tint(WorkplaceTheme.accent).foregroundStyle(valid && !saving && !model.busy ? Color.black:WorkplaceTheme.secondary).disabled(!valid || saving || model.busy).accessibilityIdentifier("wp.local.review.confirm")
+             }.padding(16).workplacePanelBackground()}
+             .sheet(item:$chooser,onDismiss:{if pendingChoice != nil{if dirty{changingSelection=true}else{applyPendingChoice()}}}){item in chooserView(item).workplaceWorkspaceProtected(strings:strings)}
+             .confirmationDialog(strings.text("discardTitle"),isPresented:$discarding,titleVisibility:.visible){Button(strings.text("discard"),role:.destructive){dismiss()};Button(strings.text("keepEditing"),role:.cancel){}}
+@@ -249,16 +266,84 @@
+     private var identitySection:some View {VStack(alignment:.leading,spacing:10){
+         title("wpSmallMe",symbol:"person.crop.circle")
+         if context.record.analysis.days.count>1{choiceField("wpSmallDispoDay",value:day.map(dayLabel) ?? "",action:{chooser = .days})}
+-        choiceField("wpDispoLocalChoosePerson",value:person?.name ?? review.manualPersonName ?? "",action:{chooser = .people}).accessibilityIdentifier("wp.local.review.person")
++        choiceField("wpDispoLocalChoosePerson",value:person?.name ?? review.manualPersonName ?? "",showCaption:false,action:{chooser = .people}).accessibilityIdentifier("wp.local.review.person")
+         if manualEntry{field("wpTemplateFieldPerson",text:scalar(\.manualPersonName)).accessibilityIdentifier("wp.local.review.manual-name")}
+-        LazyVGrid(columns:columns,spacing:10){
+-            choiceField("wpCallDate",value:review.dateISO ?? strings.text("wpDispoLocalChooseDate"),action:{chooser = .date}).accessibilityIdentifier("wp.local.review.date")
+-            choiceField("wpPersonalProjectZone",value:review.timeZoneID ?? strings.text("wpDispoLocalChooseZone"),action:{chooser = .zone}).accessibilityIdentifier("wp.local.review.zone")
+-            field("wpTemplateFieldDepartment",text:scalar(\.department))
+-            field("wpTemplateFieldJob",text:scalar(\.role))
+-        }
+-        if let day,!day.availableUnits.isEmpty{choiceField("wpSmallUnit",value:review.unit ?? strings.text("wpSmallNotSelected"),action:{chooser = .units}).accessibilityIdentifier("wp.local.review.unit")}
+-        if let person{originalEvidence(person.evidence,manual:false)}
++        if hasChosenIdentity {
++            if !editingDetails {
++                let role=[review.department,review.role].compactMap{$0}.filter{!$0.isEmpty}.joined(separator:" · ")
++                if !role.isEmpty {Text(role).font(.subheadline).foregroundColor(WorkplaceTheme.secondary)}
++            }
++            LazyVGrid(columns:columns,spacing:10){
++                choiceField("wpCallDate",value:review.dateISO ?? strings.text("wpDispoLocalChooseDate"),action:{chooser = .date}).accessibilityIdentifier("wp.local.review.date")
++                if review.timeZoneID == nil {
++                    VStack(alignment:.leading,spacing:4){
++                        Text(strings.text("wpPersonalProjectZone")).font(.caption).foregroundColor(WorkplaceTheme.secondary)
++                        Button {
++                            review.timeZoneID=TimeZone.current.identifier;review.scalarProvenance = .changedByUser;review.confirmedAt=nil;saveFailed=false
++                        } label:{VStack(alignment:.leading,spacing:3){Text(strings.text("wpDispoLocalDeviceZone"));Text(TimeZone.current.identifier).font(.caption)}.frame(maxWidth:.infinity,minHeight:44,alignment:.leading)}
++                            .buttonStyle(.bordered).accessibilityIdentifier("wp.local.review.device-zone")
++                        Button(strings.text("wpDispoLocalChooseZone")){chooser = .zone}.font(.caption).frame(minHeight:44)
++                    }
++                } else {
++                    choiceField("wpPersonalProjectZone",value:review.timeZoneID ?? "",action:{chooser = .zone}).accessibilityIdentifier("wp.local.review.zone")
++                }
++                if editingDetails {
++                    field("wpTemplateFieldDepartment",text:scalar(\.department))
++                    field("wpTemplateFieldJob",text:scalar(\.role))
++                }
++            }
++            if let day,!day.availableUnits.isEmpty{choiceField("wpSmallUnit",value:review.unit ?? strings.text("wpSmallNotSelected"),action:{chooser = .units}).accessibilityIdentifier("wp.local.review.unit")}
++            if let person{originalEvidence(person.evidence,manual:false)}
++        }
++    }}
++    private var compactSummary:some View {VStack(alignment:.leading,spacing:14){
++        if review.times.isEmpty {
++            title("wpSmallTimes",symbol:"clock")
++            Text(strings.text("wpSmallNoTimes")).font(.subheadline).foregroundColor(WorkplaceTheme.secondary)
++        }
++        if !review.times.isEmpty {
++            title("wpSmallTimes",symbol:"clock")
++            ForEach(review.times){row in VStack(alignment:.leading,spacing:5){
++                if row.provenance == .changedByUser {Text(strings.text("wpDispoLocalManual")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
++                HStack(alignment:.firstTextBaseline){Text(strings.text(WorkplaceSmallDispoTimeKindLabels.key(row.kind)));Spacer(minLength:8);Text(row.literal).font(.headline)}
++                originalEvidence(day?.times.first{$0.id == row.sourceItemID}?.evidence ?? [],manual:row.provenance == .changedByUser)
++            }.padding(12).workplaceCard()}
++        }
++        if review.places.isEmpty {
++            title("wpSmallMyPlaces",symbol:"mappin.and.ellipse")
++            Text(strings.text("planFilmNotSpecified")).font(.subheadline).foregroundColor(WorkplaceTheme.secondary)
++        }
++        if !review.places.isEmpty {
++            title("wpSmallMyPlaces",symbol:"mappin.and.ellipse")
++            ForEach(review.places){row in VStack(alignment:.leading,spacing:4){
++                if row.provenance == .changedByUser {Text(strings.text("wpDispoLocalManual")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
++                Text(strings.text(placeKey(row.kind))).font(.caption).foregroundColor(WorkplaceTheme.secondary)
++                Text(row.label).font(.headline)
++                if let address=row.address{Text(address).font(.subheadline)}
++                originalEvidence(day?.locations.first{$0.id == row.sourceItemID}?.evidence ?? [],manual:row.provenance == .changedByUser)
++            }.frame(maxWidth:.infinity,alignment:.leading).padding(12).workplaceCard()}
++        }
++        if !review.contacts.isEmpty {
++            DisclosureGroup(strings.text("wpSmallContacts")+" · \(review.contacts.count)") {
++                ForEach(review.contacts){row in VStack(alignment:.leading,spacing:4){
++                    if row.provenance == .changedByUser {Text(strings.text("wpDispoLocalManual")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
++                    Text(row.name).font(.headline)
++                    if let role=row.role{Text(role)}
++                    if let phone=row.phone{Text(phone).textSelection(.enabled)}
++                    if let email=row.email{Text(email).textSelection(.enabled)}
++                    originalEvidence(day?.contacts.first{$0.id == row.sourceItemID}?.evidence ?? [],manual:row.provenance == .changedByUser)
++                }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,6)}
++            }
++        }
++        if !review.notes.isEmpty {
++            DisclosureGroup(strings.text("wpSmallHints")+" · \(review.notes.count)") {
++                ForEach(review.notes){row in VStack(alignment:.leading,spacing:4){
++                    if row.provenance == .changedByUser {Text(strings.text("wpDispoLocalManual")).font(.caption).foregroundColor(WorkplaceTheme.secondary)}
++                    Text(row.text)
++                    originalEvidence(day?.notes.first{$0.id == row.sourceItemID}?.evidence ?? [],manual:row.provenance == .changedByUser)
++                }.frame(maxWidth:.infinity,alignment:.leading).padding(.vertical,6)}
++            }
++        }
+     }}
+     private var timesSection:some View {VStack(alignment:.leading,spacing:10){
+         title("wpSmallTimes",symbol:"clock")
+@@ -310,7 +395,7 @@
+     }}
+     private func title(_ key:String,symbol:String)->some View{Label(strings.text(key),systemImage:symbol).font(.headline).padding(.top,3)}
+     private func field(_ key:String,text:Binding<String>,multiline:Bool=false)->some View{VStack(alignment:.leading,spacing:4){Text(strings.text(key)).font(.caption).foregroundColor(WorkplaceTheme.secondary);TextField(strings.text(key),text:text,axis:multiline ? .vertical:.horizontal).lineLimit(multiline ? 2...5:1...1).textFieldStyle(.plain).padding(.horizontal,10).frame(minHeight:44).background(WorkplaceTheme.surface,in:RoundedRectangle(cornerRadius:10)).overlay(RoundedRectangle(cornerRadius:10).stroke(WorkplaceTheme.border))}}
+-    private func choiceField(_ key:String,value:String,action:@escaping ()->Void)->some View{VStack(alignment:.leading,spacing:4){Text(strings.text(key)).font(.caption).foregroundColor(WorkplaceTheme.secondary);Button(action:action){HStack(spacing:6){Text(value.isEmpty ? strings.text(key):value).multilineTextAlignment(.leading);Spacer(minLength:3);Image(systemName:"chevron.down").font(.caption)}.padding(.horizontal,10).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).background(WorkplaceTheme.surface,in:RoundedRectangle(cornerRadius:10)).overlay(RoundedRectangle(cornerRadius:10).stroke(WorkplaceTheme.border))}.buttonStyle(.plain).foregroundColor(WorkplaceTheme.ink)}}
++    private func choiceField(_ key:String,value:String,showCaption:Bool=true,action:@escaping ()->Void)->some View{VStack(alignment:.leading,spacing:4){if showCaption{Text(strings.text(key)).font(.caption).foregroundColor(WorkplaceTheme.secondary)};Button(action:action){HStack(spacing:6){Text(value.isEmpty ? strings.text(key):value).multilineTextAlignment(.leading);Spacer(minLength:3);Image(systemName:"chevron.down").font(.caption)}.padding(.horizontal,10).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).background(WorkplaceTheme.surface,in:RoundedRectangle(cornerRadius:10)).overlay(RoundedRectangle(cornerRadius:10).stroke(WorkplaceTheme.border))}.buttonStyle(.plain).foregroundColor(WorkplaceTheme.ink)}}
+     private func rowHeader(_ provenance:WorkplacePersonalDispoLocalProvenance,remove:@escaping ()->Void)->some View{HStack{Text(strings.text(provenance == .changedByUser ? "wpDispoLocalManual":"wpDispoLocalFromSource")).font(.caption).foregroundColor(WorkplaceTheme.secondary);Spacer();Button(role:.destructive,action:remove){Image(systemName:"trash").frame(width:44,height:44)}.accessibilityLabel(strings.text("delete"))}}
+     private func addButton(_ key:String,action:@escaping ()->Void)->some View{Button(action:action){Label(strings.text(key),systemImage:"plus").frame(maxWidth:.infinity,minHeight:44,alignment:.leading)}.buttonStyle(.plain).foregroundColor(WorkplaceTheme.accent)}
+     @ViewBuilder private func originalEvidence(_ evidence:[WorkplacePersonalDispoEvidence],manual:Bool)->some View {
