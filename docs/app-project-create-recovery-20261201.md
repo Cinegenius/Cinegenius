@@ -2,6 +2,10 @@
 
 ## Aktueller Gerätestand · 2. Dezember 2026
 
+**Seit16:08Europe/Berlin ist der Nachfolger1.0(21) installiert und normal gestartet.** Die Projektanlagekorrektur aus20 bleibt enthalten. [Installation21 und offene Bedienprüfungen](app-shotmaker-room-recovery-20261202.md) sind separat belegt; der folgende20-Abschluss bleibt unveränderte Historie.
+
+## Historie: Installation20 · 2. Dezember 2026
+
 **Installiert und als laufender Prozess bestätigt ist jetzt 1.0(20).** Markus hat im Mac-Auftrag erneut direkt „lad es drauf“ beauftragt und frisch „Ja, entsperrt auf Home und alles gespeichert“ bestätigt. Der frühere Vorbereitungsmarker bleibt umbenannt erhalten; die alte Bestätigung für19 wurde nicht wiederverwendet.
 
 Das unveränderte signierte Archiv20 und seine481 Quellen wurden auf dem Mac erneut vollständig einschließlich Signatur, Geräteprofil und bekannter Gerätebindung geprüft. Das Kabel-Update19→20 endete am2.Dezember um **13:16:46Europe/Berlin**. Vorher wurden alle sieben App-Datenordner frisch gesichert; nach der Installation waren **269 Dateien und14 Grundrissarchive bytegleich,0 Abweichungen**. Keine Deinstallation oder Rücksetzung. Die privaten Originaldateien und Geräteprotokolle bleiben auf dem Mac; übertragen wurden sichere Belege mit Hashes und Zählwerten.

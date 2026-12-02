@@ -1,0 +1,186 @@
+{
+  "UIAndPhysicalAcceptanceComplete": false,
+  "actualGUIActionsObserved": [
+    "room choice continued to first shot",
+    "camera A placed",
+    "description entry continued across autosave interval with focus retained",
+    "camera B added to same shot and separately placed"
+  ],
+  "app": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-native21-shotmaker-dispo/signed-archive-21/CineGenius-21.xcarchive/Products/Applications/App.app",
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-native21-shotmaker-dispo/signed-archive-21/CineGenius-21.xcarchive",
+  "atUTC": "2026-12-02T13:32:05.058024+00:00",
+  "backupModeForLaterAuthorizedInstall": "fresh_seven_folders",
+  "binarySHA256": "7049f13b8cb56511de6b63c557d2c14aceaa1121a38916f9a83bfba18ed88946",
+  "build": "21",
+  "cacheReuse": {
+    "deletedSourcesArchivesTestsOrReleaseArtifacts": false,
+    "dispoUI": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local-ui-r3/DerivedData",
+    "phone": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/DerivedData"
+  },
+  "developmentBuild": true,
+  "fullSignedIPhoneSDKArchivePassed": true,
+  "functionalDeltaFiles": 4,
+  "installation": false,
+  "knownPhoneProvisioned": true,
+  "lastObservedInstalledBuild": "20",
+  "noNewDeviceQueryFor21": true,
+  "preparedInstallAndLaunchRemainBlocked": true,
+  "references": {
+    "README.md": {
+      "bytes": 2620,
+      "sha256": "42fb77566d8e35bd4feca924d060848c74067ae8a89d399c42629f9b38a226ba"
+    },
+    "archive21-build-result.safe.json": {
+      "bytes": 1104,
+      "sha256": "c789527b069d0578e09f136ee5745a31469c99e2fb9a047cb385761d29852aa2"
+    },
+    "archive21-started.safe.json": {
+      "bytes": 884,
+      "sha256": "183d2ee8f971cbea012cfad40324a4a42d333a857d50addd2311eb9fa72e0eea"
+    },
+    "archive21.py": {
+      "bytes": 8785,
+      "sha256": "b42d7c7b0e028c405cc7f2e82e79a9bc7caa081c68176585d5bf5f5ffd72747a"
+    },
+    "archive21.safe.json": {
+      "bytes": 1746,
+      "sha256": "86d660ca6040314d07e9d7da9a19bc29d1993effe6d76d2abec7c86b624887b2"
+    },
+    "artifact-review/archive-receipt.safe.json": {
+      "bytes": 3130,
+      "sha256": "8b777494126ea1a003e532b2d569463cd375c79ad3119c7efc6fd26de9474e49"
+    },
+    "artifact-review/verify21.py": {
+      "bytes": 9303,
+      "sha256": "535b6d7d09118ec8b7452caa99ce83d0cc8f665b4b4ec7c6ee6746183b061d50"
+    },
+    "build-dispo-ui.py": {
+      "bytes": 1908,
+      "sha256": "5045f0be06bc462085f1b0ce3ea63082d6df7e690d028762596b0da110e192b2"
+    },
+    "build-settings.safe.json": {
+      "bytes": 469,
+      "sha256": "b76f167c46e4bc3b4cbcea8bdab1d7caa52f55e057809f5904af022e178c7945"
+    },
+    "bundle-pin.safe.json": {
+      "bytes": 10102,
+      "sha256": "677f60143d9f276cb70565be689c9cb9716324e08cc45224291d961714c027c7"
+    },
+    "helpers-preparation.safe.json": {
+      "bytes": 882,
+      "sha256": "e7d1598f468143ddc3e732bd304d1be0419e4300ad9b5885bf6835c880881f69"
+    },
+    "install21.py": {
+      "bytes": 10410,
+      "sha256": "6c4b00d88b17a87bfd02b9a586c7176c794366daa23aa1b78b01b4e320a15f22"
+    },
+    "install21.py.delta.patch": {
+      "bytes": 9422,
+      "sha256": "d3229c34d3599bd88f10f2c412326315252b923e2dcee9aa092269ce5f600b97"
+    },
+    "launch21.py": {
+      "bytes": 5549,
+      "sha256": "5870e1a582fef47730885fc166dfe09c87d4e2611d51ce24624d6b32b07a96e7"
+    },
+    "launch21.py.delta.patch": {
+      "bytes": 5282,
+      "sha256": "7222189034275f080d743d7bed399afa7cfcbe394c607ba13f5e90bf45325d48"
+    },
+    "post-build-gui-limit.safe.json": {
+      "bytes": 1395,
+      "sha256": "f5b72301fcc81c1e32f802c5c765b84fc62d6b8b5c5de390e461c570b0515aab"
+    },
+    "preparation-only.safe.json": {
+      "bytes": 196,
+      "sha256": "2a8b6fe705c17af26619cf8100b3b62d307d5c89e481d5d9aa503438f7321751"
+    },
+    "prepare-dispo-ui.py": {
+      "bytes": 3035,
+      "sha256": "d9bf5fd8c2cea522df674fb5b4312a4e3ad6ab3d4f8e9515fdb2969e874d5d25"
+    },
+    "prepare-readiness.py": {
+      "bytes": 5780,
+      "sha256": "361c212696981324a2f9a61973279d56eaafddcf017cdd2a40f71a3eaf0545df"
+    },
+    "profile-binding.safe.json": {
+      "bytes": 402,
+      "sha256": "92a22d3e9e9797ef59eecb66040c490afad27533f64c02e25a6f1309e4d3fb22"
+    },
+    "source-manifest.safe.json": {
+      "bytes": 64850,
+      "sha256": "df190a15654eef7a0e269c08efce27bf95e6de7bb56415d4bda46b3ceb9c0597"
+    },
+    "source-preparation.safe.json": {
+      "bytes": 1814,
+      "sha256": "14d968a1252c583102949c032310617378c77ba8deff1ff60ffbdaaeffbd3388"
+    },
+    "supplementary-evidence/dispo-cua-limit.safe.json": {
+      "bytes": 606,
+      "sha256": "bdf4ca7e4303466b413f100df48bba195b78109c028611ea3973408ce318820a"
+    },
+    "supplementary-evidence/dispo-product-clone.safe.json": {
+      "bytes": 502,
+      "sha256": "5072d9bf9cdda7e1e7c2c0f9e63573aeb31a191951b760c3ad0d7ce744f4e533"
+    },
+    "supplementary-evidence/dispo-ui-HarnessApp.swift": {
+      "bytes": 3712,
+      "sha256": "bc4351d6744a28b44a1b03a00aecd133bcea87385c12da4f468a988078f48734"
+    },
+    "supplementary-evidence/dispo-ui-SyntheticFixture.swift": {
+      "bytes": 17001,
+      "sha256": "b1b0b046aaabea27245493dbd0231e23ef513536286f4a76d4209a7d29a75769"
+    },
+    "supplementary-evidence/dispo-ui-build.safe.json": {
+      "bytes": 1103,
+      "sha256": "ec0d8336877327b6247645bb616e7709447c7f949f0dac9ab6a81d559d6c0be9"
+    },
+    "supplementary-evidence/dispo-ui-inputs.safe.json": {
+      "bytes": 68094,
+      "sha256": "4546e8414ef19c93ba4430ba14a39e52a97fc833059c17a19258e24813d658ab"
+    },
+    "supplementary-evidence/dispo-ui-project.pbxproj": {
+      "bytes": 40269,
+      "sha256": "292661c9d116f68291f8d87b3f21f5a6aca55d41b41a53c701a2fee222faa8ae"
+    },
+    "supplementary-evidence/lifecycle-before.safe.json": {
+      "bytes": 1774,
+      "sha256": "d6e95cdc4c2ee0d4903db2e80580e0952e7978b2216b03c4f2d53b26742b757f"
+    },
+    "supplementary-evidence/r3-process-state.safe.json": {
+      "bytes": 226,
+      "sha256": "85fa85e67d37a4acbd66de47a19b3a20f4c9489e275767b700a893ed2702f1fa"
+    },
+    "supplementary-evidence/shotmaker-r3-ui-build.safe.json": {
+      "bytes": 292,
+      "sha256": "1352b5f7ea0dbeae2466532ccdb24b04878cb105469665917192346086026b43"
+    },
+    "supplementary-evidence/shotmaker-r3-ui-inputs.safe.json": {
+      "bytes": 38950,
+      "sha256": "6f0e2c2763ec68243161791173000363308cd567edcca75682ccf49f57feea23"
+    },
+    "ui-checkpoint.safe.json": {
+      "bytes": 1069,
+      "sha256": "fa11c8ba32bd0096b632917c1eda469c8f36eaba467641e91c104c59f1e504d7"
+    }
+  },
+  "remainingChecks": [
+    "Shotmaker close/reopen persistence and drag GUI",
+    "Dispo compact full GUI",
+    "Physical iPhone shotmaker and Dispo behavior"
+  ],
+  "requiresFresh21DirectInstallationAndSavedUnlockedHomeConfirmation": true,
+  "signatureProfileAndLeafRecheckPassed": true,
+  "signatureVerifierOrigin": "Separate Root read-only adaptation of the prior independent-agent Native19/20 verifier; not a new agent review.",
+  "sourceInputCount": 481,
+  "sourceInputsUnchangedDuringBuild": true,
+  "sourceMapSHA256": "df190a15654eef7a0e269c08efce27bf95e6de7bb56415d4bda46b3ceb9c0597",
+  "sourceReviewIsNotGUIAcceptance": true,
+  "sourceReviewReportedNoBlockingR2Findings": true,
+  "status": "SIGNED_NATIVE21_SHOTMAKER_DISPO_TEST_CANDIDATE_READY_GUI_LIMITED_NOT_INSTALLED",
+  "strictBeforeFirstAgentLaunchByteComparison": true,
+  "unchangedVsNative20": 475,
+  "uninstallOrReset": false,
+  "version": "1.0",
+  "versionDeltaFiles": 2,
+  "webDBFlagsProviderTestFlightOrStoreAction": false
+}

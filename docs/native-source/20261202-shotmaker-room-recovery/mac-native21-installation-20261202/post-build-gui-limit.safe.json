@@ -1,0 +1,27 @@
+{
+  "CUAFailure": "cgWindowNotFound",
+  "atUTC": "2026-12-02T13:32:05.058024+00:00",
+  "bundleLookupFallback": "ambiguous original product and byte-identical clone; not bypassed",
+  "currentInstalledBuildAsLastVerified": "20",
+  "deviceCommandsFor21": false,
+  "dispoCompactActualComponentBuildPassed": true,
+  "dispoCompactGUIObserved": false,
+  "functionalSourceReviewManifestSHA256": "90d1f49d5fb7e150ad62b9e28c0b11ca64cf3a2c54bb3b867a2d65c63e9b5737",
+  "kind": "NATIVE21_POST_BUILD_GUI_LIMIT_ADDON",
+  "native21SourceMapSHA256": "df190a15654eef7a0e269c08efce27bf95e6de7bb56415d4bda46b3ceb9c0597",
+  "physicalDeviceObserved": false,
+  "shotmakerActualComponentObserved": [
+    "room choice continued to first shot",
+    "camera A placed",
+    "description entry continued across autosave interval with focus retained",
+    "camera B added to same shot and separately placed"
+  ],
+  "shotmakerCloseReopenObserved": false,
+  "shotmakerDragObserved": false,
+  "testBoundaries": [
+    "Synthetic identities, documents, own fixture stores, offline provider boundaries; actual bound components/controller/Core.",
+    "Shotmaker UIKit own root-window identity is declared test boundary; production uses unchanged modal host identity.",
+    "Dispo original WindowGroup scaffold is not proof of UIKit Shotmaker lifecycle.",
+    "Read-only process sample is not a persistence/drag/reopen proof."
+  ]
+}

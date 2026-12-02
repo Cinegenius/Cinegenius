@@ -1,6 +1,18 @@
-# Shotmaker-Raumauswahl und kompakte Dispo · Native21-Quellprüfung
+# Shotmaker-Raumauswahl und kompakte Dispo · Native21 installiert
 
-Stand: 2. Dezember 2026. Installiert und gestartet bleibt **Native1.0(20)**. Der Mac hat einen vollständigen signierten21-Bau und eine getrennte Prüfung des Pakets abgeschlossen. APP-Server hat den unten gebundenen Quellstand unabhängig geprüft und anschließend die35 Nutzdateien des Vorbereitungspakets nachgeprüft und archiviert. Das ist keine Installation, vollständige Bedienungsabnahme oder Veröffentlichung. Die Projektanlagekorrektur in20 ist [separat dokumentiert](app-project-create-recovery-20261201.md).
+Stand: 2. Dezember 2026. **Native1.0(21) ist installiert und normal gestartet.** Installation, Datenerhalt und laufender Prozess sind belegt; die echte Raumwahl-/Dispo-Bedienung ist weiterhin nicht abgenommen. Die Projektanlagekorrektur aus20 bleibt enthalten und ist [separat dokumentiert](app-project-create-recovery-20261201.md). Die früheren Nicht-installiert-/Bereitschaftsangaben unten beschreiben den jeweiligen Vorbereitungszeitpunkt.
+
+## Installation und Start · 2. Dezember, 16:08Europe/Berlin
+
+Markus bestätigte im Mac-Auftrag nach dem angebotenen21-Testupdate zunächst „handy steckt“ und anschließend die unmittelbar wiederholte Frage nach gespeicherten Entwürfen und entsperrtem Home-Bildschirm mit **„ok“**. Der Beleg erhält diesen kurzen Originalwortlaut und seine konkrete Bedeutung getrennt; keine längere Antwort wird erfunden, keine alte Bestätigung für20 wiederverwendet. Die Bereitschaft ist an das unveränderte21-Archiv und den frisch erneut ausgeführten Signatur-/Quellenprüfer gebunden. Dessen Ergebnis unterscheidet sich vom ursprünglichen Prüfbeleg ausschließlich im Zeitstempel.
+
+Das reguläre Update20→21 endete um **16:08:18Europe/Berlin**. Alle sieben App-Datenordner wurden vorher frisch gesichert; nach dem Update und vor dem Agentenstart waren **272 Dateien und14 Grundrissarchive bytegleich,0 Unterschiede**. Kein Deinstallieren, Zurücksetzen oder neuer Build. Der tatsächliche Installations-/Starttransport war `wired`; ein früherer rein lesender Vorabcheck hatte `localNetwork` gemeldet. Diese beiden Zeitpunkte werden nicht vermischt.
+
+Der gewöhnliche Start ohne Zusatzargumente wurde um16:08:26 aufgerufen und um **16:08:28Europe/Berlin** mit Apple-Bestätigung und passendem laufendem Appprozess PID28739 belegt. Der Prozess war vorher nicht bereits gestartet. Es wurde keine App-Oberfläche betrachtet oder auf dem iPhone bedient. Der Vergleich ist kein atomarer Geräteschnappschuss und keine Behauptung über einen möglichen menschlichen Erststart.
+
+APP-Server hat alle15 Nutzdateien plus [Installationsmanifest](native-source/20261202-shotmaker-room-recovery/mac-native21-installation-20261202/manifest.safe.json) und14 Abschlussquerverweise unabhängig nach Größe und Hash geprüft. Sieben vorbereitete Dateien, einschließlich Helfer, Quellmap, Archiv- und Bereitschaftsbeleg, sind bytegleich; der umbenannte alte Vorbereitungsmarker ist erhalten. Originalpaketmanifest: `86f1876e2b42d3addb4209ad9009ac0e74776cd22d7a1ca55627eb0f7ab57b2a`; Abschluss: `50fab6289a1b2bec309b454bacc6aa52ec5d17b667edf87a272914da8e07d990`. Der [unabhängige Installationsabgleich](native-source/20261202-shotmaker-room-recovery/app-native21-installation-readback.safe.json) hält die Grenzen fest. Private Nutzerdaten wurden nicht übertragen.
+
+Markus übernimmt jetzt das Gerät. Keine erneute Datennachlese nach seiner Nutzung, kein paralleler Gerätezugriff und keine zweite Bestätigungsfrage. Raumwahl, erneutes Öffnen/Ziehen, kompakte Dispo sowie die getrennten Work-/Einrichtungs-Navigationsfälle bleiben funktional offen. Die Installation ist keine Web-/Server-/TestFlight-/Store-Veröffentlichung.
 
 ## Anlass und Änderung
 
@@ -32,7 +44,7 @@ Der Mac berichtet eine tatsächlich bediente synthetische UIKit-Komponente: neue
 
 Danach scheiterte der Steuerzugriff auf das Testfenster. Erneutes Öffnen und Ziehen während des Speicherns sind daher nicht abgenommen. Nach dem Quellenabschluss meldete der Mac auch den erfolgreichen gesonderten Dispo-Komponentenbau mit313 gebundenen Eingaben und127 vollständigen21-Produktquellen. Der Bedienzugriff scheiterte jedoch erneut mit `cgWindowNotFound`; ein alternativer Einstieg war mehrdeutig. Die kompakte Dispo-Oberfläche wurde deshalb weiterhin nicht bedient. Der anschließende serverseitige Abgleich dieser Komponentenbelege ist im Nachtrag getrennt dokumentiert. Ein vollständiger SDK-Bau ersetzt die Bedienungsprüfung nicht.
 
-## Nachtrag: Vorbereitungspaket unabhängig gelesen und gesichert
+## Historie vor der Installation: Vorbereitungspaket unabhängig gelesen und gesichert
 
 Das [Vorbereitungspaket](native-source/20261202-shotmaker-room-recovery/native21-preparation/manifest.safe.json) enthält35 Nutzdateien plus Manifest `542a956a0e8a1c2d3676dbf38f877610382c7e8a911e122b320a611f7d652368`. Alle Dateigrößen/Hashes und34 Querverweise des Bereitschaftsbelegs `038c3f7a00f4de8b0702830b9a9fb96ea083d8a1cdc90872061a67a68721d21e` sind unabhängig geprüft. Quellmap, Quellvorbereitung und ursprünglicher UI-Zwischenstand sind bytegleich zum bereits geprüften R2-Paket.
 
@@ -44,6 +56,6 @@ Der Dispo-Komponentenbau ist nun an313 Eingaben und127 ganze aktuelle Quell-/Res
 
 Der [unabhängige Paketabgleich](native-source/20261202-shotmaker-room-recovery/app-native21-preparation-readback.safe.json) dokumentiert diese Grenzen.36 neue Originalpaketdateien sind bytegleich archiviert; das frühere25er-Quellpaket bleibt unverändert.
 
-Offen bleiben echte iPhone-Bedienung, die genannten GUI-Fälle und gesonderte aktuelle Work-/Einrichtungs-Navigationsbefunde. Keine neue Installation, Geräteabfrage, Nachricht an Nutzer, Providerabfrage, Datenbankänderung, Aktivierung oder Web-/TestFlight-/Store-Veröffentlichung aus dieser Prüfung. Die ältere Gerätebereitschaft für20 wird nicht als Auftrag für21 verwendet.
+Offen bleiben echte iPhone-Bedienung, die genannten GUI-Fälle und gesonderte aktuelle Work-/Einrichtungs-Navigationsbefunde. Die Quellen-/Paketprüfung löste selbst keine Installation oder Geräteabfrage aus; das später direkt bestätigte Update21 ist oben gesondert belegt. Keine Nachricht an Nutzer, Providerabfrage, Datenbankänderung, Aktivierung oder Web-/TestFlight-/Store-Veröffentlichung aus dieser Prüfung. Die ältere Gerätebereitschaft für20 wurde nicht als Auftrag für21 verwendet.
 
 Originalbelege: `/srv/cinegenius/handoffs/20261202-shotmaker-room-fix/`. Native Produktarbeit und Gerätebedienung bleiben beim Mac-App-Auftrag.

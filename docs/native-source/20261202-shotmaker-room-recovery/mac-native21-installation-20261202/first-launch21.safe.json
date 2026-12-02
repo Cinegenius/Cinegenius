@@ -1,0 +1,22 @@
+{
+  "status": "NATIVE21_CLI_START_ACKNOWLEDGED_RUNNING_NO_UI_OBSERVATION",
+  "atUTC": "2026-12-02T15:08:26.964927+00:00",
+  "version": "1.0",
+  "build": "21",
+  "installReceiptSHA256": "8884ddafba1100e6196668fc7b580f0e1996bea8612d0e5e45470f1eb5434299",
+  "verifiedBeforeFirstLaunch": true,
+  "priorSevenFolderDifferences": 0,
+  "launchInvoked": true,
+  "launched": true,
+  "deviceHub": false,
+  "phoneUITaps": false,
+  "screenObserved": false,
+  "cameraTested": false,
+  "arguments": [],
+  "runnerSHA256": "5870e1a582fef47730885fc166dfe09c87d4e2611d51ce24624d6b32b07a96e7",
+  "appleLaunchAcknowledged": true,
+  "processIdentifier": 28739,
+  "alreadyRunning": false,
+  "completedAtUTC": "2026-12-02T15:08:28.686852+00:00",
+  "transport": "wired"
+}

@@ -1,0 +1,12 @@
+{
+  "atUTC": "2026-12-02T15:05:23.578075+00:00",
+  "status": "NATIVE21_FRESH_READONLY_ARTIFACT_RECHECK_PASSED",
+  "freshReceipt": "work/native21-shotmaker-dispo-20261202/fresh-install-review-20261202T150523Z/archive-receipt.safe.json",
+  "freshReceiptSHA256": "6683d1f95cb8cc0399c517196ba6bba6f3ce58b7d1967afa2359e7f5feaafee1",
+  "originalPreparedReceiptRestoredFromByteExactArchivedCopy": true,
+  "originalReceiptSHA256": "8b777494126ea1a003e532b2d569463cd375c79ad3119c7efc6fd26de9474e49",
+  "sourceOrAppChanged": false,
+  "deviceAccess": false,
+  "installation": false,
+  "note": "The existing verifier writes its result to a fixed path; fresh output was moved into this distinct follow-up and original archived receipt retained."
+}

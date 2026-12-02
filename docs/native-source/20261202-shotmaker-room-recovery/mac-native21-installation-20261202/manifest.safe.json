@@ -1,0 +1,65 @@
+{
+  "files": {
+    "archive21.safe.json": {
+      "bytes": 1746,
+      "sha256": "86d660ca6040314d07e9d7da9a19bc29d1993effe6d76d2abec7c86b624887b2"
+    },
+    "completion.safe.json": {
+      "bytes": 3575,
+      "sha256": "50fab6289a1b2bec309b454bacc6aa52ec5d17b667edf87a272914da8e07d990"
+    },
+    "first-launch21.safe.json": {
+      "bytes": 747,
+      "sha256": "805444375b23ee0f7169f490239113d291e69163c5205622be7322c7e1056017"
+    },
+    "fresh-install-review-20261202T150523Z/archive-receipt.safe.json": {
+      "bytes": 3130,
+      "sha256": "6683d1f95cb8cc0399c517196ba6bba6f3ce58b7d1967afa2359e7f5feaafee1"
+    },
+    "fresh-install-review-20261202T150523Z/fresh-review.safe.json": {
+      "bytes": 735,
+      "sha256": "cdac7fd5c5208d6225a91fa454256dce939f605476c37227a2acc461ca01def8"
+    },
+    "human-ready.safe.json": {
+      "bytes": 1174,
+      "sha256": "4e940e20c0fb267185d52b725d8ace63d6d1572c49a731c585d3204d229047f2"
+    },
+    "install21.py": {
+      "bytes": 10410,
+      "sha256": "6c4b00d88b17a87bfd02b9a586c7176c794366daa23aa1b78b01b4e320a15f22"
+    },
+    "iphone-install-21.safe.json": {
+      "bytes": 1617,
+      "sha256": "8884ddafba1100e6196668fc7b580f0e1996bea8612d0e5e45470f1eb5434299"
+    },
+    "launch21.py": {
+      "bytes": 5549,
+      "sha256": "5870e1a582fef47730885fc166dfe09c87d4e2611d51ce24624d6b32b07a96e7"
+    },
+    "post-build-gui-limit.safe.json": {
+      "bytes": 1395,
+      "sha256": "f5b72301fcc81c1e32f802c5c765b84fc62d6b8b5c5de390e461c570b0515aab"
+    },
+    "preparation-only.superseded-by-direct-human-ok-20261202.safe.json": {
+      "bytes": 196,
+      "sha256": "2a8b6fe705c17af26619cf8100b3b62d307d5c89e481d5d9aa503438f7321751"
+    },
+    "readiness.safe.json": {
+      "bytes": 7642,
+      "sha256": "038c3f7a00f4de8b0702830b9a9fb96ea083d8a1cdc90872061a67a68721d21e"
+    },
+    "readonly-device-preflight-20261202T150540Z.safe.json": {
+      "bytes": 432,
+      "sha256": "4da9d82a250773238415c1550a0a8af09c5061234023c7a44e3d060ad5ffaa23"
+    },
+    "source-manifest.safe.json": {
+      "bytes": 64850,
+      "sha256": "df190a15654eef7a0e269c08efce27bf95e6de7bb56415d4bda46b3ceb9c0597"
+    },
+    "source-preparation.safe.json": {
+      "bytes": 1814,
+      "sha256": "14d968a1252c583102949c032310617378c77ba8deff1ff60ffbdaaeffbd3388"
+    }
+  },
+  "kind": "SAFE_NATIVE21_INSTALLATION_START_CLOSEOUT_NO_USER_PAYLOAD"
+}

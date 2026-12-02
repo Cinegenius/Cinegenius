@@ -1,0 +1,15 @@
+{
+  "status": "NATIVE21_READONLY_DEVICE_PREFLIGHT",
+  "atUTC": "2026-12-02T15:05:42.299842+00:00",
+  "knownPairedPhone": true,
+  "pairingState": "paired",
+  "tunnelState": "connected",
+  "transport": "localNetwork",
+  "passcodeRequired": false,
+  "installedVersion": "1.0",
+  "installedBuild": "20",
+  "homeScreenHumanConfirmed": false,
+  "savedDraftsHumanConfirmed": false,
+  "applicationStopped": false,
+  "installation": false
+}

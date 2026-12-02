@@ -1,0 +1,20 @@
+{
+  "status": "HUMAN_CONFIRMED_SAVED_UNLOCKED_HOME",
+  "version": "1.0",
+  "build": "21",
+  "archiveReceiptSHA256": "86d660ca6040314d07e9d7da9a19bc29d1993effe6d76d2abec7c86b624887b2",
+  "confirmedAtUTC": "2026-12-02T15:07:13+00:00",
+  "confirmedAtIsConservativeContainingTurnStart": true,
+  "answerObservedAndRecordedAtUTC": "2026-12-02T15:07:56.310569+00:00",
+  "directInstallationRequest": true,
+  "newHumanRequestMessageID": "01a2374b-a47d-7e10-932b-bdd300f24d93",
+  "connectedMessageID": "01a23749-ac61-7932-98aa-0e53f94c9cc0",
+  "newHomeConfirmationMessageID": "01a2374b-a47d-7e10-932b-bdd300f24d93",
+  "directReply": "ok",
+  "connectedStatement": "handy steckt",
+  "confirmationContext": "Direct affirmative reply to the immediately preceding request to confirm saved drafts and unlocked Home for the explicitly offered prepared Native21 installation. It is interpreted in this exact conversational context; not quoted as a longer answer.",
+  "backupMode": "fresh_seven_folders",
+  "priorHomeOrBackupWaiversReused": false,
+  "freshVerifierReceiptSHA256": "6683d1f95cb8cc0399c517196ba6bba6f3ce58b7d1967afa2359e7f5feaafee1",
+  "GUIOrPhysicalAcceptanceStillOpen": true
+}
