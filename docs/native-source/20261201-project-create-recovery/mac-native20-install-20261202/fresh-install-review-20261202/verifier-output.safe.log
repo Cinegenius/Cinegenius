@@ -1,0 +1,9 @@
+{
+  "status": "INDEPENDENT_NATIVE20_SIGNED_ARCHIVE_VERIFIED_NOT_INSTALLED",
+  "receipt": "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/native20-project-create-20261201/fresh-install-review-20261202/archive-receipt.safe.json",
+  "receiptSHA256": "5986d8ff6285204113ccfc54a7c29b0b06679967e7083d682df84326f79bb722",
+  "inputCount": 481,
+  "unchangedVsNative19": 476,
+  "installation": false,
+  "upload": false
+}

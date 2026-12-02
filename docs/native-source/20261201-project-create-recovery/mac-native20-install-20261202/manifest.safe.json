@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "files": {
+    "README.md": {
+      "sha256": "0799d531fccaa5f54b1bf15714a802da510f7098011f21a137c79ef76ba24faa",
+      "bytes": 1967
+    },
+    "archive20.safe.json": {
+      "sha256": "5e6b149d9ae09a358f7a8699f38fe3bd254aec4dd07c30d287a3d0880deab6a5",
+      "bytes": 1715
+    },
+    "backup-comparison-summary.safe.json": {
+      "sha256": "e045109a614e3c76b5b57f18a7b8a38c251e55670975f9e63991d454e3ac6460",
+      "bytes": 864
+    },
+    "bundle-pin.safe.json": {
+      "sha256": "5299e48d230f9d517283eb68875fac8a3ba882a4a83bbfe1475bcd8129b81cee",
+      "bytes": 10101
+    },
+    "completion.safe.json": {
+      "sha256": "d104f83d645dabf4232f761a5206de6dd154c67e27db81624a1b2e5d6e8e9adc",
+      "bytes": 3984
+    },
+    "first-launch20.safe.json": {
+      "sha256": "e2c662fdadd804619cf7b6e077da41935c3b145b0531ee552de8d7b334b4962b",
+      "bytes": 747
+    },
+    "fresh-install-review-20261202/archive-receipt.safe.json": {
+      "sha256": "5986d8ff6285204113ccfc54a7c29b0b06679967e7083d682df84326f79bb722",
+      "bytes": 3209
+    },
+    "fresh-install-review-20261202/verifier-output.safe.log": {
+      "sha256": "aab5b30f5255c7cfb4b6a8586d152c4c4a09c3ed0ceca24289588c07797cca65",
+      "bytes": 442
+    },
+    "fresh-install-review-20261202/verify20.py": {
+      "sha256": "16d69a6c5be993db76b4c27ec9321dcb5c1f7ae2b829bc1e2c6b22826ff14bdd",
+      "bytes": 9841
+    },
+    "human-install-resume-20261202.safe.json": {
+      "sha256": "67258dae09ff599d17692918a01431949918348e9703a6bb18007ec600fd84fd",
+      "bytes": 423
+    },
+    "human-ready.safe.json": {
+      "sha256": "ce69e2e778d92b05f9c485da41ea080052c2941ea8faabbe220556b43f768b6e",
+      "bytes": 1034
+    },
+    "install20.py": {
+      "sha256": "b6165330307d8d9d17d531fa5e8d4663cca30be18449a4d7d6dac43a253c2e48",
+      "bytes": 10410
+    },
+    "iphone-install-20.safe.json": {
+      "sha256": "4b348eb2bab285e24b093f8f804ebbbbeed94ca75b78865f2866b454f5792454",
+      "bytes": 1617
+    },
+    "launch20.py": {
+      "sha256": "3d075356752a2a3f8a820e150b6cd391d76ac510f987a96e576efbc8f6e3a84a",
+      "bytes": 5549
+    },
+    "preparation-only.superseded-by-direct-request-20261202.safe.json": {
+      "sha256": "f22660801f7bfde2f3ab84a74f83dcb1ca2ff638becf4fce3bc22cc21fd613dc",
+      "bytes": 183
+    },
+    "profile-binding.safe.json": {
+      "sha256": "92a22d3e9e9797ef59eecb66040c490afad27533f64c02e25a6f1309e4d3fb22",
+      "bytes": 402
+    },
+    "source-manifest.safe.json": {
+      "sha256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+      "bytes": 64850
+    },
+    "source-preparation.safe.json": {
+      "sha256": "09b79aea11dae70157c6ad73c3e46d64f113510346f848dbee816637e60696d5",
+      "bytes": 1695
+    }
+  }
+}

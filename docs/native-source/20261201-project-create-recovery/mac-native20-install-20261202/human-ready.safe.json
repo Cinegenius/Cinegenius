@@ -1,0 +1,20 @@
+{
+  "status": "HUMAN_CONFIRMED_SAVED_UNLOCKED_HOME",
+  "version": "1.0",
+  "build": "20",
+  "archiveReceiptSHA256": "5e6b149d9ae09a358f7a8699f38fe3bd254aec4dd07c30d287a3d0880deab6a5",
+  "confirmedAtUTC": "2026-12-02T12:14:48+00:00",
+  "confirmedAtIsConservativeContainingTurnStart": true,
+  "answerObservedAndRecordedAtUTC": "2026-12-02T12:16:18.526688+00:00",
+  "directInstallationRequest": true,
+  "newHumanRequestMessageID": "01a236ad-dd95-7a00-b7bb-fd9a519031ae",
+  "connectedMessageID": "01a236ad-ca28-7eb1-b0d7-123bae46cb3c",
+  "newHomeConfirmationMessageID": "01a236ae-4eac-7bc2-b81c-c6f8f926e7a3",
+  "questionItemID": "[\"request_user_input_async\",\"call_971be399550e4fba98d0a8cd99098a87\",0]",
+  "directRequest": "lad es drauf",
+  "connectedStatement": "handy ist angesteckt",
+  "homeAnswer": "Ja, entsperrt auf Home und alles gespeichert",
+  "backupMode": "fresh_seven_folders",
+  "priorHomeOrBackupWaiversReused": false,
+  "freshVerifierReceiptSHA256": "5986d8ff6285204113ccfc54a7c29b0b06679967e7083d682df84326f79bb722"
+}

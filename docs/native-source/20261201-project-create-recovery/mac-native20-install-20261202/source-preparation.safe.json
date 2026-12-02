@@ -1,0 +1,36 @@
+{
+  "status": "NATIVE20_PROJECT_CREATE_PREPARED_NOT_INSTALLED",
+  "atUTC": "2026-12-01T13:53:39.625963+00:00",
+  "version": "1.0",
+  "build": "20",
+  "sourceRoot": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native20-project-create/source",
+  "archive": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native20-project-create/signed-archive-20/CineGenius-20.xcarchive",
+  "inputCount": 481,
+  "sourceMapSHA256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+  "baseNative19MapSHA256": "9e9e8e46775d5c298294622b54dcaaff2a664c4245b7eda4d3f2fea17b84c497",
+  "functionalMapSHA256": "fe651233627d4d6f2cd2ea169e556183dabe5ffb7f095663ee6785ed3678c2a3",
+  "functionalChanges": [
+    "mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift"
+  ],
+  "pureVersionChanges": [
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "onlyChangedPathsVsNative19": [
+    "mobile/ios/App/App/RoomScanner/WorkplaceLocalProjectViews.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplacePermanentLocalDeletion.swift",
+    "mobile/ios/App/App/RoomScanner/WorkplaceSmallWorkspaceViews.swift",
+    "mobile/ios/TestFlight.xcconfig",
+    "mobile/ios/testflight-metadata.json"
+  ],
+  "unchangedVsNative19": 476,
+  "hostTestsSHA256": "c9c71eabad1f7b92677b25ed734df7ba774ff54d4500d64a47f58d7ebeb7a128",
+  "hostTests": 27,
+  "onlyVersionDeltaFromPassedSDK": false,
+  "fullSDKBuildPending": true,
+  "installation": false,
+  "device": false,
+  "serverRelease": false
+}

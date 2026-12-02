@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "sourceInstallReceiptSHA256": "4b348eb2bab285e24b093f8f804ebbbbeed94ca75b78865f2866b454f5792454",
+  "backupManifestSHA256": "97530d47fbaca7dceb738678f6b97965caff68143b6f34b5635cf100d48ce3da",
+  "backupReceiptSHA256": "68c930c66d35642fafc1dd2834e2dce7032552564f320055d4cb02b06b9b2aa0",
+  "freshSevenFolders": true,
+  "folders": {
+    "Documents": 0,
+    "Library/Application Support": 252,
+    "Library/Preferences": 1,
+    "Library/WebKit": 12,
+    "Library/Cookies": 1,
+    "Library/kvstore": 2,
+    "Library/Saved Application State": 1
+  },
+  "files": 269,
+  "differingFiles": 0,
+  "floorArchivesBefore": 14,
+  "floorArchivesAfter": 14,
+  "comparisonTiming": "After in-place install and before the agent-invoked ordinary launch; no atomic device snapshot claimed",
+  "rawBackupKeptPrivateOnMac": true,
+  "privatePayloadsTransferred": false
+}

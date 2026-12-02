@@ -1,0 +1,43 @@
+{
+  "reviewedAtUTC": "2026-12-02T12:19:20.097425+00:00",
+  "status": "NATIVE20_INSTALLATION_AND_CLI_START_RECEIPTS_INDEPENDENTLY_BOUND",
+  "packageManifestSHA256": "874deb7b35f30c1607ed6edb90926d565f934b7150b89fb06fc472c8f0545ed6",
+  "verifiedPayloads": 18,
+  "completionSHA256": "d104f83d645dabf4232f761a5206de6dd154c67e27db81624a1b2e5d6e8e9adc",
+  "verifiedCompletionReferences": 16,
+  "unchangedVsPrepared": [
+    "install20.py",
+    "launch20.py",
+    "source-manifest.safe.json",
+    "archive20.safe.json",
+    "bundle-pin.safe.json",
+    "profile-binding.safe.json",
+    "source-preparation.safe.json"
+  ],
+  "installedVersion": "1.0(20)",
+  "installationCompletedAtUTC": "2026-12-02T12:16:46.302242+00:00",
+  "ordinaryLaunchCompletedAtUTC": "2026-12-02T12:16:53.213236+00:00",
+  "launchInvoked": true,
+  "alreadyRunning": false,
+  "appleLaunchAcknowledged": true,
+  "runningPID": 27650,
+  "freshHumanConfirmationBoundToArchive": true,
+  "freshSourceSignatureProfileVerification": "Mac-executed; bound source and signed artifact unchanged",
+  "dataComparison": {
+    "files": 269,
+    "folders": 7,
+    "byteDifferences": 0,
+    "floorArchives": 14,
+    "beforeAgentLaunch": true,
+    "atomicSnapshot": false,
+    "rawBackupTransferred": false
+  },
+  "sourceMapSHA256": "2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753",
+  "sourceInputs": 481,
+  "serverProductInputsBeforeDocumentation": 2089,
+  "serverDeviceActions": false,
+  "physicalProjectCreationAcceptance": false,
+  "UIObserved": false,
+  "separateNativeWorkOnboardingFindingsFixed": false,
+  "webDatabaseOrStoreAction": false
+}

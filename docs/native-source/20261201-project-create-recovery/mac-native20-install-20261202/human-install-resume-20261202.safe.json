@@ -1,0 +1,8 @@
+{
+  "atUTC": "2026-12-02T12:16:18.526688+00:00",
+  "newHumanReadySHA256": "ce69e2e778d92b05f9c485da41ea080052c2941ea8faabbe220556b43f768b6e",
+  "preparationMarkerPreservedAs": "preparation-only.superseded-by-direct-request-20261202.safe.json",
+  "preparationMarkerSHA256": "f22660801f7bfde2f3ab84a74f83dcb1ca2ff638becf4fce3bc22cc21fd613dc",
+  "supersededOnlyByCurrentDirectRequest": true,
+  "noProductSourceChange": true
+}

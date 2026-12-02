@@ -1,5 +1,19 @@
 # App-Projektanlage nach Native19 · 1. Dezember 2026
 
+## Aktueller Gerätestand · 2. Dezember 2026
+
+**Installiert und als laufender Prozess bestätigt ist jetzt 1.0(20).** Markus hat im Mac-Auftrag erneut direkt „lad es drauf“ beauftragt und frisch „Ja, entsperrt auf Home und alles gespeichert“ bestätigt. Der frühere Vorbereitungsmarker bleibt umbenannt erhalten; die alte Bestätigung für19 wurde nicht wiederverwendet.
+
+Das unveränderte signierte Archiv20 und seine481 Quellen wurden auf dem Mac erneut vollständig einschließlich Signatur, Geräteprofil und bekannter Gerätebindung geprüft. Das Kabel-Update19→20 endete am2.Dezember um **13:16:46Europe/Berlin**. Vorher wurden alle sieben App-Datenordner frisch gesichert; nach der Installation waren **269 Dateien und14 Grundrissarchive bytegleich,0 Abweichungen**. Keine Deinstallation oder Rücksetzung. Die privaten Originaldateien und Geräteprotokolle bleiben auf dem Mac; übertragen wurden sichere Belege mit Hashes und Zählwerten.
+
+Danach wurde der normale App-Start ohne Argumente ausdrücklich aufgerufen. Apple bestätigte den Start; der genaue installierte Appprozess lief um **13:16:53Europe/Berlin** mit PID27650. Anders als beim19-Nachweis war dieser Prozess vor dem Startaufruf noch nicht vorhanden. Das beweist Installation und laufenden Prozess, keine betrachtete Oberfläche oder erfolgreiche Projektanlage. Der Dateivergleich erfolgte vor dem vom Agenten aufgerufenen Start; ein atomarer Geräteschnappschuss oder ein unbeobachteter physischer Erststart wird nicht behauptet.
+
+APP-Server hat **18 Nutzdateien plus Manifest**, alle16 Querverweise des Abschlussbelegs sowie sieben unveränderte Vorbereitungsartefakte unabhängig geprüft. Auch der frisch ausgeführte Signaturprüfer ist bytegleich zur geprüften Vorbereitung. Das [Originalpaket](native-source/20261201-project-create-recovery/mac-native20-install-20261202/manifest.safe.json) und der [unabhängige Serverabgleich](native-source/20261201-project-create-recovery/server-native20-install-readback-20261202.safe.json) sind dauerhaft archiviert. Paketmanifest: `874deb7b35f30c1607ed6edb90926d565f934b7150b89fb06fc472c8f0545ed6`; Abschluss: `d104f83d645dabf4232f761a5206de6dd154c67e27db81624a1b2e5d6e8e9adc`. Keine neue Kompilierung oder Änderung der Produktquellen, keine Web-/Datenbank-/Store-/TestFlight-Aktion.
+
+Markus kann das Gerät übernehmen. **„Neues Projekt“ anlegen und erneut öffnen ist noch nicht physisch abgenommen.** Keine weiteren Geräteaktionen oder Vergleiche nach seiner Nutzung sind Teil dieses Abschlusses. Die separat nachgewiesenen Work-/Einrichtungs-Navigationsfälle bleiben in20 offen; sie gehören nicht zum Projektanlagefix. Quellen- und Hostnachweis dazu: `/srv/cinegenius/handoffs/20261202-onboarding-native-route-review/`; unabhängiger Serverabgleich: `/srv/cinegenius/handoffs/20261202-setup-reminders/app-native-contract-readback.safe.json`.
+
+Die folgenden Vorbereitungs- und Fehlerabschnitte dokumentieren den Stand vom1.Dezember. Ihre Aussagen „nicht installiert“ beziehungsweise „Bestätigung offen“ sind durch diesen Installationsnachtrag zeitlich überholt, bleiben als ursprüngliche Nachweise erhalten.
+
 ## Gemeldeter Fehler und tatsächlich installierter Stand
 
 Markus meldet nach der Installation von **1.0(19)** im nativen Work-Projektwähler einen gesperrten Knopf „Neues Projekt“. Gleichzeitig erscheinen „Noch keine Projekte angelegt“ und eine Speichern-Fehlermeldung. Das Bildschirmfoto zeigt den Zustand um13:55Europe/Berlin. Der [Installationsbeleg](app-iphone-update-preparation-20261201.md) bleibt gültig; eine erfolgreiche Installation war keine Abnahme der Projektanlage.
@@ -38,7 +52,7 @@ Die externen Originalbelege liegen unter `/srv/cinegenius/handoffs/20261201-proj
 
 Das endgültige Originalpaket liegt zusätzlich bytegleich unter [docs/native-source/20261201-project-create-recovery/final-review-r2](native-source/20261201-project-create-recovery/final-review-r2/manifest.safe.json). Der [unabhängige Quell-/Testabgleich](native-source/20261201-project-create-recovery/server-final-source-review.safe.json) trennt lokale Prüfungen, Mac-Ausführung und offene Geräteschritte. Paketmanifest: `fca522c70810b70abee5191f43f3ed99cd5989aca50019eea5ea232cd0508a3e`; funktionaler Quellstand: `fe651233627d4d6f2cd2ea169e556183dabe5ffb7f095663ee6785ed3678c2a3`; Mac-Testbeleg: `c9c71eabad1f7b92677b25ed734df7ba774ff54d4500d64a47f58d7ebeb7a128`.
 
-## Signierter Bau von1.0(20), Installation noch offen
+## Historie vom1.Dezember: Signierter Bau von1.0(20), Installation damals noch offen
 
 Der Mac hat eine getrennte Kopie der geprüften Fassung für einen vollständigen signierten Folgebau angelegt. Nur die beiden bisherigen Versionsdateien wechseln19→20; die drei geprüften Funktionsdateien bleiben identisch. Der neue481er-Quellstand `2ea32a923ae2f5af6f4779e15a52649921380d41fe317fced875cee07330d753` enthält gegenüber Native19 damit fünf Änderungen und476 gleiche Eingaben.
 
@@ -56,4 +70,4 @@ Es gibt keine neue Geräteinstallation. Die konkrete Frage nach Installation von
 
 ## Grenzen
 
-Installiert bleibt **1.0(19)**. Keine Veröffentlichung, neue Installation, Kontenübernahme oder Datenbereinigung folgt aus diesem Bericht. Alte Builds können die erhaltenen Marker weiterhin als Ladefehler behandeln. Offene Löschvorgänge nach einem Containerwechsel bleiben ein gesonderter, bewusst nicht automatisch reparierter Fall.
+Installiert und gestartet ist seit2.Dezember **1.0(20)**; die physische Projektanlage bleibt offen. Die unveränderten alten Builds können die erhaltenen Marker weiterhin als Ladefehler behandeln. Offene Löschvorgänge nach einem Containerwechsel bleiben ein gesonderter, bewusst nicht automatisch reparierter Fall. Keine Kontenübernahme, Datenbereinigung oder zusätzliche Veröffentlichung folgt aus diesem Bericht. Die getrennten Work-/Einrichtungs-Navigationsfälle sind durch20 nicht korrigiert.

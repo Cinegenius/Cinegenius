@@ -1,0 +1,9 @@
+# Native20 installed · 2 December 2026
+
+Markus directly requested the prepared update and freshly confirmed the phone unlocked on Home with drafts saved. Human message IDs and exact quotes are retained in human-ready.safe.json; the conservative timestamp is the containing turn start, not a fabricated precise answer timestamp. The preparation-only marker was renamed and preserved as history, superseded by this request.
+
+The unchanged signed Native20 artifact and481 source files were reverified, including strict signing/profile/known-device bindings. Known paired iPhone verified wired and unlocked; prior version1.0(19). The exact former app process was stopped for the fresh seven-folder backup. In-place install completed12:16:46UTC (13:16:46Berlin).269 files across all seven folders matched bytewise after installation, including14 Floor archives. No uninstall/reset. Raw backups and device logs remain private on Mac; only their hashes/counts are handed off.
+
+The ordinary app launch was explicitly invoked after the comparison; Apple acknowledged it and the exact installed executable process was found running (PID27650) at12:16:53UTC. No arguments, CUA, UI taps, camera or private-document inspection. This proves installation and a running process, not a viewed working screen or physical project-creation acceptance. Comparison was before the agent-invoked launch; no atomic snapshot/unobserved physical-start claim.
+
+No new build or source patch, Web/DB/flag/Store/TestFlight action. Native20 is now the last observed installed build. Original19/20 archives and prior source/test/preparation receipts remain intact. Source fixes are the three frozen project-create recovery files plus two version-only deltas. Earlier NOT_INSTALLED statuses remain historical artifact/preparation statements. Two separate Work/onboarding navigation findings are not fixed by20. User can take over the phone; no further device actions are planned for this completion.
