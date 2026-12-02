@@ -95,7 +95,7 @@ export function filterLandingLocations<T extends FilterableLocation>(rows: T[], 
     if (f.instant && !row.instantBook) return false;
     if (f.verified && !row.verified) return false;
     if (f.cityText && !radius && !locationMatches(row, f.cityText)) return false;
-    if (categoryKey && !locationCategoryMatches(category(row.type), f.type)) return false;
+    if (categoryKey && textKey(category(row.type)) !== categoryKey && !locationCategoryMatches(category(row.type), f.type)) return false;
     if (f.min || f.max) {
       if (!hasKnownPrice(row)) return false;
       if (f.min && row.price < Number(f.min)) return false;

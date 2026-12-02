@@ -1,6 +1,6 @@
 # Medizinische Angebote und gemeinsame Firmeninserate
 
-Stand: 2. Dezember 2026. Markus hat „stell live“ und anschließend „ergänze die ganzen sachen“ beauftragt. Der ergänzte Kandidat baut auf `4398d8db` auf; Veröffentlichung und gezielte Firmenmigration sind noch nicht erfolgt.
+Stand: 2. Dezember 2026. Markus hat „stell live“ und anschließend „ergänze die ganzen sachen“ beauftragt. Der ergänzte Kandidat baut auf `4398d8db` auf. Die gezielte Firmenmigration wurde inzwischen angewandt und unabhängig nachgelesen; die Webveröffentlichung steht noch aus. Der erste ergänzte Kandidat `f5281829` wird wegen der vor Veröffentlichung erkannten Altwert-Filterregression durch den korrigierten Nachfolger ersetzt.
 
 ## Verhalten
 
@@ -18,6 +18,10 @@ Stand: 2. Dezember 2026. Markus hat „stell live“ und anschließend „ergän
 Der vollständige [Firmeninseratsvertrag](company-offers-2026-12-02.md) gehört zum selben beauftragten Livegang. Neue Angebote verwenden den gemeinsamen Inseratsweg; alte Firmenequipment-Datensätze bleiben erhalten. Die einzige erforderliche Migration `20261202151719_company_offer_editor_publication.sql` korrigiert die akzeptierten Bearbeiterrollen der bestehenden Veröffentlichungsfunktion. Die medizinischen Kataloge benötigen keine Migration.
 
 Vorprüfung: produktiver Funktionskörper stimmt exakt mit der bisherigen Funktion überein; der Kandidat ändert ausschließlich `owner/admin/editor` zu `admin/editor/manager` bei Firmenmitgliedschaften. Der wirkliche Eigentümer bleibt über `companies.owner_user_id` berechtigt. Service-only-Ausführung, fester Suchpfad, Moderation, persönliche Profilbedingung und aktuelle Revision bleiben erhalten. Ein transaktionaler Probelauf mit ROLLBACK hat Funktion und Rechte geprüft sowie Firmen, Mitgliedschaften, frühere Equipmenteinträge, Inserate, Profile und Moderationsereignisse unverändert abgeglichen.
+
+Die anschließende atomare Anwendung ist bestätigt: 82 Firmen, 85 Mitgliedschaften, vier frühere Equipmenteinträge, 111 Inserate, 309 Profile und 428 Moderationsereignisse blieben innerhalb der Transaktion einschließlich Tabellen-/Spaltenrechten und RLS/Policies unverändert. Unabhängige Nachlese bestätigt den exakten neuen Funktionskörper, Eigentümer, festen Suchpfad und identische Service-only-Ausführung. Belege: `production/apply-receipt.json` und `production/db-postcheck.safe.json`; diese Migration wird für den Filter-Nachfolger nicht erneut ausgeführt.
+
+Die unabhängige APP-Nachprüfung fand vor dem Livegang eine Regression bei frei benannten alten Locationtypen: deduplizierte Filteroptionen müssen weiterhin alle NFKC-/Groß-/Kleinschreibvarianten finden. Der ursprüngliche normalisierte Vergleich bleibt deshalb erhalten; die medizinischen Untertypen kommen additiv hinzu. Ein tatsächlicher Filtertest prüft freie Altwerte, Vollbreite, die Medizin-Gruppe und spezifische Kategorien. Die frühere exakte Fassung bleibt mit Repro als unveröffentlichter Zwischenstand dokumentiert.
 
 ## Prüfgrenzen
 
