@@ -1,6 +1,6 @@
 # Medizinische Angebote und gemeinsame Firmeninserate
 
-Stand: 2. Dezember 2026. Markus hat „stell live“ und anschließend „ergänze die ganzen sachen“ beauftragt. Der ergänzte Kandidat baut auf `4398d8db` auf. Die gezielte Firmenmigration wurde inzwischen angewandt und unabhängig nachgelesen; die Webveröffentlichung steht noch aus. Der erste ergänzte Kandidat `f5281829` wird wegen der vor Veröffentlichung erkannten Altwert-Filterregression durch den korrigierten Nachfolger ersetzt.
+Stand: 2. Dezember 2026. Nach Markus’ „stell live“ und „ergänze die ganzen sachen“ veröffentlicht: Runtime **d4b957f15391106ac7de9da61c5e980a9efd0f48**, Deployment **dpl_Bs5k2PcfGoRu6JCshQ3fiDzVdTg7**. READY und beide .co-Adressen unabhängig geprüft. Die gezielte Firmenmigration ist angewandt und nachgelesen. Der erste ergänzte Kandidat `f5281829` wurde wegen der vor Veröffentlichung erkannten Altwert-Filterregression nicht deployt; nur der korrigierte Nachfolger ist live.
 
 ## Verhalten
 
@@ -32,3 +32,17 @@ APP Entwicklung hat `4398d8db` separat gegen 1603 Baueingaben und 13 API-Fälle 
 Keine neuen Kundenmails, Einladungen, bezahlten Provideraufrufe, geänderten Umgebungswerte oder automatischen Publikationen von Bestandsangeboten.
 
 Belege: `/srv/cinegenius/handoffs/20261202-medical-offers/` und vorheriger Firmenkandidat unter `/srv/cinegenius/handoffs/20261202-company-offer-access/`. Praxisabgleich und Quellen im [ursprünglichen Katalogaudit](medical-offer-catalog-audit-2026-12-02.md).
+
+## Abschließende Prüfungen und Livebeleg
+
+- 156 Katalog-/Filterfälle einschließlich NFKC-/Altwert-Regression bestanden (`catalog-release-final.log`), 122 Schreib-/Zugriffsfälle bestanden (`write-regressions.log`). Die Suiten überschneiden sich; keine Behauptung einer addierten Zahl einzigartiger Fälle. Die vorherigen Firmenfälle bleiben separat im verlinkten Firmenbericht erhalten.
+- 38 medizinische Komponenten-Browserkonfigurationen über alle 17 Sprachen, Chromium/WebKit bei 320px und Deutsch zusätzlich bei 393/1280px. Neun weitere tatsächliche CompanyOfferSelect-/AppChrome-Kontrastfälle für Dark, Light, Cinema, Pure sowie Chromium Forced Colors. Synthetische Konten und Hostbrücken, keine Geräteabnahme.
+- 17 Sprachkataloge mit 12121 Schlüsseln, null ungeprüfte Quelltexte; 22 Designfälle. Gezieltes ESLint bestanden, bestehende integrierte Altbefunde nicht als behoben behauptet. Vollständiger lokaler Next-/TypeScript-Bau in 105,47 Sekunden, alle 1605 Eingaben vor/nach und gegen den kanonischen Release identisch.
+- Unabhängige APP-Nachlese: 62 medizinische/Location-/Company-API-Fälle und eigener Vorher-/Nachher-Altwert-Repro bestanden. Kein neuer Komponenten-/CSS-/Sprachdelta im engen d4-Nachfolger. Beleg `app-review-d4b957f1/`.
+- Normaler bewachter Produktionsbau von sauberem `main = origin/main = remote main`, kein prebuilt oder separater Featurebranch-Deploy. Gehosteter Next-/TypeScript-Bau bestanden; 25 Umgebungsmetadaten vor/nach unverändert. Beide öffentlichen .co-Adressen zeigen denselben READY-Stand.
+- 34 anonyme Live-HTTP-Fälle bestanden: öffentliche Verzeichnisse, medizinische Filteradressen, Anmelde-/Registrierungsseiten sowie gesperrte private Formular-/API-Einstiege.
+- 28 reale Live-Browserfälle bestanden, jeweils sieben Fälle in Chromium/WebKit bei 393/1280px: Buffs drei Angebotsgruppen, Filter/Aufklappen, medizinische Locationauswahl, Markt-/Fahrzeugfilter mit tatsächlicher öffentlicher API und 400-Gegenprobe für ungültige Kategorien, ausgelieferte Firmenkategorien und geschützte Erstellungswege. Keine Produktivschreibvorgänge.
+
+Öffentliche Kategorieauswahlen zeigen nur Bereiche mit tatsächlich veröffentlichten Angeboten. Die neuen medizinischen Kategorien stehen in Anlage/Bearbeitung sofort bereit; bei leerem Bestand ist ihre Abwesenheit im öffentlichen Auswahlmenü beabsichtigt. Ein erster Liveprüflauf wartete fälschlich auf solche leeren Unterkategorieknöpfe. Der korrigierte Lauf prüft den sichtbaren Hauptbereich und die exakte neue Unterkategorie über die reale öffentliche Filter-API, einschließlich ungültiger Gegenprobe. Der folgende kombinierte Prozess endete nach den bestandenen Chromium-Fällen beim WebKit-Wechsel mit SIGTERM; die Ursache ist nicht belegt. Abschließende getrennte Chromium-/WebKit-Prozesse mit dem vorhandenen prozesslokalen GIO-TLS-Modul bestanden alle 28 Fälle, ohne Zertifikatsprüfung abzuschalten. Die Erstläufe und Diagnose bleiben erhalten; keine zusätzliche Produktänderung dafür.
+
+Veröffentlichungsbeleg: `/srv/cinegenius/handoffs/20261202-medical-offers/production/receipt.safe.json`. Geprüft sind öffentliche Browserwege und synthetische Schreib-/Rollenfälle, keine Anmeldung/Speicherung als Lena und keine physische native Installation. Die bestehende native Work-Rückkehrbegrenzung bleibt separat.
