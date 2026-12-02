@@ -2506,17 +2506,19 @@
     "parentRequired": "Godkänn först den tillhörande organisationen."
   },
   "SafetyMedical": {
-    "department": "Säkerhet och sjukvård",
-    "companyCategory": "Sjukvård och brandvakt",
+    "department": "Medicinskt team och säkerhet på inspelningen",
+    "companyCategory": "Medicinskt team och brandvakt",
     "servicesLabel": "Tjänster",
     "servicesHelp": "Välj de tjänster som erbjuds.",
     "qualificationNotice": "Kvalifikationer och intyg är uppgifter från leverantören om de inte uttryckligen är markerade som kontrollerade.",
     "services": {
-      "set-medical": "Sjukvård på inspelningsplatsen",
+      "set-medical": "Medicinskt team / Sjukvård på inspelningen",
       "emergency-medical": "Räddnings- och sjukvård",
       "occupational-medical": "Sjukvård på arbetsplatsen",
       "fire-watch": "Brandvakt och brandsäkerhetsvakt",
-      "fire-safety": "Stöd och rådgivning inom brandskydd"
+      "fire-safety": "Stöd och rådgivning inom brandskydd",
+      "set-doctor": "Läkare på inspelningsplatsen",
+      "medical-consulting": "Medicinsk rådgivning"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "AI",
       "drehbuch": "Manus och skrivande",
       "public-relations": "PR och kommunikation",
-      "sicherheit-sanitaetsdienst": "Säkerhet och sjukvård",
+      "sicherheit-sanitaetsdienst": "Medicinskt team och säkerhet på inspelningen",
       "catering-setverpflegung": "Catering / mat på inspelningsplatsen",
       "filmtiere-tiertraining": "Filmdjur och djurträning"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "Arbetsplatssjukvårdare",
         "r_550de11c2d96": "Brandvakt och brandsäkerhetsvakt",
         "r_427dc70aedd7": "Brandskyddsmedhjälpare",
-        "r_a3247768d472": "Brandskyddsansvarig"
+        "r_a3247768d472": "Brandskyddsansvarig",
+        "r_f4b88b991a38": "Inspelningsläkare",
+        "r_5b27b013e59d": "Paramedicinare"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Cateringansvarig",
@@ -11870,6 +11874,16 @@
           "masculine": "Brandskyddsansvarig",
           "feminine": "Brandskyddsansvarig",
           "neutral": "Brandskyddsansvarig"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Inspelningsläkare",
+          "feminine": "Inspelningsläkare",
+          "neutral": "Inspelningsläkare"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Paramedicinare",
+          "feminine": "Paramedicinare",
+          "neutral": "Paramedicinare"
         }
       },
       "catering-setverpflegung": {

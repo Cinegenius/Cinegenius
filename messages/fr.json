@@ -2506,17 +2506,19 @@
     "parentRequired": "Veuillez d’abord approuver l’organisation associée."
   },
   "SafetyMedical": {
-    "department": "Services de sécurité et médicaux",
-    "companyCategory": "Services médicaux et de sécurité incendie",
+    "department": "Équipe médicale et sécurité sur le tournage",
+    "companyCategory": "Équipe médicale et surveillance incendie",
     "servicesLabel": "Services",
     "servicesHelp": "Sélectionnez les services proposés.",
     "qualificationNotice": "Les qualifications et certificats sont auto-déclarés sauf indication explicite de vérification.",
     "services": {
-      "set-medical": "Définir le service médical",
+      "set-medical": "Équipe médicale / Secours sur le tournage",
       "emergency-medical": "Service médical d’urgence",
       "occupational-medical": "Service médical du travail",
       "fire-watch": "Surveillance incendie / veille sécurité incendie",
-      "fire-safety": "Support et conseil en sécurité incendie"
+      "fire-safety": "Support et conseil en sécurité incendie",
+      "set-doctor": "Service médical sur le tournage",
+      "medical-consulting": "Conseil médical spécialisé"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "IA & Technologie",
       "drehbuch": "Scénarisation",
       "public-relations": "Relations publiques",
-      "sicherheit-sanitaetsdienst": "Sécurité & Services médicaux",
+      "sicherheit-sanitaetsdienst": "Équipe médicale et sécurité sur le tournage",
       "catering-setverpflegung": "Restauration / Catering sur plateau",
       "filmtiere-tiertraining": "Animaux de cinéma & Dressage"
     },
@@ -6978,12 +6980,14 @@
         "r_041271a6a3ee": "Coordinateur promotions"
       },
       "sicherheit-sanitaetsdienst": {
-        "r_972d7ff7233a": "Médecin de plateau",
+        "r_972d7ff7233a": "Secouriste de plateau / Set Medic",
         "r_deefff77f871": "Technicien médical d’urgence",
         "r_63a9f32e6a72": "Secouriste en milieu professionnel",
         "r_550de11c2d96": "Veilleur incendie / Surveillance incendie",
         "r_427dc70aedd7": "Assistant sécurité incendie",
-        "r_a3247768d472": "Responsable sécurité incendie"
+        "r_a3247768d472": "Responsable sécurité incendie",
+        "r_f4b88b991a38": "Médecin de plateau",
+        "r_5b27b013e59d": "Personnel paramédical d’urgence"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Responsable restauration",
@@ -11842,9 +11846,9 @@
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": {
-          "masculine": "Médecin de plateau",
-          "feminine": "Médecin de plateau",
-          "neutral": "Médecin de plateau"
+          "masculine": "Secouriste de plateau / Set Medic",
+          "feminine": "Secouriste de plateau / Set Medic",
+          "neutral": "Secouriste de plateau / Set Medic"
         },
         "r_deefff77f871": {
           "masculine": "Technicien médical d’urgence",
@@ -11870,6 +11874,16 @@
           "masculine": "Responsable sécurité incendie",
           "feminine": "Responsable sécurité incendie",
           "neutral": "Responsable sécurité incendie"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Médecin de plateau",
+          "feminine": "Médecin de plateau",
+          "neutral": "Médecin de plateau"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Professionnel paramédical d’urgence",
+          "feminine": "Professionnelle paramédicale d’urgence",
+          "neutral": "Personnel paramédical d’urgence"
         }
       },
       "catering-setverpflegung": {

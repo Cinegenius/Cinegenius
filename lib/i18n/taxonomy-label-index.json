@@ -1891,5 +1891,16 @@
   "Gastronomie": "menu.locGastronomy",
   "Studio": "menu.locFilmStudio",
   "Speziallocation": "menu.locSpecial",
-  "Untertitelungsservice": "CompanyDirections.categories.untertitelung"
+  "Untertitelungsservice": "CompanyDirections.categories.untertitelung",
+  "Medical Team & Set-Sicherheit": "Taxonomy.departments.sicherheit-sanitaetsdienst",
+  "Medical Team & Brandwache": "SafetyMedical.companyCategory",
+  "Arzt/Ärztin am Set": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_f4b88b991a38",
+  "Arzt am Set": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_f4b88b991a38",
+  "Ärztin am Set": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_f4b88b991a38",
+  "Ärztlicher Dienst am Set": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_f4b88b991a38",
+  "Set-Ärztin": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_f4b88b991a38",
+  "Notfallsanitäter/in": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_5b27b013e59d",
+  "Notfallsanitäter": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_5b27b013e59d",
+  "Notfallsanitäterin": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_5b27b013e59d",
+  "Notfallsanitätsfachkraft": "Taxonomy.roles.sicherheit-sanitaetsdienst.r_5b27b013e59d"
 }

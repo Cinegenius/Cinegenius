@@ -2506,17 +2506,19 @@
     "parentRequired": "Please approve the associated organization first."
   },
   "SafetyMedical": {
-    "department": "Safety & Medical Services",
-    "companyCategory": "Medical & Fire Safety Services",
+    "department": "Medical Team & Set Safety",
+    "companyCategory": "Medical Team & Fire Watch",
     "servicesLabel": "Services",
     "servicesHelp": "Select the services offered.",
     "qualificationNotice": "Qualifications and certificates are self-reported unless explicitly marked as verified.",
     "services": {
-      "set-medical": "Set medical service",
+      "set-medical": "Medical Team / Set Medics",
       "emergency-medical": "Emergency medical service",
       "occupational-medical": "Occupational medical service",
       "fire-watch": "Fire watch / fire safety watch",
-      "fire-safety": "Fire safety support and consulting"
+      "fire-safety": "Fire safety support and consulting",
+      "set-doctor": "On-set medical doctor",
+      "medical-consulting": "Medical advisory services"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "AI & Technology",
       "drehbuch": "Writing",
       "public-relations": "Public Relations",
-      "sicherheit-sanitaetsdienst": "Safety & Medical Services",
+      "sicherheit-sanitaetsdienst": "Medical Team & Set Safety",
       "catering-setverpflegung": "Catering / Set Catering",
       "filmtiere-tiertraining": "Film Animals & Animal Training"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "Occupational First Aid Medic",
         "r_550de11c2d96": "Fire Watch / Fire Safety Watch",
         "r_427dc70aedd7": "Fire Safety Assistant",
-        "r_a3247768d472": "Fire Safety Officer"
+        "r_a3247768d472": "Fire Safety Officer",
+        "r_f4b88b991a38": "Set Doctor",
+        "r_5b27b013e59d": "Emergency Paramedic"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Catering Manager",
@@ -11870,6 +11874,16 @@
           "masculine": "Fire Safety Officer",
           "feminine": "Fire Safety Officer",
           "neutral": "Fire Safety Officer"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Set Doctor",
+          "feminine": "Set Doctor",
+          "neutral": "Set Doctor"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Emergency Paramedic",
+          "feminine": "Emergency Paramedic",
+          "neutral": "Emergency Paramedic"
         }
       },
       "catering-setverpflegung": {

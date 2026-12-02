@@ -2506,17 +2506,19 @@
     "parentRequired": "Najpierw zatwierdź powiązaną organizację."
   },
   "SafetyMedical": {
-    "department": "Usługi bezpieczeństwa i medyczne",
-    "companyCategory": "Usługi medyczne i przeciwpożarowe",
+    "department": "Zespół medyczny i bezpieczeństwo na planie",
+    "companyCategory": "Zespół medyczny i ochrona przeciwpożarowa",
     "servicesLabel": "Usługi",
     "servicesHelp": "Wybierz oferowane usługi.",
     "qualificationNotice": "Kwalifikacje i certyfikaty są zgłaszane przez użytkownika, chyba że wyraźnie oznaczono je jako zweryfikowane.",
     "services": {
-      "set-medical": "Ustaw usługę medyczną",
+      "set-medical": "Zespół medyczny / Zabezpieczenie medyczne planu",
       "emergency-medical": "Pogotowie medyczne",
       "occupational-medical": "Medycyna pracy",
       "fire-watch": "Nadzór przeciwpożarowy",
-      "fire-safety": "Wsparcie i doradztwo w zakresie bezpieczeństwa pożarowego"
+      "fire-safety": "Wsparcie i doradztwo w zakresie bezpieczeństwa pożarowego",
+      "set-doctor": "Opieka lekarska na planie",
+      "medical-consulting": "Specjalistyczne doradztwo medyczne"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "Sztuczna inteligencja i technologia",
       "drehbuch": "Scenariusz",
       "public-relations": "Public Relations",
-      "sicherheit-sanitaetsdienst": "Bezpieczeństwo i służby medyczne",
+      "sicherheit-sanitaetsdienst": "Zespół medyczny i bezpieczeństwo na planie",
       "catering-setverpflegung": "Catering / Catering na planie",
       "filmtiere-tiertraining": "Zwierzęta filmowe i tresura zwierząt"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "Ratownik pierwszej pomocy w pracy",
         "r_550de11c2d96": "Strażak / Osoba nadzorująca bezpieczeństwo pożarowe",
         "r_427dc70aedd7": "Asystent ds. bezpieczeństwa pożarowego",
-        "r_a3247768d472": "Inspektor ds. bezpieczeństwa pożarowego"
+        "r_a3247768d472": "Inspektor ds. bezpieczeństwa pożarowego",
+        "r_f4b88b991a38": "Lekarz/lekarka na planie",
+        "r_5b27b013e59d": "Paramedyk/paramedyczka"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Kierownik cateringu",
@@ -11870,6 +11874,16 @@
           "masculine": "Inspektor ds. bezpieczeństwa pożarowego",
           "feminine": "Inspektorka ds. bezpieczeństwa pożarowego",
           "neutral": "Inspektor/ka ds. bezpieczeństwa pożarowego"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Lekarz na planie",
+          "feminine": "Lekarka na planie",
+          "neutral": "Personel lekarski na planie"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Paramedyk",
+          "feminine": "Paramedyczka",
+          "neutral": "Personel paramedyczny"
         }
       },
       "catering-setverpflegung": {

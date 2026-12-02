@@ -1056,6 +1056,8 @@
       "Set-Sanitäter/in / Set Medic": "roles.sicherheit-sanitaetsdienst.r_972d7ff7233a",
       "Rettungssanitäter/in": "roles.sicherheit-sanitaetsdienst.r_deefff77f871",
       "Betriebssanitäter/in": "roles.sicherheit-sanitaetsdienst.r_63a9f32e6a72",
+      "Arzt/Ärztin am Set": "roles.sicherheit-sanitaetsdienst.r_f4b88b991a38",
+      "Notfallsanitäter/in": "roles.sicherheit-sanitaetsdienst.r_5b27b013e59d",
       "Brandwache / Brandsicherheitswache": "roles.sicherheit-sanitaetsdienst.r_550de11c2d96",
       "Brandschutzhelfer/in": "roles.sicherheit-sanitaetsdienst.r_427dc70aedd7",
       "Brandschutzbeauftragte/r": "roles.sicherheit-sanitaetsdienst.r_a3247768d472"

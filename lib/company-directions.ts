@@ -23,7 +23,7 @@ export const ADDITIONAL_COMPANY_DIRECTIONS = [
 
 // Search-only vocabulary: it never classifies a company's free-text services.
 export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[]>> = {
-  "sanitaetsdienst-brandschutz": ["Set Medic", "Sanitaetsdienst", "Brandwache", "Brandschutz", "fire watch", "fire safety"],
+  "sanitaetsdienst-brandschutz": ["Medical Team", "Medical-Team", "Medical Services", "Set Medic", "Setmedic", "Set-Medic", "Set-Arzt", "Set-Ärztin", "Set Doctor", "Notfallsanitäter", "Notfallsanitäterin", "Sanitätsdienst", "Sanitaetsdienst", "Medizinische Fachberatung", "Brandwache", "Brandschutz", "fire watch", "fire safety", "equipe médica", "equipo médico", "équipe médicale"],
   requisite: ["Requisitenverleih", "Requisitenfundus", "Fundus", "props", "prop rental", "prop house", "locação de objetos", "acervo de objetos", "utilería", "renta de utilería", "accessoires", "location d’accessoires"],
   kostumfundus: ["Kostümverleih", "Fundus", "wardrobe rental", "locação de figurinos", "acervo de figurinos", "renta de vestuario", "location de costumes"],
   produktionsservice: ["production service", "fixer", "produção executiva", "servicios de producción", "production exécutive"],

@@ -3000,17 +3000,19 @@
     "verificationAlreadyRequested": "既にリクエストが送信されています。"
   },
   "SafetyMedical": {
-    "department": "安全・医療サービス",
-    "companyCategory": "医療・消防安全サービス",
+    "department": "医療チーム・撮影現場の安全",
+    "companyCategory": "医療チーム・消防警備",
     "servicesLabel": "サービス",
     "servicesHelp": "提供されるサービスを選択してください。",
     "qualificationNotice": "資格および証明書は、明示的に検証済みと表示されていない限り自己申告です。",
     "services": {
-      "set-medical": "医療サービスを設定",
+      "set-medical": "医療チーム・撮影現場の医療サポート",
       "emergency-medical": "緊急医療サービス",
       "occupational-medical": "産業医療サービス",
       "fire-watch": "消防監視／火災安全監視",
-      "fire-safety": "火災安全支援およびコンサルティング"
+      "fire-safety": "火災安全支援およびコンサルティング",
+      "set-doctor": "撮影現場での医師による対応",
+      "medical-consulting": "医療専門アドバイス"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "AI・テクノロジー",
       "drehbuch": "脚本",
       "public-relations": "広報",
-      "sicherheit-sanitaetsdienst": "安全・医療サービス",
+      "sicherheit-sanitaetsdienst": "医療チーム・撮影現場の安全",
       "catering-setverpflegung": "ケータリング・セットケータリング",
       "filmtiere-tiertraining": "映画用動物・動物訓練"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "職場応急処置メディック",
         "r_550de11c2d96": "火災監視 / 火災安全監視",
         "r_427dc70aedd7": "火災安全アシスタント",
-        "r_a3247768d472": "火災安全責任者"
+        "r_a3247768d472": "火災安全責任者",
+        "r_f4b88b991a38": "撮影現場の医師",
+        "r_5b27b013e59d": "パラメディック（救急医療担当）"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "ケータリングマネージャー",
@@ -11870,6 +11874,16 @@
           "masculine": "火災安全責任者",
           "feminine": "火災安全責任者",
           "neutral": "火災安全責任者"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "撮影現場の医師",
+          "feminine": "撮影現場の医師",
+          "neutral": "撮影現場の医師"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "パラメディック（救急医療担当）",
+          "feminine": "パラメディック（救急医療担当）",
+          "neutral": "パラメディック（救急医療担当）"
         }
       },
       "catering-setverpflegung": {

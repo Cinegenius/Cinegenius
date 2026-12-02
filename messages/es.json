@@ -2506,17 +2506,19 @@
     "parentRequired": "Primero aprueba la organización correspondiente."
   },
   "SafetyMedical": {
-    "department": "Seguridad y servicios médicos",
-    "companyCategory": "Servicios médicos y protección contra incendios",
+    "department": "Equipo médico y seguridad en rodaje",
+    "companyCategory": "Equipo médico y vigilancia contra incendios",
     "servicesLabel": "Servicios",
     "servicesHelp": "Selecciona los servicios ofrecidos.",
     "qualificationNotice": "Las cualificaciones y certificados son datos declarados por el proveedor, salvo que estén marcados expresamente como verificados.",
     "services": {
-      "set-medical": "Servicio sanitario en rodaje",
+      "set-medical": "Equipo médico / Asistencia sanitaria en rodaje",
       "emergency-medical": "Servicio de emergencias y asistencia sanitaria",
       "occupational-medical": "Servicio sanitario de empresa",
       "fire-watch": "Vigilancia de incendios",
-      "fire-safety": "Apoyo y asesoramiento en protección contra incendios"
+      "fire-safety": "Apoyo y asesoramiento en protección contra incendios",
+      "set-doctor": "Servicio médico en rodaje",
+      "medical-consulting": "Asesoramiento médico especializado"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "IA & Tecnología",
       "drehbuch": "Guion",
       "public-relations": "Relaciones públicas",
-      "sicherheit-sanitaetsdienst": "Seguridad y servicios médicos",
+      "sicherheit-sanitaetsdienst": "Equipo médico y seguridad en rodaje",
       "catering-setverpflegung": "Catering de rodaje",
       "filmtiere-tiertraining": "Animales de cine y adiestramiento"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "Sanitario/a de empresa",
         "r_550de11c2d96": "Vigilancia de incendios",
         "r_427dc70aedd7": "Auxiliar de protección contra incendios",
-        "r_a3247768d472": "Responsable de protección contra incendios"
+        "r_a3247768d472": "Responsable de protección contra incendios",
+        "r_f4b88b991a38": "Médico/a de rodaje",
+        "r_5b27b013e59d": "Paramédico/a de emergencias"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Responsable de catering",
@@ -11870,6 +11874,16 @@
           "masculine": "Responsable de protección contra incendios",
           "feminine": "Responsable de protección contra incendios",
           "neutral": "Responsable de protección contra incendios"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Médico de rodaje",
+          "feminine": "Médica de rodaje",
+          "neutral": "Personal médico de rodaje"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Paramédico de emergencias",
+          "feminine": "Paramédica de emergencias",
+          "neutral": "Personal paramédico de emergencias"
         }
       },
       "catering-setverpflegung": {

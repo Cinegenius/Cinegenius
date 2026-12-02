@@ -2506,17 +2506,19 @@
     "parentRequired": "请先批准关联组织。"
   },
   "SafetyMedical": {
-    "department": "安全与医疗服务",
-    "companyCategory": "医疗与消防安全服务",
+    "department": "医疗团队与片场安全",
+    "companyCategory": "医疗团队与消防值守",
     "servicesLabel": "服务",
     "servicesHelp": "选择提供的服务。",
     "qualificationNotice": "资格和证书为自我报告，除非明确标注为已验证。",
     "services": {
-      "set-medical": "设置医疗服务",
+      "set-medical": "医疗团队 / 片场医疗保障",
       "emergency-medical": "急救医疗服务",
       "occupational-medical": "职业医疗服务",
       "fire-watch": "消防巡查 / 消防安全巡查",
-      "fire-safety": "消防安全支持与咨询"
+      "fire-safety": "消防安全支持与咨询",
+      "set-doctor": "片场医生服务",
+      "medical-consulting": "医疗专业顾问服务"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "人工智能与技术",
       "drehbuch": "编剧",
       "public-relations": "公共关系",
-      "sicherheit-sanitaetsdienst": "安全与医疗服务",
+      "sicherheit-sanitaetsdienst": "医疗团队与片场安全",
       "catering-setverpflegung": "餐饮 / 片场餐饮",
       "filmtiere-tiertraining": "影视动物与动物训练"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "职业急救医护员",
         "r_550de11c2d96": "消防巡查员",
         "r_427dc70aedd7": "消防助理",
-        "r_a3247768d472": "消防官"
+        "r_a3247768d472": "消防官",
+        "r_f4b88b991a38": "片场医生",
+        "r_5b27b013e59d": "急救医疗人员"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "餐饮经理",
@@ -11870,6 +11874,16 @@
           "masculine": "消防官",
           "feminine": "消防官",
           "neutral": "消防官"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "片场医生",
+          "feminine": "片场医生",
+          "neutral": "片场医生"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "急救医疗人员",
+          "feminine": "急救医疗人员",
+          "neutral": "急救医疗人员"
         }
       },
       "catering-setverpflegung": {

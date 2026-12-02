@@ -25,7 +25,7 @@ import { taxonomyLabel } from "@/lib/departments";
 import { COMPANY_CATEGORY_BY_ID } from "@/lib/companyCategories";
 import { AnimalCompanySummary } from "@/components/AnimalCompanyFields";
 import { normalizeAnimalCompanyDetails, isAnimalCompany, animalCategoryLabel } from "@/lib/animal-taxonomy";
-import { safetyMedicalCompanyCategoryLabel } from "@/lib/safety-medical-taxonomy";
+import { safetyMedicalCompanyCategoryLabel, safetyMedicalCompanyServiceLabel } from "@/lib/safety-medical-taxonomy";
 import { CATERING_COMPANY_CATEGORY, normalizeCateringCompanyDetails } from "@/lib/catering-taxonomy";
 import {
   EQUIPMENT_CATEGORY_BY_ID, CONDITION_LABELS, CONDITION_COLORS, SERVICE_TYPE_BY_ID,
@@ -832,7 +832,7 @@ export default function CompanyDetail({
                 <div className="flex flex-wrap gap-1.5">
                   {company.services.map((s) => (
                     <span key={s} className="px-2.5 py-1 bg-bg-secondary border border-border text-xs text-text-secondary rounded-full">
-                      {s}
+                      {safetyMedicalCompanyServiceLabel(s, safetyMedical)}
                     </span>
                   ))}
                 </div>

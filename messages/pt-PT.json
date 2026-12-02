@@ -2506,17 +2506,19 @@
     "parentRequired": "Por favor, aprove primeiro a organização associada."
   },
   "SafetyMedical": {
-    "department": "Serviços de Segurança e Médicos",
-    "companyCategory": "Serviços Médicos e de Segurança Contra Incêndios",
+    "department": "Equipa médica e segurança no plateau",
+    "companyCategory": "Equipa médica e vigilância contra incêndios",
     "servicesLabel": "Serviços",
     "servicesHelp": "Selecione os serviços oferecidos.",
     "qualificationNotice": "As qualificações e certificados são auto-declarados, salvo indicação explícita de verificação.",
     "services": {
-      "set-medical": "Definir serviço médico",
+      "set-medical": "Equipa médica / Assistência médica nas filmagens",
       "emergency-medical": "Serviço médico de emergência",
       "occupational-medical": "Serviço médico ocupacional",
       "fire-watch": "Vigilância contra incêndios / vigilância de segurança contra incêndios",
-      "fire-safety": "Apoio e consultoria em segurança contra incêndios"
+      "fire-safety": "Apoio e consultoria em segurança contra incêndios",
+      "set-doctor": "Serviço médico nas filmagens",
+      "medical-consulting": "Consultoria médica especializada"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "IA e Tecnologia",
       "drehbuch": "Argumento",
       "public-relations": "Relações Públicas",
-      "sicherheit-sanitaetsdienst": "Segurança e Serviços Médicos",
+      "sicherheit-sanitaetsdienst": "Equipa médica e segurança no plateau",
       "catering-setverpflegung": "Catering / Catering de Set",
       "filmtiere-tiertraining": "Animais de Filme e Treino Animal"
     },
@@ -6978,12 +6980,14 @@
         "r_041271a6a3ee": "Coordenador de Promoções"
       },
       "sicherheit-sanitaetsdienst": {
-        "r_972d7ff7233a": "Médico de Set",
+        "r_972d7ff7233a": "Socorrista de rodagem / Set Medic",
         "r_deefff77f871": "Técnico de Emergência Médica",
-        "r_63a9f32e6a72": "Médico de Primeiros Socorros Ocupacionais",
+        "r_63a9f32e6a72": "Socorrista no local de trabalho",
         "r_550de11c2d96": "Vigilante de Incêndios / Segurança Contra Incêndios",
         "r_427dc70aedd7": "Assistente de Segurança Contra Incêndios",
-        "r_a3247768d472": "Responsável de Segurança Contra Incêndios"
+        "r_a3247768d472": "Responsável de Segurança Contra Incêndios",
+        "r_f4b88b991a38": "Médico/a de rodagem",
+        "r_5b27b013e59d": "Paramédico/a de emergência"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Gestor de Catering",
@@ -11842,9 +11846,9 @@
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": {
-          "masculine": "Médico de Set",
-          "feminine": "Médica de Set",
-          "neutral": "Médico/a de Set"
+          "masculine": "Socorrista de rodagem / Set Medic",
+          "feminine": "Socorrista de rodagem / Set Medic",
+          "neutral": "Socorrista de rodagem / Set Medic"
         },
         "r_deefff77f871": {
           "masculine": "Técnico de Emergência Médica",
@@ -11852,9 +11856,9 @@
           "neutral": "Técnico/a de Emergência Médica"
         },
         "r_63a9f32e6a72": {
-          "masculine": "Médico de Primeiros Socorros Ocupacionais",
-          "feminine": "Médica de Primeiros Socorros Ocupacionais",
-          "neutral": "Médico/a de Primeiros Socorros Ocupacionais"
+          "masculine": "Socorrista no local de trabalho",
+          "feminine": "Socorrista no local de trabalho",
+          "neutral": "Socorrista no local de trabalho"
         },
         "r_550de11c2d96": {
           "masculine": "Vigilante de Incêndios / Segurança Contra Incêndios",
@@ -11870,6 +11874,16 @@
           "masculine": "Responsável de Segurança Contra Incêndios",
           "feminine": "Responsável de Segurança Contra Incêndios",
           "neutral": "Responsável de Segurança Contra Incêndios"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Médico de rodagem",
+          "feminine": "Médica de rodagem",
+          "neutral": "Pessoal médico de rodagem"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Paramédico de emergência",
+          "feminine": "Paramédica de emergência",
+          "neutral": "Pessoal paramédico de emergência"
         }
       },
       "catering-setverpflegung": {

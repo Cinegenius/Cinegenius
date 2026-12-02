@@ -2506,17 +2506,19 @@
     "parentRequired": "관련 조직을 먼저 승인하세요."
   },
   "SafetyMedical": {
-    "department": "안전 및 의료 서비스",
-    "companyCategory": "의료 및 화재 안전 서비스",
+    "department": "의료팀 및 촬영장 안전",
+    "companyCategory": "의료팀 및 화재 감시",
     "servicesLabel": "서비스",
     "servicesHelp": "제공하는 서비스를 선택하세요.",
     "qualificationNotice": "자격 및 증명서는 명시적으로 검증됨으로 표시되지 않는 한 자가 신고입니다.",
     "services": {
-      "set-medical": "의료 서비스 설정",
+      "set-medical": "의료팀 / 촬영장 의료 지원",
       "emergency-medical": "응급 의료 서비스",
       "occupational-medical": "산업 의료 서비스",
       "fire-watch": "화재 감시 / 화재 안전 감시",
-      "fire-safety": "화재 안전 지원 및 컨설팅"
+      "fire-safety": "화재 안전 지원 및 컨설팅",
+      "set-doctor": "촬영장 의사 지원",
+      "medical-consulting": "의료 전문 자문"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "AI 및 기술",
       "drehbuch": "각본",
       "public-relations": "홍보",
-      "sicherheit-sanitaetsdienst": "안전 및 의료 서비스",
+      "sicherheit-sanitaetsdienst": "의료팀 및 촬영장 안전",
       "catering-setverpflegung": "케이터링 / 세트 케이터링",
       "filmtiere-tiertraining": "영화 동물 및 동물 훈련"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "산업 응급 처치 메딕",
         "r_550de11c2d96": "화재 감시 / 화재 안전 감시",
         "r_427dc70aedd7": "화재 안전 보조",
-        "r_a3247768d472": "화재 안전 책임자"
+        "r_a3247768d472": "화재 안전 책임자",
+        "r_f4b88b991a38": "촬영장 의사",
+        "r_5b27b013e59d": "응급의료 담당자"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "케이터링 매니저",
@@ -11870,6 +11874,16 @@
           "masculine": "화재 안전 책임자",
           "feminine": "화재 안전 책임자",
           "neutral": "화재 안전 책임자"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "촬영장 의사",
+          "feminine": "촬영장 의사",
+          "neutral": "촬영장 의사"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "응급의료 담당자",
+          "feminine": "응급의료 담당자",
+          "neutral": "응급의료 담당자"
         }
       },
       "catering-setverpflegung": {

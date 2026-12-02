@@ -38,7 +38,7 @@ import CompanyLogo from "@/components/CompanyLogo";
 import CateringCompanyFields from "@/components/CateringCompanyFields";
 import { CATERING_COMPANY_CATEGORY, EMPTY_CATERING_COMPANY_DETAILS, normalizeCateringCompanyDetails, type CateringCompanyDetails } from "@/lib/catering-taxonomy";
 import SafetyMedicalServiceFields from "@/components/SafetyMedicalServiceFields";
-import { SAFETY_MEDICAL_COMPANY_CATEGORY_ID, safetyMedicalCompanyCategoryLabel } from "@/lib/safety-medical-taxonomy";
+import { SAFETY_MEDICAL_COMPANY_CATEGORY_ID, safetyMedicalCompanyCategoryLabel, safetyMedicalCompanyServiceLabel } from "@/lib/safety-medical-taxonomy";
 import { taxonomyLabel } from "@/lib/departments";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 
@@ -992,7 +992,7 @@ export default function CompanySetupPage() {
                     <div className="flex flex-wrap gap-1.5">
                       {services.map((s) => (
                         <span key={s} className="flex items-center gap-1 px-2.5 py-1 bg-bg-elevated border border-border text-xs text-text-secondary rounded-full">
-                          {s}
+                          {safetyMedicalCompanyServiceLabel(s, safetyMedical)}
                           <button type="button" onClick={() => setServices((prev) => prev.filter((x) => x !== s))} className="hover:text-crimson-light ml-0.5">
                             <X size={10} />
                           </button>

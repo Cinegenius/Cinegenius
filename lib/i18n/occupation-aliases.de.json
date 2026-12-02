@@ -3702,6 +3702,17 @@
       "Betriebssanitäter",
       "Betriebssanitäterin"
     ],
+    "Arzt/Ärztin am Set": [
+      "Arzt am Set",
+      "Ärztin am Set",
+      "Ärztlicher Dienst am Set",
+      "Set-Ärztin"
+    ],
+    "Notfallsanitäter/in": [
+      "Notfallsanitäter",
+      "Notfallsanitäterin",
+      "Notfallsanitätsfachkraft"
+    ],
     "Brandwache / Brandsicherheitswache": [],
     "Brandschutzhelfer/in": [
       "Brandschutzassistenz",

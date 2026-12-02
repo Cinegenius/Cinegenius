@@ -2506,17 +2506,19 @@
     "parentRequired": "Először hagyja jóvá a kapcsolódó szervezetet."
   },
   "SafetyMedical": {
-    "department": "Biztonság és egészségügyi szolgálat",
-    "companyCategory": "Egészségügyi és tűzvédelmi szolgáltatások",
+    "department": "Egészségügyi csapat és forgatási biztonság",
+    "companyCategory": "Egészségügyi csapat és tűzőrség",
     "servicesLabel": "Szolgáltatások",
     "servicesHelp": "Válaszd ki a kínált szolgáltatásokat.",
     "qualificationNotice": "A képesítéseket és igazolásokat a szolgáltató adja meg, kivéve ha kifejezetten ellenőrzöttként vannak jelölve.",
     "services": {
-      "set-medical": "Forgatási egészségügyi szolgálat",
+      "set-medical": "Egészségügyi csapat / Forgatási egészségügyi ellátás",
       "emergency-medical": "Mentő- és egészségügyi szolgálat",
       "occupational-medical": "Üzemi egészségügyi szolgálat",
       "fire-watch": "Tűzőrség",
-      "fire-safety": "Tűzvédelmi támogatás és tanácsadás"
+      "fire-safety": "Tűzvédelmi támogatás és tanácsadás",
+      "set-doctor": "Orvosi szolgálat a forgatáson",
+      "medical-consulting": "Orvosszakmai tanácsadás"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "AI & Technológia",
       "drehbuch": "Forgatókönyv",
       "public-relations": "Public relations",
-      "sicherheit-sanitaetsdienst": "Biztonság és egészségügyi szolgálat",
+      "sicherheit-sanitaetsdienst": "Egészségügyi csapat és forgatási biztonság",
       "catering-setverpflegung": "Forgatási catering",
       "filmtiere-tiertraining": "Filmes állatok és állatkiképzés"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "Üzemi elsősegélynyújtó",
         "r_550de11c2d96": "Tűzőrség",
         "r_427dc70aedd7": "Tűzvédelmi segítő",
-        "r_a3247768d472": "Tűzvédelmi megbízott"
+        "r_a3247768d472": "Tűzvédelmi megbízott",
+        "r_f4b88b991a38": "Forgatási orvos",
+        "r_5b27b013e59d": "Sürgősségi egészségügyi szakember"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Cateringvezető",
@@ -11870,6 +11874,16 @@
           "masculine": "Tűzvédelmi megbízott",
           "feminine": "Tűzvédelmi megbízott",
           "neutral": "Tűzvédelmi megbízott"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Forgatási orvos",
+          "feminine": "Forgatási orvosnő",
+          "neutral": "Forgatási orvosi személyzet"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Sürgősségi egészségügyi szakember",
+          "feminine": "Sürgősségi egészségügyi szakember",
+          "neutral": "Sürgősségi egészségügyi szakember"
         }
       },
       "catering-setverpflegung": {

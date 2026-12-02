@@ -2506,17 +2506,19 @@
     "parentRequired": "Bitte zuerst die zugehörige Organisation freigeben."
   },
   "SafetyMedical": {
-    "department": "Sicherheit & Sanitätsdienst",
-    "companyCategory": "Sanitätsdienst & Brandwache",
+    "department": "Medical Team & Set-Sicherheit",
+    "companyCategory": "Medical Team & Brandwache",
     "servicesLabel": "Leistungen",
     "servicesHelp": "Wähle die angebotenen Leistungen aus.",
     "qualificationNotice": "Qualifikationen und Nachweise sind Angaben des Anbieters, sofern sie nicht ausdrücklich als geprüft gekennzeichnet sind.",
     "services": {
-      "set-medical": "Set-Sanitätsdienst",
+      "set-medical": "Medical Team / Set-Sanitätsdienst",
       "emergency-medical": "Rettungs- und Sanitätsdienst",
       "occupational-medical": "Betriebssanitätsdienst",
       "fire-watch": "Brandwache / Brandsicherheitswache",
-      "fire-safety": "Brandschutzunterstützung und -beratung"
+      "fire-safety": "Brandschutzunterstützung und -beratung",
+      "set-doctor": "Ärztlicher Dienst am Set",
+      "medical-consulting": "Medizinische Fachberatung"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "KI & AI",
       "drehbuch": "Drehbuch & Schreiben",
       "public-relations": "Public Relations",
-      "sicherheit-sanitaetsdienst": "Sicherheit & Sanitätsdienst",
+      "sicherheit-sanitaetsdienst": "Medical Team & Set-Sicherheit",
       "catering-setverpflegung": "Catering / Setverpflegung",
       "filmtiere-tiertraining": "Filmtiere & Tiertraining"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "Betriebssanitäter*in",
         "r_550de11c2d96": "Brandwache / Brandsicherheitswache",
         "r_427dc70aedd7": "Brandschutzhelfer*in",
-        "r_a3247768d472": "Brandschutzbeauftragte/r"
+        "r_a3247768d472": "Brandschutzbeauftragte/r",
+        "r_f4b88b991a38": "Set-Arzt / Set-Ärztin",
+        "r_5b27b013e59d": "Notfallsanitäter/in"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Catering-Leitung",
@@ -11870,6 +11874,16 @@
           "masculine": "Brandschutzbeauftragter",
           "feminine": "Brandschutzbeauftragte",
           "neutral": "Brandschutzbeauftragte/r"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Arzt am Set",
+          "feminine": "Ärztin am Set",
+          "neutral": "Ärztlicher Dienst am Set"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Notfallsanitäter",
+          "feminine": "Notfallsanitäterin",
+          "neutral": "Notfallsanitätsfachkraft"
         }
       },
       "catering-setverpflegung": {

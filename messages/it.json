@@ -2506,17 +2506,19 @@
     "parentRequired": "Approva prima l’organizzazione associata."
   },
   "SafetyMedical": {
-    "department": "Sicurezza e servizio sanitario",
-    "companyCategory": "Servizi sanitari e antincendio",
+    "department": "Team medico e sicurezza sul set",
+    "companyCategory": "Team medico e sorveglianza antincendio",
     "servicesLabel": "Servizi",
     "servicesHelp": "Seleziona i servizi offerti.",
     "qualificationNotice": "Qualifiche e certificati sono dichiarati dal fornitore, salvo quando sono espressamente indicati come verificati.",
     "services": {
-      "set-medical": "Servizio sanitario sul set",
+      "set-medical": "Team medico / Assistenza sanitaria sul set",
       "emergency-medical": "Servizio di emergenza e soccorso",
       "occupational-medical": "Servizio sanitario aziendale",
       "fire-watch": "Sorveglianza antincendio",
-      "fire-safety": "Supporto e consulenza antincendio"
+      "fire-safety": "Supporto e consulenza antincendio",
+      "set-doctor": "Servizio medico sul set",
+      "medical-consulting": "Consulenza medica specialistica"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "IA & Tecnologia",
       "drehbuch": "Sceneggiatura",
       "public-relations": "Relazioni pubbliche",
-      "sicherheit-sanitaetsdienst": "Sicurezza e servizio sanitario",
+      "sicherheit-sanitaetsdienst": "Team medico e sicurezza sul set",
       "catering-setverpflegung": "Catering sul set",
       "filmtiere-tiertraining": "Animali per il cinema e addestramento"
     },
@@ -6983,7 +6985,9 @@
         "r_63a9f32e6a72": "Addetto/a al primo soccorso aziendale",
         "r_550de11c2d96": "Sorveglianza antincendio",
         "r_427dc70aedd7": "Addetto/a antincendio",
-        "r_a3247768d472": "Responsabile antincendio"
+        "r_a3247768d472": "Responsabile antincendio",
+        "r_f4b88b991a38": "Medico/medica sul set",
+        "r_5b27b013e59d": "Paramedico/a di emergenza"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Responsabile del catering",
@@ -11870,6 +11874,16 @@
           "masculine": "Responsabile antincendio",
           "feminine": "Responsabile antincendio",
           "neutral": "Responsabile antincendio"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Medico sul set",
+          "feminine": "Medica sul set",
+          "neutral": "Personale medico sul set"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Paramedico di emergenza",
+          "feminine": "Paramedica di emergenza",
+          "neutral": "Personale paramedico di emergenza"
         }
       },
       "catering-setverpflegung": {

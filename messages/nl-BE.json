@@ -2506,17 +2506,19 @@
     "parentRequired": "Keur eerst de bijbehorende organisatie goed."
   },
   "SafetyMedical": {
-    "department": "Veiligheid en medische hulp",
-    "companyCategory": "Medische hulp en brandwacht",
+    "department": "Medisch team en veiligheid op de set",
+    "companyCategory": "Medisch team en brandwacht",
     "servicesLabel": "Diensten",
     "servicesHelp": "Kies de aangeboden diensten.",
     "qualificationNotice": "Kwalificaties en bewijzen zijn opgaven van de aanbieder, tenzij ze uitdrukkelijk als gecontroleerd zijn gemarkeerd.",
     "services": {
-      "set-medical": "Medische hulp op de set",
+      "set-medical": "Medisch team / Medische hulp op de set",
       "emergency-medical": "Reddings- en medische hulpdienst",
       "occupational-medical": "Bedrijfsgeneeskundige hulpdienst",
       "fire-watch": "Brandwacht / brandveiligheidswacht",
-      "fire-safety": "Ondersteuning en advies bij brandveiligheid"
+      "fire-safety": "Ondersteuning en advies bij brandveiligheid",
+      "set-doctor": "Arts op de set",
+      "medical-consulting": "Medisch advies"
     }
   },
   "OrganizationAccess": {
@@ -5987,7 +5989,7 @@
       "ki": "AI",
       "drehbuch": "Scenario en schrijven",
       "public-relations": "Public relations",
-      "sicherheit-sanitaetsdienst": "Veiligheid en medische hulp",
+      "sicherheit-sanitaetsdienst": "Medisch team en veiligheid op de set",
       "catering-setverpflegung": "Catering en setverzorging",
       "filmtiere-tiertraining": "Filmdieren en dierentraining"
     },
@@ -6978,12 +6980,14 @@
         "r_041271a6a3ee": "Promotiecoördinator"
       },
       "sicherheit-sanitaetsdienst": {
-        "r_972d7ff7233a": "Setmedicus / set medic",
+        "r_972d7ff7233a": "Set medic / medische hulpverlener",
         "r_deefff77f871": "Ambulancehulpverlener",
         "r_63a9f32e6a72": "Bedrijfshulpverlener medische zorg",
         "r_550de11c2d96": "Brandwacht / brandveiligheidswacht",
         "r_427dc70aedd7": "Brandveiligheidshulpverlener",
-        "r_a3247768d472": "Brandveiligheidsfunctionaris"
+        "r_a3247768d472": "Brandveiligheidsfunctionaris",
+        "r_f4b88b991a38": "Setarts",
+        "r_5b27b013e59d": "Paramedicus"
       },
       "catering-setverpflegung": {
         "r_330e10f94b8f": "Cateringleider",
@@ -11842,9 +11846,9 @@
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": {
-          "masculine": "Setmedicus / set medic",
-          "feminine": "Setmedicus / set medic",
-          "neutral": "Setmedicus / set medic"
+          "masculine": "Set medic / medische hulpverlener",
+          "feminine": "Set medic / medische hulpverlener",
+          "neutral": "Set medic / medische hulpverlener"
         },
         "r_deefff77f871": {
           "masculine": "Ambulancehulpverlener",
@@ -11870,6 +11874,16 @@
           "masculine": "Brandveiligheidsfunctionaris",
           "feminine": "Brandveiligheidsfunctionaris",
           "neutral": "Brandveiligheidsfunctionaris"
+        },
+        "r_f4b88b991a38": {
+          "masculine": "Setarts",
+          "feminine": "Setarts",
+          "neutral": "Setarts"
+        },
+        "r_5b27b013e59d": {
+          "masculine": "Paramedicus",
+          "feminine": "Paramedica",
+          "neutral": "Paramedisch hulpverlener"
         }
       },
       "catering-setverpflegung": {
