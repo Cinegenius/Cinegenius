@@ -1,0 +1,10 @@
+{
+  "atUTC": "2026-12-02T13:31:16.064495+00:00",
+  "ownTestProcessRows": [
+    "685 S    /Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local-ui-r3/DerivedData/Build/Products/Debug-maccatalyst/DispoLocalHarness.app/Contents/MacOS/DispoLocalHarness",
+    "20085 S    /Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-shotmaker-room-fix/ui-products/DispoCompactR1.app/Contents/MacOS/DispoLocalHarness"
+  ],
+  "CUA": "cgWindowNotFound; bundle ID lookup ambiguous because original build product and exact clone share ID",
+  "GUIAccepted": false,
+  "phone": false
+}

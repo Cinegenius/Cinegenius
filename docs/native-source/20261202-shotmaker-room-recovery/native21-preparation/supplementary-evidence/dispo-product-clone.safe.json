@@ -1,0 +1,10 @@
+{
+  "source": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-dispo-local-ui-r3/DerivedData/Build/Products/Debug-maccatalyst/DispoLocalHarness.app",
+  "clone": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-shotmaker-room-fix/ui-products/DispoCompactR1.app",
+  "copyOnWriteProductOnly": true,
+  "byteIdentical": true,
+  "fileCount": 39,
+  "binarySHA256": "c7d0786c1124cc6d677d39bb161925afdd08088a3710645927cf3bb460444c40",
+  "launch": false,
+  "GUI": false
+}

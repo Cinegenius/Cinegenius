@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-02T13:27:27.708024+00:00",
+  "executed": false,
+  "deviceAccess": false,
+  "sameFreshSevenFolderBackupAndBeforeFirstLaunchByteComparison": true,
+  "uninstall": false,
+  "reset": false,
+  "requiresNew21HumanReady": true,
+  "helpers": {
+    "install21.py": {
+      "sha256": "6c4b00d88b17a87bfd02b9a586c7176c794366daa23aa1b78b01b4e320a15f22",
+      "bytes": 10410,
+      "baseSHA256": "b6165330307d8d9d17d531fa5e8d4663cca30be18449a4d7d6dac43a253c2e48",
+      "deltaSHA256": "d3229c34d3599bd88f10f2c412326315252b923e2dcee9aa092269ce5f600b97"
+    },
+    "launch21.py": {
+      "sha256": "5870e1a582fef47730885fc166dfe09c87d4e2611d51ce24624d6b32b07a96e7",
+      "bytes": 5549,
+      "baseSHA256": "3d075356752a2a3f8a820e150b6cd391d76ac510f987a96e576efbc8f6e3a84a",
+      "deltaSHA256": "7222189034275f080d743d7bed399afa7cfcbe394c607ba13f5e90bf45325d48"
+    }
+  }
+}

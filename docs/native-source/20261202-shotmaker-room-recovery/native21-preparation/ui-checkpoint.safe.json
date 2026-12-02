@@ -1,0 +1,24 @@
+{
+  "status": "ACTUAL_COMPONENT_UI_PARTIAL",
+  "root": "UIKit AppDelegate/SceneDelegate, no WindowGroup",
+  "observedWithCUA": [
+    "New shotlist opens room choices with enabled floor card",
+    "Floor card opens plan and creates first logical shot",
+    "Camera A placed on the plan",
+    "Description typed then continued after autosave; value and focus retained",
+    "Camera B added to the SAME logical shot and placed at a separate point"
+  ],
+  "notYetPassed": [
+    "GUI close/reopen and drag across autosave: CUA cgWindowNotFound for still-running R3 app",
+    "Dispo compact UI not yet exercised",
+    "Physical iPhone successor testing"
+  ],
+  "processCrashObserved": false,
+  "matchingTestCrashReportsFound": false,
+  "readbackOfSyntheticPayloadFromShell": "EPERM despite own0600 file; no permission changes attempted",
+  "R3BindingManifestSHA256": "6f0e2c2763ec68243161791173000363308cd567edcca75682ccf49f57feea23",
+  "productChangesAfterR3Build": [
+    "Dispo compact view separate, not part of Shotmaker component harness"
+  ],
+  "phoneActions": false
+}

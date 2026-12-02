@@ -1,0 +1,67 @@
+{
+  "deviceActions" : false,
+  "kind" : "syntheticUIKitHostingLifecycleProof",
+  "realProductUIExecuted" : false,
+  "samples" : [
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    },
+    {
+      "shotmakerPhaseGateAllows" : "false",
+      "swiftUIPhase" : "background",
+      "UIApplicationState" : "0",
+      "windowSceneActivation" : "0"
+    }
+  ]
+}

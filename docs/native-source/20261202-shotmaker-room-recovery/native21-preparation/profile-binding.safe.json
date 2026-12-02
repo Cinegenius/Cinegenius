@@ -1,0 +1,10 @@
+{
+  "developmentProfile": true,
+  "deviceContactDuringSigning": false,
+  "exactDevelopmentEntitlements": true,
+  "expirationUTC": "2027-11-24T00:03:46+00:00",
+  "installation": false,
+  "knownPhoneBindingSHA256": "181103f810392a4f94a6cace4311407988941c1e36bba4b7f8d40232ed43dbaa",
+  "knownPhoneProvisioned": true,
+  "profileSHA256": "2d51a1778c73e7cd815b0fe412e646cd2df2883a9fd0461a3a1dc669529f10fa"
+}
