@@ -1,6 +1,7 @@
 # Shots: getrennte Aktivierung und Betrieb
 
-Stand: 30. November 2026. **Unveröffentlichter Kandidat, keine Aktivierung.**
+Ursprünglicher Vertragsstand: 30. November 2026. Den aktuellen Veröffentlichungs-
+und Aktivierungsstatus vom 2. Dezember 2026 beschreibt der [Rolloutnachweis](app-shots-activation-20261202.md).
 Die menschliche Entscheidung lautet: 24 Stunden sichtbar, eigene Fotos und Videos
 danach privat behalten. Der ältere 30-Stunden-Entwurf ist keine Freigabe zum Löschen.
 Quellumfang und Prüfgrenzen: [Prüfbericht](test-reports/shots-readiness-2026-11-30.md).
@@ -33,11 +34,14 @@ Quellumfang und Prüfgrenzen: [Prüfbericht](test-reports/shots-readiness-2026-1
 5. Bei Clerk die bereits signierte Webhookstrecke auf das tatsächlich abonnierte
    Ereignis `user.deleted` prüfen. Keine Konten zu Testzwecken produktiv löschen.
    Code und synthetische Signaturtests ersetzen keinen Nachweis der Subscription.
-6. Den vorhandenen `CRON_SECRET` erhalten. Geprüften Worker zunächst explizit über
-   `POST /api/internal/shots-cleanup` mit geheimem Authorization-Header prüfen;
-   Geheimnisse nicht protokollieren. Vor Freischaltung müssen Private-Bucket-Prüfung,
-   beide Cleanup-Phasen, tatsächliche Storage-Abwesenheit und DB-Abschluss passen.
-   `/api/internal/shots-health` ist ein geheimer GET, HEAD bleibt 405.
+6. Den vorhandenen `CRON_SECRET` erhalten und nicht exportieren. Den tatsächlich
+   geplanten `GET /api/cron/shots-cleanup` einschließlich Proxy, eigener Geheimnisprüfung,
+   Handler und Worker prüfen. Die echte Scheduler-Ausführung ist an Deployment und
+   Datenbankabschluss zu binden. Der alternative interne POST ersetzt diesen Nachweis
+   nicht. Vor Freischaltung müssen Private-Bucket-Prüfung, beide Cleanup-Phasen,
+   tatsächliche Storage-Abwesenheit und DB-Abschluss passen. Der interne Health-Handler
+   hat zusätzlich seine eigene Geheimnisprüfung; seine direkte HEAD-Antwort ist 405,
+   externe anonyme Aufrufe werden bereits davor vom normalen Proxy mit 401 abgewiesen.
 7. Erst mit gesonderter Aktivierungsfreigabe `SHOTS_CLEANUP_CRON_ENABLED=true` und
    die beiden gezielten DB-Schalter `enabled`/`cleanup_ready` aktivieren. Der bestehende
    Fünf-Minuten-Zeitplan bleibt erhalten. HTTP 200 mit `status: disabled` ist **kein**

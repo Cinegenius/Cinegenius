@@ -2,7 +2,8 @@
 
 > Historical v1 contract. Superseded on 30 November 2026 by the explicit human
 > decision: 24 hours publicly visible, then retain the owner's photos/videos
-> privately. The unactivated v2 candidate and separate activation order are in
+> privately. The current production rollout is recorded in
+> [the 2 December activation evidence](app-shots-activation-20261202.md). The v2 contract and separate activation order are in
 > [the current contract](shots-activation-20261130.md) and
 > [its evidence](test-reports/shots-readiness-2026-11-30.md). Do not activate the
 > v1 hard-expiry deletion worker or interpret the old no-archive wording below

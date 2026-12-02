@@ -1,6 +1,6 @@
 # Hintergrunddienste der App: Vorbereitung und getrennte Aktivierung
 
-Diese Quelldateien bereiten geplante Aufrufe vor. Sie belegen weder ein Deployment noch einen laufenden Scheduler, eine Löschung beim Storage-Anbieter oder eine zugestellte Push-Mitteilung. Für die lokalen Prüfungen wurden keine Schlüssel, echte Konten, Datenbanken, Provider oder Geräte verwendet.
+Die ursprünglichen lokalen Prüfungen belegten ausschließlich die Vorbereitung. Den tatsächlichen Shots-v2-Rollout vom 2. Dezember 2026 samt Produktionsnachweisen und offenen Grenzen dokumentiert der [Aktivierungsbericht](app-shots-activation-20261202.md). Native Push bleibt separat vorbereitet und unaktiviert; daraus folgt keine Geräte-Zustellung.
 
 ## Geplante Vercel-Aufrufe
 
@@ -23,11 +23,11 @@ Bei korrekt authentifiziertem, aber nicht aktiviertem Aufruf lautet die Antwort 
 
 ## Shots: Ablauf und tatsächliche Löschung
 
-Die bestätigte Veröffentlichung setzt die serverseitige Lebensdauer auf 30 Stunden. Neue Feed-, Detail- und Medien-Leseentscheidungen verweigern den Zugriff ab dieser Frist für alle, auch für den Eigentümer. Dafür muss kein Cron erst anlaufen. Medien werden nach Storage-I/O erneut geprüft; bereits heruntergeladene Kopien lassen sich nicht zurückrufen.
+Die aktuelle menschliche Vorgabe und v2 setzen die öffentliche Sichtbarkeit auf 24 Stunden. Danach bleiben die eigenen Fotos und Videos im privaten Archiv lesbar. Der Ablauf der öffentlichen Frist erzeugt keinen Löschauftrag. Bewusste Löschung, Kontolöschung und verworfene beziehungsweise verwaiste Vorbereitungen haben getrennte dauerhafte Aufträge. Medienberechtigungen werden nach Storage-I/O erneut geprüft; bereits heruntergeladene Kopien lassen sich nicht zurückrufen. Die frühere 30-Stunden-Löschung ist ausschließlich v1-Historie und darf nicht reaktiviert werden.
 
-Die physische Entfernung der privaten Vollbild- und Thumbnail-Dateien ist ein eigener, dauerhafter Löschablauf. Der Worker prüft den privaten Bucket, übernimmt begrenzte Jobs, entfernt ausschließlich validierte Objektpfade und bestätigt für beide Dateien die Abwesenheit. Erst danach darf der zugehörige Datensatz bereinigt werden. Unklare Provider-Antworten, ausgefallene Läufe, Leases, Backoff und größere Rückstände können die physische Löschung verzögern. Weder „nach exakt 30 Stunden gelöscht“ noch „spätestens fünf Minuten später gelöscht“ ist durch diese Konfiguration belegt. Backups, Versionierung und Aufbewahrung beim Anbieter bleiben gesondert zu prüfen.
+Die physische Entfernung der privaten Vollbild- und Thumbnail-Dateien ist ein eigener, dauerhafter Löschablauf. Der Worker prüft den privaten Bucket, übernimmt begrenzte Jobs, entfernt ausschließlich validierte Objektpfade und bestätigt für beide Dateien die Abwesenheit. Erst danach darf der zugehörige Datensatz bereinigt werden. Unklare Provider-Antworten, ausgefallene Läufe, Leases, Backoff und größere Rückstände können die physische Löschung verzögern. Eine physische Entfernung innerhalb einer garantierten Frist ist durch das Fünf-Minuten-Intervall nicht belegt. Nach einem bestätigten Abschluss erfolgen zusätzliche geplante Prüfungen gegen verspätete Uploads; nach drei erfolgreichen Nachprüfungen endet dieser begrenzte Ablauf. Backups, Versionierung und Aufbewahrung beim Anbieter bleiben gesondert zu prüfen.
 
-Die SQL-Aktivierung und Cleanup-Gesundheitsprüfung bleiben zusätzlich erforderlich; der GET-Cron umgeht keine davon. Neue Veröffentlichungen dürfen bei fehlender Cleanup-Bereitschaft nicht als verfügbar erscheinen. Der vorhandene POST-Einstieg bleibt für einen separat geschützten Scheduler erhalten. Details: [Shots-Lebenszyklus](./shots-ephemeral.md).
+Die SQL-Aktivierung und Cleanup-Gesundheitsprüfung bleiben zusätzlich erforderlich; der GET-Cron umgeht keine davon. Neue Veröffentlichungen dürfen bei fehlender Cleanup-Bereitschaft nicht als verfügbar erscheinen. Der vorhandene POST-Einstieg bleibt für einen separat geschützten Scheduler erhalten. Details: [aktueller Shots-v2-Vertrag](./shots-activation-20261130.md) und [tatsächlicher Rollout](./app-shots-activation-20261202.md).
 
 ## Push: dauerhafte Queue, zeitnaher Aufruf und Wiederholung
 
@@ -43,7 +43,7 @@ Vor einem Versand werden aktuelle Clerk-Sitzung, Empfängerrechte, Lesestatus, M
 
 Die Wrapper setzen bei Erfolg, deaktiviertem Zustand, Authentifizierungsfehlern, HEAD-Abweisung und internen Fehlern private No-store-Header für Browser, CDN und Vercel. Geworfene Worker- oder JSON-Serialisierungsfehler werden als generisches 503 `{error:{code:"unavailable"}}` zurückgegeben. Der Wrapper schreibt dabei keine rohe Fehlermeldung in Logs.
 
-Eine technisch erfolgreiche 200-Antwort reicht als Gesundheitsnachweis nicht: Der Worker-Rückgabewert wird unverändert weitergegeben. Bei Shots müssen insbesondere `healthy`, `retry` und `purged` bewertet werden; bei Push unter anderem `status`, `accepted`, `retry` und `failed`. Ein deaktivierter Push-Worker kann korrekt mit 200 und `status:"disabled"` antworten. Eine leere oder abgearbeitete Queue beweist keine Geräte-Zustellung.
+Eine technisch erfolgreiche 200-Antwort reicht als Gesundheitsnachweis nicht: Ein deaktivierter Dienst bestätigt damit keine Arbeit. Der Shots-Handler wandelt `healthy:false` ausdrücklich in 503 um. Bei Shots müssen insbesondere `healthy`, `retry` und `purged` bewertet werden; bei Push unter anderem `status`, `accepted`, `retry` und `failed`. Ein deaktivierter Push-Worker kann korrekt mit 200 und `status:"disabled"` antworten. Eine leere oder abgearbeitete Queue beweist keine Geräte-Zustellung.
 
 Vor einer getrennt genehmigten Aktivierung sind nachzuweisen:
 
