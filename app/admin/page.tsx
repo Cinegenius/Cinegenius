@@ -657,6 +657,7 @@ function AdminContent() {
   const newsletterText = useTranslations("AdminNewsletter");
   const placeText = useTranslations("Places");
   const freshnessText = useTranslations("AdminListingFreshness");
+  const reminderText = useTranslations("SetupReminders");
   const labelForTab = (id: TabId) => id === "accounts" ? clarity("accountsTitle") : id === "users" ? clarity("profilesTitle") : id === "reviews" ? reviewT("queueTitle") : id === "started-offers" ? startedText("title") : id === "organizations" ? organizationAdminText("title") : id === "newsletter" ? newsletterText("title") : navItems.find(item => item.id === id)?.label ?? uiText("nav.adminArea");
   const labels = labelForTab(activeTab);
   const pendingReports = overview?.counts.pendingReports ?? 0;
@@ -670,6 +671,7 @@ function AdminContent() {
     errorLabel: item.id === "support" && supportUnread.status === "error" ? supportText("unreadError") : undefined,
   }));
   const navLinks = [
+    { href: "/admin/setup-reminders", label: reminderText("title"), group: "content" as const },
     { href: "/admin/places", label: placeText("reviewTitle"), group: "review" as const },
     { href: "/admin/listing-freshness", label: freshnessText("title"), group: "content" as const },
     { href: "/mitgestalten/koordination", label: clarity("countryFeedback"), group: "review" as const },

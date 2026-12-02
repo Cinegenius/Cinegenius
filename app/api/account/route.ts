@@ -9,6 +9,10 @@ export async function DELETE() {
   if (authResult instanceof NextResponse) return authResult;
   const { userId } = authResult;
 
+  // Remove reminder payloads and bearer tokens as part of account deletion.
+  const reminderCleanup = await db.from("setup_reminder_members").delete().eq("user_id", userId);
+  if (reminderCleanup.error) return NextResponse.json({ code: "unavailable" }, { status: 503 });
+
   // Shared projects outlive their submitter. Remove only this account’s drafts,
   // participation and private responses; never other people’s credits or projects.
   await Promise.allSettled([

@@ -313,8 +313,8 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
 export type QuickStartScreenDefinition = { id: QuickStartScreen; intent?: QuickStartIntent; optional?: boolean };
 
 export function buildQuickStartScreens(draft: QuickStartDraft): QuickStartScreenDefinition[] {
-  void draft;
-  return QUICK_START_SCREENS.map((id) => ({ id, optional: id === "intro" }));
+  const companyOnly = draft.intents.length === 1 && draft.intents[0] === "company";
+  return QUICK_START_SCREENS.filter(id => !companyOnly || id !== "location").map((id) => ({ id, optional: id === "intro" }));
 }
 
 /** A person may choose both crew and talent, but their profile photo and short

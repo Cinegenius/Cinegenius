@@ -145,6 +145,7 @@ function ProfileSetupContent() {
   const providerText = useTranslations("ProviderSetup");
   const marketCatalog=useTranslations("MarketplaceCatalog");
   const contact = useTranslations("responsiblePerson");
+  const companyCopy = useTranslations("CompanySetupClarity");
   const offersText = useTranslations("SetupOffers");
   const locale = useLocale();
   const animals = useTranslations("FilmAnimals");
@@ -279,6 +280,9 @@ function ProfileSetupContent() {
         const missing = validateQuickStartDraft(nextDraft);
         if (missing) nextDraft = { ...nextDraft, step: missing.field === "primaryOccupation" ? "review" : screenForField(missing.field), activeIntent: intentForField(missing.field) ?? nextDraft.activeIntent };
       }
+      // Older company drafts may still point to the optional personal-location step.
+      // Keep those values; continue with the required company location instead.
+      if (nextDraft.intents.length === 1 && nextDraft.intents[0] === "company" && nextDraft.step === "location") nextDraft = { ...nextDraft, step: "details", activeIntent: "company" };
       nextDraft = initializeSetupProfileArt(nextDraft, user.id, profile?.exists ? profile.profile : null);
       nextDraft = initializeSetupOccupationForm(nextDraft, profile?.exists ? profile.profile : null);
       nextDraft = initializeSetupPresentation(nextDraft, profile?.exists ? profile.profile : null);
@@ -309,7 +313,11 @@ function ProfileSetupContent() {
 
   const screens = useMemo(() => buildQuickStartScreens(draft), [draft]);
   const currentIndex = Math.max(0, screens.findIndex((screen) => screen.id === draft.step));
-  const currentContent = stepContent[draft.step];
+  const companyOnly = draft.intents.length === 1 && draft.intents[0] === "company";
+  const currentContent = companyOnly && draft.step === "details" ? {title: companyCopy("detailsTitle"), description: companyCopy("detailsDescription")}
+    : companyOnly && draft.step === "intro" ? {title: companyCopy("introTitle"), description: companyCopy("introDescription")}
+    : companyOnly && draft.step === "review" ? {title: companyCopy("reviewTitle"), description: stepContent.review.description}
+    : stepContent[draft.step];
   const saveLabel = saveState === "saving" ? uiText("setup.copy101") : saveState === "saved" ? uiText("profile.collabSaved") : saveState === "error" ? uiText("setup.saveFailed") : "";
   const detailIntents = draft.intents.filter((intent): intent is QuickStartProviderIntent => intent !== "search");
   const introIntents = getQuickStartIntroIntents(draft.intents, draft.sections);
@@ -336,7 +344,7 @@ function ProfileSetupContent() {
         : hasOfferIntent ? uiText("setup.publishWithDrafts")
           : uiText("setup.publishProfile")
     : hasCompanyIntent
-      ? hasOfferIntent ? uiText("setup.companyAndDrafts") : uiText("home.pillarCompaniesCta")
+      ? hasOfferIntent ? uiText("setup.companyAndDrafts") : companyCopy("finish")
       : hasOfferIntent ? uiText("setup.draftsFinish") : uiText("setup.searchFinish");
 
   function update<K extends keyof QuickStartDraft>(key: K, value: QuickStartDraft[K]) {
@@ -776,6 +784,7 @@ function ProfileSetupContent() {
     }
     const company = draft.sections.company ?? createQuickStartIntentData();
     return <div className="space-y-4">
+      <p className="text-sm leading-6 text-text-secondary">{companyCopy("contactHint")}</p>
       <ResponsiblePersonFields errors={responsibleErrors} company value={company.responsible ?? NEW_RESPONSIBLE_PERSON} onChange={value => updateSection("company", { responsible: value })} accountPrefill />
       <div><label htmlFor="quick-start-company-title" className="mb-2 block text-sm font-medium text-text-primary">{t("copy13")}<span className="text-gold">*</span></label><input id="quick-start-company-title" autoComplete="organization" maxLength={200} value={company.title} onChange={(event) => updateSection("company", { title: event.target.value })} placeholder={t("copy14")} className={inputClass} /></div>
       <div><label htmlFor="quick-start-company-city" className="mb-2 block text-sm font-medium text-text-primary">{t("copy15")}<span className="text-gold">*</span></label><PlaceField id="quick-start-company-city" value={company.city} selectedCityId={company.selected_place_city_id} onChange={(value, cityId) => updateSection("company", { city: value, selected_place_city_id: cityId || "" })} required /></div>
@@ -841,6 +850,7 @@ function ProfileSetupContent() {
       {finished.completed.profile && user?.id && <a href={`/profile/${encodeURIComponent(user.id)}`} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold text-text-primary">{profilePublic ? uiText("nav.publicProfile") : uiText("profile.viewProfile")}<ArrowRight size={16} /></a>}
       {finished.completed.company && <a href={completedCompanyHref(finished.completed)!} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-gold/30 px-5 text-sm font-semibold text-gold">{t("copy52")}<ArrowRight size={16} /></a>}
       <Link href="/" className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold ${finishedOffers.length ? "border border-border text-text-secondary" : "bg-gold text-bg-primary"}`}>{t("copy51")}<ArrowRight size={16} /></Link>
+      {finished.completed.company && !finished.completed.profile && !profileExists && <div className="border-t border-border pt-4"><p className="text-sm leading-6 text-text-secondary">{companyCopy("completionHint")}</p><Link href="/profile" className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-border px-4 py-3 text-center text-sm font-semibold text-text-primary">{companyCopy("optionalCrew")}</Link></div>}
       {redirectTo && redirectTo !== "/dashboard" && <button type="button" onClick={() => router.replace(redirectTo)} className="flex min-h-12 w-full items-center justify-center rounded-xl border border-border px-4 text-sm text-text-primary">{t("copy54")}</button>}
     </div>
   </section></div>;
@@ -857,8 +867,8 @@ function ProfileSetupContent() {
   return <div className="min-h-screen bg-bg-primary px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-6 sm:pt-10">
     <div className="mx-auto w-full max-w-2xl">
       <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold">{t("copy62")}</p>
-      <div className="mb-5 flex items-center justify-between gap-4" aria-label={t("stepCounter", {current:currentIndex+1,total:6})}><span className="text-sm font-semibold text-text-secondary">{t("stepCounter", {current:currentIndex+1,total:6})}</span><span role="status" aria-live="polite" className="text-xs text-text-muted">{localizeSetupMessage(saveLabel, t)}</span></div>
-      <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-bg-elevated"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${((currentIndex + 1) / 6) * 100}%` }} /></div>
+      <div className="mb-5 flex items-center justify-between gap-4" aria-label={t("stepCounter", {current:currentIndex+1,total:screens.length})}><span className="text-sm font-semibold text-text-secondary">{t("stepCounter", {current:currentIndex+1,total:screens.length})}</span><span role="status" aria-live="polite" className="text-xs text-text-muted">{localizeSetupMessage(saveLabel, t)}</span></div>
+      <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-bg-elevated"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${((currentIndex + 1) / screens.length) * 100}%` }} /></div>
       <h1 className="mb-2 break-words font-display text-2xl font-bold text-text-primary sm:text-3xl">{localizeSetupMessage(currentContent.title, t)}</h1>
       <p className="mb-6 max-w-2xl text-sm leading-6 text-text-muted">{localizeSetupMessage(currentContent.description, t)}</p>
 
@@ -883,7 +893,7 @@ function ProfileSetupContent() {
         {draft.step === "review" && <div className="space-y-4">
           {needsProfile && <HomeCrewPreference checked={draft.showInHomeCrew === true} disabled={saving} onChange={value => update("showInHomeCrew", value)} />}
           <ReviewSection title={t("copy66")} onEdit={() => editReview("name")}><ReviewRow label={t("name")} value={draft.name} /></ReviewSection>
-          <ReviewSection title={t("copy83")} onEdit={() => editReview("location")}><ReviewRow label={t("place")} value={[draft.personCity, draft.personCountry].filter(Boolean).join(", ")} /></ReviewSection>
+          {!companyOnly && <ReviewSection title={t("copy83")} onEdit={() => editReview("location")}><ReviewRow label={t("place")} value={[draft.personCity, draft.personCountry].filter(Boolean).join(", ")} /></ReviewSection>}
           <ReviewSection title={t("copy84")} onEdit={() => editReview("goals")}><p className="break-words text-sm text-text-primary">{selectedIntentTitles.join(" · ") || "—"}</p></ReviewSection>
           {hasOfferIntent && <ReviewSection title={providerText("title")} onEdit={() => editReview("intro", draft.intents.find(intent => intent === "location" || intent === "equipment"))}><ReviewRow label={t("name")} value={draft.name} /><ReviewRow label={t("place")} value={[draft.personCity, draft.personCountry].filter(Boolean).join(", ")} />{!hasProfileIntent && draft.talentIntro && <ReviewRow label={t("introduction")} value={draft.talentIntro} />}{!hasProfileIntent && renderArtworkReview()}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{providerText(profileIsPrivate ? "privateNotice" : "publicNotice")}</p></ReviewSection>}
           {(draft.intents.includes("crew") || draft.intents.includes("talent")) && <>
@@ -892,7 +902,7 @@ function ProfileSetupContent() {
           </>}
           {draft.intents.filter((intent): intent is "location" | "equipment" => (intent === "location" || intent === "equipment") && !draft.sections[intent]?.offerLater).map((intent) => { const data = draft.sections[intent] ?? createQuickStartIntentData(); const categoryName = intent === "equipment" ? marketplaceCategoryLabel(data.category,marketCatalog) : QUICK_START_CATEGORIES[intent].find((item) => item.value === data.category)?.label ?? data.category; return <div key={intent} className="space-y-3"><ReviewSection title={t(`${intent}Intent`)} onEdit={() => editReview("details", intent)}><ReviewRow label={t("kind")} value={taxonomyLabel(categoryName, uiText)} /><ReviewRow label={t("listing")} value={data.title} /><ReviewRow label={t("place")} value={data.city} /></ReviewSection><ReviewSection title={uiText("Ui.text_de70e79498ecb6", { value1: String(t(`${intent}Intent`)) })} onEdit={() => editReview("intro", intent)}>{data.description && <ReviewRow label={t("description")} value={data.description} />}<ReviewRow label={t("copy41")} value={listingPriceLabel(Number(data.price), {price_currency:data.currency,price_on_request:data.priceOnRequest,price_negotiable:data.priceNegotiable}, undefined, locale, uiPriceText)} />{data.imageUrl && <Image src={data.imageUrl} alt={t("copy90")} width={720} height={480} sizes="(max-width: 640px) 100vw, 640px" className="max-h-40 w-full rounded-lg object-contain" />}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{t("copy91")}</p></ReviewSection></div>; })}
           {draft.intents.includes("company") && (() => { const data = draft.sections.company ?? createQuickStartIntentData(); const categoryLabels = QUICK_START_CATEGORIES.company.filter((category) => data.categoryIds.includes(category.value)).map((category) => companyCategoryLabel(category.value, category.label)); const catering = data.cateringDetails; return <>
-            <ReviewSection title={t("copy92")} onEdit={() => editReview("details", "company")}><ReviewRow label={t("name")} value={data.title} /><ReviewRow label={t("place")} value={data.city} /><ReviewRow label={t("industries")} value={categoryLabels.join(", ")} /></ReviewSection>
+            <ReviewSection title={t("copy92")} onEdit={() => editReview("details", "company")}><ReviewRow label={t("name")} value={data.title} /><ReviewRow label={t("place")} value={data.city} /><ReviewRow label={t("industries")} value={categoryLabels.join(", ")} /><ReviewRow label={contact("title")} value={[data.responsible?.firstName, data.responsible?.lastName].filter(Boolean).join(" ")} /></ReviewSection>
             <ReviewSection title={t("copy93")} onEdit={() => editReview("intro", "company")}>{data.description && <ReviewRow label={t("description")} value={data.description} />}{data.contactEmail && <ReviewRow label={t("copy35")} value={data.contactEmail} />}{data.contactPhone && <ReviewRow label={t("copy37")} value={data.contactPhone} />}{data.website && <ReviewRow label={t("copy39")} value={data.website} />}{isAnimalCompany(data.categoryIds) && <AnimalCompanySummary value={data.animalDetails} />}{data.categoryIds.includes(CATERING_COMPANY_CATEGORY.id) && catering.serviceTypes.length > 0 && <ReviewRow label={t("copy45")} value={catering.serviceTypes.map(item => taxonomyLabel(item, uiText)).join(", ")} />}{data.categoryIds.includes(SAFETY_MEDICAL_COMPANY_CATEGORY_ID) && data.services.length > 0 && <ReviewRow label={safetyMedical("servicesLabel")} value={data.services.join(", ")} />}{data.imageUrl && <Image src={data.imageUrl} alt={t("copy94")} width={320} height={160} sizes="320px" className="max-h-32 rounded-lg object-contain" />}</ReviewSection>
             <ReviewSection title={t("copy95")} onEdit={() => editReview("details", "company")}><p className="rounded-xl border border-gold/20 bg-gold/5 p-3 text-xs leading-5 text-text-secondary">{t("copy96")}</p></ReviewSection>
           </>; })()}

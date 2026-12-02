@@ -1,6 +1,10 @@
 import * as Sentry from "@sentry/nextjs";
+import { redactSetupReminderToken } from "./lib/setup-reminder-privacy";
 
 Sentry.init({
+  beforeSend: redactSetupReminderToken,
+  beforeSendTransaction: redactSetupReminderToken,
+  beforeBreadcrumb: redactSetupReminderToken,
   // Preserve v10 collection and batching defaults explicitly during the SDK update.
   traceLifecycle: "static",
   dataCollection: {

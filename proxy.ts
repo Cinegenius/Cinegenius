@@ -195,6 +195,7 @@ const isPublicRoute = createRouteMatcher([
   "/marketplace(.*)",
   "/newsletter/confirm",
   "/newsletter/unsubscribe",
+  "/reminders/unsubscribe",
 ]);
 
 // A single profile slug is public. The profile editor at /profile and any
@@ -274,7 +275,7 @@ export default clerkMiddleware(async (auth, request) => {
 
   const isApi = request.nextUrl.pathname.startsWith("/api/");
   const isPublicNewsletterAction = request.method === "POST" && [
-    "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe",
+    "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/setup-reminders/unsubscribe",
   ].includes(request.nextUrl.pathname);
   const isSmartSearchRead = request.method === "POST" && request.nextUrl.pathname === "/api/search/unified";
   const isPublicReportPost = request.method === "POST" && request.nextUrl.pathname === "/api/public-reports";
@@ -303,7 +304,7 @@ export default clerkMiddleware(async (auth, request) => {
     // Verified admin — fall through to security headers
   } else if (isWebhookRoute(request)) {
     // 3a. Webhook routes — skip Clerk auth entirely; signature verified per-handler
-  } else if (request.method === "GET" && request.nextUrl.pathname === "/api/cron/listing-freshness") {
+  } else if (request.method === "GET" && ["/api/cron/listing-freshness", "/api/cron/setup-reminders"].includes(request.nextUrl.pathname)) {
     // This exact scheduler route checks CRON_SECRET itself before any work.
     // Other cron paths and methods retain the normal session protection.
   } else if (["GET", "POST", "HEAD"].includes(request.method) && request.nextUrl.pathname === "/api/cron/profile-art") {
