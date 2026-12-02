@@ -14530,5 +14530,31 @@
     "finish": "Publicera företag",
     "optionalCrew": "Skapa även en Crewprofil (frivilligt)",
     "completionHint": "Ditt företag är klart. Du behöver bara en Crewprofil om du även vill erbjuda dina egna tjänster i filmprojekt."
+  },
+  "CompanyListings": {
+    "title": "Annonser",
+    "all": "Alla",
+    "filterLabel": "Filtrera annonser efter område",
+    "showAll": "Visa alla {count}",
+    "showLess": "Visa färre",
+    "locations": "Inspelningsplatser",
+    "marketplace": "Marknadsplats",
+    "vehicles": "Fordon",
+    "services": "Tjänster",
+    "animals": "Filmdjur",
+    "crew": "Filmteam",
+    "jobs": "Jobb",
+    "other": "Övriga annonser"
+  },
+  "CompanyOffers": {
+    "loading": "Laddar företag …",
+    "error": "Dina företag kunde inte laddas. Försök igen.",
+    "retry": "Försök igen",
+    "unavailable": "Det här företaget är inte tillgängligt för ditt konto. Kontrollera dina företagsbehörigheter eller välj en annan leverantör.",
+    "equipmentHelp": "Efter godkännande visas dessa befintliga poster endast på företagsprofilen. Använd ”Skapa annons” för nya erbjudanden.",
+    "offersTitle": "Annonser för ditt företag",
+    "offersHelp": "Publicerade företagsannonser visas i rätt kategori och på företagets offentliga sida. Välj ditt företag som leverantör när du skapar annonsen.",
+    "manageOffers": "Hantera annonser",
+    "legacyTitle": "Tidigare profilposter"
   }
 }

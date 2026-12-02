@@ -14530,5 +14530,31 @@
     "finish": "회사 공개",
     "optionalCrew": "Crew 프로필도 만들기 (선택)",
     "completionHint": "회사 설정이 완료되었습니다. 개인으로도 영화 프로젝트에 참여하고 싶을 때만 Crew 프로필이 필요합니다."
+  },
+  "CompanyListings": {
+    "title": "등록 정보",
+    "all": "전체",
+    "filterLabel": "분야별 등록 정보 필터",
+    "showAll": "전체 {count}개 보기",
+    "showLess": "간략히 보기",
+    "locations": "촬영 장소",
+    "marketplace": "마켓플레이스",
+    "vehicles": "차량",
+    "services": "서비스",
+    "animals": "촬영 동물",
+    "crew": "크루",
+    "jobs": "채용",
+    "other": "기타 등록 정보"
+  },
+  "CompanyOffers": {
+    "loading": "회사 불러오는 중…",
+    "error": "회사를 불러오지 못했습니다. 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "unavailable": "현재 계정으로는 이 회사를 이용할 수 없습니다. 회사 권한을 확인하거나 다른 제공자를 선택해 주세요.",
+    "equipmentHelp": "승인 후 기존 항목은 회사 프로필에만 표시됩니다. 새로운 제안은 게시물 만들기를 이용하세요.",
+    "offersTitle": "회사 게시물",
+    "offersHelp": "공개된 회사 게시물은 해당 카테고리와 회사의 공개 페이지에 표시됩니다. 작성할 때 제공자로 회사를 선택하세요.",
+    "manageOffers": "게시물 관리",
+    "legacyTitle": "이전 프로필 항목"
   }
 }

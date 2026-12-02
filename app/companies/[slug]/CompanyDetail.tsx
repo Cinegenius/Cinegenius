@@ -16,9 +16,9 @@ import { useTranslations, useLocale } from "next-intl";
 import { useGallerySelection } from "@/lib/use-gallery-selection";
 import {
   MapPin, Globe, Mail, Phone, CheckCircle,
-  Package, Briefcase, Car, Home, Clapperboard, X,
+  X,
   Pencil, Users, UserPlus, Clock, Check,
-  ChevronRight, ExternalLink, MoreHorizontal,
+  ExternalLink, MoreHorizontal,
   Calendar, Scale, Globe2, Quote, MessageSquare,
 } from "lucide-react";
 import { taxonomyLabel } from "@/lib/departments";
@@ -32,25 +32,10 @@ import {
 } from "@/lib/equipment-categories";
 import { COMPANY_PUBLIC_TITLE_SUGGESTIONS, normalizeCompanyPublicTitles } from "@/lib/company-roles";
 import { groupPublicCompanyTeam } from "@/lib/company-team";
-import ListingImage from "@/components/ListingImage";
+import CompanyListings, { type CompanyListing } from "@/components/CompanyListings";
 import CompanyLogo from "@/components/CompanyLogo";
 import Lightbox from "@/components/Lightbox";
-import { listingPriceLabel } from "@/lib/listing-price";
-import { listingDetailPath } from "@/lib/listing-routes";
 import { uiErrorMessage } from "@/lib/ui-error-message";
-
-type Listing = {
-  id: string;
-  title: string;
-  type: string;
-  category: string | null;
-  price: number;
-  marketplace?: unknown;
-  rental_type?:string;price_negotiable?:unknown;price_on_request?:unknown;
-  city: string;
-  image_url: string | null;
-  created_at: string;
-};
 
 type MemberProfile = {
   user_id?: string;
@@ -118,20 +103,12 @@ type Company = {
   created_at: string;
 };
 
-const listingTypeIcons: Record<string, React.ElementType> = {
-  job: Briefcase, prop: Package, vehicle: Car, location: Home, service: Clapperboard,
-};
-const listingTypeLabel: Record<string, string> = {
-  job: "Job", prop: "Requisite", vehicle: "Fahrzeug", location: "Location", service: "Service",
-};
-
-
 export default function CompanyDetail({
   organizationSection, company, listings, members, services, equipment, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
 }: {
   organizationSection?: React.ReactNode;
   company: Company;
-  listings: Listing[];
+  listings: CompanyListing[];
   members: Member[];
   services: ServiceItem[];
   equipment: EquipmentItem[];
@@ -143,7 +120,7 @@ export default function CompanyDetail({
   const uiText = useTranslations();
 
   const { user, isLoaded } = useUser();
-  const market=useTranslations("MarketplaceOffer"),marketLocale=useLocale();
+  const marketLocale=useLocale();
   const messageText = useTranslations("companyMessages");
   const teamText = useTranslations("companyTeam");
   const animals = useTranslations("FilmAnimals");
@@ -576,6 +553,8 @@ export default function CompanyDetail({
               </section>
             )}
 
+            <CompanyListings key={company.id} listings={listings} companySlug={company.slug} />
+
             {organizationSection}
             {/* Team */}
             {(acceptedMembers.length > 0 || isOwner) && (
@@ -724,38 +703,6 @@ export default function CompanyDetail({
               </section>
             )}
 
-            {/* Listings */}
-            {listings.length > 0 && (
-              <section>
-                <SectionLabel>{uiText.rich("Ui.text_60baa95c9670ba", { value1: () => (listings.length) })}</SectionLabel>
-                <div className="divide-y divide-border">
-                  {listings.map((listing) => {
-                    const Icon = listingTypeIcons[listing.type] ?? Package;
-                    const href = listingDetailPath(listing.type, listing.id, company.slug) ?? `/companies/${company.slug}`;
-                    return (
-                      <Link key={listing.id} href={href}
-                        className="flex items-center gap-3 py-3 group -mx-1 px-1 rounded-lg hover:bg-bg-secondary/60 transition-colors">
-                        {listing.image_url
-                          // eslint-disable-next-line @next/next/no-img-element
-                          ? <ListingImage mediaSize="thumbnail" src={listing.image_url} width={40} height={40} alt={listing.title} className="w-10 h-10 rounded-lg object-cover shrink-0" />
-                          : <div className="w-10 h-10 rounded-lg bg-bg-elevated flex items-center justify-center shrink-0"><Icon size={16} className="text-text-muted" /></div>
-                        }
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-text-primary group-hover:text-gold transition-colors truncate"><TranslatedText kind="listing" id={listing.id} field="title">{listing.title}</TranslatedText></p>
-                          <div className="flex items-center gap-2 text-[11px] text-text-muted mt-0.5">
-                            <span>{listing.type === "animal" ? animals("portfolio") : listingTypeLabel[listing.type] ?? listing.type}</span>
-                            <span>·</span>
-                            <span>{listing.city}</span>
-                            {listing.type !== "animal" && <><span>·</span><span className="break-words text-gold">{listingPriceLabel(listing.price,listing,"/Tag",marketLocale,market)}</span></>}
-                          </div>
-                        </div>
-                        <ChevronRight size={13} className="text-text-muted shrink-0 group-hover:text-gold transition-colors" />
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
 
           </div>
 

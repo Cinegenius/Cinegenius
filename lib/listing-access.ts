@@ -1,7 +1,7 @@
 import "server-only";
 
 import { db } from "@/lib/db";
-import { canCompanyRole } from "@/lib/company-roles";
+import { canCompanyRole, normalizeCompanyPermissionRole } from "@/lib/company-roles";
 
 /** The listing creator can edit their own listing; a company's accepted offer editors can edit company-owned offers. */
 export async function canEditListing(userId: string, listing: { user_id: string | null; company_id: string | null }) {
@@ -18,7 +18,7 @@ export async function canEditListing(userId: string, listing: { user_id: string 
     .select("role").eq("company_id", listing.company_id).eq("user_id", userId)
     .eq("status", "accepted").maybeSingle();
   if (membershipError) throw new Error("Firmenberechtigung konnte nicht geprüft werden.");
-  return canCompanyRole(membership?.role, "edit_offers");
+  return normalizeCompanyPermissionRole(membership?.role) !== "owner" && canCompanyRole(membership?.role, "edit_offers");
 }
 
 export async function editableCompanyIdsForUser(userId: string): Promise<string[]> {
@@ -29,6 +29,6 @@ export async function editableCompanyIdsForUser(userId: string): Promise<string[
   if (ownedError || membershipError) throw new Error("Firmenberechtigungen konnten nicht geladen werden.");
   return [...new Set([
     ...(owned ?? []).map((company) => company.id),
-    ...(memberships ?? []).filter((member) => canCompanyRole(member.role, "edit_offers")).map((member) => member.company_id),
+    ...(memberships ?? []).filter((member) => normalizeCompanyPermissionRole(member.role) !== "owner" && canCompanyRole(member.role, "edit_offers")).map((member) => member.company_id),
   ])];
 }

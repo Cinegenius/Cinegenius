@@ -14530,5 +14530,31 @@
     "finish": "Bedrijf publiceren",
     "optionalCrew": "Ook een Crewprofiel maken (optioneel)",
     "completionHint": "Je bedrijf is ingesteld. Je hebt alleen een Crewprofiel nodig als je ook persoonlijk je diensten voor filmprojecten wilt aanbieden."
+  },
+  "CompanyListings": {
+    "title": "Advertenties",
+    "all": "Alles",
+    "filterLabel": "Advertenties filteren op onderdeel",
+    "showAll": "Alle {count} tonen",
+    "showLess": "Minder tonen",
+    "locations": "Locaties",
+    "marketplace": "Marktplaats",
+    "vehicles": "Voertuigen",
+    "services": "Diensten",
+    "animals": "Filmdieren",
+    "crew": "Crew",
+    "jobs": "Vacatures",
+    "other": "Overige advertenties"
+  },
+  "CompanyOffers": {
+    "loading": "Bedrijven laden…",
+    "error": "Je bedrijven konden niet worden geladen. Probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "unavailable": "Dit bedrijf is niet beschikbaar voor je account. Controleer je bedrijfsrechten of kies een andere aanbieder.",
+    "equipmentHelp": "Na goedkeuring verschijnen deze bestaande items alleen op het bedrijfsprofiel. Gebruik ‘Advertentie maken’ voor nieuwe aanbiedingen.",
+    "offersTitle": "Advertenties voor je bedrijf",
+    "offersHelp": "Gepubliceerde bedrijfsadvertenties verschijnen in de juiste rubriek en op je openbare bedrijfspagina. Kies je bedrijf als aanbieder bij het aanmaken.",
+    "manageOffers": "Advertenties beheren",
+    "legacyTitle": "Eerdere profielvermeldingen"
   }
 }

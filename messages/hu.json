@@ -14530,5 +14530,31 @@
     "finish": "Cég közzététele",
     "optionalCrew": "Crew-profil létrehozása is (opcionális)",
     "completionHint": "A céged beállítása kész. Crew-profil csak akkor kell, ha személyesen is szeretnéd felajánlani a szolgáltatásaidat filmes projektekhez."
+  },
+  "CompanyListings": {
+    "title": "Hirdetések",
+    "all": "Összes",
+    "filterLabel": "Hirdetések szűrése terület szerint",
+    "showAll": "Összes megjelenítése ({count})",
+    "showLess": "Kevesebb megjelenítése",
+    "locations": "Helyszínek",
+    "marketplace": "Piactér",
+    "vehicles": "Járművek",
+    "services": "Szolgáltatások",
+    "animals": "Filmes állatok",
+    "crew": "Stáb",
+    "jobs": "Állások",
+    "other": "További hirdetések"
+  },
+  "CompanyOffers": {
+    "loading": "Cégek betöltése…",
+    "error": "Nem sikerült betölteni a cégeidet. Próbáld újra.",
+    "retry": "Újrapróbálkozás",
+    "unavailable": "Ez a cég nem érhető el a fiókoddal. Ellenőrizd a céges jogosultságaidat, vagy válassz másik szolgáltatót.",
+    "equipmentHelp": "Jóváhagyás után ezek a meglévő bejegyzések csak a céges profilon jelennek meg. Új ajánlatokhoz válaszd a hirdetés létrehozását.",
+    "offersTitle": "Céges hirdetések",
+    "offersHelp": "A közzétett céges hirdetések a megfelelő kategóriában és a cég nyilvános oldalán jelennek meg. Létrehozáskor válaszd a cégedet szolgáltatóként.",
+    "manageOffers": "Hirdetések kezelése",
+    "legacyTitle": "Korábbi profilbejegyzések"
   }
 }

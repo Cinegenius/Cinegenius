@@ -1,5 +1,6 @@
 "use client";
 import CompanyLogo from "@/components/CompanyLogo";
+import CompanyOfferEntry from "@/components/CompanyOfferEntry";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import CurrencySelect from "@/components/CurrencySelect";
 import { storedCurrency, formatOfferAmount } from "@/lib/currency";
@@ -63,7 +64,7 @@ type TitleChangeRequest = {
   profile: { display_name: string; avatar_url: string | null; slug: string | null; role: string | null } | null;
 };
 
-type Tab = "overview" | "services" | "equipment" | "team";
+type Tab = "overview" | "services" | "team";
 
 // ─── Main component ────────────────────────────────────────────────────────────
 
@@ -83,7 +84,6 @@ export default function DashboardClient({ company, permissionRole, companyOption
   const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
     { id: "overview",  label: uiText("nav.accountOverview"),  icon: LayoutDashboard },
     { id: "services",  label: uiText("AdminReview.fields.services"),   icon: Briefcase },
-    { id: "equipment", label: uiText("companies.groupAusstattung"),  icon: Package },
     { id: "team",      label: uiText("Ui.text_5985039f106df0"),       icon: Users },
   ];
 
@@ -157,7 +157,6 @@ export default function DashboardClient({ company, permissionRole, companyOption
         <div className="p-6 lg:p-8 max-w-3xl">
           {tab === "overview"  && <OverviewTab company={company} setTab={setTab} canDelete={isOwner} canEdit={canEditCompany} />}
           {tab === "services"  && <ServicesTab companyId={company.id} canEdit={canEditCompany} />}
-          {tab === "equipment" && <EquipmentTab companyId={company.id} canEdit={canEditCompany} />}
           {tab === "team"      && <TeamTab companyId={company.id} permissionRole={permissionRole} canManageTeam={canManageTeam} />}
         </div>
       </div>
@@ -170,7 +169,7 @@ export default function DashboardClient({ company, permissionRole, companyOption
 function OverviewTab({ company, setTab, canDelete, canEdit }: { company: Company; setTab: (t: Tab) => void; canDelete: boolean; canEdit: boolean }) {
   const uiText = useTranslations();
 
-  const [stats, setStats] = useState({ services: 0, equipment: 0, members: 0 });
+  const [stats, setStats] = useState({ services: 0, members: 0 });
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -179,12 +178,10 @@ function OverviewTab({ company, setTab, canDelete, canEdit }: { company: Company
   useEffect(() => {
     Promise.all([
       fetch(`/api/company-services?company_id=${company.id}`).then(r => r.json()),
-      fetch(`/api/company-equipment?company_id=${company.id}`).then(r => r.json()),
       fetch(`/api/company-members?company_id=${company.id}`).then(r => r.json()),
-    ]).then(([sv, eq, tm]) => {
+    ]).then(([sv, tm]) => {
       setStats({
         services: sv.data?.length ?? 0,
-        equipment: eq.data?.length ?? 0,
         members: (tm.data ?? []).filter((m: Member) => m.status === "accepted").length,
       });
     });
@@ -195,7 +192,6 @@ function OverviewTab({ company, setTab, canDelete, canEdit }: { company: Company
     { label: uiText("Ui.text_d7188d45e384f6"),          done: !!company.logo_url },
     { label: uiText("Ui.text_ca253d14c2ae91"),    done: !!(company.tagline?.trim() || company.description?.trim()) },
     { label: uiText("Ui.text_c28cc9d984c456"),      done: stats.services > 0 },
-    { label: uiText("Ui.text_d9e247141cfb9a"),     done: stats.equipment > 0 },
     { label: uiText("Ui.text_981c8626ff01b9"),  done: stats.members > 0 },
     { label: uiText("Ui.text_6b212ae5c20cc4"), done: hasSocialLinks },
     { label: uiText("Ui.text_0642ef8281f506"),     done: company.published },
@@ -210,10 +206,11 @@ function OverviewTab({ company, setTab, canDelete, canEdit }: { company: Company
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <CompanyOfferEntry companyId={company.id} canEdit={canEdit} />
+      <LegacyEquipment key={company.id} companyId={company.id} canEdit={canEdit} />
+      <div className="grid grid-cols-2 gap-4">
         {[
           { label: uiText("AdminReview.fields.services"),    value: stats.services,  tab: "services"  as Tab, icon: Briefcase },
-          { label: uiText("companies.groupAusstattung"),   value: stats.equipment, tab: "equipment" as Tab, icon: Package },
           { label: uiText("Ui.text_9faed076e31cad"), value: stats.members, tab: "team"     as Tab, icon: Users },
         ].map(({ label, value, tab, icon: Icon }) => (
           <button key={label} onClick={() => setTab(tab)}
@@ -254,8 +251,6 @@ function OverviewTab({ company, setTab, canDelete, canEdit }: { company: Company
       <div className="grid grid-cols-2 gap-3">
         <button onClick={() => setTab("services")}
           className="flex items-center gap-2 p-3 bg-bg-secondary border border-border rounded-xl text-sm text-text-secondary hover:border-gold/40 hover:text-gold transition-colors">{uiText.rich("Ui.text_4bde6f698a95a9", { part1: () => (<Plus size={14} />) })}</button>
-        <button onClick={() => setTab("equipment")}
-          className="flex items-center gap-2 p-3 bg-bg-secondary border border-border rounded-xl text-sm text-text-secondary hover:border-gold/40 hover:text-gold transition-colors">{uiText.rich("Ui.text_d7e793e349865b", { part1: () => (<Plus size={14} />) })}</button>
         {canEdit && <Link href={`/company-setup?company_id=${encodeURIComponent(company.id)}`}
           className="flex items-center gap-2 p-3 bg-bg-secondary border border-border rounded-xl text-sm text-text-secondary hover:border-gold/40 hover:text-gold transition-colors">{uiText.rich("Ui.text_7bd40503e9c1f8", { part1: () => (<Settings size={14} />) })}</Link>}
         <Link href={`/companies/${company.slug}`}
@@ -557,9 +552,10 @@ const BLANK_EQUIPMENT = {
   quantity: "1",
 };
 
-function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: boolean }) {
+function LegacyEquipment({ companyId, canEdit }: { companyId: string; canEdit: boolean }) {
   const uiLocale=useLocale();
   const uiText = useTranslations();
+  const companyOffers = useTranslations("CompanyOffers");
 
   const moderation = useTranslations("OfferModeration");
   const [items, setItems] = useState<EquipmentItem[]>([]);
@@ -574,19 +570,23 @@ function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: bool
 
   const load = useCallback(() => {
     setLoading(true);
-    fetch(`/api/company-equipment?company_id=${companyId}`)
-      .then(r => r.json()).then(({ data }) => setItems(data ?? []))
+    setError("");
+    fetch(`/api/company-equipment?company_id=${companyId}`, { cache: "no-store" })
+      .then(async response => {
+        if (!response.ok) throw new Error("equipment_unavailable");
+        const body = await response.json();
+        if (!Array.isArray(body.data)) throw new Error("equipment_invalid");
+        return body.data;
+      }).then(data => setItems(data))
+      .catch(() => setError(companyOffers("error")))
       .finally(() => setLoading(false));
-  }, [companyId]);
+  }, [companyId, companyOffers]);
 
   useEffect(() => { load(); }, [load]);
 
   const filtered = catFilter === "alle" ? items : items.filter(i => i.category === catFilter);
   const usedCats = [...new Set(items.map(i => i.category))];
 
-  function openNew() {
-    setEditing(null); setForm(BLANK_EQUIPMENT); setError(""); setView("form");
-  }
   function openEdit(item: EquipmentItem) {
     setEditing(item);
     setForm({
@@ -605,11 +605,12 @@ function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: bool
   }
 
   async function handleSave() {
+    if (!editing || !canEdit) return;
     if (!form.name.trim()) { setError(uiText("Ui.text_59f13e83da765f")); return; }
     setSaving(true); setError("");
     try {
       const payload = {
-        ...(editing ? { id: editing.id } : { company_id: companyId }),
+        id: editing.id,
         category: form.category,
         subcategory: form.subcategory || null,
         name: form.name.trim(),
@@ -632,7 +633,7 @@ function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: bool
         quantity: Number(form.quantity) || 1,
       };
       const res = await fetch("/api/company-equipment", {
-        method: editing ? "PATCH" : "POST",
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
@@ -675,8 +676,10 @@ function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: bool
     <div className="space-y-6">
       <div className="flex items-center gap-3">
         <button onClick={() => setView("list")} className="text-text-muted hover:text-text-primary transition-colors"><X size={18} /></button>
-        <h2 className="font-display text-xl font-bold text-text-primary">{editing ? uiText("Ui.text_5d659265888d38") : uiText("Ui.text_1401c28a160095")}</h2>
+        <h2 className="font-display text-xl font-bold text-text-primary">{uiText("Ui.text_5d659265888d38")}</h2>
       </div>
+
+      <p className="text-sm leading-6 text-text-muted">{companyOffers("equipmentHelp")}</p>
 
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
@@ -815,18 +818,15 @@ function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: bool
     </div>
   );
 
+  if (loading) return <p role="status" className="text-sm text-text-muted">{companyOffers("loading")}</p>;
+  if (!items.length && !error) return null;
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="font-display text-xl font-bold text-text-primary">{uiText("companies.groupAusstattung")}</h2>
-          <p className="text-sm text-text-muted mt-0.5">{items.length} {items.length === 1 ? uiText("Ui.text_99b9259f15b10b") : uiText("Ui.text_b46a6b65c674c7")}</p>
-        </div>
-        {canEdit && <button onClick={openNew}
-          className="flex items-center gap-2 px-4 py-2 bg-gold text-bg-primary rounded-xl text-sm font-semibold hover:bg-gold-light transition-colors">{uiText.rich("Ui.text_3eba69d280403f", { part1: () => (<Plus size={14} />) })}</button>}
-      </div>
-
+    <details className="min-w-0 rounded-xl border border-border p-4">
+      <summary className="min-h-11 cursor-pointer py-3 text-sm text-text-secondary">{companyOffers("legacyTitle")}</summary>
+      <div className="space-y-4 pt-3">
+      <p className="text-sm leading-6 text-text-muted">{companyOffers("equipmentHelp")}</p>
       <p className="text-sm leading-6 text-text-muted">{moderation("publicNotice")}</p>{error && <p role="alert" className="text-sm text-crimson-light">{error}</p>}
+      {error && <button type="button" onClick={load} className="min-h-11 rounded-lg border border-border px-3 text-sm text-gold">{companyOffers("retry")}</button>}
       {/* Category filter */}
       {usedCats.length > 1 && (
         <div className="flex gap-1.5 flex-wrap">
@@ -853,8 +853,6 @@ function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: bool
           icon={Package}
           title={catFilter === "alle" ? uiText("Ui.text_d6d6aacfe8530a") : uiText("Ui.text_13a15ea9efa92f")}
           description={uiText("Ui.text_f4c60c62000133")}
-          action={canEdit ? uiText("Ui.text_1401c28a160095") : undefined}
-          onAction={canEdit ? openNew : undefined}
         />
       ) : (
         <div className="space-y-2">
@@ -901,7 +899,8 @@ function EquipmentTab({ companyId, canEdit }: { companyId: string; canEdit: bool
           })}
         </div>
       )}
-    </div>
+      </div>
+    </details>
   );
 }
 

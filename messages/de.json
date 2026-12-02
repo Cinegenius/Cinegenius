@@ -14530,5 +14530,31 @@
     "finish": "Firma veröffentlichen",
     "optionalCrew": "Zusätzlich ein Crewprofil erstellen (freiwillig)",
     "completionHint": "Deine Firma ist fertig eingerichtet. Ein Crewprofil brauchst du nur, wenn du dich auch persönlich für Filmprojekte anbieten möchtest."
+  },
+  "CompanyListings": {
+    "title": "Inserate",
+    "all": "Alle",
+    "filterLabel": "Inserate nach Bereich filtern",
+    "showAll": "Alle {count} anzeigen",
+    "showLess": "Weniger anzeigen",
+    "locations": "Locations",
+    "marketplace": "Marktplatz",
+    "vehicles": "Fahrzeuge",
+    "services": "Dienstleistungen",
+    "animals": "Filmtiere",
+    "crew": "Crew",
+    "jobs": "Jobs",
+    "other": "Weitere Inserate"
+  },
+  "CompanyOffers": {
+    "loading": "Firmen werden geladen …",
+    "error": "Deine Firmen konnten nicht geladen werden. Bitte versuche es erneut.",
+    "retry": "Erneut versuchen",
+    "unavailable": "Diese Firma ist für deinen Zugang nicht verfügbar. Bitte prüfe deine Firmenberechtigung oder wähle einen anderen Anbieter.",
+    "equipmentHelp": "Diese vorhandenen Einträge erscheinen nach Freigabe nur im Firmenprofil. Für neue Angebote nutze „Inserat erstellen“.",
+    "offersTitle": "Inserate für eure Firma",
+    "offersHelp": "Veröffentlichte Firmeninserate erscheinen im passenden Bereich und auf eurer öffentlichen Firmenseite. Wähle beim Erstellen eure Firma als Anbieter.",
+    "manageOffers": "Inserate verwalten",
+    "legacyTitle": "Frühere Einträge im Firmenprofil"
   }
 }

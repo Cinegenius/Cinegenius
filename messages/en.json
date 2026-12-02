@@ -14530,5 +14530,31 @@
     "finish": "Publish company",
     "optionalCrew": "Also create a Crew profile (optional)",
     "completionHint": "Your company is set up. You only need a Crew profile if you also want to offer your own services on film projects."
+  },
+  "CompanyListings": {
+    "title": "Listings",
+    "all": "All",
+    "filterLabel": "Filter listings by area",
+    "showAll": "Show all {count}",
+    "showLess": "Show less",
+    "locations": "Locations",
+    "marketplace": "Marketplace",
+    "vehicles": "Vehicles",
+    "services": "Services",
+    "animals": "Film animals",
+    "crew": "Crew",
+    "jobs": "Jobs",
+    "other": "Other listings"
+  },
+  "CompanyOffers": {
+    "loading": "Loading companies …",
+    "error": "Your companies could not be loaded. Please try again.",
+    "retry": "Try again",
+    "unavailable": "This company is not available to your account. Please check your company permissions or choose another provider.",
+    "equipmentHelp": "After approval, these existing entries appear only on the company profile. Use “Create listing” for new offers.",
+    "offersTitle": "Listings for your company",
+    "offersHelp": "Published company listings appear in the appropriate directory and on your public company page. Select your company as the provider when creating a listing.",
+    "manageOffers": "Manage listings",
+    "legacyTitle": "Earlier company profile entries"
   }
 }

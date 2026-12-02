@@ -14530,5 +14530,31 @@
     "finish": "Zveřejnit firmu",
     "optionalCrew": "Vytvořit také profil Crew (dobrovolné)",
     "completionHint": "Tvoje firma je připravená. Profil Crew potřebuješ jen tehdy, pokud chceš také osobně nabízet své služby pro filmové projekty."
+  },
+  "CompanyListings": {
+    "title": "Inzeráty",
+    "all": "Vše",
+    "filterLabel": "Filtrovat inzeráty podle oblasti",
+    "showAll": "Zobrazit vše ({count})",
+    "showLess": "Zobrazit méně",
+    "locations": "Lokace",
+    "marketplace": "Tržiště",
+    "vehicles": "Vozidla",
+    "services": "Služby",
+    "animals": "Filmová zvířata",
+    "crew": "Štáb",
+    "jobs": "Práce",
+    "other": "Další inzeráty"
+  },
+  "CompanyOffers": {
+    "loading": "Načítání firem…",
+    "error": "Tvé firmy se nepodařilo načíst. Zkus to znovu.",
+    "retry": "Zkusit znovu",
+    "unavailable": "Tato firma není pro tvůj účet dostupná. Zkontroluj svá oprávnění nebo vyber jiného poskytovatele.",
+    "equipmentHelp": "Po schválení se tyto stávající položky zobrazí pouze na firemním profilu. Pro nové nabídky použijte „Vytvořit inzerát“.",
+    "offersTitle": "Inzeráty vaší firmy",
+    "offersHelp": "Zveřejněné firemní inzeráty se zobrazují v příslušné sekci a na veřejné stránce firmy. Při vytváření vyberte svou firmu jako poskytovatele.",
+    "manageOffers": "Spravovat inzeráty",
+    "legacyTitle": "Dřívější položky profilu"
   }
 }

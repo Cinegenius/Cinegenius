@@ -14530,5 +14530,31 @@
     "finish": "Publicar empresa",
     "optionalCrew": "Criar também um perfil Crew (opcional)",
     "completionHint": "A tua empresa está configurada. Só precisas de um perfil Crew se também quiseres oferecer pessoalmente os teus serviços em projetos de cinema."
+  },
+  "CompanyListings": {
+    "title": "Anúncios",
+    "all": "Todos",
+    "filterLabel": "Filtrar anúncios por área",
+    "showAll": "Mostrar todos ({count})",
+    "showLess": "Mostrar menos",
+    "locations": "Locais de filmagem",
+    "marketplace": "Mercado",
+    "vehicles": "Veículos",
+    "services": "Serviços",
+    "animals": "Animais para cinema",
+    "crew": "Equipa",
+    "jobs": "Emprego",
+    "other": "Outros anúncios"
+  },
+  "CompanyOffers": {
+    "loading": "A carregar empresas…",
+    "error": "Não foi possível carregar as tuas empresas. Tenta novamente.",
+    "retry": "Tentar novamente",
+    "unavailable": "Esta empresa não está disponível para a tua conta. Verifica as tuas permissões ou escolhe outro fornecedor.",
+    "equipmentHelp": "Após aprovação, estas entradas existentes aparecem apenas no perfil da empresa. Para novas ofertas, utiliza «Criar anúncio».",
+    "offersTitle": "Anúncios da tua empresa",
+    "offersHelp": "Os anúncios publicados aparecem na secção correspondente e na página pública da tua empresa. Seleciona a tua empresa como fornecedor ao criar o anúncio.",
+    "manageOffers": "Gerir anúncios",
+    "legacyTitle": "Entradas anteriores do perfil"
   }
 }

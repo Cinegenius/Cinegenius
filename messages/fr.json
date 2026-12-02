@@ -14530,5 +14530,31 @@
     "finish": "Publier l’entreprise",
     "optionalCrew": "Créer aussi un profil Crew (facultatif)",
     "completionHint": "Votre entreprise est configurée. Un profil Crew est utile uniquement si vous souhaitez aussi proposer personnellement vos services sur des projets de cinéma."
+  },
+  "CompanyListings": {
+    "title": "Annonces",
+    "all": "Tout",
+    "filterLabel": "Filtrer les annonces par rubrique",
+    "showAll": "Tout afficher ({count})",
+    "showLess": "Afficher moins",
+    "locations": "Lieux de tournage",
+    "marketplace": "Marché",
+    "vehicles": "Véhicules",
+    "services": "Prestations",
+    "animals": "Animaux de tournage",
+    "crew": "Équipe",
+    "jobs": "Emplois",
+    "other": "Autres annonces"
+  },
+  "CompanyOffers": {
+    "loading": "Chargement des entreprises…",
+    "error": "Impossible de charger vos entreprises. Veuillez réessayer.",
+    "retry": "Réessayer",
+    "unavailable": "Cette entreprise n’est pas accessible avec votre compte. Vérifiez vos autorisations ou choisissez un autre prestataire.",
+    "equipmentHelp": "Après validation, ces entrées existantes apparaissent uniquement sur le profil de l’entreprise. Pour toute nouvelle offre, utilisez « Créer une annonce ».",
+    "offersTitle": "Annonces de votre entreprise",
+    "offersHelp": "Les annonces publiées apparaissent dans la rubrique correspondante et sur la page publique de votre entreprise. Sélectionnez votre entreprise comme prestataire lors de la création.",
+    "manageOffers": "Gérer les annonces",
+    "legacyTitle": "Anciennes entrées du profil"
   }
 }

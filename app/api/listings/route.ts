@@ -21,7 +21,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { NextRequest } from "next/server";
 import { maxImagesForListingType, normalizeListingImageGallery } from "@/lib/listing-image-gallery";
-import { editableCompanyIdsForUser } from "@/lib/listing-access";
+import { canEditListing, editableCompanyIdsForUser } from "@/lib/listing-access";
 import { getTranslations as getResponseTranslations } from "next-intl/server";
 
 // Explicit column list — avoids SELECT * sending unused data over the wire.
@@ -188,16 +188,14 @@ export async function POST(req: Request) {
   if (description && description.length > 5000) return NextResponse.json({ error: tResponse('System.m_0749b2d405e8') }, { status: 400 });
   const safePrice = Math.max(0, Math.min(Number(price) || 0, 1_000_000));
 
-  // If company_id is provided, verify the current user owns that company
+  // Creation uses the same current, accepted company rights as editing.
   if (company_id) {
-    const { data: company } = await db
-      .from("companies")
-      .select("id")
-      .eq("id", company_id)
-      .eq("owner_user_id", userId)
-      .single();
-    if (!company) {
-      return NextResponse.json({ error: tResponse('System.m_cc7aadd6c31b') }, { status: 403 });
+    try {
+      if (typeof company_id !== "string" || !await canEditListing(userId, { user_id: null, company_id })) {
+        return privateNoStoreJson({ error: tResponse('System.m_cc7aadd6c31b') }, 403);
+      }
+    } catch {
+      return privateNoStoreJson({ error: tResponse('System.requestFailed') }, 503);
     }
   }
 
@@ -238,7 +236,13 @@ export async function POST(req: Request) {
       console.error("[listings POST] onboarding retry lookup failed", lookupError);
       return NextResponse.json({ error: tResponse('System.m_347f3fe490a1') }, { status: 500 });
     }
-    if (existing) return privateNoStoreJson({ data: existing });
+    if (existing) {
+      // The composed select includes these fields, but the generated DB types
+      // cannot infer its dynamic column string (as in GET mine above).
+      const savedProvider = existing as unknown as { company_id: string | null; type: string };
+      if (savedProvider.company_id !== (company_id ?? null) || savedProvider.type !== type) return privateNoStoreJson({ error: (await getTranslations("OfferModeration"))("stale") }, 409);
+      return privateNoStoreJson({ data: existing });
+    }
   }
 
   const { data, error } = await db
@@ -311,12 +315,21 @@ export async function DELETE(req: NextRequest) {
   const id = req.nextUrl.searchParams.get("id");
   if (!id) return NextResponse.json({ error: tResponse('System.m_bf75e9a69ba7') }, { status: 400 });
 
-  // Only allow deleting own listings
-  const { error } = await db
+  // A technical creator must lose company access when their membership ends.
+  const current = await db.from("listings").select("id,user_id,company_id").eq("id", id).maybeSingle();
+  if (current.error) return privateNoStoreJson({ error: tResponse('System.requestFailed') }, 503);
+  try {
+    if (!current.data || !await canEditListing(userId, current.data)) return privateNoStoreJson({ error: tResponse('System.m_6031a8e7b450') }, 404);
+  } catch {
+    return privateNoStoreJson({ error: tResponse('System.requestFailed') }, 503);
+  }
+  let removal = db
     .from("listings")
     .delete()
     .eq("id", id)
-    .eq("user_id", userId);
+    .eq("user_id", current.data.user_id);
+  removal = current.data.company_id ? removal.eq("company_id", current.data.company_id) : removal.is("company_id", null);
+  const { error } = await removal;
 
   if (error) {
     console.error("[listings DELETE]", error);

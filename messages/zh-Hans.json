@@ -14530,5 +14530,31 @@
     "finish": "发布公司",
     "optionalCrew": "另外创建Crew个人资料（可选）",
     "completionHint": "公司已设置完成。只有当你还希望以个人身份参与影视项目时，才需要创建Crew个人资料。"
+  },
+  "CompanyListings": {
+    "title": "发布信息",
+    "all": "全部",
+    "filterLabel": "按类别筛选发布信息",
+    "showAll": "显示全部 {count} 项",
+    "showLess": "收起",
+    "locations": "拍摄场地",
+    "marketplace": "交易市场",
+    "vehicles": "车辆",
+    "services": "服务",
+    "animals": "影视动物",
+    "crew": "剧组",
+    "jobs": "招聘",
+    "other": "其他信息"
+  },
+  "CompanyOffers": {
+    "loading": "正在加载公司…",
+    "error": "无法加载你的公司。请重试。",
+    "retry": "重试",
+    "unavailable": "你的账号无法使用此公司。请检查公司权限或选择其他提供者。",
+    "equipmentHelp": "审核通过后，这些现有条目只显示在公司资料中。新内容请通过“创建发布信息”添加。",
+    "offersTitle": "公司的发布信息",
+    "offersHelp": "已发布的公司信息会显示在相应分类和公司的公开页面上。创建时请选择您的公司作为提供方。",
+    "manageOffers": "管理发布信息",
+    "legacyTitle": "以往的资料条目"
   }
 }

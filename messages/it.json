@@ -14530,5 +14530,31 @@
     "finish": "Pubblica azienda",
     "optionalCrew": "Crea anche un profilo Crew (facoltativo)",
     "completionHint": "La tua azienda è pronta. Ti serve un profilo Crew solo se vuoi offrire anche personalmente i tuoi servizi per progetti cinematografici."
+  },
+  "CompanyListings": {
+    "title": "Annunci",
+    "all": "Tutti",
+    "filterLabel": "Filtra gli annunci per sezione",
+    "showAll": "Mostra tutti ({count})",
+    "showLess": "Mostra meno",
+    "locations": "Location",
+    "marketplace": "Mercatino",
+    "vehicles": "Veicoli",
+    "services": "Servizi",
+    "animals": "Animali per il cinema",
+    "crew": "Troupe",
+    "jobs": "Lavoro",
+    "other": "Altri annunci"
+  },
+  "CompanyOffers": {
+    "loading": "Caricamento aziende…",
+    "error": "Impossibile caricare le tue aziende. Riprova.",
+    "retry": "Riprova",
+    "unavailable": "Questa azienda non è disponibile per il tuo account. Verifica i tuoi permessi o scegli un altro fornitore.",
+    "equipmentHelp": "Dopo l’approvazione, queste voci esistenti appaiono solo nel profilo aziendale. Per nuove offerte usa «Crea annuncio».",
+    "offersTitle": "Annunci della tua azienda",
+    "offersHelp": "Gli annunci pubblicati appaiono nella sezione pertinente e nella pagina pubblica dell’azienda. Seleziona la tua azienda come fornitore quando crei un annuncio.",
+    "manageOffers": "Gestisci annunci",
+    "legacyTitle": "Voci precedenti del profilo"
   }
 }

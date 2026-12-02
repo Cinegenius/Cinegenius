@@ -3,6 +3,7 @@ import ListingProductionFields from '@/components/ListingProductionFields';
 import { productionDetailsDraft, type ProductionDetails } from '@/lib/listing-production-details';
 import { ADDITIONAL_LOCATION_CATEGORIES } from "@/lib/location-categories";
 import { fetchSetup } from "@/lib/setup-fetch";
+import CompanyOfferSelect, { useCompanyOfferOptions } from "@/components/CompanyOfferSelect";
 import CurrencySelect from "@/components/CurrencySelect";
 import { storedCurrency } from "@/lib/currency";
 
@@ -476,12 +477,7 @@ export default function InseratPage() {
   const [publishingDraft, setPublishingDraft] = useState(false);
   const [selected, setSelected] = useState<CategoryItem | null>(null);
   const [activeGroup, setActiveGroup] = useState<string | null>(null); // null = main view
-  useEffect(() => {
-    const group = new URLSearchParams(window.location.search).get("group");
-    if (group === "marktplatz" || group === "jobs" || group === "drehorte") {
-      setActiveGroup(current => current ?? group);
-    }
-  }, []);
+
   // Category-specific metadata (dynamic per prop category)
   const [marketplace, setMarketplace] = useState(() => marketplaceDraft());
   const optionalMedia = useTranslations("OptionalMedia");
@@ -609,8 +605,22 @@ export default function InseratPage() {
     experience: "",
   });
 
-  const [myCompanies, setMyCompanies] = useState<{ id: string; name: string; logo_url: string | null }[]>([]);
+  const companyOptions = useCompanyOfferOptions(userId);
+  const myCompanies = companyOptions.companies;
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>("");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const group = params.get("group");
+    if (group === "marktplatz" || group === "jobs" || group === "drehorte") {
+      setActiveGroup(current => current ?? group);
+    }
+    // Apply a link default only on entry, before private draft recovery. A saved
+    // personal/company choice always wins; later selection changes stay intact.
+    const companyId = params.get("company_id");
+    if (params.get("animal") !== "1" && companyId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(companyId)) {
+      setSelectedCompanyId(companyId);
+    }
+  }, []);
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -702,14 +712,6 @@ export default function InseratPage() {
       setProductionCredits(draft.productionCredits); setSelectedCompanyId(draft.selectedCompanyId);
     },
   });
-
-  useEffect(() => {
-    if (!userId) return;
-    fetchSetup("/api/companies?mine=true&limit=50")
-      .then((r) => r.json())
-      .then((d) => setMyCompanies(d.data ?? d.companies ?? []))
-      .catch(() => {});
-  }, [userId]);
 
   const f = (field: string, value: string | boolean) =>
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -951,6 +953,10 @@ export default function InseratPage() {
       return;
     }
     if (!listingDraft.loaded) return;
+    if (selectedCompanyId && (companyOptions.loading || companyOptions.error || !myCompanies.some(company => company.id === selectedCompanyId))) {
+      setError(uiText(companyOptions.loading ? "CompanyOffers.loading" : companyOptions.error ? "CompanyOffers.error" : "CompanyOffers.unavailable"));
+      return;
+    }
     const personErrors = (selected?.type === "prop" || selected?.type === "vehicle") ? marketplaceResponsibleErrors(responsible) : responsiblePersonErrors(responsible);
     setResponsibleErrors(personErrors);
     if (!privateDraft && Object.keys(personErrors).length && selected?.type !== "location" && selected?.type !== "job") { focusResponsiblePerson(); return; }
@@ -1277,17 +1283,7 @@ export default function InseratPage() {
           <div hidden={marketReview} className="space-y-5">
             <ResponsiblePersonFields value={responsible} onChange={setResponsible} errors={responsibleErrors} accountPrefill compactWhenProfile={selected?.type === "prop" || selected?.type === "vehicle"} />
             {/* ── FIRMA VERKNÜPFEN ── */}
-            {myCompanies.length > 0 && (
-              <div>
-                <label className="block text-xs font-semibold text-text-muted uppercase tracking-widest mb-2">{uiText("Ui.text_98adb5e20049e3")}</label>
-                <FormSelect value={selectedCompanyId} onChange={setSelectedCompanyId}
-                  placeholder={uiText("Ui.text_3b20455a1a02b3")}
-                  options={myCompanies.map((c) => ({ value: c.id, label: c.name }))} />
-                {selectedCompanyId && (
-                  <p className="text-xs text-text-muted mt-1.5">{uiText("Ui.text_51b377742d420e")}</p>
-                )}
-              </div>
-            )}
+            <CompanyOfferSelect value={selectedCompanyId} onChange={setSelectedCompanyId} options={companyOptions} />
 
             {/* ── VEHICLE FIELDS ── */}
             {isVehicle && (

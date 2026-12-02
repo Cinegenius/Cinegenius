@@ -14530,5 +14530,31 @@
     "finish": "Opublikuj firmę",
     "optionalCrew": "Utwórz też profil Crew (opcjonalnie)",
     "completionHint": "Twoja firma jest gotowa. Profil Crew jest potrzebny tylko wtedy, gdy chcesz także osobiście oferować swoje usługi przy projektach filmowych."
+  },
+  "CompanyListings": {
+    "title": "Ogłoszenia",
+    "all": "Wszystkie",
+    "filterLabel": "Filtruj ogłoszenia według działu",
+    "showAll": "Pokaż wszystkie ({count})",
+    "showLess": "Pokaż mniej",
+    "locations": "Lokacje",
+    "marketplace": "Giełda",
+    "vehicles": "Pojazdy",
+    "services": "Usługi",
+    "animals": "Zwierzęta filmowe",
+    "crew": "Ekipa",
+    "jobs": "Praca",
+    "other": "Pozostałe ogłoszenia"
+  },
+  "CompanyOffers": {
+    "loading": "Ładowanie firm…",
+    "error": "Nie udało się załadować Twoich firm. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "unavailable": "Ta firma nie jest dostępna dla Twojego konta. Sprawdź swoje uprawnienia lub wybierz innego dostawcę.",
+    "equipmentHelp": "Po zatwierdzeniu te istniejące wpisy pojawiają się tylko na profilu firmy. Dla nowych ofert wybierz „Utwórz ogłoszenie”.",
+    "offersTitle": "Ogłoszenia twojej firmy",
+    "offersHelp": "Opublikowane ogłoszenia firmowe pojawiają się w odpowiednim dziale i na publicznej stronie firmy. Przy tworzeniu wybierz swoją firmę jako oferenta.",
+    "manageOffers": "Zarządzaj ogłoszeniami",
+    "legacyTitle": "Wcześniejsze wpisy profilu"
   }
 }
