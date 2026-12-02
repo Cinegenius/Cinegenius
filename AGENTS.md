@@ -1,6 +1,6 @@
-## Medical Team · 2. Dezember 2026 · unveröffentlichter Kandidat
+## Medical Team · 2. Dezember 2026 · veröffentlicht
 
-Markus beauftragt Medical Team bei Filmgewerken und Firmen. Bestehende IDs behalten, zwei eigenständige Berufe (Arzt/Ärztin am Set und Notfallsanitäter/in), ärztlichen Dienst und medizinische Fachberatung ergänzen; 17 Sprachen. Bestehende Qualifikationen nicht umdeuten. Umsetzung geprüft: [Vertrag und Prüfgrenzen](docs/test-reports/medical-team-2026-12-02.md). Keine Veröffentlichung, Migration oder native Installation.
+Nach Markus’ „stell live“ und „auch live stellen“ veröffentlicht: Runtime `1b74a5b8` / Deployment `dpl_9fG68FZCXdQJwGTyjQp5f6HUG3n5`, READY und beide .co-Adressen geprüft. Medical Team bei Crew und Firmen einschließlich **Set-Sanitäter/in / Set Medic**, getrenntem Arzt/Ärztin am Set und Notfallsanitäter/in; Firmenleistungen für Set-Sanitätsdienst, ärztlichen Dienst und medizinische Fachberatung. 17 Sprachkataloge, 22 Designfälle, gezielte Tests und vollständiger lokaler/gehosteter Next-/TypeScript-Bau bestanden. 20 anonyme Live-HTTP-Fälle und 24 Live-Browserfälle in Chromium/WebKit bei 393/1280px bestanden. 1597 Baueingaben und alle 25 Umgebungsmetadaten unverändert; keine Migration, Bestandsänderung oder native Installation. Echte angemeldete Speicherung und physische Geräteabnahme bleiben separat. Beleg: `/srv/cinegenius/handoffs/20261202-medical-team/production/receipt.safe.json`. [Vertrag und Prüfgrenzen](docs/test-reports/medical-team-2026-12-02.md).
 
 ## Firmenweg und automatische Einrichtungserinnerungen · 2. Dezember 2026 · veröffentlicht und aktiviert
 

@@ -1,6 +1,6 @@
 # Medical Team: Crewberufe und Firmen
 
-Stand: 2. Dezember 2026. Beauftragter Website-Kandidat, noch nicht veröffentlicht. Basis `6653860c635ce08ca0929562b286452abdd5dc67`; aktuell veröffentlichte Website bleibt Runtime `d6c88521`.
+Stand: 2. Dezember 2026. Nach Markus’ ausdrücklicher Freigabe einschließlich Set Medic veröffentlicht: Runtime `1b74a5b8d2cd0fe2610b2835feca6cf96ddc767e`, Deployment `dpl_9fG68FZCXdQJwGTyjQp5f6HUG3n5`. Basis `6653860c635ce08ca0929562b286452abdd5dc67`; die jüngere Firmenanlage und Erinnerungsautomation bleiben enthalten.
 
 ## Verhalten
 
@@ -20,7 +20,7 @@ Alle 17 Website-Sprachen erhalten die Anzeigen und die drei ausdrücklichen Beru
 - Neue Leistungs-IDs `set-doctor`, `medical-consulting`; gespeichert werden wie bisher die kanonischen deutschen Leistungswerte. Alte Leistungswerte bleiben unverändert.
 - Historischer Alias `Set-Arzt` bleibt beim bisherigen Set-Medic-Wert; `Paramedic` bleibt beim bisherigen Rettungssanitäter-Wert. Keine automatische Hochstufung von Bestandsprofilen. Die neue ärztliche Rolle hat deshalb die konfliktfreie Job-ID `arzt-am-set`.
 
-Keine Migration, keine Bestandsänderung, kein zusätzlicher KI-Aufruf, keine Nachricht und keine neue Veröffentlichung/Installation. Native Quellen bleiben unverändert. APP Entwicklung erhält die geprüfte Website-Fassung separat; ein Browsernachweis ist keine Geräteabnahme.
+Keine Migration, keine Bestandsänderung, kein zusätzlicher KI-Aufruf, keine Nachricht und keine native Installation. Native Quellen bleiben unverändert. APP Entwicklung erhält die geprüfte Website-Fassung separat; ein Browsernachweis ist keine Geräteabnahme.
 
 ## Prüfungen
 
@@ -34,3 +34,11 @@ Die Browserprüfungen verwenden echte Komponenten mit React und dem unverändert
 Belegordner: `/srv/cinegenius/handoffs/20261202-medical-team/`.
 
 Die erste Vergleichsrunde identifizierte sieben schon auf der unveränderten Basis fehlschlagende Alttests: sechs fehlende Logo-Modulzuordnungen im Suchtest und eine veraltete Profil-API-Testumgebung. Die Umgebungen werden um die realen aktuellen Module ergänzt; die Profilprüfung berücksichtigt die bereits veröffentlichte freiwillige Zusatztätigkeit. Dafür wird kein produktiver API-Code geändert. Ein durch die neue ärztliche Job-ID verursachter Namenskonflikt wurde vor Fertigstellung korrigiert; Alt-Aliasse bleiben erhalten.
+
+## Veröffentlichungsbeleg
+
+Nach Markus’ „stell live“ und „auch live stellen“ veröffentlicht: Runtime `1b74a5b8` / Deployment `dpl_9fG68FZCXdQJwGTyjQp5f6HUG3n5`, READY und beide .co-Adressen geprüft. Medical Team bei Crew und Firmen einschließlich **Set-Sanitäter/in / Set Medic**, getrenntem Arzt/Ärztin am Set und Notfallsanitäter/in; Firmenleistungen für Set-Sanitätsdienst, ärztlichen Dienst und medizinische Fachberatung. 17 Sprachkataloge, 22 Designfälle, gezielte Tests und vollständiger lokaler/gehosteter Next-/TypeScript-Bau bestanden. 20 anonyme Live-HTTP-Fälle und 24 Live-Browserfälle in Chromium/WebKit bei 393/1280px bestanden. 1597 Baueingaben und alle 25 Umgebungsmetadaten unverändert; keine Migration, Bestandsänderung oder native Installation. Echte angemeldete Speicherung und physische Geräteabnahme bleiben separat. Beleg: `/srv/cinegenius/handoffs/20261202-medical-team/production/receipt.safe.json`.
+
+Die echten Live-Browserfälle prüfen die drei kanonischen Berufslinks einschließlich sichtbarer übersetzter Filterchips, Firmenansicht samt ausgelieferten Medical-Team-Sprachwerten und geschützte Einstiege zur Profil-/Firmenanlage. Sie erstellen keine Profile oder Firmen. Die ersten Prüfskriptläufe verwendeten eine unzutreffende erwartete Arzt-Anzeige beziehungsweise verglichen ein HTML-serialisiertes Ampersand ohne Dekodierung; nach Korrektur der Prüfscripte ist die vollständige Runde bestanden. Für WebKit wurde ausschließlich im Prüfprozess der vorhandene TLS-Modulpfad gesetzt. Keine Änderung am veröffentlichten Produkt dafür.
+
+APP-Vertragsgegenprobe: `/srv/cinegenius/handoffs/20261202-medical-team/app-contract-readback.safe.json`. Native Darstellung/Installation bleibt ein gesonderter App-Auftrag.

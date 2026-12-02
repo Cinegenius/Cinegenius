@@ -1,6 +1,6 @@
-## Ergänzung 2. Dezember · Medical Team bei Crew und Firmen
+## Ergänzung 2. Dezember · Medical Team veröffentlicht
 
-Beauftragter Kandidat: Medical Team ausdrücklich auffindbar, zwei zusätzliche Berufe und zwei Firmenleistungen in 17 Sprachen. Bestehende gespeicherte Werte und Qualifikationsgrenzen erhalten. Abschlussprüfung einschließlich Chromium/WebKit, 17 Sprachen und vollständigem Next-/TypeScript-Build bestanden; Veröffentlichung benötigt eine neue konkrete Freigabe. [Umfang und Nachweise](test-reports/medical-team-2026-12-02.md). Ältere offene App-/Geräteaufträge bleiben separat bestehen.
+Nach Markus’ „stell live“ und „auch live stellen“ veröffentlicht: Runtime `1b74a5b8` / Deployment `dpl_9fG68FZCXdQJwGTyjQp5f6HUG3n5`, READY und beide .co-Adressen geprüft. Medical Team bei Crew und Firmen einschließlich **Set-Sanitäter/in / Set Medic**, getrenntem Arzt/Ärztin am Set und Notfallsanitäter/in; Firmenleistungen für Set-Sanitätsdienst, ärztlichen Dienst und medizinische Fachberatung. 17 Sprachkataloge, 22 Designfälle, gezielte Tests und vollständiger lokaler/gehosteter Next-/TypeScript-Bau bestanden. 20 anonyme Live-HTTP-Fälle und 24 Live-Browserfälle in Chromium/WebKit bei 393/1280px bestanden. 1597 Baueingaben und alle 25 Umgebungsmetadaten unverändert; keine Migration, Bestandsänderung oder native Installation. Echte angemeldete Speicherung und physische Geräteabnahme bleiben separat. Beleg: `/srv/cinegenius/handoffs/20261202-medical-team/production/receipt.safe.json`. [Vertrag und Prüfgrenzen](test-reports/medical-team-2026-12-02.md).
 
 ## Firmenlogos · 1. Dezember 2026 · veröffentlicht
 
