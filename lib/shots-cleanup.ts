@@ -30,10 +30,14 @@ const defaults: ShotsCleanupDependencies = {
   async rpc(action, input = {}) { const result = await db.rpc('shots_v1', { p_action: action, p_actor: null, p: input }).abortSignal(AbortSignal.timeout(5_000)); if (result.error || !object(result.data)) throw new Error('unavailable'); return result.data; },
   async remove(keys) { return db.storage.from(BUCKET).remove(keys); },
   async absent(key) {
-    const result = await db.storage.from(BUCKET).exists(key);
-    if (result.data !== false) return false;
-    if (!result.error) return true;
-    return 'status' in result.error && result.error.status === 404;
+    // HEAD discards the provider's error body and can report a generic 400 for
+    // absence. Metadata GET retains the explicit object-not-found response.
+    const result = await db.storage.from(BUCKET).info(key);
+    const error = result.error;
+    return result.data === null && error?.name === 'StorageApiError'
+      && 'status' in error && (error.status === 400 || error.status === 404)
+      && 'statusCode' in error && error.statusCode === '404'
+      && error.message === 'Object not found';
   },
 };
 /** Published media never enter this queue merely because their public window elapsed. */
