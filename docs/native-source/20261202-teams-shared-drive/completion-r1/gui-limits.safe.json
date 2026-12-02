@@ -1,0 +1,7 @@
+{
+  "kind": "OPERATOR_OBSERVATIONS_NOT_SCREENSHOT_OR_UI_AUTOMATION_RECEIPT",
+  "olderR3": "Limited actual CUA synthetic folder/name/error/pending interactions observed; later UX corrections are not accepted by that older run.",
+  "R4": "Catalyst323sourcebuild succeeded. Two getApp fullpath attempts and later bundle-ID attempt returned cgWindowNotFound. No R4 GUI behavior accepted.",
+  "phone": "Last installed1.0(21), no phone access or installation from this task.",
+  "liveTeamDataAccess": false
+}

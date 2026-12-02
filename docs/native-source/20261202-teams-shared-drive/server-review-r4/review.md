@@ -1,0 +1,35 @@
+# Native Teamdateien R4: Abschluss der gezielten Quellen-/Hostnachprüfung
+
+**N5, N6 und N7 sind im geprüften R4-Quellstand und den dazu gebundenen Host-Gegenfällen adressiert. Innerhalb dieses engen Prüfumfangs verbleibt kein weiterer blockierender Quellbefund.** Dies ist keine Gesamtabnahme der App: Der erfolgreiche vollständige SDKr5-Abschluss, neue GUI-Abnahme, echte Anmeldung/Cloudübertragung und physische iPhone-Bedienung fehlen weiterhin. Keine Signierung, Installation oder Veröffentlichung wird dadurch freigegeben.
+
+Eingang: `/srv/cinegenius/handoffs/20261202-teams-shared-drive/connected-source-review-r4`, Manifest `d978f0cdd2c1aae803ba7e36129465e047b228f175671667175e1e978bcb615c`. Alle 168 Nutzdateien sind in Größe und SHA-256 unabhängig geprüft. Die 59 ganzen Produktdateien decken exakt 8 neue und 51 geänderte Eingaben gegen Native21 ab. 430 Einträge bleiben laut den gebundenen Maps unverändert, keiner entfernt. Zusätzlich 11 ganze unveränderte Hilfsdateien gegen Basis und Ziel geprüft. Das belegt vollständige Deltaabdeckung; hier wurde keine komplette native 489-Dateien-Arbeitskopie rekonstruiert oder gebaut.
+
+## Korrekturen
+
+**N5 – nicht unterstützte Dateiinhalte:** TXT/CSV sind strikt UTF-8 mit den bestehenden C0-Grenzen des Servers. Originalbytes werden nicht umkodiert. Die tatsächlichen Core-Tests prüfen internationales UTF-8, TAB/LF/CR, ungültige Steuerzeichen, UTF-16/BOM und leere Daten. Reale erzeugte JPEG-/PNG-/PDF-Dateien werden gegen ihren geschlossenen Typ geprüft. PNG mit genau 40 Millionen Pixeln wird akzeptiert, 40 Millionen plus 5.000 abgelehnt; abgeschnittene JPEG/PNG werden zurückgewiesen. Die entsprechenden Ergebnisse stehen im gelieferten tatsächlichen Mac-Testlog. Der Serververtrag bleibt unverändert; die sechs ursprünglichen Server-Gegenfälle sind im R2-Bericht erhalten.
+
+**N6 – Löschen zwischen Quellenlesung und Stage:** Die kanonischen Dispo-/Continuity-Stores führen die aktuelle Quellenprüfung und den synchronen Journal-Stage unter denselben vorhandenen Registry-/Quell-/Management-Sperren aus. Die ganzen tatsächlich kompilierten Stores und der Journal/Fence-Code stimmen mit R4 überein. Der Host-Gegenlauf liest ein Continuity-Foto, führt dessen echte synthetische permanente Löschung über Preview/Perform aus und belegt die Ablehnung des danach versuchten Stage ohne neuen Auftrag. Die Gegenrichtung Stage→Löschpreview ergibt `deletionTransfersBusy`. Für Dispo werden der exakte dauerhafte Dokumentmarker, Management-/Quellenrevision, Originalhash und widerrufene synthetische Autorisierung geprüft. Die vollständige Dispo-Deleteengine wird durch diesen Test ausdrücklich nicht ausgeführt. Der inverse Dispo-Fall prüft den offenen Auftrag unter exklusiver Registry-Sperre; der entsprechende echte Delete-Guard wurde zuvor im gebundenen Quellcode nachgelesen. Neue Journaloperationen halten keinen Dateisystem-Lock über ein `await`.
+
+**N7 – schwere Arbeit auf MainActor:** Gegen R3 sind genau drei Swift-Dateien geändert. Beide tatsächlichen SaveScreen-Defaults verweisen jetzt auf `WorkplaceTeamDocumentWorker.stage`. Dieser führt den vollständigen synchronen Vorgang in `Task.detached` aus und reicht nur das bereits vorhandene TaskLocal-Ticket mit identischem Autorisierungsobjekt und identischer Generation weiter. Abbruch wird vor dem Vorgang und nach dem Rücksprung geprüft; der Abbruch des Aufrufers wird an den Worker weitergereicht. Die kanonischen Dispo-/Continuity-Stages bleiben in ihren Store-Actors samt Sperren. Auch die Dispo-Vorvalidierung und der strikte PDF-Dateileser laufen im Worker. Beim PDF-Dateileser ist ausschließlich die Isolationsdeklaration geändert; der lesende Körper bleibt bytegleich. Der Wire-Test ruft die tatsächliche Default-Konstante auf, prüft Ausführung außerhalb des Main-Threads und exakt weitergereichtes Ticket. Er erzeugt keine SwiftUI-SaveScreen-Instanz und misst keine iPhone-Animations- oder Bedienlatenz.
+
+Der zusätzliche Core-Gegenfall hält den tatsächlichen Stage-Journalflock an und versucht sowohl einen Actor-Aufruf derselben Instanz als auch Stage einer zweiten Instanz. Beide werden abgewiesen; nach Freigabe existiert genau der erste Auftrag. Der synchrone Stage umgeht damit im getesteten Fall nicht die zuvor verwendete Journal-Sperre.
+
+## Gebundene tatsächliche Testeingaben
+
+| Mac-Lauf | Ergebnis im Originalbeleg | Ganze Produktdateien an R4 gebunden | Prüfgrenze |
+|---|---|---|---|
+| Core | 34 Fälle, 0 Fehler | 17 von 22 Eingaben; übrige Eingaben Package und vier Testdateien | Core-/Datei-/Journaltests, keine App-Oberfläche |
+| Wire | 69 Prüfungen, 0 Fehler | 21 von 23 Eingaben | Synthetische Antworten und Autorisierungshilfe, tatsächliche Wire-/Worker-/Journalfunktionen; kein Netzwerk |
+| SourceStage | 10 Fälle, 0 Fehler | 30 von 34 Eingaben | Ganze kanonische Stores, synthetische Autorisierung/ScopedWrite-Grenze und Testfixture; Löschumfang wie oben |
+
+Alle ausgeführten Eingabedateien sind vollständig geliefert und gegen ihre Ausführungsmanifeste geprüft. Produktkopien sind zusätzlich byte-/hashgleich an die R4-Zielmap gebunden. Compilerbefehle, erfolgreiche Exitwerte, tatsächliche Laufprotokolle und ihre Paketbindungen sind geprüft. Die negativen Testhelfer wurden gelesen; ein unerwarteter Erfolg wird nicht durch deren eigene Fehlerbehandlung verschluckt. Diese Zahlen werden wegen Überschneidungen nicht zu einer Anzahl unabhängiger Produktfunktionen addiert. Die Ausführung fand auf dem Mac statt; auf diesem Linux-Server wurden die Tests nicht erneut ausgeführt.
+
+Der einmalige README-Wert „35“ für SourceStage ist laut nachgereichter Mac-Korrektur ein Zählfehler. Das tatsächliche Ausführungsmanifest und der Compilerbefehl enthalten 34 Eingaben. Das Originalpaket bleibt unverändert.
+
+## Bau- und Bediengrenzen
+
+Die mitgelieferte eingefrorene SDKr5-Eingabemap stimmt mit allen 489 R4-Zieleinträgen exakt überein; SHA-256 `59757728be2bd44063c0fffd96c05e33a37f84fafffd9ca5540384028eb03bae`. **Ein erfolgreicher SDKr5-Abschlussbeleg ist noch nicht enthalten.** Der ältere erfolgreiche unsigned SDKr4 belegt weder die drei N7-Folgeänderungen noch die letzten Formattexte vollständig.
+
+Die 17 Kataloge und vorhandenen 9+9 nativen Ressourcenkopien sind gegenüber R3 unverändert; dessen geprüfte 18 TeamDrive-Schlüssel samt Platzhaltern gelten weiterhin. Vollständige Sprach-/Layout-/Tastatur-/Gerätebedienung bleibt offen. Catalyst-R4-Fensterzugriff scheiterte laut Mac zweimal; die älteren begrenzten Picker-Beobachtungen bleiben gesonderte Historie. Keine echte Teamübertragung, Rechteänderung mit angemeldetem Konto, RoomPlan-Positivprüfung oder neue physische Geräteabnahme.
+
+Server `229c97a001857bf9504e645e8a44f6e86f612de2` und seine 2.119 geprüften Produkteingaben bleiben unverändert. Keine nativen Produktänderungen, Kompilierung, Geräteaktion, Migration, Aktivierung oder Veröffentlichung durch diesen Prüfer. Native21 bleibt letzter belegter Installationsstand. Die ursprünglichen R2-/R3-Befunde bleiben unverändert erhalten und werden durch diese gezielt begrenzte Nachprüfung historisch eingeordnet.

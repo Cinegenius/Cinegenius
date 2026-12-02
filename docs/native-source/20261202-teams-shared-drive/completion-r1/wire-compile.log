@@ -1,0 +1,48 @@
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/wire-tests-r3/inputs/15-TeamWorkTransferJournal.swift:85:66: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 83 |         guard let teamRevision,let folderRevision,(1...9_007_199_254_740_991).contains(teamRevision),
+ 84 |               (1...9_007_199_254_740_991).contains(folderRevision) else{return false}
+ 85 |         if let reservation {guard reservation.valid,replacing.map{$0.fileID==reservation.fileID} ?? true else{return false}}
+    |                                                                  `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 86 |         if state == .confirmed {
+ 87 |             guard let fileID=confirmedFileID,confirmedVersionID != nil,reservation.map{$0.fileID==fileID} ?? true,
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/wire-tests-r3/inputs/15-TeamWorkTransferJournal.swift:87:87: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 85 |         if let reservation {guard reservation.valid,replacing.map{$0.fileID==reservation.fileID} ?? true else{return false}}
+ 86 |         if state == .confirmed {
+ 87 |             guard let fileID=confirmedFileID,confirmedVersionID != nil,reservation.map{$0.fileID==fileID} ?? true,
+    |                                                                                       `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 88 |                   replacing.map{$0.fileID==fileID} ?? true else{return false}
+ 89 |             return confirmedFileRevision.map{(1...9_007_199_254_740_991).contains($0)} ?? true
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/wire-tests-r3/inputs/15-TeamWorkTransferJournal.swift:88:32: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 86 |         if state == .confirmed {
+ 87 |             guard let fileID=confirmedFileID,confirmedVersionID != nil,reservation.map{$0.fileID==fileID} ?? true,
+ 88 |                   replacing.map{$0.fileID==fileID} ?? true else{return false}
+    |                                `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 89 |             return confirmedFileRevision.map{(1...9_007_199_254_740_991).contains($0)} ?? true
+ 90 |         }
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/wire-tests-r3/inputs/22-TestsMain.swift:16:21: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 14 |         let floor=try SavedFloorPlan(name:"Synthetic",localProject:"Test",plan:.example,ownerID:owner)
+ 15 |         let data=try TeamWorkDocumentCodec.encode(floorplan:floor)
+ 16 |         var job=try await store.stage(data,kind:.floorplan,localID:floor.id,sourceRevision:0,name:"Plan.cgplan",destination:.init(teamID:team,folderID:folder,teamName:"Team",folderName:"Plans"),replacing:nil)
+    |                     `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 17 |         job=try await store.beginReservation(job,teamRevision:5,folderRevision:3)
+ 18 |         let beforeLostReserve=job
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/wire-tests-r3/inputs/22-TestsMain.swift:62:23: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 60 |         guard case .unresolved=try WorkplaceTeamDocumentWire.reconciliation(proof,job:job,account:owner) else{throw PlanError.invalidArchive};pass+=1
+ 61 |         proof["uploadId"]=NSNull();try rejects("known upload cannot disappear"){_ = try WorkplaceTeamDocumentWire.reconciliation(proof,job:job,account:owner)}
+ 62 |         let fresh=try await store.stage(data,kind:.floorplan,localID:floor.id,sourceRevision:0,name:"Copy.cgplan",destination:.init(teamID:team,folderID:UUID(),teamName:"Team",folderName:"Other"),replacing:nil)
+    |                       `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 63 |         let waiting=try await store.beginReservation(fresh,teamRevision:1,folderRevision:1)
+ 64 |         proof["requestKey"]=waiting.reserveKey;proof["uploadId"]="malformed"
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/wire-tests-r3/inputs/22-TestsMain.swift:95:28: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 93 |         try rejects("private content never broadens portable capability"){try WorkplaceTeamDocumentWire.capability(broadened,account:owner,team:team,kind:nil)}
+ 94 |         for (kind,bytes) in exports {
+ 95 |             let staged=try await store.stage(bytes,kind:kind,localID:UUID(),sourceRevision:3,name:"Source."+kind.fileExtension,destination:.init(teamID:team,folderID:folder,teamName:"Team",folderName:"Files"),replacing:nil)
+    |                            `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+ 96 |             let ready=try await store.beginReservation(staged,teamRevision:5,folderRevision:3)
+ 97 |             let body=try WorkplaceTeamDocumentWire.reservationBody(ready,account:owner)
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>

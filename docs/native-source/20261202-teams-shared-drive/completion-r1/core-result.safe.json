@@ -1,0 +1,23 @@
+{
+  "startedAtUTC": "2026-12-02T18:54:12.026420+00:00",
+  "endedAtUTC": "2026-12-02T18:54:18.544347+00:00",
+  "exitCode": 0,
+  "inputsUnchanged": true,
+  "inputCount": 22,
+  "inputManifestSHA256": "ed8792d89c39659248fe646c47fc8f223d436cf24942b4a310782aa2060205ff",
+  "logSHA256": "a72f59977eada6ec3a7bb13e295fffe62d103a9d50a86bb242c3d36b182d2c09",
+  "cacheReuse": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/shared-team-document-core-cache",
+  "device": false,
+  "networkProvider": false,
+  "signing": false,
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/core-tests",
+    "--scratch-path",
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/shared-team-document-core-cache",
+    "--jobs",
+    "1"
+  ]
+}

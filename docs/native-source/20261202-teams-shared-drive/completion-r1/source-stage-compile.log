@@ -1,0 +1,23 @@
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/source-stage-tests-r5/inputs/TeamWorkTransferJournal.swift:85:66: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 83 |         guard let teamRevision,let folderRevision,(1...9_007_199_254_740_991).contains(teamRevision),
+ 84 |               (1...9_007_199_254_740_991).contains(folderRevision) else{return false}
+ 85 |         if let reservation {guard reservation.valid,replacing.map{$0.fileID==reservation.fileID} ?? true else{return false}}
+    |                                                                  `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 86 |         if state == .confirmed {
+ 87 |             guard let fileID=confirmedFileID,confirmedVersionID != nil,reservation.map{$0.fileID==fileID} ?? true,
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/source-stage-tests-r5/inputs/TeamWorkTransferJournal.swift:87:87: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 85 |         if let reservation {guard reservation.valid,replacing.map{$0.fileID==reservation.fileID} ?? true else{return false}}
+ 86 |         if state == .confirmed {
+ 87 |             guard let fileID=confirmedFileID,confirmedVersionID != nil,reservation.map{$0.fileID==fileID} ?? true,
+    |                                                                                       `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 88 |                   replacing.map{$0.fileID==fileID} ?? true else{return false}
+ 89 |             return confirmedFileRevision.map{(1...9_007_199_254_740_991).contains($0)} ?? true
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/source-stage-tests-r5/inputs/TeamWorkTransferJournal.swift:88:32: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 86 |         if state == .confirmed {
+ 87 |             guard let fileID=confirmedFileID,confirmedVersionID != nil,reservation.map{$0.fileID==fileID} ?? true,
+ 88 |                   replacing.map{$0.fileID==fileID} ?? true else{return false}
+    |                                `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+ 89 |             return confirmedFileRevision.map{(1...9_007_199_254_740_991).contains($0)} ?? true
+ 90 |         }

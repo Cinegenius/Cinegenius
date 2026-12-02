@@ -1,0 +1,65 @@
+{
+  "kind": "NATIVE_TEAMS_DRIVE_BUILT_UNACTIVATED_CANDIDATE",
+  "atUTC": "2026-12-02T19:05:01.370919+00:00",
+  "base": 21,
+  "targetSourceInputs": 489,
+  "deltaFiles": 59,
+  "newFiles": 8,
+  "existingChangedFiles": 51,
+  "unchangedFiles": 430,
+  "removedFiles": 0,
+  "SDK5": {
+    "status": "TEAM_DRIVE_UNSIGNED_SDK_CONNECTED_PASSED",
+    "startedAtUTC": "2026-12-02T18:54:30.400404+00:00",
+    "endedAtUTC": "2026-12-02T18:58:59.818470+00:00",
+    "exitCode": 0,
+    "inputCount": 489,
+    "manifestSHA256": "59757728be2bd44063c0fffd96c05e33a37f84fafffd9ca5540384028eb03bae",
+    "frozenInputsUnchanged": true,
+    "logSHA256": "6abf78f3b60bd85e1312aa118f68251b774d6c2312a61c1a566ebb24f5807b21",
+    "frozenSource": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-teams-shared-drive/sdk-r5/source",
+    "command": [
+      "xcodebuild",
+      "-project",
+      "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261202-teams-shared-drive/sdk-r5/source/mobile/ios/App/App.xcodeproj",
+      "-scheme",
+      "CineGenius TestFlight",
+      "-configuration",
+      "TestFlight",
+      "-destination",
+      "generic/platform=iOS",
+      "-derivedDataPath",
+      "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261201-native19-preparation/signed-archive-19/DerivedData",
+      "-clonedSourcePackagesDirPath",
+      "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261124-shared-chrome-2221/SourcePackages",
+      "-disableAutomaticPackageResolution",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "1",
+      "CODE_SIGNING_ALLOWED=NO",
+      "CODE_SIGNING_REQUIRED=NO",
+      "build"
+    ],
+    "limits": [
+      "Connected original save/import SDK compilation; GUI, real server and phone behavior remain separate.",
+      "No signature, installation, GUI, server activation or live team-data access."
+    ]
+  },
+  "tests": {
+    "core": 34,
+    "wire": 69,
+    "sourceStage": 10,
+    "independence": "Distinct suites with overlapping behavior; not summed into a claim of independent features."
+  },
+  "serverCandidate": "229c97a001857bf9504e645e8a44f6e86f612de2",
+  "serverActivated": false,
+  "signing": false,
+  "installed": false,
+  "GUI": "R4unaccepted-window-control-unavailable",
+  "limits": [
+    "No authenticated production/cloud upload or download, full client/server end-to-end or physical iPhone test.",
+    "No new numbered signed release, device installation, TestFlight upload, migration or flags.",
+    "SourceStage test uses synthetic authorization/scoped writer; actual Continuity deletion vs exact Dispo durable marker as stated in result."
+  ]
+}

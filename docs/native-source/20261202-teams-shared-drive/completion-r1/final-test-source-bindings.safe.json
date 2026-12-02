@@ -1,0 +1,275 @@
+{
+  "currentCandidateEqualsFrozenSDK5": true,
+  "sourceCount": 489,
+  "maps": {
+    "wire": {
+      "executedInputCount": 23,
+      "wholeProductMatches": [
+        {
+          "testInput": "inputs/0-FilmPlanEquipment.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift",
+          "sha256": "e36650e8e4a8539c0f49deac28f94ccb5d66990685bc3d3e7b5a073f4069dacd"
+        },
+        {
+          "testInput": "inputs/1-FloorPlan.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FloorPlan.swift",
+          "sha256": "e881df74c486a7b43e1003137bfa5e81c1bf494569733f8c078d7dd919b5bdc6"
+        },
+        {
+          "testInput": "inputs/2-LocalWorkDeletionFence.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/LocalWorkDeletionFence.swift",
+          "sha256": "f5375e8606f11e9e8e78d88ad9bc942f47ab784c826e7faa319aee35992765c2"
+        },
+        {
+          "testInput": "inputs/3-PlanArchive.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanArchive.swift",
+          "sha256": "efacaca2e5ae94ea505ff3c307971bb83f641f77b6617aaad6381a0bbad6a4f2"
+        },
+        {
+          "testInput": "inputs/4-PlanEditor.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanEditor.swift",
+          "sha256": "7e87c29d6d507944a9b21adfadcfa49d64ba8415fbee02a4612f8f599847b282"
+        },
+        {
+          "testInput": "inputs/5-PlanObjectGeometry.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanObjectGeometry.swift",
+          "sha256": "adcc8c2cd1de34e8b1e2c1cc080705ebe8b33e82b73709983a6f1c0ad2ca064d"
+        },
+        {
+          "testInput": "inputs/6-PlanRoomLayout.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomLayout.swift",
+          "sha256": "5528baff659c9a17f7684bd0c081d29e1bb4a93c322bae66f91e586c3dbd8a96"
+        },
+        {
+          "testInput": "inputs/7-PlanRoomShape.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomShape.swift",
+          "sha256": "d897eac13e4d07059e06a36bcb01fe03569ab58d8c97285e3820b4ce1937eb2c"
+        },
+        {
+          "testInput": "inputs/8-PlanRoomSketch.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomSketch.swift",
+          "sha256": "ace5110e05ee3c4c3920cf9c2e3203e75dbc2f518808bba885f11ee12d4d471f"
+        },
+        {
+          "testInput": "inputs/9-PlanSolarDay.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanSolarDay.swift",
+          "sha256": "b8b47926ade999e3e70dc5f4f0e86b3d6ebd47524201248d3f9e921ed5c11365"
+        },
+        {
+          "testInput": "inputs/10-Shotmaker.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+          "sha256": "74f5ac4c0719ca3065a302cc6d6a80fe6301df272156a214bd4c8174566d6b4e"
+        },
+        {
+          "testInput": "inputs/11-ShotmakerArchive.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerArchive.swift",
+          "sha256": "d4537e09a0ce570e6c2c3068ffaeee9091c3a0665e4c3478312754262d99d0d8"
+        },
+        {
+          "testInput": "inputs/12-TeamWorkDocument.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkDocument.swift",
+          "sha256": "4e0d7c2a59e8211d7941eed40914fed34452b09dd1a1fd411b474ceb74c5231a"
+        },
+        {
+          "testInput": "inputs/13-TeamWorkFileSelection.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkFileSelection.swift",
+          "sha256": "cb29adf13436dc6033e1e49dec0419b889855c32aa8c31fe346cc07f2215f9c0"
+        },
+        {
+          "testInput": "inputs/14-TeamWorkTransferContent.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkTransferContent.swift",
+          "sha256": "ac5828bb913792999781c7fb21a3ac883242276e3378f5d5240b587e6e5ef45c"
+        },
+        {
+          "testInput": "inputs/15-TeamWorkTransferJournal.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkTransferJournal.swift",
+          "sha256": "6dbe19f13cdfb23c8b5bcb7d5e1e567a5e631e4c23ff48db0c0ed97540c1e8f6"
+        },
+        {
+          "testInput": "inputs/16-WorkplaceOriginPolicy.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/WorkplaceOriginPolicy.swift",
+          "sha256": "703e54bcbda85be58c15ad50fc4becc0d59a38b8961383b35692faabda0daf81"
+        },
+        {
+          "testInput": "inputs/17-WorkplaceContinuityModels.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityModels.swift",
+          "sha256": "f39a7dcd228066993135f96454b7a3560ce120c4a9a951c4b5a1cc151a6f6622"
+        },
+        {
+          "testInput": "inputs/18-WorkplaceContinuityTransfers.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransfers.swift",
+          "sha256": "738af61e8018c4d79bbb58eaf1e163ff3d767107daa78e1c3a63bcc3b7daae61"
+        },
+        {
+          "testInput": "inputs/19-WorkplaceContinuityTransferClient.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransferClient.swift",
+          "sha256": "90118d4ae110ed94895c398a42de32a84a7719c19748877e7b60c7f7ce4a8c5b"
+        },
+        {
+          "testInput": "inputs/20-WorkplaceTeamDocumentTransfer.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceTeamDocumentTransfer.swift",
+          "sha256": "4607d101ef2f04f33597ee01b298be0c3a66523f6691fbea4040296dd5687547"
+        }
+      ]
+    },
+    "sourceStage": {
+      "executedInputCount": 34,
+      "wholeProductMatches": [
+        {
+          "testInput": "inputs/FilmPlanEquipment.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift",
+          "sha256": "e36650e8e4a8539c0f49deac28f94ccb5d66990685bc3d3e7b5a073f4069dacd"
+        },
+        {
+          "testInput": "inputs/FloorPlan.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FloorPlan.swift",
+          "sha256": "e881df74c486a7b43e1003137bfa5e81c1bf494569733f8c078d7dd919b5bdc6"
+        },
+        {
+          "testInput": "inputs/LocalWorkDeletionFence.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/LocalWorkDeletionFence.swift",
+          "sha256": "f5375e8606f11e9e8e78d88ad9bc942f47ab784c826e7faa319aee35992765c2"
+        },
+        {
+          "testInput": "inputs/PlanArchive.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanArchive.swift",
+          "sha256": "efacaca2e5ae94ea505ff3c307971bb83f641f77b6617aaad6381a0bbad6a4f2"
+        },
+        {
+          "testInput": "inputs/PlanEditor.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanEditor.swift",
+          "sha256": "7e87c29d6d507944a9b21adfadcfa49d64ba8415fbee02a4612f8f599847b282"
+        },
+        {
+          "testInput": "inputs/PlanObjectGeometry.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanObjectGeometry.swift",
+          "sha256": "adcc8c2cd1de34e8b1e2c1cc080705ebe8b33e82b73709983a6f1c0ad2ca064d"
+        },
+        {
+          "testInput": "inputs/PlanRoomLayout.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomLayout.swift",
+          "sha256": "5528baff659c9a17f7684bd0c081d29e1bb4a93c322bae66f91e586c3dbd8a96"
+        },
+        {
+          "testInput": "inputs/PlanRoomShape.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomShape.swift",
+          "sha256": "d897eac13e4d07059e06a36bcb01fe03569ab58d8c97285e3820b4ce1937eb2c"
+        },
+        {
+          "testInput": "inputs/PlanRoomSketch.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomSketch.swift",
+          "sha256": "ace5110e05ee3c4c3920cf9c2e3203e75dbc2f518808bba885f11ee12d4d471f"
+        },
+        {
+          "testInput": "inputs/PlanSolarDay.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanSolarDay.swift",
+          "sha256": "b8b47926ade999e3e70dc5f4f0e86b3d6ebd47524201248d3f9e921ed5c11365"
+        },
+        {
+          "testInput": "inputs/Shotmaker.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift",
+          "sha256": "74f5ac4c0719ca3065a302cc6d6a80fe6301df272156a214bd4c8174566d6b4e"
+        },
+        {
+          "testInput": "inputs/ShotmakerArchive.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerArchive.swift",
+          "sha256": "d4537e09a0ce570e6c2c3068ffaeee9091c3a0665e4c3478312754262d99d0d8"
+        },
+        {
+          "testInput": "inputs/TeamWorkDocument.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkDocument.swift",
+          "sha256": "4e0d7c2a59e8211d7941eed40914fed34452b09dd1a1fd411b474ceb74c5231a"
+        },
+        {
+          "testInput": "inputs/TeamWorkFileSelection.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkFileSelection.swift",
+          "sha256": "cb29adf13436dc6033e1e49dec0419b889855c32aa8c31fe346cc07f2215f9c0"
+        },
+        {
+          "testInput": "inputs/TeamWorkTransferContent.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkTransferContent.swift",
+          "sha256": "ac5828bb913792999781c7fb21a3ac883242276e3378f5d5240b587e6e5ef45c"
+        },
+        {
+          "testInput": "inputs/TeamWorkTransferJournal.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkTransferJournal.swift",
+          "sha256": "6dbe19f13cdfb23c8b5bcb7d5e1e567a5e631e4c23ff48db0c0ed97540c1e8f6"
+        },
+        {
+          "testInput": "inputs/WorkplaceAnalysisDocumentType.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceAnalysisDocumentType.swift",
+          "sha256": "b87eff902eba48506092cb2f14480abc94f55dc6103e7b26dcc1813e2906e660"
+        },
+        {
+          "testInput": "inputs/WorkplaceCallSheet.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceCallSheet.swift",
+          "sha256": "3c3dfc0203ce1aa376d75673cff46e9764efbc10a37c24bc8287494c19f5cbaf"
+        },
+        {
+          "testInput": "inputs/WorkplaceContinuityModels.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityModels.swift",
+          "sha256": "f39a7dcd228066993135f96454b7a3560ce120c4a9a951c4b5a1cc151a6f6622"
+        },
+        {
+          "testInput": "inputs/WorkplaceContinuityStore.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityStore.swift",
+          "sha256": "47fbf20bb09ebe1bc2304133e531783f9972040c94891b0eaf2a90181aed106a"
+        },
+        {
+          "testInput": "inputs/WorkplaceContinuityTransferClient.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransferClient.swift",
+          "sha256": "90118d4ae110ed94895c398a42de32a84a7719c19748877e7b60c7f7ce4a8c5b"
+        },
+        {
+          "testInput": "inputs/WorkplaceContinuityTransferMedia.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransferMedia.swift",
+          "sha256": "bedc1464bf39169d5536fcb4e624c0cbd509c2f87151894a402debe211814db6"
+        },
+        {
+          "testInput": "inputs/WorkplaceContinuityTransfers.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceContinuityTransfers.swift",
+          "sha256": "738af61e8018c4d79bbb58eaf1e163ff3d767107daa78e1c3a63bcc3b7daae61"
+        },
+        {
+          "testInput": "inputs/WorkplaceGenieWorkModels.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceGenieWorkModels.swift",
+          "sha256": "e84c4a7df1176efe35bc59b9ed9f778e28927067e0a40354d76b88cd53963254"
+        },
+        {
+          "testInput": "inputs/WorkplaceOriginPolicy.swift",
+          "source": "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/WorkplaceOriginPolicy.swift",
+          "sha256": "703e54bcbda85be58c15ad50fc4becc0d59a38b8961383b35692faabda0daf81"
+        },
+        {
+          "testInput": "inputs/WorkplaceProductionTemplateModel.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceProductionTemplateModel.swift",
+          "sha256": "5f88aadc14a8857ffdc0800f1436dfe53cdee657626a78085e6c86fef24324e6"
+        },
+        {
+          "testInput": "inputs/WorkplaceSchedulePublication.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceSchedulePublication.swift",
+          "sha256": "d488c79e0583f77a101e2fd19c3d461039a01d1e37982f47db040779058f95a2"
+        },
+        {
+          "testInput": "inputs/WorkplaceScreenplayModel.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceScreenplayModel.swift",
+          "sha256": "da899b3227f7949746cc0c677eac41f1946cccea5d6e2e911dca05b3b5e62a3f"
+        },
+        {
+          "testInput": "inputs/WorkplaceScreenplayStore.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceScreenplayStore.swift",
+          "sha256": "ab10f62b69c96dad0eec2b785c983d4c12403fcbc00af5c2154adfb7fd23dc0e"
+        },
+        {
+          "testInput": "inputs/WorkplaceScreenplayWorkspace.swift",
+          "source": "mobile/ios/App/App/RoomScanner/WorkplaceScreenplayWorkspace.swift",
+          "sha256": "4afc2b4593edfdfe42da6daad4aedcd4c424711ecd1878fe37f62bde4f7b1ad2"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Synthetic authorization/fixture/scoped-write adapters are not online ACL proof.",
+    "SDK5 execution still pending; input binding alone is not successful compilation."
+  ]
+}

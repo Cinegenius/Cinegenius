@@ -1,0 +1,122 @@
+Building for debugging...
+[1 / 10]
+[2 / 5] RoomScannerCoreTests-product
+[4 / 7] RoomScannerCoreTests-product
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/core-tests/Tests/RoomScannerCoreTests/TeamWorkTransferContentTests.swift:81:21: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+79 |         let store=TeamWorkTransferJournal(root:root,ownerID:"user_TestOwner",projectID:UUID(),access:{},writer:{try PrivatePlanFiles.write($0,to:$1)},digest:{SHA256.hash(data:$0).map{String(format:"%02x",$0)}.joined()})
+80 |         let bytes=pdf(),id=UUID(),target=TeamWorkSaveDestination(teamID:UUID(),folderID:UUID(),teamName:"Team",folderName:"Dispos")
+81 |         let job=try await store.stage(bytes,kind:.pdf,localID:id,sourceRevision:1,name:"Dispo.pdf",destination:target,replacing:nil)
+   |                     `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+82 |         XCTAssertEqual(job.kind,.pdf);XCTAssertEqual(job.localDocumentID,id)
+83 |         let original=try await store.payload(job);XCTAssertEqual(original,bytes)
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/core-tests/Tests/RoomScannerCoreTests/TeamWorkTransferContentTests.swift:84:23: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+82 |         XCTAssertEqual(job.kind,.pdf);XCTAssertEqual(job.localDocumentID,id)
+83 |         let original=try await store.payload(job);XCTAssertEqual(original,bytes)
+84 |         let retry=try await store.stage(bytes,kind:.pdf,localID:id,sourceRevision:2,name:"Dispo.pdf",destination:target,replacing:nil);XCTAssertEqual(retry.reserveKey,job.reserveKey)
+   |                       `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+85 |         do{_ = try await store.stage(bytes,kind:.floorplan,localID:id,sourceRevision:1,name:"Fake.cgplan",destination:target,replacing:nil);XCTFail("a PDF must never acquire portable plan authority")}catch{}
+86 |     }
+
+/Users/markusmueller/Documents/Codex/2026-11-13/cinegenius-mac-app-setup/work/teams-shared-drive-20261202/core-tests/Tests/RoomScannerCoreTests/TeamWorkTransferContentTests.swift:85:20: warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+83 |         let original=try await store.payload(job);XCTAssertEqual(original,bytes)
+84 |         let retry=try await store.stage(bytes,kind:.pdf,localID:id,sourceRevision:2,name:"Dispo.pdf",destination:target,replacing:nil);XCTAssertEqual(retry.reserveKey,job.reserveKey)
+85 |         do{_ = try await store.stage(bytes,kind:.floorplan,localID:id,sourceRevision:1,name:"Fake.cgplan",destination:target,replacing:nil);XCTFail("a PDF must never acquire portable plan authority")}catch{}
+   |                    `- warning: no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+86 |     }
+87 | }
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
+[7 / 13] RoomScannerCoreTests-product
+Build complete! (1,88 Sek.)
+Test Suite 'All tests' started at 2026-12-02 19:54:16.051.
+Test Suite 'RoomScannerCoreTests.xctest' started at 2026-12-02 19:54:16.052.
+Test Suite 'TeamWorkDocumentTests' started at 2026-12-02 19:54:16.052.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testCanonicalNativeFixturesAndCatalog]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testCanonicalNativeFixturesAndCatalog]' passed (0.081 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testComplexFloorPreservesTemplateSketchAndLighting]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testComplexFloorPreservesTemplateSketchAndLighting]' passed (0.004 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testDuplicateJSONKeysIncludingEscapedSpellingAreRejected]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testDuplicateJSONKeysIncludingEscapedSpellingAreRejected]' passed (0.002 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testFloorExportHasNoAccountOrLocationAuthority]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testFloorExportHasNoAccountOrLocationAuthority]' passed (0.002 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testFloorImportIsExplicitFreshCurrentAccountCopy]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testFloorImportIsExplicitFreshCurrentAccountCopy]' passed (0.003 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testForgedPortableAuthorityRejectedAtAllKnownBoundaries]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testForgedPortableAuthorityRejectedAtAllKnownBoundaries]' passed (0.010 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testMulticameraImportPreservesAllCameraAndShotContent]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testMulticameraImportPreservesAllCameraAndShotContent]' passed (0.023 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testSensorOriginalRemainsByteExact]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testSensorOriginalRemainsByteExact]' passed (0.002 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testShotExportDoesNotLeakOwnerProjectOrTeamDestination]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testShotExportDoesNotLeakOwnerProjectOrTeamDestination]' passed (0.012 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testTemplateContainerAndPixelMetadataCannotBeForged]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testTemplateContainerAndPixelMetadataCannotBeForged]' passed (0.006 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testUnknownEnvelopeAndFutureVersionAreRejected]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testUnknownEnvelopeAndFutureVersionAreRejected]' passed (0.002 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testUnknownNestedFieldsAreNotSilentlyDropped]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testUnknownNestedFieldsAreNotSilentlyDropped]' passed (0.002 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testWrongKindEmptyAndOversizedBytesAreRejected]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkDocumentTests testWrongKindEmptyAndOversizedBytesAreRejected]' passed (0.004 seconds).
+Test Suite 'TeamWorkDocumentTests' passed at 2026-12-02 19:54:16.205.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.151 (0.153) seconds
+Test Suite 'TeamWorkFileSelectionTests' started at 2026-12-02 19:54:16.205.
+Test Case '-[RoomScannerCoreTests.TeamWorkFileSelectionTests testDownloadURLComesFromConfiguredOriginAndExactSelection]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkFileSelectionTests testDownloadURLComesFromConfiguredOriginAndExactSelection]' passed (0.000 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkFileSelectionTests testEveryResponseBindingMustMatchBeforeAnyByteImport]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkFileSelectionTests testEveryResponseBindingMustMatchBeforeAnyByteImport]' passed (0.001 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkFileSelectionTests testOnlyBoundThirteenKeyTapIsAccepted]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkFileSelectionTests testOnlyBoundThirteenKeyTapIsAccepted]' passed (0.000 seconds).
+Test Suite 'TeamWorkFileSelectionTests' passed at 2026-12-02 19:54:16.207.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'TeamWorkTransferContentTests' started at 2026-12-02 19:54:16.207.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testActualPDFJPEGAndPNGHaveTheirOwnClosedContainers]' started.
+CoreGraphics PDF has logged an error. Set environment variable "CG_PDF_VERBOSE" to learn more.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testActualPDFJPEGAndPNGHaveTheirOwnClosedContainers]' passed (0.003 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testExistingFormatsDoNotBroadenPortableOriginalProtocol]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testExistingFormatsDoNotBroadenPortableOriginalProtocol]' passed (0.000 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testOrdinaryExportUsesSameImmutableJournalAndNoDocumentAuthority]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testOrdinaryExportUsesSameImmutableJournalAndNoDocumentAuthority]' passed (0.006 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testPNGPixelLimitMatchesServerBeforeReservation]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testPNGPixelLimitMatchesServerBeforeReservation]' passed (2.120 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testSynchronousStageUsesSameLockAsActorAndOtherInstances]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testSynchronousStageUsesSameLockAsActorAndOtherInstances]' passed (0.004 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testTextAndCSVMatchExistingServerUTF8Contract]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testTextAndCSVMatchExistingServerUTF8Contract]' passed (0.001 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testTextPermitsInternationalUTF8TabsAndLineEndingsButNotC0]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testTextPermitsInternationalUTF8TabsAndLineEndingsButNotC0]' passed (0.000 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testTruncatedImageContainerCannotReachReservation]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferContentTests testTruncatedImageContainerCannotReachReservation]' passed (0.002 seconds).
+Test Suite 'TeamWorkTransferContentTests' passed at 2026-12-02 19:54:18.344.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 2.136 (2.137) seconds
+Test Suite 'TeamWorkTransferJournalTests' started at 2026-12-02 19:54:18.344.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testCommitProofMustMatchOriginalIDsAndCannotReopenPUT]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testCommitProofMustMatchOriginalIDsAndCannotReopenPUT]' passed (0.012 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testImmutableStageSurvivesReopenAndReusesKeys]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testImmutableStageSurvivesReopenAndReusesKeys]' passed (0.006 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testImportHasStableFreshIDsAndKeepsCompletedAssociation]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testImportHasStableFreshIDsAndKeepsCompletedAssociation]' passed (0.007 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testInvalidBindingNeverBecomesValidWhenHeadRevisionIsMissing]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testInvalidBindingNeverBecomesValidWhenHeadRevisionIsMissing]' passed (0.000 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testOldIntentPayloadCanBeReadAfterAnIndependentLaterEdit]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testOldIntentPayloadCanBeReadAfterAnIndependentLaterEdit]' passed (0.007 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testOnlyBeforeAnyReservationMayChangedStagingBeAbandonedLocally]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testOnlyBeforeAnyReservationMayChangedStagingBeAbandonedLocally]' passed (0.009 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testRefreshingConfirmedHeadCannotSwitchTheImmutableVersion]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testRefreshingConfirmedHeadCannotSwitchTheImmutableVersion]' passed (0.007 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testRenameAndMoveReusesPrivateCopyAndRefreshesOnlyCloudMetadata]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testRenameAndMoveReusesPrivateCopyAndRefreshesOnlyCloudMetadata]' passed (0.010 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testUnknownFieldsAndWrongAccountAreNotAnEmptyJournal]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testUnknownFieldsAndWrongAccountAreNotAnEmptyJournal]' passed (0.004 seconds).
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testUnknownOutcomeBlocksDifferentPayloadAndStaleLocalTransitions]' started.
+Test Case '-[RoomScannerCoreTests.TeamWorkTransferJournalTests testUnknownOutcomeBlocksDifferentPayloadAndStaleLocalTransitions]' passed (0.009 seconds).
+Test Suite 'TeamWorkTransferJournalTests' passed at 2026-12-02 19:54:18.417.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.072 (0.073) seconds
+Test Suite 'RoomScannerCoreTests.xctest' passed at 2026-12-02 19:54:18.418.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 2.362 (2.365) seconds
+Test Suite 'All tests' passed at 2026-12-02 19:54:18.418.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 2.362 (2.367) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

@@ -1,0 +1,7 @@
+{
+  "kind": "DOCUMENT_WORDING_CLARIFICATION_NO_SOURCE_CHANGE",
+  "originalCompletionREADME_SHA256": "a5041cff4de9133b87bae355b83938f62d90a80a441473e7fec3fe7cb49b65c9",
+  "clarifiedReportSHA256": "f9a3d25253b3a7e35e37ac583b33a9a22f39e6f536a6f3575cf7a9e134a81699",
+  "clarification": "The no-lock-across-await statement applies to the new synchronous Stage transaction. It is not a blanket claim about the existing async withActiveCallSheet source reader.",
+  "runtimeDelta": 0
+}

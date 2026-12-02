@@ -1,0 +1,51 @@
+{
+  "checkedAtUTC": "2026-12-02T19:00:29.358715+00:00",
+  "status": "targeted_source_and_host_evidence_review_passed_full_app_sdk_and_ui_pending",
+  "packetManifestSHA256": "d978f0cdd2c1aae803ba7e36129465e047b228f175671667175e1e978bcb615c",
+  "findings": {
+    "N5": "addressed in reviewed R4 sources and bound targeted Mac host evidence; no full-device acceptance",
+    "N6": "addressed in reviewed R4 sources and bound targeted Mac host evidence; no full-device acceptance",
+    "N7": "addressed in reviewed R4 sources and bound targeted Mac host evidence; no full-device acceptance"
+  },
+  "remainingBlockingSourceFindingsInReviewedScope": [],
+  "payloadsVerified": 168,
+  "wholeDeltaFiles": 59,
+  "wholeUnchangedHelpers": 11,
+  "testEvidence": {
+    "core": {
+      "passed": 34,
+      "inputs": 22,
+      "wholeProductBindings": 17,
+      "executedBy": "Mac owner; whole inputs/commands/logs independently verified on server"
+    },
+    "wire": {
+      "passed": 69,
+      "inputs": 23,
+      "wholeProductBindings": 21,
+      "executedBy": "Mac owner; whole inputs/commands/logs independently verified on server"
+    },
+    "source-stage": {
+      "passed": 10,
+      "inputs": 34,
+      "wholeProductBindings": 30,
+      "executedBy": "Mac owner; whole inputs/commands/logs independently verified on server"
+    }
+  },
+  "SDKr5MapMatchesR4": true,
+  "SDKr5SuccessConfirmed": false,
+  "GUIAccepted": false,
+  "deviceAccepted": false,
+  "liveCloudAccepted": false,
+  "serverHead": "229c97a001857bf9504e645e8a44f6e86f612de2",
+  "serverClean": true,
+  "serverProductInputsUnchanged": 2119,
+  "installedNativeLastEvidence": "1.0(21)",
+  "publicationOrInstallationApprovalGranted": false,
+  "nativeEditedOrCompiledHere": false,
+  "sourceStageReadmeCountCorrectionAcknowledged": true,
+  "artifacts": {
+    "review.md": "a4b3a5e6f0dfaa839f451ae3ab70c789da99fc4049e73d104e8ceb27ea9816ac",
+    "packet-test-verification.safe.json": "28a549d1abe6833ecb3e87528b049a07e21c06577304d89ee7bd7abb330f2026"
+  },
+  "handoffDelivery": "Attempted once, no tool response; unknown delivery, not claimed. Original artifacts retained. See handoff-status.safe.json."
+}

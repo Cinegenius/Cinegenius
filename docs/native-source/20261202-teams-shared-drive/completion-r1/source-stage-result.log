@@ -1,0 +1,19 @@
+{
+  "cases" : [
+    "dispo read then durable document fence refuses stage without outgoing job",
+    "dispo changed management revision refuses old selection",
+    "dispo changed source revision refuses stale selection",
+    "dispo altered original hash refuses stage",
+    "dispo stage first remains visible to exclusive deletion preflight",
+    "revoked authorization refuses stage",
+    "continuity real permanent photo deletion between read and stage refuses intent",
+    "continuity stage first blocks real permanent deletion preview",
+    "continuity stale PDF series revision refuses commit callback",
+    "continuity changed photo metadata refuses stale selection"
+  ],
+  "device" : false,
+  "fail" : 0,
+  "network" : false,
+  "pass" : 10,
+  "scope" : "Whole canonical stores\/journal\/fence with synthetic authorization\/write adapter; document-fence test uses exact durable marker, Continuity executes actual permanent deletion."
+}
