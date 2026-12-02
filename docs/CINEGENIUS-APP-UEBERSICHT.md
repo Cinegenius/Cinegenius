@@ -1,3 +1,7 @@
+## Shots · 2. Dezember 2026 · Aktivierung beauftragt, Rollout in Prüfung
+
+Markus hat im Mac-App-Auftrag ausdrücklich „ja dann aktivieren wir es“ bestätigt. Der enge Shots-Kandidat wird auf dem aktuellen veröffentlichten Website-Hauptstand geprüft: 24 Stunden öffentlich, eigene Fotos/Videos danach privat behalten. Vorhandene Firmen-/Medical-/Einrichtungsänderungen bleiben erhalten. Keine pauschale Teamdatei-, Projektpaging-, Smart- oder native Aktivierung; keine erfundenen Betriebsfristen. Aktuelle Zugangs-/Schema-/Bucket-/Rechte-/Worker-/Kontolöschbelege sind Voraussetzungen. Diese Vorbereitung ist noch kein Veröffentlichungs- oder Funktionsnachweis. Belege: `/srv/cinegenius/handoffs/20261202-shots-activation/`.
+
 ## Medizinische Angebote und Firmeninserate · 2. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell live“ und „ergänze die ganzen sachen“ veröffentlicht: Runtime `d4b957f1` / Deployment `dpl_Bs5k2PcfGoRu6JCshQ3fiDzVdTg7`, READY und beide .co-Adressen geprüft. Acht medizinische Locationtypen, elf Raumarten, sieben Rettungs-/Medizinfahrzeugkategorien, sieben Requisitengruppen und zwei Firmenrichtungen in allen 17 Sprachen; freiwillige Betrieb/Leerstand/Filmset-Angabe. Vorhandene Kategorien und frei benannte Altwerte bleiben erhalten. Der erste Kandidat `f5281829` wurde wegen einer vor Veröffentlichung gefundenen Altwert-Filterregression nicht deployt; der normalisierte Vergleich ist im veröffentlichten Nachfolger erhalten.

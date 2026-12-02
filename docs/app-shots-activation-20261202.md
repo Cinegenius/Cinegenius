@@ -1,0 +1,33 @@
+# Shots · gezielte Serveraktivierung am 2. Dezember 2026
+
+**Vorbereitung läuft; noch keine Produktionsfreischaltung.** Markus hat im Mac-APP-Chat nach dem Hinweis „Shots ist derzeit nicht verfügbar“ ausdrücklich „ja dann aktivieren wir es“ beauftragt. APP-Server übernimmt die benötigten Shots-Abhängigkeiten, nicht die übrigen vorbereiteten Teamdatei-, Account-Erasure-, Paging- oder Smart-Pakete. Native 1.0(21) bleibt unverändert.
+
+## Kandidat und Umfang
+
+Basis ist der aktuelle Hauptstand `cee5a1f1b45bf39c022276463ec57cae4a0d8c7b`; der eigenständige Shots-v2-Commit `c51c229e` wird gezielt ohne dessen frühere Projektänderungen integriert. Die aktuelle Einrichtungserinnerungs-Bereinigung vor einer Kontolöschung bleibt erhalten. Zuerst muss die dauerhafte eigene Shots-Bereinigung bestätigt sein; ein Fehler verhindert den nachfolgenden Identitätsverlust. Der bestehende signaturgeprüfte Clerk-Webhook erhält `user.deleted`, ohne vorhandene E-Mail-/Registrierungsereignisse zu verändern.
+
+Ein erfolgreicher Löschauftrag bedeutet Annahme in die dauerhafte Warteschlange, nicht bereits physisch entfernte Dateien. Cleanup und Nachprüfung arbeiten unabhängig von der späteren Clerk-Identität. Dieser enge Anschluss ersetzt nicht den separat vorbereiteten zentralen Löschverbund und behauptet keine vollständige Bereinigung aller bisherigen Kontodaten.
+
+Shots bleiben 24 Stunden öffentlich und danach im eigenen Privatarchiv, bis sie bewusst gelöscht werden. Die bestehenden Konto-, Homies-, Ghost-, Blockierungs- und Medienprüfungen bleiben verbindlich. Das Archiv ist auf 200 Einträge/100 MiB begrenzt. Videoimport: H.264-MP4, optional AAC, höchstens 60 Sekunden/1600 Pixel und insgesamt 3 MiB je Shot samt Vorschaubild; kein zusätzlicher Transcoding-Dienst. HEIC/MOV/HEVC und der echte iPhone-Auswahldialog sind nicht durch Browseremulation abgenommen.
+
+## Datenbank und Betrieb
+
+Die frische lesende Prüfung fand kein Shots-Schema, keine Shots-RPC, keinen Shots-Bucket und keine entsprechenden Storageobjekte. Die bestehenden Report-Constraints, fünf Abhängigkeitstabellen mit 45 Spalten, Admin-Audit und die dienstgebundene Blockfunktion sind gesondert geprüft. Die vorhandene Datenbanksicherung ersetzt keine Sicherung von Storagebytes.
+
+Die beiden exakten Migrationen `20261118231930_shots_ephemeral_v1.sql` und `20261130195935_shots_private_archive_v2.sql` werden innerhalb einer einzigen Transaktion vorbereitet. Ausschließlich ihre äußeren BEGIN/COMMIT-Zeilen werden entfernt; alle Funktionskörper bleiben erhalten. Vorbedingungen verhindern eine Anwendung auf einen bereits veränderten Shots-Bestand. Ein transaktionaler Vergleich schützt vorhandene Reports, Buckets, Storageobjekte, Tabellenrechte und Policies. Beide Shots-Schalter bleiben zunächst aus. Der private Bucket erlaubt ausschließlich WebP/MP4 bis 3 MiB; direkte anonyme/angemeldete Zugriffe bleiben gesperrt.
+
+Die bestehende Clerk-Endpunktkonfiguration wurde über den offiziellen Portalzugang gelesen: URL und Signatur bleiben erhalten; `email.created` und `user.created` sind vorhanden, `user.deleted` fehlt noch. Ein signierter wirkungsloser synthetischer Ereignistyp wurde live akzeptiert (200); derselbe Typ mit ungültiger Signatur wurde abgewiesen (400). Dabei wurden keine Konten, Nachrichten oder E-Mails angelegt/gelöscht/versandt.
+
+Erst nach geprüftem Kandidatenbau, atomarer Schemaanwendung, guarded Release, echtem Worker-/Storage-Nachweis und ergänzter Subscription werden die beiden Shots-Schalter aktiviert. Den bestehenden Cron-Schlüssel erhalten. Ein Cron-200 mit `disabled` ist kein Arbeitsnachweis; echte Health muss frischen Worker und `publishReady=true` belegen. Alte 30-Stunden-Löschsemantik niemals wieder aktivieren. Eine Notabschaltung der DB-Schalter sperrt auch das Privatarchiv, löscht aber nichts; laufende explizite Löschaufträge weiter bearbeiten.
+
+## Bisherige Nachweise und offene Grenzen
+
+- 203 gezielte Shots-/Cron-/Clerk-Fälle bestanden; zusätzlicher aktueller Account-/Reminder-/Projektcredits-Lauf mit 42 Fällen bestanden. Überlappungen nicht zu einer Gesamtsumme addieren.
+- 17 Sprachkataloge: Shots-Inhalt exakt am v2-Kandidaten gebunden, alle übrigen aktuellen Hauptstandtexte unverändert.
+- Tatsächliche SQL im Offline-PostgreSQL-Test: beide Migrationen atomar mit synthetischen bestehenden Reports/Storage-Metadaten angewandt, Daten-/Rechtewächter und ausgeschaltete Flags bestätigt, erneute Anwendung abgewehrt.
+- Gezieltes Lint der 27 geänderten TypeScript-Dateien sowie Design- und Sprachprüfungen bestanden. 102 Komponenten-Browserfälle bestanden (34 Shots Chromium, 34 Shots WebKit, 34 Adminfälle in beiden Engines). Vollständiger Next-/TypeScript-Bau bestanden: 2068 Eingaben vor/nach dem Bau unverändert, Exit 0.
+- Browserprüfungen verwenden echte Komponenten mit ausdrücklich synthetischen Konto-/API-/Medienantworten. Sie sind keine echte Anmeldung oder iPhone-Abnahme.
+
+Die vollständige Runtime-Map umfasst 2068 Eingaben; während der unabhängigen Mac-Quellenprüfung waren alle unverändert. Die gemeinsame Migration und die erhaltenen Account-/Webhook-Abhängigkeiten wurden unabhängig an die Originalquellen gebunden. Lokale Browser-Anlaufprobleme durch fehlende Bibliotheks-/Codec-Pfade sind als fehlgeschlagene Versuche erhalten; die endgültigen Durchläufe nutzen die bereits vorhandene Browserumgebung und beide benötigten GStreamer-Pfade. Keine Produktwächter wurden dafür abgeschaltet.
+
+Originalbelege: `/srv/cinegenius/handoffs/20261202-shots-activation/`. Keine Zugangsdaten oder Portal-Anmeldelinks in diesen Bericht übernehmen. Veröffentlichungs- und Aktivierungsbelege werden nach tatsächlicher Durchführung ergänzt.

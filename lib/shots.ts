@@ -1,6 +1,6 @@
 /** Shared wire contract only. No account, database, storage or provider access. */
-export const SHOTS_CONTRACT = "cinegenius.shots.v1" as const;
-export const SHOT_LIFETIME_MS = 30 * 60 * 60 * 1000;
+export const SHOTS_CONTRACT = "cinegenius.shots.v2" as const;
+export const SHOT_LIFETIME_MS = 24 * 60 * 60 * 1000;
 export const SHOT_MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 export const SHOT_MAX_EDGE = 1600;
 export const SHOT_MAX_ACTIVE = 6;
@@ -16,7 +16,7 @@ export type ShotVariant = "full" | "thumbnail";
 export type ShotMetadata = { audience: ShotAudience; format: ShotFormat; look: ShotLook; grain: number };
 export type Shot = ShotMetadata & {
   id: string; requestId: string | null; createdAt: string; expiresAt: string;
-  isMine: boolean; width: number; height: number;
+  kind: "photo" | "video"; isMine: boolean; width: number; height: number;
   media: { full: string; thumbnail: string };
 };
 export type ShotsCapabilities = { read: boolean; publish: boolean; homiesRead: boolean };

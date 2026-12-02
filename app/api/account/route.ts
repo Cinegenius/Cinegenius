@@ -1,3 +1,5 @@
+import { eraseShotsForAccount } from "@/lib/shots-account";
+import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { clerkClient } from "@clerk/nextjs/server";
@@ -8,6 +10,14 @@ export async function DELETE() {
   const authResult = await requireAuth();
   if (authResult instanceof NextResponse) return authResult;
   const { userId } = authResult;
+
+  // Record durable Shots cleanup before removing this account's identity.
+  try {
+    await eraseShotsForAccount(userId);
+  } catch {
+    const t = await getTranslations("System");
+    return NextResponse.json({ error: t("requestFailed"), code: "shots_unavailable" }, { status: 503 });
+  }
 
   // Remove reminder payloads and bearer tokens as part of account deletion.
   const reminderCleanup = await db.from("setup_reminder_members").delete().eq("user_id", userId);
