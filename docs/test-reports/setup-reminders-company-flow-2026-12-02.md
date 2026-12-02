@@ -1,6 +1,6 @@
 # Firmenweg und Einrichtungserinnerungen · 2. Dezember 2026
 
-Markus hat automatische Erinnerungen beauftragt, anschließend den verwirrenden Firmenweg angesprochen und die Trennung vom freiwilligen Crewprofil bestätigt. „stell auch live“ autorisiert am 2. Dezember die Veröffentlichung dieses Gesamtumfangs. Veröffentlichung und Aktivierung werden unten erst nach tatsächlichem Nachweis eingetragen.
+Markus hat automatische Erinnerungen beauftragt, anschließend den verwirrenden Firmenweg angesprochen und die Trennung vom freiwilligen Crewprofil bestätigt. „stell auch live“ autorisiert am 2. Dezember die Veröffentlichung dieses Gesamtumfangs. Veröffentlichung und Aktivierung sind im abschließenden Produktionsbeleg unten nachgewiesen.
 
 ## Firmenanlage
 
@@ -60,4 +60,16 @@ Belege: `/srv/cinegenius/handoffs/20261202-setup-reminders/`.
 
 Browser: 38 Erinnerungs-Konfigurationen und 38 Firmen-Konfigurationen in Chromium/WebKit über alle 17 Sprachen, Deutsch zusätzlich 393/1280px (sonst 320px). Firmen-Speicherfehler behalten Eingaben; Wiederholung erzeugt genau eine Firma und kein Crewprofil. Nach der letzten Korrektur (entfallene private Ortskarte in der Übersicht) wurden die 38 Firmenfälle erneut erfolgreich geprüft. Lokale SQL-/Rechteprüfung und 22 Designfälle bestanden. Vollständiger abschließender Next-/TypeScript-Build bestanden (exit 0, 129 Sekunden); 1599 Baueingaben im abschließenden Abgleich unverändert. 12050 Schlüssel in 17 Katalogen ohne neue unübersetzte UI-Literale. Produktionsbelege folgen unten.
 
-Produktionsmigration bereits atomar angewandt: Bestandshashes innerhalb derselben Transaktion unverändert, private Tabellen/alle sieben Funktionsrechte nachgeprüft. Neue Tabellen deaktiviert und leer; 24 bestehende Umgebungsmetadaten unverändert, genau ein neuer Produktionsschalter. Noch keine Aktivierung oder Nachricht.
+Produktionsmigration bereits atomar angewandt: Bestandshashes innerhalb derselben Transaktion unverändert, private Tabellen/alle sieben Funktionsrechte nachgeprüft. Neue Tabellen deaktiviert und leer; 24 bestehende Umgebungsmetadaten unverändert, genau ein neuer Produktionsschalter. Zu diesem Migrationszeitpunkt noch keine Aktivierung oder Nachricht.
+
+## Veröffentlichungs- und Aktivierungsbeleg
+
+Am 2. Dezember 2026 aus sauberem `main == origin/main` mit dem bestehenden bewachten Veröffentlichungsskript freigegeben: Runtime `d6c88521cba076340b19622a98ceeaa132986214`, Deployment `dpl_yKRhBDkwAEAkA92RQDBdq9viv1PP`. Der gehostete Sprach-/TypeScript-/Next-Bau ist abgeschlossen und READY; `www.cinegenius.co` und `cinegenius.co` zeigen unabhängig geprüft genau diesen Stand. Der lokale Log-Prozess endete mit 143 vor seinem Abschlussbeleg; das bereits übertragene Deployment lief weiter und wurde anschließend direkt über die Plattform einschließlich Build-Meilensteinen und Domainzuordnung bestätigt. Kein zweiter Upload und keine übersprungene Bauprüfung.
+
+Die gezielte Migration wurde atomar ausgeführt. Alle bestehenden Inhalte der 81 Firmen, 307 Profile und 99 Inserate waren innerhalb dieser Transaktion vor/nach identisch. Drei private RLS-Tabellen und sieben ausschließlich für den Service erreichbare Funktionen nachgeprüft. Alle 24 vorhandenen Umgebungsmetadaten blieben unverändert; nur `SETUP_REMINDERS_ENABLED` für Produktion ergänzt. Der stündliche Cron zur Minute 15 ist im veröffentlichten Deployment registriert.
+
+Nach 20 bestandenen anonymen Live-HTTP-Fällen und zwölf bestandenen Browserfällen (Chromium/WebKit, 393/1280px) wurde die beauftragte Automation aktiviert: **2. Dezember 2026, 11:46:03 UTC**, Revision 1, erste Erinnerung nach 3 Tagen, letzte nach 10 Tagen. Bestätigt: null eingeschriebene Konten, null Zustellversuche bei der Aktivierungsgegenprobe. Ältere Konten einschließlich des untersuchten Firmenfalls werden nicht automatisch aufgenommen. Keine Nachricht zu Testzwecken und keine individuellen Kundendaten geändert.
+
+Live geprüft: öffentliche Abmeldeseite ohne automatischen Schreibvorgang, geschützter Adminzugang, Anmeldung mit erhaltenem Fortsetzungsziel einschließlich Query, geschützte APIs und Cron ohne anonyme Ausführung. Der erste Browserlauf traf mit einem ungenauen E-Mail-Feldselektor zusätzlich das Newsletterfeld; ausschließlich der Prüflocator wurde auf das vorhandene Anmeldefeld eingegrenzt und alle zwölf Fälle erneut erfolgreich ausgeführt. Keine dadurch notwendige Produktkorrektur.
+
+Veröffentlichung und aktive Planung belegen noch keinen echten Mailversand oder Posteingangsempfang. Angemeldete Speicherung mit einem echten Kundenkonto und physische native Prüfung bleiben separat. Keine neue native Fassung installiert. Abschließender Beleg: `/srv/cinegenius/handoffs/20261202-setup-reminders/production/receipt.safe.json`.
