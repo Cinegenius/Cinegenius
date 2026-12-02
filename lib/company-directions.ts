@@ -1,3 +1,4 @@
+import { MEDICAL_COMPANY_CATEGORIES } from "./medical-offer-catalog";
 /** Additive specialisms. Groups are presentation metadata, never stored categories. */
 export const ADDITIONAL_COMPANY_DIRECTIONS = [
   ["produktionsservice", "Produktionsservice & Fixer"],
@@ -19,11 +20,14 @@ export const ADDITIONAL_COMPANY_DIRECTIONS = [
   ["audiodeskription", "Audiodeskription"],
   ["filmverleih", "Filmverleih"],
   ["filmvertrieb", "Filmvertrieb & Weltvertrieb"],
+  ...MEDICAL_COMPANY_CATEGORIES,
 ] as const;
 
 // Search-only vocabulary: it never classifies a company's free-text services.
 export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[]>> = {
   "sanitaetsdienst-brandschutz": ["Medical Team", "Medical-Team", "Medical Services", "Set Medic", "Setmedic", "Set-Medic", "Set-Arzt", "Set-Ärztin", "Set Doctor", "Notfallsanitäter", "Notfallsanitäterin", "Sanitätsdienst", "Sanitaetsdienst", "Medizinische Fachberatung", "Brandwache", "Brandschutz", "fire watch", "fire safety", "equipe médica", "equipo médico", "équipe médicale"],
+  "medizin-requisitenverleih": ["medical props", "Medizintechnik", "Krankenbett", "Rollstuhl", "hospital equipment", "utilería médica", "adereços médicos", "accessoires médicaux"],
+  "medizin-motivservice": ["Krankenhaus", "Arztpraxis", "hospital location", "medical locations", "localizaciones médicas", "locais médicos", "lieux médicaux"],
   requisite: ["Requisitenverleih", "Requisitenfundus", "Fundus", "props", "prop rental", "prop house", "locação de objetos", "acervo de objetos", "utilería", "renta de utilería", "accessoires", "location d’accessoires"],
   kostumfundus: ["Kostümverleih", "Fundus", "wardrobe rental", "locação de figurinos", "acervo de figurinos", "renta de vestuario", "location de costumes"],
   produktionsservice: ["production service", "fixer", "produção executiva", "servicios de producción", "production exécutive"],
@@ -43,10 +47,10 @@ export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[
 
 export const COMPANY_DIRECTION_GROUPS = [
   { id: "production", categories: ["filmproduktion", "produktionsservice", "hochzeit", "werbeagentur"] },
-  { id: "rental", categories: ["lichtverleih", "kameraverleih", "tonverleih", "grip-verleih", "fahrzeugverleih", "drohnen", "equipment-hersteller"] },
+  { id: "rental", categories: ["lichtverleih", "kameraverleih", "tonverleih", "grip-verleih", "fahrzeugverleih", "drohnen", "equipment-hersteller", "medizin-requisitenverleih"] },
   { id: "studios", categories: ["film-tv-studio", "fotostudio", "virtual-production", "tonstudio", "musikproduktion"] },
   { id: "post", categories: ["postproduktion", "schnittstudio", "color-grading", "tonpostproduktion", "vfx-studio", "animationsstudio", "motion-design", "synchronstudio", "untertitelung", "audiodeskription"] },
-  { id: "agencies", categories: ["casting-agentur", "talent-agentur", "location-agentur"] },
+  { id: "agencies", categories: ["casting-agentur", "talent-agentur", "location-agentur", "medizin-motivservice"] },
   { id: "art", categories: ["requisite", "kostumfundus", "setbau-dekorbau", "sfx-pyrotechnik", "stunt-service"] },
   { id: "services", categories: ["produktionslogistik", "transportservice", "mobile-setversorgung", "catering-setverpflegung", "sanitaetsdienst-brandschutz"] },
   { id: "animals", categories: ["tiervermittlung", "filmhundagentur", "tiertraining-film-medien"] },

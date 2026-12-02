@@ -248,7 +248,15 @@
       "mountain": "Mountains & rocks",
       "desert": "Deserts & dunes",
       "rooftop": "Rooftops & terraces",
-      "vacant": "Vacant buildings & ruins"
+      "vacant": "Vacant buildings & ruins",
+      "hospital": "Hospital / clinic",
+      "practice": "Medical / specialist practice",
+      "dental": "Dental practice",
+      "rehab": "Therapy / rehabilitation",
+      "care": "Care facility",
+      "laboratory": "Medical laboratory",
+      "pathology": "Pathology / forensic medicine",
+      "rescueStation": "Ambulance station"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Practical effects & pyrotechnics",
       "dienstleistungen-locations": "Location scouting & management",
       "dienstleistungen-transport": "Transport & set logistics",
-      "dienstleistungen-barrierefreiheit": "Subtitles & audio description"
+      "dienstleistungen-barrierefreiheit": "Subtitles & audio description",
+      "fahrzeuge-rtw": "Emergency ambulance (RTW)",
+      "fahrzeuge-ktw": "Patient transport ambulance (KTW)",
+      "fahrzeuge-nef": "Emergency doctor response vehicle (NEF)",
+      "fahrzeuge-naw": "Doctor-staffed ambulance (NAW)",
+      "fahrzeuge-itw": "Intensive care transport ambulance (ITW)",
+      "fahrzeuge-medizin-historisch": "Historic ambulance",
+      "fahrzeuge-medizin-sonstige": "Other medical vehicle",
+      "medizin-moebel": "Hospital and practice furniture",
+      "medizin-betten": "Hospital beds and examination couches",
+      "medizin-mobilitaet": "Stretchers, wheelchairs and walking aids",
+      "medizin-op-intensiv": "Operating theatre and ICU props",
+      "medizin-diagnostik": "Monitor and diagnostic equipment props",
+      "medizin-labor-zahnarzt": "Laboratory and dental props",
+      "medizin-instrumente": "Medical instruments and consumable props"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Subtitling",
       "audiodeskription": "Audio description",
       "filmverleih": "Film distribution",
-      "filmvertrieb": "International film sales"
+      "filmvertrieb": "International film sales",
+      "medizin-requisitenverleih": "Medical props and set equipment rental",
+      "medizin-motivservice": "Medical locations and location services"
     },
     "groups": {
       "production": "Production",
@@ -14420,7 +14444,10 @@
       "loud": "Loud",
       "included": "Included in the price",
       "extra": "At extra cost",
-      "unavailable": "Not offered"
+      "unavailable": "Not offered",
+      "active": "Operating facility",
+      "vacant": "Vacant premises",
+      "film_set": "Purpose-built film set"
     },
     "fields": {
       "floor": "Floor / level",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Cleaning: cost and currency",
       "overtime_costs": "Overtime: cost and currency",
       "cancellation": "Cancellation terms",
-      "insurance": "Insurance: requirements or included cover"
+      "insurance": "Insurance: requirements or included cover",
+      "setting_status": "Location use"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Published company listings appear in the appropriate directory and on your public company page. Select your company as the provider when creating a listing.",
     "manageOffers": "Manage listings",
     "legacyTitle": "Earlier company profile entries"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Operating theatre",
+      "emergency": "Emergency department / trauma room",
+      "intensive": "Intensive care unit",
+      "ward": "Patient room / ward",
+      "examination": "Treatment / examination room",
+      "waiting": "Reception / waiting room",
+      "laboratory": "Laboratory",
+      "imaging": "X-ray / CT / MRI",
+      "maternity": "Maternity / delivery room",
+      "pathology": "Pathology / autopsy room",
+      "therapy": "Therapy / rehabilitation room"
+    }
   }
 }

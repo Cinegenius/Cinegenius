@@ -267,7 +267,15 @@
       "mountain": "山・岩場",
       "desert": "砂漠・砂丘",
       "rooftop": "屋上・テラス",
-      "vacant": "空き建物・廃墟"
+      "vacant": "空き建物・廃墟",
+      "hospital": "病院 / クリニック",
+      "practice": "一般診療所 / 専門診療所",
+      "dental": "歯科医院",
+      "rehab": "療法 / リハビリ施設",
+      "care": "介護施設",
+      "laboratory": "医学検査室",
+      "pathology": "病理 / 法医学施設",
+      "rescueStation": "救急車待機所"
     }
   },
   "common": {
@@ -1935,7 +1943,21 @@
       "dienstleistungen-sfx": "実写特殊効果・火薬効果",
       "dienstleistungen-locations": "ロケハン・ロケ地管理",
       "dienstleistungen-transport": "輸送・撮影物流",
-      "dienstleistungen-barrierefreiheit": "字幕・音声ガイド"
+      "dienstleistungen-barrierefreiheit": "字幕・音声ガイド",
+      "fahrzeuge-rtw": "救急車（RTW）",
+      "fahrzeuge-ktw": "患者搬送車（KTW）",
+      "fahrzeuge-nef": "救急医出動車（NEF）",
+      "fahrzeuge-naw": "医師同乗救急車（NAW）",
+      "fahrzeuge-itw": "集中治療搬送車（ITW）",
+      "fahrzeuge-medizin-historisch": "歴史的な救急車",
+      "fahrzeuge-medizin-sonstige": "その他の医療車両",
+      "medizin-moebel": "病院・診療所の家具",
+      "medizin-betten": "病院ベッド・診察台",
+      "medizin-mobilitaet": "担架・車椅子・歩行補助具",
+      "medizin-op-intensiv": "手術室・集中治療室の小道具",
+      "medizin-diagnostik": "モニター・診断装置の小道具",
+      "medizin-labor-zahnarzt": "検査室・歯科の小道具",
+      "medizin-instrumente": "医療器具・消耗品の小道具"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "字幕制作",
       "audiodeskription": "音声ガイド",
       "filmverleih": "映画配給",
-      "filmvertrieb": "海外映画セールス"
+      "filmvertrieb": "海外映画セールス",
+      "medizin-requisitenverleih": "医療小道具・セット機材レンタル",
+      "medizin-motivservice": "医療ロケ地・ロケーションサービス"
     },
     "groups": {
       "production": "制作",
@@ -14420,7 +14444,10 @@
       "loud": "騒がしい",
       "included": "料金に含む",
       "extra": "追加料金",
-      "unavailable": "提供なし"
+      "unavailable": "提供なし",
+      "active": "稼働中の施設",
+      "vacant": "空き施設",
+      "film_set": "撮影用に建てたセット"
     },
     "fields": {
       "floor": "階数",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "清掃：料金・通貨",
       "overtime_costs": "延長：料金・通貨",
       "cancellation": "キャンセル条件",
-      "insurance": "保険：必要条件・含まれる補償"
+      "insurance": "保険：必要条件・含まれる補償",
+      "setting_status": "ロケ地の使用状況"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "公開済みの企業の掲載情報は、該当するカテゴリと企業の公開ページに表示されます。作成時に提供者として自社を選択してください。",
     "manageOffers": "掲載情報を管理",
     "legacyTitle": "以前のプロフィール項目"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "手術室",
+      "emergency": "救急外来 / 外傷処置室",
+      "intensive": "集中治療室",
+      "ward": "病室 / 病棟",
+      "examination": "処置室 / 診察室",
+      "waiting": "受付 / 待合室",
+      "laboratory": "検査室",
+      "imaging": "X線 / CT / MRI",
+      "maternity": "産科 / 分娩室",
+      "pathology": "病理 / 解剖室",
+      "therapy": "療法 / リハビリ室"
+    }
   }
 }

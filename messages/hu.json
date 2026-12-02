@@ -248,7 +248,15 @@
       "mountain": "Hegyek és sziklák",
       "desert": "Sivatagok és dűnék",
       "rooftop": "Tetők és teraszok",
-      "vacant": "Üres épületek és romok"
+      "vacant": "Üres épületek és romok",
+      "hospital": "Kórház / klinika",
+      "practice": "Orvosi / szakorvosi rendelő",
+      "dental": "Fogorvosi rendelő",
+      "rehab": "Terápia / rehabilitáció",
+      "care": "Ápolási intézmény",
+      "laboratory": "Orvosi laboratórium",
+      "pathology": "Patológia / igazságügyi orvostan",
+      "rescueStation": "Mentőállomás"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Gyakorlati effektusok és pirotechnika",
       "dienstleistungen-locations": "Helyszínkeresés és helyszínkezelés",
       "dienstleistungen-transport": "Szállítás és forgatási logisztika",
-      "dienstleistungen-barrierefreiheit": "Feliratok és audionarráció"
+      "dienstleistungen-barrierefreiheit": "Feliratok és audionarráció",
+      "fahrzeuge-rtw": "Sürgősségi mentőautó (RTW)",
+      "fahrzeuge-ktw": "Betegszállító mentőautó (KTW)",
+      "fahrzeuge-nef": "Mentőorvosi gépkocsi (NEF)",
+      "fahrzeuge-naw": "Orvossal felszerelt mentőautó (NAW)",
+      "fahrzeuge-itw": "Intenzív betegszállító mentőautó (ITW)",
+      "fahrzeuge-medizin-historisch": "Történelmi mentőautó",
+      "fahrzeuge-medizin-sonstige": "Egyéb egészségügyi jármű",
+      "medizin-moebel": "Kórházi és rendelői bútorok",
+      "medizin-betten": "Kórházi ágyak és vizsgálóágyak",
+      "medizin-mobilitaet": "Hordágyak, kerekesszékek és járást segítő eszközök",
+      "medizin-op-intensiv": "Műtői és intenzív osztályos kellékek",
+      "medizin-diagnostik": "Monitorok és diagnosztikai kellékek",
+      "medizin-labor-zahnarzt": "Laboratóriumi és fogászati kellékek",
+      "medizin-instrumente": "Orvosi műszerek és fogyóeszköz-kellékek"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Feliratozás",
       "audiodeskription": "Audionarráció",
       "filmverleih": "Filmforgalmazás",
-      "filmvertrieb": "Nemzetközi filmértékesítés"
+      "filmvertrieb": "Nemzetközi filmértékesítés",
+      "medizin-requisitenverleih": "Orvosi kellékek és díszletfelszerelés kölcsönzése",
+      "medizin-motivservice": "Egészségügyi forgatási helyszínek és helyszínszolgáltatás"
     },
     "groups": {
       "production": "Gyártás",
@@ -14420,7 +14444,10 @@
       "loud": "Zajos",
       "included": "Az ár tartalmazza",
       "extra": "Felár ellenében",
-      "unavailable": "Nem elérhető"
+      "unavailable": "Nem elérhető",
+      "active": "Működő intézmény",
+      "vacant": "Üres ingatlan",
+      "film_set": "Épített filmes díszlet"
     },
     "fields": {
       "floor": "Emelet / szint",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Takarítás: költség és pénznem",
       "overtime_costs": "Túlóra: költség és pénznem",
       "cancellation": "Lemondási feltételek",
-      "insurance": "Biztosítás: elvárások vagy tartalmazott fedezet"
+      "insurance": "Biztosítás: elvárások vagy tartalmazott fedezet",
+      "setting_status": "Helyszín használata"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "A közzétett céges hirdetések a megfelelő kategóriában és a cég nyilvános oldalán jelennek meg. Létrehozáskor válaszd a cégedet szolgáltatóként.",
     "manageOffers": "Hirdetések kezelése",
     "legacyTitle": "Korábbi profilbejegyzések"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Műtő",
+      "emergency": "Sürgősségi / traumatológiai helyiség",
+      "intensive": "Intenzív osztály",
+      "ward": "Kórterem / osztály",
+      "examination": "Kezelő / vizsgáló",
+      "waiting": "Recepció / váróterem",
+      "laboratory": "Laboratórium",
+      "imaging": "Röntgen / CT / MRI",
+      "maternity": "Szülészet / szülőszoba",
+      "pathology": "Patológia / boncterem",
+      "therapy": "Terápiás / rehabilitációs helyiség"
+    }
   }
 }

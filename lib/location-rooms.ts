@@ -1,6 +1,14 @@
+import { MEDICAL_LOCATION_CATEGORIES, MEDICAL_LOCATION_ROOMS } from "./medical-offer-catalog";
 import { ADDITIONAL_LOCATION_CATEGORIES } from "./location-categories";
+const medicalRooms = [...MEDICAL_LOCATION_ROOMS,
+  ["main_area", "Hauptbereich"], ["garden", "Garten / Außenbereich"], ["basement", "Keller / UG"],
+  ["rooftop", "Dach / Rooftop"], ["terrace", "Terrasse"], ["private_room", "Nebenraum"], ["storage", "Lager"],
+] as const;
+
 /** Shared stable room IDs from the existing location editor. Labels never become stored IDs. */
 export const LOCATION_ROOMS: Readonly<Record<string, readonly (readonly [string, string])[]>> = {
+  Medizin: medicalRooms,
+  ...Object.fromEntries(MEDICAL_LOCATION_CATEGORIES.map(({value}) => [value, medicalRooms])),
   "Wohnen": [
     ["living_room", "Wohnzimmer"], ["bedroom", "Schlafzimmer"], ["dining_room", "Esszimmer"],
     ["kitchen_room", "Küche"], ["bathroom", "Badezimmer"], ["home_office", "Arbeitszimmer"],
@@ -52,6 +60,7 @@ export const LOCATION_ROOMS: Readonly<Record<string, readonly (readonly [string,
 };
 
 const ROOM_LABEL_KEYS: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(MEDICAL_LOCATION_ROOMS.map(([id, label]) => [label, `MedicalOffers.rooms.${id.slice("medical_".length)}`])),
   "Arbeitszimmer": "Ui.text_2396c83101c3bf",
   "Archiv": "Ui.text_27207439933298",
   "Außenset": "Ui.text_1e53ee82c369c3",

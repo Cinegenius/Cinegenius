@@ -267,7 +267,15 @@
       "mountain": "Montagnes et rochers",
       "desert": "Déserts et dunes",
       "rooftop": "Toits et terrasses",
-      "vacant": "Bâtiments vacants et ruines"
+      "vacant": "Bâtiments vacants et ruines",
+      "hospital": "Hôpital / clinique",
+      "practice": "Cabinet médical / spécialisé",
+      "dental": "Cabinet dentaire",
+      "rehab": "Thérapie / rééducation",
+      "care": "Établissement de soins",
+      "laboratory": "Laboratoire médical",
+      "pathology": "Anatomopathologie / médecine légale",
+      "rescueStation": "Base d’ambulances"
     }
   },
   "common": {
@@ -1922,7 +1930,21 @@
       "dienstleistungen-sfx": "Effets pratiques et pyrotechnie",
       "dienstleistungen-locations": "Repérage et gestion des lieux de tournage",
       "dienstleistungen-transport": "Transport et logistique de plateau",
-      "dienstleistungen-barrierefreiheit": "Sous-titres et audiodescription"
+      "dienstleistungen-barrierefreiheit": "Sous-titres et audiodescription",
+      "fahrzeuge-rtw": "Ambulance de secours (RTW)",
+      "fahrzeuge-ktw": "Ambulance de transport sanitaire (KTW)",
+      "fahrzeuge-nef": "Véhicule d’intervention médicale (NEF)",
+      "fahrzeuge-naw": "Ambulance avec médecin (NAW)",
+      "fahrzeuge-itw": "Ambulance de soins intensifs (ITW)",
+      "fahrzeuge-medizin-historisch": "Ambulance historique",
+      "fahrzeuge-medizin-sonstige": "Autre véhicule médical",
+      "medizin-moebel": "Mobilier hospitalier et de cabinet",
+      "medizin-betten": "Lits hospitaliers et tables d’examen",
+      "medizin-mobilitaet": "Brancards, fauteuils roulants et aides à la marche",
+      "medizin-op-intensiv": "Accessoires de bloc opératoire et de soins intensifs",
+      "medizin-diagnostik": "Moniteurs et matériel de diagnostic de décor",
+      "medizin-labor-zahnarzt": "Accessoires de laboratoire et dentaires",
+      "medizin-instrumente": "Instruments médicaux et consommables de décor"
     }
   },
   "MarketplacePublishing": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Sous-titrage",
       "audiodeskription": "Audiodescription",
       "filmverleih": "Distribution de films",
-      "filmvertrieb": "Ventes internationales de films"
+      "filmvertrieb": "Ventes internationales de films",
+      "medizin-requisitenverleih": "Location d’accessoires et de matériel médical de décor",
+      "medizin-motivservice": "Lieux médicaux et services de repérage"
     },
     "groups": {
       "production": "Production",
@@ -14420,7 +14444,10 @@
       "loud": "Bruyant",
       "included": "Compris dans le prix",
       "extra": "Avec supplément",
-      "unavailable": "Non proposé"
+      "unavailable": "Non proposé",
+      "active": "Établissement en activité",
+      "vacant": "Locaux vacants",
+      "film_set": "Décor construit pour le tournage"
     },
     "fields": {
       "floor": "Étage / niveau",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Nettoyage : coût et devise",
       "overtime_costs": "Heures supplémentaires : coût et devise",
       "cancellation": "Conditions d’annulation",
-      "insurance": "Assurance : exigences ou couverture incluse"
+      "insurance": "Assurance : exigences ou couverture incluse",
+      "setting_status": "Usage du lieu"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Les annonces publiées apparaissent dans la rubrique correspondante et sur la page publique de votre entreprise. Sélectionnez votre entreprise comme prestataire lors de la création.",
     "manageOffers": "Gérer les annonces",
     "legacyTitle": "Anciennes entrées du profil"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Bloc opératoire",
+      "emergency": "Urgences / salle de déchocage",
+      "intensive": "Unité de soins intensifs",
+      "ward": "Chambre / service hospitalier",
+      "examination": "Salle de soins / d’examen",
+      "waiting": "Accueil / salle d’attente",
+      "laboratory": "Laboratoire",
+      "imaging": "Radiologie / scanner / IRM",
+      "maternity": "Maternité / salle d’accouchement",
+      "pathology": "Anatomopathologie / salle d’autopsie",
+      "therapy": "Salle de thérapie / rééducation"
+    }
   }
 }

@@ -248,7 +248,15 @@
       "mountain": "Montañas y rocas",
       "desert": "Desiertos y dunas",
       "rooftop": "Azoteas y terrazas",
-      "vacant": "Edificios vacíos y ruinas"
+      "vacant": "Edificios vacíos y ruinas",
+      "hospital": "Hospital / clínica",
+      "practice": "Consulta médica / especializada",
+      "dental": "Clínica dental",
+      "rehab": "Terapia / rehabilitación",
+      "care": "Centro de cuidados",
+      "laboratory": "Laboratorio médico",
+      "pathology": "Patología / medicina forense",
+      "rescueStation": "Base de ambulancias"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Efectos prácticos y pirotecnia",
       "dienstleistungen-locations": "Búsqueda y gestión de locaciones",
       "dienstleistungen-transport": "Transporte y logística de rodaje",
-      "dienstleistungen-barrierefreiheit": "Subtítulos y audiodescripción"
+      "dienstleistungen-barrierefreiheit": "Subtítulos y audiodescripción",
+      "fahrzeuge-rtw": "Ambulancia de urgencias (RTW)",
+      "fahrzeuge-ktw": "Ambulancia de traslado (KTW)",
+      "fahrzeuge-nef": "Vehículo de intervención médica (NEF)",
+      "fahrzeuge-naw": "Ambulancia medicalizada (NAW)",
+      "fahrzeuge-itw": "Ambulancia de cuidados intensivos (ITW)",
+      "fahrzeuge-medizin-historisch": "Ambulancia histórica",
+      "fahrzeuge-medizin-sonstige": "Otro vehículo médico",
+      "medizin-moebel": "Mobiliario de hospital y consulta",
+      "medizin-betten": "Camas hospitalarias y camillas de exploración",
+      "medizin-mobilitaet": "Camillas, sillas de ruedas y ayudas para caminar",
+      "medizin-op-intensiv": "Utilería de quirófano y cuidados intensivos",
+      "medizin-diagnostik": "Monitores y equipos de diagnóstico de utilería",
+      "medizin-labor-zahnarzt": "Utilería de laboratorio y odontología",
+      "medizin-instrumente": "Instrumentos médicos y consumibles de utilería"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Subtitulación",
       "audiodeskription": "Audiodescripción",
       "filmverleih": "Distribución cinematográfica",
-      "filmvertrieb": "Ventas internacionales de cine"
+      "filmvertrieb": "Ventas internacionales de cine",
+      "medizin-requisitenverleih": "Alquiler de utilería y equipamiento médico para rodajes",
+      "medizin-motivservice": "Localizaciones médicas y servicios de localización"
     },
     "groups": {
       "production": "Producción",
@@ -14420,7 +14444,10 @@
       "loud": "Ruidoso",
       "included": "Incluido en el precio",
       "extra": "Con coste adicional",
-      "unavailable": "No se ofrece"
+      "unavailable": "No se ofrece",
+      "active": "Centro en funcionamiento",
+      "vacant": "Instalaciones vacías",
+      "film_set": "Decorado construido para rodaje"
     },
     "fields": {
       "floor": "Planta / nivel",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Limpieza: coste y moneda",
       "overtime_costs": "Horas extra: coste y moneda",
       "cancellation": "Condiciones de cancelación",
-      "insurance": "Seguro: requisitos o cobertura incluida"
+      "insurance": "Seguro: requisitos o cobertura incluida",
+      "setting_status": "Uso de la localización"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Los anuncios publicados aparecen en la sección correspondiente y en la página pública de tu empresa. Selecciona tu empresa como proveedor al crearlos.",
     "manageOffers": "Gestionar anuncios",
     "legacyTitle": "Entradas anteriores del perfil"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Quirófano",
+      "emergency": "Urgencias / sala de trauma",
+      "intensive": "Unidad de cuidados intensivos",
+      "ward": "Habitación / planta hospitalaria",
+      "examination": "Sala de tratamiento / exploración",
+      "waiting": "Recepción / sala de espera",
+      "laboratory": "Laboratorio",
+      "imaging": "Rayos X / TC / RM",
+      "maternity": "Maternidad / sala de partos",
+      "pathology": "Patología / sala de autopsias",
+      "therapy": "Sala de terapia / rehabilitación"
+    }
   }
 }

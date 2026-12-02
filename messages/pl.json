@@ -267,7 +267,15 @@
       "mountain": "Góry i skały",
       "desert": "Pustynie i wydmy",
       "rooftop": "Dachy i tarasy",
-      "vacant": "Pustostany i ruiny"
+      "vacant": "Pustostany i ruiny",
+      "hospital": "Szpital / klinika",
+      "practice": "Gabinet lekarski / specjalistyczny",
+      "dental": "Gabinet stomatologiczny",
+      "rehab": "Terapia / rehabilitacja",
+      "care": "Placówka opiekuńcza",
+      "laboratory": "Laboratorium medyczne",
+      "pathology": "Patologia / medycyna sądowa",
+      "rescueStation": "Stacja pogotowia"
     }
   },
   "common": {
@@ -1935,7 +1943,21 @@
       "dienstleistungen-sfx": "Efekty praktyczne i pirotechnika",
       "dienstleistungen-locations": "Wyszukiwanie i obsługa lokacji",
       "dienstleistungen-transport": "Transport i logistyka planu",
-      "dienstleistungen-barrierefreiheit": "Napisy i audiodeskrypcja"
+      "dienstleistungen-barrierefreiheit": "Napisy i audiodeskrypcja",
+      "fahrzeuge-rtw": "Ambulans ratunkowy (RTW)",
+      "fahrzeuge-ktw": "Ambulans transportowy (KTW)",
+      "fahrzeuge-nef": "Pojazd ratunkowy z lekarzem (NEF)",
+      "fahrzeuge-naw": "Ambulans z lekarzem (NAW)",
+      "fahrzeuge-itw": "Ambulans intensywnej terapii (ITW)",
+      "fahrzeuge-medizin-historisch": "Zabytkowy ambulans",
+      "fahrzeuge-medizin-sonstige": "Inny pojazd medyczny",
+      "medizin-moebel": "Meble szpitalne i gabinetowe",
+      "medizin-betten": "Łóżka szpitalne i kozetki",
+      "medizin-mobilitaet": "Nosze, wózki inwalidzkie i pomoce do chodzenia",
+      "medizin-op-intensiv": "Rekwizyty sali operacyjnej i OIOM",
+      "medizin-diagnostik": "Monitory i rekwizyty diagnostyczne",
+      "medizin-labor-zahnarzt": "Rekwizyty laboratoryjne i stomatologiczne",
+      "medizin-instrumente": "Narzędzia medyczne i rekwizyty zużywalne"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Napisy",
       "audiodeskription": "Audiodeskrypcja",
       "filmverleih": "Dystrybucja filmów",
-      "filmvertrieb": "Międzynarodowa sprzedaż filmów"
+      "filmvertrieb": "Międzynarodowa sprzedaż filmów",
+      "medizin-requisitenverleih": "Wynajem rekwizytów i wyposażenia medycznego do filmów",
+      "medizin-motivservice": "Lokacje medyczne i obsługa lokacji"
     },
     "groups": {
       "production": "Produkcja",
@@ -14420,7 +14444,10 @@
       "loud": "Głośno",
       "included": "W cenie",
       "extra": "Za dopłatą",
-      "unavailable": "Niedostępne"
+      "unavailable": "Niedostępne",
+      "active": "Działająca placówka",
+      "vacant": "Pustostan",
+      "film_set": "Zbudowana scenografia filmowa"
     },
     "fields": {
       "floor": "Piętro / poziom",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Sprzątanie: koszt i waluta",
       "overtime_costs": "Nadgodziny: koszt i waluta",
       "cancellation": "Warunki anulowania",
-      "insurance": "Ubezpieczenie: wymagania lub ochrona w cenie"
+      "insurance": "Ubezpieczenie: wymagania lub ochrona w cenie",
+      "setting_status": "Użytkowanie lokacji"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Opublikowane ogłoszenia firmowe pojawiają się w odpowiednim dziale i na publicznej stronie firmy. Przy tworzeniu wybierz swoją firmę jako oferenta.",
     "manageOffers": "Zarządzaj ogłoszeniami",
     "legacyTitle": "Wcześniejsze wpisy profilu"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Sala operacyjna",
+      "emergency": "Oddział ratunkowy / sala urazowa",
+      "intensive": "Oddział intensywnej terapii",
+      "ward": "Sala chorych / oddział",
+      "examination": "Gabinet zabiegowy / badań",
+      "waiting": "Recepcja / poczekalnia",
+      "laboratory": "Laboratorium",
+      "imaging": "RTG / TK / MRI",
+      "maternity": "Położnictwo / sala porodowa",
+      "pathology": "Patologia / sala sekcyjna",
+      "therapy": "Sala terapii / rehabilitacji"
+    }
   }
 }

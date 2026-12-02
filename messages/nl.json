@@ -248,7 +248,15 @@
       "mountain": "Bergen en rotsen",
       "desert": "Woestijnen en duinen",
       "rooftop": "Daken en terrassen",
-      "vacant": "Leegstaande gebouwen en ruïnes"
+      "vacant": "Leegstaande gebouwen en ruïnes",
+      "hospital": "Ziekenhuis / kliniek",
+      "practice": "Huisartsen- / specialistenpraktijk",
+      "dental": "Tandartspraktijk",
+      "rehab": "Therapie / revalidatie",
+      "care": "Zorginstelling",
+      "laboratory": "Medisch laboratorium",
+      "pathology": "Pathologie / forensische geneeskunde",
+      "rescueStation": "Ambulancepost"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Praktische effecten en pyrotechniek",
       "dienstleistungen-locations": "Locatiescouting en locatiebeheer",
       "dienstleistungen-transport": "Transport en setlogistiek",
-      "dienstleistungen-barrierefreiheit": "Ondertitels en audiodescriptie"
+      "dienstleistungen-barrierefreiheit": "Ondertitels en audiodescriptie",
+      "fahrzeuge-rtw": "Spoedambulance (RTW)",
+      "fahrzeuge-ktw": "Ambulance voor patiëntenvervoer (KTW)",
+      "fahrzeuge-nef": "Voertuig voor spoedarts (NEF)",
+      "fahrzeuge-naw": "Ambulance met arts (NAW)",
+      "fahrzeuge-itw": "Intensivecare-ambulance (ITW)",
+      "fahrzeuge-medizin-historisch": "Historische ambulance",
+      "fahrzeuge-medizin-sonstige": "Overig medisch voertuig",
+      "medizin-moebel": "Ziekenhuis- en praktijkmeubilair",
+      "medizin-betten": "Ziekenhuisbedden en onderzoeksbanken",
+      "medizin-mobilitaet": "Brancards, rolstoelen en loophulpmiddelen",
+      "medizin-op-intensiv": "Operatiekamer- en IC-rekwisieten",
+      "medizin-diagnostik": "Monitoren en diagnostische rekwisieten",
+      "medizin-labor-zahnarzt": "Laboratorium- en tandartsrekwisieten",
+      "medizin-instrumente": "Medische instrumenten en verbruiksrekwisieten"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Ondertiteling",
       "audiodeskription": "Audiodescriptie",
       "filmverleih": "Filmdistributie",
-      "filmvertrieb": "Internationale filmverkoop"
+      "filmvertrieb": "Internationale filmverkoop",
+      "medizin-requisitenverleih": "Verhuur van medische rekwisieten en decorapparatuur",
+      "medizin-motivservice": "Medische locaties en locatieservice"
     },
     "groups": {
       "production": "Productie",
@@ -14420,7 +14444,10 @@
       "loud": "Luid",
       "included": "Inbegrepen in de prijs",
       "extra": "Tegen meerprijs",
-      "unavailable": "Niet aangeboden"
+      "unavailable": "Niet aangeboden",
+      "active": "In gebruik",
+      "vacant": "Leegstaand",
+      "film_set": "Gebouwde filmset"
     },
     "fields": {
       "floor": "Verdieping / niveau",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Schoonmaak: kosten en valuta",
       "overtime_costs": "Extra uren: kosten en valuta",
       "cancellation": "Annuleringsvoorwaarden",
-      "insurance": "Verzekering: eisen of inbegrepen dekking"
+      "insurance": "Verzekering: eisen of inbegrepen dekking",
+      "setting_status": "Gebruik van de locatie"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Gepubliceerde bedrijfsadvertenties verschijnen in de juiste rubriek en op je openbare bedrijfspagina. Kies je bedrijf als aanbieder bij het aanmaken.",
     "manageOffers": "Advertenties beheren",
     "legacyTitle": "Eerdere profielvermeldingen"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Operatiekamer",
+      "emergency": "Spoedeisende hulp / traumakamer",
+      "intensive": "Intensive care",
+      "ward": "Patiëntenkamer / verpleegafdeling",
+      "examination": "Behandel- / onderzoekskamer",
+      "waiting": "Receptie / wachtkamer",
+      "laboratory": "Laboratorium",
+      "imaging": "Röntgen / CT / MRI",
+      "maternity": "Kraamafdeling / verloskamer",
+      "pathology": "Pathologie / obductieruimte",
+      "therapy": "Therapie- / revalidatieruimte"
+    }
   }
 }

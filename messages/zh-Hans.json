@@ -267,7 +267,15 @@
       "mountain": "山地与岩石",
       "desert": "沙漠与沙丘",
       "rooftop": "屋顶与露台",
-      "vacant": "空置建筑与遗址"
+      "vacant": "空置建筑与遗址",
+      "hospital": "医院 / 诊所",
+      "practice": "全科 / 专科诊室",
+      "dental": "牙科诊所",
+      "rehab": "治疗 / 康复机构",
+      "care": "护理机构",
+      "laboratory": "医学实验室",
+      "pathology": "病理科 / 法医机构",
+      "rescueStation": "急救站"
     }
   },
   "common": {
@@ -1935,7 +1943,21 @@
       "dienstleistungen-sfx": "实景特效与烟火",
       "dienstleistungen-locations": "选景与场地管理",
       "dienstleistungen-transport": "运输与片场后勤",
-      "dienstleistungen-barrierefreiheit": "字幕与口述影像"
+      "dienstleistungen-barrierefreiheit": "字幕与口述影像",
+      "fahrzeuge-rtw": "急救救护车（RTW）",
+      "fahrzeuge-ktw": "患者转运车（KTW）",
+      "fahrzeuge-nef": "急救医生出诊车（NEF）",
+      "fahrzeuge-naw": "配医生的救护车（NAW）",
+      "fahrzeuge-itw": "重症转运救护车（ITW）",
+      "fahrzeuge-medizin-historisch": "老式救护车",
+      "fahrzeuge-medizin-sonstige": "其他医疗车辆",
+      "medizin-moebel": "医院及诊所家具",
+      "medizin-betten": "病床及检查床",
+      "medizin-mobilitaet": "担架、轮椅及助行器",
+      "medizin-op-intensiv": "手术室及重症监护道具",
+      "medizin-diagnostik": "监护仪及诊断设备道具",
+      "medizin-labor-zahnarzt": "实验室及牙科道具",
+      "medizin-instrumente": "医疗器械及耗材道具"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "字幕制作",
       "audiodeskription": "口述影像",
       "filmverleih": "电影发行",
-      "filmvertrieb": "国际电影销售"
+      "filmvertrieb": "国际电影销售",
+      "medizin-requisitenverleih": "医疗道具及场景设备租赁",
+      "medizin-motivservice": "医疗拍摄场地及场地服务"
     },
     "groups": {
       "production": "制片",
@@ -14420,7 +14444,10 @@
       "loud": "嘈杂",
       "included": "已包含在价格中",
       "extra": "另行收费",
-      "unavailable": "不提供"
+      "unavailable": "不提供",
+      "active": "正常运营",
+      "vacant": "空置场所",
+      "film_set": "搭建的影视布景"
     },
     "fields": {
       "floor": "楼层",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "清洁：费用及币种",
       "overtime_costs": "超时：费用及币种",
       "cancellation": "取消条款",
-      "insurance": "保险：要求或所含保障"
+      "insurance": "保险：要求或所含保障",
+      "setting_status": "场地使用状况"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "已发布的公司信息会显示在相应分类和公司的公开页面上。创建时请选择您的公司作为提供方。",
     "manageOffers": "管理发布信息",
     "legacyTitle": "以往的资料条目"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "手术室",
+      "emergency": "急诊 / 创伤抢救室",
+      "intensive": "重症监护室",
+      "ward": "病房 / 住院区",
+      "examination": "治疗 / 检查室",
+      "waiting": "挂号处 / 候诊室",
+      "laboratory": "实验室",
+      "imaging": "X光 / CT / MRI",
+      "maternity": "产科 / 分娩室",
+      "pathology": "病理 / 尸检室",
+      "therapy": "治疗 / 康复室"
+    }
   }
 }

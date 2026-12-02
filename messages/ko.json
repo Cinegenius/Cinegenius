@@ -267,7 +267,15 @@
       "mountain": "산 및 바위",
       "desert": "사막 및 사구",
       "rooftop": "옥상 및 테라스",
-      "vacant": "빈 건물 및 폐허"
+      "vacant": "빈 건물 및 폐허",
+      "hospital": "병원 / 의원",
+      "practice": "일반 / 전문 진료실",
+      "dental": "치과",
+      "rehab": "치료 / 재활 시설",
+      "care": "요양 시설",
+      "laboratory": "의료 검사실",
+      "pathology": "병리 / 법의학 시설",
+      "rescueStation": "구급대 기지"
     }
   },
   "common": {
@@ -1935,7 +1943,21 @@
       "dienstleistungen-sfx": "실물 특수효과 및 화약효과",
       "dienstleistungen-locations": "로케이션 섭외 및 관리",
       "dienstleistungen-transport": "운송 및 촬영장 물류",
-      "dienstleistungen-barrierefreiheit": "자막 및 화면 해설"
+      "dienstleistungen-barrierefreiheit": "자막 및 화면 해설",
+      "fahrzeuge-rtw": "응급 구급차(RTW)",
+      "fahrzeuge-ktw": "환자 이송 구급차(KTW)",
+      "fahrzeuge-nef": "응급의사 출동 차량(NEF)",
+      "fahrzeuge-naw": "의사 탑승 구급차(NAW)",
+      "fahrzeuge-itw": "중환자 이송 구급차(ITW)",
+      "fahrzeuge-medizin-historisch": "역사적 구급차",
+      "fahrzeuge-medizin-sonstige": "기타 의료 차량",
+      "medizin-moebel": "병원 및 의원 가구",
+      "medizin-betten": "병원 침대 및 진찰대",
+      "medizin-mobilitaet": "들것, 휠체어 및 보행 보조기",
+      "medizin-op-intensiv": "수술실 및 중환자실 소품",
+      "medizin-diagnostik": "모니터 및 진단 장비 소품",
+      "medizin-labor-zahnarzt": "검사실 및 치과 소품",
+      "medizin-instrumente": "의료 기구 및 소모품 소품"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "자막 제작",
       "audiodeskription": "화면 해설",
       "filmverleih": "영화 배급",
-      "filmvertrieb": "해외 영화 판매"
+      "filmvertrieb": "해외 영화 판매",
+      "medizin-requisitenverleih": "의료 소품 및 세트 장비 대여",
+      "medizin-motivservice": "의료 촬영 장소 및 장소 서비스"
     },
     "groups": {
       "production": "제작",
@@ -14420,7 +14444,10 @@
       "loud": "시끄러움",
       "included": "가격에 포함",
       "extra": "추가 비용",
-      "unavailable": "제공하지 않음"
+      "unavailable": "제공하지 않음",
+      "active": "운영 중인 시설",
+      "vacant": "빈 시설",
+      "film_set": "촬영용으로 제작된 세트"
     },
     "fields": {
       "floor": "층수",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "청소: 비용 및 통화",
       "overtime_costs": "초과 시간: 비용 및 통화",
       "cancellation": "취소 조건",
-      "insurance": "보험: 요구 사항 또는 포함된 보장"
+      "insurance": "보험: 요구 사항 또는 포함된 보장",
+      "setting_status": "장소 이용 상태"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "공개된 회사 게시물은 해당 카테고리와 회사의 공개 페이지에 표시됩니다. 작성할 때 제공자로 회사를 선택하세요.",
     "manageOffers": "게시물 관리",
     "legacyTitle": "이전 프로필 항목"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "수술실",
+      "emergency": "응급실 / 외상 처치실",
+      "intensive": "중환자실",
+      "ward": "병실 / 병동",
+      "examination": "처치실 / 진찰실",
+      "waiting": "접수처 / 대기실",
+      "laboratory": "검사실",
+      "imaging": "엑스레이 / CT / MRI",
+      "maternity": "산부인과 / 분만실",
+      "pathology": "병리 / 부검실",
+      "therapy": "치료 / 재활실"
+    }
   }
 }

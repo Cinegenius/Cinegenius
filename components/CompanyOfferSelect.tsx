@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import { ChevronDown } from "lucide-react";
 import { fetchSetup } from "@/lib/setup-fetch";
 
 type CompanyOption = { id: string; name: string };
@@ -43,13 +44,16 @@ export default function CompanyOfferSelect({ value, onChange, options }: {
   const unavailable = Boolean(value) && !options.companies.some(company => company.id === value);
   return <div className="min-w-0 space-y-2">
     <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-widest text-text-muted">{ui("Ui.text_98adb5e20049e3")}</label>
+    <div className="relative">
     <select id={id} value={value} onChange={event => onChange(event.target.value)} disabled={options.loading}
       aria-describedby={`${id}-status`}
-      className="min-h-11 w-full min-w-0 max-w-full rounded-xl border border-border bg-bg-elevated px-3 py-3 text-sm text-text-primary focus:border-gold focus:outline-none disabled:opacity-60">
+      className="min-h-11 w-full min-w-0 max-w-full appearance-none rounded-xl border border-border bg-bg-secondary pl-3 pr-10 py-3 text-sm text-text-primary focus:border-gold focus:outline-none disabled:opacity-60">
       <option value="">{ui("Ui.text_3b20455a1a02b3")}</option>
       {unavailable && <option value={value} disabled>{options.loading ? t("loading") : t("unavailable")}</option>}
       {options.companies.map(company => <option key={company.id} value={company.id}>{company.name}</option>)}
     </select>
+    <ChevronDown size={16} aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-primary" />
+    </div>
     <div id={`${id}-status`} className="text-sm text-text-muted">
       {options.loading ? <p role="status">{t("loading")}</p> : options.error
         ? <p role="alert">{t("error")}</p> : unavailable

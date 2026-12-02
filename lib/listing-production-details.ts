@@ -12,6 +12,7 @@ const field = (id: string, group: string, contexts: readonly ProductionContext[]
 
 /** Public provider-entered facts, never addresses, entry codes or booking promises. */
 export const PRODUCTION_FIELDS: readonly Field[] = [
+  field('setting_status', 'access', location, ['active', 'vacant', 'film_set']),
   field('floor', 'access', location),
   field('door_width', 'access', location),
   field('entrance_height', 'access', location),

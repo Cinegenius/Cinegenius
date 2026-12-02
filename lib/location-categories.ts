@@ -1,3 +1,4 @@
+import { MEDICAL_LOCATION_CATEGORIES } from "./medical-offer-catalog";
 /** Shared stable location values; no reclassification of existing offers. */
 export const LOCATION_CATEGORIES = [
   {
@@ -95,7 +96,8 @@ export const LOCATION_CATEGORIES = [
   {
     "value": "Leerstand",
     "messageKey": "locationTypes.vacant"
-  }
+  },
+  ...MEDICAL_LOCATION_CATEGORIES,
 ] as const;
 
 export const ADDITIONAL_LOCATION_CATEGORIES = LOCATION_CATEGORIES.slice(9);

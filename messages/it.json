@@ -248,7 +248,15 @@
       "mountain": "Montagne e rocce",
       "desert": "Deserti e dune",
       "rooftop": "Tetti e terrazze",
-      "vacant": "Edifici vuoti e rovine"
+      "vacant": "Edifici vuoti e rovine",
+      "hospital": "Ospedale / clinica",
+      "practice": "Studio medico / specialistico",
+      "dental": "Studio dentistico",
+      "rehab": "Terapia / riabilitazione",
+      "care": "Struttura assistenziale",
+      "laboratory": "Laboratorio medico",
+      "pathology": "Patologia / medicina legale",
+      "rescueStation": "Sede ambulanze"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Effetti pratici e pirotecnica",
       "dienstleistungen-locations": "Ricerca e gestione delle location",
       "dienstleistungen-transport": "Trasporto e logistica del set",
-      "dienstleistungen-barrierefreiheit": "Sottotitoli e audiodescrizione"
+      "dienstleistungen-barrierefreiheit": "Sottotitoli e audiodescrizione",
+      "fahrzeuge-rtw": "Ambulanza di soccorso (RTW)",
+      "fahrzeuge-ktw": "Ambulanza da trasporto (KTW)",
+      "fahrzeuge-nef": "Automedica (NEF)",
+      "fahrzeuge-naw": "Ambulanza con medico (NAW)",
+      "fahrzeuge-itw": "Ambulanza per terapia intensiva (ITW)",
+      "fahrzeuge-medizin-historisch": "Ambulanza storica",
+      "fahrzeuge-medizin-sonstige": "Altro veicolo sanitario",
+      "medizin-moebel": "Arredi ospedalieri e per studi medici",
+      "medizin-betten": "Letti ospedalieri e lettini da visita",
+      "medizin-mobilitaet": "Barelle, sedie a rotelle e ausili per camminare",
+      "medizin-op-intensiv": "Oggetti di scena per sala operatoria e terapia intensiva",
+      "medizin-diagnostik": "Monitor e strumenti diagnostici di scena",
+      "medizin-labor-zahnarzt": "Oggetti di scena da laboratorio e odontoiatria",
+      "medizin-instrumente": "Strumenti medici e materiali di consumo di scena"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Sottotitolazione",
       "audiodeskription": "Audiodescrizione",
       "filmverleih": "Distribuzione cinematografica",
-      "filmvertrieb": "Vendite cinematografiche internazionali"
+      "filmvertrieb": "Vendite cinematografiche internazionali",
+      "medizin-requisitenverleih": "Noleggio di oggetti e attrezzature mediche di scena",
+      "medizin-motivservice": "Location mediche e servizi location"
     },
     "groups": {
       "production": "Produzione",
@@ -14420,7 +14444,10 @@
       "loud": "Rumoroso",
       "included": "Incluso nel prezzo",
       "extra": "Con supplemento",
-      "unavailable": "Non offerto"
+      "unavailable": "Non offerto",
+      "active": "Struttura in attività",
+      "vacant": "Locali vuoti",
+      "film_set": "Set cinematografico costruito"
     },
     "fields": {
       "floor": "Piano / livello",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Pulizia: costo e valuta",
       "overtime_costs": "Ore extra: costo e valuta",
       "cancellation": "Condizioni di cancellazione",
-      "insurance": "Assicurazione: requisiti o copertura inclusa"
+      "insurance": "Assicurazione: requisiti o copertura inclusa",
+      "setting_status": "Uso della location"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Gli annunci pubblicati appaiono nella sezione pertinente e nella pagina pubblica dell’azienda. Seleziona la tua azienda come fornitore quando crei un annuncio.",
     "manageOffers": "Gestisci annunci",
     "legacyTitle": "Voci precedenti del profilo"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Sala operatoria",
+      "emergency": "Pronto soccorso / sala emergenze",
+      "intensive": "Terapia intensiva",
+      "ward": "Camera di degenza / reparto",
+      "examination": "Sala trattamenti / visite",
+      "waiting": "Accettazione / sala d’attesa",
+      "laboratory": "Laboratorio",
+      "imaging": "Radiologia / TC / RM",
+      "maternity": "Maternità / sala parto",
+      "pathology": "Patologia / sala autopsie",
+      "therapy": "Sala terapia / riabilitazione"
+    }
   }
 }

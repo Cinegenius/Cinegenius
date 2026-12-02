@@ -248,7 +248,15 @@
       "mountain": "Hory a skály",
       "desert": "Pouště a duny",
       "rooftop": "Střechy a terasy",
-      "vacant": "Prázdné budovy a zříceniny"
+      "vacant": "Prázdné budovy a zříceniny",
+      "hospital": "Nemocnice / klinika",
+      "practice": "Lékařská / odborná ordinace",
+      "dental": "Zubní ordinace",
+      "rehab": "Terapie / rehabilitace",
+      "care": "Pečovatelské zařízení",
+      "laboratory": "Zdravotnická laboratoř",
+      "pathology": "Patologie / soudní lékařství",
+      "rescueStation": "Stanice záchranné služby"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Praktické efekty a pyrotechnika",
       "dienstleistungen-locations": "Vyhledávání a správa lokací",
       "dienstleistungen-transport": "Doprava a logistika natáčení",
-      "dienstleistungen-barrierefreiheit": "Titulky a audiopopis"
+      "dienstleistungen-barrierefreiheit": "Titulky a audiopopis",
+      "fahrzeuge-rtw": "Záchranná sanitka (RTW)",
+      "fahrzeuge-ktw": "Převozová sanitka (KTW)",
+      "fahrzeuge-nef": "Vozidlo záchranné služby s lékařem (NEF)",
+      "fahrzeuge-naw": "Sanitka s lékařem (NAW)",
+      "fahrzeuge-itw": "Sanitka pro intenzivní péči (ITW)",
+      "fahrzeuge-medizin-historisch": "Historická sanitka",
+      "fahrzeuge-medizin-sonstige": "Jiné zdravotnické vozidlo",
+      "medizin-moebel": "Nemocniční nábytek a vybavení ordinace",
+      "medizin-betten": "Nemocniční lůžka a vyšetřovací lehátka",
+      "medizin-mobilitaet": "Nosítka, invalidní vozíky a chodítka",
+      "medizin-op-intensiv": "Rekvizity operačního sálu a JIP",
+      "medizin-diagnostik": "Monitory a diagnostické rekvizity",
+      "medizin-labor-zahnarzt": "Laboratorní a zubní rekvizity",
+      "medizin-instrumente": "Zdravotnické nástroje a spotřební rekvizity"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Titulkování",
       "audiodeskription": "Audiopopis",
       "filmverleih": "Filmová distribuce",
-      "filmvertrieb": "Mezinárodní prodej filmů"
+      "filmvertrieb": "Mezinárodní prodej filmů",
+      "medizin-requisitenverleih": "Pronájem zdravotnických rekvizit a vybavení scény",
+      "medizin-motivservice": "Zdravotnické lokace a lokační služby"
     },
     "groups": {
       "production": "Produkce",
@@ -14420,7 +14444,10 @@
       "loud": "Hlučné",
       "included": "V ceně",
       "extra": "Za příplatek",
-      "unavailable": "Nenabízeno"
+      "unavailable": "Nenabízeno",
+      "active": "Provozované zařízení",
+      "vacant": "Prázdné prostory",
+      "film_set": "Postavená filmová scéna"
     },
     "fields": {
       "floor": "Patro / podlaží",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Úklid: cena a měna",
       "overtime_costs": "Přesčasy: cena a měna",
       "cancellation": "Storno podmínky",
-      "insurance": "Pojištění: požadavky nebo zahrnuté krytí"
+      "insurance": "Pojištění: požadavky nebo zahrnuté krytí",
+      "setting_status": "Využití lokace"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Zveřejněné firemní inzeráty se zobrazují v příslušné sekci a na veřejné stránce firmy. Při vytváření vyberte svou firmu jako poskytovatele.",
     "manageOffers": "Spravovat inzeráty",
     "legacyTitle": "Dřívější položky profilu"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Operační sál",
+      "emergency": "Urgentní příjem / traumatologický sál",
+      "intensive": "Jednotka intenzivní péče",
+      "ward": "Pokoj pacientů / oddělení",
+      "examination": "Ošetřovna / vyšetřovna",
+      "waiting": "Recepce / čekárna",
+      "laboratory": "Laboratoř",
+      "imaging": "Rentgen / CT / MRI",
+      "maternity": "Porodnice / porodní sál",
+      "pathology": "Patologie / pitevna",
+      "therapy": "Terapeutická / rehabilitační místnost"
+    }
   }
 }

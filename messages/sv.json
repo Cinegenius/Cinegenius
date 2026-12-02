@@ -248,7 +248,15 @@
       "mountain": "Berg och klippor",
       "desert": "Öknar och sanddyner",
       "rooftop": "Tak och terrasser",
-      "vacant": "Tomma byggnader och ruiner"
+      "vacant": "Tomma byggnader och ruiner",
+      "hospital": "Sjukhus / klinik",
+      "practice": "Läkar- / specialistmottagning",
+      "dental": "Tandläkarmottagning",
+      "rehab": "Terapi / rehabilitering",
+      "care": "Vårdboende",
+      "laboratory": "Medicinskt laboratorium",
+      "pathology": "Patologi / rättsmedicin",
+      "rescueStation": "Ambulansstation"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Praktiska effekter och pyroteknik",
       "dienstleistungen-locations": "Platsletning och inspelningsplatsledning",
       "dienstleistungen-transport": "Transport och inspelningslogistik",
-      "dienstleistungen-barrierefreiheit": "Undertexter och syntolkning"
+      "dienstleistungen-barrierefreiheit": "Undertexter och syntolkning",
+      "fahrzeuge-rtw": "Akutambulans (RTW)",
+      "fahrzeuge-ktw": "Sjuktransportambulans (KTW)",
+      "fahrzeuge-nef": "Akutläkarbil (NEF)",
+      "fahrzeuge-naw": "Ambulans med läkare (NAW)",
+      "fahrzeuge-itw": "Intensivvårdsambulans (ITW)",
+      "fahrzeuge-medizin-historisch": "Historisk ambulans",
+      "fahrzeuge-medizin-sonstige": "Annat medicinskt fordon",
+      "medizin-moebel": "Sjukhus- och mottagningsmöbler",
+      "medizin-betten": "Sjukhussängar och undersökningsbritsar",
+      "medizin-mobilitaet": "Bårar, rullstolar och gånghjälpmedel",
+      "medizin-op-intensiv": "Operations- och intensivvårdsrekvisita",
+      "medizin-diagnostik": "Monitorer och diagnostikrekvisita",
+      "medizin-labor-zahnarzt": "Laboratorie- och tandläkarrekvisita",
+      "medizin-instrumente": "Medicinska instrument och förbrukningsrekvisita"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Undertextning",
       "audiodeskription": "Syntolkning",
       "filmverleih": "Filmdistribution",
-      "filmvertrieb": "Internationell filmförsäljning"
+      "filmvertrieb": "Internationell filmförsäljning",
+      "medizin-requisitenverleih": "Uthyrning av medicinsk rekvisita och scenutrustning",
+      "medizin-motivservice": "Medicinska inspelningsplatser och platsservice"
     },
     "groups": {
       "production": "Produktion",
@@ -14420,7 +14444,10 @@
       "loud": "Bullrigt",
       "included": "Ingår i priset",
       "extra": "Mot extra kostnad",
-      "unavailable": "Erbjuds inte"
+      "unavailable": "Erbjuds inte",
+      "active": "Verksamhet pågår",
+      "vacant": "Tomma lokaler",
+      "film_set": "Byggd filmkuliss"
     },
     "fields": {
       "floor": "Våning / plan",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Städning: kostnad och valuta",
       "overtime_costs": "Övertid: kostnad och valuta",
       "cancellation": "Avbokningsvillkor",
-      "insurance": "Försäkring: krav eller inkluderat skydd"
+      "insurance": "Försäkring: krav eller inkluderat skydd",
+      "setting_status": "Användning av platsen"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Publicerade företagsannonser visas i rätt kategori och på företagets offentliga sida. Välj ditt företag som leverantör när du skapar annonsen.",
     "manageOffers": "Hantera annonser",
     "legacyTitle": "Tidigare profilposter"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Operationssal",
+      "emergency": "Akutmottagning / traumarum",
+      "intensive": "Intensivvårdsavdelning",
+      "ward": "Patientrum / vårdavdelning",
+      "examination": "Behandlings- / undersökningsrum",
+      "waiting": "Reception / väntrum",
+      "laboratory": "Laboratorium",
+      "imaging": "Röntgen / CT / MR",
+      "maternity": "Förlossningsavdelning / förlossningsrum",
+      "pathology": "Patologi / obduktionsrum",
+      "therapy": "Terapi- / rehabiliteringsrum"
+    }
   }
 }

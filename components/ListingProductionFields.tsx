@@ -16,7 +16,7 @@ export default function ListingProductionFields({ context, value, onChange }: {
       <summary className="min-h-11 cursor-pointer content-center text-sm font-medium text-text-primary">{t(`groups.${group}`)}</summary>
       <div className="mt-3 grid min-w-0 gap-4 sm:grid-cols-2">{fields.filter(field => field.group === group).map(field => <label key={field.id} className="block min-w-0 space-y-2 text-sm text-text-secondary">
         <span id={`${id}-${field.id}-label`}>{t(`fields.${field.id}`)}</span>
-        {field.options ? <select className={control} value={value[field.id] ?? ''} aria-labelledby={`${id}-${field.id}-label`} aria-describedby={`${id}-help`} onChange={event => onChange({ ...value, [field.id]: event.target.value })}>
+        {field.options ? <select className={`${control} cg-form-select`} value={value[field.id] ?? ''} aria-labelledby={`${id}-${field.id}-label`} aria-describedby={`${id}-help`} onChange={event => onChange({ ...value, [field.id]: event.target.value })}>
           <option value="">{t('notSpecified')}</option>
           {field.options.map(option => <option key={option} value={option}>{t(`options.${option}`)}</option>)}
         </select> : <textarea className={`${control} resize-y`} rows={2} maxLength={field.max} value={value[field.id] ?? ''} aria-labelledby={`${id}-${field.id}-label`} aria-describedby={`${id}-help`} onChange={event => onChange({ ...value, [field.id]: event.target.value })} />}

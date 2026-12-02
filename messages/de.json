@@ -248,7 +248,15 @@
       "mountain": "Berge & Felsen",
       "desert": "Wüsten & Dünen",
       "rooftop": "Dächer & Terrassen",
-      "vacant": "Leerstand & Ruinen"
+      "vacant": "Leerstand & Ruinen",
+      "hospital": "Krankenhaus / Klinik",
+      "practice": "Arzt- / Facharztpraxis",
+      "dental": "Zahnarztpraxis",
+      "rehab": "Therapie / Reha",
+      "care": "Pflegeeinrichtung",
+      "laboratory": "Medizinisches Labor",
+      "pathology": "Pathologie / Gerichtsmedizin",
+      "rescueStation": "Rettungswache"
     }
   },
   "common": {
@@ -1916,7 +1924,21 @@
       "dienstleistungen-sfx": "Praktische Effekte & Pyrotechnik",
       "dienstleistungen-locations": "Location Scouting & Motivbetreuung",
       "dienstleistungen-transport": "Transport & Setlogistik",
-      "dienstleistungen-barrierefreiheit": "Untertitel & Audiodeskription"
+      "dienstleistungen-barrierefreiheit": "Untertitel & Audiodeskription",
+      "fahrzeuge-rtw": "Rettungswagen (RTW)",
+      "fahrzeuge-ktw": "Krankentransportwagen (KTW)",
+      "fahrzeuge-nef": "Notarzteinsatzfahrzeug (NEF)",
+      "fahrzeuge-naw": "Notarztwagen (NAW)",
+      "fahrzeuge-itw": "Intensivtransportwagen (ITW)",
+      "fahrzeuge-medizin-historisch": "Historisches Rettungsfahrzeug",
+      "fahrzeuge-medizin-sonstige": "Weiteres medizinisches Fahrzeug",
+      "medizin-moebel": "Krankenhaus- und Praxismöbel",
+      "medizin-betten": "Krankenbetten und Untersuchungsliegen",
+      "medizin-mobilitaet": "Tragen, Rollstühle und Gehhilfen",
+      "medizin-op-intensiv": "OP- und Intensiv-Requisiten",
+      "medizin-diagnostik": "Monitore und Diagnostik-Requisiten",
+      "medizin-labor-zahnarzt": "Labor- und Zahnarzt-Requisiten",
+      "medizin-instrumente": "Medizinische Instrumente und Verbrauchsrequisiten"
     }
   },
   "MarketplaceOffer": {
@@ -14378,7 +14400,9 @@
       "untertitelung": "Untertitelungsservice",
       "audiodeskription": "Audiodeskription",
       "filmverleih": "Filmverleih",
-      "filmvertrieb": "Filmvertrieb & Weltvertrieb"
+      "filmvertrieb": "Filmvertrieb & Weltvertrieb",
+      "medizin-requisitenverleih": "Medizinischer Requisiten- und Ausstattungsverleih",
+      "medizin-motivservice": "Medizinische Locations und Motivservice"
     },
     "groups": {
       "production": "Produktion",
@@ -14420,7 +14444,10 @@
       "loud": "Laut",
       "included": "Im Preis enthalten",
       "extra": "Gegen Aufpreis",
-      "unavailable": "Nicht angeboten"
+      "unavailable": "Nicht angeboten",
+      "active": "Laufender Betrieb",
+      "vacant": "Leerstand",
+      "film_set": "Gebautes Filmset"
     },
     "fields": {
       "floor": "Etage / Geschoss",
@@ -14447,7 +14474,8 @@
       "cleaning_costs": "Reinigung: Kosten und Währung",
       "overtime_costs": "Mehrstunden: Kosten und Währung",
       "cancellation": "Stornierungsbedingungen",
-      "insurance": "Versicherung: Anforderungen oder enthaltene Leistungen"
+      "insurance": "Versicherung: Anforderungen oder enthaltene Leistungen",
+      "setting_status": "Nutzung der Location"
     }
   },
   "CompanyLogoBackground": {
@@ -14556,5 +14584,20 @@
     "offersHelp": "Veröffentlichte Firmeninserate erscheinen im passenden Bereich und auf eurer öffentlichen Firmenseite. Wähle beim Erstellen eure Firma als Anbieter.",
     "manageOffers": "Inserate verwalten",
     "legacyTitle": "Frühere Einträge im Firmenprofil"
+  },
+  "MedicalOffers": {
+    "rooms": {
+      "operating": "Operationssaal",
+      "emergency": "Notaufnahme / Schockraum",
+      "intensive": "Intensivstation",
+      "ward": "Patientenzimmer / Station",
+      "examination": "Behandlungs- / Untersuchungsraum",
+      "waiting": "Anmeldung / Wartezimmer",
+      "laboratory": "Labor",
+      "imaging": "Röntgen / CT / MRT",
+      "maternity": "Geburtshilfe / Kreißsaal",
+      "pathology": "Pathologie / Obduktion",
+      "therapy": "Therapie- / Reharaum"
+    }
   }
 }

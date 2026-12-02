@@ -1,6 +1,6 @@
 # Medizinische Angebote – Katalogprüfung vom 2. Dezember 2026
 
-Auftrag: Krankenhaus/Arztpraxis, medizinische Fahrzeuge und medizinische Ausstattung/Requisiten prüfen; Markus bestätigte ausdrücklich alle Bereiche. Status: **Bestand geprüft; unten vorgeschlagene Ergänzungen noch nicht implementiert/veröffentlicht.** Keine Datensatzänderungen.
+Auftrag: Krankenhaus/Arztpraxis, medizinische Fahrzeuge und medizinische Ausstattung/Requisiten prüfen; Markus bestätigte ausdrücklich alle Bereiche. Historischer Auditstatus: **Bestand geprüft; anschließend von Markus zur Ergänzung beauftragt.** Umsetzung und tatsächlicher Veröffentlichungsstatus stehen im [Folgebericht](medical-offers-2026-12-02.md). Keine Datensatzänderungen.
 
 ## Tatsächlicher Bestand
 

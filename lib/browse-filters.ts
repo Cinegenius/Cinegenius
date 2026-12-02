@@ -1,3 +1,4 @@
+import { locationCategoryMatches } from "./medical-offer-catalog";
 import { LOCATION_CATEGORIES } from "./location-categories";
 import { departments } from './departments';
 import { selectedCrewOccupations } from './crew-occupations';
@@ -139,7 +140,7 @@ export function matchesBrowseFilters(area: string, row: Record<string, unknown>,
   if (area === 'jobs' && filters.jobTypes?.length && !filters.jobTypes.includes(facets.jobType ?? '')) return false;
   if (area === 'projects' && filters.projectTypes?.length && !filters.projectTypes.includes(facets.projectType ?? '')) return false;
   if (area === 'locations') {
-    if (filters.locationTypes?.length && !filters.locationTypes.includes(facets.locationType ?? '')) return false;
+    if (filters.locationTypes?.length && !filters.locationTypes.some(selected => locationCategoryMatches(facets.locationType ?? '', selected))) return false;
     const l = filters.location;
     if (l) {
       if (!matchesLocationDetails(row, l) || l.power && row.power_available !== true) return false;

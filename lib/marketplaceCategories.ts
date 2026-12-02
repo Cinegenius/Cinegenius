@@ -1,3 +1,4 @@
+import { MEDICAL_PROP_CATEGORIES, MEDICAL_VEHICLE_CATEGORIES } from "./medical-offer-catalog";
 // Central marketplace catalogue. IDs are persisted; labels come from next-intl.
 export type MarketplaceItem = { label: string; value: string };
 export type MarketplaceGroup = { id: string; label: string; items: MarketplaceItem[] };
@@ -98,6 +99,7 @@ export const DEPARTMENTS: MarketplaceDept[] = [
     {"id": "requisiten-textil", "label": "Textilien und Hintergründe", "items": [{"label": "Textilien und Hintergründe", "value": "requisiten-textil"}]},
     {"id": "requisiten-kulissen", "label": "Kulissen und Baumaterialien", "items": [{"label": "Kulissen und Baumaterialien", "value": "requisiten-kulissen"}]},
     {"id": "requisiten-modellbau", "label": "Modellbau und Gestaltungswerkzeug", "items": [{"label": "Modellbau und Gestaltungswerkzeug", "value": "requisiten-modellbau"}]},
+    ...MEDICAL_PROP_CATEGORIES.map(([id, label]) => ({id, label, items: [{value: id, label}]})),
     {"id": "requisiten-other", "label": "Weiteres Zubehör", "items": [{"label": "Weiteres Zubehör", "value": "requisiten-other"}]},
   ] },
   { id: "produktion", label: "Produktion, Set & Logistik", iconName: "Package", color: "amber", legacyValues: [], groups: [
@@ -147,6 +149,7 @@ export const DEPARTMENTS: MarketplaceDept[] = [
     {"id": "fahrzeuge-garderobe", "label": "Kostüm-, Masken- und Garderobenmobile", "items": [{"label": "Kostüm-, Masken- und Garderobenmobile", "value": "fahrzeuge-garderobe"}]},
     {"id": "fahrzeuge-catering", "label": "Cateringfahrzeuge und mobile Versorgung", "items": [{"label": "Cateringfahrzeuge und mobile Versorgung", "value": "fahrzeuge-catering"}]},
     {"id": "fahrzeuge-anhaenger", "label": "Anhänger und mobile Einheiten", "items": [{"label": "Anhänger und mobile Einheiten", "value": "fahrzeuge-anhaenger"}]},
+    ...MEDICAL_VEHICLE_CATEGORIES.map(([id, label]) => ({id, label, items: [{value: id, label}]})),
     {"id": "fahrzeuge-other", "label": "Weiteres Zubehör", "items": [{"label": "Weiteres Zubehör", "value": "fahrzeuge-other"}]},
   ] },
 ];
@@ -434,6 +437,34 @@ export function marketplaceMatches(category:unknown,department:string|null,subca
 }
 export function marketplaceSearchTerms(category:string):string {const resolved=marketplaceCategory(category);const d=DEPARTMENTS.find(d=>d.id===resolved?.department);return [category,d?.label,d?.groups.find(g=>g.id===resolved?.subcategory)?.label,...Object.entries(SEARCH_SYNONYMS).filter(([,values])=>values.some(v=>{const r=marketplaceCategory(v);return r?.subcategory && r.subcategory===resolved?.subcategory;})).map(([key])=>key)].filter(Boolean).join(' ');}
 export const SEARCH_SYNONYMS: Record<string, string[]> = {
+  "medical-dummy": ["stunts-requisiten"],
+  "reanimationspuppe": ["stunts-requisiten"],
+  "rettungsdummy": ["stunts-requisiten"],
+  "kasack": ["kostuem-kleidung"],
+  "arztkittel": ["kostuem-kleidung"],
+  "scrubs": ["kostuem-kleidung"],
+  "ventilator": ["medizin-op-intensiv"],
+  "beatmungsger\u00e4t": ["medizin-op-intensiv"],
+  "labor": ["medizin-labor-zahnarzt"],
+  "zahnarzt": ["medizin-labor-zahnarzt"],
+  "gehilfe": ["medizin-mobilitaet"],
+  "trage": ["medizin-mobilitaet"],
+  "wheelchair": ["medizin-mobilitaet"],
+  "rollstuhl": ["medizin-mobilitaet"],
+  "hospital": ["medizin-moebel", "medizin-betten", "medizin-op-intensiv", "medical-props"],
+  "krankenbett": ["medizin-betten"],
+  "ekg": ["medizin-diagnostik"],
+  "ecg": ["medizin-diagnostik"],
+  "desfibrilador": ["medizin-diagnostik"],
+  "defibrillateur": ["medizin-diagnostik"],
+  "defibrillator": ["medizin-diagnostik"],
+  "ambulance": ["fahrzeuge-rtw", "fahrzeuge-ktw", "fahrzeuge-nef", "fahrzeuge-naw", "fahrzeuge-itw", "ambulance"],
+  "ambul\u00e2ncia": ["fahrzeuge-rtw", "fahrzeuge-ktw", "fahrzeuge-nef", "fahrzeuge-naw", "fahrzeuge-itw", "ambulance"],
+  "ambulancia": ["fahrzeuge-rtw", "fahrzeuge-ktw", "fahrzeuge-nef", "fahrzeuge-naw", "fahrzeuge-itw", "ambulance"],
+  "notarzt": ["fahrzeuge-nef", "fahrzeuge-naw"],
+  "rettungswagen": ["fahrzeuge-rtw", "ambulance"],
+  "medical": ["medizin-moebel", "medizin-betten", "medizin-mobilitaet", "medizin-op-intensiv", "medizin-diagnostik", "medizin-labor-zahnarzt", "medizin-instrumente", "medical-props"],
+  "medizin": ["medizin-moebel", "medizin-betten", "medizin-mobilitaet", "medizin-op-intensiv", "medizin-diagnostik", "medizin-labor-zahnarzt", "medizin-instrumente", "medical-props"],
   "stunt": ["stunts"],
   "stunts": ["stunts"],
   "dublê": ["stunts", "dienstleistungen-stunts"],
@@ -538,7 +569,7 @@ export const SEARCH_SYNONYMS: Record<string, string[]> = {
   panzer:        ["militaer-fahr"],
   lkw:           ["truck"],
   bus:           ["bus"],
-  krankenwagen:  ["ambulance"],
+  krankenwagen: ["ambulance", "fahrzeuge-rtw", "fahrzeuge-ktw", "fahrzeuge-naw", "fahrzeuge-itw"],
   feuerwehr:     ["polizei-fahr"],
   polizei:       ["polizei-fahr"],
   // Militär
@@ -550,9 +581,9 @@ export const SEARCH_SYNONYMS: Record<string, string[]> = {
   militär:       ["militaer-props", "militaer-fahr"],
   soldat:        ["militaer-props", "uniform"],
   // Medizin
-  arzt:          ["medical-props"],
-  krankenhaus:   ["medical-props"],
-  spritze:       ["medical-props"],
+  arzt: ["medical-props", "medizin-moebel", "medizin-diagnostik", "medizin-instrumente"],
+  krankenhaus: ["medical-props", "medizin-moebel", "medizin-betten", "medizin-op-intensiv", "medizin-diagnostik"],
+  spritze: ["medical-props", "medizin-instrumente"],
   // Kostüm
   kostüm:        ["alltagskleidung", "historisch-frueh"],
   kleid:         ["alltagskleidung"],
