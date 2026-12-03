@@ -57,3 +57,11 @@ Die echte Mac-WK-Gegenprobe benötigt zusätzlich die eindeutige Hookfähigkeit.
 20 gezielte Fälle erneut bestanden (einschließlich statischem Fähigkeitsattribut und weiterhin fehlendem serverseitigem Gestenbereitschaftsmarker), ESLint erneut Exit0. Inline-R4 mit beiden erforderlichen Markern in Chromium und WebKit erneut geprüft, alle bisherigen zwei Fixtureabläufe bestanden. Die96 breiteren Browserprüfungen,22 Designfälle und vollständige TypeScript-Prüfung stammen vom Erststand; dieser Nachtrag ändert Produktcode allein um ein additives nav-Attribut.
 
 Aktuelle Mac-Fixture: `wk-fixture-r4/fixture.html`,2297252Bytes, SHA256 `ad6e446156c0b6b2352ffecffbda98eb7709c243a3d45f0ba3bef23b7cfcd1c6`; `inputs.json` SHA256 `1f6cb4f85d3e46e858aff2d10f74f987afa72b19448c70c4bfd066a0098fe9c7`. R1–R3 unverändert erhalten. Keine tatsächliche UIKit-/Geräteabnahme aus diesen Browserläufen, keine Veröffentlichung.
+
+## Ausschließlich Testdatenkorrektur – R5
+
+Die Mac-WK-Gegenprobe lehnt die künstliche Konto-ID `user_synthetic_shell` wegen des zweiten Unterstrichs unter dem bestehenden nativen Format `^user_[A-Za-z0-9]{1,128}$` korrekt ab. Der Produktvertrag wird nicht gelockert. Fixture-R5 ersetzt allein diese Test-ID durch `user_SyntheticShell`; der vollständige HTML-Bytevergleich gegenR4 bestätigt genau diese eine Substitution. Alle Produkt-/Abhängigkeitseingaben unverändert zu `6b9a9c69`.
+
+Aktuelle Datei: `/srv/cinegenius/handoffs/20261203-app-shared-shell/wk-fixture-r5/fixture.html`,2297251Bytes,SHA256 `ac55919717b25a39766eb1a9f08afcacb1b982d429b3444cd8a6cba5eaebb961`; `inputs.json` SHA256 `81639b6b04bb7b5261059a6995e16e0b66890c0dde3fe61e021c71a10aa8f347`. `correction.safe.json` bindet den genauen Testadapterunterschied. R1–R4 bleiben unverändert.
+
+Beide ursprünglichen Chromium-/WebKit-Komponentenabläufe erneut bestanden, zusätzlich tatsächlich gerenderte Descriptor-Konto-ID auf exakten Wert und natives Format geprüft. Kein echter Konto-/Clerk-/UIKit-/Gerätetest; keine Änderung von Produktquellen, Konto-Policy oder Veröffentlichungsstatus. Vorige React-Tests beweisen dieses strengere native ID-Format nicht nachträglich.
