@@ -1,3 +1,7 @@
+## Native22 · 3. Dezember 2026 · Nutzergegenprobe am gemeinsamen App-Rahmen offen
+
+Mac meldet Installation22/normalen Start; finale Originalbelege hier noch ausstehend. Markus beanstandet Work gegenüberNews als getrennte Oberfläche (15:50Europe/Berlin). Keine physische UX-Abnahme. Statisches Startbeleglabel21 trotz tatsächlicher22-Geräteprüfung ist als Dokumentationsfehler bestätigt; Originale erhalten, separate Korrektur folgt. Native gemeinsame Hülle bleibt beim Mac; keine parallelen Server-UI-Edits oder Teamaktivierung. [Befund und Prüfgrenzen](docs/app-erasure-closure-20261203.md).
+
 ## Account-Team-Storageprüfung · 3. Dezember 2026 · unveröffentlichte Korrektur
 
 Zwei tatsächliche SDK-Gegenfälle bestätigen den Fehler der bisherigen HEAD-Abwesenheitsprüfung. Der getrennte Nachfolger verwendet den bestehenden strikten Metadata-GET-Prüfer am unveränderten Manifestpfad. 65 gezielte Fälle und überlappende87Regressionen grün; keine echte Löschung oder Aktivierung. Unbekannte Dienstleisterfristen, dauerhafte externe Restore-Sperre und aktueller Serviceanschluss bleiben getrennte offene Voraussetzungen. [Fix, Gegenfälle und enger Folgevertrag](docs/app-erasure-closure-20261203.md).
