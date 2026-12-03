@@ -1,3 +1,7 @@
+## Shots-Fotoeditor · 3. Dezember 2026 · isolierter Kandidat
+
+Markus meint mit Speichern die bewusste Veröffentlichung für Community oder Homies. Der Kandidat behebt den von App-Leisten überdeckten Editor, ergänzt echten Bildzuschnitt mit Original/16:9/9:16/4:3/3:4/1:1 sowie Ziehen, Pinch-Zoom, Tastatur und Reset. Vorschau und Export teilen das gleiche Quellpixelrechteck; bestehende v2-API, Kontoprüfung und Statusabgleich bleiben erhalten. Keine privaten Entwürfe oder Gerätefoto-Exporte ergänzen. Finale Quellbindung, Prüfungen, Grenzen und Veröffentlichungsstatus: [docs/app-shots-editor-20261203.md](docs/app-shots-editor-20261203.md). Keine neue Veröffentlichung oder native Installation aus diesem Kandidateneintrag ableiten; aktuelle Native21-Originale und private Nutzerscreenshots erhalten.
+
 ## Firmenübersicht und Einrichtungsstatus · 3. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell live“ und „Ja, ebenfalls live stellen“ veröffentlicht: Runtime `51fe2940` / Deployment `dpl_4NYgtvEMgCKKzUMjCUZSXQ2FMkYw`, READY auf beiden .co-Adressen. Größere zentrierte Logos ausschließlich in der allgemeinen Firmenübersicht, mit unverändertem bisherigen Hintergrundbild einschließlich Ausschnitt, Abdunklung und Bildhinweis. Vorhandene Logo-Unterlagen, Originalfarben, Filter und Navigation erhalten; Ladeplatzhalter angepasst. Firmenprofile, Startseiten-Partner, Smart und native Quellen bleiben unverändert.
@@ -5,6 +9,7 @@ Nach Markus’ „stell live“ und „Ja, ebenfalls live stellen“ veröffentl
 Die gezielt aus `8722ed10` übernommenen Statusdateien erkennen vollständige persönliche Profile trotz veraltetem Einrichtungsentwurf beim Lesen korrekt als abgeschlossen. Adminfilter, Einstieg und Hinweis verwenden denselben Stand. Keine zusätzlichen Profile veröffentlicht, Entwürfe gelöscht oder Kundendaten geändert; tatsächliche offene Anbieter-/Mehrfachwege bleiben fortsetzbar. Die dort ebenfalls enthaltene Verzeichnis-/Community-Stabilisierung bleibt separat unveröffentlicht. Der aktuelle Shots-Stand bleibt erhalten.
 
 97 gemeinsame Fachfälle, 38 erneute Status-Browserkonfigurationen und acht Hintergrund-/Firmenkonfigurationen bestanden; 22 Designfälle, 17 Sprachkataloge und vollständiger gehosteter Next-/TypeScript-Bau erfolgreich. 18 anonyme Live-HTTP-Fälle und 20 vollständig aufgezeichnete Live-Browserfälle in Chromium/WebKit bei 393/1280px bestanden; sichtbare Logos zusätzlich vollständig geladen und Jacopos bestehendes öffentliches Profil nachgeprüft. 1775 Baueingaben und 26 Umgebungsmetadaten unverändert. Keine Migration, neue KI-Verarbeitung, Kundenmail oder native Installation. Echte angemeldete Admin-/Kundenbedienung und physische Geräteabnahme bleiben separat. Beleg: `/srv/cinegenius/handoffs/20261203-company-directory/production/receipt.safe.json`.
+
 
 ## Shots · 2. Dezember 2026 UTC · veröffentlicht und aktiviert
 

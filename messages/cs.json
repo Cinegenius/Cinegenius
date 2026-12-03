@@ -13904,7 +13904,13 @@
     "reviewNote": "Kontrola hlášení. Blokace omezuje veřejné zobrazení; soukromá kopie zůstane zachována.",
     "reviewReason": "Důvod (alespoň 5 znaků)",
     "hidePublic": "Skrýt veřejně",
-    "restorePublic": "Zrušit omezení"
+    "restorePublic": "Zrušit omezení",
+    "crop": "Výřez",
+    "cropHint": "Posouvej fotku a přibližuj ji dvěma prsty. Pro pokračování posouvej stránku mimo fotku.",
+    "zoom": "Přiblížení",
+    "resetCrop": "Obnovit výřez",
+    "originalAspect": "Originál",
+    "chooseAudience": "Pro zveřejnění vyber Komunitu nebo Homies."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

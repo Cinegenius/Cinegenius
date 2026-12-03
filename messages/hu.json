@@ -13904,7 +13904,13 @@
     "reviewNote": "Jelentés ellenőrzése. A tiltás a nyilvános megjelenítést érinti; a privát másolat megmarad.",
     "reviewReason": "Indoklás (legalább 5 karakter)",
     "hidePublic": "Nyilvános elrejtés",
-    "restorePublic": "Korlátozás feloldása"
+    "restorePublic": "Korlátozás feloldása",
+    "crop": "Képkivágás",
+    "cropHint": "Húzd a képet, és két ujjal nagyíts. A folytatáshoz a képen kívül görgess.",
+    "zoom": "Nagyítás",
+    "resetCrop": "Kivágás visszaállítása",
+    "originalAspect": "Eredeti",
+    "chooseAudience": "A közzétételhez válaszd a Közösség vagy a Homies lehetőséget."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

@@ -13904,7 +13904,13 @@
     "reviewNote": "Vérification d’un signalement. Le blocage masque la publication ; la copie privée est conservée.",
     "reviewReason": "Motif (au moins 5 caractères)",
     "hidePublic": "Masquer publiquement",
-    "restorePublic": "Lever la restriction"
+    "restorePublic": "Lever la restriction",
+    "crop": "Cadrage",
+    "cropHint": "Déplace la photo et pince avec deux doigts pour zoomer. Fais défiler en dehors de la photo pour continuer.",
+    "zoom": "Zoom",
+    "resetCrop": "Réinitialiser le cadrage",
+    "originalAspect": "Original",
+    "chooseAudience": "Choisis Communauté ou Homies pour publier."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

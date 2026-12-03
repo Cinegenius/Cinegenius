@@ -13904,7 +13904,13 @@
     "reviewNote": "Verifica di una segnalazione. Il blocco riguarda la visibilità pubblica; la copia privata viene conservata.",
     "reviewReason": "Motivo (almeno 5 caratteri)",
     "hidePublic": "Nascondi pubblicamente",
-    "restorePublic": "Rimuovi restrizione"
+    "restorePublic": "Rimuovi restrizione",
+    "crop": "Ritaglio",
+    "cropHint": "Sposta la foto e usa due dita per ingrandire. Scorri fuori dalla foto per continuare.",
+    "zoom": "Zoom",
+    "resetCrop": "Ripristina ritaglio",
+    "originalAspect": "Originale",
+    "chooseAudience": "Scegli Community o Homies per pubblicare."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

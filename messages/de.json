@@ -13904,7 +13904,13 @@
     "reviewNote": "Prüfung einer Meldung. Sperren betrifft die öffentliche Anzeige; der private Bestand bleibt erhalten.",
     "reviewReason": "Begründung (mindestens 5 Zeichen)",
     "hidePublic": "Öffentlich sperren",
-    "restorePublic": "Sperre aufheben"
+    "restorePublic": "Sperre aufheben",
+    "crop": "Bildausschnitt",
+    "cropHint": "Bild verschieben, mit zwei Fingern zoomen. Außerhalb des Bildes weiter scrollen.",
+    "zoom": "Zoom",
+    "resetCrop": "Bildausschnitt zurücksetzen",
+    "originalAspect": "Original",
+    "chooseAudience": "Wähle Community oder Homies, um zu veröffentlichen."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

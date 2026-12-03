@@ -13904,7 +13904,13 @@
     "reviewNote": "Beoordeling van een melding. Blokkeren verbergt de openbare weergave; de privékopie blijft behouden.",
     "reviewReason": "Reden (minimaal 5 tekens)",
     "hidePublic": "Openbaar verbergen",
-    "restorePublic": "Beperking opheffen"
+    "restorePublic": "Beperking opheffen",
+    "crop": "Uitsnede",
+    "cropHint": "Versleep de foto en zoom met twee vingers. Scrol buiten de foto om verder te gaan.",
+    "zoom": "Zoom",
+    "resetCrop": "Uitsnede herstellen",
+    "originalAspect": "Origineel",
+    "chooseAudience": "Kies Community of Homies om te publiceren."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

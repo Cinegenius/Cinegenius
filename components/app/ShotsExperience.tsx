@@ -10,13 +10,16 @@ import MessagingDialog from "@/components/messaging/MessagingDialog";
 import { confirmDialog, dismissNativeDialog } from "@/lib/native-dialog";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { createShotsClient, mergeShotsPage, ShotsClientError, type ClientShot, type ShotAudience, type ShotFeedScope, type ShotPublication, type ShotsFeed } from "@/lib/shots-client";
-import { importShotPhoto, renderShotPhoto, SHOT_LOOKS, type ShotFormat, type ShotLook, type ShotPhoto } from "@/lib/shots-photo";
+import { cropShotPhoto, importShotPhoto, renderShotPhoto, SHOT_LOOKS, type ShotFormat, type ShotLook, type ShotPhoto } from "@/lib/shots-photo";
 import { readShotReceipt, saveShotReceipt, clearShotReceipt } from "@/lib/shots-recovery";
 import { importShotClip } from "@/lib/shots-video-client";
 import styles from "./ShotsExperience.module.css";
 import ShotsAudienceControl from "./ShotsAudienceControl";
+import ShotPhotoCrop from "./ShotPhotoCrop";
+import { SHOT_ASPECTS, constrainShotCrop, originalShotCrop, shotCropKey, type ShotCrop } from "@/lib/shots-crop";
+import { installShotsEditorViewport } from "@/lib/shots-editor-viewport";
 
-type Draft = { video?: File; source: ShotPhoto; sourceUrl: string; preview: ShotPhoto; previewUrl: string; previewLook: ShotLook; previewGrain: number; requestId: string; look: ShotLook; grain: number; format: ShotFormat; audience: ShotAudience | null };
+type Draft = { crop: ShotCrop; previewCrop: string; filtered: ShotPhoto; filteredUrl: string; video?: File; source: ShotPhoto; sourceUrl: string; preview: ShotPhoto; previewUrl: string; previewLook: ShotLook; previewGrain: number; requestId: string; look: ShotLook; grain: number; format: ShotFormat; audience: ShotAudience | null };
 type Snapshot = { audience: ShotFeedScope; data: ShotsFeed | null; loading: boolean; error: string | null };
 type Turn = { ids: [string, string]; phase: "out" | "in" } | null;
 const sessionFailure = (cause: unknown) => cause instanceof ShotsClientError && (cause.status === 401 || cause.code === "unauthorized" || cause.code === "account_changed");
@@ -27,7 +30,7 @@ const shuffled = (items: ClientShot[]) => {
 /** At most one visible, equally shaped pair. Activity/visibility cancels every timer. */
 function useShotPairMotion(root: RefObject<HTMLElement | null>, items: ClientShot[], enabled: boolean, swap: (ids: [string, string]) => void): Turn {
   const [turn, setTurn] = useState<Turn>(null);
-  const key = items.map(item => `${item.id}:${item.format}:${item.audience}:${item.isMine}`).sort().join("|");
+  const key = items.map(item => `${item.id}:${item.format}:${item.width / item.height}:${item.audience}:${item.isMine}`).sort().join("|");
   useEffect(() => {
     const element = root.current; if (!element || !enabled || items.length < 2) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,7 +48,7 @@ function useShotPairMotion(root: RefObject<HTMLElement | null>, items: ClientSho
     const start = () => {
       idle = undefined; if (!safe()) return;
       const eligible = items.filter(item => visible(item.id));
-      const pair = eligible.flatMap((item, index) => eligible.slice(index + 1).filter(other => other.format === item.format && other.audience === item.audience && other.isMine === item.isMine).map(other => [item.id, other.id] as [string, string]));
+      const pair = eligible.flatMap((item, index) => eligible.slice(index + 1).filter(other => other.format === item.format && other.width * item.height === item.width * other.height && other.audience === item.audience && other.isMine === item.isMine).map(other => [item.id, other.id] as [string, string]));
       if (!pair.length) { arm(); return; }
       const ids = pair[Math.floor(Math.random() * pair.length)]; setTurn({ ids, phase: "out" });
       middle = setTimeout(() => { if (!safe() || !ids.every(visible)) { stop(); arm(); return; } swap(ids); setTurn({ ids, phase: "in" }); }, 300);
@@ -102,8 +105,8 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
   const data = snapshot.audience === audience ? snapshot.data : null;
   const now = clock.now || Date.now();
   const items = data?.items.filter(item => (audience === "archive" || Date.parse(item.expiresAt) > now) && !failedImages.includes(item.id)) ?? [];
-  const previewReady = !!draft && draft.previewLook === draft.look && draft.previewGrain === draft.grain;
-  const source = draft?.source, look = draft?.look ?? "original", grain = draft?.grain ?? 0;
+  const previewReady = !!draft && draft.previewLook === draft.look && draft.previewGrain === draft.grain && draft.previewCrop === shotCropKey(draft.crop);
+  const source = draft?.source, look = draft?.look ?? "original", grain = draft?.grain ?? 0, crop = draft?.crop;
 
   const revoke = useCallback((url: string) => { if (urls.current.delete(url)) URL.revokeObjectURL(url); }, []);
   const createUrl = useCallback((blob: Blob) => { const url = URL.createObjectURL(blob); urls.current.add(url); return url; }, []);
@@ -178,20 +181,37 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
   }, [selected, now, audience]);
 
   useEffect(() => {
-    if (!source || draft?.video) return;
+    if (!source || !crop || draft?.video) return;
     const controller = new AbortController(); photoController.current?.abort(); photoController.current = controller;
     const timer = setTimeout(() => {
-      void renderShotPhoto(source, look, grain, controller.signal).then(photo => {
+      void (async () => {
+        const previous = draftRef.current;
+        const filtered = previous?.source === source && previous.previewLook === look && previous.previewGrain === grain
+          ? previous.filtered : await renderShotPhoto(source, look, grain, controller.signal);
+        const photo = await cropShotPhoto(filtered, crop, controller.signal);
         if (!alive.current || controller.signal.aborted || draftRef.current?.source !== source) return;
-        const url = photo === source ? draftRef.current.sourceUrl : createUrl(photo.blob);
-        const previous = draftRef.current.previewUrl;
-        setDraft(value => value?.source === source ? { ...value, preview: photo, previewUrl: url, previewLook: look, previewGrain: grain } : value);
-        if (previous !== draftRef.current.sourceUrl && previous !== url) revoke(previous);
+        const current = draftRef.current;
+        const filteredUrl = filtered === source ? current.sourceUrl : filtered === current.filtered ? current.filteredUrl : createUrl(filtered.blob);
+        const url = photo === filtered ? filteredUrl : createUrl(photo.blob);
+        setDraft(value => value?.source === source ? { ...value, filtered, filteredUrl, preview: photo, previewUrl: url, previewLook: look, previewGrain: grain, previewCrop: shotCropKey(crop), format: photo.width > photo.height ? "landscape" : "portrait" } : value);
+        for (const previousUrl of new Set([current.previewUrl, current.filteredUrl])) if (![current.sourceUrl, filteredUrl, url].includes(previousUrl)) revoke(previousUrl);
         setRendering(false);
-      }).catch(() => { if (alive.current && !controller.signal.aborted) { setEditorError("photoError"); setRendering(false); } });
+      })().catch(() => { if (alive.current && !controller.signal.aborted) { setEditorError("photoError"); setRendering(false); } });
     }, 120);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [source, look, grain, createUrl, revoke, draft?.video]);
+  }, [source, look, grain, crop, createUrl, revoke, draft?.video]);
+
+  useLayoutEffect(() => {
+    if (mode && editor.current) return installShotsEditorViewport(editor.current);
+  }, [mode]);
+
+  function changeCrop(next: ShotCrop) {
+    if (!draft || draft.video || locked || working || importing) return;
+    const value = constrainShotCrop(draft.source.width, draft.source.height, next);
+    if (shotCropKey(value) === shotCropKey(draft.crop)) return;
+    setRendering(true); setEditorError(null);
+    setDraft(previous => previous ? { ...previous, crop: value } : previous);
+  }
 
   // A DOM modal below the shared draft-confirmation layer; no artificial history entries.
   useEffect(() => {
@@ -209,7 +229,7 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
       if (document.getElementById("draft-leave-title")) return;
       if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if (!busy.current) leave(closeEditor); }
       if (event.key !== "Tab") return;
-      const controls = Array.from(panel.querySelectorAll<HTMLElement>("button:not(:disabled),input:not(:disabled),a[href]")).filter(node => node.getClientRects().length && node.tabIndex >= 0);
+      const controls = Array.from(panel.querySelectorAll<HTMLElement>("button:not(:disabled),input:not(:disabled),a[href],[data-shot-crop]")).filter(node => node.getClientRects().length && node.tabIndex >= 0);
       const first = controls[0], last = controls.at(-1);
       if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) { event.preventDefault(); first?.focus(); }
@@ -233,7 +253,7 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
       const photo = video ? await importShotClip(video,controller.signal) : await importShotPhoto(file, controller.signal);
       if (!alive.current || controller.signal.aborted) return;
       clearDraft(); const url = createUrl(photo.blob);
-      setDraft({ video, source: photo, sourceUrl: url, preview: photo, previewUrl: url, previewLook: "original", previewGrain: 0, requestId: crypto.randomUUID(), look: "original", grain: 0, format: photo.width > photo.height ? "landscape" : "portrait", audience: null });
+      setDraft({ crop: originalShotCrop(), previewCrop: shotCropKey(originalShotCrop()), filtered: photo, filteredUrl: url, video, source: photo, sourceUrl: url, preview: photo, previewUrl: url, previewLook: "original", previewGrain: 0, requestId: crypto.randomUUID(), look: "original", grain: 0, format: photo.width > photo.height ? "landscape" : "portrait", audience: null });
     } catch { if (alive.current && !controller.signal.aborted) { setEditorError("photoError"); if (!draftRef.current) setMode("source"); } }
     finally { if (alive.current && photoController.current === controller) setImporting(false); }
   }
@@ -318,7 +338,7 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
     {snapshot.loading && <p role="status" className={styles.status}><Loader2 size={18} aria-hidden="true" />{common("loading")}</p>}
     {snapshot.error && <div role="alert" className={styles.message}><p>{t(snapshot.error)}</p><button type="button" onClick={() => void load(false)}>{common("retry")}</button></div>}
     {data && !snapshot.loading && !items.length && !snapshot.error && <p className={styles.status}>{t("empty")}</p>}
-    <div className={styles.grid}>{items.map(item => <button type="button" key={item.id} className={styles.tile} data-shot-id={item.id} data-format={item.format} data-turn={turn?.ids.includes(item.id) ? turn.phase : undefined}
+    <div className={styles.grid}>{items.map(item => <button type="button" key={item.id} className={styles.tile} style={{ aspectRatio: item.width / item.height }} data-shot-id={item.id} data-format={item.format} data-turn={turn?.ids.includes(item.id) ? turn.phase : undefined}
       aria-label={t("openPhoto")} aria-disabled={turn?.ids.includes(item.id) || undefined} disabled={detailLoading}
       onClick={() => { if (!turn?.ids.includes(item.id)) void openShot(item); }}>
       <MediaImage src={item.media.thumbnail} alt="" width={item.width} height={item.height} unoptimized loading="lazy" decoding="async" onError={() => setFailedImages(value => [...value, item.id])} />
@@ -335,17 +355,18 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
         {editorError && <p role="alert" className={styles.message}>{t(editorError)}</p>}
         {importing && <p role="status">{t("preparing")}</p>}
         {!draft && <div className={styles.sourceOptions}><button type="button" disabled={importing} onClick={() => camera.current?.click()}><Camera size={22} aria-hidden="true" />{t("takePhoto")}</button><button type="button" disabled={importing} onClick={() => picker.current?.click()}><ImagePlus size={22} aria-hidden="true" />{t("choosePhoto")}</button><p className={styles.note}>{t("fileHint")}</p><p className={styles.note}>{t("videoHint")}</p></div>}
-        {draft && <><div className={styles.preview} data-format={draft.format} aria-busy={rendering || !previewReady}><MediaImage src={draft.previewUrl} alt={t("preview")} width={draft.preview.width} height={draft.preview.height} unoptimized />{(rendering || !previewReady) && <span role="status">{t("rendering")}</span>}</div>
+        {draft && <>{!draft.video ? <ShotPhotoCrop src={draft.filteredUrl} width={draft.source.width} height={draft.source.height} crop={draft.crop} disabled={!!locked || working || importing} pending={rendering || !previewReady} onChange={changeCrop} /> : <div className={styles.preview} data-format={draft.format} aria-busy={rendering || !previewReady}><MediaImage src={draft.previewUrl} alt={t("preview")} width={draft.preview.width} height={draft.preview.height} unoptimized />{(rendering || !previewReady) && <span role="status">{t("rendering")}</span>}</div>}
           <p className={styles.note}>{t("draftNote")}</p>
-          <fieldset disabled={!!locked || working || importing} className={styles.controls}><legend>{t("format")}</legend><div className={styles.inline}><button type="button" onClick={() => picker.current?.click()}>{t("choosePhoto")}</button></div><div className={styles.inline}>{(["portrait", "landscape"] as const).map(value => <button type="button" key={value} aria-pressed={draft.format === value} onClick={() => setDraft(previous => previous ? { ...previous, format: value } : previous)}>{t(value)}</button>)}</div>
+          <fieldset disabled={!!locked || working || importing} className={styles.controls}><legend className={styles.srOnly}>{t("format")}</legend><fieldset className={styles.choice}><legend>{t("audience")}</legend>{(["homies", "community"] as const).map(value => <label key={value}><input type="radio" name="shot-audience" value={value} disabled={value === "homies" && !data?.capabilities.homiesRead} checked={draft.audience === value} onChange={() => setDraft(previous => previous ? { ...previous, audience: value } : previous)} />{value === "homies" ? <Users size={20} aria-hidden="true" /> : <Globe size={20} aria-hidden="true" />}<span>{t(value === "homies" ? "onlyHomies" : "community")}</span>{draft.audience === value && <Check size={18} aria-hidden="true" />}</label>)}</fieldset><div className={styles.inline}><button type="button" onClick={() => picker.current?.click()}>{t("choosePhoto")}</button></div>{!draft.video && <><p id="shot-crop-hint" className={styles.note}>{t("cropHint")}</p><div className={styles.inline} role="group" aria-label={t("format")}>{SHOT_ASPECTS.map(value => <button type="button" key={value} aria-pressed={draft.crop.aspect === value} onClick={() => changeCrop({ ...originalShotCrop(), aspect: value })}>{value === "original" ? t("originalAspect") : value}</button>)}</div>
+            <label className={styles.grain} htmlFor="shot-zoom">{t("zoom")}<output>{draft.crop.zoom.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}×</output><input id="shot-zoom" type="range" min="1" max="4" step="0.01" value={draft.crop.zoom} onChange={event => changeCrop({ ...draft.crop, zoom: Number(event.target.value) })} /></label><div className={styles.inline}><button type="button" onClick={() => changeCrop(originalShotCrop())}>{t("resetCrop")}</button></div></>}
             {!draft.video && <div className={styles.inline} role="group" aria-label={t("look")}>{SHOT_LOOKS.map(value => <button key={value.id} type="button" aria-pressed={draft.look === value.id} onClick={() => { if (draft.look === value.id && draft.grain === value.grain) return; setRendering(true); setEditorError(null); setDraft(previous => previous ? { ...previous, look: value.id, grain: value.grain } : previous); }}>{t(`look_${value.id}`)}</button>)}</div>}
-            {!draft.video && <label className={styles.grain}>{t("grain")}<output>{draft.grain}%</output><input type="range" min="0" max="100" step="1" value={draft.grain} onChange={event => { setRendering(true); setEditorError(null); const value = Number(event.target.value); setDraft(previous => previous ? { ...previous, grain: value } : previous); }} /></label>}
-            <fieldset className={styles.choice}><legend>{t("audience")}</legend>{(["homies", "community"] as const).map(value => <label key={value}><input type="radio" name="shot-audience" value={value} disabled={value === "homies" && !data?.capabilities.homiesRead} checked={draft.audience === value} onChange={() => setDraft(previous => previous ? { ...previous, audience: value } : previous)} />{value === "homies" ? <Users size={20} aria-hidden="true" /> : <Globe size={20} aria-hidden="true" />}<span>{t(value === "homies" ? "onlyHomies" : "community")}</span>{draft.audience === value && <Check size={18} aria-hidden="true" />}</label>)}</fieldset>
+            {!draft.video && <label className={styles.grain} htmlFor="shot-grain">{t("grain")}<output>{draft.grain}%</output><input id="shot-grain" type="range" min="0" max="100" step="1" value={draft.grain} onChange={event => { setRendering(true); setEditorError(null); const value = Number(event.target.value); setDraft(previous => previous ? { ...previous, grain: value } : previous); }} /></label>}
+
           </fieldset><p className={styles.note}>{t("publishHint")}</p>
           {locked && <p role="status" className={styles.message}>{t(retryAllowed && (requestStatus === "absent" || requestStatus === "pending") ? "absent" : "uncertain")}</p>}
         </>}
       </div>
-      <footer>{locked ? <><button type="button" disabled={working} onClick={() => void checkPublication()}>{t("checkStatus")}</button><button type="button" disabled={working} onClick={() => void cancelPublication()}>{t("cancelPublication")}</button>{retryAllowed && <button type="button" disabled={working} onClick={() => void publish()}>{common("retry")}</button>}</> : <button type="button" className={styles.publish} disabled={!draft?.audience || !previewReady || importing || rendering || working || !!editorError} onClick={() => void publish()}>{working ? t("publishing") : t("publish")}</button>}</footer>
+      <footer>{draft && !draft.audience && !locked && <p className={styles.publishHelp}>{t("chooseAudience")}</p>}{locked ? <><button type="button" disabled={working} onClick={() => void checkPublication()}>{t("checkStatus")}</button><button type="button" disabled={working} onClick={() => void cancelPublication()}>{t("cancelPublication")}</button>{retryAllowed && <button type="button" disabled={working} onClick={() => void publish()}>{common("retry")}</button>}</> : <button type="button" className={styles.publish} disabled={!draft?.audience || !previewReady || importing || rendering || working || !!editorError} onClick={() => void publish()}>{working ? t("publishing") : t("publish")}</button>}</footer>
     </div></div>}
     <MessagingDialog open={!!selected && (audience === "archive" || Date.parse(selected.expiresAt) > now)} title={t("title")} onClose={() => setSelected(null)} busy={working}>
       {selected && (audience === "archive" || Date.parse(selected.expiresAt) > now) && <>{selected.kind === "video" ? <video className={styles.fullPhoto} src={selected.media.full} poster={selected.media.thumbnail} controls playsInline preload="metadata" /> : <MediaImage className={styles.fullPhoto} src={selected.media.full} alt={t("preview")} width={selected.width} height={selected.height} unoptimized onError={() => { setSelected(null); setFailedImages(value => [...value, selected.id]); setNotice("expired"); }} />}<p className={styles.note}>{audience === "archive" ? t("archiveNote") : t("expires", { date: expires(selected.expiresAt) })}</p>{selected.isMine && <button type="button" className={styles.delete} disabled={working} onClick={() => void removeShot(selected)}><Trash2 size={18} aria-hidden="true" />{t("delete")}</button>}{!selected.isMine && <div className={styles.inline}><button type="button" disabled={working} onClick={()=>void safety("report")}>{t("reportShot")}</button><button type="button" disabled={working} onClick={()=>void safety("block")}>{t("blockAuthor")}</button></div>}</>}

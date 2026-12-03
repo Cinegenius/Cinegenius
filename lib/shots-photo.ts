@@ -1,5 +1,6 @@
 import { SHOT_MAX_EDGE as CONTRACT_MAX_EDGE, SHOT_MAX_PHOTO_BYTES } from "./shots";
 import type { ShotLook } from "./shots";
+import { shotCropRect, type ShotCrop } from "./shots-crop";
 export type { ShotLook, ShotFormat } from "./shots";
 export type ShotPhoto = { blob: Blob; width: number; height: number };
 export const SHOT_LOOKS: readonly { id: ShotLook; grain: number }[] = [
@@ -44,6 +45,22 @@ function jpeg(canvas: HTMLCanvasElement): Promise<Blob> {
     if (!blob || blob.type !== "image/jpeg" || !blob.size || blob.size > SHOT_EXPORT_BYTES) reject(new ShotPhotoError("export"));
     else resolve(blob);
   }, "image/jpeg", .84));
+}
+
+/** Crop only normalized pixels. The original remains available for a later reset. */
+export async function cropShotPhoto(photo: ShotPhoto, crop: ShotCrop, signal?: AbortSignal): Promise<ShotPhoto> {
+  active(signal);
+  const rect = shotCropRect(photo.width, photo.height, crop);
+  if (rect.x === 0 && rect.y === 0 && rect.width === photo.width && rect.height === photo.height) return photo;
+  const image = await decode(photo.blob, signal), canvas = document.createElement("canvas");
+  const width = Math.max(1, Math.round(rect.width)), height = Math.max(1, Math.round(rect.height));
+  canvas.width = width; canvas.height = height;
+  try {
+    active(signal);
+    const context = canvas.getContext("2d"); if (!context) throw new ShotPhotoError("canvas");
+    context.drawImage(image, rect.x, rect.y, rect.width, rect.height, 0, 0, width, height);
+    const blob = await jpeg(canvas); active(signal); return { blob, width, height };
+  } finally { image.src = ""; canvas.width = 0; canvas.height = 0; }
 }
 
 /** Decode and redraw every import: the exported JPEG contains pixels, never the source EXIF. */

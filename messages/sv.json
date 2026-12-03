@@ -13904,7 +13904,13 @@
     "reviewNote": "Granskning av en anmälan. Blockering döljer den offentliga visningen; den privata kopian behålls.",
     "reviewReason": "Orsak (minst 5 tecken)",
     "hidePublic": "Dölj offentligt",
-    "restorePublic": "Ta bort begränsning"
+    "restorePublic": "Ta bort begränsning",
+    "crop": "Beskärning",
+    "cropHint": "Flytta bilden och zooma med två fingrar. Skrolla utanför bilden för att fortsätta.",
+    "zoom": "Zoom",
+    "resetCrop": "Återställ beskärning",
+    "originalAspect": "Original",
+    "chooseAudience": "Välj Community eller Homies för att publicera."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

@@ -13904,7 +13904,13 @@
     "reviewNote": "Análise de uma denúncia. O bloqueio afeta a apresentação pública; a cópia privada é mantida.",
     "reviewReason": "Motivo (pelo menos 5 caracteres)",
     "hidePublic": "Ocultar publicamente",
-    "restorePublic": "Remover restrição"
+    "restorePublic": "Remover restrição",
+    "crop": "Enquadramento",
+    "cropHint": "Arrasta a fotografia e usa dois dedos para ampliar. Desliza fora da fotografia para continuar.",
+    "zoom": "Zoom",
+    "resetCrop": "Repor enquadramento",
+    "originalAspect": "Original",
+    "chooseAudience": "Escolhe Comunidade ou Homies para publicar."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

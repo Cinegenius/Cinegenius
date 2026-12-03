@@ -13904,7 +13904,13 @@
     "reviewNote": "Sprawdzanie zgłoszenia. Blokada dotyczy widoczności publicznej; kopia prywatna pozostaje.",
     "reviewReason": "Powód (co najmniej 5 znaków)",
     "hidePublic": "Ukryj publicznie",
-    "restorePublic": "Usuń ograniczenie"
+    "restorePublic": "Usuń ograniczenie",
+    "crop": "Kadrowanie",
+    "cropHint": "Przesuń zdjęcie i powiększ je dwoma palcami. Przewijaj poza zdjęciem, aby kontynuować.",
+    "zoom": "Powiększenie",
+    "resetCrop": "Resetuj kadrowanie",
+    "originalAspect": "Oryginał",
+    "chooseAudience": "Wybierz Społeczność lub Homies, aby opublikować."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

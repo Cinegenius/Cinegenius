@@ -13904,7 +13904,13 @@
     "reviewNote": "审核举报。屏蔽仅影响公开展示，私密副本仍会保留。",
     "reviewReason": "原因（至少5个字符）",
     "hidePublic": "隐藏公开内容",
-    "restorePublic": "解除限制"
+    "restorePublic": "解除限制",
+    "crop": "裁剪",
+    "cropHint": "拖动照片，双指缩放。在照片外滑动可继续滚动页面。",
+    "zoom": "缩放",
+    "resetCrop": "重置裁剪",
+    "originalAspect": "原图",
+    "chooseAudience": "请选择社区或 Homies 后发布。"
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

@@ -13904,7 +13904,13 @@
     "reviewNote": "報告内容の確認。制限は公開表示に適用され、非公開のコピーは残ります。",
     "reviewReason": "理由（5文字以上）",
     "hidePublic": "公開表示を停止",
-    "restorePublic": "制限を解除"
+    "restorePublic": "制限を解除",
+    "crop": "トリミング",
+    "cropHint": "写真をドラッグし、2本の指で拡大・縮小できます。続けるには写真の外側でスクロールしてください。",
+    "zoom": "ズーム",
+    "resetCrop": "トリミングをリセット",
+    "originalAspect": "オリジナル",
+    "chooseAudience": "公開先にコミュニティまたはHomiesを選んでください。"
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

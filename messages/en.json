@@ -13904,7 +13904,13 @@
     "reviewNote": "Reviewing a report. Hiding affects public visibility; the private copy is retained.",
     "reviewReason": "Reason (at least 5 characters)",
     "hidePublic": "Hide publicly",
-    "restorePublic": "Remove restriction"
+    "restorePublic": "Remove restriction",
+    "crop": "Crop",
+    "cropHint": "Drag the photo and pinch to zoom. Scroll outside the photo to continue.",
+    "zoom": "Zoom",
+    "resetCrop": "Reset crop",
+    "originalAspect": "Original",
+    "chooseAudience": "Choose Community or Homies to publish."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {

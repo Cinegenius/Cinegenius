@@ -13904,7 +13904,13 @@
     "reviewNote": "신고 검토입니다. 제한은 공개 표시에만 적용되며 비공개 사본은 보관됩니다.",
     "reviewReason": "사유 (5자 이상)",
     "hidePublic": "공개 표시 제한",
-    "restorePublic": "제한 해제"
+    "restorePublic": "제한 해제",
+    "crop": "자르기",
+    "cropHint": "사진을 드래그하고 두 손가락으로 확대하세요. 계속하려면 사진 바깥에서 스크롤하세요.",
+    "zoom": "확대",
+    "resetCrop": "자르기 초기화",
+    "originalAspect": "원본",
+    "chooseAudience": "게시하려면 커뮤니티 또는 Homies를 선택하세요."
   },
   "NativeSmartDiscovery": {
     "compactAreas": {
