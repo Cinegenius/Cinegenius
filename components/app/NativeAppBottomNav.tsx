@@ -213,7 +213,7 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <nav ref={nav} data-native-app-bottom-nav="v1" aria-label={label} className={styles.navigation}
+  return <nav ref={nav} data-native-app-bottom-nav="v1" data-native-shared-shell-router="v1" aria-label={label} className={styles.navigation}
     data-native-nav-active={activeIndex >= 0} style={{ "--native-nav-index": base } as CSSProperties}
     onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp}
     onPointerCancel={() => { suppressClick.current = navigationTime() + 400; cancel(); }}

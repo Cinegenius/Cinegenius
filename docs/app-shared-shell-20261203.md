@@ -10,6 +10,7 @@ Zwei Funktionsdateien: `components/app/NativeAppBottomNav.tsx` und der neue Helf
 
 ## Vertrag
 
+- Das aktualisierte Dock trägt `data-native-shared-shell-router="v1"` als additive Fähigkeit. Native verlangt diese Kennzeichnung zusätzlich zur bereits vorhandenen tatsächlich gesetzten Gestenbereitschaft und seinen aktuellen Quellprüfungen. Das statische Attribut allein ist kein Hydrations-, Identitäts- oder Freigabenachweis; alte Docks ohne neuen Hook müssen geschlossen abgelehnt werden.
 - Aktiv nur im HTTPS-Hauptframe, bei vorhandenem Appdarstellungsmarker, `data-cg-native-shared-shell="v1"` und callable `window.webkit.messageHandlers.cinegeniusSharedShell.postMessage`. Diese Fähigkeit ist allein Präsentation, keine Identität oder Berechtigung. SSR-Snapshot ist false.
 - Native setzt und entfernt den Marker; der Webhelfer beobachtet ihn und den Appdarstellungsmarker. Unmount entfernt nur seinen Observer. Native Handlerwechsel müssen den Marker entsprechend entwerten; ohne Marker keine Aktivierung.
 - Solange aktiv, markiert das vorhandene Dock Work. Ein vorhandener vertrauenswürdiger Dock-Bedienweg dispatcht synchron das abbrechbare Window-Ereignis `cinegenius:native-workspace-area-request`. Detail ist ausschließlich einer der fünf bestehenden Bereichsstrings; keine Objekte, URLs, Tokens oder privaten Nutztexte.
@@ -48,3 +49,11 @@ R1 bleibt unverändert als Vorbeleg. R2 korrigiert nur den künstlichen Avatarwr
 ## Status und getrennte Arbeit
 
 Dieser Anschluss ist nicht veröffentlicht und wurde nicht auf ein Gerät installiert. Bestehende native Funktionen unverändert. Der zuvor veröffentlichte App-Projekt-/Profilserverstand ist getrennt belegt. Team-/Account-Löschung bleibt bis zum vollständigen Betriebs-/Anbieter-/Wiederherstellungsnachweis unaktiviert; keine Löschsperren gelockert. Nutzerentscheidung bleibt: kein Produkt-Papierkorb, kein Wiederauftauchen gelöschter Teaminhalte, private Meins-Originale erhalten. Keine Aussage über sofortige Entfernung aller Anbieterrestkopien.
+
+## Additive Routerfähigkeit – R4
+
+Die echte Mac-WK-Gegenprobe benötigt zusätzlich die eindeutige Hookfähigkeit. Nach dem gesicherten Erststand `4ddf38a0` erhält das aktualisierte `nav` deshalb `data-native-shared-shell-router="v1"`. Das statische Attribut allein ist keine Hydrationsbereitschaft: Native verlangt weiterhin die bestehende tatsächliche Gestenbereitschaft und alle aktuellen Quellen-/Konto-/Szenenprüfungen. Alte Docks ohne Hook werden nicht übernommen. Keine API oder Berechtigung ergänzt.
+
+20 gezielte Fälle erneut bestanden (einschließlich statischem Fähigkeitsattribut und weiterhin fehlendem serverseitigem Gestenbereitschaftsmarker), ESLint erneut Exit0. Inline-R4 mit beiden erforderlichen Markern in Chromium und WebKit erneut geprüft, alle bisherigen zwei Fixtureabläufe bestanden. Die96 breiteren Browserprüfungen,22 Designfälle und vollständige TypeScript-Prüfung stammen vom Erststand; dieser Nachtrag ändert Produktcode allein um ein additives nav-Attribut.
+
+Aktuelle Mac-Fixture: `wk-fixture-r4/fixture.html`,2297252Bytes, SHA256 `ad6e446156c0b6b2352ffecffbda98eb7709c243a3d45f0ba3bef23b7cfcd1c6`; `inputs.json` SHA256 `1f6cb4f85d3e46e858aff2d10f74f987afa72b19448c70c4bfd066a0098fe9c7`. R1–R3 unverändert erhalten. Keine tatsächliche UIKit-/Geräteabnahme aus diesen Browserläufen, keine Veröffentlichung.
