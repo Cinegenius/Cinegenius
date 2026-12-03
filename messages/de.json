@@ -14011,6 +14011,10 @@
     "status": "Status"
   },
   "WorkTeams": {
+    "deleteTeam": "Team endgültig löschen",
+    "deleteTeamWarning": "Das Team mit allen Chats, Dateien und Unterordnern wird für alle endgültig gelöscht. Deine privaten Originale unter „Meins“ bleiben erhalten.",
+    "deleteTeamComplete": "Das Team wurde endgültig gelöscht. Deine privaten Originale unter „Meins“ bleiben erhalten.",
+    "deleteTeamScope": "{files} Dateien, {folders} Ordner und {versions} Dateiversionen.",
     "title": "Online-Teams",
     "separate": "Teamgespräche haben einen eigenen Verlauf. Lokale Teams und Dateien bleiben separat.",
     "inbox": "Auch im normalen Nachrichteneingang anzeigen",

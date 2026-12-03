@@ -14011,6 +14011,10 @@
     "status": "Status"
   },
   "WorkTeams": {
+    "deleteTeam": "Usuń zespół na stałe",
+    "deleteTeamWarning": "Zespół wraz ze wszystkimi czatami, plikami i podfolderami zostanie trwale usunięty dla wszystkich. Twoje prywatne oryginały w sekcji „Moje” pozostaną.",
+    "deleteTeamComplete": "Zespół został trwale usunięty. Twoje prywatne oryginały pozostają.",
+    "deleteTeamScope": "Pliki: {files}, foldery: {folders}, wersje plików: {versions}.",
     "title": "Zespoły online",
     "separate": "Rozmowy zespołowe mają własną historię. Lokalne zespoły i pliki pozostają oddzielne.",
     "inbox": "Pokaż też w zwykłej skrzynce",

@@ -14011,6 +14011,10 @@
     "status": "Stav"
   },
   "WorkTeams": {
+    "deleteTeam": "Trvale smazat tým",
+    "deleteTeamWarning": "Tým včetně všech chatů, souborů a podsložek bude trvale smazán pro všechny. Vaše soukromé originály v části „Moje“ zůstanou zachovány.",
+    "deleteTeamComplete": "Tým byl trvale smazán. Vaše soukromé originály zůstávají zachovány.",
+    "deleteTeamScope": "Soubory: {files}, složky: {folders}, verze souborů: {versions}.",
     "title": "Online týmy",
     "separate": "Týmové konverzace mají vlastní historii. Místní týmy a soubory zůstávají oddělené.",
     "inbox": "Zobrazit také v běžné schránce",

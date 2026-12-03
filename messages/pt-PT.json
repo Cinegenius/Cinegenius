@@ -14011,6 +14011,10 @@
     "status": "Estado"
   },
   "WorkTeams": {
+    "deleteTeam": "Eliminar a equipa permanentemente",
+    "deleteTeamWarning": "A equipa, incluindo todas as conversas, ficheiros e subpastas, será eliminada permanentemente para todos. Os teus originais privados em «Meus» serão preservados.",
+    "deleteTeamComplete": "A equipa foi eliminada permanentemente. Os teus originais privados foram preservados.",
+    "deleteTeamScope": "{files} ficheiros, {folders} pastas e {versions} versões.",
     "title": "Equipas online",
     "separate": "As conversas da equipa têm um histórico próprio. Equipas e ficheiros locais ficam separados.",
     "inbox": "Mostrar também na caixa de entrada habitual",

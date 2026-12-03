@@ -14011,6 +14011,10 @@
     "status": "Status"
   },
   "WorkTeams": {
+    "deleteTeam": "Radera teamet permanent",
+    "deleteTeamWarning": "Teamet, inklusive alla chattar, filer och undermappar, raderas permanent för alla. Dina privata original under ”Mina” finns kvar.",
+    "deleteTeamComplete": "Teamet har raderats permanent. Dina privata original finns kvar.",
+    "deleteTeamScope": "{files} filer, {folders} mappar och {versions} filversioner.",
     "title": "Onlineteam",
     "separate": "Teamsamtal har egen historik. Lokala team och filer hålls åtskilda.",
     "inbox": "Visa även i den vanliga inkorgen",

@@ -14011,6 +14011,10 @@
     "status": "状态"
   },
   "WorkTeams": {
+    "deleteTeam": "永久删除团队",
+    "deleteTeamWarning": "团队及其所有聊天、文件和子文件夹将对所有成员永久删除。“我的”中的私人原始文件将保留。",
+    "deleteTeamComplete": "团队已永久删除。你的私人原始文件已保留。",
+    "deleteTeamScope": "{files} 个文件、{folders} 个文件夹和 {versions} 个文件版本。",
     "title": "在线团队",
     "separate": "团队对话拥有独立历史记录。本地团队和文件保持分开。",
     "inbox": "同时显示在普通收件箱中",

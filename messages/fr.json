@@ -14011,6 +14011,10 @@
     "status": "Statut"
   },
   "WorkTeams": {
+    "deleteTeam": "Supprimer définitivement l’équipe",
+    "deleteTeamWarning": "L’équipe, ses discussions, fichiers et sous-dossiers seront définitivement supprimés pour tous. Vos originaux privés dans « Mes fichiers » seront conservés.",
+    "deleteTeamComplete": "L’équipe a été définitivement supprimée. Vos originaux privés sont conservés.",
+    "deleteTeamScope": "{files} fichiers, {folders} dossiers et {versions} versions de fichiers.",
     "title": "Équipes en ligne",
     "separate": "Les conversations d’équipe ont leur propre historique. Équipes et fichiers locaux restent séparés.",
     "inbox": "Afficher aussi dans la messagerie habituelle",

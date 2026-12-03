@@ -1,0 +1,77 @@
+# Endgültige Teamlöschung · Kandidat vom 3. Dezember 2026
+
+Noch nicht veröffentlicht, migriert oder aktiviert. Dieser getrennte Serverkandidat basiert auf `43b6a1e5f8867f5558e7436b779defb45aca0ab0` (vorbereitete bearbeitbare Teamdokumente), nicht auf dem heutigen veröffentlichten Hauptstand. Die ältere Teambranch und sämtliche nativen Originale bleiben erhalten. Kein blindes Übernehmen dieser Basis in main; die abgeschlossene Shots-Editor-Korrektur ist ein anderer Auftrag.
+
+## Bestätigter Auftrag
+
+Im Mac-APP-Root wurden die direkten Humanantworten nachgelesen: „Ja, Team für alle löschen; Meins behalten“, „aber nur der admin kann entgültig die ordner oder das team löschen“, „team mitglied nur seins“, „admin kann alles löschen“. Rootthread `01a1d38d-d672-7941-8033-30d87821d882`, Nachrichten `01a23b0f-2b0e-7aa1-801d-3ddf26b94baf`, `01a23b0f-8c8a-73d0-9cd3-ca38011260f4`, `01a23b0f-f4b6-7622-b2cd-6c2fa173089f`, `01a23b10-1459-7292-8cce-2f4bc5660af5`. Das autorisiert den Kandidaten, keine Produktionslöschung oder Aktivierung.
+
+| Aktuelle Rolle | Eigene Datei | Fremde Datei | Ordner samt Unterordnern | Gesamtes Team |
+|---|---|---|---|---|
+| Aktives Mitglied | Ja | Nein | Nein | Nein |
+| Aktiver Admin | Ja | Ja | Ja | Ja |
+| Entfernt/eingeladen/abgemeldet | Nein | Nein | Nein | Nein |
+
+„Eigene Datei“ bleibt `workspace_team_files.uploaded_by`, also der ursprüngliche Uploader des logischen Eintrags. Neue Version, Umbenennen oder Verschieben ändern das nicht. Die bereits vorhandenen Datei-/Ordnerrechte wurden nicht durch eine neue Clientbesitzbehauptung ersetzt.
+
+## Ablauf und Erhalt
+
+Die additive Migration `20261203085421_workspace_team_permanent_delete.sql` erweitert den vorhandenen Vorschau-/Bestätigungs-/Status-/Workerweg um `kind: team` / `purge_team`. Die Vorschau bindet Konto, Sitzung, Team- und Dateirevision und den vollständigen ausgewählten Bestand. Die Bestätigung prüft den aktuellen Adminstatus erneut. Ein akzeptierter Gesamtauftrag schließt das Team für alle und legt unveränderliche Auswahl-/Pfadsperren an. Ein verspäteter alter Schreibauftrag kann das Team nicht wieder öffnen.
+
+Der Worker entfernt exakt gebundene Dateiversionen, rohe Uploadstufen, private Bildkopien, Team-Chat-Anhänge und anschließend die zugehörigen Metadaten. Kanonische Teamkanäle und Datei-/Versionszuordnungen bestimmen den Umfang. Kein pauschales Löschen eines Nutzerverzeichnisses, kein Account- oder Shots-Löschaufruf. Andere Teams, private Direktnachrichten, Profilbilder und private lokale Meins-Originale gehören nicht zur Auswahl. Nur private Formulare mit genau diesem Team-/Kanalbezug werden mit entfernt; die eigene minimale Löschquittung bleibt separat wiederauffindbar.
+
+Die Storage API löscht die Bytes. Anschließend muss der Metadaten-GET für genau diesen Pfad explizit `StorageApiError`, äußeren Status 400/404, `statusCode: '404'`, `message: 'Object not found'` und `data: null` liefern. Ein allgemeiner Fehler, HEAD oder `data: false` ist kein Nachweis. Ein verlorener Lösch-ACK darf über diesen unabhängigen Abwesenheitsnachweis geklärt werden. Bestehende Quota-/Token-/Kopier-/Leaseprüfungen bleiben erhalten. SQL-Kataloglöschung allein beweist keine entfernten Providerbytes.
+
+Für neue Team-Chat-Uploads muss vor dem Providerzugriff der getrennte Schreibbeleg vorliegen. Laufende oder unklare Schreiber verhindern den Abschluss. Ein bereits angenommener Schreiber kann ausschließlich seine genaue private Zuordnung fertigstellen; diese bleibt nach Teamschließung unlesbar und wird vom vorgemerkten Löschauftrag erfasst. Unbekannte Schreiber werden nicht allein nach Ablauf einer erfundenen Frist als erledigt behandelt.
+
+Minimale Auftrags-/Objektidentitäten und die Team-Operationsbelege bleiben als Sperre gegen Wiederholung bestehen. „Endgültig gelöscht“ beschreibt den bestätigten aktiven Produkt-/Storagebestand; daraus folgt keine neue Zusage über externe Backup-Aufbewahrung.
+
+## App-Bedienung
+
+Nur im eingebetteten App-Teamweg erhält ein aktueller Admin den eingeklappten Eintrag „Team endgültig löschen“. Vor der roten Bestätigung stehen Teamname, eindeutiger Hinweis auf alle Chats/Dateien/Unterordner sowie Datei-/Ordner-/Versionszahl. Der gemeinsame CineGenius-Glasstil und die Dialogsteuerung bleiben erhalten. Texte sind in allen 17 tatsächlichen Katalogen ergänzt.
+
+Die App-Webansicht sichert die kontogebundene, minimale Auftragsabsicht vor dem POST im vorhandenen privaten Formularspeicher. Ein 202 bedeutet ausschließlich angenommen, selbst wenn ein wiederholter Transport bereits `completed` enthält. Erst eine frische gebundene Statusabfrage bestätigt den Abschluss. Eine verlorene Antwort oder ein Neuladen sendet keinen automatischen zweiten Löschauftrag. Konto-, Quelle-, Sitzungs- und native Leasebindung schützen Antworten und Bestätigungen. Nach akzeptierter Schließung wird nicht wieder die unzugängliche alte Teamdetailansicht geladen. `workspace-team-delete` enthält keine Teamnamen, Dateiinhalte oder fremden Listen.
+
+## Getrennte native Uploadauskunft
+
+Der vorhandene v2-Reconcile-Parser/-Endpunkt bleibt unverändert. Native Uploadjournale und deren Anschluss werden separat im Mac-APP-Root geprüft; diese Serverroute allein korrigiert noch keinen nativen Status.
+
+`POST /api/work/team-files/uploads/disposition` verwendet ausschließlich die aktuelle Clerk-Sitzung, `X-Team-Account`, denselben Ursprung und exakt fünf JSON-Schlüssel:
+
+```json
+{"version":1,"accountId":"own-account","teamId":"canonical-lowercase-uuid","requestKey":"own-stable-request-key","uploadId":null}
+```
+
+`uploadId` ist null bei verlorenem Reserve-ACK oder die ursprüngliche kanonische UUID. Die Antwort hat exakt acht Schlüssel:
+
+```json
+{"version":1,"kind":"team_upload_disposition","readOnly":true,"accountId":"own-account","teamId":"canonical-lowercase-uuid","requestKey":"own-stable-request-key","uploadId":null,"state":"deleting"}
+```
+
+- `unresolved`: Keine passende eigene Löschquittung. Keine Aussage, dass nie gespeichert wurde.
+- `deleting`: Eigener ursprünglicher Auftrag liegt in einem akzeptierten, noch nicht abgeschlossenen Löschumfang.
+- `deleted`: Genau dieser Umfang wurde vom gebundenen Worker abgeschlossen.
+
+Die Antwort spiegelt `uploadId` genau zurück, einschließlich null. Keine neue ID, kein Dateiname, Intent, Inhalt, Version, Mitgliederliste oder neues PUT-Recht. Andere Konten, andere Auftragskennungen oder eine falsche Upload-ID erhalten keine fremde Zuordnung. Ein nach erfolgreichem Commit später gelöschtes Ziel ist niemals `notCommitted`. Die persönliche Quittung bleibt nach Teamschließung ohne wiedererteilte Teamrechte lesbar; Kontosperren gelten weiter. Der Root muss für einen tatsächlich gespeicherten neuen nativen Zustand eine erkennbare Journal-/Featuregrenze erhalten; Meins nicht automatisch löschen oder erneut hochladen.
+
+Eingefrorene Route SHA256 `5a1bb3be627edd140ae662158752138df9ef883d2abd056cb9aee409ab5f2595`; isolierter SQL-Funktionskörper `eadd564ca4bcd2a1d5cfc35f8d2a6b97d768418fae4eed87e0019697d7a494d6`. Vertrag: `/srv/cinegenius/handoffs/20261203-team-delete/upload-disposition-contract.safe.json`.
+
+## Aktivierungsgrenzen
+
+Keine Umgebungswerte wurden gesetzt, keine Migration angewandt und keine echten Teams oder Anhänge gelöscht. Neue DB-Vorgaben sind `team_delete_enabled=false`, `chat_writer_since=NULL`. Neue Gesamtbestätigungen benötigen die zusätzliche ausdrückliche UI-Freigabe `WORK_TEAM_DELETE_ENABLED`, den vorgeschalteten Writer `WORK_TEAM_CHAT_WRITES_TRACKED` sowie die bestehende Dateifunktion. Lesbare bestehende Quittungen überleben einen UI-Rollback. Der Worker benötigt weiterhin die unabhängig geprüfte Runtime und seine eigene Maschinenstrecke.
+
+Vor einer späteren Aktivierung: heutige main sorgfältig integrieren; reale Proxy-/Handler-/Maschinenanmeldung-/Workerstrecke, private Buckets, tatsächlich eingesetztes SDK, tatsächliche Abwesenheitsantworten, bisherige Schreiber und deren Ende sowie Schema-/Rechtefingerabdruck prüfen. Das Setzen eines Zeitstempels ersetzt keinen Writerbeleg. Nicht-geklärte Kopien/Schreiber bleiben `review`. Die neuen öffentlichen Metadaten und Fremdschlüssel sind zusätzlich in die Schemafreigabe einbezogen, damit eine neue Kaskade nicht ungeprüft mitlöscht. Keine neue Account-Löschverbund-, Shots-, Push-, Team-Cloud- oder Native-Installation aus diesem Auftrag.
+
+Die Vorschau behält die vorhandene Grenze von 2000 Datei-/Ordner-/Uploadidentitäten beziehungsweise Dateiversionen; ganze Teams begrenzen zusätzlich Nachrichten und Anhänge auf jeweils 2000. Größere Auswahlen werden ausdrücklich mit 413 abgewiesen, niemals still gekürzt. Eine skalierbare mehrstufige Inventarisierung darüber hinaus ist nicht implementiert. Legacy-/unklare Providerwriter brauchen belegte Betriebsprüfung; dieser Kandidat erfindet keine Retention oder automatische Freigabe.
+
+## Prüfung und offene Grenzen
+
+Baseline: 41 bestehende Purge-/Reconcile-/API-Fälle. Kandidat: zehn lokale PostgreSQL-Kompatibilitätsfälle mit tatsächlichen Migrationen, fünf HTTP-/Provider-/Writer-Fälle, 33 angrenzende API-Fälle und 48 Regressionsfälle bestanden. Diese Gruppen überlappen; nicht als unabhängige Gesamtsumme darstellen. Die lokale DB läuft in PGlite mit einer Verbindung, keine Behauptung unabhängiger Mehrsitzungsrennen oder realer Supabase-Storagebytes.
+
+42 Browserkonfigurationen: 34 Sprach-/Abbruchkonfigurationen plus acht engere Ablauf-, Mitglieds- und Leasefälle in Chromium/WebKit. Tatsächlich ausgeführt: AppChrome, Teamansicht, neuer Dialog, Formularhook/-Queue, Validatoren und frisch kompilierte gemeinsame CSS. Synthetisch: Konten, native Hülle, HTTP/DB-Antworten und lokale Fixturemedien. Geprüft: 320px, kurze 330px Höhe, helle/dunkle Flächen, mindestens 44px Bedienflächen, Abbrechen, gespeicherte Absicht vor POST, 202 ohne falschen Abschluss, verlorener ACK plus Neuladen ohne neuen POST, GET-Abschluss, Konto-/Leasewechsel. Beide deutschen Dialogvorschauen tatsächlich visuell gelesen. Die erste Browserrunde nutzte einen falschen Heading-Selektor; die echte bestehende Teamüberschrift ist kein Heading. Der Selektor wurde korrigiert, keine Produktänderung daraus abgeleitet.
+
+Die Erhaltsprobe bindet den gleichen Uploader mit Profilbild, kanonischem privatem DM-Bildanhang, anderem Team-Bild und anderem Team-Dateieintrag. Synthetische Bytes/Metadaten und persönliche Formular-/Profilzuordnung bleiben identisch; die private Direktnachricht bleibt lesbar. Native lokale Archive wurden nicht geöffnet, verändert oder gelöscht.
+
+Lint, 17 Sprachkataloge und 22 Designprüfungen bestanden. Der vollständige Next-/TypeScript-Build ist mit Exit 0 nach 205,36 Sekunden abgeschlossen; alle 2126 ursprünglichen Eingabedateien blieben unverändert. Auch die abschließenden 42 Browserkonfigurationen binden 2126 unveränderte Eingaben. Acht zusätzliche tatsächliche HTTP-Gegenproben bestätigen die getrennten Team-/Writer-Schalter, 202, falsche Objektbindung, Rechteabweisung und lesbare Quittung bei UI-Rollback. Commit und Abschlussmanifest stehen im separaten Abschlussbeleg. Echte Anmeldung, echte Storage-/Zwei-Konten-Bedienung, reale Mehrsitzungsrennen, iPhone und nativer Journalanschluss sind damit nicht abgenommen.
+
+Alle Rohprüfungen einschließlich der ersten Fixturefehler (SQL-Alias-Konflikt, fehlender Gruppenbeitritt, künstliche Transaktionszeit beim DM-Lesetest, alter Storage-Stub und fehlender Test-Alias-Loader) bleiben unter `/srv/cinegenius/handoffs/20261203-team-delete/` erhalten. Gefundene SQL-Alias-Konflikte sind im Kandidaten korrigiert; Fixturekorrekturen wurden nicht als Produktfehler ausgegeben.

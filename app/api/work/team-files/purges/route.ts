@@ -31,8 +31,9 @@ export async function POST(request:Request) {
  try{
   const caller=await teamFileCaller(request,true);if(caller instanceof NextResponse)return caller;
   const body=await teamFileBody(request);if(body.accountId!==caller.userId)throw new TeamFileError('accountChanged',403);
+  if((body.action==='purge_team'||body.action==='preview'&&body.kind==='team')&&(process.env.WORK_TEAM_DELETE_ENABLED!=='true'||process.env.WORK_TEAM_CHAT_WRITES_TRACKED!=='true'))throw new TeamFileError('unavailable');
   if(body.action==='preview'){
-   if(!teamFileUUID(body.teamId)||!teamFileUUID(body.id)||!['file','folder'].includes(String(body.kind)))throw new TeamFileError('invalid',400);
+   if(!teamFileUUID(body.teamId)||!teamFileUUID(body.id)||!['file','folder','team'].includes(String(body.kind)))throw new TeamFileError('invalid',400);
    return teamFileJSON(await call(caller,'preview',{teamId:body.teamId,kind:body.kind,id:body.id}));
   }
   if(!validTeamFilePurgeConfirmation(body,caller.userId))throw new TeamFileError('invalid',400);

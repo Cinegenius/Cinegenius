@@ -1,4 +1,5 @@
 import 'server-only';
+import {removeTeamStorageObject} from './work-team-storage-absence';
 import {db} from '@/lib/db';
 import {TEAM_FILE_BUCKET,teamFileUUID} from './work-team-files';
 import {TeamFileError} from './work-team-file-api';
@@ -13,10 +14,6 @@ export async function cleanupTeamFileStage(uploadId:string) {
  if(!before.data)return false;
  const stage=before.data as {uploadId?:string;teamId?:string;ownerUserId?:string;path?:string;protectedPath?:string|null};
  if(stage.uploadId!==uploadId||!teamFileUUID(stage.teamId)||stage.path!==stage.teamId+'/'+uploadId+'/original'||typeof stage.ownerUserId!=='string')throw new TeamFileError();
- async function removeConfirmed(bucket:string,path:string) {
-  const removed=await db.storage.from(bucket).remove([path]);if(removed.error)throw new TeamFileError();
-  const exists=await db.storage.from(bucket).exists(path);if(exists.error||exists.data!==false)throw new TeamFileError();
- }
  if(stage.protectedPath) {
   if(!new RegExp('^'+stage.ownerUserId+'/[a-f0-9]{32}\\.(jpg|png|webp)$').test(stage.protectedPath))throw new TeamFileError();
   // Detach only an unbound ledger record before removing its object. A current
@@ -26,9 +23,9 @@ export async function cleanupTeamFileStage(uploadId:string) {
   const detached=await db.from('media_assets').delete().eq('storage_path',stage.protectedPath).eq('owner_user_id',stage.ownerUserId).is('source_type',null).select('storage_path');
   if(detached.error)throw new TeamFileError();
   const check=await db.from('media_assets').select('storage_path').eq('storage_path',stage.protectedPath).maybeSingle();if(check.error||check.data)throw new TeamFileError();
-  await removeConfirmed('protected-media',stage.protectedPath);
+  await removeTeamStorageObject('protected-media',stage.protectedPath);
  }
- await removeConfirmed(TEAM_FILE_BUCKET,stage.path);
+ await removeTeamStorageObject(TEAM_FILE_BUCKET,stage.path);
  const confirmed=await db.rpc('workspace_team_file_stage_cleanup',{p_upload:uploadId,p_confirm:true});
  if(confirmed.error||confirmed.data?.confirmed!==true)throw new TeamFileError();
  return true;

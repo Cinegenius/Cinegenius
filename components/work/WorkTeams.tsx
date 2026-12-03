@@ -14,6 +14,7 @@ import {type MessagePerson} from '@/lib/messaging-ui';
 import MessagesContent from '@/components/messaging/MessagesContent';
 import CreateTeamDialog from './CreateTeamDialog';
 import WorkTeamFiles from './WorkTeamFiles';
+import WorkTeamDelete from './WorkTeamDelete';
 import MessagingDialog from '@/components/messaging/MessagingDialog';
 import {useTeamContacts} from './useTeamContacts';
 import {nativeWorkTeamContainer,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWorkTeamContainerSubscribe,nativeWorkTeamLeaveRequest,nativeWorkTeamLease,postNativeWorkTeamContainer} from '@/lib/native-work-team-container';
@@ -72,13 +73,15 @@ function RecoveryForm({accountId,formKey,initial,operation,onSaved,onCommitted,s
  return <form onSubmit={event=>{event.preventDefault();void send();}} className="space-y-3 rounded-2xl border border-border bg-bg-primary p-4"><fieldset disabled={busy||!!value.pendingAction} className="min-w-0 space-y-3">{children(value,edit,busy)}</fieldset><FormDraftStatus draft={draft}/>{error&&<p role="alert" className="text-sm text-red-400">{error}</p>}<button className={control} disabled={busy||!draft.loaded}>{value.pendingAction?t('retry'):submit}</button></form>;
 }
 
-export default function WorkTeams({accountId,accountMatches,filesEnabled=false,documentsEnabled=false}:{accountId:string;accountMatches:boolean;filesEnabled?:boolean;documentsEnabled?:boolean}) {
+export default function WorkTeams({accountId,accountMatches,filesEnabled=false,documentsEnabled=false,deleteEnabled=false}:{accountId:string;accountMatches:boolean;filesEnabled?:boolean;documentsEnabled?:boolean;deleteEnabled?:boolean}) {
  const t=useTranslations('WorkTeams'),router=useRouter(),params=useSearchParams();const {leave}=useFormNavigation();const {user,isLoaded}=useUser();
  const nativeAvailable=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer);
  const native=nativeAvailable?nativeWorkTeamContainer():null;
  const filesAvailable=filesEnabled&&(!native||native.files==='v1')&&!native?.linking;
  const selected=params.get('team'),conversation=params.get('channel');const filesIntent=params.get('view')==='files'&&!conversation;const owner=useRef(user?.id),sequence=useRef(0),verifiedRead=useRef<{request:number;account:string;team:string|null}|null>(null),nativeResumeRead=useRef<Promise<void>|null>(null);useLayoutEffect(()=>{owner.current=user?.id;return()=>{owner.current=undefined;};},[user?.id]);
  const [creatingTeam,setCreatingTeam]=useState(false);
+ const [closedTeam,setClosedTeam]=useState<string|null>(null);
+ const acceptedDeletion=useCallback((id:string)=>setClosedTeam(id),[]);
  const createTrigger=useRef<HTMLButtonElement>(null);
  const closeCreateTeam=()=>leave(()=>{setCreatingTeam(false);createTrigger.current?.focus();});
  const linkingRequest=useRef(false);const [linkingTeam,setLinkingTeam]=useState<string|null>(null);
@@ -90,13 +93,13 @@ export default function WorkTeams({accountId,accountMatches,filesEnabled=false,d
   if(owner.current!==accountId||!requestAllowed)return;
   const request=++sequence.current;
   try{
-   const [list,team]=await Promise.all([api(accountId),selected?api(accountId,undefined,selected):Promise.resolve(null)]);
+   const [list,team]=await Promise.all([api(accountId),selected&&closedTeam!==selected?api(accountId,undefined,selected):Promise.resolve(null)]);
    if(owner.current!==accountId||request!==sequence.current)return;
    if(list.accountId!==accountId||team&&team.accountId!==accountId)throw Object.assign(new Error(t('accountChanged')),{status:403});
    verifiedRead.current={request,account:accountId,team:selected};setState({owner:accountId,teams:list.teams,showInInbox:list.showInInbox,team});setError('');
   }catch(cause){if(owner.current===accountId&&request===sequence.current){verifiedRead.current=null;const status=(cause as {status?:number}).status;if(native&&[401,403,404].includes(status??0)){setState(null);postNativeWorkTeamContainer(native,'cover');}else if(!native)setState(null);setError(cause instanceof Error&&cause.message?cause.message:t('unavailable'));}}
   finally{if(owner.current===accountId&&request===sequence.current)setLoading(false);}
- },[accountId,requestAllowed,selected,t,native]);
+ },[accountId,requestAllowed,selected,t,native,closedTeam]);
  useEffect(()=>{let active=true;if(native&&!isLoaded)return()=>{active=false;sequence.current+=1;};queueMicrotask(()=>{if(active){if(!native)setState(null);setLoading(true);void load();}});return()=>{active=false;sequence.current+=1;};},[load,same,native,isLoaded]);
  useEffect(()=>{if(!same)return;const refreshed=()=>{if(document.visibilityState==='visible')void load();};window.addEventListener('focus',refreshed);document.addEventListener('visibilitychange',refreshed);return()=>{window.removeEventListener('focus',refreshed);document.removeEventListener('visibilitychange',refreshed);};},[same,load]);
  const action=useOperation(accountId,load);
@@ -146,7 +149,8 @@ export default function WorkTeams({accountId,accountMatches,filesEnabled=false,d
 
    {!native?.linking&&!filesIntent&&<details><summary className="min-h-11 cursor-pointer py-3">{t('teamSettings')}</summary><label className="flex min-h-11 items-start gap-3 rounded-2xl border border-border bg-bg-primary p-4"><input type="checkbox" checked={visible.showInInbox} disabled={action.busy} onChange={event=>void action.run('preference',{showInInbox:event.target.checked})} className="mt-1 size-5 shrink-0"/><span><strong className="block text-sm">{t('inbox')}</strong><span className="text-xs text-text-muted">{t('inboxHelp')}</span></span></label></details>}
   </>}
-  {visible?.team&&<TeamPanel key={accountId+visible.team.id} accountId={accountId} team={visible.team} native={!!native} documents={documentsEnabled&&native?.documents==='v1'&&native?.files==='v1'} filesAvailable={filesAvailable} onSaved={load} openChannel={id=>go(visible.team!.id,id)} leaveTeam={async()=>{await load();go();}} files={params.get('view')==='files'&&!conversation} showFiles={()=>go(visible.team!.id,undefined,true)} showChats={()=>go(visible.team!.id)} onBack={()=>native?.teamId?closeNative():go()} linkAction={native?.linking?<button type="button" className={control} disabled={!!linkingTeam} onClick={()=>leave(()=>void connectTeam(visible.team!.id))}>{t('linkLocalTeam')}</button>:undefined}/>}
+  {visible?.team&&closedTeam!==visible.team.id&&<TeamPanel key={accountId+visible.team.id} accountId={accountId} team={visible.team} native={!!native} documents={documentsEnabled&&native?.documents==='v1'&&native?.files==='v1'} filesAvailable={filesAvailable} onSaved={load} openChannel={id=>go(visible.team!.id,id)} leaveTeam={async()=>{await load();go();}} files={params.get('view')==='files'&&!conversation} showFiles={()=>go(visible.team!.id,undefined,true)} showChats={()=>go(visible.team!.id)} onBack={()=>native?.teamId?closeNative():go()} linkAction={native?.linking?<button type="button" className={control} disabled={!!linkingTeam} onClick={()=>leave(()=>void connectTeam(visible.team!.id))}>{t('linkLocalTeam')}</button>:undefined}/>}
+  <WorkTeamDelete key={accountId} accountId={accountId} team={visible?.team??null} onAccepted={acceptedDeletion} enabled={deleteEnabled&&filesAvailable&&!!native}/>
   {action.node}
   {creatingTeam&&<CreateTeamDialog key={accountId} accountId={accountId} api={api} onClose={closeCreateTeam} onCreated={teamId=>go(teamId,undefined,false,()=>setCreatingTeam(false))}/>}
  </main></>;

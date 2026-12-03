@@ -14011,6 +14011,10 @@
     "status": "Status"
   },
   "WorkTeams": {
+    "deleteTeam": "Permanently delete team",
+    "deleteTeamWarning": "The team, including all chats, files and subfolders, will be permanently deleted for everyone. Your private originals in “Mine” will remain.",
+    "deleteTeamComplete": "The team has been permanently deleted. Your private originals in “Mine” remain.",
+    "deleteTeamScope": "{files} files, {folders} folders and {versions} file versions.",
     "title": "Online teams",
     "separate": "Team conversations have their own history. Local teams and files stay separate.",
     "inbox": "Also show in the ordinary inbox",

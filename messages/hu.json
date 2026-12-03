@@ -14011,6 +14011,10 @@
     "status": "Állapot"
   },
   "WorkTeams": {
+    "deleteTeam": "Csapat végleges törlése",
+    "deleteTeamWarning": "A csapat az összes beszélgetéssel, fájllal és almappával együtt mindenki számára véglegesen törlődik. A „Saját” alatti privát eredeti fájljaid megmaradnak.",
+    "deleteTeamComplete": "A csapat véglegesen törölve. A privát eredeti fájljaid megmaradtak.",
+    "deleteTeamScope": "{files} fájl, {folders} mappa és {versions} fájlverzió.",
     "title": "Online csapatok",
     "separate": "A csapatbeszélgetéseknek saját előzményeik vannak. A helyi csapatok és fájlok külön maradnak.",
     "inbox": "Megjelenítés a szokásos postaládában is",

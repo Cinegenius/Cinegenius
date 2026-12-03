@@ -1,8 +1,9 @@
 import 'server-only';
 import {db} from '@/lib/db';
+import {removeTeamStorageObject} from './work-team-storage-absence';
 import {teamFileUUID} from './work-team-files';
 type WorkerState={state:string;id?:unknown;teamId?:unknown;token?:unknown;targets?:unknown};
-type Target={id:string;bucket:'workspace-team-files'|'protected-media';path:string};
+type Target={id:string;bucket:'workspace-team-files'|'protected-media'|'message-documents';path:string};
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 async function rpc(action:string,id:string|null=null,token:string|null=null,p:Record<string,unknown>={}):Promise<WorkerState> {
  const result=await db.rpc('workspace_team_file_purge_worker',{p_action:action,p_id:id,p_token:token,p});
@@ -13,8 +14,8 @@ function targets(value:unknown,teamId:string):Target[] {
  if(!Array.isArray(value)||value.length<1||value.length>20)throw Error('purge_targets_invalid');
  const result:Target[]=[],seen=new Set<string>();
  for(const t of value){
-  if(!record(t)||!teamFileUUID(t.id)||typeof t.path!=='string'||!['workspace-team-files','protected-media'].includes(String(t.bucket))||seen.has(t.id))throw Error('purge_target_invalid');
-  const valid=t.bucket==='workspace-team-files'?t.path.startsWith(teamId+'/')&&new RegExp('^'+teamId+'/[a-f0-9-]{36}/original$').test(t.path):/^[A-Za-z0-9_-]{1,128}\/[a-f0-9]{32}\.(jpg|png|webp)$/.test(t.path);
+  if(!record(t)||!teamFileUUID(t.id)||typeof t.path!=='string'||!['workspace-team-files','protected-media','message-documents'].includes(String(t.bucket))||seen.has(t.id))throw Error('purge_target_invalid');
+  const valid=t.bucket==='workspace-team-files'?t.path.startsWith(teamId+'/')&&new RegExp('^'+teamId+'/[a-f0-9-]{36}/original$').test(t.path):t.bucket==='message-documents'?/^[A-Za-z0-9_-]{1,128}\/[a-f0-9]{32}\.(pdf|txt|docx)$/.test(t.path):/^[A-Za-z0-9_-]{1,128}\/[a-f0-9]{32}\.(jpg|png|webp)$/.test(t.path);
   if(!valid)throw Error('purge_path_invalid');seen.add(t.id);result.push(t as Target);
  }
  return result;
@@ -32,10 +33,7 @@ export async function runTeamFilePurgeSlice() {
   let next=await bound('next',{limit:10});
   if(next.state==='targets'){
    for(const target of targets(next.targets,teamId)){
-    const removal=await db.storage.from(target.bucket).remove([target.path]);
-    if(removal.error)throw Error('purge_provider_unknown');
-    const absence=await db.storage.from(target.bucket).exists(target.path);
-    if(absence.error||absence.data!==false)throw Error('purge_provider_not_absent');
+    await removeTeamStorageObject(target.bucket,target.path);
     const confirmed=await bound('confirm',{targetId:target.id,bucket:target.bucket,path:target.path});
     if((confirmed as unknown as {confirmed?:unknown}).confirmed!==true)throw Error('purge_confirmation_unknown');removed++;
    }

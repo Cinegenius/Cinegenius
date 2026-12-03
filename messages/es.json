@@ -14011,6 +14011,10 @@
     "status": "Estado"
   },
   "WorkTeams": {
+    "deleteTeam": "Eliminar el equipo definitivamente",
+    "deleteTeamWarning": "El equipo, con todos sus chats, archivos y subcarpetas, se eliminará definitivamente para todos. Tus originales privados en «Míos» se conservarán.",
+    "deleteTeamComplete": "El equipo se ha eliminado definitivamente. Tus originales privados se conservan.",
+    "deleteTeamScope": "{files} archivos, {folders} carpetas y {versions} versiones.",
     "title": "Equipos en línea",
     "separate": "Las conversaciones del equipo tienen su propio historial. Los equipos y archivos locales permanecen separados.",
     "inbox": "Mostrar también en la bandeja habitual",
