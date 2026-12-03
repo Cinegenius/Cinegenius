@@ -1,3 +1,7 @@
+## App-Projektseiten und Profilvertrag · 3. Dezember 2026 · veröffentlicht
+
+Runtime `77864685` / Deployment `dpl_Ab2V2XSu2AaipsjRQ5gUBj21WkL1`, beide.co-Aliase READY. Paging-Migration atomar angewandt und nachgeprüft;109 Projekte159 Mitwirkungen313 Profile93 Einstellungen sowie bisherige Rechte unverändert.26 bisherige Einstellungen erhalten, zwei Pagingparameter ergänzt.22 anonyme HTTPfälle, vier Livebrowserkonfigurationen plus vier sichtbare-Back-Nachprüfungen bestanden;2114 Produkteingaben unverändert. Native22 separat signiert vorbereitet, keine Installation von hier und keine echte Konto-/iPhoneabnahme. Team-/Accountfunktionen bleiben unaktiviert. [Veröffentlichung und Grenzen](app-server-activation-20261203.md).
+
 ## App-Serverfreischaltung · 3. Dezember 2026 · beauftragt, erster Teil geprüft
 
 Direktes „ok mach“ im Mac-APP-Thread umfasst das Testupdate und seine Servervoraussetzungen. Paging, 7Key-Profilvertrag und dunkle App-Flächen sind gezielt auf aktuellen Service-Hauptstand übertragen; kompletter Bau mit2114 unveränderten Eingaben bestanden. Veröffentlichung/Schema/Flags werden gesondert bestätigt. Team-/Account-/Ordnerverbund bleibt bis zur technischen Betriebs-/Restore-/Serviceinventarprüfung unaktiviert; keine neue Freigabefrage und keine Providerfristen erfinden. [Umfang und genaue Grenzen](app-server-activation-20261203.md).

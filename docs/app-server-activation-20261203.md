@@ -2,6 +2,14 @@
 
 Markus bestätigt im Mac-APP-Thread nach der konkreten Erklärung des installierbaren Updates und der nötigen Teamordner-/24er-Projektfreischaltung mit „ok mach“. Die Freigabe wurde hier im Originalverlauf gelesen. Die frühere „Beides“-Freigabe bleibt erhalten. Keine erneute pauschale Livefrage nötig.
 
+## Veröffentlichung abgeschlossen
+
+Runtime `77864685a9091cad41e51f181f5158f2df0f6554`, Deployment `dpl_Ab2V2XSu2AaipsjRQ5gUBj21WkL1`: guarded Produktionsbau bestanden, www/apex READY und exakt gebunden. Die einzige Paging-Migration ist atomar angewandt; alle drei tatsächlichen Funktionskörper und sechs Trigger anschließend unabhängig nachgeprüft. 109 Projekte,159 Mitwirkungen,313 Profile und93 Einstellungen samt bisherigen Rechten und Funktionsdefinitionen blieben erhalten. Zwei Produktionsparameter für Paging/Cursor ergänzt,26 vorherige unverändert. Alle2114 Produkteingaben nach Veröffentlichung bytegleich.
+
+22 anonyme Live-HTTPfälle und vier Chromium/WebKit-Konfigurationen bei320/393px bestanden:24→48, keine Dubletten, Work-Rückkehr, wirkliche Detailansicht/Zurück und erhaltene Scrollposition. Der erste Screenshot konnte die kurze Berechtigungsrevalidierung vor sichtbaren Karten erfassen. Deshalb vier gesonderte Nachprüfungen mit ausdrücklich sichtbaren/nicht-inerten Karten nach Zurück; alle bestanden, keine Produktänderung.39 tatsächlich gelieferte öffentliche JS-/CSS-Dateien auf Profilvertrags-, Projektkarten- und Materialmarker geprüft. Einzelmessung Gast-Erstseite868ms, warme Revisionsprüfung242ms; keine statistische oder Geräte-Leistungszusage. Echte Anmeldung, natives Profilmenü auf dem iPhone und physische Bedienung bleiben offen.
+
+Originalbeleg `production/receipt.safe.json` unter dem unten genannten Handoffroot, SHA256 `2fb3039e2b6b59cdf35092b562cee4764d5b5eb19e43d5fd52cc3b3455fbe29e`. Mac hat Runtime/Schema/Flags/Testumfang erhalten. Native22 ist separat signiert vorbereitet;28 Originalpayloads,21 Readinessquerverweise,489 Eingaben mit exakt zwei Versionsdeltas und beide Helferpatches gegen archivierte21-Originale unabhängig gebunden. Kein iPhone-Update durch diesen Serverabschluss. Team-/Accountaktivierung bleibt ausdrücklich aus.
+
 ## Gezielter erster Releaseumfang
 
 Basis ist der aktuelle veröffentlichte Service-/Länderstand `36d0366e` mit seinen Abschlussdokumenten auf `067809ae`. Gezielt übernommen: Projektpaging aus `5e553c53`, siebenfeldriger Profilvertrag aus `1fd3a24a` und acht App-CSS-Dateien aus `86a2d6d0`. Kein alter Vollbranchport, keine Team-/Accountmigration oder native Quelle in diesem ersten Teil. Die vier Dokumentkonflikte behalten aktuelle Veröffentlichungsnachweise und die getrennten Kandidatenhistorien. AppChrome ergänzt ausschließlich den Projektspeicher; der Service-Footerausschluss bleibt erhalten. 50 übrige Servicepfade und alle bisherigen Werte in 17 Sprachkatalogen sind byte-/wertgleich zum aktuellen Hauptstand.
