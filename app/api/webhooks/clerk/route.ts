@@ -1,3 +1,4 @@
+import { eraseCountryAdminAccount } from "@/lib/country-admin-erasure";
 import { eraseShotsForAccount } from "@/lib/shots-account";
 import {emailLayout, emailButton} from "@/lib/email-layout";
 import {getTranslations} from "next-intl/server";
@@ -50,7 +51,7 @@ export async function POST(req: Request) {
 
   if(event.type==="user.deleted"){
     if(typeof event.data.id!=="string")return new Response("Invalid account event",{status:400});
-    try{await eraseShotsForAccount(event.data.id);return new Response("OK",{status:200})}catch{return new Response("Cleanup unavailable",{status:503})}
+    try{await eraseShotsForAccount(event.data.id);await eraseCountryAdminAccount(event.data.id);return new Response("OK",{status:200})}catch{return new Response("Cleanup unavailable",{status:503})}
   }
 
   // Clerk verification/invitation emails — fired when "Delivered by Clerk" is OFF

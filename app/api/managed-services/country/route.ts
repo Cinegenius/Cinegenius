@@ -4,6 +4,7 @@ import {isConfiguredAdmin} from '@/lib/admin-policy';
 import {db} from '@/lib/db';
 import {clerkClient} from '@clerk/nextjs/server';
 import {getTranslations} from 'next-intl/server';
+import {COUNTRY_ADMIN_AREAS} from '@/lib/country-admin';
 import {COUNTRY_CODES} from '@/lib/places/countries';
 import {rateLimit} from '@/lib/rateLimit';
 const headers={'Cache-Control':'private, no-store','CDN-Cache-Control':'no-store'};
@@ -13,7 +14,7 @@ export async function POST(req:NextRequest){
  if(req.headers.get('origin')&&req.headers.get('origin')!==req.nextUrl.origin)return fail('denied',403);
  const b=await req.json().catch(()=>null),admin=isConfiguredAdmin(actor.userId,process.env.ADMIN_USER_IDS);
  if(b?.accountId!==actor.userId)return fail('accountChanged',409);
- if(!['queue','members','grant'].includes(b?.action)||b.country!==null&&!(COUNTRY_CODES as readonly unknown[]).includes(b.country)||b.action!=='members'&&!['company','profile','location','market'].includes(b.kind)||!Number.isSafeInteger(b.page??0)||(b.page??0)<0||(b.page??0)>1000)return fail('invalid',400);
+ if(!['queue','members','grant'].includes(b?.action)||b.country!==null&&!(COUNTRY_CODES as readonly unknown[]).includes(b.country)||b.action!=='members'&&!(COUNTRY_ADMIN_AREAS as readonly unknown[]).includes(b.kind)||!Number.isSafeInteger(b.page??0)||(b.page??0)<0||(b.page??0)>1000)return fail('invalid',400);
  if((b.country===null||b.action!=='queue')&&!admin)return fail('denied',403);
  if(!(await rateLimit(`service-country:${actor.userId}`,80,60)).allowed)return fail('rateLimit',429);
  try{

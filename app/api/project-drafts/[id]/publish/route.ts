@@ -66,8 +66,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       const projects = await findProjectDuplicates(data);
       if (projects.length) return NextResponse.json({ error: tResponse("ProjectDuplicate.notice"), code: "project_duplicate", projects }, { status: 409 });
     } catch { return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 }); }
-    const { data: submitted, error } = await db.rpc("submit_project_draft", {
-      p_actor: userId, p_draft: id, p_revision: draft.updated_at, p_rights: rights,
+    const { data: submitted, error } = await db.rpc("country_admin_submit_project", {
+      p_actor: userId, p_draft: id, p_revision: draft.updated_at, p_rights: rights, p_country: baseProjectFields.place_country_code,
     });
     if (error || !submitted) return NextResponse.json({ error: tResponse(error?.code === "PT409" ? "projects.publishConflict" : "System.requestFailed") }, { status: error?.code === "PT409" ? 409 : 503 });
     return NextResponse.json({ status: "pending", draft: { ...submitted, can_edit: false } }, { headers: { "Cache-Control": "private, no-store" } });

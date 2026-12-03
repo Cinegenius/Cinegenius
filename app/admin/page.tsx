@@ -671,6 +671,7 @@ function AdminContent() {
     errorLabel: item.id === "support" && supportUnread.status === "error" ? supportText("unreadError") : undefined,
   }));
   const navLinks = [
+    { href: "/services/admin", label: uiText("CountryAdmin.globalTitle"), group: "system" as const },
     { href: "/services", label: uiText("ManagedServices.title"), group: "system" as const },
     { href: "/admin/setup-reminders", label: reminderText("title"), group: "content" as const },
     { href: "/admin/places", label: placeText("reviewTitle"), group: "review" as const },

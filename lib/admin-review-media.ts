@@ -2,10 +2,11 @@ import "server-only";
 import sharp from "sharp";
 import { db } from "@/lib/db";
 import { legacyStorageObject, protectedMediaKey, PROTECTED_MEDIA_BUCKET } from "@/lib/protected-media";
-import { ReviewError, type loadReviewSource } from "@/lib/admin-review-server";
+import { ReviewError } from "@/lib/admin-review-server";
+import type { ReviewKind } from '@/lib/admin-review';
 
 /** Called only after loadReviewSource has verified the current administrative session. */
-export async function readReviewImage(review: Awaited<ReturnType<typeof loadReviewSource>>, index: number, width = 1920): Promise<Uint8Array> {
+export async function readReviewImage(review: {kind: ReviewKind | 'organization' | 'organization_entry';id:string;images:string[]}, index: number, width = 1920): Promise<Uint8Array> {
   const reference = review.images[index];
   if (!reference) throw new ReviewError("notFound", 404);
   let bytes: Uint8Array;

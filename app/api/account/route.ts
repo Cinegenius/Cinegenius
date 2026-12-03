@@ -1,3 +1,4 @@
+import { eraseCountryAdminAccount } from "@/lib/country-admin-erasure";
 import { eraseShotsForAccount } from "@/lib/shots-account";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
@@ -18,6 +19,9 @@ export async function DELETE() {
     const t = await getTranslations("System");
     return NextResponse.json({ error: t("requestFailed"), code: "shots_unavailable" }, { status: 503 });
   }
+
+  try { await eraseCountryAdminAccount(userId); }
+  catch { return NextResponse.json({code:"unavailable"},{status:503}); }
 
   // Remove reminder payloads and bearer tokens as part of account deletion.
   const reminderCleanup = await db.from("setup_reminder_members").delete().eq("user_id", userId);

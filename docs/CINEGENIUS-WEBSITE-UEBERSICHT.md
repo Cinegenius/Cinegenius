@@ -1,5 +1,10 @@
 ## App-Projektseiten und Profilvertrag · 3. Dezember 2026 · veröffentlicht
 
+
+## Länderadministration · 3. Dezember 2026 · unveröffentlichter Kandidat
+
+Die bestätigte Länderübersicht ist als geprüfter unveröffentlichter Kandidat `/services/admin` umgesetzt: getrennte Rechte für Profile/Einrichtung, Verifizierung, Firmen, Locations, Marktplatz, Jobs, Projekte, News, Community, Meldungen und Support. Hauptadmins sehen alle Länder, ungeklärte Zuordnungen und verwalten die Zugänge. Aktuelle Quellen-/Rechteprüfung, Notizen, begründete Entscheidungen, Kontowechsel und private Anhänge sind Teil des Kandidaten. Der gemeinsame Service-/Teamchat bleibt erhalten. Keine produktiven Länder-/Rechtezuweisungen oder Kundenmitteilungen durch die Umsetzung. [Vertrag, Prüfungen und Löschsemantik](test-reports/country-admin-workspace-2026-12-03.md).
+
 Runtime `77864685` / Deployment `dpl_Ab2V2XSu2AaipsjRQ5gUBj21WkL1`, beide.co-Aliase READY. Paging-Migration atomar angewandt und nachgeprüft;109 Projekte159 Mitwirkungen313 Profile93 Einstellungen sowie bisherige Rechte unverändert.26 bisherige Einstellungen erhalten, zwei Pagingparameter ergänzt.22 anonyme HTTPfälle, vier Livebrowserkonfigurationen plus vier sichtbare-Back-Nachprüfungen bestanden;2114 Produkteingaben unverändert. Native22 separat signiert vorbereitet, keine Installation von hier und keine echte Konto-/iPhoneabnahme. Team-/Accountfunktionen bleiben unaktiviert. [Veröffentlichung und Grenzen](app-server-activation-20261203.md).
 
 ## App-Serverfreischaltung · 3. Dezember 2026 · beauftragt, erster Teil geprüft
