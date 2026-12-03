@@ -1,3 +1,7 @@
+## Native gemeinsame Leisten · 3. Dezember 2026 · R3-Nachlese abgeschlossen
+
+Zwei enge Swift-Deltas und alle 47 Paketdateien unabhängig geprüft; 490 von 492 Eingaben unverändert. Tatsächlicher Bodyabstand und modale Accessibility-Kindbäume korrigiert; 104 gebundene Mac-UIKit-Assertions ersetzen den 98er-Lauf. Keine konkreten blockierenden Quellbefunde. SDKr4 bestätigt nur die frühere R2-Map, finaler 23-Archivbeleg und echte iPhone-/VoiceOver-Abnahme separat offen. Web `610472e6` bleibt unveröffentlicht; keine Produktquellenänderung, Signierung, Installation oder Aktivierung von hier. [Nachweise und Grenzen](docs/app-shared-shell-integration-20261203.md).
+
 ## Gemeinsame App-Leisten auf aktuellem main · 3. Dezember2026 · unveröffentlichte Vorbereitung
 
 Minimaler Port des geprüftenWebhooks `6b9a9c69` auf `46d03e3d` nach Länderadministration: zweiProduktdateien/zweiTests, keineNative-/Schema-/Flagänderung.67gezielteFälle,96Browserassertions,22Design undESLint bestanden; unabhängige Nachlese ohne konkreten Blocker und vollständiger Next-/TypeScript-Bau bestanden (250,078 s, 1837 unveränderte Baueingaben). AktuelleCountry-/Servicefunktionen erhalten, keineTeam-/Accountaktivierung, Veröffentlichung oderInstallation. [Umfang undPrüfgrenzen](docs/app-shared-shell-integration-20261203.md).

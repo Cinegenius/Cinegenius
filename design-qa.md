@@ -1,3 +1,7 @@
+## Native gemeinsame Leisten – Abstand und Bedienungshilfen
+
+R10 zeigte in tatsächlichem SwiftUI-Testinhalt einen zu weit oben liegenden Work-Inhalt (41 statt 121). Body-Padding korrigiert den Abstand; R13 misst in drei Runden Body 121 und Titel 141. Originale WK-/Header-/Dockgeometrie bleibt erhalten. Das ursprüngliche Webprofilmenü verdeckt native Accessibility-Kindbäume über konkrete UIKit-Flags und den SwiftUI-Modifier; Schließen gibt die Bodybedienung zurück. Alle acht Baueingaben und 104 Mac-UIKit-Assertions unabhängig gebunden. Keine vollständige Produkt-Workhome-Bild-, physische iPhone- oder manuelle VoiceOver-Abnahme. [Nachlese und Grenzen](docs/app-shared-shell-integration-20261203.md).
+
 ## Gemeinsame App-Leisten – Port nach Länderadministration
 
 Keine neue Geometrie, Farbe, Schrift, Beschriftung oder CSS.96erneuteChromium-/WebKitprüfungen bei320/393/1280px mit originalem Dock auf aktuellerBasis bestanden, darunter44pxTouchziele,Gesten/Enter,modaleSperre undechteBrowser-Zurücknavigation. Header-/Profilvertrag einschließlich17Sprachen in67gezieltenFällen mitgeprüft. NativeHost-/Router-/Formzustände imBrowser kontrolliert; keine iPhoneabnahme. [Integrationsbericht](docs/app-shared-shell-integration-20261203.md).
