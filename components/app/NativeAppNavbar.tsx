@@ -10,6 +10,8 @@ import { announceNativeHeaderAction, useNativeHeaderUtilityKind } from "@/lib/na
 import styles from "./NativeAppNavbar.module.css";
 import NativeInboxPanel from "./NativeInboxPanel";
 import NativeAppBackgroundPicker from "./NativeAppBackgroundPicker";
+import NativeProfileContract from "./NativeProfileContract";
+import { nativeProfilePresentation, type NativeProfileIdentity } from "@/lib/native-profile-contract";
 
 type ProfileLink = { id: string; href: string; label: string; icon: SiteNavigationIcon };
 
@@ -20,6 +22,7 @@ export type NativeAppNavbarProps = {
   account: {
     signedIn: boolean;
     ready: boolean;
+    identity?: NativeProfileIdentity;
     open: boolean;
     label: string;
     title: string;
@@ -45,6 +48,7 @@ export type NativeAppNavbarProps = {
 /** App presentation of the existing Navbar controller; no identity, request or preference store. */
 export default function NativeAppNavbar({ navigationLabel, accountButtonRef, accountMenuRef, account, messages, search, menu, signInLabel }: NativeAppNavbarProps) {
   const { open, ready } = account;
+  const profilePresentation = nativeProfilePresentation(account);
   const utility = useNativeHeaderUtilityKind();
   const header = useRef<HTMLElement>(null);
   const [messagePanel, setMessagePanel] = useState({ scope: "", open: false });
@@ -69,6 +73,7 @@ export default function NativeAppNavbar({ navigationLabel, accountButtonRef, acc
   }, [open, ready, accountMenuRef]);
 
   return <header ref={header} data-native-app-navbar="v1" className={styles.header}>
+    {profilePresentation && <NativeProfileContract key={profilePresentation.scope} value={profilePresentation.value} />}
     <nav className={styles.bubble} aria-label={navigationLabel}>
       {account.signedIn ? <button
         ref={accountButtonRef} type="button" className={styles.action}
@@ -116,7 +121,7 @@ export default function NativeAppNavbar({ navigationLabel, accountButtonRef, acc
         <NavigationIcon name={link.icon} size={18} /><span>{link.label}</span><ChevronRight size={15} aria-hidden="true" />
       </Link>)}</div>
       <NativeAppBackgroundPicker />
-      <div className={styles.signOut}><button type="button" className={styles.profileLink} onClick={account.onSignOut} disabled={account.signingOut} aria-busy={account.signingOut}>
+      <div className={styles.signOut}><button type="button" data-native-profile-action="signOut" className={styles.profileLink} onClick={account.onSignOut} disabled={account.signingOut} aria-busy={account.signingOut}>
         {account.signingOut ? <Loader2 size={18} className={styles.spinner} aria-hidden="true" /> : <LogOut size={18} aria-hidden="true" />}<span>{account.signOutLabel}</span>
       </button></div>
     </div>}

@@ -720,7 +720,8 @@
     "unverifyAuditReason": "Retirar verificación",
     "colCredits": "Participaciones",
     "creditCount": "{count} {count, plural, one {participación} other {participaciones}}",
-    "creditsCountHint": "Participaciones registradas en CineGenius."
+    "creditsCountHint": "Participaciones registradas en CineGenius.",
+    "showMore": "Mostrar más"
   },
   "companies": {
     "badge": "Empresas & Proveedores",

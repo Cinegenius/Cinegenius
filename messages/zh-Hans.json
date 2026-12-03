@@ -739,7 +739,8 @@
     "unverifyAuditReason": "取消核实",
     "colCredits": "贡献",
     "creditCount": "{count} 个{count, plural, one {贡献} other {贡献}}",
-    "creditsCountHint": "在CineGenius记录的贡献。"
+    "creditsCountHint": "在CineGenius记录的贡献。",
+    "showMore": "显示更多"
   },
   "companies": {
     "badge": "公司与服务提供商",

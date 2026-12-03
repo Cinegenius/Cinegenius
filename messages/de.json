@@ -720,7 +720,8 @@
     "unverifyAuditReason": "Verifizierung zurücknehmen",
     "colCredits": "Mitwirkungen",
     "creditCount": "{count} {count, plural, one {Mitwirkung} other {Mitwirkungen}}",
-    "creditsCountHint": "Auf CineGenius eingetragene Mitwirkungen."
+    "creditsCountHint": "Auf CineGenius eingetragene Mitwirkungen.",
+    "showMore": "Weitere anzeigen"
   },
   "companies": {
     "badge": "Firmen & Dienstleister",

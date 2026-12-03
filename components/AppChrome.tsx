@@ -2,6 +2,7 @@
 
 import { useRef, useSyncExternalStore, useLayoutEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import { NativeProjectBrowseMemory } from "@/components/NativeProjectBrowseMemory";
 import LegalLanguageNotice from "@/components/LegalLanguageNotice";
 import NavigationRestoration from "@/components/NavigationRestoration";
 import Navbar from "@/components/Navbar";
@@ -46,7 +47,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
     <Navbar initialIsSignedIn={initialIsSignedIn} initialAdminUserId={initialAdminUserId} />
     <main ref={content} data-native-app-surface={nativeAppearance ? "v1" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""}`}>
       <LegalLanguageNotice />
-      {children}
+      <NativeProjectBrowseMemory>{children}</NativeProjectBrowseMemory>
     </main>
     {!nativeAppearance && !adminArea && pathname !== "/messages" && <Footer />}
     <BottomNav />

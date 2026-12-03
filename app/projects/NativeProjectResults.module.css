@@ -2,7 +2,6 @@
 :global(html[data-cg-native-community-appearance="app"]) .list { grid-template-columns:minmax(0,1fr); }
 :global(html[data-cg-native-community-appearance="app"]) .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 :global(html[data-cg-native-community-appearance="app"]) .item { --project-ink:hsl(var(--project-hue) var(--project-saturation) 82%); min-width:0; }
-:global(html[data-cg-native-community-appearance="app"][data-cg-app-theme="pure"]) .item { --project-ink:hsl(var(--project-hue) var(--project-saturation) 20%); }
 :global(html[data-cg-native-community-appearance="app"]) .card { display:flex; min-width:0; min-height:44px; height:100%; gap:10px; padding:10px; border:1px solid color-mix(in srgb,var(--cg-app-border,var(--color-border)) 80%,hsl(var(--project-hue) var(--project-saturation) 65%) 20%); border-radius:18px; background:linear-gradient(135deg,hsl(var(--project-hue) var(--project-saturation) 62% / .055),transparent 70%),var(--cg-app-surface,var(--color-bg-secondary)); color:var(--cg-app-ink,var(--color-text-primary)); text-decoration:none; }
 :global(html[data-cg-native-community-appearance="app"]) .poster { position:relative; display:flex; flex:0 0 44px; align-items:center; justify-content:center; width:44px; height:60px; overflow:hidden; border-radius:8px; background:hsl(var(--project-hue) var(--project-saturation) 60% / .10); color:var(--project-ink); }
 :global(html[data-cg-native-community-appearance="app"]) .posterImage { object-fit:contain; }

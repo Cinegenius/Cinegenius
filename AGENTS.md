@@ -1,3 +1,17 @@
+## App-Serverfreischaltung · 3. Dezember 2026 · beauftragt, erster Teil geprüft
+
+Direktes „ok mach“ im Mac-APP-Thread umfasst das Testupdate und seine Servervoraussetzungen. Paging, 7Key-Profilvertrag und dunkle App-Flächen sind gezielt auf aktuellen Service-Hauptstand übertragen; kompletter Bau mit2114 unveränderten Eingaben bestanden. Veröffentlichung/Schema/Flags werden gesondert bestätigt. Team-/Account-/Ordnerverbund bleibt bis zur technischen Betriebs-/Restore-/Serviceinventarprüfung unaktiviert; keine neue Freigabefrage und keine Providerfristen erfinden. [Umfang und genaue Grenzen](docs/app-server-activation-20261203.md).
+
+## Gemeinsames App-Profilmenü · 3. Dezember 2026 · getrennter unveröffentlichter Nachfolger
+
+Der bestehende Appheader liefert ein enges inertes Profilmetadatum für den nativen Work-Popover: sieben feste Originalaktionen mit tatsächlichen übersetzten Labels, aktuelle Kontoanzeige und volatile UUID. Konto-/Sitzungs-/Sprach-/Anzeigewechsel entfernen die alte Revision sofort; kein Token, keine URL und keine neue Berechtigung im DTO. SSR/erste Hydration ohne Descriptor; Nutztexte gegen Script-Endtags escaped. Originale Link-/Abmeldehandler unverändert, Hintergrundauswahl weiterhin native Palette. Mac Root übernimmt getrennt den aktuell gebundenen nativen Aufruf. Keine Veröffentlichung oder Installation; Native21 unverändert. [Vertrag, Quellen und Prüfgrenzen](docs/app-profile-contract-20261203.md).
+
+## App-Projekte in echten Seiten · 3. Dezember 2026 · unveröffentlichter Kandidat
+
+Der neue Appweg liefert zunächst24Projektgruppen und lädt weitere erst auf Abruf. Vollständige Suche/Filter/Serien/Gesamtzahl bleiben vor der Begrenzung erhalten; kalte öffentliche Suchmetadaten sind von den nur seitenweise geladenen Bildfreigaben/Zahlen getrennt. Die Rückkehr behält Auswahl/Scrollposition nach frischer Revisionsprüfung. Ein generischer iOS-WebView-Hinweis ermöglicht die leichte erste Hülle ohneCookie, danach DOM-Appprüfung; normale Website bleibt vollständig. Fehler führen zu Wiederholen und keinem stillen Vollkatalog-Fallback. Alter kompletter Websiteabruf ist gebündelt, ohne öffentliche Ergebnismenge zu ändern.
+
+Isolierter Nachfolger auf aktuellem `f290d68e`, kein Team-/Account-SQL und keine native Änderung. Ein eigener unangewandter SQL-/Cursor-/Flagvertrag; keine Migration, Aktivierung oder Veröffentlichung beauftragt.17Sprachen und5Sortierungen gegen die alten Helfer geprüft.109synthetischeDatensätze:24Einträge/9478Clientbytes kalt,33ByteAktualitätsantwort warm; keine Geräte-/Produktionszeitbehauptung. Vollständiger Next-/TypeScript-Bau mit2087 unveränderten Eingaben,230 gezielte Fälle über dokumentierte Nachläufe,38 Browserkonfigurationen,22 Designfälle und fünf gebaute HTTP-Fälle bestanden. Physischer Erstaufruf/Anmeldung/Tastatur/Wischen bleiben offen. [Vertrag, Messungen und Grenzen](docs/app-project-pages-20261203.md).
+
 ## Länderarbeitsplätze und betreute Angebote · 3. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell live“ veröffentlicht: Runtime `36d0366e` / Deployment `dpl_BLYbVdH9urz7yQNPan6rvXoYWVcD`, READY auf beiden .co-Adressen. Location Service und Marktservice mit privaten Anbieterakten, Länderzuständigkeiten, Teamkommunikation und Länderprüfungen. Hauptadmins erhalten den Gesamtzugriff; Mitarbeitende ausschließlich zugeteilte Servicebereiche sowie gesonderte Firmen-/Profil-/Inseratsrechte zum Ansehen oder Entscheiden. Unbekannte Länder bleiben bei Hauptadmins.

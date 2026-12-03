@@ -9,11 +9,6 @@
   -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
   scroll-margin-block:calc(var(--cg-app-active-rail-height,0px) + 12px) 12px;
 }
-:global(html[data-cg-native-community-appearance="app"][data-cg-app-theme="pure"]) .card {
-  --smart-card-bg:#fdfbf5; --smart-card-border:#ded8ce;
-  --color-bg-primary:#f7f3ea; --color-bg-secondary:#fdfbf5; --color-bg-elevated:#fffefa;
-  --color-border:#ded8ce; --color-text-primary:#0c1008; --color-text-muted:#78756e; --color-gold:#5b7a18;
-}
 :global(html[data-cg-native-community-appearance="app"]) .card.crewBrowseCard[data-result-layout="grid"] {
   display:flex; flex-direction:row; align-items:center; align-self:stretch;
   gap:6px; min-height:108px; height:100%; padding:8px; border-radius:16px !important;

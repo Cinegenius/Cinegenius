@@ -279,6 +279,7 @@ export default clerkMiddleware(async (auth, request) => {
   ].includes(request.nextUrl.pathname);
   const isSmartSearchRead = request.method === "POST" && request.nextUrl.pathname === "/api/search/unified";
   const isPublicReportPost = request.method === "POST" && request.nextUrl.pathname === "/api/public-reports";
+  const isProjectBrowseRead = request.method === "POST" && request.nextUrl.pathname === "/api/projects/browse";
   const isPublicTranslationRead = request.method === "POST" && request.nextUrl.pathname === "/api/content-translations";
 
   // 2. Admin route guard — enforces both session + admin role
@@ -317,6 +318,9 @@ export default clerkMiddleware(async (auth, request) => {
     // Newsletter opt-in and signed confirmation/unsubscribe links also serve
     // visitors without a member account. Origin checks above still apply;
     // handlers validate consent/tokens and retain their durable rate limits.
+  } else if (isProjectBrowseRead) {
+    // Exact public catalogue read; handler validates bounded input, fresh session
+    // scope and signed continuation. No project mutation bypasses authentication.
   } else if (isPublicReportPost) {
     // Public reports do not require a member account. Origin protection above
     // and the handler's validation/durable limits still apply to this exact POST.

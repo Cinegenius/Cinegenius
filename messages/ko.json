@@ -709,7 +709,8 @@
     "unverifyAuditReason": "검증 해제",
     "colCredits": "크레딧",
     "creditCount": "{count}개의 {count, plural, one {크레딧} other {크레딧}}",
-    "creditsCountHint": "CineGenius에 기록된 크레딧입니다."
+    "creditsCountHint": "CineGenius에 기록된 크레딧입니다.",
+    "showMore": "더 보기"
   },
   "about": {
     "heroBadge": "CineGenius 소개",
