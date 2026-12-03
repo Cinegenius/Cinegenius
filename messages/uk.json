@@ -14169,7 +14169,8 @@
     "deleteTeam": "Видалити команду назавжди",
     "deleteTeamWarning": "Команду з усіма чатами, файлами та вкладеними папками буде назавжди видалено для всіх. Ваші приватні оригінали в розділі «Моє» залишаться.",
     "deleteTeamComplete": "Команду видалено назавжди. Ваші приватні оригінали збережено.",
-    "deleteTeamScope": "Файлів: {files}, папок: {folders}, версій файлів: {versions}."
+    "deleteTeamScope": "Файлів: {files}, папок: {folders}, версій файлів: {versions}.",
+    "teamName": "Назва команди"
   },
   "WorkMail": {
     "title": "Пошта у Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Можна редагувати · Редакція {version}",
     "emptySearch": "Відповідних папок або файлів немає.",
     "floorplan": "План приміщення",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Плани приміщень",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Викличні листи"
+    },
+    "ownFolders": "Власні папки",
+    "otherFolders": "Інші папки"
   },
   "AccountErasure": {
     "title": "Видалити обліковий запис",

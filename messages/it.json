@@ -14169,7 +14169,8 @@
     "deleteTeam": "Elimina definitivamente il team",
     "deleteTeamWarning": "Il team, con tutte le chat, i file e le sottocartelle, verrà eliminato definitivamente per tutti. I tuoi originali privati in «I miei» resteranno.",
     "deleteTeamComplete": "Il team è stato eliminato definitivamente. I tuoi originali privati restano.",
-    "deleteTeamScope": "{files} file, {folders} cartelle e {versions} versioni dei file."
+    "deleteTeamScope": "{files} file, {folders} cartelle e {versions} versioni dei file.",
+    "teamName": "Nome del team"
   },
   "WorkMail": {
     "title": "Email in Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Modificabile · Revisione {version}",
     "emptySearch": "Nessuna cartella o file corrispondente.",
     "floorplan": "Planimetria",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Planimetrie",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Ordini del giorno"
+    },
+    "ownFolders": "Cartelle proprie",
+    "otherFolders": "Altre cartelle"
   },
   "AccountErasure": {
     "title": "Elimina account",

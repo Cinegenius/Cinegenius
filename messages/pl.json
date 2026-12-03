@@ -14169,7 +14169,8 @@
     "deleteTeam": "Usuń zespół na stałe",
     "deleteTeamWarning": "Zespół wraz ze wszystkimi czatami, plikami i podfolderami zostanie trwale usunięty dla wszystkich. Twoje prywatne oryginały w sekcji „Moje” pozostaną.",
     "deleteTeamComplete": "Zespół został trwale usunięty. Twoje prywatne oryginały pozostają.",
-    "deleteTeamScope": "Pliki: {files}, foldery: {folders}, wersje plików: {versions}."
+    "deleteTeamScope": "Pliki: {files}, foldery: {folders}, wersje plików: {versions}.",
+    "teamName": "Nazwa zespołu"
   },
   "WorkMail": {
     "title": "Poczta w Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Do edycji · Wersja {version}",
     "emptySearch": "Brak pasujących folderów lub plików.",
     "floorplan": "Rzut",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Rzuty",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Karty dnia zdjęciowego"
+    },
+    "ownFolders": "Własne foldery",
+    "otherFolders": "Pozostałe foldery"
   },
   "AccountErasure": {
     "title": "Usuń konto",

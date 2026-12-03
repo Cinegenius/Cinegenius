@@ -14169,7 +14169,8 @@
     "deleteTeam": "팀 영구 삭제",
     "deleteTeamWarning": "팀과 모든 채팅, 파일, 하위 폴더가 모든 사용자에게서 영구 삭제됩니다. “내 항목”의 비공개 원본은 유지됩니다.",
     "deleteTeamComplete": "팀이 영구 삭제되었습니다. 비공개 원본은 유지됩니다.",
-    "deleteTeamScope": "파일 {files}개, 폴더 {folders}개, 파일 버전 {versions}개."
+    "deleteTeamScope": "파일 {files}개, 폴더 {folders}개, 파일 버전 {versions}개.",
+    "teamName": "팀 이름"
   },
   "WorkMail": {
     "title": "Work 메일",
@@ -14703,7 +14704,15 @@
     "editableRevision": "편집 가능 · 리비전 {version}",
     "emptySearch": "일치하는 폴더나 파일이 없습니다.",
     "floorplan": "평면도",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "평면도",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "촬영 콜시트"
+    },
+    "ownFolders": "직접 만든 폴더",
+    "otherFolders": "기타 폴더"
   },
   "AccountErasure": {
     "title": "계정 삭제",

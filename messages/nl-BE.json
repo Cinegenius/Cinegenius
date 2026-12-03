@@ -14169,7 +14169,8 @@
     "deleteTeam": "Team definitief verwijderen",
     "deleteTeamWarning": "Het team wordt met alle chats, bestanden en submappen voor iedereen definitief verwijderd. Je privéoriginelen onder «Mijn» blijven behouden.",
     "deleteTeamComplete": "Het team is definitief verwijderd. Je privéoriginelen blijven behouden.",
-    "deleteTeamScope": "{files} bestanden, {folders} mappen en {versions} bestandsversies."
+    "deleteTeamScope": "{files} bestanden, {folders} mappen en {versions} bestandsversies.",
+    "teamName": "Teamnaam"
   },
   "WorkMail": {
     "title": "E-mail in Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Bewerkbaar · Revisie {version}",
     "emptySearch": "Geen overeenkomende mappen of bestanden.",
     "floorplan": "Plattegrond",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Grondplannen",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Dagdisposities"
+    },
+    "ownFolders": "Eigen mappen",
+    "otherFolders": "Overige mappen"
   },
   "AccountErasure": {
     "title": "Account verwijderen",

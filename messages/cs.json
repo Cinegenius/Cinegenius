@@ -14169,7 +14169,8 @@
     "deleteTeam": "Trvale smazat tým",
     "deleteTeamWarning": "Tým včetně všech chatů, souborů a podsložek bude trvale smazán pro všechny. Vaše soukromé originály v části „Moje“ zůstanou zachovány.",
     "deleteTeamComplete": "Tým byl trvale smazán. Vaše soukromé originály zůstávají zachovány.",
-    "deleteTeamScope": "Soubory: {files}, složky: {folders}, verze souborů: {versions}."
+    "deleteTeamScope": "Soubory: {files}, složky: {folders}, verze souborů: {versions}.",
+    "teamName": "Název týmu"
   },
   "WorkMail": {
     "title": "E-mail ve Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Upravitelné · Revize {version}",
     "emptySearch": "Žádné odpovídající složky ani soubory.",
     "floorplan": "Půdorys",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Půdorysy",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Denní dispozice"
+    },
+    "ownFolders": "Vlastní složky",
+    "otherFolders": "Další složky"
   },
   "AccountErasure": {
     "title": "Smazat účet",

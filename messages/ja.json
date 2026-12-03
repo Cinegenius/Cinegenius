@@ -14169,7 +14169,8 @@
     "deleteTeam": "チームを完全に削除",
     "deleteTeamWarning": "チームとすべてのチャット、ファイル、サブフォルダを全員に対して完全に削除します。「自分」の非公開の元データは保持されます。",
     "deleteTeamComplete": "チームを完全に削除しました。非公開の元データは保持されています。",
-    "deleteTeamScope": "ファイル {files} 件、フォルダ {folders} 件、ファイルのバージョン {versions} 件。"
+    "deleteTeamScope": "ファイル {files} 件、フォルダ {folders} 件、ファイルのバージョン {versions} 件。",
+    "teamName": "チーム名"
   },
   "WorkMail": {
     "title": "Workのメール",
@@ -14703,7 +14704,15 @@
     "editableRevision": "編集可能 · リビジョン {version}",
     "emptySearch": "一致するフォルダやファイルはありません。",
     "floorplan": "間取り図",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "間取り図",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "撮影香盤表"
+    },
+    "ownFolders": "独自のフォルダ",
+    "otherFolders": "その他のフォルダ"
   },
   "AccountErasure": {
     "title": "アカウントを削除",

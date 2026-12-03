@@ -14169,7 +14169,8 @@
     "deleteTeam": "Csapat végleges törlése",
     "deleteTeamWarning": "A csapat az összes beszélgetéssel, fájllal és almappával együtt mindenki számára véglegesen törlődik. A „Saját” alatti privát eredeti fájljaid megmaradnak.",
     "deleteTeamComplete": "A csapat véglegesen törölve. A privát eredeti fájljaid megmaradtak.",
-    "deleteTeamScope": "{files} fájl, {folders} mappa és {versions} fájlverzió."
+    "deleteTeamScope": "{files} fájl, {folders} mappa és {versions} fájlverzió.",
+    "teamName": "Csapat neve"
   },
   "WorkMail": {
     "title": "E-mail a Workben",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Szerkeszthető · Változat: {version}",
     "emptySearch": "Nincs megfelelő mappa vagy fájl.",
     "floorplan": "Alaprajz",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Alaprajzok",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Diszpók"
+    },
+    "ownFolders": "Saját mappák",
+    "otherFolders": "További mappák"
   },
   "AccountErasure": {
     "title": "Fiók törlése",

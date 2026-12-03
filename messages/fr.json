@@ -14169,7 +14169,8 @@
     "deleteTeam": "Supprimer définitivement l’équipe",
     "deleteTeamWarning": "L’équipe, ses discussions, fichiers et sous-dossiers seront définitivement supprimés pour tous. Vos originaux privés dans « Mes fichiers » seront conservés.",
     "deleteTeamComplete": "L’équipe a été définitivement supprimée. Vos originaux privés sont conservés.",
-    "deleteTeamScope": "{files} fichiers, {folders} dossiers et {versions} versions de fichiers."
+    "deleteTeamScope": "{files} fichiers, {folders} dossiers et {versions} versions de fichiers.",
+    "teamName": "Nom de l’équipe"
   },
   "WorkMail": {
     "title": "E-mail dans Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Modifiable · Révision {version}",
     "emptySearch": "Aucun dossier ou fichier correspondant.",
     "floorplan": "Plan au sol",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Plans au sol",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Feuilles de service"
+    },
+    "ownFolders": "Dossiers personnels",
+    "otherFolders": "Autres dossiers"
   },
   "AccountErasure": {
     "title": "Supprimer le compte",

@@ -14169,7 +14169,8 @@
     "deleteTeam": "Radera teamet permanent",
     "deleteTeamWarning": "Teamet, inklusive alla chattar, filer och undermappar, raderas permanent för alla. Dina privata original under ”Mina” finns kvar.",
     "deleteTeamComplete": "Teamet har raderats permanent. Dina privata original finns kvar.",
-    "deleteTeamScope": "{files} filer, {folders} mappar och {versions} filversioner."
+    "deleteTeamScope": "{files} filer, {folders} mappar och {versions} filversioner.",
+    "teamName": "Teamnamn"
   },
   "WorkMail": {
     "title": "E-post i Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Redigerbar · Revision {version}",
     "emptySearch": "Inga matchande mappar eller filer.",
     "floorplan": "Planritning",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Planritningar",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Dagsbesked"
+    },
+    "ownFolders": "Egna mappar",
+    "otherFolders": "Övriga mappar"
   },
   "AccountErasure": {
     "title": "Radera konto",

@@ -23,7 +23,6 @@
   backdrop-filter:none;
 }
 :global(html[data-cg-native-community-appearance="app"]) .explorer :global(.smart-result-list) > .block:first-of-type { margin-top:0; padding-top:0; }
-:global(html[data-cg-native-community-appearance="app"][data-cg-app-theme="pure"]) .block { --block-domain:var(--native-domain-pure); }
 /* The reference directory uses two orderly columns, with equal card heights
    within every row. The surrounding area remains on the shared app canvas. */
 :global(html[data-cg-native-community-appearance="app"]) .block > :global(div):has(> :global([data-result-layout="grid"])) {
@@ -48,14 +47,12 @@
 @media (prefers-contrast:more) {
   :global(html[data-cg-native-community-appearance="app"]) .block :global([data-search-result-card]) { border-color:var(--cg-app-ink,#f4f4f6); }
   :global(html[data-cg-native-community-appearance="app"]) .block .heading,
-  :global(html[data-cg-native-community-appearance="app"][data-cg-app-theme="pure"]) .block .heading { color:var(--cg-app-ink,#f4f4f6); }
   :global(html[data-cg-native-community-appearance="app"]) .block .heading > svg { color:var(--cg-app-ink,#f4f4f6); }
 }
 @media (forced-colors:active) {
   :global(html[data-cg-native-community-appearance="app"]) .block { background:transparent; color:CanvasText; }
   :global(html[data-cg-native-community-appearance="app"]) .block :global([data-search-result-card]) { background:Canvas !important; color:CanvasText; border-color:CanvasText; }
   :global(html[data-cg-native-community-appearance="app"]) .block .heading,
-  :global(html[data-cg-native-community-appearance="app"][data-cg-app-theme="pure"]) .block .heading { color:CanvasText; }
   :global(html[data-cg-native-community-appearance="app"]) .block .heading > svg { color:CanvasText; }
   :global(html[data-cg-native-community-appearance="app"]) .block :global(.smart-result-row) { border-bottom-color:CanvasText; }
 }

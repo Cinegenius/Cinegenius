@@ -1,7 +1,9 @@
 import {teamDocumentFormat} from './work-team-document-types';
 import {TEAM_FILE_MAX_BYTES,TEAM_FILE_SYSTEM_KEYS,TEAM_FILE_TYPES,teamFileHash,teamFileName,teamFileType,teamFileUUID,type TeamFile} from './work-team-files';
 
-export type TeamFolder={id:string;teamId:string;parentId:string|null;systemKey:typeof TEAM_FILE_SYSTEM_KEYS[number]|null;name:string;revision:number;createdBy:string;usesSystemLabel:boolean;trashedAt:string|null;live:boolean};
+export const TEAM_FOLDER_TOOLS=['plans','shotmaker','continuity','dispos'] as const;
+export type TeamFolderTool=typeof TEAM_FOLDER_TOOLS[number];
+export type TeamFolder={id:string;teamId:string;parentId:string|null;systemKey:typeof TEAM_FILE_SYSTEM_KEYS[number]|null;name:string;revision:number;createdBy:string;usesSystemLabel:boolean;toolKey?:TeamFolderTool|null;usesToolLabel?:boolean;trashedAt:string|null;live:boolean};
 export type TeamFileListing={version:1;accountId:string;teamId:string;teamRevision:number;filesRevision:number;role:'admin'|'member';folders:TeamFolder[];files:TeamFile[];nextCursor:string|null};
 export type TeamFileOperation={action:string;p:Record<string,unknown>};
 export type TeamUploadIntent={teamId:string;teamRevision:number;key:string;folderId:string;folderRevision:number;fileId:string|null;fileRevision:number;name:string;mime:string;size:number;sha256:string};
@@ -24,6 +26,13 @@ export function readTeamFileListing(value:unknown,accountId:string,teamId:string
  if(!envelope(value,accountId,teamId)||!integer(value.teamRevision)||!integer(value.filesRevision)||!['admin','member'].includes(String(value.role))||!Array.isArray(value.folders)||value.folders.length>200||!Array.isArray(value.files)||value.files.length>100||value.nextCursor!==null&&!teamFileUUID(value.nextCursor))throw new TeamFilesClientError('changed');
  const folders=value.folders;
  if(folders.some(f=>!record(f)||!teamFileUUID(f.id)||f.teamId!==teamId||f.parentId!==null&&!teamFileUUID(f.parentId)||f.systemKey!==null&&!TEAM_FILE_SYSTEM_KEYS.includes(f.systemKey as never)||!teamFileName(f.name)||!integer(f.revision)||!actor(f.createdBy)||f.trashedAt!==null&&!date(f.trashedAt)||typeof f.live!=='boolean'||typeof f.usesSystemLabel!=='boolean'||f.systemKey===null&&f.usesSystemLabel)||new Set(folders.map(f=>f.id)).size!==folders.length||value.files.some(f=>!validTeamFile(f,teamId,documents))||new Set(value.files.map(f=>f.id)).size!==value.files.length)throw new TeamFilesClientError('changed');
+ if(documents){
+  const tools=new Set<string>();
+  for(const f of folders){
+   if(f.toolKey!==undefined&&f.toolKey!==null&&!TEAM_FOLDER_TOOLS.includes(f.toolKey)||f.usesToolLabel!==undefined&&typeof f.usesToolLabel!=='boolean'||f.usesToolLabel&&!f.toolKey||f.toolKey&&(f.parentId!==null||f.systemKey!==null&&f.systemKey!==f.toolKey||['plans','dispos'].includes(f.toolKey)&&f.systemKey!==f.toolKey))throw new TeamFilesClientError('changed');
+   const tool=teamFolderToolKey(f as TeamFolder);if(tool){if(tools.has(tool))throw new TeamFilesClientError('changed');tools.add(tool);}
+  }
+ }
  const byId=new Map(folders.map(f=>[f.id,f]));
  if(value.files.some(f=>!byId.has(f.folderId)))throw new TeamFilesClientError('changed');
  for(const folder of folders){const seen=new Set<string>();let current:Record<string,unknown>|undefined=folder;while(current){if(seen.has(String(current.id))||seen.size>=12)throw new TeamFilesClientError('changed');seen.add(String(current.id));if(current.parentId!==null&&!byId.has(current.parentId))throw new TeamFilesClientError('changed');current=current.parentId===null?undefined:byId.get(current.parentId);}}
@@ -60,6 +69,7 @@ export function teamUploadMatches(pending:TeamUploadPending,recovery:TeamUploadR
  * deliberately carries the current head. Never label that newer head as our bytes. */
 export function teamUploadCompletionMatches(result:TeamUploadCommitted,recovery:TeamUploadRecovery){const p=recovery.intent,f=result.file;return result.committedVersionId===f.versionId&&f.folderId===p.folderId&&f.name===p.name&&f.mime===p.mime&&f.size===p.size&&f.sha256===p.sha256;}
 export function teamFileCanEdit(role:'admin'|'member',accountId:string,file:TeamFile){return role==='admin'||file.uploadedBy===accountId;}
+export function teamFolderToolKey(folder:TeamFolder):TeamFolderTool|null{return folder.toolKey??(folder.systemKey==='plans'||folder.systemKey==='dispos'?folder.systemKey:null);}
 export function teamFolderDescendants(folders:TeamFolder[],id:string):Set<string>{const ids=new Set([id]);for(let n=0;n<12;n++){let added=false;for(const f of folders)if(f.parentId&&ids.has(f.parentId)&&!ids.has(f.id)){ids.add(f.id);added=true;}if(!added)break;}return ids;}
 export function teamFolderTrail(folders:TeamFolder[],id:string):TeamFolder[]{const result:TeamFolder[]=[];let current=folders.find(f=>f.id===id);while(current&&result.length<12){result.unshift(current);current=current.parentId?folders.find(f=>f.id===current!.parentId):undefined;}return result;}
 /** Volatile request controller. Identity/lease is rechecked before and after every request. */

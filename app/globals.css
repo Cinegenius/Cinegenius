@@ -1295,6 +1295,14 @@ html[data-cg-native-community-appearance="app"][data-native-workspace-covered] :
    as Work. The canvas/background selection and member images keep their colors.
    Native Team readers have their own scoped host, without Community chrome. */
 :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) {
+  color-scheme:dark;
+  --cg-app-ink:#f0f2f6 !important;
+  --cg-app-accent:#c2f135 !important;
+  --cg-app-accent-ink:#12160a !important;
+  --cg-app-border:rgb(218 229 245 / 22%) !important;
+  --color-text-primary:var(--cg-app-ink) !important;
+  --color-border:var(--cg-app-border) !important;
+  --color-gold:var(--cg-app-accent) !important;
   --cg-app-muted:#d3d8e1 !important;
   --color-text-muted:var(--cg-app-muted) !important;
   --color-text-secondary:var(--cg-app-muted) !important;
@@ -1313,21 +1321,10 @@ html[data-cg-native-community-appearance="app"][data-native-workspace-covered] :
   --color-bg-secondary:var(--cg-app-surface) !important;
   --color-bg-elevated:var(--cg-app-surface-raised) !important;
 }
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"])[data-cg-app-theme="pure"] {
-  --cg-app-muted:#43504c !important;
-  --cg-app-material-tint:#f3f5f1;
-  --cg-app-material-solid:#eef1eb;
-  --cg-app-material-raised:#fff;
-}
 html[data-cg-native-work-team-container="v1"] {
   --color-text-primary:#f0f2f6; --color-text-secondary:#d3d8e1;
   --color-text-muted:#c2c9d5; --color-border:rgb(218 229 245 / 22%);
   --color-gold:#c2f135;
-}
-html[data-cg-native-work-team-container="v1"][data-cg-app-theme="pure"] {
-  --color-text-primary:#273039; --color-text-secondary:#43504c;
-  --color-text-muted:#535d5a; --color-border:rgb(39 48 57 / 20%);
-  --color-gold:#326e2d;
 }
 :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) :is(
   [class*="rounded"][class*="bg-bg-"],.browse-card,.browse-popup-surface,dialog
@@ -1337,6 +1334,7 @@ html[data-cg-native-work-team-container="v1"][data-cg-app-theme="pure"] {
   box-shadow:var(--cg-app-material-shadow);
 }
 :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) :is(dialog,.browse-popup-surface) {
+  background:var(--cg-app-material-solid) !important;
   -webkit-backdrop-filter:blur(24px) saturate(125%);
   backdrop-filter:blur(24px) saturate(125%);
 }
@@ -1377,10 +1375,6 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
   border-color:rgb(218 229 245 / 50%);
   box-shadow:inset 0 1px 3px rgb(12 20 33 / 12%);
 }
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"])[data-cg-app-theme="pure"] [data-messaging-dialog] .messaging-field {
-  background:rgb(255 255 255 / 90%) !important;
-  border-color:rgb(39 48 57 / 45%);
-}
 @media (forced-colors:active) {
   :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]):is(:root,[data-cg-app-theme]) [data-messaging-dialog] .messaging-field {
     background:Canvas !important;
@@ -1393,11 +1387,15 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 }
 
 :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) .text-red-400 { color:#ffc1c7; }
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"])[data-cg-app-theme="pure"] .text-red-400 { color:#9d2333; }
 @media (forced-colors:active) {
   :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) {
     --cg-app-material-fill:Canvas; --cg-app-material-highlight:none;
     --cg-app-material-shadow:none; --cg-app-material-solid:Canvas;
+    color-scheme:light dark;
+    --cg-app-ink:CanvasText !important;
+    --cg-app-accent:Highlight !important;
+    --cg-app-accent-ink:HighlightText !important;
+    --cg-app-border:ButtonText !important;
     --cg-app-muted:CanvasText !important;
   }
 }
@@ -1406,8 +1404,6 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 [data-team-files="v1"] input::placeholder { color: var(--color-text-muted); opacity: 1; }
 [data-team-files="v1"] .team-document-plan-icon { color: #7dd3fc; }
 [data-team-files="v1"] .team-document-shot-icon { color: #c4b5fd; }
-html[data-cg-app-theme="pure"] [data-team-files="v1"] .team-document-plan-icon { color: #0369a1; }
-html[data-cg-app-theme="pure"] [data-team-files="v1"] .team-document-shot-icon { color: #6d28d9; }
 @media (forced-colors: active) {
   [data-team-files="v1"] :is(.team-document-plan-icon,.team-document-shot-icon) { color: CanvasText; }
 }

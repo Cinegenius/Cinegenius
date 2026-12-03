@@ -14169,7 +14169,8 @@
     "deleteTeam": "Permanently delete team",
     "deleteTeamWarning": "The team, including all chats, files and subfolders, will be permanently deleted for everyone. Your private originals in “Mine” will remain.",
     "deleteTeamComplete": "The team has been permanently deleted. Your private originals in “Mine” remain.",
-    "deleteTeamScope": "{files} files, {folders} folders and {versions} file versions."
+    "deleteTeamScope": "{files} files, {folders} folders and {versions} file versions.",
+    "teamName": "Team name"
   },
   "WorkMail": {
     "title": "Mail in Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Editable · Revision {version}",
     "emptySearch": "No matching folders or files.",
     "floorplan": "Floor plan",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Floor plans",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Call sheets"
+    },
+    "ownFolders": "Own folders",
+    "otherFolders": "Other folders"
   },
   "AccountErasure": {
     "title": "Delete account",

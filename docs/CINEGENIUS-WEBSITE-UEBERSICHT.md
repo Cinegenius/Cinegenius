@@ -1,3 +1,9 @@
+## Teamaufbau und dunkle App-Flächen · 3. Dezember 2026 · unveröffentlichter Nachfolger
+
+Nach bestätigter Teamcollage und direkter Vorgabe dunkler App-Flächen: Dateien zuerst im dokumentfähigen nativen Teamhost, vier echte Werkzeugordner, eigene und weitere Ordner, getrennte Zahnradeinstellungen mit aktueller Adminprüfung für den Teamnamen. Bestehende Ordner-IDs/Eigennamen und alter Systemschlüsselvertrag bleiben erhalten; einmalige neue Ordner werden nach Löschung nicht wieder angelegt. Neue Layoutmigration und Flags bleiben unaktiviert. Profilmenü und Dialoge sind opak dunkel; gewöhnliche Website-Themes bleiben erhalten.
+
+23 lokale SQL-/Löschfälle, 91 gezielte UI-/Client-/HTTP-Fälle, 36 finale Team-Browserkonfigurationen mit 2157 unveränderten Eingaben und acht Profilmenükonfigurationen bestanden; echte Anmeldung/Cloud/iPhone weiterhin offen. Keine Veröffentlichung oder native Installation. Native R1 nur unabhängig auf vollständigen Transfer/Hashes geprüft. Profilmenüdescriptor und Foreground-Kontofehler bleiben getrennte Nachfolger beim Server/Mac-Root. [Vertrag, Darstellung, Nachweise und Grenzen](app-team-layout-20261203.md).
+
 ## Firmenübersicht und Einrichtungsstatus · 3. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell live“ und „Ja, ebenfalls live stellen“ veröffentlicht: Runtime `51fe2940` / Deployment `dpl_4NYgtvEMgCKKzUMjCUZSXQ2FMkYw`, READY auf beiden .co-Adressen. Größere zentrierte Logos ausschließlich in der allgemeinen Firmenübersicht, mit unverändertem bisherigen Hintergrundbild einschließlich Ausschnitt, Abdunklung und Bildhinweis. Vorhandene Logo-Unterlagen, Originalfarben, Filter und Navigation erhalten; Ladeplatzhalter angepasst. Firmenprofile, Startseiten-Partner, Smart und native Quellen bleiben unverändert.

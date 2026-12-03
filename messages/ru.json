@@ -14169,7 +14169,8 @@
     "deleteTeam": "Удалить команду навсегда",
     "deleteTeamWarning": "Команда со всеми чатами, файлами и вложенными папками будет навсегда удалена для всех. Ваши личные оригиналы в разделе «Моё» сохранятся.",
     "deleteTeamComplete": "Команда удалена навсегда. Ваши личные оригиналы сохранены.",
-    "deleteTeamScope": "Файлов: {files}, папок: {folders}, версий файлов: {versions}."
+    "deleteTeamScope": "Файлов: {files}, папок: {folders}, версий файлов: {versions}.",
+    "teamName": "Название команды"
   },
   "WorkMail": {
     "title": "Почта в Work",
@@ -14703,7 +14704,15 @@
     "editableRevision": "Можно редактировать · Редакция {version}",
     "emptySearch": "Подходящих папок или файлов нет.",
     "floorplan": "План помещения",
-    "shotmaker": "Shotmaker"
+    "shotmaker": "Shotmaker",
+    "toolFolders": {
+      "plans": "Планы помещений",
+      "shotmaker": "Shotmaker",
+      "continuity": "Continuity",
+      "dispos": "Вызывные листы"
+    },
+    "ownFolders": "Свои папки",
+    "otherFolders": "Другие папки"
   },
   "AccountErasure": {
     "title": "Удалить аккаунт",
