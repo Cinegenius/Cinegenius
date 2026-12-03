@@ -1,6 +1,6 @@
-# Länderadministration · Auftrag und Kandidat · 3. Dezember 2026
+# Länderadministration · Veröffentlichung · 3. Dezember 2026
 
-Status: geprüfter Kandidat, nicht veröffentlicht. Ausgangspunkt `c94c5699`, freigegebene Collage unter `laender-admin-collage-2026-12-03`. Die Collage enthält ausschließlich Beispieldaten; daraus wurden keine Rechte, Länder oder Profile angelegt.
+Status: veröffentlicht und nachgeprüft, Runtime `9ce5bb8e` / Deployment `dpl_678mpC5g71q9gBRFEkA2iuyqGyXp`. Ausgangspunkt `c94c5699`, freigegebene Collage unter `laender-admin-collage-2026-12-03`. Die Collage enthält ausschließlich Beispieldaten; daraus wurden keine Rechte, Länder oder Profile angelegt.
 
 Markus bestätigt: Länderleitungen übernehmen die täglichen Adminaufgaben ihres zugewiesenen Landes, insbesondere Profilprüfung, offene Einrichtungen und Verifizierung. Hauptadmins behalten den Gesamtzugriff und die Rechteverwaltung. Rollen bleiben nach Bereich getrennt; vorhandene Prüfberechtigungen werden nicht automatisch erweitert.
 
@@ -16,7 +16,7 @@ Markus bestätigt: Länderleitungen übernehmen die täglichen Adminaufgaben ihr
 - Hauptadmin bleibt zuständig für Rechte, globale Einstellungen, Dienstzugänge und kontoübergreifende Eingriffe.
 - Alle 17 Sprachen, mobile Bedienung, Tastatur, Lade-/Fehlerfälle, Kontowechsel, widerrufene Rechte und bestehende Serviceabläufe prüfen.
 
-Keine produktiven Rechte-/Bestandsänderungen, keine Kundenmail, keine Appinstallation und kein Livegang allein aus dieser Umsetzung. Der tatsächliche Umfang und die Nachweisgrenzen sind nachfolgend getrennt festgehalten.
+Die Veröffentlichung erfolgt nach dem gesonderten ausdrücklichen „schalte live“. Keine produktiven Rechte-/Fallzuweisungen, Kundenmail oder Appinstallation. Der tatsächliche Umfang und die Nachweisgrenzen sind nachfolgend getrennt festgehalten.
 
 ## Umgesetzter Bedienweg
 
@@ -55,4 +55,14 @@ Die unabhängige Prüfung fand im ersten Kandidaten eine zu breite Projektrückg
 
 Prüfartefakte liegen unter `/srv/cinegenius/handoffs/20261203-country-admin/`: `tests-v3-final.log`, `tests-erasure-scope.log`, `browser-results/`, `browser-safety.log`, `design-final.log`, `lint-ui.log`, `lint-erasure.log` und der konfigurierte Abschlussbau `build.safe.json`/`build.log`. Der frühere erfolgreiche v2-Bau ist separat als `v2-build.safe.json` aufbewahrt; ein später wegen der weiteren Korrektur abgebrochener Zwischenlauf ist kein Abnahmenachweis.
 
-Vor Veröffentlichung muss die gezielte Migration `20261203144831_country_admin_workspace.sql` vor dem abhängigen Webstand angewandt und auf Daten-/Rechteerhalt nachgelesen werden. Bestehende Länderrechte werden nicht pauschal erweitert, keine produktiven Rechte vergeben und keine vorhandenen Fälle automatisch freigegeben. Die Umsetzung ist noch nicht veröffentlicht; echte angemeldete Freigabe-/Supportabläufe bleiben nach dem Livegang gesondert zu prüfen. Es wurden keine Kundenmitteilungen, Provideraufrufe zur Bilderzeugung oder nativen Änderungen ausgelöst.
+## Tatsächliche Veröffentlichung und Nachprüfung
+
+Nach Markus’ „schalte live“ veröffentlicht: Runtime `9ce5bb8e` / Deployment `dpl_678mpC5g71q9gBRFEkA2iuyqGyXp`, READY auf www/apex und geprüft am 03.12.2026, 16:47 Uhr MEZ. `/services/admin` bietet Länderleitungen die täglichen Profil-/Verifizierungs-/Firmen-/Inserats-/Projekt-/News-/Community-/Meldungs-/Supportaufgaben gemäß expliziten Landes- und Bereichsrechten. Hauptadmins behalten alle Länder, unbekannte Zuordnungen und die Rechteverwaltung. Bestehende Rechte werden nicht automatisch erweitert.
+
+Die gezielte Migration `20261203144831_country_admin_workspace.sql` ist nach vollständiger Rollbackprobe atomar angewandt und unabhängig nachgelesen. Alle 42 geprüften Bestandsbereiche einschließlich 313 Profilen, 82 Firmen, 118 Inseraten, 110 Projekten, 161 Entwürfen, 329 Gesprächen und 564 Nachrichten blieben innerhalb der Transaktion inhaltlich und bei ihren bisherigen Rechten unverändert. Drei neue private Tabellen, 20 exakte Funktionskörper (16 neu/vier gezielt ersetzt), zwölf Trigger und die leere zusätzliche Entwurfsspalte geprüft. 17 PostgREST-Gegenproben bestanden; Security-Advisors ohne neue Befunde. Die Löschbindung der neuen internen Daten ist enthalten; der getrennte künftige APP-Löschworker muss sie ausdrücklich in sein Inventar aufnehmen.
+
+295 Fachfälle, 60 lokale Komponenten-Browserkonfigurationen, 22 Designfälle, 17 Sprachkataloge, vollständiger lokaler/gehosteter Next-/TypeScript-Bau sowie 30 anonyme Live-HTTP- und 20 Live-Browserfälle in Chromium/WebKit bei 393/1280px bestanden. 1835 Baueingaben und alle 28 Umgebungsmetadaten unverändert. Beide unabhängigen Kandidatenbefunde nachgeprüft behoben. Keine Mitarbeiterrechte, Länder-/Anbieterzuordnungen oder Fälle automatisch vergeben/freigegeben, keine Kundenmail oder native Installation. Echte angemeldete Mitarbeiterentscheidungen/Supportabläufe und physische Geräteabnahme bleiben separat. Shared Shell und zentraler APP-Löschworker sind nicht Bestandteil dieser Veröffentlichung.
+
+Der erste Live-Browserlauf meldete bei raschen Seitenwechseln im WebKit-Test nachladende Clerk-Chunks und Prefetch-Anfragen als fehlgeschlagen. Vier getrennte WebKit-Gegenproben auf 393/1280px luden dieselben acht Clerk-Ressourcen jeweils ohne Fehler; die Anmeldefelder waren ohne Absenden bedienbar. Ein anschließender Versuch, auf vollständige Netzwerkruhe zu warten, lief bei Hintergrundverkehr des öffentlichen Firmenverzeichnisses ins Zeitlimit. Der abschließende vollständige Lauf prüft deshalb sichtbare Pflichtinhalte, geladenen Anmeldedienst und vollständig geladene ausführbare Ressourcen je frischem Seitenkontext. Alle 20 Fälle bestanden ohne Unterdrückung von Browserfehlern. Das spricht für den Ablauf der ersten Testfahrten; ein Produktfehler wurde damit nicht reproduziert. Keine Produktquellen wurden dafür geändert. Ursprüngliche Fehlerprotokolle und Gegenproben bleiben im Betriebsbeleg erhalten.
+
+Beleg: `/srv/cinegenius/handoffs/20261203-country-admin/production/receipt.safe.json`. Die Betriebsbelege enthalten Transaktions-/Rollbackprüfung, exakte Funktions-/Rechtenachlese, Security-Advisors-Vergleich, normalen geschützten Produktionsbau, Alias-/Umgebungsabgleich sowie HTTP-/Browserergebnisse. Der historische CLI-Migrationskatalog war nicht vorhanden und wurde nicht pauschal nachgefüllt.
