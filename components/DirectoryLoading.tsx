@@ -4,7 +4,7 @@ import DirectoryPage from "@/components/DirectoryPage";
 /** Reserve the directory's image and card geometry while results load. */
 export default function DirectoryLoading({ area }: Pick<ComponentProps<typeof DirectoryPage>, "area">) {
   const compact = area === "locations" || area === "marketplace" || area === "companies";
-  return <DirectoryPage area={area} withBackdrop={area !== "companies"}>
+  return <DirectoryPage area={area}>
     <div className="site-container pt-24 pb-8 motion-safe:animate-pulse" aria-hidden="true">
       <div className="mb-3 h-8 w-3/4 max-w-lg rounded bg-bg-secondary" />
       <div className="mb-10 h-4 w-2/3 max-w-md rounded bg-bg-secondary" />

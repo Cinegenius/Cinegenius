@@ -2,7 +2,7 @@
 
 ## Auftrag und Umfang
 
-Markus hat die Firmenübersicht-Collage vom 3. Dezember mit „collage passyt“ bestätigt. Umgesetzt wird ausschließlich die allgemeine Firmenübersicht `/companies`. Die Collage liegt unter `/home/cinegenius/.codex/visualizations/2026/12/03/company-overview/collage.png`.
+Markus hat die Firmenübersicht-Collage vom 3. Dezember mit „collage passyt“ bestätigt. Umgesetzt wird ausschließlich die allgemeine Firmenübersicht `/companies`. Nachfolgende Korrektur von Markus: „nein der hintergrund muss so bleiben ist ja unser bild“. Diese Vorgabe ersetzt ausschließlich den schlichten Hintergrund aus der Collage. Die Collage liegt unter `/home/cinegenius/.codex/visualizations/2026/12/03/company-overview/collage.png`.
 
 Der Kandidat basiert auf `origin/main` / `bff58053f32be9adb3e327c1c3f45afcba3cce67`, einschließlich des jüngsten Shots-Betriebsstands. Der ältere Kandidat `8722ed10` für Einrichtungsstatus und Verzeichnisstabilität bleibt separat auf seinem bisherigen Zweig erhalten. Keine Rücksetzung des aktuellen App-/Webstands.
 
@@ -11,11 +11,11 @@ Der Kandidat basiert auf `origin/main` / `bff58053f32be9adb3e327c1c3f45afcba3cce
 - Eigene Rasterklasse ausschließlich an der Firmenübersicht: zwei Spalten auf kleinen Displays, drei ab 768px, vier ab 1024px.
 - Zentrierte, proportional vollständig sichtbare Logos mit reservierter Fläche: 96px mobil, 108px Desktop. Vorhandene Bildquellen, MediaImage-Zugriff, Logo-Unterlagen und Originalfarben bleiben erhalten.
 - Firmenname und Ort direkt darunter; lange Ortsnamen dürfen umbrechen. Vollständige Namen bleiben im Linktext und `title` erhalten; defekte/fehlende Logos verwenden weiterhin den bestehenden beschrifteten Ersatz.
-- Die Firmenübersicht und ihr Ladezustand lassen das dekorative Hintergrundbild samt zugehörigem Bildhinweis weg. Alle anderen Verzeichnisse behalten den bisherigen Hintergrund. Keine neue Bildabfrage.
+- Die Firmenübersicht und ihr Ladezustand behalten das vorhandene `/hero-bg-v2.jpg`, seinen Ausschnitt `80% 42%`, die bisherige Abdunklung und den Bildhinweis unverändert. `DirectoryPage.tsx` und `app/companies/page.tsx` entsprechen wieder bytegleich der Basis `bff58053`; die neuen Firmenkarten und ihre Ladegeometrie bleiben erhalten.
 - Platzhalter übernehmen die Logo- und Kartenabmessungen. Der vorhandene Seitenkopf, die gemeinsame Navigation, Such-/Filter-/Sortierfunktionen und Listen-/Kartenansicht bleiben erhalten.
 - Einzelne Firmenprofile, Startseiten-Partner, Smart-Suche sowie native Quellen wurden nicht geändert. Die eingebettete App behält über ihre bestehenden CSS-Regeln ihre bisherige Logoanordnung und ihren eigenen Hintergrund.
 
-## Prüfung
+## Prüfungen des Erstkandidaten `9344446e`
 
 - 17 vorhandene Fachfälle zu öffentlicher Firmenprojektion, geografischer Auswahl, Leistungsfiltern und Logo-Unterlagen bestanden.
 - 42 Browserkonfigurationen der tatsächlichen Komponenten in Chromium/WebKit bestanden: alle 17 Sprachen bei 320px, Deutsch zusätzlich 393/1280px sowie die echte AppChrome-Hülle mit Cinema/Pure-Hoststyles. Keine horizontalen Überläufe, unerwarteten Abfragen oder Browserfehler. Echte Komponenten/Styles, kontrollierte Daten und Ports; äußere Website-Navigation und Kartenanbieter sind in diesem Komponentenlauf ersetzt.
@@ -26,6 +26,12 @@ Der Kandidat basiert auf `origin/main` / `bff58053f32be9adb3e327c1c3f45afcba3cce
 - Vollständiger konfigurierter Next-/TypeScript-Bau erfolgreich: 1.775 Baueingaben vor/nach dem Bau identisch, keine ausgelassenen Typprüfungen.
 
 Betriebsbelege: `/srv/cinegenius/handoffs/20261203-company-directory/`.
+
+## Nachprüfung der Hintergrundkorrektur
+
+Acht gezielte tatsächliche Komponenten-Browserkonfigurationen in Chromium/WebKit bestanden: Website bei 393/1280px plus AppChrome mit Cinema/Pure bei 393px. Vorhandenes Bild, Bildausschnitt, Logo-Größen, Suche, Listen-/Kartenwechsel, Fokus und Ladezustand nachgeprüft; keine Browserfehler oder unerwarteten Abfragen. 22 gemeinsame Designfälle, gezieltes Lint und Diffprüfung bestanden. Hintergrund/Firmenseite entsprechen exakt der geprüften Basis; Raster-/Logo-CSS und `CompaniesContent.tsx` sind bytegleich zum Erstkandidaten.
+
+Die Belege des Erstkandidaten bleiben historisch erhalten; sie werden nicht als neuer vollständiger Bau der Korrektur ausgewiesen. Wegen des parallel reservierten App-Bauplatzes und knappen Serverplatzes wurde kein weiterer Vollbau gestartet. Der normale vollständige Releasebau bleibt vor Veröffentlichung erforderlich. Korrekturbelege: `/srv/cinegenius/handoffs/20261203-company-directory/background-correction/`.
 
 ## Veröffentlichung und Grenzen
 

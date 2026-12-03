@@ -27,7 +27,7 @@ export default async function CompaniesPage() {
   const companies = await getDirectoryCompanies(locale);
 
   return (
-    <DirectoryPage area="companies" withBackdrop={false}>
+    <DirectoryPage area="companies">
       <PageHeader
         withBackdrop={false}
         badge={t("badge")}
