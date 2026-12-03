@@ -49,7 +49,7 @@ import {
 import { compressImage, MAX_FUNCTION_UPLOAD_BYTES } from "@/lib/compressImage";
 import { departments, getDeptLabel, getDepartmentRoleLabel, getDepartmentRoleSearchTerms, getDepartmentRoleFormLabels, taxonomyLabel } from "@/lib/departments";
 import { safeAuthRedirect } from "@/lib/auth-redirect";
-import { hasCompletedNonPersonalSetup, hasProfileBasics, shouldSkipProfileSetup } from "@/lib/profile-setup-flow";
+import { hasCompletedNonPersonalSetup, hasCompletedPersonalQuickStart, hasProfileBasics, shouldSkipProfileSetup } from "@/lib/profile-setup-flow";
 import { createOnboardingSaveQueue, isQuickStartContentSaved } from "@/lib/onboarding-save";
 import {
   buildQuickStartScreens, completedCompanyHref, createQuickStartIntentData, findQuickStartRoles, getQuickStartDepartments, getQuickStartIntroIntents,
@@ -255,9 +255,14 @@ function ProfileSetupContent() {
       setProfileExists(profile?.exists === true);
       setSavedProfile(profile?.profile ?? null);
       const profileComplete = hasProfileBasics(profile?.profile);
-      const hasInProgressDraft = !!saved?.quickStart && saved.setupComplete !== true;
+      const personalSetupComplete = !isNewRegistration && hasCompletedPersonalQuickStart(profile?.profile, saved);
+      const hasInProgressDraft = !!saved?.quickStart && saved.setupComplete !== true && !personalSetupComplete;
       setLegacySearchSetup(hasSavedSearchSetup(saved));
       setSuggestNewAvatar(!hasInProgressDraft && profile?.exists !== true);
+      if (!providerEntry && personalSetupComplete) {
+        router.replace(redirectTo || "/dashboard");
+        return;
+      }
       if (!providerEntry && saved?.setupComplete && (profileComplete || hasCompletedNonPersonalSetup(saved))) {
         router.replace(saved.intent === "search" ? (redirectTo || "/search") : (redirectTo || "/dashboard"));
         return;

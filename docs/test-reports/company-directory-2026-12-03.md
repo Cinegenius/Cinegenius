@@ -4,7 +4,7 @@
 
 Markus hat die Firmenübersicht-Collage vom 3. Dezember mit „collage passyt“ bestätigt. Umgesetzt wird ausschließlich die allgemeine Firmenübersicht `/companies`. Nachfolgende Korrektur von Markus: „nein der hintergrund muss so bleiben ist ja unser bild“. Diese Vorgabe ersetzt ausschließlich den schlichten Hintergrund aus der Collage. Die Collage liegt unter `/home/cinegenius/.codex/visualizations/2026/12/03/company-overview/collage.png`.
 
-Der Kandidat basiert auf `origin/main` / `bff58053f32be9adb3e327c1c3f45afcba3cce67`, einschließlich des jüngsten Shots-Betriebsstands. Der ältere Kandidat `8722ed10` für Einrichtungsstatus und Verzeichnisstabilität bleibt separat auf seinem bisherigen Zweig erhalten. Keine Rücksetzung des aktuellen App-/Webstands.
+Der Kandidat basiert auf `origin/main` / `bff58053f32be9adb3e327c1c3f45afcba3cce67`, einschließlich des jüngsten Shots-Betriebsstands. Der ältere Kandidat `8722ed10` bleibt auf seinem bisherigen Zweig erhalten. Nach ausdrücklicher Zusatzfreigabe wird nur seine Einrichtungsstatuskorrektur in die gemeinsame Veröffentlichung aufgenommen; Verzeichnis-/Community-Stabilisierung bleibt separat. Keine Rücksetzung des aktuellen App-/Webstands.
 
 ## Umsetzung
 
@@ -35,4 +35,8 @@ Die Belege des Erstkandidaten bleiben historisch erhalten; sie werden nicht als 
 
 ## Veröffentlichung und Grenzen
 
-Unveröffentlichter Kandidat. Eine Freigabe für diesen neuen Livegang liegt noch nicht vor. Keine Datenbankmigration, Bestandsänderung, neue KI-Verarbeitung, Kundenmail oder native Installation. Komponenten-Browserprüfungen mit kontrollierten Testdaten ersetzen keine physische iPhone-/Android-Abnahme.
+Veröffentlichung durch Markus’ „stell live“ beauftragt, einschließlich der später ausdrücklich bestätigten Einrichtungsstatuskorrektur. Noch kein Veröffentlichungsnachweis; der geschützte vollständige Produktionsbau und Liveprüfungen folgen. Keine Datenbankmigration, Bestandsänderung, neue KI-Verarbeitung, Kundenmail oder native Installation. Komponenten-Browserprüfungen mit kontrollierten Testdaten ersetzen keine physische iPhone-/Android-Abnahme.
+
+## Gemeinsamer Releaseabgleich · 3. Dezember 2026
+
+Die neun übernommenen Status-/Testdateien entsprechen bytegleich dem geprüften Kandidaten `8722ed10`. Auf aktueller Basis mit Firmenübersicht: 97 gemeinsame Fachfälle bestanden, gezieltes ESLint ohne Fehler oder neue Warnung (zwei bestehende Hook-Warnungen gegen `origin/main` abgeglichen). 22 gemeinsame Designfälle und 17 Sprachkataloge bestanden. Die vollständige gehostete Produktionsprüfung erfolgt über den geschützten Releaseweg; kein zusätzlicher lokaler Vollbau. Belege unter `/srv/cinegenius/handoffs/20261203-company-directory/setup-release-check/`.

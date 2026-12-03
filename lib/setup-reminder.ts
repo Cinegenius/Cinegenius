@@ -1,11 +1,13 @@
 import { normalizeQuickStartDraft, validateQuickStartDraft } from "./quick-start-flow";
+import { hasCompletedPersonalQuickStart } from "./profile-setup-flow";
 
 type SavedSetup = { setupComplete?: boolean; quickStart?: unknown; intent?: string; companyDraft?: unknown; profileDraft?: unknown } | null;
 export type SetupReminder = { title: string; description: string; href: string };
 
 /** One contextual reminder; optional profile enrichment never causes a reminder. */
-export function getSetupReminder(hasProfile: boolean, saved: SavedSetup): SetupReminder | null {
+export function getSetupReminder(hasProfile: boolean, saved: SavedSetup, profile?: Parameters<typeof hasCompletedPersonalQuickStart>[0]): SetupReminder | null {
   if (saved?.setupComplete) return null;
+  if (hasProfile && hasCompletedPersonalQuickStart(profile, saved)) return null;
   if (hasProfile && !saved?.quickStart) return null;
   if (saved?.quickStart) {
     const draft = normalizeQuickStartDraft(saved.quickStart);

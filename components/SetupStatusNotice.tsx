@@ -23,7 +23,7 @@ export default function SetupStatusNotice() {
       .then(async ([profile, setup]) => {
         if (!profile.ok || !setup.ok) return;
         const [profileBody, setupBody] = await Promise.all([profile.json(), setup.json()]);
-        if (active) setResolved({ userId: user.id, reminder: getSetupReminder(profileBody.exists === true, setupBody.draft), providerHref: providerProfileEntry(hasProfileBasics(profileBody.profile), setupBody.draft) });
+        if (active) setResolved({ userId: user.id, reminder: getSetupReminder(profileBody.exists === true, setupBody.draft, profileBody.profile), providerHref: providerProfileEntry(hasProfileBasics(profileBody.profile), setupBody.draft) });
       }).catch(() => { /* Unknown state must not be presented as an unpublished profile. */ });
     return () => { active = false; };
   }, [user?.id]);
