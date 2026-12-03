@@ -208,7 +208,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
                 )}
               </div>
             ) : viewMode === "grid" ? (
-              <div className="directory-cards">
+              <div className="directory-cards company-directory-grid">
                 {paginated.map((company) => <CompanyCard key={company.id} company={company} />)}
               </div>
             ) : (

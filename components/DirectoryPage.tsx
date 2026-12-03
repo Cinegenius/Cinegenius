@@ -13,14 +13,14 @@ const positions = {
   animals: "80% 42%",
 } as const;
 
-/** One shared image and darkness, with a stable crop for each public directory. */
-export default function DirectoryPage({ area, children }: { area: keyof typeof positions; children: ReactNode }) {
+/** Directories share a stable backdrop; a plain directory can omit it entirely. */
+export default function DirectoryPage({ area, children, withBackdrop = true }: { area: keyof typeof positions; children: ReactNode; withBackdrop?: boolean }) {
   const position = positions[area];
   return <div className="directory-page relative isolate min-h-screen" style={{ "--directory-image-position": position } as CSSProperties}>
-    <PageBackdrop optimizeImage image="/hero-bg-v2.jpg" imagePosition={position} imageOpacity={100} overlayClassName="absolute inset-0 bg-bg-primary/72" className="directory-page-backdrop fixed inset-0 z-[-1]" />
+    {withBackdrop && <PageBackdrop optimizeImage image="/hero-bg-v2.jpg" imagePosition={position} imageOpacity={100} overlayClassName="absolute inset-0 bg-bg-primary/72" className="directory-page-backdrop fixed inset-0 z-[-1]" />}
     {children}
-    <div className="site-container mobile-bottom-nav-clear flex justify-end">
+    {withBackdrop && <div className="site-container mobile-bottom-nav-clear flex justify-end">
       <AiDisclosureBadge source="/hero-bg-v2.jpg" subtle className="min-h-11" />
-    </div>
+    </div>}
   </div>;
 }
