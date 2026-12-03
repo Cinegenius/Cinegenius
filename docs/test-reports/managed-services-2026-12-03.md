@@ -1,6 +1,6 @@
 # Länderarbeitsplätze und betreute Angebote · 3. Dezember 2026
 
-Status: unveröffentlichter Kandidat auf `codex/managed-services-20261203`, Basis `f290d68e`. Kein Produktionsschema, keine echten Teamrechte, Anbieterakten, Angebotszuordnungen oder Kundennachrichten verändert. Keine neue KI-Verarbeitung und keine native Installation.
+Status: veröffentlicht nach Markus’ ausdrücklichem „stell live“ am 3. Dezember 2026. Runtime `36d0366e598a63051f922e44e200cc97492748f0` / Deployment `dpl_BLYbVdH9urz7yQNPan6rvXoYWVcD`. Beide .co-Adressen READY und geprüft. Keine tatsächlichen Länder-/Personalrechte, Anbieterakten oder Angebotszuordnungen angelegt; diese erfolgen bewusst im neuen Arbeitsbereich. Keine neue KI-Verarbeitung oder native Installation.
 
 ## Bestätigter Auftrag
 
@@ -37,7 +37,7 @@ Die bestehende private Formularablage wird mit aktuellen Serviceberechtigungen u
 
 ## Migration und Veröffentlichung
 
-In dieser Reihenfolge, erst nach gesonderter Freigabe und aktuellen Produktionsgegenprüfungen:
+Nach der ausdrücklichen Freigabe in dieser Reihenfolge durchgeführt, mit aktuellen Produktionsgegenprüfungen:
 
 1. `20261203102753_managed_services.sql`: additive private Service-, Anbieter-, Chat-, Anfrage- und Auditstruktur.
 2. `20261203104300_country_review_teams.sql`: Länder-Prüfrechte und die durch bestehende Moderationsfunktionen abgesicherten Entscheidungen.
@@ -62,6 +62,20 @@ Die unabhängige APP-Prüfung fand zwei bestätigte Fälle: Der alte Anfragebere
 
 Ein erster Vollbauaufruf endete vor Abschluss mit Exit 143; der eigene verwaiste TypeScript-Prozess wurde vor den Schlussänderungen beendet. Dieser Versuch gilt nicht als bestanden. Ein weiterer Versuch scheiterte wegen vollem Entwicklungsdatenträger (`ENOSPC`). Ausschließlich regenerierbare eigene Build-Caches wurden gelöscht; APP hat getrennt seine eigenen inaktiven Caches bereinigt. Quellen, historische Archive, Belege und native Artefakte blieben erhalten. Der erneute separat protokollierte Schlussbau ist vollständig bestanden, einschließlich TypeScript und Seitenerzeugung; seine 1.802 Eingaben blieben unverändert. Die Reihenfolge gleichzeitiger Sperren wurde an die bestehenden Nachrichten-/Verifizierungsfunktionen angeglichen; ein echter Mehrverbindungs-Stresstest wird nicht behauptet.
 
-Gebundene Originale und spätere Abschlussbelege liegen unter `/srv/cinegenius/handoffs/20261203-managed-services/`. Der tatsächliche Veröffentlichungsstatus bleibt unabhängig von erfolgreichen lokalen Prüfungen unveröffentlicht.
+Gebundene Originale und spätere Abschlussbelege liegen unter `/srv/cinegenius/handoffs/20261203-managed-services/`. Die tatsächliche Veröffentlichung ist durch den gesonderten Produktionsbeleg bestätigt; lokale Prüfungen allein waren dafür kein Nachweis.
 
 Lokale Datenbankprüfungen verwenden PGlite mit den echten einschlägigen historischen Migrationen und den neuen Migrationen. Browserprüfungen rendern die tatsächlichen Komponenten, die gemeinsame Gestaltung und die bestehende Entwurfsablage gegen isolierte API-/Kontofälle. Das ist kein echter Kundenzugang und keine native Geräteprüfung. Echte Clerk-Anmeldung, produktive Speicherung, zwei physische Geräte, eine produktive Kundenanfrage und tatsächliche Mailzustellung sind nicht durchgeführt oder behauptet.
+
+## Produktionsnachweis
+
+Nach Markus’ „stell live“ veröffentlicht: Runtime `36d0366e` / Deployment `dpl_BLYbVdH9urz7yQNPan6rvXoYWVcD`, READY auf beiden .co-Adressen. Location Service und Marktservice mit privaten Anbieterakten, Länderzuständigkeiten, Teamkommunikation und Länderprüfungen. Hauptadmins erhalten den Gesamtzugriff; Mitarbeitende ausschließlich zugeteilte Servicebereiche sowie gesonderte Firmen-/Profil-/Inseratsrechte zum Ansehen oder Entscheiden. Unbekannte Länder bleiben bei Hauptadmins.
+
+Die drei gezielten Migrationen sind nach vollständiger Rollbackprobe atomar angewandt und unabhängig nachgelesen. 17 Bestandsbereiche einschließlich 118 Inseraten, 82 Firmen, 313 Profilen, 329 Gesprächen, 564 Nachrichten und 1.295 Medienbeständen blieben inhaltlich und bei ihren Tabellenrechten unverändert. Zehn neue private Tabellen und 16 Funktionskörper samt Rechten/Suchpfad geprüft; bestehende Nachrichtenfunktionen einschließlich Teamprüfungen bis auf die zwei Routingergänzungen exakt erhalten. Sechs PostgREST-Proben und Security-Advisors ohne neue Befunde. Vollständiger lokaler/gehosteter Next-/TypeScript-Bau, 17 Sprachkataloge, 22 Designfälle, 54 lokale Browserkonfigurationen, 61 unabhängige Fachfälle und 40 anonyme Live-HTTP-/ 20 Live-Browserfälle bestanden. 1.803 Veröffentlichungseingaben und 26 Umgebungsmetadaten unverändert.
+
+Die konkreten Länder, Mitarbeitendenrechte und Anbieterzuordnungen werden anschließend bewusst eingerichtet; keine echten Rechte oder Supportangebote automatisch zugeordnet. Bestehende Inserate behalten IDs, URLs, Eigentümer und Bilder; alte Gespräche behalten ihren Zugriff. Keine Kundenmail oder native Installation. Echte angemeldete Mitarbeiter-/Kundenbedienung und physische Geräteabnahme bleiben separat. Beleg: `/srv/cinegenius/handoffs/20261203-managed-services/production/receipt.safe.json`.
+
+Die Veröffentlichungsstrecke bindet die sechs bereits installierten einschlägigen Funktionen und alle vorhandenen öffentlichen Funktionsmetadaten. Die zwei ergänzten Nachrichtenkörper sind außerhalb der jeweiligen Guardzeile bytegleich. Die positive Rechteprüfung verlangt jedes der vier Service-Tabellenrechte einzeln; der unabhängige Hinweis zur ANY-Semantik einer kommagetrennten Rechteprüfung wurde vor Apply behoben. Die endgültige Applyfassung `2c81d2dd222a7ce92625bbd9d7d29a0997c34dbb868eb3e16a29838052ca1e56` wurde nochmals identisch mit ROLLBACK geprüft. Das historische Migrationsregister ist nicht vorhanden und wurde nicht erfunden oder pauschal befüllt.
+
+Ein erster Rollbackversuch endete vor den Migrationen durch einen Quotingfehler im temporären Prüfsnapshot; der Fehlerbeleg ist erhalten und der Helper korrigiert. Die öffentliche Angebotsprobe verwendet die tatsächlichen ID-basierten URLs; der anfängliche reine Leseversuch nach einer nicht vorhandenen slug-Spalte änderte nichts. Beide Fehler waren Prüfhelferfehler und keine bestandenen Prüfungen.
+
+Die erste HTTP-Probe ohne Browser-Origin erhielt erwartungsgemäß 403; die endgültige Probe prüft reguläre Herkunft, Anmeldesperre sowie zusätzlich fehlende/fremde Herkunft getrennt. Erste WebKit-Durchläufe mit aufeinanderfolgenden Navigationen meldeten abgebrochene Clerk-/Übersetzungsressourcen und gelten nicht als bestanden. Die abschließenden zehn WebKit-Fälle verwenden getrennte Kontexte und warten auf vollständige Ressourcenladung; dabei null fehlgeschlagene Netzwerkanfragen und null Seitenfehler. Zehn vollständig erfolgreiche Chromium-Fälle kommen hinzu. Dies bestätigt stabile Einzelaufrufe, keinen Belastungstest für schnelle Safari-Navigation. Sämtliche Erstfehler und Schlussbelege bleiben erhalten.
