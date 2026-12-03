@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
@@ -9,6 +9,7 @@ import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { NATIVE_APP_NAV_ITEMS, nativeAppActiveArea, type NativeAppArea } from "@/lib/native-app-navigation";
 import styles from "./NativeAppBottomNav.module.css";
 import { installNativeCommunityNavigation, type NativeCommunityArea } from "@/lib/native-community-navigation";
+import { nativeSharedShellActive, nativeSharedShellServerSnapshot, requestNativeWorkspaceArea, subscribeNativeSharedShell } from "@/lib/native-workspace-shared-shell";
 
 const icons = { shots: Images, workspace: LayoutGrid, smart: Sparkles, news: Newspaper, projects: Clapperboard };
 const PREVIEW_EVENT = "cinegenius:native-navigation-preview";
@@ -30,7 +31,8 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
   label: string;
   labels: Record<NativeAppArea, string>;
 }) {
-  const active = nativeAppActiveArea(pathname);
+  const sharedShell = useSyncExternalStore(subscribeNativeSharedShell, nativeSharedShellActive, nativeSharedShellServerSnapshot);
+  const active = sharedShell ? "workspace" : nativeAppActiveArea(pathname);
   const activeIndex = NATIVE_APP_NAV_ITEMS.findIndex(item => item.id === active);
   const base = activeIndex < 0 ? 2 : activeIndex;
   const nav = useRef<HTMLElement>(null), track = useRef<HTMLDivElement>(null);
@@ -93,6 +95,7 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
   function choose(index: number, velocity: number, trusted: boolean) {
     const item = NATIVE_APP_NAV_ITEMS[index];
     if (!item || !trusted || !eligible()) { settle(baseRef.current); return; }
+    if (requestNativeWorkspaceArea(item.id)) { settle(baseRef.current); return; }
     const from = location.pathname + location.search;
     let committed = false;
     leave(() => {

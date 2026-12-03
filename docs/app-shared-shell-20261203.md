@@ -1,0 +1,50 @@
+# Gemeinsame App-Leisten für Work – Web-Anschluss
+
+Stand: 3. Dezember 2026. Unveröffentlicht auf `codex/app-shared-shell-20261203`, Basis `c94c569959b5350e3b256834adf82c9694fd4aad`. Mac führt den nativen Nachfolger aufgrund der direkten Fortsetzung „dann bau weiter“; daraus folgt keine neue Veröffentlichung oder Geräteinstallation.
+
+## Problem und Umfang
+
+Native22 ist separat installiert, seine nachgebauten Work-Leisten unterscheiden sich sichtbar von News. Der Nachfolger soll dieselbe bestehende Root-WKWebView für originale React-Leisten über dem nativen Work-Inhalt verwenden. Dieser Webanteil liefert nur den engen Dock-Anschluss. Er baut weder einen zweiten Header noch ein natives Profilmenü und greift auf keine Profilbilder oder Kontodaten zu.
+
+Zwei Funktionsdateien: `components/app/NativeAppBottomNav.tsx` und der neue Helfer `lib/native-workspace-shared-shell.ts`. Zwei Testdateien: neuer Helfertest und ergänzte tatsächliche Helferimporte im vorhandenen Gesten-Testadapter. Keine CSS-, Backend-, Sprachkatalog- oder Swiftänderung. Alle 17 Kataloge bleiben unverändert; es gibt keine neue 17-Sprachen-Bedienbehauptung.
+
+## Vertrag
+
+- Aktiv nur im HTTPS-Hauptframe, bei vorhandenem Appdarstellungsmarker, `data-cg-native-shared-shell="v1"` und callable `window.webkit.messageHandlers.cinegeniusSharedShell.postMessage`. Diese Fähigkeit ist allein Präsentation, keine Identität oder Berechtigung. SSR-Snapshot ist false.
+- Native setzt und entfernt den Marker; der Webhelfer beobachtet ihn und den Appdarstellungsmarker. Unmount entfernt nur seinen Observer. Native Handlerwechsel müssen den Marker entsprechend entwerten; ohne Marker keine Aktivierung.
+- Solange aktiv, markiert das vorhandene Dock Work. Ein vorhandener vertrauenswürdiger Dock-Bedienweg dispatcht synchron das abbrechbare Window-Ereignis `cinegenius:native-workspace-area-request`. Detail ist ausschließlich einer der fünf bestehenden Bereichsstrings; keine Objekte, URLs, Tokens oder privaten Nutztexte.
+- `preventDefault()` bedeutet nur, dass native den Wunsch übernommen hat. Ohne Übernahme laufen der bestehende Form-Verlassensschutz und Router-/Workweg unverändert. Kein neuer allgemeiner Navigationsaufruf und kein Replay-Bypass.
+- Native muss vor dem tatsächlichen Wechsel die Team-Entwurfsentscheidung und frische Quell-/Konto-/Szenen-/Generationsprüfung abschließen. Erst anschließend den Marker entfernen und den bisherigen Vier-Bereiche-Vertrag `cinegenius:native-area-navigation` wiedergeben. Web genehmigt kein Verlassen.
+- Die Root-WebView bleibt auf dem Community-Dokument. `/work/teams` und Profileinrichtung besitzen besondere AppChrome-Wege und sind kein Ersatz für diesen Root-Vertrag. Team-Inhalt bleibt getrennt. Darstellung/Geometrie sind kein Berechtigungsnachweis.
+
+## Nachweise
+
+Belegwurzel: `/srv/cinegenius/handoffs/20261203-app-shared-shell/`.
+
+| Prüfung | Tatsächlicher Umfang |
+| --- | --- |
+| Gezielte Node-Suite | 20 bestanden: Helfer, Community-Vertrag, Navigation, Gesten. `web-r1/unit.log` |
+| Browser | 96 Assertions, sechs Kombinationen Chromium/WebKit × 320/393/1280px. Original React-Dock/Helfer/CSS, simulierte native Handler/Router/Formgate. `web-r1/browser-results.json` |
+| Design | 22 bestanden, `web-r1/design.log` |
+| ESLint | Beide Produktdateien, Exit0 beobachtet |
+| TypeScript | Gesamtes Projekt, `--noEmit --incremental false`, 4GB Heap, Exit0 beobachtet. `web-r1/typecheck.log` ist bei Erfolg leer |
+| Inline-R3 | Zwei Browser bei393×852: gleiche DOM-Knoten/Geometrie/Descriptor vor Work und nach Rückkehr, geladenes Testbild, sieben Profilaktionen/sieben Palettenoptionen, keine Seitenfehler oder externen Requests |
+
+Browserfälle enthalten fünf Touch-Bereiche, Enter, horizontale Geste, vertikalen Abbruch, modal blockierten Weg, fehlende Übernahme/Handler, bestehenden blockierten Formwechsel, Markerentfernung mit altem Community-Replay, echte Browser-Zurück-Navigation sowie Unmount. Vorbereitungsfehler der Testhülle (fehlender FormDraft-Alias; WebKit ohne vorhandene Hostbibliotheken) wurden nur in der Hülle/Prozessumgebung korrigiert; keine Produktfreigabe daraus. Vorhandenes Browserumgebungsskript verwendet, keine Pakete installiert.
+
+Kein neuer vollständiger Next-Produktionsbau. TypeScript wurde nicht mit einer vorher/nachher gebundenen Gesamteingabekarte gestartet; die Schlussquellkarte ist eine abschließende Bindung, kein nachträglich erfundener vollständiger Buildnachweis. Mac muss seine native Integration mit eigenem SDK-/UIKit-/WK-Nachweis abschließen. Vor Veröffentlichung vollständiger Bau am tatsächlichen kombinierten Kandidaten und übliche saubere Hauptstand-/Projektidentitäts-/Releaseprüfungen.
+
+## Inline-Fixture für die echte Mac-WKProbe
+
+`wk-fixture-r3/fixture.html`,2297207Bytes, SHA256 `cec898c1774ae3560d10dda3ed5a1af99a98bb5bc902aca2cfa439c684307148`.
+`inputs.json` SHA256 `bc1cd07ebdfc6ef024864563c22839906a69a2311a821dcc46acccee6ad28fb5`.
+
+Alle JS/CSS/SVG-Bytes inline, CSP `connect-src none`; keine externen Ressourcen. Originale `NativeAppNavbar`, `NativeAppBottomNav`, `NativeProfileContract`, `NativeAppBackgroundPicker` und tatsächliche Hilfsmodule/CSS. Synthetisch: Identität, eigenes SVG-Bild, Router, Formgate, Inbox und Such-/Menüinhalt. Minimale Test-CSS-Grundlage statt vollständigem Produktions-AppChrome/Navbarcontroller. Realer MediaImage-/Clerk-/APIweg nicht geprüft.
+
+R1 bleibt unverändert als Vorbeleg. R2 korrigiert nur den künstlichen Avatarwrapper gemäß Produktion. R3 übernimmt zusätzlich `createRoot(document.body)` und `main.site-main.fixture-content`; Body-Direktheader und Hauptfläche sind tatsächlich selektorgetestet. Das lockert keinen nativen Produktselektor. `cgFixture.installHostStubs()` überschreibt keine vorhandenen WK-Handler. `cgFixture.patch`, `setShared`, `claim`, `blocked` und Ereignisliste dienen ausschließlich der kontrollierten Hülle. In R3 sind alle Originalmenüaktionen erhalten.
+
+`wk-fixture-r3/verification.json` und Screenshots belegen Browser-Komponentenverhalten. Sie beweisen keine echte UIKit-Umbettung, Touchweiterleitung an native Inhalte, Anmeldung, Kontowechsel, Kamera, Teamdatei oder iPhone-Bedienung.
+
+## Status und getrennte Arbeit
+
+Dieser Anschluss ist nicht veröffentlicht und wurde nicht auf ein Gerät installiert. Bestehende native Funktionen unverändert. Der zuvor veröffentlichte App-Projekt-/Profilserverstand ist getrennt belegt. Team-/Account-Löschung bleibt bis zum vollständigen Betriebs-/Anbieter-/Wiederherstellungsnachweis unaktiviert; keine Löschsperren gelockert. Nutzerentscheidung bleibt: kein Produkt-Papierkorb, kein Wiederauftauchen gelöschter Teaminhalte, private Meins-Originale erhalten. Keine Aussage über sofortige Entfernung aller Anbieterrestkopien.
