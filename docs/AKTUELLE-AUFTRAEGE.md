@@ -1,3 +1,7 @@
+## Gemeinsame App-Leisten · 3. Dezember 2026 · nativer R2 geprüft, SDK-Abschluss offen
+
+101Mac-Originale gebunden,41Deltas aus Native22 unabhängig rekonstruiert; ursprünglicher Wiederaufnahmefehler im geprüften R2-Umfang behoben.80eigene Browserfälle und98quellgebundene Mac-UIKit-Harnessassertions getrennt belegt. Kontrollierter Root/Konto/Workbody, keine echte Anmeldung/iPhoneabnahme; finaler492Eingaben-SDK-Abschluss noch offen. Keine Veröffentlichung oder Installation. [Quellen, Prüfungen und Grenzen](app-shared-shell-20261203.md).
+
 ## Gemeinsame App-Leisten für Work · 3. Dezember 2026 · Web-Anschluss vorbereitet
 
 Isolierter Nachfolger auf `c94c5699`: Das bestehende React-Dock kann bei ausdrücklich aktivierter nativer gemeinsamer Hülle Work markieren und die fünf Bereichswünsche vor dem bisherigen Verlassenweg an den nativen Gastgeber abgeben. Ohne bestätigte Übernahme bleibt der alte Ablauf erhalten. Native Team-Entwurfsprüfung und aktuelle Konto-/Quell-/Szenenbindung bleiben beim Mac; Marker vor dem bisherigen Community-Rückweg entfernen. Keine neue Identität, URL, Datenberechtigung oder zweite Leiste.
