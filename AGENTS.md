@@ -1,3 +1,7 @@
+## Account-Team-Storageprüfung · 3. Dezember 2026 · unveröffentlichte Korrektur
+
+Zwei tatsächliche SDK-Gegenfälle bestätigen den Fehler der bisherigen HEAD-Abwesenheitsprüfung. Der getrennte Nachfolger verwendet den bestehenden strikten Metadata-GET-Prüfer am unveränderten Manifestpfad. 65 gezielte Fälle und überlappende87Regressionen grün; keine echte Löschung oder Aktivierung. Unbekannte Dienstleisterfristen, dauerhafte externe Restore-Sperre und aktueller Serviceanschluss bleiben getrennte offene Voraussetzungen. [Fix, Gegenfälle und enger Folgevertrag](docs/app-erasure-closure-20261203.md).
+
 ## Gemeinsames App-Profilmenü · 3. Dezember 2026 · getrennter unveröffentlichter Nachfolger
 
 Der bestehende Appheader liefert ein enges inertes Profilmetadatum für den nativen Work-Popover: sieben feste Originalaktionen mit tatsächlichen übersetzten Labels, aktuelle Kontoanzeige und volatile UUID. Konto-/Sitzungs-/Sprach-/Anzeigewechsel entfernen die alte Revision sofort; kein Token, keine URL und keine neue Berechtigung im DTO. SSR/erste Hydration ohne Descriptor; Nutztexte gegen Script-Endtags escaped. Originale Link-/Abmeldehandler unverändert, Hintergrundauswahl weiterhin native Palette. Mac Root übernimmt getrennt den aktuell gebundenen nativen Aufruf. Keine Veröffentlichung oder Installation; Native21 unverändert. [Vertrag, Quellen und Prüfgrenzen](docs/app-profile-contract-20261203.md).

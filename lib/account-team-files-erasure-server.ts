@@ -1,5 +1,6 @@
 import 'server-only';
 import {db} from '@/lib/db';
+import {teamStorageAbsence} from './work-team-storage-absence';
 
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const ACCOUNT = /^[A-Za-z0-9_-]{3,128}$/;
@@ -96,8 +97,8 @@ export async function runAccountTeamFileErasure(context:Context):Promise<TeamFil
       const removed=await observed(()=>storage.remove(targets.map(item=>item.path)),deadline);
       if(!removed||removed.error)unavailable();
       for(const item of targets){
-        const exists=await observed(()=>storage.exists(item.path),deadline);
-        if(!exists||exists.error||exists.data!==false)unavailable();
+        const metadata=await observed(()=>storage.info(item.path),deadline);
+        if(!teamStorageAbsence(metadata))unavailable();
       }
       // All bindings come unchanged from this leased, strictly validated manifest.
       const confirmed=await rpc('confirm',{targets});

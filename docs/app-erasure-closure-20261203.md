@@ -1,0 +1,32 @@
+# Account-/Team-Löschabschluss · 3. Dezember 2026
+
+Separater unveröffentlichter Nachfolger auf `codex/app-erasure-closure-20261203`, Basis `1fd3a24a`. Keine Änderung am veröffentlichten ersten App-Teil `77864685`, keine Migration, Aktivierung oder Produktionslöschung. Zwei tatsächliche SDK-Gegenfälle waren vor der Korrektur rot. 65 gezielte Storage-/Löschfälle und der überlappende 87er Account-/Cronlauf bestehen; keine Zahlen addieren. Der vollständige TypeScript-Lauf ohne inkrementellen Cache ist bestanden; die vier gebundenen Worker-/Test-/Helper-/SDK-Eingaben sind unverändert. Originale: `/srv/cinegenius/handoffs/20261203-app-erasure-closure/`.
+
+## Folgevertrag: aktive Entfernung, offener Dienstleisterabschluss und Restore-Sperre
+
+Entwurf zur technischen Nachlese. Keine Produktionsfreigabe durch dieses Dokument; die menschliche Freigabe ist bereits vorhanden. Keine Frist erfinden, keine Sicherung des gelöschten Inhalts anlegen und keine Meins-Originale entfernen.
+
+## Nachgewiesene Fehler und feste Grenzen
+
+Die installierte Storage-SDK-Version liefert bei HEAD-Abwesenheit data=false mit Error. Der bisherige Account-Team-Worker verlangte gleichzeitig error=null und konnte deshalb keine normale Entfernung bestätigen. Zwei Tests mit dem tatsächlichen SDK und synthetischen Fetch-Antworten reproduzieren den Fehler. Der enge Nachfolger nutzt metadata GET/info am unveränderten Manifestpfad und den vorhandenen teamStorageAbsence-Prüfer. Allgemeine 400/404, Bucket-not-found, fehlende Felder, vorhandene Objekte oder Zeitüberschreitungen bestätigen nichts. Lease/Konto/Pfad/Revision/Batch/75s-Gesamtbudget und bisherige Behandlung eines unbekannten Remove-ACK bleiben erhalten. Kein echter Provideraufruf in diesen Tests.
+
+## Benötigte Trennung im Accountvertrag
+
+1. Aktiver Betrieb bleibt an aktuelle, befristete Betriebsfreigabe, aktuelle Schema-/Writerprüfung und unabhängig bestätigten Restore-Sperrbeleg gebunden. Fehlende Provider-Endfristen dürfen diese Sicherheitsbedingungen nicht ersetzen.
+2. Abschlussfähigkeit wird getrennt geführt. Nicht belegte backup/provider-Fristen bleiben NULL/unbekannt; NULL ist niemals null Tage. PostgreSQL greatest ignoriert NULL: alle bestehenden greatest-Friststellen benötigen deshalb eine ausdrückliche Vollständigkeitsprüfung.
+3. Bei unbekanntem Abschluss kann eine tatsächlich abgeschlossene aktive Bereinigung als waiting/provider_review bestehen bleiben. Keine completed-Meldung, keine Schlussmail, keine Löschung der Wiederholungssperre oder Beweismittel allein durch Zeitablauf. Bestehende wirksame Konto-/Team-Sperren bleiben erhalten.
+4. Eine später belegte Providerentscheidung gilt unter aktueller Policyrevision; längere Fristen dürfen nie verkürzt werden. Entzug/Ablauf der Abschlussfreigabe entwertet auch bereits geclaimte Schlussmeldungen. Die vollständige aktuelle Bestandsprüfung läuft vor jeder Schlussmeldung erneut.
+5. Bestehende mailActive verspricht bereits geprüfte Fristen und eine weitere Nachricht. Bei unbekannter Retention ist sie unzutreffend. Ein eigener ehrlicher Status benötigt alle17 Kataloge und getrennte Zustell-Idempotenz; die bestehende complete-Mail bleibt nur für tatsächlichen Abschluss. Keine produktiven Testmails.
+6. Alle neuen Einstellungen starten deaktiviert. Bestehende v1/native-Verträge bleiben unverändert. Admin-API, UI und SQL müssen unbekannt/0 getrennt transportieren; keine bloße SQL-Constraintlockerung.
+
+## Unabhängiger minimaler Sperrbestand
+
+Ein periodischer Export NACH Annahme reicht nicht: Zwischen Annahme und Export könnte ein alter Datenbankzustand gelöschte Texte oder Rechte wieder sichtbar machen. Der maßgebliche Bestand muss außerhalb des wiederhergestellten DB-Zustands liegen und vor einer endgültigen Annahme dauerhaft bestätigt sein.
+
+Vorbereitung bindet unveränderliche Vorgangs-ID, Typ, Konto/Team, minimalen bestätigten Umfang, Scope-/Revisionsdigest und Schema-/Writerstand. Keine Fotos, Dateiinhalte, Namen oder Chattexte im Journal. Externe Aufnahme muss dauerhaft geschrieben und unabhängig zurückgelesen sein; unbekannte Antwort hält Annahme/Abschluss offen. SQL akzeptiert anschließend nur denselben aktuellen Konto-/Sitzungs-/Admin-/Scopevertrag. Eine verwaiste Voraufnahme darf beim Restore sperren, niemals ungeprüft Inhalte endgültig löschen.
+
+Der Restoreweg bleibt standardmäßig für Leseverkehr und Worker geschlossen, bis aktuelle externe Sperren auf den alten DB-Zustand angewandt und nachgeprüft wurden. Fehlendes/veraltetes/abgeschnittenes Journal, falsche Projektidentität, Lücken, Digestabweichungen und offene Vorgänge verhindern Öffnen. Wiederholung ist idempotent; fremde Teams, Direktnachrichten und private Meins-Originale bleiben erhalten. Kein stiller Timer entsperrt. Der konkrete Transport und die unabhängige dauerhafte Ablage müssen vor Aktivierung vorhanden und getestet sein; ein lokales Musterjournal ist kein Produktionsbeleg.
+
+## Gegenproben vor Freischaltung
+
+Unbekannte Fristen; eine bekannte/eine unbekannte; explizit belegte0; längere spätere Frist; erneutes Unbekanntwerden nach Lease; Policyablauf während Cleanup/Notice; späte Writer; fehlender/alter/falscher Journal-ACK; konkurrierende Bestätigung; Timeout nach Append; verwaiste Vorbereitung; Restore aus Zustand vor Account-/Team-/Ordner-/Dateilöschung; Journal fehlt/abgeschnitten/veraltet; fremde Nutzdaten/Meins unverändert; keine Abschlussmail/Receiptlöschung ohne aktuellen vollständigen Nachweis. Servicefälle brauchen den getrennten WEB-Anschluss, insbesondere requester_id/assigned_to und fremde Conversation-Cascades.
