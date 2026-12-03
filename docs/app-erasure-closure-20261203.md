@@ -30,3 +30,17 @@ Der Restoreweg bleibt standardmäßig für Leseverkehr und Worker geschlossen, b
 ## Gegenproben vor Freischaltung
 
 Unbekannte Fristen; eine bekannte/eine unbekannte; explizit belegte0; längere spätere Frist; erneutes Unbekanntwerden nach Lease; Policyablauf während Cleanup/Notice; späte Writer; fehlender/alter/falscher Journal-ACK; konkurrierende Bestätigung; Timeout nach Append; verwaiste Vorbereitung; Restore aus Zustand vor Account-/Team-/Ordner-/Dateilöschung; Journal fehlt/abgeschnitten/veraltet; fremde Nutzdaten/Meins unverändert; keine Abschlussmail/Receiptlöschung ohne aktuellen vollständigen Nachweis. Servicefälle brauchen den getrennten WEB-Anschluss, insbesondere requester_id/assigned_to und fremde Conversation-Cascades.
+
+## Native Nachlese am eingefrorenen R5/22-Vertrag
+
+Der Mac-Owner hat den Entwurf gegen die tatsächlichen Quellen geprüft. Hier sind die beiden archivierten Verbraucher zusätzlich bytegleich an die489er-Native22-Quellmap gebunden. `WorkplaceTeamDocumentTransfer.reconcile` übergibt ausschließlich ein validiertes `deleted` an `TeamWorkTransferJournal.closedAfterDeletion`. Dieser Abschluss setzt den Jobzustand, entfernt nur seine exakt passende Remote-Bindung und gibt die private Journal-Exportkopie frei. Das ist keine Löschung des unabhängigen Meins-Originals.
+
+Daraus folgen verbindliche Implementierungsgrenzen:
+
+- Externe Intent-ID ausschließlich serverintern an vorhandenen bestätigten requestKey, kanonischen Umfang, Revision und Digest binden. Keine neuen Felder oder Zustände in die geschlossene fünfteilige Disposition-Anfrage, achtteilige Antwort oder Reconcile-v2-Hülle einführen.
+- Vor externer Aufnahme die aktuellen Rechte und den kanonischen Umfang prüfen. Sonst könnte bereits eine verwaiste unberechtigte Vorbereitung fremde Inhalte beim Restore sperren. Nach unabhängig dauerhaft bestätigter Aufnahme dieselben aktuellen Konto-/Sitzungs-/Admin-/Umfangs-/Writerbedingungen erneut prüfen.
+- Keine Datenbank- oder native Dateisystemsperre über einen externen await halten. Eine verwaiste zuvor berechtigte Aufnahme kann eng gegen Restore absichern, aber weder aktive Löschung noch eine Erfolgsanzeige erlauben.
+- HTTP202 erst nach wirklicher Datenbankannahme. Eine Voraufnahme, verlorene Antwort, aktive Sperre oder unbekannte Provider-Retention darf nie zu disposition=deleted führen. Bis zum nach unverändertem Vertrag bewiesenen ursprünglichen Purgeabschluss bleibt deleting/unresolved. Auch notCommitted darf daraus nicht abgeleitet werden.
+- Der globale Account-/Dienstleisterabschluss bleibt davon getrennt. Eine geänderte Bedeutung von deleted wäre ein neuer Vertrag und dürfte nicht durch eine bloße Zustandszuordnung verborgen werden.
+
+Weitere Pflichtgegenfälle: unberechtigte Voraufnahme, fremdes Konto, alte Sitzung, geänderter Umfang während externem Schreiben, LostACK und idempotenter gleicherKey+Digest, unbekannte Antwort, konkurrierende Bestätigung sowie Receiptbereinigung vor tatsächlichem Abschluss. Diese Ergänzung ist Quellen-/Vertragsprüfung, keine implementierte externe Journalverbindung oder Geräte-/Providerabnahme.
