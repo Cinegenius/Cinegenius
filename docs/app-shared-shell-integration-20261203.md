@@ -1,5 +1,7 @@
 # Gemeinsame App-Leisten – minimale Integration auf aktuellem Hauptstand
 
+**Aktueller Status: Webanschluss veröffentlicht, Native23-Installation hier noch nicht belegt.** Die folgenden Vorbereitungsabschnitte sind zeitgebundene Historie; der abschließende Veröffentlichungsnachtrag unten ist maßgeblich.
+
 Stand3.Dezember2026. Vorbereiteter, unveröffentlichter Kandidat auf `codex/app-shared-shell-integration-20261203`, frisch geprüfte Basis `46d03e3d66ff374966584ce099104a3c29a1e91e` nach veröffentlichtem Länderadmin-Runtime `9ce5bb8e`. Menschliche Fortsetzung und Mac-APP-Abstimmung betreffen Vorbereitung und Prüfung; kein Produktionsdeploy, kein main-Schreiben und keine Geräteinstallation.
 
 ## Enger Umfang
@@ -56,3 +58,19 @@ Der gesonderte lokale Mac-Prüfer bestätigt Signatur, Entitlements, Provisionin
 Installer-/Launcherdeltas vollständig gegen die archivierten Native22-Helfer rekonstruiert. Frische direkte Auftrags-/Home-Bestätigung, tatsächlich veröffentlichter Webanschluss, bekannte Geräteidentität, Sicherung aller sieben Ordner und Bytevergleich vor dem ersten Start bleiben erforderlich. Ausgabelabel stammen nun aus validiertem Archiv und Appleinventar. Keine Ausführung der Helfer. Der erste eigene Syntaxglob erfasste AppleDouble-Metadaten; korrigierte Prüfung verwendet ausschließlich manifestierte Nutzdateien, ursprünglicher Prüfer/Korrekturbeleg erhalten. Kein Produktdefekt.
 
 Abschluss `/srv/cinegenius/handoffs/20261203-app-shared-shell/server-native23-review-r1/receipt.safe.json`, SHA256 `7c10795a389e71b1be3d5d19b53871b45d9972990ee910d556df9ee603271ac9`: kein konkreter Bindungsblocker. Keine neue UIKit-/Browsermatrix oder Geräteaktion. Installiert zuletzt22;23-Datenerhalt, physischer Work-/News-Vergleich, Anmeldung/Cloud und manuelles VoiceOver bleiben ungeprüft. Die eine frische Freigabe-/Home-Abstimmung liegt beim Mac-Root. Webprodukt610472e6 bleibt bis zur direkten Antwort unveröffentlicht; keine zweite menschliche Nachfrage, Migration oder Aktivierung von hier.
+
+## Tatsächliche Veröffentlichung und Übergabe für Native23
+
+Nach der direkten Freigabe im Mac-Root veröffentlicht: Runtime `4da01700` / Deployment `dpl_FfzWrErpH82PzCHKxnTiZEFbmpER`, beide .co-Adressen READY und am 3. Dezember 2026 um 18:28 Europe/Berlin frisch geprüft. Genau zwei Produktdateien und zwei Tests ergänzen den ausdrücklich aktivierten Shared-Shell-Vertrag; Country-/Service-/Paging-/Profilquellen bleiben erhalten.
+
+Normaler geschützter Produktionsbau bestanden, 1837 Baueingaben unverändert, alle 28 bisherigen Umgebungsmetadaten erhalten. 22 anonyme HTTP-Fälle und vier echte Live-Browserkonfigurationen in Chromium/WebKit bei 320/393px bestanden: ausgeliefertes Dock/JS, fünf Touchwünsche mit simuliertem Nativehandler, Markerentfernung, vorhandener Profilvertrag ohne Gastidentität, dunkles Appdesign, Nachladen 24→48, Work-Rückkehr und echte Browser-Zurück-Navigation. Kein angemeldeter Cloud-/iPhone-/VoiceOver-Nachweis; die anonyme Aufnahme enthält den Analysehinweis, keine visuelle Gesamtabnahme.
+
+Keine Migration, neue Sprachschlüssel, Laufzeit-Flagänderung oder Team-/Account-Aktivierung. Native23 ist separat signiert vorbereitet; die tatsächliche Installation bleibt beim Mac und ist hier noch nicht belegt. Die ursprüngliche Live-Freigabe wurde im direkten Humanverlauf gelesen; keine zusätzliche Rückfrage.
+
+Die saubere Releasekopie `/srv/cinegenius/releases/20261118-profile-art` wurde nach frischem main/origin/Remote-Abgleich ausschließlich von46d03e3d auf den geprüften Nachfolger4da01700 vorgespult. Der bereits abgeschlossene lokale Vollbau blieb durch dieselben1837 Eingaben gültig; kein unnötiger zweiter lokaler Bau. Der normale `npm run deploy:production`-Lauf baute anschließend auf der Plattform und bestand nach121,65s. WEB bestätigte die ausschließliche APP-Veröffentlichungskoordination. Die veränderte kanonische Arbeitskopie wurde nicht angefasst.
+
+Der erste direkte Plattformabruf erhielt403; der vorhandene normale CLI-Zugang funktionierte und erneuerte den abgelaufenen Zugang. Nachfolgende Projekt-/Alias-/Umgebungsnachlese erfolgreich. Im Browserlauf bestanden zuerst beide Chromium-Konfigurationen; WebKit stoppte vor Seitenaufruf wegen des fehlenden GIO-TLS-Modulpfads. Mit dem bereits vorhandenen Modulpfad wurde ausschließlich WebKit erneut geprüft. Keine TLS-Prüfung abgeschaltet, keine Produkt-/Abhängigkeitsänderung; erste Logs und Korrekturbeleg bleiben erhalten.
+
+Der live ausgelieferte öffentliche Assetpfad `/_next/static/chunks/app/layout-aa989a97ecdd44a1.js` enthält den neuen Dockmarker, den Workspace-Bereichswunsch und den bestehenden Profilvertrag. SHA256 `5ce54829434e1233d3fe702d6b5a30ec0f1f53271d372072ee9bed89a310c094`. Quelle und echte Browserbedienung ergänzen einander; das ersetzt keine angemeldete Profilprüfung.
+
+Abschluss und maschinenlesbarer Mac-Companion unter `/srv/cinegenius/handoffs/20261203-app-shared-shell/production-r1/`: `receipt.safe.json` und `server-companion.safe.json` jeweils SHA256 `ef3d40460588dc702c48c35f1b0ea249717f28ea72b69f204a08eba2bbb85e0e`, geprüft17:28:34UTC. Der Mac hat genau diesen Beleg samt tatsächlicher Asset-URL erhalten. Dokumentationsnachfolger verändern weder diesen Runtimecommit noch das eingefrorene native23-Paket.
