@@ -1,3 +1,7 @@
+## Gemeinsame App-Leisten auf aktuellem main · 3. Dezember2026 · unveröffentlichte Vorbereitung
+
+Minimaler Port des geprüftenWebhooks `6b9a9c69` auf `46d03e3d` nach Länderadministration: zweiProduktdateien/zweiTests, keineNative-/Schema-/Flagänderung.67gezielteFälle,96Browserassertions,22Design undESLint bestanden; unabhängige Nachlese ohne konkreten Blocker und vollständiger Next-/TypeScript-Bau bestanden (250,078 s, 1837 unveränderte Baueingaben). AktuelleCountry-/Servicefunktionen erhalten, keineTeam-/Accountaktivierung, Veröffentlichung oderInstallation. [Umfang undPrüfgrenzen](app-shared-shell-integration-20261203.md).
+
 ## App-Projektseiten und Profilvertrag · 3. Dezember 2026 · veröffentlicht
 
 Runtime `77864685` / Deployment `dpl_Ab2V2XSu2AaipsjRQ5gUBj21WkL1`, beide.co-Aliase READY. Paging-Migration atomar angewandt und nachgeprüft;109 Projekte159 Mitwirkungen313 Profile93 Einstellungen sowie bisherige Rechte unverändert.26 bisherige Einstellungen erhalten, zwei Pagingparameter ergänzt.22 anonyme HTTPfälle, vier Livebrowserkonfigurationen plus vier sichtbare-Back-Nachprüfungen bestanden;2114 Produkteingaben unverändert. Native22 separat signiert vorbereitet, keine Installation von hier und keine echte Konto-/iPhoneabnahme. Team-/Accountfunktionen bleiben unaktiviert. [Veröffentlichung und Grenzen](app-server-activation-20261203.md).

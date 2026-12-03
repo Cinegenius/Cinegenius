@@ -1,3 +1,7 @@
+## Gemeinsame App-Leisten – Port nach Länderadministration
+
+Keine neue Geometrie, Farbe, Schrift, Beschriftung oder CSS.96erneuteChromium-/WebKitprüfungen bei320/393/1280px mit originalem Dock auf aktuellerBasis bestanden, darunter44pxTouchziele,Gesten/Enter,modaleSperre undechteBrowser-Zurücknavigation. Header-/Profilvertrag einschließlich17Sprachen in67gezieltenFällen mitgeprüft. NativeHost-/Router-/Formzustände imBrowser kontrolliert; keine iPhoneabnahme. [Integrationsbericht](docs/app-shared-shell-integration-20261203.md).
+
 ## Additiver Profilvertrag-Nachfolger
 
 Der getrennte Profilmetadaten-Nachfolger ändert keine sichtbare Geometrie, Farbe, Schrift oder Aktion. Vier weitere tatsächliche Chromium-/WebKit-Konfigurationen bei 320/393px prüfen den unveränderten Header und das scrollbare Originalmenü mit vollständigen Links. Das WebKit-320px-Bild im Abmelde-Ladezustand wurde angesehen: letzte Aktion erreichbar, opake Fläche, keine überlagernden fremden Texte. Der Kopf ist dort durch bewusstes Scrollen zum Abmelden oberhalb des sichtbaren Menüs; kein fehlender Profilbereich. Separater Bericht: [Profilvertrag](docs/app-profile-contract-20261203.md). Native Work-Popoverbedienung bleibt beim Mac Root offen.

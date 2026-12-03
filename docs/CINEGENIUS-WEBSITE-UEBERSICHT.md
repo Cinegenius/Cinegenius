@@ -1,3 +1,7 @@
+## Gemeinsame App-Leisten auf aktuellem main · 3. Dezember2026 · unveröffentlichte Vorbereitung
+
+Minimaler Port des geprüftenWebhooks `6b9a9c69` auf `46d03e3d` nach Länderadministration: zweiProduktdateien/zweiTests, keineNative-/Schema-/Flagänderung.67gezielteFälle,96Browserassertions,22Design undESLint bestanden; unabhängige Nachlese ohne konkreten Blocker und vollständiger Next-/TypeScript-Bau bestanden (250,078 s, 1837 unveränderte Baueingaben). AktuelleCountry-/Servicefunktionen erhalten, keineTeam-/Accountaktivierung, Veröffentlichung oderInstallation. [Umfang undPrüfgrenzen](app-shared-shell-integration-20261203.md).
+
 ## App-Projektseiten und Profilvertrag · 3. Dezember 2026 · veröffentlicht
 
 
