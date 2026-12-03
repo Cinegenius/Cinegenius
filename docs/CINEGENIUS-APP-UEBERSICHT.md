@@ -1,3 +1,7 @@
+## Native22 · 3. Dezember 2026 · Installation/Start gebunden, Work-Oberfläche nicht abgenommen
+
+25 Installationsoriginale byte-/hashgeprüft;21→22 am3.Dezember15:48Europe/Berlin perKabel.277 Dateien/sieben Ordner/14 Grundrissarchive vor Agentenstart unverändert; tatsächlicher normaler Start und Apple-Prozess bestätigt. Originales falsches Startbeleglabel21 erhalten, gesonderte22-Korrektur exakt geprüft; keine erneute Geräteaktion. Der Nutzervergleich Work/News lehnt die gemeinsame Oberfläche weiterhin ab. Keine UI-Gesamtabnahme, neue Installation oder Teamaktivierung. [Originale, Korrektur und Grenzen](app-erasure-closure-20261203.md).
+
 ## Native22 · 3. Dezember 2026 · Nutzergegenprobe am gemeinsamen App-Rahmen offen
 
 Mac meldet Installation22/normalen Start; finale Originalbelege hier noch ausstehend. Markus beanstandet Work gegenüberNews als getrennte Oberfläche (15:50Europe/Berlin). Keine physische UX-Abnahme. Statisches Startbeleglabel21 trotz tatsächlicher22-Geräteprüfung ist als Dokumentationsfehler bestätigt; Originale erhalten, separate Korrektur folgt. Native gemeinsame Hülle bleibt beim Mac; keine parallelen Server-UI-Edits oder Teamaktivierung. [Befund und Prüfgrenzen](app-erasure-closure-20261203.md).

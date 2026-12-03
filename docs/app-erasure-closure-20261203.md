@@ -45,7 +45,17 @@ Daraus folgen verbindliche Implementierungsgrenzen:
 
 Weitere Pflichtgegenfälle: unberechtigte Voraufnahme, fremdes Konto, alte Sitzung, geänderter Umfang während externem Schreiben, LostACK und idempotenter gleicherKey+Digest, unbekannte Antwort, konkurrierende Bestätigung sowie Receiptbereinigung vor tatsächlichem Abschluss. Diese Ergänzung ist Quellen-/Vertragsprüfung, keine implementierte externe Journalverbindung oder Geräte-/Providerabnahme.
 
-## Native22: Installation berichtet, gemeinsamer App-Rahmen vom Nutzer nicht abgenommen
+## Native22: Installationsabschluss unabhängig gebunden, gemeinsame Oberfläche weiterhin offen
+
+Die25 Originalpayloads des `installation-closeout-r1`-Pakets sind hier vollständig byte-/hashgeprüft, Manifest `354fa4b01d25204f3fc0b89a42e26734d8d8f599db8b36c3419489046ec0ce48`. Neun gemeinsame Vorbereitungsdateien, das tatsächlich ausgeführte Launcherskript, unveränderter Originalstartbeleg und frischer Mac-Signaturprüfer passen zur eingefrorenen Vorbereitung; der frische Signaturbeleg ändert ausschließlich seinen Zeitstempel. Menschliche Bestätigung, Quellen-/Archiv-/Runtimebindungen und zeitliche Reihenfolge sind geprüft.
+
+Installation21→22 am3.Dezember15:48:03Europe/Berlin perKabel,277 Dateien in sieben Ordnern und14 Grundrissarchive vor dem ersten Agentenstart unverändert. Normaler Start15:48:21–23 mit Apple-Bestätigung und exaktem laufenden Prozess belegt. Keine neue Geräteabfrage oder Datenneuvergleich nach Nutzungsbeginn von hier.
+
+Originalstartbeleg mit statischem Label21 bleibt erhalten. Der gesonderte korrigierte Beleg ändert nur build22 und ergänzt die transparente Herkunftskorrektur aus dem zuvor gespeicherten Appleinventar; ursprüngliche Startdaten bleiben unverändert. Der künftige Launcherpatch ändert genau dieses eine Ausgabelabel und ist nicht erneut ausgeführt worden. Private Appleinventarbytes wurden nicht übertragen; Linux behauptet keine unabhängige Apple-Kryptografie oder physische Bedienprüfung.
+
+Servernachbeleg: `/srv/cinegenius/handoffs/20261203-native22-unified-work/independent-installation-readback.safe.json`, SHA256 `f2c2d6721728983acb3f27d77d87dc01ee8c2d9e55dd56511844a8626c91014d`. Die tatsächliche Nutzergegenprobe zur gemeinsamen Work-/News-Oberfläche bleibt ausdrücklich **nicht abgenommen**. Keine neue UI-/Server-/Teamaktivierung aus diesem Installationsnachweis.
+
+## Historie: Native22 vor Eintreffen der Originale
 
 Der Mac meldet nach aktueller menschlicher Home-Bestätigung Installation22 und normalen Start mit277 unveränderten Dateien in sieben Ordnern und14 erhaltenen Grundrissarchiven. Der originale Nutzerverlauf wurde hier gelesen; die abschließenden Installationsdateien sind noch nicht übertragen. Ein statisches Startbeleglabel nennt irrtümlich21, während die tatsächlichen Geräte-/Installationswächter22 verlangen. Der Quellenbefund ist unabhängig bestätigt. Unsere frühere Rekonstruktion der Helfersubstitutionen erkannte diesen Ausgabelabelwiderspruch nicht. Ursprüngliches Skript und Beleg bleiben erhalten; der Mac liefert eine gesonderte Korrektur aus bereits erfassten Apple-Daten, ohne erneute Geräteaktion.
 
