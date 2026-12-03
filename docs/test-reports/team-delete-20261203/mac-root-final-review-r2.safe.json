@@ -1,0 +1,44 @@
+{
+  "atUTC": "2026-12-03T09:30:16.710763+00:00",
+  "commit": "ee8dd1b4569feae84680a4862e79bc57ff074a30",
+  "receiptSHA256": "463ac99719e6a39c25810e1a131dcef463ad255b0ab796397d24f77f7ddfc84c",
+  "manifestSHA256": "14b4916fc27335149e345bf4c8e30bb2eeffad3ee0033a9c260802efae2663c4",
+  "payloadCount": 102,
+  "payloadErrors": [],
+  "candidateCount": 37,
+  "candidateGitErrors": [],
+  "buildInputCount": 2126,
+  "buildInputErrors": [],
+  "canonicalCRLFNormalization": [
+    "mobile/android/gradlew.bat"
+  ],
+  "sourceDeltaSinceReviewedSnapshot": [
+    "lib/work-team-delete-db.test.mjs",
+    "supabase/migrations/20261203085421_workspace_team_permanent_delete.sql"
+  ],
+  "checks": {
+    "receiptExpected": true,
+    "manifestExpected": true,
+    "patchHash": true,
+    "patchRegenerated": true,
+    "candidateFileSet": true,
+    "buildExit": true,
+    "onlyReviewedR2Delta": true,
+    "browserUIUnchanged": true,
+    "DTOUnchanged": true,
+    "notPublished": true
+  },
+  "pass": true,
+  "review": [
+    "Initial rights/CAS/provider absence and original owner binding reviewed",
+    "R1 unbounded conversations/writer receipts and postaccept parent change reproduced by owner and addressed in reviewed R2",
+    "Owner additional chat writer evidence binding corrected",
+    "Actual WorkTeams/dialog/private draft and status-only recovery sources read"
+  ],
+  "limits": [
+    "Read-only source/artifact checks; no independent test/compiler execution on server",
+    "PGlite is single-connection; real provider and separate-session races remain outside this candidate acceptance",
+    "Synthetic browser auth/API/native host; no physical iPhone or real-account deletion",
+    "No migration/flags/production activation or real Team deletion"
+  ]
+}

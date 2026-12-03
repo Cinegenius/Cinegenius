@@ -1,0 +1,94 @@
+{
+  "status": "checked isolated candidate; not deployed or activated",
+  "branch": "codex/app-team-delete-20261203",
+  "base": "43b6a1e5f8867f5558e7436b779defb45aca0ab0",
+  "commit": "ee8dd1b4569feae84680a4862e79bc57ff074a30",
+  "changedFiles": 37,
+  "build": {
+    "exitCode": 0,
+    "seconds": 222.26,
+    "inputCount": 2126,
+    "changedInputs": []
+  },
+  "browser": {
+    "configurations": 42,
+    "binding": {
+      "originalInputs": 2126,
+      "originalChanged": [],
+      "R2ChangesOnly": [
+        "lib/work-team-delete-db.test.mjs",
+        "supabase/migrations/20261203085421_workspace_team_permanent_delete.sql"
+      ],
+      "allBrowserProductInputsByteEqual": true,
+      "rerunForSQLOnlyFollowup": false
+    },
+    "realLogin": false,
+    "realIPhone": false,
+    "realNativeJournal": false
+  },
+  "gitInputBinding": {
+    "inputs": 2126,
+    "allBoundToCommit": true,
+    "onlyCRLFNormalization": [
+      "mobile/android/gradlew.bat"
+    ]
+  },
+  "tests": {
+    "baseline": 41,
+    "newLocalDatabase": 15,
+    "newAPIAndProviderHelpers": 5,
+    "adjacentAPI": 33,
+    "regression": 48,
+    "additionalTeamHTTPChecks": 8,
+    "overlappingGroupsNotSummed": true,
+    "i18nCatalogs": 17,
+    "design": 22,
+    "lintPassed": true
+  },
+  "scope": [
+    "original uploader owns file despite versions/rename/move",
+    "active admin removes folders or complete team including chats",
+    "durable exact storage target cleanup and honest completion",
+    "minimal own upload disposition; existing reconcile v2 unchanged",
+    "private Meins/profile/direct-chat/other-team preservation",
+    "app-only explicit team deletion UI and private receipt recovery"
+  ],
+  "limits": [
+    "No production DB/storage writes, migrations, flags or deployment",
+    "No native source edit/build/install or native status correction claimed",
+    "Native disposition journal integration belongs to separately authorized Mac APP Root",
+    "Unknown/legacy writers need independently proven resolution; no invented time expiry",
+    "Selection bounded to2000 existing file/folder/upload identities and versions; whole team also2000messages/attachments/conversations/chat-writer receipts;413 beyond",
+    "PGlite single connection and synthetic browser/API/storage fixtures do not prove live provider behavior or independent-session races",
+    "Current main integration, real operational checks and separate human-authorized rollout remain required"
+  ],
+  "dispositionRouteSHA256": "5a1bb3be627edd140ae662158752138df9ef883d2abd056cb9aee409ab5f2595",
+  "patchSHA256": "51077334ae3158973c95fd07de9a92d58ba675b1fa462e00a851d8691559fe00",
+  "nativeInstalled": "1.0(21), unchanged",
+  "pushed": false,
+  "productionPublished": false,
+  "productionMigrationApplied": false,
+  "productionFlagsChanged": false,
+  "productionTeamDeleted": false,
+  "customerMessagesSent": false,
+  "previousCandidate": "850777dbd4f466bcfd48202a74188773d302bb9b",
+  "independentSourceReview": {
+    "reviewerThread": "01a1d38d-d672-7941-8033-30d87821d882",
+    "R1Findings": [
+      "unbounded conversations/chat writers",
+      "selected conversation parent could change"
+    ],
+    "ownerAdditionalFinding": "chat writer runtime timestamp not bound",
+    "reproducedBefore": {
+      "pass": 10,
+      "fail": 5
+    },
+    "after": {
+      "pass": 15,
+      "fail": 0
+    },
+    "R2DeltaSHA256": "9e0de95dd6e16041433325968c4db57f5affef484476d6aa4fc98cada53c7e2a",
+    "R2Result": "addresses all three findings; no further narrow blocker in delta",
+    "notIndependentDatabaseExecution": true
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "status": "independent caller addon source/evidence review passed",
+  "manifestSHA256": "5d100f6a3f7aee2ae37b00d4cc9c8a1f009792ed3a0969fb41d820661037ef2c",
+  "payloads": 13,
+  "inputs": 24,
+  "wholeProductInputsBoundToExisting489Map": 21,
+  "actualMethodExtractionVerified": "only private access removed and client type parameter replaced; method bodies otherwise byte-equal",
+  "originalProductSourceSHA256": "290f03e81805674622e3c2ba83383ff3eba486f5eb009c8c3b70eb8da6897a4f",
+  "reportedAssertionsBoundToActualInputsAndLog": 22,
+  "firstTestCompileFailurePreserved": true,
+  "newProductDelta": false,
+  "newSDKBuildRequired": false,
+  "scope": [
+    "deleting leaves journal unchanged and only status read",
+    "deleted raises distinct terminal result, never confirmed/no-commit",
+    "404/503 only fallback to original strict v2",
+    "401/403/409/429/500 and foreign own-reply fail without fallback",
+    "synthetic scope revocation blocks journal write",
+    "already deleted state makes no network request"
+  ],
+  "limits": [
+    "Independent source and evidence readback; not a second execution of Swift tests on Linux",
+    "Controlled client and scope, not actual WK auth, device epoch, UIKit or live provider",
+    "22 assertions overlap existing wire/journal cases; do not sum as independent scenarios",
+    "No sign/install/publish/production deletion"
+  ]
+}

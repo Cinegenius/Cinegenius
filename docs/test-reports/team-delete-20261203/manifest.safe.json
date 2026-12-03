@@ -1,0 +1,31 @@
+{
+  "sourceDirectory": "/srv/cinegenius/handoffs/20261203-team-delete",
+  "serverProductCommit": "ee8dd1b4569feae84680a4862e79bc57ff074a30",
+  "copiesUnchanged": true,
+  "files": [
+    {
+      "path": "receipt-r2.safe.json",
+      "bytes": 3564,
+      "sha256": "463ac99719e6a39c25810e1a131dcef463ad255b0ab796397d24f77f7ddfc84c"
+    },
+    {
+      "path": "mac-root-final-review-r2.safe.json",
+      "bytes": 1740,
+      "sha256": "fc5c6bd83bbf77998ac7e8eb249b95eedbd4064e73c5519db24e7ca06f550785"
+    },
+    {
+      "path": "native-peer-readback.safe.json",
+      "bytes": 2585,
+      "sha256": "079deb8f488fbf7908d03ec9eca92694ab84f9db65630cee6670d5e2284f001b"
+    },
+    {
+      "path": "native-peer-caller-readback.safe.json",
+      "bytes": 1376,
+      "sha256": "02c9f09aba560b92733809aead28ef779d13efd01373c0f7ae21593068b440be"
+    }
+  ],
+  "limits": [
+    "Metadata and peer evidence only; full frozen source and test packages retained in sourceDirectory",
+    "No publication, production migration, flag change or device installation"
+  ]
+}

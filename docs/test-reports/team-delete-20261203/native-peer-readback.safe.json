@@ -1,0 +1,54 @@
+{
+  "status": "independent source and evidence review passed; no new narrow blocker",
+  "packageManifestSHA256": "116107add83adfcdfe162df1e6018aa7948869744d9e67a647d985179773d92a",
+  "payloads": 94,
+  "baseAndCandidateMapCounts": [
+    489,
+    489
+  ],
+  "wholeChangedFilesReadAndBound": 37,
+  "unchangedMapEntries": 452,
+  "wholeUnchanged452FilesNotSuppliedSeparately": true,
+  "swiftChanges": [
+    "mobile/ios/App/App/RoomScanner/WorkplaceTeamDocumentTransfer.swift",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkTransferJournal.swift"
+  ],
+  "languageResourcesOnlyTwoAdditions": 35,
+  "reconstructedPatchByteEqual": true,
+  "oldV2ReconciliationByteEqual": true,
+  "frozenServerDTOByteEqual": true,
+  "testInputBindings": {
+    "core-inputs.tar.gz": {
+      "inputs": 22,
+      "wholeProductInputsBoundTo489Map": 17,
+      "explicitTestOrScaffoldInputs": 5
+    },
+    "wire-inputs.tar.gz": {
+      "inputs": 23,
+      "wholeProductInputsBoundTo489Map": 21,
+      "explicitTestOrScaffoldInputs": 2
+    }
+  },
+  "coreTestsReportedAndLogBound": 42,
+  "wireChecksReportedAndLogBound": 105,
+  "sdkLogAndInputMapBound": true,
+  "reviewedBehavior": [
+    "current own account/team/request/upload exact reply binding",
+    "new deleted terminal state separate from no-commit",
+    "legacy v1 reads unchanged; feature required when new state first stored",
+    "current authorization and exact job CAS required to persist deletion",
+    "exact old version binding removed; newer version retained",
+    "only immutable transport derivative is released; private originals untouched by new path",
+    "actual reconcile method uses fixed additive endpoint then existing strict v2 only for unresolved/unavailable",
+    "deleting returns without journal mutation; deleted prevents resume/recovery upload within same action"
+  ],
+  "limits": [
+    "No Swift tests rerun on Linux; independent readback of actual Mac logs, inputs and source",
+    "42 Core and105 Wire groups overlap; no summed test count",
+    "No actual UIKit caller execution, live network/storage, real account or physical iPhone proof here",
+    "The entry point checks unresolved jobs; this is not a background refresh of every historically confirmed upload",
+    "Root is preparing a separate controlled caller harness; not included in this frozen94-payload packet",
+    "SDK result contains inherited Meins wording in limits; exact37-file patch and this record define actual disposition scope",
+    "No signing, native installation, server migration, flag change, production deletion or publication"
+  ]
+}
