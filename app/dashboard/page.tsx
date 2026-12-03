@@ -20,6 +20,7 @@ import PrivateLocationEditor from "@/components/PrivateLocationEditor";
 import PlaceField from "@/components/PlaceField";
 import ContentUsageNotice from "@/components/ContentUsageNotice";
 import DashboardDate from "@/components/DashboardDate";
+import ServiceWorkspaceEntry from "@/components/services/ServiceWorkspaceEntry";
 import ListingFreshnessSummary, { type ListingFreshnessPreview } from "@/components/ListingFreshnessSummary";
 import { useTranslations, useLocale } from "next-intl";
 import OfferModerationStatus from "@/components/OfferModerationStatus";
@@ -646,6 +647,7 @@ function DashboardContent() {
               {(inbox.status === "error" || inbox.status === "expired") && <Link href="/messages" className="flex min-h-11 flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text-secondary"><span>{uiText("nav.messages")}</span><span>{uiText("common.unavailable")}</span></Link>}
               {incomingError && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text-secondary"><span>{uiText("nav.bookings")}: {uiText("common.unavailable")}</span><button type="button" onClick={() => setIncomingReload(value => value + 1)} className="min-h-11 rounded-lg border border-border px-3 text-text-primary">{uiText("PrivacySettings.retry")}</button></div>}
               <SetupStatusNotice />
+              <ServiceWorkspaceEntry />
               <PersonalAreaHome />
             </div>
           )}

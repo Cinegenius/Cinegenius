@@ -19,7 +19,7 @@ import {nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWor
 export default function AppChrome({ children, initialIsSignedIn, initialAdminUserId = null }: { children: ReactNode; initialIsSignedIn: boolean; initialAdminUserId?: string | null }) {
   const pathname = usePathname();
   const nativeAppearance = useNativeAppAppearance();
-  const adminArea = pathname === "/admin" || pathname.startsWith("/admin/");
+  const adminArea = pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/services" || pathname.startsWith("/services/");
   const guidedSetup = pathname.startsWith("/profile-setup");
   const teamContainer=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer)&&pathname==="/work/teams";
   useLayoutEffect(()=>{

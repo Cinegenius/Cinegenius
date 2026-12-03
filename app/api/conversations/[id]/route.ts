@@ -1,3 +1,4 @@
+import { serviceConversationName } from "@/lib/managed-services-server";
 import { scheduleNativePushAfterCommit } from "@/lib/native-push-worker";
 import {attachMessageFiles} from "@/lib/message-attachment-server";
 import {attachmentIds} from "@/lib/message-attachments";
@@ -102,6 +103,7 @@ export async function GET(
     avatar_url: profiles.get(member.user_id)?.avatar_url ?? null,
   }));
 
+  const officialName = conversation.kind === "support" ? await serviceConversationName(id) : SUPPORT_NAME;
   let messages;
   if (conversation.kind === "group") {
     messages = page.map((message) => ({
@@ -119,7 +121,7 @@ export async function GET(
     if (conversation.kind === "support") {
       messages = messages.map((message) => ({
         ...message,
-        senderName: message.sender_id === SUPPORT_ACTOR_ID ? SUPPORT_NAME : tResponse("Messaging.you"),
+        senderName: message.sender_id === SUPPORT_ACTOR_ID ? officialName : tResponse("Messaging.you"),
         senderAvatar: message.sender_id === SUPPORT_ACTOR_ID ? SUPPORT_AVATAR_URL : null,
       }));
     }
@@ -136,7 +138,7 @@ export async function GET(
         otherName: members.find(member => member.user_id !== userId)?.display_name ?? tResponse("Messaging.unknown"),
         otherAvatar: members.find(member => member.user_id !== userId)?.avatar_url ?? null,
       } : {}),
-      ...(conversation.kind === "support" ? { otherName: SUPPORT_NAME, otherAvatar: SUPPORT_AVATAR_URL } : {}),
+      ...(conversation.kind === "support" ? { otherName: officialName, otherAvatar: SUPPORT_AVATAR_URL } : {}),
       members,
       memberCount: members.length,
       isAdmin: members.some((member) => member.user_id === userId && member.role === "admin"),

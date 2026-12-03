@@ -17,9 +17,11 @@ type Props = {
   listingType: "creator" | "location" | "vehicle" | "prop" | "job" | "animal";
   ownerId: string;
   ownerName: string;
+  serviceScope?: string;
+  serviceDates?: string;
 };
 
-export function InquiryFormContent({ listingId, listingTitle, listingType, ownerId, ownerName }: Props) {
+export function InquiryFormContent({ listingId, listingTitle, listingType, ownerId, ownerName, serviceScope, serviceDates }: Props) {
   const uiText = useTranslations();
   const uiOptionLabels: Record<string, string> = {
     "Spielfilm": uiText("Ui.text_031b1c1fc4b241"),
@@ -56,8 +58,9 @@ export function InquiryFormContent({ listingId, listingTitle, listingType, owner
   const [sentConversation, setSentConversation] = useState("");
   const pending = useRef(false), owner = useRef(user?.id);
   useLayoutEffect(() => { owner.current = user?.id; return () => { owner.current = undefined; }; }, [user?.id]);
-  const destination = `inquiry:${listingId}:${ownerId}`;
+  const destination = serviceScope ? `service:${serviceScope}:inquiry:${listingId}` : `inquiry:${listingId}:${ownerId}`;
   const draft = useFormDraft({ formKey: destination, value: { destination, projectTitle, projectType, message, attempt },
+    endpoint: serviceScope ? '/api/managed-services/drafts' : '/api/form-drafts',
     enabled: isLoaded && !!user && step === "form", busy: posting,
     restore: saved => {
       if (saved.destination !== destination) { setError(uiText("MessagingBackend.saveError")); return; }
@@ -67,7 +70,7 @@ export function InquiryFormContent({ listingId, listingTitle, listingType, owner
       setAttempt(restoredSendAttempt(saved.attempt));
     },
   });
-  const firstName = ownerName.split(" ")[0];
+  const firstName = serviceScope ? ownerName : ownerName.split(" ")[0];
   const fieldPrefix = `inquiry-${listingType}-${listingId}`;
   const canSubmit = (isMarketplace || projectTitle.trim().length >= 2) && message.trim().length >= 10;
 
@@ -83,20 +86,22 @@ export function InquiryFormContent({ listingId, listingTitle, listingType, owner
       ...(!isMarketplace || projectTitle.trim() ? [uiText("Ui.text_8d608163879370", { value1: String(projectTitle) })] : []),
       ...(!isMarketplace || projectType ? [uiText("Ui.text_a1d9fa86c76302", { value1: String(uiOptionLabels[projectType] ?? projectType) })] : []),
       ...(!isMarketplace || projectTitle.trim() || projectType ? [""] : []),
+      ...(serviceScope && serviceDates ? [uiText("ManagedServices.period",{dates:serviceDates})] : []),
       message.trim(),
     ].join("\n");
 
-    const prepared = prepareMessageSend(attempt, JSON.stringify({ destination, projectTitle, projectType, message }), body);
+    const prepared = prepareMessageSend(attempt, JSON.stringify({ destination, projectTitle, projectType, message, serviceDates }), body);
     try {
       if (prepared !== attempt) flushSync(() => setAttempt(prepared));
       if (!await draft.flush()) throw new Error(uiText("MessagingBackend.saveError"));
       if (owner.current !== accountId) return;
       setPosting(true);
-      const res = await fetch("/api/conversations", {
+      const res = await fetch(serviceScope ? "/api/managed-services/inquiries" : "/api/conversations", {
         method: "POST", signal: AbortSignal.timeout(20_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           listing_id: listingId,
+          ...(serviceScope ? {scope_id:serviceScope} : {}),
           listing_title: listingTitle,
           listing_type: listingType,
           receiver_id: ownerId,
@@ -251,5 +256,5 @@ export function InquiryFormContent({ listingId, listingTitle, listingType, owner
 }
 
 export default function InquiryForm(props: Props) {
-  return <InquiryFormContent key={`${props.ownerId}:${props.listingId}`} {...props} />;
+  return <div id={`service-inquiry-${props.listingId}`} className="scroll-mt-24"><InquiryFormContent key={`${props.ownerId}:${props.listingId}:${props.serviceScope ?? ''}`} {...props} /></div>;
 }

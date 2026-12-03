@@ -6,7 +6,7 @@ import { createFormDraftQueue, draftContentFingerprint, draftFingerprint, mergeF
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 
 export type FormDraftStatus = "loading" | "idle" | "pending" | "saving" | "saved" | "error";
-type Options<T> = { formKey: string; value: T; restore: (value: T) => void; ready?: boolean; enabled?: boolean; busy?: boolean };
+type Options<T> = { formKey: string; value: T; restore: (value: T) => void; ready?: boolean; enabled?: boolean; busy?: boolean; endpoint?: '/api/form-drafts' | '/api/managed-services/drafts' };
 
 async function request(url: string, options?: RequestInit) {
   const response = await fetch(url, { ...options, cache: "no-store", signal: AbortSignal.timeout(12_000) });
@@ -16,7 +16,7 @@ async function request(url: string, options?: RequestInit) {
 }
 
 /** Account-scoped private recovery. Never calls any publication endpoint. */
-export function useFormDraft<T extends Record<string, unknown>>({ formKey, value, restore, ready = true, enabled = true, busy = false }: Options<T>) {
+export function useFormDraft<T extends Record<string, unknown>>({ formKey, value, restore, ready = true, enabled = true, busy = false, endpoint = '/api/form-drafts' }: Options<T>) {
   const { userId, isLoaded } = useAuth();
   const { register, notify } = useFormNavigation();
   const id = useRef(Symbol("form-draft"));
@@ -62,11 +62,11 @@ export function useFormDraft<T extends Record<string, unknown>>({ formKey, value
       // A detached controller may finish its original owner's request, but is
       // never reused by a different session or form.
       if (!active && snapshot !== null) throw new Error("session_changed");
-      const result = await request("/api/form-drafts", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: ownKey, data: snapshot, revision, account: ownUser }) });
+      const result = await request(endpoint, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: ownKey, data: snapshot, revision, account: ownUser }) });
       return { revision: result.revision, data: snapshot };
     });
     queue.current = q;
-    void request(`/api/form-drafts?key=${encodeURIComponent(formKey)}`, { headers: { "X-Draft-Account": ownUser } }).then(result => {
+    void request(`${endpoint}?key=${encodeURIComponent(formKey)}`, { headers: { "X-Draft-Account": ownUser } }).then(result => {
       if (!active || stopped.current || ownUser !== userId) return;
       const restored = result.data;
       // Do not overwrite input made while a slow draft read was in flight.
@@ -88,7 +88,7 @@ export function useFormDraft<T extends Record<string, unknown>>({ formKey, value
     return () => {
       active = false; stopped.current = true; if (timer.current) clearTimeout(timer.current);
     };
-  }, [formKey, userId, isLoaded, ready, enabled, owner, loadAttempt]);
+  }, [formKey, userId, isLoaded, ready, enabled, owner, loadAttempt, endpoint]);
 
   const unsafe = useCallback(() => !!owner && enabled && ready && !stopped.current
     && (latest.current.busy || (loadedOwner.current !== owner

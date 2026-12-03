@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { canViewProfile } from "@/lib/trust";
 
 export type ListingProvider = {
+  service?: {id: string; key: "location" | "market"; country: string};
   responsible?: PublicResponsiblePerson | null;
   kind: "person" | "company" | "unassigned";
   name: string;

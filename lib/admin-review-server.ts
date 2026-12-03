@@ -1,7 +1,8 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, requireAuth } from "@/lib/auth";
+import { isConfiguredAdmin } from '@/lib/admin-policy';
 import { db } from "@/lib/db";
 import { REVIEW_SOURCES, reviewFields, reviewImages, reviewKind, reviewObject, reviewPath, type AdminReview, type ReviewRecord } from "@/lib/admin-review";
 import { listingDetailPath } from "@/lib/listing-routes";
@@ -25,18 +26,25 @@ async function recordFrom(table: string, key: string, id: string): Promise<Revie
 }
 
 /** Internal data stays server-side; every caller, including media, is checked again. */
-export async function loadReviewSource(rawKind: string, id: string) {
-  const admin = await requireAdmin();
+export async function loadReviewSource(rawKind: string, id: string, countryReview = false) {
+  const admin = await (countryReview ? requireAuth() : requireAdmin());
   if (admin instanceof NextResponse) throw new ReviewError("forbidden", admin.status);
   const kind = reviewKind(rawKind);
   if (!kind || !id || id.length > 160 || (kind !== "profile" && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))) throw new ReviewError("notFound", 404);
   const source = REVIEW_SOURCES[kind];
-  const record = await recordFrom(source.table, source.key, id);
+  let record: ReviewRecord | null;
+  let countryRequest: ReviewRecord | null = null;
+  let canDecide = !countryReview;
+  if (countryReview) {
+    const result = await db.rpc('service_review_source', {p_actor:admin.userId,p_admin:isConfiguredAdmin(admin.userId,process.env.ADMIN_USER_IDS),p_kind:kind,p_id:id,p_decide:false});
+    if (result.error) throw new ReviewError(result.error.code==='42501'?'forbidden':'loadError',result.error.code==='42501'?403:503);
+    record=result.data?.record??null;countryRequest=result.data?.request??null;canDecide=result.data?.canDecide===true;
+  } else record = await recordFrom(source.table, source.key, id);
   if (!record) throw new ReviewError("notFound", 404);
-  return { admin, kind, id: String(record[source.key]), record, images: reviewImages(kind, record) };
+  return { admin, kind, id: String(record[source.key]), record, images: reviewImages(kind, record), countryReview, countryRequest, canDecide };
 }
-export async function loadAdminReview(rawKind: string, rawId: string) {
-  const { admin, kind, id, record, images } = await loadReviewSource(rawKind, rawId);
+export async function loadAdminReview(rawKind: string, rawId: string, countryReview = false) {
+  const { admin, kind, id, record, images, countryRequest, canDecide } = await loadReviewSource(rawKind, rawId, countryReview);
   const companyId = text(record.company_id);
   const providerCompany = companyId ? await recordFrom("companies", "id", companyId) : kind === "company" ? record : null;
   const userId = providerCompany ? text(providerCompany.owner_user_id)
@@ -84,22 +92,22 @@ export async function loadAdminReview(rawKind: string, rawId: string) {
   const offer = kind === "listing" || kind === "company_equipment";
   const history = offer ? await db.from("offer_moderation_events").select("event,actor_user_id,to_status,content_revision,reason,created_at").eq("offer_kind", kind).eq("offer_id", id).order("created_at", { ascending: false }).limit(30) : { data: [] };
   if ("error" in history && history.error) throw new ReviewError("loadError", 503);
-  const revision = reviewRevision({ record, providerCompany, providerProfile });
-  const base = `/api/admin/reviews/${kind}/${encodeURIComponent(id)}/media`;
+  const revision = reviewRevision({ record, providerCompany, providerProfile, ...(countryReview?{countryRequest}:{}) });
+  const base = countryReview ? `/api/managed-services/reviews/${kind}/${encodeURIComponent(rawId)}/media` : `/api/admin/reviews/${kind}/${encodeURIComponent(id)}/media`;
   const dto: AdminReview = {
-    kind, id, title, revision, published,
+    kind, id:countryReview?rawId:id, title, revision, published,
     createdAt: text(record.created_at), updatedAt: text(record.updated_at),
     fields: reviewFields(kind, record),
     images: images.map((reference, index) => ({ src: `${base}?index=${index}&ref=${reviewRevision(reference)}`, number: index + 1 })),
     responsible: responsibleUser ? { name: snapshot.profileName || [snapshot.firstName, snapshot.lastName].filter(Boolean).join(" ") || linkedProviderName || "", function: snapshot.function === "other" ? snapshot.customFunction : snapshot.function, userId: responsibleUser, public: snapshot.public } : null,
     provider: { name: text(providerCompany?.name) || text(providerProfile?.display_name) || (responsibleUser === userId ? text([snapshot.firstName, snapshot.lastName].filter(Boolean).join(" ")) : null), userId,
-      href: userId && providerProfile ? reviewPath("profile", userId) : null,
-      companyHref: providerCompany ? reviewPath("company", String(providerCompany.id)) : null },
+      href: !countryReview && userId && providerProfile ? reviewPath("profile", userId) : null,
+      companyHref: !countryReview && providerCompany ? reviewPath("company", String(providerCompany.id)) : null },
     technicalCreator: text(record.user_id) || text(record.created_by) || text(record.author_id) || text(record.owner_user_id),
     publicHref: kind === "company_equipment" && companySlug ? `/companies/${encodeURIComponent(companySlug)}` : publicHref,
     ...(offer ? { moderation: { status: String(record.moderation_status || (published ? "legacy_review_required" : "draft")), reason: text(record.moderation_reason), submittedAt: text(record.submitted_at), reviewedAt: text(record.reviewed_at), contentRevision: Number(record.content_revision || 1), events: (history.data ?? []).map(row => ({ event: String(row.event), actor: row.actor_user_id as string | null, status: String(row.to_status), revision: Number(row.content_revision), reason: row.reason as string | null, at: String(row.created_at) })) } } : {}),
     issues, blockingIssues, canPublish: (offer || kind === "company") && blockingIssues.length === 0,
-    support: kind === "listing" || kind === "company" || kind === "profile" ? { type: kind, id } : null,
+    support: !countryReview && (kind === "listing" || kind === "company" || kind === "profile") ? { type: kind, id } : null,
   };
-  return { admin, kind, id, record, providerCompany, providerProfile, dto, images };
+  return { admin, kind, id, record, providerCompany, providerProfile, dto, images, countryReview, countryRequest, canDecide };
 }

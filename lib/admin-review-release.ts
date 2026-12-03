@@ -8,14 +8,16 @@ import { db } from "@/lib/db";
 import { loadAdminReview, REVIEW_HEADERS, ReviewError } from "@/lib/admin-review-server";
 import { adminReviewReason } from "@/lib/admin-review";
 import { responsibleForCompany } from "@/lib/responsible-person-server";
+import { isConfiguredAdmin } from '@/lib/admin-policy';
 
-export async function releaseReviewedListing(id: string, body: Record<string, unknown>, kind: "listing" | "company_equipment" = "listing") {
+export async function releaseReviewedListing(id: string, body: Record<string, unknown>, kind: "listing" | "company_equipment" = "listing", countryReview = false) {
   const t = await getTranslations("AdminReview");
   const m = await getTranslations("OfferModeration");
   const fail = (key: string, status: number) => NextResponse.json({ error: t(key) }, { status, headers: REVIEW_HEADERS });
   try {
     // Guard runs before validation/database reads, including calls through the older endpoint.
-    const review = await loadAdminReview(kind, id);
+    const review = await loadAdminReview(kind, id, countryReview);
+    if (countryReview && !review.canDecide) return fail('forbidden',403);
     const action = body.action ?? (body.published === true ? "approve" : body.published === false ? "hide" : null);
     const reason = adminReviewReason(String(action), body.reason, t("approvalReasonDefault"));
     if (typeof body.revision !== "string" || !/^[a-f0-9]{64}$/.test(body.revision) || !["approve", "hide", "changes_requested", "reject"].includes(String(action)) || !reason) return fail("reviewRequired", 400);
@@ -36,12 +38,13 @@ export async function releaseReviewedListing(id: string, body: Record<string, un
         }));
       }
     }
-    const result = await db.rpc("offer_review_transition", {
+    const result = await db.rpc(countryReview ? 'service_review_decision' : "offer_review_transition", {
+      ...(countryReview ? {p_admin:isConfiguredAdmin(review.admin.userId,process.env.ADMIN_USER_IDS)} : {}),
       p_kind: kind, p_id: id, p_expected: listing, p_provider_company: review.providerCompany, p_provider_profile: review.providerProfile,
       p_action: action, p_actor: review.admin.userId, p_reason: reason,
       p_notification: { ...localizedNotification({ title: { key: "offerTitle" }, body: { key: "offerBody_" + ({ approve: "approved", hide: "hidden", changes_requested: "changes_requested", reject: "rejected" }[String(action)]), values: { title: review.dto.title } } }),  href: kind === "listing" ? "/dashboard?tab=listings" : "/company-dashboard" },
     });
-    if (result.error) return fail("saveError", 503);
+    if (result.error) return fail(countryReview && result.error.code === "42501" ? "forbidden" : "saveError", countryReview && result.error.code === "42501" ? 403 : 503);
     if (result.data === "stale") return fail("stale", 409);
     if (result.data === "not_submitted") return NextResponse.json({ error: m("notSubmitted") }, { status: 409, headers: REVIEW_HEADERS });
     if (result.data === "missing") return fail("notFound", 404);

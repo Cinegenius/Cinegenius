@@ -97,6 +97,7 @@ export async function POST(req: NextRequest) {
     .select("id, ref")
     .single();
 
+  if (error?.message === "service_inquiry_required") return NextResponse.json({error:tResponse("ManagedServices.useInquiry")},{status:409});
   if (error) {
     console.error("Booking insert failed", {code: error.code ?? "UNKNOWN"});
     return NextResponse.json({ error: tResponse('System.m_12b6f4e80f14') }, { status: 500 });

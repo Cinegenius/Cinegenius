@@ -1,3 +1,4 @@
+import { getServiceListingProvider } from "@/lib/managed-services-server";
 import { publicProductionDetails } from '@/lib/listing-production-details';
 import { listingCurrency } from "@/lib/currency";
 import { publicListingIds } from "@/lib/profile-privacy-server";
@@ -14,7 +15,6 @@ import { db } from "@/lib/db";
 import type { Metadata } from "next";
 import LocationDetail from "@/components/LocationDetail";
 import { fetchRatingSummaries } from "@/lib/ratings";
-import { getListingProvider } from "@/lib/listing-provider";
 import { auth } from "@clerk/nextjs/server";
 
 async function geocodeCity(city: string): Promise<{ lat: number | null; lng: number | null }> {
@@ -47,7 +47,7 @@ async function getLocation(slug: string, viewerId: string | null = null) {
 
   const [{ lat, lng }, provider, ratingMap] = await Promise.all([
     Promise.resolve(readPublicLocationArea(data.metadata)).then(area => area ?? geocodeCity(data.city ?? "")),
-    getListingProvider(data.user_id, data.company_id, viewerId, data.responsible_person),
+    getServiceListingProvider(data, viewerId),
     fetchRatingSummaries([data.id], "listing"),
   ]);
   const summary = ratingMap[data.id] ?? { rating: 0, reviews: 0, ratingOnly: 0 };

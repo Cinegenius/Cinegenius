@@ -1,3 +1,4 @@
+import { serviceConversationNames } from "@/lib/managed-services-server";
 import { scheduleNativePushAfterCommit } from "@/lib/native-push-worker";
 import {attachmentIds} from "@/lib/message-attachments";
 import { SUPPORT_ACTOR_ID, SUPPORT_AVATAR_URL, SUPPORT_NAME } from "@/lib/support-identity";
@@ -129,6 +130,7 @@ export async function GET(request: NextRequest) {
     receipts = data ?? [];
   }
 
+  const serviceNames = await serviceConversationNames((conversations ?? []).filter(c=>c.kind === "support").map(c=>c.id));
   const enriched = (conversations ?? []).map(({ conversation_members: memberships, ...conversation }) => {
     const membership = memberships.find((candidate) => candidate?.user_id === userId && candidate.left_at === null);
     const messages = (conversation.messages ?? []).filter((message) =>
@@ -167,11 +169,11 @@ export async function GET(request: NextRequest) {
         ...conversation,
         messages: applyParticipantReadReceipts(messages, receipts, userId, SUPPORT_ACTOR_ID).map((message) => ({
           ...message,
-          senderName: message.sender_id === SUPPORT_ACTOR_ID ? SUPPORT_NAME : profileMap[message.sender_id]?.display_name ?? tResponse("Messaging.you"),
+          senderName: message.sender_id === SUPPORT_ACTOR_ID ? (serviceNames.get(conversation.id) ?? SUPPORT_NAME) : profileMap[message.sender_id]?.display_name ?? tResponse("Messaging.you"),
           senderAvatar: message.sender_id === SUPPORT_ACTOR_ID ? SUPPORT_AVATAR_URL : profileMap[message.sender_id]?.avatar_url ?? null,
         })),
         unread_count: unreadCount,
-        otherName: SUPPORT_NAME,
+        otherName: serviceNames.get(conversation.id) ?? SUPPORT_NAME,
         otherAvatar: SUPPORT_AVATAR_URL,
         members: [],
         memberCount: 2,
@@ -222,6 +224,7 @@ export async function POST(req: NextRequest) {
     p_sender_id: userId, p_receiver_id: receiver_id, p_content: content, p_idempotency_key: idempotencyKey,
     p_listing_id: listing_id, p_listing_title: listing_title, p_listing_type: listing_type,
   }));
+  if (error?.message === "service_inquiry_required") return NextResponse.json({error:(await getResponseTranslations("ManagedServices"))("useInquiry")},{status:409,headers:MESSAGING_HEADERS});
   if (error) { const failure = messagingRpcFailure(error); return fail(failure.key, failure.status); }
   if (!data || !messagingUuid(data.conversationId) || !messagingUuid(data.message?.id) || typeof data.created !== "boolean") return fail("saveError", 503);
   if (data.created) scheduleNativePushAfterCommit();

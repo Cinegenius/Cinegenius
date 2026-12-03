@@ -246,7 +246,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
                 </div>
 
                 {prop.ownerId ? (
-                  <InquiryForm
+                  <InquiryForm serviceScope={prop.provider.service?.id}
                     listingId={prop.id}
                     listingTitle={prop.title}
                     listingType="prop"

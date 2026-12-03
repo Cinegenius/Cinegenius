@@ -1,5 +1,6 @@
+import { serviceConversationName } from "@/lib/managed-services-server";
 import {attachMessageFiles} from "@/lib/message-attachment-server";
-import { SUPPORT_ACTOR_ID, SUPPORT_AVATAR_URL, SUPPORT_NAME } from "@/lib/support-identity";
+import { SUPPORT_ACTOR_ID, SUPPORT_AVATAR_URL } from "@/lib/support-identity";
 import { NextRequest, NextResponse } from "next/server";
 import { clerkClient } from "@clerk/nextjs/server";
 import { db } from "@/lib/db";
@@ -20,6 +21,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     .eq("id", id).eq("kind", "support").maybeSingle();
   if (error) return NextResponse.json({ error: tResponse('System.m_046a38993569') }, { status: 500 });
   if (!thread) return NextResponse.json({ error: tResponse('System.m_0eaf1e833b5a') }, { status: 404 });
+  const officialName = await serviceConversationName(id);
   const before = request.nextUrl.searchParams.get("before");
   const beforeId = request.nextUrl.searchParams.get("before_id");
   if ((before || beforeId) && (!before || !beforeId || Number.isNaN(Date.parse(before)) || !/^[0-9a-f-]{36}$/i.test(beforeId))) {
@@ -57,7 +59,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     },
     messages: (messages ?? []).map((message) => ({
       id: message.id, content: message.content, createdAt: message.created_at, attachments:message.attachments,
-      senderName: message.sender_id === SUPPORT_ACTOR_ID ? SUPPORT_NAME : (participant?.display_name ?? "Mitglied"),
+      senderName: message.sender_id === SUPPORT_ACTOR_ID ? officialName : (participant?.display_name ?? "Mitglied"),
       senderAvatarUrl: message.sender_id === SUPPORT_ACTOR_ID ? SUPPORT_AVATAR_URL : profile?.avatar_url ?? null,
       fromSupport: message.sender_id === SUPPORT_ACTOR_ID,
       readAt: message.sender_id === SUPPORT_ACTOR_ID ? null : receiptMap.get(message.id) ?? null,
@@ -100,7 +102,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         const client = await clerkClient();
         const member = await client.users.getUser(thread.support_user_id);
         const email = member.emailAddresses[0]?.emailAddress;
-        if (email) await sendNewMessageEmail(email, SUPPORT_NAME, content, id, "en");
+        if (email) await sendNewMessageEmail(email, await serviceConversationName(id), content, id, "en");
       }
     } catch { /* stored in-app response remains authoritative */ }
   }

@@ -1,3 +1,4 @@
+import { getServiceListingProvider } from "@/lib/managed-services-server";
 import ListingProductionSummary from '@/components/ListingProductionSummary';
 import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
 import { publicListingIds } from "@/lib/profile-privacy-server";
@@ -24,7 +25,6 @@ import ReviewsSection from "@/components/ReviewsSection";
 import ReportButton from "@/components/ReportButton";
 import VehicleImageGallery from "@/components/VehicleImageGallery";
 import ListingProviderCard from "@/components/ListingProviderCard";
-import { getListingProvider } from "@/lib/listing-provider";
 import { getCompanyAccess } from "@/lib/company-access";
 
 async function getVehicle(slug: string, viewerId?: string | null) {
@@ -45,7 +45,7 @@ async function getVehicle(slug: string, viewerId?: string | null) {
       if (!ownsPersonalListing && !hasCompanyAccess) return null;
     }
 
-  const provider = await getListingProvider(data.user_id, data.company_id, viewerId ?? null, data.responsible_person);
+  const provider = await getServiceListingProvider(data, viewerId ?? null);
   const ownerName = provider.name;
 
   const rawMetadata = data.metadata && typeof data.metadata === "object" && !Array.isArray(data.metadata)
@@ -259,13 +259,13 @@ export default async function VehicleDetailPage({
                   <span className="text-text-muted text-sm">{uiText("Ui.text_2bf4c50be2aec3")}</span>
                 </div>
 
-                {vehicle.ownerId ? <Link
+                {vehicle.provider.service ? <p className="mb-3 text-sm text-text-secondary">{uiText("ManagedServices.useInquiry")}</p> : vehicle.ownerId ? <Link
                   href={`/booking/checkout?type=vehicle&id=${vehicle.id}&title=${encodeURIComponent(vehicle.title)}&price=${vehicle.dailyRate}`}
                   className="block w-full py-3.5 bg-gold text-bg-primary font-semibold text-center rounded-xl hover:bg-gold-light transition-colors flex items-center justify-center gap-2 mb-3"
                 >{uiText.rich("Ui.text_84219c9af6466b", { part1: () => (<Calendar size={16} />) })}</Link> : <p className="mb-3 rounded-lg border border-gold/30 bg-gold/10 p-3 text-xs leading-5 text-text-secondary">{uiText("Ui.text_f43ef22d799759")}</p>}
 
                 {"ownerId" in vehicle && vehicle.ownerId ? (
-                  <InquiryForm
+                  <InquiryForm serviceScope={vehicle.provider.service?.id}
                     listingId={vehicle.id}
                     listingTitle={vehicle.title}
                     listingType="vehicle"

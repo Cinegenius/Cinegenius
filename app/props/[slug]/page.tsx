@@ -1,3 +1,4 @@
+import { getServiceListingProvider } from "@/lib/managed-services-server";
 import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
 import { publicListingIds } from "@/lib/profile-privacy-server";
 import { getTranslations as getPageTranslations } from "next-intl/server";
@@ -12,7 +13,6 @@ import type { Metadata } from "next";
 import PropDetail from "@/components/PropDetail";
 import { parseProductionCredits } from "@/lib/production-credits";
 import { auth } from "@clerk/nextjs/server";
-import { getListingProvider } from "@/lib/listing-provider";
 import { getCompanyAccess } from "@/lib/company-access";
 
 async function getProp(slug: string, viewerId?: string | null) {
@@ -35,7 +35,7 @@ async function getProp(slug: string, viewerId?: string | null) {
       if (!ownsPersonalListing && !hasCompanyAccess) return null;
     }
 
-    const provider = await getListingProvider(data.user_id, data.company_id, viewerId ?? null, data.responsible_person);
+    const provider = await getServiceListingProvider(data, viewerId ?? null);
 
     const rawMetadata = data.metadata && typeof data.metadata === "object" && !Array.isArray(data.metadata)
       ? data.metadata as Record<string, unknown>

@@ -1,3 +1,4 @@
+import { serviceConversationNames } from "@/lib/managed-services-server";
 import { SUPPORT_ACTOR_ID, SUPPORT_NAME } from "@/lib/support-identity";
 import { NextRequest, NextResponse } from "next/server";
 import { clerkClient } from "@clerk/nextjs/server";
@@ -27,6 +28,7 @@ export async function GET(request: NextRequest) {
     .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
   if (error) return NextResponse.json({ error: tResponse('System.m_5cd067189f0d') }, { status: 503 });
   const rows = data ?? [];
+  const serviceNames = await serviceConversationNames(rows.map(row=>row.id));
   const userIds = [...new Set(rows.map((row) => row.support_user_id).filter((id): id is string => Boolean(id)))];
   const [{ data: profiles, error: profileError }, { data: unread, error: unreadError }] = await Promise.all([
     userIds.length
@@ -53,7 +55,7 @@ export async function GET(request: NextRequest) {
         unreadCount: unreadMap.get(thread.id) ?? 0,
         latest: latest ? {
           id: latest.id, content: latest.content, createdAt: latest.created_at,
-          senderName: latest.sender_id === SUPPORT_ACTOR_ID ? SUPPORT_NAME : (user?.display_name ?? "Mitglied"),
+          senderName: latest.sender_id === SUPPORT_ACTOR_ID ? (serviceNames.get(thread.id) ?? SUPPORT_NAME) : (user?.display_name ?? "Mitglied"),
           fromSupport: latest.sender_id === SUPPORT_ACTOR_ID,
         } : null,
       };

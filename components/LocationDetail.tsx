@@ -207,6 +207,7 @@ export default function LocationDetail({ location }: { location: Location }) {
   };
 
   const handleBook = () => {
+    if (location.provider.service) { document.getElementById(`service-inquiry-${location.id}`)?.scrollIntoView({behavior:"smooth",block:"center"}); return; }
     if (!bookingStart || !bookingEnd) return;
     router.push(
       `/booking/checkout?type=location&id=${location.id}` +
@@ -439,8 +440,8 @@ export default function LocationDetail({ location }: { location: Location }) {
               </div>
 
               <ListingProviderCard provider={location.provider} />
-              {location.ownerId ? <InquiryForm listingId={location.id} listingTitle={location.title} listingType="location"
-                ownerId={location.ownerId} ownerName={location.ownerName ?? "Anbieter"} /> : <p className="rounded-xl border border-gold/30 bg-gold/10 p-4 text-xs leading-5 text-text-secondary">{uiText("Ui.text_5a8432095e77f2")}</p>}
+              {location.ownerId ? <InquiryForm serviceScope={location.provider.service?.id} listingId={location.id} listingTitle={location.title} listingType="location"
+                serviceDates={bookingStart && bookingEnd ? `${bookingDateKey(bookingStart)} – ${bookingDateKey(bookingEnd)}` : undefined} ownerId={location.ownerId} ownerName={location.ownerName ?? "Anbieter"} /> : <p className="rounded-xl border border-gold/30 bg-gold/10 p-4 text-xs leading-5 text-text-secondary">{uiText("Ui.text_5a8432095e77f2")}</p>}
             </div>
           </div>
         </div>
