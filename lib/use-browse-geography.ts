@@ -29,7 +29,7 @@ export function useBrowseGeography(eligible = true) {
   }, [owner, sessionId, isLoaded, revision]);
   const current = isLoaded && result?.owner === owner && result.session === sessionId ? result : null;
   const preferred = enabled && eligible ? current?.place ?? null : null;
-  return { preferred, place: current?.place ?? null, enabled, setEnabled, eligible,
+  return { preferred, place: current?.place ?? null, enabled, setEnabled, eligible, ready: current !== null,
     error: current?.error ?? false, retry: () => setRevision(value => value + 1),
     key: JSON.stringify([userId ?? "guest", sessionId ?? "", preferred]) };
 }

@@ -720,7 +720,8 @@
     "unverifyAuditReason": "Ta bort verifiering",
     "colCredits": "Medverkan",
     "creditCount": "{count} {count, plural, one {insats} other {insatser}}",
-    "creditsCountHint": "Insatser registrerade på CineGenius."
+    "creditsCountHint": "Insatser registrerade på CineGenius.",
+    "showMore": "Visa fler"
   },
   "companies": {
     "badge": "Företag och tjänsteleverantörer",
