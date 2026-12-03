@@ -35,8 +35,18 @@ Die Belege des Erstkandidaten bleiben historisch erhalten; sie werden nicht als 
 
 ## Veröffentlichung und Grenzen
 
-Veröffentlichung durch Markus’ „stell live“ beauftragt, einschließlich der später ausdrücklich bestätigten Einrichtungsstatuskorrektur. Noch kein Veröffentlichungsnachweis; der geschützte vollständige Produktionsbau und Liveprüfungen folgen. Keine Datenbankmigration, Bestandsänderung, neue KI-Verarbeitung, Kundenmail oder native Installation. Komponenten-Browserprüfungen mit kontrollierten Testdaten ersetzen keine physische iPhone-/Android-Abnahme.
+Nach Markus’ „stell live“ und der bestätigten Einrichtungsstatuskorrektur am 3. Dezember 2026 veröffentlicht: Runtime `51fe29403db192f3eb4ceb8d7601cb02cfd210a1`, Deployment `dpl_4NYgtvEMgCKKzUMjCUZSXQ2FMkYw`, beide .co-Adressen READY und auf diese Runtime geprüft. Keine Datenbankmigration, Bestandsänderung, neue KI-Verarbeitung, Kundenmail oder native Installation. Komponenten-Browserprüfungen mit kontrollierten Testdaten ersetzen keine physische iPhone-/Android-Abnahme.
 
 ## Gemeinsamer Releaseabgleich · 3. Dezember 2026
 
 Die neun übernommenen Status-/Testdateien entsprechen bytegleich dem geprüften Kandidaten `8722ed10`. Auf aktueller Basis mit Firmenübersicht: 97 gemeinsame Fachfälle bestanden, gezieltes ESLint ohne Fehler oder neue Warnung (zwei bestehende Hook-Warnungen gegen `origin/main` abgeglichen). 22 gemeinsame Designfälle und 17 Sprachkataloge bestanden. Die vollständige gehostete Produktionsprüfung erfolgt über den geschützten Releaseweg; kein zusätzlicher lokaler Vollbau. Belege unter `/srv/cinegenius/handoffs/20261203-company-directory/setup-release-check/`.
+
+## Veröffentlichungsnachweis · 3. Dezember 2026
+
+Der geschützte Produktionslauf aus sauberem `main` identisch mit `origin/main` endete mit Exit 0; vollständige Kompilierung, TypeScript und 184 statische Seiten erfolgreich. 1775 Baueingaben vor/nach unverändert, alle 26 Umgebungsmetadaten erhalten. Beide .co-Domains zeigen READY auf Runtime `51fe2940` / Deployment `dpl_4NYgtvEMgCKKzUMjCUZSXQ2FMkYw`.
+
+18 anonyme HTTP-Fälle einschließlich Jacopos bereits vorhandenen öffentlichen Profils, geschützter Dashboard-/Einrichtungs-/Admin-Einstiege und nicht öffentlicher APIs bestanden. 20 Live-Browserfälle in Chromium/WebKit bei 393/1280px vollständig als erfolgreich aufgezeichnet: Firmenraster, bisheriges Hintergrundbild, proportionale 96/108px-Logos, Suche/Leerzustand/Zurücksetzen, Listenwechsel und geschützte Einstiege. Zwei zusätzliche Leseproben zeigen geladene sichtbare Logos und geladene Clerk-Initialisierung ohne Browser-/Netzwerkfehler. Kein echter angemeldeter Admin- oder Kundenspeichervorgang, keine neue Registrierung, keine Nachrichten und keine physische Geräteabnahme.
+
+Prüfumgebung: Der erste WebKit-Liveversuch hatte kein TLS-Modul im lokalen Suchpfad. Der vorhandene GIO-Modulpfad wurde nur für den Prüfprozess ergänzt. Die anschließende rasche Seitennavigation unterbrach noch laufende Clerk-Ladevorgänge; nach gezieltem Warten auf die tatsächliche Initialisierung bestanden alle Fälle. Ein `networkidle`-Diagnoselauf erreichte kein Ruhefenster und wurde durch konkrete Bild-/Initialisierungszustände ersetzt. Frühere Fehlbelege bleiben erhalten. Der finale Browser-Ergebnisbeleg und `passed:20` wurden vollständig geschrieben; die Terminalhülle meldete danach 143, daher wird kein Browser-Prozess-Exit0 behauptet. Der eigenständig protokollierte Produktionsbau endete regulär mit Exit0.
+
+Gesicherter Betriebsbeleg: `/srv/cinegenius/handoffs/20261203-company-directory/production/receipt.safe.json`. Keine Migration oder Kundendatenänderung; die getrennte Verzeichnis-/Community-Stabilisierung bleibt unveröffentlicht.
