@@ -1,6 +1,6 @@
 ## Native gemeinsame Leisten · 3. Dezember 2026 · R3-Nachlese abgeschlossen
 
-Zwei enge Swift-Deltas und alle 47 Paketdateien unabhängig geprüft; 490 von 492 Eingaben unverändert. Tatsächlicher Bodyabstand und modale Accessibility-Kindbäume korrigiert; 104 gebundene Mac-UIKit-Assertions ersetzen den 98er-Lauf. Keine konkreten blockierenden Quellbefunde. SDKr4 bestätigt nur die frühere R2-Map, finaler 23-Archivbeleg und echte iPhone-/VoiceOver-Abnahme separat offen. Web `610472e6` bleibt unveröffentlicht; keine Produktquellenänderung, Signierung, Installation oder Aktivierung von hier. [Nachweise und Grenzen](app-shared-shell-integration-20261203.md).
+Zwei enge Swift-Deltas und alle 47 Paketdateien unabhängig geprüft; 490 von 492 Eingaben unverändert. Tatsächlicher Bodyabstand und modale Accessibility-Kindbäume korrigiert; 104 gebundene Mac-UIKit-Assertions ersetzen den 98er-Lauf. Keine konkreten blockierenden Quellbefunde. Der finale signierte23-Archivbau ist inzwischen bestanden und mit33Originalnutzdateien/492Eingaben unabhängig gebunden; nurzweiVersionsdeltas gegenüberR3. Echte iPhone-/VoiceOver-Abnahme bleibt offen, installiert zuletzt22. Web `610472e6` bleibt unveröffentlicht; keine Produktquellenänderung, Signierung, Installation oder Aktivierung von hier. [Nachweise und Grenzen](app-shared-shell-integration-20261203.md).
 
 ## Gemeinsame App-Leisten auf aktuellem main · 3. Dezember2026 · unveröffentlichte Vorbereitung
 
