@@ -1284,9 +1284,9 @@ html[data-cg-native-community-appearance="app"] [data-native-header-utility] {
   }
 }
 
-/* Native Work covers the retained web view: keep geometry and state, but paint
-   and expose only the native chrome until its existing coverage marker clears. */
-html[data-cg-native-community-appearance="app"][data-native-workspace-covered] :is([data-native-app-navbar], [data-native-app-bottom-nav]) {
+/* Legacy Native Work covers the retained web view. The shared shell reuses its
+   header and dock; keep those visible while the underlying page stays covered. */
+html[data-cg-native-community-appearance="app"][data-native-workspace-covered]:not([data-cg-native-shared-shell="v1"]) :is([data-native-app-navbar], [data-native-app-bottom-nav]) {
   visibility:hidden;
   pointer-events:none;
 }
