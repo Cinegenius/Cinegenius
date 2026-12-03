@@ -1,3 +1,7 @@
+## Länderadministration veröffentlicht · 3. Dezember 2026 · APP-Löschanschluss bleibt offen
+
+WEB-Runtime `9ce5bb8e` samt gezielter Migration veröffentlicht; Abschlussbeleg mit beidenREADY-Aliasen hier nachgelesen. Der neue Country-Metadatenumfang muss ausdrücklich in den zentralen APP-Worker, dessen Inventar/Lease und Wiederherstellungssperre integriert werden. Direkter Account-/Webhookhook ersetzt das nicht. Keine Team-/Account-Workeraktivierung, Shared-Shell-Veröffentlichung oder neue Geräteinstallation. [Beleg und Anschlussgrenzen](docs/app-erasure-closure-20261203.md).
+
 ## Account-/Team-Löschprüfung · 3. Dezember 2026 · unabhängiger Fixbeleg, Betrieb weiter offen
 
 WEBs unabhängige45Fälle bestätigen den engen Storage-Fix; keine echte Providerlöschung daraus ableiten. Die separat geprüfte Länderadministration `9ce5bb8e` benötigt später ihren eigenen Anschluss an den zentralen Account-Inventar-/Lease-/Restorevertrag. Gemeinsame Firmen/Projekte und private Meins-Originale erhalten. Keine Aktivierung: externe dauerhafte Restore-Sperre, ehrliche unbekannte Dienstleisterfristen und vollständiger Serviceumfang bleiben technische Restarbeit; menschliche Freigabe liegt bereits vor. [Nachweise und Grenzen](docs/app-erasure-closure-20261203.md).
