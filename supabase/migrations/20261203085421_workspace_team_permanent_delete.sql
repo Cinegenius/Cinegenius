@@ -49,6 +49,10 @@ BEGIN
  'versions',coalesce((SELECT jsonb_agg(to_jsonb(v) ORDER BY v.id) FROM public.workspace_team_file_versions v WHERE v.team_id=team AND v.file_id=ANY(fids)),'[]'),
  'uploads',coalesce((SELECT jsonb_agg(to_jsonb(u) ORDER BY u.id) FROM public.workspace_team_file_uploads u WHERE u.team_id=team AND u.id=ANY(uids)),'[]')) INTO result;
  IF kind='team' THEN
+  -- Archived channels and writer receipts grow independently of visible content.
+  -- Bound both before any row-lock loop, JSON aggregation or target expansion.
+  IF (SELECT count(*) FROM (SELECT 1 FROM public.conversations c WHERE c.workspace_team_id=team LIMIT 2001) bounded)>2000
+   OR (SELECT count(*) FROM (SELECT 1 FROM workspace_team_file_purge_private.chat_writes w WHERE w.team_id=team LIMIT 2001) bounded)>2000 THEN RAISE EXCEPTION USING ERRCODE='PT413',MESSAGE='purge_selection_limit';END IF;
   IF EXISTS(SELECT 1 FROM public.workspace_team_channels ch JOIN public.conversations c ON c.id=ch.conversation_id WHERE (ch.team_id=team OR c.workspace_team_id=team) AND ch.team_id IS DISTINCT FROM c.workspace_team_id) THEN RAISE EXCEPTION USING ERRCODE='PT409',MESSAGE='purge_channel_scope';END IF;
   -- Lock every channel before freezing messages/attachments; no silent truncation.
   PERFORM 1 FROM public.conversations c WHERE c.workspace_team_id=team ORDER BY c.id FOR UPDATE;
@@ -132,7 +136,7 @@ BEGIN
  IF p_action='preview' THEN RETURN jsonb_build_object('version',1,'accountId',p_actor,'teamId',team,'preview',preview);END IF;
  IF p->>'digest' IS DISTINCT FROM digest OR (p->>'teamRevision')::integer IS DISTINCT FROM t.revision OR (p->>'filesRevision')::integer IS DISTINCT FROM space.revision OR (p->>'revision')::integer IS DISTINCT FROM (s->>'revision')::integer THEN RAISE EXCEPTION USING ERRCODE='PT409',MESSAGE='purge_changed';END IF;
  IF NOT EXISTS(SELECT 1 FROM workspace_team_file_purge_private.runtime c WHERE c.singleton AND c.enabled AND c.writer_since IS NOT NULL AND c.finish_grace_seconds IS NOT NULL AND length(c.evidence)>=20 AND c.reviewed_fingerprint=workspace_team_file_purge_private.fingerprint()) THEN RAISE EXCEPTION USING ERRCODE='P0001',MESSAGE='purge_review_required';END IF;
- INSERT INTO workspace_team_file_purge_private.requests(team_id,actor_hash,request_key,fingerprint,runtime_fingerprint,kind,object_id) VALUES(team,ah,p->>'key',fp,(SELECT md5(jsonb_build_object('writer',c.writer_since,'grace',c.finish_grace_seconds,'evidence',c.evidence)::text) FROM workspace_team_file_purge_private.runtime c WHERE c.singleton),kind,selected_id) RETURNING * INTO r;
+ INSERT INTO workspace_team_file_purge_private.requests(team_id,actor_hash,request_key,fingerprint,runtime_fingerprint,kind,object_id) VALUES(team,ah,p->>'key',fp,(SELECT md5((jsonb_build_object('writer',c.writer_since,'grace',c.finish_grace_seconds,'evidence',c.evidence)||CASE WHEN kind='team' THEN jsonb_build_object('chatWriter',c.chat_writer_since) ELSE '{}'::jsonb END)::text) FROM workspace_team_file_purge_private.runtime c WHERE c.singleton),kind,selected_id) RETURNING * INTO r;
  IF kind='team' THEN
   INSERT INTO workspace_team_file_purge_private.scope VALUES(r.id,team,'team',team);
   INSERT INTO workspace_team_file_purge_private.scope SELECT r.id,team,'conversation',x::uuid FROM jsonb_array_elements_text(s->'conversations') x;
@@ -200,13 +204,15 @@ BEGIN
   UPDATE workspace_team_file_purge_private.requests SET state=CASE WHEN p->>'review'='true' THEN 'review' ELSE 'pending' END,lease=NULL,lease_until=NULL,retry_at=clock_timestamp()+interval '15 minutes' WHERE id=r.id;
   RETURN jsonb_build_object('state','deferred','id',r.id,'teamId',r.team_id);
  END IF;
- IF r.runtime_fingerprint IS DISTINCT FROM md5(jsonb_build_object('writer',cfg.writer_since,'grace',cfg.finish_grace_seconds,'evidence',cfg.evidence)::text) THEN RETURN jsonb_build_object('state','review','id',r.id,'teamId',r.team_id);END IF;
+ IF r.runtime_fingerprint IS DISTINCT FROM md5((jsonb_build_object('writer',cfg.writer_since,'grace',cfg.finish_grace_seconds,'evidence',cfg.evidence)||CASE WHEN r.kind='team' THEN jsonb_build_object('chatWriter',cfg.chat_writer_since) ELSE '{}'::jsonb END)::text) THEN RETURN jsonb_build_object('state','review','id',r.id,'teamId',r.team_id);END IF;
  IF EXISTS(SELECT 1 FROM workspace_team_file_purge_private.targets t WHERE t.request_id=r.id AND (t.legacy_copy_unknown OR EXISTS(SELECT 1 FROM account_erasure_private.team_copy_attempts a WHERE a.upload_id=t.upload_id AND a.state IN('writing','unknown')))) THEN RETURN jsonb_build_object('state','review','id',r.id,'teamId',r.team_id);END IF;
  IF r.kind='team' AND (
   EXISTS(SELECT 1 FROM public.workspace_team_files x WHERE x.team_id=team AND NOT workspace_team_file_purge_private.blocked(team,'file',x.id))
   OR EXISTS(SELECT 1 FROM public.workspace_team_folders x WHERE x.team_id=team AND NOT workspace_team_file_purge_private.blocked(team,'folder',x.id))
   OR EXISTS(SELECT 1 FROM public.workspace_team_file_uploads x WHERE x.team_id=team AND NOT workspace_team_file_purge_private.blocked(team,'upload',x.id))
-  OR EXISTS(SELECT 1 FROM public.conversations x WHERE x.workspace_team_id=team AND NOT workspace_team_file_purge_private.blocked(team,'conversation',x.id))) THEN RETURN jsonb_build_object('state','review','id',r.id,'teamId',team);END IF;
+  OR EXISTS(SELECT 1 FROM public.conversations x WHERE x.workspace_team_id=team AND NOT workspace_team_file_purge_private.blocked(team,'conversation',x.id))
+  OR EXISTS(SELECT 1 FROM workspace_team_file_purge_private.scope q LEFT JOIN public.conversations c ON c.id=q.object_id WHERE q.request_id=r.id AND q.kind='conversation' AND c.workspace_team_id IS DISTINCT FROM team)
+  OR EXISTS(SELECT 1 FROM public.workspace_team_channels ch LEFT JOIN public.conversations c ON c.id=ch.conversation_id WHERE (ch.team_id=team OR workspace_team_file_purge_private.blocked(team,'conversation',ch.conversation_id)) AND (ch.team_id IS DISTINCT FROM team OR c.workspace_team_id IS DISTINCT FROM team OR NOT workspace_team_file_purge_private.blocked(team,'conversation',ch.conversation_id)))) THEN RETURN jsonb_build_object('state','review','id',r.id,'teamId',team);END IF;
  IF r.kind='team' AND (NOT cfg.team_delete_enabled OR cfg.chat_writer_since IS NULL OR EXISTS(SELECT 1 FROM workspace_team_file_purge_private.chat_writes WHERE team_id=team AND state<>'stored')) THEN RETURN jsonb_build_object('state','review','id',r.id,'teamId',team);END IF;
  IF p_action='next' THEN
   IF EXISTS(SELECT 1 FROM public.media_assets a JOIN workspace_team_file_purge_private.targets t ON t.request_id=r.id AND t.bucket='protected-media' AND t.path=a.storage_path WHERE a.source_type IS NOT NULL AND NOT (a.source_type='workspace_team_file' AND EXISTS(SELECT 1 FROM public.workspace_team_file_versions v JOIN workspace_team_file_purge_private.scope q ON q.request_id=r.id AND q.kind='file' AND q.object_id=v.file_id AND q.team_id=v.team_id WHERE v.id::text=a.source_id AND v.storage_path=a.storage_path) OR r.kind='team' AND a.source_type='message' AND EXISTS(SELECT 1 FROM public.messages m JOIN workspace_team_file_purge_private.scope q ON q.request_id=r.id AND q.kind='conversation' AND q.object_id=m.conversation_id WHERE m.id::text=a.source_id))) THEN RETURN jsonb_build_object('state','review','id',r.id,'teamId',r.team_id);END IF;
@@ -490,6 +496,36 @@ CREATE TRIGGER workspace_team_purge_messages BEFORE INSERT OR UPDATE ON public.m
 CREATE TRIGGER workspace_team_purge_attachments BEFORE INSERT OR UPDATE ON public.message_attachments FOR EACH ROW EXECUTE FUNCTION workspace_team_file_purge_private.team_write_guard();
 CREATE TRIGGER workspace_team_purge_identity BEFORE UPDATE ON public.workspace_teams FOR EACH ROW EXECUTE FUNCTION workspace_team_file_purge_private.team_write_guard();
 
+-- Keep accepted parent identities immutable also between a worker target read
+-- and its external Storage request. Current-row checks alone leave that gap.
+CREATE FUNCTION workspace_team_file_purge_private.chat_parent_guard() RETURNS trigger
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE previous_team uuid;next_team uuid;previous_conversation uuid;next_conversation uuid;
+BEGIN
+ IF TG_TABLE_NAME='conversations' THEN
+  next_team:=NEW.workspace_team_id;next_conversation:=NEW.id;
+  IF TG_OP='UPDATE' THEN
+   IF (OLD.id,OLD.workspace_team_id) IS NOT DISTINCT FROM (NEW.id,NEW.workspace_team_id) THEN RETURN NEW;END IF;
+   previous_team:=OLD.workspace_team_id;previous_conversation:=OLD.id;
+  END IF;
+ ELSE
+  next_team:=NEW.team_id;next_conversation:=NEW.conversation_id;
+  IF TG_OP='UPDATE' THEN
+   IF (OLD.id,OLD.team_id,OLD.conversation_id) IS NOT DISTINCT FROM (NEW.id,NEW.team_id,NEW.conversation_id) THEN RETURN NEW;END IF;
+   previous_team:=OLD.team_id;previous_conversation:=OLD.conversation_id;
+  END IF;
+ END IF;
+ PERFORM 1 FROM public.workspace_teams WHERE id IN(previous_team,next_team) ORDER BY id FOR UPDATE;
+ IF workspace_team_file_purge_private.blocked(previous_team,'team',previous_team)
+  OR workspace_team_file_purge_private.blocked(next_team,'team',next_team)
+  OR EXISTS(SELECT 1 FROM workspace_team_file_purge_private.scope WHERE kind='conversation' AND object_id IN(previous_conversation,next_conversation)) THEN
+  RAISE EXCEPTION USING ERRCODE='PT409',MESSAGE='team_purge_parent_closed';
+ END IF;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER workspace_team_purge_conversation_parent BEFORE INSERT OR UPDATE OF id,workspace_team_id ON public.conversations FOR EACH ROW EXECUTE FUNCTION workspace_team_file_purge_private.chat_parent_guard();
+CREATE TRIGGER workspace_team_purge_channel_parent BEFORE INSERT OR UPDATE OF id,team_id,conversation_id ON public.workspace_team_channels FOR EACH ROW EXECUTE FUNCTION workspace_team_file_purge_private.chat_parent_guard();
+
 REVOKE ALL ON FUNCTION public.workspace_team_upload_disposition(text,text,jsonb),public.workspace_team_chat_write(text,text,jsonb) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.workspace_team_upload_disposition(text,text,jsonb),public.workspace_team_chat_write(text,text,jsonb) TO service_role;
 REVOKE ALL ON ALL FUNCTIONS IN SCHEMA workspace_team_file_purge_private FROM PUBLIC,anon,authenticated;
@@ -499,7 +535,7 @@ CREATE OR REPLACE FUNCTION workspace_team_file_purge_private.fingerprint() RETUR
  SELECT 'function:'||p.oid::regprocedure::text||':'||coalesce(p.proacl::text,'default')||':'||pg_get_functiondef(p.oid) value FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='workspace_team_file_purge_private' OR n.nspname='account_erasure_private' AND p.proname='write_guard' OR n.nspname='public' AND p.proname IN('workspace_team_file_purges_v1','workspace_team_file_purge_worker','workspace_team_file_purge_guard','workspace_team_files_v1','workspace_team_file_media_write_begin','workspace_team_file_media_write_end','workspace_teams_v1','workspace_team_chat_write','workspace_team_upload_disposition','readable_message_attachment')
  UNION ALL SELECT 'column:'||n.nspname||':'||c.relname||':'||a.attname||':'||a.atttypid||':'||a.attnotnull||':'||coalesce(a.attacl::text,'default')||':'||c.relrowsecurity||':'||coalesce(c.relacl::text,'default') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_attribute a ON a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped WHERE n.nspname='workspace_team_file_purge_private'
  UNION ALL SELECT 'constraint:'||c.relname||':'||pg_get_constraintdef(k.oid) FROM pg_constraint k JOIN pg_class c ON c.oid=k.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='workspace_team_file_purge_private'
- UNION ALL SELECT 'trigger:'||t.tgname||':'||t.tgenabled::text||':'||pg_get_triggerdef(t.oid) FROM pg_trigger t WHERE NOT t.tgisinternal AND t.tgname IN('workspace_team_file_purge_storage','workspace_team_file_purge_copy','workspace_team_purge_messages','workspace_team_purge_attachments','workspace_team_purge_identity')
+ UNION ALL SELECT 'trigger:'||t.tgname||':'||t.tgenabled::text||':'||pg_get_triggerdef(t.oid) FROM pg_trigger t WHERE NOT t.tgisinternal AND t.tgname IN('workspace_team_file_purge_storage','workspace_team_file_purge_copy','workspace_team_purge_messages','workspace_team_purge_attachments','workspace_team_purge_identity','workspace_team_purge_conversation_parent','workspace_team_purge_channel_parent')
  UNION ALL SELECT 'public-column:'||c.relname||':'||a.attname||':'||a.atttypid||':'||a.attnotnull||':'||coalesce(a.attacl::text,'default')||':'||c.relrowsecurity||':'||coalesce(c.relacl::text,'default') FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace JOIN pg_attribute a ON a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped WHERE n.nspname='public' AND (c.relname LIKE 'workspace_team%' OR c.relname IN('conversations','messages','message_attachments','conversation_members','message_reads','messaging_operations','media_assets','private_form_drafts'))
  UNION ALL SELECT 'foreign-key:'||k.oid::text||':'||pg_get_constraintdef(k.oid) FROM pg_constraint k WHERE k.contype='f'
  UNION ALL SELECT 'schema:'||coalesce(nspacl::text,'default') FROM pg_namespace WHERE nspname='workspace_team_file_purge_private'
