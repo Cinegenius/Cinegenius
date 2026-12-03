@@ -4,7 +4,9 @@
 
 App-Korrektur nach dem Screenshot mit überdecktem Kopf und Veröffentlichen-Knopf. Markus ergänzt einen verschiebbaren Bildausschnitt mit üblichen Seitenverhältnissen und stellt ausdrücklich klar: Mit „Speichern“ ist **Veröffentlichen für Community oder Homies** gemeint. Kein zusätzlicher privater Entwurf oder Export in die Gerätefotos.
 
-Isolierter Kandidat auf `bff58053`; Veröffentlichung und tatsächliche iPhone-Abnahme bleiben getrennt. Die bereits aktivierte Shots-v2-Runtime `cb76b989` und Native **1.0(21)** werden dadurch nicht automatisch ersetzt. Keine Änderungen an Teamdateien, Meins-Speichern, Kontolöschung, Worker, Datenbank, Berechtigungen oder Anbieterzugängen.
+**Veröffentlicht am 3. Dezember 2026, 09:46 UTC (10:46 Uhr Berlin)** nach Markus’ „stell live“ und der ausdrücklichen Scope-Antwort „Beides“. Runtime `7af1620b0a34b0f41e3e9f8b69edfd107b6700a1`, Deployment `dpl_JCKwV3GXzARQo4GkGm7DJFU3imXs`, beide .co-Adressen READY. Die folgenden Kandidatenangaben dokumentieren die Vorbereitung; die physische iPhone-Abnahme bleibt offen.
+
+Historie: Isolierter Kandidat auf `bff58053`; Veröffentlichung und tatsächliche iPhone-Abnahme bleiben getrennt. Die bereits aktivierte Shots-v2-Runtime `cb76b989` und Native **1.0(21)** werden dadurch nicht automatisch ersetzt. Keine Änderungen an Teamdateien, Meins-Speichern, Kontolöschung, Worker, Datenbank, Berechtigungen oder Anbieterzugängen.
 
 ## Reproduzierbarer Befund
 
@@ -42,3 +44,21 @@ Browserprüfungen benutzen die tatsächlichen React-/Client-/Bildhelfer und Nati
 Die ursprünglichen Prüfversuche bleiben erhalten: Ein unsicherer HTTP-Testorigin verhinderte zunächst `crypto.randomUUID`; danach korrigierter sicherer Prüforigin. Der erste WebKit-Netzwerkadapterversuch lieferte keine Dateibytes; dieser Adapterbefund wurde von Produktverhalten getrennt. Ein anfänglich unbeschrifteter Slider wurde im Produkt korrigiert. Fehlgeschlagene Prüfharness-Durchläufe werden nicht als erfolgreiche Produktabnahme gezählt.
 
 Vor Livegang ist die bestehende ausdrückliche Veröffentlichungsfreigabe einzuhalten. Die Klarstellung zum UI-Knopf ist keine neue Produktionsfreigabe. Echte Anmeldung, privater Bildimport, physische Zweifingerbedienung und tatsächliche Veröffentlichung auf dem iPhone bleiben ausdrücklich offene Abnahmegrenzen.
+
+
+## Veröffentlichungsnachweis auf aktuellem Hauptstand
+
+Die geprüften Änderungen wurden gezielt auf main `f14d4d55` übernommen, als `056077aa` und `7af1620b`; alle 27 Produktdateien stimmen bytegleich mit dem früher geprüften Kandidaten `8e683287` überein. Firmenübersicht, Einrichtungsstatus, bisherige Shots-v2-Aktivierung und bestehende Kontowege sind erhalten. Freigabe gilt ausdrücklich auch für Team, ersetzt dessen noch offene technische Betriebsprüfung aber nicht.
+
+Nachweise unter `/srv/cinegenius/handoffs/20261203-app-release/`, zusammengefasst in `receipt.safe.json`:
+
+- 103/103 gezielte Regressionen; zwölf aktuelle Komponenten-Browserkonfigurationen mit synthetischem Konto, Motiv und API. Die vorherigen 17-Sprachen-Browserbelege bleiben an unveränderte Produkt-/Katalogdateien gebunden; keine erneute volle Sprach-Browsermatrix behauptet.
+- Vollständiger lokaler Next-/TypeScript-Bau (321,73 s), 17 Sprachkataloge, 22 Designfälle. Regulärer gehosteter Produktionsbau über `npm run deploy:production` aus sauberem main=origin/main und geprüfter Projektidentität (162,31 s). 2073 Eingaben unverändert.
+- Beide Livealiase READY auf exakter Runtime. Alle 26 Umgebungsmetadaten vor/nach gleich; keine Migration, neuen Schlüssel, Flagänderungen oder native Installation.
+- 30 anonyme HTTP-Fälle einschließlich geschützter Privatwege und Scheduler-/Webhook-Ablehnung. Acht echte anonyme Browserfälle in Chromium/WebKit bei 320/393 px: Startseite und geschützter Shots-Einstieg mit sichtbarer eigener Anmeldung. Frischer Kontext je Fall, keine Seitenfehler oder fehlgeschlagenen Requests.
+- Tatsächliches Supabase-SDK prüft lesend `publishReady=true`, `cleanupReady=true`, privaten Bucket und null fällige Fehler; Worker zuletzt 09:45:20 UTC. Kein echter Nutzerpost, keine Kontolöschung oder gebührenpflichtige Verarbeitung zum Test.
+- Unabhängiger Mac-Root-Readback bestätigt die 2073 Git-Eingaben, 27 Produktdateien sowie Guard-/Provider-/HTTP-Belegbindungen. Die acht nachfolgenden Live-Browserfälle sind getrennt in diesem Receipt gebunden, kein eigener wiederholter Mac-/Providerlauf.
+
+Erste Browserversuche bleiben als Fehlerlogs erhalten: zunächst fehlende lokale TLS-Module, anschließend durch sofortige Seitennavigation abgebrochene Clerk-/Prefetchanfragen. Der erfolgreiche Lauf nutzt funktionierende vorhandene Module und getrennte Kontexte. Er belegt die beiden geöffneten Ziele; daraus folgt keine zusätzliche Abnahme schneller Navigation zwischen ihnen. Ein read-only Management-RPC verweigerte erwartungsgemäß eine privilegierte Healthfunktion; anschließend wurde ausschließlich über den bestehenden SDK-Servicezugang lesend geprüft, ohne Rechteänderung.
+
+Die App verwendet diesen veröffentlichten Webeditor ohne neuen nativen Bau. Native **1.0(21)** bleibt installiert. Echte Anmeldung, iPhone-Medienauswahl, physisches Pinch/Scroll und reale Veröffentlichung bleiben ausdrücklich offen. Der Teamkandidat und die neue zentrale Kontolöschung bleiben unveröffentlicht.

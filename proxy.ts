@@ -304,7 +304,7 @@ export default clerkMiddleware(async (auth, request) => {
     // Verified admin — fall through to security headers
   } else if (isWebhookRoute(request)) {
     // 3a. Webhook routes — skip Clerk auth entirely; signature verified per-handler
-  } else if (request.method === "GET" && ["/api/cron/listing-freshness", "/api/cron/setup-reminders", "/api/cron/shots-cleanup"].includes(request.nextUrl.pathname)) {
+  } else if (request.method === "GET" && ["/api/cron/listing-freshness", "/api/cron/setup-reminders", "/api/cron/shots-cleanup", "/api/cron/account-erasure", "/api/cron/work-team-files", "/api/cron/work-team-file-purges"].includes(request.nextUrl.pathname)) {
     // This exact scheduler route checks CRON_SECRET itself before any work.
     // Other cron paths and methods retain the normal session protection.
   } else if (["GET", "POST", "HEAD"].includes(request.method) && request.nextUrl.pathname === "/api/cron/profile-art") {

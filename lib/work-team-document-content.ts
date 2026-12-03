@@ -1,0 +1,189 @@
+import catalog from './work-team-document-catalog.json' with {type:'json'};
+import {teamDocumentFormat} from './work-team-document-types';
+import {parseTeamDocumentJSON} from './work-team-document-json';
+
+type Row=Record<string,unknown>;
+type Check=(value:unknown)=>void;
+type Point={x:number;z:number};
+const fail=():never=>{throw new Error('invalid');};
+const requireValue=(condition:unknown):void=>{if(!condition)fail();};
+const row=(value:unknown):Row=>{if(!value||typeof value!=='object'||Array.isArray(value))return fail();return value as Row;};
+const rows=(value:unknown)=>(value??[]) as Row[];
+const absent=(value:unknown)=>value===undefined||value===null;
+const maybe=(check:Check):Check=>value=>{if(!absent(value))check(value);};
+const num=(min=-Number.MAX_VALUE,max=Number.MAX_VALUE):Check=>value=>requireValue(typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max);
+const integer=(min:number,max=Number.MAX_SAFE_INTEGER):Check=>value=>{num(min,max)(value);requireValue(Number.isSafeInteger(value));};
+const choice=(values:readonly unknown[]):Check=>value=>requireValue(values.includes(value));
+const bool:Check=value=>requireValue(typeof value==='boolean');
+const uuid:Check=value=>requireValue(typeof value==='string'&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value));
+const id=(value:unknown)=>String(value).toLowerCase();
+const segmenter=new Intl.Segmenter('und',{granularity:'grapheme'});
+const text=(max:number,min=0,clean=false):Check=>value=>{
+ requireValue(typeof value==='string');const s=value as string;
+ requireValue(s.length<=max*16&&[...segmenter.segment(s)].length<=max&&(!min||s.trim().length>=min));
+ if(clean)requireValue(s===s.trim()&&!/[\u0000-\u001f\u007f-\u009f]/.test(s));
+};
+const list=(check:Check,max:number,min=0):Check=>value=>{requireValue(Array.isArray(value)&&(value as unknown[]).length>=min&&(value as unknown[]).length<=max);for(const item of value as unknown[])check(item);};
+const shape=(fields:Record<string,Check>,after?:(value:Row)=>void):Check=>value=>{
+ const object=row(value);requireValue(Object.keys(object).every(key=>Object.hasOwn(fields,key)));
+ for(const [key,check] of Object.entries(fields))check(object[key]);after?.(object);
+};
+const unique=(values:Row[],key='id')=>{const ids=values.map(v=>id(v[key]));requireValue(new Set(ids).size===ids.length);return new Set(ids);};
+const angle:Check=value=>{num(0,360)(value);requireValue(value!==360);};
+const point=shape({x:num(-10_000,10_000),z:num(-10_000,10_000)});
+const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z);
+const cross=(a:Point,b:Point,c:Point)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
+
+/** Small bounded polygons only; reject crossed edges and degenerate contours. */
+function contour(points:Point[],polygon:boolean,epsilon:number,metric=false) {
+ const on=(a:Point,b:Point,p:Point)=>Math.abs(cross(a,b,p))<=epsilon&&p.x>=Math.min(a.x,b.x)-epsilon&&p.x<=Math.max(a.x,b.x)+epsilon&&p.z>=Math.min(a.z,b.z)-epsilon&&p.z<=Math.max(a.z,b.z)+epsilon;
+ const intersects=(a:Point,b:Point,c:Point,d:Point)=>{
+  const x=cross(a,b,c),y=cross(a,b,d),z=cross(c,d,a),w=cross(c,d,b);
+  return (x>epsilon&&y< -epsilon||x< -epsilon&&y>epsilon)&&(z>epsilon&&w< -epsilon||z< -epsilon&&w>epsilon)||on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b);
+ };
+ const count=polygon?points.length:points.length-1;let area=0;
+ for(let i=0;i<count;i++){
+  const a=points[i],b=points[(i+1)%points.length],length=distance(a,b);
+  requireValue(metric?length>=0.05-epsilon&&length<=100+epsilon:length>epsilon);
+  if(!polygon)continue;
+  const c=points[(i+2)%points.length];area+=(a.x-points[0].x)*(b.z-points[0].z)-(b.x-points[0].x)*(a.z-points[0].z);
+  if(Math.abs(cross(a,b,c))<=epsilon)requireValue((a.x-b.x)*(c.x-b.x)+(a.z-b.z)*(c.z-b.z)<=epsilon);
+  for(let j=i+1;j<count;j++){if(j===i+1||i===0&&j===count-1)continue;requireValue(!intersects(a,b,points[j],points[(j+1)%points.length]));}
+ }
+ if(polygon)requireValue(Math.abs(area)>epsilon);
+ if(metric){const xs=points.map(p=>p.x),zs=points.map(p=>p.z),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...zs)-Math.min(...zs);requireValue(w>=0.05-epsilon&&h>=0.05-epsilon&&w<=100+epsilon&&h<=100+epsilon);}
+}
+function data(value:unknown,max:number):Buffer {
+ requireValue(typeof value==='string'&&value.length>0&&value.length<=4*Math.ceil(max/3));
+ const s=value as string;requireValue(s.length%4===0&&/^[A-Za-z0-9+/]*={0,2}$/.test(s));
+ const bytes=Buffer.from(s,'base64');requireValue(bytes.length>0&&bytes.length<=max&&bytes.toString('base64')===s);return bytes;
+}
+function templateBytes(value:unknown,isPDF:boolean) {
+ const bytes=data(value,12_000_000);
+ if(isPDF){requireValue(bytes.subarray(0,5).toString('ascii')==='%PDF-');return bytes.length;}
+ // Preserve the selected Apple-readable original. These are container checks;
+ // the native importer must additionally decode the asset before persisting.
+ const hex=bytes.subarray(0,12).toString('hex'),ascii=bytes.subarray(0,16).toString('latin1');
+ requireValue(hex.startsWith('89504e470d0a1a0a')||hex.startsWith('ffd8ff')||/^GIF8[79]a/.test(ascii)||hex.startsWith('49492a00')||hex.startsWith('4d4d002a')||ascii.startsWith('BM')||ascii.startsWith('RIFF')&&ascii.slice(8,12)==='WEBP'||ascii.slice(4,8)==='ftyp'&&/^(heic|heix|hevc|hevx|mif1|msf1|avif|avis)$/.test(ascii.slice(8,12))||hex.startsWith('0000000c6a5020200d0a870a'));
+ return bytes.length;
+}
+
+const boundedID:Check=value=>requireValue(typeof value==='string'&&/^[a-z0-9][a-z0-9-]{0,99}$/.test(value));
+const sensor=shape({cameraID:maybe(boundedID),modeID:maybe(boundedID),revision:maybe(boundedID),cameraModel:maybe(text(100,1,true)),recordingMode:maybe(text(100,1,true)),widthMM:num(0.1,100),heightMM:num(0.1,100)},v=>{
+ const ids=[v.cameraID,v.modeID,v.revision];requireValue(ids.every(absent)||ids.every(x=>!absent(x)));
+});
+const camera=shape({catalogID:maybe(boundedID),manufacturer:maybe(text(100,1,true)),series:maybe(text(100,1,true)),focalLengthMM:maybe(num(1,2000)),lensType:maybe(choice(catalog.FilmPlanLensType)),sensor:maybe(sensor),fovMode:maybe(choice(catalog.FilmPlanFOVMode))},v=>{
+ requireValue(absent(v.series)||!absent(v.manufacturer));requireValue(absent(v.catalogID)||!absent(v.manufacturer)&&!absent(v.series));
+ requireValue(absent(v.fovMode)||!absent(v.sensor)&&!absent(v.focalLengthMM)&&['prime','zoom'].includes(String(v.lensType)));
+ const lens=catalog.lenses.find(lens=>lens.id===v.catalogID);if(lens)requireValue(v.manufacturer===lens.manufacturer&&v.series===lens.title&&(absent(v.focalLengthMM)||lens.focalLengthsMM.includes(Number(v.focalLengthMM)))&&(absent(v.lensType)||v.lensType==='prime'));
+ if(!absent(v.fovMode)){const fov=2*Math.atan(Number(row(v.sensor).widthMM)/(2*Number(v.focalLengthMM)))*180/Math.PI;num(1,179)(fov);}
+});
+const cable=shape({type:maybe(choice(catalog.FilmPlanCableType)),customType:maybe(text(100,1,true)),connector:maybe(choice(catalog.FilmPlanConnector)),customConnector:maybe(text(100,1,true)),currentAmps:maybe(choice(catalog.FilmPlanCurrent)),voltage:maybe(choice(catalog.FilmPlanVoltage)),color:maybe(choice(catalog.FilmPlanCableColor))},v=>{
+ requireValue((v.type==='custom')===!absent(v.customType));requireValue((v.connector==='custom')===!absent(v.customConnector));
+});
+const equipment=shape({version:choice([1]),cable:maybe(cable),camera:maybe(camera),craneArmLengthMetres:maybe(num(0.1,100))});
+const geometry=shape({version:choice([1]),kind:choice(catalog.PlanGeometryKind),points:list(shape({x:num(-0.5,0.5),z:num(-0.5,0.5)}),64,2)},v=>{
+ const points=v.points as Point[];requireValue(v.kind!=='polygon'||points.length>=3);contour(points,v.kind==='polygon',1e-12);
+});
+const cameraKinds=['camera','cameraCrane','steadicam','gimbal','drone','cameraTripod','shoulderRig'];
+const catalogV2=catalog.PlanObjectKind.slice(catalog.PlanObjectKind.indexOf('roundTable'));
+const planning=['filmProductionMotorhome','filmCateringTruck','filmBaseTruck','filmGripTruck','filmLightingTruck','filmCameraTruck','filmSoundVehicle','filmArtTruck','filmPropsVehicle','filmCastTrailer','filmCrewMinibus','filmSFXVehicle','filmSafetyArea'];
+const stunt=['filmCrashMarker','filmLandingMat','filmExplosionMarker','filmFireMarker','filmSmokeMarker','filmRainMarker','filmAssemblyPoint'];
+const outdoor=[...catalogV2.slice(catalogV2.indexOf('cableBridge')),...planning,...stunt,'filmMakeupVehicle','filmCostumeVehicle','filmToiletVehicle','filmBoomLift','filmScissorLift','animalDog','animalCat','animalHorse','animalCow','animalSheep','animalBird','outdoorTree','outdoorHedge','outdoorRock','vehicleCar','vehicleVan','powerGenerator','powerDistributor','productionTent','productionGate','personMarker','manualWind','cableRoute','fenceRoute','movementPath','areaZone'];
+const planObject=shape({id:uuid,kind:choice(catalog.PlanObjectKind),center:point,width:num(0.05,100),depth:num(0.05,100),rotation:num(-36000,36000),label:text(100),note:text(500),isHidden:maybe(bool),sourceID:maybe(uuid),openingStyle:maybe(choice(catalog.PlanOpeningStyle)),openingReversed:maybe(bool),fieldOfView:maybe(num(1,179)),geometry:maybe(geometry),filmEquipment:maybe(equipment)},v=>{
+ const kind=String(v.kind),g=absent(v.geometry)?null:row(v.geometry),e=absent(v.filmEquipment)?null:row(v.filmEquipment);
+ if(outdoor.includes(kind))requireValue(absent(v.sourceID));if(['roundTable','standingTable','stool'].includes(kind))requireValue(v.width===v.depth);
+ if(e){requireValue(absent(e.cable)||kind==='cableRoute');requireValue(absent(e.camera)||cameraKinds.includes(kind));requireValue(absent(e.craneArmLengthMetres)||kind==='cameraCrane');}
+ if(kind==='filmSafetyArea')requireValue(g?g.kind==='polygon':v.width===v.depth);
+ else if(['cableRoute','fenceRoute','movementPath','areaZone'].includes(kind))requireValue(g?.kind===(kind==='areaZone'?'polygon':'polyline'));
+ else requireValue(!g);
+ if(g){const center=v.center as Point,angle=Number(v.rotation)*Math.PI/180;for(const p of g.points as Point[]){const x=p.x*Number(v.width),z=p.z*Number(v.depth);point({x:center.x+x*Math.cos(angle)-z*Math.sin(angle),z:center.z+x*Math.sin(angle)+z*Math.cos(angle)});}}
+});
+const segment=shape({id:uuid,kind:choice(['wall','door','window','opening']),start:point,end:point},v=>num(0.01,1000)(distance(v.start as Point,v.end as Point)));
+const floor=shape({source:choice(['sensor','example','manual']),segments:list(segment,10000)},v=>{const segments=rows(v.segments);unique(segments);requireValue(segments.some(s=>s.kind==='wall')||v.source==='manual'&&segments.length===0);});
+const details=shape({locationName:text(160),author:text(100),eventDate:text(10),eventTime:text(5),notes:text(2000)},v=>{
+ if(v.eventTime)requireValue(/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v.eventTime)));
+ if(v.eventDate){const value=String(v.eventDate);requireValue(/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value);}
+});
+const roomFields={id:uuid,name:text(100),kind:choice(catalog.PlanRoomKind),points:list(point,24,3)};
+const room=shape({version:choice([1]),...roomFields},v=>contour(v.points as Point[],true,1e-7,true));
+const sketchRoom=shape(roomFields,v=>contour(v.points as Point[],true,1e-7));
+const calibration=shape({version:choice([1]),origin:choice(['known-edge']),metresPerDrawingUnit:num(Number.MIN_VALUE),pivot:point});
+const sketchGroup=shape({version:choice([1]),id:uuid,rooms:list(sketchRoom,50,1),calibration:maybe(calibration)},v=>{
+ const ids=unique(rows(v.rooms));requireValue(!ids.has(id(v.id)));
+ if(!absent(v.calibration)){const c=row(v.calibration),pivot=c.pivot as Point;for(const r of rows(v.rooms)){const points=(r.points as Point[]).map(p=>({x:pivot.x+(p.x-pivot.x)*Number(c.metresPerDrawingUnit),z:pivot.z+(p.z-pivot.z)*Number(c.metresPerDrawingUnit)}));points.forEach(point);contour(points,true,1e-7,true);}}
+});
+const sun=shape({instant:num(),latitude:num(-90,90),longitude:num(-180,180),timeZoneID:text(100,1),trueNorthDegrees:angle,visible:maybe(bool),anchor:maybe(point),sketchAnchor:maybe(shape({sketchGroupID:uuid,drawingPoint:point}))},v=>{
+ requireValue(absent(v.anchor)||absent(v.sketchAnchor));requireValue(String(v.timeZoneID).includes('/'));
+ try{new Intl.DateTimeFormat('en',{timeZone:String(v.timeZoneID)});}catch{fail();}
+ const year=new Date((Number(v.instant)+978307200)*1000).getUTCFullYear();requireValue(year>=1901&&year<=2099);
+});
+const template=shape({id:uuid,name:text(200,1),originalData:value=>{data(value,12_000_000);},isPDF:bool,page:integer(0,999),pixelWidth:num(1,30000),pixelHeight:num(1,30000),center:point,displayWidth:num(0.05,1000),rotation:num(-36000,36000),opacity:num(0,1),locked:bool,hidden:bool,calibrationStart:maybe(shape({x:num(0,1),z:num(0,1)})),calibrationEnd:maybe(shape({x:num(0,1),z:num(0,1)})),knownLength:maybe(num(0.01,1000))},v=>{
+ requireValue(Number(v.pixelWidth)*Number(v.pixelHeight)<=80_000_000&&Number(v.displayWidth)*Number(v.pixelHeight)/Number(v.pixelWidth)<=2000);
+ templateBytes(v.originalData,v.isPDF===true);
+ const optional=[v.calibrationStart,v.calibrationEnd,v.knownLength];requireValue(optional.every(absent)||optional.every(x=>!absent(x)));
+ if(!absent(v.knownLength)){const a=v.calibrationStart as Point,b=v.calibrationEnd as Point;requireValue(distance(a,b)>0.0001&&Math.abs(Number(v.displayWidth)*Math.hypot(b.x-a.x,(b.z-a.z)*Number(v.pixelHeight)/Number(v.pixelWidth))-Number(v.knownLength))<0.00001);}
+});
+const planShot=shape({id:uuid,cameraObjectID:uuid,title:text(100,1),note:text(500),listID:maybe(uuid)});
+const editor=shape({templates:list(template,2),sun:maybe(sun),trueNorthDegrees:maybe(angle),shots:list(planShot,200),shotLists:maybe(list(shape({id:uuid,title:text(100,1,true)}),50)),rooms:maybe(list(room,50)),sketchGroup:maybe(sketchGroup)},v=>{
+ const templates=rows(v.templates),shots=rows(v.shots),lists=rows(v.shotLists),roomsInPlan=rows(v.rooms),group=absent(v.sketchGroup)?null:row(v.sketchGroup);
+ unique(templates);unique(shots);const listIDs=unique(lists),roomIDs=unique(roomsInPlan);requireValue(templates.reduce((sum,t)=>sum+data(t.originalData,12_000_000).length,0)<=12_000_000);
+ requireValue(shots.every(s=>!listIDs.has(id(s.id))&&(absent(s.listID)||listIDs.has(id(s.listID)))));
+ if(group){requireValue(roomsInPlan.length+rows(group.rooms).length<=50&&!roomIDs.has(id(group.id))&&rows(group.rooms).every(r=>!roomIDs.has(id(r.id))));}
+ if(!absent(v.sun)){const s=row(v.sun);if(!absent(s.sketchAnchor))requireValue(group&&id(row(s.sketchAnchor).sketchGroupID)===id(group.id));}
+});
+const floorFeatures=['floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
+const savedFloor:Check=shape({schemaVersion:integer(1,6),requiredFeatures:maybe(list(choice(floorFeatures),floorFeatures.length)),id:uuid,createdAt:num(),name:text(100,1),localProject:text(100),plan:floor,capturedRoomData:maybe(value=>{data(value,32_000_000);}),locationType:maybe(choice(catalog.PlanLocationType)),documentDetails:maybe(details),revision:maybe(integer(0)),objects:maybe(list(planObject,200)),rotationDegrees:maybe(angle),editorState:maybe(editor)},v=>{
+ const objects=rows(v.objects),ids=unique(objects),state=absent(v.editorState)?{}:row(v.editorState),group=absent(state.sketchGroup)?null:row(state.sketchGroup),expected=new Set<string>();
+ if(Number(v.schemaVersion)>1)requireValue(!absent(v.revision)&&!absent(v.objects));else requireValue(objects.length===0);
+ if(!absent(v.capturedRoomData))requireValue(row(v.plan).source==='sensor');
+ for(const object of objects){const kind=String(object.kind),equipment=absent(object.filmEquipment)?null:row(object.filmEquipment);if(catalogV2.includes(kind))expected.add('floor-catalog-v2');if(!absent(object.geometry))expected.add('outdoor-geometry-v1');if(equipment){expected.add('film-equipment-v1');if(!absent(equipment.cable)&&!absent(row(equipment.cable).color))expected.add('cable-color-v1');if(!absent(equipment.camera)){const camera=row(equipment.camera);if(!absent(camera.sensor)||!absent(camera.fovMode))expected.add('camera-sensor-v1');}}if(planning.includes(kind))expected.add('film-production-planning-v1');if(stunt.includes(kind)||kind==='filmSafetyArea'&&!absent(object.geometry))expected.add('film-stunt-planning-v1');}
+ if(rows(state.shotLists).length||rows(state.shots).some(s=>!absent(s.listID)))expected.add('shot-lists-v1');if(rows(state.rooms).length)expected.add('rooms-v1');if(group)expected.add('unscaled-room-group-v1');
+ if(!absent(state.sun)){const sun=row(state.sun);if(!absent(sun.anchor)||!absent(sun.sketchAnchor))expected.add('solar-world-anchor-v1');}
+ const features=(v.requiredFeatures??[]) as string[];requireValue(new Set(features).size===features.length);
+ requireValue((v.schemaVersion===6)===!!group);requireValue(Number(v.schemaVersion)<5?expected.size===0&&features.length===0:expected.size>0&&features.length===expected.size&&features.every(f=>expected.has(f)));
+ requireValue([...rows(state.rooms),...rows(group?.rooms)].every(r=>!ids.has(id(r.id)))&&(!group||!ids.has(id(group.id))));
+});
+
+const profile=shape({id:uuid,name:text(100,1),color:choice(catalog.ShotmakerCameraColor),defaultSettings:maybe(camera)},v=>requireValue(!/[\u0000-\u001f\u007f-\u009f]/.test(String(v.name))));
+const setupCameraKinds=[...cameraKinds,'dollyStraight','dollyCurved','cameraMonitor','cameraDolly','cameraSlider'];
+const setup=shape({id:uuid,title:text(100,1),baseID:maybe(uuid),cameras:list(planObject,200),cameraAssignments:maybe(list(shape({cameraObjectID:uuid,cameraProfileID:uuid}),200))},v=>{
+ const cameras=rows(v.cameras),assignments=rows(v.cameraAssignments);unique(cameras);unique(assignments,'cameraObjectID');requireValue(cameras.every(c=>setupCameraKinds.includes(String(c.kind)))&&assignments.every(a=>cameras.some(c=>id(c.id)===id(a.cameraObjectID)&&cameraKinds.includes(String(c.kind)))));
+});
+const shot=shape({id:uuid,number:text(40,1),episode:text(100),scene:text(100),description:text(500),setupID:uuid,cameraName:text(100),cameraObjectID:maybe(uuid),size:text(100),movement:text(100),notes:text(2000),cameraSettings:maybe(camera),cameraProfileID:maybe(uuid),rig:maybe(choice(catalog.ShotmakerCameraRig)),movementPreset:maybe(choice(catalog.ShotmakerMovement)),simultaneousGroupID:maybe(uuid),movementPath:maybe(list(point,64,2))},v=>{
+ for(const key of ['number','episode','scene','description','cameraName','size','movement','notes'])requireValue(!/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/.test(String(v[key])));
+ if(!absent(v.movementPath)){const points=v.movementPath as Point[];contour(points,false,1e-12);const xs=points.map(p=>p.x),zs=points.map(p=>p.z);requireValue(Math.max(...xs)-Math.min(...xs)<=100&&Math.max(...zs)-Math.min(...zs)<=100);}
+});
+const shotmaker=shape({id:uuid,createdAt:num(),title:text(100,1),bases:list(shape({id:uuid,snapshot:savedFloor},v=>requireValue(id(v.id)===id(row(v.snapshot).id))),200),setups:list(setup,1000,1),cameraProfiles:maybe(list(profile,64)),shots:list(shot,10000)},v=>{
+ const bases=rows(v.bases),setups=rows(v.setups),profiles=rows(v.cameraProfiles),shots=rows(v.shots),baseIDs=unique(bases),setupIDs=unique(setups),profileIDs=unique(profiles);unique(shots);
+ requireValue(new Set(profiles.map(p=>String(p.name).trim().toLowerCase())).size===profiles.length);
+ requireValue(new Set(shots.map(s=>JSON.stringify([s.episode,s.scene,s.number]))).size===shots.length);
+ const baseMap=new Map(bases.map(b=>[id(b.id),row(b.snapshot)])),setupMap=new Map(setups.map(s=>[id(s.id),s]));
+ for(const setup of setups){requireValue(absent(setup.baseID)||baseIDs.has(id(setup.baseID)));const shared=rows(baseMap.get(id(setup.baseID))?.objects).filter(o=>!setupCameraKinds.includes(String(o.kind))),cameraIDs=new Set(rows(setup.cameras).map(c=>id(c.id)));requireValue(shared.length+cameraIDs.size<=200&&shared.every(o=>!cameraIDs.has(id(o.id))));requireValue(rows(setup.cameraAssignments).every(a=>profileIDs.has(id(a.cameraProfileID))));}
+ const groups=new Map<string,{setup:string;count:number}>();
+ for(const shot of shots){requireValue(setupIDs.has(id(shot.setupID)));const setup=setupMap.get(id(shot.setupID))!;if(!absent(shot.cameraObjectID))requireValue(rows(setup.cameras).some(c=>id(c.id)===id(shot.cameraObjectID)&&cameraKinds.includes(String(c.kind))));if(!absent(shot.cameraProfileID)){requireValue(profileIDs.has(id(shot.cameraProfileID)));const assignment=rows(setup.cameraAssignments).find(a=>id(a.cameraObjectID)===id(shot.cameraObjectID));if(assignment)requireValue(id(assignment.cameraProfileID)===id(shot.cameraProfileID));}if(!absent(shot.simultaneousGroupID)){const key=id(shot.simultaneousGroupID),old=groups.get(key);requireValue(!old||old.setup===id(shot.setupID));groups.set(key,{setup:id(shot.setupID),count:(old?.count??0)+1});}}
+ for(const shot of shots)if(!absent(shot.movementPath)){
+  const setup=setupMap.get(id(shot.setupID))!,objects=[...rows(baseMap.get(id(setup.baseID))?.objects).filter(o=>!setupCameraKinds.includes(String(o.kind))),...rows(setup.cameras)];
+  const bytes=Buffer.from(id(shot.id).replaceAll('-',''),'hex'),mask=Buffer.from('53484f544d4f5645a1b2c3d4e5f61728','hex');
+  const derived=Buffer.from(bytes.map((value,index)=>value^mask[index])).toString('hex');
+  requireValue(objects.length<200&&!objects.some(object=>id(object.id).replaceAll('-','')===derived));
+ }
+ requireValue([...groups.values()].every(g=>g.count>=2));
+});
+
+/** Full closed portable structure; asset decoding and local rebinding stay native. */
+export function validateTeamDocumentContent(bytes:Buffer,name:string,mime:string) {
+ const format=teamDocumentFormat(name,mime)??fail();if(bytes.length>format.maxBytes)fail();
+ const envelope=row(parseTeamDocumentJSON(bytes));
+ shape({format:choice(['cinegenius.'+format.kind]),version:choice([1]),requiredFeatures:list(text(100,1),32),document:format.kind==='floorplan'?savedFloor:shotmaker})(envelope);
+ const document=row(envelope.document),expected=new Set<string>([format.kind==='floorplan'?'floorplan-v1':'shotmaker-v1']);
+ const floors=format.kind==='floorplan'?[document]:rows(document.bases).map(base=>row(base.snapshot));
+ for(const floor of floors){expected.add('floorplan-v1');for(const feature of (floor.requiredFeatures??[]) as string[])expected.add(feature);}
+ if(format.kind==='shotmaker'){
+  if(rows(document.cameraProfiles).length)expected.add('camera-profiles-v1');
+  if(rows(document.shots).some(shot=>!absent(shot.simultaneousGroupID)))expected.add('simultaneous-shots-v1');
+  if(rows(document.shots).some(shot=>!absent(shot.movementPath)))expected.add('movement-paths-v1');
+ }
+ requireValue(JSON.stringify(envelope.requiredFeatures)===JSON.stringify([...expected].sort()));
+ return {kind:format.kind,formatVersion:1 as const};
+}

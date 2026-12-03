@@ -34,7 +34,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
   useNativeAppContentRegion(nativeAppearance && !guidedSetup, content);
   useNativeAppBootReadiness(nativeAppearance, pathname);
 
-  if(teamContainer)return <ServerAdminContext.Provider value={initialAdminUserId}><SiteNavigationProvider><NavigationRestoration/><main data-native-work-team-container="v1" className="flex h-dvh max-h-dvh min-h-0 min-w-0 flex-col overflow-hidden bg-transparent">{children}</main></SiteNavigationProvider></ServerAdminContext.Provider>;
+  if(teamContainer)return <ServerAdminContext.Provider value={initialAdminUserId}><SiteNavigationProvider><NavigationRestoration/><main data-native-work-team-container="v1" className="flex h-dvh max-h-dvh min-h-0 min-w-0 flex-col overflow-hidden bg-transparent text-text-primary">{children}</main></SiteNavigationProvider></ServerAdminContext.Provider>;
 
   if (guidedSetup) {
     return <main data-native-onboarding-surface="v1" className="flex-1">{children}</main>;
