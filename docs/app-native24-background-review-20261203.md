@@ -1,6 +1,8 @@
 # Native24: Hintergrund unter den gemeinsamen Leisten
 
-Der tatsächliche Native23-Fehlerbefund umfasst zwei getrennte Fehler. Die globale Covered-Ausblendung ist durch die [enge Webkorrektur](app-shared-shell-covered-fix-20261203.md) behoben. Der schwarze native Hintergrundrand benötigt einen eigenen Nachfolger; dieser Bericht dokumentiert ausschließlich dessen Quellen- und Belegnachlese. Keine neue Installation oder physische Abnahme.
+Native **1.0(24)** ist am3.Dezember2026 um **18:54:10Europe/Berlin** installiert und um18:54:23 normal gestartet. Die Abschlussbelege sind unabhängig mit dem geprüften Paket gebunden. **Die sichtbare Bedienung auf dem iPhone bleibt offen.** Die folgenden Quellen-/Prüfabschnitte dokumentieren die frühere Vorbereitung; signierter Bau und tatsächliche Installation sind darunter getrennt nachgetragen.
+
+Der tatsächliche Native23-Fehlerbefund umfasst zwei getrennte Fehler. Die globale Covered-Ausblendung ist durch die [enge Webkorrektur](app-shared-shell-covered-fix-20261203.md) behoben. Der schwarze native Hintergrundrand erhält den separaten nativen24-Nachfolger. Der ursprüngliche physische Gegenbefund bleibt erhalten und wird durch Quellen- oder Buildprüfungen nicht nachträglich zur Abnahme.
 
 ## Enger Quellumfang
 
@@ -19,3 +21,25 @@ Der vollständige UIKit-Composite wurde angesehen. Die reservierten Ränder sind
 Linux hat keine Apple-Kompilierung ausgeführt. Die Mac-Originalnachweise wurden unabhängig gebunden und als Quelle gelesen; keine neue Browsermatrix für unverändertes JavaScript. Vollständiger signierter 24-Archivabschluss und spätere Installation sind getrennte Freigabeschritte; die frühere Home-Bestätigung gilt nach der Nutzerbedienung nicht für ein weiteres Update.
 
 Originale: `/srv/cinegenius/handoffs/20261203-app-shared-shell/native24-source-review-r1/`. Eigener Beleg: `/srv/cinegenius/handoffs/20261203-app-shared-shell/server-native24-source-review-r1/receipt.safe.json`, SHA256 `ebd13fdff11a785ba1f0d23d54abfd2b9f2f9827fa0f301050bd8b6dcf52ef3f`. Keine native Patchanwendung auf die Serverquellen, Geräteaktion, Schema-/Schalteränderung oder native Veröffentlichung.
+
+## Nachtrag: vollständiger signierter24-Bau und Vorbereitung
+
+Alle28 Originalnutzdateien plus Manifest unverändert archiviert. Der vollständige optimierte signierte iPhone-Bau lief am Mac von17:43:35 bis17:48:40UTC erfolgreich durch; alle492 Eingaben unverändert. Gegenüber der geprüften23-Basis genau zwei funktionale Swiftdateien und zwei reine23→24-Versionsdateien. Zielmap SHA256 `d3d4ddc6cc31cbde0ca6c9e19dcb7106810f897682a54a7f4bc2bb24c1058b0a`, Binary SHA256 `7a7a9f09fb7c71daeaf94c717a4e23d522164190b42cbede8591143ab2654331`. Der getrennte Mac-Prüfer bindet92 Bundledateien, neun Sprachkataloge und vier Chrome-Ressourcen sowie Signatur, Profil, Signierzertifikat und das bekannte Gerät. Linux hat diese Apple-Kryptografie nicht selbst ausgeführt; keine privaten Binary-/Profilbytes oder Gerätekennung übertragen.
+
+Die Installer-/Launcherpatches wurden gegen die tatsächlich ausgeführten23-Helfer unabhängig rekonstruiert. Änderungen beschränken sich auf Version/Vorgängerversion und die zusätzliche Voraussetzung `sharedShellCoveredFixLive`. Frische Home-Bestätigung und Servercompanion, frische Sieben-Ordner-Sicherung und vollständiger Dateivergleich vor Erststart bleiben unverändert vorausgesetzt. Frühere Home-Antworten wurden nicht wiederverwendet. Die Original-Vorbereitungsbelege bleiben mit ihrem damaligen Status erhalten; der nächste Abschnitt belegt die spätere Ausführung.
+
+Originale: `/srv/cinegenius/handoffs/20261203-app-shared-shell/native24-preparation-r1/`; Manifest SHA256 `97b694f9b33e581126000ac2948cf10277c660680a71736ce8fd831eb33e6544`. Eigene Bindungsprüfung: `/srv/cinegenius/handoffs/20261203-app-shared-shell/server-native24-preparation-review-r1/receipt.safe.json`, SHA256 `91ee6ae8c2e543b1971352a8374bb05f8a25d3cba6011b87812d5fbb755c3cb7`. Keine erneute Browsermatrix für unverändertes JavaScript.
+
+## Nachtrag: tatsächliche Installation und normaler Start
+
+Neue direkte menschliche Antwort „Ja, auf Home und alles gespeichert“, bestätigt17:52:38UTC und ausdrücklich an Korrekturupdate24 gebunden. Danach reguläre Installation23→24 per Kabel auf dem bekannten gekoppelten und entsperrten Gerät,17:53:47 bis17:54:10UTC. Der vorherige Appprozess war vor der Sicherung beendet. Die Sicherung war beim Installationsbeginn0,741344Sekunden alt. Sieben Ordner mit277Dateien und14Grundrissarchiven sind vor dem ersten Start unverändert verglichen, **0Abweichungen**. Keine Deinstallation, Rücksetzung oder ausdrückliche Inhaltslöschung.
+
+Der normale Apple-Start wurde17:54:21UTC tatsächlich aufgerufen und17:54:23UTC bestätigt; Prozess35361, Build24 aus validiertem Apple-Inventar. Das ist kein bloßes Auffinden eines bereits laufenden Prozesses. Keine Bildschirmaufnahme, UI-Eingabe, Kamera- oder Work-Bedienprüfung. Der Nutzer übernimmt das Gerät zum eigenen Test; aus dem Abschluss wird keine weitere Geräteaktion abgeleitet.
+
+Alle21 Abschlussnutzdateien plus Manifest sind unverändert archiviert und unabhängig gebunden. Zehn Vorbereitungsdateien einschließlich Archiv-/Signaturbelegen, Quellmap, Helfern und Helferpatches stimmen bytegleich mit dem zuvor geprüften Paket überein. Vorbereitungsmanifest/-receipt und Servercompanion ebenfalls unverändert; `CURRENT-STATE.safe.json`, Abschluss und Receipt enthalten denselben aktuellen Installationsstand. Keine rohen privaten Gerätedateien auf den Server übertragen. Der Server prüft Hash-/Verweisbindungen der Mac-Originalberichte; er hat weder den privaten Container selbst gelesen noch Apple-Werkzeuge ausgeführt.
+
+Der separat veröffentlichte Webcompanion gehört zur Runtime `66866831ead18e871935d194ad514e96c0f1a757`, Deployment `dpl_2ciZ9RHEvc1wLDAYKxFbuReb1cxW`. Die zusätzliche Mac-HTTPS-Nachlese bindet die tatsächlich ausgelieferte globaleCSS, SHA256 `178fed75f090425641d29d1a516ee2bdd4c5f345bb4b384a642ec435f59075d3`. Companion SHA256 `0c2d3dcb2439c6ba7d5fab54a3372043f28bf934f588a1519604ca428a9a2086`. Dieser Dokumentationsabschluss veröffentlicht keine weitere Webversion und aktiviert keine Team-/Accountfunktion.
+
+Originale: `/srv/cinegenius/handoffs/20261203-app-shared-shell/native24-installation-closeout-r1/`; Manifest SHA256 `4b4191917f2c4c3d075e76237410504ce2b06f13c35b25aa2b70ba1eef6c89e6`, Abschlussreceipt SHA256 `99468e87ee94942662612c97475b5e150e0419c722ce53df7ccf58deacd7adb1`. Eigene Bindungsprüfung: `/srv/cinegenius/handoffs/20261203-app-shared-shell/server-native24-installation-review-r1/receipt.safe.json`, SHA256 `add47edb4bab51ff43d7aa347995eb95a1debedd969cf2e1b44d7a70ff411ce1`.
+
+Offen bleiben tatsächliche Work-Leisten und Hintergrundkontinuität auf dem iPhone, echtes Profil/Anmeldung/Cloud und manuelles VoiceOver. Weder der107er-UIKit-Probe noch der erfolgreiche Build, Datenvergleich oder Apple-Start ersetzt diese physische Bedienabnahme. Keine Gesamtaussage „alles funktioniert“.
