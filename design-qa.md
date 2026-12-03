@@ -16,3 +16,7 @@ Vergleich: `/srv/cinegenius/handoffs/20261203-app-team-layout/comparison-final.p
 Beim ersten Vergleich wurden kleiner Titel, Unterstrich-Tabs, unpassender routinemäßiger Speicherhinweis und ungefüllte Ordner erkannt und im finalen Vergleich korrigiert. Finale Dateien-/Einstellungen-Bilder bei 393px sowie Profilmenü auf kontrastierendem Streifenhintergrund angesehen. 36 Team- und acht Profilmenükonfigurationen in Chromium/WebKit abgeschlossen. Keine offenen P0–P2-Darstellungsbefunde innerhalb dieser getesteten Web-App-Komponenten; dies ist keine native Gesamtabnahme.
 
 Offen außerhalb dieses Scopes: echter nativer Header/Avatar, native Meins-/Teams-Auswahl, iPhone-/Cloudbedienung, separate Profilmenübridge und Foreground-Kontoprüfung. Die normale Website behält ihre Themes. [Funktionsvertrag und genaue Testgrenzen](docs/app-team-layout-20261203.md).
+
+## Additiver Profilvertrag-Nachfolger
+
+Der getrennte Profilmetadaten-Nachfolger ändert keine sichtbare Geometrie, Farbe, Schrift oder Aktion. Vier weitere tatsächliche Chromium-/WebKit-Konfigurationen bei 320/393px prüfen den unveränderten Header und das scrollbare Originalmenü mit vollständigen Links. Das WebKit-320px-Bild im Abmelde-Ladezustand wurde angesehen: letzte Aktion erreichbar, opake Fläche, keine überlagernden fremden Texte. Der Kopf ist dort durch bewusstes Scrollen zum Abmelden oberhalb des sichtbaren Menüs; kein fehlender Profilbereich. Separater Bericht: [Profilvertrag](docs/app-profile-contract-20261203.md). Native Work-Popoverbedienung bleibt beim Mac Root offen.

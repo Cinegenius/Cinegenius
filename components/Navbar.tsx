@@ -14,7 +14,7 @@ import { Logo } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import MediaImage from "@/components/MediaImage";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useToast } from "@/contexts/ToastContext";
 import { useAuthenticatedInbox } from "@/lib/use-authenticated-inbox";
 import { subscribeToProfileUpdated } from "@/lib/profile-update-events";
@@ -28,6 +28,7 @@ import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 
 export default function Navbar({ initialIsSignedIn = false, initialAdminUserId = null }: { initialIsSignedIn?: boolean; initialAdminUserId?: string | null }) {
   const uiText = useTranslations();
+  const locale = useLocale();
 
   const t = useTranslations("nav");
   const { leave } = useFormNavigation();
@@ -271,6 +272,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
       signInLabel={t("signIn")}
       account={{
         signedIn: hasSignedInSession, ready: hasSignedInSession && !!activeUserId, open: userMenuOpen,
+        identity: activeUserId && authenticatedSessionId ? {accountId: activeUserId, sessionId: authenticatedSessionId, locale} : undefined,
         label: uiText("NativeAppChrome.profileMenu"), title: uiText("NativeAppChrome.profileMenuTitle"), loadingLabel: uiText("Contacts.loading"),
         displayName, email, avatar: accountAvatar("h-11 w-11 min-h-11 min-w-11 shrink-0", 18), supportBadge,
         onToggle: event => { const button=event.currentTarget; const commit=()=>{ activeAccountButton.current=button; closeMenu(); setUserMenuOpen(value=>!value); }; if (announceNativeHeaderAction("profile",commit)) commit(); },

@@ -1,3 +1,7 @@
+## Gemeinsames App-Profilmenü · 3. Dezember 2026 · getrennter unveröffentlichter Nachfolger
+
+Der bestehende Appheader liefert ein enges inertes Profilmetadatum für den nativen Work-Popover: sieben feste Originalaktionen mit tatsächlichen übersetzten Labels, aktuelle Kontoanzeige und volatile UUID. Konto-/Sitzungs-/Sprach-/Anzeigewechsel entfernen die alte Revision sofort; kein Token, keine URL und keine neue Berechtigung im DTO. SSR/erste Hydration ohne Descriptor; Nutztexte gegen Script-Endtags escaped. Originale Link-/Abmeldehandler unverändert, Hintergrundauswahl weiterhin native Palette. Mac Root übernimmt getrennt den aktuell gebundenen nativen Aufruf. Keine Veröffentlichung oder Installation; Native21 unverändert. [Vertrag, Quellen und Prüfgrenzen](app-profile-contract-20261203.md).
+
 ## Teamaufbau und dunkle App-Flächen · 3. Dezember 2026 · unveröffentlichter Nachfolger
 
 Nach bestätigter Teamcollage und direkter Vorgabe dunkler App-Flächen: Dateien zuerst im dokumentfähigen nativen Teamhost, vier echte Werkzeugordner, eigene und weitere Ordner, getrennte Zahnradeinstellungen mit aktueller Adminprüfung für den Teamnamen. Bestehende Ordner-IDs/Eigennamen und alter Systemschlüsselvertrag bleiben erhalten; einmalige neue Ordner werden nach Löschung nicht wieder angelegt. Neue Layoutmigration und Flags bleiben unaktiviert. Profilmenü und Dialoge sind opak dunkel; gewöhnliche Website-Themes bleiben erhalten.
