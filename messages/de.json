@@ -14804,11 +14804,11 @@
     "assigned": "Aktiv",
     "openReview": "Vollständig ansehen / Prüfen",
     "filters": {
-      "pending": "Wartet auf Adminprüfung",
+      "pending": "Offene Aufgaben",
       "all": "Alle",
-      "reviewed": "Geprüft",
+      "reviewed": "Keine offene Aufgabe",
       "setup": "Einrichtung offen",
-      "unassigned": "Noch nicht zugewiesen"
+      "unassigned": "Land nicht zugeordnet"
     },
     "actions": {
       "approve": "Freigeben",
@@ -14845,7 +14845,11 @@
       "open": "Neu",
       "reviewed": "Geprüft",
       "resolved": "Abgeschlossen",
-      "dismissed": "Abgesagt"
+      "dismissed": "Abgesagt",
+      "support_reply_needed": "Antwort erforderlich",
+      "support_sent": "Von uns angeschrieben",
+      "support_empty": "Noch keine Nachricht",
+      "support_resolved": "Abgeschlossen"
     },
     "fields": {
       "title": "Titel",
@@ -14859,15 +14863,35 @@
       "reason": "Meldungsgrund",
       "target_type": "Betroffener Bereich",
       "name": "Name",
-      "region": "Land",
+      "region": "Region",
       "website_url": "Website",
       "public_contact_email": "E-Mail",
       "moderation_reason": "Begründung für die Statusänderung (5–500 Zeichen)",
       "support_target_label": "Kundengespräch",
-      "production_company": "Firma"
+      "production_company": "Firma",
+      "external_url": "Weitere Informationen",
+      "registration_url": "Externer Anmeldelink",
+      "organization_id": "Organisation",
+      "target_id": "Fundstelle auf CineGenius",
+      "moderation_status": "Stand des Eintrags",
+      "published": "Veröffentlicht",
+      "rating": "Bewertung"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Offene Aufgaben",
+    "supportReplyNeeded": "Antwort erforderlich",
+    "countriesWithEntries": "Länder mit Einträgen",
+    "unnamedMember": "Mitglied ohne Namen",
+    "untitledItem": "Ohne Titel",
+    "countryUnassigned": "Land nicht zugeordnet",
+    "supportResults": "Gespräche: {count}",
+    "memberSender": "Mitglied",
+    "attachmentMessage": "Anhang",
+    "noMessage": "Noch keine Nachricht",
+    "noOpenTask": "Keine offene Aufgabe",
+    "supportQueueHelp": "Gezählt werden Gespräche, nicht Konten. Eine offene Antwort zählt nur, wenn die letzte Nachricht vom Mitglied stammt.",
+    "completeSupport": "Gespräch abschließen"
   },
   "AccountErasure": {
     "title": "Konto löschen",

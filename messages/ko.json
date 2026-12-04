@@ -14804,11 +14804,11 @@
     "assigned": "활성",
     "openReview": "전체 보기 / 검토",
     "filters": {
-      "pending": "관리자 검토 대기 중",
+      "pending": "처리할 작업",
       "all": "전체",
-      "reviewed": "검토 완료",
+      "reviewed": "처리할 작업 없음",
       "setup": "설정 미완료",
-      "unassigned": "미배정"
+      "unassigned": "국가 미배정"
     },
     "actions": {
       "approve": "승인",
@@ -14845,7 +14845,11 @@
       "open": "신규",
       "reviewed": "검토 완료",
       "resolved": "완료",
-      "dismissed": "취소"
+      "dismissed": "취소",
+      "support_reply_needed": "답변 필요",
+      "support_sent": "지원팀이 메시지를 보냄",
+      "support_empty": "아직 메시지 없음",
+      "support_resolved": "완료"
     },
     "fields": {
       "title": "제목",
@@ -14859,15 +14863,35 @@
       "reason": "신고 사유",
       "target_type": "신고 대상 영역",
       "name": "이름",
-      "region": "국가",
+      "region": "지역",
       "website_url": "웹사이트",
       "public_contact_email": "이메일",
       "moderation_reason": "상태 변경 사유 (5~500자)",
       "support_target_label": "고객 대화",
-      "production_company": "회사"
+      "production_company": "회사",
+      "external_url": "추가 정보",
+      "registration_url": "외부 등록 링크",
+      "organization_id": "단체",
+      "target_id": "CineGenius 위치",
+      "moderation_status": "기록 상태",
+      "published": "게시됨",
+      "rating": "평점"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "처리할 작업",
+    "supportReplyNeeded": "답변 필요",
+    "countriesWithEntries": "등록 항목이 있는 국가",
+    "unnamedMember": "이름 없는 회원",
+    "untitledItem": "제목 없음",
+    "countryUnassigned": "국가 미배정",
+    "supportResults": "대화 수: {count}",
+    "memberSender": "회원",
+    "attachmentMessage": "첨부파일",
+    "noMessage": "아직 메시지 없음",
+    "noOpenTask": "처리할 작업 없음",
+    "supportQueueHelp": "계정 수가 아닌 대화 수입니다. 마지막 메시지를 회원이 보낸 경우에만 답변이 필요합니다.",
+    "completeSupport": "대화 완료"
   },
   "AccountErasure": {
     "title": "계정 삭제",

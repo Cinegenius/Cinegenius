@@ -14804,11 +14804,11 @@
     "assigned": "Активно",
     "openReview": "Просмотреть полностью / Проверить",
     "filters": {
-      "pending": "Ожидает проверки администратора",
+      "pending": "Открытые задачи",
       "all": "Все",
-      "reviewed": "Рассмотрено",
+      "reviewed": "Нет открытой задачи",
       "setup": "Настройка не завершена",
-      "unassigned": "Не назначено"
+      "unassigned": "Страна не назначена"
     },
     "actions": {
       "approve": "Одобрить",
@@ -14845,7 +14845,11 @@
       "open": "Новый",
       "reviewed": "Рассмотрено",
       "resolved": "Завершён",
-      "dismissed": "Отменён"
+      "dismissed": "Отменён",
+      "support_reply_needed": "Требуется ответ",
+      "support_sent": "Сообщение отправлено поддержкой",
+      "support_empty": "Сообщений пока нет",
+      "support_resolved": "Завершён"
     },
     "fields": {
       "title": "Название",
@@ -14859,15 +14863,35 @@
       "reason": "Причина жалобы",
       "target_type": "Раздел жалобы",
       "name": "Имя",
-      "region": "Страна",
+      "region": "Регион",
       "website_url": "Веб-сайт",
       "public_contact_email": "Электронная почта",
       "moderation_reason": "Причина изменения статуса (5–500 символов)",
       "support_target_label": "Разговор с клиентом",
-      "production_company": "Компания"
+      "production_company": "Компания",
+      "external_url": "Подробнее",
+      "registration_url": "Внешняя ссылка для регистрации",
+      "organization_id": "Организация",
+      "target_id": "Местоположение CineGenius",
+      "moderation_status": "Статус записи",
+      "published": "Опубликовано",
+      "rating": "Оценка"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Открытые задачи",
+    "supportReplyNeeded": "Требуется ответ",
+    "countriesWithEntries": "Страны с записями",
+    "unnamedMember": "Участник без имени",
+    "untitledItem": "Без названия",
+    "countryUnassigned": "Страна не назначена",
+    "supportResults": "Переписки: {count}",
+    "memberSender": "Участник",
+    "attachmentMessage": "Вложение",
+    "noMessage": "Сообщений пока нет",
+    "noOpenTask": "Нет открытой задачи",
+    "supportQueueHelp": "Здесь считаются диалоги, а не аккаунты. Ответ нужен, только если последнее сообщение отправил участник.",
+    "completeSupport": "Завершить диалог"
   },
   "AccountErasure": {
     "title": "Удалить аккаунт",

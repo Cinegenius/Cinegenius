@@ -14804,11 +14804,11 @@
     "assigned": "Active",
     "openReview": "View fully / Review",
     "filters": {
-      "pending": "Awaiting admin review",
+      "pending": "Open tasks",
       "all": "All",
-      "reviewed": "Reviewed",
+      "reviewed": "No open task",
       "setup": "Setup unfinished",
-      "unassigned": "Unassigned"
+      "unassigned": "Country not assigned"
     },
     "actions": {
       "approve": "Approve",
@@ -14845,7 +14845,11 @@
       "open": "New",
       "reviewed": "Reviewed",
       "resolved": "Completed",
-      "dismissed": "Cancelled"
+      "dismissed": "Cancelled",
+      "support_reply_needed": "Reply needed",
+      "support_sent": "Message sent by support",
+      "support_empty": "No message yet",
+      "support_resolved": "Completed"
     },
     "fields": {
       "title": "Title",
@@ -14859,15 +14863,35 @@
       "reason": "Report reason",
       "target_type": "Reported area",
       "name": "Name",
-      "region": "Country",
+      "region": "Region",
       "website_url": "Website",
       "public_contact_email": "Email",
       "moderation_reason": "Reason for status change (5–500 characters)",
       "support_target_label": "Customer conversation",
-      "production_company": "Company"
+      "production_company": "Company",
+      "external_url": "More information",
+      "registration_url": "External registration link",
+      "organization_id": "Organization",
+      "target_id": "CineGenius location",
+      "moderation_status": "Record status",
+      "published": "Published",
+      "rating": "Rating"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Open tasks",
+    "supportReplyNeeded": "Reply needed",
+    "countriesWithEntries": "Countries with entries",
+    "unnamedMember": "Unnamed member",
+    "untitledItem": "Untitled",
+    "countryUnassigned": "Country not assigned",
+    "supportResults": "Conversations: {count}",
+    "memberSender": "Member",
+    "attachmentMessage": "Attachment",
+    "noMessage": "No message yet",
+    "noOpenTask": "No open task",
+    "supportQueueHelp": "These are conversations, not accounts. A reply is needed only when the latest message is from the member.",
+    "completeSupport": "Resolve conversation"
   },
   "AccountErasure": {
     "title": "Delete account",

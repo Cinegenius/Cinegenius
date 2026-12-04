@@ -1,3 +1,7 @@
+## Gemeinsame Länderadministration · 4. Dezember 2026 · unveröffentlichte Webkorrektur
+
+Die gemeinsamen geschützten Verwaltungsseiten erhalten korrekte Supportnamen, Status/Zähler, Meldungs-/Newsdetails sowie Filtererhalt und Wiederholen. Bestehende Quellenrechte und Endpunkte bleiben erhalten; die vier zusätzlichen internen Lesefunktionen benötigen vor einem späteren Webrelease die gezielte Migration. 320px-Browserbedienung in Chromium/WebKit und 17 Sprachen geprüft; keine native Änderung oder Installation, Native26 bleibt erhalten. Echter angemeldeter Geräteablauf ist separat. [Webvertrag und Nachweise](test-reports/country-admin-correction-2026-12-04.md).
+
 ## Gemeinsame App-Leisten · 3. Dezember 2026 · Webanschluss veröffentlicht
 
 ## Native 1.0(26) · 4. Dezember 2026 · installiert und gestartet, Bedienprüfung offen

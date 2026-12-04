@@ -15,6 +15,7 @@ import {sendNewMessageEmail} from '@/lib/email';
 import {attachMessageFiles} from '@/lib/message-attachment-server';
 import {countrySource} from '@/lib/country-admin-server';
 import {ReviewError} from '@/lib/admin-review-server';
+import {countrySupportList} from '@/lib/country-admin-support';
 
 export async function POST(req:NextRequest){
  const auth=await requireAuth();if(auth instanceof NextResponse){for(const [key,value]of Object.entries(COUNTRY_ADMIN_HEADERS))auth.headers.set(key,value);return auth;}
@@ -36,7 +37,7 @@ export async function POST(req:NextRequest){
  try{
   let data:unknown;
   if(b.action==='overview')data=await countryRpc('country_admin_overview',actorArgs(actor));
-  else if(b.action==='list')data=await countryRpc('country_admin_list',{...actorArgs(actor),p_country:b.country,p_area:b.area,p_page:b.page,p_search:b.search,p_filter:b.filter});
+  else if(b.action==='list')data=b.area==='support'?await countrySupportList(actor,b):await countryRpc('country_admin_list',{...actorArgs(actor),p_country:b.country,p_area:b.area,p_page:b.page,p_search:b.search,p_filter:b.filter});
   else if(b.action==='accounts')data=await countryAccounts(actor,b,req.signal);
   else if(b.action==='detail')data=await countryDetail(actor,b.kind!,b.id!);
   else if(b.action==='contact'){

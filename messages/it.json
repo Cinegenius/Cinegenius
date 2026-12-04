@@ -14804,11 +14804,11 @@
     "assigned": "Attivo",
     "openReview": "Visualizza tutto / Esamina",
     "filters": {
-      "pending": "In attesa di verifica",
+      "pending": "Attività aperte",
       "all": "Tutti",
-      "reviewed": "Controllato",
+      "reviewed": "Nessuna attività aperta",
       "setup": "Configurazione da completare",
-      "unassigned": "Non assegnata"
+      "unassigned": "Paese non assegnato"
     },
     "actions": {
       "approve": "Approva",
@@ -14845,7 +14845,11 @@
       "open": "Nuova",
       "reviewed": "Controllato",
       "resolved": "Conclusa",
-      "dismissed": "Annullata"
+      "dismissed": "Annullata",
+      "support_reply_needed": "Risposta necessaria",
+      "support_sent": "Messaggio inviato dal supporto",
+      "support_empty": "Nessun messaggio",
+      "support_resolved": "Conclusa"
     },
     "fields": {
       "title": "Titolo",
@@ -14859,15 +14863,35 @@
       "reason": "Motivo della segnalazione",
       "target_type": "Area segnalata",
       "name": "Nome",
-      "region": "Paese",
+      "region": "Regione",
       "website_url": "Sito web",
       "public_contact_email": "Email",
       "moderation_reason": "Motivo del cambio di stato (5–500 caratteri)",
       "support_target_label": "Conversazione con il cliente",
-      "production_company": "Azienda"
+      "production_company": "Azienda",
+      "external_url": "Maggiori informazioni",
+      "registration_url": "Link esterno di iscrizione",
+      "organization_id": "Organizzazione",
+      "target_id": "Posizione su CineGenius",
+      "moderation_status": "Stato del record",
+      "published": "Pubblicato",
+      "rating": "Valutazione"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Attività aperte",
+    "supportReplyNeeded": "Risposta necessaria",
+    "countriesWithEntries": "Paesi con voci",
+    "unnamedMember": "Membro senza nome",
+    "untitledItem": "Senza titolo",
+    "countryUnassigned": "Paese non assegnato",
+    "supportResults": "Conversazioni: {count}",
+    "memberSender": "Membro",
+    "attachmentMessage": "Allegato",
+    "noMessage": "Nessun messaggio",
+    "noOpenTask": "Nessuna attività aperta",
+    "supportQueueHelp": "Il conteggio riguarda le conversazioni, non gli account. Serve una risposta solo se l’ultimo messaggio è del membro.",
+    "completeSupport": "Chiudi conversazione"
   },
   "AccountErasure": {
     "title": "Elimina account",

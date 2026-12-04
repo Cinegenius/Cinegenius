@@ -14804,11 +14804,11 @@
     "assigned": "Активний",
     "openReview": "Переглянути повністю / Оцінити",
     "filters": {
-      "pending": "Очікує перевірки адміністратором",
+      "pending": "Відкриті завдання",
       "all": "Усі",
-      "reviewed": "Розглянуто",
+      "reviewed": "Немає відкритого завдання",
       "setup": "Налаштування не завершено",
-      "unassigned": "Не призначено"
+      "unassigned": "Країну не призначено"
     },
     "actions": {
       "approve": "Затвердити",
@@ -14845,7 +14845,11 @@
       "open": "Новий",
       "reviewed": "Розглянуто",
       "resolved": "Завершений",
-      "dismissed": "Скасований"
+      "dismissed": "Скасований",
+      "support_reply_needed": "Потрібна відповідь",
+      "support_sent": "Повідомлення надіслано підтримкою",
+      "support_empty": "Повідомлень ще немає",
+      "support_resolved": "Завершений"
     },
     "fields": {
       "title": "Назва",
@@ -14859,15 +14863,35 @@
       "reason": "Причина скарги",
       "target_type": "Розділ скарги",
       "name": "Ім’я",
-      "region": "Країна",
+      "region": "Регіон",
       "website_url": "Вебсайт",
       "public_contact_email": "Електронна пошта",
       "moderation_reason": "Причина зміни статусу (5–500 символів)",
       "support_target_label": "Розмова з клієнтом",
-      "production_company": "Компанія"
+      "production_company": "Компанія",
+      "external_url": "Детальніше",
+      "registration_url": "Зовнішнє посилання для реєстрації",
+      "organization_id": "Організація",
+      "target_id": "Локація CineGenius",
+      "moderation_status": "Статус запису",
+      "published": "Опубліковано",
+      "rating": "Оцінка"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Відкриті завдання",
+    "supportReplyNeeded": "Потрібна відповідь",
+    "countriesWithEntries": "Країни із записами",
+    "unnamedMember": "Учасник без імені",
+    "untitledItem": "Без назви",
+    "countryUnassigned": "Країну не призначено",
+    "supportResults": "Листування: {count}",
+    "memberSender": "Учасник",
+    "attachmentMessage": "Вкладення",
+    "noMessage": "Повідомлень ще немає",
+    "noOpenTask": "Немає відкритого завдання",
+    "supportQueueHelp": "Тут рахуються розмови, а не облікові записи. Відповідь потрібна, лише якщо останнє повідомлення надіслав учасник.",
+    "completeSupport": "Завершити розмову"
   },
   "AccountErasure": {
     "title": "Видалити обліковий запис",

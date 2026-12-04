@@ -14804,11 +14804,11 @@
     "assigned": "Actief",
     "openReview": "Volledig bekijken / controleren",
     "filters": {
-      "pending": "Wacht op controle door beheerder",
+      "pending": "Open taken",
       "all": "Alle",
-      "reviewed": "Beoordeeld",
+      "reviewed": "Geen open taak",
       "setup": "Instellen nog niet afgerond",
-      "unassigned": "Niet toegewezen"
+      "unassigned": "Land niet toegewezen"
     },
     "actions": {
       "approve": "Goedkeuren",
@@ -14845,7 +14845,11 @@
       "open": "Nieuw",
       "reviewed": "Beoordeeld",
       "resolved": "Afgerond",
-      "dismissed": "Geannuleerd"
+      "dismissed": "Geannuleerd",
+      "support_reply_needed": "Antwoord nodig",
+      "support_sent": "Bericht verzonden door support",
+      "support_empty": "Nog geen bericht",
+      "support_resolved": "Afgerond"
     },
     "fields": {
       "title": "Titel",
@@ -14859,15 +14863,35 @@
       "reason": "Reden voor melding",
       "target_type": "Gemeld gebied",
       "name": "Naam",
-      "region": "Land",
+      "region": "Regio",
       "website_url": "Website",
       "public_contact_email": "E-mail",
       "moderation_reason": "Reden voor de statuswijziging (5–500 tekens)",
       "support_target_label": "Klantgesprek",
-      "production_company": "Bedrijf"
+      "production_company": "Bedrijf",
+      "external_url": "Meer informatie",
+      "registration_url": "Externe aanmeldlink",
+      "organization_id": "Organisatie",
+      "target_id": "Plaats op CineGenius",
+      "moderation_status": "Status van de vermelding",
+      "published": "Gepubliceerd",
+      "rating": "Beoordeling"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Open taken",
+    "supportReplyNeeded": "Antwoord nodig",
+    "countriesWithEntries": "Landen met vermeldingen",
+    "unnamedMember": "Lid zonder naam",
+    "untitledItem": "Zonder titel",
+    "countryUnassigned": "Land niet toegewezen",
+    "supportResults": "Gesprekken: {count}",
+    "memberSender": "Lid",
+    "attachmentMessage": "Bijlage",
+    "noMessage": "Nog geen bericht",
+    "noOpenTask": "Geen open taak",
+    "supportQueueHelp": "Dit zijn gesprekken, geen accounts. Een antwoord is alleen nodig als het laatste bericht van het lid komt.",
+    "completeSupport": "Gesprek afsluiten"
   },
   "AccountErasure": {
     "title": "Account verwijderen",

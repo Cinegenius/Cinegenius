@@ -14804,11 +14804,11 @@
     "assigned": "Aktywny",
     "openReview": "Wyświetl w pełni / Przejrzyj",
     "filters": {
-      "pending": "Oczekuje na recenzję administratora",
+      "pending": "Otwarte zadania",
       "all": "Wszystkie",
-      "reviewed": "Sprawdzono",
+      "reviewed": "Brak otwartego zadania",
       "setup": "Konfiguracja nieukończona",
-      "unassigned": "Nieprzypisane"
+      "unassigned": "Kraj nieprzypisany"
     },
     "actions": {
       "approve": "Zatwierdź",
@@ -14845,7 +14845,11 @@
       "open": "Nowe",
       "reviewed": "Sprawdzono",
       "resolved": "Zakończone",
-      "dismissed": "Anulowane"
+      "dismissed": "Anulowane",
+      "support_reply_needed": "Wymagana odpowiedź",
+      "support_sent": "Wiadomość wysłana przez pomoc",
+      "support_empty": "Brak wiadomości",
+      "support_resolved": "Zakończone"
     },
     "fields": {
       "title": "Tytuł",
@@ -14859,15 +14863,35 @@
       "reason": "Powód zgłoszenia",
       "target_type": "Zgłoszony obszar",
       "name": "Imię i nazwisko",
-      "region": "Kraj",
+      "region": "Region",
       "website_url": "Strona internetowa",
       "public_contact_email": "Email",
       "moderation_reason": "Powód zmiany statusu (5–500 znaków)",
       "support_target_label": "Rozmowa z klientem",
-      "production_company": "Firma"
+      "production_company": "Firma",
+      "external_url": "Więcej informacji",
+      "registration_url": "Zewnętrzny link do rejestracji",
+      "organization_id": "Organizacja",
+      "target_id": "Lokalizacja CineGenius",
+      "moderation_status": "Status rekordu",
+      "published": "Opublikowano",
+      "rating": "Ocena"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Otwarte zadania",
+    "supportReplyNeeded": "Wymagana odpowiedź",
+    "countriesWithEntries": "Kraje z wpisami",
+    "unnamedMember": "Użytkownik bez nazwy",
+    "untitledItem": "Bez tytułu",
+    "countryUnassigned": "Kraj nieprzypisany",
+    "supportResults": "Rozmowy: {count}",
+    "memberSender": "Użytkownik",
+    "attachmentMessage": "Załącznik",
+    "noMessage": "Brak wiadomości",
+    "noOpenTask": "Brak otwartego zadania",
+    "supportQueueHelp": "Liczone są rozmowy, a nie konta. Odpowiedź jest potrzebna tylko wtedy, gdy ostatnią wiadomość wysłał użytkownik.",
+    "completeSupport": "Zamknij rozmowę"
   },
   "AccountErasure": {
     "title": "Usuń konto",

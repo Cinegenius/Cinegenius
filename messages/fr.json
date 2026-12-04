@@ -14804,11 +14804,11 @@
     "assigned": "Actif",
     "openReview": "Voir en détail / Examiner",
     "filters": {
-      "pending": "En attente de revue admin",
+      "pending": "Tâches ouvertes",
       "all": "Tous",
-      "reviewed": "Examiné",
+      "reviewed": "Aucune tâche ouverte",
       "setup": "Configuration incomplète",
-      "unassigned": "Non attribuée"
+      "unassigned": "Pays non attribué"
     },
     "actions": {
       "approve": "Approuver",
@@ -14845,7 +14845,11 @@
       "open": "Nouvelle",
       "reviewed": "Examiné",
       "resolved": "Terminée",
-      "dismissed": "Annulée"
+      "dismissed": "Annulée",
+      "support_reply_needed": "Réponse nécessaire",
+      "support_sent": "Message envoyé par le support",
+      "support_empty": "Aucun message",
+      "support_resolved": "Terminée"
     },
     "fields": {
       "title": "Titre",
@@ -14859,15 +14863,35 @@
       "reason": "Motif du signalement",
       "target_type": "Domaine signalé",
       "name": "Nom",
-      "region": "Pays",
+      "region": "Région",
       "website_url": "Site web",
       "public_contact_email": "Email",
       "moderation_reason": "Motif du changement de statut (5–500 caractères)",
       "support_target_label": "Conversation avec le client",
-      "production_company": "Entreprise"
+      "production_company": "Entreprise",
+      "external_url": "Plus d’informations",
+      "registration_url": "Lien d’inscription externe",
+      "organization_id": "Organisation",
+      "target_id": "Emplacement CineGenius",
+      "moderation_status": "Statut de l’enregistrement",
+      "published": "Publié",
+      "rating": "Note"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Tâches ouvertes",
+    "supportReplyNeeded": "Réponse nécessaire",
+    "countriesWithEntries": "Pays avec des entrées",
+    "unnamedMember": "Membre sans nom",
+    "untitledItem": "Sans titre",
+    "countryUnassigned": "Pays non attribué",
+    "supportResults": "Conversations : {count}",
+    "memberSender": "Membre",
+    "attachmentMessage": "Pièce jointe",
+    "noMessage": "Aucun message",
+    "noOpenTask": "Aucune tâche ouverte",
+    "supportQueueHelp": "Il s’agit de conversations, pas de comptes. Une réponse est nécessaire uniquement si le dernier message vient du membre.",
+    "completeSupport": "Clore la conversation"
   },
   "AccountErasure": {
     "title": "Supprimer le compte",

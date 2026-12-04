@@ -14804,11 +14804,11 @@
     "assigned": "Aktív",
     "openReview": "Teljes nézet / Ellenőrzés",
     "filters": {
-      "pending": "Adminisztrátori ellenőrzésre vár",
+      "pending": "Nyitott feladatok",
       "all": "Összes",
-      "reviewed": "Ellenőrizve",
+      "reviewed": "Nincs nyitott feladat",
       "setup": "Befejezetlen beállítás",
-      "unassigned": "Nincs hozzárendelve"
+      "unassigned": "Ország nincs hozzárendelve"
     },
     "actions": {
       "approve": "Jóváhagyás",
@@ -14845,7 +14845,11 @@
       "open": "Új",
       "reviewed": "Ellenőrizve",
       "resolved": "Lezárt",
-      "dismissed": "Lemondott"
+      "dismissed": "Lemondott",
+      "support_reply_needed": "Válasz szükséges",
+      "support_sent": "Az ügyfélszolgálat üzenetet küldött",
+      "support_empty": "Még nincs üzenet",
+      "support_resolved": "Lezárt"
     },
     "fields": {
       "title": "Cím",
@@ -14859,15 +14863,35 @@
       "reason": "Bejelentés oka",
       "target_type": "Bejelentett terület",
       "name": "Név",
-      "region": "Ország",
+      "region": "Régió",
       "website_url": "Weboldal",
       "public_contact_email": "E-mail",
       "moderation_reason": "Állapotváltoztatás indoka (5–500 karakter)",
       "support_target_label": "Ügyfélbeszélgetés",
-      "production_company": "Cég"
+      "production_company": "Cég",
+      "external_url": "További információ",
+      "registration_url": "Külső regisztrációs hivatkozás",
+      "organization_id": "Szervezet",
+      "target_id": "CineGenius-hely",
+      "moderation_status": "Bejegyzés állapota",
+      "published": "Közzétéve",
+      "rating": "Értékelés"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Nyitott feladatok",
+    "supportReplyNeeded": "Válasz szükséges",
+    "countriesWithEntries": "Országok bejegyzésekkel",
+    "unnamedMember": "Névtelen tag",
+    "untitledItem": "Cím nélkül",
+    "countryUnassigned": "Ország nincs hozzárendelve",
+    "supportResults": "Beszélgetések: {count}",
+    "memberSender": "Tag",
+    "attachmentMessage": "Melléklet",
+    "noMessage": "Még nincs üzenet",
+    "noOpenTask": "Nincs nyitott feladat",
+    "supportQueueHelp": "A számláló beszélgetéseket, nem fiókokat mutat. Csak akkor kell válaszolni, ha az utolsó üzenetet a tag küldte.",
+    "completeSupport": "Beszélgetés lezárása"
   },
   "AccountErasure": {
     "title": "Fiók törlése",

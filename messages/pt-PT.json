@@ -14804,11 +14804,11 @@
     "assigned": "Ativo",
     "openReview": "Ver completo / Rever",
     "filters": {
-      "pending": "A aguardar revisão do administrador",
+      "pending": "Tarefas abertas",
       "all": "Todos",
-      "reviewed": "Revisto",
+      "reviewed": "Sem tarefa aberta",
       "setup": "Configuração incompleta",
-      "unassigned": "Não atribuído"
+      "unassigned": "País não atribuído"
     },
     "actions": {
       "approve": "Aprovar",
@@ -14845,7 +14845,11 @@
       "open": "Novo",
       "reviewed": "Revisto",
       "resolved": "Concluído",
-      "dismissed": "Cancelado"
+      "dismissed": "Cancelado",
+      "support_reply_needed": "Resposta necessária",
+      "support_sent": "Mensagem enviada pelo apoio",
+      "support_empty": "Ainda sem mensagens",
+      "support_resolved": "Concluído"
     },
     "fields": {
       "title": "Título",
@@ -14859,15 +14863,35 @@
       "reason": "Motivo da denúncia",
       "target_type": "Área denunciada",
       "name": "Nome",
-      "region": "País",
+      "region": "Região",
       "website_url": "Website",
       "public_contact_email": "Email",
       "moderation_reason": "Motivo da alteração de estado (5–500 caracteres)",
       "support_target_label": "Conversa com cliente",
-      "production_company": "Empresa"
+      "production_company": "Empresa",
+      "external_url": "Mais informações",
+      "registration_url": "Link externo de inscrição",
+      "organization_id": "Organização",
+      "target_id": "Localização CineGenius",
+      "moderation_status": "Estado do registo",
+      "published": "Publicado",
+      "rating": "Avaliação"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Tarefas abertas",
+    "supportReplyNeeded": "Resposta necessária",
+    "countriesWithEntries": "Países com registos",
+    "unnamedMember": "Membro sem nome",
+    "untitledItem": "Sem título",
+    "countryUnassigned": "País não atribuído",
+    "supportResults": "Conversas: {count}",
+    "memberSender": "Membro",
+    "attachmentMessage": "Anexo",
+    "noMessage": "Ainda sem mensagens",
+    "noOpenTask": "Sem tarefa aberta",
+    "supportQueueHelp": "São contadas conversas, não contas. Só é necessária uma resposta quando a última mensagem é do membro.",
+    "completeSupport": "Concluir conversa"
   },
   "AccountErasure": {
     "title": "Eliminar conta",

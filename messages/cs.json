@@ -14804,11 +14804,11 @@
     "assigned": "Aktivní",
     "openReview": "Zobrazit vše / Zkontrolovat",
     "filters": {
-      "pending": "Čeká na kontrolu správce",
+      "pending": "Otevřené úkoly",
       "all": "Vše",
-      "reviewed": "Zkontrolováno",
+      "reviewed": "Žádný otevřený úkol",
       "setup": "Nastavení nedokončeno",
-      "unassigned": "Nepřiřazeno"
+      "unassigned": "Země nepřiřazena"
     },
     "actions": {
       "approve": "Schválit",
@@ -14845,7 +14845,11 @@
       "open": "Nová",
       "reviewed": "Zkontrolováno",
       "resolved": "Dokončená",
-      "dismissed": "Zrušená"
+      "dismissed": "Zrušená",
+      "support_reply_needed": "Je třeba odpovědět",
+      "support_sent": "Zpráva odeslána podporou",
+      "support_empty": "Zatím žádná zpráva",
+      "support_resolved": "Dokončená"
     },
     "fields": {
       "title": "Název",
@@ -14859,15 +14863,35 @@
       "reason": "Důvod hlášení",
       "target_type": "Nahlášená oblast",
       "name": "Jméno",
-      "region": "Země",
+      "region": "Region",
       "website_url": "Web",
       "public_contact_email": "E-mail",
       "moderation_reason": "Důvod změny stavu (5–500 znaků)",
       "support_target_label": "Konverzace se zákazníkem",
-      "production_company": "Firma"
+      "production_company": "Firma",
+      "external_url": "Více informací",
+      "registration_url": "Externí registrační odkaz",
+      "organization_id": "Organizace",
+      "target_id": "Místo na CineGenius",
+      "moderation_status": "Stav záznamu",
+      "published": "Zveřejněno",
+      "rating": "Hodnocení"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Otevřené úkoly",
+    "supportReplyNeeded": "Je třeba odpovědět",
+    "countriesWithEntries": "Země se záznamy",
+    "unnamedMember": "Člen bez jména",
+    "untitledItem": "Bez názvu",
+    "countryUnassigned": "Země nepřiřazena",
+    "supportResults": "Konverzace: {count}",
+    "memberSender": "Člen",
+    "attachmentMessage": "Příloha",
+    "noMessage": "Zatím žádná zpráva",
+    "noOpenTask": "Žádný otevřený úkol",
+    "supportQueueHelp": "Počítají se konverzace, nikoli účty. Odpověď je potřeba pouze tehdy, když poslední zprávu poslal člen.",
+    "completeSupport": "Uzavřít konverzaci"
   },
   "AccountErasure": {
     "title": "Smazat účet",

@@ -10,6 +10,7 @@ export type CountryAdminRow = {
   kind: CountryAdminKind; id: string; area: CountryAdminArea; title: string; country: string | null;
   status: string; pending: boolean; revision: string; createdAt: string | null; canDecide: boolean;
   assignment: { assignedTo: string | null; assignedName: string | null; state: string; revision: number } | null;
+  support?: { subject: string; preview: string; createdAt: string | null; fromSupport: boolean | null; hasAttachments: boolean };
 };
 export type CountryAdminOverview = {
   admin: boolean; rights: CountryAdminRight[];
@@ -56,5 +57,6 @@ export type CountryAdminDetail = {
   history:{action:string;reason:string;created_at:string;actor:string}[];
   projectFields:Record<string,unknown>|null;
   canAssign:boolean; canContact:boolean;
+  subject?:{title:string;fields:{key:string;value:unknown}[]}|null;
 };
 export type CountryAdminAccount = {userId:string;name:string|null;email:string|null;country:string|null;needsSetup:boolean;profileStatus:string;areas:string[];createdAt:number};

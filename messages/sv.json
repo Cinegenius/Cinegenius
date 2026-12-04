@@ -14804,11 +14804,11 @@
     "assigned": "Aktiv",
     "openReview": "Visa allt och granska",
     "filters": {
-      "pending": "Väntar på administratörsgranskning",
+      "pending": "Öppna uppgifter",
       "all": "Alla",
-      "reviewed": "Granskad",
+      "reviewed": "Ingen öppen uppgift",
       "setup": "Inte färdigkonfigurerat",
-      "unassigned": "Inte tilldelad"
+      "unassigned": "Land inte tilldelat"
     },
     "actions": {
       "approve": "Godkänn",
@@ -14845,7 +14845,11 @@
       "open": "Ny",
       "reviewed": "Granskad",
       "resolved": "Avslutad",
-      "dismissed": "Avbruten"
+      "dismissed": "Avbruten",
+      "support_reply_needed": "Svar behövs",
+      "support_sent": "Meddelande skickat av support",
+      "support_empty": "Inget meddelande ännu",
+      "support_resolved": "Avslutad"
     },
     "fields": {
       "title": "Titel",
@@ -14859,15 +14863,35 @@
       "reason": "Anmälningsorsak",
       "target_type": "Anmält område",
       "name": "Namn",
-      "region": "Land",
+      "region": "Region",
       "website_url": "Webbplats",
       "public_contact_email": "E-post",
       "moderation_reason": "Motivering till statusändringen (5–500 tecken)",
       "support_target_label": "Kundsamtal",
-      "production_company": "Företag"
+      "production_company": "Företag",
+      "external_url": "Mer information",
+      "registration_url": "Extern anmälningslänk",
+      "organization_id": "Organisation",
+      "target_id": "Plats på CineGenius",
+      "moderation_status": "Postens status",
+      "published": "Publicerat",
+      "rating": "Betyg"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "Öppna uppgifter",
+    "supportReplyNeeded": "Svar behövs",
+    "countriesWithEntries": "Länder med poster",
+    "unnamedMember": "Medlem utan namn",
+    "untitledItem": "Utan titel",
+    "countryUnassigned": "Land inte tilldelat",
+    "supportResults": "Samtal: {count}",
+    "memberSender": "Medlem",
+    "attachmentMessage": "Bilaga",
+    "noMessage": "Inget meddelande ännu",
+    "noOpenTask": "Ingen öppen uppgift",
+    "supportQueueHelp": "Här räknas konversationer, inte konton. Svar behövs bara om det senaste meddelandet kommer från medlemmen.",
+    "completeSupport": "Avsluta konversation"
   },
   "AccountErasure": {
     "title": "Radera konto",

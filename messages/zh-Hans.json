@@ -14804,11 +14804,11 @@
     "assigned": "活跃",
     "openReview": "查看完整 / 审核",
     "filters": {
-      "pending": "等待管理员审核",
+      "pending": "待处理任务",
       "all": "全部",
-      "reviewed": "已审核",
+      "reviewed": "无待处理任务",
       "setup": "设置未完成",
-      "unassigned": "未分配"
+      "unassigned": "尚未分配国家"
     },
     "actions": {
       "approve": "批准",
@@ -14845,7 +14845,11 @@
       "open": "新咨询",
       "reviewed": "已审核",
       "resolved": "已完成",
-      "dismissed": "已取消"
+      "dismissed": "已取消",
+      "support_reply_needed": "需要回复",
+      "support_sent": "客服已发送消息",
+      "support_empty": "暂无消息",
+      "support_resolved": "已完成"
     },
     "fields": {
       "title": "标题",
@@ -14859,15 +14863,35 @@
       "reason": "举报原因",
       "target_type": "被举报分类",
       "name": "姓名",
-      "region": "国家",
+      "region": "地区",
       "website_url": "网站",
       "public_contact_email": "电子邮件",
       "moderation_reason": "状态变更原因（5–500字）",
       "support_target_label": "客户对话",
-      "production_company": "公司"
+      "production_company": "公司",
+      "external_url": "更多信息",
+      "registration_url": "外部注册链接",
+      "organization_id": "组织",
+      "target_id": "CineGenius位置",
+      "moderation_status": "记录状态",
+      "published": "已发布",
+      "rating": "评分"
     },
     "brand": "CineGenius",
-    "supportSender": "CineGenius Support"
+    "supportSender": "CineGenius Support",
+    "openTasks": "待处理任务",
+    "supportReplyNeeded": "需要回复",
+    "countriesWithEntries": "有条目的国家",
+    "unnamedMember": "未命名成员",
+    "untitledItem": "无标题",
+    "countryUnassigned": "尚未分配国家",
+    "supportResults": "对话数：{count}",
+    "memberSender": "成员",
+    "attachmentMessage": "附件",
+    "noMessage": "暂无消息",
+    "noOpenTask": "无待处理任务",
+    "supportQueueHelp": "此处统计的是对话，而非账户。仅当最后一条消息来自成员时，才需要回复。",
+    "completeSupport": "结束对话"
   },
   "AccountErasure": {
     "title": "删除账户",
