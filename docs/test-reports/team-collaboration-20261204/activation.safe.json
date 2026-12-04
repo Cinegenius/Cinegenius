@@ -1,0 +1,178 @@
+{
+  "status": "ACTUAL_COMPANION_RUNTIME_VERIFIED",
+  "verifiedAtUTC": "2026-12-04T02:26:20.367704+00:00",
+  "runtimeCommit": "95d9c89e8059da61ae2622c59dad7e15954b6730",
+  "deploymentId": "dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv",
+  "aliases": [
+    {
+      "alias": "cinegenius.co",
+      "deploymentId": "dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv",
+      "readyState": "READY"
+    },
+    {
+      "alias": "www.cinegenius.co",
+      "deploymentId": "dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv",
+      "readyState": "READY"
+    },
+    {
+      "alias": "cinegenius.de",
+      "deploymentId": "dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv",
+      "readyState": "READY"
+    },
+    {
+      "alias": "www.cinegenius.de",
+      "deploymentId": "dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv",
+      "readyState": "READY"
+    }
+  ],
+  "profileContractLive": true,
+  "projectPagingLive": true,
+  "darkAppCSSLive": true,
+  "sharedShellRouterLive": true,
+  "sharedShellCoveredFixLive": true,
+  "teamFeaturesLive": true,
+  "teamWorkingDocumentsLive": true,
+  "teamDeletionLive": true,
+  "accountActiveCleanupLive": true,
+  "accountFinalClosureLive": false,
+  "unknownProviderEndPeriodsPreserved": true,
+  "sourceInputs": 2556,
+  "sourceInputsUnchanged": true,
+  "migrationsApplied": 12,
+  "existingTeamsPreserved": 3,
+  "automaticToolFamilies": 8,
+  "targetedTests": 772,
+  "componentBrowserConfigurations": 34,
+  "liveBrowserConfigurations": 4,
+  "liveHTTPChecks": 22,
+  "guestAndAnonymousBoundaryChecks": 19,
+  "currentProductionEnvironmentCount": 42,
+  "productionConfigCorrection": "Only two existing public Supabase values had one terminal LF removed; other40 settings unchanged; no key rotation",
+  "localAndHostedFullBuildsPassed": true,
+  "wholeLintPassed": false,
+  "inheritedLintErrors": 38,
+  "newLintErrors": 0,
+  "actualSchedulerChecked": true,
+  "actualProviderStorageMetadataChecked": true,
+  "realAuthentication": false,
+  "physicalDevice": false,
+  "installedNativeBuild": 25,
+  "preparedNativeBuild": 26,
+  "nativeInstallationPerformed": false,
+  "liveJSAssets": [
+    {
+      "url": "https://www.cinegenius.co/_next/static/chunks/app/layout-8dd779868f11b652.js?dpl=dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv",
+      "path": "/_next/static/chunks/app/layout-8dd779868f11b652.js",
+      "sha256": "77be1ff8373ec9b5864dd24d2b14608d0d631dea0c283c2a94dd8753ef13f8bf",
+      "bytes": 144862,
+      "profile": true,
+      "sharedShell": true
+    }
+  ],
+  "liveCSSAssets": [
+    {
+      "url": "https://www.cinegenius.co/_next/static/css/afb43aa29ef3b33a.css?dpl=dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv",
+      "sha256": "c6891739526d41adc9fc0ef056b4476665ec90b4d065c40ab9f25c3a71eabb48",
+      "bytes": 255446,
+      "scoped": true
+    }
+  ],
+  "testScope": "Eight real Team tool folders, complete editable originals/assets, creator/editor separation, canonical current membership/revision/deletion rights, external restore acceptance and active cleanup. Source-bound local/native HTTP and controlled component tests; actual hosted rollback-only probes and private SDK/provider metadata; genuine multi-user login/physical phone/VoiceOver not accepted. Finished PDF/export UX differs by existing tool; no simultaneous live editing or provider backup destruction claim. Native26 signed/verified but not installed.",
+  "health": {
+    "atUTC": "2026-12-04T02:26:17.168441+00:00",
+    "teams": 3,
+    "buckets": [
+      {
+        "id": "protected-media",
+        "public": false,
+        "maxBytes": 26214400,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/heic"
+        ],
+        "versioning": "DISABLED"
+      },
+      {
+        "id": "message-documents",
+        "public": false,
+        "maxBytes": 4194304,
+        "mimeTypes": [
+          "application/pdf",
+          "text/plain",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        ],
+        "versioning": "DISABLED"
+      },
+      {
+        "id": "workspace-team-files",
+        "public": false,
+        "maxBytes": 26214400,
+        "mimeTypes": [
+          "application/pdf",
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "text/plain",
+          "text/csv",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "application/vnd.cinegenius.floorplan+json",
+          "application/vnd.cinegenius.shotmaker+json",
+          "application/vnd.cinegenius.team-working+json"
+        ],
+        "versioning": "DISABLED"
+      }
+    ],
+    "toolFolders": {
+      "plans": 3,
+      "dispos": 3,
+      "analysis": 3,
+      "schedules": 3,
+      "shotmaker": 3,
+      "continuity": 3,
+      "screenplays": 3,
+      "productionTemplates": 3
+    },
+    "fingerprints": {
+      "team": "ccea2c166fec8b0f97fcd56e4a4509b5",
+      "purge": "a1e72702f874232d9b2010fed7bac284f8162e843aaef8913ae8c4d376ed9a78",
+      "restore": "3641c2d0f4d6ec66b2717c5e4abed569513c5a3a4ae5f8d6b70923605b7ad296",
+      "database": "7e923297cf2087ca9ecbb2c809380561"
+    },
+    "purgeEnabled": true,
+    "purgeRequests": 0,
+    "workingAssets": 0,
+    "workingEnabled": true,
+    "accountRequests": 0,
+    "chatWriterSince": "2026-12-04T01:56:00.807935+00:00",
+    "workingTransfers": 0,
+    "teamDeleteEnabled": true,
+    "accountActiveReady": true,
+    "accountClosureReady": false,
+    "purgeReviewRequests": 0,
+    "quarantinedRestoredScopes": 0,
+    "unknownEndPeriodsRemainNull": true
+  },
+  "artifactManifestSHA256": "36e955981b61df21f11ed367bf56b8f5a00bc7a4c3fc6c7a931540548f6c5cab",
+  "evidence": {
+    "apply.safe.json": "faf1a12387d1707e3513d8cc9db4f4931a80fff35461bb21adb54eb8dca9937f",
+    "before.safe.json": "dee990f1e070182aed844c66dcd1c6307dff40e53e4ae7119964789f6adfc661",
+    "after.safe.json": "80c38815bca5482408f9a732509a8915928c36d1de9aec0d1b5456629ceb7bbe",
+    "review-and-activate.safe.json": "edfe46713e2f56e531f279b8134b80976ffcc07060a3ce82b7bc6d39542a983d",
+    "team-delete-enabled.safe.json": "a380283faa22812fb801841fa540fa57cc8bcd2b38b6ed2fd30217c27ee821e7",
+    "final-readback.safe.json": "2649e9570c3bd64f7c3f0741481a1bd8942b63ea0898e7afe1ea9a3f17fac200",
+    "environment-normalization.safe.json": "5a22398d1c2b597efd852f6f7ac2b3e06108e2306e2e36292064377fb31e6789",
+    "environment-normalization-readback.safe.json": "86c5320182cea77d7ee6c5d5736b94af1066a6afe4f4cf22f2fee94556b6d7e3",
+    "config-normalization-counterexample.safe.json": "9b0cd3e8b381f1d1f1276c994b9eeb8705e26f4cc47ec90a9745d275b93d65fb",
+    "storage-absence-live.safe.json": "8175269003208e4114f4df2f9f6ddf4a57255127d4569cea8660ca740e519d79",
+    "scheduled-workers-r2.safe.json": "ed7892c64b3dc16797614306da097cd649575b14ae65357cd95f33f174ca7f8c",
+    "hosted-core-probe.safe.json": "075020ba9133828e5017dd81fd4dadd8079a964f4ec336157d2f78040d19e638",
+    "worker-readiness.safe.json": "8dd44c4aff15422d49799daf89ec70f2280a43e6403105fbddad3cc8e443cd98",
+    "live-browser-combined.safe.json": "5f0edd723ecf627e94a597ffdb6cfc94a4a2cc5a7455130be4b6eb8d99bb6612",
+    "live-boundaries.safe.json": "b857580889a4c15d7990a105fd9e8ecb5dca990dbf2dee48340688a7feb5fdb8",
+    "guarded-deploy-r2.safe.json": "73c95af920e82e340a345b2b7ac3c3cb25f4dcb4bf04f5bbc5fdadcf85b23fd5",
+    "restore-operator-open-refusal.safe.json": "d9bb79cb34dd7105039dd763bb094f41cd2e3f290566eb1af4956c6fbafffbd5"
+  }
+}
