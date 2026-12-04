@@ -1,3 +1,7 @@
+## Gemeinsame Verzeichnisabrufe · 4. Dezember 2026 · Webkandidat, nicht aktiviert
+
+Konten-/sitzungsgebündelte Favoriten, öffentliche Ortsuche und wiederverwendete Verzeichniskarte sind für den gemeinsamen Webteil vorbereitet. Bestehende native Smart-Viewportangaben haben Vorrang; keine Swift-/Android-/Workänderung oder Installation. Chromium/WebKit bei 320/393/1280px geprüft, echte Anmeldung und physische Geräteprüfung separat. Der Live-Servicezugriffsstand bleibt unverändert. [Vertrag, Messungen und Grenzen](test-reports/directory-request-cost-2026-12-04.md).
+
 ## Serviceangebote · gemeinsamer Webvertrag · 4. Dezember 2026 · veröffentlicht
 
 Runtime `a3d5b9de` / Deployment `dpl_Gf717W3Axjsp7RK2rRaKpYrSPriH` ist auf allen vier .co/.de-Adressen READY. Die neue Webfläche `/services/offers` nutzt persönliche Konten und bestehende Länderrechte; genau 23 Angebote des Supportteams sind übernommen. Öffentliche Serviceanbieter/Anfragen und geschützte Medien werden gemeinsam gelesen; private Akten bleiben getrennt. Unabhängige Schema-/Medien-/Accountprüfung und neue gebundene Restorepins abgeschlossen. Laufender Account-/Teambetrieb erhalten, endgültiger Löschabschluss bleibt deaktiviert. Native26 sowie native Quellen/Installation unverändert; keine echte Geräteabnahme. [Bedienung, Veröffentlichung und Prüfgrenzen](test-reports/service-offer-workspace-2026-12-04.md).

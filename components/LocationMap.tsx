@@ -6,7 +6,8 @@ import { TranslatedText } from "@/components/ContentTranslation";
 import "leaflet/dist/leaflet.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { DirectoryMapActivity } from "./DirectoryMapPanel";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { MapPin, X } from "lucide-react";
@@ -54,7 +55,9 @@ function viewportReady(active: boolean | undefined, container: HTMLDivElement | 
   return active === undefined || !!active && !!container && container.clientWidth > 0 && container.clientHeight > 0;
 }
 
-export default function LocationMap({ preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview }: Props) {
+export default function LocationMap({ preserveViewport = false, viewportActive: explicitViewportActive, readOnly = false, locations, activeId, onHover, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview }: Props) {
+  const directoryActive = useContext(DirectoryMapActivity);
+  const viewportActive = explicitViewportActive ?? directoryActive;
   const managesViewport = viewportActive !== undefined;
   const clusterLabel = labels?.cluster;
   const t = useTranslations("locationMap");
@@ -104,6 +107,8 @@ export default function LocationMap({ preserveViewport = false, viewportActive, 
   const hoverRef = useRef(onHover);
   const boundsChangeRef = useRef(onBoundsChange);
   const locationsRef = useRef(locations);
+  const userLocationRef = useRef(userLocation);
+  useEffect(() => { userLocationRef.current = userLocation; }, [userLocation]);
   const automaticBounds = Boolean(onBoundsChange);
   const hasMapPoints = locations.some(hasCoordinates);
   useEffect(() => { boundsChangeRef.current = onBoundsChange; }, [onBoundsChange]);
@@ -180,6 +185,15 @@ export default function LocationMap({ preserveViewport = false, viewportActive, 
         if (bounds) {
           if (viewportReady(viewportActivity.current, containerRef.current)) instance.fitBounds([[bounds.south, bounds.west], [bounds.north, bounds.east]], { animate: false });
           else pendingInitialBounds.current = bounds;
+        }
+        // Choose the real initial extent before attaching tiles, so a Brazilian
+        // search does not first request the default German viewport.
+        if (!bounds && viewportReady(viewportActivity.current, containerRef.current)) {
+          const coordinates = locationsRef.current.filter(hasCoordinates).map(location => [location.lat, location.lng] as [number, number]);
+          if (coordinates.length && !userLocationRef.current) {
+            instance.fitBounds(L.latLngBounds(coordinates), { padding: [48, 48], maxZoom: 13, animate: false });
+            fittedMap.current = instance;
+          }
         }
         instance.attributionControl.setPrefix(false);
         const basemap = createBasemap(initialLocale.current).addTo(instance);

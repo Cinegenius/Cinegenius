@@ -11,6 +11,7 @@ import { prioritizeGeographically } from "@/lib/browse-geography";
 import { useBrowseGeography } from "@/lib/use-browse-geography";
 
 
+import DirectoryMapPanel from "@/components/DirectoryMapPanel";
 import DirectoryMap from "@/components/DirectoryMap";
 import DirectoryViewControls,{ type DirectoryView } from "@/components/DirectoryViewControls";
 import FloatingMapToggle from "@/components/FloatingMapToggle";
@@ -585,7 +586,7 @@ function CreatorsInner({
             {/* Count */}
 
 
-            {viewMode === "map" && <DirectoryMap kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={hasMoreFromApi ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
+            <DirectoryMapPanel visible={viewMode === "map"}><DirectoryMap kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={hasMoreFromApi ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} /></DirectoryMapPanel>
 
             {/* Empty */}
             {filteredCrew.length === 0 && (

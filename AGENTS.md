@@ -1,3 +1,7 @@
+## Verzeichnisabrufe · 4. Dezember 2026 · geprüft, noch nicht veröffentlicht
+
+Favoritenstatus wird konten-/sitzungsgebunden gebündelt; öffentliche Ortsuche mit begrenztem Index/Cache, freie Auflösung weiterhin privat. Karten in Locations/Marktplatz/Firmen/Crew bleiben beim Wechsel zur Liste erhalten. 105 gezielte Fälle, zwölf Vorher-/Nachher-Browserkonfigurationen (Chromium/WebKit, 320/393/1280px), 17 Kataloge, Designprüfung und vollständiger lokaler Next-/TypeScript-Bau bestanden. Gemessen: 24 Favoriten-GETs → 1; beim Kartenrückwechsel 5–7 externe Kartenabrufe → 0. Keine pauschale Rechnungseinsparung oder gehostete/iPhone-Abnahme. Bestehende 166 alte Fixturefehler sowie drei Crew-Lintfehler/drei Warnungen unverändert dokumentiert. Keine Daten-/Rechte-/Schema-/Tarif-/Nativeänderung, noch keine zusätzliche Livefreigabe. [Umfang, Belege und Grenzen](docs/test-reports/directory-request-cost-2026-12-04.md).
+
 ## Servicezugriff · 4. Dezember 2026 · Korrektur veröffentlicht
 
 Nach Markus’ „ja live“ veröffentlicht: Runtime `80157220` / Deployment `dpl_4BsAkMGGbw6kcScqcHgvfnNYL24r`, READY auf allen vier .co/.de-Adressen, geprüft am 04.12.2026 um 17:39 Uhr MEZ. Vorübergehendes `55P03/service_busy` wird in drei Funktionen von echter Berechtigungsablehnung getrennt; lesende Aufrufe wiederholen höchstens zweimal, Schreibaktionen nie. Beide Serviceansichten bieten explizites Wiederholen; ein erfolgreicher Listenabruf verdeckt keinen unabhängigen Übersichtsfehler mehr. Echter isolierter Livegegenfall bestätigt jetzt 200 → Busy → 200 statt 200 → 403 → 200.
