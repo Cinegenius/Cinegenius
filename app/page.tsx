@@ -1,3 +1,4 @@
+import HomeApps from '@/components/apps/HomeApps';
 import { companyLogoBackground } from "@/lib/company-logo-background";
 import { TranslatedText } from "@/components/ContentTranslation";
 import { occupationFormFromCrew } from "@/lib/occupation-form";
@@ -422,6 +423,7 @@ export default async function HomePage() {
     </section>
     <Suspense fallback={null}><HomeOrganizations /></Suspense>
     <Suspense fallback={<div aria-hidden="true" className="site-container py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>
+    <Suspense fallback={null}><HomeApps /></Suspense>
     <Suspense fallback={null}><HomePhotoRecommendations viewerId={userId} /></Suspense>
     <Suspense fallback={null}><HomePartnersAndLocations dataPromise={dataPromise} /></Suspense>
     <HomeCommunityBoard loggedIn={isLoggedIn} />

@@ -1,6 +1,6 @@
-// Setup measurement expands the previous public-pages/news purpose. Ask again;
+// Aggregate app-provider reports expand the previous purpose. Ask again;
 // an older acceptance or notice dismissal never enables the new events.
-export const ANALYTICS_CONSENT_KEY = "cg_analytics_consent_v3";
+export const ANALYTICS_CONSENT_KEY = "cg_analytics_consent_v4";
 export const ANALYTICS_CONSENT_EVENT = "cg-analytics-consent-change";
 export const ANALYTICS_SETTINGS_EVENT = "cg-analytics-settings";
 export type AnalyticsConsent = "accepted" | "rejected" | null;
@@ -13,7 +13,7 @@ export function readAnalyticsConsent(): AnalyticsConsent {
     const value = window.localStorage.getItem(ANALYTICS_CONSENT_KEY);
     if (value === "accepted" || value === "rejected") return value;
     // A previous refusal remains a refusal; only an expanded opt-in needs renewal.
-    return ["cg_analytics_consent_v2", "cg_analytics_consent_v1"].some(key => window.localStorage.getItem(key) === "rejected") ? "rejected" : null;
+    return ["cg_analytics_consent_v3", "cg_analytics_consent_v2", "cg_analytics_consent_v1"].some(key => window.localStorage.getItem(key) === "rejected") ? "rejected" : null;
   } catch { return null; }
 }
 

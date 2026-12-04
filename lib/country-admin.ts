@@ -2,10 +2,11 @@ import { COUNTRY_CODES } from './places/countries';
 
 /** Existing `profile` means verification requests; new grants never expand old rights. */
 export const COUNTRY_ADMIN_AREAS = ['people', 'profile', 'company', 'location', 'market', 'job', 'project', 'news', 'community', 'report', 'support'] as const;
+export const COUNTRY_ADMIN_RIGHTS = [...COUNTRY_ADMIN_AREAS, 'apps'] as const;
 export type CountryAdminArea = typeof COUNTRY_ADMIN_AREAS[number];
 export const COUNTRY_ADMIN_KINDS = ['account', 'person', 'verification', 'company', 'listing', 'project', 'project_draft', 'organization', 'entry', 'community', 'report', 'support'] as const;
 export type CountryAdminKind = typeof COUNTRY_ADMIN_KINDS[number];
-export type CountryAdminRight = { country: string; rights: { kind: CountryAdminArea; canDecide: boolean }[] };
+export type CountryAdminRight = { country: string; rights: { kind: typeof COUNTRY_ADMIN_RIGHTS[number]; canDecide: boolean }[] };
 export type CountryAdminRow = {
   kind: CountryAdminKind; id: string; area: CountryAdminArea; title: string; country: string | null;
   status: string; pending: boolean; revision: string; createdAt: string | null; canDecide: boolean;

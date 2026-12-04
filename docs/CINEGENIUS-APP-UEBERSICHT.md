@@ -1,3 +1,7 @@
+## Apps & Tools · 4./5. Dezember 2026 · Veröffentlichung beauftragt
+
+Kostenloses, geprüftes Appverzeichnis mit kompaktem Startseiteneinstieg, zwölf Kategorien und sechs Plattformen gebaut. `/apps`, `/apps/manage` und `/services/apps`; Länderrechte ausdrücklich getrennt, keine automatische Rechtevergabe. Vorschau-, Erfassungs- und Prüfwege mit simulierten Konten sowie 17 Sprachen getestet. Einträge erst nach Adminfreigabe; Klickzahlen sind keine Downloads. Native26 unverändert. Direkte Veröffentlichung ist von Markus mit „bau es und stell es live“ freigegeben; Datenbank-/Liveabschluss wird getrennt belegt. [Vertrag und genaue Prüfgrenzen](test-reports/apps-tools-2026-12-05.md).
+
 ## Serviceangebote · gemeinsamer Webvertrag · 4. Dezember 2026 · veröffentlicht
 
 Runtime `a3d5b9de` / Deployment `dpl_Gf717W3Axjsp7RK2rRaKpYrSPriH` ist auf allen vier .co/.de-Adressen READY. Die neue Webfläche `/services/offers` nutzt persönliche Konten und bestehende Länderrechte; genau 23 Angebote des Supportteams sind übernommen. Öffentliche Serviceanbieter/Anfragen und geschützte Medien werden gemeinsam gelesen; private Akten bleiben getrennt. Unabhängige Schema-/Medien-/Accountprüfung und neue gebundene Restorepins abgeschlossen. Laufender Account-/Teambetrieb erhalten, endgültiger Löschabschluss bleibt deaktiviert. Native26 sowie native Quellen/Installation unverändert; keine echte Geräteabnahme. [Bedienung, Veröffentlichung und Prüfgrenzen](test-reports/service-offer-workspace-2026-12-04.md).

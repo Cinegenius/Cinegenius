@@ -1,6 +1,7 @@
 /** Private form snapshots only. These keys never publish or change the underlying content. */
 export const FORM_DRAFT_LIMIT = 250_000;
 export function validFormDraftKey(key: unknown): key is string {
+  if (typeof key === "string" && /^app-catalog:(new|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(key)) return true;
   if (key === "workspace-team-delete") return true; // Own opaque pending deletion receipt, no team contents.
   if (typeof key === "string" && /^workspace-team-(?:files|settings):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(key)) return true;
   if (typeof key === "string" && /^(booking:[A-Za-z0-9_-]{1,128}|inquiry:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[A-Za-z0-9_-]{1,128})$/.test(key)) return true;

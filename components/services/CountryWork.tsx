@@ -3,9 +3,9 @@ import {useEffect,useState} from 'react';
 import {useTranslations} from 'next-intl';
 import Link from 'next/link';
 import {useUnsavedForm} from '@/lib/use-form-draft';
-import {COUNTRY_ADMIN_AREAS} from '@/lib/country-admin';
+import {COUNTRY_ADMIN_RIGHTS} from '@/lib/country-admin';
 export type CountryRight={country:string;rights:{kind:string;canDecide:boolean}[]};
-const kinds=COUNTRY_ADMIN_AREAS;
+const kinds=COUNTRY_ADMIN_RIGHTS;
 const control='min-h-11 min-w-11 rounded-xl border border-border bg-bg-secondary px-3 py-2 text-sm';
 type Member={user_id:string;display_name:string|null;country:string;kind:string;active:boolean;can_decide:boolean};
 export default function CountryWork({admin,rights}:{admin:boolean;rights:CountryRight[];account:string;onAccessChanged:()=>Promise<void>}){

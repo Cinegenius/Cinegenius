@@ -1,3 +1,7 @@
+## Apps & Tools · 4./5. Dezember 2026 · Veröffentlichung beauftragt
+
+Kostenloses, geprüftes Appverzeichnis mit kompaktem Startseiteneinstieg, zwölf Kategorien und sechs Plattformen gebaut. `/apps`, `/apps/manage` und `/services/apps`; Länderrechte ausdrücklich getrennt, keine automatische Rechtevergabe. Vorschau-, Erfassungs- und Prüfwege mit simulierten Konten sowie 17 Sprachen getestet. Einträge erst nach Adminfreigabe; Klickzahlen sind keine Downloads. Native26 unverändert. Direkte Veröffentlichung ist von Markus mit „bau es und stell es live“ freigegeben; Datenbank-/Liveabschluss wird getrennt belegt. [Vertrag und genaue Prüfgrenzen](test-reports/apps-tools-2026-12-05.md).
+
 ## Betreute Angebote · 4. Dezember 2026 · veröffentlicht und übernommen
 
 Nach Markus’ „stell auch live“, der ausdrücklichen Begrenzung auf das Supportteam und seiner Deutschland-Bestätigung für den Opel veröffentlicht: Runtime `a3d5b9de` / Deployment `dpl_Gf717W3Axjsp7RK2rRaKpYrSPriH`, READY auf allen vier .co/.de-Adressen, geprüft am 04.12.2026, 12:47 Uhr MEZ. `/services/offers` bietet die kompakte Liste nach Land/Stadt/Service/Status und einen einfachen Entwurf mit automatischer privater Anbieterakte. Eigene Mitarbeiterkonten und bestehende Länderrechte; Hauptadmins sehen alles. Private Kontakte, HTTPS-Links und Notizen bleiben getrennt vom öffentlichen Inserat. Feste Serviceeigentümer, bestehende Moderation und öffentliche Ansprechpartner CineGenius Location Service/Marktservice.

@@ -1,6 +1,7 @@
 export const PLACE_REVIEW_TABLES = ['profiles', 'companies', 'listings', 'projects', 'organizations', 'organization_entries', 'community_posts'] as const;
 export type AdminAttentionShortcut = { id: string; label: string; detail?: string; tab?: string; fields?: Record<string, unknown>; query?: Record<string, string>; href?: string };
 export const ADMIN_ATTENTION_SHORTCUTS: AdminAttentionShortcut[] = [
+  { id: "pendingApps", label: "Apps.title", detail: "Apps.status.pending", href: "/services/apps" },
   { id: 'pendingProjects', label: 'nav.projects', detail: 'ProjectReview.pending', tab: 'projects', fields: { projectReviewStatus: 'pending', projectReviewPage: 1, projectReviewSearch: '' } },
   { id: 'pendingOffers', label: 'profile.tabListings', detail: 'OfferModeration.statuses.pending', tab: 'reviews', fields: { reviewKind: 'listing', reviewStatus: 'pending', reviewPage: 1, reviewSearch: '' } },
   { id: 'pendingEquipment', label: 'AdminReview.types.company_equipment', detail: 'OfferModeration.statuses.pending', tab: 'reviews', fields: { reviewKind: 'company_equipment', reviewStatus: 'pending', reviewPage: 1, reviewSearch: '' } },

@@ -44,6 +44,11 @@ export async function canUseFormDraft(userId: string, key: string) {
   }
   const [kind, id] = key.split(":");
   if (!/^[0-9a-f-]{36}$/.test(id)) return true;
+  if (kind === "app-catalog") {
+    const {data,error}=await db.from("app_catalog_entries").select("owner_user_id").eq("id",id).maybeSingle();
+    if(error)throw new Error("draft_access_unavailable");
+    return data?.owner_user_id===userId;
+  }
   if (kind === "application") {
     const { data, error } = await db.from("listings").select("user_id,type,published").eq("id", id).maybeSingle();
     if (error) throw new Error("draft_access_unavailable");

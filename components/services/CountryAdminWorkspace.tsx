@@ -37,7 +37,7 @@ export function CountryAdminSession({account}:{account:string}){
    setCountry(current=>result.rights.some(r=>r.country===current)?current:result.rights[0]?.country??null);
    setSelection(current=>current&&result.rights.some(r=>r.country===current.country&&r.rights.some(right=>right.kind===current.area))?current:null);
   }
-  if(!initialized.current){initialized.current=true;if(!result.admin)setArea(result.rights[0]?.rights[0]?.kind??'people');}
+  if(!initialized.current){initialized.current=true;if(!result.admin)setArea(result.rights[0]?.rights.find(r=>r.kind!=='apps')?.kind as CountryAdminArea??'people');}
  },[call]);
  useEffect(()=>{let live=true;queueMicrotask(()=>{if(live)void refresh().catch(e=>{if(live)setError(e.message);});});return()=>{live=false;};},[refresh,tick]);
  useEffect(()=>{const onFocus=()=>{void refresh().catch(e=>setError(e.message));};window.addEventListener('focus',onFocus);return()=>window.removeEventListener('focus',onFocus);},[refresh]);
@@ -48,13 +48,14 @@ export function CountryAdminSession({account}:{account:string}){
  if(revoked)return <p role="alert">{m('denied')}</p>;
  if(!overview)return <div><p role={error?'alert':'status'}>{error||m('loading')}</p>{error&&<button className={countryControl+' mt-3'} onClick={()=>void refresh().catch(e=>setError(e.message))}>{m('refresh')}</button>}</div>;
  const countries=(overview.admin?[...new Set(overview.counts.map(c=>c.country).filter((c):c is string=>Boolean(c)))]:overview.rights.map(r=>r.country)).sort((a,b)=>new Intl.Collator(locale).compare(countryName(a,locale),countryName(b,locale)));
- const permitted=overview.admin?COUNTRY_ADMIN_AREAS:overview.rights.find(r=>r.country===country)?.rights.map(r=>r.kind)??[];
+ const permitted=overview.admin?COUNTRY_ADMIN_AREAS:overview.rights.find(r=>r.country===country)?.rights.map(r=>r.kind).filter((kind):kind is CountryAdminArea=>kind!=='apps')??[];
  const visible=overview.counts.filter(c=>!country||c.country===country);
  const pending=visible.reduce((n,c)=>n+c.pending,0),verifications=visible.filter(c=>c.area==='profile').reduce((n,c)=>n+c.pending,0);
  const supportPending=visible.filter(c=>c.area==='support').reduce((n,c)=>n+c.pending,0);
  const visibleCountries=new Set(visible.map(c=>c.country).filter(Boolean)).size;
  const currentArea=permitted.includes(area)?area:permitted[0];
  const rightsVersion=JSON.stringify(overview.rights);
+ const canReviewApps=overview.admin||overview.rights.some(r=>r.rights.some(right=>right.kind==='apps'));
  const changed=()=>{setSelection(null);setTick(n=>n+1);};
  return <div className="space-y-6 text-text-primary" data-country-admin data-ph-no-capture data-sentry-mask>
   <header className="flex flex-wrap items-start justify-between gap-4"><div><p className="mb-2 text-sm font-semibold text-gold">{t('brand')} · {t('administration')}</p><h1 className="font-display text-3xl sm:text-4xl">{t(overview.admin?'globalTitle':'countryTitle')}</h1><p className="mt-2 max-w-2xl text-sm text-text-secondary">{t(overview.admin?'globalHelp':'countryHelp')}</p></div><div className="flex flex-wrap gap-2"><Link className={countryControl} href="/services">{t('teamAndServices')}</Link>{overview.admin&&<Link className={countryControl} href="/admin">{t('mainAdmin')}</Link>}</div></header>
@@ -64,10 +65,11 @@ export function CountryAdminSession({account}:{account:string}){
   {error&&<p role="alert">{error}</p>}
   <div className="grid items-start gap-5 lg:grid-cols-[230px_minmax(0,1fr)]"><nav aria-label={t('areasLabel')} className="flex gap-2 overflow-x-auto rounded-2xl border border-border bg-bg-secondary p-2 lg:flex-col lg:overflow-visible">{permitted.map(a=>{const Icon=icons[a];const count=visible.filter(c=>c.area===a).reduce((n,c)=>n+c.pending,0);return <button key={a} aria-pressed={currentArea===a} className={'flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 py-3 text-left text-sm '+(currentArea===a?'bg-gold/10 text-gold':'text-text-secondary')} onClick={()=>leave(()=>{setArea(a);setSelection(null);})}><Icon size={18} aria-hidden/><span className="flex-1">{t('areas.'+a)}</span><span className="tabular-nums">{count}</span></button>;})}</nav>
    <section className="min-w-0 rounded-2xl border border-border bg-bg-secondary p-4 sm:p-5" aria-label={currentArea?t('areas.'+currentArea):t('areasLabel')}>
-    <div hidden={Boolean(selection)}>{currentArea?<CountryQueue key={`${country}:${currentArea}:${unassigned}:${rightsVersion}`} refreshToken={tick} unassigned={unassigned} admin={overview.admin} country={country} area={currentArea} call={call} onSelect={setSelection} canContact={overview.admin||Boolean(overview.rights.find(r=>r.country===country)?.rights.some(r=>r.kind==='support'&&r.canDecide))}/>:<p>{m('denied')}</p>}</div>
+    <div hidden={Boolean(selection)}>{currentArea?<CountryQueue key={`${country}:${currentArea}:${unassigned}:${rightsVersion}`} refreshToken={tick} unassigned={unassigned} admin={overview.admin} country={country} area={currentArea} call={call} onSelect={setSelection} canContact={overview.admin||Boolean(overview.rights.find(r=>r.country===country)?.rights.some(r=>r.kind==='support'&&r.canDecide))}/>:canReviewApps?<Link href="/services/apps" className={countryControl+" inline-flex items-center text-gold"}>{t('areas.apps')}</Link>:<p>{m('denied')}</p>}</div>
     {selection&&<CountryAdminItem key={selection.kind+selection.id+rightsVersion+tick} row={selection} call={call} onBack={()=>leave(()=>{setSelection(null);setTick(n=>n+1);})} onChanged={changed} onSupportChanged={()=>{void refresh().catch(e=>setError(e.message));}}/>}
    </section>
   </div>
+  {canReviewApps&&<Link href="/services/apps" className={countryControl+" my-4 inline-flex items-center text-gold"}>{t("areas.apps")}</Link>}
   {overview.admin&&country&&<CountryMembers key={country} country={country} call={membersCall} kindLabel={kind=>t('areas.'+kind)} onChanged={refresh}/>}
  </div>;
 }

@@ -31,17 +31,18 @@ async function attentionCounts(includeOffers = false) {
   if (!includeOffers) return { pendingReports, pendingVerifications, companyClarifications };
   const pendingProjects = db.from("project_drafts").select("*", { count: "exact", head: true })
     .is("source_project_id", null).is("published_project_id", null).eq("review_status", "pending");
-  const [projects, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, places] = await Promise.all([
+  const [projects, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, pendingApps, places] = await Promise.all([
     pendingProjects,
     countRows("company_equipment", { op: "eq", column: "moderation_status", value: "pending" }),
     countRows("company_equipment", { op: "eq", column: "moderation_status", value: "legacy_review_required" }),
     countRows("organizations", { op: "eq", column: "moderation_status", value: "submitted" }),
     countRows("organization_entries", { op: "eq", column: "moderation_status", value: "submitted" }),
+    countRows("app_catalog_entries", {op:"eq",column:"status",value:"pending"}),
     Promise.all(PLACE_REVIEW_TABLES.map(async table => [`places_${table}`, await countRows(table, { op: "eq", column: "place_status", value: "pending" })] as const)),
   ]);
   if (projects.error) throw new Error("Admin overview project reviews unavailable");
   return { pendingReports, pendingVerifications, companyClarifications, pendingOffers, legacyOffers,
-    pendingProjects: projects.count ?? 0, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, ...Object.fromEntries(places) };
+    pendingProjects: projects.count ?? 0, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, pendingApps, ...Object.fromEntries(places) };
 }
 
 export async function GET(request: Request) {

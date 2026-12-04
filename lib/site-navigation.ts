@@ -27,6 +27,7 @@ export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
   { id: "news", href: "/news", key: "news", icon: "news" },
   { id: "organizations", href: "/organizations", key: "organizations", icon: "organizations" },
   { id: "projects", href: "/projects", key: "projects", icon: "projects" },
+  { id: "apps", href: "/apps", key: "apps", icon: "more" },
 ];
 
 /** Planned areas have no destination until they are ready to use. */
@@ -59,6 +60,7 @@ export const PERSONAL_CONTENT_ITEMS: readonly NavigationLink[] = [
   { id: "offers", href: "/dashboard?tab=listings", key: "myOffers", icon: "offers" },
   { id: "bookings", href: "/dashboard?tab=bookings", key: "bookings", icon: "bookings" },
   { id: "company", href: "/company-dashboard", key: "manageCompany", icon: "companies" },
+  { id: "myApps", href: "/apps/manage", key: "myApps", icon: "more" },
 ];
 export const PERSONAL_ACTIVITY_ITEMS: readonly NavigationLink[] = [
   { id: "messages", href: "/messages", key: "messages", icon: "messages" },

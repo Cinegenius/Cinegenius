@@ -266,6 +266,7 @@ export default async function DatenschutzPage() {
             <h2 className="text-base font-semibold text-text-primary mb-3">{uiText("Ui.text_da1aa5f0d7763e")}</h2>
             <p>{uiText.rich("Ui.text_d47b701f28bc95", { part1: () => (<br />), part2: () => (<br />), part3: chunks => (<a href="mailto:hello@cinegenius.co" className="text-gold hover:underline">{chunks}</a>) })}</p>
           </section>
+          <section lang="de"><h2 className="mb-3 text-base font-semibold text-text-primary">{uiText("LegalAuditOriginal.appsTitle")}</h2><p className="text-sm leading-relaxed">{uiText("LegalAuditOriginal.appsPrivacy")}</p></section>
 
         </div>
 

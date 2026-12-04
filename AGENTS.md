@@ -1,3 +1,7 @@
+## Apps & Tools · 4./5. Dezember 2026 · Veröffentlichung beauftragt
+
+Kostenloses, geprüftes Appverzeichnis mit kompaktem Startseiteneinstieg, zwölf Kategorien und sechs Plattformen gebaut. `/apps`, `/apps/manage` und `/services/apps`; Länderrechte ausdrücklich getrennt, keine automatische Rechtevergabe. Vorschau-, Erfassungs- und Prüfwege mit simulierten Konten sowie 17 Sprachen getestet. Einträge erst nach Adminfreigabe; Klickzahlen sind keine Downloads. Native26 unverändert. Direkte Veröffentlichung ist von Markus mit „bau es und stell es live“ freigegeben; Datenbank-/Liveabschluss wird getrennt belegt. [Vertrag und genaue Prüfgrenzen](docs/test-reports/apps-tools-2026-12-05.md).
+
 ## Servicezugriff · 4. Dezember 2026 · Korrektur veröffentlicht
 
 Nach Markus’ „ja live“ veröffentlicht: Runtime `80157220` / Deployment `dpl_4BsAkMGGbw6kcScqcHgvfnNYL24r`, READY auf allen vier .co/.de-Adressen, geprüft am 04.12.2026 um 17:39 Uhr MEZ. Vorübergehendes `55P03/service_busy` wird in drei Funktionen von echter Berechtigungsablehnung getrennt; lesende Aufrufe wiederholen höchstens zweimal, Schreibaktionen nie. Beide Serviceansichten bieten explizites Wiederholen; ein erfolgreicher Listenabruf verdeckt keinen unabhängigen Übersichtsfehler mehr. Echter isolierter Livegegenfall bestätigt jetzt 200 → Busy → 200 statt 200 → 403 → 200.

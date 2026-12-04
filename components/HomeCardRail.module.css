@@ -51,3 +51,7 @@
   .location.wide { --rail-card-width: calc((100% - 32px) / 3); }
   .track { gap: 16px; }
 }
+
+.apps { --rail-card-width: min(334px, 88%); }
+@media (min-width: 640px) { .apps { --rail-card-width: 360px; } }
+@media (min-width: 1024px) { .apps { --rail-card-width: calc((100% - 32px) / 3); } }

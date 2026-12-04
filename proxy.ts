@@ -161,6 +161,8 @@ const isAdminRoute = createRouteMatcher(["/admin(.*)", "/api/admin(.*)"]);
 
 // Public page routes — no session required.
 const isPublicRoute = createRouteMatcher([
+  "/apps",
+  /^\/apps\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
   "/",
   "/manifest.webmanifest",
   "/sign-in(.*)",
@@ -306,7 +308,7 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     // Verified admin — fall through to security headers
   } else if (isWebhookRoute(request)) {
     // 3a. Webhook routes — skip Clerk auth entirely; signature verified per-handler
-  } else if (request.method === "GET" && ["/api/cron/listing-freshness", "/api/cron/setup-reminders", "/api/cron/shots-cleanup", "/api/cron/account-erasure", "/api/cron/work-team-files", "/api/cron/work-team-file-purges"].includes(request.nextUrl.pathname)) {
+  } else if (request.method === "GET" && ["/api/cron/apps-cleanup", "/api/cron/listing-freshness", "/api/cron/setup-reminders", "/api/cron/shots-cleanup", "/api/cron/account-erasure", "/api/cron/work-team-files", "/api/cron/work-team-file-purges"].includes(request.nextUrl.pathname)) {
     // This exact scheduler route checks CRON_SECRET itself before any work.
     // Other cron paths and methods retain the normal session protection.
   } else if (["GET", "POST", "HEAD"].includes(request.method) && request.nextUrl.pathname === "/api/cron/profile-art") {
@@ -322,6 +324,8 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   } else if (isProjectBrowseRead) {
     // Exact public catalogue read; handler validates bounded input, fresh session
     // scope and signed continuation. No project mutation bypasses authentication.
+  } else if (request.method === "POST" && request.nextUrl.pathname === "/api/apps/metrics") {
+    // Consent-gated aggregate counters only; strict handler validation and quotas.
   } else if (isPublicReportPost) {
     // Public reports do not require a member account. Origin protection above
     // and the handler's validation/durable limits still apply to this exact POST.

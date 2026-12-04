@@ -3,6 +3,7 @@ import { PageBackdrop } from "@/components/PageHeader";
 import AiDisclosureBadge from "@/components/AiDisclosureBadge";
 
 const positions = {
+  apps: "40% 42%",
   crew: "0% 42%",
   marketplace: "20% 42%",
   news: "40% 42%",

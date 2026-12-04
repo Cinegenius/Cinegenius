@@ -184,6 +184,7 @@ export default async function AgbPage() {
               <p>{uiText.rich("Ui.text_c4c264ee568fd4", { part1: chunks => (<a href="mailto:hello@cinegenius.co" className="text-gold hover:underline">{chunks}</a>) })}</p>
             </div>
           </section>
+          <section lang="de"><h2 className="mb-3 text-base font-semibold text-text-primary">{uiText("LegalAuditOriginal.appsTitle")}</h2><p className="text-sm leading-relaxed">{uiText("LegalAuditOriginal.appsTerms")}</p></section>
 
         </div>
 
