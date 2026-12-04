@@ -9,10 +9,11 @@ import AppEditor,{appControl} from './AppEditor';
 import AppDetail from './AppDetail';
 import {appCountryOptions} from './AppBrowse';
 export default function AppManage({review=false}:{review?:boolean}){
- const {userId,isLoaded}=useAuth(),t=useTranslations('Apps');
+ const {userId,sessionId,isLoaded}=useAuth(),t=useTranslations('Apps');
  if(!isLoaded)return <p role="status">{t('loading')}</p>;
  if(!userId)return <Link href={`/sign-in?redirect_url=${encodeURIComponent(review?'/services/apps':'/apps/manage')}`} className="inline-flex min-h-11 text-gold">{t('signIn')}</Link>;
- return <div data-ph-no-capture data-sentry-mask><Workspace key={`${userId}:${review}`} accountId={userId} review={review}/></div>;
+ if(!sessionId)return <p role="status">{t('loading')}</p>;
+ return <div data-ph-no-capture data-sentry-mask><Workspace key={`${userId}:${sessionId}:${review}`} accountId={userId} review={review}/></div>;
 }
 function Workspace({accountId,review}:{accountId:string;review:boolean}){
  const t=useTranslations('Apps'),locale=useLocale();
