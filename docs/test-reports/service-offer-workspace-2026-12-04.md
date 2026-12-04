@@ -2,7 +2,7 @@
 
 ## Auftrag und Status
 
-Markus beauftragt eine interne Anwendung mit persönlichen Mitarbeiterkonten statt gemeinsamem Supportlogin. Hauptadmins sehen alle Länder, andere Mitarbeitende nur ausdrücklich zugewiesene Servicebereiche. Er hat „stell auch live“ freigegeben, den Opel in Johanniskirchen ausdrücklich Deutschland zugeordnet und die Übernahme auf das eigene Supportteam beschränkt. Er verlangt außerdem einen einfachen Inseratsweg. Veröffentlichung und tatsächliche Übernahme werden nach den Prüfungen unten separat belegt.
+Markus beauftragt eine interne Anwendung mit persönlichen Mitarbeiterkonten statt gemeinsamem Supportlogin. Hauptadmins sehen alle Länder, andere Mitarbeitende nur ausdrücklich zugewiesene Servicebereiche. Er hat „stell auch live“ freigegeben, den Opel in Johanniskirchen ausdrücklich Deutschland zugeordnet und die Übernahme auf das eigene Supportteam beschränkt. Er verlangt außerdem einen einfachen Inseratsweg. Veröffentlicht und gezielt übernommen am 04.12.2026, 12:47 Uhr MEZ: Runtime `a3d5b9de451dc3e10694f076f540c38bf3c46763` / Deployment `dpl_Gf717W3Axjsp7RK2rRaKpYrSPriH`, alle vier .co/.de-Adressen READY.
 
 ## Bedienung
 
@@ -47,3 +47,15 @@ Der bestehende Purge-Fingerprint bindet global alle Fremdschlüssel samt interne
 - Ein früher lokaler Bau wurde für Markus’ zusätzlichen Wunsch nach einfacherer Anlage beendet. Ausschließlich der vollständige Nachfolger gilt als Baunachweis.
 
 Echte Mitarbeiterspeicherung, echte Provider-Anmeldung und physische Gerätebedienung bleiben getrennte Prüfgrenzen. Keine native Quelle/Installation geändert. Nachweise unter `/srv/cinegenius/handoffs/20261204-service-offer-workspace/`; produktive Details und Übernahmepläne bleiben privat.
+
+## Tatsächlicher Abschluss
+
+Die kombinierte Schema-/Übernahmetransaktion wurde am 4. Dezember 2026 um 11:39:12 UTC bestätigt. Ihre vollständige Rollbackprobe und das angewandte SQL unterscheiden sich ausschließlich im letzten ROLLBACK/COMMIT. Enge Vollzeilenprüfung: genau 21 Locations und zwei Fahrzeuge des Supportkontos, einmal bewusst bestätigtes DE, keine übrigen Inseratsänderungen. Alle bisherigen Rechte und sonstigen Inhalte bleiben innerhalb der Transaktion erhalten. 23 private Akten mit leeren Kontakten/Links und vier passende Bereiche wurden ergänzt; bestehende Bereiche bleiben erhalten. 22 Angebote bleiben öffentlich, ein Entwurf bleibt privat. Keine alte Veröffentlichung wurde neu ausgelöst.
+
+Unabhängige DB-Nachlese: alle 25 relevanten Funktionen einschließlich Körper, Owner, ACL, Suchpfad und Ausführungsrechte exakt; Journal-RLS und Actor-Guard bestätigt. Alle 23 Vollzeilen erneut rekonstruiert, Bindungen/Akten vollständig. Keine zeitgleiche Tabellenabweichung zum Applynachzustand in dieser Nachlese. Die 91 vorherigen Bildzugriffsentscheidungen bleiben gleich (85 öffentlich, sechs privat). 13 ausschließlich lesende beziehungsweise verweigerte PostgREST-Proben erfolgreich; Security-Advisors vor/nach exakt gleich.
+
+Der endgültige Prüfabschnitt bricht bei active_ready IS DISTINCT FROM true oder closure_ready IS DISTINCT FROM false ab. Geprüfte Pins: database `49d0f18b082da6adf098686397b2bbef`, team `007edc4b75592baaefdde91b7559c1d5`; Restore unverändert. Purge-Hash entspricht dem überprüften tatsächlichen Wert, nur die zwei neuen exakt verifizierten FK-Identitäten erklären die Änderung. Runtimeflags, Policy, Writerzeiten, Providerfristen und bestehende Aufträge unverändert. Der neue Operator liegt versioniert unter `/srv/cinegenius/handoffs/20261204-service-offer-workspace/restore-operator/`; vier eingefrorene Quellen bytegleich zu den neuen Pins und main, Ledger-/Credentialpfade unverändert. Nur Quellen-/Syntaxprüfung dieses Nachfolgers; historische offene Restore-Abweisung im Runbook ausdrücklich als Vorgängerbeleg gekennzeichnet. Kein tatsächlicher Restore-/Claim-/Quarantäneaufruf.
+
+Guarded Produktion aus sauberem main=origin/main: vollständiger gehosteter Next-/TypeScript-Bau erfolgreich. 2572 Eingaben und alle 42 Umgebungsmetadaten unverändert. 66 anonyme Live-HTTP-Fälle prüfen unter anderem alle 23 übernommenen Angebotsseiten, den weiterhin privaten Entwurf, sichtbare Serviceidentität, geschützte Einstiege und Originalbilder. 24 Live-Browserfälle in Chromium/WebKit bei 393/1280px mit frischem Kontext, geladenem Anmeldesystem und abgeklungenen Skriptanfragen; sichtbare Serviceanbieter und geladene Angebotsbilder geprüft. Keine echte Mitarbeiterspeicherung, Nachricht, Kundenfreigabe oder physische Gerätebedienung behauptet.
+
+Beleg: `/srv/cinegenius/handoffs/20261204-service-offer-workspace/production/receipt.safe.json`. Private Datensätze/Operatorpläne bleiben außerhalb Git.

@@ -1,6 +1,6 @@
-## Serviceangebote · gemeinsamer Webvertrag · 4. Dezember 2026
+## Serviceangebote · gemeinsamer Webvertrag · 4. Dezember 2026 · veröffentlicht
 
-Die neue Webfläche /services/offers nutzt persönliche Konten und bestehende Länderrechte. Öffentliche Serviceanbieter und Anfragen werden gemeinsam gelesen; private Akten bleiben serverseitig getrennt. Neue Medien-/Schema-/Accountprüfung einschließlich neuer Restorepins ist koordiniert. Keine native Änderung/Installation und keine echte Geräteabnahme. Veröffentlichung separat nachweisen. [Prüfbericht](test-reports/service-offer-workspace-2026-12-04.md).
+Runtime `a3d5b9de` / Deployment `dpl_Gf717W3Axjsp7RK2rRaKpYrSPriH` ist auf allen vier .co/.de-Adressen READY. Die neue Webfläche `/services/offers` nutzt persönliche Konten und bestehende Länderrechte; genau 23 Angebote des Supportteams sind übernommen. Öffentliche Serviceanbieter/Anfragen und geschützte Medien werden gemeinsam gelesen; private Akten bleiben getrennt. Unabhängige Schema-/Medien-/Accountprüfung und neue gebundene Restorepins abgeschlossen. Laufender Account-/Teambetrieb erhalten, endgültiger Löschabschluss bleibt deaktiviert. Native26 sowie native Quellen/Installation unverändert; keine echte Geräteabnahme. [Bedienung, Veröffentlichung und Prüfgrenzen](test-reports/service-offer-workspace-2026-12-04.md).
 
 ## Länderadministration · 4. Dezember 2026 · Korrektur veröffentlicht
 
