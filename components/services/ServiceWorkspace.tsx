@@ -21,11 +21,12 @@ const blankContact=():ServiceContact=>({name:'',role:'',email:'',phone:'',langua
 
 export default function ServiceWorkspace() {
  const {user,isLoaded}=useUser(),t=useTranslations('ManagedServices');
+ const [attempt,setAttempt]=useState(0);
  if(!isLoaded)return <p role="status">{t('loading')}</p>;
  if(!user)return <Link className={control} href="/sign-in?redirect_url=%2Fservices">{t('signIn')}</Link>;
- return <Workspace key={user.id} account={user.id}/>;
+ return <Workspace key={`${user.id}:${attempt}`} account={user.id} onRetry={()=>setAttempt(n=>n+1)}/>;
 }
-function Workspace({account}:{account:string}) {
+function Workspace({account,onRetry}:{account:string;onRetry:()=>void}) {
  const t=useTranslations('ManagedServices'),locale=useLocale(),{leave}=useFormNavigation();
  const [overview,setOverview]=useState<{admin:boolean;scopes:ServiceScope[];reviewCountries:CountryRight[]}|null>(null),[scope,setScope]=useState(''),[error,setError]=useState(''),[denied,setDenied]=useState(false);
  const alive=useRef(true);
@@ -45,7 +46,7 @@ function Workspace({account}:{account:string}) {
   const timer=window.setInterval(refresh,60000);
   return()=>{window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);window.clearInterval(timer);};
  },[load]);
- if(denied)return <div className={panel}><p role="alert">{t('denied')}</p><Link href="/dashboard" className={control}>{t('back')}</Link></div>;
+ if(denied)return <div className={panel+' space-y-3'}><p role="alert">{t('denied')}</p><div className="flex flex-wrap gap-2"><button type="button" className={control} onClick={onRetry}>{t('retry')}</button><Link href="/dashboard" className={control}>{t('back')}</Link></div></div>;
  const name=(s:ServiceScope)=>`${t(s.service)} · ${countryName(s.country,locale)}`;
  return <div data-ph-no-capture data-sentry-mask className="space-y-5 pb-24">
   <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="font-display text-2xl text-text-primary">{t('title')}</h1><p className="mt-1 text-sm text-text-muted">{t('intro')}</p></div><Link className={control} href={overview?.admin?'/admin':'/dashboard'}>{t('back')}</Link></header>

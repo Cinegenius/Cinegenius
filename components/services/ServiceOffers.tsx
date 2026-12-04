@@ -31,13 +31,15 @@ type Request=<T>(action:string,payload?:Record<string,unknown>,legacy?:boolean,s
 type Overview={admin:boolean;scopes:ServiceScope[]};
 export default function ServiceOffers(){
  const {user,isLoaded}=useUser(),t=useTranslations('ManagedServices');
+ const [attempt,setAttempt]=useState(0);
  if(!isLoaded)return <p role="status">{t('loading')}</p>;
  if(!user)return <Link href="/sign-in?redirect_url=%2Fservices%2Foffers">{t('signIn')}</Link>;
- return <Workspace key={user.id} account={user.id}/>;
+ return <Workspace key={`${user.id}:${attempt}`} account={user.id} onRetry={()=>setAttempt(n=>n+1)}/>;
 }
-function Workspace({account}:{account:string}){
+function Workspace({account,onRetry}:{account:string;onRetry:()=>void}){
  const t=useTranslations('ManagedServices'),locale=useLocale(),query=useSearchParams(),{leave}=useFormNavigation();
  const [overview,setOverview]=useState<Overview|null>(null),[rows,setRows]=useState<ServiceOfferRow[]>([]),[total,setTotal]=useState(0),[error,setError]=useState(''),[busy,setBusy]=useState(true),[denied,setDenied]=useState(false);
+ const [overviewError,setOverviewError]=useState('');
  const [filters,setFilters]=useState({country:'',service:'',city:'',status:'',q:'',scope:query.get('scope')??''}),[page,setPage]=useState(0),[tick,setTick]=useState(0),[selected,setSelected]=useState<string|null>(null),[creating,setCreating]=useState(false);
  const alive=useRef(true);useLayoutEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
  const call=useCallback<Request>(async(action,payload={},legacy=false,scope=null)=>{
@@ -47,7 +49,7 @@ function Workspace({account}:{account:string}){
   return body.data;
  },[account,t]);
  const legacy=useCallback<Call>((action,payload,scope)=>call(action,payload,true,scope),[call]);
- useEffect(()=>{let current=true;queueMicrotask(()=>{if(current)void call<Overview>('overview',{},true).then(o=>{if(current)setOverview(o);}).catch(e=>{if(current){setError(e.message);setBusy(false);}});});return()=>{current=false;};},[call,tick]);
+ useEffect(()=>{let current=true;queueMicrotask(()=>{if(current)void call<Overview>('overview',{},true).then(o=>{if(current){setOverview(o);setOverviewError('');}}).catch(e=>{if(current)setOverviewError(e.message);});});return()=>{current=false;};},[call,tick]);
  const filterKey=JSON.stringify(filters);
  useEffect(()=>{
   let current=true;const timer=setTimeout(()=>{setBusy(true);setError('');setRows([]);call<{rows:ServiceOfferRow[];total:number}>('list',{...JSON.parse(filterKey),page}).then(d=>{if(current){setRows(d.rows);setTotal(d.total);}}).catch(e=>{if(current)setError(e.message);}).finally(()=>{if(current)setBusy(false);});},200);
@@ -56,7 +58,7 @@ function Workspace({account}:{account:string}){
  useEffect(()=>{const refresh=()=>{if(document.visibilityState==='visible')setTick(n=>n+1);};window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);const timer=setInterval(refresh,60000);return()=>{window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);clearInterval(timer);};},[]);
  const update=(key:keyof typeof filters,value:string)=>{setFilters(f=>({...f,[key]:value}));setPage(0);};
  const countries=[...new Set(overview?.scopes.map(s=>s.country)??[])].sort((a,b)=>countryName(a,locale).localeCompare(countryName(b,locale),locale));
- if(denied)return <section className={panel}><p role="alert">{t('denied')}</p><Link href="/dashboard" className={control}>{t('back')}</Link></section>;
+ if(denied)return <section className={panel+' space-y-3'}><p role="alert">{t('denied')}</p><div className="flex flex-wrap gap-2"><button type="button" className={control} onClick={onRetry}>{t('retry')}</button><Link href="/dashboard" className={control}>{t('back')}</Link></div></section>;
  if(selected)return <OfferEditor key={selected} id={selected} account={account} call={call} legacy={legacy} onClose={()=>leave(()=>{setSelected(null);setTick(x=>x+1);})}/>;
  return <div data-ph-no-capture data-sentry-mask className="space-y-5">
   <header className="flex flex-wrap items-start justify-between gap-3"><div><Link className="inline-flex min-h-11 items-center gap-2 text-sm text-text-muted" href="/services"><ArrowLeft size={16}/>{t('title')}</Link><h1 className="font-display text-3xl">{t('offersWorkspace')}</h1><p className="mt-2 max-w-3xl text-sm text-text-muted">{t(overview?.admin?'offersAllIntro':'offersTeamIntro')}</p></div><button className={control+' inline-flex items-center gap-2 border-gold text-gold'} disabled={!overview?.scopes.length} onClick={()=>leave(()=>setCreating(true))}><Plus size={18}/>{t('newOffer')}</button></header>
@@ -70,7 +72,7 @@ function Workspace({account}:{account:string}){
    {filters.scope&&<button className={control+' self-end'} onClick={()=>update('scope','')}>{t('clearTeamFilter')}</button>}
    <p className="flex items-center gap-2 self-end py-2 text-sm text-text-muted sm:col-span-2 lg:col-span-3"><LockKeyhole size={16}/>{t('internalOnly')}</p>
   </section>
-  {error&&<div role="alert" className={panel+' space-y-2'}><p>{error}</p><button className={control} onClick={()=>setTick(x=>x+1)}>{t('retry')}</button></div>}
+  {(overviewError||error)&&<div role="alert" className={panel+' space-y-2'}><p>{overviewError||error}</p><button className={control} onClick={()=>setTick(x=>x+1)}>{t('retry')}</button></div>}
   <section className="overflow-hidden rounded-2xl border border-border bg-bg-secondary" aria-busy={busy}>
    <div className="flex flex-wrap justify-between gap-2 border-b border-border px-4 py-3"><h2 className="text-sm font-semibold">{t('offersCount',{count:total})}</h2><span className="text-xs text-text-muted">{t('orderedByPlace')}</span></div>
    {busy?<p role="status" className="p-5">{t('loading')}</p>:!error&&rows.length===0?<div className="space-y-3 p-5"><p>{t('noOffers')}</p>{overview?.admin&&<p className="text-sm text-text-muted">{t('importHint')}</p>}</div>:<ul className="divide-y divide-border">{rows.map(row=><li key={row.id}>

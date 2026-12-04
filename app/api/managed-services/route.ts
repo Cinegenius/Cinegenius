@@ -8,6 +8,7 @@ import { parseServiceCommand, type ServiceProfile } from '@/lib/managed-services
 import { serviceTeamPhotos } from '@/lib/managed-services-server';
 import { db } from '@/lib/db';
 import { rateLimit } from '@/lib/rateLimit';
+import { serviceReadRetry } from '@/lib/service-read-retry';
 import { revalidatePath, revalidateTag } from 'next/cache';
 
 const headers={'Cache-Control':'private, no-store, max-age=0'};
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest) {
     } catch {return fail('unavailable',503);}
   }
  try {
-  const {data,error}=await db.rpc('service_command',{p_actor:account.userId,p_admin:admin,p_action:command.action,p_scope:command.scope,p:command.payload});
+  const {data,error}=await serviceReadRetry(reads.has(command.action),()=>db.rpc('service_command',{p_actor:account.userId,p_admin:admin,p_action:command.action,p_scope:command.scope,p:command.payload}));
   if (error) return fail(error.code==='42501'?'denied':error.code==='PT409'||error.code==='23505'?'stale':error.code==='22023'||error.code==='23514'||error.code==='23502'||error.code==='22P02'?'invalid':'unavailable',error.code==='42501'?403:error.code==='PT409'||error.code==='23505'?409:['22023','23514','23502','22P02'].includes(error.code)?400:503);
   if (['assign','unassign','editListing'].includes(command.action)) {
     // The transaction is committed. A cache failure must not turn a successful save into a retry.
