@@ -6,6 +6,13 @@ import { hasCompanyCapability } from "@/lib/company-access";
 
 /** Recheck current edit rights before exposing a recovery copy of existing content. */
 export async function canUseFormDraft(userId: string, key: string) {
+  if (key.startsWith("workspace-team-files:") || key.startsWith("workspace-team-settings:")) {
+    const id = key.slice(key.indexOf(":") + 1);
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) return false;
+    const result = await db.rpc("workspace_team_draft_access", {p_actor:userId,p_kind:key.startsWith("workspace-team-settings:")?"workspace-team-settings":"workspace-team",p_id:id});
+    if (result.error) throw new Error("draft_access_unavailable");
+    return result.data === true;
+  }
   if (key.startsWith("workspace-team:") || key.startsWith("workspace-channel:")) {
     const [kind, id] = key.split(":");
     if (kind === "workspace-team" && id === "new") return true;

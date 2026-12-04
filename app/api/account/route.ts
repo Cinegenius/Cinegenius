@@ -1,55 +1,20 @@
-import { eraseCountryAdminAccount } from "@/lib/country-admin-erasure";
-import { eraseShotsForAccount } from "@/lib/shots-account";
-import { getTranslations } from "next-intl/server";
-import { db } from "@/lib/db";
-import { requireAuth } from "@/lib/auth";
-import { clerkClient } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
-
-// DELETE /api/account — delete all user data and Clerk account
-export async function DELETE() {
-  const authResult = await requireAuth();
-  if (authResult instanceof NextResponse) return authResult;
-  const { userId } = authResult;
-
-  // Record durable Shots cleanup before removing this account's identity.
-  try {
-    await eraseShotsForAccount(userId);
-  } catch {
-    const t = await getTranslations("System");
-    return NextResponse.json({ error: t("requestFailed"), code: "shots_unavailable" }, { status: 503 });
-  }
-
-  try { await eraseCountryAdminAccount(userId); }
-  catch { return NextResponse.json({code:"unavailable"},{status:503}); }
-
-  // Remove reminder payloads and bearer tokens as part of account deletion.
-  const reminderCleanup = await db.from("setup_reminder_members").delete().eq("user_id", userId);
-  if (reminderCleanup.error) return NextResponse.json({ code: "unavailable" }, { status: 503 });
-
-  // Shared projects outlive their submitter. Remove only this account’s drafts,
-  // participation and private responses; never other people’s credits or projects.
-  await Promise.allSettled([
-    db.from("project_credit_responses").delete().eq("user_id", userId),
-    db.from("project_credits").delete().eq("user_id", userId),
-    db.from("project_drafts").delete().eq("user_id", userId),
-    db.from("profiles").delete().eq("user_id", userId),
-    db.from("listings").delete().eq("user_id", userId),
-    db.from("conversations").delete().or(`sender_id.eq.${userId},receiver_id.eq.${userId}`),
-    db.from("messages").delete().eq("sender_id", userId),
-    db.from("applications").delete().or(`applicant_id.eq.${userId},owner_id.eq.${userId}`),
-    db.from("bookings").delete().eq("user_id", userId),
-    db.from("reviews").delete().eq("reviewer_id", userId),
-    db.from("blocks").delete().or(`blocker_id.eq.${userId},blocked_id.eq.${userId}`),
-    db.from("reports").delete().eq("reporter_id", userId),
-    db.from("notifications").delete().eq("user_id", userId),
-    db.from("favorites").delete().eq("user_id", userId),
-    db.from("user_settings").delete().eq("user_id", userId),
-  ]);
-
-  // Delete Clerk user last (invalidates the session)
-  const clerk = await clerkClient();
-  await clerk.users.deleteUser(userId);
-
-  return NextResponse.json({ success: true });
+import {NextResponse} from 'next/server';
+import {requireAuth} from '@/lib/auth';
+import {requestErasure,erasureRPC,ErasureError} from '@/lib/account-erasure-server';
+import {ERASURE_HEADERS,erasureSummary} from '@/lib/account-erasure';
+export const runtime='nodejs';
+export const dynamic='force-dynamic';
+export const maxDuration=150;
+async function caller(request:Request){const value=await requireAuth();if(value instanceof NextResponse)return value;if(request.headers.get('X-Account-Id')!==value.userId)return NextResponse.json({code:'accountChanged'},{status:403,headers:ERASURE_HEADERS});return value;}
+const failure=(error:unknown)=>NextResponse.json({code:'unavailable'},{status:error instanceof ErasureError?error.status:503,headers:ERASURE_HEADERS});
+/** Same existing account client envelope and read-only uncertain-ACK recovery. */
+export async function GET(request:Request){
+ try{const current=await caller(request);if(current instanceof NextResponse)return current;
+ const value=await erasureRPC(current.userId,'read_own');if(value!==null&&!erasureSummary(value))throw new ErasureError();return NextResponse.json({accountId:current.userId,request:value},{headers:ERASURE_HEADERS});}catch(error){return failure(error);}
+}
+/** Acceptance is a durable request, not completion. Existing current-domain
+ * cleanup runs before identity deletion, and unknown closure sends no promise. */
+export async function DELETE(request:Request){
+ try{const current=await caller(request);if(current instanceof NextResponse)return current;
+ return NextResponse.json({accepted:true,accountId:current.userId,request:await requestErasure(current.userId)},{status:202,headers:ERASURE_HEADERS});}catch(error){return failure(error);}
 }

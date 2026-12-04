@@ -1,7 +1,7 @@
 'use client';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore,type ReactNode} from 'react';
 import {flushSync} from 'react-dom';
-import {Plus,MoreHorizontal,MessageCircle,Users,ChevronRight,ChevronLeft,Search} from 'lucide-react';
+import {Plus,MoreHorizontal,MessageCircle,Users,ChevronRight,ChevronLeft,Search,Settings,Folder,LogOut,Pencil} from 'lucide-react';
 import {useUser} from '@clerk/nextjs';
 import {useRouter,useSearchParams} from 'next/navigation';
 import {useLocale,useTranslations} from 'next-intl';
@@ -13,6 +13,8 @@ import PeoplePicker from '@/components/messaging/PeoplePicker';
 import {type MessagePerson} from '@/lib/messaging-ui';
 import MessagesContent from '@/components/messaging/MessagesContent';
 import CreateTeamDialog from './CreateTeamDialog';
+import WorkTeamFiles from './WorkTeamFiles';
+import WorkTeamDelete from './WorkTeamDelete';
 import MessagingDialog from '@/components/messaging/MessagingDialog';
 import {useTeamContacts} from './useTeamContacts';
 import {nativeWorkTeamContainer,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWorkTeamContainerSubscribe,nativeWorkTeamLeaveRequest,nativeWorkTeamLease,postNativeWorkTeamContainer} from '@/lib/native-work-team-container';
@@ -21,6 +23,7 @@ type Member={userId:string;name:string;role:'admin'|'member';status:'active'|'in
 type Access={userId:string;canSee:boolean|null;canJoin:boolean|null;canWrite:boolean|null;denied:boolean};
 type Channel={id:string;conversationId:string;name:string;visibility:'team'|'selected';defaultJoin:boolean;defaultWrite:boolean;joined:boolean;canSee:boolean;canJoin:boolean;canWrite:boolean;access:Access[]};
 type Team={id:string;name:string;revision:number;role:'admin'|'member';status:'active'|'invited';members:Member[];channels:Channel[]};
+type TeamView='files'|'chats'|'members'|'settings';
 type Action={action:string;p:Record<string,unknown>};
 const control='min-h-11 min-w-11 rounded-xl border border-border bg-bg-secondary px-3 py-2 text-sm disabled:opacity-40';
 const field='mt-1 min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-secondary px-3 text-base';
@@ -71,12 +74,19 @@ function RecoveryForm({accountId,formKey,initial,operation,onSaved,onCommitted,s
  return <form onSubmit={event=>{event.preventDefault();void send();}} className="space-y-3 rounded-2xl border border-border bg-bg-primary p-4"><fieldset disabled={busy||!!value.pendingAction} className="min-w-0 space-y-3">{children(value,edit,busy)}</fieldset><FormDraftStatus draft={draft}/>{error&&<p role="alert" className="text-sm text-red-400">{error}</p>}<button className={control} disabled={busy||!draft.loaded}>{value.pendingAction?t('retry'):submit}</button></form>;
 }
 
-export default function WorkTeams({accountId,accountMatches}:{accountId:string;accountMatches:boolean}) {
+export default function WorkTeams({accountId,accountMatches,filesEnabled=false,documentsEnabled=false,deleteEnabled=false}:{accountId:string;accountMatches:boolean;filesEnabled?:boolean;documentsEnabled?:boolean;deleteEnabled?:boolean}) {
  const t=useTranslations('WorkTeams'),router=useRouter(),params=useSearchParams();const {leave}=useFormNavigation();const {user,isLoaded}=useUser();
  const nativeAvailable=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer);
  const native=nativeAvailable?nativeWorkTeamContainer():null;
- const selected=params.get('team'),conversation=params.get('channel');const filesIntent=params.get('view')==='files'&&!conversation;const owner=useRef(user?.id),sequence=useRef(0),verifiedRead=useRef<{request:number;account:string;team:string|null}|null>(null),nativeResumeRead=useRef<Promise<void>|null>(null);useLayoutEffect(()=>{owner.current=user?.id;return()=>{owner.current=undefined;};},[user?.id]);
+ const filesAvailable=filesEnabled&&(!native||native.files==='v1')&&!native?.linking;
+ const selected=params.get('team'),conversation=params.get('channel');
+ const layout=documentsEnabled&&native?.documents==='v1'&&native?.files==='v1'&&!native?.linking;
+ const requestedView=params.get('view');
+ const view:TeamView=requestedView==='files'||requestedView==='members'||requestedView==='settings'&&layout?requestedView:requestedView==='chats'?'chats':layout?'files':'chats';
+ const filesIntent=params.get('view')==='files'&&!conversation;const owner=useRef(user?.id),sequence=useRef(0),verifiedRead=useRef<{request:number;account:string;team:string|null}|null>(null),nativeResumeRead=useRef<Promise<void>|null>(null);useLayoutEffect(()=>{owner.current=user?.id;return()=>{owner.current=undefined;};},[user?.id]);
  const [creatingTeam,setCreatingTeam]=useState(false);
+ const [closedTeam,setClosedTeam]=useState<string|null>(null);
+ const acceptedDeletion=useCallback((id:string)=>setClosedTeam(id),[]);
  const createTrigger=useRef<HTMLButtonElement>(null);
  const closeCreateTeam=()=>leave(()=>{setCreatingTeam(false);createTrigger.current?.focus();});
  const linkingRequest=useRef(false);const [linkingTeam,setLinkingTeam]=useState<string|null>(null);
@@ -88,13 +98,13 @@ export default function WorkTeams({accountId,accountMatches}:{accountId:string;a
   if(owner.current!==accountId||!requestAllowed)return;
   const request=++sequence.current;
   try{
-   const [list,team]=await Promise.all([api(accountId),selected?api(accountId,undefined,selected):Promise.resolve(null)]);
+   const [list,team]=await Promise.all([api(accountId),selected&&closedTeam!==selected?api(accountId,undefined,selected):Promise.resolve(null)]);
    if(owner.current!==accountId||request!==sequence.current)return;
    if(list.accountId!==accountId||team&&team.accountId!==accountId)throw Object.assign(new Error(t('accountChanged')),{status:403});
    verifiedRead.current={request,account:accountId,team:selected};setState({owner:accountId,teams:list.teams,showInInbox:list.showInInbox,team});setError('');
   }catch(cause){if(owner.current===accountId&&request===sequence.current){verifiedRead.current=null;const status=(cause as {status?:number}).status;if(native&&[401,403,404].includes(status??0)){setState(null);postNativeWorkTeamContainer(native,'cover');}else if(!native)setState(null);setError(cause instanceof Error&&cause.message?cause.message:t('unavailable'));}}
   finally{if(owner.current===accountId&&request===sequence.current)setLoading(false);}
- },[accountId,requestAllowed,selected,t,native]);
+ },[accountId,requestAllowed,selected,t,native,closedTeam]);
  useEffect(()=>{let active=true;if(native&&!isLoaded)return()=>{active=false;sequence.current+=1;};queueMicrotask(()=>{if(active){if(!native)setState(null);setLoading(true);void load();}});return()=>{active=false;sequence.current+=1;};},[load,same,native,isLoaded]);
  useEffect(()=>{if(!same)return;const refreshed=()=>{if(document.visibilityState==='visible')void load();};window.addEventListener('focus',refreshed);document.addEventListener('visibilitychange',refreshed);return()=>{window.removeEventListener('focus',refreshed);document.removeEventListener('visibilitychange',refreshed);};},[same,load]);
  const action=useOperation(accountId,load);
@@ -129,7 +139,7 @@ export default function WorkTeams({accountId,accountMatches}:{accountId:string;a
   {!selected&&!filesIntent?<button ref={createTrigger} type="button" className="flex size-11 shrink-0 items-center justify-center text-gold" onClick={()=>setCreatingTeam(true)} aria-label={t('createTeam')}><Plus size={18} aria-hidden="true"/></button>:<span className="size-11" aria-hidden="true"/>}
   {native.linking&&visible?.team&&<div className="col-span-3"><button type="button" className={control} disabled={!!linkingTeam} onClick={()=>leave(()=>void connectTeam(visible.team!.id))}>{t('linkLocalTeam')}</button></div>}
  </div>:null;
- function go(team?:string,channel?:string,files=false,commit?:()=>void){if(native?.teamId&&team!==native.teamId){closeNative();return;}leave(()=>{commit?.();const query=new URLSearchParams();query.set('account',accountId);if(team)query.set('team',team);if(channel)query.set('channel',channel);if(files)query.set('view','files');router.push('/work/teams?'+query);});}
+ function go(team?:string,channel?:string,files=false,commit?:()=>void,view?:TeamView){if(native?.teamId&&team!==native.teamId){closeNative();return;}leave(()=>{commit?.();const query=new URLSearchParams();query.set('account',accountId);if(team)query.set('team',team);if(channel)query.set('channel',channel);if(view)query.set('view',view);else if(files)query.set('view','files');router.push('/work/teams?'+query);});}
  if(!same)return <main className="site-container py-8"><p role="alert">{t('accountChanged')}</p></main>;
  const currentChannel=visible?.team?.channels.find(c=>c.conversationId===conversation&&c.joined&&c.canSee);
  if(currentChannel&&visible?.team)return <>{nativeHeader}<main className={native?'flex min-h-0 min-w-0 flex-1 flex-col px-3 py-2':'site-container flex min-h-[70dvh] min-w-0 flex-col py-3'}><p className="mb-2 text-sm text-text-muted">{visible.team.name} · {currentChannel.name}</p><MessagesContent key={accountId+currentChannel.id} embedded={{destination:{conversationId:currentChannel.conversationId},onDestination:()=>{},onBack:()=>go(visible.team!.id),onClose:()=>go(visible.team!.id)}}/></main></>;
@@ -137,26 +147,27 @@ export default function WorkTeams({accountId,accountMatches}:{accountId:string;a
   {(!native&&(!selected||!visible?.team)||native?.linking&&!selected)&&<header className="space-y-2">{(selected||filesIntent)&&!native&&<button className={control} onClick={()=>filesIntent?leave(()=>router.back()):go()}>{t('back')}</button>}{!native&&<div className="flex items-center gap-3"><h1 className="min-w-0 flex-1 break-words text-2xl font-semibold">{visible?.team?.name??t(filesIntent?'files':'teamsLabel')}</h1>{!selected&&!filesIntent&&<button ref={createTrigger} type="button" onClick={()=>setCreatingTeam(true)} className="flex size-11 shrink-0 items-center justify-center text-gold" aria-label={t('createTeam')}><Plus size={18} aria-hidden="true"/></button>}</div>}{!selected&&native?.linking&&<p className="text-sm text-text-muted">{t('linkHelp')}</p>}</header>}
   {loading&&<p role="status">{t('loading')}</p>}
   {error&&<div role="alert" className="space-y-3 rounded-2xl border border-border bg-bg-primary p-4"><p>{error}</p><button className={control} onClick={()=>void load()}>{t('retry')}</button></div>}
-  {visible&&!selected&&filesIntent&&<p role="status" className="rounded-2xl border border-border bg-bg-primary p-4 text-sm text-text-muted">{t('filesPending')}</p>}
-  {visible&&!selected&&!filesIntent&&<>
-   <ul className="divide-y divide-border rounded-2xl border border-border bg-bg-primary">{visible.teams.map(team=><li key={team.id}>{team.status==='invited'?<div className="flex min-w-0 flex-wrap items-center gap-3 p-4"><Users size={24} className="shrink-0 text-gold" aria-hidden="true"/><span className="min-w-0 flex-1 break-words font-medium">{team.name}<span className="block text-xs text-text-muted">{t('invited')}</span></span><button className={control} disabled={action.busy} onClick={()=>void action.run('accept',{teamId:team.id,revision:team.revision})}>{t('accept')}</button><button className={control} disabled={action.busy} onClick={()=>void action.run('decline',{teamId:team.id,revision:team.revision})}>{t('decline')}</button></div>:<button type="button" className="flex min-h-14 w-full min-w-0 items-center gap-3 px-3 py-2 text-left disabled:opacity-40" disabled={!!linkingTeam} onClick={()=>native?.linking?leave(()=>void connectTeam(team.id)):go(team.id)}><Users size={24} className="shrink-0 text-gold" aria-hidden="true"/><span className="min-w-0 flex-1 break-words font-medium">{team.name}</span>{native?.linking?<span className="text-sm text-text-muted">{t(linkingTeam===team.id?'connecting':'linkAction')}</span>:<ChevronRight size={20} className="shrink-0 text-text-muted" aria-hidden="true"/>}</button>}</li>)}</ul>
+  {visible&&!selected&&filesIntent&&!filesAvailable&&<p role="status" className="rounded-2xl border border-border bg-bg-primary p-4 text-sm text-text-muted">{t('filesPending')}</p>}
+  {visible&&!selected&&(!filesIntent||filesAvailable)&&<>
+   <ul className="divide-y divide-border rounded-2xl border border-border bg-bg-primary">{visible.teams.map(team=><li key={team.id}>{team.status==='invited'?<div className="flex min-w-0 flex-wrap items-center gap-3 p-4"><Users size={24} className="shrink-0 text-gold" aria-hidden="true"/><span className="min-w-0 flex-1 break-words font-medium">{team.name}<span className="block text-xs text-text-muted">{t('invited')}</span></span><button className={control} disabled={action.busy} onClick={()=>void action.run('accept',{teamId:team.id,revision:team.revision})}>{t('accept')}</button><button className={control} disabled={action.busy} onClick={()=>void action.run('decline',{teamId:team.id,revision:team.revision})}>{t('decline')}</button></div>:<button type="button" className="flex min-h-14 w-full min-w-0 items-center gap-3 px-3 py-2 text-left disabled:opacity-40" disabled={!!linkingTeam} onClick={()=>native?.linking?leave(()=>void connectTeam(team.id)):go(team.id,undefined,filesIntent)}><Users size={24} className="shrink-0 text-gold" aria-hidden="true"/><span className="min-w-0 flex-1 break-words font-medium">{team.name}</span>{native?.linking?<span className="text-sm text-text-muted">{t(linkingTeam===team.id?'connecting':'linkAction')}</span>:<ChevronRight size={20} className="shrink-0 text-text-muted" aria-hidden="true"/>}</button>}</li>)}</ul>
    {!visible.teams.length&&<p className="text-sm text-text-muted">{t('empty')}</p>}
 
-   {!native?.linking&&<details><summary className="min-h-11 cursor-pointer py-3">{t('teamSettings')}</summary><label className="flex min-h-11 items-start gap-3 rounded-2xl border border-border bg-bg-primary p-4"><input type="checkbox" checked={visible.showInInbox} disabled={action.busy} onChange={event=>void action.run('preference',{showInInbox:event.target.checked})} className="mt-1 size-5 shrink-0"/><span><strong className="block text-sm">{t('inbox')}</strong><span className="text-xs text-text-muted">{t('inboxHelp')}</span></span></label></details>}
+   {!native?.linking&&!filesIntent&&<details><summary className="min-h-11 cursor-pointer py-3">{t('teamSettings')}</summary><label className="flex min-h-11 items-start gap-3 rounded-2xl border border-border bg-bg-primary p-4"><input type="checkbox" checked={visible.showInInbox} disabled={action.busy} onChange={event=>void action.run('preference',{showInInbox:event.target.checked})} className="mt-1 size-5 shrink-0"/><span><strong className="block text-sm">{t('inbox')}</strong><span className="text-xs text-text-muted">{t('inboxHelp')}</span></span></label></details>}
   </>}
-  {visible?.team&&<TeamPanel key={accountId+visible.team.id} accountId={accountId} team={visible.team} native={!!native} onSaved={load} openChannel={id=>go(visible.team!.id,id)} leaveTeam={async()=>{await load();go();}} files={params.get('view')==='files'&&!conversation} showFiles={()=>go(visible.team!.id,undefined,true)} showChats={()=>go(visible.team!.id)} onBack={()=>native?.teamId?closeNative():go()} linkAction={native?.linking?<button type="button" className={control} disabled={!!linkingTeam} onClick={()=>leave(()=>void connectTeam(visible.team!.id))}>{t('linkLocalTeam')}</button>:undefined}/>}
+  {visible?.team&&closedTeam!==visible.team.id&&<TeamPanel key={accountId+visible.team.id} accountId={accountId} team={visible.team} native={!!native} documents={!!layout} filesAvailable={filesAvailable} onSaved={load} openChannel={id=>go(visible.team!.id,id)} leaveTeam={async()=>{await load();go();}} view={view} showView={next=>go(visible.team!.id,undefined,false,undefined,next)} onBack={()=>native?.teamId?closeNative():go()} linkAction={native?.linking?<button type="button" className={control} disabled={!!linkingTeam} onClick={()=>leave(()=>void connectTeam(visible.team!.id))}>{t('linkLocalTeam')}</button>:undefined}/>}
+  <WorkTeamDelete key={accountId} accountId={accountId} team={visible?.team??null} onAccepted={acceptedDeletion} showAction={!layout||view==='settings'} settingsStyle={!!layout} enabled={deleteEnabled&&filesAvailable&&!!native}/>
   {action.node}
   {creatingTeam&&<CreateTeamDialog key={accountId} accountId={accountId} api={api} onClose={closeCreateTeam} onCreated={teamId=>go(teamId,undefined,false,()=>setCreatingTeam(false))}/>}
  </main></>;
 }
-function TeamPanel({accountId,team,native,onSaved,openChannel,leaveTeam,files,showFiles,showChats,onBack,linkAction}:{accountId:string;team:Team;native:boolean;onSaved:()=>Promise<void>;openChannel:(id:string)=>void;leaveTeam:()=>Promise<void>;files:boolean;showFiles:()=>void;showChats:()=>void;onBack:()=>void;linkAction?:ReactNode}) {
+function TeamPanel({accountId,team,native,documents,filesAvailable,onSaved,openChannel,leaveTeam,view,showView,onBack,linkAction}:{accountId:string;team:Team;native:boolean;documents:boolean;filesAvailable:boolean;onSaved:()=>Promise<void>;openChannel:(id:string)=>void;leaveTeam:()=>Promise<void>;view:TeamView;showView:(view:TeamView)=>void;onBack:()=>void;linkAction?:ReactNode}) {
  const t=useTranslations('WorkTeams'),messages=useTranslations('Messaging'),locale=useLocale();const {leave}=useFormNavigation();
  const action=useOperation(accountId,onSaved),isAdmin=team.role==='admin',base={teamId:team.id,revision:team.revision};
- const [creating,setCreating]=useState(false),[optionsId,setOptionsId]=useState<string|null>(null),[tab,setTab]=useState<'chats'|'members'>('chats'),[inviting,setInviting]=useState(false);
+ const [creating,setCreating]=useState(false),[optionsId,setOptionsId]=useState<string|null>(null),[inviting,setInviting]=useState(false);
  const [memberQuery,setMemberQuery]=useState(''),[chatQuery,setChatQuery]=useState(''),[memberLimit,setMemberLimit]=useState(TEAM_MEMBER_PAGE_SIZE);
  const plus=useRef<HTMLButtonElement>(null);
  const options=team.channels.find(channel=>channel.id===optionsId);
- const activeTab=files?'files':tab;
+ const activeTab=view,files=view==='files',settings=documents&&view==='settings';
  const closeCreate=()=>leave(()=>{setCreating(false);plus.current?.focus();});
  const closeInvite=()=>leave(()=>{setInviting(false);plus.current?.focus();});
  const directory=teamMemberDirectory(team.members,memberQuery,locale,memberLimit);
@@ -170,15 +181,20 @@ function TeamPanel({accountId,team,native,onSaved,openChannel,leaveTeam,files,sh
  </li>;
  return <section className="min-w-0 space-y-3" aria-label={t('teamNavigation')}>
   <header className={native?'flex min-h-11 min-w-0 items-start gap-2':'flex min-h-11 min-w-0 items-center gap-2'}>
-   <button type="button" onClick={onBack} className="flex size-11 shrink-0 items-center justify-center rounded-full text-text-muted" aria-label={t('back')}><ChevronLeft size={20} aria-hidden="true"/></button>
-   <div className={native?'min-w-0 flex-1 py-0.5 text-center':'min-w-0 flex-1 text-center'}><h1 className="break-words text-base font-semibold">{t(activeTab)}</h1><p className="break-words text-xs text-text-muted [overflow-wrap:anywhere]">{team.name}</p></div>
-   {isAdmin&&activeTab!=='files'?<button ref={plus} type="button" onClick={()=>activeTab==='members'?setInviting(true):setCreating(true)} className="flex size-11 shrink-0 items-center justify-center text-gold" aria-label={t(activeTab==='members'?'invite':'newGroup')}><span className="flex size-8 items-center justify-center rounded-full border border-border bg-bg-secondary"><Plus size={18} aria-hidden="true"/></span></button>:<span className="size-11 shrink-0" aria-hidden="true"/>}
+   <button type="button" onClick={settings?()=>showView('files'):onBack} className="flex size-11 shrink-0 items-center justify-center rounded-full text-text-muted" aria-label={t('back')}><ChevronLeft size={20} aria-hidden="true"/></button>
+   <div className={native?'min-w-0 flex-1 py-0.5 text-center':'min-w-0 flex-1 text-center'}><h1 className={"break-words font-semibold "+(documents?"text-xl":"text-base")}>{documents?(settings?t('teamSettings'):team.name):t(activeTab)}</h1><p className="break-words text-sm text-text-muted [overflow-wrap:anywhere]">{documents?(settings?team.name:count(team.members.filter(member=>member.status==='active').length)+' · '+t('members')):team.name}</p></div>
+   {documents?(settings?<span className="size-11 shrink-0" aria-hidden="true"/>:<button type="button" onClick={()=>showView(settings?'files':'settings')} className="flex size-11 shrink-0 items-center justify-center text-gold" aria-label={t('teamSettings')} aria-pressed={settings}><Settings size={22} className="text-gold" aria-hidden="true"/></button>):isAdmin&&activeTab!=='files'?<button ref={plus} type="button" onClick={()=>activeTab==='members'?setInviting(true):setCreating(true)} className="flex size-11 shrink-0 items-center justify-center text-gold" aria-label={t(activeTab==='members'?'invite':'newGroup')}><span className="flex size-8 items-center justify-center rounded-full border border-border bg-bg-secondary"><Plus size={18} aria-hidden="true"/></span></button>:<span className="size-11 shrink-0" aria-hidden="true"/>}
   </header>
-  <nav aria-label={t('teamNavigation')} className="grid grid-cols-3 gap-1 rounded-2xl border border-border bg-bg-primary px-1">
-   {([{id:'chats',label:t('chats')},{id:'files',label:t('files')},{id:'members',label:t('members')}] as const).map(({id,label})=><button key={id} type="button" aria-current={activeTab===id?'page':undefined} onClick={()=>{if(id==='files'){showFiles();return;}leave(()=>{setTab(id);setOptionsId(null);if(files)showChats();});}} className={'relative flex min-h-11 min-w-0 items-center justify-center px-1 py-2 text-xs '+(activeTab===id?'font-semibold text-gold after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gold':'text-text-muted')}><span className="break-words">{label}</span></button>)}
-  </nav>
+  {!settings&&<nav aria-label={t('teamNavigation')} className={"grid grid-cols-3 gap-1 border border-border bg-bg-primary px-1 "+(documents?"rounded-full py-1":"rounded-2xl")}>
+   {(documents?[{id:'files',label:t('files')},{id:'chats',label:t('chats')},{id:'members',label:t('members')}] as const:[{id:'chats',label:t('chats')},{id:'files',label:t('files')},{id:'members',label:t('members')}] as const).map(({id,label})=><button key={id} type="button" aria-current={activeTab===id?'page':undefined} onClick={()=>leave(()=>{setOptionsId(null);showView(id);})} className={'relative flex min-h-11 min-w-0 items-center justify-center px-1 py-2 text-sm '+(activeTab===id?(documents?'rounded-full bg-bg-elevated font-semibold text-text-primary':'font-semibold text-gold after:absolute after:inset-x-4 after:bottom-0 after:h-0.5 after:rounded-full after:bg-gold'):'text-text-muted')}><span className="break-words">{label}</span></button>)}
+  </nav>}
   {linkAction}
-  {files?<p role="status" className="rounded-2xl border border-border bg-bg-primary p-3 text-sm text-text-muted">{t('filesPending')}</p>:tab==='members'?<div className="space-y-3">
+  {settings?<div className="space-y-3" data-team-settings="v1">
+   <div className="rounded-2xl border border-border bg-bg-primary p-4"><strong className="block break-words">{team.name}</strong><p className="mt-1 text-sm text-text-muted">{t(team.role)}</p></div>
+   {isAdmin&&<details className="rounded-2xl border border-border bg-bg-primary px-3"><summary className="flex min-h-14 cursor-pointer items-center gap-3 text-sm"><Pencil size={20} aria-hidden="true"/>{t('teamName')}</summary><RecoveryForm accountId={accountId} formKey={'workspace-team-settings:'+team.id} initial={{name:team.name}} operation={value=>({action:'rename_team',p:{...base,name:value.name}})} onSaved={onSaved} submit={t('save')}>{(value,edit)=><label className="block text-sm">{t('teamName')}<input required maxLength={80} value={String(value.name)} onChange={event=>edit({name:event.target.value})} className={field}/></label>}</RecoveryForm></details>}
+   <div className="divide-y divide-border rounded-2xl border border-border bg-bg-primary"><button type="button" className="flex min-h-14 w-full items-center gap-3 px-3 text-left text-sm" onClick={()=>showView('members')}><Users size={20} aria-hidden="true"/><span className="min-w-0 flex-1 break-words">{t('members')}</span><ChevronRight size={18} aria-hidden="true"/></button><button type="button" className="flex min-h-14 w-full items-center gap-3 px-3 text-left text-sm" onClick={()=>showView('files')}><Folder size={20} aria-hidden="true"/><span className="min-w-0 flex-1 break-words">{t('files')}</span><ChevronRight size={18} aria-hidden="true"/></button></div>
+   <details className="rounded-2xl border border-border bg-bg-primary p-3"><summary className="flex min-h-11 cursor-pointer items-center gap-3 text-sm"><LogOut size={20} aria-hidden="true"/>{t('leaveTeam')}</summary><p className="mb-3 text-sm text-text-muted">{t('leaveTeamHelp')}</p><LeaveTeamButton accountId={accountId} team={team} onSaved={leaveTeam}/></details>
+  </div>:files?(filesAvailable?<WorkTeamFiles compact documents={documents} accountId={accountId} teamId={team.id} memberNames={Object.fromEntries(team.members.filter(member=>member.status==='active').map(member=>[member.userId,member.name]))} onAccessLost={()=>void onSaved()}/>:<p role="status" className="rounded-2xl border border-border bg-bg-primary p-3 text-sm text-text-muted">{t('filesPending')}</p>):activeTab==='members'?<div className="space-y-3">
    <label className="flex min-h-11 items-center gap-2 rounded-xl border border-border bg-bg-primary px-3 focus-within:border-gold"><Search size={17} className="shrink-0 text-text-muted" aria-hidden="true"/><input type="search" value={memberQuery} onChange={event=>{setMemberQuery(event.target.value);setMemberLimit(TEAM_MEMBER_PAGE_SIZE);}} placeholder={messages('searchPeople')} aria-label={messages('searchPeople')} className="min-h-11 min-w-0 flex-1 bg-transparent text-base outline-none"/></label>
    {directory.invited.total>0&&<details className="rounded-2xl border border-border bg-bg-primary"><summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 px-3 text-xs text-text-muted"><span>{t('invitations')}</span><span>{count(directory.invited.total)}</span></summary><ul className="divide-y divide-border border-t border-border">{directory.invited.visible.map(memberRow)}</ul></details>}
    {directory.active.total>0&&<section aria-label={t('members')} className="space-y-1"><h2 className="flex items-center justify-between gap-2 px-2 text-xs font-medium text-text-muted"><span>{t('members')}</span><span>{count(directory.active.total)}</span></h2><ul className="divide-y divide-border rounded-2xl border border-border bg-bg-primary">{directory.active.visible.map(memberRow)}</ul></section>}
@@ -199,6 +215,7 @@ function TeamPanel({accountId,team,native,onSaved,openChannel,leaveTeam,files,sh
    {!channels.length&&<p className="px-2 text-sm text-text-muted">{t('noChannels')}</p>}
    <p className="px-2 text-xs text-text-muted">{t('historyHelp')}</p>
   </>}
+  {documents&&!settings&&activeTab!=='files'&&isAdmin&&<button ref={plus} type="button" className={control+' w-full text-gold'} onClick={()=>activeTab==='members'?setInviting(true):setCreating(true)}><Plus size={18} aria-hidden="true"/> {t(activeTab==='members'?'invite':'newGroup')}</button>}
   {!options&&action.node}
   {isAdmin&&inviting&&<MessagingDialog open title={t('invite')} onClose={closeInvite}><InviteTeam accountId={accountId} team={team} onSaved={onSaved}/></MessagingDialog>}
   {isAdmin&&creating&&<MessagingDialog open compact title={t('newGroup')} onClose={closeCreate}>
@@ -211,7 +228,7 @@ function TeamPanel({accountId,team,native,onSaved,openChannel,leaveTeam,files,sh
    {isAdmin&&<ChannelAdmin key={options.id} accountId={accountId} team={team} channel={options} onSaved={onSaved}/>}
    {options.joined&&<button className={control} disabled={action.busy} onClick={()=>void action.run('leave',{...base,channelId:options.id}).then(saved=>{if(saved)setOptionsId(null);})}>{t('leaveChannel')}</button>}
   </MessagingDialog>}
-  <details><summary className="min-h-11 cursor-pointer px-2 py-3 text-xs text-text-muted">{t('teamSettings')}</summary><div className="space-y-3"><details><summary className="min-h-11 cursor-pointer py-3 text-sm">{t('leaveTeam')}</summary><p className="mb-3 text-sm text-text-muted">{t('leaveTeamHelp')}</p><LeaveTeamButton accountId={accountId} team={team} onSaved={leaveTeam}/></details></div></details>
+  {!documents&&<details><summary className="min-h-11 cursor-pointer px-2 py-3 text-xs text-text-muted">{t('teamSettings')}</summary><div className="space-y-3"><details><summary className="min-h-11 cursor-pointer py-3 text-sm">{t('leaveTeam')}</summary><p className="mb-3 text-sm text-text-muted">{t('leaveTeamHelp')}</p><LeaveTeamButton accountId={accountId} team={team} onSaved={leaveTeam}/></details></div></details>}
  </section>;
 }
 function LeaveTeamButton({accountId,team,onSaved}:{accountId:string;team:Team;onSaved:()=>Promise<void>}) {const t=useTranslations('WorkTeams');const action=useOperation(accountId,onSaved);return <><button className={control} disabled={action.busy} onClick={()=>void action.run('leave_team',{teamId:team.id,revision:team.revision})}>{t('leaveTeam')}</button>{action.node}</>;}

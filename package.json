@@ -11,7 +11,8 @@
     "check:design": "node scripts/check-design.mjs",
     "deploy": "node scripts/deploy-production.mjs",
     "deploy:production": "node scripts/deploy-production.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "test:team-collaboration": "node scripts/test-team-collaboration.mjs"
   },
   "dependencies": {
     "@clerk/localizations": "^4.5.3",
@@ -21,6 +22,7 @@
     "@supabase/supabase-js": "^2.103.0",
     "@types/leaflet": "^1.9.21",
     "@vercel/analytics": "^2.0.1",
+    "@vercel/blob": "2.9.0",
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",

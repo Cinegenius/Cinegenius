@@ -1,0 +1,7 @@
+import {workingCaller,workingFailure,workingQuery,NextResponse} from '@/lib/work-team-working-api';
+import {workingRPC} from '@/lib/work-team-working-server';
+import {teamFileUUID} from '@/lib/work-team-files';
+import {teamFileJSON,TeamFileError} from '@/lib/work-team-file-api';
+import {WORKING_TOOLS,WORKING_MAX_MANIFEST_BYTES,WORKING_MAX_ASSET_BYTES,WORKING_MAX_TOTAL_BYTES} from '@/lib/work-team-working-content';
+export const runtime='nodejs';
+export async function GET(request:Request){try{const c=await workingCaller(request);if(c instanceof NextResponse)return c;const teamId=workingQuery(request,['team']).get('team');if(!teamFileUUID(teamId))throw new TeamFileError('invalid',400);const s=await workingRPC(c,'list',{teamId});const origin=new URL(process.env.NEXT_PUBLIC_SUPABASE_URL??'');if(origin.protocol!=='https:'||origin.username||origin.password||origin.hash||origin.search||origin.pathname!=='/')throw new TeamFileError();return teamFileJSON({version:1,kind:'team_working_config',accountId:c.userId,teamId,teamRevision:s.teamRevision,filesRevision:s.filesRevision,tools:WORKING_TOOLS,storageOrigin:origin.origin,manifest:{format:'cinegenius.team-working-document',version:1,mime:'application/vnd.cinegenius.team-working+json',maxBytes:WORKING_MAX_MANIFEST_BYTES,maxAssets:1000,maxAssetBytes:WORKING_MAX_ASSET_BYTES,maxTotalBytes:WORKING_MAX_TOTAL_BYTES}});}catch(e){return workingFailure(e);}}

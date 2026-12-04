@@ -1,3 +1,4 @@
+import {withTeamChatWrite} from '@/lib/work-team-chat-write';
 import {createHash} from 'node:crypto';
 import {NextRequest,NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
@@ -30,6 +31,7 @@ export async function POST(request:NextRequest){
     const same=(row:Record<string,unknown>)=>row.owner_user_id===caller.userId&&row.destination_key===destination&&row.content_sha256===sha&&row.filename===filename;
     if(previous.data){if(!same(previous.data)||previous.data.message_id)return fail('wrongTarget',409);return NextResponse.json({attachment:publicAttachment(previous.data)},{headers:MESSAGING_HEADERS});}
     const path=`${caller.userId}/${id.replaceAll('-','')}.${prepared.extension}`;
+    return await withTeamChatWrite(caller.userId,{destination,id,mime:prepared.mime,bytes:prepared.bytes.length,sha},async()=>{
     let url:string;
     if(prepared.mime.startsWith('image/')){
       url=await storeProtectedMedia(caller.userId,path,new Uint8Array(prepared.bytes).buffer,prepared.mime);
@@ -42,5 +44,6 @@ export async function POST(request:NextRequest){
     const saved=await db.from('message_attachments').insert(row);
     if(saved.error){const confirmed=await db.from('message_attachments').select('*').eq('id',id).maybeSingle();if(confirmed.error||!confirmed.data||!same(confirmed.data)||confirmed.data.message_id)return fail('attachmentUploadError',503);}
     return NextResponse.json({attachment:publicAttachment(row)},{headers:MESSAGING_HEADERS});
+    });
   }catch(cause){return fail(cause instanceof Error&&cause.message==='attachmentInvalid'?'attachmentInvalid':'attachmentUploadError',cause instanceof Error&&cause.message==='attachmentInvalid'?400:503);}
 }

@@ -1399,3 +1399,16 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
     --cg-app-muted:CanvasText !important;
   }
 }
+
+/* Typed Work originals remain distinguishable in both native material themes. */
+[data-team-files="v1"] input::placeholder { color: var(--color-text-muted); opacity: 1; }
+[data-team-files="v1"] .team-document-plan-icon { color: #7dd3fc; }
+[data-team-files="v1"] .team-document-shot-icon { color: #c4b5fd; }
+@media (forced-colors: active) {
+  [data-team-files="v1"] :is(.team-document-plan-icon,.team-document-shot-icon) { color: CanvasText; }
+}
+
+/* Irreversible Team confirmations must stay readable without backdrop filtering. */
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) dialog.team-delete-dialog {
+  --cg-app-material-fill:var(--cg-app-material-solid);
+}

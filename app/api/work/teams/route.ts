@@ -35,12 +35,12 @@ export async function POST(request:NextRequest) {
   const body=await request.json().catch(()=>null);
   if(!body||body.accountId!==account.userId)return NextResponse.json({error:t('accountChanged')},{status:403,headers:MESSAGING_HEADERS});
   const {action,p}=body;
-  if(!['create_team','invite','accept','decline','leave_team','remove_member','promote','create_channel','configure_channel','set_access','join','leave','preference'].includes(action)
+  if(!['create_team','rename_team','invite','accept','decline','leave_team','remove_member','promote','create_channel','configure_channel','set_access','join','leave','preference'].includes(action)
     ||!p||typeof p!=='object'||Array.isArray(p)||JSON.stringify(p).length>16000||!messagingRequestKey(p.key))return invalid();
   if(!['create_team','preference'].includes(action)&&(!messagingUuid(p.teamId)||!Number.isSafeInteger(p.revision)||p.revision<1))return invalid();
   if(['configure_channel','set_access','join','leave'].includes(action)&&!messagingUuid(p.channelId))return invalid();
   if(['invite','remove_member','promote','set_access'].includes(action)&&!messagingAccountId(p.userId))return invalid();
-  if(['create_team','create_channel','configure_channel'].includes(action)&&(typeof p.name!=='string'||!p.name.trim()||p.name.trim().length>80))return invalid();
+  if(['create_team','rename_team','create_channel','configure_channel'].includes(action)&&(typeof p.name!=='string'||!p.name.trim()||p.name.trim().length>80))return invalid();
   if(!(await rateLimit(`work-teams:${account.userId}`,60,60)).allowed)return NextResponse.json({error:t('busy')},{status:429,headers:MESSAGING_HEADERS});
   return execute(account.userId,action,p);
 }

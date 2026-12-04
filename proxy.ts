@@ -1,3 +1,4 @@
+import {restoreMaintenanceResponse} from '@/lib/app-restore-maintenance';
 import { editorialCredentialValid, editorialRouteAllowed } from "@/lib/editorial-agent-policy";
 import { createTranslator } from "next-intl";
 import { loadMessages } from "@/lib/i18n/messages";
@@ -5,7 +6,7 @@ import { resolveLocale } from "@/lib/i18n/locales";
 import { trustedMutationOrigin } from "@/lib/request-origin";
 import { mediaOptimizerBlockStatus } from "@/lib/media-optimizer-guard";
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, type NextFetchEvent } from "next/server";
 import { isProtectedCreatePath, isPublicProfilePath } from "@/lib/public-access";
 
 async function localizedProxyError(request: NextRequest, key: string, init: ResponseInit): Promise<NextResponse> {
@@ -225,7 +226,7 @@ const isPublicApiGet = createRouteMatcher([
   "/api/creators(.*)",
 ]);
 
-export default clerkMiddleware(async (auth, request) => {
+const handleProxy=clerkMiddleware(async (auth, request) => {
   // Dedicated machine requests never acquire a Clerk/member/admin session.
   // Only exact editorial routes and a valid server credential bypass cookie CSRF.
   if (request.nextUrl.pathname.startsWith("/api/editorial/")) {
@@ -305,7 +306,7 @@ export default clerkMiddleware(async (auth, request) => {
     // Verified admin — fall through to security headers
   } else if (isWebhookRoute(request)) {
     // 3a. Webhook routes — skip Clerk auth entirely; signature verified per-handler
-  } else if (request.method === "GET" && ["/api/cron/listing-freshness", "/api/cron/setup-reminders", "/api/cron/shots-cleanup"].includes(request.nextUrl.pathname)) {
+  } else if (request.method === "GET" && ["/api/cron/listing-freshness", "/api/cron/setup-reminders", "/api/cron/shots-cleanup", "/api/cron/account-erasure", "/api/cron/work-team-files", "/api/cron/work-team-file-purges"].includes(request.nextUrl.pathname)) {
     // This exact scheduler route checks CRON_SECRET itself before any work.
     // Other cron paths and methods retain the normal session protection.
   } else if (["GET", "POST", "HEAD"].includes(request.method) && request.nextUrl.pathname === "/api/cron/profile-art") {
@@ -405,8 +406,17 @@ export default clerkMiddleware(async (auth, request) => {
   return res;
 });
 
+export default async function proxy(request:NextRequest,event:NextFetchEvent){
+  const maintenance=await restoreMaintenanceResponse(request);if(maintenance)return maintenance;
+  // This route was excluded from Clerk proxying before maintenance support.
+  // Preserve its original independently signed webhook handlers when open.
+  if(request.nextUrl.pathname.startsWith('/api/webhooks/'))return NextResponse.next();
+  return handleProxy(request,event);
+}
+
 export const config = {
   matcher: [
+    "/api/webhooks/:path*",
     "/api/media/:path*",
     "/_next/image",
     "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|api/webhooks|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",

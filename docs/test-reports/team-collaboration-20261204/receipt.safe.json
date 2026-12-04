@@ -1,0 +1,75 @@
+{
+  "atUTC": "2026-12-04T01:23:18.134436+00:00",
+  "state": "prepared_not_activated",
+  "productFiles": 229,
+  "actualFullBuildExit": 0,
+  "actualFinalTests": 772,
+  "browserConfigurations": 34,
+  "browserChecks": 306,
+  "nativeInstalledBuild": 25,
+  "liveRuntime": "66866831ead18e871935d194ad514e96c0f1a757",
+  "permanentMigration": false,
+  "featureActivation": false,
+  "phoneAction": false,
+  "privateTechnicalLedgerProvisioned": true,
+  "existing28VariablesUnchanged": true,
+  "newPurposeVariables": 6,
+  "evidence": {
+    "fullBuild": {
+      "path": "working-full-build-r2/result.safe.json",
+      "sha256": "d054af59c8295a4f2c1ceb4a148a0f1f437b270d75d97b05a4628ab60ef60329"
+    },
+    "fullBuildInputs": {
+      "path": "working-full-build-r2/inputs.safe.json",
+      "sha256": "2cb30cce805881d0d834d5f70ccc35971f9b6d4cd372da4c3d3c22ebd6ea4bbd"
+    },
+    "finalTests": {
+      "path": "final-server-checks-r5/result.safe.json",
+      "sha256": "faa164f5638db8eb6fce10dd05d7983333d8e83f0d07a3abbb6271b76e19d01d"
+    },
+    "fullTypecheck": {
+      "path": "working-types-final-r62/result.safe.json",
+      "sha256": "3f90f049a1100ec6d86fb7e9c2bed7d67e8ceea1e251c4558379e4e0fe5a6238"
+    },
+    "browser": {
+      "path": "working-parent-browser-r7-binding/result.safe.json",
+      "sha256": "336ac3cbdae264e83eeec47bbabe45be7a015d92d7e7f743c53ee1e49fce0a24"
+    },
+    "browserCases": {
+      "path": "working-parent-browser-r7/results.safe.json",
+      "sha256": "7a6350137deaca79321582109e990fd149904e92c58a76d188030d59b14a4cfc"
+    },
+    "freshCSS": {
+      "path": "working-parent-browser-r7/compiled-css-inputs.safe.json",
+      "sha256": "8de280771b6be5fd6f8eeaa029f475794513be3b8e3eefb220e3e67fabebd510"
+    },
+    "lintComparison": {
+      "path": "lint-baseline-r2/result.safe.json",
+      "sha256": "3fc330e36cd7a4e17625f875b9f40acdbef75924e4556eadc8608e265a59c778"
+    },
+    "typeOnlyCorrection": {
+      "path": "type-and-key-binding-r1/annotation-binding.safe.json",
+      "sha256": "97a1d0fc7715c2e0e911392c01fa8b689bdab68cec4981b305d9bc21b8d280ac"
+    },
+    "lastFileLint": {
+      "path": "type-and-key-binding-r1/replay-final-lint.safe.json",
+      "sha256": "c049b6eed6b79307d91867674d51e7db846b0d156ba1ec18a9d80b2aad2795df"
+    },
+    "actualHostedRollback": {
+      "path": "production-rollback-probe-r2/result.safe.json",
+      "sha256": "79f0e8575ddecf23b6d7f37b4bdc6872f5edb901a4dcffca622709369b2a055f"
+    },
+    "actualHostedRollbackReadback": {
+      "path": "production-rollback-probe-r2/response.safe.json",
+      "sha256": "6fb997b538d4e66bba41ee2d6b52cef24c7cea2e2df13547dffb7a22b9bb9339"
+    },
+    "actualPrivateProvider": {
+      "path": "ledger-private-resource/provider-probe.safe.json",
+      "sha256": "32d9f777239daac296fd84710b4b037910263b477f4a611ed60647552f422d82"
+    },
+    "providerResourceCloseout": {
+      "path": "ledger-private-resource/resource-closeout.safe.json",
+      "sha256": "7a8a6b78cea2814b4f9d6d7fbfd705cb8751d0bf8bc51f2a3a2195ffdc5b17fb"
+    }
+  }
+}

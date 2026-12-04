@@ -1,0 +1,1381 @@
+{
+  "baseCommit": "ad3c2a1a260552ca4564edf87950c528780d432d",
+  "files": [
+    {
+      "path": "app/admin/page.tsx",
+      "sha256": "1a23984855c292024649d0b9dfdcfe4417fe4426910c70b9816065f46ead3e27",
+      "size": 88383,
+      "baseSHA256": "11230da3a3887f9838c21b242a885562cf216b00fe5552282d0b136470df4f20"
+    },
+    {
+      "path": "app/admin/privacy-requests/page.tsx",
+      "sha256": "254797a0f5c4ccbf4c9c852a137125ee355ab28ec156da6429d0397a6db03b9e",
+      "size": 175,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/account/route.ts",
+      "sha256": "12d33d9c2a8f4273c62a8a79ff69b03b56ee6e855cab06e682cfb185b502c0c2",
+      "size": 1724,
+      "baseSHA256": "5d45654c9fd55cd546a1f48f923d84d91f1a85231c6788feb22c656267e82af8"
+    },
+    {
+      "path": "app/api/admin/privacy-requests/route.ts",
+      "sha256": "d73dfb5c20da7261dd8c7c1b4626052160e540324c777ac1bd4285c946e27280",
+      "size": 2864,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/cron/account-erasure/route.ts",
+      "sha256": "6ed834b81ee707fe95a1c100be14d4bee0d6426e605b8e35bd4ee1c13be7d443",
+      "size": 370,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/cron/work-team-file-purges/route.ts",
+      "sha256": "a38fa9a4369c6ecc921a9ef5d0b50e6c86f3f51b0244f6d32eca49c804dcce38",
+      "size": 752,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/cron/work-team-files/route.ts",
+      "sha256": "bda7a8f2a826abed20f02edbbaba5d49f7630eec02f189b5577735651ae6b1b1",
+      "size": 705,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/message-attachments/route.ts",
+      "sha256": "c6a586c4cfdca32f3745f8d000a01f57f10112d9e320d028120b35362eacb25f",
+      "size": 4240,
+      "baseSHA256": "18c7f6ea6e58828d4d9f3e5a05b7d107c9732d3e365c7addd6c95eaac6d2ee7a"
+    },
+    {
+      "path": "app/api/webhooks/clerk/route.ts",
+      "sha256": "e040ed629f492b0cc90d0b679e49ebbc9bd52b3a9c97c6ba5dade898098a1d33",
+      "size": 8662,
+      "baseSHA256": "c1e5e2ab7432d0084b5c16a9f1c91cb82692b90b17c1e7579501de935f201816"
+    },
+    {
+      "path": "app/api/work/team-files/[id]/route.ts",
+      "sha256": "b863b6ec7876e15923f6dc0ad88a96debce14ed4ad62bf12134017fa74ef13b0",
+      "size": 1647,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/config/route.ts",
+      "sha256": "d3b0e40aa7299d7c4f92ee07d7de05f5a3d32d9c29ff038b1d22d8139d4ef06f",
+      "size": 1848,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/documents/[id]/route.ts",
+      "sha256": "354125f861e94a0803096f5c2066cc8e035cb55bb13d607c15e0d3585c6b27cc",
+      "size": 2083,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/documents/config/route.ts",
+      "sha256": "0724b45ad10cc7f27b547d78be164c41038c8fd2fef9277943fcc2c85ae840f1",
+      "size": 1220,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/documents/route.ts",
+      "sha256": "f5177f74297862b1b5b903520332256df13afa96ff1970757af48420a7ebe35e",
+      "size": 2511,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/purges/route.ts",
+      "sha256": "ce42545c1968fc6190d04b6e70b24f39368c44c5d13c625f2ea9cda20ad92847",
+      "size": 3714,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/route.ts",
+      "sha256": "2975025e1eb31154c3ad4e249d978e6ab60f3bbedd3b463f9e0ddccfc1aa6de5",
+      "size": 1641,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/uploads/disposition/route.ts",
+      "sha256": "5a1bb3be627edd140ae662158752138df9ef883d2abd056cb9aee409ab5f2595",
+      "size": 1378,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/uploads/reconcile/route.ts",
+      "sha256": "6c3ec3a317c7821e7dc2eacd55dfff23a3c66c7cb4000770ab637f25b8306908",
+      "size": 883,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/uploads/route.ts",
+      "sha256": "416bd925fd14ba410ab32ec0e3913feaaa8a3bf9e39a79fceae1d242c67d0845",
+      "size": 1578,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/config/route.ts",
+      "sha256": "9c9f2c2c73671ff126bc8f61c8056993cea441adf2d0e2d5775d8bbcecb520c2",
+      "size": 1411,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/files/[id]/metadata/route.ts",
+      "sha256": "22aebb24b0a16d2c27d8586d3aa03e7878a3b839a5116819f04c74c14324a536",
+      "size": 736,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/files/[id]/route.ts",
+      "sha256": "a6e4cfdf1354ab4cc5de52618c2daab9301ab16fa83cecf86367f5f5e939942f",
+      "size": 1632,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/route.ts",
+      "sha256": "0027f62efc668f3cea659d268bc9d4782390a50d1e7216802676fcc8c7b6fb8f",
+      "size": 1261,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/uploads/[id]/commit/route.ts",
+      "sha256": "5d1a5e9096bb7b505b05a578d05961d49133706b5483101b430a02e2e3803a43",
+      "size": 783,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/uploads/[id]/resume/route.ts",
+      "sha256": "b69a580fbbe2680286985fa14a6f1d2600695ac9aaf251d874a5e3867e613f43",
+      "size": 946,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/uploads/[id]/route.ts",
+      "sha256": "72da5c8aa34e2cfafb859a7f1e72ffff26e1c40d7e6b6708378d6794d7854710",
+      "size": 833,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/uploads/[id]/ticket/route.ts",
+      "sha256": "c619300dc7f7161f2737f6e87f8595047a79b9e65ff22d72595883f2aa331a98",
+      "size": 783,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/uploads/disposition/route.ts",
+      "sha256": "06e501739a4f3e5c1c50cd465b4812681507e9b0d1b9d9c4db145d0e60eb6aa2",
+      "size": 896,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/team-files/working/uploads/resolve/route.ts",
+      "sha256": "747b97c5f54c3b384d6b9e326f0e8bce71351341f803a970470d99eadd3e83e4",
+      "size": 811,
+      "baseSHA256": null
+    },
+    {
+      "path": "app/api/work/teams/route.ts",
+      "sha256": "05a57a671ebe560ff89ccf54bfbb6e041e3f910b979b62f7bf2fd4b5693bc951",
+      "size": 3601,
+      "baseSHA256": "a6e746b2a096449531afcd32628d08c188756060092b2ba268bef43d37237df5"
+    },
+    {
+      "path": "app/dashboard/page.tsx",
+      "sha256": "6fda2a941b3d6c8bf8f705e15164d8543e5fd50cf6d95f1cd29282eea3d0869a",
+      "size": 97021,
+      "baseSHA256": "8cd4e1177215464680adbc8147eb43a6365d409fa74e639db77b4182d8543652"
+    },
+    {
+      "path": "app/globals.css",
+      "sha256": "220a0032727ee85f97b35dae5d92a322f68789a6c1ef1c2640ef44a2803d843a",
+      "size": 82054,
+      "baseSHA256": "bb8e39d32af11006fea51ae256e08740c71ef12adee1c79de9eddeca55269b88"
+    },
+    {
+      "path": "app/work/teams/page.tsx",
+      "sha256": "817afb6d6d7b4bac05370c95cf193eb46c62308e6adb940d53f859989dcb3b01",
+      "size": 986,
+      "baseSHA256": "dd5fc81bb5bb98e598602c495d2dd60bf71982343a9328fdc5f1f50bd5b5b501"
+    },
+    {
+      "path": "components/AccountErasurePanel.tsx",
+      "sha256": "6db075e0c4b6eaa5a6daa7d0064a0c048f0bfc3c4b62bbbeb173accc43af0677",
+      "size": 5131,
+      "baseSHA256": null
+    },
+    {
+      "path": "components/AppChrome.tsx",
+      "sha256": "58ebf35f8c01400d815d158166477080d4d0a9f88875ec14a79d319fe6ef7420",
+      "size": 3918,
+      "baseSHA256": "a5b9f634d755530dee3c60c374c28f0646ad8d38026a0c5cc9d5df913c9dc465"
+    },
+    {
+      "path": "components/admin/AccountErasureAdmin.tsx",
+      "sha256": "4c224901e7d77f96086a35aa8dea5db4050f5b5112e2740b2d8da7aa7ff6944a",
+      "size": 7821,
+      "baseSHA256": null
+    },
+    {
+      "path": "components/work/WorkTeamDelete.tsx",
+      "sha256": "fbe4969dfab39e0993e61136046ee472e3d077de23b2e7b87be6d24b5db4c843",
+      "size": 9460,
+      "baseSHA256": null
+    },
+    {
+      "path": "components/work/WorkTeamFiles.tsx",
+      "sha256": "9c54e8df4fc8c866fd9a43359b16908dc47dd2dfcb4aecf4084a9762a1f63467",
+      "size": 43862,
+      "baseSHA256": null
+    },
+    {
+      "path": "components/work/WorkTeamWorkingDocuments.tsx",
+      "sha256": "4a3b5424d66cfcee7d39e3b48a81177c0014504addd68a1958194110eaf7f85e",
+      "size": 6090,
+      "baseSHA256": null
+    },
+    {
+      "path": "components/work/WorkTeams.tsx",
+      "sha256": "62e2448c18903114def8014cd1d8f900b7214ef4895e924b2b60756565ff9083",
+      "size": 40617,
+      "baseSHA256": "370ff82ff91a817d88fc2c8754924562e31e5cf512c6407f5c66f8c4c310c01e"
+    },
+    {
+      "path": "lib/account-erasure-client.test.mjs",
+      "sha256": "a6effa2be30217872a8825da432ff33d8dee912ba0510967e8926199828faccb",
+      "size": 9464,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure-client.ts",
+      "sha256": "c207c4ccaf8bac84901abe5eb30e09d7cac6310b15bbd6611c37cbb199cd2fa6",
+      "size": 5022,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure-email.test.mjs",
+      "sha256": "577890fc7f487df8f6a8411dbdb084046eef945fad5bbb5c7d3e05eb7f9755bf",
+      "size": 2788,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure-email.ts",
+      "sha256": "5e9de255c8442132fea9093c3334a4f5ee344e16f259a35761c3ba359e6621dd",
+      "size": 1761,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure-panel.test.mjs",
+      "sha256": "3f2e7ad640a262014ea23b50bed5551638fe5d9fbdcec83eb6c131bac6ad9232",
+      "size": 10873,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure-server.ts",
+      "sha256": "ea0a268c59d8fb2c19546af25007b7dcde4e2c65262d76dcc312e56379218043",
+      "size": 9572,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure-service-inventory.test.mjs",
+      "sha256": "8f68e48f0578cb0576f17fa566173ad90ec44cae40fe3d9b585fe9628777e040",
+      "size": 7277,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure-webhook.test.mjs",
+      "sha256": "d48137fd317adb4c4a29780a2ad0a2c800b15a9d455bac04d08ca205b0e7c539",
+      "size": 1434,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure.test.mjs",
+      "sha256": "960030e76884e364fab951291bacb3689d95ce55399f636ec43da41cdf25c947",
+      "size": 25704,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-erasure.ts",
+      "sha256": "ee6376f89956f290eba274719800088b823cf4c49fcde9e7d01b592ec04c9d57",
+      "size": 896,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-shots-bridge.test.mjs",
+      "sha256": "383beb93ec2950f6628cbe0bab8681e18c7e15458c8d5d73d72f84975afa8adc",
+      "size": 16256,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-team-files-erasure-server.ts",
+      "sha256": "fbd1e34ea3090e0ff58d3ef5d18a6407483b7e810e47a99dfed8bed3d6afc7ef",
+      "size": 6614,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/account-team-files-erasure.test.mjs",
+      "sha256": "ab9489b117cea09557ffd6a1d6b39c25c4654204864dc0c9d4c1f80a158b1377",
+      "size": 16738,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-restore-binary-probe.mjs",
+      "sha256": "9a729d2aec6241854d61ef72d693330d0162ba856e57640439edb9404a7dcae7",
+      "size": 3152,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-restore-ledger.ts",
+      "sha256": "b68051da2e78cdeddeeae5bb4f8196efd315b20ceeae0ff28c18aeeb9c01296c",
+      "size": 953,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-restore-maintenance.test.mjs",
+      "sha256": "2c298c1a8c778e36ee6c5f2f05a30f934cbbf13dbd09fae385bd00d351ed7d6d",
+      "size": 4768,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-restore-maintenance.ts",
+      "sha256": "877527d5e72d1451c0419d0d59d0c895559db0b17fef7feb643373a55ba7052f",
+      "size": 2033,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-restore-operator.test.mjs",
+      "sha256": "d6845217132102bde1c72394f9f0bb758b682a7033ebd482c48ba3afedf83a3e",
+      "size": 6402,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-restore-operator.ts",
+      "sha256": "c939fa1856d3c5435ca196e7d5b386897ab047c2e1f4afb255aa17d0bb118ec5",
+      "size": 4965,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-restore-replay.ts",
+      "sha256": "893e30828b7bcc27a62ad3c19372462fe71ad5cbf71935874a7e77b45761cd40",
+      "size": 3513,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/app-service-cron.ts",
+      "sha256": "455e8edfd201b3073fa893ad33acc6768b63d56cd9bada9931b7d102c9708edf",
+      "size": 1294,
+      "baseSHA256": "f3f0f6dd20b23d1e3bb45efe7c641e8e9a7c95985fd866767fe51af7fcceb91d"
+    },
+    {
+      "path": "lib/clerk-email-localization.test.mjs",
+      "sha256": "b5373d4eb89b30c0ea0a17d171675e1b7f83a123bc52707633f4092271f54c46",
+      "size": 13700,
+      "baseSHA256": "14f433ebe897c4ccec05861c14e9dd78e9c8cb61d5db4c99c649dbd40cd6373b"
+    },
+    {
+      "path": "lib/email-test-harness.mjs",
+      "sha256": "291e561b49ff3aa1a104a5362e9f305be7a6350a51b636f9db4f8611f798c337",
+      "size": 6513,
+      "baseSHA256": "82cd3deda35ba7a598f8fbc8b809f4192207a07243d96886c1a57e185816ebc3"
+    },
+    {
+      "path": "lib/fixtures/team-documents/README.md",
+      "sha256": "a422b8225bed66bb121cc27599bd601cd7149f9e2d80c6ae0edaa33b00520ecb",
+      "size": 587,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-documents/floor-complex.cgplan",
+      "sha256": "c07004c2e7f4e881dbf20222b16e10bd0785487508e9df6e59c9e5600f39f679",
+      "size": 8555,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-documents/floor-sensor-synthetic.cgplan",
+      "sha256": "6cce0851ccd4d340c9eac845bb663e10efc4e6feed7714e43fb6b156fbe09f2f",
+      "size": 1846,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-documents/floor-simple.cgplan",
+      "sha256": "80f9b46237440125144f9a52754e2341594ef23488a72184c987c214a7bb358c",
+      "size": 1785,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-documents/native-enum-catalog.json",
+      "sha256": "93c29834f89ad1998a1131cc64d5c67ecbb96f781787b3c81833068df86617ad",
+      "size": 3539,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-documents/shotmaker-multicamera.cgshot",
+      "sha256": "cb678a4b49786f383b5095eee27be62b0ca3370360a8fc1264dde478f5a60925",
+      "size": 10851,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/006cd34e-41da-8f20-a7af-46fa48f2dafd.bin",
+      "sha256": "4df5d73c88a752e482d55021e0a941b6d7b3b5c71e482abf7bbca8e0aed3260b",
+      "size": 8555,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/0c045b10-8222-8fab-85f4-b2a6d4009318.bin",
+      "sha256": "5180ef6052b0995f3c67d441a9b55ddc1eaedc85e60fb7a88ae3f1fb0e7d5784",
+      "size": 26,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/17827281-2af0-8c83-9298-77bbef49f5c2.bin",
+      "sha256": "72bae3e1ec61756d40e81e77df71c2912dc9ac3136fc04e5a645e0ebcc7e0e65",
+      "size": 36,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/1c009e4f-70d8-89a9-83c7-4c64b40d755e.bin",
+      "sha256": "08cec095d6833b41ab506259134973e73aad784243356fe7add568ca1a9a8c09",
+      "size": 28,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/1ed0396e-140e-88f2-8fdc-fa9c80631afe.bin",
+      "sha256": "2db538bdf7f950c0ca5a77ea3314b65fe17c12d3d7968b630c3d62f99b618a7e",
+      "size": 28,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/2c9229c4-be55-8d31-9fa8-42dbfa27b711.bin",
+      "sha256": "5361f068a8927d61cd512b1b7122935d5cece6f0590b0efb6bd6cfcd84589366",
+      "size": 37,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/30dd0dfc-57f1-8e3a-aeff-da5a9150dac3.bin",
+      "sha256": "f27efbb595a6ddddaba92ea4e08183f26ab14dcbecacb9790db0cfc382cf6084",
+      "size": 44,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/3d7b60be-ba2b-8a7f-9c75-3ae232248024.bin",
+      "sha256": "911d51dabceeadb27b4033a3f1796b12ff9344fbcc840d0a956718e5003839d7",
+      "size": 37,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/42c3536b-522e-8634-a2d1-cdbfea94aa92.bin",
+      "sha256": "2eef7153469f7facd9d604d3f20db8ba33028b833283ef962eae7d6d2c5a6e17",
+      "size": 36,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/4be6145a-b660-8ac4-8ccd-8e026c70c625.bin",
+      "sha256": "a3f992127c74fc4b62e29d8f535b564014893160505f3b7ee966a82cf598878b",
+      "size": 23,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/4e19d5ed-f6b1-8b9c-a0be-212338736337.bin",
+      "sha256": "a1107465fd1b31577bf82751dfdba7b8fa6b3f0cc7ab09ccba78a33bf2cf464d",
+      "size": 10849,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/5856a25e-58a0-8419-9dcf-95106f459909.bin",
+      "sha256": "293bced10c46b993c301ebfbace00dfa4c16ba295b6bfd6daaf315311d4ca130",
+      "size": 21,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/5ed000d3-e970-8c5c-b7b5-46bbdca19b83.bin",
+      "sha256": "7c665f772de8baa90593fe18c9eb91a8293b3ab9237e9380efbd6d5cc833cd9e",
+      "size": 33,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/60228906-cc2f-886b-b0e4-d3086c38678a.bin",
+      "sha256": "f2f814992bf4079af0fd3183da8202f5e44fcdbe0341b0716adb9a6ebf23e660",
+      "size": 22,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/7dce0cda-8a0f-8eaa-9a2b-9612eb3f147c.bin",
+      "sha256": "909dda21105399e8cca0411a3105210ab2b7dd3273d01ba54bbe7599b10ae855",
+      "size": 40,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/7f71819a-0fbc-8a7c-a189-a838a63aa067.bin",
+      "sha256": "436e222199dd64ef2cec3b8ba66bf0adb4bfac355ff567df9771a0c4c79fec10",
+      "size": 23,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/84b9e675-b701-8aba-9dd2-c8e213eedb44.bin",
+      "sha256": "66162c9eae90626ba782a4eb9980515cc2565181041f7b8cf0c5fcde5296f659",
+      "size": 1785,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/93cb5e6c-7eb9-8b52-83bb-b7355749493d.bin",
+      "sha256": "dac9a856fcdb8a741d434a2e87759f12df66d39568e1d53fd77bec9095db8c11",
+      "size": 37,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/96715de9-4094-8699-9359-7386821b27ea.bin",
+      "sha256": "108b817b89662b2a06f56f5b9024079eb7fdb33f702fd574fb28e5682a4b34a3",
+      "size": 22,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/9e135dfe-0328-88b7-ab24-7f38a2eefab6.bin",
+      "sha256": "a82a66a765f295b870a6337a41902d1ca0ceaca32790e2c5e8ff5508a353e4ca",
+      "size": 705,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/9e7c6b42-6191-82fd-b839-4690e396be45.bin",
+      "sha256": "e3ec7b9c8b1d15cc32dabe96e524a5cb62efef2100d8d45f527c0449c19c1553",
+      "size": 23,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/a00c34ef-9259-87cf-9f0a-8c2a9da6eec8.bin",
+      "sha256": "f0b58425b8ae0865724fd2c1a8a207cd9c4cf58963b4ed546623e29c9a15a69c",
+      "size": 706,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/c603f4c7-afbe-84e5-86de-4526902bacc7.bin",
+      "sha256": "6aac437ed98c08ece48627e430ceef51da245d89eb8ce5a272ef67dc0c3a9609",
+      "size": 40,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/ce52e840-0251-8aa8-9673-84b44db7117b.bin",
+      "sha256": "cd2413867f98dc65a2ec3922f8681b69c7b5652c1f4fb5003624e5f1fdb01b68",
+      "size": 706,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/continuity.json",
+      "sha256": "a657375b26b9547e4c2d7fe35beee0d2be04c8b5b9396d977b7f49bcccb0767d",
+      "size": 2534,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/da27f5c8-0433-8a92-9daa-175fe1db0db5.bin",
+      "sha256": "545ac0b13c6f781fddbc4e67927f1b97fc76b88a8869fad45252e7dd7fd1cfd6",
+      "size": 30,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-availability.json",
+      "sha256": "c7abee6aa0cbbc2c614077debbf8530e636ba7af2231c12128b8c1503f78a0e0",
+      "size": 1337,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-callSheet.json",
+      "sha256": "ab404a49d74a0668635662768709e13bb241fb3425365a565107f5f1b1dc6c9e",
+      "size": 1320,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-castList.json",
+      "sha256": "66edc43ed3ece99d1db7e821ed88a1082086d25bc66be781e9bd3b961889d607",
+      "size": 1317,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-crewList.json",
+      "sha256": "1cbaf83fa35e2bc3a31630cecd0ae58796428531fd27e8140c5e931118dba04d",
+      "size": 1317,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-equipment.json",
+      "sha256": "f2acc9ca67958e3147c4bb38845bfe84e9a11a38d86d0484631afdfa32cc2f32",
+      "size": 1322,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-locationList.json",
+      "sha256": "d8b569091946337ef62867f28791c284a576ec6a72c47864b19507a4383218fb",
+      "size": 1337,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-other.json",
+      "sha256": "7d70b6ffd8890f96c17b04c23f13ce7461ef8038233505c9da5dceb43526605c",
+      "size": 1298,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-screenplay.json",
+      "sha256": "ba08abf27135420023d18a3095a3dcbfa92a77346b5b4bdaecb62f92134623c7",
+      "size": 1332,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-shootingSchedule.json",
+      "sha256": "803fbbe71949a6c21a29ab8f1465ce09246f98cc7aa4e1c261acf78ee4afbeb3",
+      "size": 1358,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/draft-transport.json",
+      "sha256": "bd946d5a8b132e74c11be3429c9fb547c4bbab76a68bfb4fe6d4734f995e61d1",
+      "size": 1322,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/e4a88743-5061-88ad-96a3-97c96f0980fd.bin",
+      "sha256": "39cf5dab5c9b1b8def9b7319ea8c52565df0ba767d0af0b22b8a0172d865822f",
+      "size": 706,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/e866ec02-1e36-85af-9ec0-39d930dd8804.bin",
+      "sha256": "44ceca6e93553878086f2b1f42f5f3a8a78bc7f50020b8e13317cf4d3463da59",
+      "size": 20,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/f964cbe4-5993-8e99-b1dc-d388cc2f8b50.bin",
+      "sha256": "cc3ebe8f9361655eb9a5a76b96077869837cb774d8cc926314a0b9dbd5c0fad8",
+      "size": 26,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/fe54116d-6366-86bf-9cfd-ebd6a20052dc.bin",
+      "sha256": "09d6b8d8d0c6bf874227fb1b820e0ca29d4285780242b23f270e2794bd58c52c",
+      "size": 38,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/original-floor-complex.cgplan.json",
+      "sha256": "f18c21aaa8095d0018bda409f0da5655f8247aaacbd463dd30985b150f2111e9",
+      "size": 447,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/original-floor-simple.cgplan.json",
+      "sha256": "2a4b611479766342488b96fa063c482aad9ce000ae2b7c64db119e1bea721cef",
+      "size": 425,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/original-shotmaker-multicamera.cgshot.json",
+      "sha256": "5470267cc32b9d6ec0ca56613aa29df01bcc657d1ea8c0db4600f403230bf31d",
+      "size": 441,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-availability.json",
+      "sha256": "0c1b8472f1fd372abe04266e26d44482e7b7ee4fb8377972af1744da9301e538",
+      "size": 1410,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-callSheet.json",
+      "sha256": "8f91854bbcf2cab1c929a7e93fb9bb3b5b12d36e79771a999853b3b1500c2a47",
+      "size": 2233,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-castList.json",
+      "sha256": "2214ab938df56a9e4b6d34fe9e280ab59d8fdfdb3448ea3169ddd8fa6c35cd0d",
+      "size": 1448,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-costume.json",
+      "sha256": "969ae524ed9da2aaeea80298db8b85604add660c95ea8afb2e8ab0455fbb12ec",
+      "size": 1371,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-crewList.json",
+      "sha256": "b3940d225ed017d47fb21073c02171ecb85dae0bcb01b61e7df824dae54bc660",
+      "size": 1380,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-departmentList.json",
+      "sha256": "3b13fc67cafd0675e2ecf6049efc524fc40e08ebbe5cbbedd097447a92ecf674",
+      "size": 1422,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-equipment.json",
+      "sha256": "1a25e52eca3edd9a8bf5eefbd0b0ab03ff4f309b8db9dcf8a0e53edd0f3d0fd7",
+      "size": 1389,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-locationList.json",
+      "sha256": "32b6d8741645ee2e2c7dae0adfc389a9a7cd181d4a03353df6e9a81fa8325b6d",
+      "size": 1407,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-makeup.json",
+      "sha256": "101ca6b31ffb7e862643eb820b8f940b1cdda0c17a73c11f5710a6dd3fa55e35",
+      "size": 1366,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-riskAssessment.json",
+      "sha256": "0f7376e8d316a05d66fe36f929d5ed6fd0f9ffb56dd4e0179cce4e234691c321",
+      "size": 1710,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-shootingSchedule.json",
+      "sha256": "30764102d4309648d773ca8bd06dd3bede238cd7c807f30980437152a1e886a9",
+      "size": 1501,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/fixtures/team-working/template-transport.json",
+      "sha256": "af50ffdfbe505d0d5c6a62610015792f9f0a5f3b4a4644295a5a270a7a01a2d5",
+      "size": 1389,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/form-draft-access.ts",
+      "sha256": "3132412ac8d94130dfff62edeeb54f810cca807131aa8f9dabf29b551cc28cec",
+      "size": 4042,
+      "baseSHA256": "8f0b5814fb1f736f2f661e51753058d2a0db6eb5612c3a71483e71a9527feee3"
+    },
+    {
+      "path": "lib/form-draft.ts",
+      "sha256": "f228bc6ee36119a5eca1302cad57f9a959b32b8922ca8088a40183708e0f8819",
+      "size": 4969,
+      "baseSHA256": "3c1fd4105bc07703357123732161dde83d12bb2574f9e0316d84e24f5aaed0e6"
+    },
+    {
+      "path": "lib/i18n/client-message-omissions.json",
+      "sha256": "b3a9027ebda6277e565acf79b5f185b379947d9e0843c3fbf23ce15f61cb3fcb",
+      "size": 34032,
+      "baseSHA256": "2ab3751ae8781cf059742c479a7f1e0c13d95613fe9966be1b57d53f5109eb1e"
+    },
+    {
+      "path": "lib/message-attachments-api.test.mjs",
+      "sha256": "2d9d763f350bc60592573ca3cf6852a3a23eb0406cba8a4bbb6572778c9b87d1",
+      "size": 8243,
+      "baseSHA256": "bb43ceae1290596102f3358d7ad54b8021a283afc5fc4619f7bd23235b0af385"
+    },
+    {
+      "path": "lib/native-work-team-container.test.mjs",
+      "sha256": "987d46ba77276791e722561afaaf90cb53401759f1257c8b9abd9fb5415120b7",
+      "size": 4648,
+      "baseSHA256": "e8fdf4569d95669badf0b7e0db29737b557199d296c611be5a9a80dcc2c8a3b5"
+    },
+    {
+      "path": "lib/native-work-team-container.ts",
+      "sha256": "39afd79158e372373193ec97e94e7318fbc17d443b26b9dcc10e92444408e687",
+      "size": 4690,
+      "baseSHA256": "c79c2cba77223d0bbbbdff9920c848ac817de92a6699f5b18cf8e42c8bd94c3e"
+    },
+    {
+      "path": "lib/private-api-auth.test.mjs",
+      "sha256": "5a427b743489df84fb33c7d38317da04bcdca435d97f058ce5dce4b7d990a795",
+      "size": 25063,
+      "baseSHA256": "c8c723e57cc2be4d01db9d4023c41be9b1e265b9b5a4d2dd240c8e32773cf438"
+    },
+    {
+      "path": "lib/protected-media-server.ts",
+      "sha256": "50730dc5ec3616216507e42f9c07bf4f576d5c503a933cd0deb214ac7953e6d0",
+      "size": 4367,
+      "baseSHA256": "8899b8d9c660f3395fc144dce23467dc84e458c5ff7d75618afeb24dfb47b632"
+    },
+    {
+      "path": "lib/protected-media-storage.test.mjs",
+      "sha256": "70bdb747b00034a423c4b485b1addf2f37264f13e553e3c65a6548c3e9d6c161",
+      "size": 4009,
+      "baseSHA256": "9608d19e0bdd052cf308653d4e4e05ab0242a436e76d0e26987d1f362bac85dd"
+    },
+    {
+      "path": "lib/protected-media.ts",
+      "sha256": "449a9556d7fe136df73e04c3ff4860b6b2492b73491bfc36eca8764ef3b287c4",
+      "size": 2568,
+      "baseSHA256": "feab896b0450be162b868c4f76575ab67b48e98f3fdf69ff6347dca3cbd035ee"
+    },
+    {
+      "path": "lib/proxy-localization.test.mjs",
+      "sha256": "6bb76cd1a83651721a02df3c5fa8dcf39fdad5e42508df55a6fe7ac593b92489",
+      "size": 9858,
+      "baseSHA256": "98dadbfaeb46886a5ef769d526ca7ae323be7038ad42401f279c4a44d405671f"
+    },
+    {
+      "path": "lib/restore-deny-ledger.d.mts",
+      "sha256": "4b07e7b085075c12637fb32f40792abc5bb144422747dd1b72398ff5e8e25113",
+      "size": 1012,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/restore-deny-ledger.mjs",
+      "sha256": "003008143be1c51e51806966baaa97750a4f9de40ce894f7363717c11c6ccbb4",
+      "size": 7025,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/restore-deny-ledger.test.mjs",
+      "sha256": "d28e5e039cba49d7e0a4d5a185d7eb0c9fac32a17c6d0b9ba11ab4ff79568631",
+      "size": 8675,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/team-file-erasure-base-fixture.mjs",
+      "sha256": "564e777658ccfb46cc6c06b932b742942d927b86bf4e473187a73c97e67d6868",
+      "size": 5705,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/team-file-erasure.test.mjs",
+      "sha256": "0c232f7eed482931c9610d8dd82d7fd3cc74d0e54759728d2bcdd30a22ed2a1b",
+      "size": 30862,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/team-file-media-write-server.ts",
+      "sha256": "8162851765db09e753f094e2943c4e1ca75c4c88e978e34a90bc5412da7c371f",
+      "size": 2093,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/team-file-media-write.test.mjs",
+      "sha256": "edab1632d324611894317be4715e681a09c47cbca16635eb099fb048ca6fbe0b",
+      "size": 8777,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/team-file-upload-telemetry.test.mjs",
+      "sha256": "e4b5d3453295c75915f222037e9de5d13b5b5eac8a14ae62424930915cbe6c9c",
+      "size": 4755,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-chat-write.ts",
+      "sha256": "b0572671dc3459d479433b41aada980a0bea3762135ee4a75a1f0f2eccf5b5c3",
+      "size": 1334,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-delete-api.test.mjs",
+      "sha256": "1ae45f8691210f6f12ee4f92e5ab392b49bab2e258bfe6ed32f34cdb59b38efa",
+      "size": 6888,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-delete-db.test.mjs",
+      "sha256": "9323cdc829b8bfb05ec2a4f3e2223c55191f70f5d98f8677e4cf2f434d8aa956",
+      "size": 22075,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-document-api.ts",
+      "sha256": "74803ed8a387b6baf5d40d715ff39a712c47c2383e922a814a0005bd3e36add1",
+      "size": 499,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-document-catalog.json",
+      "sha256": "2c713d5640498e001f89b6dd80b6c0b5818646bd633596d77fcd3201a939e746",
+      "size": 4930,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-document-content.test.mjs",
+      "sha256": "aa4faa9a7ae30be9f3c3e9999f5e29f3a5ce48685e78dbbbdb1a8b3e17888327",
+      "size": 4040,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-document-content.ts",
+      "sha256": "a8f7edb765b0832122814a904f45adec82fc5be6446e06328603175bf3bfe0f9",
+      "size": 22789,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-document-json.ts",
+      "sha256": "932dc2efd4bd04e68312929b4f385f6a8f219ed9422da96eefa17dfdc298881c",
+      "size": 2280,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-document-types.ts",
+      "sha256": "81157138b8bb55cfe7897d8985f70bb005c2f480ad7eac50cc921272592c1584",
+      "size": 883,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-documents-api.test.mjs",
+      "sha256": "6afa5bd8de97a7576e69cf343978cbbe5fd2dfa0783becf93c3283bd75bd2778",
+      "size": 18382,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-documents-db.test.mjs",
+      "sha256": "e5e1b39f5f9fceef0903bfb5ee1e73d126e7daf7d613c2a7d16b3759be911052",
+      "size": 9067,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-api.ts",
+      "sha256": "bce4c16bbe41150ccd2fb644ceb813ae4defe7e2cfca7bf518e08f0ba2ddfcaa",
+      "size": 6715,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-cleanup.ts",
+      "sha256": "e809daa2875209205d74925fd21e19d9bd0b8f114f4d551da96978f6aae56ac4",
+      "size": 3109,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-config.test.mjs",
+      "sha256": "7424f22885eae3930b83eb92967bd051e3e9808fbf997c3cf9fdeeaa180161d7",
+      "size": 9223,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-content.test.mjs",
+      "sha256": "a971dc7ecd415cbe2240a2df5d1b402b5c21078e63eae846d23374cff34db766",
+      "size": 7052,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-content.ts",
+      "sha256": "a60ee8c6fe2d94c74a1b511f2f3442cf02e1323100ce1f49aa1903982bef39dc",
+      "size": 8225,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-cron.test.mjs",
+      "sha256": "26349f985bee7e20322dc9eef4b8325d4c39cbdc07e00b52a8b2647c18fd533a",
+      "size": 16799,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-purge-api.test.mjs",
+      "sha256": "9f55df412108229e7025273d6ad39653073c757ab1df2e7494c350275e8840ad",
+      "size": 13698,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-purge-db.test.mjs",
+      "sha256": "85bed24fdd5b2be9f39fa0f75528bc51628075d74707d47a707cd4f6e082f073",
+      "size": 27820,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-purge-worker.ts",
+      "sha256": "eaa4a1fa4e571500480998eb5e881e00985f7859abdd22ecf79284e4f27c622f",
+      "size": 3693,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-purge.ts",
+      "sha256": "af806ead2ff65796a55ef00797a7e0e402ad3bf9c2b84afb0b69915d5245c499",
+      "size": 2514,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-reconcile.test.mjs",
+      "sha256": "54ae272ba451fbe67137a0b6070cc5d2efc30720c51ddd4cc1fb302f4fcc07a9",
+      "size": 16005,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-reconcile.ts",
+      "sha256": "9fe2a14a23d8dca62153e2eea5de30f4d05995c1cce2168a0eeec6e5f937994b",
+      "size": 4253,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-file-server.ts",
+      "sha256": "0a19d8778c2f6579a53a5926cc9478b8a0e507acd6b58ad104b1a7d894f30ec5",
+      "size": 7435,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-files-api.test.mjs",
+      "sha256": "72ec95869f0be70026b04abb56db6966f174ac7dc41cace124b36ac2caf2635a",
+      "size": 27344,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-files-client.test.mjs",
+      "sha256": "2305bade436718fdd5c71c982e73d8b5df8ee831ba6c3baa793819136a343b88",
+      "size": 21087,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-files-client.ts",
+      "sha256": "9b684a62b1806894172ecfc9d2da9676af36ec9d71ebd03246d2b861ce1ccf57",
+      "size": 21877,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-files-db.test.mjs",
+      "sha256": "738775493035af647ab325920c546ad4f3ada46f4bb5ca40fd0b4aae61a4f844",
+      "size": 20285,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-files-purge-ui.test.mjs",
+      "sha256": "38657e6da3ade4ad11aebdaa4bdd89843f44b73ec448ebb7c5a2f840c2881851",
+      "size": 13515,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-files-ui.test.mjs",
+      "sha256": "573d988088ff4a814630e4503c643d156059749f0a217f60a2a66502d28b2040",
+      "size": 14936,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-files.ts",
+      "sha256": "fb7bfe674c591c0d7f6c4de00b48f28133f9d760120977fd60a09676402aba6c",
+      "size": 1909,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-layout-db.test.mjs",
+      "sha256": "0b1e36ffdb6a90d0613b6014f593a583fd6689c3e99327b5c6ff56aa6d253199",
+      "size": 9102,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-restore-fence.test.mjs",
+      "sha256": "bceceeec13b82c1001d6634d0ff056c9e5c7dc7c02cc2eb041ba531a493f6342",
+      "size": 28516,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-restore-fence.ts",
+      "sha256": "c6b11e6514dbec836cdb12dc1c25e4955dd0309caec72685106718bd09e95bba",
+      "size": 2603,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-restore-server.ts",
+      "sha256": "c340a05f7bee7c238f4847af877c3f3781ec5ea0138f8f80dd371bee59453d1b",
+      "size": 1987,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-storage-absence.ts",
+      "sha256": "0403f63c9d30ee4b6886acfb55b8f562850b6e6d1683c957266bbc14aaa3378c",
+      "size": 1003,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-api.ts",
+      "sha256": "5bbc01c85c1b49ad5a0f83d8730d819f143f369e8c3101b5545d41dba65d244e",
+      "size": 3491,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-cleanup.ts",
+      "sha256": "382e8f951aef7dcf0be40ce2d880080e6304a0e39f68fda78385bda1b71bf250",
+      "size": 2141,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-client.test.mjs",
+      "sha256": "c4e30e21e35f8f3bf0d53de446d332abf9aed67999ad96f33d65d5e22cc2cd5e",
+      "size": 4518,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-client.ts",
+      "sha256": "ebb57508c5c49d43cbc9f7668324d85f917b8101cc5c25d42c97d62e29e5f95a",
+      "size": 5509,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-content.test.mjs",
+      "sha256": "a9bf86ee5e16c572728f7d6a4460645b0fd7c712ef8c91e7b374af9994249152",
+      "size": 4986,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-content.ts",
+      "sha256": "4ab8324946977a92a4164dced68d71ba461aeeb5df63737d5cce8326f0f3b9e0",
+      "size": 11651,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-db.test.mjs",
+      "sha256": "e26bc7f02bb00ddc2ff12fc6ef88dcdae48259169c89b90c4f77c5ca9e52d58d",
+      "size": 42739,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-http.test.mjs",
+      "sha256": "0067089949f4adca3d40c1b8a28060e519cc0545621ea14bfaa35a8c316f0968",
+      "size": 16672,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-images.ts",
+      "sha256": "e018b3e572a40c35a2fd82f398a1fd1ca3b74a3808248bbd1426d6042d93eaf5",
+      "size": 2596,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-interop-server.mjs",
+      "sha256": "81bd53140eb01721fd386551bc00bc5ac97096a37cd0a67255d9f0bca4d478c8",
+      "size": 8812,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-server.ts",
+      "sha256": "800e64a509b3e09af5177dfb43a31679fd6439ae798a20b561b5ae8df00c8dba",
+      "size": 2270,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/work-team-working-transfer.ts",
+      "sha256": "3aeff8fc94a3dc2d78f6bc51485c092a098f5dca7a399f2a312a14d2468018ad",
+      "size": 8076,
+      "baseSHA256": null
+    },
+    {
+      "path": "lib/workspace-teams-api.test.mjs",
+      "sha256": "2a5a742879dabfa642662fc06ba87c23f2be517652b6226381976f34b47f0a37",
+      "size": 3941,
+      "baseSHA256": "452b53863ca3b4d13cbdd2cb9ff304f15f1b552fe7c9ca9b331a6b0a69cb8132"
+    },
+    {
+      "path": "messages/cs.json",
+      "sha256": "76c0759754402de7f48299b38dbd0235cd30eb24b9996d308178e012edf6ec0f",
+      "size": 793410,
+      "baseSHA256": "926ba8fff5ee5d1a55e3a1eb9faa8af818f6463427214b2df2170a2a3f610550"
+    },
+    {
+      "path": "messages/de.json",
+      "sha256": "bc0895332b5213186731a9487958e69a17c86273b04c54db52abb6e9bab08168",
+      "size": 785378,
+      "baseSHA256": "7c14a7349a4f4bc8489c40d3b8ae967a474b47590acda33c70e96be324ef172d"
+    },
+    {
+      "path": "messages/en.json",
+      "sha256": "f19964baa117bce17ee4313b55e541f87f5e41ff79276cdab4d2cee1c3fcbece",
+      "size": 745016,
+      "baseSHA256": "cd8b0c8aec4f46ebf63c008a287bbdff502bc0231588c33fc2dc1f70e6dccc1a"
+    },
+    {
+      "path": "messages/es.json",
+      "sha256": "650172aac1123cc1167d8b221f596a1ffb7124a525302290c11dd6cc97203c87",
+      "size": 814179,
+      "baseSHA256": "4fcabc4a4b899753e8e473c9ca2858fd984625c7082af79206d8aa21e9abd679"
+    },
+    {
+      "path": "messages/fr.json",
+      "sha256": "407219f4651e970e73bbff8e97e55794461e942020a4ea78ce2e0645df4a5f7e",
+      "size": 835107,
+      "baseSHA256": "96360eb364cfc53d2e08d088a775cddc2e5202cb7790c13ab0e91985c11c666d"
+    },
+    {
+      "path": "messages/hu.json",
+      "sha256": "4e885fb92869ae755ac436914f389a2cc56d624d67913d200b3a42dc7d2bf994",
+      "size": 813745,
+      "baseSHA256": "3260c8b513182fd372270f5e97cc65f450692df2ca7a6bce6e9ad468211a760f"
+    },
+    {
+      "path": "messages/it.json",
+      "sha256": "13d653c8c39219b307301161367bf1173ba1c4f6c30d0f306bcf569a82da4828",
+      "size": 817359,
+      "baseSHA256": "818da22c05d46405dd4febb38ddfefda2a5cbd7e877284e3e34b387f7cf2d7e7"
+    },
+    {
+      "path": "messages/ja.json",
+      "sha256": "b621c8264419494d58875019c111d73dc99b24edd10dfb5fe95e0e188945ea23",
+      "size": 901154,
+      "baseSHA256": "84bd01b84a45cf0e5cd39579048f035361b80d67d2748a33408e4970e265683c"
+    },
+    {
+      "path": "messages/ko.json",
+      "sha256": "501bff26472a433bb70f5d7860d15e6ce7ed8f33a01d68cb750fce4f38674c28",
+      "size": 815936,
+      "baseSHA256": "4355e3e55637dff0337476290b9895ef4664163f77595af2be6d36b165620040"
+    },
+    {
+      "path": "messages/nl-BE.json",
+      "sha256": "b0fca9c29d1452c679b32751eeae7628d166f9a2d16c57c133d7f83a0701ee00",
+      "size": 777669,
+      "baseSHA256": "a80456b853b0ccd8daf6b4190021421e3c86beccd6eb653ecaea06583374bf2a"
+    },
+    {
+      "path": "messages/nl.json",
+      "sha256": "d393353676a235f4a62f6c1f304b63646c9bb93929e26d37316f3bbd825f21a0",
+      "size": 777649,
+      "baseSHA256": "e1c21355d42aa6ad54f163d085fc7b52fa173e63c9dd59f893ba34b07264cc3d"
+    },
+    {
+      "path": "messages/pl.json",
+      "sha256": "1cf3f5158ff9298c25ce988b17ed0bca3a7c0bd558d5291af9b7c3095b605635",
+      "size": 806745,
+      "baseSHA256": "c6d4ee780421c8e2af3cf9aae4b9d5923a820aff672106d8d9db57b129bedc56"
+    },
+    {
+      "path": "messages/pt-PT.json",
+      "sha256": "b63643a8e0d6dd6e83b07d1838c4fd4c228ed3a3409641f64315adc0138f6320",
+      "size": 812628,
+      "baseSHA256": "f7ba5c54cf96356d5a144024fa0c554f5035bc83764f1dc9b74740805ec9e1c1"
+    },
+    {
+      "path": "messages/ru.json",
+      "sha256": "f13b462f211af0ab7dd8283e36ce38e7b0f7fd5cee80c226e15c95e77a6ec18f",
+      "size": 1116931,
+      "baseSHA256": "b2d07f14f11290cbe06996c3b0924256aac5f7d80fa6a9727ba9f9b5c958cb28"
+    },
+    {
+      "path": "messages/sv.json",
+      "sha256": "b379a6b07040a897da920e52ddcdbb92c4a806a8ac9ef3e173605390fa8ec02b",
+      "size": 775686,
+      "baseSHA256": "9de433f8b81f87f3f0d75eb175d52c3bd87e2dde8150c0bed696e4f79f86afcd"
+    },
+    {
+      "path": "messages/uk.json",
+      "sha256": "39a5556323c7f9885d47e3818b17b35025819fb519cf28ef446744c1742c6708",
+      "size": 1109709,
+      "baseSHA256": "711b306f951b80c805ed748f05a859f2d34e6bbcc2da7dfef0fe08540ae933cf"
+    },
+    {
+      "path": "messages/zh-Hans.json",
+      "sha256": "89d19e3fa8caafccb19c1a41562de05abaf4249d12077c9f9a134ee80885212d",
+      "size": 706590,
+      "baseSHA256": "4117984029609d39c5ccfa4c9685d60860a9703805d530d65e7b7f0cf35bea6f"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "1728a03f56130785de97c9200cd236b2b5055960b470d210b4e0f72181c391c3",
+      "size": 355435,
+      "baseSHA256": "925a19021b24a99d4caa176722384e466ef999d3dfe0b5c8b1a85ad58f109d10"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a7afbd68d423bbb15ff68bb60e1f0dbd782dea0311b866fec1cc62dd8918cc73",
+      "size": 1841,
+      "baseSHA256": "ca3ef0a2f6da3e2f62f702055be0a8a79abfc4dc94e304437170f4f6afc9d1db"
+    },
+    {
+      "path": "proxy.ts",
+      "sha256": "af8eedfdeb4ec7b7743006aed1b9f5822cd6ec2f682db4832480040020572a22",
+      "size": 20979,
+      "baseSHA256": "5c0d1339fa8c766105a806d455db2484bfaa2a9bb0a351059fad6c528dc359cc"
+    },
+    {
+      "path": "scripts/replay-app-restore.mjs",
+      "sha256": "2160dd4fb671add1e0723d7bd83523920cdf3c0238b41a75c569c15eb22bdefd",
+      "size": 2302,
+      "baseSHA256": null
+    },
+    {
+      "path": "scripts/team-collaboration-migrations.json",
+      "sha256": "54c5667bde5585b746890444a213c2072e2d591d20edac7db54373625b3122e3",
+      "size": 838,
+      "baseSHA256": null
+    },
+    {
+      "path": "scripts/test-team-collaboration.mjs",
+      "sha256": "9a4ca8baaec31e4a6f6e300b51b82c14f32114a04d095ef3758bb2ed8b27c73f",
+      "size": 1816,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261125165142_account_erasure_requests.sql",
+      "sha256": "8ea59306c891779b4ea1572cf6d8442bff31c13db5e7109667f372e2859fa034",
+      "size": 33028,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261126084543_workspace_team_files.sql",
+      "sha256": "704f834558d8f6a303bce883f84539749af30705c6e49da7ace55a2177dc1411",
+      "size": 31347,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261126130731_workspace_team_file_erasure_addon.sql",
+      "sha256": "d52cdc252c0c39192473b3865e29c7ab87964ad3e56a8006e1b339db9b2decbf",
+      "size": 97692,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261127113835_workspace_team_file_permanent_delete.sql",
+      "sha256": "5661b0413d9f140a6db6be8996266f2cf05f613ecfc8978ca6a96eab19b161be",
+      "size": 64317,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261130203354_account_erasure_shots_bridge.sql",
+      "sha256": "b5016b4f8eea7621e997896894aa0d310b621e76a3ef19d0e422374d84642a0e",
+      "size": 14079,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261130205757_workspace_team_file_reconcile_v2.sql",
+      "sha256": "b91855d54ebea184b2fdedb32c88ce48795c945c070de3d3b152e2581c02214d",
+      "size": 7370,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261202160054_workspace_team_editable_documents.sql",
+      "sha256": "d63db790827d470ca38d1c3c7fcb022dff9fc6bcdbf6ca3385ead549d132f3b3",
+      "size": 2928,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261203085421_workspace_team_permanent_delete.sql",
+      "sha256": "82acbfc09f75d7415f65afbadaa902c4172e1b3f12d3c74caff3c8cc60faa4fc",
+      "size": 71354,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261203104132_workspace_team_layout.sql",
+      "sha256": "c16bbda1f62bdc7f81cb5843f3a87f6d3c73ba17c8e2db02fa579c4ef968c145",
+      "size": 7437,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261204002241_team_working_documents.sql",
+      "sha256": "3dfeb88f88e994d752b44579f1dcaf7449263c3c557d581f5bc08df8b6902cfe",
+      "size": 60458,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261204002242_account_active_cleanup.sql",
+      "sha256": "70fe3b739d196deeb9837cf95b6239dc28a2458ee10f5faf88b0f17d4c1890cd",
+      "size": 9704,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261204002243_restore_acceptance_fence.sql",
+      "sha256": "cede36c2eb14dac0a15e44dd485d69cbc774dd1fce55a6592b0f201481acf588",
+      "size": 9593,
+      "baseSHA256": null
+    },
+    {
+      "path": "supabase/migrations/20261204002244_restore_quarantine_gate.sql",
+      "sha256": "c5524fba5351936a332bd7e0b76639332eaf7854ada69724698bf84680c2b7a0",
+      "size": 12346,
+      "baseSHA256": null
+    },
+    {
+      "path": "vercel.json",
+      "sha256": "bbb3c6acc1e3b85b2382e97be24d708404ce8a82b32ac6679fc4625d3ae57bf2",
+      "size": 928,
+      "baseSHA256": "020318ddd7c142a6576218619fa49783d4adae77fdd05dcec302f30cb214eb3f"
+    }
+  ],
+  "excluded": "AppleDouble sidecars, generated next-env and ignored Supabase CLI cache; originals retained",
+  "removed": []
+}

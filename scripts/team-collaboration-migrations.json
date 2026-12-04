@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "migrations": {
+    "working-documents.sql": {
+      "path": "supabase/migrations/20261204002241_team_working_documents.sql",
+      "sha256": "3dfeb88f88e994d752b44579f1dcaf7449263c3c557d581f5bc08df8b6902cfe"
+    },
+    "active-cleanup.sql": {
+      "path": "supabase/migrations/20261204002242_account_active_cleanup.sql",
+      "sha256": "70fe3b739d196deeb9837cf95b6239dc28a2458ee10f5faf88b0f17d4c1890cd"
+    },
+    "restore-fence.sql": {
+      "path": "supabase/migrations/20261204002243_restore_acceptance_fence.sql",
+      "sha256": "cede36c2eb14dac0a15e44dd485d69cbc774dd1fce55a6592b0f201481acf588"
+    },
+    "restore-quarantine.sql": {
+      "path": "supabase/migrations/20261204002244_restore_quarantine_gate.sql",
+      "sha256": "c5524fba5351936a332bd7e0b76639332eaf7854ada69724698bf84680c2b7a0"
+    }
+  }
+}

@@ -674,6 +674,7 @@ function AdminContent() {
     { href: "/services/admin", label: uiText("CountryAdmin.globalTitle"), group: "system" as const },
     { href: "/services", label: uiText("ManagedServices.title"), group: "system" as const },
     { href: "/admin/setup-reminders", label: reminderText("title"), group: "content" as const },
+    { href: "/admin/privacy-requests", label: uiText("AccountErasure.adminTitle"), group: "review" as const },
     { href: "/admin/places", label: placeText("reviewTitle"), group: "review" as const },
     { href: "/admin/listing-freshness", label: freshnessText("title"), group: "content" as const },
     { href: "/mitgestalten/koordination", label: clarity("countryFeedback"), group: "review" as const },
