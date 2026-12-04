@@ -1,6 +1,6 @@
 # Korrektur der Länderadministration · 4. Dezember 2026
 
-Status: lokaler Kandidat auf `d2b810808ec9c676f6020f6c362fb590a692be49`, noch nicht veröffentlicht. Auftrag: falsche Supportkonten, Namen und Zähler korrigieren sowie den gesamten neuen Adminbereich prüfen. Native26 und der aktuelle aktivierte Team-/Kontolöschstand bleiben erhalten.
+Status: veröffentlicht als `62b060f5e145f7f1ff9d1c3c7ad8f31cd60b7a21` / `dpl_4hZCB6ZkL8z8sgKccvvbDfthPj2r` nach Markus’ direktem „ja“ zum geprüften Korrekturpaket, geprüft am 04.12.2026, 11:52 Uhr MEZ. Alle vier .co/.de-Adressen READY. Auftrag: falsche Supportkonten, Namen und Zähler korrigieren sowie den gesamten neuen Adminbereich prüfen. Native26 und der aktuelle aktivierte Team-/Kontolöschstand bleiben erhalten.
 
 ## Produktionsbefund, nur lesend
 
@@ -27,13 +27,13 @@ Suche, Filter und Seitennummer bleiben bei der Rückkehr aus Details erhalten. I
 
 ## Daten- und Rechtevertrag
 
-Die unangewandte Migration `20261204102257_country_admin_queue_correction.sql` ersetzt genau die Katalogfunktion und ergänzt vier interne reine Lesefunktionen. Es gibt keine neue Tabelle, keinen Trigger, keine Datenkorrektur, keine Änderung an bestehenden Tabellenrechten und keine automatische Veröffentlichung oder Nachricht. Die neuen Funktionen sind nur für `service_role` ausführbar, mit festem Suchpfad und `SECURITY INVOKER`. Anonyme und normale Datenbankrollen bleiben ausgeschlossen.
+Die gezielt angewandte Migration `20261204102257_country_admin_queue_correction.sql` ersetzt genau die Katalogfunktion und ergänzt vier interne reine Lesefunktionen. Es gibt keine neue Tabelle, keinen Trigger, keine Datenkorrektur, keine Änderung an bestehenden Tabellenrechten und keine automatische Veröffentlichung oder Nachricht. Die neuen Funktionen sind nur für `service_role` ausführbar, mit festem Suchpfad und `SECURITY INVOKER`. Anonyme und normale Datenbankrollen bleiben ausgeschlossen.
 
 Die Namenssuche lädt ausschließlich zuvor durch aktuelle Länder-/Supportrechte begrenzte Empfänger. Alle Identitätsabfragen sind gebündelt und begrenzt; nach dem Identitätsabruf werden Rechte und aktuelle Gesprächsrevision nochmals überprüft. Kontometadaten, private Clerk-Felder und fremde Profilverknüpfungen erscheinen nicht im Antwortobjekt. Es werden keine neuen personenbezogenen Kopien gespeichert; der bestehende Kontolöschvertrag braucht daher keine zusätzlichen Datenbereiche.
 
 Die Textvorschau einer Meldung ersetzt keine vollständige Bildprüfung. Für zusätzliche Verwaltungsmaßnahmen gelten weiterhin die jeweiligen getrennten Quellenrechte. Ein Länderteam erhält durch eine Meldung keinen allgemeinen Zugriff auf das komplette fremde Konto. Eine unbekannte Zuordnung wird nicht aus Name, Sprache, IP oder Vermutung abgeleitet.
 
-## Nachweise
+## Nachweise vor Veröffentlichung
 
 - 180 gezielte Fach-/API-/SQL-Fälle erfolgreich: aktuelle Berechtigungen, Ländergrenzen, Leser/Entscheider, Supportstatus, neue Nachrichten, Abschlussrevisionen, Namenssuche, Seitennavigation, Projektmoderation, Verifizierung, bestehende betreute Services und Löschbindung. Die zwölf Namens-/Serverdetailfälle nach der Organisationstitelergänzung erneut bestanden, nicht zusätzlich als neue Fälle summiert.
 - 44 tatsächliche Komponenten-Browserkonfigurationen mit originalen Komponenten, Formschutz und aktuellem CSS: Chromium/WebKit, 320/393/1280 CSS px, alle 17 Sprachkataloge; alle elf Bereiche, Hauptadmin/Länderleitung/Leser, Suche/Filter/zweite Seite und Zurück, Ladefehler/Wiederholen, aktualisierte Details, unveränderte Eingaben nach Fehlern sowie Rechteentzug. Daten und Entscheidungen ausschließlich synthetisch abgefangen.
@@ -42,6 +42,14 @@ Die Textvorschau einer Meldung ersetzt keine vollständige Bildprüfung. Für zu
 
 Der erste volle Bau scheiterte an einer veralteten lokalen Abhängigkeitsschicht ohne das bereits auf main hinzugefügte `@vercel/blob`, nicht an einer Rücknahme des aktuellen Appstands. Eine eigene additive Schicht ergänzt ausschließlich die 25 neuen, anhand des aktuellen Locks und SHA512 geprüften Pakete; geteilte Abhängigkeiten, Paketdateien und Lock bleiben unverändert. Keine Installation zusätzlicher Dienste oder kostenpflichtiger Ressourcen. Der erste unkonfigurierte lokale HTTP-Versuch lieferte erwartbar Konfigurationsfehler; nach begrenzter Übernahme nur der bestehenden Clerk-Einstellungen waren alle fünf anonymen Zugriffstests erfolgreich. Der private Testserver wurde beendet und nur regenerierbarer eigener Buildcache entfernt.
 
-Belege: `/srv/cinegenius/handoffs/20261204-admin-overview-correction/`; unabhängige Prüfung unter `/srv/cinegenius/handoffs/20261204-country-admin-independent-review/`. Produktivdaten wurden nur gelesen. Keine Migration, Kundenmail, Freigabe, Länderzuweisung, Rechtevergabe oder native Installation zu Testzwecken. Echter angemeldeter Mitarbeiterdurchlauf, gehosteter Release und physische Gerätebedienung bleiben getrennte Prüfgrenzen.
+Belege: `/srv/cinegenius/handoffs/20261204-admin-overview-correction/`; unabhängige Prüfung unter `/srv/cinegenius/handoffs/20261204-country-admin-independent-review/`. Produktivdaten wurden nur gelesen. Keine Migration, Kundenmail, Freigabe, Länderzuweisung, Rechtevergabe oder native Installation zu Testzwecken. Diese lokalen Vorabtests ersetzten keinen echten angemeldeten Mitarbeiterdurchlauf und keine physische Gerätebedienung. Die spätere Veröffentlichung ist nachfolgend separat belegt.
 
-Abschlussbeleg: `/srv/cinegenius/handoffs/20261204-admin-overview-correction/receipt.safe.json`. Unabhängiger Abschluss: `final-r2/receipt.safe.json`, SHA256 `068c50ce0a7bd8decb70e241a452408e41966b252e1a9972a49fd40496e30641`. Neue Veröffentlichung und Migration stehen noch aus.
+Abschlussbeleg: `/srv/cinegenius/handoffs/20261204-admin-overview-correction/receipt.safe.json`. Unabhängiger Abschluss: `final-r2/receipt.safe.json`, SHA256 `068c50ce0a7bd8decb70e241a452408e41966b252e1a9972a49fd40496e30641`. Dieser Kandidatenbeleg bleibt unverändert erhalten; der folgende Produktionsbeleg ergänzt den tatsächlichen Livegang.
+
+## Veröffentlichung und Nachprüfung
+
+Nach Markus’ direktem „ja“ zum geprüften Korrekturpaket veröffentlicht: Runtime `62b060f5` / Deployment `dpl_4hZCB6ZkL8z8sgKccvvbDfthPj2r`, READY auf allen vier .co/.de-Adressen, geprüft am 04.12.2026, 11:52 Uhr MEZ. Namen, tatsächliche Statusanzeigen und offene Aufgaben sind korrigiert; 241 Supportgespräche gehören zu 109 Mitgliedern, davon erfordern bei der Liveprüfung zwei eine Antwort. Ausgehende Nachrichten sind keine offenen Adminprüfungen. Filter und Seite bleiben beim Zurückgehen erhalten; Fehler bieten Wiederholen, explizites Aktualisieren erneuert Details. Meldungskontext und Newsquellen sind ergänzt.
+
+Nur `20261204102257_country_admin_queue_correction.sql` ist nach vollständiger Rollbackprobe atomar angewandt. Alle 114 bestehenden Tabellen blieben innerhalb der Transaktion inhaltlich und bei ihren Rechten unverändert. Vier neue interne Lesefunktionen und ein gezielt ersetzter Funktionskörper wurden unabhängig nachgelesen; 24 PostgREST-Prüfungen und Security-Advisors ohne neue Befunde bestanden. Keine Datenkorrektur, Rechtevergabe, Länderzuweisung, Kundenmail oder native Installation. Laufende Änderungen durch andere Vorgänge nach Transaktionsende werden im Beleg getrennt geführt.
+
+180 Fachfälle, 44 lokale Chromium-/WebKit-Konfigurationen, 17 Sprachkataloge, 22 Designfälle und vollständiger lokaler/gehosteter Next-/TypeScript-Bau bestanden. 30 anonyme Live-HTTP- und 20 Live-Browserfälle bestanden. Alle 2237 Baueingaben und 42 Umgebungsmetadaten unverändert. Der aktuelle Team-/Kontolöschbetrieb und Native26 bleiben erhalten. Echte angemeldete Mitarbeiterentscheidungen sowie physische Gerätebedienung sind separat. Beleg: `/srv/cinegenius/handoffs/20261204-admin-overview-correction/production/receipt.safe.json`.
