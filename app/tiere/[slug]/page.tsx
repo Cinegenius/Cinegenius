@@ -7,7 +7,7 @@ import { auth } from "@clerk/nextjs/server";
 import {getLocale, getTranslations} from "next-intl/server";
 import { db } from "@/lib/db";
 import { canEditListing } from "@/lib/listing-access";
-import { getListingProvider } from "@/lib/listing-provider";
+import {getServiceListingProvider} from "@/lib/managed-services-server";
 import type { Metadata } from "next";
 import TiereDetail from "@/components/TiereDetail";
 
@@ -22,13 +22,13 @@ async function getAnimal(slug: string, viewerId: string | null = null, preview =
   const canEdit = viewerId ? await canEditListing(viewerId,data) : false;
   const isPublic = (await publicListingIds([data.id])).has(data.id);
   if (!isPublic && !(preview && canEdit)) return null;
-  const provider = await getListingProvider(data.user_id,data.company_id,viewerId,data.responsible_person);
+  const provider = await getServiceListingProvider(data,viewerId??null);
   const meta = (data.metadata ?? {}) as Record<string,unknown>;
   return { id:data.id,title:data.title,category:data.category ?? "",location:placeDisplay(placeReadFields(data.city??"",data,locale),data.city??"",locale),dailyRate:data.price ?? 0,image:data.image_url ?? "",
     trainingLevel:typeof meta.training_level === "string" ? meta.training_level : null,handlerIncluded:meta.handler_included === true,
     count:String(meta.count ?? "1"),specialSkills:typeof meta.special_skills === "string" ? meta.special_skills : null,delivery:meta.delivery === true,
     focalPoint:meta.focal_point as {x:number;y:number}|null,description:data.description ?? "",extra_images:data.extra_images ?? [],
-    ownerId:provider.contactUserId ?? undefined,ownerName:provider.name,ownerAvatar:provider.imageUrl,ownerHref:provider.href,canEdit,privatePreview:!isPublic };
+    serviceScope:provider.service?.id,ownerId:provider.contactUserId ?? undefined,ownerName:provider.name,ownerAvatar:provider.imageUrl,ownerHref:provider.href,canEdit,privatePreview:!isPublic };
 }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata> {
   const { slug } = await params;

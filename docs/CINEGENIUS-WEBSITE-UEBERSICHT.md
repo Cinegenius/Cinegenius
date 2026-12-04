@@ -1,3 +1,7 @@
+## Betreute Angebote · 4. Dezember 2026
+
+Freigegebener Kandidat: eigener interner Inseratsweg unter /services/offers, kompakte Länderliste, einfache Anlage mit automatischer privater Kontaktakte, Kontakte/Links/Notizen nur für Berechtigte. Gezielte Übernahme genau23Supportangebote; andere Mitglieder unverändert. Veröffentlichung separat nachweisen. [Prüfbericht](test-reports/service-offer-workspace-2026-12-04.md).
+
 ## Länderadministration · 4. Dezember 2026 · Korrektur veröffentlicht
 
 Nach Markus’ direktem „ja“ zum geprüften Korrekturpaket veröffentlicht: Runtime `62b060f5` / Deployment `dpl_4hZCB6ZkL8z8sgKccvvbDfthPj2r`, READY auf allen vier .co/.de-Adressen, geprüft am 04.12.2026, 11:52 Uhr MEZ. Namen, tatsächliche Statusanzeigen und offene Aufgaben sind korrigiert; 241 Supportgespräche gehören zu 109 Mitgliedern, davon erfordern bei der Liveprüfung zwei eine Antwort. Ausgehende Nachrichten sind keine offenen Adminprüfungen. Filter und Seite bleiben beim Zurückgehen erhalten; Fehler bieten Wiederholen, explizites Aktualisieren erneuert Details. Meldungskontext und Newsquellen sind ergänzt.

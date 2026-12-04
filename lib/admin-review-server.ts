@@ -1,3 +1,5 @@
+import {servicePublicRoutes} from '@/lib/managed-services-server';
+import {serviceName} from '@/lib/managed-services';
 import "server-only";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
@@ -45,6 +47,7 @@ export async function loadReviewSource(rawKind: string, id: string, countryRevie
 }
 export async function loadAdminReview(rawKind: string, rawId: string, countryReview = false) {
   const { admin, kind, id, record, images, countryRequest, canDecide } = await loadReviewSource(rawKind, rawId, countryReview);
+  const serviceRoute=kind==='listing'?(await servicePublicRoutes([id]))[0]:undefined;
   const companyId = text(record.company_id);
   const providerCompany = companyId ? await recordFrom("companies", "id", companyId) : kind === "company" ? record : null;
   const userId = providerCompany ? text(providerCompany.owner_user_id)
@@ -78,8 +81,8 @@ export async function loadAdminReview(rawKind: string, rawId: string, countryRev
     }
     if (!publicHref) blockingIssues.push("route");
     if (!userId || (companyId && (!providerCompany || providerCompany.published !== true || !companySlug))) blockingIssues.push("provider");
-    if (Object.keys(responsibilityErrors).length || !responsibleUser) issues.push("responsible");
-    if (!companyId && responsibleUser && responsibleUser !== userId) blockingIssues.push("responsibleOwnership");
+    if (!serviceRoute && (Object.keys(responsibilityErrors).length || !responsibleUser)) issues.push("responsible");
+    if (!serviceRoute && !companyId && responsibleUser && responsibleUser !== userId) blockingIssues.push("responsibleOwnership");
   }
   if (kind === "company_equipment") {
     if (!text(record.category)) issues.push("category");
@@ -92,7 +95,7 @@ export async function loadAdminReview(rawKind: string, rawId: string, countryRev
   const offer = kind === "listing" || kind === "company_equipment";
   const history = offer ? await db.from("offer_moderation_events").select("event,actor_user_id,to_status,content_revision,reason,created_at").eq("offer_kind", kind).eq("offer_id", id).order("created_at", { ascending: false }).limit(30) : { data: [] };
   if ("error" in history && history.error) throw new ReviewError("loadError", 503);
-  const revision = reviewRevision({ record, providerCompany, providerProfile, ...(countryReview?{countryRequest}:{}) });
+  const revision = reviewRevision({ record, providerCompany, providerProfile, ...(serviceRoute?{serviceRoute}:{}), ...(countryReview?{countryRequest}:{}) });
   const base = countryReview ? `/api/managed-services/reviews/${kind}/${encodeURIComponent(rawId)}/media` : `/api/admin/reviews/${kind}/${encodeURIComponent(id)}/media`;
   const dto: AdminReview = {
     kind, id:countryReview?rawId:id, title, revision, published,
@@ -100,7 +103,7 @@ export async function loadAdminReview(rawKind: string, rawId: string, countryRev
     fields: reviewFields(kind, record),
     images: images.map((reference, index) => ({ src: `${base}?index=${index}&ref=${reviewRevision(reference)}`, number: index + 1 })),
     responsible: responsibleUser ? { name: snapshot.profileName || [snapshot.firstName, snapshot.lastName].filter(Boolean).join(" ") || linkedProviderName || "", function: snapshot.function === "other" ? snapshot.customFunction : snapshot.function, userId: responsibleUser, public: snapshot.public } : null,
-    provider: { name: text(providerCompany?.name) || text(providerProfile?.display_name) || (responsibleUser === userId ? text([snapshot.firstName, snapshot.lastName].filter(Boolean).join(" ")) : null), userId,
+    provider: { name: (serviceRoute?serviceName(serviceRoute.service):null) || text(providerCompany?.name) || text(providerProfile?.display_name) || (responsibleUser === userId ? text([snapshot.firstName, snapshot.lastName].filter(Boolean).join(" ")) : null), userId,
       href: !countryReview && userId && providerProfile ? reviewPath("profile", userId) : null,
       companyHref: !countryReview && providerCompany ? reviewPath("company", String(providerCompany.id)) : null },
     technicalCreator: text(record.user_id) || text(record.created_by) || text(record.author_id) || text(record.owner_user_id),

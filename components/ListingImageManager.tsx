@@ -30,6 +30,8 @@ type Props = {
   onStatusChange?: (state: UploadState) => void;
   label?: string;
   maxImages?: number;
+  uploadUrl?: string;
+  previewUrl?: (reference:string)=>string;
 };
 
 function makeId() {
@@ -42,13 +44,13 @@ function uniqueUrls(urls: string[]) {
   return [...new Set(urls.filter((url) => typeof url === "string" && url.trim()).map((url) => url.trim()))];
 }
 
-function uploadFile(translate: (key: string, values?: Record<string, string | number>) => string, file: File, onProgress: (progress: number) => void, uploadId: string): Promise<string> {
+function uploadFile(translate: (key: string, values?: Record<string, string | number>) => string, file: File, onProgress: (progress: number) => void, uploadId: string, uploadUrl: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const request = new XMLHttpRequest();
     const data = new FormData();
     data.append("file", file);
     data.append("upload_id", uploadId);
-    request.open("POST", "/api/upload");
+    request.open("POST", uploadUrl);
     request.timeout = 120_000;
     request.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
@@ -70,7 +72,7 @@ function uploadFile(translate: (key: string, values?: Record<string, string | nu
   });
 }
 
-export default function ListingImageManager({ value, onChange, onStatusChange, label, maxImages = MAX_LISTING_IMAGES }: Props) {
+export default function ListingImageManager({ value, onChange, onStatusChange, label, maxImages = MAX_LISTING_IMAGES, uploadUrl = "/api/upload", previewUrl }: Props) {
   const uiText = useTranslations();
   if (label === undefined) label = uiText("Ui.text_62e0c060c11ffc");
 
@@ -189,7 +191,7 @@ export default function ListingImageManager({ value, onChange, onStatusChange, l
        translate: uiText });
       if (!mountedRef.current) return;
       patchEntry(id, { stage: "uploading", progress: 0 }, false);
-      const url = await uploadFile(uiText, compressed, (progress) => patchEntry(id, { progress }, false), uploadId);
+      const url = await uploadFile(uiText, compressed, (progress) => patchEntry(id, { progress }, false), uploadId, uploadUrl);
       if (!mountedRef.current) return;
       const current = entriesRef.current.find((entry) => entry.id === id);
       if (!current) return;
@@ -318,7 +320,7 @@ export default function ListingImageManager({ value, onChange, onStatusChange, l
               <article key={entry.id} className={`relative overflow-hidden rounded-xl border bg-bg-secondary ${index === 0 ? "border-gold/60" : "border-border"}`}>
                 <div className="relative aspect-[4/3] bg-bg-elevated">
                   {entry.previewUrl ? (
-                    <UnoptimizedImage src={entry.previewUrl} alt={uiText("Ui.text_b84cfbd427c093", { value1: String(index + 1) })} className="h-full w-full object-contain" />
+                    <UnoptimizedImage src={entry.previewUrl.startsWith("blob:")?entry.previewUrl:previewUrl?.(entry.previewUrl)??entry.previewUrl} alt={uiText("Ui.text_b84cfbd427c093", { value1: String(index + 1) })} className="h-full w-full object-contain" />
                   ) : (
                     <div className="flex h-full items-center justify-center text-sm text-text-muted">{uiText("Ui.text_667fc4b9cc6f49")}</div>
                   )}

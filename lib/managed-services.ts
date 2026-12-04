@@ -6,7 +6,7 @@ export const CASE_STATES = ['new', 'provider', 'offer', 'completed', 'cancelled'
 export type CaseState = typeof CASE_STATES[number];
 export type ServiceScope = { id: string; service: ServiceKey; country: string };
 export type ServiceContact = { name: string; role: string; email: string; phone: string; language: string };
-export type ServiceVendor = { id: string; scope_id: string; name: string; contacts: ServiceContact[]; notes: string; mandate: string; revision: number };
+export type ServiceVendor = { id: string; scope_id: string; name: string; contacts: ServiceContact[]; links?: Array<{label:string;url:string}>; notes: string; mandate: string; revision: number };
 export type ServiceListing = { id: string; title: string; type: string; city: string; description: string; published: boolean; content_revision: number; vendor_id: string; scope_id: string };
 export type ServiceCase = { id: string; listing_id: string | null; title: string; status: CaseState; assigned_to: string | null; assigned_name?: string | null; notes: string; revision: number; updated_at: string };
 export type ServiceMember = { user_id: string; active: boolean; display_name: string | null };
@@ -37,6 +37,7 @@ export function parseServiceCommand(input: unknown): { action: ServiceAction; sc
   if (p.country !== undefined && !(COUNTRY_CODES as readonly unknown[]).includes(p.country)) return null;
   for (const key of ['active','usePhoto','take','confirmed','own']) if (p[key] !== undefined && typeof p[key] !== 'boolean') return null;
   if (p.targetUserId !== undefined && (!str(p.targetUserId,160) || !String(p.targetUserId).trim())) return null;
+  if(p.links!==undefined&&!privateServiceLinks(p.links))return null;
   if (p.contacts !== undefined) {
     if (!Array.isArray(p.contacts) || p.contacts.length > 20) return null;
     for (const contact of p.contacts) {
@@ -61,4 +62,12 @@ export function parseServiceCommand(input: unknown): { action: ServiceAction; sc
   if (["vendor","case"].includes(String(b.action)) && (!serviceUuid(p.id) || !Number.isSafeInteger(p.revision))) return null;
   if (["chat","postChat"].includes(String(b.action)) && p.channel !== "team") b.scope = null;
   return { action: b.action as ServiceAction, scope: typeof b.scope === 'string' ? b.scope : null, payload: p };
+}
+
+export function privateServiceLinks(value:unknown):value is Array<{label:string;url:string}>{
+ if(!Array.isArray(value)||value.length>20)return false;
+ return value.every(link=>{
+  if(!link||typeof link!=='object'||Object.keys(link).some(k=>!['label','url'].includes(k))||!str(link.label,160)||!link.label.trim()||!str(link.url,2000))return false;
+  try{const url=new URL(link.url);return url.protocol==='https:'&&!!url.hostname&&!url.username&&!url.password;}catch{return false;}
+ });
 }

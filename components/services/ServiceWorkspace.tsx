@@ -16,7 +16,7 @@ import { CASE_STATES, type ServiceAction, type ServiceCase, type ServiceChatMess
 const control='min-h-11 rounded-xl border border-border bg-bg-secondary px-3 py-2 text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-50';
 const field=control+' w-full min-w-0';
 const panel='min-w-0 rounded-2xl border border-border bg-bg-secondary p-4 space-y-4';
-type Call=<T>(action:ServiceAction,payload?:Record<string,unknown>,scope?:string|null)=>Promise<T>;
+export type Call=<T>(action:ServiceAction,payload?:Record<string,unknown>,scope?:string|null)=>Promise<T>;
 const blankContact=():ServiceContact=>({name:'',role:'',email:'',phone:'',language:''});
 
 export default function ServiceWorkspace() {
@@ -52,6 +52,7 @@ function Workspace({account}:{account:string}) {
   {error&&<p role="alert" className="text-error">{error}</p>}
   {!overview?<button className={control} onClick={()=>void load()}>{t(error?'retry':'loading')}</button>:<>
    {(overview.admin||overview.reviewCountries?.length>0)&&<CountryWork key={JSON.stringify(overview.reviewCountries)} admin={overview.admin} rights={overview.reviewCountries??[]} account={account} onAccessChanged={load}/>}
+   <Link className={control+' inline-flex text-gold'} href="/services/offers">{t('offersWorkspace')}</Link>
    {overview.admin&&<OpenScope call={call} onSaved={load}/>}
    {overview.scopes.length>0?<label className="block text-sm text-text-secondary">{t('area')}<select className={field+' mt-2'} value={scope} onChange={e=>{const value=e.target.value;leave(()=>setScope(value));}}>{overview.scopes.map(s=><option key={s.id} value={s.id}>{name(s)}</option>)}</select></label>:<p className={panel}>{t('noAccess')}</p>}
    {(scope||overview.admin||overview.reviewCountries?.length>0)&&<ScopeWorkspace key={scope} account={account} admin={overview.admin} scope={scope||null} call={call}/>}
@@ -106,14 +107,17 @@ function Vendors({call,scope}:{call:Call;scope:string}) {
   <Paged<ServiceVendor> key={refresh} action="vendors" scope={scope} call={call}>{rows=><ul className="space-y-2">{rows.map(v=><li key={v.id} className={panel}><div className="flex flex-wrap items-center justify-between gap-2"><strong className="break-words">{v.name}</strong><button className={control} onClick={()=>leave(()=>setEditor(v))}>{t('edit')}</button></div><p className="text-sm text-text-muted">{t('contactsCount',{count:v.contacts.length})}</p></li>)}</ul>}</Paged>
  </div>;
 }
-function VendorEditor({vendor,call,onClose,onSaved}:{vendor:ServiceVendor;call:Call;onClose:()=>void;onSaved:()=>void}) {
+export function VendorEditor({vendor,call,onClose,onSaved}:{vendor:ServiceVendor;call:Call;onClose:()=>void;onSaved:(vendor:ServiceVendor)=>void}) {
  const t=useTranslations('ManagedServices'),{leave}=useFormNavigation(),[value,setValue]=useState(vendor);
  const draft=useFormDraft({formKey:`service:${vendor.scope_id}:vendor:${vendor.revision===0?'new':vendor.id}`,endpoint:'/api/managed-services/drafts',value,restore:saved=>setValue({...saved,scope_id:vendor.scope_id,...(vendor.revision?{id:vendor.id}:{})})});
  return <section className={panel}><div className="flex justify-between gap-2"><h2 className="text-lg">{t('vendorRecord')}</h2><button className={control} onClick={()=>leave(onClose)}>{t('close')}</button></div>
-  <SaveForm draft={draft} action={async()=>{await call('vendor',{id:value.id,name:value.name,contacts:value.contacts,notes:value.notes,mandate:value.mandate,revision:value.revision},value.scope_id);}} onDone={onSaved}>
+  <SaveForm draft={draft} action={async()=>{await call('vendor',{id:value.id,name:value.name,contacts:value.contacts,links:value.links??[],notes:value.notes,mandate:value.mandate,revision:value.revision},value.scope_id);}} onDone={()=>onSaved({...value,revision:value.revision+1})}>
    <label className="block text-sm">{t('vendorName')}<input required maxLength={160} className={field} value={value.name} onChange={e=>setValue({...value,name:e.target.value})}/></label>
    {value.contacts.map((contact,index)=><fieldset key={index} className="space-y-2 rounded-xl border border-border p-3"><legend className="text-sm">{t('contact')} {index+1}</legend>{(['name','role','email','phone','language'] as const).map(key=><label className="block text-sm" key={key}>{t(key)}<input type={key==='email'?'email':key==='phone'?'tel':'text'} required={key==='name'} maxLength={key==='email'?254:160} className={field} value={contact[key]} onChange={e=>setValue({...value,contacts:value.contacts.map((c,i)=>i===index?{...c,[key]:e.target.value}:c)})}/></label>)}<button type="button" className={control} onClick={()=>setValue({...value,contacts:value.contacts.filter((_,i)=>i!==index)})}>{t('removeContact')}</button></fieldset>)}
    <button type="button" className={control} disabled={value.contacts.length>=20} onClick={()=>setValue({...value,contacts:[...value.contacts,blankContact()]})}>{t('addContact')}</button>
+   <p className="text-sm text-text-muted">{t('privateContacts')}</p>
+   {(value.links??[]).map((link,index)=><fieldset key={index} className="space-y-2 rounded-xl border border-border p-3"><legend>{t('privateLink')} {index+1}</legend><label className="block text-sm">{t('linkLabel')}<input required maxLength={160} className={field} value={link.label} onChange={e=>setValue({...value,links:value.links?.map((l,i)=>i===index?{...l,label:e.target.value}:l)})}/></label><label className="block text-sm">{t('linkUrl')}<input required type="url" pattern="https://.*" maxLength={2000} className={field} value={link.url} onChange={e=>setValue({...value,links:value.links?.map((l,i)=>i===index?{...l,url:e.target.value}:l)})}/></label><button type="button" className={control} onClick={()=>setValue({...value,links:value.links?.filter((_,i)=>i!==index)})}>{t('removeLink')}</button></fieldset>)}
+   <button type="button" className={control} disabled={(value.links??[]).length>=20} onClick={()=>setValue({...value,links:[...value.links??[],{label:'',url:''}]})}>{t('addLink')}</button>
    <label className="block text-sm">{t('mandate')}<textarea rows={3} maxLength={2000} className={field} value={value.mandate} onChange={e=>setValue({...value,mandate:e.target.value})}/></label>
    <label className="block text-sm">{t('notes')}<textarea rows={4} maxLength={5000} className={field} value={value.notes} onChange={e=>setValue({...value,notes:e.target.value})}/></label>
   </SaveForm>
@@ -121,7 +125,7 @@ function VendorEditor({vendor,call,onClose,onSaved}:{vendor:ServiceVendor;call:C
 }
 function Listings({call,scope,admin}:{call:Call;scope:string;admin:boolean}) {
  const t=useTranslations('ManagedServices'),[tick,setTick]=useState(0);
- return <div className="space-y-4">{admin&&<Assignment call={call} scope={scope} onSaved={()=>setTick(x=>x+1)}/>}
+ return <div className="space-y-4"><Link href={`/services/offers?scope=${scope}`} className={control+' inline-flex text-gold'}>{t('offersWorkspace')}</Link>{admin&&<Assignment call={call} scope={scope} onSaved={()=>setTick(x=>x+1)}/>}
   <Paged<ServiceListing> key={tick} action="listings" scope={scope} call={call}>{(rows,reload)=><ul className="space-y-3">{rows.map(row=><ListingRow key={row.id+':'+row.content_revision} listing={row} admin={admin} call={call} reload={reload}/>)}</ul>}</Paged>
   <p className="text-xs text-text-muted">{t('listingReview')}</p>
  </div>;

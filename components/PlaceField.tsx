@@ -14,6 +14,7 @@ type PlaceFieldProps = {
   onChange: (value: string, cityId?: string) => void;
   id?: string;
   required?: boolean;
+  lockedCountry?: string;
   selectedCityId?: string;
   onSelection?: (cityId: string) => void;
   /** Read-only filtering can consume resolved catalogue identities directly.
@@ -23,10 +24,10 @@ type PlaceFieldProps = {
 
 /** The legacy text is a compatibility field. Selection IDs are explicit and
  * remain server-validated; typing a place never silently creates an identity. */
-export default function PlaceField({ value, onChange, id, required = false, selectedCityId, onSelection, onFilterChange }: PlaceFieldProps) {
+export default function PlaceField({ value, onChange, id, required = false, selectedCityId, onSelection, onFilterChange, lockedCountry }: PlaceFieldProps) {
   const generated = useId(), base = id ?? generated;
   const t = useTranslations('Places'), locale = useLocale(), countryText = useTranslations('CountryNames');
-  const parts = value.split(',').map(part => part.trim()), code = countryCode(parts.at(-1) ?? '');
+  const parts = value.split(',').map(part => part.trim()), code = lockedCountry ?? countryCode(parts.at(-1) ?? '');
   const city = code && parts.length === 1 ? '' : parts[0] ?? '';
   const region = code ? parts.slice(1, -1).join(', ') : '';
   const [result, setResult] = useState<SearchResult | null>(null);
@@ -157,7 +158,7 @@ export default function PlaceField({ value, onChange, id, required = false, sele
   }}>
     <legend className="mb-2 text-sm font-medium text-text-primary">{t('location')}</legend>
     <div><label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-country`}>{t('country')}</label><div className="relative">
-      <select id={`${base}-country`} autoComplete="country" required={required} value={code} onChange={event => { setOpen(false); emit(event.target.value, '', code ? '' : city); }} className={`${input} appearance-none pr-9`}>
+      <select id={`${base}-country`} autoComplete="country" required={required} value={code} disabled={!!lockedCountry} onChange={event => { setOpen(false); emit(event.target.value, '', code ? '' : city); }} className={`${input} appearance-none pr-9`}>
         <option value="">{t('chooseCountry')}</option>{countries.map(country => <option key={country.value} value={country.value}>{country.label}</option>)}
       </select><ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted" />
     </div></div>

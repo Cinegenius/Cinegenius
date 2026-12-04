@@ -42,6 +42,7 @@ type Animal = {
   focalPoint?: { x: number; y: number } | null;
   description?: string;
   ownerId?: string;
+  serviceScope?: string;
   ownerName?: string;
   ownerAvatar?: string | null;
   ownerHref?: string | null;
@@ -246,7 +247,7 @@ export default function TiereDetail({ animal }: { animal: Animal }) {
                 <h2 className="mb-4 font-display text-2xl font-bold text-text-primary">{animals("inquire")}</h2>
 
                 <p className="mb-4 text-xs leading-5 text-text-muted">{animals("conditions")}</p>
-                {animal.ownerId && !isOwner ? <InquiryForm listingId={animal.id} listingTitle={animal.title} listingType="animal" ownerId={animal.ownerId} ownerName={animal.ownerName ?? ""} /> : !animal.ownerId ? <p className="text-sm text-text-muted">{animals("noProvider")}</p> : null}
+                {animal.ownerId && !isOwner ? <InquiryForm serviceScope={animal.serviceScope} listingId={animal.id} listingTitle={animal.title} listingType="animal" ownerId={animal.ownerId} ownerName={animal.ownerName ?? ""} /> : !animal.ownerId ? <p className="text-sm text-text-muted">{animals("noProvider")}</p> : null}
 
               </div>
             </div>

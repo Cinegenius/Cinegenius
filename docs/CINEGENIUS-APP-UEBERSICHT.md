@@ -1,3 +1,7 @@
+## Serviceangebote · gemeinsamer Webvertrag · 4. Dezember 2026
+
+Die neue Webfläche /services/offers nutzt persönliche Konten und bestehende Länderrechte. Öffentliche Serviceanbieter und Anfragen werden gemeinsam gelesen; private Akten bleiben serverseitig getrennt. Neue Medien-/Schema-/Accountprüfung einschließlich neuer Restorepins ist koordiniert. Keine native Änderung/Installation und keine echte Geräteabnahme. Veröffentlichung separat nachweisen. [Prüfbericht](test-reports/service-offer-workspace-2026-12-04.md).
+
 ## Länderadministration · 4. Dezember 2026 · Korrektur veröffentlicht
 
 Nach Markus’ direktem „ja“ zum geprüften Korrekturpaket veröffentlicht: Runtime `62b060f5` / Deployment `dpl_4hZCB6ZkL8z8sgKccvvbDfthPj2r`, READY auf allen vier .co/.de-Adressen, geprüft am 04.12.2026, 11:52 Uhr MEZ. Namen, tatsächliche Statusanzeigen und offene Aufgaben sind korrigiert; 241 Supportgespräche gehören zu 109 Mitgliedern, davon erfordern bei der Liveprüfung zwei eine Antwort. Ausgehende Nachrichten sind keine offenen Adminprüfungen. Filter und Seite bleiben beim Zurückgehen erhalten; Fehler bieten Wiederholen, explizites Aktualisieren erneuert Details. Meldungskontext und Newsquellen sind ergänzt.
