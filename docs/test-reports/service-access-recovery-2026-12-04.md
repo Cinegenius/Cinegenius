@@ -1,6 +1,8 @@
 # Service access recovery · 4 December 2026
 
-Status: prepared correction; not deployed and migration not applied persistently.
+Status: published after Markus's direct “ja live”. Runtime `80157220`, deployment
+`dpl_4BsAkMGGbw6kcScqcHgvfnNYL24r`, READY on all four .co/.de aliases; checked
+4 December 2026 at 17:39 Europe/Berlin. The narrow migration is applied.
 
 ## Observed failure
 
@@ -62,8 +64,43 @@ Existing private form recovery is retained, and all copy uses existing locale ke
 - Targeted ESLint passed. Shared design checks and 17 catalog checks passed.
 - Full Next/TypeScript build passed (exit 0); the log is bound in the private preparation receipt.
 
-Evidence: `/srv/cinegenius/handoffs/20261204-service-access-fix/`.
-No real signed-in browser account or physical device was used. The production
-migration, guarded release and fresh live checks are still required before this
-correction can be called live. No offer transfer is repeated and no staff rights
-are added.
+## Production verification
+
+The first hosted rollback deliberately failed on operating readiness: the three
+reviewed service function bodies participate in the account fingerprint, and the
+team fingerprint includes that account fingerprint. A diagnostic rollback proved
+that only these fingerprints and their readiness result changed; all table data,
+relation/column/policy metadata and other function definitions remained identical.
+The successor was then pinned to those exact three guard replacements and two
+new review records. All earlier reviews, runtime settings, expiry, deletion policy,
+purge/restore fingerprints, grants, owners and search paths remain unchanged.
+
+The complete asserted rollback and atomic application match exactly. All existing
+data and rights in 166 tables are preserved; only those two review records were
+added. Independent readback matches all three full function definitions and their
+metadata. Active cleanup remains ready; final account closure remains disabled.
+An intermediate rollback harness needed explicit JSON operator parentheses; that
+failed transaction and the initial readiness failure remain preserved in evidence.
+
+The new isolated hosted contention probe confirms 200 before, `55P03/service_busy`
+during the held synthetic actor lock, and 200 after release. Raw PostgREST reports
+that SQLSTATE as HTTP 500; the application maps exhausted busy reads to localized
+503, covered by the prepared API tests. The first timed probe arrived before the
+lock was observed and is retained; the successful successor polls across its
+actual lifetime. No real account was locked and no worker deletion was exercised.
+
+The guarded clean-main release completed normally, including the hosted strict
+Next/TypeScript build. All 2,577 tracked release inputs and 42 environment metadata
+entries were unchanged. Fresh checks passed: 13 PostgREST cases, 14 anonymous live
+HTTP cases and 16 live browser configurations in Chromium/WebKit at 393/1280px.
+These verify service sign-in return paths, anonymous API denial, existing public
+service labels/images and the still-private draft. The 23 managed offers remain
+the exact previously transferred Support set. Security advisors have no new
+findings. The first WebKit attempt lacked the test host's GIO TLS module; its
+failure and eight successful Chromium cases are retained, and the eight WebKit
+cases passed after supplying the established `GIO_EXTRA_MODULES` path.
+
+Evidence: `/srv/cinegenius/handoffs/20261204-service-access-fix/production/receipt.safe.json`.
+No real signed-in employee browser flow or physical device was used. No offer
+transfer was repeated, staff rights added, customer message sent or native code
+changed. The authenticated write flow remains a separate acceptance boundary.
