@@ -1,5 +1,15 @@
 ## Gemeinsame App-Leisten · 3. Dezember 2026 · Webanschluss veröffentlicht
 
+## Native 1.0(26) · 4. Dezember 2026 · installiert und gestartet, Bedienprüfung offen
+
+Nach der frischen direkten Bereit-Bestätigung wurde der unveränderte signierte Appstand 1.0(26) regulär über Version25 installiert: Abschluss am4.Dezember2026 um09:28:20MEZ, normaler Apple-Start um09:28:29–30MEZ bestätigt. Alle sieben persistenten Ordner wurden unmittelbar zuvor frisch gesichert; alle292Dateien einschließlich15Grundrissarchiven waren vor dem ersten Start bytegleich,0Abweichungen. Keine Deinstallation oder Rücksetzung. Installierte Version und derselbe bekannte angeschlossene Telefonbestand wurden frisch geprüft; rohe Gerätedaten und Sicherungen bleiben privat auf dem Mac.
+
+Enthalten sind die neuen gemeinsamen Arbeitsdateien für acht Werkzeugfamilien und der bereits aktivierte Teamserver. Die frische Serverprüfung08:26:29UTC bestätigt weiterhin Runtime95d9c89e / dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv auf allen vier.co/.de-Adressen sowie die erforderlichen Team-/Arbeitsdatei-/Löschfähigkeiten. Es gab keinen neuen Serverrelease, keine neue Migration und keine produktiven Testlöschungen bei dieser Installation.
+
+Apple bestätigt Installation und normalen Start, nicht die sichtbare Bedienung. Echte Anmeldung, Speichern/Öffnen mit zwei Teamkonten, Foto-/Videopicker, vollständige Work-Oberfläche, Geschwindigkeit und manuellesVoiceOver sind dadurch nicht abgenommen. Der Nutzer kann nun auf26 testen. Die ursprünglichen Vorbereitungs-/Installations-/Startbelege bleiben unverändert; der vom Server übernommene frühere Testumfangstext beschreibt ausdrücklich die damalige Vorbereitung und wird durch den tatsächlichen Installationsstatus im Abschluss ergänzt.
+
+[Vertrag, Installations- und Startbelege](app-team-collaboration-20261204.md).
+
 ## Teamordner und gemeinsame Arbeitsdateien · 4. Dezember 2026 · Server aktiviert, Native26 bereit
 
 Am 4. Dezember um 03:26 MEZ ist der gezielte Teamverbund tatsächlich aktiviert: Runtime95d9c89e8059da61ae2622c59dad7e15954b6730 / dpl_DfmhXKjd6jCpaoqgRYEK2fWuxWnv, alle vier.co/.de-Aliase READY. Zwölf exakt geprüfte Migrationen angewandt; sechs bisherige Teamtabellen inhaltlich unverändert, drei bestehende Teams mit acht stabilen Werkzeugordnern. Vollständige bearbeitbare Originale/Assets, getrennte Ersteller-/Bearbeiteranzeige, genaue Versionskonflikte und Mitglied-eigene/Admin-alle-Löschrechte sind aktiviert. Die Teamlöschung wurde erst nach1805 tatsächlich verstrichenen Sekunden für alte unprotokollierte Chat-Schreiber freigeschaltet; keine Produktionslöschung oder künstliche Abschlussquittung zum Testen.
