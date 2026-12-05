@@ -1,0 +1,173 @@
+{
+  "types": [
+    "digitalCinema",
+    "film16",
+    "film35",
+    "film65",
+    "broadcast",
+    "mirrorless",
+    "dslr",
+    "action",
+    "vr360",
+    "smartphone",
+    "custom"
+  ],
+  "bodies": [
+    {
+      "id": "arri-alexa35",
+      "type": "digitalCinema",
+      "manufacturer": "ARRI",
+      "model": "ALEXA 35"
+    },
+    {
+      "id": "arri-alexa-mini-lf",
+      "type": "digitalCinema",
+      "manufacturer": "ARRI",
+      "model": "ALEXA Mini LF"
+    },
+    {
+      "id": "arri-alexa-mini",
+      "type": "digitalCinema",
+      "manufacturer": "ARRI",
+      "model": "ALEXA Mini"
+    },
+    {
+      "id": "arri-amira",
+      "type": "digitalCinema",
+      "manufacturer": "ARRI",
+      "model": "AMIRA"
+    },
+    {
+      "id": "arri-416",
+      "type": "film16",
+      "manufacturer": "ARRI",
+      "model": "ARRIFLEX 416"
+    },
+    {
+      "id": "arri-arricam-lt",
+      "type": "film35",
+      "manufacturer": "ARRI",
+      "model": "ARRICAM LT"
+    },
+    {
+      "id": "arri-765",
+      "type": "film65",
+      "manufacturer": "ARRI",
+      "model": "ARRIFLEX 765"
+    },
+    {
+      "id": "sony-venice2",
+      "type": "digitalCinema",
+      "manufacturer": "Sony",
+      "model": "VENICE 2"
+    },
+    {
+      "id": "sony-burano",
+      "type": "digitalCinema",
+      "manufacturer": "Sony",
+      "model": "BURANO"
+    },
+    {
+      "id": "sony-fx9",
+      "type": "digitalCinema",
+      "manufacturer": "Sony",
+      "model": "FX9"
+    },
+    {
+      "id": "sony-fx6",
+      "type": "digitalCinema",
+      "manufacturer": "Sony",
+      "model": "FX6"
+    },
+    {
+      "id": "sony-fx3",
+      "type": "digitalCinema",
+      "manufacturer": "Sony",
+      "model": "FX3"
+    },
+    {
+      "id": "sony-fx30",
+      "type": "digitalCinema",
+      "manufacturer": "Sony",
+      "model": "FX30"
+    },
+    {
+      "id": "sony-hdc3500",
+      "type": "broadcast",
+      "manufacturer": "Sony",
+      "model": "HDC-3500"
+    },
+    {
+      "id": "sony-pxw-z280",
+      "type": "broadcast",
+      "manufacturer": "Sony",
+      "model": "PXW-Z280"
+    },
+    {
+      "id": "canon-c400",
+      "type": "digitalCinema",
+      "manufacturer": "Canon",
+      "model": "EOS C400"
+    },
+    {
+      "id": "canon-c80",
+      "type": "digitalCinema",
+      "manufacturer": "Canon",
+      "model": "EOS C80"
+    },
+    {
+      "id": "canon-c70",
+      "type": "digitalCinema",
+      "manufacturer": "Canon",
+      "model": "EOS C70"
+    },
+    {
+      "id": "canon-r5c",
+      "type": "digitalCinema",
+      "manufacturer": "Canon",
+      "model": "EOS R5 C"
+    },
+    {
+      "id": "canon-r5ii",
+      "type": "mirrorless",
+      "manufacturer": "Canon",
+      "model": "EOS R5 Mark II"
+    },
+    {
+      "id": "canon-1dxiii",
+      "type": "dslr",
+      "manufacturer": "Canon",
+      "model": "EOS-1D X Mark III"
+    },
+    {
+      "id": "panasonic-gh7",
+      "type": "mirrorless",
+      "manufacturer": "Panasonic",
+      "model": "LUMIX GH7"
+    },
+    {
+      "id": "red-vraptor",
+      "type": "digitalCinema",
+      "manufacturer": "RED",
+      "model": "V-RAPTOR"
+    },
+    {
+      "id": "red-komodo6k",
+      "type": "digitalCinema",
+      "manufacturer": "RED",
+      "model": "KOMODO 6K"
+    },
+    {
+      "id": "blackmagic-pyxis6k",
+      "type": "digitalCinema",
+      "manufacturer": "Blackmagic Design",
+      "model": "PYXIS 6K"
+    },
+    {
+      "id": "blackmagic-ursa-cine12k",
+      "type": "digitalCinema",
+      "manufacturer": "Blackmagic Design",
+      "model": "URSA Cine 12K LF"
+    }
+  ]
+}

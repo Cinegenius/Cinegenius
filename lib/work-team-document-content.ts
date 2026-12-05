@@ -1,5 +1,6 @@
 import catalog from './work-team-document-catalog.json' with {type:'json'};
 import lightingCatalog from './work-team-document-lighting-catalog.json' with {type:'json'};
+import cameraBodyCatalog from './work-team-document-camera-body-catalog.json' with {type:'json'};
 import {teamDocumentFormat} from './work-team-document-types';
 import {parseTeamDocumentJSON} from './work-team-document-json';
 
@@ -76,10 +77,19 @@ function templateBytes(value:unknown,isPDF:boolean) {
 }
 
 const boundedID:Check=value=>requireValue(typeof value==='string'&&/^[a-z0-9][a-z0-9-]{0,99}$/.test(value));
+const bodyText:Check=value=>{
+ text(100,1,true)(value);requireValue(!/\p{Cf}/u.test(value as string));
+};
+const cameraBody=shape({type:choice(cameraBodyCatalog.types),manufacturer:optional(bodyText),model:optional(bodyText),catalogID:optional(boundedID)},v=>{
+ requireValue(v.model===undefined||v.manufacturer!==undefined);
+ requireValue(v.catalogID===undefined||v.manufacturer!==undefined&&v.model!==undefined);
+ const known=cameraBodyCatalog.bodies.find(body=>body.id===v.catalogID);
+ if(known)requireValue(v.type===known.type&&v.manufacturer===known.manufacturer&&v.model===known.model);
+});
 const sensor=shape({cameraID:maybe(boundedID),modeID:maybe(boundedID),revision:maybe(boundedID),cameraModel:maybe(text(100,1,true)),recordingMode:maybe(text(100,1,true)),widthMM:num(0.1,100),heightMM:num(0.1,100)},v=>{
  const ids=[v.cameraID,v.modeID,v.revision];requireValue(ids.every(absent)||ids.every(x=>!absent(x)));
 });
-const camera=shape({catalogID:maybe(boundedID),manufacturer:maybe(text(100,1,true)),series:maybe(text(100,1,true)),focalLengthMM:maybe(num(1,2000)),lensType:maybe(choice(catalog.FilmPlanLensType)),sensor:maybe(sensor),fovMode:maybe(choice(catalog.FilmPlanFOVMode))},v=>{
+const camera=shape({catalogID:maybe(boundedID),manufacturer:maybe(text(100,1,true)),series:maybe(text(100,1,true)),focalLengthMM:maybe(num(1,2000)),lensType:maybe(choice(catalog.FilmPlanLensType)),sensor:maybe(sensor),fovMode:maybe(choice(catalog.FilmPlanFOVMode)),body:optional(cameraBody)},v=>{
  requireValue(absent(v.series)||!absent(v.manufacturer));requireValue(absent(v.catalogID)||!absent(v.manufacturer)&&!absent(v.series));
  requireValue(absent(v.fovMode)||!absent(v.sensor)&&!absent(v.focalLengthMM)&&['prime','zoom'].includes(String(v.lensType)));
  const lens=catalog.lenses.find(lens=>lens.id===v.catalogID);if(lens)requireValue(v.manufacturer===lens.manufacturer&&v.series===lens.title&&(absent(v.focalLengthMM)||lens.focalLengthsMM.includes(Number(v.focalLengthMM)))&&(absent(v.lensType)||v.lensType==='prime'));
@@ -159,6 +169,9 @@ const editor=shape({templates:list(template,2),sun:maybe(sun),trueNorthDegrees:m
  if(!absent(v.sun)){const s=row(v.sun);if(!absent(s.sketchAnchor))requireValue(group&&id(row(s.sketchAnchor).sketchGroupID)===id(group.id));}
 });
 const environmentFeature='floorplan-light-environment-v1';
+const cameraBodyFeature='camera-bodies-v1';
+const hasCameraBody=(settings:unknown)=>!absent(settings)&&row(settings).body!==undefined;
+const objectHasCameraBody=(object:Row)=>!absent(object.filmEquipment)&&hasCameraBody(row(object.filmEquipment).camera);
 // SavedFloorPlan.portableFloor rebuilds this exact native order. The outer
 // portable feature union is separately sorted; accepting a set here is lossy.
 const floorFeatures=[environmentFeature,'floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
@@ -243,8 +256,9 @@ export function validateTeamDocumentContent(bytes:Buffer,name:string,mime:string
  shape({format:choice(['cinegenius.'+format.kind]),version:choice([1]),requiredFeatures:list(text(100,1),32),document:format.kind==='floorplan'?savedFloor:shotmaker})(envelope);
  const document=row(envelope.document),expected=new Set<string>([baseFeatures[format.kind]]);
  const floors=format.kind==='floorplan'?[document]:rows(document.bases).map(base=>row(base.snapshot));
- for(const floor of floors){expected.add(baseFeatures.floorplan);for(const feature of (floor.requiredFeatures??[]) as string[])expected.add(feature);}
+ for(const floor of floors){expected.add(baseFeatures.floorplan);for(const feature of (floor.requiredFeatures??[]) as string[])expected.add(feature);if(rows(floor.objects).some(objectHasCameraBody))expected.add(cameraBodyFeature);}
  if(format.kind==='shotmaker'){
+  if(rows(document.cameraProfiles).some(profile=>hasCameraBody(profile.defaultSettings))||rows(document.shots).some(shot=>hasCameraBody(shot.cameraSettings))||rows(document.setups).some(setup=>rows(setup.cameras).some(objectHasCameraBody)))expected.add(cameraBodyFeature);
   if(rows(document.cameraProfiles).length)expected.add(shotFeatures.profiles);
   if(rows(document.shots).some(shot=>!absent(shot.simultaneousGroupID)))expected.add(shotFeatures.simultaneous);
   if(rows(document.shots).some(shot=>!absent(shot.movementPath)))expected.add(shotFeatures.movement);

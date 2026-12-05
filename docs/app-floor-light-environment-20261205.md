@@ -2,6 +2,8 @@
 
 Status: isolated preparation on `codex/app-document-features-20261205`, extending capability commit `cc424964d2836962fa6589a98e720355cefb203b`. Not published, migrated, activated or installed. Native rendering, UI and recovery remain owned by the Mac APP task.
 
+A separate [camera-body successor](app-camera-body-validation-20261205.md) now addresses combined camera/environment files. Its native byte evidence and final build remain pending; the completed lighting checkpoint below is preserved as predecessor evidence.
+
 ## Actual compatibility gap and change
 
 The previous server rejected 16 of the 20 native-generated portable/source examples in the environment package; four legacy examples remained accepted. The new validator accepts all 20 original byte sequences without rewriting them. It validates every Shotmaker base, including unused bases, and the actual portable source inside a working document. A valid manifest, matching checksum or capability response never substitutes for the content and current-access checks.
