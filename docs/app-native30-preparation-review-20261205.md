@@ -1,5 +1,7 @@
 # Native30 preparation: independent server readback
 
+Publication update: the reviewed server product is now live as `c5511ab5`; see [actual release evidence and limits](app-native30-server-release-20261205.md). The preparation/no-publication statements below record their earlier checkpoint, not the current server runtime. Native installation remains separate.
+
 Status: signed development archive prepared on the Mac; not installed. The server candidate remains `c81310a28af33cbacab67e04b0d9acf881d9abfb`, unpublished. This report records a read-only check of transferred originals, not a fresh native build, Apple signature verification on Linux, or authorization to publish/install.
 
 All 861 payloads in `native30-preparation-r1` were independently read and matched by size and SHA-256. Archive paths contain no links or traversal. All 538 final source files match map `09c152f2d4695bd1b4e66bbd9eca0ff79df79e543c65707c353f8e5ac535435b`. Against the 531-input Native29 map there are exactly 56 explained changed paths, seven added Core test files, and no removals. The 56 complete prior originals were checked; the two version files differ only by build 29 → 30.

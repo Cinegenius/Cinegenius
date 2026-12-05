@@ -1,5 +1,7 @@
 # Camera body metadata in Team documents
 
+Publication update: the reviewed server product is now live as `c5511ab5`; see [actual release evidence and limits](app-native30-server-release-20261205.md). The preparation/no-publication statements below record their earlier checkpoint, not the current server runtime. Native installation remains separate.
+
 Status: tested, unpublished successor to the lighting preparation `0ff1490274e32fea6bedbabb8dbcb25280f69b10`. The prior commit and its evidence remain unchanged. Native product sources, SQL, flags, production data and installations are outside this change.
 
 ## Reproduced gap

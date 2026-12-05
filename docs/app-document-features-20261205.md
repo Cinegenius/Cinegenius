@@ -1,5 +1,7 @@
 # Optional team document feature discovery
 
+Publication update: the reviewed server product is now live as `c5511ab5`; see [actual release evidence and limits](app-native30-server-release-20261205.md). The preparation/no-publication statements below record their earlier checkpoint, not the current server runtime. Native installation remains separate.
+
 This report preserves the discovery-only checkpoint `cc424964`. The later light-environment and complete Shotmaker lighting validator on the same isolated branch is documented separately in [the successor report](app-floor-light-environment-20261205.md); its additional tags must be assessed against that report’s own native fixtures and build evidence. Neither preparation is published.
 
 Status: prepared separately on `codex/app-document-features-20261205`, based on `363350647110ad0262ff676d64501f11acc79410`. Not published or activated. No migration, environment setting, native source or device change.
