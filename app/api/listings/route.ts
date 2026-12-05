@@ -1,13 +1,14 @@
+import { directorySections, readDirectorySections } from "@/lib/directory-sections";
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { isCurrencyCode } from "@/lib/currency";
 import { legacyPlaceQuery } from "@/lib/places/core";
 import { jobSchedule } from "@/lib/job-metadata";
-import { geographicPage } from "@/lib/browse-geography";
+import { geographicPage, geographicTop, prioritizeGeographically } from "@/lib/browse-geography";
 import { preferredBrowsePlace } from "@/lib/browse-preference-server";
 import { publicMapPoint } from "@/lib/places/public-map-point";
 import { cityWriteFields, placeReadFields, placeSearchFilter } from "@/lib/places/catalog";
 import { placeCitySearchAliases } from "@/lib/places/core";
-import { DEPARTMENTS, deptValues, groupValues, marketplaceCategory, marketplaceSearchCategories } from "@/lib/marketplaceCategories";
+import { DEPARTMENTS, ALL_VALUES, MARKETPLACE_SECTION_ORDER, marketplaceBrowseSection, marketplaceFilterValues, deptValues, groupValues, marketplaceCategory, marketplaceSearchCategories } from "@/lib/marketplaceCategories";
 import { validateMarketplaceOffer } from "@/lib/marketplace-offer";
 import { attemptedApproval, OFFER_MODERATION_COLUMNS } from "@/lib/offer-moderation";
 import { getTranslations, getLocale } from "next-intl/server";
@@ -99,22 +100,27 @@ export async function GET(req: NextRequest) {
   const selected=department?DEPARTMENTS.find(d=>d.id===(marketplaceCategory(department)?.department??department)):null;
   const group=subcategory?DEPARTMENTS.flatMap(d=>d.groups).find(g=>g.id===subcategory):null;
   const text=(req.nextUrl.searchParams.get("q")??"").trim().slice(0,100).replace(/[(),%*\\]/g," ");
-  if(marketplaceOnly&&((department&&!selected)||(subcategory&&(!group||(selected&&!selected.groups.some(g=>g.id===subcategory))))))return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},{status:400});
+  if(marketplaceOnly&&((department&&!selected&&department!=="__other")||(subcategory&&(!group||(selected&&!selected.groups.some(g=>g.id===subcategory))))))return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},{status:400});
   const catalog = await getTranslations("MarketplaceCatalog");
   const sort=req.nextUrl.searchParams.get("sort");
   let preferred = null;
   if (req.nextUrl.searchParams.get("nearby") === "1" && !["country","region","city","cityText"].some(key => req.nextUrl.searchParams.get(key)) && sort !== "price-asc" && sort !== "price-desc") {
     try { preferred = (await preferredBrowsePlace()).place; } catch { /* The ordinary directory remains available. */ }
   }
-  const {data,error,count} = await geographicPage<Record<string, unknown>>((clause, range) => {
-  let query = db.from("privacy_visible_listings").select(LISTING_COLS_PUBLIC,{count:"exact", head: !range}).eq("published",true);
+  const overview = marketplaceOnly && req.nextUrl.searchParams.get("sections") === "1" && !department && !subcategory;
+  const read = (clause: string | null, range: {from:number;to:number} | null, section?: string, exact = true) => {
+  let query = db.from("privacy_visible_listings").select(LISTING_COLS_PUBLIC,{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
+  const selectedDepartment = section ? DEPARTMENTS.find(row => row.id === section) : selected;
+  const other = (section ?? department) === "__other";
   if(currency)query=currency==="EUR"?query.or("metadata->>price_currency.eq.EUR,metadata->>price_currency.is.null"):query.eq("metadata->>price_currency",currency);
   if(marketplaceOnly)query=query.in("type",["prop","vehicle"]);
   else if(type)query=query.eq("type",type);
   if(marketplaceOnly){
-    if(group)query=query.in("category",groupValues(group));
-    else if(selected?.id==='fahrzeuge')query=query.or(`type.eq.vehicle,category.in.(${deptValues(selected).map(value=>JSON.stringify(value)).join(',')})`);
-    else if(selected)query=query.in("category",deptValues(selected));
+    if(other)query=query.eq("type","prop").or(`category.is.null,category.not.in.(${marketplaceFilterValues(ALL_VALUES)})`);
+    else if(group)query=query.in("category",groupValues(group));
+    else if(selectedDepartment?.id==='fahrzeuge')query=query.or(`type.eq.vehicle,category.in.(${deptValues(selectedDepartment).map(value=>JSON.stringify(value)).join(',')})`);
+    else if(selectedDepartment)query=query.in("category",deptValues(selectedDepartment));
+    if(section && section!=="fahrzeuge")query=query.eq("type","prop");
     const offer=req.nextUrl.searchParams.get("offer");
     if(offer==="miete"||offer==="kauf")query=query.or(`metadata->>rental_type.eq.${offer},metadata->>rental_type.eq.beides${offer==='miete'?',metadata->>rental_type.is.null':''}`);
     if(offer==="dienstleistung")query=query.eq("metadata->>rental_type","dienstleistung");
@@ -137,7 +143,27 @@ export async function GET(req: NextRequest) {
   query=sort==='price-asc'||sort==='price-desc'?query.order("price",{ascending:sort==='price-asc'}).order("id"):query.order("created_at",{ascending:false}).order("id");
   if (clause) query = query.or(clause);
   return range ? query.range(range.from, range.to) : query;
-  }, from, to, preferred);
+  };
+  if (overview) {
+    try {
+      // Most filtered catalogues fit in one page. Avoid per-category queries for these.
+      const total = await read(null, {from:0,to:23});
+      if (total.error) throw new Error("directory_sections_unavailable");
+      const sections = (total.count ?? 0) <= 24
+        ? directorySections(prioritizeGeographically((total.data ?? []) as Record<string, unknown>[], preferred), row => marketplaceBrowseSection(row.category, String(row.type)), MARKETPLACE_SECTION_ORDER)
+        : await readDirectorySections(MARKETPLACE_SECTION_ORDER, async (id, size) => {
+          const result = await geographicTop<Record<string, unknown>>((clause, amount) => read(clause, {from:0,to:amount-1}, id, false), size, preferred);
+          if (result.error) throw new Error("directory_sections_unavailable");
+          return result.data;
+        });
+      const priceText=await getTranslations("MarketplaceOffer"),locale=await getLocale();
+      const data = sections.flatMap(section => section.rows.map(listing => ({...listing, browseSection:section.id, ...placeReadFields(String(listing.city??""),listing,locale),...publicMapPoint(listing),priceLabel:listingPriceLabel(Number(listing.price),listing,'/Tag',locale,priceText)})));
+      return privateNoStoreJson({data, count:total.count??0, sections:true});
+    } catch {
+      return privateNoStoreJson({error:(await getTranslations("OfferModeration"))("saveError")},503);
+    }
+  }
+  const {data,error,count} = await geographicPage<Record<string, unknown>>((clause, range) => read(clause, range), from, to, preferred);
   if(error){console.error("[listings GET]",error);return NextResponse.json({error:(await getTranslations("OfferModeration"))("saveError")},{status:503});}
   const priceText=await getTranslations("MarketplaceOffer"),locale=await getLocale();
   return NextResponse.json({data:(data??[]).map((listing:Record<string,unknown>)=>({...listing,...placeReadFields(String(listing.city??""),listing,locale),...publicMapPoint(listing),priceLabel:listingPriceLabel(Number(listing.price),listing,'/Tag',locale,priceText)})),page,limit,count:count??0},{headers:{"Cache-Control":"private, no-store, max-age=0"}});

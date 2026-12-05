@@ -15260,5 +15260,12 @@
       "preview": "{shown} van {total} apps weergegeven"
     },
     "back": "Terug"
+  },
+  "DirectorySections": {
+    "showAll": "Alles bekijken",
+    "showCategory": "Alle aanbiedingen in {category} bekijken",
+    "back": "Terug naar categorieën",
+    "other": "Overige aanbiedingen",
+    "studios": "Studio’s en ateliers"
   }
 }

@@ -15260,5 +15260,12 @@
       "preview": "显示 {total} 个应用中的 {shown} 个"
     },
     "back": "返回"
+  },
+  "DirectorySections": {
+    "showAll": "查看全部",
+    "showCategory": "查看{category}中的全部信息",
+    "back": "返回分类",
+    "other": "其他信息",
+    "studios": "摄影棚与工作室"
   }
 }

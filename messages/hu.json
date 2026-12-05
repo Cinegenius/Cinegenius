@@ -15260,5 +15260,12 @@
       "preview": "{shown} megjelenítve, összesen {total} alkalmazás"
     },
     "back": "Vissza"
+  },
+  "DirectorySections": {
+    "showAll": "Összes",
+    "showCategory": "A(z) {category} kategória összes ajánlata",
+    "back": "Vissza a kategóriákhoz",
+    "other": "További ajánlatok",
+    "studios": "Stúdiók és műtermek"
   }
 }

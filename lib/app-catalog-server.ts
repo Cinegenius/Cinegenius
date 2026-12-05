@@ -1,4 +1,5 @@
 import 'server-only';
+import {directorySections,readDirectorySections} from './directory-sections';
 import {db} from './db';
 import {APP_CATEGORIES,APP_PLATFORMS,APP_PRICING,APP_STATES,appUuid,appIdentities,validateAppContent,type CatalogApp} from './app-catalog';
 import {COUNTRY_CODES} from './places/countries';
@@ -12,6 +13,15 @@ export async function browseApps(filters:Partial<AppFilters>&{id?:string;limit?:
  if(process.env.NODE_ENV==='development'&&process.env.CINEGENIUS_LOCAL_PREVIEW==='1'&&!process.env.SUPABASE_SERVICE_ROLE_KEY)return {rows:[] as CatalogApp[],total:0};
  const {data,error}=await db.rpc('app_catalog_browse',{p:filters});if(error)throw new Error('apps_unavailable');
  return data as {rows:CatalogApp[];total:number};
+}
+/** Filter first, then take a bounded preview of every non-empty category. */
+export async function browseAppDirectory(filters: AppFilters) {
+ const first = await browseApps(filters);
+ if(filters.category || filters.q || filters.page>0)return {...first,sections:null};
+ const sections = first.total<=24
+  ? directorySections(first.rows, row=>row.content.category, APP_CATEGORIES)
+  : await readDirectorySections(APP_CATEGORIES, async(category,limit)=>(await browseApps({...filters,category,page:0,limit})).rows);
+ return {...first,rows:sections.flatMap(section=>section.rows),sections};
 }
 export function appManagePayload(raw:unknown):{action:string;payload:Record<string,unknown>;field?:string}|null {
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||JSON.stringify(raw).length>40000)return null;

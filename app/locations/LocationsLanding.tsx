@@ -18,6 +18,9 @@ import FavoriteButton from "@/components/FavoriteButton";
 import FloatingMapToggle from "@/components/FloatingMapToggle";
 import ListingImage from "@/components/ListingImage";
 import MobileBrowseControls,{ MobileFilterField,MobileFilterSelect,type BrowseChip } from "@/components/MobileBrowseControls";
+import DirectoryCategorySections from "@/components/DirectoryCategorySections";
+import { directorySections } from "@/lib/directory-sections";
+import { locationSectionKey, LOCATION_SECTION_ORDER } from "@/lib/location-directory-sections";
 import DirectoryResults from "@/components/DirectoryResults";
 import DirectoryViewControls, { type DirectoryView } from "@/components/DirectoryViewControls";
 import BrowseSelect from "@/components/BrowseSelect";
@@ -62,6 +65,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const nativeAppearance = useNativeAppAppearance();
   const uiText = useTranslations();
 
+  const sectionText = useTranslations("DirectorySections");
   const locale = useLocale();
   const t = useTranslations("locations");
   const categoryText = useTranslations("menu");
@@ -109,8 +113,10 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const resetFilters = () => { setPlaceRadius(null); setFilters({ ...DEFAULT_LOCATION_LANDING_FILTERS }); setMapBounds(null); clearLocation(); };
   const changePlaces = (next: PlaceFilterValue) => updateFilters({ ...next, ...(next.city ? { cityText: "" } : {}) });
   const categoryLabel = (value: string) => locationCategoryLabel(value, categoryText);
-  const categories = locationLandingCategoryOptions(allLocations, categoryLabel, locale);
+  const categories = locationLandingCategoryOptions(allLocations, categoryLabel, locale, filters.type);
+  const sectionLabel = (id: string) => id === "Studio" ? sectionText("studios") : id === "__other" ? sectionText("other") : categoryLabel(id);
   const geography = useBrowseGeography(filters.sort === "featured" && !filters.country && !filters.region && !filters.city && !filters.cityText && !nearby.coordinates);
+  const awaitingGeography = geography.eligible && geography.enabled && !geography.ready;
   const matching = useMemo(() => prioritizeGeographically(filterLandingLocations(allLocations, filters, value => locationCategoryLabel(value, categoryText), placeRadius,{requireFacts:nativeAppearance}), geography.preferred), [allLocations, filters, categoryText, geography.preferred, placeRadius,nativeAppearance]);
   const mapLocations = useMemo(() => matching.filter(row => !nearby.coordinates || (hasCoordinates(row) && locationDistanceKm(nearby.coordinates, [row.lat, row.lng]) <= radiusKm)), [matching, nearby.coordinates, radiusKm]);
   const mapCounts = useMemo(() => mapResultCounts(mapLocations, mapBounds), [mapLocations, mapBounds]);
@@ -124,6 +130,8 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const urlParams = params.toString();
   const filterKey = JSON.stringify([urlParams, effectiveView === "map" ? nearby.coordinates ? nearbyViewportRevision : mapBounds : null, nearby.coordinates ? nearby.session : null, radiusKm, geography.key, placeRadius]);
   const visibleCount = pagination.filterKey === filterKey ? pagination.visibleCount : 24;
+  const overview = effectiveView === "grid" && !filters.type && !filters.section && !filters.q.trim();
+  const sections = directorySections(filtered, row => locationSectionKey(row.type), LOCATION_SECTION_ORDER);
   const locations = filtered.slice(0, visibleCount);
   useViewUrl(urlParams ? `/locations?${urlParams}` : "/locations");
   const sortOptions = [
@@ -132,6 +140,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   ];
   const activeCurrency = filters.currency || (filters.min || filters.max || filters.sort.startsWith("price-") ? "EUR" : "");
   const chips: BrowseChip[] = [
+    ...(filters.section ? [{id:"section", label:sectionLabel(filters.section), onRemove:() => updateFilters({section:""})}] : []),
     ...(nearby.coordinates ? [{id: "nearby", label: `${t("locateActive")} · ${t("inRadius", {radius: radiusKm})}`, onRemove: () => clearLocation()}] : []),
     ...(activeCurrency ? [{id:"currency", label:activeCurrency, onRemove:()=>updateFilters({currency:"",min:"",max:"",sort:"featured"})}] : []),
     ...(filters.lage ? [{id: "lage", label: t(filters.lage === "Innen" ? "filterInnen" : filters.lage === "Außen" ? "filterAussen" : "filterInnenAussen"), onRemove: () => updateFilters({lage: ""})}] : []),
@@ -170,6 +179,25 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
           <LocationMap locations={mapLocations} visibleCount={mapCounts.visible} labels={{label: uiText("locationMap.label"), results: uiText("directoryMap.mapped", {count: mapCounts.visible}), empty: uiText("directoryMap.empty"), unknownCoordinates: ""}} onBoundsChange={updateMapBounds} activeId={activeId} onHover={setActiveId} userLocation={nearby.coordinates} radiusKm={radiusKm} appliedBounds={mapBounds} onApplyBounds={setMapBounds} />
         </aside><MapResultSummary counts={mapCounts} onShowAll={() => { setMapBounds(null); setViewMode("list"); }} /></div>;
 
+  const renderLocation = (location: LocationCard) => (
+    <article key={location.id} data-id={location.id} className={`directory-entry ${effectiveView === "grid" ? "browse-card" : ""}`}>
+                  <Link href={`/locations/${location.id}`} onMouseEnter={() => setActiveId(location.id)} onMouseLeave={() => setActiveId(null)} onFocus={() => setActiveId(location.id)} onBlur={() => setActiveId(null)} className={`directory-entry-link ${activeId === location.id ? "ring-1 ring-gold" : ""}`}>
+                    <div className="directory-entry-photo">
+                      {location.image ? <ListingImage src={location.image} alt="" fill mediaSize="thumbnail"
+                        sizes={overview ? "(min-width: 768px) 33vw, 50vw" : effectiveView === "grid" ? "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
+                        className="object-cover" style={location.focalPoint ? { objectPosition: `${location.focalPoint.x}% ${location.focalPoint.y}%` } : undefined} />
+                        : <div className="flex h-full items-center justify-center text-text-muted"><MapPin size={24} aria-hidden="true" /></div>}
+                    </div>
+                    <div className="directory-entry-body">
+                      <h3 className="directory-entry-title" title={location.title}><TranslatedText kind="listing" id={location.id} field="title">{location.title}</TranslatedText></h3>
+                      {location.city && <p className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={location.city}>{location.city}</span></p>}
+                      <p className="directory-entry-price">{location.priceLabel}</p>
+                    </div>
+                  </Link>
+                  <FavoriteButton listingId={location.id} listingType="location" listingTitle={location.title} listingCity={location.city} listingPrice={location.price} listingImage={location.image} className="directory-entry-favorite" />
+                </article>
+  );
+
   return (
     <DirectoryPage area="locations">
       <PageHeader
@@ -188,7 +216,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
         query={filters.q} onQueryChange={value => updateFilters({ q: value })} searchPlaceholder={t("searchPlaceholder")}
         sortValue={filters.sort} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); updateFilters({ sort: value }); }}
         categoryLabel={t("categoryLabel")} allCategoryLabel={t("allLocations")} categories={categories}
-        categoryValue={filters.type} onCategoryChange={value => updateFilters({ type: value })}
+        categoryValue={filters.type} onCategoryChange={value => updateFilters({ type: value, section: "" })}
         viewControls={viewControls}
         resultCount={mapLocations.length} resultSummary={t("results", { count: mapLocations.length })} filterCount={chips.length + (filters.q ? 1 : 0)} chips={chips}
         onReset={resetFilters} resetLabel={t("resetFilters")} showResultsLabel={t("showResults", { count: mapLocations.length })}
@@ -205,7 +233,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
 
       <div id="locations-discover" ref={resultsRef} className="site-container mobile-bottom-nav-clear scroll-mt-24 space-y-10 py-6 sm:space-y-10">
 
-        <DirectoryResults view={effectiveView} map={mapPanel}>
+        {awaitingGeography ? <div role="status" className="min-h-96 py-6 text-sm text-text-muted">{uiText("common.loading")}</div> : <DirectoryResults view={effectiveView} map={mapPanel}>
         {(allLocations.length === 0 ? (
           <div className="px-4 py-16 text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-bg-elevated"><MapPin size={24} aria-hidden="true" className="text-text-muted" /></div>
@@ -215,32 +243,16 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
           </div>
         ) : (
           <section aria-label={t("landingDiscover")} className="min-w-0">
-            {filtered.length === 0 ? <EmptyState icon={MapPin} title={t("emptyTitleFiltered")} description={t("emptyDescFiltered")} action={{ label: t("emptyActionReset"), onClick: resetFilters }} /> : <div className={effectiveView === "grid" ? "directory-cards" : "directory-list"}>
-              {locations.map(location => (
-                <article key={location.id} data-id={location.id} className={`directory-entry ${effectiveView === "grid" ? "browse-card" : ""}`}>
-                  <Link href={`/locations/${location.id}`} onMouseEnter={() => setActiveId(location.id)} onMouseLeave={() => setActiveId(null)} onFocus={() => setActiveId(location.id)} onBlur={() => setActiveId(null)} className={`directory-entry-link ${activeId === location.id ? "ring-1 ring-gold" : ""}`}>
-                    <div className="directory-entry-photo">
-                      {location.image ? <ListingImage src={location.image} alt="" fill mediaSize="thumbnail"
-                        sizes={effectiveView === "grid" ? "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
-                        className="object-cover" style={location.focalPoint ? { objectPosition: `${location.focalPoint.x}% ${location.focalPoint.y}%` } : undefined} />
-                        : <div className="flex h-full items-center justify-center text-text-muted"><MapPin size={24} aria-hidden="true" /></div>}
-                    </div>
-                    <div className="directory-entry-body">
-                      <h3 className="directory-entry-title" title={location.title}><TranslatedText kind="listing" id={location.id} field="title">{location.title}</TranslatedText></h3>
-                      {location.city && <p className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={location.city}>{location.city}</span></p>}
-                      <p className="directory-entry-price">{location.priceLabel}</p>
-                    </div>
-                  </Link>
-                  <FavoriteButton listingId={location.id} listingType="location" listingTitle={location.title} listingCity={location.city} listingPrice={location.price} listingImage={location.image} className="directory-entry-favorite" />
-                </article>
-              ))}
+            {(filters.type || filters.section) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {updateFilters({type:"",section:"",q:""});setViewMode("grid");}}>{sectionText("back")}</button>}
+            {filtered.length === 0 ? <EmptyState icon={MapPin} title={t("emptyTitleFiltered")} description={t("emptyDescFiltered")} action={{ label: t("emptyActionReset"), onClick: resetFilters }} /> : overview ? <DirectoryCategorySections sections={sections} label={sectionLabel} onSelect={section => {updateFilters({section,type:""});resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderLocation} /> : <div className={effectiveView === "grid" ? "directory-cards" : "directory-list"}>
+              {locations.map(renderLocation)}
             </div>}
-            {filtered.length > locations.length && (
+            {!overview && filtered.length > locations.length && (
               <div className="mt-6 text-center"><button type="button" onClick={() => setPagination({ filterKey, visibleCount: visibleCount + 24 })} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-bg-elevated px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-gold/50 hover:text-gold">{t("landingMore")}<ChevronDown size={14} aria-hidden="true" /></button></div>
             )}
           </section>
         ))}
-        </DirectoryResults>
+        </DirectoryResults>}
 
         {allLocations.length > 0 && (
           <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-bg-elevated p-6 sm:flex-row sm:items-center sm:p-8">

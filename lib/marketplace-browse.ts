@@ -1,4 +1,4 @@
-import { DEPARTMENTS, marketplaceCategory } from "./marketplaceCategories";
+import { DEPARTMENTS, marketplaceCategory, marketplaceBrowseSection } from "./marketplaceCategories";
 
 export const MARKETPLACE_PAGE_SIZE = 24;
 export type MarketplaceSort = "featured" | "price-asc" | "price-desc";
@@ -9,7 +9,7 @@ export function marketplaceCategorySelection(department: string | null, subcateg
   const parent = marketplaceCategory(department)?.department ?? department;
   const child = marketplaceCategory(subcategory);
   const childId = child?.subcategory ?? "";
-  const departmentId = DEPARTMENTS.some(row => row.id === parent) ? parent : childId ? child?.department : null;
+  const departmentId = (parent === "__other" || DEPARTMENTS.some(row => row.id === parent)) ? parent : childId ? child?.department : null;
   return {
     department: departmentId ?? null,
     subcategory: childId && child?.department === departmentId ? childId : "",
@@ -54,4 +54,9 @@ export function marketplaceCardData(row: Record<string, unknown>) {
     focalPoint: focal && typeof focal === "object" && typeof (focal as { x?: unknown }).x === "number" && typeof (focal as { y?: unknown }).y === "number" ? focal as { x: number; y: number } : null,
     meta, ownerId: typeof row.user_id === "string" ? row.user_id : undefined,
   };
+}
+
+/** Vehicle type takes precedence over inconsistent old category labels. */
+export function marketplaceSectionKey(row: {type?: string; category: string}): string {
+  return marketplaceBrowseSection(row.category, row.type);
 }

@@ -15260,5 +15260,12 @@
       "preview": "{shown} von {total} Apps in dieser Vorschau"
     },
     "back": "Zurück"
+  },
+  "DirectorySections": {
+    "showAll": "Alle ansehen",
+    "showCategory": "Alle Angebote in {category} ansehen",
+    "back": "Zur Kategorienübersicht",
+    "other": "Weitere Angebote",
+    "studios": "Studios & Ateliers"
   }
 }

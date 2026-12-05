@@ -15260,5 +15260,12 @@
       "preview": "Showing {shown} of {total} apps"
     },
     "back": "Back"
+  },
+  "DirectorySections": {
+    "showAll": "View all",
+    "showCategory": "View all listings in {category}",
+    "back": "Back to categories",
+    "other": "More listings",
+    "studios": "Studios & creative spaces"
   }
 }

@@ -1,3 +1,4 @@
+import { locationSectionKey } from "./location-directory-sections";
 import { locationCategoryMatches } from "./medical-offer-catalog";
 import { LOCATION_CATEGORIES } from "./location-categories";
 import { isCurrencyCode, listingCurrency } from "./currency";
@@ -7,7 +8,7 @@ import { matchesBrowsePlace, type BrowseRadius } from "./browse-radius";
 
 export type LocationLandingFilters = LocationDetailFilters & {
   q: string; cityText: string; country: string; region: string; city: string;
-  type: string; currency?: string; min: string; max: string; sort: string;
+  type: string; section?: string; currency?: string; min: string; max: string; sort: string;
   lage: string; power: string; instant: string; verified: string;
 };
 
@@ -15,7 +16,7 @@ export const DEFAULT_LOCATION_LANDING_FILTERS: LocationLandingFilters = Object.f
   q: "", cityText: "", country: "", region: "", city: "", type: "", min: "", max: "", sort: "featured", lage: "", power: "", instant: "", verified: "",
 });
 
-const PARAMS = ["q", "cityText", "country", "region", "city", "type", "currency", "min", "max", "sort", "lage", "power", "instant", "verified", ...LOCATION_DETAIL_PARAMS] as const;
+const PARAMS = ["q", "cityText", "country", "region", "city", "type", "section", "currency", "min", "max", "sort", "lage", "power", "instant", "verified", ...LOCATION_DETAIL_PARAMS] as const;
 const SORTS = new Set(["featured", "price-asc", "price-desc", "rating"]);
 const KNOWN_TYPES = LOCATION_CATEGORIES.map(category => category.value);
 const textKey = (value: string) => value.normalize("NFKC").toLowerCase();
@@ -56,7 +57,7 @@ export function readLocationLandingFilters(params: Record<string, string | strin
     q: text(params.q, 200), cityText: text(params.cityText, 120),
     country: identifier(params.country), region: identifier(params.region), city: identifier(params.city),
     ...(isCurrencyCode(first(params.currency)) ? {currency:first(params.currency)} : {}),
-    type: category(params.type), min: price(params.min), max: price(params.max),
+    type: category(params.type), ...(identifier(params.section) ? {section: locationSectionKey(identifier(params.section))} : {}), min: price(params.min), max: price(params.max),
     sort: SORTS.has(sort) ? sort : "featured",
     lage: ["Innen", "Außen", "Innen & Außen"].includes(first(params.lage)) ? first(params.lage) : "",
     power: first(params.power) === "1" ? "1" : "",
@@ -84,6 +85,7 @@ export function filterLandingLocations<T extends FilterableLocation>(rows: T[], 
   const f = readLocationLandingFilters(filters), query = textKey(f.q), categoryKey = textKey(f.type);
   const currency = f.currency || (f.min || f.max || f.sort.startsWith("price-") ? "EUR" : "");
   const result = rows.filter(row => {
+    if (f.section && locationSectionKey(row.type) !== f.section) return false;
     if (!matchesLocationDetails(row.metadata, f)) return false;
     if (currency && listingCurrency(row.metadata) !== currency) return false;
     if (!matchesBrowsePlace(row, f, radius)) return false;

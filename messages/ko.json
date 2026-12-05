@@ -15260,5 +15260,12 @@
       "preview": "앱 {total}개 중 {shown}개 표시"
     },
     "back": "뒤로"
+  },
+  "DirectorySections": {
+    "showAll": "모두 보기",
+    "showCategory": "{category}의 모든 목록 보기",
+    "back": "카테고리로 돌아가기",
+    "other": "기타 목록",
+    "studios": "스튜디오 및 작업실"
   }
 }

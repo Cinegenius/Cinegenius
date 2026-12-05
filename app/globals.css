@@ -1412,3 +1412,27 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) dialog.team-delete-dialog {
   --cg-app-material-fill:var(--cg-app-material-solid);
 }
+
+/* Category previews on directory main pages. The shared backdrop stays visible. */
+.directory-category-sections { display: grid; gap: 2.25rem; }
+.directory-category-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+.directory-category-heading h2 { min-width: 0; padding-inline-start: .75rem; border-inline-start: 3px solid var(--color-gold); font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.directory-category-heading button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; flex-shrink: 0; min-height: 44px; padding-inline: .4rem; color: var(--color-gold); font-size: .8rem; }
+.directory-category-heading button:hover { text-decoration: underline; text-underline-offset: .25rem; }
+.directory-category-section .directory-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.directory-category-section .directory-entry-photo { height: 88px; aspect-ratio: auto; }
+@media (max-width: 767px) { .directory-category-section .directory-cards > :nth-child(n+3) { display: none; } }
+@media (min-width: 768px) {
+  .directory-category-sections { gap: 2.75rem; }
+  .directory-category-heading h2 { font-size: 1.65rem; }
+  .directory-category-section .directory-entry-photo { height: 120px; }
+  .directory-category-heading button { font-size: .9rem; }
+  .directory-category-section .directory-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .directory-app-preview > div:first-child { flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .5rem; }
+  .directory-app-preview > div:first-child > div:nth-child(2) { flex-basis: 100%; order: 2; }
+  .directory-app-preview h3 { font-size: 1rem; }
+  .directory-app-preview > div:last-child > span { max-width: 100%; }
+}

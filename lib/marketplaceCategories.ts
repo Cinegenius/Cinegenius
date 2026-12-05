@@ -432,6 +432,7 @@ export function localizedMarketplaceDepartments(t:(key:string)=>string):Marketpl
 export function marketplaceMatches(category:unknown,department:string|null,subcategory:string|null=null,type?:string) {
  if(type&&type!=='prop'&&type!=='vehicle')return false;
  const resolved=marketplaceCategory(category);
+ if(department==='__other')return marketplaceBrowseSection(category,type)==='__other';
  if(department==='fahrzeuge'&&!subcategory)return type==='vehicle'||resolved?.department==='fahrzeuge';
  return (!department || resolved?.department===department) && (!subcategory || resolved?.subcategory===subcategory);
 }
@@ -631,4 +632,16 @@ export function marketplaceSearchCategories(query:string,t?:(key:string)=>string
  // Every word must be covered by the same category's aliases or parent/child labels.
  const sets=words.map(candidates);
  return [...sets[0]].filter(value=>sets.every(set=>set.has(value)));
+}
+
+export const MARKETPLACE_SECTION_ORDER = [...new Set(["kamera", "licht", "grip", "ton", "stunts", "requisiten", "fahrzeuge", ...DEPARTMENTS.map(row => row.id), "__other"])];
+
+const browseDepartmentsByValue = new Map(DEPARTMENTS.flatMap(department => deptValues(department).map(value => [value, department.id] as const)));
+/** Match the public database's exact category predicates. Unsupported legacy spellings remain discoverable under Other. */
+export function marketplaceBrowseSection(category: unknown, type?: string): string {
+  return type === "vehicle" ? "fahrzeuge" : typeof category === "string" ? browseDepartmentsByValue.get(category) ?? "__other" : "__other";
+}
+/** Quote only PostgREST delimiters, keeping the fallback URL below proxy request-line limits. */
+export function marketplaceFilterValues(values: readonly string[]): string {
+  return values.map(value => /[(),."\\]/.test(value) ? JSON.stringify(value) : value).join(",");
 }

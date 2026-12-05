@@ -15260,5 +15260,12 @@
       "preview": "Visar {shown} av {total} appar"
     },
     "back": "Tillbaka"
+  },
+  "DirectorySections": {
+    "showAll": "Visa alla",
+    "showCategory": "Visa alla annonser i {category}",
+    "back": "Tillbaka till kategorier",
+    "other": "Övriga annonser",
+    "studios": "Studior och ateljéer"
   }
 }

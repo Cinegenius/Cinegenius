@@ -15260,5 +15260,12 @@
       "preview": "Wyświetlono {shown} z {total} aplikacji"
     },
     "back": "Wstecz"
+  },
+  "DirectorySections": {
+    "showAll": "Zobacz wszystkie",
+    "showCategory": "Zobacz wszystkie oferty w kategorii {category}",
+    "back": "Powrót do kategorii",
+    "other": "Pozostałe oferty",
+    "studios": "Studia i pracownie"
   }
 }

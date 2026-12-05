@@ -15260,5 +15260,12 @@
       "preview": "{total}件中{shown}件を表示"
     },
     "back": "戻る"
+  },
+  "DirectorySections": {
+    "showAll": "すべて見る",
+    "showCategory": "「{category}」の掲載をすべて見る",
+    "back": "カテゴリー一覧へ",
+    "other": "その他の掲載",
+    "studios": "スタジオ・アトリエ"
   }
 }

@@ -15260,5 +15260,12 @@
       "preview": "{shown} apps affichées sur {total}"
     },
     "back": "Retour"
+  },
+  "DirectorySections": {
+    "showAll": "Tout voir",
+    "showCategory": "Voir toutes les annonces : {category}",
+    "back": "Retour aux catégories",
+    "other": "Autres annonces",
+    "studios": "Studios et ateliers"
   }
 }

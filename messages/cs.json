@@ -15260,5 +15260,12 @@
       "preview": "Zobrazeno {shown} z {total} aplikací"
     },
     "back": "Zpět"
+  },
+  "DirectorySections": {
+    "showAll": "Zobrazit vše",
+    "showCategory": "Zobrazit všechny nabídky v kategorii {category}",
+    "back": "Zpět na kategorie",
+    "other": "Další nabídky",
+    "studios": "Studia a ateliéry"
   }
 }
