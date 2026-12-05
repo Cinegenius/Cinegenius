@@ -1,3 +1,7 @@
+## Optionale Teamdatei-Fähigkeiten · 5. Dezember 2026 · nur vorbereitet
+
+Auf separater APP-Branch ist eine lesende, an aktuelles Konto/Team gebundene Dateifähigkeitsabfrage vorbereitet. Sie nennt ausschließlich die bereits verstandenen 12 Grundriss- und 16 Shotmaker-Tags; die geplante Licht-/Umgebungserweiterung ist noch nicht enthalten. Alte Dateiverträge und Wiederaufnahmewege bleiben erhalten. 89 gezielte Fälle, 22 Designprüfungen, 17 Sprachkataloge, ESLint und vollständiger Next-/TypeScript-Bau mit 2369 unveränderten Eingaben bestanden. Kein Livegang, Schema-/Flagwechsel oder nativer Build; echte Anmeldung und Gerätebedienung separat. [Vertrag und Prüfgrenzen](app-document-features-20261205.md).
+
 ## Apps im Profil · 5. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell live“ veröffentlicht: Runtime `84693406` / Deployment `dpl_Hw4RCaz1CvehkD4UZAarkkT47VzQ`, www/apex von cinegenius.co öffentlich geprüft am 05.12.2026, 10:02 Uhr MEZ. Freigegebene Apps erscheinen im bewusst gewählten Personen- oder Firmenprofil; alternativ nur Appkatalog. Ein Konto genügt, kein Crew-Pflichtprofil. Bestehende Einträge werden nicht automatisch zugeordnet. Kompakte sechs Karten mit Gesamtzahl; vorhandene persönliche Sichtbarkeit, aktuelle Firmenrechte und ursprüngliche Medienzuordnung erhalten.

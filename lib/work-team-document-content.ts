@@ -133,6 +133,17 @@ const editor=shape({templates:list(template,2),sun:maybe(sun),trueNorthDegrees:m
  if(!absent(v.sun)){const s=row(v.sun);if(!absent(s.sketchAnchor))requireValue(group&&id(row(s.sketchAnchor).sketchGroupID)===id(group.id));}
 });
 const floorFeatures=['floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
+const baseFeatures={floorplan:'floorplan-v1',shotmaker:'shotmaker-v1'} as const;
+const shotFeatures={profiles:'camera-profiles-v1',simultaneous:'simultaneous-shots-v1',movement:'movement-paths-v1'} as const;
+
+/** Advertise only features understood by this byte validator, never planned native features. */
+export function teamDocumentFeatureFormats() {
+ const floor=[baseFeatures.floorplan,...floorFeatures];
+ return [
+  {kind:'floorplan' as const,formatVersion:1 as const,features:[...floor].sort()},
+  {kind:'shotmaker' as const,formatVersion:1 as const,features:[...floor,baseFeatures.shotmaker,...Object.values(shotFeatures)].sort()},
+ ];
+}
 const savedFloor:Check=shape({schemaVersion:integer(1,6),requiredFeatures:maybe(list(choice(floorFeatures),floorFeatures.length)),id:uuid,createdAt:num(),name:text(100,1),localProject:text(100),plan:floor,capturedRoomData:maybe(value=>{data(value,32_000_000);}),locationType:maybe(choice(catalog.PlanLocationType)),documentDetails:maybe(details),revision:maybe(integer(0)),objects:maybe(list(planObject,200)),rotationDegrees:maybe(angle),editorState:maybe(editor)},v=>{
  const objects=rows(v.objects),ids=unique(objects),state=absent(v.editorState)?{}:row(v.editorState),group=absent(state.sketchGroup)?null:row(state.sketchGroup),expected=new Set<string>();
  if(Number(v.schemaVersion)>1)requireValue(!absent(v.revision)&&!absent(v.objects));else requireValue(objects.length===0);
@@ -176,13 +187,13 @@ export function validateTeamDocumentContent(bytes:Buffer,name:string,mime:string
  const format=teamDocumentFormat(name,mime)??fail();if(bytes.length>format.maxBytes)fail();
  const envelope=row(parseTeamDocumentJSON(bytes));
  shape({format:choice(['cinegenius.'+format.kind]),version:choice([1]),requiredFeatures:list(text(100,1),32),document:format.kind==='floorplan'?savedFloor:shotmaker})(envelope);
- const document=row(envelope.document),expected=new Set<string>([format.kind==='floorplan'?'floorplan-v1':'shotmaker-v1']);
+ const document=row(envelope.document),expected=new Set<string>([baseFeatures[format.kind]]);
  const floors=format.kind==='floorplan'?[document]:rows(document.bases).map(base=>row(base.snapshot));
- for(const floor of floors){expected.add('floorplan-v1');for(const feature of (floor.requiredFeatures??[]) as string[])expected.add(feature);}
+ for(const floor of floors){expected.add(baseFeatures.floorplan);for(const feature of (floor.requiredFeatures??[]) as string[])expected.add(feature);}
  if(format.kind==='shotmaker'){
-  if(rows(document.cameraProfiles).length)expected.add('camera-profiles-v1');
-  if(rows(document.shots).some(shot=>!absent(shot.simultaneousGroupID)))expected.add('simultaneous-shots-v1');
-  if(rows(document.shots).some(shot=>!absent(shot.movementPath)))expected.add('movement-paths-v1');
+  if(rows(document.cameraProfiles).length)expected.add(shotFeatures.profiles);
+  if(rows(document.shots).some(shot=>!absent(shot.simultaneousGroupID)))expected.add(shotFeatures.simultaneous);
+  if(rows(document.shots).some(shot=>!absent(shot.movementPath)))expected.add(shotFeatures.movement);
  }
  requireValue(JSON.stringify(envelope.requiredFeatures)===JSON.stringify([...expected].sort()));
  return {kind:format.kind,formatVersion:1 as const};
