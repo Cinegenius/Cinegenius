@@ -1,3 +1,7 @@
+## Native31 · 5. Dezember 2026 · finale Nachlese abgeschlossen, noch nicht installiert
+
+431 Paketdateien plus drei nachgelieferte Originalbelege unabhängig gebunden; 541 vollständige Quellen und 18 exakte Rekonstruktionen geprüft. SDK5 und tatsächliches signiertes Mac-Archiv samt separatem Verifizierer belegt. Core-/Wirequellen unverändert, ausschließlich Canvas-Nachfolger gegenüber vorheriger Wire-Nachlese. 3361 tatsächliche Catalyst-Prüfzeilen enthalten 3191 Unterfälle; ergänzende iOS-Simulatorbelege 84/9 separat. Keine neue Matrix, Apple-Kryptografie auf Linux, Veröffentlichung oder Geräteaktion; installiert bleibt laut Mac Version30. [Nachweise und genaue Grenzen](app-native31-final-readback-20261205.md).
+
 ## Native31 auf aktuellem Webstand · 5. Dezember 2026 · Integration vorbereitet
 
 Gezielter Port von `de544f09` auf `e13daf1f` (veröffentlichte Runtime `02408efb`): 101 übernommene Dateien bytegleich, alle 38 Dateien des Kategorienpakets vollständig erhalten. 177 gezielte Fälle, 22 Designfälle, 17 Sprachkataloge und vollständiger Next-/TypeScript-Bau bestanden (262,994 Sekunden, 2702 unveränderte Eingaben). Kandidat 15/22 Fähigkeiten; live weiterhin 14/21. Keine Main-/Remote-Änderung, Veröffentlichung, SQL, Flags, Retention oder Geräteaktion; kein neuer Companion/Erwartungsvertrag. Finaler nativer Archiv-/Signatur-/UI-Abschluss bleibt separat. [Integration und Prüfgrenzen](app-native31-integration-20261205.md).

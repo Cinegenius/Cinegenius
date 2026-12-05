@@ -1,0 +1,21 @@
+# Native31 final package: independent server readback
+
+This is a source, original-result and provenance readback. No Swift compiler, Apple cryptographic operation, browser matrix, physical device command, deployment or production write was performed here.
+
+All431 public payloads and all433 exact archive members match the manifest and transferred archive. All538 retained Native30 source files were rehashed; all541 current files were verified. All18 immutable-line patches reconstruct the exact current bytes from15 genuine old counterparts and three additions. Compared with the previously read WireR3 target, only PlanEditorCanvas.swift differs; all63 Core inputs remain identical. Existing Core372 and Wire84/Old30 originals stay independently bound rather than rerun.
+
+The final Canvas correction changes temporary control placement, captions and prepared hit candidates. Draw and hit selection use the same bounded control-layout helper. The original world geometry and gesture calculations are retained; body precedence and focal controls remain accounted for. The current R3-to-R4 diff, surrounding draw/hit code and the independent source review were read. Two supplied synthetic rasters were inspected: actual-thin-calibrated-1024.png and other-body-ffalse-behindfalse.png. They show the tested controls in the visible area. This is not a physical-device or performance acceptance.
+
+All40 Unit4 compiler inputs and65 declared harness files,51 source bindings and15 exact extracted chunks plus the complete128271-byte Canvas prefix were verified. Main3361 passing rows contain the exact3191-row nested suffix at offset170; these counts overlap. All51 main and14 nested artifact files match. The193 supplied public observation pins and the separately declared executable metadata pin are bound distinctly; executable bytes were not exported. The exact19 requested handle names match their actual passing rows. Initial alternate-name interpretation and its explicit correction/closeout remain preserved.
+
+The actual iOS simulator supplement binds84 generated representations and nine observed portable outcomes to its unchanged generator and source inputs. All15 recorded steps have exit0, including shutdown of its own newly created simulator. This is recorded simulator codec execution, not a new Linux execution, old30-on-iOS run, complete app GUI test or physical phone acceptance.
+
+The actual full SDK5 result is exit0/305.951 seconds with unchanged541 inputs. The Development archive exit0, successful archive log, source map/preparation/functional closeout, archive runner and separate Mac verifier originals agree. The92 bundle pins,12 catalog source pins, four Chrome pins, binary and provisioning-profile identifiers are consistent. The actual executable/profile bytes are deliberately absent here. The server therefore binds the original Mac signature result; it does not independently verify Apple cryptography or claim to have rehashed the full signed bundle.
+
+All177 functional source-binding entries (63Core,33callback,30wire,51Unit4) match current whole-source or exact-product-chunk hashes; this count includes overlapping source references. The three previously missing public reference originals were supplied separately under manifest e3d16a3bd3b9ed7150c4783bd5a136c4ded1a9250f88fae5b35854c40fa74f8d. Their actual callback receipt, compiled four-chunk UI input and derived wire observation now match the functional closeout exactly; every recorded assertion for all four proof families passed this readback. No additional native execution or matrix occurred. No requested reference remains missing.
+
+The initial local reader stopped because generated manifest entries do not carry originalPath. That reader assumption was corrected while preserving its script and stop note; original package and product bytes were unchanged. No pass receipt existed for the stopped attempt.
+
+Native31 remains prepared, not installed or released. Server integration4e6a7139 is separate and retains published Web02408efb/e13daf1f. No new companion or installation authorization is produced here.
+
+Final receipt: `/srv/cinegenius/handoffs/20261205-sketch-openings/server-final-native-review-r1/receipt.safe.json`, SHA256 `a95b6c10050bcd799fdc528ee867ee460df48a840ef77a4b88ceaa96655d423e`. The original package and reference addon remain unchanged.
