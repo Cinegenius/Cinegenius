@@ -20,6 +20,8 @@ const args = process.argv.slice(2);
 if (args.length === 1 && ["--help", "-h"].includes(args[0])) {
   console.log(`Usage:
   npm run deploy:production             Publish a new production build normally.
+  npm run deploy:production -- --fresh  Publish with a fresh build, without reusing
+                                      the provider build cache.
   npm run deploy:production -- --stage  Build with production configuration,
                                       without assigning production domains;
                                       listing freshness worker disabled.
@@ -27,7 +29,7 @@ if (args.length === 1 && ["--help", "-h"].includes(args[0])) {
                                       Prepare the eight approved language drafts
                                       using the existing build-only AI access.
 
-Both modes require clean main at origin/main and the established CineGenius project.
+All modes require clean main at origin/main and the established CineGenius project.
 After staged checks, run the normal command again to build with the ordinary
 production configuration. Never promote or alias the worker-disabled staged build.
 No other arguments are accepted.`);
@@ -35,7 +37,8 @@ No other arguments are accepted.`);
 }
 const prepareLocales = args.length === 2 && args[0] === "--stage" && args[1] === "--prepare-locales";
 const stage = (args.length === 1 && args[0] === "--stage") || prepareLocales;
-if (args.length && !stage) fail("unsupported arguments; use --help for the two supported release modes");
+const fresh = args.length === 1 && args[0] === "--fresh";
+if (args.length && !stage && !fresh) fail("unsupported arguments; use --help for supported release modes");
 
 const branch = git("branch", "--show-current");
 if (branch !== "main") fail(`expected branch main, found ${branch || "detached HEAD"}`);
@@ -80,4 +83,6 @@ const deployArgs = ["vercel", "deploy", "--prod", "--yes", "--logs",
   "--build-env", "VERCEL_BUILD_SYSTEM_REPORT=1"];
 if (stage) deployArgs.push("--skip-domain", "--env", "LISTING_FRESHNESS_ENABLED=false", "--env", "PROFILE_ART_WORKER_ENABLED=false");
 if (prepareLocales) deployArgs.push("--build-env", "CG_PREPARE_LOCALES=1");
+// Explicit one-off cache recovery; every existing release gate still runs.
+if (fresh) deployArgs.push("--force");
 execFileSync("npx", deployArgs, { stdio: "inherit" });
