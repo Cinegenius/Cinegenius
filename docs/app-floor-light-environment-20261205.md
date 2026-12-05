@@ -2,7 +2,7 @@
 
 Status: isolated preparation on `codex/app-document-features-20261205`, extending capability commit `cc424964d2836962fa6589a98e720355cefb203b`. Not published, migrated, activated or installed. Native rendering, UI and recovery remain owned by the Mac APP task.
 
-A separate [camera-body successor](app-camera-body-validation-20261205.md) now addresses combined camera/environment files. Its native byte evidence and final build remain pending; the completed lighting checkpoint below is preserved as predecessor evidence.
+A separate [camera-body successor](app-camera-body-validation-20261205.md) now addresses combined camera/environment files. Its native byte evidence now matches, and its final build is tracked separately; the completed lighting checkpoint below is preserved as predecessor evidence.
 
 ## Actual compatibility gap and change
 

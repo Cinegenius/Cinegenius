@@ -1,6 +1,6 @@
-## Kameramodelle in Teamdateien · 5. Dezember 2026 · getrennter Nachfolger
+## Kameramodelle in Teamdateien · 5. Dezember 2026 · geprüft, unveröffentlicht
 
-Die bisherige Serverprüfung verwirft ein gewähltes Kameramodell. Der enge Nachfolger validiert die vier Body-Felder, elf Typen und 26 exakt gebundene Katalogeinträge sowie eigene Modelle. Alle Grundrissbasen, Setup-Kameras, Shotangaben und Profilvorgaben werden geprüft; Optik/Sensor/Bildwinkel bleiben unverändert. 274 gezielte Fälle einschließlich 42 neuer synthetischer Bodyfälle und 38 nativer Rig-/Workingfälle und ESLint bestanden. Native Body-Originale, Randfälle der Katalog-ID und abschließender Folgebau stehen aus; Discovery bleibt deshalb bei 13/20 Tags ohne Kamerabody-Ankündigung. Keine native Änderung, SQL, Flags, Veröffentlichung oder Installation. [Vertrag und Grenzen](docs/app-camera-body-validation-20261205.md).
+Die Serverprüfung erhält gewählte Kameramodelle gemeinsam mit Grundriss- und Lichtdaten. Vier geschlossene Body-Felder, elf Typen und 26 exakte Katalogeinträge sowie eigene Modelle; alle Basen/Setup-Kameras/Shotangaben/Profilvorgaben werden geprüft, Optik/Sensor/Bildwinkel bleiben unverändert. 184 native Paketdateien und 60 Quellbindungen geprüft; alle 80 portablen Body-Ergebnisse stimmen überein. 368 gezielte Fälle, ESLint und 22 Designfälle bestanden. Discovery nennt erst jetzt 14/21 Tags einschließlich Kamerabody; vollständiger Next-/TypeScript-Folgebau mit 2616 unveränderten Eingaben und 17 Sprachkatalogen bestanden. Keine native Änderung, SQL, Flags, Veröffentlichung oder Installation. [Vertrag und Grenzen](docs/app-camera-body-validation-20261205.md).
 
 ## Grundriss-Lichtdaten · 5. Dezember 2026 · isolierte Vorbereitung
 

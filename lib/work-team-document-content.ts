@@ -180,7 +180,7 @@ const shotFeatures={profiles:'camera-profiles-v1',simultaneous:'simultaneous-sho
 
 /** Advertise only features understood by this byte validator, never planned native features. */
 export function teamDocumentFeatureFormats() {
- const floor=[baseFeatures.floorplan,...floorFeatures];
+ const floor=[baseFeatures.floorplan,...floorFeatures,cameraBodyFeature];
  return [
   {kind:'floorplan' as const,formatVersion:1 as const,features:[...floor].sort()},
   {kind:'shotmaker' as const,formatVersion:1 as const,features:[...floor,baseFeatures.shotmaker,...Object.values(shotFeatures)].sort()},
