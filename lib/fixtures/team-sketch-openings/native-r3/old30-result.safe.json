@@ -1,0 +1,592 @@
+{
+  "acceptedLegacy" : 8,
+  "allPassed" : true,
+  "discovery15And22Parsed" : true,
+  "manifestSHA256" : "c89a6f9f08c68fb4574203da3fa7cae0a2fb89cf4e3d6cd07a724fe6afa55165",
+  "observedAtUTC" : "2026-12-05T20:38:54Z",
+  "old30SourceBindingsSHA256" : "d6a5fa08ce5f47966b115585ea758099e3904346e26a722dd07c99173e235a45",
+  "reader" : "archived-installed30-Core-and-original-working-wrapper",
+  "rejectedNew" : 76,
+  "results" : [
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-window.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-window.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/c5a2a9ba-de00-828c-a5d7-6cd391482d58.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-door.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-door.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/54e6fabd-88a0-8d1f-8855-c13e13ee6bcb.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-door.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-double-door.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-double-door.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/3a736605-9bad-8054-9765-b2dce9961f59.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-double-door.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-sliding-door.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-sliding-door.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/c647826c-7e06-81ad-8be0-c856301450c4.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-sliding-door.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-opening.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-opening.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/be63aaa8-b198-8e65-abf9-37129472d9ea.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "raw-opening.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "calibrated-window.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "calibrated-window.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/ffc53b47-b65c-8f31-acc7-a93d107d7262.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "calibrated-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "hidden-window.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "hidden-window.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/b04aee13-a87c-8ef6-922a-25f8565229e9.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "hidden-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "segmented-wall-window.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "segmented-wall-window.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/364ec81a-1ed8-8aa0-9cad-3ce5deadeb6c.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "segmented-wall-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "environment-binding.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "environment-binding.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/9ed3b43f-1654-838a-8324-21fef7c6750b.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "environment-binding.cgw"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "legacy-unbound.floor.json"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "legacy-unbound.cgplan"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "assets\/dffc1220-773e-8eba-934f-5da37a959025.cgplan"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "legacy-unbound.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-window.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-window.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/917f837a-1f6b-86d6-8059-d2afc52b8497.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-door.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-door.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/fd6f30e0-614b-861a-93b9-547ce07c30fc.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-door.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-double-door.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-double-door.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/ec392bb5-626a-8d5f-b804-c197523dd2a0.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-double-door.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-sliding-door.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-sliding-door.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/68521789-6584-846e-bae1-05e7e6f87055.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-sliding-door.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-opening.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-opening.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/096ea190-fd89-8302-b49b-bc1c3bf98d48.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-raw-opening.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-calibrated-window.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-calibrated-window.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/5614dfb7-846b-82d4-9030-9640d4f0eeb8.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-calibrated-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-hidden-window.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-hidden-window.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/6c6b65b1-6990-8af3-aae4-8a2cd1a1f0ba.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-hidden-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-segmented-wall-window.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-segmented-wall-window.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/4097072e-9a81-88ab-a45f-c73764e67431.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-segmented-wall-window.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-environment-binding.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-environment-binding.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/50b5a1f9-888d-8c2d-950b-4e31736b43e1.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "shot-environment-binding.cgw"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "shot-legacy-unbound.library.json"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "shot-legacy-unbound.cgshot"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "assets\/97d8165d-0397-8b62-8f32-f2656850906e.cgshot"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "shot-legacy-unbound.cgw"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "unused-shotmaker-base.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "unused-shotmaker-base.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/6a2e0863-fcdf-8019-8aa0-bc69d51a131d.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "unused-shotmaker-base.cgw"
+    }
+  ]
+}

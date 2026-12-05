@@ -121,8 +121,19 @@ const catalogV2=catalog.PlanObjectKind.slice(catalog.PlanObjectKind.indexOf('rou
 const planning=['filmProductionMotorhome','filmCateringTruck','filmBaseTruck','filmGripTruck','filmLightingTruck','filmCameraTruck','filmSoundVehicle','filmArtTruck','filmPropsVehicle','filmCastTrailer','filmCrewMinibus','filmSFXVehicle','filmSafetyArea'];
 const stunt=['filmCrashMarker','filmLandingMat','filmExplosionMarker','filmFireMarker','filmSmokeMarker','filmRainMarker','filmAssemblyPoint'];
 const outdoor=[...catalogV2.slice(catalogV2.indexOf('cableBridge')),...planning,...stunt,'filmMakeupVehicle','filmCostumeVehicle','filmToiletVehicle','filmBoomLift','filmScissorLift','animalDog','animalCat','animalHorse','animalCow','animalSheep','animalBird','outdoorTree','outdoorHedge','outdoorRock','vehicleCar','vehicleVan','powerGenerator','powerDistributor','productionTent','productionGate','personMarker','manualWind','cableRoute','fenceRoute','movementPath','areaZone'];
-const planObject=shape({id:uuid,kind:choice(catalog.PlanObjectKind),center:point,width:num(0.05,100),depth:num(0.05,100),rotation:num(-36000,36000),label:text(100),note:text(500),isHidden:maybe(bool),sourceID:maybe(uuid),openingStyle:maybe(choice(catalog.PlanOpeningStyle)),openingReversed:maybe(bool),fieldOfView:maybe(num(1,179)),geometry:maybe(geometry),filmEquipment:maybe(equipment),environment:optional(environment)},v=>{
+// Native portable UUID encoding is uppercase. Accepting another spelling in a
+// new binding would pass a typed decode but fail its lossless JSON roundtrip.
+const portableBindingUUID:Check=value=>{uuid(value);requireValue(value===String(value).toUpperCase());};
+const sketchOpening=shape({version:choice([1]),groupID:portableBindingUUID,roomID:portableBindingUUID,edgeIndex:integer(0,23)},v=>requireValue(id(v.groupID)!==id(v.roomID)));
+const planObject=shape({id:uuid,kind:choice(catalog.PlanObjectKind),center:point,width:num(),depth:num(),rotation:num(-36000,36000),label:text(100),note:text(500),isHidden:maybe(bool),sourceID:maybe(uuid),openingStyle:maybe(choice(catalog.PlanOpeningStyle)),openingReversed:maybe(bool),fieldOfView:maybe(num(1,179)),geometry:maybe(geometry),filmEquipment:maybe(equipment),environment:optional(environment),sketchOpening:optional(sketchOpening)},v=>{
  const kind=String(v.kind),g=absent(v.geometry)?null:row(v.geometry),e=absent(v.filmEquipment)?null:row(v.filmEquipment);
+ const bound=v.sketchOpening!==undefined,size=bound?num(2**-1022,30_000):num(0.05,100);size(v.width);size(v.depth);
+ if(bound){
+  requireValue(lightingCatalog.apertureKinds.includes(kind)&&v.sourceID===undefined&&v.geometry===undefined&&v.filmEquipment===undefined);
+  // Portable native originals encode these defaults explicitly; null/omission
+  // would be changed by the typed roundtrip. Keep legacy objects unchanged.
+  bool(v.isHidden);bool(v.openingReversed);choice(catalog.PlanOpeningStyle)(v.openingStyle);num(1,179)(v.fieldOfView);
+ }
  if(v.environment!==undefined){const env=row(v.environment);
   if(env.aperture!==undefined)requireValue(lightingCatalog.apertureKinds.includes(kind));
   if(env.obstacle!==undefined)requireValue(lightingCatalog.obstacleKinds.includes(kind)&&(row(env.obstacle).shape!=='cylinder'||v.width===v.depth));
@@ -168,13 +179,48 @@ const editor=shape({templates:list(template,2),sun:maybe(sun),trueNorthDegrees:m
  if(group){requireValue(roomsInPlan.length+rows(group.rooms).length<=50&&!roomIDs.has(id(group.id))&&rows(group.rooms).every(r=>!roomIDs.has(id(r.id))));}
  if(!absent(v.sun)){const s=row(v.sun);if(!absent(s.sketchAnchor))requireValue(group&&id(row(s.sketchAnchor).sketchGroupID)===id(group.id));}
 });
+// Native31 PlanSketchOpenings: preserve raw topology before mapping the final
+// contiguous span through calibration. A binding, never a coordinate guess,
+// selects drawing units. All callers have already validated the closed shapes.
+function validateSketchOpenings(objects:Row[],group:Row|null) {
+ const bound=objects.filter(object=>object.sketchOpening!==undefined);if(!bound.length)return;
+ requireValue(group);const actual=group!,roomsByID=new Map(rows(actual.rooms).map(room=>[id(room.id),room]));
+ const calibration=absent(actual.calibration)?null:row(actual.calibration);
+ const world=(p:Point):Point=>{if(!calibration)return p;const pivot=calibration.pivot as Point,factor=Number(calibration.metresPerDrawingUnit);return {x:pivot.x+(p.x-pivot.x)*factor,z:pivot.z+(p.z-pivot.z)*factor};};
+ const tolerance=(points:Point[],length:number)=>128*Number.EPSILON*Math.max(1,Math.abs(length),...points.flatMap(p=>[Math.abs(p.x),Math.abs(p.z)]));
+ const spans=new Map<string,[Point,Point]>();
+ for(const object of bound){
+  const attachment=row(object.sketchOpening),room=roomsByID.get(id(attachment.roomID));
+  requireValue(id(attachment.groupID)===id(actual.id)&&room?.kind==='indoor');
+  const points=room!.points as Point[],edge=Number(attachment.edgeIndex);requireValue(edge<points.length);
+  const key=id(attachment.roomID)+':'+edge;let span=spans.get(key);
+  if(!span){
+   const count=points.length,a=points[edge],b=points[(edge+1)%count],length=distance(a,b),ux=(b.x-a.x)/length,uz=(b.z-a.z)/length,limit=tolerance(points,length);
+   const onLine=(p:Point)=>Math.abs((p.x-a.x)*uz-(p.z-a.z)*ux)<=limit;
+   const forward=(first:Point,last:Point)=>(last.x-first.x)*ux+(last.z-first.z)*uz>0;
+   let first=edge,last=(edge+1)%count,used=1;
+   while(used<count-1){const previous=(first+count-1)%count;if(!onLine(points[previous])||!forward(points[previous],points[first]))break;first=previous;used++;}
+   while(used<count-1){const next=(last+1)%count;if(!onLine(points[next])||!forward(points[last],points[next]))break;last=next;used++;}
+   span=[world(points[first]),world(points[last])];spans.set(key,span);
+  }
+  const [start,end]=span,length=distance(start,end);requireValue(Number.isFinite(length)&&length>0);
+  const ux=(end.x-start.x)/length,uz=(end.z-start.z)/length,angle=Number(object.rotation)*Math.PI/180;
+  const half={x:Math.cos(angle)*Number(object.width)/2,z:Math.sin(angle)*Number(object.width)/2},center=object.center as Point;
+  const endpoints=[{x:center.x-half.x,z:center.z-half.z},{x:center.x+half.x,z:center.z+half.z}];
+  const represented=distance(endpoints[0],endpoints[1]);requireValue(Number.isFinite(represented)&&represented>0);
+  const limit=tolerance([...endpoints,start,end],length);
+  for(const p of endpoints){const x=p.x-start.x,z=p.z-start.z,along=x*ux+z*uz;requireValue(Math.abs(x*uz-z*ux)<=limit&&along>=-limit&&along<=length+limit);}
+  if(calibration){num(0.05,100)(object.width);requireValue(Number(object.depth)>0&&Number(object.depth)<=100);}
+ }
+}
+const sketchOpeningFeature='floorplan-sketch-openings-v1';
 const environmentFeature='floorplan-light-environment-v1';
 const cameraBodyFeature='camera-bodies-v1';
 const hasCameraBody=(settings:unknown)=>!absent(settings)&&row(settings).body!==undefined;
 const objectHasCameraBody=(object:Row)=>!absent(object.filmEquipment)&&hasCameraBody(row(object.filmEquipment).camera);
 // SavedFloorPlan.portableFloor rebuilds this exact native order. The outer
 // portable feature union is separately sorted; accepting a set here is lossy.
-const floorFeatures=[environmentFeature,'floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
+const floorFeatures=[sketchOpeningFeature,environmentFeature,'floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
 const baseFeatures={floorplan:'floorplan-v1',shotmaker:'shotmaker-v1'} as const;
 const shotFeatures={profiles:'camera-profiles-v1',simultaneous:'simultaneous-shots-v1',movement:'movement-paths-v1',lighting:'shotmaker-lighting-v1',materials:'shotmaker-lighting-materials-v1',supports:'shotmaker-lighting-supports-v1'} as const;
 
@@ -190,6 +236,8 @@ const savedFloor:Check=shape({schemaVersion:integer(1,6),requiredFeatures:maybe(
  const objects=rows(v.objects),ids=unique(objects),state=absent(v.editorState)?{}:row(v.editorState),group=absent(state.sketchGroup)?null:row(state.sketchGroup),expected=new Set<string>();
  if(Number(v.schemaVersion)>1)requireValue(!absent(v.revision)&&!absent(v.objects));else requireValue(objects.length===0);
  if(!absent(v.capturedRoomData))requireValue(row(v.plan).source==='sensor');
+ validateSketchOpenings(objects,group);
+ if(objects.some(object=>object.sketchOpening!==undefined))expected.add(sketchOpeningFeature);
  if(objects.some(object=>object.environment!==undefined))expected.add(environmentFeature);
  for(const object of objects){const kind=String(object.kind),equipment=absent(object.filmEquipment)?null:row(object.filmEquipment);if(catalogV2.includes(kind))expected.add('floor-catalog-v2');if(!absent(object.geometry))expected.add('outdoor-geometry-v1');if(equipment){expected.add('film-equipment-v1');if(!absent(equipment.cable)&&!absent(row(equipment.cable).color))expected.add('cable-color-v1');if(!absent(equipment.camera)){const camera=row(equipment.camera);if(!absent(camera.sensor)||!absent(camera.fovMode))expected.add('camera-sensor-v1');}}if(planning.includes(kind))expected.add('film-production-planning-v1');if(stunt.includes(kind)||kind==='filmSafetyArea'&&!absent(object.geometry))expected.add('film-stunt-planning-v1');}
  if(rows(state.shotLists).length||rows(state.shots).some(s=>!absent(s.listID)))expected.add('shot-lists-v1');if(rows(state.rooms).length)expected.add('rooms-v1');if(group)expected.add('unscaled-room-group-v1');
