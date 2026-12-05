@@ -15245,7 +15245,19 @@
       "duplicate": "此应用已提交，不能重复发布相同的商店或产品链接。",
       "missing": "此条目已不可用。",
       "unavailable": "无法加载或保存应用，请重试。",
-      "upload": "图片上传失败。请使用不超过 10 MB 的 JPG、PNG 或 WebP 文件。"
+      "upload": "图片上传失败。请使用不超过 10 MB 的 JPG、PNG 或 WebP 文件。",
+      "profileAssociation": "此公司已不可用，请选择其他展示位置。"
+    },
+    "profileLink": {
+      "label": "在个人资料中显示",
+      "person": "我的个人资料",
+      "none": "仅在应用目录中显示",
+      "company": "公司：{name}",
+      "help": "审核通过后，也会在所选资料页中显示。你可以稍后创建个人资料，其可见性设置仍然有效。",
+      "unavailable": "此公司已不可用，请选择其他展示位置。",
+      "loadError": "无法加载你的公司。已保留输入内容。",
+      "catalog": "浏览应用目录",
+      "preview": "显示 {total} 个应用中的 {shown} 个"
     }
   }
 }

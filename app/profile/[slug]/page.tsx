@@ -10,6 +10,7 @@ import { getTranslations as getPageTranslations } from "next-intl/server";
 import {getLocale} from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
 import {placeDisplay} from "@/lib/places/core";
+import PublicProfileApps from "@/components/apps/PublicProfileApps";
 import PublicOrganizationLinks from "@/components/organizations/PublicOrganizationLinks";
 import { publicProjectCredits } from "@/lib/project-media-rights";
 import { visibleLinkedProfileIds } from "@/lib/linked-profile-access";
@@ -330,7 +331,7 @@ export default async function ProfilePage(
     ...contactFields,
     visibility: { ...profile.visibility, ...contactVisibility },
   };
-  const [projectCredits, companyMembership, externalProfiles, listings, blockStatus, collaborations, imageLikesData, similarProfiles, organizationSection] = await Promise.all([
+  const [projectCredits, companyMembership, externalProfiles, listings, blockStatus, collaborations, imageLikesData, similarProfiles, organizationSection, appsSection] = await Promise.all([
     getProjectCredits(profile.user_id),
     getCompanyMembership(profile.user_id),
     getExternalProfiles(profile.user_id),
@@ -376,6 +377,7 @@ export default async function ProfilePage(
     // Resolve the optional slot before the client decides whether details exist.
     // An element wrapping an async component is truthy even when it renders null.
     PublicOrganizationLinks({ userId: visibleProfile.user_id }),
+    PublicProfileApps({ userId: visibleProfile.user_id, viewerId: userId }),
   ]);
 
   // Track profile view — awaited so serverless doesn't drop it before .then() runs
@@ -397,7 +399,7 @@ export default async function ProfilePage(
   return (
     <>
       <JsonLd data={jsonLd} />
-      <ProfileView privacyViewerId={userId} organizationSection={organizationSection}
+      <ProfileView privacyViewerId={userId} organizationSection={organizationSection} appsSection={appsSection}
         profile={visibleProfile}
         isOwner={isOwner}
         projectCredits={projectCredits}

@@ -104,8 +104,9 @@ type Company = {
 };
 
 export default function CompanyDetail({
-  organizationSection, company, listings, members, services, equipment, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
+  appsSection, organizationSection, company, listings, members, services, equipment, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
 }: {
+  appsSection?: React.ReactNode;
   organizationSection?: React.ReactNode;
   company: Company;
   listings: CompanyListing[];
@@ -555,6 +556,7 @@ export default function CompanyDetail({
 
             <CompanyListings key={company.id} listings={listings} companySlug={company.slug} />
 
+            {appsSection}
             {organizationSection}
             {/* Team */}
             {(acceptedMembers.length > 0 || isOwner) && (

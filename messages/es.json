@@ -15245,7 +15245,19 @@
       "duplicate": "Esta app ya se ha enviado. No se puede publicar dos veces el mismo enlace de tienda o producto.",
       "missing": "Esta entrada ya no está disponible.",
       "unavailable": "No se pudieron cargar o guardar las apps. Inténtalo de nuevo.",
-      "upload": "No se pudo subir la imagen. Usa JPG, PNG o WebP de hasta 10 MB."
+      "upload": "No se pudo subir la imagen. Usa JPG, PNG o WebP de hasta 10 MB.",
+      "profileAssociation": "Esta empresa ya no está disponible. Elige otra opción."
+    },
+    "profileLink": {
+      "label": "Mostrar en el perfil",
+      "person": "Mi perfil personal",
+      "none": "Solo en el catálogo de apps",
+      "company": "Empresa: {name}",
+      "help": "Tras la aprobación, también aparecerá en el perfil elegido. Puedes crear tu perfil personal más adelante; se respetará su visibilidad.",
+      "unavailable": "Esta empresa ya no está disponible. Elige otra opción.",
+      "loadError": "No se pudieron cargar tus empresas. Tus datos se conservan.",
+      "catalog": "Ver catálogo de apps",
+      "preview": "Se muestran {shown} de {total} apps"
     }
   }
 }

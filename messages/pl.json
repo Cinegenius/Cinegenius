@@ -15245,7 +15245,19 @@
       "duplicate": "Ta aplikacja została już zgłoszona. Tego samego linku do sklepu lub produktu nie można opublikować dwukrotnie.",
       "missing": "Ten wpis nie jest już dostępny.",
       "unavailable": "Nie udało się wczytać lub zapisać aplikacji. Spróbuj ponownie.",
-      "upload": "Nie udało się przesłać obrazu. Użyj JPG, PNG lub WebP do 10 MB."
+      "upload": "Nie udało się przesłać obrazu. Użyj JPG, PNG lub WebP do 10 MB.",
+      "profileAssociation": "Ta firma nie jest już dostępna. Wybierz inną opcję."
+    },
+    "profileLink": {
+      "label": "Pokaż w profilu",
+      "person": "Mój profil osobisty",
+      "none": "Tylko w katalogu aplikacji",
+      "company": "Firma: {name}",
+      "help": "Po zatwierdzeniu aplikacja pojawi się też w wybranym profilu. Profil osobisty możesz utworzyć później; jego ustawienia widoczności nadal obowiązują.",
+      "unavailable": "Ta firma nie jest już dostępna. Wybierz inną opcję.",
+      "loadError": "Nie udało się wczytać Twoich firm. Wpisane dane zostały zachowane.",
+      "catalog": "Przejdź do katalogu aplikacji",
+      "preview": "Wyświetlono {shown} z {total} aplikacji"
     }
   }
 }

@@ -1,6 +1,7 @@
 import {getLocale} from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
 import {placeDisplay} from "@/lib/places/core";
+import PublicProfileApps from "@/components/apps/PublicProfileApps";
 import PublicOrganizationLinks from "@/components/organizations/PublicOrganizationLinks";
 import { publicResponsiblePerson, responsibleForCompany } from "@/lib/responsible-person-server";
 import { visibleLinkedProfileIds } from "@/lib/linked-profile-access";
@@ -189,7 +190,7 @@ export default async function CompanyPage({
   };
 
   return (
-    <CompanyDetail organizationSection={<PublicOrganizationLinks companyId={company.id} />}
+    <CompanyDetail appsSection={await PublicProfileApps({companyId:company.id})} organizationSection={<PublicOrganizationLinks companyId={company.id} />}
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       company={normalised as any}
       listings={publicData.listings.map(l=>({...l,city:placeDisplay(placeReadFields(l.city??"",l,locale),l.city??"",locale)}))}

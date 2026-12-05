@@ -15245,7 +15245,19 @@
       "duplicate": "Ezt az alkalmazást már beküldték. Ugyanaz a bolti vagy termékhivatkozás nem tehető közzé kétszer.",
       "missing": "Ez a bejegyzés már nem érhető el.",
       "unavailable": "Az alkalmazások betöltése vagy mentése sikertelen. Próbáld újra.",
-      "upload": "A kép feltöltése sikertelen. Használj legfeljebb 10 MB-os JPG-, PNG- vagy WebP-fájlt."
+      "upload": "A kép feltöltése sikertelen. Használj legfeljebb 10 MB-os JPG-, PNG- vagy WebP-fájlt.",
+      "profileAssociation": "Ez a cég már nem érhető el. Válassz másik lehetőséget."
+    },
+    "profileLink": {
+      "label": "Megjelenítés a profilon",
+      "person": "Saját személyes profilom",
+      "none": "Csak az alkalmazáskatalógusban",
+      "company": "Cég: {name}",
+      "help": "Jóváhagyás után a kiválasztott profilon is megjelenik. Személyes profilodat később is létrehozhatod; a láthatósági beállításai továbbra is érvényesek.",
+      "unavailable": "Ez a cég már nem érhető el. Válassz másik lehetőséget.",
+      "loadError": "A cégeidet nem sikerült betölteni. A megadott adatokat megőriztük.",
+      "catalog": "Alkalmazáskatalógus megnyitása",
+      "preview": "{shown} megjelenítve, összesen {total} alkalmazás"
     }
   }
 }

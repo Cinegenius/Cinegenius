@@ -1,3 +1,9 @@
+## Apps im Profil · 5. Dezember 2026 · unveröffentlichte Ergänzung
+
+Markus möchte Apps zusätzlich im Personen-/Firmenprofil anzeigen. Auswahl im bestehenden Appformular: eigenes persönliches Profil (auch später erstellbar), aktuell bearbeitbare Firma oder nur Appkatalog. Kein neues Crew-Pflichtprofil. Ausschließlich freigegebene Apps erscheinen in einem kompakten Abschnitt; persönliche Sichtbarkeit, Firmenrechte, Moderation und ursprüngliche Medienzuordnung bleiben erhalten. Bestehende Einträge werden nicht automatisch zugeordnet. Neue Länder-/Mitarbeiterrechte werden nicht vergeben.
+
+58 Fachfälle, 17 Sprachkataloge, 22 Designfälle sowie 38 Komponenten-Konfigurationen mit sechs gezielten finalen Browsernachprüfungen bestanden. Finaler Next-/TypeScript-Bau mit 2366 unveränderten Eingaben bestanden. Die Migration `20261205082509_app_catalog_profile_links.sql` ist nur vorbereitet, nicht produktiv angewandt. Der veröffentlichte Appkatalog bleibt Runtime `6c8fcc03`; kein neuer Livegang oder native Installation. Vor Veröffentlichung gehören die bestehende Konto-/Teamlöschbindung und Rollbackprobe zum Prüfauftrag. [Vertrag, Prüfnachweise und Grenzen](test-reports/apps-profile-links-2026-12-05.md).
+
 ## Apps & Tools · 5. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „bau es und stell es live“ veröffentlicht: Runtime `6c8fcc03` / Deployment `dpl_4y8vkqt4hZSDem5kZG5nDAK56uKf`, auf www/apex von cinegenius.co öffentlich geprüft am 05.12.2026, 00:57 Uhr MEZ. Kostenloser Appkatalog `/apps`, Einreichen unter `/apps/manage` und Länder-/Hauptadminprüfung unter `/services/apps`. Startseite nach Jobs mit kompakter mobiler Darstellung, Mehr → Apps & Tools auch im nativen Erscheinungsbild; zwölf Kategorien, sechs Plattformen und Länder-/Sprachfilter. Neue Einträge erst nach Freigabe; keine Beispieldaten, Gebühren oder automatischen Mitarbeiterrechte. Klickstatistik nur mit Zustimmung, keine behaupteten Downloads/Käufe.

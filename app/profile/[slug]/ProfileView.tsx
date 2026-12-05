@@ -502,7 +502,7 @@ function ExternalProfilesDisplay({ profiles }: { profiles: ExternalProfileRow[] 
 // ACTOR PROFILE
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function ActorProfile({ organizationSection, profile, isOwner, projectCredits, companyMembership, externalProfiles, listings = [], blockStatus = null, collaborations = [], imageLikes = {}, myImageLikes = [] }: { organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits: ProjectCredit[]; companyMembership: CompanyMemberships; externalProfiles: ExternalProfileRow[]; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[]; imageLikes?: Record<string, number>; myImageLikes?: string[] }) {
+function ActorProfile({ appsSection, organizationSection, profile, isOwner, projectCredits, companyMembership, externalProfiles, listings = [], blockStatus = null, collaborations = [], imageLikes = {}, myImageLikes = [] }: { appsSection?: React.ReactNode; organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits: ProjectCredit[]; companyMembership: CompanyMemberships; externalProfiles: ExternalProfileRow[]; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[]; imageLikes?: Record<string, number>; myImageLikes?: string[] }) {
   const uiText = useTranslations(), priceLocale=useLocale();
 
   const tc = useTranslations("common");
@@ -931,6 +931,7 @@ function ActorProfile({ organizationSection, profile, isOwner, projectCredits, c
 
         <CollaborationsSection collaborations={collaborations} />
 
+        {appsSection}
         <ListingsSection listings={listings} />
 
         <Divider />
@@ -957,7 +958,7 @@ function ActorProfile({ organizationSection, profile, isOwner, projectCredits, c
 // MODEL PROFILE
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function ModelProfile({ organizationSection, profile, isOwner, projectCredits = [], companyMembership, listings = [], blockStatus = null, collaborations = [] }: { organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits?: ProjectCredit[]; companyMembership: CompanyMemberships; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[] }) {
+function ModelProfile({ appsSection, organizationSection, profile, isOwner, projectCredits = [], companyMembership, listings = [], blockStatus = null, collaborations = [] }: { appsSection?: React.ReactNode; organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits?: ProjectCredit[]; companyMembership: CompanyMemberships; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[] }) {
   const uiText = useTranslations();
 
   const profileText = useTranslations("profile");
@@ -1217,6 +1218,7 @@ function ModelProfile({ organizationSection, profile, isOwner, projectCredits = 
 
         <CollaborationsSection collaborations={collaborations} />
 
+        {appsSection}
         <ListingsSection listings={listings} />
 
         <div className="py-12">
@@ -1237,7 +1239,7 @@ function ModelProfile({ organizationSection, profile, isOwner, projectCredits = 
 // GENERIC PROFILE (Crew, Creative, Vendor etc.)
 // ═══════════════════════════════════════════════════════════════════════════════
 
-function GenericProfile({ organizationSection, profile, isOwner, projectCredits, companyMembership, externalProfiles, listings = [], blockStatus = null, collaborations = [], imageLikes = {}, myImageLikes = [] }: { organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits: ProjectCredit[]; companyMembership: CompanyMemberships; externalProfiles: ExternalProfileRow[]; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[]; imageLikes?: Record<string, number>; myImageLikes?: string[] }) {
+function GenericProfile({ appsSection, organizationSection, profile, isOwner, projectCredits, companyMembership, externalProfiles, listings = [], blockStatus = null, collaborations = [], imageLikes = {}, myImageLikes = [] }: { appsSection?: React.ReactNode; organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits: ProjectCredit[]; companyMembership: CompanyMemberships; externalProfiles: ExternalProfileRow[]; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[]; imageLikes?: Record<string, number>; myImageLikes?: string[] }) {
   const uiText = useTranslations(), priceLocale=useLocale();
 
   const profileText = useTranslations("profile");
@@ -1277,7 +1279,7 @@ function GenericProfile({ organizationSection, profile, isOwner, projectCredits,
     || externalProfiles.length || software.length || certificates.length || profile.contact_requires_sign_in
     || [profile.instagram_url, profile.youtube_url, profile.linkedin_url, profile.website_url, contactDetails.tiktok_url, contactDetails.vimeo_url].some(safeLink)
     || contactDetails.phone?.trim() || contactDetails.contact_email?.trim());
-  const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || reelEmbed || filmRows.length || awards.length || collaborations.length || listings.length);
+  const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || reelEmbed || filmRows.length || awards.length || collaborations.length || listings.length || appsSection);
 
   return (
     <div className="pt-16 min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
@@ -1600,6 +1602,7 @@ function GenericProfile({ organizationSection, profile, isOwner, projectCredits,
 
         <CollaborationsSection collaborations={collaborations} />
 
+        {appsSection}
         <ListingsSection listings={listings} />
 
         <div className={hasProfileDetails || hasPortfolioSections ? "mt-8 mb-8" : "mt-2 mb-8"}>
@@ -1888,6 +1891,7 @@ export default function ProfileView({
   imageLikes = {},
   myImageLikes = [],
   organizationSection,
+  appsSection,
   similarProfiles = [],
 }: {
   profile: UserProfile;
@@ -1903,6 +1907,7 @@ export default function ProfileView({
   myImageLikes?: string[];
   similarProfiles?: SimilarProfile[];
   organizationSection?: React.ReactNode;
+  appsSection?: React.ReactNode;
 }) {
   const { user, isLoaded } = useUser();
   const router = useRouter();
@@ -1945,14 +1950,14 @@ export default function ProfileView({
 
   // Model types get editorial layout
   if (isModel) {
-    return <><ModelProfile organizationSection={organizationSection} profile={visibleProfile} isOwner={effectiveOwner} projectCredits={projectCredits} companyMembership={companyMembership} listings={listings} blockStatus={blockStatus} collaborations={collaborations} />{similarSection}</>;
+    return <><ModelProfile appsSection={appsSection} organizationSection={organizationSection} profile={visibleProfile} isOwner={effectiveOwner} projectCredits={projectCredits} companyMembership={companyMembership} listings={listings} blockStatus={blockStatus} collaborations={collaborations} />{similarSection}</>;
   }
 
   // Actor/talent types get casting-ready layout
   if (isTalent) {
-    return <><ActorProfile organizationSection={organizationSection} profile={visibleProfile} isOwner={effectiveOwner} projectCredits={projectCredits} companyMembership={companyMembership} externalProfiles={externalProfiles} listings={listings} blockStatus={blockStatus} collaborations={collaborations} imageLikes={imageLikes} myImageLikes={myImageLikes} />{similarSection}</>;
+    return <><ActorProfile appsSection={appsSection} organizationSection={organizationSection} profile={visibleProfile} isOwner={effectiveOwner} projectCredits={projectCredits} companyMembership={companyMembership} externalProfiles={externalProfiles} listings={listings} blockStatus={blockStatus} collaborations={collaborations} imageLikes={imageLikes} myImageLikes={myImageLikes} />{similarSection}</>;
   }
 
   // Crew, creative, vendor get generic layout
-  return <><GenericProfile organizationSection={organizationSection} profile={visibleProfile} isOwner={effectiveOwner} projectCredits={projectCredits} companyMembership={companyMembership} externalProfiles={externalProfiles} listings={listings} blockStatus={blockStatus} collaborations={collaborations} imageLikes={imageLikes} myImageLikes={myImageLikes} />{similarSection}</>;
+  return <><GenericProfile appsSection={appsSection} organizationSection={organizationSection} profile={visibleProfile} isOwner={effectiveOwner} projectCredits={projectCredits} companyMembership={companyMembership} externalProfiles={externalProfiles} listings={listings} blockStatus={blockStatus} collaborations={collaborations} imageLikes={imageLikes} myImageLikes={myImageLikes} />{similarSection}</>;
 }

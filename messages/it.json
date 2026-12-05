@@ -15245,7 +15245,19 @@
       "duplicate": "Questa app è già stata inviata. Lo stesso link allo store o al prodotto non può essere pubblicato due volte.",
       "missing": "Questa voce non è più disponibile.",
       "unavailable": "Impossibile caricare o salvare le app. Riprova.",
-      "upload": "Impossibile caricare l’immagine. Usa JPG, PNG o WebP fino a 10 MB."
+      "upload": "Impossibile caricare l’immagine. Usa JPG, PNG o WebP fino a 10 MB.",
+      "profileAssociation": "Questa azienda non è più disponibile. Scegli un’altra opzione."
+    },
+    "profileLink": {
+      "label": "Mostra nel profilo",
+      "person": "Il mio profilo personale",
+      "none": "Solo nel catalogo app",
+      "company": "Azienda: {name}",
+      "help": "Dopo l’approvazione, l’app appare anche nel profilo scelto. Puoi creare il profilo personale in seguito; la sua visibilità resta invariata.",
+      "unavailable": "Questa azienda non è più disponibile. Scegli un’altra opzione.",
+      "loadError": "Impossibile caricare le tue aziende. I dati inseriti sono conservati.",
+      "catalog": "Vai al catalogo app",
+      "preview": "{shown} app mostrate su {total}"
     }
   }
 }

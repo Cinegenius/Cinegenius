@@ -15245,7 +15245,19 @@
       "duplicate": "Diese App wurde bereits eingereicht. Derselbe Store- oder Produktlink kann nicht mehrfach veröffentlicht werden.",
       "missing": "Dieser Eintrag ist nicht mehr verfügbar.",
       "unavailable": "Die Apps konnten gerade nicht geladen oder gespeichert werden. Bitte versuche es erneut.",
-      "upload": "Das Bild konnte nicht hochgeladen werden. Nutze JPG, PNG oder WebP bis 10 MB."
+      "upload": "Das Bild konnte nicht hochgeladen werden. Nutze JPG, PNG oder WebP bis 10 MB.",
+      "profileAssociation": "Diese Firma ist nicht mehr verfügbar. Bitte wähle eine andere Zuordnung."
+    },
+    "profileLink": {
+      "label": "Im Profil anzeigen",
+      "person": "Mein persönliches Profil",
+      "none": "Nur im Appkatalog",
+      "company": "Firma: {name}",
+      "help": "Nach Freigabe zusätzlich im gewählten Profil. Dein persönliches Profil kannst du auch später erstellen; dessen Sichtbarkeit gilt weiterhin.",
+      "unavailable": "Diese Firma ist nicht mehr verfügbar. Bitte wähle eine andere Zuordnung.",
+      "loadError": "Deine Firmen konnten nicht geladen werden. Deine Eingaben bleiben erhalten.",
+      "catalog": "Zum Appkatalog",
+      "preview": "{shown} von {total} Apps in dieser Vorschau"
     }
   }
 }

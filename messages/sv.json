@@ -15245,7 +15245,19 @@
       "duplicate": "Denna app har redan skickats in. Samma butiks- eller produktlänk kan inte publiceras två gånger.",
       "missing": "Denna post är inte längre tillgänglig.",
       "unavailable": "Det gick inte att läsa in eller spara appar. Försök igen.",
-      "upload": "Bilden kunde inte laddas upp. Använd JPG, PNG eller WebP upp till 10 MB."
+      "upload": "Bilden kunde inte laddas upp. Använd JPG, PNG eller WebP upp till 10 MB.",
+      "profileAssociation": "Det här företaget är inte längre tillgängligt. Välj ett annat alternativ."
+    },
+    "profileLink": {
+      "label": "Visa på profil",
+      "person": "Min personliga profil",
+      "none": "Endast i appkatalogen",
+      "company": "Företag: {name}",
+      "help": "Efter godkännande visas appen även på den valda profilen. Du kan skapa din personliga profil senare; dess synlighetsinställningar gäller fortfarande.",
+      "unavailable": "Det här företaget är inte längre tillgängligt. Välj ett annat alternativ.",
+      "loadError": "Dina företag kunde inte läsas in. Dina uppgifter finns kvar.",
+      "catalog": "Öppna appkatalogen",
+      "preview": "Visar {shown} av {total} appar"
     }
   }
 }

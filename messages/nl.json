@@ -15245,7 +15245,19 @@
       "duplicate": "Deze app is al ingediend. Dezelfde winkel- of productlink kan niet tweemaal worden gepubliceerd.",
       "missing": "Deze vermelding is niet meer beschikbaar.",
       "unavailable": "Apps konden niet worden geladen of opgeslagen. Probeer het opnieuw.",
-      "upload": "Uploaden van de afbeelding mislukt. Gebruik JPG, PNG of WebP tot 10 MB."
+      "upload": "Uploaden van de afbeelding mislukt. Gebruik JPG, PNG of WebP tot 10 MB.",
+      "profileAssociation": "Dit bedrijf is niet meer beschikbaar. Kies een andere optie."
+    },
+    "profileLink": {
+      "label": "Op profiel tonen",
+      "person": "Mijn persoonlijke profiel",
+      "none": "Alleen in de appcatalogus",
+      "company": "Bedrijf: {name}",
+      "help": "Na goedkeuring ook zichtbaar op het gekozen profiel. Je kunt je persoonlijke profiel later aanmaken; de zichtbaarheidsinstellingen blijven gelden.",
+      "unavailable": "Dit bedrijf is niet meer beschikbaar. Kies een andere optie.",
+      "loadError": "Je bedrijven konden niet worden geladen. Je invoer blijft bewaard.",
+      "catalog": "Naar de appcatalogus",
+      "preview": "{shown} van {total} apps weergegeven"
     }
   }
 }

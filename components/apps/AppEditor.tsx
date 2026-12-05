@@ -1,5 +1,5 @@
 'use client';
-import {useCallback,useState,type ChangeEvent} from 'react';
+import {useCallback,useEffect,useState,type ChangeEvent} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
 import {useFormNavigation} from '@/contexts/FormDraftContext';
 import {useFormDraft} from '@/lib/use-form-draft';
@@ -8,12 +8,15 @@ import BrowseSelect from '@/components/BrowseSelect';
 import MediaImage from '@/components/MediaImage';
 import {APP_CATEGORIES,APP_PLATFORMS,APP_PRICING,emptyAppContent,validateAppContent,appUuid,type AppContent,type CatalogApp} from '@/lib/app-catalog';
 import {appCountryOptions,appLanguageOptions} from './AppBrowse';
+import AppProfileChoice from './AppProfileChoice';
 export const appControl='min-h-11 w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-sm text-text-primary focus:border-gold focus:outline-none';
 export type AppCall=(body:Record<string,unknown>)=>Promise<unknown>;
 export default function AppEditor({initial,call,onBack,onSaved}:{initial:CatalogApp|null;call:AppCall;onBack:()=>void;onSaved:(app:CatalogApp)=>void}){
  const t=useTranslations('Apps'),locale=useLocale(),{leave}=useFormNavigation();
  const [value,setValue]=useState(()=>({id:initial?.id??crypto.randomUUID(),revision:initial?.revision??0,content:initial?.content??emptyAppContent()}));
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[invalid,setInvalid]=useState(''),[rights,setRights]=useState(false);
+ // Wait until the disabled fieldset is enabled again after a failed save.
+ useEffect(()=>{if(!busy&&invalid==='profileAssociation')document.getElementById('app-profileAssociation')?.focus();},[busy,invalid]);
  const restore=useCallback((saved:typeof value)=>{const parsed=validateAppContent(saved.content);if(parsed.content&&appUuid(saved.id)&&Number.isSafeInteger(saved.revision))setValue({...saved,content:parsed.content});},[]);
  const draft=useFormDraft({formKey:`app-catalog:${initial?.id??'new'}`,value,restore,busy});
  const c=value.content;
@@ -26,7 +29,7 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
  async function save(submit:boolean){
   setError('');setInvalid('');const validation=validateAppContent(c,submit);const field=validation.field;
   if(field||submit&&!rights){const name=field??'rights';setInvalid(name);setError(t('errors.invalid'));document.getElementById(`app-${name}`)?.focus();return;}
-  setBusy(true);try{const app=await call({action:'save',...value,content:validation.content,submit,rights}) as CatalogApp;await draft.complete();onSaved(app);}catch(e){setError(e instanceof Error?e.message:t('errors.unavailable'));}finally{setBusy(false);}
+  setBusy(true);try{const app=await call({action:'save',...value,content:validation.content,submit,rights}) as CatalogApp;await draft.complete();onSaved(app);}catch(e){setError(e instanceof Error?e.message:t('errors.unavailable'));if(e instanceof Error&&'field' in e&&e.field==='profileAssociation')setInvalid('profileAssociation');}finally{setBusy(false);}
  }
  const label=(key:string)=>t(`fields.${key}`);
  const field=(key:'name'|'publisher'|'summary'|'description'|'priceNote'|'website',max:number,multi=false)=><label className="block text-sm" key={key} htmlFor={`app-${key}`}>{label(key)}{multi?<textarea id={`app-${key}`} rows={5} maxLength={max} value={c[key]} aria-invalid={invalid===key} onChange={e=>set(key,e.target.value)} className={`${appControl} mt-1`}/>:<input id={`app-${key}`} type={key==='website'?'url':'text'} maxLength={max} value={c[key]} aria-invalid={invalid===key} onChange={e=>set(key,e.target.value)} className={`${appControl} mt-1`}/>}</label>;
@@ -35,6 +38,7 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
   {initial?.status==='approved'&&<p className="mb-4 rounded-xl border border-gold/30 bg-gold/10 p-3 text-sm">{t('editNotice')}</p>}
   <FormDraftStatus draft={draft}/>
   <form className="mt-5 space-y-6" onSubmit={e=>{e.preventDefault();void save(true);}} noValidate>
+   <AppProfileChoice value={c.profileAssociation} onChange={v=>set('profileAssociation',v)} call={call} disabled={busy}/>
    <fieldset disabled={busy} className="grid min-w-0 gap-4 disabled:opacity-70 sm:grid-cols-2"><legend className="sr-only">{t('basics')}</legend>{field('name',100)}{field('publisher',160)}
     <BrowseSelect id="app-category" label={label('category')} value={c.category} options={APP_CATEGORIES.map(value=>({value,label:t(`categories.${value}`)}))} onChange={v=>set('category',v as AppContent['category'])}/>
     <BrowseSelect id="app-publisherCountry" label={label('publisherCountry')} value={c.publisherCountry} options={[{value:'',label:t('choose')},...appCountryOptions(locale)]} onChange={v=>set('publisherCountry',v)}/>

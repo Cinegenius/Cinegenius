@@ -16,6 +16,7 @@ export async function browseApps(filters:Partial<AppFilters>&{id?:string;limit?:
 export function appManagePayload(raw:unknown):{action:string;payload:Record<string,unknown>;field?:string}|null {
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||JSON.stringify(raw).length>40000)return null;
  const b=raw as Record<string,unknown>;
+ if(b.action==='profileOptions')return {action:'profileOptions',payload:{}};
  if(['mine','reviewList'].includes(String(b.action)))return {action:String(b.action),payload:{...appFilters(b),status:APP_STATES.includes(b.status as typeof APP_STATES[number])?b.status:''}};
  if(!appUuid(b.id))return null;
  if(b.action==='stats')return {action:'stats',payload:{id:b.id}};

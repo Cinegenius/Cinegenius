@@ -15245,7 +15245,19 @@
       "duplicate": "Esta aplicação já foi enviada. A mesma ligação de loja ou produto não pode ser publicada duas vezes.",
       "missing": "Esta entrada já não está disponível.",
       "unavailable": "Não foi possível carregar ou guardar as aplicações. Tenta novamente.",
-      "upload": "Não foi possível carregar a imagem. Usa JPG, PNG ou WebP até 10 MB."
+      "upload": "Não foi possível carregar a imagem. Usa JPG, PNG ou WebP até 10 MB.",
+      "profileAssociation": "Esta empresa já não está disponível. Escolhe outra opção."
+    },
+    "profileLink": {
+      "label": "Mostrar no perfil",
+      "person": "O meu perfil pessoal",
+      "none": "Apenas no catálogo de apps",
+      "company": "Empresa: {name}",
+      "help": "Após aprovação, a app aparece também no perfil escolhido. Podes criar o perfil pessoal mais tarde; a sua visibilidade mantém-se.",
+      "unavailable": "Esta empresa já não está disponível. Escolhe outra opção.",
+      "loadError": "Não foi possível carregar as tuas empresas. Os dados introduzidos foram preservados.",
+      "catalog": "Ver catálogo de apps",
+      "preview": "A mostrar {shown} de {total} apps"
     }
   }
 }

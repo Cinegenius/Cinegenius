@@ -18,7 +18,7 @@ export async function POST(request:Request){
   const command=appManagePayload(raw);if(!command||command.action==='invalid')return fail('invalid',400,command?.field);
   if(!(await rateLimit(`apps:${actor.userId}`,80,60)).allowed)return fail('rate',429);
   const {data,error}=await db.rpc('app_catalog_command',{p_actor:actor.userId,p_admin:isConfiguredAdmin(actor.userId,process.env.ADMIN_USER_IDS),p_action:command.action,p:command.payload});
-  if(error){const code=error.code==='PT409'?'conflict':error.code==='23505'?'duplicate':error.code==='42501'?'forbidden':error.code==='P0002'?'missing':error.code==='22023'?'invalid':'unavailable';return fail(code,code==='forbidden'?403:code==='missing'?404:['conflict','duplicate'].includes(code)?409:code==='invalid'?400:503);}
+  if(error){const code=error.code==='PT422'?'profileAssociation':error.code==='PT409'?'conflict':error.code==='23505'?'duplicate':error.code==='42501'?'forbidden':error.code==='P0002'?'missing':error.code==='22023'?'invalid':'unavailable';return fail(code,code==='profileAssociation'?422:code==='forbidden'?403:code==='missing'?404:['conflict','duplicate'].includes(code)?409:code==='invalid'?400:503,code==='profileAssociation'?'profileAssociation':undefined);}
   return NextResponse.json(data,{headers:APP_PRIVATE_HEADERS});
  }catch{return fail('unavailable',503);}
 }

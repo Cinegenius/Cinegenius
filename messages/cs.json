@@ -15245,7 +15245,19 @@
       "duplicate": "Tato aplikace už byla odeslána. Stejný odkaz na obchod nebo produkt nelze zveřejnit dvakrát.",
       "missing": "Tento záznam už není dostupný.",
       "unavailable": "Aplikace se nepodařilo načíst nebo uložit. Zkuste to znovu.",
-      "upload": "Obrázek se nepodařilo nahrát. Použijte JPG, PNG nebo WebP do 10 MB."
+      "upload": "Obrázek se nepodařilo nahrát. Použijte JPG, PNG nebo WebP do 10 MB.",
+      "profileAssociation": "Tato firma již není dostupná. Vyber jinou možnost."
+    },
+    "profileLink": {
+      "label": "Zobrazit na profilu",
+      "person": "Můj osobní profil",
+      "none": "Pouze v katalogu aplikací",
+      "company": "Firma: {name}",
+      "help": "Po schválení se aplikace zobrazí i na vybraném profilu. Osobní profil můžeš vytvořit později; jeho nastavení viditelnosti zůstává v platnosti.",
+      "unavailable": "Tato firma již není dostupná. Vyber jinou možnost.",
+      "loadError": "Tvé firmy se nepodařilo načíst. Zadané údaje zůstaly zachovány.",
+      "catalog": "Otevřít katalog aplikací",
+      "preview": "Zobrazeno {shown} z {total} aplikací"
     }
   }
 }

@@ -15245,7 +15245,19 @@
       "duplicate": "This app has already been submitted. The same store or product link cannot be published twice.",
       "missing": "This entry is no longer available.",
       "unavailable": "Apps could not be loaded or saved. Please try again.",
-      "upload": "The image could not be uploaded. Use JPG, PNG or WebP up to 10 MB."
+      "upload": "The image could not be uploaded. Use JPG, PNG or WebP up to 10 MB.",
+      "profileAssociation": "This company is no longer available. Please choose another placement."
+    },
+    "profileLink": {
+      "label": "Show on profile",
+      "person": "My personal profile",
+      "none": "App catalog only",
+      "company": "Company: {name}",
+      "help": "Also shown on the selected profile after approval. You can create your personal profile later; its visibility settings still apply.",
+      "unavailable": "This company is no longer available. Please choose another placement.",
+      "loadError": "Your companies could not be loaded. Your entries are preserved.",
+      "catalog": "Browse app catalog",
+      "preview": "Showing {shown} of {total} apps"
     }
   }
 }

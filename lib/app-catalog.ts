@@ -6,14 +6,17 @@ export const APP_PLATFORMS = ['ios','android','web','macos','windows','linux'] a
 export const APP_PRICING = ['free','freemium','paid','subscription'] as const;
 export const APP_STATES = ['draft','pending','changes_requested','approved','rejected','hidden'] as const;
 export type AppPlatform = typeof APP_PLATFORMS[number];
+// A personal association always means the submitting account, never an arbitrary user ID.
+export type AppProfileAssociation = {kind:'person'} | {kind:'company';companyId:string} | null;
 export type AppContent = {
  name:string; publisher:string; summary:string; description:string; category:typeof APP_CATEGORIES[number];
  publisherCountry:string; worldwide:boolean; countries:string[]; languages:string[];
  pricing:typeof APP_PRICING[number]; priceNote:string; website:string;
  links:Partial<Record<AppPlatform,string>>; logo:string; screenshots:string[];
+ profileAssociation?:AppProfileAssociation;
 };
 export type CatalogApp = {id:string; content:AppContent; status:typeof APP_STATES[number]; revision:number; reason:string; created_at:string; updated_at:string; canDecide?:boolean};
-export const emptyAppContent = ():AppContent => ({name:'',publisher:'',summary:'',description:'',category:'production',publisherCountry:'',worldwide:true,countries:[],languages:[],pricing:'free',priceNote:'',website:'',links:{},logo:'',screenshots:[]});
+export const emptyAppContent = ():AppContent => ({name:'',publisher:'',summary:'',description:'',category:'production',publisherCountry:'',worldwide:true,countries:[],languages:[],pricing:'free',priceNote:'',website:'',links:{},logo:'',screenshots:[],profileAssociation:{kind:'person'}});
 export const appUuid = (v:unknown):v is string => typeof v==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 const text = (v:unknown,max:number):v is string => typeof v==='string' && v.length<=max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v);
 /** Links are destinations, never fetched by the server or treated as install receipts. */
@@ -36,6 +39,16 @@ export function appLinkIdentity(platform:AppPlatform,value:string):string|null {
 export function validateAppContent(input:unknown,submit=false):{content?:AppContent;field?:string} {
  if(!input||typeof input!=='object'||Array.isArray(input))return {field:'name'};
  const x=input as Record<string,unknown>, out=emptyAppContent();
+ // Older entries stay unlinked until their owner explicitly saves a choice.
+ const association=x.profileAssociation;
+ out.profileAssociation=null;
+ if(association!==undefined&&association!==null){
+  if(typeof association!=='object'||Array.isArray(association))return {field:'profileAssociation'};
+  const a=association as Record<string,unknown>;
+  if(a.kind==='person'&&Object.keys(a).length===1)out.profileAssociation={kind:'person'};
+  else if(a.kind==='company'&&Object.keys(a).length===2&&appUuid(a.companyId))out.profileAssociation={kind:'company',companyId:a.companyId.toLowerCase()};
+  else return {field:'profileAssociation'};
+ }
  for(const [key,max] of [['name',100],['publisher',160],['summary',180],['description',6000],['priceNote',160],['website',2000],['logo',250]] as const){if(!text(x[key],max))return {field:key};out[key]=x[key].trim();}
  if(!APP_CATEGORIES.includes(x.category as AppContent['category']))return {field:'category'};
  if(!APP_PRICING.includes(x.pricing as AppContent['pricing']))return {field:'pricing'};
