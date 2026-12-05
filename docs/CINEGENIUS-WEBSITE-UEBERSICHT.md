@@ -1,3 +1,7 @@
+## Native30 · 5. Dezember 2026 · Vorbereitung nachgelesen, nicht installiert
+
+861 Originaldateien, 538 Quellen und 152 vollständige/abschnittsweise Funktionsbindungen unabhängig geprüft. Tatsächlicher Mac-SDK3/Archiv-/separater Signaturbeleg vorhanden; keine Applekryptografie auf Linux oder echte Geräte-/Zweikontenabnahme. Server c81310a2 bleibt unveröffentlicht. Der additive Companionentwurf bindet später tatsächliche Runtime/Deployment/7 Quellen/14+21 Tags, ist jetzt kein Livebeleg. Keine Produkt-/API-/SQL-/Flagänderung. [Nachlese](app-native30-preparation-review-20261205.md), [Companionvertrag](app-native30-server-companion-20261205.md).
+
 ## Kameramodelle in Teamdateien · 5. Dezember 2026 · geprüft, unveröffentlicht
 
 Die Serverprüfung erhält gewählte Kameramodelle gemeinsam mit Grundriss- und Lichtdaten. Vier geschlossene Body-Felder, elf Typen und 26 exakte Katalogeinträge sowie eigene Modelle; alle Basen/Setup-Kameras/Shotangaben/Profilvorgaben werden geprüft, Optik/Sensor/Bildwinkel bleiben unverändert. 184 native Paketdateien und 60 Quellbindungen geprüft; alle 80 portablen Body-Ergebnisse stimmen überein. 368 gezielte Fälle, ESLint und 22 Designfälle bestanden. Discovery nennt erst jetzt 14/21 Tags einschließlich Kamerabody; vollständiger Next-/TypeScript-Folgebau mit 2616 unveränderten Eingaben und 17 Sprachkatalogen bestanden. Keine native Änderung, SQL, Flags, Veröffentlichung oder Installation. [Vertrag und Grenzen](app-camera-body-validation-20261205.md).
