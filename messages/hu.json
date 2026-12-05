@@ -15258,6 +15258,7 @@
       "loadError": "A cégeidet nem sikerült betölteni. A megadott adatokat megőriztük.",
       "catalog": "Alkalmazáskatalógus megnyitása",
       "preview": "{shown} megjelenítve, összesen {total} alkalmazás"
-    }
+    },
+    "back": "Vissza"
   }
 }

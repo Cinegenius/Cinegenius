@@ -5,10 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import type { ComponentProps } from "react";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
-import { viewRecord } from "@/lib/navigation-context";
+import { isProfileHistoryPath, viewRecord } from "@/lib/navigation-context";
 
 /** Use actual history for a return to the originating list; direct visits retain a normal link. */
-export default function ContextBackLink(props: ComponentProps<typeof Link>) {
+export default function ContextBackLink({ allowProfileHistory = false, ...props }: ComponentProps<typeof Link> & { allowProfileHistory?: boolean }) {
   const { leave } = useFormNavigation();
   const path = usePathname();
   const router = useRouter();
@@ -18,7 +18,7 @@ export default function ContextBackLink(props: ComponentProps<typeof Link>) {
     if (event.defaultPrevented || (props.target && props.target !== "_self") || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const from = viewRecord(window.history.state, path, userId ?? "guest").from;
     const fallback = typeof props.href === "string" ? props.href.split("?")[0] : props.href.pathname;
-    if (from && fallback && (from === fallback || from.startsWith(`${fallback}/`)) && window.history.length > 1) {
+    if (from && fallback && (from === fallback || from.startsWith(`${fallback}/`) || (allowProfileHistory && isProfileHistoryPath(from))) && window.history.length > 1) {
       event.preventDefault();
       leave(() => router.back());
     } else {

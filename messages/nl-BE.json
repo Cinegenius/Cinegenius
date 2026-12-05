@@ -15258,6 +15258,7 @@
       "loadError": "Je bedrijven konden niet worden geladen. Je invoer blijft bewaard.",
       "catalog": "Naar de appcatalogus",
       "preview": "{shown} van {total} apps weergegeven"
-    }
+    },
+    "back": "Terug"
   }
 }

@@ -15258,6 +15258,7 @@
       "loadError": "Dina företag kunde inte läsas in. Dina uppgifter finns kvar.",
       "catalog": "Öppna appkatalogen",
       "preview": "Visar {shown} av {total} appar"
-    }
+    },
+    "back": "Tillbaka"
   }
 }

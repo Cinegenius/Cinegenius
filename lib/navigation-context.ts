@@ -1,4 +1,12 @@
 export const VIEW_STATE_KEY = "cinegeniusView";
+/** Only a single public person/company profile, never a URL or nested editing route. */
+export function isProfileHistoryPath(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\/(profile|companies)\/[^/?#\\]+$/.test(value)) return false;
+  try {
+    const slug = decodeURIComponent(value.split("/")[2]);
+    return slug !== "." && slug !== ".." && !/[\s/?#\\%]/.test(slug);
+  } catch { return false; }
+}
 export type ViewRecord = { path: string; owner: string; fields: Record<string, unknown>; y?: number; from?: string; nativeScroll?: { session: string | null; y: number } };
 
 export function sameViewValue(first: unknown, second: unknown): boolean {

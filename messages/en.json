@@ -15258,6 +15258,7 @@
       "loadError": "Your companies could not be loaded. Your entries are preserved.",
       "catalog": "Browse app catalog",
       "preview": "Showing {shown} of {total} apps"
-    }
+    },
+    "back": "Back"
   }
 }

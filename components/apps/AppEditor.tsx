@@ -9,6 +9,7 @@ import MediaImage from '@/components/MediaImage';
 import {APP_CATEGORIES,APP_PLATFORMS,APP_PRICING,emptyAppContent,validateAppContent,appUuid,type AppContent,type CatalogApp} from '@/lib/app-catalog';
 import {appCountryOptions,appLanguageOptions} from './AppBrowse';
 import AppProfileChoice from './AppProfileChoice';
+import {mergeAppCatalogDraft} from '@/lib/app-catalog-draft';
 export const appControl='min-h-11 w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-sm text-text-primary focus:border-gold focus:outline-none';
 export type AppCall=(body:Record<string,unknown>)=>Promise<unknown>;
 export default function AppEditor({initial,call,onBack,onSaved}:{initial:CatalogApp|null;call:AppCall;onBack:()=>void;onSaved:(app:CatalogApp)=>void}){
@@ -18,7 +19,7 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
  // Wait until the disabled fieldset is enabled again after a failed save.
  useEffect(()=>{if(!busy&&invalid==='profileAssociation')document.getElementById('app-profileAssociation')?.focus();},[busy,invalid]);
  const restore=useCallback((saved:typeof value)=>{const parsed=validateAppContent(saved.content);if(parsed.content&&appUuid(saved.id)&&Number.isSafeInteger(saved.revision))setValue({...saved,content:parsed.content});},[]);
- const draft=useFormDraft({formKey:`app-catalog:${initial?.id??'new'}`,value,restore,busy});
+ const draft=useFormDraft({formKey:`app-catalog:${initial?.id??'new'}`,value,restore,merge:mergeAppCatalogDraft,busy});
  const c=value.content;
  const set=<K extends keyof AppContent>(key:K,v:AppContent[K])=>{draft.resume();setValue(old=>({...old,content:{...old.content,[key]:v}}));};
  async function upload(event:ChangeEvent<HTMLInputElement>,kind:'logo'|'screenshots'){

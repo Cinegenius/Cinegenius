@@ -15258,6 +15258,7 @@
       "loadError": "Tvé firmy se nepodařilo načíst. Zadané údaje zůstaly zachovány.",
       "catalog": "Otevřít katalog aplikací",
       "preview": "Zobrazeno {shown} z {total} aplikací"
-    }
+    },
+    "back": "Zpět"
   }
 }

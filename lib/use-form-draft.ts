@@ -6,7 +6,7 @@ import { createFormDraftQueue, draftContentFingerprint, draftFingerprint, mergeF
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 
 export type FormDraftStatus = "loading" | "idle" | "pending" | "saving" | "saved" | "error";
-type Options<T> = { formKey: string; value: T; restore: (value: T) => void; ready?: boolean; enabled?: boolean; busy?: boolean; endpoint?: '/api/form-drafts' | '/api/managed-services/drafts' };
+type Options<T> = { formKey: string; value: T; restore: (value: T) => void; merge?: (defaults: T, saved: Record<string, unknown>) => T; ready?: boolean; enabled?: boolean; busy?: boolean; endpoint?: '/api/form-drafts' | '/api/managed-services/drafts' };
 
 async function request(url: string, options?: RequestInit) {
   const response = await fetch(url, { ...options, cache: "no-store", signal: AbortSignal.timeout(12_000) });
@@ -16,12 +16,12 @@ async function request(url: string, options?: RequestInit) {
 }
 
 /** Account-scoped private recovery. Never calls any publication endpoint. */
-export function useFormDraft<T extends Record<string, unknown>>({ formKey, value, restore, ready = true, enabled = true, busy = false, endpoint = '/api/form-drafts' }: Options<T>) {
+export function useFormDraft<T extends Record<string, unknown>>({ formKey, value, restore, merge = mergeFormDraft, ready = true, enabled = true, busy = false, endpoint = '/api/form-drafts' }: Options<T>) {
   const { userId, isLoaded } = useAuth();
   const { register, notify } = useFormNavigation();
   const id = useRef(Symbol("form-draft"));
-  const latest = useRef({ value, restore, busy });
-  useLayoutEffect(() => { latest.current = { value, restore, busy }; });
+  const latest = useRef({ value, restore, merge, busy });
+  useLayoutEffect(() => { latest.current = { value, restore, merge, busy }; });
   const initial = useRef({ formKey, ready, fingerprint: draftFingerprint(value) });
   const userEdited = useRef(false);
   useLayoutEffect(() => {
@@ -77,7 +77,7 @@ export function useFormDraft<T extends Record<string, unknown>>({ formKey, value
         return;
       }
       if (restored && validFormDraftData(restored)) {
-        const compatible = mergeFormDraft(latest.current.value, restored);
+        const compatible = latest.current.merge(latest.current.value, restored);
         q.load(compatible, result.revision);
         pendingRestore.current = String(result.revision);
         latest.current.restore(compatible);

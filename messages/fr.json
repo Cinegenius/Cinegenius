@@ -15258,6 +15258,7 @@
       "loadError": "Impossible de charger tes entreprises. Tes saisies sont conservées.",
       "catalog": "Voir le catalogue d’apps",
       "preview": "{shown} apps affichées sur {total}"
-    }
+    },
+    "back": "Retour"
   }
 }

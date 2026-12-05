@@ -15258,6 +15258,7 @@
       "loadError": "No se pudieron cargar tus empresas. Tus datos se conservan.",
       "catalog": "Ver catálogo de apps",
       "preview": "Se muestran {shown} de {total} apps"
-    }
+    },
+    "back": "Volver"
   }
 }

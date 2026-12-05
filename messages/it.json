@@ -15258,6 +15258,7 @@
       "loadError": "Impossibile caricare le tue aziende. I dati inseriti sono conservati.",
       "catalog": "Vai al catalogo app",
       "preview": "{shown} app mostrate su {total}"
-    }
+    },
+    "back": "Indietro"
   }
 }

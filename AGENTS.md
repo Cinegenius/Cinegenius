@@ -2,6 +2,8 @@
 
 Markus möchte Apps zusätzlich im Personen-/Firmenprofil anzeigen. Auswahl im bestehenden Appformular: eigenes persönliches Profil (auch später erstellbar), aktuell bearbeitbare Firma oder nur Appkatalog. Kein neues Crew-Pflichtprofil. Ausschließlich freigegebene Apps erscheinen in einem kompakten Abschnitt; persönliche Sichtbarkeit, Firmenrechte, Moderation und ursprüngliche Medienzuordnung bleiben erhalten. Bestehende Einträge werden nicht automatisch zugeordnet. Neue Länder-/Mitarbeiterrechte werden nicht vergeben.
 
+Markus hat die Veröffentlichung am5.Dezember ausdrücklich beauftragt. Vorher wurden zwei unabhängige APP-Befunde korrigiert: Profilrückweg mit Scrollposition sowie tatsächliche Wiederherstellung der gewählten Profil-/Firmen-/Katalogzuordnung.55gezielte Nachprüfungen, sechs Rückweg-Browserkonfigurationen und20echte Hook-Entwurfsabläufe bestanden; vollständige118Tabellen-Rücknahmeprobe erfolgt.
+
 58 Fachfälle, 17 Sprachkataloge, 22 Designfälle sowie 38 Komponenten-Konfigurationen mit sechs gezielten finalen Browsernachprüfungen bestanden. Finaler Next-/TypeScript-Bau mit 2366 unveränderten Eingaben bestanden. Die Migration `20261205082509_app_catalog_profile_links.sql` ist nur vorbereitet, nicht produktiv angewandt. Der veröffentlichte Appkatalog bleibt Runtime `6c8fcc03`; kein neuer Livegang oder native Installation. Vor Veröffentlichung gehören die bestehende Konto-/Teamlöschbindung und Rollbackprobe zum Prüfauftrag. [Vertrag, Prüfnachweise und Grenzen](docs/test-reports/apps-profile-links-2026-12-05.md).
 
 ## Apps & Tools · 5. Dezember 2026 · veröffentlicht

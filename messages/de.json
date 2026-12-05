@@ -15258,6 +15258,7 @@
       "loadError": "Deine Firmen konnten nicht geladen werden. Deine Eingaben bleiben erhalten.",
       "catalog": "Zum Appkatalog",
       "preview": "{shown} von {total} Apps in dieser Vorschau"
-    }
+    },
+    "back": "Zurück"
   }
 }

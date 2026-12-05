@@ -15258,6 +15258,7 @@
       "loadError": "Nie udało się wczytać Twoich firm. Wpisane dane zostały zachowane.",
       "catalog": "Przejdź do katalogu aplikacji",
       "preview": "Wyświetlono {shown} z {total} aplikacji"
-    }
+    },
+    "back": "Wstecz"
   }
 }
