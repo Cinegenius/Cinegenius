@@ -1,0 +1,379 @@
+{
+  "feature": "floorplan-light-environment-v1",
+  "schema": "PlanObject.environment",
+  "absent": "legacy; omitted on encode",
+  "explicitNull": "reject",
+  "root": {
+    "allowedKeys": [
+      "version",
+      "aperture",
+      "obstacle",
+      "practical"
+    ],
+    "version": 1,
+    "exactlyOnePresentNonNull": [
+      "aperture",
+      "obstacle",
+      "practical"
+    ],
+    "unknownKeys": "reject"
+  },
+  "aperture": {
+    "allowedKeys": [
+      "state",
+      "bottomMetres",
+      "heightMetres",
+      "transmission"
+    ],
+    "requiredKeys": [
+      "state",
+      "bottomMetres",
+      "heightMetres",
+      "transmission"
+    ],
+    "states": [
+      "open",
+      "closed",
+      "glazed"
+    ],
+    "bottomMetres": [
+      0,
+      100
+    ],
+    "heightMetres": [
+      0.05,
+      100
+    ],
+    "bottomPlusHeightMaximum": 100,
+    "transmission": [
+      0,
+      1
+    ],
+    "stateTransmission": {
+      "open": 1,
+      "closed": 0,
+      "glazed": "any finite number in [0,1]"
+    },
+    "allowedObjectKinds": [
+      "door",
+      "doubleDoor",
+      "slidingDoor",
+      "window",
+      "opening"
+    ]
+  },
+  "obstacle": {
+    "allowedKeys": [
+      "heightMetres",
+      "shape"
+    ],
+    "requiredKeys": [
+      "heightMetres",
+      "shape"
+    ],
+    "heightMetres": [
+      0.05,
+      100
+    ],
+    "shapes": [
+      "box",
+      "cylinder"
+    ],
+    "allowedObjectKinds": [
+      "table",
+      "chair",
+      "sofa",
+      "bed",
+      "cabinet",
+      "stairs",
+      "column",
+      "partitionWall",
+      "radiator",
+      "shower",
+      "bathtub",
+      "fridge",
+      "stove",
+      "washerDryer",
+      "dishwasher",
+      "oven",
+      "fireplace",
+      "television",
+      "sink",
+      "toilet",
+      "equipmentBox",
+      "outdoorTree",
+      "outdoorHedge",
+      "outdoorRock",
+      "vehicleCar",
+      "vehicleVan",
+      "powerGenerator",
+      "powerDistributor",
+      "productionTent",
+      "productionGate",
+      "filmMakeupVehicle",
+      "filmCostumeVehicle",
+      "filmToiletVehicle",
+      "filmBoomLift",
+      "filmScissorLift",
+      "filmProductionMotorhome",
+      "filmCateringTruck",
+      "filmBaseTruck",
+      "filmGripTruck",
+      "filmLightingTruck",
+      "filmCameraTruck",
+      "filmSoundVehicle",
+      "filmArtTruck",
+      "filmPropsVehicle",
+      "filmCastTrailer",
+      "filmCrewMinibus",
+      "filmSFXVehicle",
+      "roundTable",
+      "ovalTable",
+      "standingTable",
+      "coffeeTable",
+      "armchair",
+      "bench",
+      "stool",
+      "shelf",
+      "trafficLight",
+      "trafficSign",
+      "bollard",
+      "roadBarrier",
+      "trafficCone",
+      "parkBench",
+      "trashBin",
+      "bikeRack",
+      "busStop",
+      "parkingMeter",
+      "hydrant",
+      "powerBollard",
+      "fountain",
+      "parasol",
+      "planter"
+    ],
+    "cylinderConstraint": "object.width == object.depth exactly",
+    "opaque": true
+  },
+  "practical": {
+    "allowedKeys": [
+      "heightMetres",
+      "enabled",
+      "lamp"
+    ],
+    "requiredKeys": [
+      "heightMetres",
+      "enabled",
+      "lamp"
+    ],
+    "heightMetres": [
+      0,
+      100
+    ],
+    "enabledType": "boolean",
+    "allowedObjectKinds": [
+      "streetLamp",
+      "doubleStreetLamp",
+      "wallLight",
+      "filmLight",
+      "panelLight",
+      "ledTube",
+      "softboxLight",
+      "lanternLight"
+    ],
+    "lamp": "ShotmakerLampSettings; technology unrestricted"
+  },
+  "lamp": {
+    "allowedKeys": [
+      "fixtureID",
+      "modifierID",
+      "technology",
+      "form",
+      "modifier",
+      "sourceWatts",
+      "inputWatts",
+      "relativeOutput",
+      "dimmer",
+      "kelvin",
+      "beamDegrees",
+      "tiltDegrees",
+      "gridDegrees",
+      "diffusionStops",
+      "filling"
+    ],
+    "requiredKeys": [
+      "technology",
+      "form",
+      "modifier",
+      "relativeOutput",
+      "dimmer",
+      "kelvin",
+      "beamDegrees",
+      "tiltDegrees",
+      "diffusionStops"
+    ],
+    "optionalKeys": [
+      "fixtureID",
+      "modifierID",
+      "sourceWatts",
+      "inputWatts",
+      "gridDegrees",
+      "filling"
+    ],
+    "optionalNulls": "existing ShotmakerLampSettings decodeIfPresent semantics; portable canonical roundtrip may reject explicit-null representation",
+    "enums": {
+      "technology": [
+        "hmi",
+        "tungsten",
+        "ledDaylight",
+        "ledBicolor",
+        "ledColor",
+        "fluorescent",
+        "hybrid",
+        "practical",
+        "custom"
+      ],
+      "form": [
+        "openFace",
+        "fresnel",
+        "par",
+        "panel",
+        "tube",
+        "softbox",
+        "lantern",
+        "balloon",
+        "mattress",
+        "projection"
+      ],
+      "modifier": [
+        "none",
+        "reflector",
+        "fresnel",
+        "projection",
+        "softbox",
+        "lantern",
+        "snoot",
+        "barndoors"
+      ],
+      "filling": [
+        "air",
+        "helium"
+      ]
+    },
+    "bounds": {
+      "sourceWatts": [
+        0,
+        1000000
+      ],
+      "inputWatts": [
+        0,
+        1000000
+      ],
+      "relativeOutput": [
+        0,
+        1000
+      ],
+      "dimmer": [
+        0,
+        1
+      ],
+      "kelvin": [
+        1000,
+        25000
+      ],
+      "beamDegrees": [
+        1,
+        179
+      ],
+      "tiltDegrees": [
+        -90,
+        90
+      ],
+      "gridDegrees": [
+        1,
+        179
+      ],
+      "diffusionStops": [
+        0,
+        16
+      ]
+    },
+    "fixtureIDAndModifierID": {
+      "optional": true,
+      "nonemptyWhenPresent": true,
+      "maximumSwiftGraphemeCount": 100,
+      "unicodeControlCharactersForbidden": true
+    },
+    "fillingAllowedOnlyForForms": [
+      "balloon",
+      "mattress",
+      "lantern"
+    ],
+    "wattsDoNotDetermineOutput": true
+  },
+  "objectConstraints": {
+    "widthMetres": [
+      0.05,
+      100
+    ],
+    "depthMetres": [
+      0.05,
+      100
+    ],
+    "rotationAbsoluteMaximumDegrees": 36000,
+    "environmentOnSavedRigObject": "reject; must be nil/omitted",
+    "sourceID": "existing original-scan-reference meaning only; never host wall or light proxy ID"
+  },
+  "features": {
+    "SavedFloorPlan": "content-derived feature required when any objects[].environment exists, including schema6 sketch; schema1-4 reject",
+    "ShotmakerLibrary": "required even for unused base with environment and nil lighting layer",
+    "portableOriginals": "same feature included in envelope; canonical native roundtrip must preserve all metadata"
+  },
+  "previewOnly": {
+    "sourceWallHeightAssumptionMetres": 2.5,
+    "apertureVerticalPanelsClippedToPreviewWallHeight": true,
+    "unscaledRoomsRequireCalibration": true,
+    "maximumContextObstacles": 512,
+    "maximumContextLights": 16,
+    "maximumCombinedRigAndContextLights": 16,
+    "disabledLightsStillCountForBound": true,
+    "maximumApertureRelevantSpans": 1024,
+    "maximumApertureCellEvaluations": 16384,
+    "sceneFailure": "no partial outputs",
+    "markerHidden": "does not remove explicit physical environment",
+    "practicalOff": "enabled false",
+    "thinDerivedPanels": "finite positive render-only cells can be below5cm; cannot be persisted as valid saved lighting elements"
+  },
+  "numericTypes": "finite real JSON numbers; booleans are not numbers; version integer1; enabled boolean",
+  "sourceBindings": {
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanCameraBody.swift": "41f3bf4b75fa0fc16aad080ac19164ebbe25676aa399a07b9e7faf735078ee56",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FilmPlanEquipment.swift": "b03fc97f4eb1279de1a10753a8d62f19f592c4c3556de2796f97f84f91114130",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/FloorPlan.swift": "c27f429ea5df38dd594b93b49bae90cf945fa284cded59b76e19bb0ec42cfa26",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/LocalWorkDeletionFence.swift": "f5375e8606f11e9e8e78d88ad9bc942f47ab784c826e7faa319aee35992765c2",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanArchive.swift": "1106a562994d3efa91b9ca52f0c4d4295a395da7f5d358519f0de7ae53d301a3",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanEditor.swift": "8596a19e2a19586e5db804d29d4e9551421a6d5d3a435a45a0a2eb99a3b27cbe",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanObjectGeometry.swift": "adcc8c2cd1de34e8b1e2c1cc080705ebe8b33e82b73709983a6f1c0ad2ca064d",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanOpeningPlacement.swift": "75101640eed1c86e98faff9570c893668bd49ab23c6e69c23b6c872c29329f9d",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomLayout.swift": "5528baff659c9a17f7684bd0c081d29e1bb4a93c322bae66f91e586c3dbd8a96",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomShape.swift": "d897eac13e4d07059e06a36bcb01fe03569ab58d8c97285e3820b4ce1937eb2c",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanRoomSketch.swift": "ace5110e05ee3c4c3920cf9c2e3203e75dbc2f518808bba885f11ee12d4d471f",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/PlanSolarDay.swift": "b8b47926ade999e3e70dc5f4f0e86b3d6ebd47524201248d3f9e921ed5c11365",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/Shotmaker.swift": "79e8a22bca1364c84a50f2abd417192964df9b49a4ab61e55b7428e1a94550f1",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerArchive.swift": "b85f463da73282d7316c5004a59cfc96ec34b1174c3bb1a7b39ab4f991deebda",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerEquipmentSchedule.swift": "b3060753ec154e72e1a7e1fde0880ef515b70ebadbf33863bde2f39e49b1b338",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerLightPlanContext.swift": "02c4fdee605770be1d08c7e1fd988aa203c2e0ae64ed0335f872c886e0083772",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerLighting.swift": "73d6c431f7c9eec6d956252efb45c98b57e00e9cbe7c55d1a24b3c0114fe527e",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerLightingCatalog.swift": "e8c075bcef2490bad8372efad3a8d49511fd0b25367560af3ab0c3fbef05f090",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerLightingMaterials.swift": "1e26e74f55e47e2bb077eb5c3229556194965acbe9f73fbef22d20f6e13d026f",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/ShotmakerLightingSupport.swift": "dad91b27e1ff7a85ef16773c68c69555113e2f7b0597dd31fe6bbacde187a659",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkDocument.swift": "d9be84be62206faebb33b602360db046ed3b3374d2c6fadefe5297bd62d640dc",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkFileSelection.swift": "cb29adf13436dc6033e1e49dec0419b889855c32aa8c31fe346cc07f2215f9c0",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkTransferContent.swift": "ac5828bb913792999781c7fb21a3ac883242276e3378f5d5240b587e6e5ef45c",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkTransferJournal.swift": "c601b651775e3b8ea7e37cda1593c7dd8d7e6683752b0635c27152514160db97",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkingDocument.swift": "8a9b977178d54fec38efe76b054e969a104e713e5a8173609f3adf0b2f97b189",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkingFileSelection.swift": "98c3319947ccdfd31e8a34cdda75b68af5bd34bc9fd9e0248acddc3a2e646367",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/TeamWorkingTransferJournal.swift": "b9259e2b1d1ad793efcf2341fab798e12e578a0357023b18926a49a5be34f6bd",
+    "mobile/ios/RoomScannerCore/Sources/RoomScannerCore/WorkplaceOriginPolicy.swift": "703e54bcbda85be58c15ad50fc4becc0d59a38b8961383b35692faabda0daf81",
+    "mobile/ios/App/App/RoomScanner/WorkplacePlanWorkingDocument.swift": "4f0104ccbf2009dd91860d84a4da3c478793c284a0ab5f366893f64c8fdd087f",
+    "mobile/ios/App/App/RoomScanner/WorkplaceContinuityWorkingDocument.swift": "3b4ea035f7451ee5a7a78b8d1642f5bde3695fb134ff9e2bf7b709b102d397f9"
+  }
+}

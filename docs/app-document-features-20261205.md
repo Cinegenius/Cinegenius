@@ -1,5 +1,7 @@
 # Optional team document feature discovery
 
+This report preserves the discovery-only checkpoint `cc424964`. The later light-environment and complete Shotmaker lighting validator on the same isolated branch is documented separately in [the successor report](app-floor-light-environment-20261205.md); its additional tags must be assessed against that report’s own native fixtures and build evidence. Neither preparation is published.
+
 Status: prepared separately on `codex/app-document-features-20261205`, based on `363350647110ad0262ff676d64501f11acc79410`. Not published or activated. No migration, environment setting, native source or device change.
 
 The Mac APP owner requested a separate read-only discovery endpoint before submitting future floorplan light-environment documents. Existing document and working-file configuration responses remain unchanged. This preparation does **not** implement or advertise `floorplan-light-environment-v1` or native lamp settings.
