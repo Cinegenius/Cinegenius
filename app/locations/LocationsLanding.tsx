@@ -184,7 +184,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
                   <Link href={`/locations/${location.id}`} onMouseEnter={() => setActiveId(location.id)} onMouseLeave={() => setActiveId(null)} onFocus={() => setActiveId(location.id)} onBlur={() => setActiveId(null)} className={`directory-entry-link ${activeId === location.id ? "ring-1 ring-gold" : ""}`}>
                     <div className="directory-entry-photo">
                       {location.image ? <ListingImage src={location.image} alt="" fill mediaSize="thumbnail" loading="lazy" ambient={effectiveView === "grid"}
-                        sizes={effectiveView === "grid" ? "(min-width: 1280px) 17vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
+                        sizes={effectiveView === "grid" ? "(min-width: 1200px) 17vw, (min-width: 1000px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
                         className="object-cover" style={location.focalPoint ? { objectPosition: `${location.focalPoint.x}% ${location.focalPoint.y}%` } : undefined} />
                         : <div className="flex h-full items-center justify-center text-text-muted"><MapPin size={24} aria-hidden="true" /></div>}
                     </div>

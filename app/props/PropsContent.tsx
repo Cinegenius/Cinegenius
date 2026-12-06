@@ -77,7 +77,7 @@ function PropCard({ p, list, ratingSpace, ratingData, myRating, onRate, canRate,
     <Link href={href} className="directory-entry-link">
       <div className="directory-entry-photo">
         {p.image ? <ListingImage src={p.image} alt="" fill mediaSize="thumbnail" loading="lazy" ambient={!list}
-          sizes={list ? "64px" : "(min-width: 1280px) 17vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"}
+          sizes={list ? "64px" : "(min-width: 1200px) 17vw, (min-width: 1000px) 25vw, (min-width: 768px) 33vw, 50vw"}
           className="object-cover" style={{ objectPosition: p.focalPoint ? `${p.focalPoint.x}% ${p.focalPoint.y}%` : "50% 66%" }} />
           : <div className="flex h-full items-center justify-center text-text-muted"><Package size={24} aria-hidden="true" /></div>}
       </div>

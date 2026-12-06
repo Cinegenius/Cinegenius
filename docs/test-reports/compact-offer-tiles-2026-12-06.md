@@ -4,7 +4,7 @@ Markus approved the second six-column collage, then explicitly requested “stel
 
 ## Result
 
-At 1280 CSS px and above, six equal-width tiles fit per row; at 1024–1279px there are four. Each desktop photo frame is 146px high and its information area 114px. Images remain complete and centred. A small decorative canvas draws a blurred fill from the already loaded image, without another media request, alternate public URL, exported pixels or persistent cache. Original uploads and focal points remain unchanged; list views retain their original crop. Transient errors retry once; permanent errors and denied source replacements remove the canvas and show the existing localized fallback.
+At 1200 CSS px and above, six equal-width tiles fit per row; at 1000–1199px there are four. Each desktop photo frame is 146px high and its information area 114px. Images remain complete and centred. A small decorative canvas draws a blurred fill from the already loaded image, without another media request, alternate public URL, exported pixels or persistent cache. Original uploads and focal points remain unchanged; list views retain their original crop. Transient errors retry once; permanent errors and denied source replacements remove the canvas and show the existing localized fallback.
 
 Only marketplace and location previews opt into six rows per category. Mobile previews retain two, tablets three, narrower desktops four. “All” opens the complete category with existing filters and paging. Empty categories stay absent. The marketplace endpoint increases the per-category row limit with the same bounded concurrency; the apps catalogue retains its default three. No new timer, automatic resorting, SQL, flags or employee rights.
 
@@ -21,7 +21,7 @@ Product commit: `0afa030d76e5b2939e8703b974156a4c07f7c855`, based on current `fb
 - Ten additional Chromium/WebKit configurations use real photo files, synthetic signed-in ratings/favourites, and successful/transient/permanent/denied image responses. They verify full-image rendering, equal desktop dimensions, source replacement and exactly one successful image request for the ambient fill.
 - Independent APP review: eight further component configurations at 320/393/1024/1280px, exact fifth-rating/favourite submissions, list switch, account loss and denied image replacement. Source/commit bindings are in `app-review-r1/`; no concrete blocker. Native appearance/motion/shared shell inputs were compared, not physically executed.
 
-Initial test-harness failures are retained: subpixel widths needed a <0.05px tolerance; a quote error in an external fixture builder and a premature state assertion were corrected. These are not counted as product successes or reproduced production defects. No product changes were made to conceal them.
+A WebKit boundary check showed its custom scrollbar reduces the media-query width by 5px; desktop breakpoints were adjusted to1000/1200px so1024/1280px windows reliably show four/six columns. Initial test-harness failures are retained: subpixel widths needed a <0.05px tolerance; a quote error in an external fixture builder and a premature state assertion were corrected. These are not counted as product successes or reproduced production defects. No product changes were made to conceal them.
 
 ## PostHog and limits
 
