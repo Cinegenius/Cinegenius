@@ -3,6 +3,7 @@ import lightingCatalog from './work-team-document-lighting-catalog.json' with {t
 import cameraBodyCatalog from './work-team-document-camera-body-catalog.json' with {type:'json'};
 import {teamDocumentFormat} from './work-team-document-types';
 import {parseTeamDocumentJSON} from './work-team-document-json';
+import {TEAM_PHOTOMETRY_FEATURE,teamPhotometryRegistry} from './work-team-document-photometry';
 
 type Row=Record<string,unknown>;
 type Check=(value:unknown)=>void;
@@ -104,8 +105,10 @@ const lightText:Check=value=>{
  requireValue(s.length>0&&!/[\p{Cc}\p{Cf}]/u.test(s));
  boundedGraphemes(s,100);
 };
-const lamp=shape({fixtureID:optional(lightText),modifierID:optional(lightText),technology:choice(lightingCatalog.technology),form:choice(lightingCatalog.form),modifier:choice(lightingCatalog.modifier),sourceWatts:optional(num(0,1_000_000)),inputWatts:optional(num(0,1_000_000)),relativeOutput:num(0,1000),dimmer:num(0,1),kelvin:num(1000,25000),beamDegrees:num(1,179),tiltDegrees:num(-90,90),gridDegrees:optional(num(1,179)),diffusionStops:num(0,16),filling:optional(choice(lightingCatalog.filling))},v=>{
+const photometry=shape({version:choice([1]),profileID:value=>requireValue(typeof value==='string'&&value===value.trim()&&/^[a-z0-9][a-z0-9-]{0,95}$/.test(value)),profileSHA256:value=>requireValue(typeof value==='string'&&value.length===64&&/^[0-9a-f]{64}$/.test(value))});
+const lamp=shape({fixtureID:optional(lightText),modifierID:optional(lightText),photometry:optional(photometry),technology:choice(lightingCatalog.technology),form:choice(lightingCatalog.form),modifier:choice(lightingCatalog.modifier),sourceWatts:optional(num(0,1_000_000)),inputWatts:optional(num(0,1_000_000)),relativeOutput:num(0,1000),dimmer:num(0,1),kelvin:num(1000,25000),beamDegrees:num(1,179),tiltDegrees:num(-90,90),gridDegrees:optional(num(1,179)),diffusionStops:num(0,16),filling:optional(choice(lightingCatalog.filling))},v=>{
  requireValue(v.filling===undefined||['balloon','mattress','lantern'].includes(String(v.form)));
+ if(v.photometry!==undefined)requireValue(teamPhotometryRegistry.matches(v));
 });
 const aperture=shape({state:choice(['open','closed','glazed']),bottomMetres:num(0,100),heightMetres:num(0.05,100),transmission:num(0,1)},v=>{
  requireValue(Number(v.bottomMetres)+Number(v.heightMetres)<=100&&(v.state!=='open'||v.transmission===1)&&(v.state!=='closed'||v.transmission===0));
@@ -220,7 +223,7 @@ const hasCameraBody=(settings:unknown)=>!absent(settings)&&row(settings).body!==
 const objectHasCameraBody=(object:Row)=>!absent(object.filmEquipment)&&hasCameraBody(row(object.filmEquipment).camera);
 // SavedFloorPlan.portableFloor rebuilds this exact native order. The outer
 // portable feature union is separately sorted; accepting a set here is lossy.
-const floorFeatures=[sketchOpeningFeature,environmentFeature,'floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
+const floorFeatures=[sketchOpeningFeature,environmentFeature,TEAM_PHOTOMETRY_FEATURE,'floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
 const baseFeatures={floorplan:'floorplan-v1',shotmaker:'shotmaker-v1'} as const;
 const shotFeatures={profiles:'camera-profiles-v1',simultaneous:'simultaneous-shots-v1',movement:'movement-paths-v1',lighting:'shotmaker-lighting-v1',materials:'shotmaker-lighting-materials-v1',supports:'shotmaker-lighting-supports-v1'} as const;
 
@@ -239,6 +242,7 @@ const savedFloor:Check=shape({schemaVersion:integer(1,6),requiredFeatures:maybe(
  validateSketchOpenings(objects,group);
  if(objects.some(object=>object.sketchOpening!==undefined))expected.add(sketchOpeningFeature);
  if(objects.some(object=>object.environment!==undefined))expected.add(environmentFeature);
+ if(objects.some(object=>object.environment!==undefined&&row(object.environment).practical!==undefined&&row(row(row(object.environment).practical).lamp).photometry!==undefined))expected.add(TEAM_PHOTOMETRY_FEATURE);
  for(const object of objects){const kind=String(object.kind),equipment=absent(object.filmEquipment)?null:row(object.filmEquipment);if(catalogV2.includes(kind))expected.add('floor-catalog-v2');if(!absent(object.geometry))expected.add('outdoor-geometry-v1');if(equipment){expected.add('film-equipment-v1');if(!absent(equipment.cable)&&!absent(row(equipment.cable).color))expected.add('cable-color-v1');if(!absent(equipment.camera)){const camera=row(equipment.camera);if(!absent(camera.sensor)||!absent(camera.fovMode))expected.add('camera-sensor-v1');}}if(planning.includes(kind))expected.add('film-production-planning-v1');if(stunt.includes(kind)||kind==='filmSafetyArea'&&!absent(object.geometry))expected.add('film-stunt-planning-v1');}
  if(rows(state.shotLists).length||rows(state.shots).some(s=>!absent(s.listID)))expected.add('shot-lists-v1');if(rows(state.rooms).length)expected.add('rooms-v1');if(group)expected.add('unscaled-room-group-v1');
  if(!absent(state.sun)){const sun=row(state.sun);if(!absent(sun.anchor)||!absent(sun.sketchAnchor))expected.add('solar-world-anchor-v1');}
@@ -263,9 +267,10 @@ const lightingElement=shape({object:planObject,role:choice(Object.keys(lightRole
  if(g?.materialID!==undefined)requireValue(role==='diffusion');
  if(g?.gridDegrees!==undefined)requireValue(['diffusion','bounce'].includes(role));
 });
-const lighting=shape({version:choice([1]),elements:list(lightingElement,64),groundElevationMetres:num(-1000,1000),groundSlopeX:num(-2,2),groundSlopeZ:num(-2,2)},v=>{
+const lighting=shape({version:choice([1]),elements:list(lightingElement,64),groundElevationMetres:num(-1000,1000),groundSlopeX:num(-2,2),groundSlopeZ:num(-2,2),requiredFeatures:optional(list(choice([TEAM_PHOTOMETRY_FEATURE]),1,1))},v=>{
  const elements=rows(v.elements);unique(elements.map(e=>row(e.object)));
  requireValue(elements.filter(e=>e.role==='light').length<=16&&elements.filter(e=>['bounce','diffusion'].includes(String(e.role))).length<=16);
+ requireValue((v.requiredFeatures!==undefined)===elements.some(e=>e.lamp!==undefined&&row(e.lamp).photometry!==undefined));
 });
 const lightingObjects=(setup:Row)=>rows(setup.lighting===undefined?undefined:row(setup.lighting).elements).map(e=>row(e.object));
 const setup=shape({id:uuid,title:text(100,1),baseID:maybe(uuid),cameras:list(planObject,200),cameraAssignments:maybe(list(shape({cameraObjectID:uuid,cameraProfileID:uuid}),200)),lighting:optional(lighting)},v=>{
@@ -314,6 +319,7 @@ export function validateTeamDocumentContent(bytes:Buffer,name:string,mime:string
    expected.add(shotFeatures.lighting);const elements=rows(row(setup.lighting).elements);
    if(elements.some(e=>!absent(e.grip)&&(row(e.grip).materialID!==undefined||row(e.grip).gridDegrees!==undefined)))expected.add(shotFeatures.materials);
    if(elements.some(e=>e.support!==undefined))expected.add(shotFeatures.supports);
+   if(elements.some(e=>e.lamp!==undefined&&row(e.lamp).photometry!==undefined))expected.add(TEAM_PHOTOMETRY_FEATURE);
   }
  }
  requireValue(JSON.stringify(envelope.requiredFeatures)===JSON.stringify([...expected].sort()));

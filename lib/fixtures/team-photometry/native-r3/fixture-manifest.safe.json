@@ -1,0 +1,564 @@
+{
+  "entries" : [
+    {
+      "bytes" : 688,
+      "current32Accept" : true,
+      "features" : [
+
+      ],
+      "kind" : "floor",
+      "old31Accept" : true,
+      "path" : "legacy-floor.floor.json",
+      "sha256" : "c8f68ffde491968831147a3dcb074f02b784e296c7f7ccd50214bb5bfac9ab68"
+    },
+    {
+      "bytes" : 755,
+      "current32Accept" : true,
+      "features" : [
+        "floorplan-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : true,
+      "path" : "legacy-floor.cgplan",
+      "sha256" : "be2c6363c030310977b3ca6b95491b4065c4d2f3a35a71eb4daedd09d8f820ef"
+    },
+    {
+      "bytes" : 755,
+      "current32Accept" : true,
+      "features" : [
+        "floorplan-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : true,
+      "path" : "assets\/8d64c62f-fb23-804d-813f-a2e5a7c0cd13.cgplan",
+      "sha256" : "be2c6363c030310977b3ca6b95491b4065c4d2f3a35a71eb4daedd09d8f820ef"
+    },
+    {
+      "bytes" : 434,
+      "current32Accept" : true,
+      "features" : [
+        "floorplan-v1"
+      ],
+      "kind" : "working",
+      "old31Accept" : true,
+      "path" : "legacy-floor.cgwork",
+      "sha256" : "850ec1fb27162d1e293dc29eb6814d5e1eba12bfd58a7060102d4f410777d497",
+      "sourceAssetPath" : "assets\/8d64c62f-fb23-804d-813f-a2e5a7c0cd13.cgplan"
+    },
+    {
+      "bytes" : 562,
+      "current32Accept" : true,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : true,
+      "path" : "legacy.rig.json",
+      "sha256" : "7d8102a871988cea994534f1ffbaa1838d4e2e5df824ff3609d26ed8606d2e1d"
+    },
+    {
+      "bytes" : 1272,
+      "current32Accept" : true,
+      "features" : [
+        "floorplan-light-environment-v1",
+        "lighting-photometry-v1",
+        "floor-catalog-v2"
+      ],
+      "kind" : "floor",
+      "old31Accept" : false,
+      "path" : "practical-floor.floor.json",
+      "sha256" : "c648db9b90ee66370568aa48140b62de1af08332d8e18f3d1614f2d99e54256e"
+    },
+    {
+      "bytes" : 1401,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "practical-floor.cgplan",
+      "sha256" : "4d32c32fb6d309062ebf83b8eb963a18c9403ae78ba7e7fa87bdf291ff33a420"
+    },
+    {
+      "bytes" : 1401,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "assets\/60bc8333-dd4a-8600-b62d-c57b0ff1d524.cgplan",
+      "sha256" : "4d32c32fb6d309062ebf83b8eb963a18c9403ae78ba7e7fa87bdf291ff33a420"
+    },
+    {
+      "bytes" : 440,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1"
+      ],
+      "kind" : "working",
+      "old31Accept" : false,
+      "path" : "practical-floor.cgwork",
+      "sha256" : "3886692e5f6cbd06f43c25291e191f67619c05438547dffe3d81ef55d9ce66a2",
+      "sourceAssetPath" : "assets\/60bc8333-dd4a-8600-b62d-c57b0ff1d524.cgplan"
+    },
+    {
+      "bytes" : 1641,
+      "current32Accept" : true,
+      "features" : [
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "library",
+      "old31Accept" : false,
+      "path" : "rig-only-shot.library.json",
+      "sha256" : "7974b157c9cca771694dc222cd67e6b2c40380c9f85d13da87f6434c101859a8"
+    },
+    {
+      "bytes" : 1491,
+      "current32Accept" : true,
+      "features" : [
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "rig-only-shot.cgshot",
+      "sha256" : "939930cb87fb42ec6f20e7cfb3202785ef18bc666df37d3580376808bdac8270"
+    },
+    {
+      "bytes" : 1491,
+      "current32Accept" : true,
+      "features" : [
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "assets\/cb6a20c1-d9d2-8a37-93ed-c7f4fcc96dae.cgshot",
+      "sha256" : "939930cb87fb42ec6f20e7cfb3202785ef18bc666df37d3580376808bdac8270"
+    },
+    {
+      "bytes" : 443,
+      "current32Accept" : true,
+      "features" : [
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "working",
+      "old31Accept" : false,
+      "path" : "rig-only-shot.cgwork",
+      "sha256" : "0f40cac133756c12c0a5638db69f6ab6fea4008d4abed87b22179a1b51f89e42",
+      "sourceAssetPath" : "assets\/cb6a20c1-d9d2-8a37-93ed-c7f4fcc96dae.cgshot"
+    },
+    {
+      "bytes" : 2119,
+      "current32Accept" : true,
+      "features" : [
+        "floorplan-light-environment-v1",
+        "lighting-photometry-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "library",
+      "old31Accept" : false,
+      "path" : "unused-base-shot.library.json",
+      "sha256" : "02aeaad23f95b268cbd4a94d279b328f266589075a9e554a75a97783f2ccb516"
+    },
+    {
+      "bytes" : 1930,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "unused-base-shot.cgshot",
+      "sha256" : "44b8332cd6e38a0df1da61d282b87766069cdad97549390503c2ddf4a1b56545"
+    },
+    {
+      "bytes" : 1930,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "assets\/22ae202e-2c40-8930-ba84-6a7aa280f545.cgshot",
+      "sha256" : "44b8332cd6e38a0df1da61d282b87766069cdad97549390503c2ddf4a1b56545"
+    },
+    {
+      "bytes" : 446,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "working",
+      "old31Accept" : false,
+      "path" : "unused-base-shot.cgwork",
+      "sha256" : "fe3f60dd0b6f8e0800666ee1cd9b82d088d2cc2e99610191a280ae8d48725918",
+      "sourceAssetPath" : "assets\/22ae202e-2c40-8930-ba84-6a7aa280f545.cgshot"
+    },
+    {
+      "bytes" : 3995,
+      "current32Accept" : true,
+      "features" : [
+        "floorplan-light-environment-v1",
+        "floorplan-sketch-openings-v1",
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1"
+      ],
+      "kind" : "library",
+      "old31Accept" : false,
+      "path" : "combined-env-sketch-rig.library.json",
+      "sha256" : "67141a87d8bb4f326ae674f9c413fe4a226357d7d7fecacb73926cdef2d19e08"
+    },
+    {
+      "bytes" : 3926,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-sketch-openings-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1",
+        "unscaled-room-group-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "combined-env-sketch-rig.cgshot",
+      "sha256" : "e30afa90a8139d4a580867c11fb496099c189a8700f732504e3f9b86c36f6d91"
+    },
+    {
+      "bytes" : 3926,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-sketch-openings-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1",
+        "unscaled-room-group-v1"
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "assets\/8057f9af-57d6-8821-a824-16aacb60b723.cgshot",
+      "sha256" : "e30afa90a8139d4a580867c11fb496099c189a8700f732504e3f9b86c36f6d91"
+    },
+    {
+      "bytes" : 449,
+      "current32Accept" : true,
+      "features" : [
+        "floor-catalog-v2",
+        "floorplan-light-environment-v1",
+        "floorplan-sketch-openings-v1",
+        "floorplan-v1",
+        "lighting-photometry-v1",
+        "shotmaker-lighting-v1",
+        "shotmaker-v1",
+        "unscaled-room-group-v1"
+      ],
+      "kind" : "working",
+      "old31Accept" : false,
+      "path" : "combined-env-sketch-rig.cgwork",
+      "sha256" : "2f609cceddf437b5ee2aee0a2ca60106ddaff10dfddca00b29be8b42ea040da0",
+      "sourceAssetPath" : "assets\/8057f9af-57d6-8821-a824-16aacb60b723.cgshot"
+    },
+    {
+      "bytes" : 851,
+      "current32Accept" : true,
+      "features" : [
+        "lighting-photometry-v1"
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "photometry.rig.json",
+      "sha256" : "eb0f0f6fca03b3b3839a2d7ea14afa2ebdd80545ee9b601fd08d2f20616c6826"
+    },
+    {
+      "bytes" : 730,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/ref-null.json",
+      "sha256" : "d2fc24ef08ac8c65826115987568c79c01ab1f7b0d3bd522ab040256f2abca24"
+    },
+    {
+      "bytes" : 859,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/ref-unknown-id.json",
+      "sha256" : "9117dd8d074642d8892e6cbefd7f7b68c4aec1ffa614a7921a56f8b527c14c23"
+    },
+    {
+      "bytes" : 883,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/ref-wrong-hash.json",
+      "sha256" : "27c7889d74571376016036779307845559a8ae8494d91811b69968015532489e"
+    },
+    {
+      "bytes" : 901,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/ref-unknown-key.json",
+      "sha256" : "36a346bf36f512bdeb7f61490ffd204e776af0e2950c312e32be22b0b4ee2674"
+    },
+    {
+      "bytes" : 886,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/ref-bool-version.json",
+      "sha256" : "8e0c8c240cf2b3b87de309013257ee0a2f93838a789ae134675c65c66d883315"
+    },
+    {
+      "bytes" : 881,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/fixture-mismatch.json",
+      "sha256" : "03dfbba924b1e003015cf46fa429abddcaabe30b2fe5d033bc603aec2cbb3062"
+    },
+    {
+      "bytes" : 882,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/known-bulb-rating-mismatch.json",
+      "sha256" : "b8c09f9ee481454e9a67fdd726b2e5d7d750faaede9ad28ce3bcb824862ad15c"
+    },
+    {
+      "bytes" : 883,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/cct-mismatch.json",
+      "sha256" : "6be11af250d420e00a866b744d497462069406747b4a23524d9d7ca79d7ebbfd"
+    },
+    {
+      "bytes" : 883,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/optic-mismatch.json",
+      "sha256" : "90f20903c25430990d35254e8d666b8f2ffedfd9f02d2aab225ce8a585cece4d"
+    },
+    {
+      "bytes" : 837,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/rig-missing-tag.json",
+      "sha256" : "1cfa67e22083f85425902a6576bf505f5263568d35b9d7d653c1fa4582c5aee2"
+    },
+    {
+      "bytes" : 861,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/rig-null-tag.json",
+      "sha256" : "ba58b5a74105dea0aeb02af4878f7eec192ec8311398c77e9e168ce600c30be1"
+    },
+    {
+      "bytes" : 908,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/rig-duplicate-tag.json",
+      "sha256" : "4ce9661e5e4049e0dfda6758865da0b26baa5f168022b7b58c04190d1f277bc4"
+    },
+    {
+      "bytes" : 640,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "rig",
+      "old31Accept" : false,
+      "path" : "malformed\/rig-spurious-tag.json",
+      "sha256" : "18d63dc4e1c25f5a498298bd02670c0bf0d3e5eeeeafac5b152fbb664a139e1a"
+    },
+    {
+      "bytes" : 1376,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/floor-outer-missing-tag.json",
+      "sha256" : "f6d931c7de2d010e3def6006f4e023b3255f9d2ac0df42c09c19cb320814a061"
+    },
+    {
+      "bytes" : 1312,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/floor-outer-null-tag.json",
+      "sha256" : "551f3fbe9eb3182c0e41a6acd761427a2a41850a8064b3de0fd42a540cd73a65"
+    },
+    {
+      "bytes" : 1466,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/shot-outer-missing-tag.json",
+      "sha256" : "2624df63a538a80af4932fb6f19df099b42fa702037ae1e2049b158ca0c6150e"
+    },
+    {
+      "bytes" : 1430,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/shot-outer-null-tag.json",
+      "sha256" : "1209dc62f006eb390bf9afe2e8934eb3b2ad49663932f1a79c6defc8ddf7da5c"
+    },
+    {
+      "bytes" : 780,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/legacy-outer-spurious-tag.json",
+      "sha256" : "b7f05c2d78b58a5c3c16816a709369ecb67485c71a3730355a54b4e7113b05fa"
+    },
+    {
+      "bytes" : 1376,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/floor-inner-missing-tag.json",
+      "sha256" : "c552dc95cd288fd4e7617830470bf77f729a2316e3da8c919fe9fada1dcf5b49"
+    },
+    {
+      "bytes" : 1445,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/shot-inner-rig-missing-tag.json",
+      "sha256" : "656b5232be2db43114138dfc13717dfdd9593c972842a4c716a4acad5b2fc1f5"
+    },
+    {
+      "bytes" : 1445,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "portable",
+      "old31Accept" : false,
+      "path" : "malformed\/assets\/027a564c-2481-81a3-a4e6-4fb22436d932.cgshot",
+      "sha256" : "656b5232be2db43114138dfc13717dfdd9593c972842a4c716a4acad5b2fc1f5"
+    },
+    {
+      "bytes" : 443,
+      "current32Accept" : false,
+      "features" : [
+
+      ],
+      "kind" : "working",
+      "old31Accept" : false,
+      "path" : "malformed\/correct-hash-invalid-source.cgwork",
+      "sha256" : "f25769d9fa2b42c4fe12e5ab4f0580416ebbcf860d00a22ed10b411b78cfdfe5",
+      "sourceAssetPath" : "malformed\/assets\/027a564c-2481-81a3-a4e6-4fb22436d932.cgshot"
+    }
+  ],
+  "generatedAtUTC" : "2026-12-06T11:57:54Z",
+  "generatorSHA256" : "d5acc1e84535905e261ad1de5f5a022ef8f21d0f41a1206926eaca366346cb08",
+  "malformedCount" : 22,
+  "profileCount" : 587,
+  "profileIndexSHA256" : "e9f8f8cacfd039da656b2d1b0fc3308c3bbceba7d65ed097621c765d6d7bd780",
+  "profileRoundtripsPath" : "profile-roundtrips.safe.json",
+  "profileRoundtripsSHA256" : "6908f1a8cef309aad705bf2d8e2a4cd99614f3a63c88cac2549fc296393d1b0d",
+  "sourceBindingsSHA256" : "6f77cc836bfd56ce552a952e3daf86f20242d1596db75de8dc9e1999f64a1ad9",
+  "syntheticOnly" : true,
+  "validLegacyCount" : 5,
+  "validNewCount" : 17,
+  "version" : 1
+}
