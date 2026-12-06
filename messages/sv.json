@@ -14573,6 +14573,20 @@
       "sent": "Accepterat av e-posttjänsten",
       "skipped": "Överhoppat",
       "unknown": "Okänt resultat"
+    },
+    "taskArea": "Område",
+    "taskHeading": "Nästa steg",
+    "taskInfo": "Utifrån senast sparade uppgifter. Visar nästa obligatoriska steg.",
+    "tasks": {
+      "start": "Börja konfigurera och välj ett område.",
+      "resume": "Fortsätt med den sparade konfigurationen.",
+      "finish": "Granska uppgifterna och slutför konfigurationen.",
+      "complete": "Ingen påminnelse behövs – konfigurationen är klar.",
+      "review": "Redan inskickat – ingen konfigurationspåminnelse behövs.",
+      "unverified": "Bekräfta e-postadressen först; ingen konfigurationspåminnelse skickas innan dess.",
+      "restricted": "Kontot är begränsat – ingen påminnelse planerad.",
+      "unavailable": "Nästa steg kan inte fastställas tillförlitligt.",
+      "price": "Kontrollera priset eller välj ”Pris på förfrågan”."
     }
   },
   "SetupReminderMail": {

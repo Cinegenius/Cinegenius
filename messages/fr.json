@@ -14573,6 +14573,20 @@
       "sent": "Accepté par le service e-mail",
       "skipped": "Ignoré",
       "unknown": "Résultat inconnu"
+    },
+    "taskArea": "Domaine",
+    "taskHeading": "Prochaine étape",
+    "taskInfo": "Selon la dernière progression enregistrée. Affiche la prochaine étape obligatoire.",
+    "tasks": {
+      "start": "Commencer la configuration et choisir un domaine.",
+      "resume": "Reprendre la configuration enregistrée.",
+      "finish": "Vérifier les informations et terminer la configuration.",
+      "complete": "Aucun rappel nécessaire : la configuration est terminée.",
+      "review": "Déjà envoyé : aucun rappel de configuration nécessaire.",
+      "unverified": "Confirmer d’abord l’adresse e-mail ; aucun rappel de configuration avant cela.",
+      "restricted": "Compte restreint : aucun rappel prévu.",
+      "unavailable": "Impossible de déterminer la prochaine étape de manière fiable.",
+      "price": "Vérifier le prix ou choisir « Prix sur demande »."
     }
   },
   "SetupReminderMail": {

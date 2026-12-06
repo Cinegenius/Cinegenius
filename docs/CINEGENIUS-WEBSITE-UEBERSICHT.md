@@ -1,3 +1,7 @@
+## Einrichtungserinnerungen: nächste Schritte · 6. Dezember 2026 · vorbereitet
+
+Unter `/admin/setup-reminders` zeigt die Empfängervorschau zusätzlich Bereich und nächsten erforderlichen Schritt, etwa Firmenstandort ergänzen oder Einrichtung abschließen. Bereits vollständige/eingereichte Konten und unbekannte Altentwürfe werden getrennt erklärt. Nur bestehende Pflichtprüfungen, keine zusätzliche Foto-/Zusatztätigkeitspflicht. Versand, Aufnahme, Status, Rechte und vergangene Versandgründe unverändert. Vollständiger Next-/TypeScript-Bau mit Exit 0/109,814 Sekunden und 2943 unveränderten Eingaben bestanden. 52 Fachfälle, 22 Designfälle, 20 Komponenten-Browserkonfigurationen/17 Sprachen und unabhängige APP-Nachlese bestanden; übergroße Tätigkeitsauswahl jetzt mit korrektem Hinweis. Alte Test-/Harnessgrenzen getrennt. Private Adminwege bleiben außerhalb von PostHog; keine Kundenmail, Datenkorrektur oder echte angemeldete Adminabnahme. Belege: `/srv/cinegenius/handoffs/20261206-reminder-next-step/receipt.safe.json`. Noch nicht veröffentlicht; neue Freigabe ausstehend.
+
 ## Namen bei Einrichtungserinnerungen · 6. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ gemeinsam veröffentlicht: Runtime `3ec7477a` / Deployment `dpl_2m3RR31eZovtJV65PyBaGYKoLCR8`, beide .co-Einstiege am 6. Dezember um 21:29 Uhr MEZ öffentlich geprüft. Normaler geschützter Next-/TypeScript-Produktionsbau bestanden (Exit 0/129,015 Sekunden); alle 2941 gebundenen Eingaben und 42 Umgebungsmetadaten unverändert.

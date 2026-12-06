@@ -14573,6 +14573,20 @@
       "sent": "Geaccepteerd door e-maildienst",
       "skipped": "Overgeslagen",
       "unknown": "Uitkomst onbekend"
+    },
+    "taskArea": "Onderdeel",
+    "taskHeading": "Volgende stap",
+    "taskInfo": "Op basis van de laatst opgeslagen voortgang. Toont de volgende verplichte stap.",
+    "tasks": {
+      "start": "Begin met instellen en kies een onderdeel.",
+      "resume": "Ga verder met de opgeslagen instellingen.",
+      "finish": "Controleer de gegevens en rond de inrichting af.",
+      "complete": "Geen herinnering nodig – de inrichting is voltooid.",
+      "review": "Al ingediend – geen herinnering voor de inrichting nodig.",
+      "unverified": "Bevestig eerst het e-mailadres; tot die tijd geen herinnering voor de inrichting.",
+      "restricted": "Account beperkt – geen herinnering gepland.",
+      "unavailable": "De volgende stap kan niet betrouwbaar worden bepaald.",
+      "price": "Controleer de prijs of kies ‘Prijs op aanvraag’."
     }
   },
   "SetupReminderMail": {

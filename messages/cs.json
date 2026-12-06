@@ -14573,6 +14573,20 @@
       "sent": "Přijato e-mailovou službou",
       "skipped": "Přeskočeno",
       "unknown": "Výsledek neznámý"
+    },
+    "taskArea": "Oblast",
+    "taskHeading": "Další krok",
+    "taskInfo": "Podle posledního uloženého postupu. Zobrazuje další povinný krok.",
+    "tasks": {
+      "start": "Zahájit nastavení a vybrat oblast.",
+      "resume": "Pokračovat v uloženém nastavení.",
+      "finish": "Zkontrolovat údaje a dokončit nastavení.",
+      "complete": "Připomenutí není potřeba – nastavení je dokončeno.",
+      "review": "Již odesláno – připomenutí nastavení není potřeba.",
+      "unverified": "Nejprve ověřit e-mailovou adresu; do té doby bez připomenutí nastavení.",
+      "restricted": "Účet je omezen – připomenutí není plánováno.",
+      "unavailable": "Další krok nelze spolehlivě určit.",
+      "price": "Zkontrolovat cenu nebo zvolit „Cena na dotaz“."
     }
   },
   "SetupReminderMail": {

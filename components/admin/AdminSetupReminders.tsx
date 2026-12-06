@@ -5,12 +5,21 @@ import {useUser} from "@clerk/nextjs";
 import {useFormatter,useTranslations} from "next-intl";
 import Link from "next/link";
 import type {ReminderSettings} from "@/lib/setup-reminder-policy";
+import type {ReminderTask} from "@/lib/setup-reminder-task";
 
-type Account={userId:string;name:string;email:string|null;reason:string;createdAt:number;enrolled:boolean;canEnroll:boolean};
+type Account={userId:string;name:string;email:string|null;reason:string;createdAt:number;enrolled:boolean;canEnroll:boolean;task?:ReminderTask};
 type Item={id:string;user_id:string;name:string;stage:number;status:string;updated_at:string};
 type Payload={settings:ReminderSettings;accounts?:Account[];items?:Item[];total:number;pageSize:number;schedulerEnabled:boolean};
 const input="mt-1 min-h-11 w-full rounded-lg border border-border bg-bg-primary p-3 text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 const button="inline-flex min-h-11 items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:opacity-40";
+
+function NextSetupStep({task}:{task:ReminderTask}){
+ const t=useTranslations("SetupReminders"),accounts=useTranslations("AdminAccounts"),ui=useTranslations();
+ return <div className="mt-2 space-y-1 text-sm" data-reminder-task>
+  {task.areas.length>0&&<p className="text-text-secondary">{t("taskArea")}: {task.areas.map(area=>accounts("purposes."+area)).join(" · ")}</p>}
+  <p className="text-text-primary"><span className="font-medium">{t("taskHeading")}: </span>{task.messageKey?ui(task.messageKey):t("tasks."+task.action)}</p>
+ </div>;
+}
 
 export default function AdminSetupReminders(){
  const t=useTranslations("SetupReminders"),{user,isLoaded}=useUser();
@@ -73,8 +82,9 @@ function AccountReminders({owner}:{owner:string}){
   <section className="my-6 rounded-xl border border-border bg-bg-secondary p-4 sm:p-6">
    <div className="mb-4 flex flex-wrap gap-2"><button type="button" aria-pressed={view==="preview"} className={button+(view==="preview"?" text-gold":"")} onClick={()=>changeView("preview")}>{t("preview")}</button><button type="button" aria-pressed={view==="history"} className={button+(view==="history"?" text-gold":"")} onClick={()=>changeView("history")}>{t("history")}</button></div>
    <p className="mb-4 text-sm text-text-secondary">{t(view==="preview"?"previewInfo":"historyInfo")}</p>
+   {view==="preview"&&<p className="mb-4 text-sm text-text-muted">{t("taskInfo")}</p>}
    {!loading&&current&&(view==="preview"?current.accounts:current.items)?.length===0&&<p>{t("empty")}</p>}
-   {current&&view==="preview"&&<ul className="divide-y divide-border">{current.accounts?.map(account=><li key={account.userId} className="flex flex-wrap items-center justify-between gap-3 py-4"><div className="min-w-0 flex-1 [overflow-wrap:anywhere]"><p className="font-medium">{account.name||t("unnamed")}</p><p className="text-sm text-text-secondary">{account.email}</p><p className="text-sm text-text-muted">{format.dateTime(new Date(account.createdAt),{dateStyle:"medium"})} · {t("states."+account.reason)}{account.enrolled&&account.reason==="incomplete"?" · "+t("enrolled"):""}</p></div>{account.canEnroll&&<button type="button" disabled={busy||loading} className={button} onClick={()=>mutate("POST",{action:"enroll",userId:account.userId,revision:current.settings.revision})}>{t("enroll")}</button>}</li>)}</ul>}
+   {current&&view==="preview"&&<ul className="divide-y divide-border">{current.accounts?.map(account=><li key={account.userId} className="flex flex-wrap items-center justify-between gap-3 py-4"><div className="min-w-0 flex-1 [overflow-wrap:anywhere]"><p className="font-medium">{account.name||t("unnamed")}</p><p className="text-sm text-text-secondary">{account.email}</p><p className="text-sm text-text-muted">{format.dateTime(new Date(account.createdAt),{dateStyle:"medium"})} · {t("states."+account.reason)}{account.enrolled&&account.reason==="incomplete"?" · "+t("enrolled"):""}</p>{account.task&&<NextSetupStep task={account.task}/>}</div>{account.canEnroll&&<button type="button" disabled={busy||loading} className={button} onClick={()=>mutate("POST",{action:"enroll",userId:account.userId,revision:current.settings.revision})}>{t("enroll")}</button>}</li>)}</ul>}
    {current&&view==="history"&&<ul className="divide-y divide-border">{current.items?.map(item=><li key={item.id} className="flex flex-wrap justify-between gap-3 py-4"><div className="min-w-0 [overflow-wrap:anywhere]"><p className="font-medium">{item.name||t("unnamed")}</p><p className="text-sm text-text-muted">{t(item.stage===1?"first":"second")} · {t("states."+item.status)}</p></div><p className="text-sm text-text-secondary">{format.dateTime(new Date(item.updated_at),{dateStyle:"medium",timeStyle:"short"})}</p></li>)}</ul>}
    <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><p>{t("page",{page,pages})}</p><div className="flex gap-2"><button type="button" className={button} disabled={page===1||loading||busy} onClick={()=>{setLoading(true);setErrorKey("");setPage(p=>p-1);}}>{t("previous")}</button><button type="button" className={button} disabled={page>=pages||loading||busy} onClick={()=>{setLoading(true);setErrorKey("");setPage(p=>p+1);}}>{t("next")}</button></div></div>
   </section>

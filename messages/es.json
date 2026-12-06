@@ -14573,6 +14573,20 @@
       "sent": "Aceptado por el servicio de correo",
       "skipped": "Omitido",
       "unknown": "Resultado desconocido"
+    },
+    "taskArea": "Área",
+    "taskHeading": "Siguiente paso",
+    "taskInfo": "Según el último progreso guardado. Se muestra el siguiente paso obligatorio.",
+    "tasks": {
+      "start": "Iniciar la configuración y elegir un área.",
+      "resume": "Continuar la configuración guardada.",
+      "finish": "Revisar los datos y finalizar la configuración.",
+      "complete": "No hace falta un recordatorio: la configuración está completa.",
+      "review": "Ya se ha enviado: no hace falta un recordatorio de configuración.",
+      "unverified": "Confirmar primero el correo electrónico; hasta entonces no se enviará un recordatorio.",
+      "restricted": "Cuenta restringida: no hay ningún recordatorio previsto.",
+      "unavailable": "No se puede determinar el siguiente paso con certeza.",
+      "price": "Comprobar el precio o elegir «Precio a consultar»."
     }
   },
   "SetupReminderMail": {

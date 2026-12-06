@@ -14573,6 +14573,20 @@
       "sent": "Az e-mail-szolgáltató átvette",
       "skipped": "Kihagyva",
       "unknown": "Ismeretlen eredmény"
+    },
+    "taskArea": "Terület",
+    "taskHeading": "Következő lépés",
+    "taskInfo": "Az utoljára mentett állapot alapján. A következő kötelező lépést mutatja.",
+    "tasks": {
+      "start": "Beállítás megkezdése és terület kiválasztása.",
+      "resume": "Mentett beállítás folytatása.",
+      "finish": "Adatok ellenőrzése és a beállítás befejezése.",
+      "complete": "Nem szükséges emlékeztető – a beállítás kész.",
+      "review": "Már beküldve – nem szükséges beállítási emlékeztető.",
+      "unverified": "Először az e-mail-címet kell megerősíteni; addig nincs beállítási emlékeztető.",
+      "restricted": "Korlátozott fiók – nincs tervezett emlékeztető.",
+      "unavailable": "A következő lépés nem állapítható meg megbízhatóan.",
+      "price": "Ár ellenőrzése vagy az „Ár kérésre” kiválasztása."
     }
   },
   "SetupReminderMail": {

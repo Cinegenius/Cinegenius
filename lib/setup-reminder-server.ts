@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { reminderEligibility, setupReminderSchedulerEnabled, type ReminderAccount, type ReminderSettings } from "@/lib/setup-reminder-policy";
 import { buildSetupReminderEmail, isSetupReminderEmail, sendSetupReminderEmail } from "@/lib/setup-reminder-email";
 import { adminAccountName } from "@/lib/admin-account-status";
+import { setupReminderTask } from "@/lib/setup-reminder-task";
 
 function reminderName(user: ReminderAccount, profile: { display_name: string | null } | null) {
   return adminAccountName(user, profile) ?? [user.firstName, user.lastName].map(value => value?.trim()).filter(Boolean).join(" ");
@@ -62,6 +63,7 @@ export async function previewSetupReminders(page:number) {
       const current=await currentReminder(user),state=states.get(user.id);
       return {userId:user.id,name:current.name,email:current.email,
         createdAt:user.createdAt,href:current.href,reason:state?.opted_out_at ? "opted_out" : current.reason,
+        task:setupReminderTask(user,current.reason),
         enrolled:!!state?.approved_at || !!settings.cutoff_at && user.createdAt>=Date.parse(settings.cutoff_at),
         canEnroll:current.eligible && !state?.opted_out_at && !state?.approved_at && (!settings.cutoff_at || user.createdAt<Date.parse(settings.cutoff_at))};
     })));

@@ -14573,6 +14573,20 @@
       "sent": "Przyjęto przez usługę pocztową",
       "skipped": "Pominięto",
       "unknown": "Wynik nieznany"
+    },
+    "taskArea": "Obszar",
+    "taskHeading": "Następny krok",
+    "taskInfo": "Na podstawie ostatnio zapisanego postępu. Pokazuje następny wymagany krok.",
+    "tasks": {
+      "start": "Rozpocznij konfigurację i wybierz obszar.",
+      "resume": "Kontynuuj zapisaną konfigurację.",
+      "finish": "Sprawdź dane i zakończ konfigurację.",
+      "complete": "Przypomnienie nie jest potrzebne – konfiguracja zakończona.",
+      "review": "Już przesłano – przypomnienie o konfiguracji nie jest potrzebne.",
+      "unverified": "Najpierw potwierdź adres e-mail; do tego czasu bez przypomnienia o konfiguracji.",
+      "restricted": "Konto ma ograniczenia – przypomnienie nie jest planowane.",
+      "unavailable": "Nie można wiarygodnie ustalić następnego kroku.",
+      "price": "Sprawdź cenę lub wybierz „Cena na zapytanie”."
     }
   },
   "SetupReminderMail": {

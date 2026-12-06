@@ -1,3 +1,9 @@
+## Einrichtungserinnerungen: nächste Schritte · 6. Dezember 2026 · vorbereitet
+
+Die Empfängervorschau nennt jetzt den gespeicherten Bereich und den nächsten erforderlichen Schritt aus derselben Validierung wie die Einrichtung. Vollständige, eingereichte, unbestätigte und gesperrte Konten haben getrennte Hinweise. Alte/unbekannte Entwürfe erhalten eine neutrale Fortsetzung statt vermuteter Pflichtfelder; Fotos, Zusatztätigkeit und späteres Inserieren bleiben optional. Nur geschlossene Hinweiscodes verlassen den Server, keine zusätzlichen Entwurfsinhalte oder Datenbankabfragen. Versand, Aufnahme, Statusentscheidungen, Rechte und historischer Versandverlauf bleiben unverändert.
+
+Vollständiger Next-/TypeScript-Bau mit Exit 0/109,814 Sekunden und 2943 unveränderten Eingaben bestanden. 52 Fachfälle, 22 Designfälle, 20 tatsächliche Komponenten-Browserkonfigurationen/17 Sprachen und unabhängige APP-Nachlese bestanden. Der unabhängig reproduzierte Hinweisfehler bei zu vielen Tätigkeiten ist korrigiert; frühere Test-/Harnessfehler separat erhalten. Ein bestehender Kontolösch-Testloaderfall bleibt ausdrücklich ausgeschlossen. PostHog vorher gelesen, private Adminwege bewusst nicht erfasst; keine neuen Ereignisse, Testmails oder Mitgliederdatenänderungen. Vorbereitung und genaue Prüfgrenzen: `/srv/cinegenius/handoffs/20261206-reminder-next-step/receipt.safe.json`. Noch nicht veröffentlicht; letzte Runtime bleibt `3ec7477a`, eine neue Veröffentlichung braucht Markus’ Auftrag.
+
 ## Namen bei Einrichtungserinnerungen · 6. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ gemeinsam veröffentlicht: Runtime `3ec7477a` / Deployment `dpl_2m3RR31eZovtJV65PyBaGYKoLCR8`, beide .co-Einstiege am 6. Dezember um 21:29 Uhr MEZ öffentlich geprüft. Normaler geschützter Next-/TypeScript-Produktionsbau bestanden (Exit 0/129,015 Sekunden); alle 2941 gebundenen Eingaben und 42 Umgebungsmetadaten unverändert.

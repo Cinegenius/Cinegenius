@@ -14573,6 +14573,20 @@
       "sent": "Aceite pelo serviço de e-mail",
       "skipped": "Ignorado",
       "unknown": "Resultado desconhecido"
+    },
+    "taskArea": "Área",
+    "taskHeading": "Próximo passo",
+    "taskInfo": "Com base no último progresso guardado. Mostra o próximo passo obrigatório.",
+    "tasks": {
+      "start": "Iniciar a configuração e escolher uma área.",
+      "resume": "Continuar a configuração guardada.",
+      "finish": "Rever os dados e concluir a configuração.",
+      "complete": "Não é necessário um lembrete: a configuração está concluída.",
+      "review": "Já submetido: não é necessário um lembrete de configuração.",
+      "unverified": "Confirmar primeiro o endereço de e-mail; até lá, não será enviado um lembrete de configuração.",
+      "restricted": "Conta com restrições: nenhum lembrete previsto.",
+      "unavailable": "Não é possível determinar o próximo passo com segurança.",
+      "price": "Verificar o preço ou escolher «Preço sob consulta»."
     }
   },
   "SetupReminderMail": {

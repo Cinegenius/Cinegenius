@@ -14573,6 +14573,20 @@
       "sent": "An E-Mail-Dienst übergeben",
       "skipped": "Übersprungen",
       "unknown": "Versand ungeklärt"
+    },
+    "taskArea": "Bereich",
+    "taskHeading": "Nächster Schritt",
+    "taskInfo": "Aus dem zuletzt gespeicherten Stand. Angezeigt wird der nächste erforderliche Schritt.",
+    "tasks": {
+      "start": "Einrichtung starten und Bereich wählen.",
+      "resume": "Gespeicherte Einrichtung fortsetzen.",
+      "finish": "Angaben prüfen und Einrichtung abschließen.",
+      "complete": "Keine Erinnerung nötig – Einrichtung abgeschlossen.",
+      "review": "Bereits eingereicht – keine Einrichtungserinnerung nötig.",
+      "unverified": "Zuerst E-Mail-Adresse bestätigen; bis dahin keine Einrichtungserinnerung.",
+      "restricted": "Konto eingeschränkt – keine Erinnerung vorgesehen.",
+      "unavailable": "Nächster Schritt nicht zuverlässig ermittelbar.",
+      "price": "Preis prüfen oder „Preis auf Anfrage“ wählen."
     }
   },
   "SetupReminderMail": {

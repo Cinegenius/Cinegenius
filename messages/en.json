@@ -14573,6 +14573,20 @@
       "sent": "Accepted by email service",
       "skipped": "Skipped",
       "unknown": "Sending outcome unknown"
+    },
+    "taskArea": "Area",
+    "taskHeading": "Next step",
+    "taskInfo": "Based on the last saved progress. Shows the next required step.",
+    "tasks": {
+      "start": "Start setup and choose an area.",
+      "resume": "Continue the saved setup.",
+      "finish": "Review the details and finish setup.",
+      "complete": "No reminder needed – setup is complete.",
+      "review": "Already submitted – no setup reminder needed.",
+      "unverified": "Verify the email address first; no setup reminder until then.",
+      "restricted": "Account restricted – no reminder planned.",
+      "unavailable": "The next step cannot be determined reliably.",
+      "price": "Check the price or choose “Price on request”."
     }
   },
   "SetupReminderMail": {

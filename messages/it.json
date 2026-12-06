@@ -14573,6 +14573,20 @@
       "sent": "Accettato dal servizio email",
       "skipped": "Saltato",
       "unknown": "Esito sconosciuto"
+    },
+    "taskArea": "Area",
+    "taskHeading": "Passaggio successivo",
+    "taskInfo": "In base agli ultimi progressi salvati. Mostra il prossimo passaggio obbligatorio.",
+    "tasks": {
+      "start": "Iniziare la configurazione e scegliere un’area.",
+      "resume": "Continuare la configurazione salvata.",
+      "finish": "Controllare i dati e completare la configurazione.",
+      "complete": "Nessun promemoria necessario: configurazione completata.",
+      "review": "Già inviato: nessun promemoria di configurazione necessario.",
+      "unverified": "Confermare prima l’indirizzo e-mail; fino ad allora nessun promemoria.",
+      "restricted": "Account limitato: nessun promemoria previsto.",
+      "unavailable": "Impossibile determinare con certezza il passaggio successivo.",
+      "price": "Controllare il prezzo o scegliere «Prezzo su richiesta»."
     }
   },
   "SetupReminderMail": {

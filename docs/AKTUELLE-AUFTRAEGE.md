@@ -1,3 +1,7 @@
+## Einrichtungserinnerungen: nächste Schritte · 6. Dezember 2026 · vorbereitet
+
+Empfängervorschau ergänzt Bereich und tatsächlichen nächsten Pflichtschritt aus dem gespeicherten Einrichtungsstand. Vollständige/eingereichte Konten benötigen keine Einrichtungserinnerung; unbekannte Altentwürfe erhalten einen ehrlichen Fortsetzungshinweis. Optionale Angaben, Versandregeln, Status, Rechte und historischer Verlauf bleiben erhalten. Vollständiger Next-/TypeScript-Bau mit Exit 0/109,814 Sekunden und 2943 unveränderten Eingaben bestanden. 52 Fachfälle, 22 Designfälle, 20 Komponenten-Browserkonfigurationen/17 Sprachen und unabhängige APP-Nachlese bestanden; ein Hinweisfehler bei mehr als vier Tätigkeiten korrigiert. Alter Kontolösch-Testloaderfall ausgeschlossen, frühere Test-/Harnessfehler separat. PostHog gelesen, keine private Adminerfassung, Kundenmail, Datenänderung oder echte angemeldete Adminabnahme. Belege: `/srv/cinegenius/handoffs/20261206-reminder-next-step/receipt.safe.json`. Noch nicht live; Veröffentlichung separat nach Markus’ Auftrag.
+
 ## Namen bei Einrichtungserinnerungen · 6. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ gemeinsam veröffentlicht: Runtime `3ec7477a` / Deployment `dpl_2m3RR31eZovtJV65PyBaGYKoLCR8`, beide .co-Einstiege am 6. Dezember um 21:29 Uhr MEZ öffentlich geprüft. Normaler geschützter Next-/TypeScript-Produktionsbau bestanden (Exit 0/129,015 Sekunden); alle 2941 gebundenen Eingaben und 42 Umgebungsmetadaten unverändert.

@@ -14573,6 +14573,20 @@
       "sent": "邮件服务已接受",
       "skipped": "已跳过",
       "unknown": "发送结果未知"
+    },
+    "taskArea": "类别",
+    "taskHeading": "下一步",
+    "taskInfo": "根据上次保存的进度，显示接下来必须完成的步骤。",
+    "tasks": {
+      "start": "开始设置并选择类别。",
+      "resume": "继续已保存的设置。",
+      "finish": "检查信息并完成设置。",
+      "complete": "设置已完成，无需提醒。",
+      "review": "已提交，无需设置提醒。",
+      "unverified": "请先验证电子邮箱地址；验证前不发送设置提醒。",
+      "restricted": "账户受限，暂无提醒计划。",
+      "unavailable": "无法准确确定下一步。",
+      "price": "检查价格或选择“价格面议”。"
     }
   },
   "SetupReminderMail": {
