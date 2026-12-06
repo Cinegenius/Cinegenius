@@ -1,6 +1,6 @@
 ## Native32 auf aktuellem Crew-Stand · 6. Dezember 2026 · isolierte Vorbereitung
 
-656 geprüfte Dateien bytegleich übernommen, alle23 veröffentlichten Crew-Produkt-/Sprachdateien erhalten. Eigenständiger Expected-Vertrag aus tatsächlichem31Original mit neun Quellenpins, exakt16/23Tags, gleichen8Baseline-/5Evidence-/900s-Grenzen;105 synthetische Vertragsfälle bestanden. 545 kombinierte Fachfälle,22 Designfälle und17 Kataloge bestanden; vollständiger Next-/TypeScript-Bau noch offen. Kein Main, Livegang, SQL/Flags, Signieren oder Geräteauftrag; installiert31 erhalten. [Port, Vertragsbelege und Grenzen](app-native32-integration-20261206.md).
+656 geprüfte Dateien bytegleich übernommen, alle23 veröffentlichten Crew-Produkt-/Sprachdateien erhalten. Eigenständiger Expected-Vertrag aus tatsächlichem31Original mit neun Quellenpins, exakt16/23Tags, gleichen8Baseline-/5Evidence-/900s-Grenzen;105 synthetische Vertragsfälle bestanden. 545 kombinierte Fachfälle,22 Designfälle und17 Kataloge bestanden; vollständiger Next-/TypeScript-Wiederholungsbau mit Exit0/106,449Sekunden und2955 unveränderten Eingaben bestanden. Vorheriger143-Abbruch separat erhalten; neue native UI ohne Dispoanalyse/Heute und SDK4 bleiben beim Mac Kein Main, Livegang, SQL/Flags, Signieren oder Geräteauftrag; installiert31 erhalten. [Port, Vertragsbelege und Grenzen](app-native32-integration-20261206.md).
 
 ## Crew-Hauptseite · 6. Dezember 2026 · weltweite Mischung veröffentlicht
 
