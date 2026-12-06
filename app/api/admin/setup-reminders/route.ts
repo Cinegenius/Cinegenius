@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { trustedMutationOrigin } from "@/lib/request-origin";
 import { rateLimit } from "@/lib/rateLimit";
-import { currentReminder, previewSetupReminders, reminderSettings } from "@/lib/setup-reminder-server";
+import { currentReminder, previewSetupReminders, reminderSettings, setupReminderNames } from "@/lib/setup-reminder-server";
 import { parseReminderSettings, setupReminderSchedulerEnabled } from "@/lib/setup-reminder-policy";
 export const dynamic="force-dynamic";
 const headers={"Cache-Control":"private, no-store","CDN-Cache-Control":"no-store","Vercel-CDN-Cache-Control":"no-store"};
@@ -25,7 +25,7 @@ export async function GET(request:NextRequest){
   if(result.error)throw new Error("unavailable");
   const ids=[...new Set((result.data??[]).map(row=>row.user_id))];
   const users=ids.length ? (await (await clerkClient()).users.getUserList({userId:ids,limit:100})).data : [];
-  const names=new Map(users.map(user=>[user.id,[user.firstName,user.lastName].filter(Boolean).join(" ")]));
+  const names=await setupReminderNames(users);
   return json({settings,items:(result.data??[]).map(row=>({...row,name:names.get(row.user_id)??""})),total:result.count??0,page,pageSize:20,schedulerEnabled:setupReminderSchedulerEnabled()});
  }catch{return json({code:"unavailable"},503);}
 }

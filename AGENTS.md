@@ -1,3 +1,11 @@
+## Namen bei Einrichtungserinnerungen · 6. Dezember 2026 · vorbereitet, nicht veröffentlicht
+
+Die Erinnerungsansichten ignorierten Profil-/Ansprechpartner-/Einrichtungsnamen und lasen nur Clerk-Namen. Vorschau und Versandverlauf verwenden jetzt den bestehenden geschützten Kontonamensresolver. Abschlussstatus und Versandverträge bleiben unverändert; keine Kundenmail oder Kontomutation. Fünf neue API-Fälle und vier lokale tatsächliche Komponenten-Browserkonfigurationen bestanden; 64 relevante Fachfälle, unabhängige APP-Nachlese und vollständiger gemeinsamer Next-/TypeScript-Bau bestanden; ein bereits zuvor defekter Kontolösch-Testloader bleibt separat dokumentiert. Keine echte Live-Mitgliederinventur. [Befund und Prüfgrenzen](docs/test-reports/admin-reminder-names-2026-12-06.md).
+
+## Startseiten-Crew · 6. Dezember 2026 · vorbereitet, nicht veröffentlicht
+
+Markus’ Länder-Mischung ist umgesetzt: eigenes Land und internationale Profile abwechselnd; alle Städte des Landes gleichrangig. Ausreichende Auswahl ergibt vier Desktopplätze Inland/Ausland/Inland/Ausland. Privatsphäre und Startseiten-Opt-out werden frisch geprüft, fehlende Gruppen ergänzt, versteckte Länder nicht als Ausland verwendet. Keine Änderung an `/creators` oder neuer Timer. 46 Fachfälle, 24 lokale Browserkonfigurationen und unabhängige APP-Nachlese mit 147 Orakel-/16 weiteren Fällen bestanden; gefundener Ladeengpass korrigiert. Vollständiger gemeinsamer Next-/TypeScript-Bau mit 2941 unveränderten Eingaben bestanden. Kein Livegang, SQL, Flag oder native Änderung. [Umfang und Prüfgrenzen](docs/test-reports/home-crew-country-alternate-2026-12-06.md).
+
 ## Apps weltweit und klare Bildauswahl · 6. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell auch live“ veröffentlicht: Runtime `a6614476` / Deployment `dpl_8Y5v3SZ2JNWi3qEZbA2h93TU8ewP`, beide .co-Einstiege öffentlich geprüft, Abschluss 6. Dezember um 20:45 Uhr MEZ. Startseiten-Appvorschau und `/apps` beginnen weltweit; freigegebenes Clap ist sichtbar, ein Land schränkt nur nach bewusster Auswahl ein. Formular: separates Logo, ein Hauptbild und bis zu fünf weitere Fotos; Hauptbildwechsel erhält die übrige Galerie. Vorhandener Sechs-Bilder-Vertrag, Daten, Medienrechte und Freigaben erhalten. Keine Migration, Rechte-/Flagänderung oder native Installation; Native32 unverändert.

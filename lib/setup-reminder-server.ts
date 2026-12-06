@@ -5,6 +5,20 @@ import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
 import { reminderEligibility, setupReminderSchedulerEnabled, type ReminderAccount, type ReminderSettings } from "@/lib/setup-reminder-policy";
 import { buildSetupReminderEmail, isSetupReminderEmail, sendSetupReminderEmail } from "@/lib/setup-reminder-email";
+import { adminAccountName } from "@/lib/admin-account-status";
+
+function reminderName(user: ReminderAccount, profile: { display_name: string | null } | null) {
+  return adminAccountName(user, profile) ?? [user.firstName, user.lastName].map(value => value?.trim()).filter(Boolean).join(" ");
+}
+
+/** Only the current history page's existing accounts; no draft/contact payload. */
+export async function setupReminderNames(users: ReminderAccount[]) {
+  if (!users.length) return new Map<string, string>();
+  const result = await db.from("profiles").select("user_id,display_name").in("user_id", users.map(user => user.id));
+  if (result.error) throw new Error("reminder_unavailable");
+  const profiles = new Map((result.data ?? []).map(profile => [profile.user_id, profile]));
+  return new Map(users.map(user => [user.id, reminderName(user, profiles.get(user.id) ?? null)]));
+}
 
 export async function reminderSettings(): Promise<ReminderSettings> {
   const { data, error } = await db.from("setup_reminder_settings").select("enabled,first_days,second_days,revision,cutoff_at,templates").eq("id",true).single();
@@ -21,7 +35,8 @@ export async function currentReminder(user: ReminderAccount) {
     db.from("listings").select("id").eq("user_id",user.id).neq("moderation_status","draft").limit(1),
   ]);
   if (profile.error || company.error || offer.error) throw new Error("reminder_unavailable");
-  return reminderEligibility(user,{profile:profile.data,hasPublishedCompany:!!company.data?.length,hasSubmittedOffer:!!offer.data?.length});
+  return {...reminderEligibility(user,{profile:profile.data,hasPublishedCompany:!!company.data?.length,hasSubmittedOffer:!!offer.data?.length}),
+    name:reminderName(user,profile.data)};
 }
 
 async function rpc(name:string,args:Record<string,unknown>={}) {
@@ -45,7 +60,7 @@ export async function previewSetupReminders(page:number) {
   for(let start=0;start<users.length;start+=5) {
     accounts.push(...await Promise.all(users.slice(start,start+5).map(async user=>{
       const current=await currentReminder(user),state=states.get(user.id);
-      return {userId:user.id,name:[user.firstName,user.lastName].filter(Boolean).join(" "),email:current.email,
+      return {userId:user.id,name:current.name,email:current.email,
         createdAt:user.createdAt,href:current.href,reason:state?.opted_out_at ? "opted_out" : current.reason,
         enrolled:!!state?.approved_at || !!settings.cutoff_at && user.createdAt>=Date.parse(settings.cutoff_at),
         canEnroll:current.eligible && !state?.opted_out_at && !state?.approved_at && (!settings.cutoff_at || user.createdAt<Date.parse(settings.cutoff_at))};
