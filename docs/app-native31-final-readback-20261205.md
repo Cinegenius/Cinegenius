@@ -1,5 +1,7 @@
 # Native31 final package: independent server readback
 
+Aktualisierung 6. Dezember 2026: Der gezielte Serveranschluss ist inzwischen [veröffentlicht und separat belegt](app-native31-server-release-20261206.md). Die folgende Darstellung dokumentiert die unveränderte damalige Vorbereitung; die native Installation bleibt ein eigener Mac-Vorgang.
+
 This is a source, original-result and provenance readback. No Swift compiler, Apple cryptographic operation, browser matrix, physical device command, deployment or production write was performed here.
 
 All431 public payloads and all433 exact archive members match the manifest and transferred archive. All538 retained Native30 source files were rehashed; all541 current files were verified. All18 immutable-line patches reconstruct the exact current bytes from15 genuine old counterparts and three additions. Compared with the previously read WireR3 target, only PlanEditorCanvas.swift differs; all63 Core inputs remain identical. Existing Core372 and Wire84/Old30 originals stay independently bound rather than rerun.

@@ -1,5 +1,7 @@
 # Native31: Vorbereitung auf dem veröffentlichten Kategorienstand
 
+Aktualisierung 6. Dezember 2026: Der gezielte Serveranschluss ist inzwischen [veröffentlicht und separat belegt](app-native31-server-release-20261206.md). Die folgende Darstellung dokumentiert die unveränderte damalige Vorbereitung; die native Installation bleibt ein eigener Mac-Vorgang.
+
 Isolierte Integration auf `e13daf1f3f1f51b3c1a6c4d25df98d096d880fb6`, dem reinen Dokumentationsnachfolger der veröffentlichten Runtime `02408efb`. Lokales main, origin/main und der lesend abgefragte Remote-Hauptstand waren vor Beginn identisch und sauber. Nur die separate Branch `codex/app-native31-integration-20261205` wird bearbeitet; der frühere APP-Zweig bleibt vollständig erhalten.
 
 Gezielt übernommen sind 101 Dateien aus `de544f09099c562c3f040f9719b6463c6e82c359`: ein Produktvalidator, drei Testdateien und 97 synthetische Originalfixtures. Alle übernommenen Bytes sind unverändert. Keine dieser Dateien überschneidet sich mit den 38 Dateien des veröffentlichten Kategorienpakets; sämtliche Webdeltas stimmen vollständig mit dem aktuellen Hauptstand überein. Keine Swiftdatei, API-Route, Migration, Flag-, Rechte- oder Retentionkonfiguration wurde verändert.
