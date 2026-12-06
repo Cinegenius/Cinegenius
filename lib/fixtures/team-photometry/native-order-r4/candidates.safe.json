@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "status": "PREPARED_CANDIDATES_NOT_EXECUTED",
+  "sourceExecutionManifestPath": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/evidence/portable-photometry-executed-r3/fixtures/fixture-manifest.safe.json",
+  "sourceExecutionManifestSHA256": "64e0845ffe1a97e01c9c2c6f9a320006f68e5736aa8796724ec85d268c0aacf8",
+  "entries": [
+    {
+      "path": "fixtures/local-floor-inner-reordered.floor.json",
+      "kind": "floor",
+      "sha256": "20bc45bb71dc686b8b40bae90676bf1dbfc56d81d2e65373ef96665cf5e57310",
+      "bytes": 1272,
+      "expectedCurrentAcceptance": true,
+      "sourceOriginalPath": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/evidence/portable-photometry-executed-r3/fixtures/practical-floor.floor.json",
+      "sourceOriginalSHA256": "c648db9b90ee66370568aa48140b62de1af08332d8e18f3d1614f2d99e54256e",
+      "originalInnerFeatures": [
+        "floorplan-light-environment-v1",
+        "lighting-photometry-v1",
+        "floor-catalog-v2"
+      ],
+      "reorderedInnerFeatures": [
+        "floor-catalog-v2",
+        "lighting-photometry-v1",
+        "floorplan-light-environment-v1"
+      ],
+      "mutation": "Decoded JSON values unchanged except the exact inner requiredFeatures array order. This is a deliberate malformed candidate/local typed control, not a native export claim."
+    },
+    {
+      "path": "fixtures/practical-floor-inner-reordered.cgplan",
+      "kind": "portable",
+      "sha256": "402f2b8f4a363c5187d49290a8267aa657f470972444d9ed6f72accd259eb59d",
+      "bytes": 1401,
+      "expectedCurrentAcceptance": false,
+      "sourceOriginalPath": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/evidence/portable-photometry-executed-r3/fixtures/practical-floor.cgplan",
+      "sourceOriginalSHA256": "4d32c32fb6d309062ebf83b8eb963a18c9403ae78ba7e7fa87bdf291ff33a420",
+      "originalInnerFeatures": [
+        "floorplan-light-environment-v1",
+        "lighting-photometry-v1",
+        "floor-catalog-v2"
+      ],
+      "reorderedInnerFeatures": [
+        "floor-catalog-v2",
+        "lighting-photometry-v1",
+        "floorplan-light-environment-v1"
+      ],
+      "mutation": "Decoded JSON values unchanged except the exact inner requiredFeatures array order. This is a deliberate malformed candidate/local typed control, not a native export claim."
+    },
+    {
+      "path": "fixtures/unused-base-inner-reordered.cgshot",
+      "kind": "portable",
+      "sha256": "f6fa7a09523a93a1474ea1967c5fcff7d03252277704e195d661c8c63c5ce715",
+      "bytes": 1928,
+      "expectedCurrentAcceptance": false,
+      "sourceOriginalPath": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/evidence/portable-photometry-executed-r3/fixtures/unused-base-shot.cgshot",
+      "sourceOriginalSHA256": "44b8332cd6e38a0df1da61d282b87766069cdad97549390503c2ddf4a1b56545",
+      "originalInnerFeatures": [
+        "floorplan-light-environment-v1",
+        "lighting-photometry-v1",
+        "floor-catalog-v2"
+      ],
+      "reorderedInnerFeatures": [
+        "floor-catalog-v2",
+        "lighting-photometry-v1",
+        "floorplan-light-environment-v1"
+      ],
+      "mutation": "Decoded JSON values unchanged except the exact inner requiredFeatures array order. This is a deliberate malformed candidate/local typed control, not a native export claim."
+    },
+    {
+      "path": "fixtures/combined-base-inner-reordered.cgshot",
+      "kind": "portable",
+      "sha256": "0d63d02a075673a6060f6f7b93515b34eef8eb692658973498c8e10df68a5bbc",
+      "bytes": 3829,
+      "expectedCurrentAcceptance": false,
+      "sourceOriginalPath": "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/evidence/portable-photometry-executed-r3/fixtures/combined-env-sketch-rig.cgshot",
+      "sourceOriginalSHA256": "e30afa90a8139d4a580867c11fb496099c189a8700f732504e3f9b86c36f6d91",
+      "originalInnerFeatures": [
+        "floorplan-sketch-openings-v1",
+        "floorplan-light-environment-v1",
+        "lighting-photometry-v1",
+        "floor-catalog-v2",
+        "unscaled-room-group-v1"
+      ],
+      "reorderedInnerFeatures": [
+        "unscaled-room-group-v1",
+        "floor-catalog-v2",
+        "lighting-photometry-v1",
+        "floorplan-light-environment-v1",
+        "floorplan-sketch-openings-v1"
+      ],
+      "mutation": "Decoded JSON values unchanged except the exact inner requiredFeatures array order. This is a deliberate malformed candidate/local typed control, not a native export claim."
+    }
+  ]
+}

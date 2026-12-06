@@ -1,0 +1,51 @@
+{
+  "startedAtUTC": "2026-12-06T12:03:11.499509+00:00",
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-parse-as-library",
+    "-I",
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/build/core-r1/out/Products/Debug",
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/evidence/portable-photometry-order-clarification-r4/Probe.swift",
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/build/core-r1/out/Products/Debug/RoomScannerCore.o",
+    "-o",
+    "/Users/markusmueller/Library/Developer/CineGeniusDeviceHub/20261206-shotmaker-photometry-r1/evidence/portable-order-executed-r4/probe"
+  ],
+  "compileExitCode": 0,
+  "coreR6ReceiptSHA256": "ea76431b6bf14296ecf9495577592c2137385cae8ef6447519f6fb963da679b8",
+  "probeSHA256": "a69a14e3a30cc7874c0d21808a6a382ea0e4cca31e47504c3699d8379a2ddbda",
+  "candidatesSHA256": "0ba6cfa349f1abbaab3f78fc732fec5bc333a2c32000184da21739764259ffd6",
+  "scope": "Actual native inner feature order countercases, synthetic sources only, no phone or network",
+  "runExitCode": 0,
+  "observations": [
+    {
+      "accepted": true,
+      "expected": true,
+      "passed": true,
+      "path": "fixtures/local-floor-inner-reordered.floor.json"
+    },
+    {
+      "accepted": false,
+      "error": "invalidArchive",
+      "expected": false,
+      "passed": true,
+      "path": "fixtures/practical-floor-inner-reordered.cgplan"
+    },
+    {
+      "accepted": false,
+      "error": "invalidArchive",
+      "expected": false,
+      "passed": true,
+      "path": "fixtures/unused-base-inner-reordered.cgshot"
+    },
+    {
+      "accepted": false,
+      "error": "invalidArchive",
+      "expected": false,
+      "passed": true,
+      "path": "fixtures/combined-base-inner-reordered.cgshot"
+    }
+  ],
+  "sourceUnchanged": true,
+  "endedAtUTC": "2026-12-06T12:03:13.428209+00:00"
+}

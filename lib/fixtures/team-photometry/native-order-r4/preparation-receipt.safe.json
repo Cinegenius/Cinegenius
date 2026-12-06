@@ -1,0 +1,36 @@
+{
+  "status": "CONTRACT_CLARIFICATION_AND_CANDIDATES_PREPARED_NOT_EXECUTED",
+  "compilerDeviceNetworkOrProductEditByAgent": false,
+  "supersededClaim": "R3 portable-inner Floor feature array order need only be a set",
+  "correctClaim": "Portable cgplan and all cgshot base snapshots require exact native constructor inner order through reconstructed canonical comparison; standalone local typed validation differs",
+  "files": {
+    "Probe.swift": {
+      "sha256": "a69a14e3a30cc7874c0d21808a6a382ea0e4cca31e47504c3699d8379a2ddbda",
+      "bytes": 2609
+    },
+    "candidates.safe.json": {
+      "sha256": "0ba6cfa349f1abbaab3f78fc732fec5bc333a2c32000184da21739764259ffd6",
+      "bytes": 4657
+    },
+    "fixtures/combined-base-inner-reordered.cgshot": {
+      "sha256": "0d63d02a075673a6060f6f7b93515b34eef8eb692658973498c8e10df68a5bbc",
+      "bytes": 3829
+    },
+    "fixtures/local-floor-inner-reordered.floor.json": {
+      "sha256": "20bc45bb71dc686b8b40bae90676bf1dbfc56d81d2e65373ef96665cf5e57310",
+      "bytes": 1272
+    },
+    "fixtures/practical-floor-inner-reordered.cgplan": {
+      "sha256": "402f2b8f4a363c5187d49290a8267aa657f470972444d9ed6f72accd259eb59d",
+      "bytes": 1401
+    },
+    "fixtures/unused-base-inner-reordered.cgshot": {
+      "sha256": "f6fa7a09523a93a1474ea1967c5fcff7d03252277704e195d661c8c63c5ce715",
+      "bytes": 1928
+    },
+    "wire-contract-clarification-r4.md": {
+      "sha256": "7fd0fb528bf454fbea8164fe9743d096f80a1528d389ed9a6d95a00b68b7768d",
+      "bytes": 2666
+    }
+  }
+}
