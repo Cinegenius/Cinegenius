@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Carregar a versão atual e descartar as alterações não guardadas?",
     "existingVendor": "Escolher um fornecedor existente (opcional)",
     "contactLater": "Adicionar contactos mais tarde",
-    "beforeSubmit": "Antes de enviar"
+    "beforeSubmit": "Antes de enviar",
+    "reviewAreas": "Escolher áreas de serviço",
+    "selectAllAreas": "Selecionar todas as áreas",
+    "clearAreas": "Limpar seleção",
+    "areasSelected": "{count} de {total} selecionadas",
+    "countryAccessHelp": "Escolhe uma ou mais áreas para este país. O nível de acesso aplica-se a todas as áreas selecionadas. A pessoa precisa de uma conta com email verificado. Não são concedidos direitos de administrador global.",
+    "rightsGranted": "Direitos de acesso guardados ({count}).",
+    "rightsPartlyGranted": "Guardadas: {count}. As restantes áreas continuam selecionadas. Tenta novamente.",
+    "rightsRefreshFailed": "Não foi possível atualizar a vista geral. Atualiza a vista."
   },
   "CountryAdmin": {
     "globalTitle": "Todos os países em resumo",

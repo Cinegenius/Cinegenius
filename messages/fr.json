@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Charger la version actuelle et abandonner vos modifications non enregistrées ?",
     "existingVendor": "Choisir un prestataire existant (facultatif)",
     "contactLater": "Ajouter les coordonnées plus tard",
-    "beforeSubmit": "Avant l’envoi"
+    "beforeSubmit": "Avant l’envoi",
+    "reviewAreas": "Choisir les domaines de service",
+    "selectAllAreas": "Sélectionner tous les domaines",
+    "clearAreas": "Effacer la sélection",
+    "areasSelected": "{count} sur {total} sélectionnés",
+    "countryAccessHelp": "Choisis un ou plusieurs domaines pour ce pays. Le niveau d’accès s’applique à tous les domaines sélectionnés. La personne doit avoir un compte avec une adresse e-mail vérifiée. Aucun droit d’administration globale n’est accordé.",
+    "rightsGranted": "Droits d’accès enregistrés ({count}).",
+    "rightsPartlyGranted": "Enregistrés : {count}. Les autres domaines restent sélectionnés. Réessaie.",
+    "rightsRefreshFailed": "La vue d’ensemble n’a pas pu être actualisée. Actualise la vue."
   },
   "CountryAdmin": {
     "globalTitle": "Tous les pays en un coup d’œil",

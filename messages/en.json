@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Load the current version and discard unsaved changes?",
     "existingVendor": "Choose an existing provider (optional)",
     "contactLater": "Add contact details later",
-    "beforeSubmit": "Before submitting"
+    "beforeSubmit": "Before submitting",
+    "reviewAreas": "Choose service areas",
+    "selectAllAreas": "Select all areas",
+    "clearAreas": "Clear selection",
+    "areasSelected": "{count} of {total} selected",
+    "countryAccessHelp": "Choose one or more areas for this country. The access level applies to all selected areas. The person needs an account with a verified email. This does not grant global admin access.",
+    "rightsGranted": "Access rights saved ({count}).",
+    "rightsPartlyGranted": "Saved: {count}. The remaining areas stay selected. Please try again.",
+    "rightsRefreshFailed": "The overview could not be updated. Please refresh."
   },
   "CountryAdmin": {
     "globalTitle": "All countries at a glance",

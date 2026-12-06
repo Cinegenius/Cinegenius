@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Wczytać aktualną wersję i odrzucić niezapisane zmiany?",
     "existingVendor": "Wybierz istniejącego dostawcę (opcjonalnie)",
     "contactLater": "Dodaj dane kontaktowe później",
-    "beforeSubmit": "Przed wysłaniem"
+    "beforeSubmit": "Przed wysłaniem",
+    "reviewAreas": "Wybierz obszary usług",
+    "selectAllAreas": "Wybierz wszystkie obszary",
+    "clearAreas": "Wyczyść wybór",
+    "areasSelected": "Wybrano {count} z {total}",
+    "countryAccessHelp": "Wybierz co najmniej jeden obszar dla tego kraju. Poziom dostępu dotyczy wszystkich wybranych obszarów. Osoba musi mieć konto z potwierdzonym adresem e-mail. Nie nadaje to globalnych uprawnień administratora.",
+    "rightsGranted": "Uprawnienia dostępu zapisane ({count}).",
+    "rightsPartlyGranted": "Zapisano: {count}. Pozostałe obszary pozostają zaznaczone. Spróbuj ponownie.",
+    "rightsRefreshFailed": "Nie udało się odświeżyć podsumowania. Odśwież widok."
   },
   "CountryAdmin": {
     "globalTitle": "Przegląd wszystkich krajów",

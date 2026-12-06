@@ -14822,7 +14822,15 @@
     "reloadDiscard": "최신 버전을 불러오고 저장하지 않은 변경 사항을 버릴까요?",
     "existingVendor": "기존 제공자 선택 (선택 사항)",
     "contactLater": "연락처는 나중에 추가",
-    "beforeSubmit": "제출 전 확인"
+    "beforeSubmit": "제출 전 확인",
+    "reviewAreas": "서비스 분야 선택",
+    "selectAllAreas": "모든 분야 선택",
+    "clearAreas": "선택 해제",
+    "areasSelected": "{total}개 중 {count}개 선택됨",
+    "countryAccessHelp": "이 국가의 분야를 하나 이상 선택하세요. 접근 수준은 선택한 모든 분야에 적용됩니다. 해당 사용자는 이메일 인증이 완료된 계정이 필요합니다. 전체 관리자 권한은 부여되지 않습니다.",
+    "rightsGranted": "접근 권한이 저장되었습니다({count}개).",
+    "rightsPartlyGranted": "저장됨: {count}개. 나머지 분야는 선택된 상태로 유지됩니다. 다시 시도하세요.",
+    "rightsRefreshFailed": "개요를 업데이트하지 못했습니다. 새로고침하세요."
   },
   "CountryAdmin": {
     "globalTitle": "모든 국가 한눈에 보기",

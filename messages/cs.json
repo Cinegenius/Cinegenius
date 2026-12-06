@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Načíst aktuální verzi a zahodit neuložené změny?",
     "existingVendor": "Vybrat stávajícího poskytovatele (volitelné)",
     "contactLater": "Doplnit kontaktní údaje později",
-    "beforeSubmit": "Před odesláním"
+    "beforeSubmit": "Před odesláním",
+    "reviewAreas": "Vybrat oblasti služeb",
+    "selectAllAreas": "Vybrat všechny oblasti",
+    "clearAreas": "Zrušit výběr",
+    "areasSelected": "Vybráno {count} z {total}",
+    "countryAccessHelp": "Vyberte jednu nebo více oblastí pro tuto zemi. Úroveň přístupu platí pro všechny vybrané oblasti. Osoba potřebuje účet s ověřeným e-mailem. Globální práva správce se neudělují.",
+    "rightsGranted": "Přístupová práva uložena ({count}).",
+    "rightsPartlyGranted": "Uloženo: {count}. Zbývající oblasti zůstávají vybrané. Zkuste to znovu.",
+    "rightsRefreshFailed": "Přehled se nepodařilo aktualizovat. Obnovte jej prosím."
   },
   "CountryAdmin": {
     "globalTitle": "Přehled všech zemí",

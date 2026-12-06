@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Huidige versie laden en je niet-opgeslagen wijzigingen verwijderen?",
     "existingVendor": "Bestaande aanbieder kiezen (optioneel)",
     "contactLater": "Contactgegevens later toevoegen",
-    "beforeSubmit": "Voor het indienen"
+    "beforeSubmit": "Voor het indienen",
+    "reviewAreas": "Servicegebieden kiezen",
+    "selectAllAreas": "Alle gebieden selecteren",
+    "clearAreas": "Selectie wissen",
+    "areasSelected": "{count} van {total} geselecteerd",
+    "countryAccessHelp": "Kies één of meer gebieden voor dit land. Het toegangsniveau geldt voor alle geselecteerde gebieden. De persoon heeft een account met een bevestigd e-mailadres nodig. Dit geeft geen algemene beheerdersrechten.",
+    "rightsGranted": "Toegangsrechten opgeslagen ({count}).",
+    "rightsPartlyGranted": "Opgeslagen: {count}. De overige gebieden blijven geselecteerd. Probeer het opnieuw.",
+    "rightsRefreshFailed": "Het overzicht kon niet worden bijgewerkt. Vernieuw de weergave."
   },
   "CountryAdmin": {
     "globalTitle": "Alle landen in beeld",

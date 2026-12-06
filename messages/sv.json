@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Ladda aktuell version och kasta osparade ändringar?",
     "existingVendor": "Välj en befintlig leverantör (valfritt)",
     "contactLater": "Lägg till kontaktuppgifter senare",
-    "beforeSubmit": "Före inskickning"
+    "beforeSubmit": "Före inskickning",
+    "reviewAreas": "Välj serviceområden",
+    "selectAllAreas": "Välj alla områden",
+    "clearAreas": "Rensa urval",
+    "areasSelected": "{count} av {total} valda",
+    "countryAccessHelp": "Välj ett eller flera områden för det här landet. Åtkomstnivån gäller alla valda områden. Personen behöver ett konto med verifierad e-postadress. Detta ger inga globala administratörsrättigheter.",
+    "rightsGranted": "Åtkomsträttigheter sparade ({count}).",
+    "rightsPartlyGranted": "Sparade: {count}. Övriga områden är fortfarande valda. Försök igen.",
+    "rightsRefreshFailed": "Översikten kunde inte uppdateras. Uppdatera vyn."
   },
   "CountryAdmin": {
     "globalTitle": "Alla länder i överblick",

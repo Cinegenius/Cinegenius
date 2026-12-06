@@ -14822,7 +14822,15 @@
     "reloadDiscard": "加载最新版本并放弃未保存的修改？",
     "existingVendor": "选择已有提供方（可选）",
     "contactLater": "稍后添加联系方式",
-    "beforeSubmit": "提交前检查"
+    "beforeSubmit": "提交前检查",
+    "reviewAreas": "选择服务领域",
+    "selectAllAreas": "选择所有领域",
+    "clearAreas": "清除选择",
+    "areasSelected": "已选择 {count} / {total}",
+    "countryAccessHelp": "为此国家选择一个或多个领域。访问级别适用于所有选定领域。该人员需要拥有已验证电子邮箱的账户。此操作不会授予全局管理员权限。",
+    "rightsGranted": "访问权限已保存（{count}）。",
+    "rightsPartlyGranted": "已保存：{count}。其余领域仍保持选中，请重试。",
+    "rightsRefreshFailed": "无法更新概览。请刷新。"
   },
   "CountryAdmin": {
     "globalTitle": "所有国家概览",

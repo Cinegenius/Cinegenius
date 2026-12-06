@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Betölti az aktuális változatot, és elveti a nem mentett módosításokat?",
     "existingVendor": "Meglévő szolgáltató kiválasztása (opcionális)",
     "contactLater": "Elérhetőségek megadása később",
-    "beforeSubmit": "Beküldés előtt"
+    "beforeSubmit": "Beküldés előtt",
+    "reviewAreas": "Szolgáltatási területek kiválasztása",
+    "selectAllAreas": "Összes terület kiválasztása",
+    "clearAreas": "Kijelölés törlése",
+    "areasSelected": "Kiválasztva: {count} / {total}",
+    "countryAccessHelp": "Válassz egy vagy több területet ehhez az országhoz. A hozzáférési szint minden kiválasztott területre érvényes. Az illetőnek ellenőrzött e-mail-című fiókkal kell rendelkeznie. Globális adminisztrátori jogokat nem kap.",
+    "rightsGranted": "Hozzáférési jogok mentve ({count}).",
+    "rightsPartlyGranted": "Mentve: {count}. A többi terület kijelölve marad. Próbáld újra.",
+    "rightsRefreshFailed": "Az áttekintés nem frissült. Frissítsd a nézetet."
   },
   "CountryAdmin": {
     "globalTitle": "Az összes ország áttekintése",

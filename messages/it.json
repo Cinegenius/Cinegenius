@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Caricare la versione attuale e scartare le modifiche non salvate?",
     "existingVendor": "Scegli un fornitore esistente (facoltativo)",
     "contactLater": "Aggiungi i contatti più tardi",
-    "beforeSubmit": "Prima dell’invio"
+    "beforeSubmit": "Prima dell’invio",
+    "reviewAreas": "Scegli le aree di servizio",
+    "selectAllAreas": "Seleziona tutte le aree",
+    "clearAreas": "Annulla selezione",
+    "areasSelected": "{count} di {total} selezionate",
+    "countryAccessHelp": "Scegli una o più aree per questo paese. Il livello di accesso si applica a tutte le aree selezionate. La persona deve avere un account con email verificata. Non vengono concessi diritti di amministratore globale.",
+    "rightsGranted": "Diritti di accesso salvati ({count}).",
+    "rightsPartlyGranted": "Salvate: {count}. Le altre aree restano selezionate. Riprova.",
+    "rightsRefreshFailed": "Non è stato possibile aggiornare la panoramica. Aggiorna la vista."
   },
   "CountryAdmin": {
     "globalTitle": "Tutti i paesi in sintesi",

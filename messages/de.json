@@ -14822,7 +14822,15 @@
     "reloadDiscard": "Aktuellen Stand laden und ungespeicherte Änderungen verwerfen?",
     "existingVendor": "Vorhandenen Anbieter auswählen (optional)",
     "contactLater": "Kontaktdaten später ergänzen",
-    "beforeSubmit": "Vor dem Einreichen"
+    "beforeSubmit": "Vor dem Einreichen",
+    "reviewAreas": "Servicebereiche auswählen",
+    "selectAllAreas": "Alle Bereiche auswählen",
+    "clearAreas": "Auswahl aufheben",
+    "areasSelected": "{count} von {total} ausgewählt",
+    "countryAccessHelp": "Wähle einen oder mehrere Bereiche für dieses Land. Die Zugriffsstufe gilt für alle ausgewählten Bereiche. Die Person benötigt ein Konto mit bestätigter E-Mail. Allgemeine Adminrechte werden nicht vergeben.",
+    "rightsGranted": "Zugriffsrechte gespeichert ({count}).",
+    "rightsPartlyGranted": "Gespeichert: {count}. Die übrigen Bereiche bleiben ausgewählt. Bitte erneut versuchen.",
+    "rightsRefreshFailed": "Die Übersicht konnte nicht aktualisiert werden. Bitte aktualisieren."
   },
   "CountryAdmin": {
     "globalTitle": "Alle Länder im Blick",

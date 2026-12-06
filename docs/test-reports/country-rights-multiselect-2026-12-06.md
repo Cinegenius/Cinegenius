@@ -1,0 +1,26 @@
+# Mehrfachauswahl für Länder-Prüfrechte
+
+Status: vorbereitet, unveröffentlicht am 6. Dezember 2026. Basis: aktuelles `origin/main` `dc639c2976e7f94f60841dcce0566ab976abe225`, einschließlich Native31 und der veröffentlichten Kategorieübersichten.
+
+## Bedienung
+
+`/services/admin` → einzelnes Land wählen → „Prüfrechte für dieses Land“. Bestehende bestätigte Konto-E-Mail eingeben, einen oder mehrere Bereiche anhaken oder „Alle Bereiche auswählen“ verwenden. „Auswahl aufheben“ entfernt die Auswahl, ohne gespeicherte Rechte zu ändern. Die Zugriffsstufe „Ansehen und prüfen“ bzw. „Prüfen und Entscheidungen freigeben“ gilt für alle ausgewählten Bereiche. Erst „Zugriff erteilen“ speichert.
+
+Alle zwölf bisherigen Rechte sind enthalten: Profile/Einrichtung, Verifizierungen, Firmen, Locations, Marktplatz, Jobs, Projekte, News/Organisationen, Community, Meldungen, Support und Apps/Tools. Keine automatisch aktivierte Gesamtauswahl und keine Hauptadminrechte. Bestehende Rechte außerhalb der Auswahl bleiben erhalten. Die getrennten Service-Teammitgliedschaften für betreute Angebote sind kein Länder-Prüfrecht und werden nicht geändert.
+
+## Speicherung und Fehler
+
+Die vorhandene `/api/managed-services/country`-Route und `service_review_grant` bleiben unverändert. Jeder gewählte Bereich wird nacheinander durch die vorhandene Hauptadmin-, Konto-, E-Mail-, Länder- und Bereichsprüfung gespeichert. Dies ist keine atomare Mehrfachtransaktion: Beim ersten Fehler stoppt die Verarbeitung. Nur bestätigte Bereiche werden aus der Auswahl entfernt; Rest und Eingaben bleiben für einen bewussten erneuten Versuch erhalten. Bei verloren gegangener Antwort kann der zuletzt angefragte Grant bereits gespeichert sein; erneutes Absenden verwendet den vorhandenen Upsert. Keine automatischen Schreibwiederholungen oder kompensierenden Entzüge.
+
+Das Formular verhindert doppelte gleichzeitige Vergabe und schützt ungespeicherte Auswahl beim Verlassen. Nach Konto-/Landwechsel werden keine weiteren Bereiche aus einem alten Vorgang angefragt; ein bereits laufender Serveraufruf kann noch abschließen. Einzelne Rechte können weiterhin separat entzogen werden. Ein Entzug bestätigt oder verwirft keine andere offene Formularauswahl. Ein unabhängiger Fehler beim erneuten Laden wird getrennt von erfolgreich gespeicherten Rechten angezeigt.
+
+## Prüfung
+
+- 76 vorhandene API-/Zugriffsprüfungen bestanden, einschließlich ungeprüfter/gesperrter Konten, Hauptadminbegrenzung, Kontobindung, Schreibwiederholungsverbot und privater Fehlertexte.
+- 26 lokale Browserkonfigurationen mit tatsächlichem `CountryAdminWorkspace`, `CountryMembers`, `FormDraftProvider` und Original-CSS; synthetische HTTP-Antworten. Chromium/WebKit bei 320, 393 und 1280 Pixeln, alle 17 Sprachen bei 320 Pixeln in Chromium, zusätzlich Länderteam-/Leseransichten ohne Rechteverwaltung in beiden Engines.
+- Geprüft: keine Vergabe beim Öffnen, Einzel-/Mehrfach-/Gesamtauswahl, leere Auswahl, Prüf- und Entscheidungsrechte, Teilfehler mit verbleibender Auswahl, Wiederholen ohne bestätigte Grants, unabhängige Lese-/Übersichtsfehler, einzelner Entzug mit weiterhin geschützter Formularauswahl, Doppelsubmit und Kontowechsel während einer Anfrage. Keine horizontalen Überläufe, 44px-Auswahlflächen und keine relevanten Konsolenfehler.
+- Alle 17 Sprachkataloge, 22 Designprüfungen und ESLint für die geänderte Komponente bestanden.
+- Unabhängige APP-Nachlese: ein konkreter falscher Erfolgstext beim reinen Lese-Retry reproduziert und in allen 17 Sprachen korrigiert. Der Gegenfall ohne Grant und ohne Erfolgsstatus ist in den sechs abschließenden tiefen Browserkonfigurationen enthalten und bestanden. Enge zweite Nachlese ohne weitere konkrete Befunde.
+- Vollständiger Next-/TypeScript-Folgebau: noch im Abschluss; der erste Bau während der reinen Textkorrektur wird ausdrücklich nicht als endgültiger Bau mit unveränderten Eingaben gezählt.
+
+Browserplugin nicht verfügbar; vorhandenes Playwright verwendet. Belege außerhalb des Repositories: `/srv/cinegenius/handoffs/20261206-country-rights-multiselect/`, einschließlich Browserbildern und tatsächlichen Prozessabschlüssen. Keine echten Konten verwendet oder Rechte vergeben. Kein produktiver Mitarbeiterdurchlauf, keine physische Geräteprüfung und keine neue native Installation. Keine Migration, Produktionskonfiguration oder Veröffentlichung. Aktuelle Website und Native31 bleiben beim veröffentlichten Stand.
