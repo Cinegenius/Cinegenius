@@ -1,6 +1,6 @@
-## Ausnahme Crew-Hauptseite · 6. Dezember 2026 · vorbereitet, nicht live
+## Ausnahme Crew-Hauptseite · 6. Dezember 2026 · veröffentlicht
 
-Markus hat für `/creators` ausdrücklich weltweite Mischung und Ortsauswahl ausschließlich per Filter gewählt. Der Drei-Tage-Mix ersetzt dort die automatische Orts-/Landespriorität. Die bestehende Startseiten-Crew-Auswahl und regionale Sortierung aller anderen Verzeichnisse bleiben erhalten. [Umsetzung und Prüfgrenzen](test-reports/crew-directory-mix-2026-12-06.md). Die bisherigen Abschnitte unten beschreiben den davor veröffentlichten Stand.
+Runtime `1282a277` / Deployment `dpl_9BAGVUctSnc5go1MGUyinNqXJFtA` ist veröffentlicht und auf beiden .co-Einstiegen geprüft. Markus hat für `/creators` ausdrücklich weltweite Mischung und Ortsauswahl ausschließlich per Filter gewählt. Der Drei-Tage-Mix ersetzt dort die automatische Orts-/Landespriorität. Die bestehende Startseiten-Crew-Auswahl und regionale Sortierung aller anderen Verzeichnisse bleiben erhalten. [Umsetzung und Prüfgrenzen](test-reports/crew-directory-mix-2026-12-06.md). Die bisherigen Abschnitte unten beschreiben den davor veröffentlichten Stand.
 
 # Regionale Inhalte zuerst · 20. November 2026
 

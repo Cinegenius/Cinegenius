@@ -1,6 +1,6 @@
 # Crew-Hauptseite: weltweite Mischung · 6. Dezember 2026
 
-Status: isoliert vorbereitet; nicht veröffentlicht. Finaler Quellstand `cf7278e806ea8a6ccff54d7e9dc74b7591020c64` (Produktcode `624935e9`, danach nur generierte Übersetzungsauswahl) (Grundmischung `979c731b`, enger Rückweg-Nachfolger `ddd071fb`), Basis `d5a45f4e`.
+Status: nach Markus’ „stell live“ veröffentlicht als Runtime `1282a2772f10073cf5388cc738ddb10128bd0e79` / Deployment `dpl_9BAGVUctSnc5go1MGUyinNqXJFtA`. Finaler Quellstand `cf7278e806ea8a6ccff54d7e9dc74b7591020c64` (Produktcode `624935e9`, danach nur generierte Übersetzungsauswahl) (Grundmischung `979c731b`, enger Rückweg-Nachfolger `ddd071fb`), Basis `d5a45f4e`.
 
 ## Auftrag und Verhalten
 
@@ -31,6 +31,16 @@ Die Korrektur speichert nur die tatsächliche Ergebnishöhe im bestehenden konto
 
 ## Grenzen und Veröffentlichungsstatus
 
-Die Browserprüfungen verwenden gezielte lokale Ersatzdaten, keine echten angemeldeten Produktionskonten, Kartenkacheln oder Geräte. Kein Livegang, keine Migration, keine Rechte-/Flagänderung und keine native Installation. Die vorhandene Startseite sowie alle anderen Verzeichnisse bleiben funktional unverändert. Bei sehr großen Profilbeständen bleibt die bereits bestehende vollständige Paketladung eine Skalierungsgrenze; ein serverseitiger gemischter Cursor wäre eine separate Weiterentwicklung.
+Die vorbereitenden Browserprüfungen verwenden gezielte lokale Ersatzdaten, keine echten angemeldeten Produktionskonten, Kartenkacheln oder Geräte. Die Veröffentlichung ist inzwischen separat unten belegt. Keine Migration, Rechte-/Flagänderung oder native Installation. Die vorhandene Startseite sowie alle anderen Verzeichnisse bleiben funktional unverändert. Bei sehr großen Profilbeständen bleibt die bereits bestehende vollständige Paketladung eine Skalierungsgrenze; ein serverseitiger gemischter Cursor wäre eine separate Weiterentwicklung.
 
 Belege: `/srv/cinegenius/handoffs/20261206-crew-directory-mix/` (Fachtests, i18n, Design, ESLint-Vergleich, tatsächliche Komponenten, Screenshots, Bau und Abschlussbeleg).
+
+## Tatsächliche Veröffentlichung
+
+Der reguläre geschützte Produktionsaufruf vom sauberen `main = origin/main = 1282a277` endete am 06.12.2026 um 12:20:36 UTC mit Exit 0 nach 138,749 Sekunden. Vollständiger gehosteter Next-/TypeScript-Bau bestanden; alle 2.288 vorher gebundenen Baueingaben und 42 Umgebungsmetadaten unverändert. Alle vier Provider-Aliase nennen READY und denselben Commit. Nur die beiden .co-Adressen wurden öffentlich abgenommen; .de ist damit nicht erneut für TLS/DNS bestätigt.
+
+14 lesende Live-HTTP-Fälle prüfen Startseite, Crew, Locations, Marktplatz, Apps, geschützten Service-Rückweg und Crew-API auf www/apex. Sechs tatsächliche anonyme Chromium-/WebKit-Konfigurationen bei 320/393/1280px verwenden echte öffentliche Produktionsdaten und Clerk ohne API-Ersatz. Sie bestätigen 24 erste Karten, den tatsächlichen Zeitraum und Hashsortierung, stabile Reihenfolge, keinen automatischen Ortspräferenzabruf, erfolgreiche Folgepakete, unveränderten Bildhintergrund und keinen horizontalen Überlauf. Beide 393px-Fälle prüfen zusätzlich 24→48, Profil/echtes Browser-Zurück, erhaltene Reihenfolge, alphabetische Sortierung, Wiederwahl der Mischung und hartes Neuladen. Vorhandene 48-Karten-Paginierung bleibt dabei erhalten. Keine Seitenfehler in diesen Fällen; mobile WebKit-Aufnahme zusätzlich gesichtet.
+
+Frühere fehlgeschlagene Prüfläufe bleiben erhalten: zunächst wurde der bereits konsumierte Next-Stream statt der originalen HTTP-Antwort gelesen, danach erwartete der Harness fälschlich 24 statt korrekt wiederhergestellter 48 Karten. Drei Chromium-Fälle waren erfolgreich, bevor der WebKit-Prozess an fehlender lokaler Bibliotheksumgebung scheiterte; ein Folgestart benötigte zusätzlich den vorhandenen GIO-TLS-Modulpfad. Diese lokalen Prüfprobleme wurden im Harness beziehungsweise dessen Prozessumgebung korrigiert; keine Produktquelle wurde zwischen Veröffentlichung und erfolgreichen Liveprüfungen geändert. Sie zählen nicht als erfolgreiche Fälle.
+
+Startseiten-Crew, SQL, Rechte, Flags und native Quellen unverändert; Native32 bleibt separat. Keine echten angemeldeten Crew-/Karten-/Geräteabläufe behauptet. Der parallel gemeldete Anmeldefehler ist eine getrennte Untersuchung: Dieser Release verändert keine Authentifizierungsquelle oder -einstellung. Belege: `/srv/cinegenius/handoffs/20261206-crew-directory-mix/production/receipt.safe.json` mit gebundenem Bau, Alias-/Umgebungsabgleich, HTTP-, Browser- und Harnessprotokoll.
