@@ -17,12 +17,27 @@ Profilprivatsphäre, Ghost, Zielgruppe und freiwillige Startseitenfreigabe werde
 
 ## PostHog, Veröffentlichung und Grenzen
 
-EU-Projekt 346367 vor Änderung gelesen: im 24-Stunden-Fenster 40 beobachtete Startseiten- und 25 Crewverzeichnis-Aufrufe, keine Messung einzelner Startseitenpositionen oder Ländergruppen. Das sind keine Besucherzahlen und kein Nachweis der korrekten Mischung. Keine neue Erfassung, keine Änderung von Zustimmung, SQL, Flags, Rechten, Hintergrund oder nativen Quellen. Da noch unveröffentlicht, gibt es keine tatsächlichen Nachherdaten dieser Änderung.
+EU-Projekt 346367 vor Änderung gelesen: im 24-Stunden-Fenster 40 beobachtete Startseiten- und 25 Crewverzeichnis-Aufrufe, keine Messung einzelner Startseitenpositionen oder Ländergruppen. Das sind keine Besucherzahlen und kein Nachweis der korrekten Mischung. Keine neue Erfassung, keine Änderung von Zustimmung, SQL, Flags, Rechten, Hintergrund oder nativen Quellen. Die ursprüngliche Vorbereitung enthielt noch keine Nachherdaten; tatsächliche Nachlese siehe Abschluss unten.
 
-Belege: `/srv/cinegenius/handoffs/20261206-home-crew-alternate/`. APP-R2-Receipt SHA256 `dc34689240b5385560ae26b5abace8aab2780317e157cd7f838470333d8855f6`. Echte angemeldete Nutzung und physische Geräteprüfung separat. Veröffentlichung noch nicht beauftragt; aktiver Apps-/Native32-Stand bleibt erhalten.
+Belege: `/srv/cinegenius/handoffs/20261206-home-crew-alternate/`. APP-R2-Receipt SHA256 `dc34689240b5385560ae26b5abace8aab2780317e157cd7f838470333d8855f6`. Echte angemeldete Nutzung und physische Geräteprüfung separat. Der aktuelle Apps-/Native32-Stand bleibt beim unten dokumentierten gemeinsamen Livegang erhalten.
 
 ## Finaler gemeinsamer Bau
 
 Vollständiger lokaler Next-/TypeScript-Bau einschließlich 17 Sprachkatalogen bestanden: Exit 0, 133,179 Sekunden, 2941 unveränderte gebundene Eingaben. Gezieltes ESLint und 22 Designprüfungen bestanden. Lokale bestehende Prerender-Fallbackmeldungen ohne Produktionszugangsdaten sind im Log erhalten; der Bau verwendet keine abgeschwächte Typprüfung. Beleg: `/srv/cinegenius/handoffs/20261206-admin-reminder-names/build-exit.json`.
 
-Beide Änderungen bleiben auf dem Arbeitszweig vorbereitet. Kein Deployment, keine Produktionsdatenänderung, keine Kundenmail, kein SQL und keine native Installation ausgeführt. Für die Veröffentlichung ist ein neuer konkreter Auftrag erforderlich.
+Dieser lokale Bau war die Vorbereitung. Markus hat anschließend beide Änderungen mit „stell live“ ausdrücklich zur Veröffentlichung freigegeben.
+
+
+## Tatsächliche Veröffentlichung und Nachprüfung
+
+Nach Markus’ direktem „stell live“ gemeinsam veröffentlicht: Runtime `3ec7477a` / Deployment `dpl_2m3RR31eZovtJV65PyBaGYKoLCR8`, beide .co-Einstiege am 6. Dezember um 21:29 Uhr MEZ öffentlich geprüft. Normaler geschützter Next-/TypeScript-Produktionsbau bestanden (Exit 0/129,015 Sekunden); alle 2941 gebundenen Eingaben und 42 Umgebungsmetadaten unverändert.
+
+Zwölf lesende HTTP-Fälle auf www/apex bestanden: Startseiten-Crew, unveränderte Crew-Hauptseite, freigegebene Apps, geschützter Erinnerungs-Einstieg mit erhaltenem Rückweg sowie Vorschau-/Verlauf-API mit 401/403 und private/no-store. Keine personenbezogene Adminantwort für anonyme Aufrufe.
+
+Sechs tatsächliche anonyme Browserkonfigurationen in Chromium/WebKit bei 320/393/1280 px erfüllen die Ablaufprüfungen: zehn eindeutige Crew-Karten, vier Desktopkarten, geladene sichtbare Bilder ohne Umordnung, Leistensteuerung, öffentliches Profil/Zurück, kein Seitenüberlauf und bereites Anmeldeformular am geschützten Admin-Einstieg. Fünf Läufe sind vollständig fehlerfrei. WebKit393 meldet einen Vorlade-Zugriffsfehler für `/ki-transparenz`; diese bereits vorher beobachtete Fehlerklasse bleibt separat offen und wird nicht als fehlerfreier Lauf gezählt. Der erste Testselektor traf zusätzlich das Newsletter-Feld; Originalskript/-fehler archiviert, ausschließlich der Prüfselektor auf die tatsächliche Anmeldefeld-ID eingegrenzt, keine Produktänderung.
+
+PostHog EU346367 erneut lesend geprüft ab tatsächlichem Releaseabschluss 20:28:09 UTC: im kurzen Nachherfenster noch keine erfassten Startseiten-/Crewaufrufe. Kein Erfolgs- oder Fehlerfreiheitsbeweis. Private Adminpfade und einzelne Crewpositionen sind nicht erfasst; Zustimmung und Erfassung unverändert.
+
+Keine Migration, Produktionsdatenkorrektur, Mitarbeiterrechte, Umgebungs-/Flagänderung, Test-Kundenmail oder native Installation. Native32 und sein aktueller Serveranschluss bleiben erhalten. .de-Aliase sind lediglich Provider-READY-Metadaten, keine neue öffentliche DNS/TLS-Abnahme. Echte angemeldete Adminbedienung, individuelle Nameninventur und physische Geräteprüfung bleiben separat.
+
+Originalbelege einschließlich Quellenbindungen, Produktionsbau, Liveprüfungen und Grenzen: `/srv/cinegenius/handoffs/20261206-admin-reminder-names/production/receipt.safe.json`.
