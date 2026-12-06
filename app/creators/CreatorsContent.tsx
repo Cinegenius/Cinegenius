@@ -595,14 +595,17 @@ function CreatorsInner({
           ══════════════════════════════════════════════════════════════════ */}
 
 
-      {loadError && <div className="site-container py-3"><p role="alert" className="text-sm text-text-muted">{uiText("Ui.text_ce8a3ad3ae6d5b")}<button className="min-h-11 text-gold underline" onClick={() => setLoadError(false)}>{uiText("notifications.retry")}</button></p></div>}
       {/* ── Results ─────────────────────────────────────────────────────────── */}
       {(() => {
         const filteredCrew = filtered;
         const crewVisible  = filteredCrew.slice(0, visibleCount);
 
         return (
-          <div ref={resultsRef} aria-busy={directoryPending && !loadError} style={{ minHeight: pendingHeight }} className="site-container scroll-mt-24 py-3 pb-24 sm:py-6 lg:pb-8">
+          <div ref={resultsRef} aria-busy={directoryPending && !loadError} style={{ minHeight: directoryPending ? pendingHeight ?? 384 : undefined }} className="site-container scroll-mt-24 py-3 pb-24 sm:py-6 lg:pb-8">
+            {directoryPending && <div role={loadError ? "alert" : "status"} className="sticky top-24 z-10 rounded-xl border border-border bg-bg-secondary p-4 text-sm text-text-muted">
+              {loadError ? t("resultsLoadFailed") : t("resultsLoading")}
+              {loadError && <button className="ml-2 min-h-11 text-gold underline" onClick={() => setLoadError(false)}>{uiText("notifications.retry")}</button>}
+            </div>}
             <div className="flex gap-8 items-start">
 
             {/* Left sidebar */}
@@ -618,8 +621,6 @@ function CreatorsInner({
 
 
             {!directoryPending && viewMode === "map" && <DirectoryMap kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={directoryPending ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
-
-            {directoryPending && !loadError && <div role="status" className="min-h-96 rounded-xl border border-border/50 bg-bg-secondary/30 p-6 text-sm text-text-muted">{t("resultsLoading")}</div>}
 
             {/* Empty */}
             {!directoryPending && filteredCrew.length === 0 && (
