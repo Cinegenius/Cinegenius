@@ -1,0 +1,318 @@
+{
+  "acceptedLegacy" : 5,
+  "acceptedNew" : 0,
+  "allPassed" : true,
+  "expectedProfileRoundtrips" : 587,
+  "manifestSHA256" : "64e0845ffe1a97e01c9c2c6f9a320006f68e5736aa8796724ec85d268c0aacf8",
+  "observedAtUTC" : "2026-12-06T11:57:55Z",
+  "reader" : "old31-actual-Core-and-original-working-wrapper",
+  "rejectedMalformed" : 22,
+  "rejectedNew" : 17,
+  "results" : [
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "legacy-floor.floor.json"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "legacy-floor.cgplan"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "assets\/8d64c62f-fb23-804d-813f-a2e5a7c0cd13.cgplan"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "legacy-floor.cgwork"
+    },
+    {
+      "actualAcceptance" : true,
+      "expectedAcceptance" : true,
+      "passed" : true,
+      "path" : "legacy.rig.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "practical-floor.floor.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "practical-floor.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/60bc8333-dd4a-8600-b62d-c57b0ff1d524.cgplan"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "practical-floor.cgwork"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "rig-only-shot.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "rig-only-shot.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/cb6a20c1-d9d2-8a37-93ed-c7f4fcc96dae.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "rig-only-shot.cgwork"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "unused-base-shot.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "unused-base-shot.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/22ae202e-2c40-8930-ba84-6a7aa280f545.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "unused-base-shot.cgwork"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "combined-env-sketch-rig.library.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "combined-env-sketch-rig.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "assets\/8057f9af-57d6-8821-a824-16aacb60b723.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "combined-env-sketch-rig.cgwork"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "photometry.rig.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/ref-null.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/ref-unknown-id.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/ref-wrong-hash.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/ref-unknown-key.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/ref-bool-version.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/fixture-mismatch.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/known-bulb-rating-mismatch.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/cct-mismatch.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/optic-mismatch.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/rig-missing-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/rig-null-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/rig-duplicate-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/rig-spurious-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/floor-outer-missing-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/floor-outer-null-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/shot-outer-missing-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/shot-outer-null-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/legacy-outer-spurious-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/floor-inner-missing-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/shot-inner-rig-missing-tag.json"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/assets\/027a564c-2481-81a3-a4e6-4fb22436d932.cgshot"
+    },
+    {
+      "actualAcceptance" : false,
+      "error" : "invalidArchive",
+      "expectedAcceptance" : false,
+      "passed" : true,
+      "path" : "malformed\/correct-hash-invalid-source.cgwork"
+    }
+  ],
+  "sourceBindingsSHA256" : "7a9191cd0994afe02c7a3386a4433ac5c26724f2c1296c00a1bf09a24442bee4",
+  "sourceInputsUnchanged" : true
+}
