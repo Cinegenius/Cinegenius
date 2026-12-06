@@ -15161,7 +15161,9 @@
     "basics": "Grunduppgifter",
     "linksHelp": "Minst en plattform. För iPhone/iPad och Android anger du direktlänken till App Store eller Google Play.",
     "mediaOptional": "Bilder · valfritt",
-    "mediaHelp": "Logotyp och upp till 6 förhandsvisningar. JPG, PNG eller WebP, högst 10 MB per bild.",
+    "mediaHelp": "En logotyp, en huvudbild för förhandsvisningen och upp till 5 ytterligare bilder. JPG, PNG eller WebP, högst 10 MB per fil.",
+    "mediaMainFirst": "Ladda först upp en huvudbild. Sedan kan du lägga till fler bilder.",
+    "mediaSetMain": "Använd som huvudbild",
     "rights": "Jag har rätt att presentera appen och använda innehållet. Mina uppgifter är korrekta.",
     "reviewNotice": "Din post förblir privat tills CineGenius godkänner den.",
     "editNotice": "När du sparar ändringar döljs posten tills den godkänns igen.",
@@ -15201,6 +15203,8 @@
       "website": "Webbplats · valfritt",
       "logo": "Logotyp",
       "screenshots": "Förhandsvisningar",
+      "mainImage": "Huvudbild",
+      "additionalImages": "Fler bilder · högst 5",
       "platforms": "Plattformar"
     },
     "categories": {

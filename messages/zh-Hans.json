@@ -15161,7 +15161,9 @@
     "basics": "基本信息",
     "linksHelp": "至少选择一个平台。iPhone/iPad 和 Android 请填写 App Store 或 Google Play 的直接链接。",
     "mediaOptional": "图片 · 可选",
-    "mediaHelp": "标志及最多 6 张预览图。JPG、PNG 或 WebP，每张不超过 10 MB。",
+    "mediaHelp": "可上传1个标志、1张用于预览的主图和最多5张其他照片。支持JPG、PNG或WebP，每个文件不超过10 MB。",
+    "mediaMainFirst": "请先上传主图，然后再添加更多照片。",
+    "mediaSetMain": "设为主图",
     "rights": "我有权展示此应用并使用这些内容，且所填信息准确。",
     "reviewNotice": "CineGenius 批准前，此条目不会公开。",
     "editNotice": "保存修改后，条目将隐藏，直至再次获批。",
@@ -15201,6 +15203,8 @@
       "website": "网站 · 可选",
       "logo": "标志",
       "screenshots": "预览图",
+      "mainImage": "主图",
+      "additionalImages": "更多照片 · 最多5张",
       "platforms": "平台"
     },
     "categories": {

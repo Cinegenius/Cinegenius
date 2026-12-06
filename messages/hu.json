@@ -15161,7 +15161,9 @@
     "basics": "Alapadatok",
     "linksHelp": "Legalább egy platform. iPhone/iPad és Android esetén közvetlen App Store- vagy Google Play-hivatkozást adj meg.",
     "mediaOptional": "Képek · nem kötelező",
-    "mediaHelp": "Logó és legfeljebb 6 előnézet. JPG, PNG vagy WebP, egyenként legfeljebb 10 MB.",
+    "mediaHelp": "Egy logó, egy főkép az előnézethez és legfeljebb 5 további fotó. JPG, PNG vagy WebP, fájlonként legfeljebb 10 MB.",
+    "mediaMainFirst": "Először tölts fel egy főképet. Ezután további fotókat is hozzáadhatsz.",
+    "mediaSetMain": "Beállítás főképként",
     "rights": "Jogosult vagyok bemutatni ezt az alkalmazást és felhasználni a tartalmakat. Az adataim helyesek.",
     "reviewNotice": "A bejegyzés a CineGenius jóváhagyásáig nem nyilvános.",
     "editNotice": "A módosítások mentése után a bejegyzés az újabb jóváhagyásig rejtve marad.",
@@ -15201,6 +15203,8 @@
       "website": "Weboldal · nem kötelező",
       "logo": "Logó",
       "screenshots": "Előnézetek",
+      "mainImage": "Főkép",
+      "additionalImages": "További fotók · legfeljebb 5",
       "platforms": "Platformok"
     },
     "categories": {

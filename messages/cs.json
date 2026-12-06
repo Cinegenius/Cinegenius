@@ -15161,7 +15161,9 @@
     "basics": "Základní údaje",
     "linksHelp": "Alespoň jedna platforma. Pro iPhone/iPad a Android použijte přímý odkaz na App Store nebo Google Play.",
     "mediaOptional": "Obrázky · nepovinné",
-    "mediaHelp": "Logo a až 6 náhledů. JPG, PNG nebo WebP, každý nejvýše 10 MB.",
+    "mediaHelp": "Jedno logo, jeden hlavní obrázek pro náhled a až 5 dalších fotografií. JPG, PNG nebo WebP, každý soubor nejvýše 10 MB.",
+    "mediaMainFirst": "Nejprve nahraj hlavní obrázek. Potom můžeš přidat další fotografie.",
+    "mediaSetMain": "Použít jako hlavní obrázek",
     "rights": "Jsem oprávněn představit tuto aplikaci a použít tento obsah. Údaje jsou správné.",
     "reviewNotice": "Záznam zůstane neveřejný, dokud jej CineGenius neschválí.",
     "editNotice": "Uložení změn skryje záznam až do dalšího schválení.",
@@ -15201,6 +15203,8 @@
       "website": "Web · nepovinné",
       "logo": "Logo",
       "screenshots": "Náhledy",
+      "mainImage": "Hlavní obrázek",
+      "additionalImages": "Další fotografie · až 5",
       "platforms": "Platformy"
     },
     "categories": {

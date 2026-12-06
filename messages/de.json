@@ -15161,7 +15161,9 @@
     "basics": "Grundangaben",
     "linksHelp": "Mindestens eine Plattform. Für iPhone/iPad und Android bitte den direkten App-Store- bzw. Google-Play-Link angeben.",
     "mediaOptional": "Bilder · freiwillig",
-    "mediaHelp": "Logo und bis zu 6 Vorschaubilder. JPG, PNG oder WebP, jeweils höchstens 10 MB.",
+    "mediaHelp": "Ein Logo, ein Hauptbild für die Vorschau und bis zu 5 weitere Fotos. JPG, PNG oder WebP, jeweils höchstens 10 MB.",
+    "mediaMainFirst": "Lade zuerst ein Hauptbild hoch. Danach kannst du weitere Fotos ergänzen.",
+    "mediaSetMain": "Als Hauptbild verwenden",
     "rights": "Ich bin berechtigt, diese App und die verwendeten Inhalte vorzustellen. Meine Angaben sind zutreffend.",
     "reviewNotice": "Dein Eintrag bleibt bis zur Freigabe durch CineGenius unsichtbar.",
     "editNotice": "Wenn du Änderungen speicherst, wird der Eintrag bis zur erneuten Freigabe ausgeblendet.",
@@ -15201,6 +15203,8 @@
       "website": "Webseite · freiwillig",
       "logo": "Logo",
       "screenshots": "Vorschaubilder",
+      "mainImage": "Hauptbild",
+      "additionalImages": "Weitere Fotos · bis zu 5",
       "platforms": "Plattformen"
     },
     "categories": {

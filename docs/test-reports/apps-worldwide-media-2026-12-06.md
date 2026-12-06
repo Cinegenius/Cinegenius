@@ -1,0 +1,27 @@
+# Apps weltweit und klar getrennte Bilder · 6. Dezember 2026
+
+Markus beauftragt weltweit sichtbare freigegebene Apps sowohl in der Startseitenvorschau als auch auf der Apps-Hauptseite sowie „logo 1 hauptbild und mehrere fotos“. Der anschließende direkte Auftrag „stell auch live“ umfasst beide Änderungen.
+
+## Ursache und Änderung
+
+- Öffentlich reproduziert: `Clap` ist freigegeben und unter `/apps?country=all` sichtbar, aber unter `/apps` und mit Deutschlandfilter nicht. Die öffentliche Detailseite nennt Brasilien als Verfügbarkeit. Beide Servereinstiege verwendeten bisher die Standortpräferenz als Verfügbarkeitsfilter.
+- `HomeApps` liest jetzt weltweit mit unverändert maximal drei Vorschauen. `/apps` verwendet ausschließlich ausdrücklich übergebene Filter. Kategorien, Suche, Plattform, Sprache, Preis, Sortierung, Seitennavigation und bewusste Länderwahl bleiben erhalten. Kein neues Nachladen durch die Kartenbewegung; die zusätzliche Standortabfrage entfällt.
+- Das Formular zeigt ein separates Logo, ein Hauptbild und bis zu fünf weitere Fotos. Vorhandene erste Bildposition bleibt das Hauptbild; weitere Positionen sind die Galerie. Ein Galeriefoto kann zum Hauptbild werden, ohne das bisherige Hauptbild oder andere Galerieeinträge zu verlieren. Ein neuer Hauptbildupload ersetzt nur die erste Position. Entfernen des Hauptbilds lässt das nächste Bild nachrücken. Die Bilder bleiben freiwillig.
+- Der Datenvertrag bleibt exakt unverändert: `logo` plus höchstens sechs `screenshots`, erstes Bild weiterhin die vorhandene Kartenvorschau. Bestehende Datensätze werden nicht umgeschrieben. JPG/PNG/WebP, 10 MB pro Datei, kontogebundene Uploads, private Entwürfe und erneute Freigabe nach Änderungen bleiben erhalten. Keine Migration, Rechte-/Flagänderung, neue Datenerfassung oder native Installation.
+
+## Prüfungen
+
+- 37 Fachfälle bestanden: sieben neue Fälle mit tatsächlichen Servereinstiegen und synthetischen RPC-Antworten sowie 30 bestehende Katalog-/API-/Entwurfsfälle. Vier neue Erwartungen scheitern mit den unveränderten Ausgangsquellen am ursprünglichen Länderfilter. Die anfängliche falsche Testannahme einer zusätzlichen Abschnittsgesamtzahl wurde an den tatsächlichen Vorschauvertrag angepasst; keine Produktkorrektur hierfür.
+- 38 tatsächliche Komponenten-Browserkonfigurationen: Chromium und WebKit bei 320/393/1280 px in Deutsch, zusätzlich beide Browser in den übrigen 16 Sprachen bei 393 px. Länderwahl, Detail/Zurück, bestehende Galerie, Hauptbildwechsel, Logo, sechs Bildpositionen, fehlgeschlagener Upload ohne Verlust, Speichern/Wiederöffnen und vollständig leere optionale Bilder geprüft. Konto-, Upload- und Datenantworten sind lokale synthetische Antworten, keine echten Mitgliederaktionen.
+- Zwei zusätzliche unabhängige APP-Konfigurationen (Chromium 1280/WebKit 320) prüfen volle Galerie, letztes Bild nach vorne, ungültigen Dateityp ohne Abruf, Uploadfehler, Austausch/Löschen/Nachrücken, Kapazität, Leeren/Wiederaufbau und Wiederöffnen. Sieben bereits vorhandene Serverfälle unabhängig wiederholt, keine sieben zusätzlichen unterschiedlichen Fälle. Alle 20 Produktdateien unverändert durch die Nachlese; kein konkreter Regressions- oder Datenverlustbefund.
+- 17 Sprachkataloge, 22 Designfälle und ESLint der drei geänderten Komponenten bestanden. Vollständiger lokaler Next-/TypeScript-Bau mit Exit 0/103,535 Sekunden bestanden; alle 2940 gebundenen Baueingaben unverändert.
+- Zwei reine Browser-Testanpassungen bleiben archiviert: Das Filterfenster schließt beim tatsächlichen Seitenwechsel bereits; geschützte Miniaturbilder enthalten den bestehenden `size=thumbnail`-Parameter. Die ersten fehlgeschlagenen Annahmen wurden nicht als Produktfehler oder bestandene Prüfung gezählt.
+- Der erste vollständige Buildversuch wurde nach erfolgreicher Kompilierung/Typprüfung während der statischen Seitenerzeugung zusammen mit seinem Supervisor mit Exit 143 beendet. Ursache nicht belegt; dieser Versuch zählt nicht als bestandener Vollbau. Seine Originale bleiben unter `interrupted-build-r1/` erhalten. Wiederholung mit unveränderten Produktquellen und separat protokolliertem Supervisor.
+
+## PostHog und Grenzen
+
+Vor der Änderung vorhandene Signale im EU-Projekt 346367 gelesen: die einmalige 24-Stunden-Inventur enthält Seitenaufrufe und Einrichtungsmeldungen, aber `/apps` ist im ausgelieferten erlaubten Pfadkatalog nicht instrumentiert. Die 40 beobachteten Startseitenaufrufe sind keine Messung der Appkarten und kein Nachweis erfolgreicher Bedienung. Zustimmung und private Pfade bleiben unverändert; keine zusätzlichen Ereignisse oder Warnungen aktiviert. Nach Veröffentlichung nur neue tatsächlich verfügbare Signale abgleichen, keinen Erfolg aus fehlenden Ereignissen ableiten.
+
+Echte angemeldete Produktionsuploads/-speicherung, physischer Dateiauswahldialog, iPhone-/Android-Bedienung und Zweikontenabnahme bleiben separat. Native32, andere Verzeichnisse, Startseiten-Crew, Originalmedien und erklärte Anbieter-Verfügbarkeit bleiben erhalten. Die Startseite bleibt eine kompakte Vorschau; alle freigegebenen Apps sind im weltweiten Katalog auffindbar, keine unbegrenzte Kartenleiste.
+
+Belege: `/srv/cinegenius/handoffs/20261206-apps-worldwide/`. Unabhängige APP-Nachlese: `app-review-r1/receipt.safe.json`, SHA256 `236747bb8ca09ce2f2285c6eb2eed82b56b57028b4dbb6d81f40e089886b908d`. Veröffentlichung und tatsächliche Liveprüfungen werden im Abschluss ergänzt.

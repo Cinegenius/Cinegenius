@@ -15161,7 +15161,9 @@
     "basics": "Basisgegevens",
     "linksHelp": "Minimaal één platform. Geef voor iPhone/iPad en Android de directe App Store- of Google Play-link op.",
     "mediaOptional": "Afbeeldingen · optioneel",
-    "mediaHelp": "Logo en maximaal 6 voorbeelden. JPG, PNG of WebP, maximaal 10 MB per bestand.",
+    "mediaHelp": "Eén logo, één hoofdafbeelding voor het voorbeeld en maximaal 5 extra foto’s. JPG, PNG of WebP, maximaal 10 MB per bestand.",
+    "mediaMainFirst": "Upload eerst een hoofdafbeelding. Daarna kan je meer foto’s toevoegen.",
+    "mediaSetMain": "Als hoofdafbeelding gebruiken",
     "rights": "Ik mag deze app presenteren en deze inhoud gebruiken. Mijn gegevens zijn juist.",
     "reviewNotice": "Je vermelding blijft privé tot CineGenius deze goedkeurt.",
     "editNotice": "Na het opslaan van wijzigingen blijft de vermelding verborgen tot hernieuwde goedkeuring.",
@@ -15201,6 +15203,8 @@
       "website": "Website · optioneel",
       "logo": "Logo",
       "screenshots": "Voorbeelden",
+      "mainImage": "Hoofdafbeelding",
+      "additionalImages": "Extra foto’s · maximaal 5",
       "platforms": "Platforms"
     },
     "categories": {

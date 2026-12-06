@@ -15161,7 +15161,9 @@
     "basics": "基本情報",
     "linksHelp": "少なくとも1つのプラットフォームを指定してください。iPhone/iPadとAndroidはApp StoreまたはGoogle Playの直接リンクを入力してください。",
     "mediaOptional": "画像・任意",
-    "mediaHelp": "ロゴと最大6枚のプレビュー。JPG、PNG、WebP、各10 MBまで。",
+    "mediaHelp": "ロゴ1点、プレビュー用のメイン画像1枚、追加の写真を最大5枚掲載できます。JPG、PNG、WebP形式で、各ファイルは10 MB以下。",
+    "mediaMainFirst": "まずメイン画像をアップロードしてください。その後、写真を追加できます。",
+    "mediaSetMain": "メイン画像に設定",
     "rights": "このアプリの紹介とコンテンツの使用について権限があり、情報が正確であることを確認します。",
     "reviewNotice": "CineGeniusが承認するまで掲載内容は非公開です。",
     "editNotice": "変更を保存すると、再承認されるまで非公開になります。",
@@ -15201,6 +15203,8 @@
       "website": "ウェブサイト・任意",
       "logo": "ロゴ",
       "screenshots": "プレビュー画像",
+      "mainImage": "メイン画像",
+      "additionalImages": "追加の写真 · 最大5枚",
       "platforms": "プラットフォーム"
     },
     "categories": {

@@ -1,3 +1,7 @@
+## Apps weltweit und klare Bildauswahl · 6. Dezember 2026 · vorbereitet
+
+Startseiten-Appvorschau und `/apps` beginnen weltweit; ein Land schränkt nur nach bewusster Auswahl ein. Öffentlich war die freigegebene App Clap nur ohne Deutschlandfilter sichtbar. Formular: separates Logo, ein Hauptbild und bis zu fünf weitere Fotos, Hauptbildwechsel erhält die übrige Galerie. Bestehender Sechs-Bilder-Vertrag, Daten, Medienrechte und Freigaben erhalten; keine Migration oder native Änderung. 37 Fachfälle, 38 Komponenten-Browserkonfigurationen/17 Sprachen und zwei unabhängige APP-Konfigurationen bestanden; vollständiger lokaler Next-/TypeScript-Bau mit Exit 0/103,535 Sekunden und 2940 unveränderten Eingaben bestanden. Der beauftragte Livegang folgt. PostHog gelesen, Appkatalog bisher nicht instrumentiert. [Umfang und Prüfgrenzen](test-reports/apps-worldwide-media-2026-12-06.md).
+
 ## Native 1.0(32) · 6. Dezember 2026 · installiert und gestartet, Bedienprüfung offen
 
 Nach der frischen direkten Freigabe regulär über Version 31 installiert: Abschluss am 6. Dezember um 14:36:36 Uhr MEZ, normaler Apple-Start um 14:36:48 Uhr MEZ bestätigt. Alle 281 Dateien in sieben persistenten Ordnern einschließlich 18 Grundrissarchiven wurden vor dem Erststart bytegleich verglichen; null Abweichungen, keine Deinstallation oder Rücksetzung. Die App enthält Photometrieprofile; Heute und persönliche Dispoanalyse sind aus den nativen Einstiegen entfernt, bestehende Dokumente und Dateiformate erhalten.

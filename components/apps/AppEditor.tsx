@@ -22,10 +22,11 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
  const draft=useFormDraft({formKey:`app-catalog:${initial?.id??'new'}`,value,restore,merge:mergeAppCatalogDraft,busy});
  const c=value.content;
  const set=<K extends keyof AppContent>(key:K,v:AppContent[K])=>{draft.resume();setValue(old=>({...old,content:{...old.content,[key]:v}}));};
- async function upload(event:ChangeEvent<HTMLInputElement>,kind:'logo'|'screenshots'){
+ async function upload(event:ChangeEvent<HTMLInputElement>,kind:'logo'|'main'|'screenshots'){
   const file=event.target.files?.[0];event.target.value='';if(!file)return;
+  if(kind==='screenshots'&&(!c.screenshots.length||c.screenshots.length>=6))return;
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10*1024*1024){setError(t('errors.upload'));return;}
-  setBusy(true);setError('');try{const data=new FormData();data.append('file',file);data.append('upload_id',crypto.randomUUID().replaceAll('-',''));const res=await fetch('/api/upload',{method:'POST',body:data,signal:AbortSignal.timeout(30000)});const json=await res.json();if(!res.ok||typeof json.url!=='string')throw new Error(t('errors.upload'));if(kind==='logo')set('logo',json.url);else set('screenshots',[...c.screenshots,json.url].slice(0,6));}catch{setError(t('errors.upload'));}finally{setBusy(false);}
+  setBusy(true);setError('');try{const data=new FormData();data.append('file',file);data.append('upload_id',crypto.randomUUID().replaceAll('-',''));const res=await fetch('/api/upload',{method:'POST',body:data,signal:AbortSignal.timeout(30000)});const json=await res.json();if(!res.ok||typeof json.url!=='string')throw new Error(t('errors.upload'));if(kind==='logo')set('logo',json.url);else if(kind==='main')set('screenshots',[json.url,...c.screenshots.slice(1)]);else set('screenshots',[...c.screenshots,json.url].slice(0,6));}catch{setError(t('errors.upload'));}finally{setBusy(false);}
  }
  async function save(submit:boolean){
   setError('');setInvalid('');const validation=validateAppContent(c,submit);const field=validation.field;
@@ -52,7 +53,15 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
     <BrowseSelect label={label('pricing')} value={c.pricing} options={APP_PRICING.map(value=>({value,label:t(`pricing.${value}`)}))} onChange={v=>set('pricing',v as AppContent['pricing'])}/>{field('priceNote',160)}
    </fieldset>
    <fieldset disabled={busy} className="min-w-0 space-y-4"><legend className="mb-2 text-lg font-semibold">{t('mediaOptional')}</legend><p className="text-sm text-text-muted">{t('mediaHelp')}</p><label className="block text-sm">{label('logo')}<input id="app-logo" type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block min-h-11 w-full max-w-full text-sm" onChange={e=>void upload(e,'logo')}/></label>{c.logo&&<div className="flex items-center gap-3"><MediaImage src={c.logo} alt={label('logo')} width={80} height={80} className="h-20 w-20 rounded-xl object-contain"/><button type="button" className="min-h-11 text-gold" onClick={()=>set('logo','')}>{t('remove',{name:label('logo')})}</button></div>}
-    <label className="block text-sm">{label('screenshots')}<input type="file" accept="image/png,image/jpeg,image/webp" disabled={c.screenshots.length>=6} className="mt-2 block min-h-11 w-full max-w-full text-sm" onChange={e=>void upload(e,'screenshots')}/></label><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{c.screenshots.map((src,i)=><div key={src}><MediaImage src={src} alt={`${label('screenshots')} ${i+1}`} width={240} height={140} className="aspect-video w-full rounded-xl object-contain"/><button type="button" className="min-h-11 text-sm text-gold" onClick={()=>set('screenshots',c.screenshots.filter(v=>v!==src))}>{t('remove',{name:String(i+1)})}</button></div>)}</div>
+    <div className="space-y-3" data-app-main-image>
+     <label className="block text-sm">{label('mainImage')}<input id="app-screenshots" type="file" accept="image/png,image/jpeg,image/webp" className="mt-2 block min-h-11 w-full max-w-full text-sm" onChange={e=>void upload(e,'main')}/></label>
+     {c.screenshots[0]&&<div className="max-w-xl"><MediaImage src={c.screenshots[0]} alt={label('mainImage')} width={480} height={270} className="aspect-video w-full rounded-xl object-contain"/><button type="button" className="min-h-11 text-sm text-gold" onClick={()=>set('screenshots',c.screenshots.slice(1))}>{t('remove',{name:label('mainImage')})}</button></div>}
+    </div>
+    <div className="space-y-3" data-app-additional-images>
+     <label className="block text-sm">{label('additionalImages')}<input id="app-gallery" type="file" accept="image/png,image/jpeg,image/webp" disabled={!c.screenshots.length||c.screenshots.length>=6} aria-describedby={!c.screenshots.length?'app-main-first':undefined} className="mt-2 block min-h-11 w-full max-w-full text-sm" onChange={e=>void upload(e,'screenshots')}/></label>
+     {!c.screenshots.length&&<p id="app-main-first" className="text-sm text-text-muted">{t('mediaMainFirst')}</p>}
+     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{c.screenshots.slice(1).map((src,i)=><div key={src}><MediaImage src={src} alt={`${label('additionalImages')} ${i+1}`} width={240} height={140} className="aspect-video w-full rounded-xl object-contain"/><button type="button" className="block min-h-11 text-left text-sm text-gold" onClick={()=>set('screenshots',[src,...c.screenshots.filter(v=>v!==src)])}>{t('mediaSetMain')}</button><button type="button" className="min-h-11 text-sm text-text-secondary" onClick={()=>set('screenshots',c.screenshots.filter(v=>v!==src))}>{t('remove',{name:String(i+1)})}</button></div>)}</div>
+    </div>
    </fieldset>
    <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input id="app-rights" type="checkbox" className="mt-1" checked={rights} onChange={e=>setRights(e.target.checked)} disabled={busy}/>{t('rights')}</label><p className="text-xs text-text-muted">{t('reviewNotice')}</p>
    {error&&<p role="alert" className="rounded-xl border border-red-400/50 p-3 text-sm">{error}</p>}
