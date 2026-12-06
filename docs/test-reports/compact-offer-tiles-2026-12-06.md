@@ -28,3 +28,15 @@ A WebKit boundary check showed its custom scrollbar reduces the media-query widt
 Existing EU project346367 page-view diagnostics were read before changes. Counts are events, not unique visitors: on 6 December (partial UTC day), marketplace10 and locations11; the query covered 29November–6December. This does not measure image cropping, layout success or failures. Consent stays required; no new events, alerts, scheduled agent or private form capture. `production/posthog-before.safe.json` retains the result; an after-publication read is separate and cannot establish a causal improvement over a few minutes.
 
 No real ratings/favourites were submitted and no customer emails sent. Local signed-in scenarios are synthetic. Real account, physical iPhone/Android, map-provider and translation-provider acceptance remain separate. Live publication/HTTP/browser evidence is recorded separately under `production/`; prepared code or provider READY metadata alone is not a public reachability claim.
+
+## Publication completed
+
+Released after the explicit direct instruction: runtime `ea5bbf88baeb9b8f2d28f45e623cba2559d8ef6c`, deployment `dpl_G8mFot6VyMrUHuCtvHfBXmjKe17g`. Normal guarded hosted build passed with exit0 in135.869seconds, all2,943 build inputs and42 environment metadata entries unchanged. No bypassed type check or alternate publication path.
+
+18 read-only live HTTP checks and12 anonymous Chromium/WebKit configurations at320/393/1280px passed on the actual public .co site: expected columns/equal desktop tiles, decoded whole images and painted ambient canvases, category/filter preservation, detail/back and stable return ordering. The final12 configurations have zero page errors. Local final component suite:42 configurations across17 locales plus10 image/synthetic-account cases. Independent APP8 functional plus4 boundary configurations remain separately recorded.
+
+Initial live harness issues are retained under `production/`: an invalid expectation of a hydrated category in geography-waiting SSR HTML; waiting for all background network traffic to stop; missing local WebKit GIO TLS modules; and reuse of a page across late history/auth navigations. Checks were corrected to verify the deployed document, explicit component/image/font/auth readiness and independent page contexts. Existing TLS modules were selected for the test process only. No product change, TLS bypass or new dependency. Final fresh WebKit runs pass without the earlier cancelled-prefetch messages.
+
+PostHog was read again after publication; the observed partial-day counts remain10 marketplace/11 location pageviews. No causal improvement, error-free analytics funnel or unique-visitor claim follows from this short window. No new capture or monitoring automation.
+
+Actual receipt: `/srv/cinegenius/handoffs/20261206-compact-offer-tiles/production/receipt.safe.json`. .de aliases remain provider metadata only. Physical-device and real signed-in mutation acceptance are not claimed.
