@@ -8,6 +8,7 @@ import { departments } from "@/lib/departments";
 import { publicMapPoint } from "@/lib/places/public-map-point";
 import { placeReadFields } from "@/lib/places/catalog";
 import { isPeopleDirectoryProfile } from "@/lib/profile-provider-filters";
+import { creatorMixEpoch } from "@/lib/creator-directory-order";
 import { crewOccupationIds } from "@/lib/crew-occupations";
 import { auth } from "@clerk/nextjs/server";
 import { unstable_cache } from "next/cache";
@@ -289,6 +290,7 @@ export default async function CreatorsPage({
       />
       <CreatorsContent
         serverCreators={serverCreators}
+        initialMixEpoch={creatorMixEpoch()}
         hasMoreProfiles={profiles.length >= 96}
         initialFilters={{
           genie: params.genie === "1",

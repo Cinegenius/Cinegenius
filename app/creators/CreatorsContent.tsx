@@ -6,9 +6,7 @@ import VerifiedBadge from "@/components/VerifiedBadge";
 
 import type { OccupationForm } from "@/lib/occupation-form";
 import { type CrewNear } from "@/lib/genie-search";
-import BrowseGeography from "@/components/BrowseGeography";
-import { prioritizeGeographically } from "@/lib/browse-geography";
-import { useBrowseGeography } from "@/lib/use-browse-geography";
+import { useCreatorMixEpoch } from "@/lib/use-creator-mix-epoch";
 
 
 import DirectoryMap from "@/components/DirectoryMap";
@@ -33,7 +31,7 @@ import MobileBrowseControls,{ BrowseRoleFilter,MobileFilterField,MobileFilterSel
 import ProfileCardPhoto from "@/components/ProfileCardPhoto";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import ProviderQuickFilters from "@/components/ProviderQuickFilters";
-import { compareCreatorNames } from "@/lib/creator-directory-order";
+import { compareCreatorNames, mixCreatorDirectory } from "@/lib/creator-directory-order";
 import { departments,getDepartmentRoleLabel,getDepartmentRoleFormLabels,getDeptLabel,getOccupationSearchTerms,taxonomyLabel } from "@/lib/departments";
 import { gripSearchTerms,isGripDepartmentSearch,isGripOccupation,normalizeOccupation } from "@/lib/gripTaxonomy";
 import { occupationById,occupationCatalogue,type PrimaryOccupation } from "@/lib/primary-occupation";
@@ -123,13 +121,16 @@ function nativeCrewPhotoVariables(focalPoint: unknown): CSSProperties {
 function CreatorsInner({
   serverCreators,
   hasMoreProfiles = false,
+  initialMixEpoch,
   initialFilters,
 }: {
   serverCreators: ServerCreator[];
   hasMoreProfiles?: boolean;
+  initialMixEpoch: number;
   initialFilters: CrewInitialFilters;
 }) {
   const nativeAppearance = useNativeAppAppearance();
+  const mixEpoch = useCreatorMixEpoch(initialMixEpoch);
   const taxonomyText = useTranslations("Taxonomy");
 
   const uiText = useTranslations();
@@ -159,10 +160,13 @@ function CreatorsInner({
   const [hasMoreFromApi, setHasMoreFromApi] = useState(hasMoreProfiles);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState(false);
+  const [completeSource, setCompleteSource] = useState<ServerCreator[] | null>(hasMoreProfiles ? null : serverCreators);
+  const directoryPending = completeSource !== serverCreators;
   const directoryRequest = useRef<{ source: ServerCreator[]; page: number; hasMore: boolean; active: boolean; controller: AbortController | null }>({ source: serverCreators, page: 1, hasMore: hasMoreProfiles, active: true, controller: null });
   useEffect(() => {
     const scope = { source: serverCreators, page: 1, hasMore: hasMoreProfiles, active: true, controller: null as AbortController | null };
     directoryRequest.current = scope;
+    setCompleteSource(hasMoreProfiles ? null : serverCreators);
     setAllCreators(serverCreators);
     setHasMoreFromApi(hasMoreProfiles);
     setLoadingMore(false);
@@ -189,10 +193,13 @@ function CreatorsInner({
     const controller = new AbortController();
     scope.controller = controller;
     setLoadingMore(true);
+    let timedOut = false;
+    const timeout = window.setTimeout(() => { timedOut = true; controller.abort(); }, 15000);
     try {
       const res = await fetch(`/api/creators?page=${scope.page}`, { signal: controller.signal });
       if (!res.ok) throw new Error(uiText("Ui.text_3246f5de17bad7"));
       const { creators, hasMore } = await res.json();
+      if (!Array.isArray(creators) || typeof hasMore !== "boolean") throw new Error("invalid_directory_page");
       // A URL/session refresh replaces the first page. Older requests cannot finish that new sequence.
       if (!scope.active || directoryRequest.current !== scope) return;
       if (creators?.length) {
@@ -202,9 +209,11 @@ function CreatorsInner({
       scope.page += 1;
       scope.hasMore = !!hasMore;
       setHasMoreFromApi(scope.hasMore);
+      if (!scope.hasMore) setCompleteSource(serverCreators);
     } catch {
-      if (scope.active && directoryRequest.current === scope && !controller.signal.aborted) setLoadError(true);
+      if (scope.active && directoryRequest.current === scope && (!controller.signal.aborted || timedOut)) setLoadError(true);
     } finally {
+      window.clearTimeout(timeout);
       if (scope.active && directoryRequest.current === scope) { scope.controller = null; setLoadingMore(false); }
     }
   }, [serverCreators, uiText]);
@@ -227,8 +236,7 @@ function CreatorsInner({
   const cityLabel = (value: string) => placeLabels("city", value, cityOptions.find(o => o.value === value)?.label ?? value);
   const countryLabel = (value: string) => value === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeLabels("country", value, countryOptions.find(o => o.value === value)?.label ?? value);
   const regionLabel = (value: string) => placeLabels("region", value, regionOptions.find(option => option.value === value)?.label ?? value);
-  const [sortKey, setSortKey] = useViewState("crew.sortKey", () => ["rating", "reviews"].includes(initialFilters.sort) ? initialFilters.sort : "featured");
-  const geography = useBrowseGeography(sortKey === "featured" && !countryFilter && !regionFilter && !cityFilter && !cityText && !near);
+  const [sortKey, setSortKey] = useViewState("crew.sortKey", () => ["alphabetical", "rating", "reviews"].includes(initialFilters.sort) ? initialFilters.sort : "featured");
   const [viewMode, setViewMode] = useViewState<DirectoryView>("crew.viewMode", () => initialFilters.view === "map" ? "map" : initialFilters.view === "list" ? "list" : "grid");
 
   // Neue Casting-Filter
@@ -396,18 +404,20 @@ function CreatorsInner({
       result = [...rated, ...unrated];
     } else if (sortKey === "reviews") {
       result.sort((a, b) => b.reviews - a.reviews || compareCreatorNames(a, b, locale));
-    } else {
+    } else if (sortKey === "alphabetical") {
       result.sort((a, b) => compareCreatorNames(a, b, locale));
+    } else {
+      result = mixCreatorDirectory(result, mixEpoch);
     }
 
-    return prioritizeGeographically(result, geography.preferred);
+    return result;
   }, [query, selectedRoles, sidebarDept, availableOnly, vendorOnly, near, cityText, cityFilter, countryFilter, regionFilter, languageFilter,
       profileTypeFilter, hairFilter, eyeFilter, bodyFilter, travelFilter, ageMinFilter, ageMaxFilter,
-      sortKey, allCreators, isTopMode, locale, uiText, geography.preferred]);
+      sortKey, allCreators, isTopMode, locale, uiText, mixEpoch]);
 
   const filterKey = JSON.stringify([query, [...selectedRoles].sort(), sidebarDept, availableOnly, vendorOnly,
     near, cityText, cityFilter, countryFilter, regionFilter, languageFilter, profileTypeFilter, hairFilter, eyeFilter, bodyFilter,
-    travelFilter, ageMinFilter, ageMaxFilter, sortKey, geography.key]);
+    travelFilter, ageMinFilter, ageMaxFilter, sortKey, mixEpoch]);
   const map = useDirectoryMap("crew", filterKey, matching, viewMode === "map");
   const filtered = map.rows;
   const mapItems = useMemo(() => matching.map(creator => ({
@@ -470,7 +480,8 @@ function CreatorsInner({
   const viewControls = <DirectoryViewControls value={viewMode} onChange={setViewMode} />;
 
   const SORT_OPTIONS = [
-    { value: "featured", label: geography.preferred ? uiText("BrowseGeography.recommended") : t("sortAlphabetical") },
+    { value: "featured", label: t("sortMixed") },
+    { value: "alphabetical", label: t("sortAlphabetical") },
     { value: "rating",   label: t("sortRating") },
     { value: "reviews",  label: t("sortRatingCount") },
   ];
@@ -480,13 +491,13 @@ function CreatorsInner({
       {near && <p className="site-container text-xs text-text-muted py-2">{uiText("Genie.radiusHint")}</p>}
       <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setViewMode(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
 
-      <MobileBrowseControls nativeCategory={{label:uiText("BrowseFilters.crew"),value:isProviderFilter(sidebarDept)?"":sidebarDept??"",options:activeDepts.map(dept => ({value:dept.id,label:getDeptLabel(dept,locale,animals,taxonomyText)})),onChange:value => {setSelectedRoles(new Set());chooseSidebarDept(value||null);}}} nativePlaceFilters={<NativeBrowsePlaceFilters area="crew" rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} onChange={value => {geography.setEnabled(false);changePlaceFilters(value);setNear(null);}} radius={near ? {...near,city:near.id,km:near.radius} : null} onRadiusChange={value => {setNear(value ? {id:value.city,name:cityLabel(value.city),lat:value.lat,lng:value.lng,radius:value.km} : null); if(value)setCityFilter("");else if(near?.id)setCityFilter(near.id);}} />} nativeFilterArea="crew" placeFilters={<PlaceFilters rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => { geography.setEnabled(false); changePlaceFilters(value); }} />} nativeCategoryKind="departments" preference={<BrowseGeography geography={geography} />}
+      <MobileBrowseControls nativeCategory={{label:uiText("BrowseFilters.crew"),value:isProviderFilter(sidebarDept)?"":sidebarDept??"",options:activeDepts.map(dept => ({value:dept.id,label:getDeptLabel(dept,locale,animals,taxonomyText)})),onChange:value => {setSelectedRoles(new Set());chooseSidebarDept(value||null);}}} nativePlaceFilters={<NativeBrowsePlaceFilters area="crew" rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} onChange={value => {changePlaceFilters(value);setNear(null);}} radius={near ? {...near,city:near.id,km:near.radius} : null} onRadiusChange={value => {setNear(value ? {id:value.city,name:cityLabel(value.city),lat:value.lat,lng:value.lng,radius:value.km} : null); if(value)setCityFilter("");else if(near?.id)setCityFilter(near.id);}} />} nativeFilterArea="crew" placeFilters={<PlaceFilters rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={changePlaceFilters} />} nativeCategoryKind="departments"
         query={query}
         onQueryChange={setQuery}
         searchPlaceholder={t("searchPlaceholder")}
         sortValue={sortKey}
         sortOptions={SORT_OPTIONS}
-        onSortChange={value => { geography.setEnabled(false); setSortKey(value); }}
+        onSortChange={setSortKey}
         categoryLabel={t("deptFilter")}
         allCategoryLabel={uiText("Ui.text_bc0b501bb3186b")}
         categories={[
@@ -497,7 +508,7 @@ function CreatorsInner({
         ]}
         categoryValue={sidebarDept ?? ""}
         onCategoryChange={(value) => { setSelectedRoles(new Set()); chooseSidebarDept(value || null); }}
-        resultCount={hasMoreFromApi ? null : matching.length} resultSummary={hasMoreFromApi ? (loadError ? t("resultsLoadFailed") : t("resultsLoading")) : t("results", { count: matching.length })}
+        resultCount={directoryPending ? null : matching.length} resultSummary={directoryPending ? (loadError ? t("resultsLoadFailed") : t("resultsLoading")) : t("results", { count: matching.length })}
         resultActions={<ProviderQuickFilters value={sidebarDept}
           crew={filterProviderProfiles(allCreators, CREW_PROVIDER_FILTER).length > 0}
           locations={filterProviderProfiles(allCreators, LOCATION_PROVIDER_FILTER).length > 0}
@@ -570,7 +581,7 @@ function CreatorsInner({
         const crewVisible  = filteredCrew.slice(0, visibleCount);
 
         return (
-          <div ref={resultsRef} className="site-container scroll-mt-24 py-3 pb-24 sm:py-6 lg:pb-8">
+          <div ref={resultsRef} aria-busy={directoryPending && !loadError} className="site-container scroll-mt-24 py-3 pb-24 sm:py-6 lg:pb-8">
             <div className="flex gap-8 items-start">
 
             {/* Left sidebar */}
@@ -585,10 +596,12 @@ function CreatorsInner({
             {/* Count */}
 
 
-            {viewMode === "map" && <DirectoryMap kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={hasMoreFromApi ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
+            {!directoryPending && viewMode === "map" && <DirectoryMap kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={directoryPending ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
+
+            {directoryPending && !loadError && <div role="status" className="min-h-96 rounded-xl border border-border/50 bg-bg-secondary/30 p-6 text-sm text-text-muted">{t("resultsLoading")}</div>}
 
             {/* Empty */}
-            {filteredCrew.length === 0 && (
+            {!directoryPending && filteredCrew.length === 0 && (
               <EmptyState
                 icon={Users}
                 title={allCreators.length === 0 ? t("emptyTitle") : t("emptyTitleFiltered")}
@@ -601,7 +614,7 @@ function CreatorsInner({
             )}
 
             {/* ── Crew grid ── */}
-            {filteredCrew.length > 0 && (
+            {!directoryPending && filteredCrew.length > 0 && (
               <>
               {/* List: compact directory table */}
               {(viewMode === "list" || viewMode === "map") && (
@@ -686,7 +699,7 @@ function CreatorsInner({
             )}
 
             {/* Load more crew */}
-            {(filteredCrew.length > visibleCount || hasMoreFromApi) && (
+            {!directoryPending && (filteredCrew.length > visibleCount || hasMoreFromApi) && (
               <div className="mt-8 text-center">
                 <button
                   onClick={() => {
@@ -722,11 +735,13 @@ function CreatorsInner({
 export default function CreatorsContent({
   serverCreators,
   hasMoreProfiles = false,
+  initialMixEpoch,
   initialFilters,
 }: {
   serverCreators: ServerCreator[];
   hasMoreProfiles?: boolean;
+  initialMixEpoch: number;
   initialFilters: CrewInitialFilters;
 }) {
-  return <CreatorsInner serverCreators={serverCreators} hasMoreProfiles={hasMoreProfiles} initialFilters={initialFilters} />;
+  return <CreatorsInner serverCreators={serverCreators} hasMoreProfiles={hasMoreProfiles} initialMixEpoch={initialMixEpoch} initialFilters={initialFilters} />;
 }
