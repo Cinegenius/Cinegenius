@@ -1,6 +1,6 @@
 # Mehrfachauswahl für Länder-Prüfrechte
 
-Status: vorbereitet, unveröffentlicht am 6. Dezember 2026. Basis: aktuelles `origin/main` `dc639c2976e7f94f60841dcce0566ab976abe225`, einschließlich Native31 und der veröffentlichten Kategorieübersichten.
+Status: nach direkter Freigabe veröffentlicht als `b4d59b3b` / `dpl_CHd258StehMke6R9rv2HY5Sd9Hwp` am 06.12.2026 um 11:53 Uhr MEZ. Basis: aktuelles `origin/main` `dc639c2976e7f94f60841dcce0566ab976abe225`, einschließlich Native31 und der veröffentlichten Kategorieübersichten.
 
 ## Bedienung
 
@@ -26,3 +26,10 @@ Das Formular verhindert doppelte gleichzeitige Vergabe und schützt ungespeicher
 Der erste vollständige Bau bestand, lief jedoch während der reinen Textkorrektur und wird nicht als abschließender unveränderter Bau gezählt. Der nächste Versuch scheiterte an ENOSPC im temporären Webpackcache; sein abschließender Exitbeleg blieb wegen des vollen Datenträgers leer und wird nicht als Erfolg gewertet. Ausschließlich der eigene generierte Cache wurde vorübergehend in RAM verlagert, unvollständige Packdateien entfernt und der vollständige Bau mit den unveränderten endgültigen Quellen erfolgreich wiederholt. Die begrenzten temporären Cachedateien sind anschließend entfernt; Produktquellen, andere Arbeitsstände und produktive Daten wurden dabei nicht verändert.
 
 Browserplugin nicht verfügbar; vorhandenes Playwright verwendet. Belege außerhalb des Repositories: `/srv/cinegenius/handoffs/20261206-country-rights-multiselect/`, einschließlich Browserbildern und tatsächlichen Prozessabschlüssen. Keine echten Konten verwendet oder Rechte vergeben. Kein produktiver Mitarbeiterdurchlauf, keine physische Geräteprüfung und keine neue native Installation. Keine Migration, Produktionskonfiguration oder Veröffentlichung. Aktuelle Website und Native31 bleiben beim veröffentlichten Stand.
+
+
+## Veröffentlichung und Grenzen
+
+Nach Markus’ direktem „ja“ veröffentlicht: Runtime `b4d59b3b` / Deployment `dpl_CHd258StehMke6R9rv2HY5Sd9Hwp`, beide .co-Einstiege am 06.12.2026 um 11:53 Uhr MEZ öffentlich geprüft; Apex leitet regulär auf www weiter. Normaler geschützter Produktionsbau einschließlich vollständiger Next-/TypeScript-Prüfung bestanden (Veröffentlichungsaufruf Exit 0, 130.986 Sekunden). 2304 gebundene Dateiwerte und alle 42 Umgebungsmetadaten unverändert. 18 lesende Live-HTTP-Fälle und vier anonyme Chromium-/WebKit-Konfigurationen bei 320/1280px bestätigen öffentliche Seiten, Anmeldung mit Rückweg und geschützte API-Einstiege. Die eigentliche Mehrfachvergabe wurde zuvor mit tatsächlichen Komponenten und synthetischen Antworten geprüft; keine echten Mitarbeiterrechte zum Testen vergeben. Keine Migration, Flag-/Nativeänderung oder neue Installation. .de bleibt nur Provider-READY-Metadatum. Beleg: `/srv/cinegenius/handoffs/20261206-country-rights-multiselect/production/receipt.safe.json`.
+
+Der erste Live-HTTP-Prüfhelfer erwartete auch beim Apex-Aufruf dieselbe Herkunft. Die tatsächlich vorhandene 308-Weiterleitung von `cinegenius.co/services/admin` zu `www.cinegenius.co/services/admin` und anschließend 307 zur eigenen Anmeldung wurde direkt gelesen. Ausschließlich diese kanonische Weiterleitung im Prüfhelfer zugelassen; kein Produktcode geändert und kein zweiter Release ausgelöst. Der abschließende vollständige 18-Fälle-Lauf und die vier Browserkonfigurationen sind erfolgreich. Der vorherige lokale Vorbereitungsbeleg bleibt getrennt erhalten.
