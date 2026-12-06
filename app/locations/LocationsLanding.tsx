@@ -19,7 +19,7 @@ import FloatingMapToggle from "@/components/FloatingMapToggle";
 import ListingImage from "@/components/ListingImage";
 import MobileBrowseControls,{ MobileFilterField,MobileFilterSelect,type BrowseChip } from "@/components/MobileBrowseControls";
 import DirectoryCategorySections from "@/components/DirectoryCategorySections";
-import { directorySections } from "@/lib/directory-sections";
+import { directorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
 import { locationSectionKey, LOCATION_SECTION_ORDER } from "@/lib/location-directory-sections";
 import DirectoryResults from "@/components/DirectoryResults";
 import DirectoryViewControls, { type DirectoryView } from "@/components/DirectoryViewControls";
@@ -131,7 +131,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const filterKey = JSON.stringify([urlParams, effectiveView === "map" ? nearby.coordinates ? nearbyViewportRevision : mapBounds : null, nearby.coordinates ? nearby.session : null, radiusKm, geography.key, placeRadius]);
   const visibleCount = pagination.filterKey === filterKey ? pagination.visibleCount : 24;
   const overview = effectiveView === "grid" && !filters.type && !filters.section && !filters.q.trim();
-  const sections = directorySections(filtered, row => locationSectionKey(row.type), LOCATION_SECTION_ORDER);
+  const sections = directorySections(filtered, row => locationSectionKey(row.type), LOCATION_SECTION_ORDER, OFFER_DIRECTORY_PREVIEW_SIZE);
   const locations = filtered.slice(0, visibleCount);
   useViewUrl(urlParams ? `/locations?${urlParams}` : "/locations");
   const sortOptions = [
@@ -183,8 +183,8 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
     <article key={location.id} data-id={location.id} className={`directory-entry ${effectiveView === "grid" ? "browse-card" : ""}`}>
                   <Link href={`/locations/${location.id}`} onMouseEnter={() => setActiveId(location.id)} onMouseLeave={() => setActiveId(null)} onFocus={() => setActiveId(location.id)} onBlur={() => setActiveId(null)} className={`directory-entry-link ${activeId === location.id ? "ring-1 ring-gold" : ""}`}>
                     <div className="directory-entry-photo">
-                      {location.image ? <ListingImage src={location.image} alt="" fill mediaSize="thumbnail"
-                        sizes={overview ? "(min-width: 768px) 33vw, 50vw" : effectiveView === "grid" ? "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
+                      {location.image ? <ListingImage src={location.image} alt="" fill mediaSize="thumbnail" loading="lazy" ambient={effectiveView === "grid"}
+                        sizes={effectiveView === "grid" ? "(min-width: 1280px) 17vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
                         className="object-cover" style={location.focalPoint ? { objectPosition: `${location.focalPoint.x}% ${location.focalPoint.y}%` } : undefined} />
                         : <div className="flex h-full items-center justify-center text-text-muted"><MapPin size={24} aria-hidden="true" /></div>}
                     </div>
@@ -244,7 +244,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
         ) : (
           <section aria-label={t("landingDiscover")} className="min-w-0">
             {(filters.type || filters.section) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {updateFilters({type:"",section:"",q:""});setViewMode("grid");}}>{sectionText("back")}</button>}
-            {filtered.length === 0 ? <EmptyState icon={MapPin} title={t("emptyTitleFiltered")} description={t("emptyDescFiltered")} action={{ label: t("emptyActionReset"), onClick: resetFilters }} /> : overview ? <DirectoryCategorySections sections={sections} label={sectionLabel} onSelect={section => {updateFilters({section,type:""});resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderLocation} /> : <div className={effectiveView === "grid" ? "directory-cards" : "directory-list"}>
+            {filtered.length === 0 ? <EmptyState icon={MapPin} title={t("emptyTitleFiltered")} description={t("emptyDescFiltered")} action={{ label: t("emptyActionReset"), onClick: resetFilters }} /> : overview ? <DirectoryCategorySections compactOffers sections={sections} label={sectionLabel} onSelect={section => {updateFilters({section,type:""});resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderLocation} /> : <div className={effectiveView === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>
               {locations.map(renderLocation)}
             </div>}
             {!overview && filtered.length > locations.length && (

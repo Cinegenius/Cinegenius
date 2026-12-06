@@ -16,7 +16,7 @@ import { useBrowseGeography } from "@/lib/use-browse-geography";
 
 import DirectoryMap from "@/components/DirectoryMap";
 import DirectoryCategorySections from "@/components/DirectoryCategorySections";
-import { directorySections } from "@/lib/directory-sections";
+import { directorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
 import DirectoryResults from "@/components/DirectoryResults";
 import DirectoryViewControls,{ type DirectoryView } from "@/components/DirectoryViewControls";
 import FloatingMapToggle from "@/components/FloatingMapToggle";
@@ -58,8 +58,8 @@ type RatingData = { avg: number; count: number } | undefined;
 
 // ─── Prop card ────────────────────────────────────────────────────
 
-function PropCard({ p, list, preview, ratingData, myRating, onRate, canRate, isFavorited, onFavorite }: {
-  p: Prop; list?: boolean; preview?: boolean;
+function PropCard({ p, list, ratingSpace, ratingData, myRating, onRate, canRate, isFavorited, onFavorite }: {
+  p: Prop; list?: boolean; ratingSpace?: "summary" | "actions";
   ratingData?: RatingData; myRating?: number;
   onRate?: (star: number) => void; canRate?: boolean;
   isFavorited?: boolean; onFavorite?: (e: React.MouseEvent) => void;
@@ -76,9 +76,9 @@ function PropCard({ p, list, preview, ratingData, myRating, onRate, canRate, isF
   return <article className={`directory-entry ${list ? "" : "browse-card"}`} data-visible>
     <Link href={href} className="directory-entry-link">
       <div className="directory-entry-photo">
-        {p.image ? <ListingImage src={p.image} alt="" fill mediaSize="thumbnail" loading="lazy"
-          sizes={list ? "64px" : preview ? "(min-width: 768px) 33vw, 50vw" : "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"}
-          className="object-cover" style={{ objectFit: preview ? "contain" : undefined, objectPosition: p.focalPoint ? `${p.focalPoint.x}% ${p.focalPoint.y}%` : "50% 66%" }} />
+        {p.image ? <ListingImage src={p.image} alt="" fill mediaSize="thumbnail" loading="lazy" ambient={!list}
+          sizes={list ? "64px" : "(min-width: 1280px) 17vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"}
+          className="object-cover" style={{ objectPosition: p.focalPoint ? `${p.focalPoint.x}% ${p.focalPoint.y}%` : "50% 66%" }} />
           : <div className="flex h-full items-center justify-center text-text-muted"><Package size={24} aria-hidden="true" /></div>}
       </div>
       <div className="directory-entry-body bg-bg-secondary">
@@ -88,7 +88,7 @@ function PropCard({ p, list, preview, ratingData, myRating, onRate, canRate, isF
       </div>
     </Link>
     {favorite}
-    {!list && ((ratingData?.count ?? 0) > 0 || canRate) && <div className="border-t border-border/50 px-3 py-2">
+    {!list && ratingSpace && <div className={`directory-entry-ratings directory-entry-ratings-${ratingSpace} ${((ratingData?.count ?? 0) > 0 || canRate) ? "" : "directory-entry-ratings-empty"} border-t border-border/50 px-3 py-2`}>
       {ratingData && ratingData.count > 0 && <span className="flex items-center gap-1 text-xs text-text-muted"><Star size={12} aria-hidden="true" className="text-gold" />{ratingData.avg.toLocaleString(locale, { maximumFractionDigits: 1 })} ({ratingData.count.toLocaleString(locale)})</span>}
       {canRate && <div className="flex max-w-full flex-wrap">
         {[1,2,3,4,5].map(star => <button key={star} type="button" aria-label={uiText("Ui.text_ce0d0c38532e69", { value1: star })} aria-pressed={myRating === star}
@@ -280,7 +280,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const countNotice = !hasRemote || ((viewMode === "map" || radius) && !remote.complete)
     ? navigation(failed ? "filterError" : "loading") : undefined;
   const listCount = viewMode === "map" ? map.rows.length : resultCount;
-  const sections = directorySections(map.rows, row => typeof row.browseSection === "string" ? row.browseSection : marketplaceSectionKey(row), MARKETPLACE_SECTION_ORDER);
+  const sections = directorySections(map.rows, row => typeof row.browseSection === "string" ? row.browseSection : marketplaceSectionKey(row), MARKETPLACE_SECTION_ORDER, OFFER_DIRECTORY_PREVIEW_SIZE);
   // Commit category previews together; don't first render a shuffled slice of the latest offers.
   const visibleRows = overview ? (hasRemote && (remote.sections || remote.complete) && !browseLoading ? sections.flatMap(section => section.rows) : []) : map.rows.slice(0, visibleCount);
   const mapItems = useMemo(() => resultRows.map(row => ({
@@ -397,7 +397,8 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const categoryDetailField = activeDepartment && <MobileFilterField label={navigation("subcategory")}><MobileFilterSelect value={selectedSub} onChange={value => changeCategory(selectedDept, value)} placeholder={navigation("allInCategory", { category: activeDepartment.label })} options={activeDepartment.groups.map(row => ({ value: row.id, label: row.label }))} /></MobileFilterField>;
   const offerField = <MobileFilterField label={navigation("offerType")}><MobileFilterSelect value={rentalTypeFilter === "alle" ? "" : rentalTypeFilter} onChange={value => setOffer(value === "miete" || value === "kauf" || value === "dienstleistung" ? value : "alle")} placeholder={uiText("common.all")} options={[{ value: "miete", label: navigation("rent") }, { value: "kauf", label: navigation("buy") }, { value: "dienstleistung", label: navigation("service") }].filter(option => facetRows.some(row => row.rentalType === option.value || (row.rentalType === "beides" && option.value !== "dienstleistung")))} /></MobileFilterField>;
   const viewControls = <DirectoryViewControls value={viewMode} onChange={setView} />;
-  const renderProp = (row: Prop) => <PropCard key={row.id} p={row} preview={overview} list={viewMode !== "grid"} ratingData={liveRatings[row.id]} myRating={myRatings[row.id]} canRate={!!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)} onRate={star => handleRate(row.id, row.ownerId, star)} isFavorited={favorites.has(row.id)} onFavorite={isSignedIn ? event => { void handleFavorite(event, row.id); } : undefined} />;
+  const ratingSpace = map.rows.some(row => !!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)) ? "actions" : map.rows.some(row => (liveRatings[row.id]?.count ?? 0) > 0) ? "summary" : undefined;
+  const renderProp = (row: Prop) => <PropCard key={row.id} p={row} ratingSpace={ratingSpace} list={viewMode !== "grid"} ratingData={liveRatings[row.id]} myRating={myRatings[row.id]} canRate={!!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)} onRate={star => handleRate(row.id, row.ownerId, star)} isFavorited={favorites.has(row.id)} onFavorite={isSignedIn ? event => { void handleFavorite(event, row.id); } : undefined} />;
   return <div className="min-h-screen mobile-bottom-nav-clear">
     <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setView(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
       <MobileBrowseControls nativeCategoryPanel={<NativeMarketplaceFilterChoices options={departments.map(row => ({value:row.id,label:row.label}))} selected={selectedDept?[selectedDept]:[]} onChange={value => changeCategory(value===selectedDept?null:value)}>{categoryDetailField}</NativeMarketplaceFilterChoices>} nativeAdditionalFilters={<>{currencyField}{offerField}</>} nativePlaceFilters={<NativeBrowsePlaceFilters area="marketplace" rows={facetRows} value={placeFilters} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="marketplace" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as MarketplaceSort); }} categoryLabel={navigation("category")} allCategoryLabel={navigation("allCategories")} categories={departments.map(row => ({ value: row.id, label: row.label }))} categoryValue={selectedDept ?? ""} onCategoryChange={value => changeCategory(value || null)} categoryPlacement="filters" resultCount={!hasRemote || browseLoading || ((viewMode === "map" || radius) && !remote?.complete) ? null : resultCount} resultSummary={countNotice ?? (browseLoading ? navigation("loading") : t("results", { count: resultCount }))} viewControls={viewControls} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("clearAllFilters")} showResultsLabel={t("results", { count: resultCount })}>
@@ -414,7 +415,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
         {(selectedDept || selectedSub) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {changeCategory(null);setQuery("");setView("grid");}}>{sectionText("back")}</button>}
         {overview && browseLoading && <div className="min-h-96 rounded-2xl border border-border/50 bg-bg-secondary/30" aria-hidden="true" />}
         {visibleRows.length > 0 ? <>
-          {overview ? <DirectoryCategorySections sections={sections} label={sectionLabel} onSelect={id => {changeCategory(id);resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderProp} /> : <div className={viewMode === "grid" ? "directory-cards" : "directory-list"}>{visibleRows.map(renderProp)}</div>}
+          {overview ? <DirectoryCategorySections compactOffers sections={sections} label={sectionLabel} onSelect={id => {changeCategory(id);resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderProp} /> : <div className={viewMode === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>{visibleRows.map(renderProp)}</div>}
           {!overview && listCount > visibleCount && <div className="mt-8 text-center"><button type="button" disabled={browseLoading} onClick={() => setPagination({ filterKey, visibleCount: visibleCount + MARKETPLACE_PAGE_SIZE })} className="min-h-11 rounded-xl border border-border px-8 py-3 text-sm font-semibold text-text-secondary transition-colors hover:border-gold hover:text-gold disabled:opacity-50">{t("loadMore", { count: listCount - visibleCount })}</button></div>}
         </> : !failed && !browseLoading ? <EmptyState icon={Package} title={serverListings.length === 0 ? t("emptyTitle") : t("emptyTitleFiltered")} description={serverListings.length === 0 ? t("emptyDesc") : t("emptyDescFiltered")} action={chips.length || query ? { label: t("emptyReset"), onClick: clearAll } : undefined} /> : null}
       </div>

@@ -1,4 +1,4 @@
-import { directorySections, readDirectorySections } from "@/lib/directory-sections";
+import { directorySections, readDirectorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { isCurrencyCode } from "@/lib/currency";
 import { legacyPlaceQuery } from "@/lib/places/core";
@@ -150,12 +150,12 @@ export async function GET(req: NextRequest) {
       const total = await read(null, {from:0,to:23});
       if (total.error) throw new Error("directory_sections_unavailable");
       const sections = (total.count ?? 0) <= 24
-        ? directorySections(prioritizeGeographically((total.data ?? []) as Record<string, unknown>[], preferred), row => marketplaceBrowseSection(row.category, String(row.type)), MARKETPLACE_SECTION_ORDER)
+        ? directorySections(prioritizeGeographically((total.data ?? []) as Record<string, unknown>[], preferred), row => marketplaceBrowseSection(row.category, String(row.type)), MARKETPLACE_SECTION_ORDER, OFFER_DIRECTORY_PREVIEW_SIZE)
         : await readDirectorySections(MARKETPLACE_SECTION_ORDER, async (id, size) => {
           const result = await geographicTop<Record<string, unknown>>((clause, amount) => read(clause, {from:0,to:amount-1}, id, false), size, preferred);
           if (result.error) throw new Error("directory_sections_unavailable");
           return result.data;
-        });
+        }, OFFER_DIRECTORY_PREVIEW_SIZE);
       const priceText=await getTranslations("MarketplaceOffer"),locale=await getLocale();
       const data = sections.flatMap(section => section.rows.map(listing => ({...listing, browseSection:section.id, ...placeReadFields(String(listing.city??""),listing,locale),...publicMapPoint(listing),priceLabel:listingPriceLabel(Number(listing.price),listing,'/Tag',locale,priceText)})));
       return privateNoStoreJson({data, count:total.count??0, sections:true});
