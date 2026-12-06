@@ -1,5 +1,7 @@
 # Native32: isolierte Vorbereitung auf dem veröffentlichten Crew-Stand
 
+Historischer Vorbereitungsbericht. Der anschließend ausdrücklich freigegebene tatsächliche Serverrelease ist unter [Native32-Serveranschluss](app-native32-server-release-20261206.md) getrennt belegt; die folgenden Angaben beschreiben die damalige isolierte Vorbereitung.
+
 Status: Vorbereitung auf `codex/app-native32-integration-20261206`, Basis `42e81ac2cc80078f460ed4aeea461b5354c0168e` mit veröffentlichter Crew-Runtime `1282a277`. Keine Mainübernahme, Veröffentlichung, Migration, Flag-/Retentionänderung oder Geräteaktion. Installiert bleibt Native31. Die Frage „bereit fürs handy?“ ist keine neue Veröffentlichungs- oder Gerätefreigabe.
 
 ## Enger Port
