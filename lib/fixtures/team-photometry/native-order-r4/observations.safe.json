@@ -1,0 +1,29 @@
+[
+  {
+    "accepted" : true,
+    "expected" : true,
+    "passed" : true,
+    "path" : "fixtures\/local-floor-inner-reordered.floor.json"
+  },
+  {
+    "accepted" : false,
+    "error" : "invalidArchive",
+    "expected" : false,
+    "passed" : true,
+    "path" : "fixtures\/practical-floor-inner-reordered.cgplan"
+  },
+  {
+    "accepted" : false,
+    "error" : "invalidArchive",
+    "expected" : false,
+    "passed" : true,
+    "path" : "fixtures\/unused-base-inner-reordered.cgshot"
+  },
+  {
+    "accepted" : false,
+    "error" : "invalidArchive",
+    "expected" : false,
+    "passed" : true,
+    "path" : "fixtures\/combined-base-inner-reordered.cgshot"
+  }
+]
