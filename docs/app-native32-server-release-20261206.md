@@ -1,5 +1,7 @@
 # Native32-Serveranschluss · 6. Dezember 2026
 
+Aktueller Abschluss: Native 1.0(32) wurde inzwischen tatsächlich installiert und normal gestartet. Die ursprüngliche Serverfreigabe unten bleibt mit ihrem damaligen Prüfzeitpunkt erhalten; der getrennte Geräteabschluss steht im [Installationsnachtrag](#tatsächliche-installation-und-abschlussnachlese).
+
 ## Tatsächlicher Veröffentlichungsstand
 
 Der freigegebene Serveranschluss für Native 1.0(32) ist veröffentlicht. Runtime `b7bc86530e920d7b99944b806060a93caa7be974`, Deployment `dpl_GijPiMNFQaQDBABTAaN9FfGBtLTD`. Der normale geschützte Produktionsaufruf lief am 6. Dezember von 13:30:15 bis 13:32:26 UTC (14:30:15–14:32:26 MEZ), Exit 0 nach 130,704 Sekunden. Die abschließende Nachlese samt Companion stammt von 13:33:14 UTC.
@@ -51,4 +53,30 @@ Das richtige EU-Projekt CineGenius/346367 wurde lesend bestätigt und die vorhan
 
 Native Work-Werkzeuge, echte Mitgliedsanmeldung und Teamübertragungen sind in dieser Messung nicht erfasst. Keine neue Erfassung, Warnung, Wiederaktivierung des alten täglichen Prüfers oder Produktänderung vorgenommen. Die [verbindliche PostHog-Regel](posthog-monitoring-20261206.md) bleibt bestehen.
 
-Neue visuelle Browserbedienung, echte Anmeldung, Zweikonten-Speichern/Öffnen, VoiceOver und physische iPhone-Bedienung sind nicht Ergebnisse dieses Serverreleases. Eine später tatsächlich abgeschlossene Mac-Installation muss getrennt mit ihren Originalbelegen ergänzt werden. Die [isolierte Vorbereitung](app-native32-integration-20261206.md) einschließlich des abgebrochenen ersten lokalen Bauversuchs bleibt als Historie erhalten.
+Neue visuelle Browserbedienung, echte Anmeldung, Zweikonten-Speichern/Öffnen, VoiceOver und physische iPhone-Bedienung sind nicht Ergebnisse dieses Serverreleases. Die später tatsächlich abgeschlossene Mac-Installation ist nachfolgend getrennt mit ihren Originalbelegen ergänzt. Die [isolierte Vorbereitung](app-native32-integration-20261206.md) einschließlich des abgebrochenen ersten lokalen Bauversuchs bleibt als Historie erhalten.
+
+## Tatsächliche Installation und Abschlussnachlese
+
+Der Mac hat Version 1.0(32) regulär über die installierte 31 aktualisiert. Tatsächlicher Installationsabschluss: 6. Dezember 2026, 13:36:36 UTC / 14:36:36 MEZ. Normaler Apple-Start von 13:36:46 bis 13:36:48 UTC bestätigt, Prozess 1091. Kein TestFlight-Upload, keine Deinstallation und keine Rücksetzung. Der Nutzer kann das iPhone wieder verwenden; für die Abschlussdokumentation wurde keine weitere Geräteaktion ausgelöst.
+
+Unmittelbar vorher wurden sieben persistente Ordner frisch gesichert. Vor dem ersten Start wurden alle 281 Dateien einschließlich 18 Grundrissarchiven bytegleich verglichen: null Differenzen. Sicherung und rohe Gerätedaten bleiben privat auf dem Mac. Der Server hat die sicheren Originalbelege und ihre Bindungen geprüft, nicht die privaten Gerätebytes oder Apple-Signaturkryptografie selbst.
+
+Das unveränderte finale SDK4-Quellenverzeichnis umfasst 1723 Einträge. Die neun mitgelieferten vollständigen Swift-Dateien für die Entfernung von Heute und persönlicher Dispoanalyse passen zu diesem Verzeichnis. Dokumente, Core und Dateiformate bleiben erhalten. Die tatsächlichen Archiv-, Signatur-, Bereitschafts-, Installations- und Startbelege sind mit derselben Binärkennung sowie dem veröffentlichten Serverstand verbunden. Beide Helfer enthalten gegenüber den vorliegenden Vorfassungen exakt elf geänderte gebundene Werte und drei Schalter; Funktionen und übriger Syntaxbaum sind unverändert. Es wurde kein Helfer auf dem Server ausgeführt.
+
+Die unveränderte Menschenfreigabe vom 6. Dezember um 13:27:58 UTC war beim abgeschlossenen Erststart 530,788 Sekunden alt; die eigenständige Signaturnachlese 484,125 Sekunden und der tatsächliche Servercompanion 214,668 Sekunden. Alle liegen innerhalb der bestehenden 900-Sekunden-Grenzen. Die Zeiten wurden nicht nachträglich erneuert.
+
+68 Originaldateien plus Manifest sind vollständig gehasht unter `/srv/cinegenius/handoffs/20261206-shotmaker-photometry/native32-installation-closeout-r1/` archiviert. Die fünf vom Mac zurückgegebenen Releaseoriginale, Companion und Releasepins sind bytegleich mit unseren tatsächlichen Serveroriginalen.
+
+| Abschlussbeleg | SHA256 |
+| --- | --- |
+| native32-installation-public-originals-r1.tar.gz | 5f31992c55400d57dc772a0ef38f866d881d46a9f687ada23b5186ddef31d7b0 |
+| public-manifest.safe.json | 034002b874e7ec156abb0e92e05dc8a98ca808165c550d511bd0d465c2700599 |
+| Mac-Installationsbeleg | 01fe9205ceca76f45ff364873c78a9c4a4a9bea09545af0bf6da4602b5c90dc0 |
+| Mac-Startbeleg | 2536934156803fc851e02c534db3afa144855ebd565fbb04c65e214941df57f5 |
+| Mac-Abschluss | 450f6d27d3457b8e274144a149cc360d7d65e10d77aaa9e328d619ade14828ae |
+| Unabhängige Mac-Nachlese | 5f5692b766d0747ea745418e0c7f1fffd04491b41ae6caa18911e3f910b354c5 |
+| server-readback.safe.json | a4c5b2fcaaf31ab477f5b57fe78faf7bf392cb1d64ea7317313ecaa990347aa0 |
+
+Der anfängliche Mac-Leser erwartete im Servermanifest Objekte statt der tatsächlichen Hashstrings. Er brach vor dem Schreiben von Nutzdateien ab. Die korrigierte Nachlese prüfte alle 17 übertragenen Releaseoriginale und den tatsächlichen Companion; Originalbytes und Zeiten blieben unverändert. Dieser Hilfsfehler war kein Produkt- oder Gerätefehler.
+
+Installation, Datenvergleich und Apple-Startbestätigung sind belegt. Sichtbare iPhone-Bedienung, Raumscan/Kamera, komplette interaktive Editoren, echte Anmeldung, angemeldete Cloud-/Zweikontenübertragung und VoiceOver sind damit weiterhin nicht abgenommen. Es gab für diesen Nachtrag keine neue Testmatrix, keinen Build, keine Veröffentlichung, Datenbank- oder Flagänderung.
