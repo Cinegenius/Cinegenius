@@ -1,5 +1,7 @@
 # Native31: Serveranschluss veröffentlicht
 
+**Abschluss 6. Dezember 2026:** Native 1.0(31) ist inzwischen auf dem bekannten iPhone installiert und normal gestartet. Die eigenständige Installation und die hier nachgelesenen Originalbelege sind am Ende dieses Dokuments ergänzt. Der frühere Serverabschluss bleibt darunter zeitlich unverändert erhalten.
+
 Am 6. Dezember 2026 wurde der eng begrenzte Serveranschluss nach Markus’ direkter Antwort „ja leg los“ im Mac-APP-Verlauf veröffentlicht. Die davor gestellte Frage nennt ausdrücklich Serveraktualisierung, Sicherung der Appdaten und Installation von 1.0(31). Frage und Antwort wurden hier direkt im Originalverlauf gelesen; der Geräteablauf bleibt beim Mac. Die Web-Aufgabe hielt den Veröffentlichungsplatz frei.
 
 Die tatsächliche Runtime ist `92b03218dd7fbd00f94aa2c64b6b0406625dd635`, Deployment `dpl_ESa4y8tmjpRo5k3NbuN1MtuK8DLB`. Der normale geschützte Produktionsbau endete mit Exit0 nach 122,431 Sekunden. Die abschließende Nachlese ist vom **06.12.2026, 10:09:45 UTC / 11:09:45 MEZ**. Beide `.co`-Adressen wurden öffentlich geprüft. Die vier Provider-Aliase zeigen READY auf denselben Stand; für `.de` ist dies weiterhin kein öffentlicher TLS-/DNS-Nachweis.
@@ -38,3 +40,19 @@ Der unveränderte Native31-Erwartungsvertrag `2c9510458c617f4ea8e57843209c3e8a9b
 | `native31-server-release-originals.tar.gz` | `9c57a4d78a95221958ac104c63f40076d4a30b410ad6cd017846aaa0237bb7f5` |
 
 Der Mac erhielt Companion, getrennte tatsächliche Drei-Schlüssel-Releasepins und sämtliche Originale unmittelbar nach Abschluss. Dieser Serverrelease ist kein Installationsnachweis. Der Mac muss den tatsächlichen Geräteabschluss getrennt dokumentieren. Der anfänglich abgelaufene Provider-Lesetoken wurde durch die bestehende CLI-Anmeldung erneuert; es wurde kein neuer Zugang eingerichtet und kein fehlgeschlagener Leseversuch als Erfolg ausgewiesen.
+
+## Tatsächliche Installation und unabhängige Abschlussnachlese
+
+Der Mac hat das signierte Development-Archiv 1.0(31) regulär über Version30 installiert. Die Installation begann am 06.12.2026 um **11:11:50 MEZ** und war um **11:12:11 MEZ** einschließlich Datenvergleich abgeschlossen. Der normale Apple-Start ist um **11:12:23 MEZ** bestätigt; der eigene Prozess wurde anschließend beobachtet, ohne besondere Startargumente. Keine Deinstallation, Rücksetzung oder TestFlight-Übertragung.
+
+Vor dem ersten Start wurden nach einer frischen Sicherung alle **279 Dateien aus sieben persistenten Ordnern**, einschließlich **16 Grundrissarchiven**, verglichen: **null Abweichungen**. Der Vorgang ist kein atomarer Gerätesnapshot. Private Sicherungsbytes, Geräteinventare und Apple-Rohprotokolle verbleiben auf dem Mac; der Server prüft die tatsächlichen öffentlichen Operationsoriginale und ihren ausführbaren Kontrollfluss, nicht erneut das Telefon.
+
+Alle 26 übertragenen Originaldateien und zwei zusätzliche unabhängige Mac-Nachlesebelege wurden hier gehasht und miteinander verbunden. Archiv, unveränderter 541-Quellenstand, frische separate Signaturprüfung, konkrete Humanantwort, Bereitschaft und Installations-/Startoriginale passen zusammen. Der übernommene Companion und die getrennten Releasepins sind bytegleich mit den tatsächlichen Serveroriginalen; alle fünf Belegdateien stimmen überein. Die Zeiten lagen bei der tatsächlichen Installation innerhalb der geprüften 900-Sekunden-Fenster. Es wurden keine alten Zeitangaben ersetzt.
+
+Die beiden finalisierten Helfer unterscheiden sich ausschließlich durch je 15 fest gebundene Werte und drei Freigabebools von den auf dem Mac nachgelesenen Vorlagen. Die unabhängige Rückrekonstruktion ergibt genau deren dort gebundene SHA256-Werte. Die ursprünglichen Vorlagendateien selbst wurden hier nicht erneut geöffnet. Keine neue Native-Testmatrix, Apple-Kryptografie, Geräteaktion, Runtime-, Datenbank- oder Schalteränderung erfolgte bei dieser Abschlussnachlese.
+
+Apple-Installation und normaler Start sind belegt. Sichtbare Bedienung, echte Anmeldung, Teamübertragung mit zwei Konten, Fenster-/Türplatzierung auf dem physischen Gerät und VoiceOver bleiben gesondert zu prüfen. Das Gerät ist wieder zur Bedienung durch den Nutzer freigegeben.
+
+Originalpaket: `/srv/cinegenius/handoffs/20261205-sketch-openings/native31-installation-closeout-r1/`; Manifest `58ce13c2f391603f6c0f9074332a86886e22b2143eea874f538ff586ba7527ad`, Mac-Abschluss `492fa6a80eab45d808c7f6272896a2a13e26ecbe7fbe452fb151802605844933`, Installation `a4f49c5ca6f5a6d2968b0379b0a7d3309bb16efd932240df2b460480838b0700`, Start `f0b148855431cb199a6e240dfd4158340218fce09fc15c6362e0d1a91f88c5d3`.
+
+Unabhängiger Serverabschluss: `/srv/cinegenius/handoffs/20261205-sketch-openings/server-installation-readback-r1/receipt.safe.json`, SHA256 `f697ab718c6b4c384786ed2134c41824639047a10941c3c94a2a8633fb4f2f6d`. Die ursprünglichen Vorbereitungs-, Serverrelease-, Installations- und Startbelege bleiben unverändert.

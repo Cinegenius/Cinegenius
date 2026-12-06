@@ -1,6 +1,6 @@
 # Native31 final package: independent server readback
 
-Aktualisierung 6. Dezember 2026: Der gezielte Serveranschluss ist inzwischen [veröffentlicht und separat belegt](app-native31-server-release-20261206.md). Die folgende Darstellung dokumentiert die unveränderte damalige Vorbereitung; die native Installation bleibt ein eigener Mac-Vorgang.
+Aktualisierung 6. Dezember 2026: Der gezielte Serveranschluss ist inzwischen [veröffentlicht und separat belegt](app-native31-server-release-20261206.md). Die folgende Darstellung dokumentiert die unveränderte damalige Vorbereitung; der tatsächliche Mac-Installationsabschluss vom 6. Dezember ist im selben Folgebericht separat nachgelesen.
 
 This is a source, original-result and provenance readback. No Swift compiler, Apple cryptographic operation, browser matrix, physical device command, deployment or production write was performed here.
 
