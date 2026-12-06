@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "status",
+    "verifiedAtUTC",
+    "runtimeCommit",
+    "deploymentId",
+    "applicationOrigin",
+    "candidateCommit",
+    "validatorSHA256",
+    "sourceFilesSHA256",
+    "formats",
+    "evidence",
+    "discoveryProbe",
+    "coverage"
+  ],
+  "properties": {
+    "version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "status": {
+      "const": "DEPLOYED_SOURCE_BOUND",
+      "type": "string"
+    },
+    "verifiedAtUTC": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "runtimeCommit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "minLength": 40,
+      "maxLength": 40
+    },
+    "deploymentId": {
+      "type": "string",
+      "pattern": "^dpl_[A-Za-z0-9]+$",
+      "maxLength": 128
+    },
+    "applicationOrigin": {
+      "const": "https://www.cinegenius.co",
+      "type": "string"
+    },
+    "candidateCommit": {
+      "const": "6d3f64a0f70c625e85223a8245a5c4a83aedf786",
+      "type": "string"
+    },
+    "validatorSHA256": {
+      "const": "0c2c94fd251277616c871edb540b23eaaee638efc10dccd91375cacc8f667cc7",
+      "type": "string"
+    },
+    "sourceFilesSHA256": {
+      "const": {
+        "lib/work-team-document-content.ts": "0c2c94fd251277616c871edb540b23eaaee638efc10dccd91375cacc8f667cc7",
+        "lib/work-team-document-catalog.json": "2c713d5640498e001f89b6dd80b6c0b5818646bd633596d77fcd3201a939e746",
+        "lib/work-team-document-lighting-catalog.json": "a47818931d5d79f6858361f6b2481c8d703361a5647e4d9b02e7687fd8a18659",
+        "lib/work-team-document-camera-body-catalog.json": "d2912147294ebf10fd62db102b54bf829bcb02a59d3370ae58aa297e7615140c",
+        "lib/work-team-document-types.ts": "81157138b8bb55cfe7897d8985f70bb005c2f480ad7eac50cc921272592c1584",
+        "lib/work-team-document-json.ts": "932dc2efd4bd04e68312929b4f385f6a8f219ed9422da96eefa17dfdc298881c",
+        "app/api/work/team-files/documents/features/route.ts": "259a08acdd90a0c889c6b89075c6696f456b2239ff1fd9e15485f2059d4c2bb8",
+        "lib/work-team-document-photometry.ts": "6f878c141317a5362a6ea7fe439199e916b8573c57650d68520afa174df4528b",
+        "lib/work-team-document-photometry-data.json": "47955c29ed7e71583c49dd4db8e6fed3274963024696429ea7fbeaf89cd70979"
+      },
+      "type": "object"
+    },
+    "formats": {
+      "const": [
+        {
+          "kind": "floorplan",
+          "formatVersion": 1,
+          "features": [
+            "cable-color-v1",
+            "camera-bodies-v1",
+            "camera-sensor-v1",
+            "film-equipment-v1",
+            "film-production-planning-v1",
+            "film-stunt-planning-v1",
+            "floor-catalog-v2",
+            "floorplan-light-environment-v1",
+            "floorplan-sketch-openings-v1",
+            "floorplan-v1",
+            "lighting-photometry-v1",
+            "outdoor-geometry-v1",
+            "rooms-v1",
+            "shot-lists-v1",
+            "solar-world-anchor-v1",
+            "unscaled-room-group-v1"
+          ]
+        },
+        {
+          "kind": "shotmaker",
+          "formatVersion": 1,
+          "features": [
+            "cable-color-v1",
+            "camera-bodies-v1",
+            "camera-profiles-v1",
+            "camera-sensor-v1",
+            "film-equipment-v1",
+            "film-production-planning-v1",
+            "film-stunt-planning-v1",
+            "floor-catalog-v2",
+            "floorplan-light-environment-v1",
+            "floorplan-sketch-openings-v1",
+            "floorplan-v1",
+            "lighting-photometry-v1",
+            "movement-paths-v1",
+            "outdoor-geometry-v1",
+            "rooms-v1",
+            "shot-lists-v1",
+            "shotmaker-lighting-materials-v1",
+            "shotmaker-lighting-supports-v1",
+            "shotmaker-lighting-v1",
+            "shotmaker-v1",
+            "simultaneous-shots-v1",
+            "solar-world-anchor-v1",
+            "unscaled-room-group-v1"
+          ]
+        }
+      ],
+      "type": "array"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "releaseReceiptSHA256",
+        "buildInputManifestSHA256",
+        "deploymentReadbackSHA256",
+        "routeBindingReceiptSHA256",
+        "featureExtractionReceiptSHA256"
+      ],
+      "properties": {
+        "releaseReceiptSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "buildInputManifestSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "deploymentReadbackSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "routeBindingReceiptSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "featureExtractionReceiptSHA256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        }
+      }
+    },
+    "discoveryProbe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "pathname",
+        "authentication",
+        "status",
+        "privateNoStore",
+        "sameOrigin",
+        "servedFormatsObserved"
+      ],
+      "properties": {
+        "method": {
+          "const": "GET",
+          "type": "string"
+        },
+        "pathname": {
+          "const": "/api/work/team-files/documents/features",
+          "type": "string"
+        },
+        "authentication": {
+          "const": "anonymous",
+          "type": "string"
+        },
+        "status": {
+          "const": 401,
+          "type": "integer"
+        },
+        "privateNoStore": {
+          "const": true,
+          "type": "boolean"
+        },
+        "sameOrigin": {
+          "const": true,
+          "type": "boolean"
+        },
+        "servedFormatsObserved": {
+          "const": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deployedSourceBinding",
+        "authenticatedDiscovery",
+        "authenticatedTwoAccountTransfer",
+        "physicalDevice"
+      ],
+      "properties": {
+        "deployedSourceBinding": {
+          "const": true,
+          "type": "boolean"
+        },
+        "authenticatedDiscovery": {
+          "const": false,
+          "type": "boolean"
+        },
+        "authenticatedTwoAccountTransfer": {
+          "const": false,
+          "type": "boolean"
+        },
+        "physicalDevice": {
+          "const": false,
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
