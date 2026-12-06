@@ -12,14 +12,14 @@ Desktop tiles reserve equal space for any existing ratings within the current re
 
 ## Evidence
 
-Product commit: `0afa030d76e5b2939e8703b974156a4c07f7c855`, based on current `fbafb6ac`. Evidence directory: `/srv/cinegenius/handoffs/20261206-compact-offer-tiles/`.
+Product commit: `0afa030d76e5b2939e8703b974156a4c07f7c855`, with breakpoint-only successor `98b06040`, based on current `fbafb6ac`. Evidence directory: `/srv/cinegenius/handoffs/20261206-compact-offer-tiles/`.
 
 - 26 targeted cases: category selection/order, six-offer/three-app limits, bounded reads/failure, image retry/fallback/source replacement and protected optimizer policy.
 - 22 design checks and all 17 language catalogues pass. Scoped lint: zero errors; three existing hook warnings in unchanged surrounding code.
-- Full ordinary Next/TypeScript production build passed locally. 2,943 source inputs match the saved manifest; source patch was captured before the build, manifest during it, then compared afterward. No skipped type checks.
+- Full ordinary Next/TypeScript production build passed locally. 2,943 source inputs match the saved manifest; the final build records and compares its manifest before and after compilation. The first build’s separate manifest was captured during compilation. No skipped type checks.
 - Actual-component browser evidence in `browser/results.json`: Chromium/WebKit, desktop and mobile, all 17 locales, category/filter/detail/back/list/map/paging/retry paths. Browser adapters replace Next navigation/image wrappers, maps and account/network responses.
 - Ten additional Chromium/WebKit configurations use real photo files, synthetic signed-in ratings/favourites, and successful/transient/permanent/denied image responses. They verify full-image rendering, equal desktop dimensions, source replacement and exactly one successful image request for the ambient fill.
-- Independent APP review: eight further component configurations at 320/393/1024/1280px, exact fifth-rating/favourite submissions, list switch, account loss and denied image replacement. Source/commit bindings are in `app-review-r1/`; no concrete blocker. Native appearance/motion/shared shell inputs were compared, not physically executed.
+- Independent APP review: eight further component configurations at 320/393/1024/1280px, exact fifth-rating/favourite submissions, list switch, account loss and denied image replacement. Source/commit bindings are in `app-review-r1/`; four additional desktop boundary configurations in `app-review-r2/` confirm the scrollbar correction. No concrete blocker. Native appearance/motion/shared shell inputs were compared, not physically executed.
 
 A WebKit boundary check showed its custom scrollbar reduces the media-query width by 5px; desktop breakpoints were adjusted to1000/1200px so1024/1280px windows reliably show four/six columns. Initial test-harness failures are retained: subpixel widths needed a <0.05px tolerance; a quote error in an external fixture builder and a premature state assertion were corrected. These are not counted as product successes or reproduced production defects. No product changes were made to conceal them.
 
