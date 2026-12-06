@@ -431,6 +431,27 @@ function CreatorsInner({
   const setVisibleCount = (next: number | ((value: number) => number)) =>
     setPagination({ filterKey: resultKey, visibleCount: typeof next === "function" ? next(visibleCount) : next });
 
+  // Keep the actual result space on Back while the full mix is loading again.
+  // This lets the shared scroll restoration work even on a slow connection,
+  // without showing stale profiles or changing its global timeout.
+  const resultHeightKey = JSON.stringify([resultKey, viewMode, visibleCount]);
+  const [resultHeight, setResultHeight] = useViewState("crew.resultHeight", { key: "", height: 0 });
+  useEffect(() => {
+    if (directoryPending || !resultsRef.current) return;
+    const element = resultsRef.current;
+    const remember = () => {
+      const height = Math.ceil(element.getBoundingClientRect().height);
+      setResultHeight(previous => previous.key === resultHeightKey && previous.height === height
+        ? previous : { key: resultHeightKey, height });
+    };
+    const observer = new ResizeObserver(remember);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [directoryPending, resultHeightKey, setResultHeight]);
+  const pendingHeight = directoryPending && resultHeight.key === resultHeightKey
+    && Number.isFinite(resultHeight.height) && resultHeight.height > 0 && resultHeight.height <= 1_000_000
+    ? resultHeight.height : undefined;
+
   // Active filter chips: group by dept for context
 
 
@@ -581,7 +602,7 @@ function CreatorsInner({
         const crewVisible  = filteredCrew.slice(0, visibleCount);
 
         return (
-          <div ref={resultsRef} aria-busy={directoryPending && !loadError} className="site-container scroll-mt-24 py-3 pb-24 sm:py-6 lg:pb-8">
+          <div ref={resultsRef} aria-busy={directoryPending && !loadError} style={{ minHeight: pendingHeight }} className="site-container scroll-mt-24 py-3 pb-24 sm:py-6 lg:pb-8">
             <div className="flex gap-8 items-start">
 
             {/* Left sidebar */}
