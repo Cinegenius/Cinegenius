@@ -1481,6 +1481,8 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 .company-directory-grid .directory-company-services { color: var(--color-text-secondary); font-size: 11px; line-height: 1.4; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex-shrink: 0; }
 .company-directory-grid .directory-entry-place span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (max-width: 767px) {
+  .directory-company-sections .directory-category-heading { gap: .5rem; }
+  .directory-company-sections .directory-category-heading h2 { font-size: clamp(1rem, 4.5vw, 1.25rem); }
   .directory-company-sections .company-directory-grid {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 12px) / 2); gap: 12px;
     min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
