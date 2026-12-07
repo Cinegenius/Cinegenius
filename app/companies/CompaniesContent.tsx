@@ -222,7 +222,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
                   </>
                 )}
               </div>
-            ) : overview ? <DirectoryCategorySections compactCompanies sections={sections} label={categoryLabel}
+            ) : overview ? <DirectoryCategorySections compactCompanies companyStateKey={filterKey} sections={sections} label={categoryLabel}
               onSelect={id => {setSelectedCategory(id); resetPage(); resultsRef.current?.scrollIntoView({block:"start"});}}
               renderCard={company => <CompanyCard key={company.id} company={company} serviceLabels={companyDirectoryServiceIds(company).map(categoryLabel)} />} /> : viewMode === "grid" ? (
               <div className="directory-cards company-directory-grid">
