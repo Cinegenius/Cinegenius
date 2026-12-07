@@ -1,3 +1,7 @@
+## Gemeinsame Kontolöschung · 7. Dezember 2026 · Server veröffentlicht
+
+Gemeinsamer Serververtrag mit Runtime `55b12326` / Deployment `dpl_GHXAY85qcAodaTjYUBJsjSiR9qnq` und geprüftem SQL-Nachfolger `47df127a` aktiv. Shots-/Teamdateiphasen und persönliche Nachrichten-/Dateibereinigung bleiben gebunden; unangenommene aktuelle Teameinladungen werden unter gültiger Lösch-Lease entfernt, fremde Inhalte geschützt. Das beauftragte bestehende Konto ist am7.Dezember17:50:55UTC aktiv entfernt und die Identitätslöschung separat bestätigt. Vereinbarte Service-/Organisationsinhalte bleiben erhalten. Endgültiger Provider-/Backupabschluss bleibt offen; keine vollständig aus allen Sicherungen gelöschte Identität behaupten. Keine neue native Quelle, Installation oder physische App-Bedienprüfung; Web-/SQL-Prüfungen ersetzen diese nicht. [Serverbelege und genaue Grenzen](test-reports/account-erasure-repair-2026-12-07.md).
+
 ## Native 1.0(32) · 6. Dezember 2026 · installiert und gestartet, Bedienprüfung offen
 
 Nach der frischen direkten Freigabe regulär über Version 31 installiert: Abschluss am 6. Dezember um 14:36:36 Uhr MEZ, normaler Apple-Start um 14:36:48 Uhr MEZ bestätigt. Alle 281 Dateien in sieben persistenten Ordnern einschließlich 18 Grundrissarchiven wurden vor dem Erststart bytegleich verglichen; null Abweichungen, keine Deinstallation oder Rücksetzung. Die App enthält Photometrieprofile; Heute und persönliche Dispoanalyse sind aus den nativen Einstiegen entfernt, bestehende Dokumente und Dateiformate erhalten.

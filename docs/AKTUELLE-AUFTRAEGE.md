@@ -1,3 +1,11 @@
+## Kontolöschung · 7. Dezember 2026 · aktive Entfernung abgeschlossen, Providerabschluss offen
+
+Der beauftragte bestehende Account wurde nach veröffentlichtem Worker-/SQL-Fix durch den regulären geplanten Löschlauf am7.Dezember17:50:55UTC aktiv entfernt. Leere aktive Inventur und separate Clerk404 bestätigt. Vereinbarte23 Serviceangebote,13 Organisationen und44 übertragene Beiträge bleiben;57 fremde Beiträge unverändert. Kein weiterer Nutzerauftrag zur bereits autorisierten Löschung nötig. Endgültiger Provider-/Backupabschluss bleibt wegen fehlender Abschlussfristen offen; bestehende private Lösch-/Restorejournale erhalten. Keine erneute Löschung oder Wiederholung bereits angewendeter Migrationen. [Belege und verbleibende Grenze](test-reports/account-erasure-repair-2026-12-07.md).
+
+## Firmenkategorien · 7. Dezember 2026 · Prüfung abgeschlossen, zwei Cateringkorrekturen live
+
+Alle89 veröffentlichten Firmen ausgeliefert. Knödel und Selektion anhand ihrer Beschreibungen auf Catering korrigiert;11 vollständige Treffer und echte Desktop-/Mobilbedienung geprüft. Weitere mögliche unvollständige Firmenzuordnungen als Nachpflege erhalten; kein pauschaler Änderungsauftrag daraus abgeleitet. [Audit und Befunde](test-reports/company-catering-audit-2026-12-07.md).
+
 ## Einrichtungserinnerungen: nächste Schritte · 6. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ veröffentlicht: Runtime `70fba3c1` / Deployment `dpl_DVEL74Pk4YwQyyTgqTuEiYGcschK`, beide .co-Einstiege am 6. Dezember um 22:03 Uhr MEZ geprüft. Normaler geschützter Next-/TypeScript-Produktionsbau mit Exit 0/134,249 Sekunden bestanden; alle 2943 Baueingaben und 42 Umgebungsmetadaten unverändert. Zwölf Live-HTTP-Fälle und vier abschließend fehlerfreie Chromium-/WebKit-Konfigurationen bei 320/1280 px bestanden. Frühere lokale TLS- und abgebrochene Provider-Ladevorgänge sind separat dokumentiert; keine Produktkorrektur oder zweite Veröffentlichung. Echte angemeldete Admin-/Gerätebedienung bleibt separat. PostHog vor/nach gelesen, jüngstes beobachtetes Einrichtungsereignis vor dem Release; keine Aussage über nicht erfasste private Adminabläufe. Keine Migration, Rechte-/Flag-/Versandänderung oder native Installation; Native32 erhalten. .de nur Provider-READY-Metadatum. Beleg: `/srv/cinegenius/handoffs/20261206-reminder-next-step/production/receipt.safe.json`.
