@@ -1,5 +1,16 @@
 # Kontolöschung: Bestätigung der aktiven Löschung · 7. Dezember 2026
 
+## Anbieteranfragen · 7. Dezember 2026 · versendet und zugestellt
+
+Nach Markus’ direktem „ja“ zur konkreten Versandfrage wurden die drei vorbereiteten Anfragen um 19:30 Uhr MEZ an privacy@clerk.dev, support@resend.com und privacy@supabase.com über den vorhandenen CineGenius-Versandzugang versendet. Absender und Antwortadresse: hello@cinegenius.co. Alle drei Providerannahmen HTTP200 mit eigener stabiler Idempotenzkennung; anschließende Einzelabfragen bestätigen exakt Empfänger, Absender, Betreff und Text sowie jeweils `delivered`. Kein Nachweis einer fachlichen Antwort oder abgeschlossenen Restdatenbereinigung.
+
+Nur die Resend-Anfrage enthält einen privaten Anhang mit der verifizierten Empfängeradresse und 86 zugehörigen Nachrichten-IDs (85 historische plus aktive Bestätigung). Clerk und Supabase bekommen nur die für ihren Vorgang erforderlichen Konto-/Projektkennungen. Keine Zugangsdaten, Inhalte fremder Mitglieder oder pauschalen Projekt-/Backuplöschaufträge. Supabase erhält ausdrücklich keinen Auftrag, ein Projekt oder eine ganze Sicherung zu löschen, anzuhalten oder wiederherzustellen. Erforderliche weitere Kontoverifikation bei den Anbietern bleibt deren Antwort vorbehalten.
+
+Kontaktquellen: [Clerk DPA](https://clerk.com/legal/dpa), [Resend Terms](https://resend.com/legal/terms-of-service), [Supabase Contact](https://supabase.com/contact-us). Versandvertrag: [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email). Keine Website-/SQL-/Rechteänderung oder erneute Veröffentlichung. Der endgültige Löschstatus bleibt offen; vorherige Vorbereitungsangaben unten sind historische Checkpoints.
+
+Beleg: `/srv/cinegenius/handoffs/20261207-account-erasure-closure/provider-send/readback.safe.json`; exakte Sendepayloads und Hashes daneben, nur Betreiberzugriff. Vorheriger Abschlussbeleg unverändert unter `receipt.before-provider-requests.safe.json` erhalten.
+
+
 ## Tatsächlicher Abschlussstand
 
 Die aktive Löschung ist bestätigt und die Korrektur veröffentlicht: Runtime `4fe832461b1c112bc1e2be4c3dfbea88a7ca62a5`, Deployment `dpl_t4wgMzF7wtt5XP48oZ61GLgLErLa`, regulärer Produktionsaufruf Exit0 / 176,156 Sekunden. Lokaler vollständiger Bau Exit0 / 144,509 Sekunden. Alle 3665 Eingaben unverändert beim Bau und Release, 42 Umgebungsmetadaten erhalten. Zwölf Live-HTTP-Fälle auf www/apex bestanden; .de nur Provider-READY-Metadatum.
