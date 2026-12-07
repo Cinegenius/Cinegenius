@@ -1,3 +1,7 @@
+## Kontolöschung · 7. Dezember 2026 · geprüfte Vorbereitung
+
+Aktueller Worker/SQL-Vertrag wird additiv repariert: fehlende Shots-Domainbindung, persönliche Nachrichten/Anhänge einschließlich separat bestätigter Dokumentdateien und streng gebundener Nachrichtenbilder. Auf ausdrücklichen Nutzerwunsch bleiben 23 Serviceangebote, 13 Organisationen und 44 von diesem Konto verfasste Beiträge erhalten; 149 Bildkopien vollständig verifiziert. Fremde Inhalte bleiben erhalten. Noch keine Veröffentlichung oder abgeschlossene echte Kontolöschung aus dieser Vorbereitung ableiten. Endgültige Provider-/Backup-Abschlussregel bleibt deaktiviert/Fristen unbekannt. [Umfang, Betrieb und Prüfgrenzen](docs/test-reports/account-erasure-repair-2026-12-07.md).
+
 ## Aktueller Account-/Shots-Anschluss · 7. Dezember 2026 · isoliert vorbereitet
 
 Neue Migration `20261207165918_account_shots_active_bridge.sql` ergänzt den tatsächlich fehlenden `shots_status` auf dem aktuellen Active-/Working-/Restorestand. Bestehende Aufträge werden unter gültiger Lease idempotent gebunden; aktuelle Working-/Receipt-Scrubs, alte OIDs/ACLs/Owner und alle Fristen bleiben erhalten. Vier bestehende Körper additiv geändert, sieben private Funktionen ergänzt; keine Review-/Flag-/Produktionsänderung. Neue Gegenfälle schließen außerdem den Shot-Eigentümerwechsel nach Löschauftrag.

@@ -7,7 +7,7 @@ import {eraseCountryAdminAccount} from './country-admin-erasure';
 import {db} from '@/lib/db';
 import {clerkClient} from '@clerk/nextjs/server';
 import {erasureId,erasureSummary} from './account-erasure';
-import {protectedMediaKey} from './protected-media';
+import {accountErasureFiles} from './account-erasure-files';
 import {appLocale} from './i18n/locales';
 import {isConfiguredAdmin} from './admin-policy';
 import {sendErasureNotice,sendErasureAlert} from './account-erasure-email';
@@ -93,17 +93,14 @@ export async function runAccountErasure(id?: string) {
     if(services.data?.state!=='done')throw new ErasureError();
     const prepared=await rpc('prepare');
     if(prepared?.review)return review(prepared.review);
-    if(!Array.isArray(prepared?.files)||prepared.files.length>100)throw new ErasureError();
     // Validate the database manifest again before any irreversible provider call.
-    const paths=prepared.files.map((file:{bucket:unknown;path:unknown})=>{
-      if(file.bucket!=='protected-media'||typeof file.path!=='string'||!protectedMediaKey('/api/media/'+file.path)
-        ||file.path.split('/').at(-2)!==claim.ownerId)throw new ErasureError();
-      return file.path;
-    });
-    if(paths.length){
-      const removed=await db.storage.from('protected-media').remove(paths);
+    const files=accountErasureFiles(prepared?.files,claim.ownerId);
+    for(const bucket of ['protected-media','message-documents'] as const){
+      const batch=files.filter(file=>file.bucket===bucket);
+      if(!batch.length)continue;
+      const removed=await db.storage.from(bucket).remove(batch.map(file=>file.path));
       if(removed.error)throw new ErasureError();
-      await rpc('files_removed',{paths});
+      await rpc('files_removed',{files:batch});
     }
     const key=process.env.OPENAI_API_KEY?.trim();
     const rateDigests=key?['genie:user:','native-genie:'].map(prefix=>createHmac('sha256',key).update(prefix+claim.ownerId).digest('hex')):[];
