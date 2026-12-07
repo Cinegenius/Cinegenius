@@ -1264,10 +1264,11 @@ html[data-cg-native-community-appearance="app"] :is(
   [data-native-app-navbar] > nav,
   [data-native-app-theme-toggle],
   [data-native-app-bottom-nav],
+  [data-native-browse-toolbar="v1"] > div:first-child,
   [data-native-header-utility],
   [data-genie-open]
 ) {
-  background:var(--cg-app-glass-highlight),var(--cg-app-glass-fill) !important;
+  background:var(--cg-app-floating-glass-highlight,var(--cg-app-glass-highlight)),var(--cg-app-floating-glass-fill,var(--cg-app-glass-fill)) !important;
   box-shadow:var(--cg-app-glass-shadow) !important;
   -webkit-backdrop-filter:var(--cg-app-glass-filter);
   backdrop-filter:var(--cg-app-glass-filter);
@@ -1277,7 +1278,7 @@ html[data-cg-native-community-appearance="app"] [data-native-header-utility] {
   overflow:hidden;
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
-  html[data-cg-native-community-appearance="app"] :is([data-native-app-navbar] > nav,[data-native-app-theme-toggle],[data-native-app-bottom-nav],[data-native-header-utility],[data-genie-open]) {
+  html[data-cg-native-community-appearance="app"] :is([data-native-app-navbar] > nav,[data-native-app-theme-toggle],[data-native-app-bottom-nav],[data-native-browse-toolbar="v1"] > div:first-child,[data-native-header-utility],[data-genie-open]) {
     background:var(--cg-app-surface,#1b1d23) !important;
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
@@ -1316,6 +1317,10 @@ html[data-cg-native-community-appearance="app"][data-native-workspace-covered]:n
   --cg-app-surface-raised:color-mix(in srgb,var(--cg-app-material-raised) 84%,transparent) !important;
   --cg-app-glass-fill:var(--cg-app-material-fill);
   --cg-app-glass-highlight:var(--cg-app-material-highlight);
+  /* Floating navigation and filter rails reveal the chosen app canvas.
+     Content cards, badges and dialogs keep their existing readable surfaces. */
+  --cg-app-floating-glass-fill:color-mix(in srgb,var(--cg-app-material-tint) 28%,transparent);
+  --cg-app-floating-glass-highlight:linear-gradient(145deg,rgb(255 255 255 / 8%),rgb(255 255 255 / 1%) 58%);
   --cg-app-glass-shadow:var(--cg-app-material-shadow);
   --color-bg-primary:var(--cg-app-surface) !important;
   --color-bg-secondary:var(--cg-app-surface) !important;
