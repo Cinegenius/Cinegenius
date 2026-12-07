@@ -1,4 +1,9 @@
 {
+  "CompanyDirectory": {
+    "byCategory": "Efter kategori",
+    "allCompanies": "Alla företag",
+    "viewLabel": "Visa företagskatalogen"
+  },
   "SiteContacts": {
     "markusName": "Markus Müller",
     "mathiasName": "Mathias Schmidt"

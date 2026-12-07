@@ -1,4 +1,9 @@
 {
+  "CompanyDirectory": {
+    "byCategory": "За категоріями",
+    "allCompanies": "Усі компанії",
+    "viewLabel": "Вигляд каталогу компаній"
+  },
   "LegalAuditOriginal": {
     "scope": "Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für die Nutzung der Online-Plattform CineGenius unter der Domain cinegenius.co, betrieben von Markus Müller & Mathias Schmidt, Plinganserstr. 19, 81369 München (nachfolgend „Betreiber“). Vor dem Erstellen deines Kontos kannst du diese AGB über den Hinweis im Registrierungsformular aufrufen. Mit dem Erstellen des Kontos stimmst du den dort verlinkten AGB zu. Der bloße Besuch der Website gilt nicht als Zustimmung. Abweichende Bedingungen der Nutzer gelten nicht, es sei denn, der Betreiber stimmt ihrer Geltung ausdrücklich schriftlich zu.",
     "termsDate": "Stand: 25. November 2026",

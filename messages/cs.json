@@ -1,4 +1,9 @@
 {
+  "CompanyDirectory": {
+    "byCategory": "Podle kategorií",
+    "allCompanies": "Všechny firmy",
+    "viewLabel": "Zobrazení seznamu firem"
+  },
   "SiteContacts": {
     "markusName": "Markus Müller",
     "mathiasName": "Mathias Schmidt"

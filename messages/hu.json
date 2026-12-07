@@ -1,4 +1,9 @@
 {
+  "CompanyDirectory": {
+    "byCategory": "Kategóriák szerint",
+    "allCompanies": "Összes cég",
+    "viewLabel": "Cégjegyzék nézete"
+  },
   "SiteContacts": {
     "markusName": "Markus Müller",
     "mathiasName": "Mathias Schmidt"

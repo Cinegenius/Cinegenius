@@ -1,4 +1,9 @@
 {
+  "CompanyDirectory": {
+    "byCategory": "Nach Bereichen",
+    "allCompanies": "Alle Firmen",
+    "viewLabel": "Ansicht der Firmenübersicht"
+  },
   "SiteContacts": {
     "markusName": "Markus Müller",
     "mathiasName": "Mathias Schmidt"

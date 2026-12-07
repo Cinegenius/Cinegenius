@@ -3,7 +3,9 @@ import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
 import { matchesBrowsePlace } from "@/lib/browse-radius";
 import { useNativeBrowseRadius } from "@/lib/use-native-browse-radius";
-import { companyMatchesService, canonicalCompanyServiceIds } from "@/lib/company-service-filter";
+import { canonicalCompanyServiceIds } from "@/lib/company-service-filter";
+import { companyDirectoryMatchesCategory, companyDirectorySections, companyDirectoryServiceIds } from "@/lib/company-directory-sections";
+import DirectoryCategorySections from "@/components/DirectoryCategorySections";
 import BrowseGeography from "@/components/BrowseGeography";
 import { prioritizeGeographically } from "@/lib/browse-geography";
 import { useBrowseGeography } from "@/lib/use-browse-geography";
@@ -61,6 +63,8 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
 
   const locale = useLocale();
   const t = useTranslations("companies");
+  const directoryText = useTranslations("CompanyDirectory");
+  const sectionText = useTranslations("DirectorySections");
   const animals = useTranslations("FilmAnimals");
   const safetyMedical = useTranslations("SafetyMedical");
   const companyCategoryLabel = useCallback((id: string, fallback: string) => safetyMedicalCompanyCategoryLabel(id, animalCategoryLabel(id, fallback, animals), safetyMedical), [animals, safetyMedical]);
@@ -75,6 +79,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   const [sortKey, setSortKey] = useViewState("companies.sortKey", "newest");
   const geography = useBrowseGeography(sortKey === "newest" && !countryFilter && !regionFilter && !cityFilter);
   const [viewMode, setViewMode] = useViewState<DirectoryView>("companies.viewMode", "grid");
+  const [overviewMode, setOverviewMode] = useViewState<"categories" | "all">("companies.overviewMode", "categories");
   const [pageState, setPageState] = useViewState("companies.pageState", { filterKey: "", page: 1 });
 
   useEffect(() => {
@@ -104,7 +109,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         cateringSearchText(c).includes(q) || (isAnimalCompany(c.categories) && animalCompanySearchText(c.animal_details, c.categories).toLowerCase().includes(q))
       );
     }
-    if (selectedCategory) result = result.filter((c) => companyMatchesService(c,selectedCategory));
+    if (selectedCategory) result = result.filter((c) => companyDirectoryMatchesCategory(c,selectedCategory));
     result = result.filter(c => matchesBrowsePlace(c,{country:countryFilter,region:regionFilter,city:cityFilter},radius));
     if (verifiedOnly) result = result.filter((c) => c.verified);
     if (sortKey === "newest") result = [...result].sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -128,6 +133,11 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
 
   const paginated = map.rows.slice(0, page * PAGE_SIZE);
   const hasMore = paginated.length < map.rows.length;
+  const awaitingGeography = geography.eligible && geography.enabled && !geography.ready;
+  const canShowOverview = viewMode === "grid" && !selectedCategory && !search.trim() && sortKey === "newest";
+  const overview = canShowOverview && overviewMode === "categories";
+  const sections = useMemo(() => companyDirectorySections(filtered), [filtered]);
+  const categoryLabel = (id: string) => taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText);
 
   const clearAll = () => {
     setRadius(null); setSearch(""); setSelectedCategory(null); setCityFilter("");
@@ -161,7 +171,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         onSortChange={value => { geography.setEnabled(false); setSortKey(value); }}
         categoryLabel={t("filterCategory")}
         allCategoryLabel={uiText("Ui.text_aecf68fa0908cc")}
-        categories={COMPANY_CATEGORIES.filter(category => initialCompanies.some(company => companyMatchesService(company,category.id))).map((category) => ({ value: category.id, label: taxonomyLabel(companyCategoryLabel(category.id, category.label), uiText) }))}
+        categories={COMPANY_CATEGORIES.filter(category => initialCompanies.some(company => companyDirectoryMatchesCategory(company,category.id))).map((category) => ({ value: category.id, label: taxonomyLabel(companyCategoryLabel(category.id, category.label), uiText) }))}
         categoryValue={selectedCategory ?? ""}
         onCategoryChange={(value) => setSelectedCategory(value || null)}
         resultCount={filtered.length} resultSummary={`${filtered.length} ${t("resultsCount")}`}
@@ -185,7 +195,12 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
 
           {/* Main content */}
           <div ref={resultsRef} className="flex-1 min-w-0 scroll-mt-24">
-
+            {canShowOverview && <div className="company-directory-modes" role="group" aria-label={directoryText("viewLabel")}>
+              <button type="button" aria-pressed={overviewMode === "categories"} onClick={() => {setOverviewMode("categories"); resetPage();}}>{directoryText("byCategory")}</button>
+              <button type="button" aria-pressed={overviewMode === "all"} onClick={() => {setOverviewMode("all"); resetPage();}}>{directoryText("allCompanies")}</button>
+            </div>}
+            {selectedCategory && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {setSelectedCategory(null); setSearch(""); setSortKey("newest"); setViewMode("grid"); setOverviewMode("categories"); resetPage();}}>{sectionText("back")}</button>}
+            {awaitingGeography ? <div role="status" className="py-16 text-center text-sm text-text-muted">{uiText("Ui.text_8cd626fb7674ab")}</div> :
             <DirectoryResults view={viewMode} map={<DirectoryMap compact kind="companies" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}>
             {paginated.length === 0 ? (
               <div className="py-16 text-center">
@@ -207,9 +222,11 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
                   </>
                 )}
               </div>
-            ) : viewMode === "grid" ? (
+            ) : overview ? <DirectoryCategorySections compactCompanies sections={sections} label={categoryLabel}
+              onSelect={id => {setSelectedCategory(id); resetPage(); resultsRef.current?.scrollIntoView({block:"start"});}}
+              renderCard={company => <CompanyCard key={company.id} company={company} serviceLabels={companyDirectoryServiceIds(company).map(categoryLabel)} />} /> : viewMode === "grid" ? (
               <div className="directory-cards company-directory-grid">
-                {paginated.map((company) => <CompanyCard key={company.id} company={company} />)}
+                {paginated.map((company) => <CompanyCard key={company.id} company={company} serviceLabels={companyDirectoryServiceIds(company).map(categoryLabel)} />)}
               </div>
             ) : (
               <div className="directory-list">
@@ -217,7 +234,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
               </div>
             )}
 
-            {hasMore && (
+            {!overview && hasMore && (
               <div className="mt-8 text-center">
                 <button onClick={() => changePage((p) => p + 1)}
                   className="min-h-11 px-6 py-2.5 border border-border rounded-xl text-sm text-text-secondary hover:border-gold hover:text-gold transition-colors">
@@ -225,7 +242,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
                 </button>
               </div>
             )}
-            </DirectoryResults>
+            </DirectoryResults>}
           </div>
         </div>
       </div>
@@ -234,7 +251,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
 }
 
 /** A logo stays whole; names and places share the same compact hierarchy in every view. */
-function CompanyIdentity({ company }: { company: Company }) {
+function CompanyIdentity({ company, serviceLabels = [] }: { company: Company; serviceLabels?: string[] }) {
   const locale = useLocale();
   const t = useTranslations("common");
   return <div className="directory-entry-body">
@@ -242,15 +259,16 @@ function CompanyIdentity({ company }: { company: Company }) {
       <h3 className="directory-entry-title" title={company.name}>{company.name}</h3>
       {company.verified && <CheckCircle size={13} aria-label={t("verified")} />}
     </div>
+    {serviceLabels.length > 0 && <p className="directory-company-services" title={serviceLabels.join(" · ")}>{serviceLabels.join(" · ")}</p>}
     {company.city && <p className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={placeDisplay(company, company.city, locale)}>{placeDisplay(company, company.city, locale)}</span></p>}
   </div>;
 }
 
-function CompanyCard({ company }: { company: Company }) {
+function CompanyCard({ company, serviceLabels }: { company: Company; serviceLabels: string[] }) {
   return <article className="browse-card directory-entry directory-company">
     <Link href={`/companies/${company.slug}`} className="directory-entry-link">
       <CompanyLogo src={company.logo_url} name={company.name} background={company.logo_background} className="directory-company-logo" />
-      <CompanyIdentity company={company} />
+      <CompanyIdentity company={company} serviceLabels={serviceLabels} />
     </Link>
   </article>;
 }
