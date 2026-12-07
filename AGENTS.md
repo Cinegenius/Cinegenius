@@ -1,3 +1,9 @@
+## Aktueller Account-/Shots-Anschluss · 7. Dezember 2026 · isoliert vorbereitet
+
+Neue Migration `20261207165918_account_shots_active_bridge.sql` ergänzt den tatsächlich fehlenden `shots_status` auf dem aktuellen Active-/Working-/Restorestand. Bestehende Aufträge werden unter gültiger Lease idempotent gebunden; aktuelle Working-/Receipt-Scrubs, alte OIDs/ACLs/Owner und alle Fristen bleiben erhalten. Vier bestehende Körper additiv geändert, sieben private Funktionen ergänzt; keine Review-/Flag-/Produktionsänderung. Neue Gegenfälle schließen außerdem den Shot-Eigentümerwechsel nach Löschauftrag.
+
+21 neue tatsächliche lokale Account-/Team-/Shots-Workerfälle bestehen. Angrenzende86Fälle zunächst85bestanden/ein fehlendes lokalesPaket; nach belegterAbhängigkeitskorrektur alle5Restoreoperatorfällebestanden (überlappend). Aktueller Katalog lokal rekonstruiert,179bestehendeTabellenmetadaten/288betrachteteFunktionen und vollständigerRollback geprüft; vollständigeHostedACL-/Indexparität nicht behauptet. ESLint bestanden. Gesamtbau und Veröffentlichung liegen nach Integration des persönlichen WEB-Folgepakets bei WEB. Keine neue Geräte-/Anmelde-/Produktionsbedienprüfung. [Vertrag, Umfang und Grenzen](docs/account-shots-active-bridge-20261207.md).
+
 ## Firmenübersicht nach Bereichen · 7. Dezember 2026 · veröffentlicht
 
 Nach Markus’ Collagefreigabe, zusätzlichem Smartphone-Scrollwunsch und direktem „stell dann auch live“ veröffentlicht: Runtime `22079ffc` / Deployment `dpl_6Ab6or2t25hnuS3BLjjZCHxjcrK8`, beide .co-Einstiege am 07.12.2026 um 14:24 Uhr MEZ geprüft. Ausschließlich `/companies`: gefüllte Kategorien, jede Firma einmal in der Übersicht, volle Mehrfachkategorien über bewusste Auswahl, gleich hohe kompakte Logo-Kacheln und horizontal wischbare Smartphone-Reihen. Kategorie/Paging und horizontale Position bleiben beim Profilrückweg erhalten. Originalhintergrund, Logo-Unterlagen und alle vorherigen App-Leisten erhalten.
