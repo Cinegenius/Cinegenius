@@ -1,3 +1,9 @@
+## Firmenübersicht · 7. Dezember 2026
+
+final result: passed
+
+Umgesetzte Kategorie-Kacheln mit der freigegebenen Collage bei390/1440CSSpx visuell verglichen. Original-Logo-Kopien, gleicher Ansichtsmaßstab, ruhiger Hintergrund und 224px-Kacheln; sechs Desktopspalten, zwei mobile Kacheln mit horizontaler Fortsetzung nach Markus’ Zusatzauftrag. Der unabhängig gefundene Positionsverlust beim Profilrückweg ist korrigiert und im abschließenden Komponentenlauf nachgeprüft. Gemeinsamer Seitencontainer und echte Filter bleiben erhalten. Tatsächliche gespeicherte Kategorien und Logo-Unterlagen erklären andere Firmenplätze/Farbfelder als im handverlesenen Entwurf. Keine offenen P0/P1/P2-Designabweichungen im geprüften Websiteumfang; echte Geräte-/VoiceOver-Bedienung separat. 30 Komponenten-Konfigurationen in Chromium/WebKit einschließlich17Sprachen bestanden. [Prüfbericht und Vergleichsbilder](docs/test-reports/company-category-overview-2026-12-07.md).
+
 ## Gemeinsame App-Leisten – Live-Nachprüfung
 
 Vier Live-Browserkonfigurationen in Chromium/WebKit bei320/393px prüfen die tatsächliche gemeinsame Dockfähigkeit,44pxTouchziele, dunkleAppfarben und vorhandene Header-/Profilquellen. Fünf Touchwünsche erreichen den simulierten Nativehandler; nach Markerentfernung gilt die bisherige Bereichsauswahl. Nachladen, Work-Rückkehr und echte Zurück-Navigation geprüft. Die angesehene WebKit393-Aufnahme zeigt den anonymen Analysehinweis über der gescrollten Projektliste; keine vollständige native oder visuelle Produktabnahme daraus. [Veröffentlichung und Prüfgrenzen](docs/app-shared-shell-integration-20261203.md).
