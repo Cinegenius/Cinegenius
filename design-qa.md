@@ -1,3 +1,9 @@
+## Firmenübersicht · abschließende Live-Nachlese
+
+final result: passed
+
+Sechs anonyme Live-Browserkonfigurationen in Chromium/WebKit bei320/393/1280px bestanden. Firmen-Kacheln gleich hoch, nur mobile Reihe horizontal scrollbar, Kameraverleih vollständig einzeilig auch320px, Profile/Zurück erhalten X-Position. Keine Seitenfehler oder Seitenüberläufe. Die enge mobile Typografie wurde nach der ersten Veröffentlichung separat vollständig geprüft und veröffentlicht; Originalbilder/Unterlagen und Desktopdarstellung erhalten. [Release und Prüfgrenzen](docs/test-reports/company-category-overview-2026-12-07.md).
+
 ## Firmenübersicht · 7. Dezember 2026
 
 final result: passed

@@ -1,6 +1,6 @@
-## Firmen-Hauptseite nach Kategorien · 7. Dezember 2026 · Release beauftragt
+## Firmen-Hauptseite nach Kategorien · 7. Dezember 2026 · veröffentlicht
 
-`/companies` erhält gefüllte Bereiche mit kompakten gleich hohen Logo-Kacheln, sechs Desktopspalten und auf Smartphones zwei sichtbaren, horizontal wischbaren Kacheln pro Reihe. Jede Firma erscheint nur einmal in der Übersicht; gezielte Kategorien enthalten weiterhin alle passenden Firmen. „Alle Firmen“, Suche, Filter, Liste/Karte und Rückweg erhalten. Originaler Hintergrund und individuell gewählte Logo-Unterlagen unverändert. 62 Fachfälle und30 Komponenten-Konfigurationen/17Sprachen bestanden. Nach Markus’ „stell dann auch live“ ist die Veröffentlichung beauftragt, noch kein tatsächlicher Live-Nachweis. [Vertrag und Prüfgrenzen](test-reports/company-category-overview-2026-12-07.md).
+`/companies` ist mit Runtime `22079ffc` / Deployment `dpl_6Ab6or2t25hnuS3BLjjZCHxjcrK8` live; beide .co-Einstiege am 07.12.2026 um 14:24 Uhr MEZ geprüft. Gefüllte Bereiche, jede Firma nur einmal in der Übersicht, alle passenden Zuordnungen über gezielte Kategorien. Kompakte gleich hohe Logo-Kacheln; mobil zwei nebeneinander und seitlich wischbar, mit erhaltenem Profilrückweg. Hintergrund, individuelle Logo-Unterlagen, Filter und Liste/Karte erhalten. Vollständiger lokaler/gehosteter Bau, unabhängige Nachlese,14 Live-HTTP-Fälle und sechs anonyme Browserkonfigurationen bestanden. Keine Daten-/Rechte-/Nativeänderung. [Vertrag und genaue Prüfgrenzen](test-reports/company-category-overview-2026-12-07.md).
 
 ## Gemeinsame App-Leisten für Native36 · 7. Dezember 2026 · veröffentlicht
 

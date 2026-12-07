@@ -1,6 +1,6 @@
 # Firmenübersicht nach Bereichen · 7. Dezember 2026
 
-Stand: Umsetzung geprüft; Veröffentlichung nach direktem „stell dann auch live“ beauftragt, tatsächlicher Releasebeleg folgt. Kandidat `06e23f1a` mit Rückwegkorrektur `d6f03681` auf `babcd41c`; aktueller App-Chrome-Stand bleibt enthalten.
+Stand: veröffentlicht und öffentlich geprüft am 07.12.2026 um 14:24 Uhr MEZ. Runtime `22079ffc`, Deployment `dpl_6Ab6or2t25hnuS3BLjjZCHxjcrK8`; Ausgangsstand `babcd41c`, Funktionskorrektur `d6f03681`, rein mobiler Überschriften-Nachfolger `22079ffc`. Vorheriger App-Chrome-Stand erhalten.
 
 ## Verhalten
 
@@ -28,6 +28,16 @@ Finaler `d6f03681` unabhängig mit23 Quellenbindungen geprüft: zwölf Chromium-
 
 ## PostHog
 
-EU-Projekt346367 vor der Änderung gelesen: im Sieben-Tage-Fenster129 erfasste `$pageview`-Ereignisse für `/companies`. Das belegt keine erfolgreichen Such-/Filter- oder privaten Abläufe. Die Verbindung erlaubt die vorhandene Ereignisabfrage, aber nicht das Daten-Schema-Lesen; keine neue Erfassung oder Automation eingerichtet. Ein Nachherabgleich erfolgt erst nach tatsächlicher Veröffentlichung und wird nicht als kausaler Erfolg gewertet.
+EU-Projekt346367 vor der Änderung gelesen: im Sieben-Tage-Fenster129 erfasste `$pageview`-Ereignisse für `/companies`. Das belegt keine erfolgreichen Such-/Filter- oder privaten Abläufe. Die Verbindung erlaubt die vorhandene Ereignisabfrage, aber nicht das Daten-Schema-Lesen; keine neue Erfassung oder Automation eingerichtet. Nach Veröffentlichung erneut gelesen: weiterhin129 erfasste Seitenaufrufe im abgefragten Fenster; kein kausaler Erfolgsnachweis. Originalantwort unter `production/posthog-after.safe.json`.
 
-Alle detaillierten Originale: `/srv/cinegenius/handoffs/20261207-company-category-overview/`. Veröffentlichungsstatus wird ausschließlich aus dem späteren `production/receipt.safe.json` abgeleitet.
+Alle detaillierten Originale: `/srv/cinegenius/handoffs/20261207-company-category-overview/`. Der tatsächliche Veröffentlichungsstatus ist unter `production/receipt.safe.json` gebunden.
+
+## Tatsächliche Veröffentlichung
+
+Erster Release `cbe47955` / `dpl_R4p5tb9sCN2tciyFVwtLv4seg8m9` lief regulär mit Exit0/146.861Sekunden durch.14 HTTP-Fälle und zwei mobile Chromium-Abläufe bestanden. Die visuelle320px-Nachlese zeigte einen unschönen Überschriftenumbruch; ausschließlich zwei mobile Firmen-CSS-Regeln wurden ergänzt. Der erste Desktop-Harness erwartete außerdem irrtümlich genau sechs Firmen, obwohl nur fünf primär Kamera zugeordnet waren. Der korrigierte Check trennt sechs Rasterspalten von höchstens sechs vorhandenen Firmen; keine Änderung von Firmenzuordnungen.
+
+`22079ffc` wurde separat mit sechs lokalen Breiten-Konfigurationen, vollem Next-/TypeScript-Bau und sechs unabhängigen Vorher/Nachher-Konfigurationen nachgeprüft. Alle22 anderen geänderten Quellen und sämtliche Funktionen bleiben identisch zu R2. Finaler regulärer geschützter Release Exit0/114.571Sekunden,3082 unveränderte Eingaben,42 unveränderte Umgebungsmetadaten.14 neue HTTP-Fälle und sechs vollständige Live-Browserkonfigurationen (Chromium/WebKit,320/393/1280px) bestätigen eindeutige Vorschauen, mobile Reihen, horizontale Position nach echtem Profil/Zurück, volle Kategorie, Alle Firmen und geschützten Firmeneinstieg. Keine Seitenfehler. Tatsächliche mobile und Desktopdarstellung visuell nachgelesen. PostHog erneut gelesen; unveränderte oder wenige Ereignisse sind kein Erfolgsnachweis. Beide .co-Einstiege geprüft; .de bleibt ausschließlich Provider-READY-Metadatum.
+
+Endgültiger Beleg `/srv/cinegenius/handoffs/20261207-company-category-overview/production/receipt.safe.json`; ursprüngliche Veröffentlichung samt Harnessgrenze unverändert unter `production-first/`. Keine Datenmigration oder native Installation. Physische Geräte, echte angemeldete Bedienung, Kartenprovider und VoiceOver bleiben separat.
+
+Gezielte Bildnachlese: Im ersten WebKit-Screenshot waren zwei Logos noch nicht geladen. Nach Abwarten sind alle fünf Logos der Kamerareihe in Chromium und WebKit vollständig geladen (positive natürliche Bildgröße); die fertige WebKit-Ansicht wurde visuell geprüft. Belege: `production/logos-settled.safe.json` und `production/webkit-logos-settled.png`. Keine Änderung an Bildquellen oder gewählten Logo-Unterlagen.
