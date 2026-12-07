@@ -15286,7 +15286,16 @@
       "catalog": "Otevřít katalog aplikací",
       "preview": "Zobrazeno {shown} z {total} aplikací"
     },
-    "back": "Zpět"
+    "back": "Zpět",
+    "formatting": {
+      "label": "Formátování textu",
+      "bold": "Tučně",
+      "heading": "Nadpis",
+      "bullets": "Odrážky",
+      "numbered": "Číslovaný seznam",
+      "preview": "Náhled",
+      "help": "Vyberte text, který chcete formátovat. Popis uspořádejte pomocí nadpisů a seznamů."
+    }
   },
   "DirectorySections": {
     "showAll": "Zobrazit vše",

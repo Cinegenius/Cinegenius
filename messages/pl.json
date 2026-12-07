@@ -15286,7 +15286,16 @@
       "catalog": "Przejdź do katalogu aplikacji",
       "preview": "Wyświetlono {shown} z {total} aplikacji"
     },
-    "back": "Wstecz"
+    "back": "Wstecz",
+    "formatting": {
+      "label": "Formatowanie tekstu",
+      "bold": "Pogrubienie",
+      "heading": "Nagłówek",
+      "bullets": "Lista punktowana",
+      "numbered": "Lista numerowana",
+      "preview": "Podgląd",
+      "help": "Zaznacz tekst, aby go sformatować. Uporządkuj opis za pomocą nagłówków i list."
+    }
   },
   "DirectorySections": {
     "showAll": "Zobacz wszystkie",

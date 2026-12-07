@@ -15286,7 +15286,16 @@
       "catalog": "Öppna appkatalogen",
       "preview": "Visar {shown} av {total} appar"
     },
-    "back": "Tillbaka"
+    "back": "Tillbaka",
+    "formatting": {
+      "label": "Formatera text",
+      "bold": "Fetstil",
+      "heading": "Rubrik",
+      "bullets": "Punktlista",
+      "numbered": "Numrerad lista",
+      "preview": "Förhandsvisning",
+      "help": "Markera text för att formatera den. Använd rubriker och listor för att strukturera beskrivningen."
+    }
   },
   "DirectorySections": {
     "showAll": "Visa alla",

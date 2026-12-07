@@ -15286,7 +15286,16 @@
       "catalog": "Zum Appkatalog",
       "preview": "{shown} von {total} Apps in dieser Vorschau"
     },
-    "back": "Zurück"
+    "back": "Zurück",
+    "formatting": {
+      "label": "Text formatieren",
+      "bold": "Fett",
+      "heading": "Überschrift",
+      "bullets": "Aufzählung",
+      "numbered": "Nummerierte Liste",
+      "preview": "Vorschau",
+      "help": "Text markieren und formatieren. Überschriften und Listen gliedern deine Beschreibung."
+    }
   },
   "DirectorySections": {
     "showAll": "Alle ansehen",

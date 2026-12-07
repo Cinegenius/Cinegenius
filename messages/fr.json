@@ -15286,7 +15286,16 @@
       "catalog": "Voir le catalogue d’apps",
       "preview": "{shown} apps affichées sur {total}"
     },
-    "back": "Retour"
+    "back": "Retour",
+    "formatting": {
+      "label": "Mise en forme du texte",
+      "bold": "Gras",
+      "heading": "Titre",
+      "bullets": "Liste à puces",
+      "numbered": "Liste numérotée",
+      "preview": "Aperçu",
+      "help": "Sélectionnez le texte à mettre en forme. Utilisez des titres et des listes pour structurer la description."
+    }
   },
   "DirectorySections": {
     "showAll": "Tout voir",

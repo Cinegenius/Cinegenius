@@ -15286,7 +15286,16 @@
       "catalog": "Naar de appcatalogus",
       "preview": "{shown} van {total} apps weergegeven"
     },
-    "back": "Terug"
+    "back": "Terug",
+    "formatting": {
+      "label": "Tekst opmaken",
+      "bold": "Vet",
+      "heading": "Kop",
+      "bullets": "Opsomming",
+      "numbered": "Genummerde lijst",
+      "preview": "Voorbeeld",
+      "help": "Selecteer tekst om deze op te maken. Gebruik koppen en lijsten om je beschrijving te structureren."
+    }
   },
   "DirectorySections": {
     "showAll": "Alles bekijken",

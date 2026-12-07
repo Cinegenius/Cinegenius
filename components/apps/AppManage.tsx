@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 import {useCallback,useEffect,useState} from 'react';
 import {useAuth} from '@clerk/nextjs';
 import {useLocale,useTranslations} from 'next-intl';
@@ -8,22 +9,23 @@ import {APP_STATES,type CatalogApp} from '@/lib/app-catalog';
 import AppEditor,{appControl} from './AppEditor';
 import AppDetail from './AppDetail';
 import {appCountryOptions} from './AppBrowse';
-export default function AppManage({review=false}:{review?:boolean}){
+export default function AppManage({review=false,initialCreate=false}:{review?:boolean;initialCreate?:boolean}){
  const {userId,sessionId,isLoaded}=useAuth(),t=useTranslations('Apps');
  if(!isLoaded)return <p role="status">{t('loading')}</p>;
- if(!userId)return <Link href={`/sign-in?redirect_url=${encodeURIComponent(review?'/services/apps':'/apps/manage')}`} className="inline-flex min-h-11 text-gold">{t('signIn')}</Link>;
+ if(!userId)return <Link href={`/sign-in?redirect_url=${encodeURIComponent(review?'/services/apps':initialCreate?'/apps/manage?create=1':'/apps/manage')}`} className="inline-flex min-h-11 text-gold">{t('signIn')}</Link>;
  if(!sessionId)return <p role="status">{t('loading')}</p>;
- return <div data-ph-no-capture data-sentry-mask><Workspace key={`${userId}:${sessionId}:${review}`} accountId={userId} review={review}/></div>;
+ return <div data-ph-no-capture data-sentry-mask><Workspace key={`${userId}:${sessionId}:${review}`} accountId={userId} review={review} initialCreate={initialCreate}/></div>;
 }
-function Workspace({accountId,review}:{accountId:string;review:boolean}){
- const t=useTranslations('Apps'),locale=useLocale();
+function Workspace({accountId,review,initialCreate}:{accountId:string;review:boolean;initialCreate:boolean}){
+ const t=useTranslations('Apps'),locale=useLocale(),router=useRouter();
  const [data,setData]=useState<{rows:CatalogApp[];total:number}>({rows:[],total:0}),[error,setError]=useState(''),[loading,setLoading]=useState(true),[attempt,setAttempt]=useState(0);
  const [status,setStatus]=useState(review?'pending':''),[country,setCountry]=useState(''),[query,setQuery]=useState(''),[search,setSearch]=useState(''),[page,setPage]=useState(0);
  const [selected,setSelected]=useState<CatalogApp|null>(null),[editing,setEditing]=useState(false),[notice,setNotice]=useState('');
  const call=useCallback(async(body:Record<string,unknown>)=>{const res=await fetch('/api/apps/manage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,accountId}),cache:'no-store',signal:AbortSignal.timeout(20000)});const json=await res.json();if(!res.ok)throw Object.assign(new Error(json.error||t('errors.unavailable')),{field:json.field});return json;},[accountId,t]);
  useEffect(()=>{let active=true;queueMicrotask(()=>{if(active){setLoading(true);setError('');}});void call({action:review?'reviewList':'mine',status,country,q:search,page}).then(result=>{if(active)setData(result);}).catch(e=>{if(active)setError(e.message);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[call,review,status,country,search,page,attempt]);
- const changed=()=>{setSelected(null);setEditing(false);setAttempt(n=>n+1);};
- if(editing&&!review)return <AppEditor key={selected?.id??'new'} initial={selected} call={call} onBack={()=>{setEditing(false);setSelected(null);}} onSaved={app=>{setNotice(t(`status.${app.status}`));changed();}}/>;
+ const closeEditor=()=>{setSelected(null);setEditing(false);if(initialCreate&&!review)router.replace('/apps/manage');};
+ const changed=()=>{closeEditor();setAttempt(n=>n+1);};
+ if((editing||initialCreate)&&!review)return <AppEditor key={initialCreate?'new':selected?.id??'new'} initial={initialCreate?null:selected} call={call} onBack={closeEditor} onSaved={app=>{setNotice(t(`status.${app.status}`));changed();}}/>;
  if(selected&&review)return <Review key={selected.id} app={selected} call={call} onBack={()=>setSelected(null)} onChanged={changed}/>;
  return <div><div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h1 className="font-display text-3xl font-bold">{review?t('reviewTitle'):t('manage')}</h1><p className="mt-2 text-sm text-text-secondary">{review?t('reviewHelp'):t('freeListing')}</p></div>{!review&&<button type="button" onClick={()=>{setSelected(null);setEditing(true);}} className="min-h-11 rounded-xl bg-gold px-4 py-2 font-semibold text-bg-primary">+ {t('present')}</button>}</div>
   <Link href={review?'/services/admin':'/apps'} className="mb-4 inline-flex min-h-11 text-gold">← {review?t('adminBack'):t('all')}</Link>

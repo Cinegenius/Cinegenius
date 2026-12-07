@@ -15286,7 +15286,16 @@
       "catalog": "Alkalmazáskatalógus megnyitása",
       "preview": "{shown} megjelenítve, összesen {total} alkalmazás"
     },
-    "back": "Vissza"
+    "back": "Vissza",
+    "formatting": {
+      "label": "Szöveg formázása",
+      "bold": "Félkövér",
+      "heading": "Címsor",
+      "bullets": "Felsorolás",
+      "numbered": "Számozott lista",
+      "preview": "Előnézet",
+      "help": "Jelöld ki a formázandó szöveget. Címsorokkal és listákkal tagolhatod a leírást."
+    }
   },
   "DirectorySections": {
     "showAll": "Összes",

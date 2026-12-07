@@ -15286,7 +15286,16 @@
       "catalog": "Vai al catalogo app",
       "preview": "{shown} app mostrate su {total}"
     },
-    "back": "Indietro"
+    "back": "Indietro",
+    "formatting": {
+      "label": "Formatta il testo",
+      "bold": "Grassetto",
+      "heading": "Titolo",
+      "bullets": "Elenco puntato",
+      "numbered": "Elenco numerato",
+      "preview": "Anteprima",
+      "help": "Seleziona il testo da formattare. Usa titoli ed elenchi per organizzare la descrizione."
+    }
   },
   "DirectorySections": {
     "showAll": "Vedi tutti",

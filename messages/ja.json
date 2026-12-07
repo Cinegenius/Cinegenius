@@ -15286,7 +15286,16 @@
       "catalog": "アプリカタログを見る",
       "preview": "{total}件中{shown}件を表示"
     },
-    "back": "戻る"
+    "back": "戻る",
+    "formatting": {
+      "label": "テキストの書式設定",
+      "bold": "太字",
+      "heading": "見出し",
+      "bullets": "箇条書き",
+      "numbered": "番号付きリスト",
+      "preview": "プレビュー",
+      "help": "テキストを選択して書式を設定します。見出しやリストで説明を整理できます。"
+    }
   },
   "DirectorySections": {
     "showAll": "すべて見る",

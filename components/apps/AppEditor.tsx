@@ -4,6 +4,7 @@ import {useLocale,useTranslations} from 'next-intl';
 import {useFormNavigation} from '@/contexts/FormDraftContext';
 import {useFormDraft} from '@/lib/use-form-draft';
 import FormDraftStatus from '@/components/FormDraftStatus';
+import AppDescriptionEditor from './AppDescriptionEditor';
 import BrowseSelect from '@/components/BrowseSelect';
 import MediaImage from '@/components/MediaImage';
 import {APP_CATEGORIES,APP_PLATFORMS,APP_PRICING,emptyAppContent,validateAppContent,appUuid,type AppContent,type CatalogApp} from '@/lib/app-catalog';
@@ -44,7 +45,7 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
    <fieldset disabled={busy} className="grid min-w-0 gap-4 disabled:opacity-70 sm:grid-cols-2"><legend className="sr-only">{t('basics')}</legend>{field('name',100)}{field('publisher',160)}
     <BrowseSelect id="app-category" label={label('category')} value={c.category} options={APP_CATEGORIES.map(value=>({value,label:t(`categories.${value}`)}))} onChange={v=>set('category',v as AppContent['category'])}/>
     <BrowseSelect id="app-publisherCountry" label={label('publisherCountry')} value={c.publisherCountry} options={[{value:'',label:t('choose')},...appCountryOptions(locale)]} onChange={v=>set('publisherCountry',v)}/>
-    <div className="sm:col-span-2">{field('summary',180)}</div><div className="sm:col-span-2">{field('description',6000,true)}</div>{field('website',2000)}
+    <div className="sm:col-span-2">{field('summary',180)}</div><div className="sm:col-span-2"><AppDescriptionEditor value={c.description} onChange={value=>{if(invalid==='description')setInvalid('');set('description',value);}} invalid={invalid==='description'} className={appControl}/></div>{field('website',2000)}
    </fieldset>
    <fieldset disabled={busy} className="min-w-0 space-y-3"><legend className="mb-2 text-lg font-semibold">{label('platforms')}</legend><p className="text-sm text-text-muted">{t('linksHelp')}</p><div className="grid gap-3 sm:grid-cols-2">{APP_PLATFORMS.map(p=><label key={p} className="block text-sm">{t(`platforms.${p}`)}<input type="url" id={`app-links.${p}`} className={`${appControl} mt-1`} value={c.links[p]??''} maxLength={2000} onChange={e=>set('links',{...c.links,[p]:e.target.value})}/></label>)}</div><span id="app-links" tabIndex={-1}/></fieldset>
    <fieldset disabled={busy} className="grid min-w-0 gap-4 sm:grid-cols-2"><legend className="mb-3 text-lg font-semibold">{t('availability')}</legend>

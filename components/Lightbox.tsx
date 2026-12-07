@@ -21,6 +21,7 @@ interface LightboxProps {
   onPrev: () => void;
   onNext: () => void;
   alt?: string;
+  manageFocus?: boolean;
 }
 
 export default function Lightbox({
@@ -30,6 +31,7 @@ export default function Lightbox({
   onPrev,
   onNext,
   alt = "",
+  manageFocus = false,
 }: LightboxProps) {
   const uiText = useTranslations();
 
@@ -43,6 +45,28 @@ export default function Lightbox({
   const dialog = useRef<HTMLDivElement>(null);
   const portalReady = useSyncExternalStore(subscribePortalReadiness, portalClientSnapshot, portalServerSnapshot);
   useNativeAppModalLock(nativeAppearance && portalReady && !!currentImage, dialog, onClose);
+  const hasImage = Boolean(currentImage);
+  useEffect(() => {
+    if (!manageFocus || nativeAppearance || !portalReady || !hasImage || !dialog.current) return;
+    const surface = dialog.current;
+    const previous = document.activeElement;
+    const buttons = () => Array.from(surface.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+    buttons()[0]?.focus({ preventScroll: true });
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || event.defaultPrevented) return;
+      const controls = buttons();
+      if (!controls.length) return;
+      event.preventDefault();
+      const index = controls.indexOf(document.activeElement as HTMLButtonElement);
+      const next = index < 0 ? (event.shiftKey ? controls.length - 1 : 0) : (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+      controls[next].focus({ preventScroll: true });
+    };
+    document.addEventListener('keydown', trap);
+    return () => {
+      document.removeEventListener('keydown', trap);
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, [manageFocus, nativeAppearance, portalReady, hasImage]);
   const handleKey = useCallback(
     (e: KeyboardEvent) => {
       if (e.defaultPrevented) return;

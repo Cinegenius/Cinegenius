@@ -15286,7 +15286,16 @@
       "catalog": "Browse app catalog",
       "preview": "Showing {shown} of {total} apps"
     },
-    "back": "Back"
+    "back": "Back",
+    "formatting": {
+      "label": "Format text",
+      "bold": "Bold",
+      "heading": "Heading",
+      "bullets": "Bulleted list",
+      "numbered": "Numbered list",
+      "preview": "Preview",
+      "help": "Select text to format it. Use headings and lists to structure your description."
+    }
   },
   "DirectorySections": {
     "showAll": "View all",

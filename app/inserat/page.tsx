@@ -1138,6 +1138,16 @@ export default function InseratPage() {
       activeBorder: "border-violet-400",
     },
     {
+      id: "apps",
+      label: uiText("Apps.present"),
+      sub: uiText("Apps.subtitle"),
+      icon: Smartphone,
+      color: "text-gold",
+      border: "border-gold/20 hover:border-gold/60",
+      bg: "bg-gold/5",
+      activeBorder: "border-gold",
+    },
+    {
       id: "tiere",
       label: uiText("Ui.text_707fa8090d84a7"),
       sub: uiText("Ui.text_74736db78e725a"),
@@ -1200,6 +1210,7 @@ export default function InseratPage() {
                   onClick={() => {
                     if (tile.id === "projects") { router.push("/projects/neu"); return; }
                     if (tile.id === "firma") { router.push("/dashboard?tab=firma"); return; }
+                    if (tile.id === "apps") { router.push("/apps/manage?create=1"); return; }
                     setActiveGroup(tile.id);
                   }}
                   className={`group flex items-start gap-4 p-5 rounded-2xl border-2 transition-all text-left ${tile.bg} ${tile.border}`}

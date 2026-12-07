@@ -15286,7 +15286,16 @@
       "catalog": "浏览应用目录",
       "preview": "显示 {total} 个应用中的 {shown} 个"
     },
-    "back": "返回"
+    "back": "返回",
+    "formatting": {
+      "label": "文本格式",
+      "bold": "加粗",
+      "heading": "标题",
+      "bullets": "项目符号列表",
+      "numbered": "编号列表",
+      "preview": "预览",
+      "help": "选中文字即可设置格式。使用标题和列表组织描述。"
+    }
   },
   "DirectorySections": {
     "showAll": "查看全部",

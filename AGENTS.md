@@ -1,3 +1,7 @@
+## App-Präsentation · 7. Dezember 2026 · Freigabe und Veröffentlichungsvorbereitung
+
+Markus hat Variante B mit erhaltener seitlich scrollbarer Bilderreihe freigegeben und „stell live“ beauftragt. Neuer App-Einstieg unter Inserat, anklickbare Großansicht, sicher formatierbare Beschreibungen mit farbigen Abschnitten und sichtbarkeitsgeprüfte Anbieterprofillinks. Bestehende Entwürfe/Medienrechte/Freigaben erhalten; keine Migration oder Kundentextänderung. 65 Fachfälle, 18 Formatfälle und 37 Komponenten-/Sprachkonfigurationen bestanden; vollständiger Next-/TypeScript-Bau mit 3380 unveränderten Eingaben bestanden. Unabhängige Nachlese und tatsächliche Veröffentlichung noch offen. Kein neuer nativer Stand. [Umfang und Prüfgrenzen](docs/test-reports/apps-presentation-2026-12-07.md).
+
 ## Kompakte Angebotskacheln · 6. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „so ist gut“ zur zweiten Collage und „stell auch live ohne zu fragen“ veröffentlicht: Runtime `ea5bbf88` / Deployment `dpl_G8mFot6VyMrUHuCtvHfBXmjKe17g`. Marktplatz und Locations zeigen kompakte, gleich große Desktopkacheln, bis zu sechs ab1200CSSpx und vier ab1000px. Vollständiges Bild oben, Text darunter; weiche Randfüllung aus demselben geladenen Bild ohne Zusatzdownload. Hintergrund, Kategorien, Filter, Bildrechte und originale Fokuswerte erhalten; Apps bleibt bei drei Vorschauen.

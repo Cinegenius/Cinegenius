@@ -15286,7 +15286,16 @@
       "catalog": "Ver catálogo de apps",
       "preview": "Se muestran {shown} de {total} apps"
     },
-    "back": "Volver"
+    "back": "Volver",
+    "formatting": {
+      "label": "Formato de texto",
+      "bold": "Negrita",
+      "heading": "Título",
+      "bullets": "Lista con viñetas",
+      "numbered": "Lista numerada",
+      "preview": "Vista previa",
+      "help": "Selecciona texto para darle formato. Usa títulos y listas para organizar la descripción."
+    }
   },
   "DirectorySections": {
     "showAll": "Ver todo",
