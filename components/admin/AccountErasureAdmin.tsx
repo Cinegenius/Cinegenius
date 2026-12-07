@@ -5,7 +5,7 @@ import {useAuth} from '@clerk/nextjs';
 import {useFormatter,useTranslations} from 'next-intl';
 import type {ErasureState} from '@/lib/account-erasure';
 type Policy={active_cleanup_ready?:boolean;revision:number;enabled:boolean;evidence:string|null;valid_until:string|null;backup_days:number|null;provider_days:number|null;receipt_days:number|null};
-type Row={id:string;owner_id:string;state:ErasureState;revision:number;requested_at:string;response_due_at:string;reason:string|null};
+type Row={id:string;owner_id:string;state:ErasureState;revision:number;requested_at:string;response_due_at:string;reason:string|null;active_removed_at?:string|null;active_notice_at?:string|null};
 type Inventory={schema:string;table:string;matchingRows:number};
 export default function AccountErasureAdmin(){
  const {userId}=useAuth();
@@ -63,12 +63,13 @@ function AccountErasureAdminContent({userId}:{userId:string|null}){
    </form></details>}
   {data&&rows.length===0&&<p>{t('empty')}</p>}
   {rows.map(row=><section key={row.id} className="min-w-0 space-y-3 rounded-xl border border-border p-4 text-sm [overflow-wrap:anywhere]">
-   <p className="font-semibold">{t('states.'+row.state)}</p><p>{t('receipt',{id:row.id})}</p><p>{row.owner_id}</p>
+   <p className="font-semibold">{t(row.active_removed_at&&row.state!=='completed'?'activeDeletedStatus':'states.'+row.state)}</p><p>{t('receipt',{id:row.id})}</p><p>{row.owner_id}</p>
+   {row.active_removed_at&&row.state!=='completed'&&<><p>{t(row.active_notice_at?'activeNoticeSent':'activeNoticePending')}</p><p>{t('closureWaiting')}</p></>}
    <p>{t('deadline',{date:fmt.dateTime(new Date(row.response_due_at),{dateStyle:'medium',timeZone:'Europe/Berlin'})})}</p>
    {row.reason&&<p>{t('reasons.'+(['worker_unavailable','account_data_remaining','legacy_media','schema_changed','provider_review'].includes(row.reason)?row.reason:'worker_unavailable'))}</p>}
    <div className="flex flex-wrap gap-3"><button className="min-h-11 rounded-lg border border-border px-4" onClick={()=>void inspect(row.id)}>{t('inspect')}</button>
     {['pending','needs_review'].includes(row.state)&&<button className="min-h-11 rounded-lg border border-border px-4" disabled={busy} onClick={()=>void submit({action:'retry',id:row.id,revision:row.revision})}>{t('retry')}</button>}</div>
-   {inventory?.id===row.id&&<ul className="list-inside list-disc">{inventory.rows.map(item=><li key={item.schema+'.'+item.table}>{item.schema}.{item.table}: {fmt.number(item.matchingRows)}</li>)}</ul>}
+   {inventory?.id===row.id&&(inventory.rows.length===0?<p role="status">{t('noActiveData')}</p>:<ul className="list-inside list-disc">{inventory.rows.map(item=><li key={item.schema+'.'+item.table}>{item.schema}.{item.table}: {fmt.number(item.matchingRows)}</li>)}</ul>)}
   </section>)}
   {data?.nextCursor&&<button className="min-h-11 rounded-lg border border-border px-4" onClick={()=>void load(data.nextCursor!)}>{t('more')}</button>}
  </main>;

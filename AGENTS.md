@@ -1,3 +1,7 @@
+## Kontolöschung: aktive Bestätigung · 7. Dezember 2026 · vorbereitet
+
+Zum Auftrag „ok dann beende es“: aktive Löschung separat und wahrheitsgemäß bestätigen; finaler Provider-/Backupabschluss bleibt ohne belegte Fristen gesperrt. Versionierter Worker, strenge Bestands-/Leaseprüfung, einmaliger Versand und getrennte Adminstatusanzeige in 17 Sprachen. 54 gezielte Fälle und aktueller 296-Funktionen-Katalog geprüft. Vollständiger Bau/Veröffentlichung folgen separat. [Vertrag und Prüfgrenzen](docs/test-reports/account-active-notice-2026-12-07.md).
+
 ## Kontolöschung · 7. Dezember 2026 · veröffentlicht, aktive Löschung bestätigt
 
 Runtime `55b12326` / Deployment `dpl_GHXAY85qcAodaTjYUBJsjSiR9qnq` nach Markus’ direktem Auftrag veröffentlicht. Regulärer geschützter Bau Exit0/186,376s; 3660 unveränderte Eingaben, 42 unveränderte Umgebungsmetadaten, 22 Live-HTTP-Fälle bestanden. Nachfolger `47df127a` ergänzt ausschließlich die geprüfte SQL-Bereinigung unangenommener aktueller Teameinladungen; keine zweite Websiteveröffentlichung. Bestehender geplanter Worker bestätigt am 07.12.2026 um 17:50:55 UTC aktive Entfernung und Identitätslöschung; separate Clerk-Nachlese um 17:51:26 UTC meldet 404/resource_not_found, aktive Inventur leer.

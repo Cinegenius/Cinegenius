@@ -15017,11 +15017,11 @@
     "policyConfirm": "¿Guardar estas reglas documentadas? La automatización activa realiza eliminaciones irreversibles.",
     "empty": "No hay solicitudes.",
     "deadline": "Responder antes del {date}",
-    "inspect": "Ver datos pendientes",
+    "inspect": "Abrir revisión de datos",
     "retry": "Solicitar otra revisión",
     "more": "Más solicitudes",
     "mailSubject": "Eliminación de tu cuenta CineGenius",
-    "mailActive": "Se han eliminado tus datos activos y tu acceso. Las copias y los datos residuales de los proveedores se gestionan según los plazos revisados. Recibirás otro mensaje después. Usa la referencia para tus consultas.",
+    "mailActive": "Se han eliminado tu acceso y los datos personales activos de tu cuenta. La finalización respecto a las copias de seguridad y los posibles datos restantes en proveedores de servicios sigue en revisión. Este mensaje no confirma la eliminación completa de todas las copias de seguridad. Te informaremos por separado del cierre definitivo. Si tienes preguntas, utiliza el número de referencia.",
     "mailComplete": "El proceso de eliminación ha finalizado conforme a las revisiones y los plazos registrados. Se conservan pruebas limitadas de la gestión y registros de entrega necesarios para sus fines respectivos. Puedes contactarnos en la dirección indicada abajo.",
     "states": {
       "pending": "En cola.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Limpieza activa: {status}",
     "closurePolicyTitle": "Plazos y avisos de finalización",
     "closureUnknown": "La finalización definitiva permanece bloqueada hasta verificar los plazos.",
-    "closureEnabled": "Habilitar la finalización tras los plazos verificados"
+    "closureEnabled": "Habilitar la finalización tras los plazos verificados",
+    "activeDeletedStatus": "Cuenta y datos personales activos eliminados.",
+    "activeNoticeSent": "Confirmación de la eliminación activa enviada.",
+    "activeNoticePending": "Confirmación de la eliminación activa aún no enviada.",
+    "closureWaiting": "Queda pendiente el cierre final de copias de seguridad y proveedores.",
+    "noActiveData": "No se encontraron datos activos de la cuenta pendientes de eliminación. Las copias de seguridad y los proveedores se revisan por separado."
   },
   "WorkTeamFiles": {
     "filesTab": "Archivos",

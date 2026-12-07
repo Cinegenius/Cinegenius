@@ -1,5 +1,9 @@
 ## Kontolöschung · 7. Dezember 2026 · aktive Entfernung abgeschlossen, Providerabschluss offen
 
+## Kontolöschung: aktive Bestätigung · 7. Dezember 2026 · vorbereitet
+
+Zum Auftrag „ok dann beende es“: aktive Löschung separat und wahrheitsgemäß bestätigen; finaler Provider-/Backupabschluss bleibt ohne belegte Fristen gesperrt. Versionierter Worker, strenge Bestands-/Leaseprüfung, einmaliger Versand und getrennte Adminstatusanzeige in 17 Sprachen. 54 gezielte Fälle und aktueller 296-Funktionen-Katalog geprüft. Vollständiger Bau/Veröffentlichung folgen separat. [Vertrag und Prüfgrenzen](test-reports/account-active-notice-2026-12-07.md).
+
 Der beauftragte bestehende Account wurde nach veröffentlichtem Worker-/SQL-Fix durch den regulären geplanten Löschlauf am7.Dezember17:50:55UTC aktiv entfernt. Leere aktive Inventur und separate Clerk404 bestätigt. Vereinbarte23 Serviceangebote,13 Organisationen und44 übertragene Beiträge bleiben;57 fremde Beiträge unverändert. Kein weiterer Nutzerauftrag zur bereits autorisierten Löschung nötig. Endgültiger Provider-/Backupabschluss bleibt wegen fehlender Abschlussfristen offen; bestehende private Lösch-/Restorejournale erhalten. Keine erneute Löschung oder Wiederholung bereits angewendeter Migrationen. [Belege und verbleibende Grenze](test-reports/account-erasure-repair-2026-12-07.md).
 
 ## Firmenkategorien · 7. Dezember 2026 · Prüfung abgeschlossen, zwei Cateringkorrekturen live

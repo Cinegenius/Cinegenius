@@ -1,5 +1,11 @@
 ## Gemeinsame Kontolöschung · 7. Dezember 2026 · Server veröffentlicht
 
+## Kontolöschung: aktive Bestätigung · 7. Dezember 2026 · vorbereitet
+
+Zum Auftrag „ok dann beende es“: aktive Löschung separat und wahrheitsgemäß bestätigen; finaler Provider-/Backupabschluss bleibt ohne belegte Fristen gesperrt. Versionierter Worker, strenge Bestands-/Leaseprüfung, einmaliger Versand und getrennte Adminstatusanzeige in 17 Sprachen. 54 gezielte Fälle und aktueller 296-Funktionen-Katalog geprüft. Vollständiger Bau/Veröffentlichung folgen separat. [Vertrag und Prüfgrenzen](test-reports/account-active-notice-2026-12-07.md).
+
+Keine native Quell-/Geräteänderung; betrifft den gemeinsamen Löschdienst und die Web-Adminanzeige.
+
 Gemeinsamer Serververtrag mit Runtime `55b12326` / Deployment `dpl_GHXAY85qcAodaTjYUBJsjSiR9qnq` und geprüftem SQL-Nachfolger `47df127a` aktiv. Shots-/Teamdateiphasen und persönliche Nachrichten-/Dateibereinigung bleiben gebunden; unangenommene aktuelle Teameinladungen werden unter gültiger Lösch-Lease entfernt, fremde Inhalte geschützt. Das beauftragte bestehende Konto ist am7.Dezember17:50:55UTC aktiv entfernt und die Identitätslöschung separat bestätigt. Vereinbarte Service-/Organisationsinhalte bleiben erhalten. Endgültiger Provider-/Backupabschluss bleibt offen; keine vollständig aus allen Sicherungen gelöschte Identität behaupten. Keine neue native Quelle, Installation oder physische App-Bedienprüfung; Web-/SQL-Prüfungen ersetzen diese nicht. [Serverbelege und genaue Grenzen](test-reports/account-erasure-repair-2026-12-07.md).
 
 ## Native 1.0(32) · 6. Dezember 2026 · installiert und gestartet, Bedienprüfung offen

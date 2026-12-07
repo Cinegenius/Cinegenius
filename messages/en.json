@@ -15017,11 +15017,11 @@
     "policyConfirm": "Save these documented rules? Enabled automation performs irreversible deletions.",
     "empty": "No deletion requests.",
     "deadline": "Reply due by {date}",
-    "inspect": "View outstanding data",
+    "inspect": "Open data review",
     "retry": "Request another check",
     "more": "More requests",
     "mailSubject": "Your CineGenius account deletion",
-    "mailActive": "Your active account data and login have been deleted. Backups and residual provider data are handled under the reviewed retention periods. You will receive another message afterwards. Please use the reference for questions.",
+    "mailActive": "Your login and active personal account data have been deleted. Completion for backups and any remaining data held by service providers is still under review. This message does not confirm complete deletion from all backups. We will notify you separately about final completion. Please use the reference number if you have questions.",
     "mailComplete": "Your deletion process is complete according to the recorded checks and retention periods. Limited processing evidence and necessary delivery records remain for their respective purposes. Contact us at the address below if you have questions.",
     "states": {
       "pending": "Queued for processing.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Active cleanup: {status}",
     "closurePolicyTitle": "Retention periods and completion notices",
     "closureUnknown": "Final completion remains blocked until the periods are verified.",
-    "closureEnabled": "Enable completion after verified periods"
+    "closureEnabled": "Enable completion after verified periods",
+    "activeDeletedStatus": "Account and active personal data deleted.",
+    "activeNoticeSent": "Confirmation of active deletion sent.",
+    "activeNoticePending": "Confirmation of active deletion not yet sent.",
+    "closureWaiting": "Final closure for backups and service providers is pending.",
+    "noActiveData": "No outstanding active account data found. Backups and service providers are reviewed separately."
   },
   "WorkTeamFiles": {
     "filesTab": "Files",

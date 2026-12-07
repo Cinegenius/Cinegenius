@@ -15017,11 +15017,11 @@
     "policyConfirm": "Zapisać udokumentowane zasady? Aktywna automatyzacja wykonuje nieodwracalne usunięcia.",
     "empty": "Brak wniosków.",
     "deadline": "Odpowiedź najpóźniej {date}",
-    "inspect": "Pokaż pozostałe dane",
+    "inspect": "Otwórz kontrolę danych",
     "retry": "Poproś o ponowną kontrolę",
     "more": "Więcej wniosków",
     "mailSubject": "Usunięcie konta CineGenius",
-    "mailActive": "Twoje aktywne dane konta i dostęp zostały usunięte. Kopie zapasowe i pozostałe dane dostawców są obsługiwane zgodnie ze sprawdzonymi terminami. Potem otrzymasz kolejną wiadomość. W pytaniach podaj numer sprawy.",
+    "mailActive": "Dostęp do konta i aktywne dane osobowe konta zostały usunięte. Zakończenie usuwania kopii zapasowych i ewentualnych pozostałych danych u usługodawców jest nadal sprawdzane. Ta wiadomość nie potwierdza całkowitego usunięcia ze wszystkich kopii zapasowych. O ostatecznym zakończeniu poinformujemy osobno. W razie pytań podaj numer sprawy.",
     "mailComplete": "Proces usunięcia zakończono zgodnie z zapisanymi kontrolami i terminami. Ograniczone dowody przetwarzania i niezbędne potwierdzenia dostarczenia pozostają do swoich celów. W razie pytań napisz na adres poniżej.",
     "states": {
       "pending": "Oczekuje na przetworzenie.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Aktywne czyszczenie: {status}",
     "closurePolicyTitle": "Okresy przechowywania i powiadomienia o zakończeniu",
     "closureUnknown": "Ostateczne zakończenie jest zablokowane do czasu weryfikacji okresów.",
-    "closureEnabled": "Zezwól na zakończenie po zweryfikowanych okresach"
+    "closureEnabled": "Zezwól na zakończenie po zweryfikowanych okresach",
+    "activeDeletedStatus": "Konto i aktywne dane osobowe usunięte.",
+    "activeNoticeSent": "Potwierdzenie usunięcia aktywnych danych wysłane.",
+    "activeNoticePending": "Potwierdzenie usunięcia aktywnych danych jeszcze niewysłane.",
+    "closureWaiting": "Ostateczne zamknięcie dotyczące kopii zapasowych i usługodawców pozostaje w toku.",
+    "noActiveData": "Nie znaleziono pozostałych aktywnych danych konta. Kopie zapasowe i usługodawcy są sprawdzani osobno."
   },
   "WorkTeamFiles": {
     "filesTab": "Pliki",

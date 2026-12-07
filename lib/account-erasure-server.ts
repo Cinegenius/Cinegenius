@@ -68,11 +68,11 @@ export async function runAccountErasure(id?: string) {
     await clearSetupReminders(claim.ownerId);
     await eraseCountryAdminAccount(claim.ownerId);
     if(claim.state==='waiting') {
-      const notice=await rpc('notice');
+      const notice=await rpc('notice',{activeNoticeVersion:2});
       if(notice?.review)return review(notice.review);
       if(notice?.ready!==true)throw new ErasureError();
       await sendErasureNotice(claim.id,notice);
-      const result=await rpc('notice_sent',{kind:notice.kind});
+      const result=await rpc('notice_sent',{kind:notice.kind,activeNoticeVersion:2});
       if(!['waiting','completed'].includes(result?.state))throw new ErasureError();
       return {status:result.state};
     }

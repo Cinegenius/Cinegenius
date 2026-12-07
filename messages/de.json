@@ -15017,11 +15017,11 @@
     "policyConfirm": "Diese belegten Regeln speichern? Eine aktivierte Automatik führt unwiderrufliche Löschungen aus.",
     "empty": "Keine Löschanfragen vorhanden.",
     "deadline": "Antwort spätestens bis {date}",
-    "inspect": "Offene Daten anzeigen",
+    "inspect": "Datenprüfung öffnen",
     "retry": "Erneut prüfen lassen",
     "more": "Weitere Anfragen",
     "mailSubject": "Deine Kontolöschung bei CineGenius",
-    "mailActive": "Deine aktiven Kontodaten und dein Login wurden gelöscht. Sicherungen und Restbestände bei Diensten werden nach den geprüften Fristen abgewickelt. Du erhältst anschließend eine weitere Nachricht. Bei Rückfragen nutze bitte die Vorgangsnummer.",
+    "mailActive": "Dein Login und deine aktiven persönlichen Kontodaten wurden gelöscht. Der Abschluss für Sicherungskopien und mögliche Restbestände bei Dienstleistern wird noch geprüft. Diese Nachricht bestätigt noch keine vollständige Löschung aus allen Sicherungen. Über den endgültigen Abschluss informieren wir dich gesondert. Bei Rückfragen nutze bitte die Vorgangsnummer.",
     "mailComplete": "Dein Löschvorgang ist nach den hinterlegten Prüfungen und Fristen abgeschlossen. Ein begrenzter Nachweis über die Bearbeitung sowie erforderliche Zustellnachweise bleiben für ihre jeweiligen Zwecke erhalten. Bei Rückfragen erreichst du uns unter der untenstehenden Adresse.",
     "states": {
       "pending": "Zur Bearbeitung vorgemerkt.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Aktive Bereinigung: {status}",
     "closurePolicyTitle": "Fristen und Abschlussmeldungen",
     "closureUnknown": "Ohne bestätigte Fristen bleibt der endgültige Abschluss gesperrt.",
-    "closureEnabled": "Abschluss nach geprüften Fristen freigeben"
+    "closureEnabled": "Abschluss nach geprüften Fristen freigeben",
+    "activeDeletedStatus": "Konto und aktive persönliche Daten gelöscht.",
+    "activeNoticeSent": "Bestätigung der aktiven Löschung versendet.",
+    "activeNoticePending": "Bestätigung der aktiven Löschung noch nicht versendet.",
+    "closureWaiting": "Endgültiger Abschluss für Sicherungen und Dienstleister ausstehend.",
+    "noActiveData": "Keine offenen aktiven Kontodaten gefunden. Die Prüfung von Sicherungen und Dienstleistern erfolgt gesondert."
   },
   "WorkTeamFiles": {
     "filesTab": "Dateien",

@@ -1,5 +1,9 @@
 ## Kontolöschung und Catering-Nachpflege · 7. Dezember 2026
 
+## Kontolöschung: aktive Bestätigung · 7. Dezember 2026 · vorbereitet
+
+Zum Auftrag „ok dann beende es“: aktive Löschung separat und wahrheitsgemäß bestätigen; finaler Provider-/Backupabschluss bleibt ohne belegte Fristen gesperrt. Versionierter Worker, strenge Bestands-/Leaseprüfung, einmaliger Versand und getrennte Adminstatusanzeige in 17 Sprachen. 54 gezielte Fälle und aktueller 296-Funktionen-Katalog geprüft. Vollständiger Bau/Veröffentlichung folgen separat. [Vertrag und Prüfgrenzen](test-reports/account-active-notice-2026-12-07.md).
+
 Kontolöschung veröffentlicht mit Runtime `55b12326` / Deployment `dpl_GHXAY85qcAodaTjYUBJsjSiR9qnq`, ergänzende geprüfte SQL-Migration aus `47df127a` angewendet. Bestehender Worker hat das beauftragte Konto am 7. Dezember um17:50:55UTC aktiv entfernt; persönliche Inventur leer, Anmeldekonto separat mit404 nachgeprüft.23 Serviceangebote,13 Organisationen,44 übertragene Beiträge und57 unveränderte Beiträge anderer Autoren bleiben erhalten. Provider-/Backupabschluss weiter offen, kein endgültiger Abschluss behauptet. Vollständige lokale/gehostete Bauten,22 Live-HTTP-Fälle und separate aktuelle Worker-/SQL-/Nachlesefälle bestanden. Keine neue native Installation. [Betrieb und Grenzen](test-reports/account-erasure-repair-2026-12-07.md).
 
 Alle89 veröffentlichten Firmen werden in API/Verzeichnisdaten ausgeliefert. Die falsche bzw. fehlende Kategorie bei „Catering Ö wie Knödel“ und „Selektion Catering“ ist live korrigiert; elf Firmen im Cateringfilter, sechs Vorschauen. Übrige87 Firmen und andere Felder unverändert. Anonyme Desktop-/Mobilbedienung mit geladenen Logos, Profil und Zurück geprüft. Weitere mögliche Kategorielücken dokumentiert, nicht automatisch umklassifiziert. [Firmenaudit](test-reports/company-catering-audit-2026-12-07.md).

@@ -15017,11 +15017,11 @@
     "policyConfirm": "Uložit tato doložená pravidla? Aktivní automatizace provádí nevratné mazání.",
     "empty": "Žádné žádosti.",
     "deadline": "Odpověď nejpozději {date}",
-    "inspect": "Zobrazit zbývající údaje",
+    "inspect": "Otevřít kontrolu údajů",
     "retry": "Požádat o novou kontrolu",
     "more": "Další žádosti",
     "mailSubject": "Smazání vašeho účtu CineGenius",
-    "mailActive": "Vaše aktivní údaje a přihlášení byly smazány. Zálohy a zbývající údaje dodavatelů se zpracují podle ověřených lhůt. Poté obdržíte další zprávu. Při dotazech použijte číslo žádosti.",
+    "mailActive": "Přístup k účtu a aktivní osobní údaje účtu byly smazány. Dokončení odstranění ze záloh a případných zbývajících údajů u poskytovatelů služeb se ještě ověřuje. Tato zpráva nepotvrzuje úplné smazání ze všech záloh. O konečném dokončení vás budeme informovat zvlášť. V případě dotazů uveďte číslo případu.",
     "mailComplete": "Proces smazání je dokončen podle zaznamenaných kontrol a lhůt. Omezené doklady o zpracování a potřebné záznamy o doručení zůstávají pro své účely zachovány. S dotazy se obraťte na adresu níže.",
     "states": {
       "pending": "Čeká na zpracování.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Aktivní čištění: {status}",
     "closurePolicyTitle": "Lhůty a oznámení o dokončení",
     "closureUnknown": "Konečné dokončení zůstává blokováno, dokud nejsou lhůty ověřeny.",
-    "closureEnabled": "Povolit dokončení po ověřených lhůtách"
+    "closureEnabled": "Povolit dokončení po ověřených lhůtách",
+    "activeDeletedStatus": "Účet a aktivní osobní údaje smazány.",
+    "activeNoticeSent": "Potvrzení smazání aktivních údajů odesláno.",
+    "activeNoticePending": "Potvrzení smazání aktivních údajů ještě nebylo odesláno.",
+    "closureWaiting": "Konečné uzavření pro zálohy a poskytovatele služeb čeká na dokončení.",
+    "noActiveData": "Nebyly nalezeny žádné zbývající aktivní údaje účtu. Zálohy a poskytovatelé se ověřují zvlášť."
   },
   "WorkTeamFiles": {
     "filesTab": "Soubory",

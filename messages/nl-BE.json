@@ -15017,11 +15017,11 @@
     "policyConfirm": "Deze onderbouwde regels opslaan? Actieve automatisering voert onomkeerbare verwijderingen uit.",
     "empty": "Geen verzoeken.",
     "deadline": "Antwoord uiterlijk op {date}",
-    "inspect": "Openstaande gegevens bekijken",
+    "inspect": "Gegevenscontrole openen",
     "retry": "Opnieuw laten controleren",
     "more": "Meer verzoeken",
     "mailSubject": "Verwijdering van je CineGenius-account",
-    "mailActive": "Je actieve accountgegevens en toegang zijn verwijderd. Back-ups en resterende gegevens bij leveranciers worden volgens gecontroleerde termijnen afgehandeld. Daarna ontvang je nog een bericht. Gebruik de referentie bij vragen.",
+    "mailActive": "Je toegang en de actieve persoonlijke gegevens van je account zijn verwijderd. De afronding voor back-ups en eventuele resterende gegevens bij dienstverleners wordt nog gecontroleerd. Dit bericht bevestigt geen volledige verwijdering uit alle back-ups. We informeren je afzonderlijk over de definitieve afronding. Vermeld bij vragen het referentienummer.",
     "mailComplete": "Je verwijderingsproces is afgerond volgens de vastgelegde controles en termijnen. Beperkt verwerkingsbewijs en noodzakelijke aflevergegevens blijven voor hun eigen doelen bewaard. Neem bij vragen contact op via het onderstaande adres.",
     "states": {
       "pending": "In de wachtrij.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Actieve opschoning: {status}",
     "closurePolicyTitle": "Bewaartermijnen en afrondingsberichten",
     "closureUnknown": "Definitieve afronding blijft geblokkeerd totdat de termijnen zijn gecontroleerd.",
-    "closureEnabled": "Afronding na gecontroleerde termijnen toestaan"
+    "closureEnabled": "Afronding na gecontroleerde termijnen toestaan",
+    "activeDeletedStatus": "Account en actieve persoonlijke gegevens verwijderd.",
+    "activeNoticeSent": "Bevestiging van de actieve verwijdering verzonden.",
+    "activeNoticePending": "Bevestiging van de actieve verwijdering nog niet verzonden.",
+    "closureWaiting": "De definitieve afhandeling van back-ups en dienstverleners staat nog open.",
+    "noActiveData": "Geen resterende actieve accountgegevens gevonden. Back-ups en dienstverleners worden afzonderlijk gecontroleerd."
   },
   "WorkTeamFiles": {
     "filesTab": "Bestanden",

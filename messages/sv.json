@@ -15017,11 +15017,11 @@
     "policyConfirm": "Spara dessa dokumenterade regler? Aktiverad automatik utför oåterkalleliga raderingar.",
     "empty": "Inga begäranden.",
     "deadline": "Svar senast {date}",
-    "inspect": "Visa kvarstående uppgifter",
+    "inspect": "Öppna datagranskning",
     "retry": "Begär ny granskning",
     "more": "Fler begäranden",
     "mailSubject": "Radering av ditt CineGenius-konto",
-    "mailActive": "Dina aktiva kontouppgifter och din inloggning har raderats. Säkerhetskopior och kvarvarande leverantörsdata hanteras enligt granskade tider. Du får ett nytt meddelande efteråt. Ange referensen vid frågor.",
+    "mailActive": "Din inloggning och dina aktiva personuppgifter i kontot har raderats. Slutförandet för säkerhetskopior och eventuella kvarvarande uppgifter hos tjänsteleverantörer granskas fortfarande. Detta meddelande bekräftar inte fullständig radering ur alla säkerhetskopior. Vi informerar dig separat när ärendet är slutligt klart. Ange ärendenumret om du har frågor.",
     "mailComplete": "Raderingsprocessen är avslutad enligt registrerade kontroller och tider. Begränsade behandlingsbevis och nödvändiga leveransuppgifter behålls för sina respektive ändamål. Kontakta oss på adressen nedan vid frågor.",
     "states": {
       "pending": "Väntar på hantering.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Aktiv rensning: {status}",
     "closurePolicyTitle": "Lagringstider och slutmeddelanden",
     "closureUnknown": "Slutförande förblir spärrat tills tiderna har verifierats.",
-    "closureEnabled": "Tillåt slutförande efter verifierade tider"
+    "closureEnabled": "Tillåt slutförande efter verifierade tider",
+    "activeDeletedStatus": "Kontot och aktiva personuppgifter har raderats.",
+    "activeNoticeSent": "Bekräftelse på aktiv radering har skickats.",
+    "activeNoticePending": "Bekräftelse på aktiv radering har ännu inte skickats.",
+    "closureWaiting": "Slutligt avslut för säkerhetskopior och tjänsteleverantörer återstår.",
+    "noActiveData": "Inga kvarvarande aktiva kontouppgifter hittades. Säkerhetskopior och tjänsteleverantörer granskas separat."
   },
   "WorkTeamFiles": {
     "filesTab": "Filer",

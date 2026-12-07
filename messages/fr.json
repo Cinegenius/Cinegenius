@@ -15017,11 +15017,11 @@
     "policyConfirm": "Enregistrer ces règles documentées ? L’automatisation activée effectue des suppressions irréversibles.",
     "empty": "Aucune demande.",
     "deadline": "Réponse attendue avant le {date}",
-    "inspect": "Voir les données restantes",
+    "inspect": "Ouvrir la vérification des données",
     "retry": "Demander un nouvel examen",
     "more": "Autres demandes",
     "mailSubject": "Suppression de votre compte CineGenius",
-    "mailActive": "Vos données actives et votre accès ont été supprimés. Les sauvegardes et données résiduelles des prestataires sont traitées selon les délais vérifiés. Vous recevrez ensuite un autre message. Utilisez la référence pour toute question.",
+    "mailActive": "Ton accès et les données personnelles actives de ton compte ont été supprimés. La finalisation concernant les sauvegardes et les éventuelles données restantes chez les prestataires est encore en cours de vérification. Ce message ne confirme pas une suppression complète de toutes les sauvegardes. Nous t’informerons séparément de la clôture définitive. Pour toute question, indique le numéro de référence.",
     "mailComplete": "La procédure est terminée selon les contrôles et délais enregistrés. Des preuves limitées du traitement et les justificatifs de livraison nécessaires restent conservés pour leurs finalités respectives. Contactez-nous à l’adresse ci-dessous pour toute question.",
     "states": {
       "pending": "En attente de traitement.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Nettoyage actif : {status}",
     "closurePolicyTitle": "Délais de conservation et avis de clôture",
     "closureUnknown": "La clôture définitive reste bloquée tant que les délais ne sont pas vérifiés.",
-    "closureEnabled": "Autoriser la clôture après les délais vérifiés"
+    "closureEnabled": "Autoriser la clôture après les délais vérifiés",
+    "activeDeletedStatus": "Compte et données personnelles actives supprimés.",
+    "activeNoticeSent": "Confirmation de la suppression active envoyée.",
+    "activeNoticePending": "Confirmation de la suppression active pas encore envoyée.",
+    "closureWaiting": "La clôture finale pour les sauvegardes et les prestataires reste en attente.",
+    "noActiveData": "Aucune donnée active du compte restant à supprimer. Les sauvegardes et les prestataires sont vérifiés séparément."
   },
   "WorkTeamFiles": {
     "filesTab": "Fichiers",

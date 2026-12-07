@@ -15017,11 +15017,11 @@
     "policyConfirm": "保存这些有凭据的规则？启用的自动处理将执行不可逆的删除。",
     "empty": "暂无删除请求。",
     "deadline": "最迟回复日期：{date}",
-    "inspect": "查看剩余数据",
+    "inspect": "打开数据核查",
     "retry": "申请重新检查",
     "more": "更多请求",
     "mailSubject": "你的 CineGenius 账户删除请求",
-    "mailActive": "你的现用账户数据和登录信息已删除。备份及服务商处的剩余数据将按已审核期限处理。之后你会收到另一封邮件。如有疑问，请提供请求编号。",
+    "mailActive": "你的登录权限及账户中的现用个人数据已删除。备份和服务提供商可能保留的数据仍在核查中。本通知不代表所有备份中的数据均已彻底删除。最终完成后，我们会另行通知。如有疑问，请提供参考编号。",
     "mailComplete": "依据记录的检查及期限，你的删除流程已完成。有限的处理凭证及必要的邮件送达记录将按各自用途保留。如有疑问，请通过下方地址联系我们。",
     "states": {
       "pending": "等待处理。",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "主动清理：{status}",
     "closurePolicyTitle": "保留期限和完成通知",
     "closureUnknown": "期限核实之前，不允许最终完成。",
-    "closureEnabled": "允许在核实的期限结束后完成"
+    "closureEnabled": "允许在核实的期限结束后完成",
+    "activeDeletedStatus": "账户及现用个人数据已删除。",
+    "activeNoticeSent": "现用数据删除确认已发送。",
+    "activeNoticePending": "现用数据删除确认尚未发送。",
+    "closureWaiting": "备份和服务提供商相关的最终处理尚未完成。",
+    "noActiveData": "未发现待删除的现用账户数据。备份和服务提供商的数据会另行核查。"
   },
   "WorkTeamFiles": {
     "filesTab": "文件",

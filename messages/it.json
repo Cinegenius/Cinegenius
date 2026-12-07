@@ -15017,11 +15017,11 @@
     "policyConfirm": "Salvare queste regole documentate? L’automazione attiva esegue eliminazioni irreversibili.",
     "empty": "Nessuna richiesta.",
     "deadline": "Risposta entro il {date}",
-    "inspect": "Mostra dati in sospeso",
+    "inspect": "Apri verifica dei dati",
     "retry": "Richiedi nuova verifica",
     "more": "Altre richieste",
     "mailSubject": "Eliminazione del tuo account CineGenius",
-    "mailActive": "I dati attivi e l’accesso sono stati eliminati. Backup e dati residui dei fornitori vengono gestiti secondo i termini verificati. Riceverai un altro messaggio. Per domande usa il riferimento.",
+    "mailActive": "Il tuo accesso e i dati personali attivi del tuo account sono stati eliminati. La conclusione per i backup e gli eventuali dati residui presso i fornitori è ancora in verifica. Questo messaggio non conferma la cancellazione completa da tutti i backup. Ti informeremo separatamente della conclusione definitiva. Per domande, indica il numero di riferimento.",
     "mailComplete": "La procedura è conclusa secondo le verifiche e i termini registrati. Restano prove limitate dell’elaborazione e registrazioni di consegna necessarie per i rispettivi scopi. Per domande contattaci all’indirizzo seguente.",
     "states": {
       "pending": "In attesa di elaborazione.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Pulizia attiva: {status}",
     "closurePolicyTitle": "Tempi di conservazione e avvisi di completamento",
     "closureUnknown": "Il completamento definitivo resta bloccato finché i tempi non sono verificati.",
-    "closureEnabled": "Abilita il completamento dopo i tempi verificati"
+    "closureEnabled": "Abilita il completamento dopo i tempi verificati",
+    "activeDeletedStatus": "Account e dati personali attivi eliminati.",
+    "activeNoticeSent": "Conferma della cancellazione attiva inviata.",
+    "activeNoticePending": "Conferma della cancellazione attiva non ancora inviata.",
+    "closureWaiting": "La chiusura finale per backup e fornitori è ancora in sospeso.",
+    "noActiveData": "Nessun dato attivo dell’account ancora da eliminare. Backup e fornitori vengono verificati separatamente."
   },
   "WorkTeamFiles": {
     "filesTab": "File",

@@ -15017,11 +15017,11 @@
     "policyConfirm": "Guardar estas regras documentadas? A automatização ativa efetua eliminações irreversíveis.",
     "empty": "Sem pedidos.",
     "deadline": "Responder até {date}",
-    "inspect": "Ver dados pendentes",
+    "inspect": "Abrir análise de dados",
     "retry": "Pedir nova verificação",
     "more": "Mais pedidos",
     "mailSubject": "Eliminação da tua conta CineGenius",
-    "mailActive": "Os teus dados ativos e o acesso foram eliminados. As cópias e os dados residuais dos fornecedores são tratados segundo os prazos verificados. Receberás outra mensagem depois. Usa a referência nas questões.",
+    "mailActive": "O teu acesso e os dados pessoais ativos da tua conta foram eliminados. A conclusão relativa às cópias de segurança e a eventuais dados restantes nos prestadores de serviços ainda está em análise. Esta mensagem não confirma a eliminação completa de todas as cópias de segurança. Informaremos separadamente sobre a conclusão definitiva. Em caso de dúvida, indica o número de referência.",
     "mailComplete": "O processo de eliminação terminou segundo as verificações e os prazos registados. Provas limitadas do tratamento e registos de entrega necessários permanecem para as respetivas finalidades. Contacta-nos pelo endereço abaixo se tiveres questões.",
     "states": {
       "pending": "Em fila de processamento.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Limpeza ativa: {status}",
     "closurePolicyTitle": "Prazos de conservação e avisos de conclusão",
     "closureUnknown": "A conclusão definitiva permanece bloqueada até os prazos serem verificados.",
-    "closureEnabled": "Permitir a conclusão após os prazos verificados"
+    "closureEnabled": "Permitir a conclusão após os prazos verificados",
+    "activeDeletedStatus": "Conta e dados pessoais ativos eliminados.",
+    "activeNoticeSent": "Confirmação da eliminação ativa enviada.",
+    "activeNoticePending": "Confirmação da eliminação ativa ainda não enviada.",
+    "closureWaiting": "O encerramento final relativo às cópias de segurança e aos fornecedores está pendente.",
+    "noActiveData": "Não foram encontrados dados ativos da conta por eliminar. As cópias de segurança e os prestadores são analisados separadamente."
   },
   "WorkTeamFiles": {
     "filesTab": "Ficheiros",

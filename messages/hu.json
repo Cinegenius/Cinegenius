@@ -15017,11 +15017,11 @@
     "policyConfirm": "Mented ezeket az igazolt szabályokat? Az aktív automatizálás visszafordíthatatlan törléseket végez.",
     "empty": "Nincsenek kérelmek.",
     "deadline": "Válasz határideje: {date}",
-    "inspect": "Fennmaradó adatok",
+    "inspect": "Adatellenőrzés megnyitása",
     "retry": "Új ellenőrzés kérése",
     "more": "További kérelmek",
     "mailSubject": "CineGenius-fiókod törlése",
-    "mailActive": "Aktív fiókadataidat és belépésedet töröltük. A mentések és szolgáltatói maradványadatok kezelése az ellenőrzött határidők szerint történik. Ezután új üzenetet kapsz. Kérdés esetén hivatkozz az ügyszámra.",
+    "mailActive": "A bejelentkezési hozzáférésedet és a fiókod aktív személyes adatait töröltük. A biztonsági másolatok és a szolgáltatóknál esetleg megmaradt adatok végleges törlésének ellenőrzése még folyamatban van. Ez az üzenet nem igazolja az összes biztonsági másolatból való teljes törlést. A végleges lezárásról külön értesítünk. Kérdés esetén hivatkozz az ügyszámra.",
     "mailComplete": "A törlési folyamat a rögzített ellenőrzések és határidők szerint lezárult. Korlátozott feldolgozási bizonyítékok és szükséges kézbesítési adatok a saját céljukra megmaradnak. Kérdés esetén írj az alábbi címre.",
     "states": {
       "pending": "Feldolgozásra vár.",
@@ -15044,7 +15044,12 @@
     "activeCleanupStatus": "Aktív tisztítás: {status}",
     "closurePolicyTitle": "Megőrzési idők és befejezési értesítések",
     "closureUnknown": "A végleges lezárás az időtartamok ellenőrzéséig le van tiltva.",
-    "closureEnabled": "Lezárás engedélyezése az ellenőrzött időtartamok után"
+    "closureEnabled": "Lezárás engedélyezése az ellenőrzött időtartamok után",
+    "activeDeletedStatus": "A fiók és az aktív személyes adatok törölve.",
+    "activeNoticeSent": "Az aktív adatok törléséről szóló visszaigazolás elküldve.",
+    "activeNoticePending": "Az aktív adatok törléséről szóló visszaigazolás még nincs elküldve.",
+    "closureWaiting": "A biztonsági mentések és szolgáltatók végleges lezárása még folyamatban van.",
+    "noActiveData": "Nem található további törlendő aktív fiókadat. A biztonsági másolatok és a szolgáltatók ellenőrzése külön történik."
   },
   "WorkTeamFiles": {
     "filesTab": "Fájlok",
