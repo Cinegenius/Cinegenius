@@ -80,7 +80,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "As minhas aplicações",
-    "schools": "Escolas e academias de cinema",
+    "schools": "Escolas e academias",
     "mySchool": "Gerir perfil da escola"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "Fotografia de eventos",
     "weddingPhotography": "Fotografia de casamento",
     "portraitShoot": "Sessão de retrato",
-    "commercialPhotography": "Fotografia comercial"
+    "commercialPhotography": "Fotografia comercial",
+    "schoolProject": "Projeto escolar",
+    "semesterFilm": "Filme semestral",
+    "graduationFilm": "Filme de conclusão de curso"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "O envio automático de emails está atualmente desativado. As regras ativadas enviarão emails apenas após a ativação global do envio.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "Escolher secção",
     "groups": {
-      "people": "Membros e empresas",
-      "review": "Revisão e apoio",
-      "content": "Conteúdo e gestão",
-      "system": "Administração",
-      "start": "Resumo"
+      "people": "Membros e fornecedores",
+      "review": "Revisões",
+      "content": "Conteúdos e anúncios",
+      "system": "Equipa e administração",
+      "start": "Resumo",
+      "support": "Apoio e pedidos"
     },
     "accountsTitle": "Membros e fornecedores",
     "profilesTitle": "Gerir perfis",
@@ -15312,8 +15316,8 @@
     "studios": "Estúdios e ateliers"
   },
   "Schools": {
-    "directory": "Escolas e academias de cinema",
-    "description": "Descobre escolas, áreas e cursos em todo o mundo.",
+    "directory": "Escolas e academias",
+    "description": "Cinema, televisão, media e música: descobre escolas, áreas e cursos em todo o mundo.",
     "manage": "Gerir perfil da escola",
     "manageHelp": "Apresenta a tua escola. Os perfis e alterações são revistos antes da publicação.",
     "profiles": "Perfis de escolas",
@@ -15349,7 +15353,7 @@
     "all": "Ver todas",
     "kinds": {
       "university": "Universidade / ensino superior",
-      "academy": "Academia / escola de cinema",
+      "academy": "Academia / escola especializada",
       "vocational": "Escola profissional",
       "training": "Formação contínua"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "Formação profissional",
       "workshop": "Oficina",
       "short": "Curso curto"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "Realização audiovisual",
+      "directing": "Realização",
+      "screenwriting": "Argumento e dramaturgia",
+      "cinematography": "Câmara e direção de fotografia",
+      "lighting": "Iluminação",
+      "editing": "Montagem e edição",
+      "color": "Correção de cor e finalização",
+      "animation": "Animação",
+      "vfx": "VFX e composição",
+      "virtual-production": "Produção virtual",
+      "documentary": "Documentário",
+      "television": "Produção e formatos de televisão",
+      "broadcast": "Produção em direto e difusão",
+      "journalism": "Jornalismo e redação",
+      "acting": "Interpretação",
+      "producing": "Produção",
+      "production-management": "Direção de produção e assistência de realização",
+      "production-design": "Direção artística e cenografia",
+      "costume": "Guarda-roupa",
+      "makeup": "Caracterização e cabelos",
+      "location-sound": "Captação e gravação de som",
+      "sound-design": "Design de som e pós-produção áudio",
+      "film-music": "Música para cinema e composição",
+      "music-production": "Produção musical e técnicas de estúdio",
+      "radio-podcast": "Rádio e podcasts",
+      "games-xr": "Videojogos e XR",
+      "media-studies": "Estudos de cinema e dos media",
+      "stunts": "Duplos e combate cénico"
+    },
+    "subjectNotes": "Outras especializações (opcional)",
+    "subjectHelp": "Seleciona todas as áreas que realmente oferecem. As notas não alteram as categorias.",
+    "allSubjects": "Todas as áreas",
+    "presentationHelp": "Os títulos criam caixas coloridas para equipamentos, projetos práticos, candidaturas ou apoios. Descreve apenas ofertas existentes.",
+    "studentProjects": "Adicionar um projeto escolar ou filme de conclusão de curso"
   },
   "CareerStage": {
     "label": "Etapa de formação (opcional)",
@@ -15367,5 +15406,20 @@
     "training": "Em formação profissional",
     "entry": "Início de carreira",
     "help": "Esta informação é pública. Escolhe a tua área; estudantes e formandos não precisam de indicar uma profissão. As atividades existentes são mantidas."
+  },
+  "AdminTeam": {
+    "title": "Equipa e permissões",
+    "intro": "Administradores principais e áreas atribuídas por país e serviço num só lugar.",
+    "mainAdmins": "Administradores principais",
+    "staff": "Equipa de países e serviços",
+    "mainAdminHelp": "Os administradores principais têm acesso total. Este papel ainda não pode ser alterado aqui.",
+    "fullAccess": "Todos os países · todas as áreas",
+    "namesUnavailable": "Alguns nomes não foram carregados. As permissões guardadas continuam visíveis.",
+    "accountUnavailable": "Conta bloqueada ou indisponível",
+    "search": "Pesquisar nome, email ou país",
+    "assign": "Atribuir permissões",
+    "assignHelp": "Escolha país, email confirmado, tarefas e nível de acesso. O acesso aos serviços é atribuído separadamente.",
+    "services": "Serviços de locais e mercado",
+    "serviceAccess": "Gerir serviço"
   }
 }

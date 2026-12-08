@@ -1,14 +1,18 @@
 'use client';
-import {useRef} from 'react';
+import {useRef, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import CompanyLogoBackgroundField from '@/components/CompanyLogoBackgroundField';
 import MediaImage from '@/components/MediaImage';
 import {SCHOOL_KINDS, COURSE_KINDS, schoolImages, type SchoolDetails, type SchoolCourse} from '@/lib/schools';
 
+import {SCHOOL_SUBJECTS, schoolSubjectIds, schoolMatchesSearch} from '@/lib/school-subjects';
+
 const field = 'mt-1 min-h-11 w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-text-primary';
 export default function SchoolFields({value, onChange, disabled, onBusy, onError}: {value: SchoolDetails; onChange: (value: SchoolDetails) => void; disabled: boolean; onBusy: (value: boolean) => void; onError: () => void}) {
   const t = useTranslations('Schools'), org = useTranslations('Organizations');
   const pending = useRef(false);
+  const [subjectQuery, setSubjectQuery] = useState('');
+  const selected = schoolSubjectIds(value.subjectIds);
   const images = schoolImages(value);
   const course = (id: string, patch: Partial<SchoolCourse>) => onChange({...value, courses: value.courses.map(c => c.id === id ? {...c, ...patch} : c)});
   async function upload(files: FileList | null) {
@@ -30,8 +34,16 @@ export default function SchoolFields({value, onChange, disabled, onBusy, onError
     <CompanyLogoBackgroundField value={value.logoBackground ?? "none"} onChange={logoBackground => onChange({...value, logoBackground})}/>
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="text-sm">{t('kind')}<select className={field} value={value.kind} onChange={e => onChange({...value, kind: e.target.value as SchoolDetails['kind']})}>{SCHOOL_KINDS.map(k => <option key={k} value={k}>{t(`kinds.${k}`)}</option>)}</select></label>
-      <label className="text-sm">{t('subjects')}<input className={field} maxLength={500} value={value.subjects} onChange={e => onChange({...value, subjects: e.target.value})}/></label>
+      <label className="text-sm">{t('subjectNotes')}<input className={field} maxLength={500} value={value.subjects} onChange={e => onChange({...value, subjects: e.target.value})}/></label>
     </div>
+    <fieldset className="min-w-0 rounded-xl border border-border p-4" disabled={disabled}>
+      <legend className="px-1 text-sm font-semibold">{t('subjects')}</legend>
+      <p className="text-xs leading-5 text-text-muted">{t('subjectHelp')}</p>
+      <label className="mt-3 block text-sm">{t('search')}<input type="search" value={subjectQuery} onChange={e => setSubjectQuery(e.target.value)} className={field}/></label>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">{SCHOOL_SUBJECTS.filter(id => selected.includes(id) || schoolMatchesSearch({name: '', city: null, subjects: '', subjectIds: [id]}, subjectQuery, id => t(`disciplines.${id}`))).map(id => <label key={id} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border px-3 py-3 text-sm leading-5 ${selected.includes(id) ? 'border-gold/50 bg-gold/10 text-gold' : 'border-border text-text-secondary'} focus-within:outline-2 focus-within:outline-gold`}>
+        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-gold" checked={selected.includes(id)} onChange={e => onChange({...value, subjectIds: e.target.checked ? [...selected, id] : selected.filter(item => item !== id)})}/>{t(`disciplines.${id}`)}
+      </label>)}</div>
+    </fieldset>
     <fieldset className="min-w-0 rounded-xl border border-border p-4"><legend className="px-1 text-sm">{t('images')}</legend>
       <p className="mb-3 text-xs text-text-muted">{t('imageHelp')}</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{images.map(url => <div key={url} className="min-w-0">

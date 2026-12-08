@@ -58,7 +58,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Mina appar",
-    "schools": "Filmskolor och akademier",
+    "schools": "Skolor och akademier",
     "mySchool": "Hantera skolprofil"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "Evenemangsfotografering",
     "weddingPhotography": "Bröllopsfotografering",
     "portraitShoot": "Porträttfotografering",
-    "commercialPhotography": "Reklamfotografering"
+    "commercialPhotography": "Reklamfotografering",
+    "schoolProject": "Skolprojekt",
+    "semesterFilm": "Terminsfilm",
+    "graduationFilm": "Examensfilm"
   },
   "ListingFreshness": {
     "notEnrolled": "Ingen aktualitetskontroll har ännu startats för den här annonsen.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "Välj avsnitt",
     "groups": {
-      "people": "Medlemmar och företag",
-      "review": "Granska och hjälpa",
-      "content": "Innehåll och drift",
-      "system": "Administration",
-      "start": "Översikt"
+      "people": "Medlemmar och leverantörer",
+      "review": "Granskningar",
+      "content": "Innehåll och annonser",
+      "system": "Team och administration",
+      "start": "Översikt",
+      "support": "Support och förfrågningar"
     },
     "accountsTitle": "Medlemmar och leverantörer",
     "profilesTitle": "Hantera profiler",
@@ -15312,8 +15316,8 @@
     "studios": "Studior och ateljéer"
   },
   "Schools": {
-    "directory": "Filmskolor och akademier",
-    "description": "Upptäck skolor, ämnen och kurser världen över.",
+    "directory": "Skolor och akademier",
+    "description": "Film, tv, medier och musik: upptäck skolor, ämnen och kurser över hela världen.",
     "manage": "Hantera skolprofil",
     "manageHelp": "Presentera er skola. Profiler och ändringar granskas före publicering.",
     "profiles": "Skolprofiler",
@@ -15349,7 +15353,7 @@
     "all": "Visa alla",
     "kinds": {
       "university": "Högskola / universitet",
-      "academy": "Akademi / filmskola",
+      "academy": "Akademi / specialiserad skola",
       "vocational": "Yrkesskola",
       "training": "Fortbildning"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "Yrkesutbildning",
       "workshop": "Workshop",
       "short": "Kortkurs"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "Filmskapande",
+      "directing": "Regi",
+      "screenwriting": "Manus och dramaturgi",
+      "cinematography": "Kamera och filmfoto",
+      "lighting": "Ljussättning",
+      "editing": "Klippning och montage",
+      "color": "Färgkorrigering och finishing",
+      "animation": "Animation",
+      "vfx": "VFX och compositing",
+      "virtual-production": "Virtuell produktion",
+      "documentary": "Dokumentärfilm",
+      "television": "TV-produktion och format",
+      "broadcast": "Liveproduktion och sändning",
+      "journalism": "Journalistik och redaktion",
+      "acting": "Skådespeleri",
+      "producing": "Produktion",
+      "production-management": "Produktionsledning och regiassistans",
+      "production-design": "Scenografi och dekor",
+      "costume": "Kostym",
+      "makeup": "Mask och hår",
+      "location-sound": "Ljudinspelning",
+      "sound-design": "Ljuddesign och ljudefterbearbetning",
+      "film-music": "Filmmusik och komposition",
+      "music-production": "Musikproduktion och studioteknik",
+      "radio-podcast": "Radio och poddar",
+      "games-xr": "Spel och XR",
+      "media-studies": "Film- och medievetenskap",
+      "stunts": "Stunts och scenisk kamp"
+    },
+    "subjectNotes": "Andra inriktningar (valfritt)",
+    "subjectHelp": "Välj alla ämnen ni faktiskt erbjuder. Tillägg ändrar inte kategorierna.",
+    "allSubjects": "Alla ämnen",
+    "presentationHelp": "Rubriker skapar färgade informationsrutor för utrustning, praktikprojekt, ansökan eller stöd. Beskriv endast befintliga erbjudanden.",
+    "studentProjects": "Lägg till skolprojekt eller examensfilm"
   },
   "CareerStage": {
     "label": "Utbildningsfas (valfritt)",
@@ -15367,5 +15406,20 @@
     "training": "Under yrkesutbildning",
     "entry": "I början av karriären",
     "help": "Uppgiften är offentlig. Välj ditt område; studerande och lärlingar behöver ingen yrkestitel. Befintliga yrken behålls."
+  },
+  "AdminTeam": {
+    "title": "Team och behörigheter",
+    "intro": "Huvudadministratörer och tilldelade länder och tjänster på ett ställe.",
+    "mainAdmins": "Huvudadministratörer",
+    "staff": "Lands- och serviceteam",
+    "mainAdminHelp": "Huvudadministratörer har full åtkomst. Rollen kan ännu inte ändras här.",
+    "fullAccess": "Alla länder · alla områden",
+    "namesUnavailable": "Vissa kontonamn kunde inte laddas. Sparade behörigheter visas fortfarande.",
+    "accountUnavailable": "Kontot är spärrat eller finns inte längre",
+    "search": "Sök namn, e-post eller land",
+    "assign": "Tilldela behörigheter",
+    "assignHelp": "Välj land, verifierad e-post, uppgifter och behörighetsnivå. Tjänsteåtkomst tilldelas separat.",
+    "services": "Plats- och marknadsplatstjänster",
+    "serviceAccess": "Hantera tjänst"
   }
 }

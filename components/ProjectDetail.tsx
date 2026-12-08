@@ -5,7 +5,7 @@ import type { ProjectSeries } from "@/lib/project-series";
 import { TranslatedText } from "@/components/ContentTranslation";
 
 import MediaImage from "@/components/MediaImage";
-import { projectTypeLabel } from "@/lib/project-type-labels";
+import { EDUCATION_PROJECT_TYPES, projectTypeLabel } from "@/lib/project-type-labels";
 import { useFormRouter as useRouter } from "@/lib/use-form-router";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 
@@ -645,7 +645,7 @@ export default function ProjectDetail({
               <div className="space-y-3 mt-3 pt-3 border-t border-border">
                 <div className="grid grid-cols-2 gap-3">
                   <div>{label(uiText("projects.filterYear"))}<input type="number" value={editForm.year} onChange={(e) => setEditForm((p) => ({ ...p, year: e.target.value }))} placeholder={String(new Date().getFullYear())} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>
-                  <div>{label(uiText("projects.colType"))}<select value={editForm.type} onChange={(e) => setEditForm((p) => ({ ...p, type: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold"><option value="">—</option>{["Spielfilm","Kurzfilm","Serie","Dokumentation","Werbefilm","Musikvideo","Corporate"].map((t) => <option key={t} value={t}>{(uiOptionLabels[t] ?? t)}</option>)}</select></div>
+                  <div>{label(uiText("projects.colType"))}<select value={editForm.type} onChange={(e) => setEditForm((p) => ({ ...p, type: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold"><option value="">—</option>{["Spielfilm","Kurzfilm","Serie","Dokumentation","Werbefilm","Musikvideo","Corporate",...EDUCATION_PROJECT_TYPES].map((t) => <option key={t} value={t}>{projectTypeLabel(t, uiText)}</option>)}</select></div>
                   <div>{label(uiText("Places.status"))}<select value={editForm.status} onChange={(e) => setEditForm((p) => ({ ...p, status: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold"><option value="">—</option>{Object.entries(STATUS_META).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></div>
                   <div>{label(uiText("menu.crewDirection"))}<input type="text" value={editForm.director} onChange={(e) => setEditForm((p) => ({ ...p, director: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>
                   <div>{label(uiText("profile.labelProductionCompany"))}<input type="text" value={editForm.production_company} onChange={(e) => setEditForm((p) => ({ ...p, production_company: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>

@@ -61,7 +61,7 @@ function Workspace({account,onRetry}:{account:string;onRetry:()=>void}) {
   </>}
  </div>;
 }
-function OpenScope({call,onSaved}:{call:Call;onSaved:()=>Promise<void>}) {
+export function OpenScope({call,onSaved}:{call:Call;onSaved:()=>Promise<void>}) {
  const t=useTranslations('ManagedServices'),locale=useLocale();
  const [country,setCountry]=useState(''),[service,setService]=useState('location');
  return <details className={panel}><summary className="min-h-11 cursor-pointer py-2 text-sm text-gold">{t('openScope')}</summary>
@@ -199,7 +199,7 @@ function ProfileForm({call,profile}:{call:Call;profile?:ServiceProfile}) {
   <label className="block text-sm">{t('name')}<input className={field} required maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label><label className="block text-sm">{t('role')}<input className={field} maxLength={100} value={role} onChange={e=>setRole(e.target.value)}/></label><label className="block text-sm">{t('languages')}<input className={field} maxLength={150} value={languages} onChange={e=>setLanguages(e.target.value)}/></label><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" className="size-5" checked={photo} onChange={e=>setPhoto(e.target.checked)}/>{t('usePhoto')}</label>
  </SaveForm></div>;
 }
-function Members({call,scope}:{call:Call;scope:string}) {
+export function Members({call,scope}:{call:Call;scope:string}) {
  const t=useTranslations('ManagedServices'),[email,setEmail]=useState(''),[active,setActive]=useState(true),[tick,setTick]=useState(0);
  return <div className="space-y-4"><p className="text-sm text-text-muted">{t('accessHelp')}</p><SaveForm action={async()=>{await call('member',{email,active},scope);setTick(x=>x+1);}}><label className="block text-sm">{t('accountEmail')}<input required type="email" maxLength={254} className={field} value={email} onChange={e=>setEmail(e.target.value)}/></label><label className="block text-sm">{t('access')}<select className={field} value={active?'active':'inactive'} onChange={e=>setActive(e.target.value==='active')}><option value="active">{t('grant')}</option><option value="inactive">{t('revoke')}</option></select></label></SaveForm>
   <Paged<ServiceMember> key={tick} action="members" scope={scope} call={call}>{rows=><ul className={panel}>{rows.map(m=><li key={m.user_id} className="border-b border-border py-3 text-sm break-all">{m.display_name||m.user_id} · {t(m.active?'active':'inactive')}{m.active&&<SaveForm label={t('revoke')} action={async()=>{await call('member',{targetUserId:m.user_id,active:false},scope);setTick(x=>x+1);}}><span className="sr-only">{t('revoke')} {m.display_name||m.user_id}</span></SaveForm>}</li>)}</ul>}</Paged>

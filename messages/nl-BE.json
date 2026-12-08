@@ -58,7 +58,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Mijn apps",
-    "schools": "Filmscholen en academies",
+    "schools": "Scholen en academies",
     "mySchool": "Schoolprofiel beheren"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "Evenementenfotografie",
     "weddingPhotography": "Huwelijksfotografie",
     "portraitShoot": "Portretshoot",
-    "commercialPhotography": "Reclamefotografie"
+    "commercialPhotography": "Reclamefotografie",
+    "schoolProject": "Schoolproject",
+    "semesterFilm": "Semesterfilm",
+    "graduationFilm": "Afstudeerfilm"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "De automatische e-mailverzending is momenteel uitgeschakeld. Actieve regels versturen pas e-mails als de verzending voor het hele systeem is ingeschakeld.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "Onderdeel kiezen",
     "groups": {
-      "people": "Leden en bedrijven",
-      "review": "Controleren en helpen",
-      "content": "Inhoud en beheer",
-      "system": "Administratie",
-      "start": "Overzicht"
+      "people": "Leden en aanbieders",
+      "review": "Beoordelingen",
+      "content": "Inhoud en advertenties",
+      "system": "Team en beheer",
+      "start": "Overzicht",
+      "support": "Support en verzoeken"
     },
     "accountsTitle": "Leden en aanbieders",
     "profilesTitle": "Profielen beheren",
@@ -15312,8 +15316,8 @@
     "studios": "Studio’s en ateliers"
   },
   "Schools": {
-    "directory": "Filmscholen en academies",
-    "description": "Ontdek scholen, vakgebieden en opleidingen wereldwijd.",
+    "directory": "Scholen en academies",
+    "description": "Film, televisie, media en muziek: ontdek wereldwijd scholen, vakgebieden en opleidingen.",
     "manage": "Schoolprofiel beheren",
     "manageHelp": "Stel je school voor. Profielen en wijzigingen worden vóór publicatie beoordeeld.",
     "profiles": "Schoolprofielen",
@@ -15349,7 +15353,7 @@
     "all": "Alles bekijken",
     "kinds": {
       "university": "Hogeschool / universiteit",
-      "academy": "Academie / filmschool",
+      "academy": "Academie / gespecialiseerde school",
       "vocational": "Beroepsschool",
       "training": "Bijscholing"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "Beroepsopleiding",
       "workshop": "Workshop",
       "short": "Korte opleiding"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "Filmmaken",
+      "directing": "Regie",
+      "screenwriting": "Scenario en dramaturgie",
+      "cinematography": "Camera en cinematografie",
+      "lighting": "Belichting",
+      "editing": "Montage",
+      "color": "Kleurcorrectie en finishing",
+      "animation": "Animatie",
+      "vfx": "VFX en compositing",
+      "virtual-production": "Virtuele productie",
+      "documentary": "Documentaire",
+      "television": "TV-productie en formats",
+      "broadcast": "Liveproductie en broadcast",
+      "journalism": "Journalistiek en redactie",
+      "acting": "Acteren",
+      "producing": "Productie",
+      "production-management": "Productiemanagement en regieassistentie",
+      "production-design": "Production design en artdepartment",
+      "costume": "Kostuum",
+      "makeup": "Grime en haarstyling",
+      "location-sound": "Locatiegeluid en geluidsopname",
+      "sound-design": "Sounddesign en audiopostproductie",
+      "film-music": "Filmmuziek en compositie",
+      "music-production": "Muziekproductie en studiotechniek",
+      "radio-podcast": "Radio en podcasts",
+      "games-xr": "Games en XR",
+      "media-studies": "Film- en mediawetenschap",
+      "stunts": "Stunts en toneelgevechten"
+    },
+    "subjectNotes": "Andere specialisaties (optioneel)",
+    "subjectHelp": "Selecteer alle vakgebieden die jullie daadwerkelijk aanbieden. Aanvullingen veranderen de categorieën niet.",
+    "allSubjects": "Alle vakgebieden",
+    "presentationHelp": "Koppen maken gekleurde informatievakken voor voorzieningen, praktijkprojecten, toelating of financiering. Beschrijf alleen bestaand aanbod.",
+    "studentProjects": "Schoolproject of afstudeerfilm toevoegen"
   },
   "CareerStage": {
     "label": "Opleidingsfase (optioneel)",
@@ -15367,5 +15406,20 @@
     "training": "In beroepsopleiding",
     "entry": "Startende professional",
     "help": "Dit is openbaar. Kies je vakgebied; studenten en leerlingen hoeven geen beroepstitel op te geven. Bestaande beroepen blijven behouden."
+  },
+  "AdminTeam": {
+    "title": "Team en rechten",
+    "intro": "Hoofdbeheerders en toegewezen landen en diensten op één plek.",
+    "mainAdmins": "Hoofdbeheerders",
+    "staff": "Landen- en serviceteam",
+    "mainAdminHelp": "Hoofdbeheerders hebben volledige toegang. Deze rol kan hier nog niet worden gewijzigd.",
+    "fullAccess": "Alle landen · alle onderdelen",
+    "namesUnavailable": "Sommige accountnamen konden niet worden geladen. Opgeslagen rechten blijven zichtbaar.",
+    "accountUnavailable": "Account geblokkeerd of niet meer beschikbaar",
+    "search": "Zoek naam, e-mail of land",
+    "assign": "Rechten toewijzen",
+    "assignHelp": "Kies land, bevestigd e-mailadres, taken en toegangsniveau. Diensttoegang wordt apart toegewezen.",
+    "services": "Locatie- en marktplaatsdiensten",
+    "serviceAccess": "Dienst beheren"
   }
 }

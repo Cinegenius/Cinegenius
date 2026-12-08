@@ -1,4 +1,5 @@
 "use client";
+import {EDUCATION_PROJECT_TYPES, projectTypeLabel} from "@/lib/project-type-labels";
 import CareerStageField, {CareerDepartmentField} from "@/components/CareerStageField";
 import {careerDepartmentIds, careerStageFromCrew, isLearningStage, type CareerStage} from "@/lib/career-stage";
 import CurrencySelect from "@/components/CurrencySelect";
@@ -383,15 +384,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
   const uiText = useTranslations();
   const PROFILE_TYPE_LABELS = getLocalizedProfileTypeLabels(uiText);
 
-  const uiOptionLabels: Record<string, string> = {
-    "Spielfilm": uiText("Ui.text_031b1c1fc4b241"),
-    "Kurzfilm": uiText("Ui.text_75b346d26e4973"),
-    "Serie": uiText("Ui.text_ab7743a4ad9a44"),
-    "Dokumentation": uiText("projects.catDokumentation"),
-    "Werbefilm": uiText("Ui.text_5c634ccc3ba66d"),
-    "Musikvideo": uiText("projects.catMusikvideo"),
-    "Corporate": uiText("projects.catCorporate"),
-  };
+
 
 
 
@@ -2213,8 +2206,8 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                             onChange={(e) => setNewProject((p) => ({ ...p, type: e.target.value }))}
                             className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold">
                             <option value="">—</option>
-                            {["Spielfilm","Kurzfilm","Serie","Dokumentation","Werbefilm","Musikvideo","Corporate"].map((typeOpt) => (
-                              <option key={typeOpt} value={typeOpt}>{(uiOptionLabels[typeOpt] ?? typeOpt)}</option>
+                            {["Spielfilm","Kurzfilm","Serie","Dokumentation","Werbefilm","Musikvideo","Corporate",...EDUCATION_PROJECT_TYPES].map((typeOpt) => (
+                              <option key={typeOpt} value={typeOpt}>{projectTypeLabel(typeOpt, uiText)}</option>
                             ))}
                           </select>
                         </div>

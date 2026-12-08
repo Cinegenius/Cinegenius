@@ -58,7 +58,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "My apps",
-    "schools": "Film schools & academies",
+    "schools": "Schools & academies",
     "mySchool": "Manage school profile"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "Event photography",
     "weddingPhotography": "Wedding photography",
     "portraitShoot": "Portrait shoot",
-    "commercialPhotography": "Commercial photography"
+    "commercialPhotography": "Commercial photography",
+    "schoolProject": "School project",
+    "semesterFilm": "Semester film",
+    "graduationFilm": "Graduation film"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "Automatic email sending is currently switched off. Enabled rules will send emails only after sending is enabled globally.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "Choose section",
     "groups": {
-      "people": "Members & companies",
-      "review": "Review & support",
-      "content": "Content & operations",
-      "system": "Administration",
-      "start": "Overview"
+      "people": "Members & providers",
+      "review": "Reviews",
+      "content": "Content & listings",
+      "system": "Team & administration",
+      "start": "Overview",
+      "support": "Support & requests"
     },
     "accountsTitle": "Members & providers",
     "profilesTitle": "Manage profiles",
@@ -15312,8 +15316,8 @@
     "studios": "Studios & creative spaces"
   },
   "Schools": {
-    "directory": "Film schools & academies",
-    "description": "Discover schools, disciplines and courses worldwide.",
+    "directory": "Schools & academies",
+    "description": "Film, television, media and music: discover schools, disciplines and courses worldwide.",
     "manage": "Manage school profile",
     "manageHelp": "Introduce your school. Profiles and changes are reviewed before publication.",
     "profiles": "School profiles",
@@ -15349,7 +15353,7 @@
     "all": "View all",
     "kinds": {
       "university": "University / college",
-      "academy": "Academy / film school",
+      "academy": "Academy / specialist school",
       "vocational": "Vocational school",
       "training": "Continuing education"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "Vocational training",
       "workshop": "Workshop",
       "short": "Short course"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "Filmmaking",
+      "directing": "Directing",
+      "screenwriting": "Screenwriting & storytelling",
+      "cinematography": "Cinematography & camera",
+      "lighting": "Lighting",
+      "editing": "Editing",
+      "color": "Colour grading & finishing",
+      "animation": "Animation",
+      "vfx": "VFX & compositing",
+      "virtual-production": "Virtual production",
+      "documentary": "Documentary",
+      "television": "TV production & formats",
+      "broadcast": "Live production & broadcast",
+      "journalism": "Journalism & editorial",
+      "acting": "Acting",
+      "producing": "Producing",
+      "production-management": "Production management & assistant directing",
+      "production-design": "Production design & art department",
+      "costume": "Costume",
+      "makeup": "Hair & makeup",
+      "location-sound": "Location sound & sound recording",
+      "sound-design": "Sound design & audio post-production",
+      "film-music": "Film music & composing",
+      "music-production": "Music production & studio engineering",
+      "radio-podcast": "Radio & podcasts",
+      "games-xr": "Games & XR",
+      "media-studies": "Film & media studies",
+      "stunts": "Stunts & stage combat"
+    },
+    "subjectNotes": "Additional specialisms (optional)",
+    "subjectHelp": "Select all disciplines you actually offer. Additional notes do not change the categories.",
+    "allSubjects": "All disciplines",
+    "presentationHelp": "Headings create coloured information cards, for example for facilities, practical projects, applications or funding. Describe only existing offers.",
+    "studentProjects": "Add a school project or graduation film"
   },
   "CareerStage": {
     "label": "Education stage (optional)",
@@ -15367,5 +15406,20 @@
     "training": "In vocational training",
     "entry": "Starting a career",
     "help": "This is public. Choose your field; students and trainees do not need a job title. Existing occupations are preserved."
+  },
+  "AdminTeam": {
+    "title": "Team & permissions",
+    "intro": "Who has access? Main admins and assigned country and service areas in one place.",
+    "mainAdmins": "Main admins",
+    "staff": "Country & service team",
+    "mainAdminHelp": "Main admins have full access. This role cannot yet be changed here.",
+    "fullAccess": "All countries · all areas",
+    "namesUnavailable": "Some account names could not be loaded. Saved permissions remain visible.",
+    "accountUnavailable": "Account blocked or no longer available",
+    "search": "Search name, email or country",
+    "assign": "Assign permissions",
+    "assignHelp": "Choose a country, verified account email, tasks and permission level. Service access is assigned separately.",
+    "services": "Location & marketplace services",
+    "serviceAccess": "Manage service"
   }
 }

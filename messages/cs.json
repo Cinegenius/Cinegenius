@@ -58,7 +58,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Moje aplikace",
-    "schools": "Filmové školy a akademie",
+    "schools": "Školy a akademie",
     "mySchool": "Správa profilu školy"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "Fotografování akcí",
     "weddingPhotography": "Svatební fotografie",
     "portraitShoot": "Portrétní focení",
-    "commercialPhotography": "Reklamní fotografie"
+    "commercialPhotography": "Reklamní fotografie",
+    "schoolProject": "Školní projekt",
+    "semesterFilm": "Semestrální film",
+    "graduationFilm": "Absolventský film"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "Automatické odesílání e-mailů je nyní vypnuté. Aktivní pravidla začnou odesílat e-maily až po globálním zapnutí odesílání.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "Vybrat sekci",
     "groups": {
-      "people": "Členové a firmy",
-      "review": "Kontrola a podpora",
-      "content": "Obsah a provoz",
-      "system": "Správa",
-      "start": "Přehled"
+      "people": "Členové a poskytovatelé",
+      "review": "Kontroly",
+      "content": "Obsah a nabídky",
+      "system": "Tým a správa",
+      "start": "Přehled",
+      "support": "Podpora a žádosti"
     },
     "accountsTitle": "Členové a poskytovatelé",
     "profilesTitle": "Správa profilů",
@@ -15312,8 +15316,8 @@
     "studios": "Studia a ateliéry"
   },
   "Schools": {
-    "directory": "Filmové školy a akademie",
-    "description": "Objevujte školy, obory a kurzy po celém světě.",
+    "directory": "Školy a akademie",
+    "description": "Film, televize, média a hudba: objevujte školy, obory a kurzy po celém světě.",
     "manage": "Správa profilu školy",
     "manageHelp": "Představte svou školu. Profily i změny před zveřejněním kontrolujeme.",
     "profiles": "Profily škol",
@@ -15349,7 +15353,7 @@
     "all": "Zobrazit vše",
     "kinds": {
       "university": "Vysoká škola",
-      "academy": "Akademie / filmová škola",
+      "academy": "Akademie / specializovaná škola",
       "vocational": "Odborná škola",
       "training": "Další vzdělávání"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "Odborné vzdělávání",
       "workshop": "Workshop",
       "short": "Krátký kurz"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "Filmová tvorba",
+      "directing": "Režie",
+      "screenwriting": "Scenáristika a dramaturgie",
+      "cinematography": "Kamera a obrazová tvorba",
+      "lighting": "Osvětlování",
+      "editing": "Střih a montáž",
+      "color": "Barevné korekce a finishing",
+      "animation": "Animace",
+      "vfx": "VFX a kompoziting",
+      "virtual-production": "Virtuální produkce",
+      "documentary": "Dokumentární film",
+      "television": "Televizní produkce a formáty",
+      "broadcast": "Živá produkce a vysílání",
+      "journalism": "Žurnalistika a redakce",
+      "acting": "Herectví",
+      "producing": "Produkce",
+      "production-management": "Řízení produkce a asistence režie",
+      "production-design": "Scénografie a výprava",
+      "costume": "Kostýmy",
+      "makeup": "Masky a účesy",
+      "location-sound": "Záznam zvuku",
+      "sound-design": "Zvukový design a postprodukce",
+      "film-music": "Filmová hudba a skladba",
+      "music-production": "Hudební produkce a studiová technika",
+      "radio-podcast": "Rádio a podcasty",
+      "games-xr": "Hry a XR",
+      "media-studies": "Filmová a mediální studia",
+      "stunts": "Kaskadérství a scénický boj"
+    },
+    "subjectNotes": "Další zaměření (volitelné)",
+    "subjectHelp": "Vyberte všechny obory, které skutečně nabízíte. Doplňující text nemění kategorie.",
+    "allSubjects": "Všechny obory",
+    "presentationHelp": "Nadpisy vytvářejí barevné informační bloky pro vybavení, praktické projekty, přijímání či podporu. Popisujte jen existující nabídky.",
+    "studentProjects": "Přidat školní projekt nebo absolventský film"
   },
   "CareerStage": {
     "label": "Fáze vzdělávání (nepovinné)",
@@ -15367,5 +15406,20 @@
     "training": "V odborném výcviku",
     "entry": "Začátek kariéry",
     "help": "Tento údaj je veřejný. Vyberte obor; studující ani učni nemusí uvádět profesi. Dosavadní profese zůstanou zachovány."
+  },
+  "AdminTeam": {
+    "title": "Tým a oprávnění",
+    "intro": "Hlavní správci a přidělené země a služby na jednom místě.",
+    "mainAdmins": "Hlavní správci",
+    "staff": "Tým zemí a služeb",
+    "mainAdminHelp": "Hlavní správci mají plný přístup. Tuto roli zde zatím nelze změnit.",
+    "fullAccess": "Všechny země · všechny oblasti",
+    "namesUnavailable": "Některá jména se nepodařilo načíst. Uložená oprávnění zůstávají viditelná.",
+    "accountUnavailable": "Účet je zablokovaný nebo neexistuje",
+    "search": "Hledat jméno, e-mail nebo zemi",
+    "assign": "Přidělit oprávnění",
+    "assignHelp": "Vyberte zemi, ověřený e-mail, úkoly a úroveň oprávnění. Přístup ke službám se přiděluje zvlášť.",
+    "services": "Služby lokací a tržiště",
+    "serviceAccess": "Spravovat službu"
   }
 }

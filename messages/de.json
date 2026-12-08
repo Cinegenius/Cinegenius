@@ -58,7 +58,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Meine Apps",
-    "schools": "Filmschulen & Akademien",
+    "schools": "Schulen & Akademien",
     "mySchool": "Schulprofil verwalten"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "Event-Fotografie",
     "weddingPhotography": "Hochzeits-Fotografie",
     "portraitShoot": "Porträt-Shooting",
-    "commercialPhotography": "Werbefotografie"
+    "commercialPhotography": "Werbefotografie",
+    "schoolProject": "Schulprojekt",
+    "semesterFilm": "Semesterfilm",
+    "graduationFilm": "Abschlussfilm"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "Der automatische E-Mail-Versand ist derzeit ausgeschaltet. Aktivierte Regeln versenden erst E-Mails, wenn der globale Versand eingeschaltet ist.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "Bereich wählen",
     "groups": {
-      "people": "Mitglieder & Firmen",
-      "review": "Prüfen & helfen",
-      "content": "Inhalte & Betrieb",
-      "system": "Verwaltung",
-      "start": "Übersicht"
+      "people": "Mitglieder & Anbieter",
+      "review": "Prüfungen",
+      "content": "Inhalte & Angebote",
+      "system": "Team & Verwaltung",
+      "start": "Übersicht",
+      "support": "Support & Anfragen"
     },
     "accountsTitle": "Mitglieder & Anbieter",
     "profilesTitle": "Profile verwalten",
@@ -15312,8 +15316,8 @@
     "studios": "Studios & Ateliers"
   },
   "Schools": {
-    "directory": "Filmschulen & Akademien",
-    "description": "Entdecke Schulen, Fachrichtungen und Kurse weltweit.",
+    "directory": "Schulen & Akademien",
+    "description": "Film, Fernsehen, Medien und Musik: Entdecke Schulen, Fachrichtungen und Kurse weltweit.",
     "manage": "Schulprofil verwalten",
     "manageHelp": "Stelle eure Schule vor. Profile und Änderungen werden vor der Veröffentlichung geprüft.",
     "profiles": "Schulprofile",
@@ -15349,7 +15353,7 @@
     "all": "Alle ansehen",
     "kinds": {
       "university": "Hochschule",
-      "academy": "Akademie / Filmschule",
+      "academy": "Akademie / spezialisierte Schule",
       "vocational": "Berufsfachschule",
       "training": "Weiterbildungsanbieter"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "Berufsausbildung",
       "workshop": "Workshop",
       "short": "Kurzkurs"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "Filmgestaltung",
+      "directing": "Regie",
+      "screenwriting": "Drehbuch & Dramaturgie",
+      "cinematography": "Kamera & Bildgestaltung",
+      "lighting": "Licht & Beleuchtung",
+      "editing": "Schnitt & Montage",
+      "color": "Color Grading & Finishing",
+      "animation": "Animation",
+      "vfx": "VFX & Compositing",
+      "virtual-production": "Virtuelle Produktion",
+      "documentary": "Dokumentarfilm",
+      "television": "TV-Produktion & Fernsehformate",
+      "broadcast": "Liveproduktion & Broadcast",
+      "journalism": "Journalismus & Redaktion",
+      "acting": "Schauspiel",
+      "producing": "Produktion & Producing",
+      "production-management": "Produktionsmanagement & Regieassistenz",
+      "production-design": "Szenenbild & Ausstattung",
+      "costume": "Kostüm",
+      "makeup": "Maske & Hairstyling",
+      "location-sound": "Tonaufnahme & Tonmeister",
+      "sound-design": "Sounddesign & Tonpostproduktion",
+      "film-music": "Filmmusik & Komposition",
+      "music-production": "Musikproduktion & Studiotechnik",
+      "radio-podcast": "Radio & Podcast",
+      "games-xr": "Games & XR",
+      "media-studies": "Film- & Medienwissenschaft",
+      "stunts": "Stunts & Bühnenkampf"
+    },
+    "subjectNotes": "Weitere Schwerpunkte (optional)",
+    "subjectHelp": "Mehrfachauswahl: Wähle alle Fachrichtungen, die ihr tatsächlich anbietet. Zusätzliche Angaben ändern die Kategorien nicht.",
+    "allSubjects": "Alle Fachrichtungen",
+    "presentationHelp": "Mit Überschriften entstehen farbige Infokästen, etwa für Ausstattung, Praxisprojekte, Bewerbung oder Förderung. Nur vorhandene Angebote beschreiben.",
+    "studentProjects": "Schulprojekt oder Abschlussfilm eintragen"
   },
   "CareerStage": {
     "label": "Ausbildungsstand (freiwillig)",
@@ -15367,5 +15406,20 @@
     "training": "In Ausbildung",
     "entry": "Berufseinstieg",
     "help": "Diese Angabe ist öffentlich. Wähle dein Fachgebiet; während Studium oder Ausbildung brauchst du keine Berufsbezeichnung. Bestehende Tätigkeiten bleiben erhalten."
+  },
+  "AdminTeam": {
+    "title": "Team & Rechte",
+    "intro": "Wer hat Zugriff? Hauptadmins und zugewiesene Länder- und Servicebereiche an einem Ort.",
+    "mainAdmins": "Hauptadmins",
+    "staff": "Länder- & Serviceteam",
+    "mainAdminHelp": "Hauptadmins haben Vollzugriff. Änderungen dieser Rolle sind hier noch nicht möglich.",
+    "fullAccess": "Alle Länder · alle Bereiche",
+    "namesUnavailable": "Kontonamen konnten nicht vollständig geladen werden. Die gespeicherten Rechte bleiben sichtbar.",
+    "accountUnavailable": "Konto gesperrt oder nicht mehr vorhanden",
+    "search": "Name, E-Mail oder Land suchen",
+    "assign": "Rechte vergeben",
+    "assignHelp": "Land, bestätigte Konto-E-Mail, Aufgaben und Berechtigungsstufe wählen. Servicezugänge werden getrennt vergeben.",
+    "services": "Location- & Marktservice",
+    "serviceAccess": "Service bearbeiten"
   }
 }

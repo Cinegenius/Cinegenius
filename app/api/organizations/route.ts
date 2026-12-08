@@ -67,11 +67,16 @@ export async function PATCH(request: NextRequest) {
   const body = await request.json().catch(() => null) as Record<string, unknown> | null;
   const id = text(body?.id, 60);
   if (!id || !await canManageOrganization(id, session.userId)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  const { data: existing, error: readError } = await db.from("organizations").select("moderation_status,updated_at,responsible_user_id,responsible_person,region").eq("id", id).maybeSingle();
+  const { data: existing, error: readError } = await db.from("organizations").select("moderation_status,updated_at,responsible_user_id,responsible_person,region,school_details").eq("id", id).maybeSingle();
   if (readError) return NextResponse.json({ error: "load" }, { status: 503 });
   if (!existing) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (typeof body?.expectedUpdatedAt !== "string" || body.expectedUpdatedAt !== existing.updated_at) return NextResponse.json({ error: "conflict" }, { status: 409 });
-  const school = body && Object.hasOwn(body, 'schoolDetails') ? await validateSchool(body.schoolDetails, session.userId, id) : undefined;
+  // Older clients still send school details, but do not know the new facets.
+  const incomingSchool = body?.schoolDetails;
+  const schoolInput = incomingSchool && typeof incomingSchool === 'object' && !Array.isArray(incomingSchool)
+    && !Object.hasOwn(incomingSchool, 'subjectIds') && existing.school_details?.subjectIds
+    ? {...incomingSchool, subjectIds: existing.school_details.subjectIds} : incomingSchool;
+  const school = body && Object.hasOwn(body, 'schoolDetails') ? await validateSchool(schoolInput, session.userId, id) : undefined;
   if (school?.error) return NextResponse.json({error: school.error}, {status: 400});
   const name = text(body?.name, 140);
   if (name.length < 2) return NextResponse.json({ error: "name" }, { status: 400 });

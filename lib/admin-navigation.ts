@@ -5,7 +5,7 @@ export function adminReturnPath(value: unknown): string | null {
   if (typeof value !== 'string' || value.length > 2048 || /[\\\u0000-\u0020]/.test(value) || !value.startsWith('/') || value.startsWith('//')) return null;
   try {
     const url = new URL(value, 'https://internal.invalid');
-    if (url.origin !== 'https://internal.invalid' || !/^\/(admin|services)(\/|$)/.test(url.pathname)) return null;
+    if (url.origin !== 'https://internal.invalid' || !(/^\/(admin|services)(\/|$)/.test(url.pathname) || url.pathname === '/mitgestalten/koordination')) return null;
     return url.pathname + url.search + url.hash;
   } catch { return null; }
 }

@@ -1,4 +1,5 @@
 'use client';
+import AdminBackLink from '@/components/admin/AdminBackLink';
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useAuth} from '@clerk/nextjs';
@@ -39,7 +40,7 @@ export default function FeedbackCoordination({accountId}:{accountId:string}) {
   }
   if(!sameAccount)return <p role="status">{s(isLoaded?'accountChanged':'loading')}</p>;
   return <section className="mx-auto max-w-3xl space-y-6">
-    <Link href="/mitgestalten" className="inline-flex min-h-11 items-center text-sm text-text-muted">{t('back')}</Link>
+    <AdminBackLink href="/admin" className="inline-flex min-h-11 items-center text-sm text-text-muted">{t('back')}</AdminBackLink>
     <details className="rounded-2xl border border-border bg-bg-secondary p-4"><summary className="min-h-11 cursor-pointer py-3 font-medium">{t('invitation')}</summary>
       <div className="grid gap-3 sm:grid-cols-2"><BrowseSelect label={t('country')} value={country} options={countries} onChange={v=>{setCountry(v);setLink('');setCopied(false);}} />
       <BrowseSelect label={t('language')} value={language} options={LANGUAGE_OPTIONS.map(l=>({value:l.code,label:l.label}))} onChange={v=>{setLanguage(v);setLink('');setCopied(false);}} /></div>

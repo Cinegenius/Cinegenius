@@ -80,7 +80,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "我的应用",
-    "schools": "电影学校与学院",
+    "schools": "学校与学院",
     "mySchool": "管理学校主页"
   },
   "footer": {
@@ -12312,7 +12312,10 @@
     "eventPhotography": "活动摄影",
     "weddingPhotography": "婚礼摄影",
     "portraitShoot": "肖像拍摄",
-    "commercialPhotography": "商业摄影"
+    "commercialPhotography": "商业摄影",
+    "schoolProject": "学校项目",
+    "semesterFilm": "学期作品",
+    "graduationFilm": "毕业影片"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "自动邮件发送当前已关闭。启用的规则仅在全局启用发送后才会发送邮件。",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "选择版块",
     "groups": {
-      "people": "会员与公司",
-      "review": "审核与支持",
-      "content": "内容与运营",
-      "system": "管理",
-      "start": "概览"
+      "people": "成员与服务商",
+      "review": "审核",
+      "content": "内容与信息",
+      "system": "团队与管理",
+      "start": "概览",
+      "support": "支持与请求"
     },
     "accountsTitle": "会员与供应商",
     "profilesTitle": "管理资料",
@@ -15312,8 +15316,8 @@
     "studios": "摄影棚与工作室"
   },
   "Schools": {
-    "directory": "电影学校与学院",
-    "description": "探索世界各地的学校、专业和课程。",
+    "directory": "学校与学院",
+    "description": "电影、电视、媒体与音乐：探索全球学校、专业和课程。",
     "manage": "管理学校主页",
     "manageHelp": "介绍你的学校。主页及修改将在审核后发布。",
     "profiles": "学校主页",
@@ -15349,7 +15353,7 @@
     "all": "查看全部",
     "kinds": {
       "university": "高等院校",
-      "academy": "学院／电影学校",
+      "academy": "学院／专业学校",
       "vocational": "职业学校",
       "training": "继续教育机构"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "职业培训",
       "workshop": "工作坊",
       "short": "短期课程"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "影视创作",
+      "directing": "导演",
+      "screenwriting": "编剧与戏剧构作",
+      "cinematography": "摄影与摄像",
+      "lighting": "灯光",
+      "editing": "剪辑",
+      "color": "调色与成片制作",
+      "animation": "动画",
+      "vfx": "视觉特效与合成",
+      "virtual-production": "虚拟制作",
+      "documentary": "纪录片",
+      "television": "电视制作与节目形式",
+      "broadcast": "现场直播与播出",
+      "journalism": "新闻与编辑",
+      "acting": "表演",
+      "producing": "制片",
+      "production-management": "制片管理与导演助理",
+      "production-design": "美术与布景",
+      "costume": "服装",
+      "makeup": "化妆与发型",
+      "location-sound": "现场录音",
+      "sound-design": "声音设计与音频后期",
+      "film-music": "影视配乐与作曲",
+      "music-production": "音乐制作与录音技术",
+      "radio-podcast": "广播与播客",
+      "games-xr": "游戏与扩展现实",
+      "media-studies": "电影与媒体研究",
+      "stunts": "特技与舞台打斗"
+    },
+    "subjectNotes": "其他专长（可选）",
+    "subjectHelp": "可多选：请选择实际开设的所有专业。补充说明不会改变分类。",
+    "allSubjects": "所有专业",
+    "presentationHelp": "标题会生成彩色信息卡，可用于设施、实践项目、申请或资助。请只介绍实际提供的内容。",
+    "studentProjects": "添加学校项目或毕业影片"
   },
   "CareerStage": {
     "label": "教育阶段（可选）",
@@ -15367,5 +15406,20 @@
     "training": "职业培训中",
     "entry": "职业起步",
     "help": "此信息将公开。请选择专业方向；学生和职业培训学员无需填写职业头衔。现有职业信息将保留。"
+  },
+  "AdminTeam": {
+    "title": "团队与权限",
+    "intro": "在一处查看主管理员以及按国家和服务分配的权限。",
+    "mainAdmins": "主管理员",
+    "staff": "国家与服务团队",
+    "mainAdminHelp": "主管理员拥有完整访问权限。目前尚无法在此更改这一角色。",
+    "fullAccess": "所有国家 · 所有领域",
+    "namesUnavailable": "部分账户名称无法加载。已保存的权限仍然可见。",
+    "accountUnavailable": "账户已被封禁或不再存在",
+    "search": "搜索姓名、邮箱或国家",
+    "assign": "分配权限",
+    "assignHelp": "选择国家、已验证邮箱、任务及权限级别。服务访问权限单独分配。",
+    "services": "场地与市场服务",
+    "serviceAccess": "管理服务"
   }
 }

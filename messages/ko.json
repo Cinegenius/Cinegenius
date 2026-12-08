@@ -80,7 +80,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "내 앱",
-    "schools": "영화학교 및 아카데미",
+    "schools": "학교와 아카데미",
     "mySchool": "학교 프로필 관리"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "이벤트 촬영",
     "weddingPhotography": "웨딩 촬영",
     "portraitShoot": "인물 촬영",
-    "commercialPhotography": "상업 촬영"
+    "commercialPhotography": "상업 촬영",
+    "schoolProject": "학교 프로젝트",
+    "semesterFilm": "학기 작품",
+    "graduationFilm": "졸업 영화"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "자동 이메일 발송이 현재 비활성화되어 있습니다. 활성화된 규칙은 전역 활성화 후에만 이메일을 발송합니다.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "섹션 선택",
     "groups": {
-      "people": "회원 및 기업",
-      "review": "검토 및 지원",
-      "content": "콘텐츠 및 운영",
-      "system": "관리",
-      "start": "개요"
+      "people": "회원과 제공자",
+      "review": "검토",
+      "content": "콘텐츠와 등록 정보",
+      "system": "팀과 관리",
+      "start": "개요",
+      "support": "지원과 요청"
     },
     "accountsTitle": "회원 및 제공자",
     "profilesTitle": "프로필 관리",
@@ -15312,8 +15316,8 @@
     "studios": "스튜디오 및 작업실"
   },
   "Schools": {
-    "directory": "영화학교 및 아카데미",
-    "description": "전 세계의 학교, 전공과 교육과정을 찾아보세요.",
+    "directory": "학교와 아카데미",
+    "description": "영화, TV, 미디어, 음악 분야의 학교와 전공, 강좌를 전 세계에서 찾아보세요.",
     "manage": "학교 프로필 관리",
     "manageHelp": "학교를 소개하세요. 프로필과 수정 사항은 검토 후 공개됩니다.",
     "profiles": "학교 프로필",
@@ -15349,7 +15353,7 @@
     "all": "모두 보기",
     "kinds": {
       "university": "대학교",
-      "academy": "아카데미 / 영화학교",
+      "academy": "아카데미 / 전문 교육기관",
       "vocational": "직업학교",
       "training": "평생교육기관"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "직업교육",
       "workshop": "워크숍",
       "short": "단기과정"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "영상 제작",
+      "directing": "연출",
+      "screenwriting": "시나리오와 극작",
+      "cinematography": "촬영과 카메라",
+      "lighting": "조명",
+      "editing": "편집",
+      "color": "색보정과 마무리",
+      "animation": "애니메이션",
+      "vfx": "VFX와 합성",
+      "virtual-production": "버추얼 프로덕션",
+      "documentary": "다큐멘터리",
+      "television": "TV 제작과 포맷",
+      "broadcast": "라이브 제작과 방송",
+      "journalism": "저널리즘과 편집",
+      "acting": "연기",
+      "producing": "프로듀싱",
+      "production-management": "제작 관리와 조연출",
+      "production-design": "미술과 세트 디자인",
+      "costume": "의상",
+      "makeup": "분장과 헤어",
+      "location-sound": "현장 녹음",
+      "sound-design": "사운드 디자인과 음향 후반 작업",
+      "film-music": "영화 음악과 작곡",
+      "music-production": "음악 제작과 스튜디오 기술",
+      "radio-podcast": "라디오와 팟캐스트",
+      "games-xr": "게임과 XR",
+      "media-studies": "영화와 미디어 연구",
+      "stunts": "스턴트와 무대 액션"
+    },
+    "subjectNotes": "추가 전문 분야(선택)",
+    "subjectHelp": "실제로 제공하는 모든 분야를 선택하세요. 추가 설명은 분류를 변경하지 않습니다.",
+    "allSubjects": "모든 분야",
+    "presentationHelp": "제목을 넣으면 시설, 실습 프로젝트, 지원 방법, 장학금 등을 위한 색상 정보 카드가 만들어집니다. 실제 제공하는 내용만 작성하세요.",
+    "studentProjects": "학교 프로젝트 또는 졸업 영화 등록"
   },
   "CareerStage": {
     "label": "교육 단계 (선택)",
@@ -15367,5 +15406,20 @@
     "training": "직업교육 중",
     "entry": "경력 시작 단계",
     "help": "이 정보는 공개됩니다. 분야를 선택하세요. 학생이나 훈련생은 직함을 입력할 필요가 없습니다. 기존 직업 정보는 유지됩니다."
+  },
+  "AdminTeam": {
+    "title": "팀 및 권한",
+    "intro": "최고 관리자와 국가 및 서비스별 권한을 한곳에서 확인합니다.",
+    "mainAdmins": "최고 관리자",
+    "staff": "국가 및 서비스 팀",
+    "mainAdminHelp": "최고 관리자는 전체 접근 권한을 가집니다. 이 역할은 아직 여기서 변경할 수 없습니다.",
+    "fullAccess": "모든 국가 · 모든 영역",
+    "namesUnavailable": "일부 계정 이름을 불러오지 못했습니다. 저장된 권한은 계속 표시됩니다.",
+    "accountUnavailable": "계정이 차단되었거나 존재하지 않습니다",
+    "search": "이름, 이메일 또는 국가 검색",
+    "assign": "권한 부여",
+    "assignHelp": "국가, 인증된 이메일, 업무 및 권한 수준을 선택하세요. 서비스 접근 권한은 별도로 부여합니다.",
+    "services": "로케이션 및 마켓 서비스",
+    "serviceAccess": "서비스 관리"
   }
 }

@@ -66,7 +66,7 @@ const mobileShape = navigation.MOBILE_NAV_ITEMS.map(({ id, href }) => [id, href]
 if (JSON.stringify(mobileShape) !== JSON.stringify(expectedMobile)) {
   failures.push("Mobile navigation must keep Crew, Marketplace, News, Locations and Companies; messages and account belong in the header");
 }
-for (const [name, source, model] of [["Header", navbar, "PRIMARY_NAV_ITEMS"], ["Mobile", bottomNav, "MOBILE_NAV_ITEMS"]]) {
+for (const [name, source, model] of [["Header", navbar, "DESKTOP_NAV_ITEMS"], ["Mobile", bottomNav, "MOBILE_NAV_ITEMS"]]) {
   if (!source.includes(model) || !source.includes("@/lib/site-navigation")) {
     failures.push(`${name} navigation must consume its shared ${model} model`);
   }
@@ -201,4 +201,4 @@ if (contentLayoutTests.error || contentLayoutTests.signal || contentLayoutTests.
   process.exit(1);
 }
 
-console.log("Shared design checks passed: six page headers and mobile controls, seven header items and five independent direct bottom links, shared menus, one mobile bar, common layout rules, removed hero variant, and no public ad surfaces.");
+console.log("Shared design checks passed: six page headers and mobile controls, adaptive desktop destinations and five independent direct bottom links, shared menus, one mobile bar, common layout rules, removed hero variant, and no public ad surfaces.");

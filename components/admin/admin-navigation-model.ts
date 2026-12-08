@@ -26,14 +26,15 @@ export function getLocalizedNavItems(translate: (key: string) => string): { icon
 
 export function getAdminNavLinks(t: (key: string) => string): AdminNavLink[] {
   return [
+    { href: '/admin/team', label: t('AdminTeam.title'), group: 'system' },
     { href: '/services/apps', label: t('Apps.reviewTitle'), group: 'review' },
     { href: '/services/admin', label: t('CountryAdmin.globalTitle'), group: 'system' },
     { href: '/services/offers', label: t('ManagedServices.offersWorkspace'), group: 'content' },
     { href: '/services', label: t('ManagedServices.title'), group: 'system' },
-    { href: '/admin/setup-reminders', label: t('SetupReminders.title'), group: 'content' },
-    { href: '/admin/privacy-requests', label: t('AccountErasure.adminTitle'), group: 'review' },
+    { href: '/admin/setup-reminders', label: t('SetupReminders.title'), group: 'support' },
+    { href: '/admin/privacy-requests', label: t('AccountErasure.adminTitle'), group: 'support' },
     { href: '/admin/places', label: t('Places.reviewTitle'), group: 'review' },
     { href: '/admin/listing-freshness', label: t('AdminListingFreshness.title'), group: 'content' },
-    { href: '/mitgestalten/koordination', label: t('AdminClarity.countryFeedback'), group: 'review' },
+    { href: '/mitgestalten/koordination', label: t('AdminClarity.countryFeedback'), group: 'support' },
   ];
 }

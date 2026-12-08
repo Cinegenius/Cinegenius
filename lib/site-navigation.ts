@@ -31,6 +31,21 @@ export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
   { id: "apps", href: "/apps", key: "apps", icon: "more" },
 ];
 
+/** The logo already opens Home; every other public destination can fit in the header. */
+export const DESKTOP_NAV_ITEMS = BROWSE_NAV_ITEMS.filter(item => item.id !== "home");
+
+export function visibleHeaderItemCount(available: number, itemWidths: readonly number[], moreWidth: number) {
+  if (!Number.isFinite(available) || available <= 0 || !Number.isFinite(moreWidth) || moreWidth <= 0) return 0;
+  let used = moreWidth;
+  let count = 0;
+  for (const width of itemWidths) {
+    if (!Number.isFinite(width) || width <= 0 || used + width > available) break;
+    used += width;
+    count += 1;
+  }
+  return count;
+}
+
 /** Planned areas have no destination until they are ready to use. */
 export const UPCOMING_NAV_ITEMS: readonly Omit<NavigationLink, "href">[] = [
   { id: "ai", key: "ai", icon: "ai" },

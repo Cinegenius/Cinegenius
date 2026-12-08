@@ -115,7 +115,23 @@ body {
 
 /* One content grid and surface system for the public directory pages. */
 .site-header-container {
-  max-width: 100rem;
+  width: 100%;
+}
+.site-header-item {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 0.375rem;
+  padding-inline: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  transition: color 150ms;
 }
 .site-main { padding-top: calc(var(--site-header-height) - 4rem); }
 
@@ -132,14 +148,6 @@ body {
   .site-header-row[data-guest] { height: var(--site-header-height); flex-wrap: wrap; align-content: center; }
   .site-header-row[data-guest] > a { margin-inline: auto; }
   .site-header-row[data-guest] .site-header-compact { flex-basis: 100%; justify-content: space-between; }
-}
-
-@media (min-width: 1536px) {
-  .site-header-primary > a,
-  .site-header-primary > button {
-    padding-inline: 0.75rem;
-    font-size: 1rem;
-  }
 }
 
 .profile-identity--compact {

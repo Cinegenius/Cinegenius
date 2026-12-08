@@ -18,7 +18,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useToast } from "@/contexts/ToastContext";
 import { useAuthenticatedInbox } from "@/lib/use-authenticated-inbox";
 import { subscribeToProfileUpdated } from "@/lib/profile-update-events";
-import { ACCOUNT_NAV_ITEMS, PRIMARY_NAV_ITEMS, activeNavigationId, routeMatches, SITE_NAV_MENU_ID, SITE_NAV_SIGN_OUT_EVENT } from "@/lib/site-navigation";
+import { ACCOUNT_NAV_ITEMS, DESKTOP_NAV_ITEMS, visibleHeaderItemCount, activeNavigationId, routeMatches, SITE_NAV_MENU_ID, SITE_NAV_SIGN_OUT_EVENT } from "@/lib/site-navigation";
 import { useSiteNavigation } from "@/contexts/SiteNavigationContext";
 import { useAdminSupportUnread } from "@/lib/use-admin-support-unread";
 import { announceNativeHeaderAction, dismissNativeHeaderUtility, useNativeHeaderAction } from "@/lib/native-header-utility";
@@ -32,7 +32,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
 
   const t = useTranslations("nav");
   const { leave } = useFormNavigation();
-  const {menuOpen, openMenu, closeMenu} = useSiteNavigation();
+  const {menuOpen, openMenu, closeMenu, desktopVisibleIds = [], setDesktopVisibleIds} = useSiteNavigation();
   const [scrolled, setScrolled] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [profileData, setProfileData] = useState<{
@@ -197,6 +197,33 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
   }, []);
 
   const activeId = activeNavigationId(pathname);
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const navMeasureRef = useRef<HTMLDivElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const nav = desktopNavRef.current;
+    const measure = navMeasureRef.current;
+    if (nativeAppearance || !nav || !measure) return;
+    let frame = 0;
+    let disposed = false;
+    const update = () => {
+      if (disposed) return;
+      const widths = Array.from(measure.children, item => item.getBoundingClientRect().width);
+      const count = visibleHeaderItemCount(nav.clientWidth - 2, widths.slice(0, -1), widths.at(-1) ?? 0);
+      const ids = DESKTOP_NAV_ITEMS.slice(0, count).map(item => item.id);
+      const focusedLink = document.activeElement instanceof HTMLElement ? document.activeElement.closest<HTMLElement>("[data-header-destination]") : null;
+      if (focusedLink && nav.contains(focusedLink) && !ids.includes(focusedLink.dataset.headerDestination ?? "")) moreButtonRef.current?.focus({preventScroll: true});
+      setDesktopVisibleIds(previous => previous.length === ids.length && previous.every((id, index) => id === ids[index]) ? previous : ids);
+    };
+    const schedule = () => { if (!disposed) { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); } };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(nav);
+    observer.observe(measure);
+    schedule();
+    void document.fonts.ready.then(schedule);
+    document.fonts.addEventListener("loadingdone", schedule);
+    return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); document.fonts.removeEventListener("loadingdone", schedule); };
+  }, [locale, nativeAppearance, hasSignedInSession, setDesktopVisibleIds]);
   // When not scrolled (over hero), use white text for contrast against dark image overlay
   const navBase   = scrolled ? "text-text-secondary hover:text-gold" : "text-white/80 hover:text-white";
   const navActive = scrolled ? "text-gold" : "text-white";
@@ -299,21 +326,27 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
           scrolled ? "backdrop-blur-nav border-b border-border" : "bg-black/30 backdrop-blur-sm"
         }`}
       >
-        <div className="site-header-container mx-auto px-4 max-[479px]:px-2 sm:px-6 lg:px-4 xl:px-8">
-          <div data-guest={!hasSignedInSession || undefined} className="site-header-row flex h-16 min-w-0 items-center justify-between gap-1 max-[479px]:gap-0 sm:gap-3 lg:gap-2 xl:gap-3">
+        <div className="site-header-container mx-auto px-4 max-[479px]:px-2 sm:px-6">
+          <div data-guest={!hasSignedInSession || undefined} className="site-header-row flex h-16 min-w-0 items-center justify-between gap-1 max-[479px]:gap-0 sm:gap-3">
 
             {/* Logo */}
             <Logo />
 
             {/* Desktop nav */}
-            <nav aria-label={t("discover")} className="site-header-primary hidden lg:flex shrink-0 items-center">
-              {PRIMARY_NAV_ITEMS.map(item => item.kind === "menu" ? <button
-                key={item.id} type="button" onClick={event => {event.currentTarget.focus({preventScroll:true});openMenu();}} aria-expanded={menuOpen} aria-controls={SITE_NAV_MENU_ID} aria-haspopup="dialog"
-                className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs xl:px-2 xl:text-sm font-medium uppercase tracking-wide transition-colors ${menuOpen || activeId === item.id ? navActive : navBase}`}
-              >{t(item.key)}</button> : <Link
-                key={item.id} href={item.href} prefetch={authRoute || signingOut ? false : null} aria-current={activeId === item.id ? "page" : undefined}
-                className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center whitespace-nowrap rounded-md px-1.5 text-xs xl:px-2 xl:text-sm font-medium uppercase tracking-wide transition-colors ${activeId === item.id ? navActive : navBase}`}
+            <nav ref={desktopNavRef} aria-label={t("discover")} className="site-header-primary relative hidden min-w-0 flex-1 items-center justify-center lg:flex">
+              <div aria-hidden="true" inert className="pointer-events-none invisible absolute inset-0 overflow-hidden">
+                <div ref={navMeasureRef} className="flex w-max">
+                  {DESKTOP_NAV_ITEMS.map(item => <span key={item.id} className="site-header-item">{t(item.key)}</span>)}
+                  <span className="site-header-item">{t("more")}</span>
+                </div>
+              </div>
+              {DESKTOP_NAV_ITEMS.filter(item => desktopVisibleIds.includes(item.id)).map(item => <Link
+                key={item.id} data-header-destination={item.id} href={item.href} prefetch={authRoute || signingOut ? false : null} aria-current={routeMatches(pathname, item.href) ? "page" : undefined}
+                className={`site-header-item ${routeMatches(pathname, item.href) ? navActive : navBase}`}
               >{t(item.key)}</Link>)}
+              <button ref={moreButtonRef} type="button" onClick={event => {event.currentTarget.focus({preventScroll:true});openMenu();}} aria-expanded={menuOpen} aria-controls={SITE_NAV_MENU_ID} aria-haspopup="dialog"
+                className={`site-header-item ${menuOpen || (activeId === "more" && !DESKTOP_NAV_ITEMS.some(item => desktopVisibleIds.includes(item.id) && routeMatches(pathname, item.href))) ? navActive : navBase}`}
+              >{t("more")}</button>
             </nav>
 
             {/* Desktop CTA */}
@@ -338,14 +371,14 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
                   <Link
                     href="/sign-in"
                     prefetch
-                    className="inline-flex min-h-11 items-center whitespace-nowrap px-2 py-2 text-[11px] xl:px-3 xl:text-xs font-semibold border border-border text-text-secondary hover:border-gold hover:text-gold rounded-md transition-all"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap px-3 py-2 text-xs font-semibold border border-border text-text-secondary hover:border-gold hover:text-gold rounded-md transition-all"
                   >
                     {t("signIn")}
                   </Link>
                   <Link
                     href="/sign-up"
                     prefetch
-                    className="inline-flex min-h-11 items-center whitespace-nowrap px-2 py-2 text-[11px] xl:px-3 xl:text-xs font-semibold bg-gold text-bg-primary rounded-md hover:bg-gold-light transition-colors"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap px-3 py-2 text-xs font-semibold bg-gold text-bg-primary rounded-md hover:bg-gold-light transition-colors"
                   >
                     {t("signUp")}
                   </Link>

@@ -1,3 +1,5 @@
+import {EDUCATION_PROJECT_TYPES} from "./project-type-labels";
+
 // Exact labels from the original project browser's persisted view state.
 // These aliases migrate only that known UI format, never arbitrary project data.
 const LEGACY_PROJECT_CATEGORY_IDS = {
@@ -36,7 +38,7 @@ export const PROJECT_CATEGORIES = [
 // The two existing project forms use different labels for the same formats.
 // Match those known values consistently without rewriting member content.
 const PROJECT_CATEGORY_TYPES: Record<ProjectCategoryId, readonly string[]> = {
-  film: ["Spielfilm", "Kurzfilm", "Film", "Serie", "TV / Serie", "TV / Episodic", "Serie / TV"],
+  film: ["Spielfilm", "Kurzfilm", "Film", "Serie", "TV / Serie", "TV / Episodic", "Serie / TV", ...EDUCATION_PROJECT_TYPES],
   werbung: ["Werbung", "Werbefilm", "Werbefilm / Commercial", "Commercial", "Spot"],
   foto: ["Foto", "Foto / Shooting", "Fotografie", "Fashion Shooting", "Produkt-Shooting", "Event-Fotografie", "Hochzeits-Fotografie", "Portrait-Shooting", "Werbe-Fotografie"],
   "social-media": ["Social Media", "Social Media Content", "Instagram / Reels", "TikTok", "YouTube", "UGC Content", "Brand Content"],

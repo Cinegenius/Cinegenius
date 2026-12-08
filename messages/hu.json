@@ -58,7 +58,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Saját alkalmazások",
-    "schools": "Filmes iskolák és akadémiák",
+    "schools": "Iskolák és akadémiák",
     "mySchool": "Iskolai profil kezelése"
   },
   "footer": {
@@ -12338,7 +12338,10 @@
     "eventPhotography": "Rendezvényfotózás",
     "weddingPhotography": "Esküvőfotózás",
     "portraitShoot": "Portréfotózás",
-    "commercialPhotography": "Reklámfotózás"
+    "commercialPhotography": "Reklámfotózás",
+    "schoolProject": "Iskolai projekt",
+    "semesterFilm": "Féléves film",
+    "graduationFilm": "Diplomafilm"
   },
   "AdminListingFreshness": {
     "schedulerDisabled": "Az automatikus e-mail-küldés jelenleg ki van kapcsolva. Az aktív szabályok csak a küldés globális bekapcsolása után küldenek e-maileket.",
@@ -14261,11 +14264,12 @@
   "AdminClarity": {
     "navigation": "Szakasz kiválasztása",
     "groups": {
-      "people": "Tagok és cégek",
-      "review": "Ellenőrzés és segítség",
-      "content": "Tartalom és működés",
-      "system": "Adminisztráció",
-      "start": "Áttekintés"
+      "people": "Tagok és szolgáltatók",
+      "review": "Ellenőrzések",
+      "content": "Tartalom és hirdetések",
+      "system": "Csapat és adminisztráció",
+      "start": "Áttekintés",
+      "support": "Támogatás és kérelmek"
     },
     "accountsTitle": "Tagok és szolgáltatók",
     "profilesTitle": "Profilok kezelése",
@@ -15312,8 +15316,8 @@
     "studios": "Stúdiók és műtermek"
   },
   "Schools": {
-    "directory": "Filmes iskolák és akadémiák",
-    "description": "Fedezz fel iskolákat, szakterületeket és kurzusokat világszerte.",
+    "directory": "Iskolák és akadémiák",
+    "description": "Film, televízió, média és zene: fedezz fel iskolákat, szakirányokat és képzéseket világszerte.",
     "manage": "Iskolai profil kezelése",
     "manageHelp": "Mutasd be az iskolát. A profilokat és módosításokat közzététel előtt ellenőrizzük.",
     "profiles": "Iskolai profilok",
@@ -15349,7 +15353,7 @@
     "all": "Összes megtekintése",
     "kinds": {
       "university": "Egyetem / főiskola",
-      "academy": "Akadémia / filmes iskola",
+      "academy": "Akadémia / szakiskola",
       "vocational": "Szakképző iskola",
       "training": "Továbbképzés"
     },
@@ -15358,7 +15362,42 @@
       "vocational": "Szakképzés",
       "workshop": "Műhely",
       "short": "Rövid kurzus"
-    }
+    },
+    "disciplines": {
+      "filmmaking": "Filmkészítés",
+      "directing": "Rendezés",
+      "screenwriting": "Forgatókönyvírás és dramaturgia",
+      "cinematography": "Operatőri munka és kamera",
+      "lighting": "Világítás",
+      "editing": "Vágás és montázs",
+      "color": "Fényelés és véglegesítés",
+      "animation": "Animáció",
+      "vfx": "VFX és kompozitálás",
+      "virtual-production": "Virtuális produkció",
+      "documentary": "Dokumentumfilm",
+      "television": "Tévés produkció és formátumok",
+      "broadcast": "Élő produkció és műsorszórás",
+      "journalism": "Újságírás és szerkesztés",
+      "acting": "Színészet",
+      "producing": "Produceri munka",
+      "production-management": "Gyártásvezetés és rendezőasszisztencia",
+      "production-design": "Látványtervezés és díszlet",
+      "costume": "Jelmez",
+      "makeup": "Smink és haj",
+      "location-sound": "Hangfelvétel",
+      "sound-design": "Hangtervezés és hangutómunka",
+      "film-music": "Filmzene és zeneszerzés",
+      "music-production": "Zenei produkció és stúdiótechnika",
+      "radio-podcast": "Rádió és podcast",
+      "games-xr": "Játékok és XR",
+      "media-studies": "Film- és médiatudomány",
+      "stunts": "Kaszkadőrmunka és színpadi harc"
+    },
+    "subjectNotes": "További szakirányok (opcionális)",
+    "subjectHelp": "Válaszd ki az összes ténylegesen kínált szakirányt. A kiegészítések nem módosítják a kategóriákat.",
+    "allSubjects": "Minden szakirány",
+    "presentationHelp": "A címsorok színes információs dobozokat hoznak létre a felszerelésről, gyakorlati projektekről, jelentkezésről vagy támogatásról. Csak létező ajánlatokat írj le.",
+    "studentProjects": "Iskolai projekt vagy diplomafilm hozzáadása"
   },
   "CareerStage": {
     "label": "Képzési szakasz (nem kötelező)",
@@ -15367,5 +15406,20 @@
     "training": "Szakképzésben",
     "entry": "Pályakezdő",
     "help": "Ez nyilvános adat. Válassz szakterületet; hallgatóknak és tanulóknak nem kell szakmát megadniuk. A meglévő foglalkozások megmaradnak."
+  },
+  "AdminTeam": {
+    "title": "Csapat és jogosultságok",
+    "intro": "Főadminisztrátorok és kiosztott országok, szolgáltatások egy helyen.",
+    "mainAdmins": "Főadminisztrátorok",
+    "staff": "Ország- és szolgáltatási csapat",
+    "mainAdminHelp": "A főadminisztrátorok teljes hozzáféréssel rendelkeznek. Ez a szerepkör itt még nem módosítható.",
+    "fullAccess": "Minden ország · minden terület",
+    "namesUnavailable": "Néhány fióknév nem tölthető be. A mentett jogosultságok láthatók maradnak.",
+    "accountUnavailable": "Zárolt vagy már nem elérhető fiók",
+    "search": "Név, e-mail vagy ország keresése",
+    "assign": "Jogosultságok kiosztása",
+    "assignHelp": "Válasszon országot, igazolt e-mailt, feladatokat és jogosultsági szintet. A szolgáltatásokhoz külön adható hozzáférés.",
+    "services": "Helyszín- és piactérszolgáltatások",
+    "serviceAccess": "Szolgáltatás kezelése"
   }
 }

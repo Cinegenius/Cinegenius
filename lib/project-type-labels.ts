@@ -1,7 +1,12 @@
+export const EDUCATION_PROJECT_TYPES = ['Schulprojekt', 'Semesterfilm', 'Abschlussfilm'] as const;
+
 type Translator = (key: string) => string;
 
 /** Curated system values only. Personal project formats keep their original text. */
 const PROJECT_TYPE_KEYS: Readonly<Record<string, string>> = {
+  Schulprojekt: "ProjectTypeLabels.schoolProject",
+  Semesterfilm: "ProjectTypeLabels.semesterFilm",
+  Abschlussfilm: "ProjectTypeLabels.graduationFilm",
   Spielfilm: "Ui.text_031b1c1fc4b241",
   Kurzfilm: "Ui.text_75b346d26e4973",
   Film: "Ui.text_113af97940c301",

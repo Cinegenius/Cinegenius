@@ -3,7 +3,7 @@ import ProjectSeriesFields from "@/components/ProjectSeriesFields";
 import ProjectDuplicateCheck from "@/components/ProjectDuplicateCheck";
 import { isSeriesProject, type SeriesEntry } from "@/lib/project-series";
 import { CountrySelect } from "@/components/BrowseGeography";
-import { projectTypeLabel } from "@/lib/project-type-labels";
+import { EDUCATION_PROJECT_TYPES, projectTypeLabel } from "@/lib/project-type-labels";
 import { useFormRouter as useRouter } from "@/lib/use-form-router";
 
 import { useFormDraft } from "@/lib/use-form-draft";
@@ -28,7 +28,7 @@ const ALL_ROLES = departments.flatMap((d) => d.roles);
 const PROJECT_TYPES = [
   "Spielfilm", "Kurzfilm", "Serie", "Dokumentation",
   "Werbefilm", "Imagefilm", "Musikvideo", "Corporate",
-  "Social Media", "Foto / Shooting", "Event", "Sonstiges",
+  "Social Media", "Foto / Shooting", "Event", ...EDUCATION_PROJECT_TYPES, "Sonstiges",
 ];
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -46,20 +46,7 @@ type ExistingProject = {
 
 export default function NeuesProjektPage() {
   const uiText = useTranslations();
-  const uiOptionLabels: Record<string, string> = {
-    "Spielfilm": uiText("Ui.text_031b1c1fc4b241"),
-    "Kurzfilm": uiText("Ui.text_75b346d26e4973"),
-    "Serie": uiText("Ui.text_ab7743a4ad9a44"),
-    "Dokumentation": uiText("projects.catDokumentation"),
-    "Werbefilm": uiText("Ui.text_5c634ccc3ba66d"),
-    "Imagefilm": uiText("Ui.text_411e73c2f310f4"),
-    "Musikvideo": uiText("projects.catMusikvideo"),
-    "Corporate": uiText("projects.catCorporate"),
-    "Social Media": uiText("home.showcaseSocial"),
-    "Foto / Shooting": uiText("Ui.text_f1ff7fc6fb8449"),
-    "Event": uiText("Organizations.entryType.event"),
-    "Sonstiges": uiText("profile.typeOther"),
-  };
+
 
 
 
@@ -399,7 +386,7 @@ export default function NeuesProjektPage() {
                       className="w-full px-4 py-3 bg-bg-secondary border border-border rounded-xl text-text-primary focus:outline-none focus:border-gold transition-colors appearance-none"
                     >
                       <option value="">{uiText("Ui.text_fe64193742c376")}</option>
-                      {PROJECT_TYPES.map((t) => <option key={t} value={t}>{(uiOptionLabels[t] ?? t)}</option>)}
+                      {PROJECT_TYPES.map((t) => <option key={t} value={t}>{projectTypeLabel(t, uiText)}</option>)}
                     </select>
                   </div>
                   <div>

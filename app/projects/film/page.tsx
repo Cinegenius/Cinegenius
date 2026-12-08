@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import {EDUCATION_PROJECT_TYPES} from "@/lib/project-type-labels";
 import ProjectCategoryPage from "@/components/ProjectCategoryPage";
 import { useTranslations } from "next-intl";
 import { getTranslations as getMetadataTranslations } from "next-intl/server";
@@ -28,7 +28,7 @@ export default function FilmPage() {
       description: uiText("Ui.text_d347b571ff9f23"),
       image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1600&q=90",
       imagePosition: "center 40%",
-      typeKeywords: ["Spielfilm", "Kurzfilm", "Serie"],
+      typeKeywords: ["Spielfilm", "Kurzfilm", "Serie", ...EDUCATION_PROJECT_TYPES],
     }} />
   );
 }

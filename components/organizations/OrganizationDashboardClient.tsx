@@ -1,6 +1,8 @@
 "use client";
 
 import CompanyLogo from '@/components/CompanyLogo';
+import SchoolPresentation from '@/components/schools/SchoolPresentation';
+import AppDescriptionEditor from '@/components/apps/AppDescriptionEditor';
 import SchoolFields from '@/components/schools/SchoolFields';
 import {emptySchool, type SchoolDetails} from '@/lib/schools';
 import { placeInputValue } from "@/lib/places/core";
@@ -60,7 +62,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
   const schoolText = useTranslations("Schools");
   const [workspace, setWorkspace] = useState(initialWorkspace);
   const [mode, setMode] = useState<"organization" | "entry">(schoolsOnly ? "organization" : initialWorkspace.organizations.length ? "entry" : "organization");
-  const [organization, setOrganization] = useState<OrganizationForm>({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
+  const [organization, setOrganization] = useState<OrganizationForm>({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
   const [entry, setEntry] = useState<EntryForm>(emptyEntry(initialWorkspace.organizations[0]?.id));
   const operationPending = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -102,7 +104,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
     }
     if (organization.id === organizationId) {
       void organizationDraft.discard();
-      setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
+      setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
     }
     setBrowserRevision(value => value + 1);
     setMode("organization");
@@ -178,8 +180,8 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
     setMode("entry"); setMessage(null);
   };
 
-  return <main className="site-container py-8 sm:py-12">
-    <div className="mb-8 flex flex-wrap items-start justify-between gap-4"><div><p className="eyebrow">{t("dashboardEyebrow")}</p><h1 className="font-display text-4xl text-text-primary">{schoolsOnly ? schoolText("manage") : t("dashboardTitle")}</h1><p className="mt-2 max-w-2xl text-text-secondary">{schoolsOnly ? schoolText("manageHelp") : t("dashboardDescription")}</p></div><Link href={schoolsOnly ? "/schools" : "/news"} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 text-text-primary">{schoolsOnly ? schoolText("directory") : t("publicNews")} <ExternalLink size={16} /></Link></div>
+  return <main className="site-container pb-28 pt-24 sm:pt-28">
+    <div className="mb-8 flex flex-wrap items-start justify-between gap-4"><div><p className="eyebrow">{schoolsOnly ? schoolText("directory") : t("dashboardEyebrow")}</p><h1 className="font-display text-4xl text-text-primary">{schoolsOnly ? schoolText("manage") : t("dashboardTitle")}</h1><p className="mt-2 max-w-2xl text-text-secondary">{schoolsOnly ? schoolText("manageHelp") : t("dashboardDescription")}</p></div><Link href={schoolsOnly ? "/schools" : "/news"} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 text-text-primary">{schoolsOnly ? schoolText("directory") : t("publicNews")} <ExternalLink size={16} /></Link></div>
     <div className="mb-6 flex flex-wrap gap-2"><button type="button" onClick={() => void changeForm(() => setMode("organization"))} className={`min-h-11 rounded-xl px-4 py-2 font-semibold ${mode === "organization" ? "bg-gold text-black" : "border border-border text-text-secondary"}`}>{schoolsOnly ? schoolText("profiles") : t("organizations")}</button><button type="button" onClick={() => void changeForm(() => setMode("entry"))} disabled={!workspace.organizations.length} className={`min-h-11 rounded-xl px-4 py-2 font-semibold disabled:opacity-40 ${mode === "entry" ? "bg-gold text-black" : "border border-border text-text-secondary"}`}>{t("entries")}</button></div>
     {message && <p role="status" className={`mb-5 rounded-xl border px-4 py-3 text-sm ${message.tone === "ok" ? "border-success/30 bg-success/10 text-success" : "border-crimson/30 bg-crimson/10 text-crimson-light"}`}>{message.text}</p>}
     {mode === "entry" && <div className="mb-6 space-y-4">
@@ -211,9 +213,9 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
             </div>
           </div>
         </fieldset>
-        <label className="block text-sm text-text-primary">{t("description")}<textarea className={`${input} mt-1 min-h-36`} maxLength={5000} value={organization.description} onChange={event => setOrganization({ ...organization, description: event.target.value })} /></label>
+        {organization.schoolDetails ? <div className="space-y-3"><AppDescriptionEditor id="school-description" label={t('description')} maxLength={5000} value={organization.description} onChange={description => setOrganization(current => ({...current, description}))} invalid={false} className={input}/><p className="text-xs leading-5 text-text-muted">{schoolText('presentationHelp')}</p></div> : <label className="block text-sm text-text-primary">{t("description")}<textarea className={`${input} mt-1 min-h-36`} maxLength={5000} value={organization.description} onChange={event => setOrganization({ ...organization, description: event.target.value })} /></label>}
         {organization.schoolDetails && <SchoolFields value={organization.schoolDetails} onChange={value => setOrganization(current => ({...current, schoolDetails: value}))} disabled={busy || uploading !== null} onBusy={value => setUploading(value ? "organization" : null)} onError={() => setMessage({tone: "error", text: t("imageError")})}/>}
-        <fieldset><legend className="mb-2 text-sm text-text-primary">{t("topics")}</legend><div className="flex flex-wrap gap-2">{ORGANIZATION_TOPICS.map(topic => <label key={topic} className={`cursor-pointer rounded-full border px-3 py-2 text-sm ${organization.topics.includes(topic) ? "border-gold bg-gold/10 text-gold" : "border-border text-text-secondary"}`}><input type="checkbox" className="sr-only" checked={organization.topics.includes(topic)} onChange={() => setOrganization({ ...organization, topics: organization.topics.includes(topic) ? organization.topics.filter(value => value !== topic) : [...organization.topics, topic] })} />{t(`topic.${topic}`)}</label>)}</div></fieldset>
+        {!organization.schoolDetails && <fieldset><legend className="mb-2 text-sm text-text-primary">{t("topics")}</legend><div className="flex flex-wrap gap-2">{ORGANIZATION_TOPICS.map(topic => <label key={topic} className={`cursor-pointer rounded-full border px-3 py-2 text-sm ${organization.topics.includes(topic) ? "border-gold bg-gold/10 text-gold" : "border-border text-text-secondary"}`}><input type="checkbox" className="sr-only" checked={organization.topics.includes(topic)} onChange={() => setOrganization({ ...organization, topics: organization.topics.includes(topic) ? organization.topics.filter(value => value !== topic) : [...organization.topics, topic] })} />{t(`topic.${topic}`)}</label>)}</div></fieldset>}
         <div className="grid gap-4 sm:grid-cols-2"><PlaceField value={organization.city} selectedCityId={organization.selected_place_city_id} onChange={(value, cityId) => setOrganization({ ...organization, city: value, selected_place_city_id: cityId || "" })} /><label className="block text-sm text-text-primary">{places("legacyArea")}<input className={`${input} mt-1`} value={organization.region} onChange={event => setOrganization({ ...organization, region: event.target.value })} /></label></div>
         <label className="block text-sm text-text-primary">{t("website")}<input type="url" className={`${input} mt-1`} value={organization.websiteUrl} onChange={event => setOrganization({ ...organization, websiteUrl: event.target.value })} /></label>
         <label className="block text-sm text-text-primary">{t("publicEmail")}<input type="email" className={`${input} mt-1`} value={organization.publicContactEmail} onChange={event => setOrganization({ ...organization, publicContactEmail: event.target.value })} /></label>
@@ -244,7 +246,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
         <div className="flex flex-wrap gap-3"><button disabled={busy || uploading !== null} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 font-semibold text-text-primary disabled:opacity-50"><Save size={17} />{t("saveDraft")}</button><button type="button" disabled={busy || uploading !== null} onClick={() => void save("entry", true)} className="min-h-11 rounded-xl bg-gold px-4 py-2 font-semibold text-black disabled:opacity-50">{t("submitReview")}</button></div>
         </fieldset>
       </form>}
-      {mode === "organization" && <aside className="min-w-0 space-y-4"><div className="flex items-center justify-between"><h2 className="font-semibold text-text-primary">{mode === "organization" ? t("yourOrganizations") : t("yourEntries")}</h2><button type="button" disabled={!(mode === "organization" ? organization.id : entry.id)} onClick={() => void changeForm(() => mode === "organization" ? setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) }) : setEntry(emptyEntry(workspace.organizations[0]?.id)))} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold"><Plus size={16} />{t("new")}</button></div>
+      {mode === "organization" && <aside className="min-w-0 space-y-4"><div className="flex items-center justify-between"><h2 className="font-semibold text-text-primary">{mode === "organization" ? t("yourOrganizations") : t("yourEntries")}</h2><button type="button" disabled={!(mode === "organization" ? organization.id : entry.id)} onClick={() => void changeForm(() => mode === "organization" ? setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) }) : setEntry(emptyEntry(workspace.organizations[0]?.id)))} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold"><Plus size={16} />{t("new")}</button></div>
         {workspace.organizations.map(item => {
           const media = item.logo_url;
           return <button type="button" key={item.id} onClick={() => void changeForm(() => editOrganization(item))} className="flex w-full gap-3 rounded-xl border border-border bg-bg-secondary p-3 text-left">
@@ -255,6 +257,10 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
         {!workspace.organizations.length && <p className="rounded-xl border border-dashed border-border p-5 text-sm text-text-muted">{t("noneYet")}</p>}
       </aside>}
     </div>
+    {mode === 'organization' && organization.schoolDetails && <details className="mt-8 min-w-0 rounded-2xl border border-border bg-bg-secondary p-4">
+      <summary className="flex min-h-11 cursor-pointer items-center text-gold">{uiText('Apps.formatting.preview')}</summary>
+      <div className="mt-4"><SchoolPresentation preview school={organization.schoolDetails} name={organization.name || schoolText('create')} logo={organization.logoUrl} city={organization.city} description={organization.description} website={organization.websiteUrl}/></div>
+    </details>}
     {(mode === "organization" ? organization.id : entry.organizationId) && <OrganizationAccessPanel key={mode === "organization" ? organization.id : entry.organizationId} organizationId={mode === "organization" ? organization.id : entry.organizationId} onLeave={leaveOrganization} />}
   </main>;
 }

@@ -171,6 +171,8 @@ const isPublicRoute = createRouteMatcher([
   "/news",
   "/tools",
   "/organizations",
+  "/schools",
+  /^\/schools\/(?!manage$)[a-z0-9]+(?:-[a-z0-9]+)*$/,
   /^\/news\/[^/]+\/[^/]+$/,
   /^\/organizations\/[^/]+$/,
   "/projects(.*)",
