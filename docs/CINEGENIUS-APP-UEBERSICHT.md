@@ -1,3 +1,7 @@
+## Gemeinsame Bildkommentar-API · 8. Dezember 2026
+
+Bildbezogene Rechteprüfung auf dem gemeinsamen Server ergänzt und mit 28 gezielten Fällen geprüft. gemeinsamer Server als Runtime `540f76fb` veröffentlicht und öffentlich nachgeprüft; angemeldete App-Bedienung nicht nachgewiesen; keine Änderung/Installation des nativen Pakets und keine Geräteabnahme. [Gemeinsamer Vertrag und Prüfgrenzen](test-reports/photo-comment-security-2026-12-08.md).
+
 ## Gemeinsame Kontolöschung · 7. Dezember 2026 · Server veröffentlicht
 
 ## Kontolöschung: aktive Bestätigung · 7. Dezember 2026 · veröffentlicht, Gesamtabschluss offen
