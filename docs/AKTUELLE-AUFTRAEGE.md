@@ -1,3 +1,7 @@
+## Datenschutzprofile · 8. Dezember 2026 · Website veröffentlicht
+
+Runtime `10702ff4` / Deployment `dpl_3EWX9Bz2zxdXHY8xLymHz3LS1Qqc`: kein Ausweis-Upload, keine Aktivitätsanzeige und keine Profilbesuchserfassung; aktive Besuchshistorien gelöscht. Persönlicher Standort nur Stadt/Ort; Kartenpunkt bleibt Stadtmittelpunkt. Neuere Foto-Kommentar-Sicherheitsprüfung erhalten. Keine native Installation oder pauschale Altdatei-/Backuplöschung. [Prüfbelege und Grenzen](test-reports/profile-location-privacy-2026-12-08.md).
+
 ## Bildkommentar-Sicherheit · 8. Dezember 2026 · veröffentlicht
 
 Aktuelle Bildzuordnung, Privatmarkierung und geschütztes Ursprungsrecht vor Kommentarlesen/-schreiben ergänzt. 28 gezielte Fälle, TypeScript, ESLint, Design-/Sprachprüfung und unabhängige Nachlese bestanden. Die aktuelle Altprofil-Übernahmesperre bleibt erhalten. Sauberer aktueller Hauptstand; älterer Serverentwurf wird nicht ausgerollt. Normaler Produktionsbau erfolgreich; Runtime `540f76fb` / Deployment `dpl_FGKKNiduVQ1UuV6AkVFNkCRhX3mG` READY, beide .co-Adressen und zwölf öffentliche HTTP-Fälle geprüft. Zwei Bilddienstmeldungen im unveränderten Code beobachtet, betroffener Abruf anschließend 200; Ursache offen. [Umfang und Prüfgrenzen](test-reports/photo-comment-security-2026-12-08.md).

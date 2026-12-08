@@ -1,3 +1,7 @@
+## Datenschutzprofile · 8. Dezember 2026 · Website veröffentlicht
+
+Runtime `10702ff4` / Deployment `dpl_3EWX9Bz2zxdXHY8xLymHz3LS1Qqc`: kein Ausweis-Upload, keine Aktivitätsanzeige und keine Profilbesuchserfassung; aktive Besuchshistorien gelöscht. Persönlicher Standort nur Stadt/Ort; Kartenpunkt bleibt Stadtmittelpunkt. Neuere Foto-Kommentar-Sicherheitsprüfung erhalten. Keine native Installation oder pauschale Altdatei-/Backuplöschung. [Prüfbelege und Grenzen](test-reports/profile-location-privacy-2026-12-08.md).
+
 ## Gemeinsame Bildkommentar-API · 8. Dezember 2026
 
 Bildbezogene Rechteprüfung auf dem gemeinsamen Server ergänzt und mit 28 gezielten Fällen geprüft. gemeinsamer Server als Runtime `540f76fb` veröffentlicht und öffentlich nachgeprüft; angemeldete App-Bedienung nicht nachgewiesen; keine Änderung/Installation des nativen Pakets und keine Geräteabnahme. [Gemeinsamer Vertrag und Prüfgrenzen](test-reports/photo-comment-security-2026-12-08.md).
