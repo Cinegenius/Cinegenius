@@ -1,3 +1,7 @@
+## Mitgliederdaten-Sicherheitskorrektur · 8. Dezember 2026 · vorbereitet
+
+Private und entfernte Fotoverweise aus sämtlichen Profil-Likedaten entfernt; Fotobewertungen verwenden aktuelle Profil-/Foto-/Ursprungsrechte und private Antworten. Betroffene Unterpakete gezielt aktualisiert, frischer vollständiger npm-Audit ohne Meldungen. 51 Fachfälle und 22 Designfälle bestanden; Datenbankrechte produktiv ausschließlich lesend geprüft. Vollständiger isolierter Next-/TypeScript-Bau bestanden; Produktionsbau und Liveprüfung stehen noch aus. [Prüfbericht und Grenzen](test-reports/member-data-security-2026-12-08.md).
+
 ## Schulen und Ausbildungsstand · 8. Dezember 2026 · lokal vorbereitet, nicht veröffentlicht
 
 Erste Version auf `codex/schools-education-20261208`: weltweites Schulverzeichnis, eigene Verwaltung über persönliche Konten, Profile mit Logo/Titelbild/Galerie, Kursen und bestehenden moderierten Beiträgen. Erweiterung der Organisationsstruktur; Thema Bildung allein erzeugt keine Schule. Neue und geänderte Angaben durchlaufen die bestehende Prüfung, Ländergrenzen und Medienrechte bleiben erhalten. Crew-Einstieg ergänzt freiwilligen Ausbildungsstand und genaue Fachgebiete ohne Pflicht zu einem Berufstitel; Fachgebietsfilter unterscheiden Lernende weiterhin von konkreten Berufsqualifikationen.

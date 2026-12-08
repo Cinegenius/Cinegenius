@@ -7,7 +7,7 @@ import { readableProtectedMedia } from "@/lib/protected-media-server";
 type ProfileImage = { url?: unknown; visibility?: unknown; public?: unknown };
 
 /** A known reference never substitutes for current profile, photo and origin rights. */
-export async function canAccessProfileComments(profileId: string, imageUrl: string, viewerId: string) {
+export async function canAccessProfileComments(profileId: string, imageUrl: string, viewerId: string | null) {
   if (!await canViewProfile(profileId, viewerId)) return false;
   const result = await db.from("profiles").select("profile_images,portfolio_images").eq("user_id", profileId).maybeSingle();
   if (result.error) throw new Error("Photo permission unavailable");

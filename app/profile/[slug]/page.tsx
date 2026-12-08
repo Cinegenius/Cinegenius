@@ -320,13 +320,15 @@ export default async function ProfilePage(
   }
   const contactFields = projectProfileContacts(contactData, allowedContactVisibility, userId, isOwner);
   const locale=await getLocale();
+  // A duplicate public entry must never undo an explicit private photo choice.
+  const privateImageUrls = new Set((profile.profile_images ?? []).filter(image => {
+    const visibility = image as typeof image & { visibility?: string; public?: boolean };
+    return visibility.visibility === "private" || visibility.public === false;
+  }).map(image => image.url));
   const visibleProfile: UserProfile = {
     ...profile,
     location: placeDisplay(placeReadFields(profile.location??"",profile,locale),profile.location??"",locale),
-    profile_images: isOwner ? profile.profile_images : (profile.profile_images ?? []).filter((image) => {
-      const visibility = image as typeof image & { visibility?: string; public?: boolean };
-      return visibility.visibility !== "private" && visibility.public !== false;
-    }),
+    profile_images: isOwner ? profile.profile_images : (profile.profile_images ?? []).filter(image => !privateImageUrls.has(image.url)),
     ...contactFields,
     visibility: { ...profile.visibility, ...contactVisibility },
   };
@@ -339,13 +341,18 @@ export default async function ProfilePage(
     getPublicCollaborations(profile.user_id, userId),
     // Fetch image likes (binary: liked vs not)
     (async () => {
+      // These keys are serialized into client props too, not just shown in UI.
+      const visibleUrls = new Set((visibleProfile.profile_images ?? []).map(image => image.url));
+      if (!visibleUrls.size) return { likes: {}, myLikes: [] };
       const { data } = await db
         .from("profile_image_likes")
         .select("image_url, liker_id")
-        .eq("profile_id", profile.user_id);
+        .eq("profile_id", profile.user_id)
+        .in("image_url", [...visibleUrls]);
       const likes: Record<string, number> = {};
       const myLikes: string[] = [];
       for (const row of data ?? []) {
+        if (!visibleUrls.has(row.image_url)) continue;
         likes[row.image_url] = (likes[row.image_url] ?? 0) + 1;
         if (userId && row.liker_id === userId) myLikes.push(row.image_url);
       }

@@ -43,7 +43,16 @@
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "11.0.11"
+    },
+    "glob": {
+      "minimatch": "11.0.11"
+    },
+    "cross-spawn": "7.1.1",
+    "dompurify": "3.5.0",
+    "ws": "8.23.0",
+    "@vercel/cli-config": {
+      "zod": "4.6.7"
     }
   },
   "devDependencies": {
