@@ -57,7 +57,9 @@
     "comingSoon": "In arrivo",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Le mie app"
+    "myApps": "Le mie app",
+    "schools": "Scuole e accademie di cinema",
+    "mySchool": "Gestisci la scuola"
   },
   "footer": {
     "tagline": "Il marketplace all-in-one per la produzione cinematografica e multimediale. Location, crew, attrezzatura — tutto in un posto.",
@@ -15308,5 +15310,62 @@
     "back": "Torna alle categorie",
     "other": "Altri annunci",
     "studios": "Studi e atelier"
+  },
+  "Schools": {
+    "directory": "Scuole e accademie di cinema",
+    "description": "Scopri scuole, discipline e corsi in tutto il mondo.",
+    "manage": "Gestisci la scuola",
+    "manageHelp": "Presenta la tua scuola. Profili e modifiche vengono verificati prima della pubblicazione.",
+    "profiles": "Profili delle scuole",
+    "edit": "Modifica scuola",
+    "create": "Presenta una scuola",
+    "kind": "Tipo di istituto",
+    "subjects": "Discipline",
+    "images": "Copertina e galleria",
+    "imageHelp": "Fino a otto immagini proprie o autorizzate. La prima diventa la copertina; le immagini sono facoltative.",
+    "cover": "Immagine di copertina",
+    "makeCover": "Usa come copertina",
+    "showreel": "Showreel",
+    "courses": "Studi e corsi",
+    "courseNumber": "Corso {number}",
+    "courseKind": "Tipo di corso",
+    "duration": "Durata",
+    "languages": "Lingue di insegnamento",
+    "qualification": "Titolo / qualifica",
+    "applicationUrl": "Informazioni e candidatura",
+    "removeCourse": "Rimuovi corso",
+    "addCourse": "Aggiungi corso",
+    "invalid": "Controlla i dati della scuola e dei corsi.",
+    "overview": "Panoramica",
+    "films": "Film e immagini",
+    "exchange": "Scambi ed eventi",
+    "openImage": "Ingrandisci immagine",
+    "imageNumber": "Apri immagine {number}",
+    "search": "Cerca",
+    "allKinds": "Tutti gli istituti",
+    "country": "Paese",
+    "allCountries": "Tutti i paesi",
+    "empty": "Non ci sono ancora scuole approvate per questa selezione.",
+    "all": "Vedi tutte",
+    "kinds": {
+      "university": "Università",
+      "academy": "Accademia / scuola di cinema",
+      "vocational": "Scuola professionale",
+      "training": "Formazione continua"
+    },
+    "courseKinds": {
+      "degree": "Corso di laurea",
+      "vocational": "Formazione professionale",
+      "workshop": "Laboratorio",
+      "short": "Corso breve"
+    }
+  },
+  "CareerStage": {
+    "label": "Fase formativa (facoltativa)",
+    "none": "Non specificata",
+    "student": "Studente",
+    "training": "In formazione professionale",
+    "entry": "Inizio carriera",
+    "help": "Questa informazione è pubblica. Scegli il tuo ambito; studenti e apprendisti non devono indicare una professione. Le attività esistenti restano."
   }
 }

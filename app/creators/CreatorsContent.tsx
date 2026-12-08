@@ -59,6 +59,8 @@ export type ServerCreator = {
   role: string;
   positions: string[];
   occupationForm?: OccupationForm;
+  careerDepartments?: string[];
+  careerStage?: import("@/lib/career-stage").CareerStage;
   displayPositions?: string[];
   primaryOccupation?: PrimaryOccupation | null;
   occupationIds?: string[];
@@ -657,7 +659,7 @@ function CreatorsInner({
                             <VerifiedBadge verified={c.verified} label={uiText("common.verified")} />
                             {c.available && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={tc("available")} />}
                           </div>
-                          <p data-native-crew-directory-role={nativeAppearance || undefined} className="text-[11px] text-text-muted truncate">{displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · ")}</p>
+                          <p data-native-crew-directory-role={nativeAppearance || undefined} className="text-[11px] text-text-muted truncate">{[displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · "), c.careerStage && c.careerStage !== "none" ? uiText(`CareerStage.${c.careerStage}`) : ""].filter(Boolean).join(" · ")}</p>
                         </div>
                         {/* City */}
                         {c.location && (
@@ -696,7 +698,7 @@ function CreatorsInner({
                           <h3 className="min-w-0 break-words [overflow-wrap:anywhere] font-semibold text-text-primary text-[13px] leading-snug sm:text-sm">{c.name}</h3>
                           <VerifiedBadge verified={c.verified} label={uiText("common.verified")} />
                         </div>
-                        <p data-native-card-copy data-native-crew-directory-role={nativeAppearance || undefined} className="line-clamp-2 text-[11px] leading-snug text-gold font-medium sm:text-xs">{displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · ")}</p>
+                        <p data-native-card-copy data-native-crew-directory-role={nativeAppearance || undefined} className="line-clamp-2 text-[11px] leading-snug text-gold font-medium sm:text-xs">{[displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · "), c.careerStage && c.careerStage !== "none" ? uiText(`CareerStage.${c.careerStage}`) : ""].filter(Boolean).join(" · ")}</p>
                         {c.location && (
                           <p data-native-crew-directory-place={nativeAppearance || undefined} className="mt-1.5 flex min-w-0 items-center gap-1 text-[10px] text-text-muted sm:text-xs">
                             <MapPin size={11} className="shrink-0" />

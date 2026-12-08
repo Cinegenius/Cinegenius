@@ -1,4 +1,6 @@
 "use client";
+import CareerStageField, {CareerDepartmentField} from "@/components/CareerStageField";
+import {careerDepartmentIds, careerStageFromCrew, isLearningStage, type CareerStage} from "@/lib/career-stage";
 import CurrencySelect from "@/components/CurrencySelect";
 import { formatOfferAmount, listingCurrency, storedCurrency } from "@/lib/currency";
 
@@ -467,6 +469,8 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     contactEmail: "",
     pronouns: "",
     showPronouns: false,
+    careerStage: "none" as CareerStage,
+    careerDepartments: [] as string[],
     occupationForm: "standard" as OccupationForm,
     profilePresentation: "auto" as ProfilePresentation,
   });
@@ -633,6 +637,8 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
           setForm({
             pronouns: profile.pronouns ?? "",
             showPronouns: profile.show_pronouns === true,
+            careerStage: careerStageFromCrew(profile.crew),
+            careerDepartments: careerDepartmentIds(profile.crew),
             occupationForm: occupationFormFromCrew(profile.crew),
             profilePresentation: profilePresentationFromCrew(profile.crew),
             name:          profile.display_name        ?? "",
@@ -1055,7 +1061,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
         day_rate:       dayRate ? Number(dayRate) : null,
         filmography,
         video_links:    videoLinks,
-        crew: { ...crewDataRef.current, price_currency: dayRateCurrency, occupationForm, profilePresentation: normalizeProfilePresentation(form.profilePresentation), additionalOccupation, occupations: selectedCrewOccupations(positions, occupationSelections, null, primaryOccupation), certificates: crewCertificates, primaryOccupation: occupationReference(primaryOccupationForPositions(primaryOccupation, positions)) },
+        crew: { ...crewDataRef.current, careerStage: form.careerStage, careerDepartments: form.careerDepartments, price_currency: dayRateCurrency, occupationForm, profilePresentation: normalizeProfilePresentation(form.profilePresentation), additionalOccupation, occupations: selectedCrewOccupations(positions, occupationSelections, null, primaryOccupation), certificates: crewCertificates, primaryOccupation: occupationReference(primaryOccupationForPositions(primaryOccupation, positions)) },
       };
 
       if (!isCurrentEditor()) return;
@@ -1602,6 +1608,8 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                 {editorStep === 2 && !draftLoading && !draftLoadError && (
                   <div ref={activityPickerRef} tabIndex={-1} className="scroll-mt-28 rounded-xl border border-border bg-bg-secondary p-4 sm:p-6 outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">{uiText.rich("Ui.text_bb610c8cae7830", { part1: chunks => (<span className="text-text-muted">{chunks}</span>) })}</p>
+                    <CareerStageField value={form.careerStage} onChange={value => setForm(current => ({...current, careerStage: value}))}/>
+                    {isLearningStage(form.careerStage) && <CareerDepartmentField value={form.careerDepartments} onChange={ids => {setForm(current => ({...current, careerDepartments: ids}));setCurrentProfileTypes(current => [...new Set([...current, ...ids.map(id => DEPARTMENT_TO_PROFILE_TYPE[id]).filter(Boolean)])]);}}/>}
                     <OccupationFormSelect value={occupationForm} onChange={value => setForm(current => ({ ...current, occupationForm: value }))} className="mb-5" />
                     <TypeChipPicker mode="roles" occupationForm={occupationForm} occupationSelections={occupationSelections} onOccupationsChange={setOccupationSelections} selectedTypes={currentProfileTypes} onTypesChange={setCurrentProfileTypes} positions={positions} onPositionsChange={(next) => {
                       setPositions(next);

@@ -79,7 +79,9 @@
     "comingSoon": "Bientôt disponible",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Mes apps"
+    "myApps": "Mes apps",
+    "schools": "Écoles et académies de cinéma",
+    "mySchool": "Gérer le profil de l’école"
   },
   "footer": {
     "tagline": "La plateforme tout-en-un pour la production cinéma et médias. Lieux, équipe, accessoires, matériel — tout en un seul endroit.",
@@ -15308,5 +15310,62 @@
     "back": "Retour aux catégories",
     "other": "Autres annonces",
     "studios": "Studios et ateliers"
+  },
+  "Schools": {
+    "directory": "Écoles et académies de cinéma",
+    "description": "Découvrez des écoles, disciplines et formations dans le monde entier.",
+    "manage": "Gérer le profil de l’école",
+    "manageHelp": "Présentez votre école. Les profils et modifications sont examinés avant publication.",
+    "profiles": "Profils d’écoles",
+    "edit": "Modifier le profil",
+    "create": "Présenter une école",
+    "kind": "Type d’établissement",
+    "subjects": "Disciplines",
+    "images": "Couverture et galerie",
+    "imageHelp": "Jusqu’à huit images personnelles ou autorisées. La première sert de couverture ; les images sont facultatives.",
+    "cover": "Image de couverture",
+    "makeCover": "Utiliser en couverture",
+    "showreel": "Bande démo",
+    "courses": "Études et formations",
+    "courseNumber": "Formation {number}",
+    "courseKind": "Type de formation",
+    "duration": "Durée",
+    "languages": "Langues d’enseignement",
+    "qualification": "Diplôme / qualification",
+    "applicationUrl": "Informations et candidature",
+    "removeCourse": "Retirer la formation",
+    "addCourse": "Ajouter une formation",
+    "invalid": "Vérifiez les informations de l’école et des formations.",
+    "overview": "Présentation",
+    "films": "Films et aperçus",
+    "exchange": "Échanges et événements",
+    "openImage": "Agrandir l’image",
+    "imageNumber": "Ouvrir l’image {number}",
+    "search": "Rechercher",
+    "allKinds": "Tous les établissements",
+    "country": "Pays",
+    "allCountries": "Tous les pays",
+    "empty": "Aucune école approuvée ne correspond encore à cette sélection.",
+    "all": "Tout voir",
+    "kinds": {
+      "university": "Université / grande école",
+      "academy": "Académie / école de cinéma",
+      "vocational": "École professionnelle",
+      "training": "Formation continue"
+    },
+    "courseKinds": {
+      "degree": "Cursus diplômant",
+      "vocational": "Formation professionnelle",
+      "workshop": "Atelier",
+      "short": "Formation courte"
+    }
+  },
+  "CareerStage": {
+    "label": "Parcours de formation (facultatif)",
+    "none": "Non renseigné",
+    "student": "En études",
+    "training": "En formation professionnelle",
+    "entry": "Début de carrière",
+    "help": "Cette information est publique. Choisissez votre domaine ; les étudiants et apprentis ne doivent pas indiquer de métier. Les activités existantes sont conservées."
   }
 }

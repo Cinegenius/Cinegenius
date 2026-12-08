@@ -57,7 +57,9 @@
     "comingSoon": "Hamarosan elérhető",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Saját alkalmazások"
+    "myApps": "Saját alkalmazások",
+    "schools": "Filmes iskolák és akadémiák",
+    "mySchool": "Iskolai profil kezelése"
   },
   "footer": {
     "tagline": "Az all-in-one piactér film- és médiaprodukcióhoz. Helyszínek, stáb, kellékek, felszerelés — minden egy helyen.",
@@ -15308,5 +15310,62 @@
     "back": "Vissza a kategóriákhoz",
     "other": "További ajánlatok",
     "studios": "Stúdiók és műtermek"
+  },
+  "Schools": {
+    "directory": "Filmes iskolák és akadémiák",
+    "description": "Fedezz fel iskolákat, szakterületeket és kurzusokat világszerte.",
+    "manage": "Iskolai profil kezelése",
+    "manageHelp": "Mutasd be az iskolát. A profilokat és módosításokat közzététel előtt ellenőrizzük.",
+    "profiles": "Iskolai profilok",
+    "edit": "Iskolai profil szerkesztése",
+    "create": "Iskola bemutatása",
+    "kind": "Intézmény típusa",
+    "subjects": "Szakterületek",
+    "images": "Borítókép és galéria",
+    "imageHelp": "Legfeljebb nyolc saját vagy engedéllyel használt kép. Az első a borítókép; a képek nem kötelezők.",
+    "cover": "Borítókép",
+    "makeCover": "Beállítás borítóképként",
+    "showreel": "Bemutatófilm",
+    "courses": "Tanulmányok és kurzusok",
+    "courseNumber": "{number}. kurzus",
+    "courseKind": "Képzés típusa",
+    "duration": "Időtartam",
+    "languages": "Oktatási nyelvek",
+    "qualification": "Végzettség / képesítés",
+    "applicationUrl": "Információ és jelentkezés",
+    "removeCourse": "Kurzus eltávolítása",
+    "addCourse": "Kurzus hozzáadása",
+    "invalid": "Ellenőrizd az iskola és a kurzusok adatait.",
+    "overview": "Áttekintés",
+    "films": "Filmek és betekintés",
+    "exchange": "Kapcsolatok és események",
+    "openImage": "Kép nagyítása",
+    "imageNumber": "{number}. kép megnyitása",
+    "search": "Keresés",
+    "allKinds": "Minden intézmény",
+    "country": "Ország",
+    "allCountries": "Minden ország",
+    "empty": "Ehhez a választáshoz még nincs jóváhagyott iskola.",
+    "all": "Összes megtekintése",
+    "kinds": {
+      "university": "Egyetem / főiskola",
+      "academy": "Akadémia / filmes iskola",
+      "vocational": "Szakképző iskola",
+      "training": "Továbbképzés"
+    },
+    "courseKinds": {
+      "degree": "Diplomás képzés",
+      "vocational": "Szakképzés",
+      "workshop": "Műhely",
+      "short": "Rövid kurzus"
+    }
+  },
+  "CareerStage": {
+    "label": "Képzési szakasz (nem kötelező)",
+    "none": "Nincs megadva",
+    "student": "Hallgató",
+    "training": "Szakképzésben",
+    "entry": "Pályakezdő",
+    "help": "Ez nyilvános adat. Válassz szakterületet; hallgatóknak és tanulóknak nem kell szakmát megadniuk. A meglévő foglalkozások megmaradnak."
   }
 }

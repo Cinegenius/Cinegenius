@@ -1,3 +1,4 @@
+import {isCareerStage, isLearningStage, type CareerStage} from "./career-stage";
 import { LOCATION_CATEGORIES } from "./location-categories";
 import { isProfilePresentation, normalizeProfilePresentation, type ProfilePresentation } from "./profile-presentation";
 import { storedCurrency } from './currency';
@@ -70,6 +71,7 @@ export type QuickStartDraft = {
   profilePresentation?: ProfilePresentation;
   showInHomeCrew?: boolean;
   occupationForm?: OccupationForm;
+  careerStage?: CareerStage;
   primaryOccupation?: PrimaryOccupation | null;
   additionalOccupation?: PrimaryOccupation | null;
   sections: Partial<Record<QuickStartIntent, QuickStartIntentData>>;
@@ -291,6 +293,7 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
     ...(typeof input.profileCoverUrl === "string" ? { profileCoverUrl: input.profileCoverUrl.slice(0, 1200) } : {}),
     ...(typeof input.showInHomeCrew === "boolean" ? { showInHomeCrew: input.showInHomeCrew } : {}),
     ...(isProfilePresentation(input.profilePresentation) ? { profilePresentation: input.profilePresentation } : {}),
+    ...(isCareerStage(input.careerStage) ? {careerStage: input.careerStage} : {}),
     ...(isOccupationForm(input.occupationForm) ? { occupationForm: input.occupationForm } : {}),
     talentIntro: typeof input.talentIntro === "string" ? input.talentIntro.slice(0, 1200) : "",
     sections,
@@ -387,7 +390,7 @@ export function validateQuickStartIntentDetails(draft: QuickStartDraft, intent: 
   const section = draft.sections[intent];
   if (intent === "crew") {
     if (!section?.departmentIds.length) return { field: "crew-departments", message: (translate ? translate("setup.departmentRequired") : "Wähle mindestens ein Gewerk aus.") };
-    if (!section.roles.length) return { field: "crew-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
+    if (!section.roles.length && !isLearningStage(draft.careerStage)) return { field: "crew-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
   }
   if (intent === "talent" && !section?.roles.length) return { field: "talent-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
   if (intent === "location" || intent === "equipment") {

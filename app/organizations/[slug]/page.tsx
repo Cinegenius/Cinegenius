@@ -22,6 +22,7 @@ export default async function OrganizationPage({ params, searchParams }: { param
   const result = await approvedOrganizationBySlug(slug, false);
   if (!result) notFound();
   const { organization } = result;
+  if (organization.school_details) permanentRedirect(`/schools/${encodeURIComponent(organization.slug)}${query.size ? `?${query}` : ""}`);
   if (organization.slug !== slug) permanentRedirect(publicEntryHref(`/organizations/${encodeURIComponent(organization.slug)}`, filters));
   const [{ entries, total, page, pages, available, facets }, t, accessT, linked] = await Promise.all([
     publicOrganizationEntries(organization.id, filters),

@@ -61,7 +61,8 @@ export async function readOrganizationEntries<T extends { id: string } = Organiz
 }
 
 export async function organizationEntryBrowse(scope: OrganizationReadScope, params: URLSearchParams) {
-  const organizations = await readableOrganizations(scope);
+  const readable = await readableOrganizations(scope);
+  const organizations = params.get('schools') === '1' ? readable.filter(item => item.school_details) : readable;
   const ids = organizations.map(item => item.id);
   const id = params.get('id');
   if (id) {

@@ -1,5 +1,6 @@
 import { occupationChoices, occupationById, occupationReference, readPrimaryOccupation, primaryOccupationForPositions, orderPositionsByPrimary, type PrimaryOccupation } from './primary-occupation';
 import { PROFILE_CATEGORY_MAP, type ProfileType } from './profile-types';
+import {careerDepartmentIds} from './career-stage';
 
 /** Stored selections only: never pass display positions containing inferred type labels. */
 export function selectedCrewOccupations(positions: readonly string[], storedSelections?: unknown, legacyMain?: string | null, primary?: unknown): PrimaryOccupation[] {
@@ -27,13 +28,15 @@ export function crewOccupationIds(profile: {positions?: string[] | null; role?: 
   return selectedCrewOccupations(profile.positions ?? [], profile.crew?.occupations, profile.role, profile.crew?.primaryOccupation).map(option => option.roleId);
 }
 
-export function filterCrewOccupations<T extends {occupationIds?: readonly string[]; profile_type?: string | null; profile_types?: readonly string[] | null}>(profiles: readonly T[], departmentId: string | null, roles: readonly string[] = []): T[] {
+export function filterCrewOccupations<T extends {careerStage?: unknown; careerDepartments?: readonly string[]; occupationIds?: readonly string[]; profile_type?: string | null; profile_types?: readonly string[] | null}>(profiles: readonly T[], departmentId: string | null, roles: readonly string[] = []): T[] {
   if (!departmentId && !roles.length) return [...profiles];
   const ids = new Set(roles.flatMap(role => {
     const option = occupationById(role);
     return option ? [option.roleId] : occupationChoices([role]).map(choice => choice.roleId);
   }));
   return profiles.filter(profile => {
+    // A learning subject is an exact department selection, never a job qualification.
+    if (departmentId && !roles.length && careerDepartmentIds(profile).includes(departmentId)) return true;
     // Legacy talent profiles sometimes have a stable talent type but no saved
     // occupation ID. Keep them in the Cast & Performance department and count
     // them there; role-specific filters still require an exact saved role.
@@ -65,7 +68,7 @@ export const MAX_VISIBLE_PROFILE_OCCUPATIONS = 3;
 export type OccupationProfile = {
   positions?: readonly string[] | null;
   role?: string | null;
-  crew?: { primaryOccupation?: unknown; occupations?: unknown; additionalOccupation?: unknown } | null;
+  crew?: { careerStage?: unknown; careerDepartments?: unknown; primaryOccupation?: unknown; occupations?: unknown; additionalOccupation?: unknown } | null;
 };
 
 /** Additional is an explicit slot, never inferred from the fourth array item. */

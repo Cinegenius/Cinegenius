@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
 import Link from 'next/link';
+import SchoolPresentation from '@/components/schools/SchoolPresentation';
 import MediaImage from '@/components/MediaImage';
 import {COUNTRY_CODES} from '@/lib/places/countries';
 import {countryName} from '@/lib/places/core';
@@ -31,7 +32,8 @@ function ItemForm({detail,call,onChanged,onSupportChanged}:{onSupportChanged:()=
  return <div className="space-y-5"><header><h2 className="break-words font-display text-2xl">{detail.item.title||t(detail.item.kind==='support'||detail.item.kind==='person'?'unnamedMember':'untitledItem')}</h2><p className="mt-2 text-sm text-text-muted">{detail.item.country?countryName(detail.item.country,locale):t('countryUnassigned')} · {m(detail.canDecide?'reviewDecide':'reviewOnly')}</p></header>
   {detail.reviewHref&&<Link href={detail.reviewHref} className={control+' inline-flex items-center text-gold'}>{t('openReview')} →</Link>}
   {detail.publicHref&&<Link href={detail.publicHref} className={control+' ml-2 inline-flex items-center'}>{review('publicView')}</Link>}
-  {detail.images.length>0&&<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{detail.images.map((image,index)=><a href={image.src} key={image.src} target="_blank" rel="noreferrer" className="overflow-hidden rounded-xl border border-border"><MediaImage unoptimized width={600} height={450} src={image.src} alt={t('image',{number:index+1})} className="aspect-[4/3] w-full object-contain" loading="lazy"/></a>)}</div>}
+  {detail.school&&<SchoolPresentation preview school={detail.school} logo={detail.schoolLogo} name={detail.item.title} description=""/>}
+  {!detail.school&&detail.images.length>0&&<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{detail.images.map((image,index)=><a href={image.src} key={image.src} target="_blank" rel="noreferrer" className="overflow-hidden rounded-xl border border-border"><MediaImage unoptimized width={600} height={450} src={image.src} alt={t('image',{number:index+1})} className="aspect-[4/3] w-full object-contain" loading="lazy"/></a>)}</div>}
   <dl className="divide-y divide-border">{detail.fields.map(field=><div key={field.key} className="py-2 text-sm"><dt className="text-text-muted">{label(field.key)}</dt><dd className="mt-1 whitespace-pre-wrap break-words">{typeof field.value==='boolean'?review(field.value?'yes':'no'):Array.isArray(field.value)?field.value.filter(v=>typeof v==='string'||typeof v==='number').join(', '):typeof field.value==='object'?t('structuredDetails'):String(field.value)}</dd></div>)}</dl>
   {detail.item.kind==='report'&&<section className="rounded-xl border border-border p-3"><h3 className="font-semibold">{t('fields.target_id')}{detail.subject?.title&&`: ${detail.subject.title}`}</h3>{detail.subject?<dl className="mt-2 space-y-2">{detail.subject.fields.map(field=><div key={field.key} className="text-sm"><dt className="text-text-muted">{label(field.key)}</dt><dd className="whitespace-pre-wrap break-words">{typeof field.value==='boolean'?review(field.value?'yes':'no'):String(field.value)}</dd></div>)}</dl>:<p className="mt-2 text-sm text-text-muted">{review('notFound')}</p>}</section>}
   {detail.item.kind==='person'&&<p className="rounded-xl border border-border p-3 text-sm text-text-secondary">{t('profileReviewHelp')}</p>}

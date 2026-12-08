@@ -57,7 +57,9 @@
     "comingSoon": "Již brzy",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Moje aplikace"
+    "myApps": "Moje aplikace",
+    "schools": "Filmové školy a akademie",
+    "mySchool": "Správa profilu školy"
   },
   "footer": {
     "tagline": "Komplexní tržiště pro filmovou a mediální produkci. Lokace, štáb, rekvizity, vybavení — vše na jednom místě.",
@@ -15308,5 +15310,62 @@
     "back": "Zpět na kategorie",
     "other": "Další nabídky",
     "studios": "Studia a ateliéry"
+  },
+  "Schools": {
+    "directory": "Filmové školy a akademie",
+    "description": "Objevujte školy, obory a kurzy po celém světě.",
+    "manage": "Správa profilu školy",
+    "manageHelp": "Představte svou školu. Profily i změny před zveřejněním kontrolujeme.",
+    "profiles": "Profily škol",
+    "edit": "Upravit profil školy",
+    "create": "Představit školu",
+    "kind": "Typ instituce",
+    "subjects": "Obory",
+    "images": "Úvodní obrázek a galerie",
+    "imageHelp": "Až osm vlastních nebo povolených obrázků. První bude úvodní; obrázky jsou nepovinné.",
+    "cover": "Úvodní obrázek",
+    "makeCover": "Použít jako úvodní",
+    "showreel": "Ukázkové video",
+    "courses": "Studium a kurzy",
+    "courseNumber": "Kurz {number}",
+    "courseKind": "Typ kurzu",
+    "duration": "Délka",
+    "languages": "Vyučovací jazyky",
+    "qualification": "Titul / kvalifikace",
+    "applicationUrl": "Informace a přihláška",
+    "removeCourse": "Odebrat kurz",
+    "addCourse": "Přidat kurz",
+    "invalid": "Zkontrolujte údaje o škole a kurzech.",
+    "overview": "Přehled",
+    "films": "Filmy a ukázky",
+    "exchange": "Výměna a akce",
+    "openImage": "Zvětšit obrázek",
+    "imageNumber": "Otevřít obrázek {number}",
+    "search": "Hledat",
+    "allKinds": "Všechny instituce",
+    "country": "Země",
+    "allCountries": "Všechny země",
+    "empty": "Pro tento výběr zatím nejsou schválené školy.",
+    "all": "Zobrazit vše",
+    "kinds": {
+      "university": "Vysoká škola",
+      "academy": "Akademie / filmová škola",
+      "vocational": "Odborná škola",
+      "training": "Další vzdělávání"
+    },
+    "courseKinds": {
+      "degree": "Studijní program",
+      "vocational": "Odborné vzdělávání",
+      "workshop": "Workshop",
+      "short": "Krátký kurz"
+    }
+  },
+  "CareerStage": {
+    "label": "Fáze vzdělávání (nepovinné)",
+    "none": "Neuvedeno",
+    "student": "Studující",
+    "training": "V odborném výcviku",
+    "entry": "Začátek kariéry",
+    "help": "Tento údaj je veřejný. Vyberte obor; studující ani učni nemusí uvádět profesi. Dosavadní profese zůstanou zachovány."
   }
 }

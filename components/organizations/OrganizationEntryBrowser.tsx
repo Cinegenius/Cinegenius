@@ -10,7 +10,7 @@ import MediaImage from '@/components/MediaImage';
 import { countryName } from '@/lib/places/core';
 import { ENTRY_FILTER_KEYS, ENTRY_STATUSES, emptyEntryFilters, entryCountry, entrySource, parseEntryFilters, type EntryBrowseResult, type EntryFilters } from '@/lib/organization-entry-browser';
 
-type Props = { admin?: boolean; revision?: number; onSelect: (id: string) => void; disabled?: boolean };
+type Props = { schoolsOnly?: boolean; admin?: boolean; revision?: number; onSelect: (id: string) => void; disabled?: boolean };
 const PREFIX = 'news_';
 const priorityCountries = ['MX', 'IT', 'HU', 'FR', 'ES', 'CZ'];
 export default function OrganizationEntryBrowser(props: Props) {
@@ -19,7 +19,7 @@ export default function OrganizationEntryBrowser(props: Props) {
   return isLoaded && user ? <EntryBrowser key={user.id} {...props} /> : null;
 }
 
-function EntryBrowser({ admin = false, revision = 0, onSelect, disabled }: Props) {
+function EntryBrowser({ schoolsOnly = false, admin = false, revision = 0, onSelect, disabled }: Props) {
   const t = useTranslations('OrganizationBrowser'), ot = useTranslations('Organizations');
   const locale = useLocale(), router = useRouter(), pathname = usePathname(), params = useSearchParams();
   const filters = parseEntryFilters(new URLSearchParams(params.toString()), PREFIX);
@@ -49,6 +49,7 @@ function EntryBrowser({ admin = false, revision = 0, onSelect, disabled }: Props
     return () => clearTimeout(timer);
   }, [query, filters.search, update]);
   const requestParams = new URLSearchParams(Object.entries(filters).map(([key, value]) => [key, String(value)]));
+  if (schoolsOnly) requestParams.set('schools', '1');
   const requestKey = `${endpoint}?${requestParams}&revision=${revision}&retry=${retry}`;
   useEffect(() => {
     const controller = new AbortController();

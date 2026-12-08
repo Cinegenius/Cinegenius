@@ -57,7 +57,9 @@
     "comingSoon": "Kommer snart",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Mina appar"
+    "myApps": "Mina appar",
+    "schools": "Filmskolor och akademier",
+    "mySchool": "Hantera skolprofil"
   },
   "footer": {
     "tagline": "Den kompletta marknadsplatsen för film- och medieproduktion. Inspelningsplatser, filmteam, rekvisita och utrustning – allt på ett ställe.",
@@ -15308,5 +15310,62 @@
     "back": "Tillbaka till kategorier",
     "other": "Övriga annonser",
     "studios": "Studior och ateljéer"
+  },
+  "Schools": {
+    "directory": "Filmskolor och akademier",
+    "description": "Upptäck skolor, ämnen och kurser världen över.",
+    "manage": "Hantera skolprofil",
+    "manageHelp": "Presentera er skola. Profiler och ändringar granskas före publicering.",
+    "profiles": "Skolprofiler",
+    "edit": "Redigera skolprofil",
+    "create": "Presentera en skola",
+    "kind": "Typ av institution",
+    "subjects": "Ämnesområden",
+    "images": "Omslag och galleri",
+    "imageHelp": "Upp till åtta egna eller godkända bilder. Den första blir omslag; bilder är valfria.",
+    "cover": "Omslagsbild",
+    "makeCover": "Använd som omslag",
+    "showreel": "Showreel",
+    "courses": "Studier och kurser",
+    "courseNumber": "Kurs {number}",
+    "courseKind": "Typ av kurs",
+    "duration": "Längd",
+    "languages": "Undervisningsspråk",
+    "qualification": "Examen / kvalifikation",
+    "applicationUrl": "Information och ansökan",
+    "removeCourse": "Ta bort kurs",
+    "addCourse": "Lägg till kurs",
+    "invalid": "Kontrollera skolans och kursernas uppgifter.",
+    "overview": "Översikt",
+    "films": "Filmer och inblickar",
+    "exchange": "Utbyte och evenemang",
+    "openImage": "Förstora bild",
+    "imageNumber": "Öppna bild {number}",
+    "search": "Sök",
+    "allKinds": "Alla institutioner",
+    "country": "Land",
+    "allCountries": "Alla länder",
+    "empty": "Det finns ännu inga godkända skolor för detta urval.",
+    "all": "Visa alla",
+    "kinds": {
+      "university": "Högskola / universitet",
+      "academy": "Akademi / filmskola",
+      "vocational": "Yrkesskola",
+      "training": "Fortbildning"
+    },
+    "courseKinds": {
+      "degree": "Examensprogram",
+      "vocational": "Yrkesutbildning",
+      "workshop": "Workshop",
+      "short": "Kortkurs"
+    }
+  },
+  "CareerStage": {
+    "label": "Utbildningsfas (valfritt)",
+    "none": "Ej angivet",
+    "student": "Studerande",
+    "training": "Under yrkesutbildning",
+    "entry": "I början av karriären",
+    "help": "Uppgiften är offentlig. Välj ditt område; studerande och lärlingar behöver ingen yrkestitel. Befintliga yrken behålls."
   }
 }

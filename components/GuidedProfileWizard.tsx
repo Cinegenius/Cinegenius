@@ -1,4 +1,5 @@
 "use client";
+import CareerStageField from "@/components/CareerStageField";
 import ProfilePresentationPicker from "@/components/ProfilePresentationPicker";
 import { normalizeProfilePresentation, isProfilePresentation } from "@/lib/profile-presentation";
 import PrimaryOccupationPicker from "@/components/PrimaryOccupationPicker";
@@ -164,7 +165,7 @@ export default function GuidedProfileWizard() {
   async function createProfile() {
     const profileTypes = getGuidedProfileTypes(draft);
     const primaryOccupation = occupationReference(primaryOccupationForPositions(draft.primaryOccupation, draft.positions));
-    const crew = {...(isProfilePresentation(draft.profilePresentation) ? {profilePresentation: draft.profilePresentation} : {}), ...(isOccupationForm(draft.occupationForm) ? {occupationForm: draft.occupationForm} : {}), primaryOccupation, additionalOccupation: draft.additionalOccupation ?? null, occupations: selectedCrewOccupations(draft.positions)};
+    const crew = {...(draft.careerStage ? {careerStage: draft.careerStage, careerDepartments: draft.departmentIds} : {}), ...(isProfilePresentation(draft.profilePresentation) ? {profilePresentation: draft.profilePresentation} : {}), ...(isOccupationForm(draft.occupationForm) ? {occupationForm: draft.occupationForm} : {}), primaryOccupation, additionalOccupation: draft.additionalOccupation ?? null, occupations: selectedCrewOccupations(draft.positions)};
     const focusError = profileOccupationFocusError({positions: draft.positions, crew});
     if (focusError) { setError(uiText(`occupation.${focusError}`)); return; }
     setSubmitting(true); setError("");
@@ -192,6 +193,7 @@ export default function GuidedProfileWizard() {
     <div className="mb-7"><div className="mb-2 flex justify-between text-xs text-text-muted">{uiText.rich("Ui.text_5006f2c2909af0", { value2: () => (draft.step), part1: chunks => (<span>{chunks}</span>), value4: () => (saveState === "saving" ? uiText("setup.copy101") : saveState === "saved" ? uiText("profile.collabSaved") : saveState === "error" ? uiText("setup.saveFailed") : ""), part3: chunks => (<span>{chunks}</span>) })}</div><div className="h-1.5 overflow-hidden rounded-full bg-bg-elevated"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${draft.step / 4 * 100}%` }} /></div></div>
     <section className="rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
       {draft.step === 1 && <div>
+        <CareerStageField value={draft.careerStage} onChange={value => update("careerStage", value)}/>
         <OccupationFormSelect value={occupationForm} onChange={value => update("occupationForm", value)} className="mb-5" />
         <p className="mb-4 text-sm leading-6 text-text-muted">{uiText("Ui.text_824aee2d03b416")}</p><p className="mb-4 text-sm leading-6 text-text-secondary">{uiText("occupation.focusExplanation")}</p>
         <label className="relative mb-4 block"><Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={uiText("Ui.text_334b4f0aca01f9")} aria-label={uiText("Ui.text_4fef63d5d3224d")} className="min-h-12 w-full rounded-xl border border-border bg-bg-primary pl-10 pr-4 text-sm text-text-primary outline-none focus:border-gold" /></label>

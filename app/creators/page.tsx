@@ -1,3 +1,4 @@
+import {careerDepartmentIds, careerStageFromCrew} from "@/lib/career-stage";
 import { listingCurrency, formatOfferAmount } from "@/lib/currency";
 import { occupationFormFromCrew } from "@/lib/occupation-form";
 import { profileAccessFor, filterPublicListings } from "@/lib/profile-privacy-server";
@@ -216,7 +217,7 @@ export default async function CreatorsPage({
       const primaryType = (types[0] ?? "") as ProfileType;
       const typeLabel = primaryType ? (PROFILE_TYPE_LABELS[primaryType] ?? "") : "";
       const displayPositions = getProfileDisplayPositions({
-        positions: p.positions,
+        positions: p.positions, crew: p.crew,
         role: p.role,
         profileTypes: types,
         primaryType,
@@ -227,6 +228,7 @@ export default async function CreatorsPage({
         name: p.display_name ?? uiText("Ui.text_276ffa1fb4f970"),
         role: primaryOccupationForPositions(p.crew?.primaryOccupation, p.positions ?? [], p.role)?.label ?? p.role ?? displayPositions[0] ?? typeLabel ?? "Filmschaffende/r",
         occupationForm: occupationFormFromCrew(p.crew),
+        careerStage: careerStageFromCrew(p.crew), careerDepartments: careerDepartmentIds(p.crew),
       positions: displayPositions,
         displayPositions: getProfileDisplayPositions({positions: p.positions, role: p.role, crew: p.crew, profileTypes: types, primaryType, labels: PROFILE_TYPE_LABELS, mode: "summary"}),
         primaryOccupation: occupationReference(primaryOccupationForPositions(p.crew?.primaryOccupation, p.positions ?? [], p.role)),

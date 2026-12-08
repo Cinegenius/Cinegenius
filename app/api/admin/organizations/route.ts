@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
 
   let organizationsQuery = db
     .from("organizations")
-    .select("id,slug,name,description,logo_url,topics,city,region,website_url,public_contact_email,moderation_status,moderation_reason,responsible_user_id,responsible_person,submitted_at,published_at,created_at,updated_at")
+    .select("id,slug,name,description,logo_url,school_details,topics,city,region,website_url,public_contact_email,moderation_status,moderation_reason,responsible_user_id,responsible_person,submitted_at,published_at,created_at,updated_at")
     .order("submitted_at", { ascending: false, nullsFirst: false })
     .order("created_at", { ascending: false })
     .limit(limit);

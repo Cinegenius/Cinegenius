@@ -57,7 +57,9 @@
     "comingSoon": "Binnenkort beschikbaar",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Mijn apps"
+    "myApps": "Mijn apps",
+    "schools": "Filmscholen en academies",
+    "mySchool": "Schoolprofiel beheren"
   },
   "footer": {
     "tagline": "De alles-in-éénmarktplaats voor film- en mediaproductie. Locaties, crew, rekwisieten, apparatuur — alles op één plek.",
@@ -15308,5 +15310,62 @@
     "back": "Terug naar categorieën",
     "other": "Overige aanbiedingen",
     "studios": "Studio’s en ateliers"
+  },
+  "Schools": {
+    "directory": "Filmscholen en academies",
+    "description": "Ontdek scholen, vakgebieden en opleidingen wereldwijd.",
+    "manage": "Schoolprofiel beheren",
+    "manageHelp": "Stel je school voor. Profielen en wijzigingen worden vóór publicatie beoordeeld.",
+    "profiles": "Schoolprofielen",
+    "edit": "Schoolprofiel bewerken",
+    "create": "School voorstellen",
+    "kind": "Type instelling",
+    "subjects": "Vakgebieden",
+    "images": "Omslag en galerij",
+    "imageHelp": "Maximaal acht eigen of toegestane afbeeldingen. De eerste wordt de omslag; afbeeldingen zijn optioneel.",
+    "cover": "Omslagafbeelding",
+    "makeCover": "Als omslag gebruiken",
+    "showreel": "Showreel",
+    "courses": "Studie en opleidingen",
+    "courseNumber": "Opleiding {number}",
+    "courseKind": "Type opleiding",
+    "duration": "Duur",
+    "languages": "Onderwijstalen",
+    "qualification": "Diploma / kwalificatie",
+    "applicationUrl": "Informatie en inschrijving",
+    "removeCourse": "Opleiding verwijderen",
+    "addCourse": "Opleiding toevoegen",
+    "invalid": "Controleer de school- en opleidingsgegevens.",
+    "overview": "Overzicht",
+    "films": "Films en impressies",
+    "exchange": "Uitwisseling en evenementen",
+    "openImage": "Afbeelding vergroten",
+    "imageNumber": "Afbeelding {number} openen",
+    "search": "Zoeken",
+    "allKinds": "Alle instellingen",
+    "country": "Land",
+    "allCountries": "Alle landen",
+    "empty": "Er zijn nog geen goedgekeurde scholen voor deze selectie.",
+    "all": "Alles bekijken",
+    "kinds": {
+      "university": "Hogeschool / universiteit",
+      "academy": "Academie / filmschool",
+      "vocational": "Beroepsschool",
+      "training": "Bijscholing"
+    },
+    "courseKinds": {
+      "degree": "Diplomaopleiding",
+      "vocational": "Beroepsopleiding",
+      "workshop": "Workshop",
+      "short": "Korte opleiding"
+    }
+  },
+  "CareerStage": {
+    "label": "Opleidingsfase (optioneel)",
+    "none": "Niet opgegeven",
+    "student": "Student",
+    "training": "In beroepsopleiding",
+    "entry": "Startende professional",
+    "help": "Dit is openbaar. Kies je vakgebied; studenten en leerlingen hoeven geen beroepstitel op te geven. Bestaande beroepen blijven behouden."
   }
 }

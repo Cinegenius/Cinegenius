@@ -6,6 +6,7 @@ import { canManageOrganization } from "@/lib/organization-access";
 import { validateOrganizationMediaReference } from "@/lib/organization-media";
 import { isOrganizationTopic, organizationSlug, safeExternalUrl } from "@/lib/organization-taxonomy";
 import { validateResponsiblePerson } from "@/lib/responsible-person-server";
+import { validateSchool } from '@/lib/schools-server';
 
 function text(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -41,6 +42,8 @@ export async function POST(request: NextRequest) {
   if (body?.websiteUrl && !websiteUrl) return NextResponse.json({ error: "website" }, { status: 400 });
   const contactEmail = publicEmail(body?.publicContactEmail);
   const id = crypto.randomUUID();
+  const school = body && Object.hasOwn(body, 'schoolDetails') ? await validateSchool(body.schoolDetails, session.userId, id) : undefined;
+  if (school?.error) return NextResponse.json({error: school.error}, {status: 400});
   const logo = await validateOrganizationMediaReference(body?.logoUrl, session.userId, "organization", id);
   if (contactEmail === undefined) return NextResponse.json({ error: "contact" }, { status: 400 });
   if (logo.error) return NextResponse.json({ error: "media" }, { status: 400 });
@@ -48,6 +51,7 @@ export async function POST(request: NextRequest) {
   const now = new Date().toISOString();
   const { data, error } = await db.from("organizations").insert({
     id, owner_user_id: session.userId, responsible_user_id: session.userId, slug, name,
+    ...(school && {school_details: school.school}),
     description: text(body?.description, 5000), topics, ...cityWriteFields(text(body?.city, 320), body?.selected_place_city_id),
     region: text(body?.region, 120), website_url: websiteUrl, public_contact_email: contactEmail, logo_url: logo.url,
     responsible_person: responsible.person, moderation_status: body?.submit === true ? "submitted" : "draft",
@@ -67,6 +71,8 @@ export async function PATCH(request: NextRequest) {
   if (readError) return NextResponse.json({ error: "load" }, { status: 503 });
   if (!existing) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (typeof body?.expectedUpdatedAt !== "string" || body.expectedUpdatedAt !== existing.updated_at) return NextResponse.json({ error: "conflict" }, { status: 409 });
+  const school = body && Object.hasOwn(body, 'schoolDetails') ? await validateSchool(body.schoolDetails, session.userId, id) : undefined;
+  if (school?.error) return NextResponse.json({error: school.error}, {status: 400});
   const name = text(body?.name, 140);
   if (name.length < 2) return NextResponse.json({ error: "name" }, { status: 400 });
   const responsible = existing.responsible_user_id === session.userId
@@ -85,6 +91,7 @@ export async function PATCH(request: NextRequest) {
   const nextStatus = body?.submit === true ? "submitted" : changedApproved ? "submitted" : existing.moderation_status;
   const now = new Date().toISOString();
   const patch: Record<string, unknown> = {
+    ...(school && {school_details: school.school}),
     name,
     description: text(body?.description, 5000), topics,
     ...(body && Object.hasOwn(body, "city") ? cityWriteFields(text(body.city, 320), body.selected_place_city_id) : {}),

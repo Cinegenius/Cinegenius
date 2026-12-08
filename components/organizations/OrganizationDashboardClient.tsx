@@ -1,5 +1,8 @@
 "use client";
 
+import CompanyLogo from '@/components/CompanyLogo';
+import SchoolFields from '@/components/schools/SchoolFields';
+import {emptySchool, type SchoolDetails} from '@/lib/schools';
 import { placeInputValue } from "@/lib/places/core";
 
 import PlaceField from "@/components/PlaceField";
@@ -23,7 +26,7 @@ import { responsiblePersonDraft, type ResponsiblePerson } from "@/lib/responsibl
 type Organization = {
   id: string; updated_at: string; slug: string; name: string; description: string; topics: string[]; city: string; region: string;
   website_url: string | null; public_contact_email: string | null; moderation_status: string; moderation_reason: string;
-  responsible_person: ResponsiblePerson; logo_url: string | null;
+  school_details?: SchoolDetails | null; responsible_person: ResponsiblePerson; logo_url: string | null;
 };
 type Entry = {
   id: string; updated_at: string; organization_id: string; slug: string; entry_type: string; title: string; summary: string; description: string;
@@ -31,7 +34,7 @@ type Entry = {
   registration_url: string | null; external_url: string | null; image_url: string | null; image_gallery?: NewsGalleryImage[]; moderation_status: string; moderation_reason: string;
 };
 type Workspace = { organizations: Organization[]; entries: Entry[] };
-type OrganizationForm = { selected_place_city_id?: string; id: string; expectedUpdatedAt: string; name: string; description: string; topics: string[]; city: string; region: string; websiteUrl: string; publicContactEmail: string; logoUrl: string; responsiblePerson: ResponsiblePerson };
+type OrganizationForm = { schoolDetails?: SchoolDetails | null; selected_place_city_id?: string; id: string; expectedUpdatedAt: string; name: string; description: string; topics: string[]; city: string; region: string; websiteUrl: string; publicContactEmail: string; logoUrl: string; responsiblePerson: ResponsiblePerson };
 type EntryForm = { selected_place_city_id?: string; id: string; expectedUpdatedAt: string; organizationId: string; entryType: string; title: string; summary: string; description: string; topic: string; format: string; city: string; venue: string; startsAt: string; endsAt: string; registrationUrl: string; externalUrl: string; imageUrl: string; imageGallery?: NewsGalleryImage[] };
 
 const input = "min-h-11 w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-text-primary outline-none focus:border-gold";
@@ -45,26 +48,27 @@ function localDate(value: string | null) {
   return local.toISOString().slice(0, 16);
 }
 
-export default function OrganizationDashboardClient(props: { accountId: string; initialWorkspace: Workspace; responsiblePerson: ResponsiblePerson }) {
+export default function OrganizationDashboardClient(props: { schoolsOnly?: boolean; accountId: string; initialWorkspace: Workspace; responsiblePerson: ResponsiblePerson }) {
   const { user, isLoaded } = useUser();
   return isLoaded && user?.id === props.accountId ? <OrganizationWorkspace key={user.id} {...props} /> : null;
 }
-function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initialWorkspace: Workspace; responsiblePerson: ResponsiblePerson }) {
+function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnly = false }: { initialWorkspace: Workspace; responsiblePerson: ResponsiblePerson; schoolsOnly?: boolean }) {
   const uiText = useTranslations();
 
   const t = useTranslations("Organizations");
   const places = useTranslations("Places");
+  const schoolText = useTranslations("Schools");
   const [workspace, setWorkspace] = useState(initialWorkspace);
-  const [mode, setMode] = useState<"organization" | "entry">(initialWorkspace.organizations.length ? "entry" : "organization");
-  const [organization, setOrganization] = useState<OrganizationForm>({ id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
+  const [mode, setMode] = useState<"organization" | "entry">(schoolsOnly ? "organization" : initialWorkspace.organizations.length ? "entry" : "organization");
+  const [organization, setOrganization] = useState<OrganizationForm>({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
   const [entry, setEntry] = useState<EntryForm>(emptyEntry(initialWorkspace.organizations[0]?.id));
   const operationPending = useRef(false);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState<"organization" | "entry" | null>(null);
   const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
 
-  const organizationDraft = useFormDraft({ formKey: `organization:${organization.id || "new"}`, value: organization, restore: setOrganization, enabled: mode === "organization", busy: busy || uploading !== null });
-  const entryDraft = useFormDraft({ formKey: `organization-entry:${entry.id || "new"}`, value: entry, restore: setEntry, enabled: mode === "entry", busy: busy || uploading !== null });
+  const organizationDraft = useFormDraft({ formKey: `organization:${organization.id || (schoolsOnly ? "school-new" : "new")}`, value: organization, restore: setOrganization, enabled: mode === "organization", busy: busy || uploading !== null });
+  const entryDraft = useFormDraft({ formKey: `organization-entry:${entry.id || (schoolsOnly ? "school-new" : "new")}`, value: entry, restore: setEntry, enabled: mode === "entry", busy: busy || uploading !== null });
   const [editorOpen, setEditorOpen] = useState(false);
   const [browserRevision, setBrowserRevision] = useState(0);
   const [opening, setOpening] = useState(false);
@@ -77,7 +81,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
     const controller = new AbortController(); detailRequest.current = controller;
     setOpening(true); setMessage(null);
     try {
-      const response = await fetch(`/api/organizations/entry-browser?id=${encodeURIComponent(id)}`, { cache: 'no-store', signal: controller.signal });
+      const response = await fetch(`/api/organizations/entry-browser?id=${encodeURIComponent(id)}${schoolsOnly ? "&schools=1" : ""}`, { cache: 'no-store', signal: controller.signal });
       if (!response.ok) throw new Error('load');
       const result = await response.json();
       if (!controller.signal.aborted) await changeForm(() => { editEntry(result.entry); setEditorOpen(true); requestAnimationFrame(() => { editorRef.current?.scrollIntoView({ block: 'start' }); editorRef.current?.focus({ preventScroll: true }); }); });
@@ -98,7 +102,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
     }
     if (organization.id === organizationId) {
       void organizationDraft.discard();
-      setOrganization({ id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
+      setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
     }
     setBrowserRevision(value => value + 1);
     setMode("organization");
@@ -117,7 +121,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
   };
   const refresh = async () => {
     const response = await fetch("/api/organizations/workspace?summary=1", { cache: "no-store" });
-    if (response.ok) setWorkspace((await response.json()).workspace);
+    if (response.ok) { const next = (await response.json()).workspace; setWorkspace(schoolsOnly ? {...next, organizations: next.organizations.filter((item: Organization) => item.school_details)} : next); }
     setBrowserRevision(value => value + 1);
   };
   const save = async (kind: "organization" | "entry", submit: boolean) => {
@@ -143,7 +147,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
       // The write is confirmed; a failed list refresh must not report a failed save.
       await refresh().catch(() => {});
       setMessage({ tone: "ok", text: t((result.organization || result.entry).moderation_status === "submitted" ? "submitted" : "saved") });
-    } catch (error) { setMessage({ tone: "error", text: t(error instanceof Error && error.message === "conflict" ? "conflict" : "saveError") }); }
+    } catch (error) { setMessage({ tone: "error", text: error instanceof Error && error.message === "school" ? schoolText("invalid") : t(error instanceof Error && error.message === "conflict" ? "conflict" : "saveError") }); }
     finally { operationPending.current = false; setBusy(false); }
   };
 
@@ -165,7 +169,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
 
   const editOrganization = (item: Organization) => {
     if (mode === "organization" && organization.id === item.id) return;
-    setOrganization({ id: item.id, expectedUpdatedAt: item.updated_at, name: item.name, description: item.description || "", topics: item.topics || [], city: placeInputValue(item,item.city || ""), selected_place_city_id: (item as {place_city_id?: string}).place_city_id || "", region: item.region || "", websiteUrl: item.website_url || "", publicContactEmail: item.public_contact_email || "", logoUrl: item.logo_url || "", responsiblePerson: responsiblePersonDraft(item.responsible_person) });
+    setOrganization({ ...(item.school_details ? {schoolDetails: item.school_details} : {}), id: item.id, expectedUpdatedAt: item.updated_at, name: item.name, description: item.description || "", topics: item.topics || [], city: placeInputValue(item,item.city || ""), selected_place_city_id: (item as {place_city_id?: string}).place_city_id || "", region: item.region || "", websiteUrl: item.website_url || "", publicContactEmail: item.public_contact_email || "", logoUrl: item.logo_url || "", responsiblePerson: responsiblePersonDraft(item.responsible_person) });
     setMode("organization"); setMessage(null);
   };
   const editEntry = (item: Entry) => {
@@ -175,24 +179,24 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
   };
 
   return <main className="site-container py-8 sm:py-12">
-    <div className="mb-8 flex flex-wrap items-start justify-between gap-4"><div><p className="eyebrow">{t("dashboardEyebrow")}</p><h1 className="font-display text-4xl text-text-primary">{t("dashboardTitle")}</h1><p className="mt-2 max-w-2xl text-text-secondary">{t("dashboardDescription")}</p></div><Link href="/news" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 text-text-primary">{t("publicNews")} <ExternalLink size={16} /></Link></div>
-    <div className="mb-6 flex flex-wrap gap-2"><button type="button" onClick={() => void changeForm(() => setMode("organization"))} className={`min-h-11 rounded-xl px-4 py-2 font-semibold ${mode === "organization" ? "bg-gold text-black" : "border border-border text-text-secondary"}`}>{t("organizations")}</button><button type="button" onClick={() => void changeForm(() => setMode("entry"))} disabled={!workspace.organizations.length} className={`min-h-11 rounded-xl px-4 py-2 font-semibold disabled:opacity-40 ${mode === "entry" ? "bg-gold text-black" : "border border-border text-text-secondary"}`}>{t("entries")}</button></div>
+    <div className="mb-8 flex flex-wrap items-start justify-between gap-4"><div><p className="eyebrow">{t("dashboardEyebrow")}</p><h1 className="font-display text-4xl text-text-primary">{schoolsOnly ? schoolText("manage") : t("dashboardTitle")}</h1><p className="mt-2 max-w-2xl text-text-secondary">{schoolsOnly ? schoolText("manageHelp") : t("dashboardDescription")}</p></div><Link href={schoolsOnly ? "/schools" : "/news"} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 text-text-primary">{schoolsOnly ? schoolText("directory") : t("publicNews")} <ExternalLink size={16} /></Link></div>
+    <div className="mb-6 flex flex-wrap gap-2"><button type="button" onClick={() => void changeForm(() => setMode("organization"))} className={`min-h-11 rounded-xl px-4 py-2 font-semibold ${mode === "organization" ? "bg-gold text-black" : "border border-border text-text-secondary"}`}>{schoolsOnly ? schoolText("profiles") : t("organizations")}</button><button type="button" onClick={() => void changeForm(() => setMode("entry"))} disabled={!workspace.organizations.length} className={`min-h-11 rounded-xl px-4 py-2 font-semibold disabled:opacity-40 ${mode === "entry" ? "bg-gold text-black" : "border border-border text-text-secondary"}`}>{t("entries")}</button></div>
     {message && <p role="status" className={`mb-5 rounded-xl border px-4 py-3 text-sm ${message.tone === "ok" ? "border-success/30 bg-success/10 text-success" : "border-crimson/30 bg-crimson/10 text-crimson-light"}`}>{message.text}</p>}
     {mode === "entry" && <div className="mb-6 space-y-4">
       <div className="flex justify-end"><button type="button" disabled={opening || busy || uploading !== null} onClick={() => void changeForm(() => { setEntry(emptyEntry(workspace.organizations[0]?.id)); setEditorOpen(true); requestAnimationFrame(() => { editorRef.current?.scrollIntoView({ block: 'start' }); editorRef.current?.focus({ preventScroll: true }); }); })} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 text-sm text-gold"><Plus size={16} />{t('createEntry')}</button></div>
-      <OrganizationEntryBrowser revision={browserRevision} disabled={opening || busy || uploading !== null} onSelect={id => void openEntry(id)} />
+      <OrganizationEntryBrowser schoolsOnly={schoolsOnly} revision={browserRevision} disabled={opening || busy || uploading !== null} onSelect={id => void openEntry(id)} />
       {opening && <p role="status" className="text-sm text-text-muted">{uiText('OrganizationBrowser.loading')}</p>}
     </div>}
     <div ref={editorRef} tabIndex={-1} className={`scroll-mt-28 ${mode === 'organization' ? 'grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]' : editorOpen ? 'min-w-0' : 'hidden'}`}>
       {mode === "organization" ? <form onInputCapture={organizationDraft.resume} onClickCapture={organizationDraft.resume} onSubmit={event => { event.preventDefault(); void save("organization", false); }} className="min-w-0 space-y-5 rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
         <fieldset disabled={busy || uploading !== null} className="contents">
-        <div className="flex items-center gap-2"><Newspaper className="text-gold" /><h2 className="text-xl font-semibold text-text-primary">{organization.id ? t("editOrganization") : t("createOrganization")}</h2></div>
+        <div className="flex items-center gap-2"><Newspaper className="text-gold" /><h2 className="text-xl font-semibold text-text-primary">{organization.schoolDetails ? schoolText(organization.id ? "edit" : "create") : organization.id ? t("editOrganization") : t("createOrganization")}</h2></div>
         <label className="block text-sm text-text-primary">{t("name")} *<input className={`${input} mt-1`} required minLength={2} maxLength={140} value={organization.name} onChange={event => setOrganization({ ...organization, name: event.target.value })} /></label>
         <fieldset className="min-w-0 rounded-xl border border-border p-4">
           <legend className="px-1 text-sm text-text-primary">{t("organizationLogo")}</legend>
           <div className="grid gap-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center">
             <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-bg-primary">
-              {organization.logoUrl ? <MediaImage src={organization.logoUrl} alt={t("logoAlt")} fill sizes="144px" className="object-contain p-2" /> : <ImagePlus className="absolute inset-0 m-auto text-text-muted" size={32} />}
+              {organization.schoolDetails && organization.logoUrl ? <CompanyLogo src={organization.logoUrl} name={organization.name} background={organization.schoolDetails.logoBackground ?? "none"} className="h-full w-full p-2"/> : organization.logoUrl ? <MediaImage src={organization.logoUrl} alt={t("logoAlt")} fill sizes="144px" className="object-contain p-2" /> : <ImagePlus className="absolute inset-0 m-auto text-text-muted" size={32} />}
             </div>
             <div className="space-y-3">
               <p className="text-xs leading-5 text-text-muted">{t("imageHelp")}</p>
@@ -208,6 +212,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
           </div>
         </fieldset>
         <label className="block text-sm text-text-primary">{t("description")}<textarea className={`${input} mt-1 min-h-36`} maxLength={5000} value={organization.description} onChange={event => setOrganization({ ...organization, description: event.target.value })} /></label>
+        {organization.schoolDetails && <SchoolFields value={organization.schoolDetails} onChange={value => setOrganization(current => ({...current, schoolDetails: value}))} disabled={busy || uploading !== null} onBusy={value => setUploading(value ? "organization" : null)} onError={() => setMessage({tone: "error", text: t("imageError")})}/>}
         <fieldset><legend className="mb-2 text-sm text-text-primary">{t("topics")}</legend><div className="flex flex-wrap gap-2">{ORGANIZATION_TOPICS.map(topic => <label key={topic} className={`cursor-pointer rounded-full border px-3 py-2 text-sm ${organization.topics.includes(topic) ? "border-gold bg-gold/10 text-gold" : "border-border text-text-secondary"}`}><input type="checkbox" className="sr-only" checked={organization.topics.includes(topic)} onChange={() => setOrganization({ ...organization, topics: organization.topics.includes(topic) ? organization.topics.filter(value => value !== topic) : [...organization.topics, topic] })} />{t(`topic.${topic}`)}</label>)}</div></fieldset>
         <div className="grid gap-4 sm:grid-cols-2"><PlaceField value={organization.city} selectedCityId={organization.selected_place_city_id} onChange={(value, cityId) => setOrganization({ ...organization, city: value, selected_place_city_id: cityId || "" })} /><label className="block text-sm text-text-primary">{places("legacyArea")}<input className={`${input} mt-1`} value={organization.region} onChange={event => setOrganization({ ...organization, region: event.target.value })} /></label></div>
         <label className="block text-sm text-text-primary">{t("website")}<input type="url" className={`${input} mt-1`} value={organization.websiteUrl} onChange={event => setOrganization({ ...organization, websiteUrl: event.target.value })} /></label>
@@ -239,7 +244,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson }: { initia
         <div className="flex flex-wrap gap-3"><button disabled={busy || uploading !== null} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 font-semibold text-text-primary disabled:opacity-50"><Save size={17} />{t("saveDraft")}</button><button type="button" disabled={busy || uploading !== null} onClick={() => void save("entry", true)} className="min-h-11 rounded-xl bg-gold px-4 py-2 font-semibold text-black disabled:opacity-50">{t("submitReview")}</button></div>
         </fieldset>
       </form>}
-      {mode === "organization" && <aside className="min-w-0 space-y-4"><div className="flex items-center justify-between"><h2 className="font-semibold text-text-primary">{mode === "organization" ? t("yourOrganizations") : t("yourEntries")}</h2><button type="button" disabled={!(mode === "organization" ? organization.id : entry.id)} onClick={() => void changeForm(() => mode === "organization" ? setOrganization({ id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) }) : setEntry(emptyEntry(workspace.organizations[0]?.id)))} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold"><Plus size={16} />{t("new")}</button></div>
+      {mode === "organization" && <aside className="min-w-0 space-y-4"><div className="flex items-center justify-between"><h2 className="font-semibold text-text-primary">{mode === "organization" ? t("yourOrganizations") : t("yourEntries")}</h2><button type="button" disabled={!(mode === "organization" ? organization.id : entry.id)} onClick={() => void changeForm(() => mode === "organization" ? setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: "", description: "", topics: [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) }) : setEntry(emptyEntry(workspace.organizations[0]?.id)))} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold"><Plus size={16} />{t("new")}</button></div>
         {workspace.organizations.map(item => {
           const media = item.logo_url;
           return <button type="button" key={item.id} onClick={() => void changeForm(() => editOrganization(item))} className="flex w-full gap-3 rounded-xl border border-border bg-bg-secondary p-3 text-left">

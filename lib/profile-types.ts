@@ -217,6 +217,8 @@ export type TargetFormat =
 // ─── Crew / Technik ──────────────────────────────────────────────────────────
 
 export interface CrewData {
+  careerStage?: import("./career-stage").CareerStage;
+  careerDepartments?: string[];
   /** Self-selected professional wording; absent keeps the compact standard. */
   occupationForm?: OccupationForm;
   profilePresentation?: ProfilePresentation;

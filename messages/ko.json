@@ -79,7 +79,9 @@
     "comingSoon": "곧 제공 예정",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "내 앱"
+    "myApps": "내 앱",
+    "schools": "영화학교 및 아카데미",
+    "mySchool": "학교 프로필 관리"
   },
   "footer": {
     "tagline": "촬영지, 스태프, 소품, 장비를 한 곳에서 만나는 올인원 영화 및 미디어 제작 마켓플레이스.",
@@ -15308,5 +15310,62 @@
     "back": "카테고리로 돌아가기",
     "other": "기타 목록",
     "studios": "스튜디오 및 작업실"
+  },
+  "Schools": {
+    "directory": "영화학교 및 아카데미",
+    "description": "전 세계의 학교, 전공과 교육과정을 찾아보세요.",
+    "manage": "학교 프로필 관리",
+    "manageHelp": "학교를 소개하세요. 프로필과 수정 사항은 검토 후 공개됩니다.",
+    "profiles": "학교 프로필",
+    "edit": "학교 프로필 수정",
+    "create": "학교 소개하기",
+    "kind": "교육기관 유형",
+    "subjects": "전공 분야",
+    "images": "커버 및 갤러리",
+    "imageHelp": "직접 소유하거나 허가받은 이미지 최대 8장. 첫 이미지가 커버가 되며 이미지 등록은 선택 사항입니다.",
+    "cover": "커버 이미지",
+    "makeCover": "커버로 설정",
+    "showreel": "쇼릴",
+    "courses": "학업 및 교육과정",
+    "courseNumber": "교육과정 {number}",
+    "courseKind": "교육과정 유형",
+    "duration": "기간",
+    "languages": "수업 언어",
+    "qualification": "학위 / 자격",
+    "applicationUrl": "정보 및 지원",
+    "removeCourse": "교육과정 삭제",
+    "addCourse": "교육과정 추가",
+    "invalid": "학교 및 교육과정 정보를 확인하세요.",
+    "overview": "개요",
+    "films": "영화 및 이미지",
+    "exchange": "교류 및 행사",
+    "openImage": "이미지 확대",
+    "imageNumber": "이미지 {number} 열기",
+    "search": "검색",
+    "allKinds": "모든 교육기관",
+    "country": "국가",
+    "allCountries": "모든 국가",
+    "empty": "이 조건에 맞는 승인된 학교가 아직 없습니다.",
+    "all": "모두 보기",
+    "kinds": {
+      "university": "대학교",
+      "academy": "아카데미 / 영화학교",
+      "vocational": "직업학교",
+      "training": "평생교육기관"
+    },
+    "courseKinds": {
+      "degree": "학위과정",
+      "vocational": "직업교육",
+      "workshop": "워크숍",
+      "short": "단기과정"
+    }
+  },
+  "CareerStage": {
+    "label": "교육 단계 (선택)",
+    "none": "미지정",
+    "student": "재학생",
+    "training": "직업교육 중",
+    "entry": "경력 시작 단계",
+    "help": "이 정보는 공개됩니다. 분야를 선택하세요. 학생이나 훈련생은 직함을 입력할 필요가 없습니다. 기존 직업 정보는 유지됩니다."
   }
 }

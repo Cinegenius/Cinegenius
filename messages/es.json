@@ -57,7 +57,9 @@
     "comingSoon": "Próximamente",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Mis apps"
+    "myApps": "Mis apps",
+    "schools": "Escuelas y academias de cine",
+    "mySchool": "Gestionar escuela"
   },
   "footer": {
     "tagline": "El mercado todo en uno para producción de cine y medios. Locaciones, Crew, utilería y equipo — todo en un lugar.",
@@ -15308,5 +15310,62 @@
     "back": "Volver a las categorías",
     "other": "Otros anuncios",
     "studios": "Estudios y talleres"
+  },
+  "Schools": {
+    "directory": "Escuelas y academias de cine",
+    "description": "Descubre escuelas, especialidades y cursos de todo el mundo.",
+    "manage": "Gestionar escuela",
+    "manageHelp": "Presenta tu escuela. Revisamos los perfiles y los cambios antes de publicarlos.",
+    "profiles": "Perfiles de escuelas",
+    "edit": "Editar escuela",
+    "create": "Presentar una escuela",
+    "kind": "Tipo de institución",
+    "subjects": "Especialidades",
+    "images": "Portada y galería",
+    "imageHelp": "Hasta ocho imágenes propias o autorizadas. La primera será la portada; las imágenes son opcionales.",
+    "cover": "Imagen de portada",
+    "makeCover": "Usar como portada",
+    "showreel": "Reel",
+    "courses": "Estudios y cursos",
+    "courseNumber": "Curso {number}",
+    "courseKind": "Tipo de curso",
+    "duration": "Duración",
+    "languages": "Idiomas de enseñanza",
+    "qualification": "Título / cualificación",
+    "applicationUrl": "Información e inscripción",
+    "removeCourse": "Eliminar curso",
+    "addCourse": "Añadir curso",
+    "invalid": "Revisa los datos de la escuela y los cursos.",
+    "overview": "Resumen",
+    "films": "Películas e imágenes",
+    "exchange": "Intercambio y eventos",
+    "openImage": "Ampliar imagen",
+    "imageNumber": "Abrir imagen {number}",
+    "search": "Buscar",
+    "allKinds": "Todas las instituciones",
+    "country": "País",
+    "allCountries": "Todos los países",
+    "empty": "Todavía no hay escuelas aprobadas para esta selección.",
+    "all": "Ver todas",
+    "kinds": {
+      "university": "Universidad",
+      "academy": "Academia / escuela de cine",
+      "vocational": "Escuela de formación profesional",
+      "training": "Formación continua"
+    },
+    "courseKinds": {
+      "degree": "Programa de grado",
+      "vocational": "Formación profesional",
+      "workshop": "Taller",
+      "short": "Curso corto"
+    }
+  },
+  "CareerStage": {
+    "label": "Etapa formativa (opcional)",
+    "none": "Sin especificar",
+    "student": "Estudiante",
+    "training": "En formación profesional",
+    "entry": "Inicio profesional",
+    "help": "Esta información es pública. Elige tu área; estudiantes y aprendices no necesitan un cargo profesional. Se conservan las ocupaciones existentes."
   }
 }

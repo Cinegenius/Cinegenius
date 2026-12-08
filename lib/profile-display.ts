@@ -1,5 +1,6 @@
 import { profileOccupationPreview, type OccupationProfile } from "./crew-occupations";
 import type { ProfileType } from "./profile-types";
+import {careerDepartmentLabels} from './career-stage';
 
 export function normalizeProfileTypes(
   profileTypes: readonly string[] | null | undefined,
@@ -28,13 +29,14 @@ export function getProfileDisplayPositions({
   crew?: OccupationProfile["crew"];
   mode?: "summary" | "details";
 }): string[] {
+  const learningSubjects = careerDepartmentLabels(crew);
   if (mode === "summary") {
     const summary = profileOccupationPreview({positions, role, crew});
-    return summary.length ? summary : normalizeProfileTypes(profileTypes, primaryType).map(type => labels[type]).filter(Boolean).slice(0, 3);
+    return summary.length ? summary : learningSubjects.length ? learningSubjects.slice(0, 3) : normalizeProfileTypes(profileTypes, primaryType).map(type => labels[type]).filter(Boolean).slice(0, 3);
   }
   const explicitPositions = (positions ?? []).filter((position) => typeof position === "string" && position.trim());
   if (explicitPositions.length === 0 && role?.trim()) explicitPositions.push(role.trim());
-  const categoryLabels = normalizeProfileTypes(profileTypes, primaryType)
+  const categoryLabels = learningSubjects.length ? learningSubjects : normalizeProfileTypes(profileTypes, primaryType)
     .map((type) => labels[type])
     .filter((label): label is string => Boolean(label));
   const seen = new Set<string>();

@@ -57,7 +57,9 @@
     "comingSoon": "Demnächst verfügbar",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Meine Apps"
+    "myApps": "Meine Apps",
+    "schools": "Filmschulen & Akademien",
+    "mySchool": "Schulprofil verwalten"
   },
   "footer": {
     "tagline": "Der All-in-One-Marktplatz für Film- und Medienproduktion. Locations, Crew, Requisiten, Equipment — alles an einem Ort.",
@@ -15308,5 +15310,62 @@
     "back": "Zur Kategorienübersicht",
     "other": "Weitere Angebote",
     "studios": "Studios & Ateliers"
+  },
+  "Schools": {
+    "directory": "Filmschulen & Akademien",
+    "description": "Entdecke Schulen, Fachrichtungen und Kurse weltweit.",
+    "manage": "Schulprofil verwalten",
+    "manageHelp": "Stelle eure Schule vor. Profile und Änderungen werden vor der Veröffentlichung geprüft.",
+    "profiles": "Schulprofile",
+    "edit": "Schulprofil bearbeiten",
+    "create": "Schule vorstellen",
+    "kind": "Art der Einrichtung",
+    "subjects": "Fachrichtungen",
+    "images": "Titelbild & Galerie",
+    "imageHelp": "Bis zu acht eigene oder freigegebene Bilder. Das erste Bild wird zum Titelbild; Bilder sind freiwillig.",
+    "cover": "Titelbild",
+    "makeCover": "Als Titelbild",
+    "showreel": "Showreel",
+    "courses": "Studium & Kurse",
+    "courseNumber": "Kurs {number}",
+    "courseKind": "Art des Angebots",
+    "duration": "Dauer",
+    "languages": "Unterrichtssprachen",
+    "qualification": "Abschluss / Qualifikation",
+    "applicationUrl": "Information & Bewerbung",
+    "removeCourse": "Kurs entfernen",
+    "addCourse": "Kurs ergänzen",
+    "invalid": "Bitte prüfe die Schul- und Kursangaben.",
+    "overview": "Überblick",
+    "films": "Filme & Einblicke",
+    "exchange": "Austausch & Termine",
+    "openImage": "Bild vergrößern",
+    "imageNumber": "Bild {number} öffnen",
+    "search": "Suchen",
+    "allKinds": "Alle Einrichtungen",
+    "country": "Land",
+    "allCountries": "Alle Länder",
+    "empty": "Hier gibt es noch keine freigegebenen Schulen für diese Auswahl.",
+    "all": "Alle ansehen",
+    "kinds": {
+      "university": "Hochschule",
+      "academy": "Akademie / Filmschule",
+      "vocational": "Berufsfachschule",
+      "training": "Weiterbildungsanbieter"
+    },
+    "courseKinds": {
+      "degree": "Studiengang",
+      "vocational": "Berufsausbildung",
+      "workshop": "Workshop",
+      "short": "Kurzkurs"
+    }
+  },
+  "CareerStage": {
+    "label": "Ausbildungsstand (freiwillig)",
+    "none": "Keine Angabe",
+    "student": "Studierend",
+    "training": "In Ausbildung",
+    "entry": "Berufseinstieg",
+    "help": "Diese Angabe ist öffentlich. Wähle dein Fachgebiet; während Studium oder Ausbildung brauchst du keine Berufsbezeichnung. Bestehende Tätigkeiten bleiben erhalten."
   }
 }

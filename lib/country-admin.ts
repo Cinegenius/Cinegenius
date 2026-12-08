@@ -1,3 +1,4 @@
+import type {SchoolDetails} from './schools';
 import { COUNTRY_CODES } from './places/countries';
 
 /** Existing `profile` means verification requests; new grants never expand old rights. */
@@ -52,7 +53,7 @@ export function parseCountryAdminCommand(input: unknown): CountryAdminCommand | 
 }
 
 export type CountryAdminDetail = {
-  item: CountryAdminRow; fields: {key:string;value:unknown}[]; images: {src:string}[];
+  school?: SchoolDetails; schoolLogo?: string; item: CountryAdminRow; fields: {key:string;value:unknown}[]; images: {src:string}[];
   canDecide:boolean; actions:string[]; reviewHref:string|null; publicHref:string|null;
   work:{note:string;revision:number;state:string;assignedTo:string|null}|null;
   history:{action:string;reason:string;created_at:string;actor:string}[];

@@ -79,7 +79,9 @@
     "comingSoon": "Wkrótce",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "Moje aplikacje"
+    "myApps": "Moje aplikacje",
+    "schools": "Szkoły i akademie filmowe",
+    "mySchool": "Zarządzaj profilem szkoły"
   },
   "footer": {
     "tagline": "Wszechstronny rynek produkcji filmowej i medialnej. Lokacje, ekipa, rekwizyty, sprzęt — wszystko w jednym miejscu.",
@@ -15308,5 +15310,62 @@
     "back": "Powrót do kategorii",
     "other": "Pozostałe oferty",
     "studios": "Studia i pracownie"
+  },
+  "Schools": {
+    "directory": "Szkoły i akademie filmowe",
+    "description": "Odkrywaj szkoły, kierunki i kursy na całym świecie.",
+    "manage": "Zarządzaj profilem szkoły",
+    "manageHelp": "Przedstaw swoją szkołę. Profile i zmiany sprawdzamy przed publikacją.",
+    "profiles": "Profile szkół",
+    "edit": "Edytuj profil szkoły",
+    "create": "Przedstaw szkołę",
+    "kind": "Typ instytucji",
+    "subjects": "Kierunki",
+    "images": "Okładka i galeria",
+    "imageHelp": "Do ośmiu własnych lub dozwolonych zdjęć. Pierwsze będzie okładką; zdjęcia są opcjonalne.",
+    "cover": "Zdjęcie na okładkę",
+    "makeCover": "Użyj jako okładki",
+    "showreel": "Showreel",
+    "courses": "Studia i kursy",
+    "courseNumber": "Kurs {number}",
+    "courseKind": "Rodzaj kursu",
+    "duration": "Czas trwania",
+    "languages": "Języki nauczania",
+    "qualification": "Dyplom / kwalifikacja",
+    "applicationUrl": "Informacje i zgłoszenie",
+    "removeCourse": "Usuń kurs",
+    "addCourse": "Dodaj kurs",
+    "invalid": "Sprawdź dane szkoły i kursów.",
+    "overview": "Przegląd",
+    "films": "Filmy i materiały",
+    "exchange": "Wymiana i wydarzenia",
+    "openImage": "Powiększ zdjęcie",
+    "imageNumber": "Otwórz zdjęcie {number}",
+    "search": "Szukaj",
+    "allKinds": "Wszystkie instytucje",
+    "country": "Kraj",
+    "allCountries": "Wszystkie kraje",
+    "empty": "Nie ma jeszcze zatwierdzonych szkół dla tego wyboru.",
+    "all": "Zobacz wszystkie",
+    "kinds": {
+      "university": "Uczelnia",
+      "academy": "Akademia / szkoła filmowa",
+      "vocational": "Szkoła zawodowa",
+      "training": "Kształcenie ustawiczne"
+    },
+    "courseKinds": {
+      "degree": "Studia dyplomowe",
+      "vocational": "Kształcenie zawodowe",
+      "workshop": "Warsztat",
+      "short": "Krótki kurs"
+    }
+  },
+  "CareerStage": {
+    "label": "Etap kształcenia (opcjonalnie)",
+    "none": "Nie podano",
+    "student": "W trakcie studiów",
+    "training": "W trakcie kształcenia zawodowego",
+    "entry": "Początek kariery",
+    "help": "Ta informacja jest publiczna. Wybierz dziedzinę; studenci i osoby uczące się zawodu nie muszą podawać zawodu. Dotychczasowe zawody zostają zachowane."
   }
 }

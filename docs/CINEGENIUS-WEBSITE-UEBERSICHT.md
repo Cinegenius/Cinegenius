@@ -1,3 +1,9 @@
+## Schulen und Ausbildungsstand · 8. Dezember 2026 · lokal vorbereitet, nicht veröffentlicht
+
+Erste Version auf `codex/schools-education-20261208`: weltweites Schulverzeichnis, eigene Verwaltung über persönliche Konten, Profile mit Logo/Titelbild/Galerie, Kursen und bestehenden moderierten Beiträgen. Erweiterung der Organisationsstruktur; Thema Bildung allein erzeugt keine Schule. Neue und geänderte Angaben durchlaufen die bestehende Prüfung, Ländergrenzen und Medienrechte bleiben erhalten. Crew-Einstieg ergänzt freiwilligen Ausbildungsstand und genaue Fachgebiete ohne Pflicht zu einem Berufstitel; Fachgebietsfilter unterscheiden Lernende weiterhin von konkreten Berufsqualifikationen.
+
+Neue Migration nur lokal geprüft, nicht gehostet angewendet. Keine Daten-/Rechteänderung, Kundenmail, native Installation oder Veröffentlichung. Lokale Fach-/Browser-/Sprachprüfungen mit genauen Grenzen im [Prüfbericht](test-reports/schools-education-2026-12-08.md); Vollständiger finaler Next-/TypeScript-Bau mit Exit 0 in 208,226 Sekunden bestanden; 56 Produktdateien nach dem Bau unverändert. PostHog-Lesen weiterhin durch fehlendes `action:read` blockiert. Keine automatischen Schülerzuordnungen und kein neuer Campuschat. Separates vorheriges Admin-Navigationspaket `46f4e550` ebenfalls nur lokal vorbereitet; MFA und vollständiger Adminumbau bleiben eigene Arbeit.
+
 ## Datenschutzprofile · 8. Dezember 2026 · Website veröffentlicht
 
 Runtime `10702ff4` / Deployment `dpl_3EWX9Bz2zxdXHY8xLymHz3LS1Qqc`: kein Ausweis-Upload, keine Aktivitätsanzeige und keine Profilbesuchserfassung; aktive Besuchshistorien gelöscht. Persönlicher Standort nur Stadt/Ort; Kartenpunkt bleibt Stadtmittelpunkt. Neuere Foto-Kommentar-Sicherheitsprüfung erhalten. Keine native Installation oder pauschale Altdatei-/Backuplöschung. [Prüfbelege und Grenzen](test-reports/profile-location-privacy-2026-12-08.md).

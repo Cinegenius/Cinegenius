@@ -1,3 +1,5 @@
+import {careerStageFromCrew, isCareerStage, isLearningStage} from "./career-stage";
+import {getProfileTypesForDepartment} from "./departments";
 import { isProfilePresentation, profilePresentationFromCrew } from "./profile-presentation";
 import { isOccupationForm, occupationFormFromCrew } from "./occupation-form";
 import { normalizeProfileTypes } from "./profile-display";
@@ -30,6 +32,7 @@ export function setupProfilePayload(draft: QuickStartDraft, existing: SetupProfi
   const types = [...new Set([
     ...normalizeProfileTypes(existing?.profile_types, existing?.profile_type),
     ...(personal ? getQuickStartProfileTypesForRoles(roles) : []),
+    ...(draft.intents.includes("crew") && isLearningStage(draft.careerStage) ? (draft.sections.crew?.departmentIds ?? []).flatMap(id => getProfileTypesForDepartment(id, [])) : []),
     ...(draft.intents.includes("location") ? ["location"] : []),
     ...(draft.intents.includes("equipment") ? ["equipment"] : []),
   ])];
@@ -41,7 +44,7 @@ export function setupProfilePayload(draft: QuickStartDraft, existing: SetupProfi
     location: [draft.personCity.trim(), draft.personCountry.trim()].filter(Boolean).join(", "),
     selected_place_city_id: draft.personPlaceCityId || undefined,
     profile_types: types, profile_type: types[0] ?? null,
-    ...(personal ? { positions, crew: { ...existing?.crew, ...(isProfilePresentation(draft.profilePresentation) ? { profilePresentation: draft.profilePresentation } : {}), ...(isOccupationForm(draft.occupationForm) ? { occupationForm: draft.occupationForm } : {}), primaryOccupation: occupationReference(primary), additionalOccupation: draft.additionalOccupation ?? null, occupations: selectedCrewOccupations(positions, roles.map(item => ({ departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}` }))) } } : {}),
+    ...(personal ? { positions, crew: { ...existing?.crew, ...(isCareerStage(draft.careerStage) ? {careerStage: draft.careerStage, ...(isLearningStage(draft.careerStage) ? {careerDepartments: draft.sections.crew?.departmentIds ?? []} : {})} : {}), ...(isProfilePresentation(draft.profilePresentation) ? { profilePresentation: draft.profilePresentation } : {}), ...(isOccupationForm(draft.occupationForm) ? { occupationForm: draft.occupationForm } : {}), primaryOccupation: occupationReference(primary), additionalOccupation: draft.additionalOccupation ?? null, occupations: selectedCrewOccupations(positions, roles.map(item => ({ departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}` }))) } } : {}),
     ...(!personal && isProfilePresentation(draft.profilePresentation) ? { crew: { ...existing?.crew, profilePresentation: draft.profilePresentation } } : {}),
     ...(!existing ? { bio: draft.talentIntro.trim(), avatar_url: photo || null, available: true } : {
       ...(draft.talentIntro.trim() ? { bio: draft.talentIntro.trim() } : {}),
@@ -68,4 +71,11 @@ export function initializeSetupOccupationForm(draft: QuickStartDraft, existing: 
 export function initializeSetupPresentation(draft: QuickStartDraft, existing: SetupProfileIdentity | null): QuickStartDraft {
   if (isProfilePresentation(draft.profilePresentation) || !existing) return draft;
   return { ...draft, profilePresentation: profilePresentationFromCrew(existing.crew) };
+}
+
+/** Existing self-description fills only an unset setup draft. */
+export function initializeSetupCareerStage(draft: QuickStartDraft, existing: SetupProfileIdentity | null): QuickStartDraft {
+  if (isCareerStage(draft.careerStage) || !existing) return draft;
+  const stage = careerStageFromCrew(existing.crew);
+  return stage === 'none' ? draft : {...draft, careerStage: stage};
 }

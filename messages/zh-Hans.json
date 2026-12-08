@@ -79,7 +79,9 @@
     "comingSoon": "即将推出",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "我的应用"
+    "myApps": "我的应用",
+    "schools": "电影学校与学院",
+    "mySchool": "管理学校主页"
   },
   "footer": {
     "tagline": "影视制作一站式市场。场地、剧组、道具、设备——尽在掌握。",
@@ -15308,5 +15310,62 @@
     "back": "返回分类",
     "other": "其他信息",
     "studios": "摄影棚与工作室"
+  },
+  "Schools": {
+    "directory": "电影学校与学院",
+    "description": "探索世界各地的学校、专业和课程。",
+    "manage": "管理学校主页",
+    "manageHelp": "介绍你的学校。主页及修改将在审核后发布。",
+    "profiles": "学校主页",
+    "edit": "编辑学校主页",
+    "create": "介绍学校",
+    "kind": "院校类型",
+    "subjects": "专业方向",
+    "images": "封面与相册",
+    "imageHelp": "最多八张自有或获授权的图片。第一张用作封面；图片为可选项。",
+    "cover": "封面图片",
+    "makeCover": "设为封面",
+    "showreel": "作品集视频",
+    "courses": "学习与课程",
+    "courseNumber": "课程 {number}",
+    "courseKind": "课程类型",
+    "duration": "时长",
+    "languages": "授课语言",
+    "qualification": "学位／资格",
+    "applicationUrl": "信息与申请",
+    "removeCourse": "移除课程",
+    "addCourse": "添加课程",
+    "invalid": "请检查学校和课程信息。",
+    "overview": "概览",
+    "films": "影片与影像",
+    "exchange": "交流与活动",
+    "openImage": "放大图片",
+    "imageNumber": "打开图片 {number}",
+    "search": "搜索",
+    "allKinds": "所有院校",
+    "country": "国家或地区",
+    "allCountries": "所有国家和地区",
+    "empty": "此筛选条件下暂无已审核的学校。",
+    "all": "查看全部",
+    "kinds": {
+      "university": "高等院校",
+      "academy": "学院／电影学校",
+      "vocational": "职业学校",
+      "training": "继续教育机构"
+    },
+    "courseKinds": {
+      "degree": "学位课程",
+      "vocational": "职业培训",
+      "workshop": "工作坊",
+      "short": "短期课程"
+    }
+  },
+  "CareerStage": {
+    "label": "教育阶段（可选）",
+    "none": "未说明",
+    "student": "在读学生",
+    "training": "职业培训中",
+    "entry": "职业起步",
+    "help": "此信息将公开。请选择专业方向；学生和职业培训学员无需填写职业头衔。现有职业信息将保留。"
   }
 }

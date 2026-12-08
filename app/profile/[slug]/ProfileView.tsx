@@ -1,4 +1,5 @@
 "use client";
+import {CareerStageBadge} from "@/components/CareerStageField";
 import ProjectCreditRows from "@/components/ProjectCreditRows";
 import { profilePresentationFromCrew, presentationPortrait } from "@/lib/profile-presentation";
 import { PresentationPhoto, PresentationCover } from "@/components/ProfilePresentationMedia";
@@ -635,7 +636,7 @@ function ActorProfile({ appsSection, organizationSection, profile, isOwner, proj
                     {profile.display_name ?? uiText("Ui.text_276ffa1fb4f970")}<VerifiedBadge verified={profile.verified} label={uiText("common.verified")} />
                   </h1>
                   <ProfilePronouns profile={profile} />
-                  <ProfileRoles positions={roleLabels} /><AdditionalProfileOccupations profile={profile} />
+                  <ProfileRoles positions={roleLabels} /><AdditionalProfileOccupations profile={profile} /><CareerStageBadge crew={profile.crew}/>
                   {profile.tagline && (
                     <p className="min-w-0 max-w-full break-words text-text-secondary text-sm mt-1 italic [overflow-wrap:anywhere]">
                       <TranslatedText kind="profile" id={profile.user_id} field="tagline">{profile.tagline}</TranslatedText>
@@ -1046,7 +1047,7 @@ function ModelProfile({ appsSection, organizationSection, profile, isOwner, proj
               <div>
                 <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">{profile.display_name ?? uiText("Ui.text_276ffa1fb4f970")}<VerifiedBadge verified={profile.verified} label={uiText("common.verified")} /></h1>
                 <ProfilePronouns profile={profile} />
-                <ProfileRoles positions={roleLabels} /><AdditionalProfileOccupations profile={profile} />
+                <ProfileRoles positions={roleLabels} /><AdditionalProfileOccupations profile={profile} /><CareerStageBadge crew={profile.crew}/>
                 {profile.location && <p className="mt-3 flex items-center gap-1.5 text-sm text-text-muted"><MapPin size={13} /> {profile.location}</p>}
                 {profile.tagline && <p className="mt-2 text-sm italic text-text-secondary">{cleanProfileBio(profile.tagline)}</p>}
               </div>
@@ -1327,7 +1328,7 @@ function GenericProfile({ appsSection, organizationSection, profile, isOwner, pr
             {tHeader(profile.available ? "available" : "unavailable")}
           </span>
         </div>
-        <ProfileRoles positions={roleLabels.slice(1)} secondaryOnly /><AdditionalProfileOccupations profile={profile} />
+        <ProfileRoles positions={roleLabels.slice(1)} secondaryOnly /><AdditionalProfileOccupations profile={profile} /><CareerStageBadge crew={profile.crew}/>
             <div className={`profile-actions flex min-w-0 max-w-full items-center gap-2 flex-wrap ${isOwner ? "sm:shrink-0" : ""}`}>
               {!isOwner ? (
                 <>

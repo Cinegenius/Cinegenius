@@ -1,4 +1,5 @@
 import 'server-only';
+import {parseSchool, schoolImages} from '@/lib/schools';
 import {db} from '@/lib/db';
 import {reviewFields,reviewImages,reportReviewPath,type ReviewKind} from '@/lib/admin-review';
 import {reviewRevision,ReviewError} from '@/lib/admin-review-server';
@@ -23,7 +24,7 @@ export async function countrySource(actor:CountryActor,kind:string,id:string,dec
 const imageKinds:Partial<Record<CountryAdminKind,ReviewKind|'organization'|'organization_entry'>>={person:'profile',company:'company',listing:'listing',project:'project',project_draft:'project_draft',community:'community_post',organization:'organization',entry:'organization_entry'};
 export function countryImages(kind:CountryAdminKind,record:Record<string,unknown>){
  const mediaKind=imageKinds[kind];
- const images=mediaKind==='organization'?[record.logo_url]:mediaKind==='organization_entry'?[record.image_url,...(Array.isArray(record.image_gallery)?record.image_gallery:[])]:mediaKind?reviewImages(mediaKind,record):[];
+ const images=mediaKind==='organization'?[record.logo_url,...(parseSchool(record.school_details) ? schoolImages(parseSchool(record.school_details)!) : [])]:mediaKind==='organization_entry'?[record.image_url,...(Array.isArray(record.image_gallery)?record.image_gallery:[])]:mediaKind?reviewImages(mediaKind,record):[];
  return {kind:mediaKind,images:images.filter((v):v is string=>typeof v==='string'&&Boolean(v))};
 }
 export async function countryDetail(actor:CountryActor,kind:CountryAdminKind,id:string):Promise<CountryAdminDetail>{
@@ -59,7 +60,11 @@ export async function countryDetail(actor:CountryActor,kind:CountryAdminKind,id:
  }
  const subject=kind==='report'?await countryRpc('country_admin_report_context',{...actorArgs(actor),p_id:id}):undefined;
  const current=await countrySource(actor,kind,id);if(current.item.revision!==src.item.revision)throw new ReviewError('stale',409);
- return {item:{...src.item,title,canDecide:src.canDecide},fields,subject,images:countryImages(kind,r).images.map((image,index)=>({src:`/api/managed-services/admin/media?kind=${kind}&id=${encodeURIComponent(id)}&index=${index}&ref=${reviewRevision(image)}`})),
+ const school=kind==='organization'?parseSchool(r.school_details):null;
+ const media=countryImages(kind,r).images;
+ const mediaUrl=(url:string)=>`/api/managed-services/admin/media?kind=${kind}&id=${encodeURIComponent(id)}&index=${media.indexOf(url)}&ref=${reviewRevision(url)}`;
+ const projectedSchool=school?{...school,cover:school.cover?mediaUrl(school.cover):'',images:school.images.map(mediaUrl)}:undefined;
+ return {...(projectedSchool?{school:projectedSchool,...(typeof r.logo_url==='string'&&media.includes(r.logo_url)?{schoolLogo:mediaUrl(r.logo_url)}:{})}:{}),item:{...src.item,title,canDecide:src.canDecide},fields,subject,images:countryImages(kind,r).images.map((image,index)=>({src:`/api/managed-services/admin/media?kind=${kind}&id=${encodeURIComponent(id)}&index=${index}&ref=${reviewRevision(image)}`})),
   canDecide:src.canDecide,actions:src.canDecide?actions:[],reviewHref:kind==='report'&&actor.admin?reportReviewPath(String(r.target_type),String(r.target_id)):['company','listing','verification'].includes(kind)?`/services/review/${kind==='verification'?'profile':kind}/${encodeURIComponent(id)}`:null,
   publicHref:kind==='person'?`/profile/${encodeURIComponent(String(r.slug||id))}`:kind==='project'?`/projects/${encodeURIComponent(id)}`:null,
   work:src.work?{note:String(src.work.note??''),revision:Number(src.work.revision),state:src.work.source_revision===src.item.revision?String(src.work.state):'open',assignedTo:typeof src.work.assigned_to==='string'?src.work.assigned_to:null}:null,

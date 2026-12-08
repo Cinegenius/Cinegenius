@@ -25,6 +25,7 @@ export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
   { id: "jobs", href: "/jobs", key: "jobs", icon: "jobs" },
   { id: "companies", href: "/companies", key: "companies", icon: "companies" },
   { id: "news", href: "/news", key: "news", icon: "news" },
+  { id: "schools", href: "/schools", key: "schools", icon: "organizations" },
   { id: "organizations", href: "/organizations", key: "organizations", icon: "organizations" },
   { id: "projects", href: "/projects", key: "projects", icon: "projects" },
   { id: "apps", href: "/apps", key: "apps", icon: "more" },
@@ -60,6 +61,7 @@ export const PERSONAL_CONTENT_ITEMS: readonly NavigationLink[] = [
   { id: "offers", href: "/dashboard?tab=listings", key: "myOffers", icon: "offers" },
   { id: "bookings", href: "/dashboard?tab=bookings", key: "bookings", icon: "bookings" },
   { id: "company", href: "/company-dashboard", key: "manageCompany", icon: "companies" },
+  { id: "mySchool", href: "/schools/manage", key: "mySchool", icon: "organizations" },
   { id: "myApps", href: "/apps/manage", key: "myApps", icon: "more" },
 ];
 export const PERSONAL_ACTIVITY_ITEMS: readonly NavigationLink[] = [
@@ -81,7 +83,7 @@ export function activeNavigationId(pathname: string): PrimaryNavigationId {
   if (routeMatches(pathname, "/companies")) return "companies";
   if (routeMatches(pathname, "/messages") || routeMatches(pathname, "/notifications")) return "messages";
   if (routeMatches(pathname, "/news")) return "news";
-  if (["/dashboard", "/profile", "/favorites", "/notifications", "/invoices", "/company-dashboard", "/organization-dashboard", "/inserat", "/admin"].some(route => routeMatches(pathname, route))) return "account";
+  if (["/schools/manage", "/dashboard", "/profile", "/favorites", "/notifications", "/invoices", "/company-dashboard", "/organization-dashboard", "/inserat", "/admin"].some(route => routeMatches(pathname, route))) return "account";
   return "more";
 }
 

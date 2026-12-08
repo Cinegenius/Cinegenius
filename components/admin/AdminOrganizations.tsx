@@ -1,5 +1,7 @@
 "use client";
 
+import SchoolPresentation from '@/components/schools/SchoolPresentation';
+import {parseSchool, type SchoolDetails} from '@/lib/schools';
 import { useViewState } from "@/lib/use-view-state";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -14,6 +16,7 @@ import { confirmDialog, promptDialog, dismissNativeDialog } from "@/lib/native-d
 type ModerationStatus = "draft" | "submitted" | "approved" | "changes_requested" | "rejected" | "hidden" | "ended";
 
 type OrganizationItem = {
+  school_details?: SchoolDetails | null;
   id: string;
   slug: string;
   name: string;
@@ -104,6 +107,7 @@ function AdminOrganizationWorkspace() {
   const [grants, setGrants] = useState<Record<string, { enabled: boolean; updated_at: string }>>({});
   const [grantsLoaded, setGrantsLoaded] = useState(false);
   const pendingLoad = useRef<AbortController | null>(null);
+  const uiSchool = useTranslations("Schools");
   const organizationText = useTranslations("Organizations");
   const ot = (key: string) => organizationText(key as Parameters<typeof organizationText>[0]);
   const [payload, setPayload] = useState<Payload>({ organizations: [], entries: [] });
@@ -254,6 +258,7 @@ function AdminOrganizationWorkspace() {
                 <p className="mt-1 text-xs text-text-muted">{[organization.city, organization.region].filter(Boolean).join(" · ") || t("noLocation")}</p>
                 {organization.topics?.length > 0 && <p className="mt-2 text-xs text-text-secondary">{organization.topics.map((topic) => ot(`topic.${topic}`)).join(" · ")}</p>}
                 {organization.description && <div className="mt-3"><p className="text-[11px] font-semibold uppercase tracking-wide text-text-muted">{t("descriptionLabel")}</p><p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-text-secondary">{organization.description}</p></div>}
+                {parseSchool(organization.school_details) && <details className="mt-4"><summary className="min-h-11 cursor-pointer text-sm text-gold">{uiSchool("overview")}</summary><SchoolPresentation school={parseSchool(organization.school_details)!} name={organization.name} logo={organization.logo_url} description="" review/></details>}
                 <dl className="mt-3 grid gap-x-5 gap-y-2 text-xs text-text-secondary sm:grid-cols-2">
                   <div><dt className="font-semibold text-text-muted">{t("responsiblePerson")}</dt><dd className="mt-0.5 break-all">{responsibleName(organization.responsible_person) || t("notProvided")} · {organization.responsible_user_id}</dd></div>
                   {organization.website_url && <div><dt className="font-semibold text-text-muted">{t("website")}</dt><dd className="mt-0.5"><a href={organization.website_url} target="_blank" rel="noreferrer" className="break-all text-gold">{organization.website_url}</a></dd></div>}

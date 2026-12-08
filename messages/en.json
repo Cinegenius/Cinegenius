@@ -57,7 +57,9 @@
     "comingSoon": "Coming soon",
     "homies": "Homies",
     "apps": "Apps & Tools",
-    "myApps": "My apps"
+    "myApps": "My apps",
+    "schools": "Film schools & academies",
+    "mySchool": "Manage school profile"
   },
   "footer": {
     "tagline": "The all-in-one marketplace for film and media production. Locations, crew, props, equipment — all in one place.",
@@ -15308,5 +15310,62 @@
     "back": "Back to categories",
     "other": "More listings",
     "studios": "Studios & creative spaces"
+  },
+  "Schools": {
+    "directory": "Film schools & academies",
+    "description": "Discover schools, disciplines and courses worldwide.",
+    "manage": "Manage school profile",
+    "manageHelp": "Introduce your school. Profiles and changes are reviewed before publication.",
+    "profiles": "School profiles",
+    "edit": "Edit school profile",
+    "create": "Introduce a school",
+    "kind": "Institution type",
+    "subjects": "Disciplines",
+    "images": "Cover & gallery",
+    "imageHelp": "Up to eight images you own or have permission to use. The first becomes the cover; images are optional.",
+    "cover": "Cover image",
+    "makeCover": "Use as cover",
+    "showreel": "Showreel",
+    "courses": "Study & courses",
+    "courseNumber": "Course {number}",
+    "courseKind": "Course type",
+    "duration": "Duration",
+    "languages": "Teaching languages",
+    "qualification": "Degree / qualification",
+    "applicationUrl": "Information & application",
+    "removeCourse": "Remove course",
+    "addCourse": "Add course",
+    "invalid": "Please check the school and course details.",
+    "overview": "Overview",
+    "films": "Films & insights",
+    "exchange": "Exchange & events",
+    "openImage": "Enlarge image",
+    "imageNumber": "Open image {number}",
+    "search": "Search",
+    "allKinds": "All institutions",
+    "country": "Country",
+    "allCountries": "All countries",
+    "empty": "No approved schools match this selection yet.",
+    "all": "View all",
+    "kinds": {
+      "university": "University / college",
+      "academy": "Academy / film school",
+      "vocational": "Vocational school",
+      "training": "Continuing education"
+    },
+    "courseKinds": {
+      "degree": "Degree programme",
+      "vocational": "Vocational training",
+      "workshop": "Workshop",
+      "short": "Short course"
+    }
+  },
+  "CareerStage": {
+    "label": "Education stage (optional)",
+    "none": "Not specified",
+    "student": "Student",
+    "training": "In vocational training",
+    "entry": "Starting a career",
+    "help": "This is public. Choose your field; students and trainees do not need a job title. Existing occupations are preserved."
   }
 }
