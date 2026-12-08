@@ -164,8 +164,8 @@ function ListingEditor({listing,call,reload}:{listing:ServiceListing;call:Call;r
 function Cases({call,scope,account}:{call:Call;scope:string;account:string}) {
  return <Paged<ServiceCase> action="cases" scope={scope} call={call}>{(rows,reload)=><ul className="space-y-3">{rows.map(row=><CaseRow key={row.id+':'+row.revision} row={row} call={call} scope={scope} account={account} reload={reload}/>)}</ul>}</Paged>;
 }
-function CaseRow({row,call,scope,account,reload}:{row:ServiceCase;call:Call;scope:string;account:string;reload:()=>void}) {
- const t=useTranslations('ManagedServices'),{leave}=useFormNavigation(),[open,setOpen]=useState(false);
+export function CaseRow({row,call,scope,account,reload,initiallyOpen=false}:{row:ServiceCase;call:Call;scope:string;account:string;reload:()=>void;initiallyOpen?:boolean}) {
+ const t=useTranslations('ManagedServices'),{leave}=useFormNavigation(),[open,setOpen]=useState(initiallyOpen);
  return <li className={panel}><strong className="block break-words">{row.title}</strong><p className="text-sm text-text-muted">{t('states.'+row.status)} · {row.assigned_to===account?t('mine'):row.assigned_name|| (row.assigned_to?t('colleague'):t('unassigned'))}</p><button type="button" className={control+' text-gold'} aria-expanded={open} onClick={()=>leave(()=>setOpen(!open))}>{t(open?'close':'openCase')}</button>{open&&<><CaseEditor item={row} call={call} scope={scope} onSaved={reload}/><div className="mt-5"><MessagePanel call={call} scope={scope} caseId={row.id} account={account}/></div></>}</li>;
 }
 function CaseEditor({item,call,scope,onSaved}:{item:ServiceCase;call:Call;scope:string;onSaved:()=>void}) {

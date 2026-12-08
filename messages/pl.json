@@ -15448,5 +15448,58 @@
     "limit": "Zbyt wiele prób. Poczekaj 15 minut.",
     "unavailable": "Weryfikacja jest obecnie niedostępna. Spróbuj ponownie.",
     "passwordRequired": "Twoje konto nie ma jeszcze hasła. Otwórz swoje konto i wybierz „Bezpieczeństwo”."
+  },
+  "AdminWork": {
+    "tasksTitle": "Zadania",
+    "tasksIntro": "Weryfikacje i obsługiwane zapytania w jednym miejscu. Przejmij zadanie, przekaż je lub zaplanuj dalsze działania.",
+    "historyIntro": "Kto co zrobił? Filtruj wpisy według kraju, obszaru lub osoby.",
+    "namesUnavailable": "Nie udało się wczytać niektórych nazw.",
+    "deletedPerson": "Usunięte konto zespołu",
+    "unknownPerson": "Nazwa niedostępna",
+    "historyLimits": "Historia pokazuje istniejące dzienniki. Starsze wpisy mogą nie mieć tytułu ani porównania zmian.",
+    "followUp": "Dalsze działania",
+    "followUpHelp": "Czas lokalny. Pozostaw puste, aby usunąć termin. Żadna wiadomość nie zostanie wysłana.",
+    "responsible": "Osoba odpowiedzialna",
+    "historyTitle": "Historia zmian",
+    "navigation": "Sekcje",
+    "filtersLabel": "Filtr",
+    "allCountries": "Wszystkie kraje",
+    "area": "Sekcje",
+    "allAreas": "Wszystkie usługi",
+    "search": "Szukaj",
+    "taskFilters": "Filtr",
+    "clearPerson": "Usuń filtr osoby",
+    "results": "{count} wpisów",
+    "unavailableItem": "Bez tytułu",
+    "openItem": "Zobacz",
+    "organize": "Obsługa sprawy",
+    "action": "Działanie",
+    "filters": {
+      "open": "Otwarte",
+      "waiting": "Oczekujące",
+      "due": "Do wznowienia",
+      "done": "Zakończone",
+      "mine": "Przypisane do mnie",
+      "unassigned": "Nieprzypisane"
+    },
+    "actions": {
+      "handoff": "Przekaż",
+      "schedule": "Ustaw termin",
+      "waiting": "Czekaj na odpowiedź",
+      "resume": "Wznów",
+      "take": "Przypisz do mnie"
+    },
+    "states": {
+      "open": "Otwarte",
+      "waiting": "Oczekujące",
+      "done": "Zakończone",
+      "in_progress": "W toku"
+    },
+    "outcomes": {
+      "succeeded": "Wykonano",
+      "failed": "Niepowodzenie",
+      "started": "Rozpoczęto",
+      "unknown": "Wynik niezapisany"
+    }
   }
 }

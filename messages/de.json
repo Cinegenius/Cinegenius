@@ -15448,5 +15448,58 @@
     "limit": "Zu viele Versuche. Bitte warte 15 Minuten.",
     "unavailable": "Die Prüfung ist gerade nicht möglich. Bitte versuche es erneut.",
     "passwordRequired": "Für dein Konto ist noch kein Passwort eingerichtet. Öffne dein Konto und wähle „Sicherheit“."
+  },
+  "AdminWork": {
+    "tasksTitle": "Aufgaben",
+    "tasksIntro": "Prüfungen und betreute Anfragen an einem Ort. Übernimm Aufgaben, übergib sie oder lege eine Wiedervorlage fest.",
+    "historyIntro": "Wer hat was bearbeitet? Filtere die vorhandenen Einträge nach Land, Bereich oder Person.",
+    "namesUnavailable": "Einige Namen konnten nicht geladen werden.",
+    "deletedPerson": "Gelöschtes Teamkonto",
+    "unknownPerson": "Name nicht verfügbar",
+    "historyLimits": "Der Verlauf zeigt vorhandene Protokolle. Ältere Einträge enthalten nicht immer einen Titel oder einen Vorher-nachher-Vergleich.",
+    "followUp": "Wiedervorlage",
+    "followUpHelp": "Zeit in deiner lokalen Zeitzone. Leer lassen, um die Wiedervorlage zu entfernen. Es wird keine Nachricht versendet.",
+    "responsible": "Zuständig",
+    "historyTitle": "Bearbeitungsverlauf",
+    "navigation": "Bereiche",
+    "filtersLabel": "Filter",
+    "allCountries": "Alle Länder",
+    "area": "Bereiche",
+    "allAreas": "Alle Bereiche",
+    "search": "Suchen",
+    "taskFilters": "Filter",
+    "clearPerson": "Personenfilter aufheben",
+    "results": "{count} Einträge",
+    "unavailableItem": "Ohne Titel",
+    "openItem": "Ansehen",
+    "organize": "Bearbeitung",
+    "action": "Aktion",
+    "filters": {
+      "open": "Offen",
+      "waiting": "Wartet",
+      "due": "Fällig",
+      "done": "Erledigt",
+      "mine": "Mir zugewiesen",
+      "unassigned": "Noch nicht zugewiesen"
+    },
+    "actions": {
+      "handoff": "Übergeben",
+      "schedule": "Wiedervorlage festlegen",
+      "waiting": "Auf Rückmeldung warten",
+      "resume": "Weiterbearbeiten",
+      "take": "Mir zuweisen"
+    },
+    "states": {
+      "open": "Offen",
+      "waiting": "Wartet",
+      "done": "Erledigt",
+      "in_progress": "In Bearbeitung"
+    },
+    "outcomes": {
+      "succeeded": "Ausgeführt",
+      "failed": "Fehlgeschlagen",
+      "started": "Begonnen",
+      "unknown": "Ergebnis nicht erfasst"
+    }
   }
 }

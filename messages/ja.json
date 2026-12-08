@@ -15448,5 +15448,58 @@
     "limit": "試行回数が多すぎます。15分お待ちください。",
     "unavailable": "現在確認できません。もう一度お試しください。",
     "passwordRequired": "このアカウントにはまだパスワードがありません。アカウントを開き、「セキュリティ」を選択してください。"
+  },
+  "AdminWork": {
+    "tasksTitle": "タスク",
+    "tasksIntro": "審査と対応中のお問い合わせを一か所にまとめます。担当する、引き継ぐ、次回確認日を設定することができます。",
+    "historyIntro": "誰が何を対応したか。国、分野、担当者で記録を絞り込めます。",
+    "namesUnavailable": "一部の名前を読み込めませんでした。",
+    "deletedPerson": "削除されたチームアカウント",
+    "unknownPerson": "名前を取得できません",
+    "historyLimits": "履歴には既存のログを表示します。古い記録にはタイトルや変更前後の比較がない場合があります。",
+    "followUp": "次回確認",
+    "followUpHelp": "現地のタイムゾーンで指定します。空欄にすると解除されます。メッセージは送信されません。",
+    "responsible": "担当者",
+    "historyTitle": "変更履歴",
+    "navigation": "項目",
+    "filtersLabel": "絞り込み",
+    "allCountries": "すべての国",
+    "area": "項目",
+    "allAreas": "すべてのサービス",
+    "search": "検索",
+    "taskFilters": "絞り込み",
+    "clearPerson": "担当者の絞り込みを解除",
+    "results": "{count} 件",
+    "unavailableItem": "タイトルなし",
+    "openItem": "表示",
+    "organize": "案件の対応",
+    "action": "操作",
+    "filters": {
+      "open": "未完了",
+      "waiting": "待機中",
+      "due": "要確認",
+      "done": "完了",
+      "mine": "自分が担当",
+      "unassigned": "未割り当て"
+    },
+    "actions": {
+      "handoff": "引き継ぐ",
+      "schedule": "確認日を設定",
+      "waiting": "返信を待つ",
+      "resume": "再開",
+      "take": "自分に割り当て"
+    },
+    "states": {
+      "open": "未完了",
+      "waiting": "待機中",
+      "done": "完了",
+      "in_progress": "対応中"
+    },
+    "outcomes": {
+      "succeeded": "実行済み",
+      "failed": "失敗",
+      "started": "開始済み",
+      "unknown": "結果の記録なし"
+    }
   }
 }

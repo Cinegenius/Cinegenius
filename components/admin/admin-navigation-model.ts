@@ -1,4 +1,4 @@
-import { Activity, Building2, CalendarDays, ClipboardList, Clapperboard, CreditCard, Eye, FileImage, LayoutDashboard, List, MessageSquareText, ShieldCheck, Users } from 'lucide-react';
+import { Building2, CalendarDays, ClipboardList, Clapperboard, CreditCard, Eye, FileImage, LayoutDashboard, List, MessageSquareText, ShieldCheck, Users } from 'lucide-react';
 import type { AdminNavLink } from './AdminNavigation';
 export type TabId = "reviews" | "overview" | "reports" | "verifications" | "users" | "accounts" | "started-offers" | "companies" | "organizations" | "listings" | "projects" | "bookings" | "media" | "support" | "newsletter" | "audit";
 
@@ -19,13 +19,14 @@ export function getLocalizedNavItems(translate: (key: string) => string): { icon
   { icon: FileImage, label: translate("Ui.text_32f875e643fb71"), id: "media" },
   { icon: MessageSquareText, label: translate("Ui.text_be91940b79f469"), id: "support" },
   { icon: MessageSquareText, label: translate("AdminNewsletter.title"), id: "newsletter" },
-  { icon: Activity, label: translate("Ui.text_75c5b10d955fc7"), id: "audit" },
 ]);
 }
 
 
 export function getAdminNavLinks(t: (key: string) => string): AdminNavLink[] {
   return [
+    { href: '/services/tasks', label: t('AdminWork.tasksTitle'), group: 'review' },
+    { href: '/services/history', label: t('AdminWork.historyTitle'), group: 'system' },
     { href: '/admin/team', label: t('AdminTeam.title'), group: 'system' },
     { href: '/services/apps', label: t('Apps.reviewTitle'), group: 'review' },
     { href: '/services/admin', label: t('CountryAdmin.globalTitle'), group: 'system' },

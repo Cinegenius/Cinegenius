@@ -15448,5 +15448,58 @@
     "limit": "Te veel pogingen. Wacht 15 minuten.",
     "unavailable": "Verificatie is momenteel niet beschikbaar. Probeer het opnieuw.",
     "passwordRequired": "Je account heeft nog geen wachtwoord. Open je account en kies ‘Beveiliging’."
+  },
+  "AdminWork": {
+    "tasksTitle": "Taken",
+    "tasksIntro": "Controles en beheerde aanvragen op één plek. Neem een taak op, draag deze over of plan een opvolging.",
+    "historyIntro": "Wie heeft wat gedaan? Filter de bestaande registraties op land, onderdeel of persoon.",
+    "namesUnavailable": "Sommige namen konden niet worden geladen.",
+    "deletedPerson": "Verwijderd teamaccount",
+    "unknownPerson": "Naam niet beschikbaar",
+    "historyLimits": "De geschiedenis toont bestaande logboeken. Oudere registraties missen soms een titel of een vergelijking van wijzigingen.",
+    "followUp": "Opvolging",
+    "followUpHelp": "Tijd in je lokale tijdzone. Laat leeg om de opvolging te verwijderen. Er wordt geen bericht verzonden.",
+    "responsible": "Verantwoordelijke",
+    "historyTitle": "Wijzigingsgeschiedenis",
+    "navigation": "Onderdelen",
+    "filtersLabel": "Filter",
+    "allCountries": "Alle landen",
+    "area": "Onderdelen",
+    "allAreas": "Alle diensten",
+    "search": "Zoeken",
+    "taskFilters": "Filter",
+    "clearPerson": "Persoonsfilter wissen",
+    "results": "{count} vermeldingen",
+    "unavailableItem": "Zonder titel",
+    "openItem": "Bekijken",
+    "organize": "Dossierbeheer",
+    "action": "Actie",
+    "filters": {
+      "open": "Open",
+      "waiting": "Wachtend",
+      "due": "Op te volgen",
+      "done": "Afgerond",
+      "mine": "Aan mij toegewezen",
+      "unassigned": "Niet toegewezen"
+    },
+    "actions": {
+      "handoff": "Overdragen",
+      "schedule": "Opvolging plannen",
+      "waiting": "Op antwoord wachten",
+      "resume": "Hervatten",
+      "take": "Aan mij toewijzen"
+    },
+    "states": {
+      "open": "Open",
+      "waiting": "Wachtend",
+      "done": "Afgerond",
+      "in_progress": "In behandeling"
+    },
+    "outcomes": {
+      "succeeded": "Uitgevoerd",
+      "failed": "Mislukt",
+      "started": "Gestart",
+      "unknown": "Resultaat niet vastgelegd"
+    }
   }
 }

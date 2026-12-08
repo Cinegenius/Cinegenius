@@ -15448,5 +15448,58 @@
     "limit": "尝试次数过多，请等待15分钟。",
     "unavailable": "暂时无法验证，请重试。",
     "passwordRequired": "此账户尚未设置密码。请打开账户并选择“安全”。"
+  },
+  "AdminWork": {
+    "tasksTitle": "任务",
+    "tasksIntro": "集中处理审核和服务咨询。领取任务、转交同事或安排跟进。",
+    "historyIntro": "谁处理了什么？按国家、业务领域或人员筛选已有记录。",
+    "namesUnavailable": "部分姓名无法加载。",
+    "deletedPerson": "已删除的团队账号",
+    "unknownPerson": "姓名不可用",
+    "historyLimits": "此历史记录显示已有日志。较早的记录可能缺少标题或修改前后的对比。",
+    "followUp": "跟进时间",
+    "followUpHelp": "使用你的本地时区。留空可取消跟进时间。不会发送消息。",
+    "responsible": "负责人",
+    "historyTitle": "修改记录",
+    "navigation": "栏目",
+    "filtersLabel": "筛选",
+    "allCountries": "所有国家",
+    "area": "栏目",
+    "allAreas": "所有服务",
+    "search": "搜索",
+    "taskFilters": "筛选",
+    "clearPerson": "清除人员筛选",
+    "results": "{count} 条记录",
+    "unavailableItem": "无标题",
+    "openItem": "查看",
+    "organize": "任务处理",
+    "action": "操作",
+    "filters": {
+      "open": "未完成",
+      "waiting": "等待中",
+      "due": "待跟进",
+      "done": "已完成",
+      "mine": "由我负责",
+      "unassigned": "未分配"
+    },
+    "actions": {
+      "handoff": "转交",
+      "schedule": "安排跟进",
+      "waiting": "等待回复",
+      "resume": "继续处理",
+      "take": "分配给我"
+    },
+    "states": {
+      "open": "未完成",
+      "waiting": "等待中",
+      "done": "已完成",
+      "in_progress": "处理中"
+    },
+    "outcomes": {
+      "succeeded": "已执行",
+      "failed": "失败",
+      "started": "已开始",
+      "unknown": "未记录结果"
+    }
   }
 }

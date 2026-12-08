@@ -1,3 +1,11 @@
+## Gemeinsame Adminaufgaben und Verlauf · 8. Dezember 2026 · geprüft, unveröffentlicht
+
+Auf `25ec78c4` vorbereitet: **Aufgaben** bündelt offene Prüfungen und betreute Anfragen mit Zuständigkeit, Übergabe, Wartestatus und Wiedervorlage. **Bearbeitungsverlauf** zeigt die vorhandenen globalen/Länder-/Serviceereignisse mit Namen und Ergebnis. Hauptadmins sehen alles, Teams nur aktuelle freigegebene Länder/Bereiche. Bestehende Details und echte Rückwege bleiben im Adminrahmen; mobile Suchfilter einklappbar, alle 17 Sprachen. Keine neue E-Mail-Automation; keine Freigabe allein durch Aufgabenbearbeitung.
+
+104 unterschiedliche Fachfälle, 33 tatsächliche Chromium-Komponentenkonfigurationen und 22 Designfälle bestanden. Vollständiger lokaler Next-/TypeScript-Bau Exit 0/122,953 Sekunden, 3430 unveränderte Eingaben. Erster unterbrochener Bau sowie frühere Test-/Selektorfehler separat erhalten. Neue Migration `20261208194543_admin_work_history.sql` nur lokal ausgeführt; vor späterem Livegang aktuelle Konto-/Team-/Restore-Verträge frisch prüfen/binden. Kein gehosteter Daten-/Rechteeingriff, Versand, Release oder native Änderung. PostHog-Nachlese durch fehlendes `action:read` blockiert, keine neue Erfassung, täglicher Agent aus. Angemeldete Live-Bedienung, WebKit und physische Geräte separat.
+
+[Umfang und Prüfgrenzen](test-reports/admin-work-history-2026-12-08.md). Beleg: `/srv/cinegenius/handoffs/20261208-admin-work-history/`.
+
 ## Einfache Vergabe betreuter Serviceangebote · 8. Dezember 2026 · geprüft, unveröffentlicht
 
 Auf aktuellem Hauptstand `3bd03e98` vorbereitet: Unter **Team & Rechte** Person und Land einmal wählen, **Locations betreuen** und **Marktplatz betreuen** getrennt oder gemeinsam anhaken und einmal speichern. Vorhandene Rechte sind sichtbar; andere Länder, zwölf Prüfrechte und globale Adminrollen bleiben erhalten. Frische Vorabprüfung, bestätigte E-Mail mit optionaler Konto-ID-Bindung, geschützter Wechsel und Teilfehler mit gezielter Wiederholung. Zurückgenommene Eingaben werden nicht als spätere Entziehungen gesendet; bekannte Mitgliedschaften lassen sich auch bei gesperrtem Konto entziehen.

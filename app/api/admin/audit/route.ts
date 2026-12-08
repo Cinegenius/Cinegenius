@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const page = Math.max(1, Number.parseInt(request.nextUrl.searchParams.get("page") ?? "1", 10) || 1);
   const pageSize = 50;
   const { data, error, count } = await db.from("admin_audit_log")
-    .select("id, actor_user_id, action, entity_type, entity_id, reason, metadata, created_at", { count: "exact" })
+    .select("id, actor_user_id, action, entity_type, entity_id, reason, outcome, metadata, created_at", { count: "exact" })
     .order("created_at", { ascending: false })
     .range((page - 1) * pageSize, page * pageSize - 1);
   if (error) return NextResponse.json({ error: tResponse('System.m_e17685389e4b') }, { status: 503 });

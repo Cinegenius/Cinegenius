@@ -15448,5 +15448,58 @@
     "limit": "Příliš mnoho pokusů. Počkej 15 minut.",
     "unavailable": "Ověření nyní není dostupné. Zkus to znovu.",
     "passwordRequired": "Tvůj účet ještě nemá heslo. Otevři svůj účet a vyber „Zabezpečení“."
+  },
+  "AdminWork": {
+    "tasksTitle": "Úkoly",
+    "tasksIntro": "Kontroly a spravované poptávky na jednom místě. Převezměte úkol, předejte ho nebo naplánujte další krok.",
+    "historyIntro": "Kdo co udělal? Filtrujte záznamy podle země, oblasti nebo osoby.",
+    "namesUnavailable": "Některá jména se nepodařilo načíst.",
+    "deletedPerson": "Smazaný týmový účet",
+    "unknownPerson": "Jméno není dostupné",
+    "historyLimits": "Historie zobrazuje existující záznamy. Starší záznamy nemusí mít název nebo srovnání změn.",
+    "followUp": "Další kontrola",
+    "followUpHelp": "Čas ve vašem místním pásmu. Prázdné pole zruší termín. Žádná zpráva se neodesílá.",
+    "responsible": "Odpovědná osoba",
+    "historyTitle": "Historie změn",
+    "navigation": "Sekce",
+    "filtersLabel": "Filtr",
+    "allCountries": "Všechny země",
+    "area": "Sekce",
+    "allAreas": "Všechny služby",
+    "search": "Hledat",
+    "taskFilters": "Filtr",
+    "clearPerson": "Zrušit filtr osoby",
+    "results": "{count} záznamů",
+    "unavailableItem": "Bez názvu",
+    "openItem": "Zobrazit",
+    "organize": "Zpracování případu",
+    "action": "Akce",
+    "filters": {
+      "open": "Otevřené",
+      "waiting": "Čekající",
+      "due": "K vyřízení",
+      "done": "Hotové",
+      "mine": "Přiřazeno mně",
+      "unassigned": "Nepřiřazeno"
+    },
+    "actions": {
+      "handoff": "Předat",
+      "schedule": "Naplánovat kontrolu",
+      "waiting": "Čekat na odpověď",
+      "resume": "Pokračovat",
+      "take": "Přiřadit mně"
+    },
+    "states": {
+      "open": "Otevřené",
+      "waiting": "Čekající",
+      "done": "Hotové",
+      "in_progress": "Rozpracováno"
+    },
+    "outcomes": {
+      "succeeded": "Provedeno",
+      "failed": "Neúspěšné",
+      "started": "Zahájeno",
+      "unknown": "Výsledek nebyl zaznamenán"
+    }
   }
 }

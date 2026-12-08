@@ -15448,5 +15448,58 @@
     "limit": "För många försök. Vänta 15 minuter.",
     "unavailable": "Verifiering är inte tillgänglig just nu. Försök igen.",
     "passwordRequired": "Kontot har inget lösenord ännu. Öppna ditt konto och välj ”Säkerhet”."
+  },
+  "AdminWork": {
+    "tasksTitle": "Uppgifter",
+    "tasksIntro": "Granskningar och hanterade förfrågningar på ett ställe. Ta en uppgift, lämna över den eller planera uppföljning.",
+    "historyIntro": "Vem gjorde vad? Filtrera befintliga poster efter land, område eller person.",
+    "namesUnavailable": "Vissa namn kunde inte hämtas.",
+    "deletedPerson": "Raderat teamkonto",
+    "unknownPerson": "Namn saknas",
+    "historyLimits": "Historiken visar befintliga loggar. Äldre poster kan sakna titel eller jämförelse av ändringar.",
+    "followUp": "Uppföljning",
+    "followUpHelp": "Tid i din lokala tidszon. Lämna tomt för att ta bort uppföljningen. Inget meddelande skickas.",
+    "responsible": "Ansvarig",
+    "historyTitle": "Ändringshistorik",
+    "navigation": "Avsnitt",
+    "filtersLabel": "Filter",
+    "allCountries": "Alla länder",
+    "area": "Avsnitt",
+    "allAreas": "Alla tjänster",
+    "search": "Sök",
+    "taskFilters": "Filter",
+    "clearPerson": "Ta bort personfilter",
+    "results": "{count} poster",
+    "unavailableItem": "Utan titel",
+    "openItem": "Visa",
+    "organize": "Ärendehantering",
+    "action": "Åtgärd",
+    "filters": {
+      "open": "Öppna",
+      "waiting": "Väntar",
+      "due": "Att följa upp",
+      "done": "Klart",
+      "mine": "Tilldelad mig",
+      "unassigned": "Inte tilldelad"
+    },
+    "actions": {
+      "handoff": "Lämna över",
+      "schedule": "Planera uppföljning",
+      "waiting": "Vänta på svar",
+      "resume": "Fortsätt",
+      "take": "Tilldela mig"
+    },
+    "states": {
+      "open": "Öppna",
+      "waiting": "Väntar",
+      "done": "Klart",
+      "in_progress": "Pågående"
+    },
+    "outcomes": {
+      "succeeded": "Utfört",
+      "failed": "Misslyckades",
+      "started": "Påbörjat",
+      "unknown": "Resultat saknas"
+    }
   }
 }

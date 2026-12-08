@@ -15448,5 +15448,58 @@
     "limit": "Demasiadas tentativas. Aguarda 15 minutos.",
     "unavailable": "A verificação está indisponível. Tenta novamente.",
     "passwordRequired": "A tua conta ainda não tem palavra-passe. Abre a tua conta e escolhe «Segurança»."
+  },
+  "AdminWork": {
+    "tasksTitle": "Tarefas",
+    "tasksIntro": "Revisões e pedidos geridos num só local. Assuma uma tarefa, transfira-a ou marque um acompanhamento.",
+    "historyIntro": "Quem fez o quê? Filtre os registos por país, área ou pessoa.",
+    "namesUnavailable": "Não foi possível carregar alguns nomes.",
+    "deletedPerson": "Conta da equipa eliminada",
+    "unknownPerson": "Nome indisponível",
+    "historyLimits": "O histórico apresenta os registos existentes. Os mais antigos podem não incluir um título ou uma comparação das alterações.",
+    "followUp": "Acompanhamento",
+    "followUpHelp": "Hora local. Deixe vazio para remover o acompanhamento. Não é enviada qualquer mensagem.",
+    "responsible": "Responsável",
+    "historyTitle": "Histórico de alterações",
+    "navigation": "Secções",
+    "filtersLabel": "Filtro",
+    "allCountries": "Todos os países",
+    "area": "Secções",
+    "allAreas": "Todos os serviços",
+    "search": "Pesquisar",
+    "taskFilters": "Filtro",
+    "clearPerson": "Limpar filtro de pessoa",
+    "results": "{count} registos",
+    "unavailableItem": "Sem título",
+    "openItem": "Ver",
+    "organize": "Gestão do caso",
+    "action": "Ação",
+    "filters": {
+      "open": "Abertas",
+      "waiting": "Em espera",
+      "due": "Por retomar",
+      "done": "Concluídas",
+      "mine": "Atribuído a mim",
+      "unassigned": "Não atribuído"
+    },
+    "actions": {
+      "handoff": "Transferir",
+      "schedule": "Marcar acompanhamento",
+      "waiting": "Aguardar resposta",
+      "resume": "Retomar",
+      "take": "Atribuir a mim"
+    },
+    "states": {
+      "open": "Abertas",
+      "waiting": "Em espera",
+      "done": "Concluídas",
+      "in_progress": "Em curso"
+    },
+    "outcomes": {
+      "succeeded": "Concluído",
+      "failed": "Falhou",
+      "started": "Iniciado",
+      "unknown": "Resultado não registado"
+    }
   }
 }

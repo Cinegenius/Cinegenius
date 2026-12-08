@@ -15448,5 +15448,58 @@
     "limit": "Demasiados intentos. Espera 15 minutos.",
     "unavailable": "No se puede verificar ahora. Inténtalo de nuevo.",
     "passwordRequired": "Tu cuenta aún no tiene contraseña. Abre tu cuenta y elige «Seguridad»."
+  },
+  "AdminWork": {
+    "tasksTitle": "Tareas",
+    "tasksIntro": "Revisiones y consultas gestionadas en un solo lugar. Asigna una tarea a ti, pásala a otra persona o programa un seguimiento.",
+    "historyIntro": "¿Quién hizo qué? Filtra los registros por país, área o persona.",
+    "namesUnavailable": "No se pudieron cargar algunos nombres.",
+    "deletedPerson": "Cuenta de equipo eliminada",
+    "unknownPerson": "Nombre no disponible",
+    "historyLimits": "El historial muestra los registros existentes. Los más antiguos pueden no incluir un título o una comparación de cambios.",
+    "followUp": "Seguimiento",
+    "followUpHelp": "Hora local. Deja el campo vacío para quitar el seguimiento. No se envía ningún mensaje.",
+    "responsible": "Responsable",
+    "historyTitle": "Historial de cambios",
+    "navigation": "Secciones",
+    "filtersLabel": "Filtro",
+    "allCountries": "Todos los países",
+    "area": "Secciones",
+    "allAreas": "Todos los servicios",
+    "search": "Buscar",
+    "taskFilters": "Filtro",
+    "clearPerson": "Quitar filtro de persona",
+    "results": "{count} entradas",
+    "unavailableItem": "Sin título",
+    "openItem": "Ver",
+    "organize": "Gestión del caso",
+    "action": "Acción",
+    "filters": {
+      "open": "Abiertas",
+      "waiting": "En espera",
+      "due": "Pendientes de seguimiento",
+      "done": "Terminadas",
+      "mine": "Asignado a mí",
+      "unassigned": "Sin asignar"
+    },
+    "actions": {
+      "handoff": "Transferir",
+      "schedule": "Programar seguimiento",
+      "waiting": "Esperar respuesta",
+      "resume": "Continuar",
+      "take": "Asignarme"
+    },
+    "states": {
+      "open": "Abiertas",
+      "waiting": "En espera",
+      "done": "Terminadas",
+      "in_progress": "En curso"
+    },
+    "outcomes": {
+      "succeeded": "Completado",
+      "failed": "Fallido",
+      "started": "Iniciado",
+      "unknown": "Resultado no registrado"
+    }
   }
 }

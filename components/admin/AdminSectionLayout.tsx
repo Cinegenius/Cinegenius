@@ -50,12 +50,14 @@ function SectionSession({ children, account, global, path }: { children: ReactNo
   const admin = Boolean(account && (global || access?.admin));
   const items = admin ? getLocalizedNavItems(t).map(item => ({ ...item, href: `/admin?tab=${item.id}` })) : [];
   const links: AdminNavLink[] = admin ? getAdminNavLinks(t) : [
+    { href: '/services/tasks', label: t('AdminWork.tasksTitle'), group: 'review' as const },
+    { href: '/services/history', label: t('AdminWork.historyTitle'), group: 'system' as const },
     ...(access?.countries ? [{ href: '/services/admin', label: t('CountryAdmin.countryTitle'), group: 'review' as const }] : []),
     ...(access?.apps ? [{ href: '/services/apps', label: t('Apps.reviewTitle'), group: 'review' as const }] : []),
     ...(access?.offers ? [{ href: '/services/offers', label: t('ManagedServices.offersWorkspace'), group: 'content' as const }] : []),
     { href: '/services', label: t('ManagedServices.title'), group: 'system' as const },
   ];
-  const activeHref = path.startsWith('/services/review/') ? '/services/admin' : path;
+  const activeHref = path.startsWith('/services/review/') ? '/services/admin' : path.startsWith('/services/tasks/') ? '/services/tasks' : path;
   return <AdminFrame items={items} links={links} activeHref={activeHref} activeTab={path.startsWith('/admin/review/') ? 'reviews' : ''}>
     {error && <div role="alert" className="mx-4 mt-4 rounded-xl border border-border p-3 text-sm"><p>{t('ManagedServices.unavailable')}</p><button type="button" className="min-h-11 px-3 text-gold" onClick={() => setRetry(n => n + 1)}>{t('ManagedServices.retry')}</button></div>}
     {children}

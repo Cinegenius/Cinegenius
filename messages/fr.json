@@ -15448,5 +15448,58 @@
     "limit": "Trop de tentatives. Attends 15 minutes.",
     "unavailable": "La vérification est indisponible. Réessaie.",
     "passwordRequired": "Ton compte n’a pas encore de mot de passe. Ouvre ton compte et choisis « Sécurité »."
+  },
+  "AdminWork": {
+    "tasksTitle": "Tâches",
+    "tasksIntro": "Vérifications et demandes gérées au même endroit. Prenez une tâche, transmettez-la ou fixez une date de suivi.",
+    "historyIntro": "Qui a fait quoi ? Filtrez les journaux par pays, domaine ou personne.",
+    "namesUnavailable": "Certains noms n’ont pas pu être chargés.",
+    "deletedPerson": "Compte d’équipe supprimé",
+    "unknownPerson": "Nom indisponible",
+    "historyLimits": "L’historique affiche les journaux existants. Les anciens enregistrements peuvent manquer de titre ou de comparaison des modifications.",
+    "followUp": "Suivi",
+    "followUpHelp": "Heure locale. Laissez vide pour retirer le suivi. Aucun message n’est envoyé.",
+    "responsible": "Responsable",
+    "historyTitle": "Historique des modifications",
+    "navigation": "Rubriques",
+    "filtersLabel": "Filtre",
+    "allCountries": "Tous les pays",
+    "area": "Rubriques",
+    "allAreas": "Tous les services",
+    "search": "Rechercher",
+    "taskFilters": "Filtre",
+    "clearPerson": "Retirer le filtre de personne",
+    "results": "{count} entrées",
+    "unavailableItem": "Sans titre",
+    "openItem": "Voir",
+    "organize": "Traitement du dossier",
+    "action": "Action",
+    "filters": {
+      "open": "Ouvertes",
+      "waiting": "En attente",
+      "due": "À reprendre",
+      "done": "Terminées",
+      "mine": "Attribuée à moi",
+      "unassigned": "Non attribuée"
+    },
+    "actions": {
+      "handoff": "Transmettre",
+      "schedule": "Planifier un suivi",
+      "waiting": "Attendre une réponse",
+      "resume": "Reprendre",
+      "take": "M’attribuer"
+    },
+    "states": {
+      "open": "Ouvertes",
+      "waiting": "En attente",
+      "done": "Terminées",
+      "in_progress": "En cours"
+    },
+    "outcomes": {
+      "succeeded": "Effectué",
+      "failed": "Échec",
+      "started": "Commencé",
+      "unknown": "Résultat non enregistré"
+    }
   }
 }

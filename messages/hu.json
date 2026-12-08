@@ -15448,5 +15448,58 @@
     "limit": "Túl sok próbálkozás. Várj 15 percet.",
     "unavailable": "Az ellenőrzés jelenleg nem érhető el. Próbáld újra.",
     "passwordRequired": "A fiókodnak még nincs jelszava. Nyisd meg a fiókodat, és válaszd a „Biztonság” lehetőséget."
+  },
+  "AdminWork": {
+    "tasksTitle": "Feladatok",
+    "tasksIntro": "Ellenőrzések és kezelt megkeresések egy helyen. Vállalj feladatot, add át másnak, vagy állíts be követési időpontot.",
+    "historyIntro": "Ki mit végzett el? Szűrd a naplót ország, terület vagy személy szerint.",
+    "namesUnavailable": "Néhány nevet nem sikerült betölteni.",
+    "deletedPerson": "Törölt csapatfiók",
+    "unknownPerson": "A név nem elérhető",
+    "historyLimits": "Az előzmények a meglévő naplókat mutatják. A régebbi bejegyzésekből hiányozhat a cím vagy a változások összehasonlítása.",
+    "followUp": "Követési időpont",
+    "followUpHelp": "Helyi idő. Hagyd üresen az időpont törléséhez. Nem küldünk üzenetet.",
+    "responsible": "Felelős",
+    "historyTitle": "Módosítási előzmények",
+    "navigation": "Szekciók",
+    "filtersLabel": "Szűrő",
+    "allCountries": "Minden ország",
+    "area": "Szekciók",
+    "allAreas": "Minden szolgáltatás",
+    "search": "Keresés",
+    "taskFilters": "Szűrő",
+    "clearPerson": "Személyszűrő törlése",
+    "results": "{count} bejegyzés",
+    "unavailableItem": "Cím nélkül",
+    "openItem": "Megtekintés",
+    "organize": "Ügykezelés",
+    "action": "Művelet",
+    "filters": {
+      "open": "Nyitott",
+      "waiting": "Várakozó",
+      "due": "Esedékes",
+      "done": "Kész",
+      "mine": "Hozzám rendelve",
+      "unassigned": "Nincs hozzárendelve"
+    },
+    "actions": {
+      "handoff": "Átadás",
+      "schedule": "Időpont beállítása",
+      "waiting": "Válaszra vár",
+      "resume": "Folytatás",
+      "take": "Hozzám rendelés"
+    },
+    "states": {
+      "open": "Nyitott",
+      "waiting": "Várakozó",
+      "done": "Kész",
+      "in_progress": "Folyamatban"
+    },
+    "outcomes": {
+      "succeeded": "Végrehajtva",
+      "failed": "Sikertelen",
+      "started": "Elkezdve",
+      "unknown": "Az eredmény nincs rögzítve"
+    }
   }
 }

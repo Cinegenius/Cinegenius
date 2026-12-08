@@ -15448,5 +15448,58 @@
     "limit": "Troppi tentativi. Attendi 15 minuti.",
     "unavailable": "La verifica non è disponibile. Riprova.",
     "passwordRequired": "Il tuo account non ha ancora una password. Apri il tuo account e scegli «Sicurezza»."
+  },
+  "AdminWork": {
+    "tasksTitle": "Attività",
+    "tasksIntro": "Revisioni e richieste gestite in un unico posto. Prendi in carico un’attività, assegnala o imposta un promemoria.",
+    "historyIntro": "Chi ha fatto cosa? Filtra i registri per paese, area o persona.",
+    "namesUnavailable": "Alcuni nomi non sono stati caricati.",
+    "deletedPerson": "Account del team eliminato",
+    "unknownPerson": "Nome non disponibile",
+    "historyLimits": "La cronologia mostra i registri esistenti. Quelli meno recenti possono non contenere un titolo o un confronto delle modifiche.",
+    "followUp": "Promemoria",
+    "followUpHelp": "Ora locale. Lascia vuoto per rimuovere il promemoria. Non viene inviato alcun messaggio.",
+    "responsible": "Responsabile",
+    "historyTitle": "Cronologia delle modifiche",
+    "navigation": "Sezioni",
+    "filtersLabel": "Filtro",
+    "allCountries": "Tutti i paesi",
+    "area": "Sezioni",
+    "allAreas": "Tutti i servizi",
+    "search": "Cerca",
+    "taskFilters": "Filtro",
+    "clearPerson": "Rimuovi filtro persona",
+    "results": "{count} voci",
+    "unavailableItem": "Senza titolo",
+    "openItem": "Visualizza",
+    "organize": "Gestione del caso",
+    "action": "Azione",
+    "filters": {
+      "open": "Aperte",
+      "waiting": "In attesa",
+      "due": "Da riprendere",
+      "done": "Completate",
+      "mine": "Assegnata a me",
+      "unassigned": "Non assegnata"
+    },
+    "actions": {
+      "handoff": "Passa a un collega",
+      "schedule": "Imposta promemoria",
+      "waiting": "Attendi risposta",
+      "resume": "Riprendi",
+      "take": "Assegna a me"
+    },
+    "states": {
+      "open": "Aperte",
+      "waiting": "In attesa",
+      "done": "Completate",
+      "in_progress": "In corso"
+    },
+    "outcomes": {
+      "succeeded": "Completato",
+      "failed": "Non riuscito",
+      "started": "Avviato",
+      "unknown": "Esito non registrato"
+    }
   }
 }

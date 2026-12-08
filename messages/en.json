@@ -15448,5 +15448,58 @@
     "limit": "Too many attempts. Please wait 15 minutes.",
     "unavailable": "Verification is currently unavailable. Please try again.",
     "passwordRequired": "Your account does not have a password yet. Open your account and choose “Security”."
+  },
+  "AdminWork": {
+    "tasksTitle": "Tasks",
+    "tasksIntro": "Reviews and managed enquiries in one place. Take a task, hand it over or set a follow-up.",
+    "historyIntro": "Who handled what? Filter existing records by country, area or person.",
+    "namesUnavailable": "Some names could not be loaded.",
+    "deletedPerson": "Deleted team account",
+    "unknownPerson": "Name unavailable",
+    "historyLimits": "This history shows existing logs. Older records may lack a title or a before-and-after comparison.",
+    "followUp": "Follow-up",
+    "followUpHelp": "Time in your local time zone. Leave empty to remove the follow-up. No message is sent.",
+    "responsible": "Responsible",
+    "historyTitle": "Activity history",
+    "navigation": "Sections",
+    "filtersLabel": "Filter",
+    "allCountries": "All countries",
+    "area": "Sections",
+    "allAreas": "All services",
+    "search": "Search",
+    "taskFilters": "Filter",
+    "clearPerson": "Clear person filter",
+    "results": "{count} entries",
+    "unavailableItem": "Untitled",
+    "openItem": "View",
+    "organize": "Case work",
+    "action": "Action",
+    "filters": {
+      "open": "Open",
+      "waiting": "Waiting",
+      "due": "Due",
+      "done": "Done",
+      "mine": "Assigned to me",
+      "unassigned": "Unassigned"
+    },
+    "actions": {
+      "handoff": "Hand over",
+      "schedule": "Set follow-up",
+      "waiting": "Wait for response",
+      "resume": "Resume",
+      "take": "Assign to me"
+    },
+    "states": {
+      "open": "Open",
+      "waiting": "Waiting",
+      "done": "Done",
+      "in_progress": "In progress"
+    },
+    "outcomes": {
+      "succeeded": "Completed",
+      "failed": "Failed",
+      "started": "Started",
+      "unknown": "Outcome not recorded"
+    }
   }
 }
