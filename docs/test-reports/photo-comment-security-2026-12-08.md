@@ -22,6 +22,14 @@ Keine Migration, Umgebungs-/Workeränderung, neue Datenerhebung, Anbieterübertr
 
 ## Grenzen und Veröffentlichungsstatus
 
-Vorbereitet zur beauftragten normalen Produktion. Deployment-ID, tatsächlicher Live-Commit und öffentliche Nachprüfungen werden nach dem Anbieterabschluss belegt. Mocktests und Quellreview ersetzen keine angemeldete Prüfung mit zwei echten Konten oder eine Prüfung der bereits vorhandenen produktiven Datenbankfunktion `readable_media_asset`.
+Veröffentlicht am 8. Dezember 2026 gegen 10:13 Uhr MEZ: Runtime `540f76fbc74b05cf397280f25bc31379368945d9`, Deployment `dpl_FGKKNiduVQ1UuV6AkVFNkCRhX3mG`, Anbieterzustand `READY`. Der normale geschützte Produktionsablauf endete mit Exit 0; vollständiger Next-/TypeScript-Bau bestanden. Anbieter-Metadaten binden beide .co-Adressen an genau dieses Deployment. Zwölf öffentliche HTTP-Fälle bestanden: kanonische Weiterleitung von .co auf www.co, Startseiten und Verzeichnisse 200, abgemeldete Kommentar-/Altübernahmezugriffe 401 mit privaten Antworten, alte Personeneinstiege zur Anmeldung umgeleitet. Die in Quelltests bestätigte innere 404-Sperre wird ohne echte Sitzung nicht als Live-Routentest ausgegeben. Mocktests und Quellreview ersetzen keine angemeldete Prüfung mit zwei echten Konten oder eine Prüfung der bereits vorhandenen produktiven Datenbankfunktion `readable_media_asset`.
 
 PostHog ist in dieser Sitzung nicht lesbar; keine erfolgreiche Analyse vor/nach Veröffentlichung behauptet. Keine neue private Messung oder Automation. Öffentliche HTTP-Prüfungen belegen nur die dabei tatsächlich beobachteten öffentlichen/abgemeldeten Antworten, keine allgemeine Sicherheitsgarantie.
+
+## Nachlese und offene Grenzen
+
+Der erste HTTP-Prüflauf erwartete fälschlich direkte Handlerantworten statt der vorhandenen vorgelagerten Anmeldesperre und behandelte die 308-Weiterleitung nicht explizit. Der Prüfer wurde gegen den unveränderten Proxyvertrag korrigiert; danach bestanden zwölf Fälle. Keine Produktänderung oder zweite Veröffentlichung daraus.
+
+Eine begrenzte Fehlerprotokollabfrage lieferte zwei gleichzeitige `profile_art_read_descriptor`-Fehler aus dem unveränderten Bilddienst. Ein anschließender HEAD-Abruf des betroffenen öffentlichen Bildes lieferte 200 und image/webp. Ursache nicht belegt; kein pauschal fehlerfreier Betrieb behauptet. Die ältere 24-Stunden-Protokollabfrage war durch die Aufbewahrung gesperrt, im verfügbaren 30-Minuten-Fenster des Vorgängerdeployments gab es keinen passenden Eintrag. Das ist kein Nachweis für eine schon vorher aufgetretene Meldung.
+
+Der abschließende Dokumentationscommit ergänzt nur diesen Veröffentlichungsbeleg; der oben genannte Runtime-Commit bleibt der tatsächlich veröffentlichte Code.
