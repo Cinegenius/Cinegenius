@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { FORM_DRAFT_LIMIT, validFormDraftData, validFormDraftKey } from "@/lib/form-draft";
 import { canUseFormDraft } from "@/lib/form-draft-access";
 import { rateLimit } from "@/lib/rateLimit";
+import { sanitizePersonalDraft } from "@/lib/places/personal-draft";
 
 const headers = { "Cache-Control": "private, no-store", "CDN-Cache-Control": "no-store", "Vercel-CDN-Cache-Control": "no-store" };
 const json = (data: unknown, status = 200) => NextResponse.json(data, { status, headers });
@@ -23,7 +24,8 @@ export async function GET(request: NextRequest) {
     .abortSignal(draftSignal(request)).maybeSingle().then(result => result, () => null);
   if (!result) return json({ code: "unavailable" }, 503);
   if (result.error) return json({ code: "unavailable" }, 503);
-  return json({ data: result.data?.draft_data ?? null, revision: result.data?.revision ?? 0, updatedAt: result.data?.updated_at ?? null });
+  const data = result.data?.draft_data ?? null;
+  return json({ data: key === "profile:edit" ? sanitizePersonalDraft(data) : data, revision: result.data?.revision ?? 0, updatedAt: result.data?.updated_at ?? null });
 }
 
 export async function PUT(request: NextRequest) {
@@ -40,7 +42,7 @@ export async function PUT(request: NextRequest) {
   if (!(await rateLimit(`form-draft:${auth.userId}`, 120, 60)).allowed) return json({ code: "rate_limit" }, 429);
   // The account comes exclusively from Clerk, never from client data. Even admins
   // cannot use this endpoint to read or overwrite another member's private draft.
-  const result = await db.rpc("save_private_form_draft", { p_user: auth.userId, p_key: body.key, p_expected: body.revision, p_data: body.data })
+  const result = await db.rpc("save_private_form_draft", { p_user: auth.userId, p_key: body.key, p_expected: body.revision, p_data: body.key === "profile:edit" ? sanitizePersonalDraft(body.data) : body.data })
     .abortSignal(draftSignal(request)).then(result => result, () => null);
   if (!result) return json({ code: "unavailable" }, 503);
   if (result.error) {

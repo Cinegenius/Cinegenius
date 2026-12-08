@@ -1859,7 +1859,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                         className="w-full bg-bg-elevated border border-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-gold transition-colors" />
                       <p className="text-xs text-text-muted mt-1">{uiText("Ui.text_dc41a8ec6e6813")}</p>
                     </div>
-                    <PlaceField id="profile-city" selectedCityId={form.selected_place_city_id} value={[form.city, form.country].filter(Boolean).join(", ")} onChange={(value,cityId) => { setForm(p => ({ ...p, city: value, country: "", selected_place_city_id: cityId ?? "" })); setFieldErrors(p => ({ ...p, city: undefined })); }} required />
+                    <PlaceField personal id="profile-city" selectedCityId={form.selected_place_city_id} value={[form.city, form.country].filter(Boolean).join(", ")} onChange={(value,cityId) => { setForm(p => ({ ...p, city: value, country: "", selected_place_city_id: cityId ?? "" })); setFieldErrors(p => ({ ...p, city: undefined })); }} required />
                     {fieldErrors.city && <p id="profile-city-error" role="alert" className="text-sm text-error">{fieldErrors.city}</p>}
                     {/* Profil-URL / Slug */}
                     <div>

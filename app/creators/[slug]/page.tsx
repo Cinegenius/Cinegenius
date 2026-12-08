@@ -8,7 +8,6 @@ import { canViewProfile } from "@/lib/trust";
 import JsonLd from "@/components/JsonLd";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { recordProfileView } from "@/lib/profile-views";
 import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
@@ -130,9 +129,6 @@ export default async function CreatorProfilePage({
   const { userId } = await auth();
   const creator = rawCreator ? projectProfilePrivacy(rawCreator,(await profileAccessFor([rawCreator.ownerId],userId)).get(rawCreator.ownerId)) : null;
   if (!creator) notFound();
-
-  // Profilaufruf tracken (nicht eigenes Profil, fire-and-forget)
-  if (creator.ownerId) await recordProfileView(creator.ownerId, userId);
 
   // Fetch creator's privacy settings
   const { data: settings } = await db

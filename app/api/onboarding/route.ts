@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { compressProfileEditorDraft, expandProfileEditorDraft } from "@/lib/profile-editor-private-draft";
 import { hasSavedSearchSetup, normalizeQuickStartDraft, QUICK_START_INTENTS, validateQuickStartDraft } from "@/lib/quick-start-flow";
 import { clerkRateLimitSeconds } from "@/lib/onboarding-save";
+import { sanitizePersonalDraft } from "@/lib/places/personal-draft";
 import { getTranslations as getResponseTranslations } from "next-intl/server";
 
 export const runtime = "nodejs";
@@ -47,6 +48,11 @@ export async function GET(request: NextRequest) {
       }
       delete draft.profileEditorDraftEncoded;
     }
+    if (draft) {
+      for (const key of ["profileEditorDraft", "profileDraft", "quickStart"]) {
+        if (key in draft) draft[key] = sanitizePersonalDraft(draft[key], key === "quickStart");
+      }
+    }
     return json({ draft });
   } catch (error) {
     const limited = rateLimitResponse(error, tResponse);
@@ -87,7 +93,7 @@ export async function PUT(request: NextRequest) {
     if (validation) {
       return json({ error: validation.message }, 400);
     }
-    record.quickStart = normalized;
+    record.quickStart = sanitizePersonalDraft(normalized, true);
   }
   if (isLocationFormDraft) {
     const raw = record.locationFormDraft;
@@ -112,6 +118,7 @@ export async function PUT(request: NextRequest) {
       ? user.privateMetadata[KEY] as Record<string, unknown>
       : {};
     const next = { ...current, ...record } as Record<string, unknown>;
+    if ("profileDraft" in next) next.profileDraft = sanitizePersonalDraft(next.profileDraft);
     if ((record.intent === "search" || normalizeQuickStartDraft(record.quickStart).intents.includes("search")
       || (next.intent === "search" && next.setupComplete === true))
       && !hasSavedSearchSetup(current)) {
@@ -123,7 +130,7 @@ export async function PUT(request: NextRequest) {
       if (!editorDraft || typeof editorDraft !== "object" || Array.isArray(editorDraft)) {
         return json({ error: tResponse('System.m_6acb6efcd029') }, 400);
       }
-      next.profileEditorDraftEncoded = compressProfileEditorDraft(editorDraft as Record<string, unknown>);
+      next.profileEditorDraftEncoded = compressProfileEditorDraft(sanitizePersonalDraft(editorDraft) as Record<string, unknown>);
       next.profileEditorDraftUpdatedAt = new Date().toISOString();
       delete next.profileEditorDraft;
     }

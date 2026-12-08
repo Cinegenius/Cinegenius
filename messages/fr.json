@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} est une région. Veuillez saisir une ville ou une commune ici.",
     "useRegion": "Utiliser comme région",
     "noSuggestions": "Aucune suggestion correspondante. Vous pouvez saisir votre lieu manuellement.",
-    "suggestionCount": "Lieux correspondants : {count}. Utilisez les flèches pour choisir et Entrée pour sélectionner."
+    "suggestionCount": "Lieux correspondants : {count}. Utilisez les flèches pour choisir et Entrée pour sélectionner.",
+    "personalCityOnly": "Indique uniquement ta ville ou ta commune, sans rue, numéro ni code postal."
   },
   "System": {
     "m_e17685389e4b": "Le journal d’action n’est pas encore disponible. Vérifiez la migration admin.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Messages et communication",
     "text_c6f3386a6e0579": "Les messages entre utilisateurs sont stockés dans la base de données pour assurer la fonction de la plateforme (Art. 6(1)(b) RGPD). Les conversations privées ne sont pas librement consultables comme contenu administratif général. Pour les contrôles légalement requis ou contenus signalés, l’accès est limité au strict nécessaire. Les messages adressés au « Support CineGenius » sont traités par des administrateurs support autorisés. La fonction « supprimer pour moi » masque uniquement le message de l’expéditeur ; il peut rester visible pour le destinataire. Les candidatures sont transmises à l’entreprise annonceuse.",
     "text_4b64aeaa56a72b": "6. Vues de profil",
-    "text_9ab536f2317d7e": "Lorsqu’un utilisateur connecté visite un profil, nous enregistrons en interne cette consultation (horodatage et référence pseudonymisée du visiteur). Cela permet aux propriétaires de profil de voir le nombre de vues. La base légale est l’intérêt légitime des deux parties à la transparence (Art. 6(1)(f) RGPD). Les visiteurs non connectés ne sont pas enregistrés par cette fonction. La limitation décrite sous « Conservation et suppression » s’applique.",
+    "text_9ab536f2317d7e": "Nous ne relevons plus les visites personnelles des profils et ne proposons plus de statistiques de visiteurs. La localisation personnelle comprend uniquement la ville ou la commune et, le cas échéant, la région et le pays. La carte du profil indique le centre de la ville, pas une adresse privée.",
     "text_2c8eaa209e9a87": "7. Présence en ligne",
     "text_a6b7d5bcf43c72": "Lorsque vous êtes connecté·e et que l’onglet du navigateur est visible, la plateforme envoie un ping authentifié à nos serveurs environ toutes les deux minutes pour mettre à jour votre statut en ligne. Seuls votre identifiant utilisateur pseudonymisé et un horodatage sont stockés — aucun contenu ni donnée de localisation. Les autres utilisateurs voient un indicateur « En ligne ». La base légale est l’intérêt légitime à une plateforme de communication fonctionnelle (Art. 6(1)(f) RGPD). L’affichage se base sur la dernière activité enregistrée. Ce temps n’est pas automatiquement supprimé à chaque déconnexion.",
     "text_13e13e4c86a9ac": "8. Likes sur photos",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "Royaume-Uni / UE",
     "text_6d1e40c0f7a667": "Données de profil, annonces et brouillons",
     "text_2e19e231bca837": "Messages et cas de support",
-    "text_b7b179c958ba80": "Vues de profil, mentions J’aime sur photos et données de présence",
+    "text_b7b179c958ba80": "Mentions J’aime sur les photos et anciens enregistrements techniques",
     "text_e86a5d6f175ed5": "Journaux d’hébergement, d’erreurs et d’e-mails",
     "text_54643357de0295": "Documents contractuels et comptables",
     "text_b72f03e8ce9080": "Pour fournir le compte et le contenu stocké ; les demandes de suppression peuvent être faites via les paramètres du compte ou le support",

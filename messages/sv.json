@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} är en region. Ange en stad eller kommun här.",
     "useRegion": "Använd som region",
     "noSuggestions": "Inga matchande förslag. Du kan skriva in din ort manuellt.",
-    "suggestionCount": "Matchande orter: {count}. Välj med piltangenterna och bekräfta med Enter."
+    "suggestionCount": "Matchande orter: {count}. Välj med piltangenterna och bekräfta med Enter.",
+    "personalCityOnly": "Ange bara din stad eller ort, utan gata, husnummer eller postnummer."
   },
   "System": {
     "m_e17685389e4b": "Åtgärdsloggen är inte tillgänglig ännu. Kontrollera administratörsmigreringen.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Meddelanden och kommunikation",
     "text_c6f3386a6e0579": "Meddelanden mellan användare lagras i databasen för att möjliggöra plattformens funktion (artikel 6.1 b i GDPR). Privata samtal är inte fritt sökbara som allmänt administratörsinnehåll. Vid lagligen nödvändiga kontroller eller anmält innehåll ska åtkomsten begränsas till det som behövs. Meddelanden till ”CineGenius Support” hanteras av behöriga supportadministratörer. Funktionen ”radera för mig” döljer ett eget meddelande enbart för avsändaren. Det kan fortfarande vara synligt för mottagaren. Ansökningar till jobbannonser vidarebefordras till företaget som annonserat.",
     "text_4b64aeaa56a72b": "6. Profilvisningar",
-    "text_9ab536f2317d7e": "När en inloggad användare besöker en profil sparar vi internt att profilen har besökts (tidsstämpel och pseudonymiserad koppling till besökaren). På så sätt kan profilägare se hur ofta deras profil har besökts. Den rättsliga grunden är båda parters berättigade intresse av insyn (artikel 6.1 f i GDPR). Besökare som inte är inloggade registreras inte via denna funktion för profilvisningar. Begränsningen under ”Lagringstid och radering” gäller.",
+    "text_9ab536f2317d7e": "Vi registrerar inte längre personliga profilbesök och erbjuder ingen besöksstatistik. En personlig plats innehåller bara stad eller ort samt eventuell region och land. Profilkartan visar stadens centrum, inte en privat adress.",
     "text_2c8eaa209e9a87": "7. Onlinestatus",
     "text_a6b7d5bcf43c72": "När du är inloggad och webbläsarfliken är synlig skickar plattformen ungefär varannan minut en autentiserad ping till våra servrar som uppdaterar din onlinestatus. Endast ditt pseudonymiserade användar-ID och en tidsstämpel lagras, inget innehåll eller platsdata. Statusen visas för andra användare som en onlineindikator. Den rättsliga grunden är ett berättigat intresse av en fungerande kommunikationsplattform (artikel 6.1 f i GDPR). Visningen baseras på den senast sparade aktivitetstidpunkten. Denna tidpunkt raderas inte automatiskt vid varje utloggning.",
     "text_13e13e4c86a9ac": "8. Gilla-markeringar på foton",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "UK / EU",
     "text_6d1e40c0f7a667": "Profiluppgifter, annonser och utkast",
     "text_2e19e231bca837": "Meddelanden och supportärenden",
-    "text_b7b179c958ba80": "Profilvisningar, gilla-markeringar på foton och närvarouppgifter",
+    "text_b7b179c958ba80": "Fotogillningar och äldre tekniska uppgifter",
     "text_e86a5d6f175ed5": "Drift-, fel- och e-postloggar",
     "text_54643357de0295": "Avtals- och faktureringsunderlag",
     "text_b72f03e8ce9080": "För att tillhandahålla kontot och det sparade innehållet. Begäran om radering kan göras via kontoinställningarna eller supporten",

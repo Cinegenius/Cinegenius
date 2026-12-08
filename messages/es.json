@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} es una región. Introduce aquí una ciudad o un municipio.",
     "useRegion": "Usar como región",
     "noSuggestions": "No hay sugerencias coincidentes. Puedes introducir tu localidad manualmente.",
-    "suggestionCount": "Localidades disponibles: {count}. Usa las flechas para elegir y pulsa Intro para seleccionar."
+    "suggestionCount": "Localidades disponibles: {count}. Usa las flechas para elegir y pulsa Intro para seleccionar.",
+    "personalCityOnly": "Indica solo tu ciudad o localidad, sin calle, número de casa ni código postal."
   },
   "System": {
     "m_e17685389e4b": "El registro de acciones aún no está disponible. Revisa la migración del área de administración.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Mensajes y comunicación",
     "text_c6f3386a6e0579": "Los mensajes entre usuarios se almacenan en la base de datos para permitir esta función de la plataforma (art. 6, apdo. 1, letra b del RGPD). Las conversaciones privadas no son contenido administrativo general que pueda examinarse libremente. Para las comprobaciones legalmente necesarias o los contenidos denunciados, el acceso debe limitarse a lo necesario. Los mensajes a «CineGenius Support» son gestionados por administradores de soporte autorizados. La función «eliminar para mí» solo oculta al remitente su propio mensaje; el destinatario puede seguir viéndolo. Las candidaturas a ofertas de empleo se transmiten a la empresa anunciante.",
     "text_4b64aeaa56a72b": "6. Visitas al perfil",
-    "text_9ab536f2317d7e": "Cuando un usuario conectado visita un perfil, guardamos internamente que se ha consultado ese perfil (marca de tiempo y referencia seudonimizada al visitante). Así, los titulares pueden ver cuántas veces se ha visitado su perfil. La base jurídica es el interés legítimo de ambas partes en la transparencia (art. 6, apdo. 1, letra f del RGPD). Esta función no registra a los visitantes que no han iniciado sesión. Se aplica el límite descrito en «Conservación y eliminación».",
+    "text_9ab536f2317d7e": "Ya no registramos visitas personales a perfiles ni ofrecemos estadísticas de visitantes. La ubicación personal contiene solo la ciudad o localidad y, cuando corresponda, la región y el país. El mapa del perfil muestra el centro de la ciudad, no una dirección privada.",
     "text_2c8eaa209e9a87": "7. Estado de presencia en línea",
     "text_a6b7d5bcf43c72": "Mientras hayas iniciado sesión y la pestaña del navegador sea visible, la plataforma envía aproximadamente cada dos minutos una señal autenticada a nuestros servidores para actualizar tu estado en línea. Solo se guardan tu ID de usuario seudonimizado y una marca de tiempo, sin contenidos ni datos de ubicación. Los demás usuarios ven este estado como indicador «En línea». La base jurídica es el interés legítimo en una plataforma de comunicación funcional (art. 6, apdo. 1, letra f del RGPD). El indicador se basa en la última fecha de actividad guardada. Esta fecha no se borra automáticamente cada vez que cierras sesión.",
     "text_13e13e4c86a9ac": "8. Me gusta en fotos",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "UK / EU",
     "text_6d1e40c0f7a667": "Datos de perfil, anuncios y borradores",
     "text_2e19e231bca837": "Mensajes y casos de soporte",
-    "text_b7b179c958ba80": "Visitas al perfil, Me gusta en fotos y datos de presencia",
+    "text_b7b179c958ba80": "Me gusta de fotos y registros técnicos antiguos",
     "text_e86a5d6f175ed5": "Registros de alojamiento, errores y correos",
     "text_54643357de0295": "Documentación contractual y contable",
     "text_b72f03e8ce9080": "Para ofrecer la cuenta y los contenidos guardados; las solicitudes de eliminación pueden realizarse desde la configuración de la cuenta o el soporte",

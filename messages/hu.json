@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} egy régió. Itt várost vagy községet adj meg.",
     "useRegion": "Használat régióként",
     "noSuggestions": "Nincs megfelelő javaslat. A helyet kézzel is megadhatod.",
-    "suggestionCount": "Elérhető találatok: {count}. Válassz a nyílbillentyűkkel, és erősítsd meg az Enterrel."
+    "suggestionCount": "Elérhető találatok: {count}. Válassz a nyílbillentyűkkel, és erősítsd meg az Enterrel.",
+    "personalCityOnly": "Csak a város vagy település nevét add meg, utca, házszám és irányítószám nélkül."
   },
   "System": {
     "m_e17685389e4b": "A műveleti napló még nem érhető el. Ellenőrizd az adminisztrációs migrációt.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Üzenetek és kommunikáció",
     "text_c6f3386a6e0579": "A felhasználók közötti üzeneteket a platform működésének biztosításához az adatbázisban tároljuk (GDPR 6. cikk (1) bekezdés b) pont). A privát beszélgetések nem kereshetők szabadon általános adminisztrációs tartalomként. A jogszerűen szükséges ellenőrzésekhez vagy a bejelentett tartalmakhoz való hozzáférést a szükséges mértékre kell korlátozni. A „CineGenius Support” részére küldött üzeneteket erre jogosult ügyfélszolgálati adminisztrátorok kezelik. A „törlés nálam” funkció a saját üzenetet csak a feladó elől rejti el; a címzett számára továbbra is látható maradhat. Az álláshirdetésekre beküldött jelentkezéseket továbbítjuk a hirdető cégnek.",
     "text_4b64aeaa56a72b": "6. Profilmegtekintések",
-    "text_9ab536f2317d7e": "Amikor egy bejelentkezett felhasználó meglátogat egy profilt, belsőleg rögzítjük a megtekintést időbélyeggel és a látogató álnevesített azonosítójával. Így a profil tulajdonosa láthatja, milyen gyakran tekintették meg a profilját. A jogalap mindkét fél átláthatósághoz fűződő jogos érdeke (GDPR 6. cikk (1) bekezdés f) pont). A be nem jelentkezett látogatókat ez a funkció nem rögzíti. Az „Adatmegőrzés és törlés” részben leírt korlátozás érvényes.",
+    "text_9ab536f2317d7e": "Már nem rögzítjük a személyes profillátogatásokat, és nem biztosítunk látogatói statisztikát. A személyes helyadat csak a várost vagy települést, valamint adott esetben a régiót és az országot tartalmazza. A profil térképe a városközpontot mutatja, nem a magáncímet.",
     "text_2c8eaa209e9a87": "7. Online jelenléti állapot",
     "text_a6b7d5bcf43c72": "Ha be vagy jelentkezve, a platform látható böngészőlapon körülbelül kétpercenként hitelesített jelzést küld a szervereinknek az online állapotod frissítéséhez. Kizárólag az álnevesített felhasználói azonosítódat és egy időbélyeget tárolunk — tartalmat vagy helyadatokat nem. Más felhasználók ezt „Online” jelzésként látják. A jogalap a működő kommunikációs platformhoz fűződő jogos érdek (GDPR 6. cikk (1) bekezdés f) pont). A kijelzés az utoljára mentett aktivitási időpontra épül. Ezt az időpontot nem töröljük automatikusan minden kijelentkezéskor.",
     "text_13e13e4c86a9ac": "8. Fotókedvelések",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "Egyesült Királyság / EU",
     "text_6d1e40c0f7a667": "Profiladatok, hirdetések és piszkozatok",
     "text_2e19e231bca837": "Üzenetek és ügyfélszolgálati ügyek",
-    "text_b7b179c958ba80": "Profilmegtekintések, fotókedvelések és jelenléti adatok",
+    "text_b7b179c958ba80": "Fényképkedvelések és korábbi technikai adatok",
     "text_e86a5d6f175ed5": "Tárhely-, hiba- és e-mail-naplók",
     "text_54643357de0295": "Szerződéses és számlázási dokumentumok",
     "text_b72f03e8ce9080": "A fiók és a mentett tartalmak biztosításához; törlés a fiókbeállításokban vagy az ügyfélszolgálaton kérhető",

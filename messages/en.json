@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} is a region. Please enter a city or municipality here.",
     "useRegion": "Use as region",
     "noSuggestions": "No matching suggestions. You can enter your place manually.",
-    "suggestionCount": "Matching places: {count}. Use the arrow keys to choose and Enter to select."
+    "suggestionCount": "Matching places: {count}. Use the arrow keys to choose and Enter to select.",
+    "personalCityOnly": "Enter only your city or town — no street, house number or postal code."
   },
   "System": {
     "m_e17685389e4b": "The action log is not available yet. Check the admin migration.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Messages and communication",
     "text_c6f3386a6e0579": "Messages between users are stored in the database to provide the platform function (Art. 6(1)(b) GDPR). Private conversations are not freely searchable as general admin content. For legally required reviews or reported content, access must be limited to what is necessary. Messages to ‘CineGenius Support’ are handled by authorised support administrators. The ‘delete for me’ function hides a user's own message only from the sender; it may remain visible to the recipient. Job applications are forwarded to the advertising company.",
     "text_4b64aeaa56a72b": "6. Profile views",
-    "text_9ab536f2317d7e": "When a signed-in user visits a profile, we internally record that the profile was viewed (timestamp and a pseudonymised reference to the viewer). This allows profile owners to see how often their profile has been viewed. The legal basis is both parties' legitimate interest in transparency (Art. 6(1)(f) GDPR). Visitors who are not signed in are not recorded by this profile-view function. The limitation described under ‘Retention and deletion’ applies.",
+    "text_9ab536f2317d7e": "We no longer record personal profile visits or provide visitor statistics. A personal location contains only a city or town and, where applicable, a region and country. The profile map shows a city centre, not a private address.",
     "text_2c8eaa209e9a87": "7. Online presence",
     "text_a6b7d5bcf43c72": "When you are signed in and the browser tab is visible, the platform sends an authenticated ping to our servers approximately every two minutes to update your online status. Only your pseudonymised user ID and a timestamp are stored — no content or location data. Other users see this as an ‘Online’ indicator. The legal basis is the legitimate interest in a functional communication platform (Art. 6(1)(f) GDPR). The display is based on the last stored activity time. This time is not automatically deleted on every sign-out.",
     "text_13e13e4c86a9ac": "8. Photo likes",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "UK / EU",
     "text_6d1e40c0f7a667": "Profile data, listings and drafts",
     "text_2e19e231bca837": "Messages and support cases",
-    "text_b7b179c958ba80": "Profile views, photo likes and presence data",
+    "text_b7b179c958ba80": "Photo likes and legacy technical records",
     "text_e86a5d6f175ed5": "Hosting, error and email logs",
     "text_54643357de0295": "Contract and accounting documents",
     "text_b72f03e8ce9080": "To provide the account and stored content; deletion requests can be made through account settings or support",

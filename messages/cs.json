@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} je region. Zadejte zde město nebo obec.",
     "useRegion": "Použít jako region",
     "noSuggestions": "Žádné odpovídající návrhy. Místo můžete zadat ručně.",
-    "suggestionCount": "Odpovídající místa: {count}. Vyberte pomocí šipek a potvrďte klávesou Enter."
+    "suggestionCount": "Odpovídající místa: {count}. Vyberte pomocí šipek a potvrďte klávesou Enter.",
+    "personalCityOnly": "Uveď pouze město nebo obec, bez ulice, čísla domu a PSČ."
   },
   "System": {
     "m_e17685389e4b": "Protokol akcí zatím není dostupný. Zkontrolujte migraci administrace.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Zprávy a komunikace",
     "text_c6f3386a6e0579": "Zprávy mezi uživateli se ukládají v databázi pro zajištění funkcí platformy (čl. 6 odst. 1 písm. b GDPR). Soukromé konverzace nelze volně prohledávat jako běžný obsah administrace. Při právně nezbytných kontrolách nebo u nahlášeného obsahu musí být přístup omezen na nezbytný rozsah. Zprávy pro „CineGenius Support“ vyřizují oprávnění administrátoři podpory. Funkce „smazat pro mě“ skryje vlastní zprávu pouze odesílateli; příjemci může zůstat viditelná. Přihlášky na pracovní inzeráty jsou předávány firmě, která nabídku zveřejnila.",
     "text_4b64aeaa56a72b": "6. Návštěvy profilů",
-    "text_9ab536f2317d7e": "Když přihlášený uživatel navštíví profil, interně ukládáme informaci o návštěvě (časové razítko a pseudonymizovanou vazbu na návštěvníka). Vlastník tak může vidět počet návštěv profilu. Právním základem je oprávněný zájem obou stran na transparentnosti (čl. 6 odst. 1 písm. f GDPR). Nepřihlášení návštěvníci se touto funkcí nezaznamenávají. Platí omezení popsané v části „Doba uchovávání a výmaz“.",
+    "text_9ab536f2317d7e": "Již nezaznamenáváme osobní návštěvy profilů ani neposkytujeme statistiky návštěvníků. Osobní poloha obsahuje pouze město nebo obec, případně region a zemi. Mapa profilu zobrazuje střed města, nikoli soukromou adresu.",
     "text_2c8eaa209e9a87": "7. Stav online přítomnosti",
     "text_a6b7d5bcf43c72": "Pokud jste přihlášeni a karta prohlížeče je viditelná, platforma přibližně každé dvě minuty odešle na naše servery ověřený ping, který aktualizuje váš online stav. Ukládá se pouze pseudonymizované ID uživatele a časové razítko, nikoli obsah či poloha. Ostatním uživatelům se tento stav zobrazuje jako ukazatel „Online“. Právním základem je oprávněný zájem na funkční komunikační platformě (čl. 6 odst. 1 písm. f GDPR). Zobrazení vychází z posledního uloženého času aktivity. Tento čas se automaticky nemaže při každém odhlášení.",
     "text_13e13e4c86a9ac": "8. Lajky fotografií",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "Spojené království / EU",
     "text_6d1e40c0f7a667": "Profilové údaje, inzeráty a koncepty",
     "text_2e19e231bca837": "Zprávy a požadavky podpory",
-    "text_b7b179c958ba80": "Návštěvy profilů, lajky fotografií a údaje o přítomnosti",
+    "text_b7b179c958ba80": "Lajky fotografií a starší technické záznamy",
     "text_e86a5d6f175ed5": "Protokoly hostingu, chyb a e-mailů",
     "text_54643357de0295": "Smluvní a účetní podklady",
     "text_b72f03e8ce9080": "Pro poskytování účtu a uloženého obsahu; o výmaz lze požádat v nastavení účtu nebo přes podporu",

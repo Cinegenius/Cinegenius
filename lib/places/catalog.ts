@@ -1,6 +1,7 @@
 import { SUPPORTED_LOCALES } from "../i18n/locales";
 import rawData from './catalog.json' with { type: 'json' };
 import { aliasOverrides, cityName, countryCode, countryName, placeKey, type Place } from './core';
+import { isPersonalPlaceLabel } from './personal-location';
 type LocalNames=Record<string,string>;
 type CityEntry={id:string;name:string;country:string;region:string;district:string;aliases:string[];names:LocalNames};
 type RegionEntry={id:string;code:string;name:string;country:string;aliases:string[];names:LocalNames};
@@ -72,6 +73,28 @@ export function resolvePlace(raw: string, selectedCityId?: unknown): Place {
 }
 export function placeWriteFields(raw: string, selectedCityId?: unknown) {
  const p=resolvePlace(raw, selectedCityId);return {place_country_code:p.countryCode||null,place_region_id:p.regionId,place_city_id:p.cityId,place_city_name:p.city,place_region_name:p.region,place_status:p.status,place_original:raw};
+}
+
+/** Personal profiles store a town, optional region and country only. Never keep
+ * the submitted address in the legacy location or place_original fields. */
+export function profilePlaceWriteFields(raw: string, selectedCityId?: unknown, current?: Record<string, unknown> | null) {
+ if (selectedCityId === undefined && current?.place_status === 'verified') {
+  const canonical = [current.place_city_name, current.place_region_name, current.place_country_code].filter(Boolean).join(', ');
+  const reviewed = placeFieldsForId(String(current.place_city_id ?? ''), canonical);
+  const sameCity = reviewed && (String(current.location ?? '').trim() === raw.trim()
+   || placeFieldsForId(reviewed.place_city_id, raw)
+   || placeFieldsForId(reviewed.place_city_id, [raw, reviewed.place_country_code].join(', ')));
+  if (reviewed && sameCity) return { ...reviewed, location: canonical, place_original: canonical };
+ }
+ const fields = placeWriteFields(raw.trim(), selectedCityId);
+ const parts = raw.split(',').map(part => part.trim()).filter(Boolean);
+ // Known places with numbers (for example 6th of October) must still work.
+ const catalogued = fields.place_status === 'verified' || placeCandidatesForLabel(fields.place_city_name, fields.place_country_code ?? '')
+  .some(city => placeFieldsForId(city.id, raw));
+ if (!catalogued && (parts.length > 3 || !parts.every(part => isPersonalPlaceLabel(part))
+  || !isPersonalPlaceLabel(fields.place_city_name) || (fields.place_region_name && !isPersonalPlaceLabel(fields.place_region_name)))) return null;
+ const location = [fields.place_city_name, fields.place_region_name, fields.place_country_code].filter(Boolean).join(', ');
+ return { ...fields, location, place_original: location };
 }
 /** Public projection: never exposes the private migration journal. */
 export function placeReadFields(raw: string, stored?: object, locale="de") {

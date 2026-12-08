@@ -4,7 +4,7 @@ import { profileArtDatabaseFailure } from "@/lib/profile-art-reservations";
 import { hasInvalidProfilePresentation, preserveProfilePresentation } from "@/lib/profile-presentation";
 import { hasInvalidOccupationForm, preserveOccupationForm } from "@/lib/occupation-form";
 import { validPronouns } from "@/lib/profile-identity";
-import { placeWriteFields } from "@/lib/places/catalog";
+import { profilePlaceWriteFields } from "@/lib/places/catalog";
 import { PLACE_COLUMNS } from "@/lib/places/core";
 import { getTranslations } from "next-intl/server";
 import { crewOccupationsError, profileOccupationFocusError, profileOccupationsUnchanged, type OccupationProfile } from "@/lib/crew-occupations";
@@ -61,13 +61,7 @@ async function profilePlaceFields(userId: string, raw: string, selectedCityId?: 
     .eq("user_id", userId).maybeSingle();
   if (result.error) return { fields: null, error: result.error };
   const current = result.data as Record<string, unknown> | null;
-  if (selectedCityId === undefined && current?.place_status === "verified" && String(current.location ?? "").trim() === raw.trim()) {
-    return {
-      fields: Object.fromEntries([...PLACE_COLUMNS.split(','), 'place_original'].map(key => [key, current[key] ?? null])),
-      error: null,
-    };
-  }
-  return { fields: placeWriteFields(raw.trim(), selectedCityId), error: null };
+  return { fields: profilePlaceWriteFields(raw, selectedCityId, current), error: null };
 }
 
 function isValidProfileType(value: unknown): value is string | null {
@@ -165,7 +159,7 @@ export async function POST(req: NextRequest) {
   if (place?.error) return privateNoStoreJson({ error: (await getTranslations("Places"))("unavailable") }, 503);
   const fieldErrors: Record<string, string> = {};
   if (typeof display_name !== "string" || !display_name.trim()) fieldErrors.display_name = "Bitte gib deinen Namen ein.";
-  if (typeof location !== "string" || !String(place?.fields?.place_city_name ?? '').trim()) fieldErrors.location = "Bitte gib deinen Standort ein.";
+  if (typeof location !== "string" || !String(place?.fields?.place_city_name ?? '').trim()) fieldErrors.location = tResponse("Places.personalCityOnly");
   if (profile_type !== undefined && !isValidProfileType(profile_type)) {
     return NextResponse.json({ error: tResponse('System.m_39a06a4868c7') }, { status: 400 });
   }
@@ -368,7 +362,7 @@ export async function PATCH(req: NextRequest) {
       fieldErrors.display_name = "Bitte gib deinen Namen ein.";
     }
     if ("location" in safe && (typeof safe.location !== "string" || !String(place?.fields?.place_city_name ?? '').trim())) {
-      fieldErrors.location = "Bitte gib deinen Standort ein.";
+      fieldErrors.location = tResponse("Places.personalCityOnly");
     }
     let previousActivity: OccupationProfile | null = null;
     if ("positions" in safe || "crew" in safe || "profile_types" in safe || "profile_type" in safe) {

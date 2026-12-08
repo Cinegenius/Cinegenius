@@ -16,6 +16,7 @@ type PlaceFieldProps = {
   required?: boolean;
   lockedCountry?: string;
   selectedCityId?: string;
+  personal?: boolean;
   onSelection?: (cityId: string) => void;
   /** Read-only filtering can consume resolved catalogue identities directly.
    * Manual labels never become verified region/city IDs. Existing writers keep onChange. */
@@ -24,7 +25,7 @@ type PlaceFieldProps = {
 
 /** The legacy text is a compatibility field. Selection IDs are explicit and
  * remain server-validated; typing a place never silently creates an identity. */
-export default function PlaceField({ value, onChange, id, required = false, selectedCityId, onSelection, onFilterChange, lockedCountry }: PlaceFieldProps) {
+export default function PlaceField({ value, onChange, id, required = false, selectedCityId, onSelection, onFilterChange, lockedCountry, personal = false }: PlaceFieldProps) {
   const generated = useId(), base = id ?? generated;
   const t = useTranslations('Places'), locale = useLocale(), countryText = useTranslations('CountryNames');
   const parts = value.split(',').map(part => part.trim()), code = lockedCountry ?? countryCode(parts.at(-1) ?? '');
@@ -157,6 +158,7 @@ export default function PlaceField({ value, onChange, id, required = false, sele
     }
   }}>
     <legend className="mb-2 text-sm font-medium text-text-primary">{t('location')}</legend>
+    {personal && <p className="text-sm leading-5 text-text-muted">{t('personalCityOnly')}</p>}
     <div><label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-country`}>{t('country')}</label><div className="relative">
       <select id={`${base}-country`} autoComplete="country" required={required} value={code} disabled={!!lockedCountry} onChange={event => { setOpen(false); emit(event.target.value, '', code ? '' : city); }} className={`${input} appearance-none pr-9`}>
         <option value="">{t('chooseCountry')}</option>{countries.map(country => <option key={country.value} value={country.value}>{country.label}</option>)}

@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} to region. Proszę wpisz tutaj miasto lub gminę.",
     "useRegion": "Użyj jako region",
     "noSuggestions": "Brak pasujących sugestii. Możesz wpisać miejsce ręcznie.",
-    "suggestionCount": "Pasujących miejsc: {count}. Użyj klawiszy strzałek, aby wybrać, i Enter, aby zatwierdzić."
+    "suggestionCount": "Pasujących miejsc: {count}. Użyj klawiszy strzałek, aby wybrać, i Enter, aby zatwierdzić.",
+    "personalCityOnly": "Podaj tylko miasto lub miejscowość, bez ulicy, numeru domu i kodu pocztowego."
   },
   "System": {
     "m_e17685389e4b": "Dziennik działań jest jeszcze niedostępny. Sprawdź migrację administratora.",
@@ -3987,7 +3988,7 @@
     "text_7e7d30e65a87d8": "5. Wiadomości i komunikacja",
     "text_c6f3386a6e0579": "Wiadomości między użytkownikami są przechowywane w bazie danych, aby zapewnić funkcjonowanie platformy (art. 6 ust. 1 lit. b RODO). Prywatne rozmowy nie są swobodnie przeszukiwalne jako ogólna zawartość administracyjna. W przypadku wymaganych prawnie przeglądów lub zgłoszonych treści dostęp musi być ograniczony do niezbędnego zakresu. Wiadomości do „Wsparcia CineGenius” obsługują upoważnieni administratorzy wsparcia. Funkcja „usuń dla mnie” ukrywa wiadomość tylko dla nadawcy; może pozostać widoczna dla odbiorcy. Aplikacje o pracę są przekazywane do firmy ogłaszającej ofertę.",
     "text_4b64aeaa56a72b": "6. Wyświetlenia profilu",
-    "text_9ab536f2317d7e": "Gdy zalogowany użytkownik odwiedza profil, wewnętrznie rejestrujemy, że profil został wyświetlony (znacznik czasu i pseudonimizowany identyfikator oglądającego). Pozwala to właścicielom profilu zobaczyć, jak często ich profil był oglądany. Podstawą prawną jest uzasadniony interes obu stron w przejrzystości (art. 6 ust. 1 lit. f RODO). Odwiedzający niezalogowani nie są rejestrowani przez tę funkcję. Obowiązuje ograniczenie opisane w sekcji „Przechowywanie i usuwanie”.",
+    "text_9ab536f2317d7e": "Nie rejestrujemy już osobistych odwiedzin profili ani nie udostępniamy statystyk odwiedzających. Lokalizacja osobista obejmuje tylko miasto lub miejscowość oraz ewentualnie region i kraj. Mapa profilu pokazuje centrum miasta, a nie prywatny adres.",
     "text_2c8eaa209e9a87": "7. Obecność online",
     "text_a6b7d5bcf43c72": "Gdy jesteś zalogowany i karta przeglądarki jest widoczna, platforma wysyła uwierzytelniony ping do naszych serwerów co około dwie minuty, aby zaktualizować Twój status online. Przechowywane są tylko pseudonimizowany identyfikator użytkownika i znacznik czasu — bez treści czy danych lokalizacyjnych. Inni użytkownicy widzą to jako wskaźnik „Online”. Podstawą prawną jest uzasadniony interes w funkcjonalnej platformie komunikacyjnej (art. 6 ust. 1 lit. f RODO). Wyświetlanie opiera się na ostatnim zapisanym czasie aktywności. Czas ten nie jest automatycznie usuwany przy każdym wylogowaniu.",
     "text_13e13e4c86a9ac": "8. Polubienia zdjęć",
@@ -5649,7 +5650,7 @@
     "text_bbe3aca285ed92": "Wielka Brytania / UE",
     "text_6d1e40c0f7a667": "Dane profilu, oferty i szkice",
     "text_2e19e231bca837": "Wiadomości i zgłoszenia wsparcia",
-    "text_b7b179c958ba80": "Wyświetlenia profilu, polubienia zdjęć i dane obecności",
+    "text_b7b179c958ba80": "Polubienia zdjęć i starsze dane techniczne",
     "text_e86a5d6f175ed5": "Logi hostingu, błędów i e-maili",
     "text_54643357de0295": "Dokumenty umów i księgowości",
     "text_b72f03e8ce9080": "Do obsługi konta i przechowywanych treści; żądania usunięcia można zgłaszać w ustawieniach konta lub wsparciu",

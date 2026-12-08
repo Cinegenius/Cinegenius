@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} ist eine Region. Bitte gib hier eine Stadt oder Gemeinde ein.",
     "useRegion": "Als Region übernehmen",
     "noSuggestions": "Keine passenden Vorschläge. Du kannst deinen Ort manuell eingeben.",
-    "suggestionCount": "Passende Orte: {count}. Mit den Pfeiltasten auswählen und mit Enter übernehmen."
+    "suggestionCount": "Passende Orte: {count}. Mit den Pfeiltasten auswählen und mit Enter übernehmen.",
+    "personalCityOnly": "Bitte gib nur deine Stadt oder deinen Ort an – keine Straße, Hausnummer oder Postleitzahl."
   },
   "System": {
     "m_e17685389e4b": "Das Aktionsprotokoll ist noch nicht verfügbar. Prüfe die Admin-Migration.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Nachrichten & Kommunikation",
     "text_c6f3386a6e0579": "Nachrichten zwischen Nutzern werden zur Ermöglichung der Plattformfunktion in der Datenbank gespeichert (Art. 6 Abs. 1 lit. b DSGVO). Private Gespräche sind nicht als allgemeiner Admininhalt frei durchsuchbar. Für rechtmäßig erforderliche Prüfungen oder gemeldete Inhalte ist der Zugriff auf das notwendige Maß zu beschränken. Nachrichten an „CineGenius Support“ werden von berechtigten Supportadministratoren bearbeitet. Die Funktion „für mich löschen“ blendet eine eigene Nachricht nur für den Absender aus; beim Empfänger kann sie weiterhin sichtbar sein. Bewerbungen auf Job-Inserate werden dem ausschreibenden Unternehmen weitergegeben.",
     "text_4b64aeaa56a72b": "6. Profilaufrufe",
-    "text_9ab536f2317d7e": "Wenn ein eingeloggter Nutzer ein Profil besucht, speichern wir intern, dass dieses Profil aufgerufen wurde (Zeitstempel und pseudonymisierter Bezug zum Betrachter). So können Profilinhaber sehen, wie oft ihr Profil aufgerufen wurde. Rechtsgrundlage ist das berechtigte Interesse beider Seiten an Transparenz (Art. 6 Abs. 1 lit. f DSGVO). Nicht eingeloggte Besucher werden über diese Profilaufruffunktion nicht erfasst. Es gilt die unter „Speicherdauer & Löschung“ beschriebene Begrenzung.",
+    "text_9ab536f2317d7e": "Wir erfassen keine personenbezogenen Profilbesuche mehr und bieten keine Besucherstatistik an. Ein persönlicher Standort besteht nur aus Stadt oder Ort sowie gegebenenfalls Region und Land. Die Profilkarte zeigt einen Stadtmittelpunkt, keine Privatanschrift.",
     "text_2c8eaa209e9a87": "7. Online-Präsenzstatus",
     "text_a6b7d5bcf43c72": "Wenn du eingeloggt bist, sendet die Plattform bei sichtbarem Browser-Tab ungefähr alle zwei Minuten einen authentifizierten Ping an unsere Server, der deinen Online-Status aktualisiert. Dabei wird ausschließlich deine pseudonymisierte Nutzer-ID sowie ein Zeitstempel gespeichert — keine Inhalte oder Standortdaten. Dieser Status wird anderen Nutzern als „Online“-Indikator angezeigt. Rechtsgrundlage ist das berechtigte Interesse an einer funktionalen Kommunikationsplattform (Art. 6 Abs. 1 lit. f DSGVO). Die Anzeige richtet sich nach dem zuletzt gespeicherten Aktivitätszeitpunkt. Dieser Zeitpunkt wird nicht bei jeder Abmeldung automatisch gelöscht.",
     "text_13e13e4c86a9ac": "8. Foto-Likes",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "UK / EU",
     "text_6d1e40c0f7a667": "Profildaten, Inserate und Entwürfe",
     "text_2e19e231bca837": "Nachrichten und Supportvorgänge",
-    "text_b7b179c958ba80": "Profilaufrufe, Foto-Likes und Präsenzdaten",
+    "text_b7b179c958ba80": "Foto-Likes und technische Altbestände",
     "text_e86a5d6f175ed5": "Hosting-, Fehler- und E-Mail-Protokolle",
     "text_54643357de0295": "Vertrags- und Abrechnungsunterlagen",
     "text_b72f03e8ce9080": "Für die Bereitstellung des Kontos und der gespeicherten Inhalte; Löschanfragen können über die Kontoeinstellungen oder den Support gestellt werden",

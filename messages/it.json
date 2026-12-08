@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} è una regione. Inserisci qui una città o un comune.",
     "useRegion": "Usa come regione",
     "noSuggestions": "Nessun suggerimento corrispondente. Puoi inserire la località manualmente.",
-    "suggestionCount": "Località disponibili: {count}. Usa le frecce per scegliere e premi Invio per selezionare."
+    "suggestionCount": "Località disponibili: {count}. Usa le frecce per scegliere e premi Invio per selezionare.",
+    "personalCityOnly": "Indica solo la città o località, senza via, numero civico o codice postale."
   },
   "System": {
     "m_e17685389e4b": "Il registro delle azioni non è ancora disponibile. Verifica la migrazione amministrativa.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Messaggi e comunicazione",
     "text_c6f3386a6e0579": "I messaggi tra utenti vengono memorizzati nel database per consentire questa funzione della piattaforma (art. 6, par. 1, lett. b GDPR). Le conversazioni private non sono contenuti amministrativi generali liberamente consultabili. Per le verifiche legalmente necessarie o i contenuti segnalati, l’accesso deve essere limitato allo stretto necessario. I messaggi a «CineGenius Support» vengono gestiti da amministratori di assistenza autorizzati. La funzione «elimina per me» nasconde un proprio messaggio soltanto al mittente; il destinatario può continuare a vederlo. Le candidature agli annunci di lavoro vengono trasmesse all’azienda che li ha pubblicati.",
     "text_4b64aeaa56a72b": "6. Visite al profilo",
-    "text_9ab536f2317d7e": "Quando un utente connesso visita un profilo, registriamo internamente che il profilo è stato visualizzato (data e ora e riferimento pseudonimizzato al visitatore). I titolari dei profili possono così vedere quante volte sono stati visitati. La base giuridica è il legittimo interesse di entrambe le parti alla trasparenza (art. 6, par. 1, lett. f GDPR). I visitatori non connessi non vengono registrati tramite questa funzione. Si applica il limite descritto in «Conservazione e cancellazione».",
+    "text_9ab536f2317d7e": "Non registriamo più le visite personali ai profili e non offriamo statistiche sui visitatori. La posizione personale comprende solo città o località ed eventualmente regione e paese. La mappa del profilo mostra il centro della città, non un indirizzo privato.",
     "text_2c8eaa209e9a87": "7. Stato di presenza online",
     "text_a6b7d5bcf43c72": "Quando hai effettuato l’accesso e la scheda del browser è visibile, la piattaforma invia circa ogni due minuti un ping autenticato ai nostri server, aggiornando il tuo stato online. Vengono memorizzati soltanto il tuo ID utente pseudonimizzato e una marca temporale, senza contenuti né dati di localizzazione. Questo stato viene mostrato agli altri utenti come indicatore «Online». La base giuridica è il legittimo interesse a una piattaforma di comunicazione funzionale (art. 6, par. 1, lett. f GDPR). La visualizzazione dipende dall’ultimo momento di attività salvato. Tale momento non viene cancellato automaticamente a ogni disconnessione.",
     "text_13e13e4c86a9ac": "8. Mi piace alle foto",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "UK / EU",
     "text_6d1e40c0f7a667": "Dati del profilo, annunci e bozze",
     "text_2e19e231bca837": "Messaggi e pratiche di assistenza",
-    "text_b7b179c958ba80": "Visite al profilo, Mi piace alle foto e dati di presenza",
+    "text_b7b179c958ba80": "Mi piace alle foto e vecchi dati tecnici",
     "text_e86a5d6f175ed5": "Log di hosting, errori ed email",
     "text_54643357de0295": "Documenti contrattuali e contabili",
     "text_b72f03e8ce9080": "Per fornire l’account e i contenuti salvati; le richieste di eliminazione possono essere presentate tramite le impostazioni dell’account o l’assistenza",

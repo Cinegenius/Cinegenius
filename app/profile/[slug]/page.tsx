@@ -16,7 +16,6 @@ import { publicProjectCredits } from "@/lib/project-media-rights";
 import { visibleLinkedProfileIds } from "@/lib/linked-profile-access";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { recordProfileView } from "@/lib/profile-views";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 import { listingPriceMetadata } from "@/lib/listing-price";
@@ -380,8 +379,6 @@ export default async function ProfilePage(
     PublicProfileApps({ userId: visibleProfile.user_id, viewerId: userId }),
   ]);
 
-  // Track profile view — awaited so serverless doesn't drop it before .then() runs
-  await recordProfileView(profile.user_id, userId);
 
   const roleText = await getPageTranslations();
   const mainOccupation = profileOccupationPreview(profile)[0];

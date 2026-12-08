@@ -2675,7 +2675,8 @@
     "regionInCity": "{region} is een regio. Voer hier een stad of gemeente in.",
     "useRegion": "Als regio overnemen",
     "noSuggestions": "Geen passende suggesties. Je kunt je plaats handmatig invoeren.",
-    "suggestionCount": "Passende plaatsen: {count}. Selecteer met de pijltjestoetsen en bevestig met Enter."
+    "suggestionCount": "Passende plaatsen: {count}. Selecteer met de pijltjestoetsen en bevestig met Enter.",
+    "personalCityOnly": "Vul alleen je stad of gemeente in, zonder straat, huisnummer of postcode."
   },
   "System": {
     "m_e17685389e4b": "Het actielogboek is nog niet beschikbaar. Controleer de beheermigratie.",
@@ -3912,7 +3913,7 @@
     "text_7e7d30e65a87d8": "5. Berichten en communicatie",
     "text_c6f3386a6e0579": "Berichten tussen gebruikers worden in de database opgeslagen om de platformfunctie mogelijk te maken (art. 6 lid 1 onder b AVG). Privégesprekken zijn niet vrij doorzoekbaar als algemene beheerdersinhoud. Bij wettelijk vereiste controles of gemelde inhoud moet toegang tot het noodzakelijke worden beperkt. Berichten aan ‘CineGenius Support’ worden behandeld door bevoegde supportbeheerders. De functie ‘voor mij verwijderen’ verbergt een eigen bericht alleen voor de afzender; de ontvanger kan het nog steeds zien. Sollicitaties op vacatures worden doorgestuurd naar het bedrijf dat de vacature plaatst.",
     "text_4b64aeaa56a72b": "6. Profielweergaven",
-    "text_9ab536f2317d7e": "Als een ingelogde gebruiker een profiel bezoekt, slaan we intern op dat dit profiel is bekeken (tijdstempel en gepseudonimiseerde verwijzing naar de bezoeker). Zo kunnen profieleigenaren zien hoe vaak hun profiel is bekeken. De rechtsgrondslag is het gerechtvaardigd belang van beide partijen bij transparantie (art. 6 lid 1 onder f AVG). Niet-ingelogde bezoekers worden niet door deze profielweergavefunctie geregistreerd. De beperking onder ‘Bewaartermijn en verwijdering’ is van toepassing.",
+    "text_9ab536f2317d7e": "We registreren geen persoonlijke profielbezoeken meer en bieden geen bezoekersstatistieken aan. Een persoonlijke locatie bevat alleen de stad of gemeente en eventueel de regio en het land. De profielkaart toont het stadscentrum, geen privéadres.",
     "text_2c8eaa209e9a87": "7. Online-aanwezigheidsstatus",
     "text_a6b7d5bcf43c72": "Als je bent ingelogd, stuurt het platform bij een zichtbaar browsertabblad ongeveer elke twee minuten een geauthenticeerde ping naar onze servers om je onlinestatus bij te werken. Daarbij worden uitsluitend je gepseudonimiseerde gebruikers-ID en een tijdstempel opgeslagen — geen inhoud of locatiegegevens. Andere gebruikers zien deze status als ‘Online’-indicator. De rechtsgrondslag is het gerechtvaardigd belang bij een functioneel communicatieplatform (art. 6 lid 1 onder f AVG). De weergave is gebaseerd op het laatst opgeslagen activiteitstijdstip. Dit tijdstip wordt niet bij elke afmelding automatisch verwijderd.",
     "text_13e13e4c86a9ac": "8. Fotolikes",
@@ -5724,7 +5725,7 @@
     "text_bbe3aca285ed92": "VK / EU",
     "text_6d1e40c0f7a667": "Profielgegevens, advertenties en concepten",
     "text_2e19e231bca837": "Berichten en supportverzoeken",
-    "text_b7b179c958ba80": "Profielweergaven, fotolikes en aanwezigheidsgegevens",
+    "text_b7b179c958ba80": "Fotolikes en oude technische gegevens",
     "text_e86a5d6f175ed5": "Hosting-, fout- en e-maillogboeken",
     "text_54643357de0295": "Contract- en facturatiedocumenten",
     "text_b72f03e8ce9080": "Voor het aanbieden van het account en de opgeslagen inhoud; verwijderverzoeken kunnen via de accountinstellingen of support worden ingediend",
