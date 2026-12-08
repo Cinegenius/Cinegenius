@@ -213,7 +213,12 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
       const ids = DESKTOP_NAV_ITEMS.slice(0, count).map(item => item.id);
       const focusedLink = document.activeElement instanceof HTMLElement ? document.activeElement.closest<HTMLElement>("[data-header-destination]") : null;
       if (focusedLink && nav.contains(focusedLink) && !ids.includes(focusedLink.dataset.headerDestination ?? "")) moreButtonRef.current?.focus({preventScroll: true});
-      setDesktopVisibleIds(previous => previous.length === ids.length && previous.every((id, index) => id === ids[index]) ? previous : ids);
+      setDesktopVisibleIds(previous => {
+        // The modal makes the header inert. Keep its destinations in the menu
+        // when font loading or the disappearing scrollbar adds header space.
+        const visible = menuOpen ? ids.slice(0, previous.length) : ids;
+        return previous.length === visible.length && previous.every((id, index) => id === visible[index]) ? previous : visible;
+      });
     };
     const schedule = () => { if (!disposed) { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); } };
     const observer = new ResizeObserver(schedule);
@@ -223,7 +228,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
     void document.fonts.ready.then(schedule);
     document.fonts.addEventListener("loadingdone", schedule);
     return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); document.fonts.removeEventListener("loadingdone", schedule); };
-  }, [locale, nativeAppearance, hasSignedInSession, setDesktopVisibleIds]);
+  }, [locale, nativeAppearance, hasSignedInSession, menuOpen, setDesktopVisibleIds]);
   // When not scrolled (over hero), use white text for contrast against dark image overlay
   const navBase   = scrolled ? "text-text-secondary hover:text-gold" : "text-white/80 hover:text-white";
   const navActive = scrolled ? "text-gold" : "text-white";
