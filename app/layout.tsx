@@ -14,7 +14,6 @@ import { unifiedSearchAccess } from "@/lib/unified-search-access";
 import { ServerSmartProvider } from "@/lib/server-smart-context";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import GlobalEffects from "@/components/GlobalEffects";
-import PresencePing from "@/components/PresencePing";
 import CookieBanner from "@/components/CookieBanner";
 import ProductAnalytics from "@/components/ProductAnalytics";
 import { ToastProvider } from "@/contexts/ToastContext";
@@ -154,7 +153,6 @@ export default async function RootLayout({
               <ContentTranslationProvider enabled={process.env.CONTENT_TRANSLATION_ENABLED === "true"} initialOriginal={originalContent} initialUserId={userId}>
               <FormDraftProvider>
                 <GlobalEffects />
-                <PresencePing />
                 <GlobalSearch />
                 <ServerSmartProvider userId={unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS).canReadResults ? userId : null}>
                   <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null}>{children}</AppChrome>

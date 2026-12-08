@@ -6,7 +6,7 @@ export type AdminAccountUser = {
   id: string; firstName: string | null; lastName: string | null;
   primaryEmailAddressId: string | null;
   emailAddresses: { id: string; emailAddress: string }[];
-  createdAt: number; lastSignInAt: number | null;
+  createdAt: number;
   privateMetadata: Record<string, unknown>;
 };
 export type AdminAccountProfile = {
@@ -45,6 +45,6 @@ export function adminAccountRow(user: AdminAccountUser, profile: AdminAccountPro
     email: user.emailAddresses.find(email => email.id === user.primaryEmailAddressId)?.emailAddress ?? null,
     avatarUrl: profile?.avatar_url ?? null,
     profileUrl: profile && profileStatus === "available" ? "/profile/" + encodeURIComponent(profile.slug || user.id) : null,
-    purposes, accountKind, profileStatus, needsSetup: setupUrl !== null, createdAt: user.createdAt, lastSignInAt: user.lastSignInAt,
+    purposes, accountKind, profileStatus, needsSetup: setupUrl !== null, createdAt: user.createdAt,
   };
 }

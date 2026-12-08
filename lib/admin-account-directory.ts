@@ -40,7 +40,7 @@ export function selectDirectoryAccounts(accounts: readonly DirectoryAccount[], f
   return matches.sort((a, b) => {
     const order = filters.sort === 'oldest' ? a.createdAt - b.createdAt
       : filters.sort === 'name' ? (a.name ? b.name ? collator.compare(a.name, b.name) : -1 : b.name ? 1 : 0)
-      : filters.sort === 'active' ? (b.lastSignInAt ?? 0) - (a.lastSignInAt ?? 0) : b.createdAt - a.createdAt;
+      : b.createdAt - a.createdAt;
     return order || a.userId.localeCompare(b.userId);
   });
 }

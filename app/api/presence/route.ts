@@ -1,16 +1,6 @@
-import { db } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
 import { NextResponse } from "next/server";
 
-// POST /api/presence — last_seen_at aktualisieren
+// Retired. Cached clients may still ping; acknowledge without reading or storing activity.
 export async function POST() {
-  const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ ok: false });
-
-  await db
-    .from("profiles")
-    .update({ last_seen_at: new Date().toISOString() })
-    .eq("user_id", user.userId);
-
-  return NextResponse.json({ ok: true });
+  return new NextResponse(null, { status: 204, headers: { "Cache-Control": "private, no-store, max-age=0" } });
 }

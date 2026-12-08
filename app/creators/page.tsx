@@ -53,7 +53,6 @@ type CreatorProfileRow = {
   verified: boolean | null;
   tagline: string | null;
   focal_point: { x: number; y: number } | null;
-  last_seen_at: string | null;
 };
 
 type CreatorListingRow = {
@@ -80,7 +79,7 @@ const getCreatorDirectoryData = unstable_cache(
         .limit(300),
       db
         .from("profiles")
-        .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,user_id, display_name, location, bio, skills, role, positions, crew, available, avatar_url, portfolio_images, languages, profile_types, profile_type, physical, availability_config, day_rate, travel_ready, verified, tagline, focal_point, last_seen_at")
+        .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,user_id, display_name, location, bio, skills, role, positions, crew, available, avatar_url, portfolio_images, languages, profile_types, profile_type, physical, availability_config, day_rate, travel_ready, verified, tagline, focal_point")
         .not("display_name", "is", null)
         .neq("display_name", "")
         .order("display_name", { ascending: true })
@@ -261,7 +260,6 @@ export default async function CreatorsPage({
         height_cm: phys.height_cm ?? null,
         travel: avail.travel ?? (p.travel_ready ? "national" : ""),
         focal_point: p.focal_point ?? undefined,
-        last_seen_at: p.last_seen_at ?? null,
       };
     });
 

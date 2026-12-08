@@ -32,7 +32,6 @@ function AccountContents({ content }: { content: AccountContent }) {
 }
 function AccountDetails({ userId }: { userId: string }) {
   const t = useTranslations("AdminAccounts");
-  const layout = useTranslations("AdminClarity");
   const [result, setResult] = useState<Account | null>(null);
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -50,7 +49,6 @@ function AccountDetails({ userId }: { userId: string }) {
       }).catch(() => { if (active) setError(true); }).finally(() => clearTimeout(timeout));
     return () => { active = false; controller.abort(); clearTimeout(timeout); };
   }, [userId, retry]);
-  const format = useFormatter();
   if (error) return <div role="alert" className="space-y-2 text-sm text-crimson-light"><p>{t("loadError")}</p><button type="button" className="min-h-11 rounded-lg border border-border px-3" onClick={() => { setError(false); setResult(null); setRetry(value => value + 1); }}>{t("refresh")}</button></div>;
   if (!result) return <p role="status" className="py-3 text-sm text-text-muted">{t("loading")}</p>;
   return <div className="space-y-4">
@@ -59,7 +57,6 @@ function AccountDetails({ userId }: { userId: string }) {
       {result.profileUrl && <a href={result.profileUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-lg border border-border px-3 text-xs text-text-secondary hover:text-gold">{t("openProfile")}</a>}
       <SupportMessageAction targetType="profile" targetId={userId} />
     </div>
-    <p className="text-xs text-text-muted">{layout("lastActive")}: {result.lastSignInAt ? format.dateTime(result.lastSignInAt, { dateStyle: "medium", timeStyle: "short" }) : "—"}</p>
     <p className="break-all font-mono text-[10px] text-text-muted">{userId}</p>
     {(result.profileStatus !== "missing" || result.purposes.some(p => p === "crew" || p === "talent")) && <p className="text-xs text-text-muted">{t("profileStatus." + result.profileStatus)}</p>}
     {result.profileStatus === "missing" && !result.purposes.some(p => p === "crew" || p === "talent") && <p className="text-xs text-text-muted">{t("nonPersonalSetupNotice")}</p>}
@@ -113,7 +110,7 @@ export function AdminAccounts() {
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1fr)_16rem_12rem_auto]">
       <label className="relative self-end"><span className="sr-only">{t("search")}</span><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" /><input value={search} onChange={event => change(setSearch, event.target.value)} placeholder={t("search")} className={inputClass + " pl-9"} /></label>
       <label className="space-y-1 text-xs text-text-muted"><span>{layout("setup")}</span><select value={setup} onChange={event => change(setSetup, event.target.value)} className={inputClass}>{["all", "unfinished", "open", "complete"].map(value => <option key={value} value={value}>{layout("statuses." + value)}</option>)}</select></label>
-      <label className="space-y-1 text-xs text-text-muted"><span>{layout("sort")}</span><select value={sort} onChange={event => change(setSort, event.target.value)} className={inputClass}>{["newest", "oldest", "name", "active"].map(value => <option key={value} value={value}>{layout("sorting." + value)}</option>)}</select></label>
+      <label className="space-y-1 text-xs text-text-muted"><span>{layout("sort")}</span><select value={sort} onChange={event => change(setSort, event.target.value)} className={inputClass}>{["newest", "oldest", "name"].map(value => <option key={value} value={value}>{layout("sorting." + value)}</option>)}</select></label>
       <button type="button" disabled={loading} onClick={() => { setExpanded(null); setRefresh(value => value + 1); }} className="inline-flex min-h-11 items-center justify-center gap-2 self-end rounded-xl border border-border px-3 text-sm text-text-secondary disabled:opacity-50"><RefreshCw size={14} />{t("refresh")}</button>
     </div>
     {!loading && !error && <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-text-muted"><span>{t("count", { count: accounts.length })}</span>{(area !== "all" || setup !== "all" || search) && <button type="button" className="min-h-11 text-gold underline underline-offset-4" onClick={() => { setArea("all"); setSetup("all"); setSearch(""); setPage(1); setExpanded(null); }}>{layout("reset")}</button>}</div>}

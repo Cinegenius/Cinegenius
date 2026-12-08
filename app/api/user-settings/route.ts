@@ -61,7 +61,7 @@ export async function PATCH(req: NextRequest) {
     update[key] = body[key];
   }
   }
-  for (const field of ["phone_visibility", "contact_email_visibility", "location_visibility", "map_visibility", "activity_visibility"] as const) {
+  for (const field of ["phone_visibility", "contact_email_visibility", "location_visibility", "map_visibility"] as const) {
     if (body[field] !== undefined) {
       if (!(PRIVACY_AUDIENCES as readonly unknown[]).includes(body[field])) {
         return NextResponse.json({ error: tResponse('System.m_3deca245a321') }, { status: 400 });

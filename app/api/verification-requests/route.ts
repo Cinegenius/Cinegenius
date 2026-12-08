@@ -4,8 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { validateAdminReason } from "@/lib/admin-policy";
 import { getTranslations } from "next-intl/server";
 import { localizedNotification } from "@/lib/i18n/notification-copy";
-import { memberVerificationStatus, verificationDocument } from "@/lib/verification";
-import { protectedMediaKey } from "@/lib/protected-media";
+import { memberVerificationStatus, verificationDocument, hasVerificationDocument } from "@/lib/verification";
 import { revalidateTag } from "next/cache";
 
 const headers = { "Cache-Control": "private, no-store, max-age=0", "CDN-Cache-Control": "no-store", "Vercel-CDN-Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
@@ -51,15 +50,8 @@ export async function POST(req: NextRequest) {
   const { userId } = authResult;
   const body = await req.json().catch(() => null);
   const notes = body?.notes ?? null;
+  if (hasVerificationDocument(body) || hasVerificationDocument(notes)) return NextResponse.json({ error: t("documentDisabled"), code: "document_verification_disabled" }, { status: 410, headers });
   if (notes !== null && (typeof notes !== "string" || notes.length > 6000)) return NextResponse.json({ error: t("invalid") }, { status: 400, headers });
-  const document = verificationDocument(notes);
-  if (document) {
-    const key = protectedMediaKey(document);
-    if (!key || key.split("/").at(-2) !== userId) return NextResponse.json({ error: t("invalid") }, { status: 400, headers });
-    const asset = await db.from("media_assets").select("owner_user_id,source_type,reference_url").eq("storage_path", key).maybeSingle();
-    if (asset.error) return NextResponse.json({ error: t("saveError") }, { status: 503, headers });
-    if (!asset.data || asset.data.owner_user_id !== userId || asset.data.source_type || asset.data.reference_url !== document) return NextResponse.json({ error: t("invalid") }, { status: 400, headers });
-  }
   const result = await db.rpc("verification_submit", { p_user: userId, p_notes: notes });
   if (result.error) return NextResponse.json({ error: t("saveError") }, { status: 503, headers });
   const status = result.data?.status;

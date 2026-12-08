@@ -90,7 +90,6 @@ export type ServerCreator = {
   travel?: string;
   focal_point?: ProfileFocalPoint;
   isVendor?: boolean;
-  last_seen_at?: string | null;
 };
 
 
@@ -656,7 +655,7 @@ function CreatorsInner({
                           <div className="flex items-center gap-1.5">
                             <span className="text-sm font-semibold text-text-primary group-hover:text-gold transition-colors truncate">{c.name}</span>
                             <VerifiedBadge verified={c.verified} label={uiText("common.verified")} />
-                            {c.available && c.last_seen_at && (Date.now() - new Date(c.last_seen_at).getTime() < 14 * 24 * 60 * 60 * 1000) && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={tc("available")} />}
+                            {c.available && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={tc("available")} />}
                           </div>
                           <p data-native-crew-directory-role={nativeAppearance || undefined} className="text-[11px] text-text-muted truncate">{displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · ")}</p>
                         </div>

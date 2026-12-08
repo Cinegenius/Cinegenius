@@ -21,7 +21,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { compressImage, compressAvatar, MAX_FUNCTION_UPLOAD_BYTES, safeObjectURL } from "@/lib/compressImage";
 import {
   Camera, CheckCircle, User, Lock, Bell, Film,
-  Plus, X, Save, Upload, ShieldCheck, Clock, AlertCircle, Loader2,
+  Plus, X, Save, Upload, ShieldCheck, AlertCircle, Loader2,
   Globe, Plane, Video, Banknote, Clapperboard, Link2, AtSign, PlayCircle, ExternalLink,
   Users2, Eye, EyeOff, Pencil, Check, Search, ChevronDown, ChevronLeft,
 } from "lucide-react";
@@ -343,203 +343,6 @@ const TAB_IDS = [
   { id: "security",       labelKey: "tabSecurity",       icon: Lock        },
   { id: "notifications",  labelKey: "tabNotifications",  icon: Bell        },
 ];
-
-// ─── Verification Tab ────────────────────────────────────────────────────────
-
-type VerifStatus = "none" | "pending" | "approved" | "rejected" | "loading";
-
-function UploadZone({
-  label, hint, accept, file, uploading, onFile,
-}: {
-  label: string; hint: string; accept: string;
-  file: { name: string; url: string } | null;
-  uploading: boolean;
-  onFile: (f: File) => void;
-}) {
-  const uiText = useTranslations();
-
-  const ref = useRef<HTMLInputElement>(null);
-  return (
-    <div>
-      <p className="text-sm font-semibold text-text-primary mb-2">{label}</p>
-      <div
-        role="button" tabIndex={uploading ? -1 : 0} aria-disabled={uploading} aria-label={label}
-        onClick={() => !uploading && ref.current?.click()}
-        onKeyDown={event => { if (!uploading && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); ref.current?.click(); } }}
-        className={`relative min-h-11 border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all ${
-          file ? "border-success/40 bg-success/5" : "border-border hover:border-gold/40"
-        }`}
-      >
-        <input ref={ref} type="file" accept={accept} disabled={uploading} className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.currentTarget.value = ""; if (f) onFile(f); }} />
-        {uploading ? (
-          <><Loader2 size={24} className="animate-spin text-gold mx-auto mb-2" /><p className="text-sm text-text-muted">{uiText("Ui.text_57c7dba7e17bc8")}</p></>
-        ) : file ? (
-          <><CheckCircle size={24} className="text-success mx-auto mb-2" /><p className="text-sm font-medium text-success truncate max-w-xs mx-auto">{file.name}</p></>
-        ) : (
-          <><Upload size={24} className="text-text-muted mx-auto mb-2" /><p className="text-sm text-text-muted">{hint}</p></>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function VerificationTab() {
-  const uiText = useTranslations();
-
-  const { addToast } = useToast();
-  const tV = useTranslations("profile");
-  const [status, setStatus] = useState<VerifStatus>("loading");
-  const [submitting, setSubmitting] = useState(false);
-  const [idFile, setIdFile] = useState<{ name: string; url: string } | null>(null);
-  const [idUploading, setIdUploading] = useState(false);
-  const [loadError, setLoadError] = useState("");
-  const [reviewReason, setReviewReason] = useState("");
-  const [reload, setReload] = useState(0);
-  const submitLock = useRef(false);
-  const verificationText = useTranslations("VerificationReview");
-
-  useEffect(() => {
-    let active = true;
-    setStatus("loading"); setLoadError("");
-    fetch("/api/verification-requests", { cache: "no-store" })
-      .then(async response => {
-        const result = await response.json();
-        if (!response.ok || !["none", "pending", "approved", "rejected"].includes(result.status)) throw new Error(result.error || verificationText("statusError"));
-        return result;
-      })
-      .then(result => { if (active) { setStatus(result.status); setReviewReason(result.data?.[0]?.review_reason ?? ""); } })
-      .catch(error => { if (active) setLoadError(uiErrorMessage(error, verificationText("statusError"))); });
-    return () => { active = false; };
-  }, [reload, verificationText]);
-
-  async function handleIdFile(file: File) {
-    setIdUploading(true);
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
-      const { url, error } = await res.json();
-      if (!res.ok || !url) { addToast(error ?? tV("uploadFailed"), "error"); return; }
-      setIdFile({ name: file.name, url });
-    } catch { addToast(tV("uploadFailed"), "error"); }
-    finally {
-      setIdUploading(false);
-    }
-  }
-
-  async function handleSubmit() {
-    if (!idFile || idUploading || submitLock.current) return;
-    submitLock.current = true; setSubmitting(true);
-    try {
-      const notes = JSON.stringify({ id_doc: idFile.url });
-      const res = await fetch("/api/verification-requests", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ notes }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        if (data.status === "approved" || data.status === "pending") { setStatus(data.status); return; }
-        addToast(data.error ?? verificationText("requestFailed"), "error"); return;
-      }
-      setStatus("pending");
-      addToast(tV("verifSubmit"), "success");
-    } catch {
-      addToast(tV("unknownError"), "error");
-    } finally {
-      submitLock.current = false; setSubmitting(false);
-    }
-  }
-
-  if (loadError) return <div role="alert" className="min-w-0 rounded-xl border border-crimson/30 p-4 text-sm text-crimson-light"><p className="break-words">{loadError}</p><button onClick={() => setReload(value => value + 1)} className="mt-3 min-h-11 rounded-lg border border-border px-4 py-2 text-text-secondary">{verificationText("retry")}</button></div>;
-  if (status === "loading") {
-    return <div className="py-12 flex items-center justify-center"><Loader2 size={22} className="animate-spin text-gold" /></div>;
-  }
-
-  if (status === "approved") {
-    return (
-      <div className="p-8 bg-success/5 border border-success/20 rounded-xl text-center space-y-4">
-        <div className="w-16 h-16 bg-success/10 border border-success/20 rounded-full flex items-center justify-center mx-auto">
-          <ShieldCheck size={28} className="text-success" />
-        </div>
-        <h3 className="font-display text-xl font-bold text-text-primary">{tV("verifApproved")}</h3>
-        <p className="text-sm text-text-muted max-w-sm mx-auto leading-relaxed">
-          {tV("verifApprovedDesc")}
-        </p>
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-success/10 border border-success/20 rounded-full text-success text-sm font-medium">
-          <CheckCircle size={14} /> {tV("verifVerified")}
-        </div>
-      </div>
-    );
-  }
-
-  if (status === "pending") {
-    return (
-      <div className="p-8 bg-bg-secondary border border-border rounded-xl text-center space-y-4">
-        <div className="w-16 h-16 bg-gold/10 border border-gold/20 rounded-full flex items-center justify-center mx-auto">
-          <Clock size={28} className="text-gold" />
-        </div>
-        <h3 className="font-display text-xl font-bold text-text-primary">{tV("verifPending")}</h3>
-        <p className="text-sm text-text-muted max-w-sm mx-auto leading-relaxed">
-          {tV("verifPendingDesc")}
-        </p>
-        <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold/10 border border-gold/20 rounded-full text-gold text-sm font-medium">
-          <Clock size={14} /> {tV("verifPendingStatus")}
-        </div>
-      </div>
-    );
-  }
-
-  if (status === "rejected") {
-    return (
-      <div className="space-y-5">
-        <div className="p-6 bg-red-500/5 border border-red-500/20 rounded-xl text-center space-y-3">
-          <AlertCircle size={28} className="text-red-400 mx-auto" />
-          <h3 className="font-semibold text-text-primary">{tV("verifRejected")}</h3>
-          <p className="text-sm text-text-muted max-w-sm mx-auto">
-            {tV("verifRejectedDesc")}
-          </p>
-          {reviewReason && <p className="whitespace-pre-wrap break-words text-sm text-text-secondary [overflow-wrap:anywhere]">{reviewReason}</p>}
-        </div>
-        <button
-          onClick={() => setStatus("none")}
-          className="min-h-11 w-full py-3 bg-gold text-bg-primary text-sm font-semibold rounded-lg hover:bg-gold-light transition-colors"
-        >
-          {tV("verifRetry")}
-        </button>
-      </div>
-    );
-  }
-
-  // status === "none"
-  return (
-    <div className="space-y-5">
-      <UploadZone
-        label={tV("verifIdLabel")}
-        hint={tV("verifIdHint")}
-        accept="image/jpeg,image/png,image/webp"
-        file={idFile}
-        uploading={idUploading}
-        onFile={handleIdFile}
-      />
-
-      <div className="p-4 bg-bg-secondary border border-border rounded-xl flex items-start gap-2.5">
-        <ShieldCheck size={15} className="text-text-muted shrink-0 mt-0.5" />
-        <p className="text-xs text-text-muted leading-relaxed">
-          {tV("verifPrivacy")}
-        </p>
-      </div>
-
-      <button
-        onClick={handleSubmit}
-        disabled={submitting || idUploading || !idFile}
-        className="min-h-11 w-full py-3 bg-gold text-bg-primary text-sm font-semibold rounded-lg hover:bg-gold-light transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-      >
-        {submitting ? <><Loader2 size={15} className="animate-spin" /> {tV("verifSubmitting")}</> : <><ShieldCheck size={15} /> {tV("verifSubmit")}</>}
-      </button>
-    </div>
-  );
-}
 
 function ProfileTabFromUrl({ onChange }: { onChange: (tab: string) => void }) {
   const searchParams = useSearchParams();
@@ -3072,10 +2875,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
               </div>
             )}
 
-            {/* ── VERIFIZIERUNG ── */}
-            {activeTab === "verification" && <VerificationTab />}
-
-            {(activeTab === "security" || activeTab === "notifications") && <p role="status" className="py-8 text-sm text-text-muted">{uiText("PrivacySettings.loading")}</p>}
+            {(activeTab === "security" || activeTab === "notifications" || activeTab === "verification") && <p role="status" className="py-8 text-sm text-text-muted">{uiText("PrivacySettings.loading")}</p>}
 
           </div>
         </div>

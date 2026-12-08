@@ -65,7 +65,7 @@ export default function PrivacySettings({ accountId, showEmailPreference = true,
             <option value="public">{t("audience.public")}</option><option value="members">{t("audience.members")}</option><option value="private">{t("audience.friends")}</option>
           </select>
         </label>
-        {(["location_visibility","map_visibility","activity_visibility","phone_visibility","contact_email_visibility"] as const).map(key => <label key={key} className="block min-w-0 text-xs text-text-muted"><span className="mb-1.5 block">{t(key)}</span>
+        {(["location_visibility","map_visibility","phone_visibility","contact_email_visibility"] as const).map(key => <label key={key} className="block min-w-0 text-xs text-text-muted"><span className="mb-1.5 block">{t(key)}</span>
           <select className={control} value={settings[key]} onChange={event => void change(key,event.target.value)}>{PRIVACY_AUDIENCES.map(audience => <option key={audience} value={audience}>{t(`audience.${audience}`)}</option>)}</select>
         </label>)}
       </fieldset>

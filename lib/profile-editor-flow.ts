@@ -12,9 +12,9 @@ export const PROFILE_EDITOR_STEPS = [
 export type ProfileEditorStep = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export type ProfileEditorErrorField = "activity" | "name" | "city";
 
-/** Keep saved security/notification links usable after moving them out of profile editing. */
+/** Keep saved settings links usable after moving them out of profile editing. */
 export function profileSettingsHref(tab: string): string | null {
-  return tab === "security" || tab === "notifications" ? `/dashboard?tab=settings&section=${tab}` : null;
+  return tab === "security" || tab === "notifications" || tab === "verification" ? `/dashboard?tab=settings&section=${tab}` : null;
 }
 
 /** Existing profile edits recover content without treating section navigation as an edit. */
