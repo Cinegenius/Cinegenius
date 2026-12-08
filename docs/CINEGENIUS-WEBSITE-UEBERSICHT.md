@@ -1,3 +1,7 @@
+## Sicherheitskorrektur Bildkommentare · 8. Dezember 2026
+
+Server prüft Profil-, Foto- und kanonische Ursprungsrechte vor Lesen/Schreiben; private Antworten und ausgeblendete Autoren bleiben geschützt. 28 gezielte Fälle und Quellnachlese bestanden; normaler Produktionsabschluss/Nachprüfung noch ausstehend. Keine Migration oder neue Verarbeitung. [Belege und Grenzen](test-reports/photo-comment-security-2026-12-08.md).
+
 ## Kontolöschung und Catering-Nachpflege · 7. Dezember 2026
 
 ## Kontolöschung: aktive Bestätigung · 7. Dezember 2026 · veröffentlicht, Gesamtabschluss offen

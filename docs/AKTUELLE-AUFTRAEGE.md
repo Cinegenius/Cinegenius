@@ -1,3 +1,7 @@
+## Bildkommentar-Sicherheit · 8. Dezember 2026 · Veröffentlichung beauftragt
+
+Aktuelle Bildzuordnung, Privatmarkierung und geschütztes Ursprungsrecht vor Kommentarlesen/-schreiben ergänzt. 28 gezielte Fälle, TypeScript, ESLint, Design-/Sprachprüfung und unabhängige Nachlese bestanden. Die aktuelle Altprofil-Übernahmesperre bleibt erhalten. Sauberer aktueller Hauptstand; älterer Serverentwurf wird nicht ausgerollt. Normale Produktion durch Markus beauftragt, Anbieterabschluss/Nachprüfung noch ausstehend. [Umfang und Prüfgrenzen](test-reports/photo-comment-security-2026-12-08.md).
+
 ## Kontolöschung · 7. Dezember 2026 · aktive Entfernung abgeschlossen, Providerabschluss offen
 
 ## Kontolöschung: aktive Bestätigung · 7. Dezember 2026 · veröffentlicht, Gesamtabschluss offen
