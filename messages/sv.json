@@ -3915,7 +3915,7 @@
     "text_4b64aeaa56a72b": "6. Profilvisningar",
     "text_9ab536f2317d7e": "Vi registrerar inte längre personliga profilbesök och erbjuder ingen besöksstatistik. En personlig plats innehåller bara stad eller ort samt eventuell region och land. Profilkartan visar stadens centrum, inte en privat adress.",
     "text_2c8eaa209e9a87": "7. Onlinestatus",
-    "text_a6b7d5bcf43c72": "När du är inloggad och webbläsarfliken är synlig skickar plattformen ungefär varannan minut en autentiserad ping till våra servrar som uppdaterar din onlinestatus. Endast ditt pseudonymiserade användar-ID och en tidsstämpel lagras, inget innehåll eller platsdata. Statusen visas för andra användare som en onlineindikator. Den rättsliga grunden är ett berättigat intresse av en fungerande kommunikationsplattform (artikel 6.1 f i GDPR). Visningen baseras på den senast sparade aktivitetstidpunkten. Denna tidpunkt raderas inte automatiskt vid varje utloggning.",
+    "text_a6b7d5bcf43c72": "Vi visar inte längre onlinestatus eller senaste aktivitet och skickar inte längre aktivitetssignaler för att uppdatera dem. Tidigare sparade tidsstämplar för aktivitet visas inte.",
     "text_13e13e4c86a9ac": "8. Gilla-markeringar på foton",
     "text_f36dfccc3e4bc6": "Användare kan gilla andra användares profilbilder. Vi sparar då vilken användare (pseudonymiserat ID) som har gillat vilken bild (URL), samt åtgärdens tidsstämpel. Profilägaren kan se antalet gilla-markeringar. Den individuella kopplingen, alltså vem som har gillat, visas inte offentligt. Den rättsliga grunden är fullgörande av avtal (artikel 6.1 b i GDPR). Gilla-markeringar kan tas bort när som helst genom att klicka igen.",
     "text_2d81e07ce7f7f9": "9. Offentliga foton, företagsmedlemskap och utkast",

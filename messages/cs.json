@@ -3915,7 +3915,7 @@
     "text_4b64aeaa56a72b": "6. Návštěvy profilů",
     "text_9ab536f2317d7e": "Již nezaznamenáváme osobní návštěvy profilů ani neposkytujeme statistiky návštěvníků. Osobní poloha obsahuje pouze město nebo obec, případně region a zemi. Mapa profilu zobrazuje střed města, nikoli soukromou adresu.",
     "text_2c8eaa209e9a87": "7. Stav online přítomnosti",
-    "text_a6b7d5bcf43c72": "Pokud jste přihlášeni a karta prohlížeče je viditelná, platforma přibližně každé dvě minuty odešle na naše servery ověřený ping, který aktualizuje váš online stav. Ukládá se pouze pseudonymizované ID uživatele a časové razítko, nikoli obsah či poloha. Ostatním uživatelům se tento stav zobrazuje jako ukazatel „Online“. Právním základem je oprávněný zájem na funkční komunikační platformě (čl. 6 odst. 1 písm. f GDPR). Zobrazení vychází z posledního uloženého času aktivity. Tento čas se automaticky nemaže při každém odhlášení.",
+    "text_a6b7d5bcf43c72": "Již nezobrazujeme stav online ani poslední aktivitu a neposíláme signály aktivity pro jejich aktualizaci. Dříve uložené časové údaje o aktivitě se nezobrazují.",
     "text_13e13e4c86a9ac": "8. Lajky fotografií",
     "text_f36dfccc3e4bc6": "Uživatelé mohou lajkovat profilové fotografie ostatních. Ukládáme, který uživatel (pseudonymizované ID) lajkoval který obrázek (URL), a časové razítko akce. Vlastník profilu vidí počet lajků. Jednotlivé přiřazení, tedy kdo fotografii lajkoval, není veřejné. Právním základem je plnění smlouvy (čl. 6 odst. 1 písm. b GDPR). Lajk lze kdykoli odebrat dalším kliknutím.",
     "text_2d81e07ce7f7f9": "9. Veřejné fotografie, členství ve firmách a koncepty",

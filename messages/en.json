@@ -3915,7 +3915,7 @@
     "text_4b64aeaa56a72b": "6. Profile views",
     "text_9ab536f2317d7e": "We no longer record personal profile visits or provide visitor statistics. A personal location contains only a city or town and, where applicable, a region and country. The profile map shows a city centre, not a private address.",
     "text_2c8eaa209e9a87": "7. Online presence",
-    "text_a6b7d5bcf43c72": "When you are signed in and the browser tab is visible, the platform sends an authenticated ping to our servers approximately every two minutes to update your online status. Only your pseudonymised user ID and a timestamp are stored — no content or location data. Other users see this as an ‘Online’ indicator. The legal basis is the legitimate interest in a functional communication platform (Art. 6(1)(f) GDPR). The display is based on the last stored activity time. This time is not automatically deleted on every sign-out.",
+    "text_a6b7d5bcf43c72": "We no longer display an online or “last active” status and no longer send activity pings to update it. Previously stored activity timestamps are not displayed.",
     "text_13e13e4c86a9ac": "8. Photo likes",
     "text_f36dfccc3e4bc6": "Users can like other users' profile pictures. We store which user (pseudonymised ID) liked which image (URL), along with the action timestamp. The profile owner can see this information as a like count. Individual associations (who liked it) are not publicly visible. The legal basis is performance of the contract (Art. 6(1)(b) GDPR). Likes can be removed at any time by clicking again.",
     "text_2d81e07ce7f7f9": "9. Public photos, company membership and drafts",
