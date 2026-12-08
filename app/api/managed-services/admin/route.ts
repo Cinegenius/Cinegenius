@@ -1,7 +1,7 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
 import {revalidatePath,revalidateTag} from 'next/cache';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {isConfiguredAdmin} from '@/lib/admin-policy';
 import {trustedMutationOrigin} from '@/lib/request-origin';
 import {rateLimit} from '@/lib/rateLimit';
@@ -18,7 +18,7 @@ import {ReviewError} from '@/lib/admin-review-server';
 import {countrySupportList} from '@/lib/country-admin-support';
 
 export async function POST(req:NextRequest){
- const auth=await requireAuth();if(auth instanceof NextResponse){for(const [key,value]of Object.entries(COUNTRY_ADMIN_HEADERS))auth.headers.set(key,value);return auth;}
+ const auth=await requireStaff();if(auth instanceof NextResponse){for(const [key,value]of Object.entries(COUNTRY_ADMIN_HEADERS))auth.headers.set(key,value);return auth;}
  const t=await getTranslations('ManagedServices'),fail=(key:string,status:number)=>NextResponse.json({error:t(key)},{status,headers:COUNTRY_ADMIN_HEADERS});
  if(!trustedMutationOrigin({requestUrl:req.url,origin:req.headers.get('origin'),referer:req.headers.get('referer'),development:process.env.NODE_ENV==='development',deploymentHost:process.env.VERCEL_URL}))return fail('denied',403);
  let input;

@@ -30,6 +30,7 @@ import sourceMessages from "../../messages/de.json" with { type: "json" };
 
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import { adminPasswordExpiry, requireAdminPassword } from '@/lib/admin-password-server';
 import { isConfiguredAdmin } from "@/lib/admin-policy";
 
 /**
@@ -65,6 +66,8 @@ export async function requireAdmin(): Promise<{ userId: string } | NextResponse>
   if (!isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) {
     return NextResponse.json({ error: (await getTranslations())("System.m_cd2f7b0a21cd") }, { status: 403 });
   }
+  const passwordError = await requireAdminPassword();
+  if (passwordError) return passwordError;
   return { userId };
 }
 
@@ -75,7 +78,7 @@ export async function requireAdmin(): Promise<{ userId: string } | NextResponse>
 export async function isAdminSession(): Promise<boolean> {
   const { userId } = await auth();
   if (!userId) return false;
-  return isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS);
+  return isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) && Boolean(await adminPasswordExpiry());
 }
 
 /**
@@ -100,4 +103,11 @@ export function assertOwner(
     return NextResponse.json({ error: translate("System.m_cd2f7b0a21cd") }, { status: 403 });
   }
   return null;
+}
+
+/** Staff sessions still require current country/area permissions in the caller. */
+export async function requireStaff(): Promise<{userId: string} | NextResponse> {
+  const account = await requireAuth();
+  if (account instanceof NextResponse) return account;
+  return await requireAdminPassword() ?? account;
 }

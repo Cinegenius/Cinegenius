@@ -1,6 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {isConfiguredAdmin} from '@/lib/admin-policy';
 import {loadAdminReview,ReviewError,REVIEW_HEADERS} from '@/lib/admin-review-server';
 import {releaseReviewedListing} from '@/lib/admin-review-release';
@@ -20,7 +20,7 @@ export async function GET(_req:NextRequest,context:Context){
  }catch(e){return NextResponse.json({error:(await getTranslations('AdminReview'))(e instanceof ReviewError?e.code:'loadError')},{status:e instanceof ReviewError?e.status:503,headers:REVIEW_HEADERS});}
 }
 export async function POST(req:NextRequest,context:Context){
- const actor=await requireAuth();if(actor instanceof NextResponse)return actor;
+ const actor=await requireStaff();if(actor instanceof NextResponse)return actor;
  const t=await getTranslations('AdminReview'),fail=(key:string,status:number)=>NextResponse.json({error:t(key)},{status,headers:REVIEW_HEADERS});
  if(req.headers.get('origin')&&req.headers.get('origin')!==req.nextUrl.origin)return fail('forbidden',403);
  const b=await req.json().catch(()=>null);if(b?.accountId!==actor.userId)return fail('forbidden',403);

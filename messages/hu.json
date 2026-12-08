@@ -15421,5 +15421,22 @@
     "assignHelp": "Válasszon országot, igazolt e-mailt, feladatokat és jogosultsági szintet. A szolgáltatásokhoz külön adható hozzáférés.",
     "services": "Helyszín- és piactérszolgáltatások",
     "serviceAccess": "Szolgáltatás kezelése"
+  },
+  "AdminAccess": {
+    "title": "Adminisztráció feloldása",
+    "intro": "Erősítsd meg személyes CineGenius-jelszavadat. A hozzáférés {minutes} percig marad feloldva; a hozzárendelt jogosultságaid továbbra is érvényesek.",
+    "required": "Oldd fel újra az adminisztrációt a jelszavaddal.",
+    "unlock": "Feloldás",
+    "lock": "Adminisztráció zárolása",
+    "back": "Vissza a saját területemre",
+    "recoveryNote": "A jelszó visszaállításához kijelentkezel ebből a munkamenetből. Ezután kódot kérhetsz a fiókod e-mail-címére.",
+    "resetIntro": "Add meg a fiókod e-mail-címét a jelszó visszaállításához.",
+    "setPassword": "Jelszó beállítása",
+    "invalid": "A jelszó helytelen. Próbáld újra.",
+    "account": "A munkameneted megváltozott. Jelentkezz be újra.",
+    "denied": "Ehhez a fiókhoz nincs adminisztrátori vagy csapathozzáférés.",
+    "limit": "Túl sok próbálkozás. Várj 15 percet.",
+    "unavailable": "Az ellenőrzés jelenleg nem érhető el. Próbáld újra.",
+    "passwordRequired": "A fiókodnak még nincs jelszava. Nyisd meg a fiókodat, és válaszd a „Biztonság” lehetőséget."
   }
 }

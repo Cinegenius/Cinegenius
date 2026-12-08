@@ -15421,5 +15421,22 @@
     "assignHelp": "Land, bestätigte Konto-E-Mail, Aufgaben und Berechtigungsstufe wählen. Servicezugänge werden getrennt vergeben.",
     "services": "Location- & Marktservice",
     "serviceAccess": "Service bearbeiten"
+  },
+  "AdminAccess": {
+    "title": "Adminbereich entsperren",
+    "intro": "Bestätige dein persönliches CineGenius-Passwort. Der Zugriff bleibt {minutes} Minuten entsperrt; deine zugewiesenen Rechte gelten weiterhin.",
+    "required": "Bitte entsperre den Adminbereich erneut mit deinem Passwort.",
+    "unlock": "Entsperren",
+    "lock": "Adminbereich sperren",
+    "back": "Zurück zu meinem Bereich",
+    "recoveryNote": "Zum Zurücksetzen wirst du aus dieser Sitzung abgemeldet. Danach erhältst du einen Code an deine Konto-E-Mail.",
+    "resetIntro": "Gib deine Konto-E-Mail ein, um dein Passwort zurückzusetzen.",
+    "setPassword": "Passwort einrichten",
+    "invalid": "Das Passwort stimmt nicht. Bitte versuche es erneut.",
+    "account": "Deine Sitzung hat sich geändert. Bitte melde dich erneut an.",
+    "denied": "Für dieses Konto ist kein Admin- oder Teamzugriff freigegeben.",
+    "limit": "Zu viele Versuche. Bitte warte 15 Minuten.",
+    "unavailable": "Die Prüfung ist gerade nicht möglich. Bitte versuche es erneut.",
+    "passwordRequired": "Für dein Konto ist noch kein Passwort eingerichtet. Öffne dein Konto und wähle „Sicherheit“."
   }
 }

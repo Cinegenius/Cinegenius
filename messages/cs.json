@@ -15421,5 +15421,22 @@
     "assignHelp": "Vyberte zemi, ověřený e-mail, úkoly a úroveň oprávnění. Přístup ke službám se přiděluje zvlášť.",
     "services": "Služby lokací a tržiště",
     "serviceAccess": "Spravovat službu"
+  },
+  "AdminAccess": {
+    "title": "Odemknout administraci",
+    "intro": "Potvrď své osobní heslo CineGenius. Přístup zůstane odemčený {minutes} minut; přidělená oprávnění stále platí.",
+    "required": "Odemkni administraci znovu svým heslem.",
+    "unlock": "Odemknout",
+    "lock": "Zamknout administraci",
+    "back": "Zpět do mého prostoru",
+    "recoveryNote": "Pro obnovení hesla bude tato relace odhlášena. Poté můžeš obdržet kód na e-mail svého účtu.",
+    "resetIntro": "Pro obnovení hesla zadej e-mail svého účtu.",
+    "setPassword": "Nastavit heslo",
+    "invalid": "Heslo není správné. Zkus to znovu.",
+    "account": "Tvoje relace se změnila. Přihlas se znovu.",
+    "denied": "Tento účet nemá přístup k administraci ani týmu.",
+    "limit": "Příliš mnoho pokusů. Počkej 15 minut.",
+    "unavailable": "Ověření nyní není dostupné. Zkus to znovu.",
+    "passwordRequired": "Tvůj účet ještě nemá heslo. Otevři svůj účet a vyber „Zabezpečení“."
   }
 }

@@ -1,3 +1,9 @@
+## Persönlicher Admin-Passwortschutz · 8. Dezember 2026 · Veröffentlichung freigegeben
+
+Der persönliche Passwortschutz aus `2be36810` ist auf aktuellem Hauptstand `69b626e9` integriert; neue Foto-/Mitgliederdaten-Sicherungen und deren aktualisierte Abhängigkeiten bleiben erhalten. Hauptadmins und Länder-/Serviceteams verwenden ihr eigenes CineGenius-Passwort, mit Einrichtung/Rücksetzung und maximal 30 Minuten an Konto/Sitzung gebundener Freigabe. Länder-/Bereichsrechte bleiben zusätzlich erforderlich. Das separat vorbereitete Schulbrett und dessen Migrationen sind nicht enthalten.
+
+425 Fachfälle, 31 Chromium-Komponentenkonfigurationen/17 Sprachen und ESLint bestanden. Vollständiger Next-/TypeScript-Bau Exit 0 in 346.111 Sekunden; 3434 Eingaben unverändert. Veröffentlichung folgt über den geschützten sauberen Hauptstand. Keine echte Passwort-/Rechteänderung, Kundenmail oder native Aktion. Echte angemeldete Kontoeinrichtung/Rücksetzung und Gerätebedienung bleiben eigene Prüfgrenzen. PostHog liefert keine privaten Adminereignisse; keine neue Messung, täglicher Agent aus. [Prüfbericht](docs/test-reports/admin-password-2026-12-08.md).
+
 ## Schulen, Navigation und Adminteam · 8. Dezember 2026 · veröffentlicht
 
 Abschließende Runtime `4df9a5c7` / Deployment `dpl_HQKPcznJ8GnZPn47Mb99L8dQir7f` nach Markus’ direktem Auftrag veröffentlicht; beide .co-Einstiege am 8. Dezember um 12:25:34 UTC bestätigt. Regulärer vollständiger gehosteter Next-/TypeScript-Bau Exit 0/114,351 Sekunden, 3703 unveränderte Eingaben und 42 unveränderte Umgebungsmetadaten.

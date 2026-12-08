@@ -2,7 +2,7 @@ import {attachMessageFiles} from '@/lib/message-attachment-server';
 import { NextRequest, NextResponse } from 'next/server';
 import { clerkClient } from '@clerk/nextjs/server';
 import { getTranslations } from 'next-intl/server';
-import { requireAuth } from '@/lib/auth';
+import { requireStaff } from '@/lib/auth';
 import { isConfiguredAdmin } from '@/lib/admin-policy';
 import { parseServiceCommand, type ServiceProfile } from '@/lib/managed-services';
 import { serviceTeamPhotos } from '@/lib/managed-services-server';
@@ -15,7 +15,7 @@ const headers={'Cache-Control':'private, no-store, max-age=0'};
 const reads=new Set(['overview','vendors','listings','cases','caseMessages','chat','directory','members','audit','searchListings']);
 /** All reads and writes repeat current country membership checks inside the database transaction. */
 export async function POST(request: NextRequest) {
-  const account=await requireAuth();
+  const account=await requireStaff();
   if (account instanceof NextResponse) {account.headers.set('Cache-Control',headers['Cache-Control']);return account;}
   const t=await getTranslations('ManagedServices');
   const fail=(key:string,status:number)=>NextResponse.json({error:t(key)},{status,headers});

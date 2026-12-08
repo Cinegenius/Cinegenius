@@ -1,3 +1,5 @@
+import {adminPasswordApi, adminPasswordPage, adminPasswordCookie, ADMIN_PASSWORD_HEADERS} from '@/lib/admin-password-policy';
+import {adminPasswordTokenExpiry} from '@/lib/admin-password-token';
 import {restoreMaintenanceResponse} from '@/lib/app-restore-maintenance';
 import { editorialCredentialValid, editorialRouteAllowed } from "@/lib/editorial-agent-policy";
 import { createTranslator } from "next-intl";
@@ -372,6 +374,20 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     }
   }
 
+  // Password unlock is checked before any admin/service document or API handler.
+  // Current role/country/area permissions remain mandatory in each handler.
+  if (adminPasswordPage(request.nextUrl.pathname) || adminPasswordApi(request.nextUrl.pathname)) {
+    const identity = await auth();
+    const expires = adminPasswordTokenExpiry(request.cookies.get(adminPasswordCookie())?.value, identity, process.env.CLERK_SECRET_KEY);
+    if (!expires) {
+      if (isApi) return NextResponse.json({code: 'admin_password_required'}, {status: 403, headers: ADMIN_PASSWORD_HEADERS});
+      const target = new URL('/access/admin', request.url);
+      const destination = new URL(request.url); destination.searchParams.delete('_rsc');
+      target.searchParams.set('returnTo', destination.pathname + destination.search);
+      return NextResponse.redirect(target, {headers: ADMIN_PASSWORD_HEADERS});
+    }
+  }
+
   // 4. Security headers on every response
   // Nonce enables strict-dynamic: modern browsers treat unsafe-inline as ignored
   // when strict-dynamic is present, giving nonce-level protection while keeping
@@ -403,6 +419,9 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     res.headers.set("CDN-Cache-Control", "no-store");
     res.headers.set("Vercel-CDN-Cache-Control", "no-store");
     res.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+  }
+  if (adminPasswordPage(request.nextUrl.pathname) || adminPasswordApi(request.nextUrl.pathname) || request.nextUrl.pathname.startsWith('/access/admin')) {
+    for (const [key, value] of Object.entries(ADMIN_PASSWORD_HEADERS)) res.headers.set(key, value);
   }
   res.headers.set("X-Content-Type-Options", "nosniff");
   res.headers.set("X-Frame-Options", "DENY");

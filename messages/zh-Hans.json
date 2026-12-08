@@ -15421,5 +15421,22 @@
     "assignHelp": "选择国家、已验证邮箱、任务及权限级别。服务访问权限单独分配。",
     "services": "场地与市场服务",
     "serviceAccess": "管理服务"
+  },
+  "AdminAccess": {
+    "title": "解锁管理区域",
+    "intro": "请确认你的个人 CineGenius 密码。访问权限将解锁 {minutes} 分钟，已分配的权限仍然适用。",
+    "required": "请使用密码再次解锁管理区域。",
+    "unlock": "解锁",
+    "lock": "锁定管理区域",
+    "back": "返回我的区域",
+    "recoveryNote": "重置密码时，你将退出当前会话。之后可以通过账户邮箱接收验证码。",
+    "resetIntro": "请输入账户邮箱以重置密码。",
+    "setPassword": "设置密码",
+    "invalid": "密码不正确，请重试。",
+    "account": "你的会话已更改，请重新登录。",
+    "denied": "此账户没有管理员或团队访问权限。",
+    "limit": "尝试次数过多，请等待15分钟。",
+    "unavailable": "暂时无法验证，请重试。",
+    "passwordRequired": "此账户尚未设置密码。请打开账户并选择“安全”。"
   }
 }

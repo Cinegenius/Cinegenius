@@ -1,12 +1,12 @@
 import {NextRequest,NextResponse} from 'next/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {isConfiguredAdmin} from '@/lib/admin-policy';
 import {countrySource,countryImages} from '@/lib/country-admin-server';
 import {COUNTRY_ADMIN_HEADERS,COUNTRY_ADMIN_KINDS,type CountryAdminKind} from '@/lib/country-admin';
 import {reviewRevision,ReviewError} from '@/lib/admin-review-server';
 import {readReviewImage} from '@/lib/admin-review-media';
 export async function GET(req:NextRequest){
- const auth=await requireAuth();if(auth instanceof NextResponse){for(const [key,value]of Object.entries(COUNTRY_ADMIN_HEADERS))auth.headers.set(key,value);return auth;}
+ const auth=await requireStaff();if(auth instanceof NextResponse){for(const [key,value]of Object.entries(COUNTRY_ADMIN_HEADERS))auth.headers.set(key,value);return auth;}
  try{
   const q=req.nextUrl.searchParams,kind=q.get('kind') as CountryAdminKind,id=q.get('id')??'',raw=q.get('index')??'';
   if(!COUNTRY_ADMIN_KINDS.includes(kind)||!id||id.length>160||!/^\d{1,3}$/.test(raw))throw new ReviewError('notFound',404);

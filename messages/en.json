@@ -15421,5 +15421,22 @@
     "assignHelp": "Choose a country, verified account email, tasks and permission level. Service access is assigned separately.",
     "services": "Location & marketplace services",
     "serviceAccess": "Manage service"
+  },
+  "AdminAccess": {
+    "title": "Unlock admin area",
+    "intro": "Confirm your personal CineGenius password. Access stays unlocked for {minutes} minutes; your assigned permissions still apply.",
+    "required": "Please unlock the admin area again with your password.",
+    "unlock": "Unlock",
+    "lock": "Lock admin area",
+    "back": "Back to my area",
+    "recoveryNote": "To reset your password, you will be signed out of this session. You can then receive a code at your account email.",
+    "resetIntro": "Enter your account email to reset your password.",
+    "setPassword": "Set up a password",
+    "invalid": "The password is incorrect. Please try again.",
+    "account": "Your session has changed. Please sign in again.",
+    "denied": "This account has no admin or team access.",
+    "limit": "Too many attempts. Please wait 15 minutes.",
+    "unavailable": "Verification is currently unavailable. Please try again.",
+    "passwordRequired": "Your account does not have a password yet. Open your account and choose “Security”."
   }
 }

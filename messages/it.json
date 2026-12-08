@@ -15421,5 +15421,22 @@
     "assignHelp": "Scegli paese, e-mail verificata, attività e livello di accesso. I permessi dei servizi si assegnano separatamente.",
     "services": "Servizi location e mercato",
     "serviceAccess": "Gestisci servizio"
+  },
+  "AdminAccess": {
+    "title": "Sblocca amministrazione",
+    "intro": "Conferma la tua password personale CineGenius. L’accesso resta sbloccato per {minutes} minuti; continuano a valere i permessi assegnati.",
+    "required": "Sblocca nuovamente l’amministrazione con la tua password.",
+    "unlock": "Sblocca",
+    "lock": "Blocca amministrazione",
+    "back": "Torna alla mia area",
+    "recoveryNote": "Per reimpostare la password, uscirai da questa sessione. Potrai poi ricevere un codice all’e-mail del tuo account.",
+    "resetIntro": "Inserisci l’e-mail del tuo account per reimpostare la password.",
+    "setPassword": "Imposta password",
+    "invalid": "La password non è corretta. Riprova.",
+    "account": "La sessione è cambiata. Accedi di nuovo.",
+    "denied": "Questo account non ha accesso amministratore o team.",
+    "limit": "Troppi tentativi. Attendi 15 minuti.",
+    "unavailable": "La verifica non è disponibile. Riprova.",
+    "passwordRequired": "Il tuo account non ha ancora una password. Apri il tuo account e scegli «Sicurezza»."
   }
 }

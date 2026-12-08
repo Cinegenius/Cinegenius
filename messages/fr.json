@@ -15421,5 +15421,22 @@
     "assignHelp": "Choisir le pays, l’e-mail vérifié, les tâches et le niveau de droits. L’accès aux services est attribué séparément.",
     "services": "Services lieux et matériel",
     "serviceAccess": "Gérer le service"
+  },
+  "AdminAccess": {
+    "title": "Déverrouiller l’administration",
+    "intro": "Confirme ton mot de passe personnel CineGenius. L’accès reste ouvert pendant {minutes} minutes ; tes autorisations attribuées restent applicables.",
+    "required": "Déverrouille à nouveau l’administration avec ton mot de passe.",
+    "unlock": "Déverrouiller",
+    "lock": "Verrouiller l’administration",
+    "back": "Retour à mon espace",
+    "recoveryNote": "Pour réinitialiser ton mot de passe, cette session sera déconnectée. Tu pourras ensuite recevoir un code à l’adresse e-mail de ton compte.",
+    "resetIntro": "Saisis l’adresse e-mail de ton compte pour réinitialiser ton mot de passe.",
+    "setPassword": "Créer un mot de passe",
+    "invalid": "Le mot de passe est incorrect. Réessaie.",
+    "account": "Ta session a changé. Reconnecte-toi.",
+    "denied": "Ce compte n’a aucun accès administrateur ou équipe.",
+    "limit": "Trop de tentatives. Attends 15 minutes.",
+    "unavailable": "La vérification est indisponible. Réessaie.",
+    "passwordRequired": "Ton compte n’a pas encore de mot de passe. Ouvre ton compte et choisis « Sécurité »."
   }
 }

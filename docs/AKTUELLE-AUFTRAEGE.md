@@ -1,3 +1,9 @@
+## Persönlicher Admin-Passwortschutz · 8. Dezember 2026 · Veröffentlichung freigegeben
+
+Der persönliche Passwortschutz aus `2be36810` ist auf aktuellem Hauptstand `69b626e9` integriert; neue Foto-/Mitgliederdaten-Sicherungen und deren aktualisierte Abhängigkeiten bleiben erhalten. Hauptadmins und Länder-/Serviceteams verwenden ihr eigenes CineGenius-Passwort, mit Einrichtung/Rücksetzung und maximal 30 Minuten an Konto/Sitzung gebundener Freigabe. Länder-/Bereichsrechte bleiben zusätzlich erforderlich. Das separat vorbereitete Schulbrett und dessen Migrationen sind nicht enthalten.
+
+425 Fachfälle, 31 Chromium-Komponentenkonfigurationen/17 Sprachen und ESLint bestanden. Vollständiger Next-/TypeScript-Bau Exit 0 in 346.111 Sekunden; 3434 Eingaben unverändert. Veröffentlichung folgt über den geschützten sauberen Hauptstand. Keine echte Passwort-/Rechteänderung, Kundenmail oder native Aktion. Echte angemeldete Kontoeinrichtung/Rücksetzung und Gerätebedienung bleiben eigene Prüfgrenzen. PostHog liefert keine privaten Adminereignisse; keine neue Messung, täglicher Agent aus. [Prüfbericht](test-reports/admin-password-2026-12-08.md).
+
 ## Schulen und Ausbildungsstand · 8. Dezember 2026 · lokal vorbereitet, nicht veröffentlicht
 
 Erste Version auf `codex/schools-education-20261208`: weltweites Schulverzeichnis, eigene Verwaltung über persönliche Konten, Profile mit Logo/Titelbild/Galerie, Kursen und bestehenden moderierten Beiträgen. Erweiterung der Organisationsstruktur; Thema Bildung allein erzeugt keine Schule. Neue und geänderte Angaben durchlaufen die bestehende Prüfung, Ländergrenzen und Medienrechte bleiben erhalten. Crew-Einstieg ergänzt freiwilligen Ausbildungsstand und genaue Fachgebiete ohne Pflicht zu einem Berufstitel; Fachgebietsfilter unterscheiden Lernende weiterhin von konkreten Berufsqualifikationen.

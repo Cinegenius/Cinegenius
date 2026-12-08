@@ -1,6 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {rateLimit} from '@/lib/rateLimit';
 import {parseOfferCommand,validOfferProduction,SERVICE_OFFER_HEADERS as headers,type ServiceOfferDetail} from '@/lib/service-offers';
 import {offerActor,serviceOfferRpc} from '@/lib/service-offers-server';
@@ -10,7 +10,7 @@ import {validateMarketplaceOffer} from '@/lib/marketplace-offer';
 import {validateListingPublication} from '@/lib/listing-publication';
 import {revalidatePath,revalidateTag} from 'next/cache';
 export async function POST(req:NextRequest){
- const auth=await requireAuth();if(auth instanceof NextResponse){auth.headers.set('Cache-Control',headers['Cache-Control']);return auth;}
+ const auth=await requireStaff();if(auth instanceof NextResponse){auth.headers.set('Cache-Control',headers['Cache-Control']);return auth;}
  const t=await getTranslations('ManagedServices');
  const fail=(key:string,status:number)=>NextResponse.json({error:t(key)},{status,headers});
  if(req.headers.get('origin')&&req.headers.get('origin')!==req.nextUrl.origin)return fail('denied',403);

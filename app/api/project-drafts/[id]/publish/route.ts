@@ -1,6 +1,7 @@
+import {isAdminSession} from '@/lib/auth';
 import { seriesFields } from "@/lib/project-series";
 import { findProjectDuplicates } from "@/lib/project-duplicates-server";
-import { isConfiguredAdmin, validateAdminReason } from "@/lib/admin-policy";
+import { validateAdminReason } from "@/lib/admin-policy";
 import { startAdminAudit, finishAdminAudit } from "@/lib/admin-audit";
 import { placeWriteFields } from "@/lib/places/catalog";
 import { db } from "@/lib/db";
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     .eq("id", id).eq("user_id", userId).maybeSingle();
   if (draftError) return NextResponse.json({ error: tResponse('System.m_4bb7a67aea1b') }, { status: 500 });
   if (!draft) return NextResponse.json({ error: tResponse('System.m_36ae6da39735') }, { status: 404 });
-  if (draft.source_project_id && !isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) return NextResponse.json({ error: tResponse("System.m_cd2f7b0a21cd") }, { status: 403 });
+  if (draft.source_project_id && !(await isAdminSession())) return NextResponse.json({ error: tResponse("System.m_cd2f7b0a21cd") }, { status: 403 });
   if (draft.published_project_id) return NextResponse.json({ projectId: draft.published_project_id, alreadyPublished: true });
 
   const data = (draft.draft_data ?? {}) as Record<string, unknown>;

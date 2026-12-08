@@ -15421,5 +15421,22 @@
     "assignHelp": "Kies land, bevestigd e-mailadres, taken en toegangsniveau. Diensttoegang wordt apart toegewezen.",
     "services": "Locatie- en marktplaatsdiensten",
     "serviceAccess": "Dienst beheren"
+  },
+  "AdminAccess": {
+    "title": "Beheer ontgrendelen",
+    "intro": "Bevestig je persoonlijke CineGenius-wachtwoord. De toegang blijft {minutes} minuten ontgrendeld; je toegewezen rechten blijven gelden.",
+    "required": "Ontgrendel het beheer opnieuw met je wachtwoord.",
+    "unlock": "Ontgrendelen",
+    "lock": "Beheer vergrendelen",
+    "back": "Terug naar mijn omgeving",
+    "recoveryNote": "Om je wachtwoord opnieuw in te stellen, word je uit deze sessie afgemeld. Daarna kun je een code ontvangen op het e-mailadres van je account.",
+    "resetIntro": "Vul het e-mailadres van je account in om je wachtwoord opnieuw in te stellen.",
+    "setPassword": "Wachtwoord instellen",
+    "invalid": "Het wachtwoord is onjuist. Probeer het opnieuw.",
+    "account": "Je sessie is gewijzigd. Meld je opnieuw aan.",
+    "denied": "Dit account heeft geen beheer- of teamtoegang.",
+    "limit": "Te veel pogingen. Wacht 15 minuten.",
+    "unavailable": "Verificatie is momenteel niet beschikbaar. Probeer het opnieuw.",
+    "passwordRequired": "Je account heeft nog geen wachtwoord. Open je account en kies ‘Beveiliging’."
   }
 }

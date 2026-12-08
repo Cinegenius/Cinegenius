@@ -17,6 +17,7 @@ type SignInStep = "credentials" | "email-code" | "mfa" | "reset-code" | "new-pas
 
 type AuthFormProps = {
   mode: AuthMode;
+  recovery?: boolean;
   destination: string;
   signUpDestination?: string;
   signInDestination?: string;
@@ -42,19 +43,20 @@ function finishNavigation(url: string, fallback: string, navigate: (url: string)
   return navigate(target);
 }
 
-export default function AuthForm({ mode, destination, signUpDestination, signInDestination }: AuthFormProps) {
+export default function AuthForm({ mode, destination, signUpDestination, signInDestination, recovery = false }: AuthFormProps) {
   return mode === "sign-in"
-    ? <SignInForm destination={destination} signUpDestination={signUpDestination ?? "/sign-up"} />
+    ? <SignInForm recovery={recovery} destination={destination} signUpDestination={signUpDestination ?? "/sign-up"} />
     : <SignUpForm destination={destination} signInDestination={signInDestination ?? "/sign-in"} />;
 }
 
-function SignInForm({ destination, signUpDestination }: { destination: string; signUpDestination: string }) {
+function SignInForm({ destination, signUpDestination, recovery }: { destination: string; signUpDestination: string; recovery: boolean }) {
   const uiText = useTranslations();
 
   const t = useTranslations("auth");
   const { signIn, errors, fetchStatus } = useSignIn();
   const clerk = useClerk();
   const { isLoaded, isSignedIn } = useAuth();
+  const [recoveringPassword, setRecoveringPassword] = useState(recovery);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -507,26 +509,28 @@ function SignInForm({ destination, signUpDestination }: { destination: string; s
   return (
     <div className="w-full" data-native-auth-ready={isLoaded && !isSignedIn && !!signIn && !busy ? "v1" : undefined}>
       {step === "credentials" && (
-        <form onSubmit={submitPassword} className="space-y-5" noValidate>
+        <form onSubmit={recoveringPassword ? (event) => {event.preventDefault(); void startPasswordReset();} : submitPassword} className="space-y-5" noValidate>
+          {recoveringPassword && <p className="text-sm text-text-secondary">{uiText("AdminAccess.resetIntro")}</p>}
           <label className="block text-sm font-medium text-text-primary">
             {t("email")}<input id="sign-in-email" autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email} onChange={(event) => { setEmail(event.target.value); setResetEmailError(""); }} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} aria-invalid={!!resetEmailError} aria-describedby={resetEmailError ? "reset-email-error" : undefined} />
             {errors.fields.identifier && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.identifier, t("invalidEmail"))}</span>}
             {resetEmailError && <span id="reset-email-error" className="mt-1 block text-sm text-red-400">{localizeAuthMessage(resetEmailError, t)}</span>}
           </label>
-          <label className="block text-sm font-medium text-text-primary">
+          {!recoveringPassword && <label className="block text-sm font-medium text-text-primary">
             {t("password")}<input autoComplete="current-password" type="password" required value={password} onChange={(event) => setPassword(event.target.value)} className={inputClass} placeholder={t("yourPassword")} />
             {errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("credentialsError"))}</span>}
-          </label>
+          </label>}
           <button type="submit" disabled={!isLoaded || !signIn || busy} className={buttonClass}>
-            {!isLoaded ? t("loadingService") : busy ? t("signingIn") : t("signIn")}
+            {!isLoaded ? t("loadingService") : busy ? t("signingIn") : recoveringPassword ? t("forgotPassword") : t("signIn")}
           </button>
-          <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+          {recoveringPassword && <button type="button" onClick={() => setRecoveringPassword(false)} className="min-h-11 text-sm text-gold">{t("backSignIn")}</button>}
+          {!recoveringPassword && <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
             <button type="button" disabled={!isLoaded || !signIn || busy || !email.trim() || resetCooldownSeconds > 0} onClick={() => void startPasswordReset()} className="min-h-11 text-text-muted underline-offset-4 hover:text-gold hover:underline disabled:opacity-50">
               {resetRequestInProgress ? t("recovering") : resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : t("forgotPassword")}
             </button>
             <button type="button" disabled={!isLoaded || !signIn || busy || !email.trim()} onClick={() => void sendEmailCode()} className="min-h-11 text-gold underline-offset-4 hover:underline disabled:opacity-50">
               {t("emailSignIn")}</button>
-          </div>
+          </div>}
         </form>
       )}
 

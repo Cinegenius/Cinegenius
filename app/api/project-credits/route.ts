@@ -1,10 +1,10 @@
+import {isAdminSession} from '@/lib/auth';
 import { withProjectSeries } from "@/lib/project-series-server";
 import { publicProjectCredits } from "@/lib/project-media-rights";
 import { auth } from "@clerk/nextjs/server";
 import { canViewProfile } from "@/lib/trust";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
-import { isConfiguredAdmin } from "@/lib/admin-policy";
 import { rateLimit } from "@/lib/rateLimit";
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
 
   if (unclaimed_profile_id) {
     // Adding a ghost profile — only administrators may do this after publication
-    if (!isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) {
+    if (!(await isAdminSession())) {
       return NextResponse.json({ error: tResponse('System.m_e956f1d8d8c3') }, { status: 403 });
     }
     if (typeof unclaimed_profile_id !== "string") return NextResponse.json({ error: tResponse("System.m_0e4698bf4051") }, { status: 400 });

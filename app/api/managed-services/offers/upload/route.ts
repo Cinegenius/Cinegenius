@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {NextRequest,NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {rateLimit} from '@/lib/rateLimit';
 import {validateUpload,buildStoragePath} from '@/lib/uploadGuard';
 import {storeProtectedMedia} from '@/lib/protected-media-server';
@@ -11,7 +11,7 @@ import {SERVICE_OFFER_HEADERS as headers,type ServiceOfferDetail} from '@/lib/se
 import {ReviewError} from '@/lib/admin-review-server';
 import {serviceMediaSession,revalidateServiceMediaSession,confirmCommittedServiceUpload} from '@/lib/service-offer-media-server';
 export async function POST(req:NextRequest){
- const account=await requireAuth();if(account instanceof NextResponse){account.headers.set('Cache-Control',headers['Cache-Control']);return account;}
+ const account=await requireStaff();if(account instanceof NextResponse){account.headers.set('Cache-Control',headers['Cache-Control']);return account;}
  const t=await getTranslations('ManagedServices'),media=await getTranslations('mediaSecurity');
  const fail=(key:string,status:number)=>NextResponse.json({error:t(key)},{status,headers});
  if(req.headers.get('origin')!==req.nextUrl.origin)return fail('denied',403);

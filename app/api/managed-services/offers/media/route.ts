@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {readReviewImage} from '@/lib/admin-review-media';
 import {ReviewError} from '@/lib/admin-review-server';
 import {serviceUuid} from '@/lib/managed-services';
@@ -7,7 +7,7 @@ import {SERVICE_OFFER_HEADERS as headers,type ServiceOfferDetail} from '@/lib/se
 import {offerActor,serviceOfferRpc} from '@/lib/service-offers-server';
 import {serviceMediaSession,revalidateServiceMediaSession} from '@/lib/service-offer-media-server';
 export async function GET(req:NextRequest){
- const auth=await requireAuth();if(auth instanceof NextResponse){auth.headers.set('Cache-Control',headers['Cache-Control']);return auth;}
+ const auth=await requireStaff();if(auth instanceof NextResponse){auth.headers.set('Cache-Control',headers['Cache-Control']);return auth;}
  try{
   const session=await serviceMediaSession(auth.userId);
   const id=req.nextUrl.searchParams.get('id'),reference=req.nextUrl.searchParams.get('reference');

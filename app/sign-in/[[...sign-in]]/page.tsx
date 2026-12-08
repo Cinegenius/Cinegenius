@@ -8,6 +8,7 @@ import { getAuthSwitchDestination, safeAuthRedirect } from "@/lib/auth-redirect"
 type SearchParams = Promise<{
   redirect_url?: string | string[];
   redirect?: string | string[];
+  recovery?: string;
 }>;
 
 export default async function SignInPage({ searchParams }: { searchParams: SearchParams }) {
@@ -27,6 +28,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Searc
         <AuthSessionTaskGate>
         <AuthForm
           mode="sign-in"
+          recovery={query.recovery === "1"}
           destination={destination}
           signUpDestination={getAuthSwitchDestination("sign-up", destination)}
         />

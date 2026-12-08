@@ -14,14 +14,11 @@ export default function ServiceWorkspaceEntry() {
   useEffect(() => {
     if (!id) return;
     const controller = new AbortController();
-    void fetch('/api/managed-services', {
-      method: 'POST', cache: 'no-store', signal: controller.signal,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ accountId: id, action: 'overview', payload: {} }),
+    void fetch('/api/access/admin', {
+      cache: 'no-store', signal: controller.signal,
     }).then(async response => {
       if (!response.ok) return;
-      const { data } = await response.json();
-      if (!controller.signal.aborted && (data?.admin || data?.scopes?.length || data?.reviewCountries?.length)) setVisibleFor(id);
+      if (!controller.signal.aborted) setVisibleFor(id);
     }).catch(() => {});
     return () => controller.abort();
   }, [id]);

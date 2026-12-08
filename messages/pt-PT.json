@@ -15421,5 +15421,22 @@
     "assignHelp": "Escolha país, email confirmado, tarefas e nível de acesso. O acesso aos serviços é atribuído separadamente.",
     "services": "Serviços de locais e mercado",
     "serviceAccess": "Gerir serviço"
+  },
+  "AdminAccess": {
+    "title": "Desbloquear administração",
+    "intro": "Confirma a tua palavra-passe pessoal do CineGenius. O acesso fica desbloqueado durante {minutes} minutos; as permissões atribuídas continuam a aplicar-se.",
+    "required": "Desbloqueia novamente a administração com a tua palavra-passe.",
+    "unlock": "Desbloquear",
+    "lock": "Bloquear administração",
+    "back": "Voltar à minha área",
+    "recoveryNote": "Para redefinir a palavra-passe, esta sessão será terminada. Depois poderás receber um código no e-mail da tua conta.",
+    "resetIntro": "Introduz o e-mail da tua conta para redefinir a palavra-passe.",
+    "setPassword": "Definir palavra-passe",
+    "invalid": "A palavra-passe está incorreta. Tenta novamente.",
+    "account": "A tua sessão mudou. Inicia sessão novamente.",
+    "denied": "Esta conta não tem acesso de administração ou de equipa.",
+    "limit": "Demasiadas tentativas. Aguarda 15 minutos.",
+    "unavailable": "A verificação está indisponível. Tenta novamente.",
+    "passwordRequired": "A tua conta ainda não tem palavra-passe. Abre a tua conta e escolhe «Segurança»."
   }
 }

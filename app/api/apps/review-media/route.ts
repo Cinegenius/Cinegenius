@@ -1,12 +1,12 @@
 import {NextResponse} from 'next/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {db} from '@/lib/db';
 import {isConfiguredAdmin} from '@/lib/admin-policy';
 import {appUuid} from '@/lib/app-catalog';
 import {APP_PRIVATE_HEADERS} from '@/lib/app-catalog-server';
 import {PROTECTED_MEDIA_BUCKET,protectedMediaKey} from '@/lib/protected-media';
 export async function GET(request:Request){
- const actor=await requireAuth();if(actor instanceof NextResponse)return actor;
+ const actor=await requireStaff();if(actor instanceof NextResponse)return actor;
  const deny=()=>new NextResponse(null,{status:404,headers:APP_PRIVATE_HEADERS});
  try{
   const p=new URL(request.url).searchParams,id=p.get('id'),ref=p.get('ref');if(!appUuid(id)||!ref||!protectedMediaKey(ref))return deny();

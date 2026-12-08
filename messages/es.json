@@ -15421,5 +15421,22 @@
     "assignHelp": "Elige país, correo verificado, tareas y nivel de permiso. El acceso a servicios se asigna por separado.",
     "services": "Servicios de localizaciones y mercado",
     "serviceAccess": "Gestionar servicio"
+  },
+  "AdminAccess": {
+    "title": "Desbloquear administración",
+    "intro": "Confirma tu contraseña personal de CineGenius. El acceso permanece desbloqueado durante {minutes} minutos; siguen vigentes tus permisos asignados.",
+    "required": "Desbloquea de nuevo la administración con tu contraseña.",
+    "unlock": "Desbloquear",
+    "lock": "Bloquear administración",
+    "back": "Volver a mi espacio",
+    "recoveryNote": "Para restablecer la contraseña, se cerrará esta sesión. Después podrás recibir un código en el correo de tu cuenta.",
+    "resetIntro": "Introduce el correo de tu cuenta para restablecer la contraseña.",
+    "setPassword": "Crear contraseña",
+    "invalid": "La contraseña no es correcta. Inténtalo de nuevo.",
+    "account": "Tu sesión ha cambiado. Vuelve a iniciar sesión.",
+    "denied": "Esta cuenta no tiene acceso de administración ni de equipo.",
+    "limit": "Demasiados intentos. Espera 15 minutos.",
+    "unavailable": "No se puede verificar ahora. Inténtalo de nuevo.",
+    "passwordRequired": "Tu cuenta aún no tiene contraseña. Abre tu cuenta y elige «Seguridad»."
   }
 }

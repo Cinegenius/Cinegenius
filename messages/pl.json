@@ -15421,5 +15421,22 @@
     "assignHelp": "Wybierz kraj, potwierdzony e-mail, zadania i poziom dostępu. Dostęp do usług przydziela się osobno.",
     "services": "Usługi lokacji i rynku",
     "serviceAccess": "Zarządzaj usługą"
+  },
+  "AdminAccess": {
+    "title": "Odblokuj administrację",
+    "intro": "Potwierdź swoje osobiste hasło CineGenius. Dostęp pozostaje odblokowany przez {minutes} minut; przypisane uprawnienia nadal obowiązują.",
+    "required": "Odblokuj administrację ponownie swoim hasłem.",
+    "unlock": "Odblokuj",
+    "lock": "Zablokuj administrację",
+    "back": "Wróć do mojego obszaru",
+    "recoveryNote": "Aby zresetować hasło, wylogujesz się z tej sesji. Następnie możesz otrzymać kod na adres e-mail konta.",
+    "resetIntro": "Podaj adres e-mail konta, aby zresetować hasło.",
+    "setPassword": "Ustaw hasło",
+    "invalid": "Hasło jest nieprawidłowe. Spróbuj ponownie.",
+    "account": "Twoja sesja się zmieniła. Zaloguj się ponownie.",
+    "denied": "To konto nie ma dostępu administratora ani zespołu.",
+    "limit": "Zbyt wiele prób. Poczekaj 15 minut.",
+    "unavailable": "Weryfikacja jest obecnie niedostępna. Spróbuj ponownie.",
+    "passwordRequired": "Twoje konto nie ma jeszcze hasła. Otwórz swoje konto i wybierz „Bezpieczeństwo”."
   }
 }

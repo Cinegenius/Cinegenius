@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {isConfiguredAdmin} from '@/lib/admin-policy';
 import {db} from '@/lib/db';
 import {clerkClient} from '@clerk/nextjs/server';
@@ -9,7 +9,7 @@ import {COUNTRY_CODES} from '@/lib/places/countries';
 import {rateLimit} from '@/lib/rateLimit';
 const headers={'Cache-Control':'private, no-store','CDN-Cache-Control':'no-store'};
 export async function POST(req:NextRequest){
- const actor=await requireAuth();if(actor instanceof NextResponse)return actor;
+ const actor=await requireStaff();if(actor instanceof NextResponse)return actor;
  const t=await getTranslations('ManagedServices'),fail=(key:string,status:number)=>NextResponse.json({error:t(key)},{status,headers});
  if(req.headers.get('origin')&&req.headers.get('origin')!==req.nextUrl.origin)return fail('denied',403);
  const b=await req.json().catch(()=>null),admin=isConfiguredAdmin(actor.userId,process.env.ADMIN_USER_IDS);

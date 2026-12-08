@@ -1,5 +1,5 @@
+import {isAdminSession} from '@/lib/auth';
 import { getTranslations } from "next-intl/server";
-import { isConfiguredAdmin } from "@/lib/admin-policy";
 import { db } from "@/lib/db";
 import { sanitizeProjectDraftData } from "@/lib/project-drafts";
 import { PROJECT_RECORD_COLUMNS, projectRecordWithDetails } from "@/lib/project-record";
@@ -22,7 +22,7 @@ export async function saveProjectDraft(userId: string, input: {
 
   let sourceProject: Record<string, unknown> | null = null;
   if (input.sourceProjectId) {
-    if (!isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS)) return { error: translate("System.m_cd2f7b0a21cd"), status: 403 as const };
+    if (!(await isAdminSession())) return { error: translate("System.m_cd2f7b0a21cd"), status: 403 as const };
     const { data, error } = await db.from("projects")
       .select(PROJECT_RECORD_COLUMNS)
       .eq("id", input.sourceProjectId).maybeSingle();

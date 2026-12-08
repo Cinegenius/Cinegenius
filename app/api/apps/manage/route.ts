@@ -1,7 +1,6 @@
 import {NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
-import {requireAuth} from '@/lib/auth';
-import {isConfiguredAdmin} from '@/lib/admin-policy';
+import {requireAuth, requireStaff, isAdminSession} from '@/lib/auth';
 import {db} from '@/lib/db';
 import {rateLimit} from '@/lib/rateLimit';
 import {trustedMutationOrigin} from '@/lib/request-origin';
@@ -16,8 +15,9 @@ export async function POST(request:Request){
   const text=await request.text();if(text.length>40000)return fail('invalid',400);
   const raw=JSON.parse(text);if(raw?.accountId!==actor.userId)return fail('session',409);
   const command=appManagePayload(raw);if(!command||command.action==='invalid')return fail('invalid',400,command?.field);
+  if (['reviewList','review'].includes(command.action)) {const staff=await requireStaff();if(staff instanceof NextResponse)return staff;}
   if(!(await rateLimit(`apps:${actor.userId}`,80,60)).allowed)return fail('rate',429);
-  const {data,error}=await db.rpc('app_catalog_command',{p_actor:actor.userId,p_admin:isConfiguredAdmin(actor.userId,process.env.ADMIN_USER_IDS),p_action:command.action,p:command.payload});
+  const {data,error}=await db.rpc('app_catalog_command',{p_actor:actor.userId,p_admin:await isAdminSession(),p_action:command.action,p:command.payload});
   if(error){const code=error.code==='PT422'?'profileAssociation':error.code==='PT409'?'conflict':error.code==='23505'?'duplicate':error.code==='42501'?'forbidden':error.code==='P0002'?'missing':error.code==='22023'?'invalid':'unavailable';return fail(code,code==='profileAssociation'?422:code==='forbidden'?403:code==='missing'?404:['conflict','duplicate'].includes(code)?409:code==='invalid'?400:503,code==='profileAssociation'?'profileAssociation':undefined);}
   return NextResponse.json(data,{headers:APP_PRIVATE_HEADERS});
  }catch{return fail('unavailable',503);}

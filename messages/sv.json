@@ -15421,5 +15421,22 @@
     "assignHelp": "Välj land, verifierad e-post, uppgifter och behörighetsnivå. Tjänsteåtkomst tilldelas separat.",
     "services": "Plats- och marknadsplatstjänster",
     "serviceAccess": "Hantera tjänst"
+  },
+  "AdminAccess": {
+    "title": "Lås upp administrationen",
+    "intro": "Bekräfta ditt personliga CineGenius-lösenord. Åtkomsten förblir upplåst i {minutes} minuter; dina tilldelade behörigheter gäller fortfarande.",
+    "required": "Lås upp administrationen igen med ditt lösenord.",
+    "unlock": "Lås upp",
+    "lock": "Lås administrationen",
+    "back": "Tillbaka till mitt område",
+    "recoveryNote": "För att återställa lösenordet loggas du ut från den här sessionen. Därefter kan du få en kod till kontots e-postadress.",
+    "resetIntro": "Ange kontots e-postadress för att återställa lösenordet.",
+    "setPassword": "Skapa lösenord",
+    "invalid": "Lösenordet är felaktigt. Försök igen.",
+    "account": "Din session har ändrats. Logga in igen.",
+    "denied": "Kontot saknar administratörs- och teamåtkomst.",
+    "limit": "För många försök. Vänta 15 minuter.",
+    "unavailable": "Verifiering är inte tillgänglig just nu. Försök igen.",
+    "passwordRequired": "Kontot har inget lösenord ännu. Öppna ditt konto och välj ”Säkerhet”."
   }
 }

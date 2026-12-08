@@ -1,12 +1,12 @@
 import {NextResponse} from 'next/server';
-import {requireAuth} from '@/lib/auth';
+import {requireStaff} from '@/lib/auth';
 import {isConfiguredAdmin} from '@/lib/admin-policy';
 import {db} from '@/lib/db';
 import {serviceUuid} from '@/lib/managed-services';
 import {PROTECTED_MEDIA_BUCKET} from '@/lib/protected-media';
 const headers={'Cache-Control':'private, no-store','CDN-Cache-Control':'no-store','Vercel-CDN-Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox",'Cross-Origin-Resource-Policy':'same-origin'};
 export async function GET(_req:Request,{params}:{params:Promise<{id:string}>}){
- const actor=await requireAuth();if(actor instanceof NextResponse){for(const [key,value]of Object.entries(headers))actor.headers.set(key,value);return actor;}
+ const actor=await requireStaff();if(actor instanceof NextResponse){for(const [key,value]of Object.entries(headers))actor.headers.set(key,value);return actor;}
  const {id}=await params;if(!serviceUuid(id))return new NextResponse(null,{status:404,headers});
  try{
   const {data:file,error}=await db.rpc('country_admin_attachment',{p_actor:actor.userId,p_admin:isConfiguredAdmin(actor.userId,process.env.ADMIN_USER_IDS),p_id:id});

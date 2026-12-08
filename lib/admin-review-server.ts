@@ -3,7 +3,7 @@ import {serviceName} from '@/lib/managed-services';
 import "server-only";
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { requireAdmin, requireAuth } from "@/lib/auth";
+import { requireAdmin, requireStaff } from "@/lib/auth";
 import { isConfiguredAdmin } from '@/lib/admin-policy';
 import { db } from "@/lib/db";
 import { REVIEW_SOURCES, reviewFields, reviewImages, reviewKind, reviewObject, reviewPath, type AdminReview, type ReviewRecord } from "@/lib/admin-review";
@@ -29,7 +29,7 @@ async function recordFrom(table: string, key: string, id: string): Promise<Revie
 
 /** Internal data stays server-side; every caller, including media, is checked again. */
 export async function loadReviewSource(rawKind: string, id: string, countryReview = false) {
-  const admin = await (countryReview ? requireAuth() : requireAdmin());
+  const admin = await (countryReview ? requireStaff() : requireAdmin());
   if (admin instanceof NextResponse) throw new ReviewError("forbidden", admin.status);
   const kind = reviewKind(rawKind);
   if (!kind || !id || id.length > 160 || (kind !== "profile" && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))) throw new ReviewError("notFound", 404);
