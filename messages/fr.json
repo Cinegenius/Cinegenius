@@ -15420,7 +15420,17 @@
     "assign": "Attribuer des droits",
     "assignHelp": "Choisir le pays, l’e-mail vérifié, les tâches et le niveau de droits. L’accès aux services est attribué séparément.",
     "services": "Services lieux et matériel",
-    "serviceAccess": "Gérer le service"
+    "serviceAccess": "Gérer le service",
+    "serviceTitle": "Annonces gérées : attribuer les accès",
+    "serviceHelp": "Choisissez une personne et un pays, puis cochez un ou deux domaines. Les droits de modération des contenus publics sont attribués séparément plus bas.",
+    "servicePerson": "Membre de l’équipe",
+    "serviceNewPerson": "Autre personne par l’e-mail du compte",
+    "serviceLocations": "Gérer les lieux de tournage",
+    "serviceMarket": "Gérer la marketplace",
+    "serviceLocationsHelp": "Gérer les lieux, les prestataires et les demandes dans ce pays.",
+    "serviceMarketHelp": "Gérer les annonces de la marketplace, les prestataires et les demandes dans ce pays.",
+    "serviceSelectionHelp": "Cocher accorde l’accès, décocher le retire. L’enregistrement modifie uniquement les domaines sélectionnés dans ce pays.",
+    "servicePartial": "Une partie des modifications a été enregistrée. Les autres restent sélectionnées et peuvent être enregistrées à nouveau."
   },
   "AdminAccess": {
     "title": "Déverrouiller l’administration",

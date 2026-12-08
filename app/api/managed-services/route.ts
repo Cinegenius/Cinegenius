@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) {
       const {data}=await (await clerkClient()).users.getUserList({emailAddress:[email.trim()],limit:2});
       const targets=data.filter(user=>!user.banned&&!user.locked&&user.emailAddresses.some(address=>address.emailAddress.toLowerCase()===email.trim().toLowerCase()&&address.verification?.status==='verified'));
       if (targets.length!==1) return fail('accountMissing',404);
+      if (command.payload.targetUserId && command.payload.targetUserId!==targets[0].id) return fail('stale',409);
       command.payload.userId=targets[0].id;
     } catch {return fail('unavailable',503);}
   }

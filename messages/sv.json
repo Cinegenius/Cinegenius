@@ -15420,7 +15420,17 @@
     "assign": "Tilldela behörigheter",
     "assignHelp": "Välj land, verifierad e-post, uppgifter och behörighetsnivå. Tjänsteåtkomst tilldelas separat.",
     "services": "Plats- och marknadsplatstjänster",
-    "serviceAccess": "Hantera tjänst"
+    "serviceAccess": "Hantera tjänst",
+    "serviceTitle": "Hanterade annonser: tilldela åtkomst",
+    "serviceHelp": "Välj person och land och markera ett eller båda områdena. Granskningsbehörigheter för offentligt innehåll tilldelas separat längre ned.",
+    "servicePerson": "Teammedlem",
+    "serviceNewPerson": "Annan person via kontots e-postadress",
+    "serviceLocations": "Hantera inspelningsplatser",
+    "serviceMarket": "Hantera marknadsplats",
+    "serviceLocationsHelp": "Hantera inspelningsplatser, leverantörer och förfrågningar i detta land.",
+    "serviceMarketHelp": "Hantera marknadsplatsannonser, leverantörer och förfrågningar i detta land.",
+    "serviceSelectionHelp": "Markera för att ge åtkomst, avmarkera för att ta bort den. Endast valda områden i detta land ändras när du sparar.",
+    "servicePartial": "Vissa ändringar sparades. Återstående ändringar är fortfarande valda och kan sparas igen."
   },
   "AdminAccess": {
     "title": "Lås upp administrationen",

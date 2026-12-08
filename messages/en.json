@@ -15420,7 +15420,17 @@
     "assign": "Assign permissions",
     "assignHelp": "Choose a country, verified account email, tasks and permission level. Service access is assigned separately.",
     "services": "Location & marketplace services",
-    "serviceAccess": "Manage service"
+    "serviceAccess": "Manage service",
+    "serviceTitle": "Managed listings: assign access",
+    "serviceHelp": "Choose a person and country, then select either or both areas. Assign review permissions for public content separately below.",
+    "servicePerson": "Team member",
+    "serviceNewPerson": "Another person by account email",
+    "serviceLocations": "Manage locations",
+    "serviceMarket": "Manage marketplace",
+    "serviceLocationsHelp": "Manage locations, providers and enquiries in this country.",
+    "serviceMarketHelp": "Manage marketplace listings, providers and enquiries in this country.",
+    "serviceSelectionHelp": "Checking grants access; unchecking removes it. Saving changes only the selected areas in this country.",
+    "servicePartial": "Some changes were saved. The remaining changes stay selected; you can save them again."
   },
   "AdminAccess": {
     "title": "Unlock admin area",

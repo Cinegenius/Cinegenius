@@ -15420,7 +15420,17 @@
     "assign": "分配权限",
     "assignHelp": "选择国家、已验证邮箱、任务及权限级别。服务访问权限单独分配。",
     "services": "场地与市场服务",
-    "serviceAccess": "管理服务"
+    "serviceAccess": "管理服务",
+    "serviceTitle": "代管信息：分配权限",
+    "serviceHelp": "选择人员和国家，再勾选一个或两个领域。公开内容的审核权限在下方单独分配。",
+    "servicePerson": "团队成员",
+    "serviceNewPerson": "通过账户邮箱选择其他人员",
+    "serviceLocations": "管理拍摄场地",
+    "serviceMarket": "管理交易市场",
+    "serviceLocationsHelp": "管理该国家的拍摄场地、供应方和咨询。",
+    "serviceMarketHelp": "管理该国家的市场信息、供应方和咨询。",
+    "serviceSelectionHelp": "勾选授予权限，取消勾选撤销权限。保存仅更改该国家中所选领域的权限。",
+    "servicePartial": "部分更改已保存。未完成的更改仍保持选中，可以再次保存。"
   },
   "AdminAccess": {
     "title": "解锁管理区域",

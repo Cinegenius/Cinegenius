@@ -15420,7 +15420,17 @@
     "assign": "Rechte vergeben",
     "assignHelp": "Land, bestätigte Konto-E-Mail, Aufgaben und Berechtigungsstufe wählen. Servicezugänge werden getrennt vergeben.",
     "services": "Location- & Marktservice",
-    "serviceAccess": "Service bearbeiten"
+    "serviceAccess": "Service bearbeiten",
+    "serviceTitle": "Betreute Angebote: Zugriff vergeben",
+    "serviceHelp": "Person und Land auswählen, dann einen oder beide Bereiche anhaken. Prüfrechte für öffentliche Inhalte vergibst du separat weiter unten.",
+    "servicePerson": "Teammitglied",
+    "serviceNewPerson": "Weitere Person per Konto-E-Mail",
+    "serviceLocations": "Locations betreuen",
+    "serviceMarket": "Marktplatz betreuen",
+    "serviceLocationsHelp": "Locations, Anbieter und Anfragen in diesem Land verwalten.",
+    "serviceMarketHelp": "Marktplatzangebote, Anbieter und Anfragen in diesem Land verwalten.",
+    "serviceSelectionHelp": "Häkchen setzen gibt Zugriff, Entfernen entzieht ihn. Speichern ändert nur die ausgewählten Bereiche in diesem Land.",
+    "servicePartial": "Ein Teil wurde gespeichert. Die noch offenen Änderungen bleiben ausgewählt; du kannst sie erneut speichern."
   },
   "AdminAccess": {
     "title": "Adminbereich entsperren",

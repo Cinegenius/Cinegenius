@@ -15420,7 +15420,17 @@
     "assign": "Přidělit oprávnění",
     "assignHelp": "Vyberte zemi, ověřený e-mail, úkoly a úroveň oprávnění. Přístup ke službám se přiděluje zvlášť.",
     "services": "Služby lokací a tržiště",
-    "serviceAccess": "Spravovat službu"
+    "serviceAccess": "Spravovat službu",
+    "serviceTitle": "Spravované nabídky: přidělení přístupu",
+    "serviceHelp": "Vyberte osobu a zemi a zaškrtněte jednu nebo obě oblasti. Oprávnění ke kontrole veřejného obsahu přidělíte samostatně níže.",
+    "servicePerson": "Člen týmu",
+    "serviceNewPerson": "Další osoba podle e-mailu účtu",
+    "serviceLocations": "Spravovat lokace",
+    "serviceMarket": "Spravovat tržiště",
+    "serviceLocationsHelp": "Správa lokací, poskytovatelů a poptávek v této zemi.",
+    "serviceMarketHelp": "Správa nabídek tržiště, poskytovatelů a poptávek v této zemi.",
+    "serviceSelectionHelp": "Zaškrtnutí udělí přístup, zrušení zaškrtnutí jej odebere. Uložení změní pouze vybrané oblasti v této zemi.",
+    "servicePartial": "Část změn byla uložena. Zbývající změny zůstávají vybrané a můžete je uložit znovu."
   },
   "AdminAccess": {
     "title": "Odemknout administraci",

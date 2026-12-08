@@ -15420,7 +15420,17 @@
     "assign": "Assegna permessi",
     "assignHelp": "Scegli paese, e-mail verificata, attività e livello di accesso. I permessi dei servizi si assegnano separatamente.",
     "services": "Servizi location e mercato",
-    "serviceAccess": "Gestisci servizio"
+    "serviceAccess": "Gestisci servizio",
+    "serviceTitle": "Annunci gestiti: assegnare gli accessi",
+    "serviceHelp": "Scegli una persona e un paese, poi seleziona uno o entrambi gli ambiti. I permessi di revisione dei contenuti pubblici si assegnano separatamente più in basso.",
+    "servicePerson": "Membro del team",
+    "serviceNewPerson": "Altra persona tramite email dell’account",
+    "serviceLocations": "Gestire le location",
+    "serviceMarket": "Gestire il marketplace",
+    "serviceLocationsHelp": "Gestire location, fornitori e richieste in questo paese.",
+    "serviceMarketHelp": "Gestire annunci del marketplace, fornitori e richieste in questo paese.",
+    "serviceSelectionHelp": "Selezionare concede l’accesso; deselezionare lo revoca. Il salvataggio modifica solo gli ambiti selezionati in questo paese.",
+    "servicePartial": "Alcune modifiche sono state salvate. Quelle rimanenti restano selezionate e possono essere salvate di nuovo."
   },
   "AdminAccess": {
     "title": "Sblocca amministrazione",

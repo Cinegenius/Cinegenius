@@ -15420,7 +15420,17 @@
     "assign": "Atribuir permissões",
     "assignHelp": "Escolha país, email confirmado, tarefas e nível de acesso. O acesso aos serviços é atribuído separadamente.",
     "services": "Serviços de locais e mercado",
-    "serviceAccess": "Gerir serviço"
+    "serviceAccess": "Gerir serviço",
+    "serviceTitle": "Anúncios geridos: atribuir acesso",
+    "serviceHelp": "Escolha uma pessoa e um país e selecione uma ou ambas as áreas. As permissões de revisão de conteúdos públicos são atribuídas separadamente abaixo.",
+    "servicePerson": "Membro da equipa",
+    "serviceNewPerson": "Outra pessoa pelo email da conta",
+    "serviceLocations": "Gerir locais de filmagem",
+    "serviceMarket": "Gerir o marketplace",
+    "serviceLocationsHelp": "Gerir locais, fornecedores e pedidos neste país.",
+    "serviceMarketHelp": "Gerir anúncios do marketplace, fornecedores e pedidos neste país.",
+    "serviceSelectionHelp": "Selecionar concede acesso; desmarcar retira-o. Guardar altera apenas as áreas selecionadas neste país.",
+    "servicePartial": "Algumas alterações foram guardadas. As restantes continuam selecionadas e podem ser guardadas novamente."
   },
   "AdminAccess": {
     "title": "Desbloquear administração",

@@ -15420,7 +15420,17 @@
     "assign": "권한 부여",
     "assignHelp": "국가, 인증된 이메일, 업무 및 권한 수준을 선택하세요. 서비스 접근 권한은 별도로 부여합니다.",
     "services": "로케이션 및 마켓 서비스",
-    "serviceAccess": "서비스 관리"
+    "serviceAccess": "서비스 관리",
+    "serviceTitle": "관리 매물: 접근 권한 부여",
+    "serviceHelp": "담당자와 국가를 선택한 후 한 영역 또는 두 영역 모두를 선택하세요. 공개 콘텐츠 검토 권한은 아래에서 별도로 부여합니다.",
+    "servicePerson": "팀원",
+    "serviceNewPerson": "계정 이메일로 다른 사람 선택",
+    "serviceLocations": "촬영 장소 관리",
+    "serviceMarket": "마켓플레이스 관리",
+    "serviceLocationsHelp": "이 국가의 촬영 장소, 제공자 및 문의를 관리합니다.",
+    "serviceMarketHelp": "이 국가의 마켓플레이스 매물, 제공자 및 문의를 관리합니다.",
+    "serviceSelectionHelp": "선택하면 접근 권한이 부여되고 선택을 해제하면 회수됩니다. 저장하면 이 국가의 선택한 영역만 변경됩니다.",
+    "servicePartial": "일부 변경 사항이 저장되었습니다. 남은 변경 사항은 선택된 상태로 유지되며 다시 저장할 수 있습니다."
   },
   "AdminAccess": {
     "title": "관리 영역 잠금 해제",

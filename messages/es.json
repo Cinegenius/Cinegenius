@@ -15420,7 +15420,17 @@
     "assign": "Asignar permisos",
     "assignHelp": "Elige país, correo verificado, tareas y nivel de permiso. El acceso a servicios se asigna por separado.",
     "services": "Servicios de localizaciones y mercado",
-    "serviceAccess": "Gestionar servicio"
+    "serviceAccess": "Gestionar servicio",
+    "serviceTitle": "Anuncios gestionados: asignar acceso",
+    "serviceHelp": "Elige una persona y un país y marca uno o ambos ámbitos. Los permisos de revisión de contenido público se asignan por separado más abajo.",
+    "servicePerson": "Miembro del equipo",
+    "serviceNewPerson": "Otra persona por correo de la cuenta",
+    "serviceLocations": "Gestionar localizaciones",
+    "serviceMarket": "Gestionar el mercado",
+    "serviceLocationsHelp": "Gestionar localizaciones, proveedores y consultas en este país.",
+    "serviceMarketHelp": "Gestionar anuncios del mercado, proveedores y consultas en este país.",
+    "serviceSelectionHelp": "Marcar concede acceso; desmarcar lo retira. Guardar solo modifica los ámbitos seleccionados en este país.",
+    "servicePartial": "Se guardó una parte. Los cambios pendientes siguen seleccionados; puedes volver a guardarlos."
   },
   "AdminAccess": {
     "title": "Desbloquear administración",

@@ -15420,7 +15420,17 @@
     "assign": "Przydziel uprawnienia",
     "assignHelp": "Wybierz kraj, potwierdzony e-mail, zadania i poziom dostępu. Dostęp do usług przydziela się osobno.",
     "services": "Usługi lokacji i rynku",
-    "serviceAccess": "Zarządzaj usługą"
+    "serviceAccess": "Zarządzaj usługą",
+    "serviceTitle": "Zarządzane ogłoszenia: przydzielanie dostępu",
+    "serviceHelp": "Wybierz osobę i kraj, a następnie zaznacz jeden lub oba obszary. Uprawnienia do sprawdzania treści publicznych nadaje się osobno poniżej.",
+    "servicePerson": "Członek zespołu",
+    "serviceNewPerson": "Inna osoba przez adres e-mail konta",
+    "serviceLocations": "Zarządzanie lokacjami",
+    "serviceMarket": "Zarządzanie giełdą",
+    "serviceLocationsHelp": "Zarządzanie lokacjami, dostawcami i zapytaniami w tym kraju.",
+    "serviceMarketHelp": "Zarządzanie ogłoszeniami giełdy, dostawcami i zapytaniami w tym kraju.",
+    "serviceSelectionHelp": "Zaznaczenie nadaje dostęp, odznaczenie go odbiera. Zapis zmienia tylko wybrane obszary w tym kraju.",
+    "servicePartial": "Część zmian zapisano. Pozostałe nadal są zaznaczone i można zapisać je ponownie."
   },
   "AdminAccess": {
     "title": "Odblokuj administrację",

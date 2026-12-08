@@ -15420,7 +15420,17 @@
     "assign": "Rechten toewijzen",
     "assignHelp": "Kies land, bevestigd e-mailadres, taken en toegangsniveau. Diensttoegang wordt apart toegewezen.",
     "services": "Locatie- en marktplaatsdiensten",
-    "serviceAccess": "Dienst beheren"
+    "serviceAccess": "Dienst beheren",
+    "serviceTitle": "Beheerde advertenties: toegang toewijzen",
+    "serviceHelp": "Kies een persoon en land en vink één of beide onderdelen aan. Beoordelingsrechten voor openbare inhoud wijs je hieronder apart toe.",
+    "servicePerson": "Teamlid",
+    "serviceNewPerson": "Andere persoon via het e-mailadres van het account",
+    "serviceLocations": "Locaties beheren",
+    "serviceMarket": "Marktplaats beheren",
+    "serviceLocationsHelp": "Locaties, aanbieders en aanvragen in dit land beheren.",
+    "serviceMarketHelp": "Marktplaatsadvertenties, aanbieders en aanvragen in dit land beheren.",
+    "serviceSelectionHelp": "Aanvinken geeft toegang; uitvinken trekt die in. Opslaan wijzigt alleen de geselecteerde onderdelen in dit land.",
+    "servicePartial": "Een deel is opgeslagen. De resterende wijzigingen blijven geselecteerd en kunnen opnieuw worden opgeslagen."
   },
   "AdminAccess": {
     "title": "Beheer ontgrendelen",

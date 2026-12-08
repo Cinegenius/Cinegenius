@@ -15420,7 +15420,17 @@
     "assign": "Jogosultságok kiosztása",
     "assignHelp": "Válasszon országot, igazolt e-mailt, feladatokat és jogosultsági szintet. A szolgáltatásokhoz külön adható hozzáférés.",
     "services": "Helyszín- és piactérszolgáltatások",
-    "serviceAccess": "Szolgáltatás kezelése"
+    "serviceAccess": "Szolgáltatás kezelése",
+    "serviceTitle": "Kezelt hirdetések: hozzáférés megadása",
+    "serviceHelp": "Válassz személyt és országot, majd jelöld be az egyik vagy mindkét területet. A nyilvános tartalmak ellenőrzési jogait külön, alább adhatod meg.",
+    "servicePerson": "Csapattag",
+    "serviceNewPerson": "Másik személy a fiók e-mail-címével",
+    "serviceLocations": "Helyszínek kezelése",
+    "serviceMarket": "Piactér kezelése",
+    "serviceLocationsHelp": "Helyszínek, szolgáltatók és megkeresések kezelése ebben az országban.",
+    "serviceMarketHelp": "Piactéri hirdetések, szolgáltatók és megkeresések kezelése ebben az országban.",
+    "serviceSelectionHelp": "A bejelölés hozzáférést ad, a jelölés törlése visszavonja azt. A mentés csak az adott ország kiválasztott területeit módosítja.",
+    "servicePartial": "Néhány módosítást mentettünk. A többi kijelölve marad, és újra menthető."
   },
   "AdminAccess": {
     "title": "Adminisztráció feloldása",

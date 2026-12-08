@@ -15420,7 +15420,17 @@
     "assign": "権限を付与",
     "assignHelp": "国、確認済みメール、業務、権限レベルを選択します。サービスへのアクセスは別途付与します。",
     "services": "ロケーション・マーケットサービス",
-    "serviceAccess": "サービスを管理"
+    "serviceAccess": "サービスを管理",
+    "serviceTitle": "管理対象の掲載情報：アクセス権の設定",
+    "serviceHelp": "担当者と国を選び、いずれか一方または両方にチェックを入れてください。公開コンテンツの審査権限は下で別途設定します。",
+    "servicePerson": "チームメンバー",
+    "serviceNewPerson": "アカウントのメールアドレスで別の人を指定",
+    "serviceLocations": "ロケ地を管理",
+    "serviceMarket": "マーケットプレイスを管理",
+    "serviceLocationsHelp": "この国のロケ地、提供者、お問い合わせを管理します。",
+    "serviceMarketHelp": "この国のマーケットプレイス掲載情報、提供者、お問い合わせを管理します。",
+    "serviceSelectionHelp": "チェックを入れると権限を付与し、外すと取り消します。保存すると、この国の選択した分野のみが変更されます。",
+    "servicePartial": "一部の変更を保存しました。残りの変更は選択されたままなので、再度保存できます。"
   },
   "AdminAccess": {
     "title": "管理エリアのロック解除",
