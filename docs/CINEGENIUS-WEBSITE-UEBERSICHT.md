@@ -1,6 +1,6 @@
-## Mitgliederdaten-Sicherheitskorrektur · 8. Dezember 2026 · vorbereitet
+## Mitgliederdaten-Sicherheitskorrektur · 8. Dezember 2026 · veröffentlicht
 
-Private und entfernte Fotoverweise aus sämtlichen Profil-Likedaten entfernt; Fotobewertungen verwenden aktuelle Profil-/Foto-/Ursprungsrechte und private Antworten. Betroffene Unterpakete gezielt aktualisiert, frischer vollständiger npm-Audit ohne Meldungen. 51 Fachfälle und 22 Designfälle bestanden; Datenbankrechte produktiv ausschließlich lesend geprüft. Vollständiger isolierter Next-/TypeScript-Bau bestanden; Produktionsbau und Liveprüfung stehen noch aus. [Prüfbericht und Grenzen](test-reports/member-data-security-2026-12-08.md).
+Private und entfernte Fotoverweise aus sämtlichen Profil-Likedaten entfernt; Fotobewertungen verwenden aktuelle Profil-/Foto-/Ursprungsrechte und private Antworten. Betroffene Unterpakete gezielt aktualisiert, frischer vollständiger npm-Audit ohne Meldungen. 51 Fachfälle und 22 Designfälle bestanden; Datenbankrechte produktiv ausschließlich lesend geprüft. Vollständiger isolierter und gehosteter Next-/TypeScript-Bau bestanden. Runtime `2ab822d2`, Deployment `dpl_GYLMhojydm3AyCiYoSKxzRTBhXi5` READY; 13 lesende Live-HTTP-Fälle bestanden. Echte Zweikonten-/Geräteabnahme und forensische Rückschau sind damit nicht behauptet. [Prüfbericht und Grenzen](test-reports/member-data-security-2026-12-08.md).
 
 ## Schulen und Ausbildungsstand · 8. Dezember 2026 · lokal vorbereitet, nicht veröffentlicht
 
