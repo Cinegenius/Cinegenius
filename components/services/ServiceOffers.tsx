@@ -1,4 +1,5 @@
 'use client';
+import AdminBackLink from '@/components/admin/AdminBackLink';
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type FormEvent} from 'react';
 import {useUser} from '@clerk/nextjs';
 import {useLocale,useTranslations} from 'next-intl';
@@ -61,7 +62,7 @@ function Workspace({account,onRetry}:{account:string;onRetry:()=>void}){
  if(denied)return <section className={panel+' space-y-3'}><p role="alert">{t('denied')}</p><div className="flex flex-wrap gap-2"><button type="button" className={control} onClick={onRetry}>{t('retry')}</button><Link href="/dashboard" className={control}>{t('back')}</Link></div></section>;
  if(selected)return <OfferEditor key={selected} id={selected} account={account} call={call} legacy={legacy} onClose={()=>leave(()=>{setSelected(null);setTick(x=>x+1);})}/>;
  return <div data-ph-no-capture data-sentry-mask className="space-y-5">
-  <header className="flex flex-wrap items-start justify-between gap-3"><div><Link className="inline-flex min-h-11 items-center gap-2 text-sm text-text-muted" href="/services"><ArrowLeft size={16}/>{t('title')}</Link><h1 className="font-display text-3xl">{t('offersWorkspace')}</h1><p className="mt-2 max-w-3xl text-sm text-text-muted">{t(overview?.admin?'offersAllIntro':'offersTeamIntro')}</p></div><button className={control+' inline-flex items-center gap-2 border-gold text-gold'} disabled={!overview?.scopes.length} onClick={()=>leave(()=>setCreating(true))}><Plus size={18}/>{t('newOffer')}</button></header>
+  <header className="flex flex-wrap items-start justify-between gap-3"><div><AdminBackLink className="inline-flex min-h-11 items-center gap-2 text-sm text-text-muted" href="/services"><ArrowLeft size={16}/>{t('title')}</AdminBackLink><h1 className="font-display text-3xl">{t('offersWorkspace')}</h1><p className="mt-2 max-w-3xl text-sm text-text-muted">{t(overview?.admin?'offersAllIntro':'offersTeamIntro')}</p></div><button className={control+' inline-flex items-center gap-2 border-gold text-gold'} disabled={!overview?.scopes.length} onClick={()=>leave(()=>setCreating(true))}><Plus size={18}/>{t('newOffer')}</button></header>
   {creating&&overview&&<CreateOffer overview={overview} call={call} legacy={legacy} onClose={()=>leave(()=>setCreating(false))} onCreated={id=>{setCreating(false);setSelected(id);}}/>}
   <section className={panel+' grid gap-3 sm:grid-cols-2 lg:grid-cols-5'} aria-label={t('filters')}>
    <label className="sm:col-span-2 lg:col-span-2"><span className="mb-1 flex items-center gap-2 text-sm"><Search size={15}/>{t('searchOffers')}</span><input className={field} value={filters.q} maxLength={120} onChange={e=>update('q',e.target.value)}/></label>

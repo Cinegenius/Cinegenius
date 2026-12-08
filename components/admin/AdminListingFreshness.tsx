@@ -1,4 +1,5 @@
 "use client";
+import AdminBackLink from '@/components/admin/AdminBackLink';
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -128,8 +129,8 @@ export default function AdminListingFreshness() {
   function statusName(value?: string) { return value && freshness.has(`statuses.${value}`) ? freshness(`statuses.${value}`) : freshness("unknownStatus"); }
   function eventName(value?: string) { return value && t.has(`events.${value}`) ? t(`events.${value}`) : t("unknownEvent"); }
 
-  return <main className="site-container min-h-screen space-y-6 pb-32 pt-24 sm:pt-28">
-    <Link href="/admin" className="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary hover:text-gold"><ArrowLeft size={17} aria-hidden="true" />{t("backAdmin")}</Link>
+  return <main className="site-container min-h-screen space-y-6 pb-32 pt-6 sm:pt-8">
+    <AdminBackLink href="/admin" className="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary hover:text-gold"><ArrowLeft size={17} aria-hidden="true" />{t("backAdmin")}</AdminBackLink>
     <header className="flex items-start gap-3">
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold"><Clock3 size={21} aria-hidden="true" /></span>
       <div className="min-w-0"><h1 className="font-display text-2xl font-semibold text-text-primary sm:text-3xl">{t("title")}</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-text-secondary">{t("intro")}</p></div>

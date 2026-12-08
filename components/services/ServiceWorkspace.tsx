@@ -1,4 +1,5 @@
 'use client';
+import AdminBackLink from '@/components/admin/AdminBackLink';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { useUser } from '@clerk/nextjs';
@@ -49,7 +50,7 @@ function Workspace({account,onRetry}:{account:string;onRetry:()=>void}) {
  if(denied)return <div className={panel+' space-y-3'}><p role="alert">{t('denied')}</p><div className="flex flex-wrap gap-2"><button type="button" className={control} onClick={onRetry}>{t('retry')}</button><Link href="/dashboard" className={control}>{t('back')}</Link></div></div>;
  const name=(s:ServiceScope)=>`${t(s.service)} · ${countryName(s.country,locale)}`;
  return <div data-ph-no-capture data-sentry-mask className="space-y-5 pb-24">
-  <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="font-display text-2xl text-text-primary">{t('title')}</h1><p className="mt-1 text-sm text-text-muted">{t('intro')}</p></div><Link className={control} href={overview?.admin?'/admin':'/dashboard'}>{t('back')}</Link></header>
+  <header className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="font-display text-2xl text-text-primary">{t('title')}</h1><p className="mt-1 text-sm text-text-muted">{t('intro')}</p></div><AdminBackLink className={control} href={overview?.admin?'/admin':'/dashboard'}>{t('back')}</AdminBackLink></header>
   {error&&<p role="alert" className="text-error">{error}</p>}
   {!overview?<button className={control} onClick={()=>void load()}>{t(error?'retry':'loading')}</button>:<>
    {(overview.admin||overview.reviewCountries?.length>0)&&<CountryWork key={JSON.stringify(overview.reviewCountries)} admin={overview.admin} rights={overview.reviewCountries??[]} account={account} onAccessChanged={load}/>}

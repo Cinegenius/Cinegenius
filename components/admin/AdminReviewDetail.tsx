@@ -14,6 +14,9 @@ import OfferModerationStatus from "@/components/OfferModerationStatus";
 import { adminReviewReason, type AdminReview } from "@/lib/admin-review";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 import { useUser } from '@clerk/nextjs';
+import { adminReviewBack } from '@/lib/admin-navigation';
+import { useFormNavigation } from '@/contexts/FormDraftContext';
+import { useUnsavedForm } from '@/lib/use-form-draft';
 
 export default function AdminReviewDetail({ review, countryReview = false, canDecide = true, expectedAccount }: { expectedAccount?:string; review: AdminReview; countryReview?: boolean; canDecide?: boolean }) {
   const {user}=useUser();
@@ -29,6 +32,8 @@ export default function AdminReviewDetail({ review, countryReview = false, canDe
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const lock = useRef(false);
+  const { leave } = useFormNavigation();
+  useUnsavedForm(saving || Boolean(reason) || acknowledged);
   const reasonInput = useRef<HTMLTextAreaElement>(null);
   const fieldLabel = (key: string) => t.has("fields." + key) ? t("fields." + key) : key;
   const productionMetadata = reviewObject(review.fields.find(field => field.key === "details")?.value);
@@ -58,15 +63,12 @@ export default function AdminReviewDetail({ review, countryReview = false, canDe
     } catch (cause) { setError(uiErrorMessage(cause, t("saveError"))); }
     finally { lock.current = false; setSaving(false); }
   }
-  const back = () => {
-    if(countryReview){router.push('/services');return;}
-    const previous = window.history.state?.cinegeniusView?.from;
-    if (typeof previous === "string" && previous.startsWith("/admin")) router.back();
-    else if (document.referrer && new URL(document.referrer).origin === window.location.origin && new URL(document.referrer).pathname === "/admin") router.back();
-    else router.push("/admin");
-  };
+  const back = () => leave(() => {
+    const target = adminReviewBack(window.history.state, window.location.pathname, user?.id, countryReview);
+    if (target.back) router.back(); else router.push(target.href);
+  });
   if(countryReview && user?.id!==expectedAccount)return <p role="alert">{t("forbidden")}</p>;
-  return <main data-ph-no-capture data-sentry-mask className="site-container min-w-0 pt-24 pb-28 sm:pt-28">
+  return <main data-ph-no-capture data-sentry-mask className="site-container min-w-0 pt-6 pb-28 sm:pt-8">
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><button type="button" onClick={back} className="inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary hover:text-gold"><ArrowLeft size={16} />{t("back")}</button><button type="button" onClick={() => { setAcknowledged(false); router.refresh(); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm text-text-secondary"><RefreshCw size={14} />{t("reload")}</button></div>
     <div className="mb-6 rounded-xl border border-gold/30 bg-bg-secondary p-4 text-sm leading-6 text-text-secondary"><p className="flex items-center gap-2 font-semibold text-gold"><ShieldCheck size={17} />{t("protected")}</p><p className="mt-1">{t("notice")}</p></div>
     <header className="mb-6 min-w-0"><p className="text-sm text-gold">{t("types." + review.kind)}</p><h1 className="mt-2 break-words font-display text-3xl text-text-primary [overflow-wrap:anywhere] sm:text-4xl">{review.title || t("untitled")}</h1><div className="mt-3 text-sm text-text-muted">{review.moderation ? <OfferModerationStatus item={{ moderation_status: review.moderation.status, moderation_reason: review.moderation.reason }} /> : t(review.published === true ? "published" : review.published === false ? "draft" : "profileVisibility")}</div></header>

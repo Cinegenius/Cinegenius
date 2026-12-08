@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import AdminBackLink from '@/components/admin/AdminBackLink';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {useAuth} from '@clerk/nextjs';
 import {useFormatter,useTranslations} from 'next-intl';
@@ -45,8 +45,8 @@ function AccountErasureAdminContent({userId}:{userId:string|null}){
   }catch{if(current.current===account&&version===generation.current)setError(true);}
  }
  const rows=data&&data.account===userId?data.requests:[];
- return <main className="site-container min-w-0 [overflow-wrap:anywhere] space-y-5 pt-24 pb-[calc(7rem+env(safe-area-inset-bottom))]">
-  <Link href="/admin" className="inline-flex min-h-11 items-center underline">{t('back')}</Link>
+ return <main className="site-container min-w-0 [overflow-wrap:anywhere] space-y-5 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))]">
+  <AdminBackLink href="/admin" className="inline-flex min-h-11 items-center underline">{t('back')}</AdminBackLink>
   <h1 className="text-2xl font-semibold">{t('adminTitle')}</h1><p className="max-w-3xl text-sm text-text-muted">{t('adminIntro')}</p>
   {error&&<p role="alert">{t('error')}</p>}
   <button className="min-h-11 rounded-lg border border-border px-4" disabled={busy} onClick={()=>void load()}>{t('refresh')}</button>

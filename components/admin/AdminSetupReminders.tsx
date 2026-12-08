@@ -1,9 +1,9 @@
 "use client";
+import AdminBackLink from '@/components/admin/AdminBackLink';
 import {fetchSetup} from "@/lib/setup-fetch";
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import {useUser} from "@clerk/nextjs";
 import {useFormatter,useTranslations} from "next-intl";
-import Link from "next/link";
 import type {ReminderSettings} from "@/lib/setup-reminder-policy";
 import type {ReminderTask} from "@/lib/setup-reminder-task";
 
@@ -24,7 +24,7 @@ function NextSetupStep({task}:{task:ReminderTask}){
 export default function AdminSetupReminders(){
  const t=useTranslations("SetupReminders"),{user,isLoaded}=useUser();
  const owner=isLoaded?user?.id:null;
- return owner?<AccountReminders key={owner} owner={owner}/>:<main className="site-container min-h-screen py-28"><p role="status">{t("loading")}</p></main>;
+ return owner?<AccountReminders key={owner} owner={owner}/>:<main className="site-container min-h-screen py-8"><p role="status">{t("loading")}</p></main>;
 }
 
 function AccountReminders({owner}:{owner:string}){
@@ -65,8 +65,8 @@ function AccountReminders({owner}:{owner:string}){
  function refresh(){setLoading(true);setErrorKey("");setReload(value=>value+1);}
  function changeView(value:string){setLoading(true);setErrorKey("");setView(value);setPage(1);setNotice("");if(value===view)refresh();}
  function save(event:FormEvent){event.preventDefault();if(currentDraft)void mutate("PUT",currentDraft);}
- return <main className="site-container min-h-screen pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24">
-  <Link href="/admin" className={button}>{t("back")}</Link>
+ return <main className="site-container min-h-screen pb-[calc(6rem+env(safe-area-inset-bottom))] pt-6">
+  <AdminBackLink href="/admin" className={button}>{t("back")}</AdminBackLink>
   <h1 className="mt-5 break-words text-2xl font-semibold [overflow-wrap:anywhere]">{t("title")}</h1><p className="mt-2 max-w-3xl text-text-secondary">{t("intro")}</p>
   {error&&<p role="alert" className="mt-4 text-crimson-light">{t(error)} <button type="button" className={button} onClick={()=>{if(error==="stale")setDraft(null);refresh();}}>{t("retry")}</button></p>}
   {notice&&<p role="status" className="mt-4 text-gold">{t(notice)}</p>}

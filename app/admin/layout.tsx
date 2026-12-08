@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { isAdminSession } from "@/lib/requireAdmin";
 import { getTranslations as getMetadataTranslations } from "next-intl/server";
+import AdminSectionLayout from '@/components/admin/AdminSectionLayout';
 
 export async function generateMetadata(): Promise<import("next").Metadata> {
   const tMetadata = await getMetadataTranslations("Metadata");
@@ -19,5 +19,5 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await isAdminSession();
   if (!admin) redirect("/");
-  return <>{children}</>;
+  return <AdminSectionLayout global>{children}</AdminSectionLayout>;
 }

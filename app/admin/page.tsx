@@ -23,11 +23,13 @@ import { useAdminSupportUnread } from "@/lib/use-admin-support-unread";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import Image from "@/components/MediaImage";
 import {
-  Activity, BadgeCheck, Building2, CalendarDays, Check, ChevronDown, ChevronLeft,
-  ChevronRight, CircleAlert, ClipboardList, Clapperboard, CreditCard, Eye, FileImage,
-  LayoutDashboard, List, MessageSquareText, Search, Shield, ShieldCheck, Users, X,
+  BadgeCheck, Building2, Check, ChevronDown, ChevronLeft,
+  ChevronRight, CircleAlert, Eye,
+  Search, Users, X,
 } from "lucide-react";
-import { AdminNavigation, type AdminNavItem } from "@/components/admin/AdminNavigation";
+import type { AdminNavItem } from "@/components/admin/AdminNavigation";
+import AdminFrame from "@/components/admin/AdminFrame";
+import {getLocalizedNavItems,getAdminNavLinks,type TabId} from "@/components/admin/admin-navigation-model";
 import { SupportMessageAction } from "@/components/admin/SupportMessageAction";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 import { confirmDialog, promptDialog, dismissNativeDialog } from "@/lib/native-dialog";
@@ -39,7 +41,7 @@ const AdminStartedOffers = dynamic(() => import("@/components/admin/AdminStarted
 const AdminNewsletter = dynamic(() => import("@/components/admin/AdminNewsletter").then(module => module.AdminNewsletter));
 const AdminOrganizations = dynamic(() => import("@/components/admin/AdminOrganizations").then(module => module.AdminOrganizations));
 
-type TabId = "reviews" | "overview" | "reports" | "verifications" | "users" | "accounts" | "started-offers" | "companies" | "organizations" | "listings" | "projects" | "bookings" | "media" | "support" | "newsletter" | "audit";
+
 
 
 type Listing = { moderation_status?: string; moderation_reason?: string | null; responsible_person?: StoredResponsiblePerson | null; id: string; user_id: string | null; company_id: string | null; company_slug: string | null; type: string; title: string; city: string | null; price: number | null; priceLabel?: string; published: boolean; created_at: string; provider_name: string; provider_href: string | null; provider_image: string | null; provider_missing: boolean; detail_href: string | null };
@@ -68,26 +70,6 @@ function getLocalizedReasonLabels(translate: (key: string) => string): Record<st
   inappropriate_content: translate("Ui.text_3a6f6d61b35e21"), scam: translate("Ui.text_496b9838531d2f"), underage: translate("Ui.text_e9941ca87c7720"), other: translate("profile.typeOther"),
 }); }
 
-function getLocalizedNavItems(translate: (key: string) => string): { icon: typeof LayoutDashboard; label: string; id: TabId }[] {
-  return ([
-  { icon: LayoutDashboard, label: translate("nav.accountOverview"), id: "overview" },
-  { icon: Eye, label: "", id: "reviews" },
-  { icon: ClipboardList, label: translate("Ui.text_e6a6654d1758fd"), id: "reports" },
-  { icon: ShieldCheck, label: translate("Ui.text_cf2a3edd7e38e8"), id: "verifications" },
-  { icon: Users, label: translate("Places.areas.profiles"), id: "users" },
-  { icon: Users, label: "", id: "accounts" },
-  { icon: List, label: "", id: "started-offers" },
-  { icon: Building2, label: translate("nav.companies"), id: "companies" },
-  { icon: CalendarDays, label: "", id: "organizations" },
-  { icon: List, label: translate("profile.tabListings"), id: "listings" },
-  { icon: Clapperboard, label: translate("nav.projects"), id: "projects" },
-  { icon: CreditCard, label: translate("Ui.text_e78c4c0deca6a1"), id: "bookings" },
-  { icon: FileImage, label: translate("Ui.text_32f875e643fb71"), id: "media" },
-  { icon: MessageSquareText, label: translate("Ui.text_be91940b79f469"), id: "support" },
-  { icon: MessageSquareText, label: "", id: "newsletter" },
-  { icon: Activity, label: translate("Ui.text_75c5b10d955fc7"), id: "audit" },
-]);
-}
 
 async function fetchJson<T>(translate: (key: string, values?: Record<string, string | number>) => string, url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
@@ -655,9 +637,6 @@ function AdminContent() {
   }
 
   const newsletterText = useTranslations("AdminNewsletter");
-  const placeText = useTranslations("Places");
-  const freshnessText = useTranslations("AdminListingFreshness");
-  const reminderText = useTranslations("SetupReminders");
   const labelForTab = (id: TabId) => id === "accounts" ? clarity("accountsTitle") : id === "users" ? clarity("profilesTitle") : id === "reviews" ? reviewT("queueTitle") : id === "started-offers" ? startedText("title") : id === "organizations" ? organizationAdminText("title") : id === "newsletter" ? newsletterText("title") : navItems.find(item => item.id === id)?.label ?? uiText("nav.adminArea");
   const labels = labelForTab(activeTab);
   const pendingReports = overview?.counts.pendingReports ?? 0;
@@ -670,29 +649,10 @@ function AdminContent() {
     badgeLabel: item.id === "support" && supportUnread.count ? supportText("unreadLabel", { count: supportUnread.count }) : undefined,
     errorLabel: item.id === "support" && supportUnread.status === "error" ? supportText("unreadError") : undefined,
   }));
-  const navLinks = [
-    { href: "/services/apps", label: uiText("Apps.reviewTitle"), group: "review" as const },
-    { href: "/services/admin", label: uiText("CountryAdmin.globalTitle"), group: "system" as const },
-    { href: "/services/offers", label: uiText("ManagedServices.offersWorkspace"), group: "content" as const },
-    { href: "/services", label: uiText("ManagedServices.title"), group: "system" as const },
-    { href: "/admin/setup-reminders", label: reminderText("title"), group: "content" as const },
-    { href: "/admin/privacy-requests", label: uiText("AccountErasure.adminTitle"), group: "review" as const },
-    { href: "/admin/places", label: placeText("reviewTitle"), group: "review" as const },
-    { href: "/admin/listing-freshness", label: freshnessText("title"), group: "content" as const },
-    { href: "/mitgestalten/koordination", label: clarity("countryFeedback"), group: "review" as const },
-  ];
+  const navLinks = getAdminNavLinks(uiText);
 
   return (
-    <div className="min-h-screen pt-16 lg:flex">
-      <aside data-admin-sidebar className="fixed bottom-0 left-0 top-16 z-40 hidden w-56 flex-col border-r border-border bg-bg-secondary lg:flex">
-        <div className="shrink-0 border-b border-border p-4"><div className="flex items-center gap-2"><div className="flex h-8 w-8 items-center justify-center rounded-lg border border-crimson/30 bg-crimson/20"><Shield size={16} className="text-crimson-light" /></div><div><p className="text-sm font-semibold text-text-primary">{uiText("nav.adminArea")}</p><p className="text-xs text-text-muted">{uiText("AdminNewsletter.brandName")}</p></div></div></div>
-        <AdminNavigation items={groupedItems} links={navLinks} activeTab={activeTab} onSelect={id => selectAdminTab(id as TabId)} />
-        <div className="shrink-0 border-t border-border p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))]"><p className="px-3 text-xs text-text-muted">{uiText("Ui.text_ecbb4568b854da")}</p></div>
-      </aside>
-
-      <main className="min-w-0 flex-1 lg:ml-56">
-        <header className="sticky top-16 z-30 border-b border-border bg-bg-primary/90 px-4 py-3 backdrop-blur-nav sm:px-6"><h1 className="font-display text-lg font-bold text-text-primary">{labels}</h1></header>
-        <AdminNavigation mobile items={groupedItems} links={navLinks} activeTab={activeTab} onSelect={id => selectAdminTab(id as TabId)} />
+    <AdminFrame items={groupedItems} links={navLinks} activeTab={activeTab} onSelect={id => selectAdminTab(id as TabId)} title={labels}>
         <div className="min-w-0 space-y-5 p-4 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:p-6 sm:pb-28 lg:pb-6">
           {actionMessage && <div role={actionMessage.error ? "alert" : "status"} className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${actionMessage.error ? "border-gold/30 bg-gold/10 text-gold" : "border-success/30 bg-success/10 text-success"}`}><span className="min-w-0 break-words [overflow-wrap:anywhere]">{actionMessage.text}</span><button className="flex min-h-11 min-w-11 shrink-0 items-center justify-center" aria-label={uiText("Ui.text_91b884fe922674")} onClick={() => setActionMessage(null)}><X size={15} /></button></div>}
 
@@ -800,8 +760,7 @@ function AdminContent() {
           {activeTab === "organizations" && <AdminOrganizations />}
           {activeTab === "newsletter" && <AdminNewsletter />}
         </div>
-      </main>
-    </div>
+    </AdminFrame>
   );
 }
 
