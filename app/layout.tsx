@@ -10,6 +10,7 @@ import { clientMessages } from "@/lib/i18n/client-messages";
 import "./globals.css";
 import AppChrome from "@/components/AppChrome";
 import { isConfiguredAdmin } from "@/lib/admin-policy";
+import { canUseWorkspaceBrowser } from '@/lib/workspace-browser-access';
 import { unifiedSearchAccess } from "@/lib/unified-search-access";
 import { ServerSmartProvider } from "@/lib/server-smart-context";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -155,7 +156,7 @@ export default async function RootLayout({
                 <GlobalEffects />
                 <GlobalSearch />
                 <ServerSmartProvider userId={unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS, process.env.SMART_BETA_USER_IDS).canReadResults ? userId : null}>
-                  <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null}>{children}</AppChrome>
+                  <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null} initialWorkspaceUserId={canUseWorkspaceBrowser(userId,process.env.WORKSPACE_BROWSER_USER_IDS)?userId:null}>{children}</AppChrome>
                 </ServerSmartProvider>
                 <CookieBanner />
                 <ProductAnalytics />

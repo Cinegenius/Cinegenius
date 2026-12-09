@@ -27,7 +27,7 @@ import { BEFORE_FORM_NAVIGATION_EVENT } from "@/lib/form-navigation-events";
 import NativeAppNavbar from "@/components/app/NativeAppNavbar";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 
-export default function Navbar({ initialIsSignedIn = false, initialAdminUserId = null }: { initialIsSignedIn?: boolean; initialAdminUserId?: string | null }) {
+export default function Navbar({ initialIsSignedIn = false, initialAdminUserId = null, initialWorkspaceUserId = null }: { initialIsSignedIn?: boolean; initialAdminUserId?: string | null; initialWorkspaceUserId?: string | null }) {
   const uiText = useTranslations();
   const locale = useLocale();
 
@@ -240,6 +240,8 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
           key={item.id} href={item.id === "public-profile" && user?.id ? `/profile/${user.id}` : item.href} prefetch={false} onClick={() => setUserMenuOpen(false)}
           className="flex min-h-11 items-center gap-3 px-4 py-2.5 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-hover transition-colors"
         ><NavigationIcon name={item.icon} size={15} className="text-text-muted shrink-0" /><span className="min-w-0 break-words">{item.id === "public-profile" ? uiText("PersonalArea.profileView") : item.id === "settings" ? uiText("PersonalArea.settings") : t(item.key)}{item.id === "overview" && supportBadge}</span></Link>)}
+
+        {!nativeAppearance && initialWorkspaceUserId === activeUserId && <Link href="/work" prefetch={false} onClick={()=>setUserMenuOpen(false)} className="flex min-h-11 items-center gap-3 px-4 py-2.5 text-sm text-text-secondary hover:text-text-primary hover:bg-bg-hover"><NavigationIcon name="projects" size={15} className="text-text-muted shrink-0"/>{uiText('BrowserWorkspace.workspace')}</Link>}
 
       </div>
 
