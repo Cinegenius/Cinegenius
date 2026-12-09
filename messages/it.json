@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "Le mie app",
     "schools": "Scuole e accademie",
-    "mySchool": "Gestisci la scuola"
+    "mySchool": "Gestisci la scuola",
+    "forShoot": "Per il tuo set",
+    "jobsEducation": "Lavoro e formazione",
+    "explore": "Esplora"
   },
   "footer": {
     "tagline": "Il marketplace all-in-one per la produzione cinematografica e multimediale. Location, crew, attrezzatura — tutto in un posto.",
@@ -15501,5 +15504,22 @@
       "started": "Avviato",
       "unknown": "Esito non registrato"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "Tutto per la tua produzione",
+    "educationHint": "Il tuo prossimo passo",
+    "exploreHint": "Esplora il mondo del cinema",
+    "locationsDescription": "Location e studi",
+    "marketplaceDescription": "Attrezzature, veicoli e altro",
+    "companiesDescription": "Noleggiatori e fornitori di servizi",
+    "jobsDescription": "Incarichi e offerte di lavoro",
+    "schoolsDescription": "Studi, formazione e aggiornamento",
+    "newsDescription": "Notizie e approfondimenti del settore",
+    "projectsDescription": "Film, serie e progetti scolastici",
+    "organizationsDescription": "Associazioni e reti",
+    "appsDescription": "Strumenti digitali per le riprese",
+    "search": "Cerca una sezione",
+    "clearSearch": "Cancella ricerca",
+    "noResults": "Nessuna sezione corrispondente."
   }
 }

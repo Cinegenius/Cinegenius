@@ -1,20 +1,17 @@
 export const SITE_NAV_MENU_ID = "site-navigation-menu";
 export const SITE_NAV_SIGN_OUT_EVENT = "cinegenius:request-sign-out";
 
-export type SiteNavigationIcon = "crew" | "locations" | "messages" | "account" | "more" | "home" | "marketplace" | "jobs" | "companies" | "projects" | "news" | "ai" | "organizations" | "profile" | "offers" | "saved" | "contacts" | "homies" | "bookings" | "notifications" | "payments" | "settings" | "analytics" | "security" | "help" | "support";
+export type SiteNavigationIcon = "crew" | "locations" | "messages" | "account" | "more" | "home" | "marketplace" | "jobs" | "companies" | "projects" | "news" | "ai" | "organizations" | "profile" | "offers" | "saved" | "contacts" | "homies" | "bookings" | "notifications" | "payments" | "settings" | "analytics" | "security" | "help" | "support" | "schools" | "apps";
 export type PrimaryNavigationId = "crew" | "locations" | "marketplace" | "jobs" | "companies" | "messages" | "news" | "account" | "more";
 type NavigationLink = { readonly id: string; readonly href: string; readonly key: string; readonly icon: SiteNavigationIcon };
-type PrimaryNavigationItem = { readonly id: PrimaryNavigationId; readonly key: string; readonly icon: SiteNavigationIcon } & ({ readonly kind: "link"; readonly href: string } | { readonly kind: "menu"; readonly href?: never });
+type PrimaryNavigationItem = { readonly id: string; readonly key: string; readonly icon: SiteNavigationIcon } & ({ readonly kind: "link"; readonly href: string } | { readonly kind: "menu"; readonly href?: never });
 
-/** Stable header destinations; the mobile bar uses direct links without a second menu. */
+/** Public header: one direct link and three stable disclosure groups. */
 export const PRIMARY_NAV_ITEMS: readonly PrimaryNavigationItem[] = [
   { id: "crew", kind: "link", href: "/creators", key: "crew", icon: "crew" },
-  { id: "locations", kind: "link", href: "/locations", key: "locations", icon: "locations" },
-  { id: "marketplace", kind: "link", href: "/props", key: "marketplace", icon: "marketplace" },
-  { id: "jobs", kind: "link", href: "/jobs", key: "jobs", icon: "jobs" },
-  { id: "companies", kind: "link", href: "/companies", key: "companies", icon: "companies" },
-  { id: "news", kind: "link", href: "/news", key: "news", icon: "news" },
-  { id: "more", kind: "menu", key: "more", icon: "more" },
+  { id: "production", kind: "menu", key: "forShoot", icon: "locations" },
+  { id: "education", kind: "menu", key: "jobsEducation", icon: "jobs" },
+  { id: "explore", kind: "menu", key: "explore", icon: "news" },
 ];
 
 export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
@@ -25,25 +22,28 @@ export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
   { id: "jobs", href: "/jobs", key: "jobs", icon: "jobs" },
   { id: "companies", href: "/companies", key: "companies", icon: "companies" },
   { id: "news", href: "/news", key: "news", icon: "news" },
-  { id: "schools", href: "/schools", key: "schools", icon: "organizations" },
+  { id: "schools", href: "/schools", key: "schools", icon: "schools" },
   { id: "organizations", href: "/organizations", key: "organizations", icon: "organizations" },
   { id: "projects", href: "/projects", key: "projects", icon: "projects" },
-  { id: "apps", href: "/apps", key: "apps", icon: "more" },
+  { id: "apps", href: "/apps", key: "apps", icon: "apps" },
 ];
 
-/** The logo already opens Home; every other public destination can fit in the header. */
-export const DESKTOP_NAV_ITEMS = BROWSE_NAV_ITEMS.filter(item => item.id !== "home");
+export const DESKTOP_NAV_ITEMS = PRIMARY_NAV_ITEMS;
+export const NAVIGATION_GROUPS = [
+  { id: "production", key: "forShoot", hintKey: "productionHint", ids: ["locations", "marketplace", "companies"] },
+  { id: "education", key: "jobsEducation", hintKey: "educationHint", ids: ["jobs", "schools"] },
+  { id: "explore", key: "explore", hintKey: "exploreHint", ids: ["news", "projects", "organizations", "apps"] },
+].map(group => ({ ...group, items: group.ids.map(id => BROWSE_NAV_ITEMS.find(item => item.id === id)!) }));
 
-export function visibleHeaderItemCount(available: number, itemWidths: readonly number[], moreWidth: number) {
-  if (!Number.isFinite(available) || available <= 0 || !Number.isFinite(moreWidth) || moreWidth <= 0) return 0;
-  let used = moreWidth;
-  let count = 0;
-  for (const width of itemWidths) {
-    if (!Number.isFinite(width) || width <= 0 || used + width > available) break;
-    used += width;
-    count += 1;
-  }
-  return count;
+export function headerGroupsFit(available: number, required: number) {
+  return Number.isFinite(available) && Number.isFinite(required) && required > 0 && available >= required + 2;
+}
+
+export function navigationSearchMatches(query: string, ...labels: string[]) {
+  const normalize = (value: string) => value.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase();
+  const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
+  const text = normalize(labels.join(" "));
+  return words.every(word => text.includes(word));
 }
 
 /** Planned areas have no destination until they are ready to use. */

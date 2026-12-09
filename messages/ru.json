@@ -81,7 +81,10 @@
     "apps": "Apps & Tools",
     "myApps": "Мои приложения",
     "schools": "Школы и академии",
-    "mySchool": "Управление профилем школы"
+    "mySchool": "Управление профилем школы",
+    "forShoot": "Для съёмок",
+    "jobsEducation": "Работа и обучение",
+    "explore": "Открыть новое"
   },
   "footer": {
     "tagline": "Универсальный маркетплейс для кино- и медиа-производства. Локации, команда, реквизит, оборудование — всё в одном месте.",
@@ -15501,5 +15504,22 @@
       "started": "Начато",
       "unknown": "Результат не записан"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "Всё для вашего проекта",
+    "educationHint": "Ваш следующий шаг",
+    "exploreHint": "Откройте мир кино",
+    "locationsDescription": "Локации и студии",
+    "marketplaceDescription": "Оборудование, транспорт и другое",
+    "companiesDescription": "Прокатные компании и услуги",
+    "jobsDescription": "Заказы и вакансии",
+    "schoolsDescription": "Учёба, подготовка и повышение квалификации",
+    "newsDescription": "Новости индустрии и закулисье",
+    "projectsDescription": "Фильмы, сериалы и учебные проекты",
+    "organizationsDescription": "Ассоциации и профессиональные сети",
+    "appsDescription": "Цифровые инструменты для съёмок",
+    "search": "Найти раздел",
+    "clearSearch": "Очистить поиск",
+    "noResults": "Подходящий раздел не найден."
   }
 }

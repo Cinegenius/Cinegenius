@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "Mina appar",
     "schools": "Skolor och akademier",
-    "mySchool": "Hantera skolprofil"
+    "mySchool": "Hantera skolprofil",
+    "forShoot": "För inspelningen",
+    "jobsEducation": "Jobb & utbildning",
+    "explore": "Upptäck"
   },
   "footer": {
     "tagline": "Den kompletta marknadsplatsen för film- och medieproduktion. Inspelningsplatser, filmteam, rekvisita och utrustning – allt på ett ställe.",
@@ -15501,5 +15504,22 @@
       "started": "Påbörjat",
       "unknown": "Resultat saknas"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "Allt för din produktion",
+    "educationHint": "Ditt nästa steg",
+    "exploreHint": "Upptäck filmvärlden",
+    "locationsDescription": "Inspelningsplatser & studior",
+    "marketplaceDescription": "Utrustning, fordon & mer",
+    "companiesDescription": "Uthyrare & tjänsteleverantörer",
+    "jobsDescription": "Uppdrag & lediga jobb",
+    "schoolsDescription": "Studier, utbildning & fortbildning",
+    "newsDescription": "Branschnyheter & inblickar",
+    "projectsDescription": "Filmer, serier & skolprojekt",
+    "organizationsDescription": "Föreningar & nätverk",
+    "appsDescription": "Digitala verktyg för inspelningen",
+    "search": "Sök efter ett område",
+    "clearSearch": "Rensa sökning",
+    "noResults": "Inget matchande område hittades."
   }
 }

@@ -81,7 +81,10 @@
     "apps": "Apps & Tools",
     "myApps": "Mes apps",
     "schools": "Écoles et académies",
-    "mySchool": "Gérer le profil de l’école"
+    "mySchool": "Gérer le profil de l’école",
+    "forShoot": "Pour le tournage",
+    "jobsEducation": "Emploi et formation",
+    "explore": "Découvrir"
   },
   "footer": {
     "tagline": "La plateforme tout-en-un pour la production cinéma et médias. Lieux, équipe, accessoires, matériel — tout en un seul endroit.",
@@ -15501,5 +15504,22 @@
       "started": "Commencé",
       "unknown": "Résultat non enregistré"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "Tout pour votre production",
+    "educationHint": "Votre prochaine étape",
+    "exploreHint": "Explorez le monde du cinéma",
+    "locationsDescription": "Lieux de tournage et studios",
+    "marketplaceDescription": "Matériel, véhicules et plus",
+    "companiesDescription": "Loueurs et prestataires",
+    "jobsDescription": "Missions et offres d’emploi",
+    "schoolsDescription": "Études, apprentissage et formation continue",
+    "newsDescription": "Actualités du secteur et coulisses",
+    "projectsDescription": "Films, séries et projets scolaires",
+    "organizationsDescription": "Associations et réseaux",
+    "appsDescription": "Outils numériques pour le tournage",
+    "search": "Rechercher une rubrique",
+    "clearSearch": "Effacer la recherche",
+    "noResults": "Aucune rubrique correspondante."
   }
 }

@@ -1,3 +1,11 @@
+## Gruppierte Website-Navigation · 9. Dezember 2026 · geprüft, unveröffentlicht
+
+Nach Markus’ freigegebener Collage umgesetzt: **Crew** direkt, **Für den Dreh** (Locations/Marktplatz/Firmen), **Jobs & Bildung** (Jobs/Schulen), **Entdecken** (News/Projekte/Organisationen/Apps). Desktop mit drei Dropdowns und gemessenem Platzbedarf; Handy mit gleichen Akkordeongruppen und Bereichssuche. Die untere Websiteleiste bleibt bei fünf direkten Zielen und ist auch im offenen Menü bedienbar. Persönliche und native Einstiege bleiben erhalten.
+
+353 Fachfälle, 22 Designfälle, 17 Kataloge, gezieltes ESLint und vollständiger lokaler Next-/TypeScript-Bau Exit 0 bestanden. 34 Chromium-Konfigurationen über alle Sprachen sowie zwei zusätzliche mit echtem Footer bestanden, ohne Seiten-/Konsolenfehler. Früher Resize-Fokusfehler korrigiert; Testadapterfehler und ein durch erneuten Bau unterbrochener Schriftdatei-Zugriff separat erhalten. Abschließende Browserartefakte sind vom Bau entkoppelt. WebKit wegen fehlender Serverbibliotheken, echte Anmeldungen und physische Geräte separat. PostHog weiterhin ohne `action:read`, keine neue Messung, täglicher Agent aus. Kein Release, keine Daten-/Rechte-/Nativeänderung; vorherige unveröffentlichte Adminpakete bleiben erhalten.
+
+[Umfang und Prüfgrenzen](test-reports/grouped-navigation-2026-12-09.md). Beleg: `/srv/cinegenius/handoffs/20261209-grouped-navigation/`.
+
 ## Gemeinsame Adminaufgaben und Verlauf · 8. Dezember 2026 · geprüft, unveröffentlicht
 
 Auf `25ec78c4` vorbereitet: **Aufgaben** bündelt offene Prüfungen und betreute Anfragen mit Zuständigkeit, Übergabe, Wartestatus und Wiedervorlage. **Bearbeitungsverlauf** zeigt die vorhandenen globalen/Länder-/Serviceereignisse mit Namen und Ergebnis. Hauptadmins sehen alles, Teams nur aktuelle freigegebene Länder/Bereiche. Bestehende Details und echte Rückwege bleiben im Adminrahmen; mobile Suchfilter einklappbar, alle 17 Sprachen. Keine neue E-Mail-Automation; keine Freigabe allein durch Aufgabenbearbeitung.

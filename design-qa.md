@@ -1,3 +1,15 @@
+## Gruppierte Website-Navigation · 9. Dezember 2026 · lokal
+
+final result: passed
+
+Freigegebene Bildreferenz: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/navigation-dropdowns-20261209/cinegenius-dropdown-collage.png` und `cinegenius-mobile-menu.png` im selben Ordner. Tatsächliche Umsetzung: `/srv/cinegenius/handoffs/20261209-grouped-navigation/browser/full-shell/chromium-desktop-1280.png` und `chromium-mobile-reference-member.png`.
+
+Vergleich: `/srv/cinegenius/handoffs/20261209-grouped-navigation/design/desktop-comparison.png`, `mobile-comparison.png` (volle Mobilansicht) und `groups-comparison.png` (Fokus auf Gruppen/Zeilen). Mobile Referenz 600×1278 Bildpixel bei 400×852 CSS px/1,5 DPR, auf 400×852 normalisiert; Umsetzung 400×852 bei 1 DPR. Desktopreferenz aus dem ausgewählten Entwurf mit geöffneter Produktionsgruppe bei 1280×385/1 DPR erfasst, Umsetzung 1280×900/1 DPR mit gleichem oberen 385px-Ausschnitt verglichen. Zustände: Produktionsgruppe offen, mobile Crew-Auswahl aktiv. Der separate 320px-Lauf behält alle Aktionen mit der bestehenden zweizeiligen Kopfzeile.
+
+Geprüft: gleiche drei Gruppen/zehn Ziele, fünf untere Direktlinks, dunkle Flächen, Lime-Akzente, Schriftgrößen, Abstände, Icons, Ausrichtung, vollständige Wortmarke, Tastaturfokus, Hellmodus-Dropdown. Bestehende weitere Kopfaktionen und globale Suche/Hilfe/Gastzugänge sind absichtlich zusätzlich erhalten; Hilfe/Sprache bleiben im kurzen Fenster scrollbar. Der Hero-Inhalt im Komponentenprüfstand ist ein Platzhalter, keine Änderung der Startseite. Normalisierte Vergleiche belegen die Navigation, nicht Pixelidentität der gesamten Website.
+
+Verlauf: zuerst reproduzierter Fokusverlust beim Größenwechsel behoben; anschließend Menüüberschrift an den Entwurf angepasst und überflüssige innere Zeilentrenner entfernt. Ein unterbrochener Vorlauf mit fehlenden Schriftdateien nach Neubau ist erhalten. Endbilder stammen aus neu aufgebauten tatsächlichen Komponenten mit eigenen eingefrorenen Schriftdateien. 34 abschließende Chromium-Konfigurationen/17 Sprachen und zwei zusätzliche mit echtem Footer bestanden; keine Seiten-/Konsolenfehler. Klick, Tastaturpfeile/Home/End/Escape, Bereichssuche/Leerzustand, Link/Zurück, Kontowechsel, Resize, kurze Viewports und bedienbare einzelne untere Leiste geprüft. Keine offenen P0/P1/P2-Abweichungen im geprüften Chromium-Websiteumfang. WebKit/Safari wegen fehlender Serverbibliotheken sowie physische Geräte/VoiceOver separat offen. Kein Livegang. [Vollständiger Prüfbericht](docs/test-reports/grouped-navigation-2026-12-09.md).
+
 ## Firmenübersicht · abschließende Live-Nachlese
 
 final result: passed

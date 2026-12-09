@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "My apps",
     "schools": "Schools & academies",
-    "mySchool": "Manage school profile"
+    "mySchool": "Manage school profile",
+    "forShoot": "For your shoot",
+    "jobsEducation": "Jobs & education",
+    "explore": "Discover"
   },
   "footer": {
     "tagline": "The all-in-one marketplace for film and media production. Locations, crew, props, equipment — all in one place.",
@@ -15501,5 +15504,22 @@
       "started": "Started",
       "unknown": "Outcome not recorded"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "Everything for your production",
+    "educationHint": "Your next step",
+    "exploreHint": "Explore the film world",
+    "locationsDescription": "Filming locations & studios",
+    "marketplaceDescription": "Equipment, vehicles & more",
+    "companiesDescription": "Rental companies & service providers",
+    "jobsDescription": "Gigs & job openings",
+    "schoolsDescription": "Degrees, training & further education",
+    "newsDescription": "Industry news & insights",
+    "projectsDescription": "Films, series & school projects",
+    "organizationsDescription": "Associations & networks",
+    "appsDescription": "Digital tools for your shoot",
+    "search": "Find a section",
+    "clearSearch": "Clear search",
+    "noResults": "No matching section found."
   }
 }

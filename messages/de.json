@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "Meine Apps",
     "schools": "Schulen & Akademien",
-    "mySchool": "Schulprofil verwalten"
+    "mySchool": "Schulprofil verwalten",
+    "forShoot": "Für den Dreh",
+    "jobsEducation": "Jobs & Bildung",
+    "explore": "Entdecken"
   },
   "footer": {
     "tagline": "Der All-in-One-Marktplatz für Film- und Medienproduktion. Locations, Crew, Requisiten, Equipment — alles an einem Ort.",
@@ -15501,5 +15504,22 @@
       "started": "Begonnen",
       "unknown": "Ergebnis nicht erfasst"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "Alles für deine Produktion",
+    "educationHint": "Dein nächster Schritt",
+    "exploreHint": "Neues aus der Filmwelt",
+    "locationsDescription": "Drehorte & Studios",
+    "marketplaceDescription": "Equipment, Fahrzeuge & mehr",
+    "companiesDescription": "Verleiher & Dienstleister",
+    "jobsDescription": "Aufträge & offene Stellen",
+    "schoolsDescription": "Studium, Ausbildung & Weiterbildung",
+    "newsDescription": "Branchennews & Einblicke",
+    "projectsDescription": "Filme, Serien & Schulprojekte",
+    "organizationsDescription": "Verbände & Netzwerke",
+    "appsDescription": "Digitale Helfer für den Dreh",
+    "search": "Bereich suchen",
+    "clearSearch": "Suche leeren",
+    "noResults": "Kein passender Bereich gefunden."
   }
 }

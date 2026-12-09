@@ -81,7 +81,10 @@
     "apps": "Apps & Tools",
     "myApps": "Moje aplikacje",
     "schools": "Szkoły i akademie",
-    "mySchool": "Zarządzaj profilem szkoły"
+    "mySchool": "Zarządzaj profilem szkoły",
+    "forShoot": "Na plan",
+    "jobsEducation": "Praca i edukacja",
+    "explore": "Odkrywaj"
   },
   "footer": {
     "tagline": "Wszechstronny rynek produkcji filmowej i medialnej. Lokacje, ekipa, rekwizyty, sprzęt — wszystko w jednym miejscu.",
@@ -15501,5 +15504,22 @@
       "started": "Rozpoczęto",
       "unknown": "Wynik niezapisany"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "Wszystko do Twojej produkcji",
+    "educationHint": "Twój kolejny krok",
+    "exploreHint": "Odkryj świat filmu",
+    "locationsDescription": "Lokacje filmowe i studia",
+    "marketplaceDescription": "Sprzęt, pojazdy i więcej",
+    "companiesDescription": "Wypożyczalnie i usługodawcy",
+    "jobsDescription": "Zlecenia i oferty pracy",
+    "schoolsDescription": "Studia, szkolenia i rozwój zawodowy",
+    "newsDescription": "Wiadomości i kulisy branży",
+    "projectsDescription": "Filmy, seriale i projekty szkolne",
+    "organizationsDescription": "Stowarzyszenia i sieci kontaktów",
+    "appsDescription": "Cyfrowe narzędzia na plan",
+    "search": "Znajdź sekcję",
+    "clearSearch": "Wyczyść wyszukiwanie",
+    "noResults": "Nie znaleziono pasującej sekcji."
   }
 }

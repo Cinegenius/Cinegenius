@@ -81,7 +81,10 @@
     "apps": "Apps & Tools",
     "myApps": "自分のアプリ",
     "schools": "学校・アカデミー",
-    "mySchool": "学校プロフィールの管理"
+    "mySchool": "学校プロフィールの管理",
+    "forShoot": "撮影の準備",
+    "jobsEducation": "仕事と学び",
+    "explore": "見つける"
   },
   "footer": {
     "tagline": "映画・メディア制作のためのオールインワンマーケットプレイス。ロケ地、クルー、小道具、機材がすべてここに。",
@@ -15501,5 +15504,22 @@
       "started": "開始済み",
       "unknown": "結果の記録なし"
     }
+  },
+  "NavigationGroups": {
+    "productionHint": "制作に必要なものを探す",
+    "educationHint": "次のステップへ",
+    "exploreHint": "映画の世界を探る",
+    "locationsDescription": "ロケ地とスタジオ",
+    "marketplaceDescription": "機材・車両など",
+    "companiesDescription": "レンタル会社とサービス事業者",
+    "jobsDescription": "案件と求人情報",
+    "schoolsDescription": "進学・専門教育・スキルアップ",
+    "newsDescription": "業界ニュースと現場の情報",
+    "projectsDescription": "映画・シリーズ・学生作品",
+    "organizationsDescription": "団体とネットワーク",
+    "appsDescription": "撮影に役立つデジタルツール",
+    "search": "カテゴリを検索",
+    "clearSearch": "検索をクリア",
+    "noResults": "一致するカテゴリが見つかりません。"
   }
 }
