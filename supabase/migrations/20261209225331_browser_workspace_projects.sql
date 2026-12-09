@@ -148,7 +148,7 @@ BEGIN
    ctx:=workspace_team_file_working_v1(p_actor,p_session_hash,'list',(p-'projectId')||jsonb_build_object('teamId',team));
    -- Project predicate precedes LIMIT; never filter a truncated Team page.
    SELECT coalesce(jsonb_agg(workspace_team_file_working_json(f.id) ORDER BY f.id),'[]'::jsonb) INTO listed FROM
-    (SELECT f.id FROM workspace_team_files f WHERE (project.id=team OR EXISTS(SELECT 1 FROM workspace_team_browser_links l WHERE l.file_id=f.id AND l.project_id=project.id)) AND f.team_id=team AND f.working_tool IS NOT NULL AND f.trashed_at IS NULL AND f.head_version IS NOT NULL AND workspace_team_folder_live(team,f.folder_id)
+    (SELECT f.id FROM workspace_team_files f WHERE (project.id=team OR EXISTS(SELECT 1 FROM workspace_team_browser_links l WHERE l.file_id=f.id AND l.project_id=project.id)) AND f.team_id=team AND f.working_tool IS NOT NULL AND f.trashed_at IS NULL AND f.head_version IS NOT NULL AND NOT workspace_team_file_purge_private.blocked(team,'file',f.id) AND workspace_team_folder_live(team,f.folder_id)
      AND (p->>'folderId' IS NULL OR f.folder_id=(p->>'folderId')::uuid) AND (p->>'cursor' IS NULL OR f.id>(p->>'cursor')::uuid)
      AND (coalesce(p->>'search','')='' OR position(lower(p->>'search') in lower(coalesce(f.working_title,'')||' '||f.name||' '||coalesce(f.working_creator_label,'')))>0) ORDER BY f.id LIMIT 51) f;
    ctx:=ctx||jsonb_build_object('files',CASE WHEN jsonb_array_length(listed)>50 THEN listed-50 ELSE listed END,'nextCursor',CASE WHEN jsonb_array_length(listed)>50 THEN listed->49->>'id' END);
@@ -238,6 +238,10 @@ $$;
 
 -- Additive body edits preserve original OIDs, owners, ACLs and all existing gates.
 DO $$ DECLARE d text;o text;n text;BEGIN
+ d:=pg_get_functiondef('public.workspace_team_file_working_v1(text,text,text,jsonb)'::regprocedure);
+ o:=$old$AND f.head_version IS NOT NULL AND public.workspace_team_folder_live(team,f.folder_id)$old$;
+ n:=$new$AND f.head_version IS NOT NULL AND NOT workspace_team_file_purge_private.blocked(team,'file',f.id) AND public.workspace_team_folder_live(team,f.folder_id)$new$;
+ IF (length(d)-length(replace(d,o,'')))/length(o)<>1 THEN RAISE EXCEPTION 'browser_working_purge_list_changed';END IF;EXECUTE replace(d,o,n);
  d:=pg_get_functiondef('public.workspace_teams_v1(text,text,jsonb)'::regprocedure);
  o:=$old$ IF p_action NOT IN ('list','team','create_team'$old$;
  n:=$new$ IF EXISTS(SELECT 1 FROM public.workspace_team_browser_projects WHERE scope='mine' AND team_id=(p->>'teamId')::uuid) THEN RAISE EXCEPTION USING ERRCODE='PT404',MESSAGE='teams_unavailable';END IF;

@@ -130,3 +130,41 @@ bearbeitet wurde. Eine neue Datei wird dabei nicht behauptet. 16 aktuelle tatsä
 Transferfälle einschließlich dieser beiden Gegenfälle bestehen
 (`browser-transfer-r11.log`, überlappend mit den 14 obigen Transferfällen);
 TypeScript erneut bestanden (`browser-typecheck-r6.log`).
+
+
+## Dauerhaftes Löschen im Browser · enger Abschlussnachtrag
+
+Die Fassade bietet `previewDelete`, `confirmDelete` und ausschließlich lesendes
+`deleteStatus`. Dateien benötigen weiterhin aktuellen Eigentümer oder Teamadmin.
+Ein privates Projekt verwendet seinen exklusiven Container und den vorhandenen
+Team-Purge; eine gemeinsame Projektgruppe darf niemals das ganze Team löschen.
+Die ausdrückliche Bestätigung bindet die frische Vorschau samt Revisionen und Digest.
+Die bestehende Route prüft Session, externes Restore-Ledger, SQL-Ack und Annahme
+unverändert. HTTP 202 bedeutet nur angenommen; Abschluss wird frisch gelesen.
+Nach verlorener Antwort darf das bestehende kontogebundene Form-Draft nur bestätigte
+Löschmetadaten halten; nach Neuladen erfolgt kein automatischer Lösch-POST.
+
+Die neuen tatsächlichen Ablaufprüfungen fanden einen bestehenden Listenfehler:
+Working-Dateien mit angenommenem Löschauftrag erschienen bis zum physischen
+Abschluss noch in Browser- und nativen Workinglisten. Öffnen/Schreiben war bereits
+geschützt. Beide Listen verwenden jetzt vor der Begrenzung den bestehenden
+`blocked(team, 'file', id)`-Filter. Die unveröffentlichte Migration ändert dadurch
+sechs statt zuvor fünf bestehende Funktionskörper; deren OIDs, Owner und ACLs bleiben
+erhalten. Keine Änderung der API, Rollen, Providerfristen oder Runtime-Schalter.
+
+Sechs neue synthetische Abläufe führen echte Client-/HTTP-/RestoreFence-/SQL- und
+Purge-Workerfunktionen aus. Abgedeckt sind Vorschau ohne Löschung, Annahme versus
+Abschluss, private Projektbereinigung, gemeinsame Projektgrenzen, fremde Dateien,
+veraltete Vorschau, Restore-Ledgerfehler sowie verlorene Antwort und neue Session.
+Externe Anbieterbytes und Ledger sind lokal synthetisch; keine echten Kundendateien
+gelöscht. Der erste Lauf dokumentiert den tatsächlichen Listenfehler sowie ein zu
+großes Limit des Testworkers. `browser-delete-r2.log` besteht mit sechs Fällen.
+Die aktuelle gemeinsame Regression und Veröffentlichung werden separat belegt.
+
+Abschluss dieses Nachtrags: 37 kombinierte Fälle bestanden
+(`browser-delete-final-r1.log`); zusätzlich der erweiterte überlappende
+113-Dateien-Pagingfall mit angenommenen Löschaufträgen am Anfang der nativen und
+Browser-Projektliste (`browser-purge-paging-r1.log`). Beide ersten Seiten enthalten
+weiterhin 50 passende Dateien, der Browserrest genau eine. TypeScript und ESLint
+bestanden (`browser-typecheck-delete-r2.log`, `browser-lint-delete-r1.log`).
+UI, vollständiger Next-Bau und Veröffentlichung bleiben bei WEB.

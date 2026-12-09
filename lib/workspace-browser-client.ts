@@ -1,4 +1,6 @@
 import {readWorkingTeamListing,validWorkingTeamFile,type WorkingTeamFile,type WorkingTeamListing} from './work-team-working-client';
+import {validTeamFilePurgePreview,validTeamFilePurgeEnvelope,validTeamFilePurgeConfirmation} from './work-team-file-purge';
+import type {WorkspaceBrowserDeletePreview} from './workspace-browser-types';
 import {teamFileUUID} from './work-team-files';
 import {workspaceMakeManifest,workspaceReadManifest,workspaceCheckSource,workspaceSHA256,workspaceSourceInfo,workspaceSourceMime,WORKSPACE_WORKING_MIME,WORKSPACE_ORIGINAL_LIMIT,WORKSPACE_MANIFEST_LIMIT} from './workspace-browser-document';
 import type {WorkspaceSourceManifest} from './workspace-browser-document';
@@ -19,18 +21,19 @@ type Bound={project:WorkspaceBrowserProject;file:WorkingTeamFile;manifest:Worksp
 type Intent={key:string;p:Row;manifestBytes:Uint8Array;manifest:WorkspaceSourceManifest;source:Uint8Array;bundleId?:string};
 export function createWorkspaceBrowserClient(options:{accountId:string;assertCurrent:()=>void;signal:AbortSignal;origin?:string;storageOrigin?:string;fetch?:typeof fetch}):WorkspaceBrowserClient {
  const {accountId,signal}=options,origin=new URL(options.origin??window.location.origin).origin,storageOrigin=options.storageOrigin??process.env.NEXT_PUBLIC_SUPABASE_URL??'',fetcher=options.fetch??fetch;
- const receipts=new Map<WorkspaceBrowserReceipt,Bound>(),intents=new Map<string,Intent>(),keys=new Map<string,string>();const writes=new Set<string>();let disposed=false;
+ const receipts=new Map<WorkspaceBrowserReceipt,Bound>(),intents=new Map<string,Intent>(),keys=new Map<string,string>();const writes=new Set<string>(),roles=new Map<string,string>(),deletions=new Map<WorkspaceBrowserDeletePreview,{project:WorkspaceBrowserProject;file?:WorkingTeamFile;team:string;busy:boolean}>();let disposed=false;
  function current(){if(disposed||signal.aborted)throw new WorkspaceBrowserError('accountChanged',401);options.assertCurrent();}
  // Map is used instead of WeakMap so dispose can zero every retained private byte.
- function forget(){disposed=true;for(const v of receipts.values())v.source.fill(0);for(const v of intents.values()){v.source.fill(0);v.manifestBytes.fill(0);}receipts.clear();intents.clear();keys.clear();writes.clear();}
+ function forget(){disposed=true;for(const v of receipts.values())v.source.fill(0);for(const v of intents.values()){v.source.fill(0);v.manifestBytes.fill(0);}receipts.clear();intents.clear();keys.clear();writes.clear();roles.clear();deletions.clear();}
  signal.addEventListener('abort',forget,{once:true});
  function own(v:unknown):Row {current();if(!record(v)||v.version!==1||v.accountId!==accountId)return invalid();return v;}
  async function bounded(r:Response,max:number){if(Number(r.headers.get('content-length'))>max)throw new WorkspaceBrowserError('tooLarge',413);const reader=r.body?.getReader();if(!reader)throw new WorkspaceBrowserError();const parts:Uint8Array[]=[];let n=0;for(;;){const p=await reader.read();current();if(p.done)break;n+=p.value.length;if(n>max){await reader.cancel();throw new WorkspaceBrowserError('tooLarge',413);}parts.push(p.value);}const out=new Uint8Array(n);let at=0;for(const p of parts){out.set(p,at);at+=p.length;}return out;}
- async function request(path:string,init:RequestInit={},binaryLimit?:number){
+ async function request(path:string,init:RequestInit={},binaryLimit?:number,expectedStatus?:number){
   current();const url=new URL(path,origin);if(url.origin!==origin)return invalid();let r:Response;
   try{r=await fetcher(url,{...init,credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.any([signal,AbortSignal.timeout(binaryLimit?180000:45000)]),headers:{'X-Team-Account':accountId,...init.headers}});}catch{current();throw new WorkspaceBrowserError('unavailable',503);}
   current();if(r.url!==url.href||r.redirected)throw new WorkspaceBrowserError();
   if(!r.ok){let code='unavailable';try{const v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await bounded(r,32768)));if(record(v)&&typeof v.code==='string')code=v.code;}catch{current();}throw new WorkspaceBrowserError(code,r.status);}
+  if(expectedStatus!==undefined&&r.status!==expectedStatus)throw new WorkspaceBrowserError('unavailable',503);
   if(binaryLimit)return{response:r,bytes:await bounded(r,binaryLimit)};
   if(!r.headers.get('content-type')?.toLowerCase().includes('application/json'))throw new WorkspaceBrowserError();const bytes=await bounded(r,4*1024*1024);let v;try{v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}catch{return invalid();}return own(v);
  }
@@ -42,11 +45,11 @@ export function createWorkspaceBrowserClient(options:{accountId:string;assertCur
   project(selected);const q=new URLSearchParams();if(o.folderId)q.set('folder',o.folderId);if(o.cursor)q.set('cursor',o.cursor);if(o.search)q.set('search',o.search);
   const r=await json('/api/work/browser/projects/'+selected.id+'/working?'+q),p=project(r.project);if(p.id!==selected.id||p.scope!==selected.scope||p.teamId!==selected.teamId||!record(r.listing)||!teamFileUUID(r.listing.teamId))return invalid();
   if(p.teamId!==null&&r.listing.teamId!==p.teamId)return invalid();
-  let l:WorkingTeamListing;try{l=readWorkingTeamListing(r.listing,accountId,r.listing.teamId);}catch{return invalid();}return{project:p,listing:l};
+  let l:WorkingTeamListing;try{l=readWorkingTeamListing(r.listing,accountId,r.listing.teamId);}catch{return invalid();}roles.set(l.teamId,l.role);return{project:p,listing:l};
  }
  async function selectedFile(p:WorkspaceBrowserProject,id:string,team:string){const r=await work(p.id,'select',{fileId:id});if(r.teamId!==team||!validWorkingTeamFile(r.file,team)||r.file.id!==id)return invalid();return r.file;}
  function remember(p:WorkspaceBrowserProject,f:WorkingTeamFile,m:WorkspaceSourceManifest,source:Uint8Array):WorkspaceBrowserOpen {
-  current();const receipt:WorkspaceBrowserReceipt=Object.freeze({kind:'workspace-browser-receipt'});receipts.set(receipt,{project:p,file:f,manifest:m,source:source.slice(),busy:false});return{tool:m.tool,bytes:source.slice(),receipt,file:presented(f)};
+  current();const receipt:WorkspaceBrowserReceipt=Object.freeze({kind:'workspace-browser-receipt'});receipts.set(receipt,{project:p,file:f,manifest:m,source:source.slice(),busy:false});return{tool:m.tool,bytes:source.slice(),receipt,file:{...presented(f),canDelete:p.scope==='mine'||roles.get(f.teamId)==='admin'||f.uploadedBy===accountId}};
  }
  async function read(p:WorkspaceBrowserProject,f:WorkingTeamFile,asset:string|null,mime:string,size:number,sha:string){
   const q=new URLSearchParams({version:f.versionId,revision:String(f.revision)});if(asset)q.set('asset',asset);
@@ -124,7 +127,7 @@ export function createWorkspaceBrowserClient(options:{accountId:string;assertCur
   async listProjects(scope,teamId){const q=new URLSearchParams({scope});if(teamId)q.set('team',teamId);const r=await json('/api/work/browser/projects?'+q);if(!Array.isArray(r.projects)||r.projects.length>12000)return invalid();const list=r.projects.map(project);if(new Set(list.map(p=>p.id)).size!==list.length||list.some(p=>p.scope!==scope||teamId&&p.teamId!==teamId))return invalid();return list;},
   async createProject(input){const k=retainedKey('project',input),r=await post('/api/work/browser/projects','create_project',{...input,teamId:input.teamId??null,key:k.key}),p=project(r.project);keys.delete(k.cache);if(p.scope!==input.scope||p.title!==input.title||input.teamId&&p.teamId!==input.teamId)return invalid();return p;},
   async renameProject(p,title){const args={projectId:p.id,revision:p.revision,title},k=retainedKey('rename',args),r=await post('/api/work/browser/projects','rename_project',{...args,key:k.key}),fresh=project(r.project);keys.delete(k.cache);if(fresh.id!==p.id||fresh.title!==title)return invalid();return fresh;},
-  async listFiles(p,o){const r=await listing(p,o);return{project:r.project,folders:r.listing.folders.filter(f=>f.live).map(folderView),files:r.listing.files.map(presented),nextCursor:r.listing.nextCursor};},
+  async listFiles(p,o){const r=await listing(p,o);return{project:r.project,folders:r.listing.folders.filter(f=>f.live).map(folderView),files:r.listing.files.map(f=>({...presented(f),canDelete:r.listing.role==='admin'||f.uploadedBy===accountId})),nextCursor:r.listing.nextCursor};},
   async createFolder(p,input){const before=await listing(p);if(input.tool){const existing=before.listing.folders.find(f=>f.tool===input.tool&&f.parentId===null&&f.live);if(!existing||input.parentId!==null)return invalid();return folderView(existing);}
    const args={teamRevision:before.listing.teamRevision,parentId:input.parentId,name:input.name},k=retainedKey('folder:'+p.id,args),r=await work(p.id,'create_folder',{...args,key:k.key});if(!record(r.result)||!teamFileUUID(r.result.folderId))return invalid();const folderId=r.result.folderId;const fresh=await listing(p),f=fresh.listing.folders.find(f=>f.id===folderId);if(!f)return invalid();keys.delete(k.cache);return folderView(f);},
   async open(p,f){project(p);if(!teamFileUUID(f.id))return invalid();const r=await work(p.id,'select',{fileId:f.id});if(!teamFileUUID(r.teamId)||!validWorkingTeamFile(r.file,r.teamId)||r.file.id!==f.id||r.file.revision!==f.revision||r.file.versionId!==f.versionId)throw new WorkspaceBrowserError('changed',409);const file=r.file;
@@ -133,6 +136,33 @@ export function createWorkspaceBrowserClient(options:{accountId:string;assertCur
   validate,
   async create(p,f,bytes,o){return write(p,f,bytes,undefined,o?.resume===true);},
   async save(receipt,bytes,o){current();const b=receipts.get(receipt);if(!b)throw new WorkspaceBrowserError('accountChanged',401);if(b.busy)throw new WorkspaceBrowserError('busy',429);b.busy=true;try{const l=await listing(b.project),f=l.listing.folders.find(f=>f.id===b.file.folderId&&f.live);if(!f)throw new WorkspaceBrowserError('changed',409);const result=await write(b.project,folderView(f),bytes,b,o?.resume===true);b.source.fill(0);receipts.delete(receipt);return result;}finally{b.busy=false;}},
+  async previewDelete(p,file){
+   current();if(!file&&p.scope!=='mine')throw new WorkspaceBrowserError('notAllowed',403);
+   const l=await listing(p),team=l.listing.teamId,selected=file?await selectedFile(p,file.id,team):undefined;
+   if(selected&&(selected.revision!==file!.revision||selected.versionId!==file!.versionId))throw new WorkspaceBrowserError('changed',409);
+   if(l.listing.role!=='admin'&&selected?.uploadedBy!==accountId)throw new WorkspaceBrowserError('notAllowed',403);
+   const kind=selected?'file':'team',id=selected?.id??team;
+   const r=await request('/api/work/team-files/purges',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accountId,teamId:team,action:'preview',kind,id})},undefined,200);
+   if(!validTeamFilePurgePreview(r,accountId,team)||r.preview.kind!==kind||r.preview.id!==id)return invalid();
+   const v=r.preview,confirmation=Object.freeze({accountId,teamId:team,action:kind==='team'?'purge_team' as const:'purge_file' as const,id,teamRevision:v.teamRevision,filesRevision:v.filesRevision,revision:v.revision,digest:v.digest,key:crypto.randomUUID(),confirmed:true as const});
+   const preview:WorkspaceBrowserDeletePreview=Object.freeze({kind:selected?'file':'project',name:selected?.title??l.project.title,files:v.files,folders:v.folders,versions:v.versions,bytes:v.bytes,confirmation});
+   deletions.set(preview,{project:l.project,file:selected,team,busy:false});return preview;
+  },
+  async confirmDelete(preview){
+   current();const b=deletions.get(preview);if(!b)throw new WorkspaceBrowserError('changed',409);if(b.busy)throw new WorkspaceBrowserError('busy',429);b.busy=true;
+   try{
+    const l=await listing(b.project);if(l.listing.teamId!==b.team)return invalid();
+    if(b.file){const fresh=await selectedFile(b.project,b.file.id,b.team);if(fresh.versionId!==b.file.versionId||fresh.revision!==b.file.revision)throw new WorkspaceBrowserError('changed',409);}
+    const r=await request('/api/work/team-files/purges',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(preview.confirmation)},undefined,202);
+    if(!validTeamFilePurgeEnvelope(r,accountId,b.team))return invalid();deletions.delete(preview);return r.purge;
+   }finally{b.busy=false;}
+  },
+  async deleteStatus(recovery){
+   current();if(!validTeamFilePurgeConfirmation(recovery.confirmation,accountId)||recovery.purgeId!==null&&!teamFileUUID(recovery.purgeId))return invalid();
+   const p=recovery.confirmation,q=new URLSearchParams({team:p.teamId,...(recovery.purgeId?{id:recovery.purgeId}:{key:p.key})});
+   const r=await request('/api/work/team-files/purges?'+q,{},undefined,200);
+   if(!validTeamFilePurgeEnvelope(r,accountId,p.teamId)||recovery.purgeId&&r.purge.id!==recovery.purgeId)return invalid();return r.purge;
+  },
   dispose(){signal.removeEventListener('abort',forget);forget();},
  };return client;
 }

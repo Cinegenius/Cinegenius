@@ -1,5 +1,6 @@
 /** Browser Workspace UI contract. Internal storage containers and upload credentials
  * are deliberately confined to the client facade, never presentation state. */
+import type {TeamFilePurgeConfirmation,TeamFilePurgeState} from './work-team-file-purge';
 export type WorkspaceBrowserScope = 'mine' | 'team';
 export type WorkspaceBrowserTool = 'plans' | 'shotmaker';
 export type WorkspaceBrowserProject = {
@@ -12,9 +13,9 @@ export type WorkspaceBrowserFolder = {
 };
 export type WorkspaceBrowserFile = {
   id: string; title: string; tool: string; revision: number; versionId: string;
-  folderId: string; modifiedAt: string; canEdit: boolean;
+  folderId: string; modifiedAt: string; canEdit: boolean; canDelete?: boolean;
 };
-/** Identity token only; source/manifest/asset bytes and CAS bindings live in a WeakMap. */
+/** Identity token only; source/manifest/asset bytes and CAS bindings stay private. */
 export type WorkspaceBrowserReceipt = Readonly<{readonly kind: 'workspace-browser-receipt'}>;
 export type WorkspaceBrowserOpen = {
   tool: WorkspaceBrowserTool; bytes: Uint8Array; receipt: WorkspaceBrowserReceipt;
@@ -26,6 +27,16 @@ export type WorkspaceBrowserListing = {
   project: WorkspaceBrowserProject; folders: WorkspaceBrowserFolder[];
   files: WorkspaceBrowserFile[]; nextCursor: string | null;
 };
+/** Only confirmed deletion metadata may be kept in the existing account-bound
+ * form-draft store. Never persist original bytes, auth or signed provider tokens. */
+export type WorkspaceBrowserDeleteRecovery = {
+  confirmation: TeamFilePurgeConfirmation; purgeId: string | null;
+};
+export type WorkspaceBrowserDeletePreview = {
+  kind: 'project' | 'file'; name: string; files: number; folders: number;
+  versions: number; bytes: number; confirmation: TeamFilePurgeConfirmation;
+};
+export type WorkspaceBrowserDeleteStatus = {id: string; state: TeamFilePurgeState};
 export type WorkspaceBrowserClient = {
   access(): Promise<void>;
   listProjects(scope: WorkspaceBrowserScope, teamId?: string): Promise<WorkspaceBrowserProject[]>;
@@ -39,6 +50,11 @@ export type WorkspaceBrowserClient = {
   validate(tool: WorkspaceBrowserTool, bytes: Uint8Array): Promise<void>;
   create(project: WorkspaceBrowserProject, folder: WorkspaceBrowserFolder, bytes: Uint8Array, options?: {resume?: boolean}): Promise<WorkspaceBrowserOpen>;
   save(receipt: WorkspaceBrowserReceipt, bytes: Uint8Array, options?: {resume?: boolean}): Promise<WorkspaceBrowserOpen>;
+  previewDelete(project: WorkspaceBrowserProject, file?: WorkspaceBrowserFile): Promise<WorkspaceBrowserDeletePreview>;
+  /** Only after the user's explicit confirmation of this fresh preview. */
+  confirmDelete(preview: WorkspaceBrowserDeletePreview): Promise<WorkspaceBrowserDeleteStatus>;
+  /** Read-only recovery by original id/key; never replays a deletion. */
+  deleteStatus(recovery: WorkspaceBrowserDeleteRecovery): Promise<WorkspaceBrowserDeleteStatus>;
   /** Makes outstanding replies unusable and forgets in-memory private document state. */
   dispose(): void;
 };
