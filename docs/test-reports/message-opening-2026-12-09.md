@@ -1,6 +1,6 @@
 # Postfach nach Sitzungswechsel · 9. Dezember 2026
 
-Status: Korrektur implementiert und vollständig lokal geprüft. Markus hat den Livegang ausdrücklich freigegeben; tatsächlicher Veröffentlichungsbeleg folgt separat.
+Status: **veröffentlicht** als `fe1579c8`, Deployment `dpl_85aooGwWPPai56WbnGu4bKNb3fav`; lokale und anonyme Live-Prüfung abgeschlossen.
 
 ## Anlass und Befund
 
@@ -44,3 +44,13 @@ Die zusätzliche tatsächliche Chromium-Konfiguration bei 320×560px besteht den
 Der erste vollständige lokale Bau fand drei TypeScriptfehler am impliziten `this` der neu benannten Historymethoden. Ausschließlich `this: History` ergänzt; vor/nach erzeugtes JavaScript bytegleich (`type-correction.safe.json`). Alle 295 Fachfälle und 35 Browserkonfigurationen bleiben damit an denselben Laufzeitcode gebunden; sieben Lebenszyklusfälle und ESLint zusätzlich am finalen Quelltext geprüft. Erster Bau unter `build-first/` erhalten; abschließender vollständiger Bau separat.
 
 Abschließender vollständiger lokaler Next-/TypeScript-Bau **Exit 0**, 126.705 Sekunden, 3436 unveränderte Eingaben (`build-result.json`). Lokale statische Datengewinnung meldet fehlende Supabase-Konfiguration; daraus wird keine Inhalts-/Live-Abnahme abgeleitet. 17 Kataloge mit 12.900 Schlüsseln bestanden.
+
+## Postfach nach Sitzungswechsel · 9. Dezember 2026 · veröffentlicht
+
+Nach Markus’ ausdrücklichem „Ja, jetzt live stellen“ veröffentlicht: Runtime `fe1579c8` / Deployment `dpl_85aooGwWPPai56WbnGu4bKNb3fav`, Abschluss 11:49:13 UTC. Nachgestellter Fehler: nach Sitzungswechsel änderte der Chatklick nur die URL, ohne den Gesprächsverlauf zu laden. Der Entwurfsschutz erhält jetzt die bestehende Routerintegration und reicht Aufrufe aus ausgebauten Guards unverändert durch. Kontoisolation, tatsächliches Zurück, Entwürfe und die neue Gruppennavigation bleiben erhalten.
+
+295 Fachfälle, 35 tatsächliche Chromium-Konfigurationen über 17 Sprachen, 22 Designfälle und ESLint bestanden. Abschließender vollständiger lokaler Next-/TypeScript-Bau Exit 0/126,705 Sekunden; regulärer gehosteter Produktionsbau Exit 0/120,929 Sekunden. Alle 3436 Eingaben und 42 Umgebungsmetadaten unverändert. 18 Live-HTTP-Fälle, ausgelieferter korrigierter Historyguard und vier anonyme Chromium-Konfigurationen bei 393/1280px auf beiden .co-Einstiegen ohne Seiten-/Konsolenfehler bestanden. Erste Typ-, Testloader-/Fixture- und zu breite Live-E-Mail-Selektorfehler separat erhalten; kein zweiter Deploy.
+
+Keine Migration, Kundenmail, echte Testnachricht, Rechte-/Kundendatenänderung oder native Installation. Svens Konto lesend als vorhanden/nicht gesperrt mit zwei Supportgesprächen bestätigt, keine Nachrichtentexte gelesen. Echte angemeldete Live-Bedienung/Svens MacBook, WebKit und physische Geräte separat; .de nur Provider-READY-Metadatum. PostHog weiterhin ohne `action:read`, keine neue Erfassung, täglicher Agent aus. [Prüfbericht](message-opening-2026-12-09.md). Beleg: `/srv/cinegenius/handoffs/20261209-message-opening/production/receipt.safe.json`.
+
+Frische Produktionsbelege: `production/deploy-exit.safe.json`, `after.safe.json`, `http.safe.json`, `assets.safe.json` und `live-browser.safe.json`. Der erste Live-Harness fand sowohl Anmelde- als auch Newsletter-E-Mail-Feld; ausschließlich den Selektor auf `#sign-in-email` begrenzt. Alle vier Abläufe danach bestanden; Produkt und Deployment unverändert. Die tatsächliche angemeldete Kommunikation ist in den lokalen Komponenten-/API-/SQL-Fixtures geprüft, nicht als echte Kundenkommunikation ausgeführt.
