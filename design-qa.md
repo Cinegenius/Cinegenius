@@ -1,3 +1,7 @@
+## Gruppierte Navigation · Live-Nachprüfung 9. Dezember 2026
+
+Acht anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bei 320/393/1280/1920px bestanden. Desktopgruppen, mobiles Akkordeon, Bereichssuche, echte Rückwege und eine bedienbare untere Leiste geprüft; keine Seiten-/Konsolenfehler. Screenshots und Ergebnisse unter `/srv/cinegenius/handoffs/20261209-grouped-navigation/production/`. Erster Hydrierungs-Wartefehler des Harness separat erhalten, Produkt unverändert. Safari/physische Geräte separat offen. Runtime `70742da8`.
+
 ## Gruppierte Website-Navigation · 9. Dezember 2026 · lokal
 
 final result: passed
