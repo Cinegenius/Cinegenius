@@ -1,0 +1,119 @@
+{
+  "document" : {
+    "createdAt" : 721692800,
+    "documentDetails" : {
+      "author" : "",
+      "eventDate" : "",
+      "eventTime" : "",
+      "locationName" : "",
+      "notes" : ""
+    },
+    "editorState" : {
+      "mapReference" : {
+        "center" : {
+          "x" : 7,
+          "z" : -3
+        },
+        "heightMetres" : 40,
+        "hidden" : false,
+        "latitude" : 0,
+        "longitude" : 0,
+        "opacity" : 0.34999999999999998,
+        "projection" : "web-mercator-local-v1",
+        "rotation" : 37,
+        "version" : 1,
+        "widthMetres" : 60
+      },
+      "rooms" : [
+        {
+          "id" : "D7370000-0000-4000-8000-000000000020",
+          "kind" : "indoor",
+          "name" : "Separate metric rectangle",
+          "points" : [
+            {
+              "x" : -8,
+              "z" : -5
+            },
+            {
+              "x" : -2,
+              "z" : -5
+            },
+            {
+              "x" : -2,
+              "z" : -1
+            },
+            {
+              "x" : -8,
+              "z" : -1
+            }
+          ],
+          "version" : 1
+        }
+      ],
+      "shots" : [
+
+      ],
+      "sketchGroup" : {
+        "id" : "D7370000-0000-4000-8000-00000000001E",
+        "rooms" : [
+          {
+            "id" : "D7370000-0000-4000-8000-00000000001F",
+            "kind" : "indoor",
+            "name" : "Synthetic raw rectangle",
+            "points" : [
+              {
+                "x" : 0,
+                "z" : 0
+              },
+              {
+                "x" : 100,
+                "z" : 0
+              },
+              {
+                "x" : 100,
+                "z" : 60
+              },
+              {
+                "x" : 0,
+                "z" : 60
+              }
+            ]
+          }
+        ],
+        "version" : 1
+      },
+      "templates" : [
+
+      ]
+    },
+    "id" : "D7370000-0000-4000-8000-000000000066",
+    "localProject" : "Synthetic native37 map fixtures",
+    "locationType" : "unspecified",
+    "name" : "Synthetic map plus raw sketch",
+    "objects" : [
+
+    ],
+    "plan" : {
+      "segments" : [
+
+      ],
+      "source" : "manual"
+    },
+    "requiredFeatures" : [
+      "unscaled-room-group-v1",
+      "rooms-v1",
+      "floorplan-map-reference-v1"
+    ],
+    "revision" : 0,
+    "rotationDegrees" : 0,
+    "schemaVersion" : 6
+  },
+  "format" : "cinegenius.floorplan",
+  "requiredFeatures" : [
+    "floorplan-map-reference-v1",
+    "floorplan-v1",
+    "rooms-v1",
+    "unscaled-room-group-v1"
+  ],
+  "version" : 1
+}

@@ -1,0 +1,60 @@
+{
+  "document" : {
+    "createdAt" : 721692800,
+    "documentDetails" : {
+      "author" : "",
+      "eventDate" : "",
+      "eventTime" : "",
+      "locationName" : "",
+      "notes" : ""
+    },
+    "editorState" : {
+      "mapReference" : {
+        "center" : {
+          "x" : 7,
+          "z" : -3
+        },
+        "heightMetres" : 40,
+        "hidden" : false,
+        "latitude" : 0,
+        "longitude" : 0,
+        "opacity" : 0.34999999999999998,
+        "projection" : "web-mercator-local-v1",
+        "rotation" : 37,
+        "version" : 2,
+        "widthMetres" : 60
+      },
+      "shots" : [
+
+      ],
+      "templates" : [
+
+      ]
+    },
+    "id" : "D7370000-0000-4000-8000-000000000064",
+    "localProject" : "Synthetic native37 map fixtures",
+    "locationType" : "unspecified",
+    "name" : "Synthetic map only",
+    "objects" : [
+
+    ],
+    "plan" : {
+      "segments" : [
+
+      ],
+      "source" : "manual"
+    },
+    "requiredFeatures" : [
+      "floorplan-map-reference-v1"
+    ],
+    "revision" : 0,
+    "rotationDegrees" : 0,
+    "schemaVersion" : 5
+  },
+  "format" : "cinegenius.floorplan",
+  "requiredFeatures" : [
+    "floorplan-map-reference-v1",
+    "floorplan-v1"
+  ],
+  "version" : 1
+}

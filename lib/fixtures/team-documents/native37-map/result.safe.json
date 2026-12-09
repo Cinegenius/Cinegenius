@@ -1,0 +1,375 @@
+{
+  "actualShotCreatedAt" : "native initializer generation time; bytes are immutable per run, not a predetermined hash",
+  "appleMapTiles" : false,
+  "countercaseAcceptedCount" : 0,
+  "countercaseCount" : 21,
+  "fixtureGeometry" : "synthetic equatorial map at0,0; no user location",
+  "fixtureImage" : "internally generated synthetic RGBA2x2 PNG; not map/provider imagery",
+  "generatedAtUTC" : "2026-12-09T23:04:25Z",
+  "networkCalls" : 0,
+  "observations" : [
+    {
+      "accepted" : true,
+      "baseIDs" : [
+
+      ],
+      "calibrationFactor" : null,
+      "category" : "native-encoded-positive",
+      "importedPortableAccepted" : true,
+      "kind" : "floorplan",
+      "mapPreservedOnNativeImport" : true,
+      "path" : "valid/map-plan.cgplan",
+      "requiredFeatures" : [
+        "floorplan-map-reference-v1",
+        "floorplan-v1"
+      ],
+      "requiresNegotiation" : true,
+      "sensorReaderCalls" : 0,
+      "sketchPreservedOnNativeImport" : true,
+      "sourceID" : "D7370000-0000-4000-8000-000000000064",
+      "templatesPreservedOnNativeImport" : true,
+      "title" : "Synthetic map only"
+    },
+    {
+      "accepted" : true,
+      "baseIDs" : [
+
+      ],
+      "calibrationFactor" : null,
+      "category" : "native-encoded-positive",
+      "importedPortableAccepted" : true,
+      "kind" : "floorplan",
+      "mapPreservedOnNativeImport" : true,
+      "path" : "valid/map-plan-raw-sketch.cgplan",
+      "requiredFeatures" : [
+        "floorplan-map-reference-v1",
+        "floorplan-v1",
+        "rooms-v1",
+        "unscaled-room-group-v1"
+      ],
+      "requiresNegotiation" : true,
+      "sensorReaderCalls" : 0,
+      "sketchPreservedOnNativeImport" : true,
+      "sourceID" : "D7370000-0000-4000-8000-000000000066",
+      "templatesPreservedOnNativeImport" : true,
+      "title" : "Synthetic map plus raw sketch"
+    },
+    {
+      "accepted" : true,
+      "baseIDs" : [
+
+      ],
+      "calibrationFactor" : 0.050000000000000003,
+      "category" : "native-encoded-positive",
+      "importedPortableAccepted" : true,
+      "kind" : "floorplan",
+      "mapPreservedOnNativeImport" : true,
+      "path" : "valid/map-plan-calibrated-sketch.cgplan",
+      "requiredFeatures" : [
+        "floorplan-map-reference-v1",
+        "floorplan-v1",
+        "rooms-v1",
+        "unscaled-room-group-v1"
+      ],
+      "requiresNegotiation" : true,
+      "sensorReaderCalls" : 0,
+      "sketchPreservedOnNativeImport" : true,
+      "sourceID" : "D7370000-0000-4000-8000-000000000067",
+      "templatesPreservedOnNativeImport" : true,
+      "title" : "Synthetic map plus calibrated sketch"
+    },
+    {
+      "accepted" : true,
+      "baseIDs" : [
+
+      ],
+      "calibrationFactor" : null,
+      "category" : "native-encoded-positive",
+      "importedPortableAccepted" : true,
+      "kind" : "floorplan",
+      "mapPreservedOnNativeImport" : true,
+      "path" : "valid/map-plan-raw-image.cgplan",
+      "requiredFeatures" : [
+        "floorplan-map-reference-v1",
+        "floorplan-v1",
+        "rooms-v1",
+        "unscaled-room-group-v1"
+      ],
+      "requiresNegotiation" : true,
+      "sensorReaderCalls" : 0,
+      "sketchPreservedOnNativeImport" : true,
+      "sourceID" : "D7370000-0000-4000-8000-000000000068",
+      "templatesPreservedOnNativeImport" : true,
+      "title" : "Synthetic map raw sketch and original image"
+    },
+    {
+      "accepted" : true,
+      "baseIDs" : [
+
+      ],
+      "calibrationFactor" : 0.050000000000000003,
+      "category" : "native-encoded-positive",
+      "importedPortableAccepted" : true,
+      "kind" : "floorplan",
+      "mapPreservedOnNativeImport" : true,
+      "path" : "valid/map-plan-calibrated-image.cgplan",
+      "requiredFeatures" : [
+        "floorplan-map-reference-v1",
+        "floorplan-v1",
+        "rooms-v1",
+        "unscaled-room-group-v1"
+      ],
+      "requiresNegotiation" : true,
+      "sensorReaderCalls" : 0,
+      "sketchPreservedOnNativeImport" : true,
+      "sourceID" : "D7370000-0000-4000-8000-000000000069",
+      "templatesPreservedOnNativeImport" : true,
+      "title" : "Synthetic map calibrated sketch and image"
+    },
+    {
+      "accepted" : true,
+      "baseIDs" : [
+        "D7370000-0000-4000-8000-000000000064",
+        "D7370000-0000-4000-8000-000000000065"
+      ],
+      "category" : "native-encoded-positive",
+      "importedPortableAccepted" : true,
+      "kind" : "shotmaker",
+      "mapBaseSelected" : true,
+      "mapPreservedInAllNativeImportedBases" : true,
+      "path" : "valid/map-shot-selected.cgshot",
+      "requiredFeatures" : [
+        "floorplan-map-reference-v1",
+        "floorplan-v1",
+        "shotmaker-v1"
+      ],
+      "requiresNegotiation" : true,
+      "retainedMapBasisCount" : 1,
+      "sensorReaderCalls" : 0,
+      "sourceID" : "D7370000-0000-4000-8000-0000000000C8",
+      "title" : "Synthetic selected map basis"
+    },
+    {
+      "accepted" : true,
+      "baseIDs" : [
+        "D7370000-0000-4000-8000-000000000064",
+        "D7370000-0000-4000-8000-000000000065"
+      ],
+      "category" : "native-encoded-positive",
+      "importedPortableAccepted" : true,
+      "kind" : "shotmaker",
+      "mapBaseSelected" : false,
+      "mapPreservedInAllNativeImportedBases" : true,
+      "path" : "valid/map-shot-unused.cgshot",
+      "requiredFeatures" : [
+        "floorplan-map-reference-v1",
+        "floorplan-v1",
+        "shotmaker-v1"
+      ],
+      "requiresNegotiation" : true,
+      "retainedMapBasisCount" : 1,
+      "sensorReaderCalls" : 0,
+      "sourceID" : "D7370000-0000-4000-8000-0000000000C9",
+      "title" : "Synthetic unused map basis"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-unknown-key.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference exact closed key set"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-required-key-missing.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference requires all ten keys"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "DecodingError.valueNotFound: Expected value of type Dictionary<String, Any>. Path: editorState.mapReference. Debug description: Cannot get keyed decoding container -- found null value instead",
+      "path" : "negative/map-explicit-null.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanEditorState present mapReference decodes nonoptional value"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-version-two.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference version==1"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "DecodingError.dataCorrupted: Data was corrupted. Path: editorState.mapReference.projection. Debug description: Cannot initialize Projection from invalid String value synthetic-unknown-v2",
+      "path" : "negative/map-projection-unknown.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference closed Projection enum"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-latitude-outside.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference latitude -85...85"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-longitude-upper-bound.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference longitude upper endpoint excluded"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-width-below-minimum.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference width minimum0.05"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-height-above-maximum.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference height maximum2000"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-opacity-above-one.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference opacity0...1"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-rotation-upper-bound.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference rotation upper endpoint excluded"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-crop-crosses-latitude-limit.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "Entire projected crop must stay inside +/-85, not centre alone"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-center-unknown-key.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "PlanMapReference center exact x/z keys"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-missing-inner-feature.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "SavedFloorPlan content-derived map feature"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-missing-outer-feature.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "Portable exact feature union"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-extra-outer-feature.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "Portable exact feature union rejects surplus"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-inner-feature-order.cgplan",
+      "sourcePortablePath" : "valid/map-plan-raw-sketch.cgplan",
+      "sourcePortableSHA256" : "f860830bd6cdb5569461091d73a98f0aaad725e38003934663b77bfecdd2b5ce",
+      "sourcePredicateUnderObservation" : "Portable canonical native roundtrip retains native inner feature order"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-outer-feature-order.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "Portable outer feature array strictly sorted and unique"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-future-floor-schema.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "SavedFloorPlan supported schema1...6"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-future-envelope-version.cgplan",
+      "sourcePortablePath" : "valid/map-plan.cgplan",
+      "sourcePortableSHA256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15",
+      "sourcePredicateUnderObservation" : "TeamWorkDocument envelope version1"
+    },
+    {
+      "accepted" : false,
+      "category" : "native-original-mutated-countercase",
+      "error" : "invalidArchive",
+      "path" : "negative/map-invalid-unused-basis.cgshot",
+      "sourcePortablePath" : "valid/map-shot-unused.cgshot",
+      "sourcePortableSHA256" : "373d3bc5eaba1a895d026be5b833c32b3dbfc5f52fb19f8e82dc440f2ef0e241",
+      "sourcePredicateUnderObservation" : "Actual portable decoder validates every basis, including unused map basis"
+    }
+  ],
+  "positiveAcceptedCount" : 7,
+  "positiveCount" : 7,
+  "providerCalls" : 0,
+  "realAccount" : false,
+  "sensorCapture" : false,
+  "source" : "Unchanged actual RoomScannerCore TeamWorkDocumentCodec encode/inspect/import; JSON mutations only for countercases",
+  "status" : "ACTUAL_NATIVE_ENCODER_DECODER_OBSERVATIONS_RECORDED_REVIEW_REQUIRED",
+  "templateOriginalValidationCompiled" : true,
+  "ui" : false,
+  "version" : 1
+}

@@ -1,0 +1,46 @@
+{
+  "document" : {
+    "createdAt" : 721692800,
+    "documentDetails" : {
+      "author" : "",
+      "eventDate" : "",
+      "eventTime" : "",
+      "locationName" : "",
+      "notes" : ""
+    },
+    "editorState" : {
+      "mapReference" : null,
+      "shots" : [
+
+      ],
+      "templates" : [
+
+      ]
+    },
+    "id" : "D7370000-0000-4000-8000-000000000064",
+    "localProject" : "Synthetic native37 map fixtures",
+    "locationType" : "unspecified",
+    "name" : "Synthetic map only",
+    "objects" : [
+
+    ],
+    "plan" : {
+      "segments" : [
+
+      ],
+      "source" : "manual"
+    },
+    "requiredFeatures" : [
+      "floorplan-map-reference-v1"
+    ],
+    "revision" : 0,
+    "rotationDegrees" : 0,
+    "schemaVersion" : 5
+  },
+  "format" : "cinegenius.floorplan",
+  "requiredFeatures" : [
+    "floorplan-map-reference-v1",
+    "floorplan-v1"
+  ],
+  "version" : 1
+}

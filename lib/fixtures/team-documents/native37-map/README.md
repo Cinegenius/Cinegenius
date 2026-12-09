@@ -1,0 +1,3 @@
+Synthetic geometry and images only. These are byte-identical outputs and deliberate countercases from the actual native37 RoomScannerCore compiler/encoder/decoder. No customer file, map tile, provider call or device interaction.
+
+Original archive: native37-map-fixtures-handoff-r1.tar.gz, SHA256 e7960913450aa2bf9776fdb754ebcb4691a62783f69496c9e5ee1d70e342b378 (366560 bytes). Full 88-file original compilation, source bindings and observations are retained under /srv/cinegenius/handoffs/20261209-browser-workspace-connection/native37-map-fixtures/. Manifest SHA256 184456e2f3d932b99c6646848bb67d07ea6ff2d3e79d5e0fea5ed0868930d414. Server tests compare every unchanged observed acceptance/rejection and each retained fixture hash.

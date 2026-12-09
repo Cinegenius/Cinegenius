@@ -1,0 +1,153 @@
+{
+  "files" : {
+    "assets/synthetic-checker-2x2.png" : {
+      "bytes" : 86,
+      "sha256" : "cba4ad9fe0dc3a36d16d29b987cc5e52109fba7bd481dd92c5b56a90e53faae3"
+    },
+    "native/map-plan-calibrated-image.cgplan.saved-floor.json" : {
+      "bytes" : 1755,
+      "sha256" : "628eb5c979b176c6eb267a136a0b1bf88fac5d5c0165a3706f6309b2fe9d2410"
+    },
+    "native/map-plan-calibrated-sketch.cgplan.saved-floor.json" : {
+      "bytes" : 1291,
+      "sha256" : "21bba1abf926df2b67e6ace5d546225afd476040d9caf9bf69bc31cb35baf29b"
+    },
+    "native/map-plan-raw-image.cgplan.saved-floor.json" : {
+      "bytes" : 1577,
+      "sha256" : "b0f9fdb86dcecc76643a0e56533b153fa178e2cd1462da49c812fccb66d6a599"
+    },
+    "native/map-plan-raw-sketch.cgplan.saved-floor.json" : {
+      "bytes" : 1184,
+      "sha256" : "1de48fc495a335202995b34d6206a68f0db9fb3848b458dee4c161ebcc835a97"
+    },
+    "native/map-plan.cgplan.saved-floor.json" : {
+      "bytes" : 693,
+      "sha256" : "00b359b565e180fa3c7bfb30ce2306b5f9622eb9dd3844d65ba00c8f57ee0c41"
+    },
+    "native/map-shot-selected.cgshot.shotmaker-document.json" : {
+      "bytes" : 1833,
+      "sha256" : "8fcef9b6b1fd1c2d748800db6093c1eca9c88c95743481150d99dc67b442edf0"
+    },
+    "native/map-shot-unused.cgshot.shotmaker-document.json" : {
+      "bytes" : 1853,
+      "sha256" : "8ae60e5aa2a856012452b71d88f4085bba59d1587350f60fcb785e929f8d0764"
+    },
+    "negative/map-center-unknown-key.cgplan" : {
+      "bytes" : 1240,
+      "sha256" : "3ade4bdf5b9526a1ee7264e926f8644f573bcab0bd6bae15200a551de0cca3f7"
+    },
+    "negative/map-crop-crosses-latitude-limit.cgplan" : {
+      "bytes" : 1222,
+      "sha256" : "13d5ea87549474ac9ccdce871c38a68dac2f70ec2eaafdba15b8a2d96ad9439e"
+    },
+    "negative/map-explicit-null.cgplan" : {
+      "bytes" : 878,
+      "sha256" : "42f2004c273b31f704e6df3f446d7063e57d711bfaef8cdd2b3c58ce3c15d21c"
+    },
+    "negative/map-extra-outer-feature.cgplan" : {
+      "bytes" : 1249,
+      "sha256" : "8b6837e1e89e9e22535be5fe55c2603c16f35bc0e9241d3ee2900b54e99e9340"
+    },
+    "negative/map-future-envelope-version.cgplan" : {
+      "bytes" : 1221,
+      "sha256" : "6c94ed9007fc98a885647bcbe16ddc6902eadd5debc2e492a0788c95c757effa"
+    },
+    "negative/map-future-floor-schema.cgplan" : {
+      "bytes" : 1221,
+      "sha256" : "271db0a285e185f0f8c307823c477787524ce1b70e43cedc4d698e1dae3aab85"
+    },
+    "negative/map-height-above-maximum.cgplan" : {
+      "bytes" : 1226,
+      "sha256" : "e1a9bb5522353780dbb468146e4d01d81c5dfae8f8072967371e77f0fa5cfb84"
+    },
+    "negative/map-inner-feature-order.cgplan" : {
+      "bytes" : 2547,
+      "sha256" : "d084134d4eb637cf25a78d08540d22957c1a7b94f927816ed7475315703cb0da"
+    },
+    "negative/map-invalid-unused-basis.cgshot" : {
+      "bytes" : 3273,
+      "sha256" : "b755e27cafac1403d3cc4119cb1a0a4db44d4b391117e109dd81d1b9c8faf2b9"
+    },
+    "negative/map-latitude-outside.cgplan" : {
+      "bytes" : 1238,
+      "sha256" : "de726a7f524e7b982e48908f3a841ea9e553acde3a0e44ff3055aa1a8c5b3d4c"
+    },
+    "negative/map-longitude-upper-bound.cgplan" : {
+      "bytes" : 1223,
+      "sha256" : "aac7cc593a350e7d7652865980ebead29f44f9169cfe1483f7428511afbcd3b1"
+    },
+    "negative/map-missing-inner-feature.cgplan" : {
+      "bytes" : 1187,
+      "sha256" : "5c666beb2d181a8a25329c58c3a99b1df672810ee4290f622e3e7f943919631b"
+    },
+    "negative/map-missing-outer-feature.cgplan" : {
+      "bytes" : 1187,
+      "sha256" : "b70e72652092421e4254848cd370ce6b8751f784bb12d2f7864a4409dba34ee7"
+    },
+    "negative/map-opacity-above-one.cgplan" : {
+      "bytes" : 1206,
+      "sha256" : "d6f44a075a9eec1a1f7a62f3543fc6924c24383c02af942602c6abb37ee6577a"
+    },
+    "negative/map-outer-feature-order.cgplan" : {
+      "bytes" : 1221,
+      "sha256" : "42a4d3acccc7ae3803e502894648c1475aa78bd3f6d068727c6e942f69fb83da"
+    },
+    "negative/map-projection-unknown.cgplan" : {
+      "bytes" : 1220,
+      "sha256" : "10edcce3981fe1c420d0ab1b0877210543aff34018df379fd93f2bf713c1d687"
+    },
+    "negative/map-required-key-missing.cgplan" : {
+      "bytes" : 1195,
+      "sha256" : "93be3dd3f3bca51a4bf790530f65c100bcc40b9ff28eef81988e41d623b27898"
+    },
+    "negative/map-rotation-upper-bound.cgplan" : {
+      "bytes" : 1222,
+      "sha256" : "f8a7efac415b5251ea006b1599b077be4ec11372cb108cfb9ea5f9fe90f5088a"
+    },
+    "negative/map-unknown-key.cgplan" : {
+      "bytes" : 1266,
+      "sha256" : "5724fdc4be792edaaa640d117f9fb4fa2aab8deb75d87ea81c8aa1ed9cf59f62"
+    },
+    "negative/map-version-two.cgplan" : {
+      "bytes" : 1221,
+      "sha256" : "d06498eb5e0512524b55e2d79fbe82267211015e646ec55aa8a2fd8d653674ef"
+    },
+    "negative/map-width-below-minimum.cgplan" : {
+      "bytes" : 1239,
+      "sha256" : "2bfae098b7d72607ad87b471bf3a07110994c6e61e982ff2e62623fa56f424f4"
+    },
+    "result.safe.json" : {
+      "bytes" : 15440,
+      "sha256" : "fd2e95e5eb15bc2cfc31d009f3aeab3db65f9c0d3eea1d1ddb6f784311eca1c8"
+    },
+    "valid/map-plan-calibrated-image.cgplan" : {
+      "bytes" : 1908,
+      "sha256" : "3e6afdd0c86070e0c18168dc67d85d3401389a85decebb94624f704a3efaffa8"
+    },
+    "valid/map-plan-calibrated-sketch.cgplan" : {
+      "bytes" : 1444,
+      "sha256" : "9ec164fbf75cbe20a874d4a966496e3afc6637d895709e40769f1c33319d29b4"
+    },
+    "valid/map-plan-raw-image.cgplan" : {
+      "bytes" : 1714,
+      "sha256" : "bff7052a2a0d99827bf4264599398549c553a1eeb8ddeebe53b6912f49beaa09"
+    },
+    "valid/map-plan-raw-sketch.cgplan" : {
+      "bytes" : 1321,
+      "sha256" : "f860830bd6cdb5569461091d73a98f0aaad725e38003934663b77bfecdd2b5ce"
+    },
+    "valid/map-plan.cgplan" : {
+      "bytes" : 794,
+      "sha256" : "db566101d1780fcef2efc178cca898be7320a9e3a1ee93b45e2720fed7289d15"
+    },
+    "valid/map-shot-selected.cgshot" : {
+      "bytes" : 1826,
+      "sha256" : "6e1d33a1f8c9ec090493020e723b1dd03f7f96dcfc9b17072381843c031ed71c"
+    },
+    "valid/map-shot-unused.cgshot" : {
+      "bytes" : 1849,
+      "sha256" : "373d3bc5eaba1a895d026be5b833c32b3dbfc5f52fb19f8e82dc440f2ef0e241"
+    }
+  },
+  "version" : 1
+}

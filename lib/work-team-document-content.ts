@@ -174,8 +174,18 @@ const template=shape({id:uuid,name:text(200,1),originalData:value=>{data(value,1
  const optional=[v.calibrationStart,v.calibrationEnd,v.knownLength];requireValue(optional.every(absent)||optional.every(x=>!absent(x)));
  if(!absent(v.knownLength)){const a=v.calibrationStart as Point,b=v.calibrationEnd as Point;requireValue(distance(a,b)>0.0001&&Math.abs(Number(v.displayWidth)*Math.hypot(b.x-a.x,(b.z-a.z)*Number(v.pixelHeight)/Number(v.pixelWidth))-Number(v.knownLength))<0.00001);}
 });
+// Native37 PlanMapReference: selected geometry only, never provider tiles/URLs.
+const mapReferenceFeature='floorplan-map-reference-v1';
+const projectedY=(latitude:number)=>0.5-Math.log(Math.tan(Math.PI/4+latitude*Math.PI/360))/(2*Math.PI);
+const mapReference=shape({version:choice([1]),projection:choice(['web-mercator-local-v1']),latitude:num(-85,85),longitude:num(-180,180),widthMetres:num(0.05,1000),heightMetres:num(0.05,2000),center:point,rotation:angle,opacity:num(0,1),hidden:bool},v=>{
+ requireValue(v.longitude!==180);
+ const center=v.center as Point,width=Number(v.widthMetres),height=Number(v.heightMetres),angle=Number(v.rotation)*Math.PI/180;
+ for(const [x,z] of [[-width/2,-height/2],[width/2,-height/2],[width/2,height/2],[-width/2,height/2]])point({x:center.x+x*Math.cos(angle)-z*Math.sin(angle),z:center.z+x*Math.sin(angle)+z*Math.cos(angle)});
+ const metresPerWorld=2*Math.PI*6378137*Math.cos(Number(v.latitude)*Math.PI/180),y=projectedY(Number(v.latitude)),h=height/metresPerWorld,epsilon=64*Number.EPSILON;
+ requireValue(Number.isFinite(y)&&Number.isFinite(width/metresPerWorld)&&Number.isFinite(h)&&y-h/2>=projectedY(85)-epsilon&&y+h/2<=projectedY(-85)+epsilon);
+});
 const planShot=shape({id:uuid,cameraObjectID:uuid,title:text(100,1),note:text(500),listID:maybe(uuid)});
-const editor=shape({templates:list(template,2),sun:maybe(sun),trueNorthDegrees:maybe(angle),shots:list(planShot,200),shotLists:maybe(list(shape({id:uuid,title:text(100,1,true)}),50)),rooms:maybe(list(room,50)),sketchGroup:maybe(sketchGroup)},v=>{
+const editor=shape({templates:list(template,2),mapReference:optional(mapReference),sun:maybe(sun),trueNorthDegrees:maybe(angle),shots:list(planShot,200),shotLists:maybe(list(shape({id:uuid,title:text(100,1,true)}),50)),rooms:maybe(list(room,50)),sketchGroup:maybe(sketchGroup)},v=>{
  const templates=rows(v.templates),shots=rows(v.shots),lists=rows(v.shotLists),roomsInPlan=rows(v.rooms),group=absent(v.sketchGroup)?null:row(v.sketchGroup);
  unique(templates);unique(shots);const listIDs=unique(lists),roomIDs=unique(roomsInPlan);requireValue(templates.reduce((sum,t)=>sum+data(t.originalData,12_000_000).length,0)<=12_000_000);
  requireValue(shots.every(s=>!listIDs.has(id(s.id))&&(absent(s.listID)||listIDs.has(id(s.listID)))));
@@ -223,7 +233,7 @@ const hasCameraBody=(settings:unknown)=>!absent(settings)&&row(settings).body!==
 const objectHasCameraBody=(object:Row)=>!absent(object.filmEquipment)&&hasCameraBody(row(object.filmEquipment).camera);
 // SavedFloorPlan.portableFloor rebuilds this exact native order. The outer
 // portable feature union is separately sorted; accepting a set here is lossy.
-const floorFeatures=[sketchOpeningFeature,environmentFeature,TEAM_PHOTOMETRY_FEATURE,'floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
+const floorFeatures=[mapReferenceFeature,sketchOpeningFeature,environmentFeature,TEAM_PHOTOMETRY_FEATURE,'floor-catalog-v2','cable-color-v1','outdoor-geometry-v1','film-equipment-v1','camera-sensor-v1','film-production-planning-v1','film-stunt-planning-v1','shot-lists-v1','rooms-v1','unscaled-room-group-v1','solar-world-anchor-v1'];
 const baseFeatures={floorplan:'floorplan-v1',shotmaker:'shotmaker-v1'} as const;
 const shotFeatures={profiles:'camera-profiles-v1',simultaneous:'simultaneous-shots-v1',movement:'movement-paths-v1',lighting:'shotmaker-lighting-v1',materials:'shotmaker-lighting-materials-v1',supports:'shotmaker-lighting-supports-v1'} as const;
 
@@ -240,6 +250,7 @@ const savedFloor:Check=shape({schemaVersion:integer(1,6),requiredFeatures:maybe(
  if(Number(v.schemaVersion)>1)requireValue(!absent(v.revision)&&!absent(v.objects));else requireValue(objects.length===0);
  if(!absent(v.capturedRoomData))requireValue(row(v.plan).source==='sensor');
  validateSketchOpenings(objects,group);
+ if(state.mapReference!==undefined)expected.add(mapReferenceFeature);
  if(objects.some(object=>object.sketchOpening!==undefined))expected.add(sketchOpeningFeature);
  if(objects.some(object=>object.environment!==undefined))expected.add(environmentFeature);
  if(objects.some(object=>object.environment!==undefined&&row(object.environment).practical!==undefined&&row(row(row(object.environment).practical).lamp).photometry!==undefined))expected.add(TEAM_PHOTOMETRY_FEATURE);
