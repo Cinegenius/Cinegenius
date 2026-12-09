@@ -1,6 +1,7 @@
 "use client";
+import { directoryLocationItems } from "@/lib/directory-location-items";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
-import { matchesBrowsePlace } from "@/lib/browse-radius";
+import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
 import VerifiedBadge from "@/components/VerifiedBadge";
 
@@ -419,14 +420,15 @@ function CreatorsInner({
   const filterKey = JSON.stringify([query, [...selectedRoles].sort(), sidebarDept, availableOnly, vendorOnly,
     near, cityText, cityFilter, countryFilter, regionFilter, languageFilter, profileTypeFilter, hairFilter, eyeFilter, bodyFilter,
     travelFilter, ageMinFilter, ageMaxFilter, sortKey, mixEpoch]);
-  const map = useDirectoryMap("crew", filterKey, matching, viewMode === "map");
+  const acceptsMapPlace = useMemo(() => (place: object) => matchesBrowseLocation(place, {country: countryFilter, region: regionFilter, city: cityFilter}, near ? {city:near.id,km:near.radius,lat:near.lat,lng:near.lng} : null), [countryFilter, regionFilter, cityFilter, near]);
+  const map = useDirectoryMap("crew", filterKey, matching, viewMode === "map", acceptsMapPlace);
   const filtered = map.rows;
-  const mapItems = useMemo(() => matching.map(creator => ({
+  const mapItems = useMemo(() => matching.flatMap(creator => directoryLocationItems({
     id: creator.id, title: creator.name, city: creator.location,
     subtitle: getDisplayPositions(creator).map(label => taxonomyLabel(label, uiText, creator.occupationForm)).join(" · "),
     href: creator.id.startsWith("listing_") ? `/creators/${encodeURIComponent(creator.id.slice(8))}` : `/profile/${encodeURIComponent(creator.id)}`,
     image: creator.image, verified: creator.verified, focalPoint: creator.focal_point, lat: creator.lat, lng: creator.lng,
-  })), [matching, uiText]);
+  }, creator, locale, acceptsMapPlace)), [matching, uiText, locale, acceptsMapPlace]);
   const resultKey = JSON.stringify([filterKey, viewMode === "map" ? map.bounds : null]);
   const visibleCount = pagination.filterKey === resultKey ? pagination.visibleCount : PAGE_SIZE;
   const setVisibleCount = (next: number | ((value: number) => number)) =>

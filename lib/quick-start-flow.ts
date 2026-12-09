@@ -1,3 +1,4 @@
+import { readLocationSettings, type LocationSettings } from "./profile-locations";
 import {isCareerStage, isLearningStage, type CareerStage} from "./career-stage";
 import { LOCATION_CATEGORIES } from "./location-categories";
 import { isProfilePresentation, normalizeProfilePresentation, type ProfilePresentation } from "./profile-presentation";
@@ -37,6 +38,7 @@ export type QuickStartIntentData = {
   title: string;
   city: string;
   selected_place_city_id?: string;
+  locationSettings?: LocationSettings;
   description: string;
   imageUrl: string;
   price: string;
@@ -62,6 +64,7 @@ export type QuickStartDraft = {
   accountPerson?: ResponsiblePerson;
   personCity: string;
   personPlaceCityId?: string;
+  personLocationSettings?: LocationSettings;
   personCountry: string;
   activeIntent: QuickStartIntent | null;
   talentIntro: string;
@@ -171,6 +174,7 @@ function normalizeIntentData(value: unknown): QuickStartIntentData {
     title: typeof input.title === "string" ? input.title.slice(0, 200) : "",
     city: typeof input.city === "string" ? input.city.slice(0, 320) : "",
     selected_place_city_id: selectedPlaceId(input.selected_place_city_id),
+    ...(input.locationSettings ? { locationSettings: readLocationSettings(input.locationSettings) } : {}),
     description: typeof input.description === "string" ? input.description.slice(0, 3000) : "",
     imageUrl: typeof input.imageUrl === "string" ? input.imageUrl.slice(0, 1200) : "",
     price: typeof input.price === "string" ? input.price.slice(0, 20) : "",
@@ -286,6 +290,7 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
     name: typeof input.name === "string" ? input.name.slice(0, 120) : "",
     personCity: typeof input.personCity === "string" ? input.personCity.slice(0, 320) : "",
     personPlaceCityId: selectedPlaceId(input.personPlaceCityId),
+    ...(input.personLocationSettings ? { personLocationSettings: readLocationSettings(input.personLocationSettings) } : {}),
     personCountry: typeof input.personCountry === "string" ? input.personCountry.slice(0, 100) : "Deutschland",
     activeIntent,
     providerImageUrl: typeof input.providerImageUrl === "string" ? input.providerImageUrl.slice(0, 1200) : "",

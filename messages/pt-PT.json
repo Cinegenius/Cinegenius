@@ -2063,7 +2063,14 @@
     "serviceHint": "Ofereça os seus serviços pessoalmente ou através da sua empresa.",
     "serviceUnit": "Unidade de faturação",
     "serviceOptional": "Detalhes opcionais do serviço",
-    "serviceIncluded": "Serviços incluídos"
+    "serviceIncluded": "Serviços incluídos",
+    "priceBasis": "O preço refere-se a",
+    "priceBasisUnspecified": "Ainda não indicado",
+    "perItem": "Uma unidade",
+    "wholeOffer": "Todas as unidades indicadas em conjunto",
+    "perItemShort": "por unidade",
+    "wholeOfferShort": "total",
+    "quantityHint": "Mantém artigos idênticos num único anúncio. A quantidade indica o teu stock; a disponibilidade para as datas pretendidas é confirmada separadamente."
   },
   "OptionalMedia": {
     "optional": "Opcional",
@@ -15458,5 +15465,28 @@
     "search": "Procurar uma secção",
     "clearSearch": "Limpar pesquisa",
     "noResults": "Nenhuma secção correspondente."
+  },
+  "ProfileLocations": {
+    "title": "Localizações",
+    "companyHint": "A sua empresa aparece uma vez no diretório. As outras filiais e áreas de trabalho podem ser encontradas nos filtros de localização.",
+    "personHint": "Adicione outras bases fixas ou locais onde trabalha. As definições de privacidade aplicam-se a todos os locais.",
+    "primaryLabel": "Nome da sede principal (opcional)",
+    "primaryMap": "Mostrar a sede principal no mapa",
+    "number": "Localização adicional {number}",
+    "kind": "Tipo de localização",
+    "branch": "Filial / escritório",
+    "base": "Outra base fixa",
+    "work_area": "Área de trabalho",
+    "label": "Nome da localização (opcional)",
+    "showMap": "Mostrar no mapa",
+    "areaHint": "Uma área de trabalho aparece nos filtros de localização e não recebe um marcador próprio no mapa.",
+    "confirmPlace": "Confirme o local correto nas sugestões para mostrar um marcador no mapa.",
+    "makePrimary": "Usar como sede principal",
+    "remove": "Remover localização {number}",
+    "removeShort": "Remover",
+    "add": "Adicionar localização",
+    "mapHint": "O mapa mostra os centros das localidades, nunca moradas privadas. As novas localizações adicionais ficam inicialmente ocultas no mapa.",
+    "primary": "Sede principal",
+    "invalid": "Verifique as localizações adicionais: indique cidade e país, confirme os locais e remova duplicados."
   }
 }

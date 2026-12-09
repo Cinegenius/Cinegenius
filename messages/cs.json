@@ -2041,7 +2041,14 @@
     "serviceHint": "Nabídni své služby samostatně nebo prostřednictvím své firmy.",
     "serviceUnit": "Účtovací jednotka",
     "serviceOptional": "Volitelné podrobnosti služby",
-    "serviceIncluded": "Zahrnuté služby"
+    "serviceIncluded": "Zahrnuté služby",
+    "priceBasis": "Cena se vztahuje na",
+    "priceBasisUnspecified": "Zatím neuvedeno",
+    "perItem": "Jeden kus",
+    "wholeOffer": "Všechny uvedené kusy dohromady",
+    "perItemShort": "za kus",
+    "wholeOfferShort": "celkem",
+    "quantityHint": "Stejné položky ponech v jednom inzerátu. Počet uvádí tvé zásoby; dostupnost v požadovaném termínu se potvrzuje samostatně."
   },
   "OptionalMedia": {
     "optional": "Nepovinné",
@@ -15458,5 +15465,28 @@
     "search": "Hledat sekci",
     "clearSearch": "Vymazat hledání",
     "noResults": "Žádná odpovídající sekce."
+  },
+  "ProfileLocations": {
+    "title": "Lokality",
+    "companyHint": "Vaše firma se v seznamu zobrazí jednou. Další pobočky a pracovní oblasti lze najít pomocí filtrů místa.",
+    "personHint": "Přidejte další stálé základny nebo místa, kde pracujete. Nastavení soukromí platí pro všechna místa.",
+    "primaryLabel": "Název hlavního sídla (volitelné)",
+    "primaryMap": "Zobrazit hlavní sídlo na mapě",
+    "number": "Další místo {number}",
+    "kind": "Typ místa",
+    "branch": "Pobočka / kancelář",
+    "base": "Další stálá základna",
+    "work_area": "Pracovní oblast",
+    "label": "Název místa (volitelné)",
+    "showMap": "Zobrazit na mapě",
+    "areaHint": "Pracovní oblast lze vyhledat pomocí filtrů místa a nemá vlastní bod na mapě.",
+    "confirmPlace": "Pro zobrazení bodu na mapě potvrďte správné místo z návrhů.",
+    "makePrimary": "Použít jako hlavní sídlo",
+    "remove": "Odebrat místo {number}",
+    "removeShort": "Odebrat",
+    "add": "Přidat místo",
+    "mapHint": "Mapa zobrazuje centra měst a obcí, nikdy soukromé adresy. Nová další místa jsou na mapě zpočátku skrytá.",
+    "primary": "Hlavní sídlo",
+    "invalid": "Zkontrolujte další místa: zadejte město a zemi, potvrďte místa a odstraňte duplicity."
   }
 }

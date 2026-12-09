@@ -1,4 +1,5 @@
 "use client";
+import ProfileLocations from "@/components/ProfileLocations";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import { formatOfferAmount } from "@/lib/currency";
 
@@ -554,6 +555,7 @@ export default function CompanyDetail({
               </section>
             )}
 
+            <ProfileLocations row={company} />
             <CompanyListings key={company.id} listings={listings} companySlug={company.slug} />
 
             {appsSection}

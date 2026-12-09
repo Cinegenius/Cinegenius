@@ -127,7 +127,7 @@ export function matchesSearchPlace(row: Record<string, unknown>, place: SearchPl
   if (place.radiusKm) {
     if (candidates.length !== 1) return false;
     const center = publicMapPoint({ place_city_id: candidates[0].id, place_country_code: candidates[0].country, place_status: "verified" });
-    const point = publicMapPoint({ ...fields, city: legacy });
+    const point = publicMapPoint({ ...row, ...fields, city: legacy });
     return center.lat !== null && center.lng !== null && withinCrewRadius(point, {
       id: candidates[0].id, name: place.city, lat: center.lat, lng: center.lng, radius: place.radiusKm,
     });

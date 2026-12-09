@@ -2041,7 +2041,14 @@
     "serviceHint": "Biete deine Leistung an – persönlich oder über deine Firma.",
     "serviceUnit": "Abrechnungseinheit",
     "serviceOptional": "Freiwillige Angaben zur Leistung",
-    "serviceIncluded": "Enthaltene Leistungen"
+    "serviceIncluded": "Enthaltene Leistungen",
+    "priceBasis": "Preis bezieht sich auf",
+    "priceBasisUnspecified": "Noch nicht angegeben",
+    "perItem": "Ein Stück",
+    "wholeOffer": "Alle angegebenen Stücke zusammen",
+    "perItemShort": "pro Stück",
+    "wholeOfferShort": "gesamt",
+    "quantityHint": "Gleiche Artikel bleiben in einem Inserat. Die Stückzahl beschreibt deinen Bestand; die Verfügbarkeit zum Wunschtermin wird separat geklärt."
   },
   "OptionalMedia": {
     "optional": "Optional",
@@ -15458,5 +15465,28 @@
     "search": "Bereich suchen",
     "clearSearch": "Suche leeren",
     "noResults": "Kein passender Bereich gefunden."
+  },
+  "ProfileLocations": {
+    "title": "Standorte",
+    "companyHint": "Dein Firmenprofil bleibt einmal in der Übersicht. Weitere Filialen und Einsatzorte sind über die Ortssuche auffindbar.",
+    "personHint": "Ergänze weitere feste Standorte oder Orte, an denen du arbeitest. Deine Privatsphäre-Einstellungen gelten für alle Orte.",
+    "primaryLabel": "Name des Hauptstandorts (optional)",
+    "primaryMap": "Hauptstandort auf der Karte anzeigen",
+    "number": "Weiterer Ort {number}",
+    "kind": "Art des Ortes",
+    "branch": "Filiale / Niederlassung",
+    "base": "Weiterer fester Standort",
+    "work_area": "Arbeits- / Einsatzort",
+    "label": "Name des Standorts (optional)",
+    "showMap": "Auf der Karte anzeigen",
+    "areaHint": "Ein Arbeits- oder Einsatzort ist in der Ortssuche auffindbar und erhält keinen eigenen Kartenpunkt.",
+    "confirmPlace": "Bestätige den passenden Ort aus den Vorschlägen, damit ein Kartenpunkt angezeigt werden kann.",
+    "makePrimary": "Als Hauptstandort verwenden",
+    "remove": "Ort {number} entfernen",
+    "removeShort": "Entfernen",
+    "add": "Standort hinzufügen",
+    "mapHint": "Die Karte zeigt Stadt-/Ortsmittelpunkte, keine privaten Anschriften. Neue zusätzliche Standorte sind zunächst nicht auf der Karte sichtbar.",
+    "primary": "Hauptstandort",
+    "invalid": "Bitte prüfe die zusätzlichen Orte: Stadt und Land angeben, passende Orte bestätigen und doppelte Einträge entfernen."
   }
 }

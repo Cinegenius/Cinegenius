@@ -2041,7 +2041,14 @@
     "serviceHint": "Bied je diensten zelfstandig of via je bedrijf aan.",
     "serviceUnit": "Facturatie-eenheid",
     "serviceOptional": "Optionele dienstgegevens",
-    "serviceIncluded": "Inbegrepen diensten"
+    "serviceIncluded": "Inbegrepen diensten",
+    "priceBasis": "Prijs geldt voor",
+    "priceBasisUnspecified": "Nog niet opgegeven",
+    "perItem": "Eén stuk",
+    "wholeOffer": "Alle opgegeven stuks samen",
+    "perItemShort": "per stuk",
+    "wholeOfferShort": "totaal",
+    "quantityHint": "Plaats identieke artikelen in één advertentie. Het aantal geeft je voorraad aan; beschikbaarheid op de gewenste data wordt apart bevestigd."
   },
   "OptionalMedia": {
     "optional": "Optioneel",
@@ -15458,5 +15465,28 @@
     "search": "Onderdeel zoeken",
     "clearSearch": "Zoekopdracht wissen",
     "noResults": "Geen passend onderdeel gevonden."
+  },
+  "ProfileLocations": {
+    "title": "Locaties",
+    "companyHint": "Je bedrijf verschijnt één keer in de lijst. Extra vestigingen en werkgebieden zijn via de plaatsfilters te vinden.",
+    "personHint": "Voeg andere vaste locaties of werkplaatsen toe. Je privacyinstellingen gelden voor alle locaties.",
+    "primaryLabel": "Naam van de hoofdlocatie (optioneel)",
+    "primaryMap": "Hoofdlocatie op de kaart tonen",
+    "number": "Extra locatie {number}",
+    "kind": "Soort locatie",
+    "branch": "Vestiging / kantoor",
+    "base": "Andere vaste locatie",
+    "work_area": "Werkgebied",
+    "label": "Naam van de locatie (optioneel)",
+    "showMap": "Op de kaart tonen",
+    "areaHint": "Een werkgebied is vindbaar via de plaatsfilters en krijgt geen eigen kaartmarkering.",
+    "confirmPlace": "Bevestig de juiste plaats uit de suggesties om een kaartmarkering te tonen.",
+    "makePrimary": "Als hoofdlocatie gebruiken",
+    "remove": "Locatie {number} verwijderen",
+    "removeShort": "Verwijderen",
+    "add": "Locatie toevoegen",
+    "mapHint": "De kaart toont stads- en dorpscentra, nooit privéadressen. Nieuwe extra locaties zijn aanvankelijk verborgen op de kaart.",
+    "primary": "Hoofdlocatie",
+    "invalid": "Controleer de extra locaties: vul plaats en land in, bevestig de juiste plaatsen en verwijder dubbele vermeldingen."
   }
 }

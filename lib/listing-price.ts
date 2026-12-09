@@ -11,10 +11,12 @@ export function listingPriceLabel(price:number|null|undefined, metadata:unknown=
   const flags=listingPriceMetadata(metadata);
   const currency=listingCurrency(flags);
   const market=flags.marketplace;
-  const words=(key:string)=>translate?.(key)??({request:'Preis auf Anfrage',rent:'Miete',sale:'Kauf',hour:'Std.',day:'Tag',week:'Woche',month:'Monat',project:'Projekt',negotiableShort:'VB'} as Record<string,string>)[key]??key;
+  const words=(key:string)=>translate?.(key)??({request:'Preis auf Anfrage',rent:'Miete',sale:'Kauf',hour:'Std.',day:'Tag',week:'Woche',month:'Monat',project:'Projekt',negotiableShort:'VB',perItemShort:'pro Stück',wholeOfferShort:'gesamt'} as Record<string,string>)[key]??key;
   if(market){
     const format=(kind:'rent'|'sale')=>{const mode=market[`${kind}_mode`],value=market[`${kind}_price`];const amount=typeof value==='number'&&value>0?`${formatOfferAmount(value,currency,locale)}${kind==='rent'?`/${words(market.unit)}`:''}`:'';return mode==='request'?words('request'):mode==='negotiable'?amount?`${amount} ${words('negotiableShort')}`:words('negotiableShort'):amount||words('request');};
-    return market.mode==='both'?`${words('rent')}: ${format('rent')} · ${words('sale')}: ${format('sale')}`:format(market.mode==='sale'?'sale':'rent');
+    const label=market.mode==='both'?`${words('rent')}: ${format('rent')} · ${words('sale')}: ${format('sale')}`:format(market.mode==='sale'?'sale':'rent');
+    const basis=market.mode!=='service'&&(market.price_basis==='per_item'?'perItemShort':market.price_basis==='whole_offer'?'wholeOfferShort':null);
+    return basis?`${label} · ${words(basis)}`:label;
   }
   const amount=typeof price==='number'&&Number.isFinite(price)&&price>0 ? `${formatOfferAmount(price,currency,locale)}${flags.rental_type==='kauf'?'':unit==='/Tag'&&translate?`/${words('day')}`:unit}` : '';
   if(flags.price_negotiable)return amount ? `${amount} ${words('negotiableShort')}` : words('negotiableShort');

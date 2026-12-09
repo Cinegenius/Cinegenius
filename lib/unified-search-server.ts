@@ -73,7 +73,7 @@ function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categorie
     const filters = patterns(["name", "description"]);
     if (categories.length) filters.push(`categories.ov.{${categories.map(filterLiteral).join(",")}}`);
     if (terms.length) filters.push(`services.ov.{${terms.map(filterLiteral).join(",")}}`);
-    return filtered(db.from("companies").select(`${PLACE_COLUMNS},id,slug,name,city,logo_url,logo_background${evidence || cateringSearch(wish.query) || browse ? ",description,categories,services" : ""}${cateringSearch(wish.query) ? ",catering_details" : ""}`)
+    return filtered(db.from("companies").select(`${PLACE_COLUMNS},location_settings,id,slug,name,city,logo_url,logo_background${evidence || cateringSearch(wish.query) || browse ? ",description,categories,services" : ""}${cateringSearch(wish.query) ? ",catering_details" : ""}`)
       .eq("published", true), filters).order("id");
   }
   // Published projects and private working copies are separate tables.

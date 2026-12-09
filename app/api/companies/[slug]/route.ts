@@ -1,8 +1,9 @@
+import { publicLocationFields } from "@/lib/profile-locations-server";
 import { publicResponsiblePerson, responsibleForCompany } from "@/lib/responsible-person-server";
 import { db } from "@/lib/db";
 import { requireAuth, assertOwner } from "@/lib/guards";
 import { NextRequest, NextResponse } from "next/server";
-import { getTranslations as getResponseTranslations } from "next-intl/server";
+import { getLocale, getTranslations as getResponseTranslations } from "next-intl/server";
 
 // GET /api/companies/[slug] — fetch company + its published listings
 // ?preview=true allows the owner to view their unpublished company
@@ -22,7 +23,7 @@ export async function GET(
     previewUserId = authResult.userId;
   }
 
-  const safeFields = "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, owner_user_id, responsible_person, slug, name, logo_url, logo_background, cover_url, description, city, website, email_public, phone_public, hq_address_public, categories, services, portfolio_images, tagline, bio_short, usp, founded_year, legal_form, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at";
+  const safeFields = "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, owner_user_id, responsible_person, slug, name, logo_url, logo_background, cover_url, description, city, website, email_public, phone_public, hq_address_public, categories, services, portfolio_images, tagline, bio_short, usp, founded_year, legal_form, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at";
   let query = db.from("companies")
     .select(safeFields)
     .eq("slug", slug);
@@ -84,7 +85,7 @@ export async function GET(
     };
   }
 
-  return NextResponse.json({ company: visibleCompany, listings: listings ?? [] }, {
+  return NextResponse.json({ company: { ...visibleCompany, ...publicLocationFields(visibleCompany, await getLocale(), true) }, listings: listings ?? [] }, {
     headers: { "Cache-Control": "private, no-store, max-age=0" },
   });
 }

@@ -1,3 +1,11 @@
+## Mehrere Standorte und Stückzahlen · 9. Dezember 2026 · Web/API vorbereitet
+
+Optionaler gemeinsamer Standortvertrag: `crew.location_settings` bzw. `companies.location_settings`, öffentliche `additional_locations` mit Stadtmittelpunkten. Hauptort plus feste Basen/Filialen oder Einsatzorte; Kartenwahl je festem Standort und ein Verzeichniseintrag je Profil. Weglassen durch ältere Profil-/Firmenclients erhält die gespeicherten Standorte. Keine automatische Länder-/Adminrechtevergabe. Native Ortsformulare und eigenständige Smart-Filialsuche sind damit nicht als umgesetzt behauptet.
+
+Marktplatz: bestehende `metadata.marketplace.quantity` direkt im gemeinsamen Webformular; neues optionales `price_basis` (`per_item`/`whole_offer`) mit sichtbarer Preisbeschriftung. Keine automatische Bestands-/Buchungsverwaltung. Native Leser können den optionalen Preisbezug übernehmen; keine native Änderung oder Installation. 73 Chromium-Konfigurationen sind Browsernachweise, keine Geräteabnahme. Noch nicht veröffentlicht; Firmenmigration muss vorher kontrolliert angewendet werden. Diese Datei ist die vorbereitete Übergabe, keine behauptete Nachricht an einen anderen Chat.
+
+[Standortvertrag](multiple-profile-locations.md), [Stückzahlvertrag](marketplace-quantity.md), [Prüfungen](test-reports/multiple-profile-locations-2026-12-09.md).
+
 ## Datenschutzprofile · 8. Dezember 2026 · Website veröffentlicht
 
 Runtime `10702ff4` / Deployment `dpl_3EWX9Bz2zxdXHY8xLymHz3LS1Qqc`: kein Ausweis-Upload, keine Aktivitätsanzeige und keine Profilbesuchserfassung; aktive Besuchshistorien gelöscht. Persönlicher Standort nur Stadt/Ort; Kartenpunkt bleibt Stadtmittelpunkt. Neuere Foto-Kommentar-Sicherheitsprüfung erhalten. Keine native Installation oder pauschale Altdatei-/Backuplöschung. [Prüfbelege und Grenzen](test-reports/profile-location-privacy-2026-12-08.md).

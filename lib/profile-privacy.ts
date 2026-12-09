@@ -1,3 +1,4 @@
+import { readLocationSettings } from "./profile-locations";
 import { projectPersonalLocation } from './places/personal-location';
 
 export const PRIVACY_AUDIENCES = ["public", "members", "friends", "hidden"] as const;
@@ -42,8 +43,24 @@ export function profileAccess(settings: Partial<PrivacySettings> | null, ownerId
 /** Strip before serialization, filtering or distance calculation; never just hide CSS. */
 export function projectProfilePrivacy<T extends object>(row: T, access: ProfileAccess = HIDDEN_PROFILE_ACCESS): T {
   const result = projectPersonalLocation(row as Record<string, unknown>);
+  if (result.crew && typeof result.crew === "object" && "location_settings" in result.crew) {
+    const raw = (result.crew as Record<string, unknown>).location_settings;
+    // Whitelist nested storage before serialization, without importing the city
+    // catalogue into every privacy/settings client. Writers and public location
+    // projections validate canonical identities separately on the server.
+    const settings = raw == null ? null : readLocationSettings(raw);
+    if (settings) {
+      const shape = raw as { version?: unknown; primary?: { mapVisible?: unknown } };
+      if (shape.version !== 1 || typeof shape.primary?.mapVisible !== "boolean") { settings.primary.mapVisible = false; settings.additional = []; }
+      settings.primary.label = "";
+      settings.additional = settings.additional.filter(item => item.kind !== "branch").map(item => ({ ...item, label: "" }));
+    }
+    result.crew = { ...result.crew, location_settings: settings };
+  }
   if ("pronouns" in result && (!access.profile || result.show_pronouns !== true)) result.pronouns = null;
   if (!access.location) {
+    result.additional_locations = []; result.location_settings = null;
+    if (result.crew && typeof result.crew === "object") result.crew = { ...result.crew, location_settings: null };
     for (const key of ["location", "city", "location_city", "location_region", "location_country", "place_city_name", "place_region_name", "place_country_code", "place_region_id", "place_city_id", "address", "postal_code"]) if (key in result) result[key] = null;
     result.place_status = "empty";
   }

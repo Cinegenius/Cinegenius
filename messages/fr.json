@@ -2063,7 +2063,14 @@
     "serviceHint": "Proposez vos services en personne ou via votre entreprise.",
     "serviceUnit": "Unité de facturation",
     "serviceOptional": "Détails optionnels du service",
-    "serviceIncluded": "Services inclus"
+    "serviceIncluded": "Services inclus",
+    "priceBasis": "Le prix concerne",
+    "priceBasisUnspecified": "Pas encore précisé",
+    "perItem": "Un article",
+    "wholeOffer": "Tous les articles indiqués ensemble",
+    "perItemShort": "par article",
+    "wholeOfferShort": "au total",
+    "quantityHint": "Regroupe les articles identiques dans une annonce. La quantité indique ton stock ; la disponibilité aux dates souhaitées est confirmée séparément."
   },
   "OptionalMedia": {
     "optional": "Optionnel",
@@ -15458,5 +15465,28 @@
     "search": "Rechercher une rubrique",
     "clearSearch": "Effacer la recherche",
     "noResults": "Aucune rubrique correspondante."
+  },
+  "ProfileLocations": {
+    "title": "Implantations",
+    "companyHint": "Votre entreprise apparaît une seule fois dans l’annuaire. Les autres établissements et zones de travail sont accessibles par les filtres de lieu.",
+    "personHint": "Ajoutez d’autres bases fixes ou lieux de travail. Vos paramètres de confidentialité s’appliquent à tous les lieux.",
+    "primaryLabel": "Nom du site principal (facultatif)",
+    "primaryMap": "Afficher le site principal sur la carte",
+    "number": "Lieu supplémentaire {number}",
+    "kind": "Type de lieu",
+    "branch": "Établissement / agence",
+    "base": "Autre base fixe",
+    "work_area": "Zone de travail",
+    "label": "Nom du lieu (facultatif)",
+    "showMap": "Afficher sur la carte",
+    "areaHint": "Une zone de travail est accessible par les filtres de lieu, sans point propre sur la carte.",
+    "confirmPlace": "Confirmez le lieu parmi les suggestions pour afficher un point sur la carte.",
+    "makePrimary": "Utiliser comme site principal",
+    "remove": "Supprimer le lieu {number}",
+    "removeShort": "Supprimer",
+    "add": "Ajouter un lieu",
+    "mapHint": "La carte indique les centres des localités, jamais les adresses privées. Les nouveaux lieux supplémentaires sont initialement masqués sur la carte.",
+    "primary": "Site principal",
+    "invalid": "Vérifiez les lieux supplémentaires : indiquez la ville et le pays, confirmez les lieux et supprimez les doublons."
   }
 }

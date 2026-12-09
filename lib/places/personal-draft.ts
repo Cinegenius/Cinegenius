@@ -1,3 +1,4 @@
+import { readLocationSettings } from "../profile-locations";
 import { profilePlaceWriteFields } from './catalog';
 import { countryCode } from './core';
 
@@ -23,7 +24,17 @@ export function sanitizePersonalDraft(value: unknown, quickStart = false): unkno
   if (typeof target.location === 'string') {
     target.location = profilePlaceWriteFields(target.location, target[idKey])?.location ?? '';
   }
-  for (const key of ['address','street','street_address','house_number','postal_code','postcode','zip_code']) delete target[key];
+  const settingsKey = quickStart ? "personLocationSettings" : "locationSettings";
+  if (object(target[settingsKey])) {
+    const settings = readLocationSettings(target[settingsKey]);
+    settings.primary.label = "";
+    settings.additional = settings.additional.map(item => {
+      const fields = profilePlaceWriteFields(item.location, item.selectedCityId || undefined);
+      return { ...item, label: "", location: fields?.location ?? "", selectedCityId: fields?.place_city_id ?? "" };
+    });
+    target[settingsKey] = settings;
+  }
+  for (const key of ['address' ,'street','street_address','house_number','postal_code','postcode','zip_code']) delete target[key];
   if (!quickStart && object(value.form)) result.form = form;
   return result;
 }

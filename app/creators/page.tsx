@@ -1,3 +1,4 @@
+import { publicLocationFields } from "@/lib/profile-locations-server";
 import {careerDepartmentIds, careerStageFromCrew} from "@/lib/career-stage";
 import { listingCurrency, formatOfferAmount } from "@/lib/currency";
 import { occupationFormFromCrew } from "@/lib/occupation-form";
@@ -235,7 +236,7 @@ export default async function CreatorsPage({
         occupationIds: crewOccupationIds(p),
         location: p.location ?? "",
         ...placeReadFields(p.location ?? "", p, locale),
-        ...publicMapPoint(p),
+        ...publicLocationFields(p, locale),
         // cover: prefer first portfolio image, fall back to avatar
         image: (Array.isArray(p.portfolio_images) && p.portfolio_images.length > 0)
           ? p.portfolio_images[0]

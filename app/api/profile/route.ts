@@ -1,3 +1,4 @@
+import { normalizeLocationSettings } from "@/lib/profile-locations-server";
 import {hasInvalidCareerStage, preserveCareerStage} from "@/lib/career-stage";
 import { isStoredCurrency } from "@/lib/currency";
 import { saveProfileWithArt } from "@/lib/profile-art-save-server";
@@ -148,6 +149,11 @@ export async function POST(req: NextRequest) {
     return privateNoStoreJson({ error: tResponse("ProfileIdentity.invalidPronouns") }, 400);
   }
 
+  if (crew && typeof crew === "object" && "location_settings" in crew) {
+    const locations = normalizeLocationSettings(crew.location_settings);
+    if (!locations) return privateNoStoreJson({ error: tResponse("ProfileLocations.invalid") }, 400);
+    crew.location_settings = locations;
+  }
   if (hasInvalidCareerStage(crew) || hasInvalidProfilePresentation(crew) || hasInvalidOccupationForm(crew) || (crew && typeof crew === "object" && "price_currency" in crew && !isStoredCurrency((crew as Record<string,unknown>).price_currency))) {
     return privateNoStoreJson({ error: tResponse("System.requestFailed") }, 400);
   }
@@ -232,7 +238,8 @@ export async function POST(req: NextRequest) {
     performance: performance ?? null,
     model_measurements: model_measurements ?? null,
     casting: casting ?? null,
-    crew: preserveProfilePresentation(previous.data?.crew, preserveOccupationForm(previous.data?.crew, preserveCareerStage(previous.data?.crew, crew ?? null))),
+    crew: preserveProfilePresentation(previous.data?.crew, preserveOccupationForm(previous.data?.crew, preserveCareerStage(previous.data?.crew,
+      previous.data?.crew?.location_settings && !(crew && typeof crew === "object" && "location_settings" in crew) ? { ...(crew ?? {}), location_settings: previous.data.crew.location_settings } : crew ?? null))),
     cover_image_url: cover_image_url ?? null,
     instagram_url: instagram_url ?? null,
     tiktok_url: tiktok_url ?? null,
@@ -365,6 +372,11 @@ export async function PATCH(req: NextRequest) {
     if ("location" in safe && (typeof safe.location !== "string" || !String(place?.fields?.place_city_name ?? '').trim())) {
       fieldErrors.location = tResponse("Places.personalCityOnly");
     }
+    if (safe.crew && typeof safe.crew === "object" && "location_settings" in safe.crew) {
+      const locations = normalizeLocationSettings((safe.crew as Record<string, unknown>).location_settings);
+      if (!locations) return privateNoStoreJson({ error: tResponse("ProfileLocations.invalid") }, 400);
+      safe.crew = { ...safe.crew, location_settings: locations };
+    }
     let previousActivity: OccupationProfile | null = null;
     if ("positions" in safe || "crew" in safe || "profile_types" in safe || "profile_type" in safe) {
       // PATCH leaves omitted fields unchanged. Validate the resulting activity
@@ -374,6 +386,7 @@ export async function PATCH(req: NextRequest) {
       previousActivity = current.data;
       // Omitted occupation fields survive older clients and partial crew edits.
       if (safe.crew && typeof safe.crew === "object" && !Array.isArray(safe.crew)) safe.crew = { ...current.data?.crew, ...safe.crew };
+      else if (current.data?.crew?.location_settings) safe.crew = { location_settings: current.data.crew.location_settings };
       if (Object.hasOwn(safe, "crew")) safe.crew = preserveProfilePresentation(current.data?.crew, preserveOccupationForm(current.data?.crew, preserveCareerStage(current.data?.crew, safe.crew)));
       const optional = await selectOptionalProfileColumns<Record<string, unknown>>(
         ["profile_types"],

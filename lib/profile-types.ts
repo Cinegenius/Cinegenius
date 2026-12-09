@@ -217,6 +217,7 @@ export type TargetFormat =
 // ─── Crew / Technik ──────────────────────────────────────────────────────────
 
 export interface CrewData {
+  location_settings?: import("./profile-locations").LocationSettings;
   careerStage?: import("./career-stage").CareerStage;
   careerDepartments?: string[];
   /** Self-selected professional wording; absent keeps the compact standard. */
@@ -416,6 +417,8 @@ export interface VisibilitySettings {
 // ─── Vollständiges Profil ────────────────────────────────────────────────────
 
 export interface UserProfile {
+  additional_locations?: Record<string, unknown>[];
+  primary_location_label?: string;
   // Identität
   user_id: string;
   display_name: string | null;

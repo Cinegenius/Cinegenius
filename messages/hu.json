@@ -2041,7 +2041,14 @@
     "serviceHint": "Kínáld szolgáltatásaidat önállóan vagy a cégeden keresztül.",
     "serviceUnit": "Elszámolási egység",
     "serviceOptional": "Opcionális szolgáltatási adatok",
-    "serviceIncluded": "A díjban foglalt szolgáltatások"
+    "serviceIncluded": "A díjban foglalt szolgáltatások",
+    "priceBasis": "Az ár erre vonatkozik",
+    "priceBasisUnspecified": "Még nincs megadva",
+    "perItem": "Egy darab",
+    "wholeOffer": "Az összes megadott darab együtt",
+    "perItemShort": "darabonként",
+    "wholeOfferShort": "összesen",
+    "quantityHint": "Az azonos termékek maradjanak egy hirdetésben. A darabszám a készletet jelzi; a kívánt időpontban való elérhetőséget külön kell egyeztetni."
   },
   "OptionalMedia": {
     "optional": "Nem kötelező",
@@ -15458,5 +15465,28 @@
     "search": "Terület keresése",
     "clearSearch": "Keresés törlése",
     "noResults": "Nincs megfelelő terület."
+  },
+  "ProfileLocations": {
+    "title": "Helyszínek",
+    "companyHint": "Cége egyszer jelenik meg a listában. A további fióktelepek és munkavégzési területek helyszűrőkkel kereshetők.",
+    "personHint": "Adjon meg további állandó bázisokat vagy munkavégzési helyeket. Adatvédelmi beállításai minden helyre érvényesek.",
+    "primaryLabel": "Fő telephely neve (nem kötelező)",
+    "primaryMap": "Fő telephely megjelenítése a térképen",
+    "number": "További hely {number}",
+    "kind": "Hely típusa",
+    "branch": "Fióktelep / iroda",
+    "base": "További állandó bázis",
+    "work_area": "Munkavégzési terület",
+    "label": "Hely neve (nem kötelező)",
+    "showMap": "Megjelenítés a térképen",
+    "areaHint": "A munkavégzési terület helyszűrőkkel kereshető, de nem kap külön térképjelölőt.",
+    "confirmPlace": "Erősítse meg a megfelelő helyet a javaslatokból a térképjelölő megjelenítéséhez.",
+    "makePrimary": "Beállítás fő telephelyként",
+    "remove": "{number}. hely eltávolítása",
+    "removeShort": "Eltávolítás",
+    "add": "Hely hozzáadása",
+    "mapHint": "A térkép településközpontokat mutat, nem magáncímeket. Az új további helyek kezdetben rejtve maradnak a térképen.",
+    "primary": "Fő telephely",
+    "invalid": "Ellenőrizze a további helyeket: adja meg a várost és az országot, erősítse meg a helyeket, és törölje az ismétlődéseket."
   }
 }

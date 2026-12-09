@@ -1,7 +1,8 @@
 "use client";
+import { directoryLocationItems } from "@/lib/directory-location-items";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
-import { matchesBrowsePlace } from "@/lib/browse-radius";
+import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
 import { useNativeBrowseRadius } from "@/lib/use-native-browse-radius";
 import { canonicalCompanyServiceIds } from "@/lib/company-service-filter";
 import { companyDirectoryMatchesCategory, companyDirectorySections, companyDirectoryServiceIds } from "@/lib/company-directory-sections";
@@ -118,13 +119,14 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   }, [initialCompanies, search, selectedCategory, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, locale, geography.preferred, radius, companyCategoryLabel, uiText]);
 
   const filterKey = JSON.stringify([search, selectedCategory, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, geography.key, radius]);
-  const map = useDirectoryMap("companies", filterKey, filtered, viewMode === "map");
+  const acceptsMapPlace = useMemo(() => (place: object) => matchesBrowseLocation(place, {country: countryFilter, region: regionFilter, city: cityFilter}, radius), [countryFilter, regionFilter, cityFilter, radius]);
+  const map = useDirectoryMap("companies", filterKey, filtered, viewMode === "map", acceptsMapPlace);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const mapItems = useMemo(() => filtered.map(company => ({
+  const mapItems = useMemo(() => filtered.flatMap(company => directoryLocationItems({
     id: company.id, title: company.name, city: placeDisplay(company, company.city, locale),
     subtitle: company.categories.map(id => taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText)).join(" · "),
     href: `/companies/${company.slug}`, image: company.logo_url ?? "", logoBackground: company.logo_background, lat: company.lat, lng: company.lng,
-  })), [filtered, locale, companyCategoryLabel, uiText]);
+  }, company, locale, acceptsMapPlace)), [filtered, locale, companyCategoryLabel, uiText, acceptsMapPlace]);
   const resultKey = JSON.stringify([filterKey, viewMode === "map" ? map.bounds : null]);
   const page = pageState.filterKey === resultKey ? pageState.page : 1;
   const resetPage = () => setPageState({ filterKey: resultKey, page: 1 });

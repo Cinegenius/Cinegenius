@@ -1,3 +1,11 @@
+## Mehrere Standorte und Marktplatz-Stückzahlen · 9. Dezember 2026 · geprüft, unveröffentlicht
+
+Auf aktuellem Hauptstand `e19ac0e2` vorbereitet: Crew/Firmen mit einem Hauptort und zusätzlichen festen Standorten/Filialen oder Einsatzorten. Eigene Kartenwahl je festem Ort, neue Zusatzpunkte zunächst aus; Stadtmittelpunkte, bestehende Sichtbarkeit und Firmenrechte erhalten. Standortfilter berücksichtigen zusätzliche Orte; Ergebnisliste und Zähler bleiben einmal je Profil/Firma. Smart bleibt bei der Hauptortsuche und respektiert dessen Kartenschalter. Optionale Firmenmigration nur lokal geprüft, vor einem späteren Livegang aktuelle Schema-/Konto-/Team-/Restoreverträge frisch binden.
+
+Zusätzlicher Markus-Wunsch: vorhandene Marktplatz-Stückzahl direkt bei Preisen, optional „pro Stück“ oder „gesamt“, ohne automatische Preisberechnung oder Lagerabzug. Alte Inserate erhalten keine erfundene Preiszuordnung. Dienstleistungen bleiben getrennt. 444 unterschiedliche Fachfälle, 73 tatsächliche Chromium-Komponentenkonfigurationen über 17 Sprachen und 22 Designfälle bestanden; keine neuen ESLintbefunde gegenüber dem Ausgangsstand. Vollständiger abschließender Next-/TypeScript-Bau Exit 0/97,591 Sekunden, 2880 unveränderte gebundene Eingaben. Kein Livegang, gehosteter Daten-/Rechteeingriff, Versand oder native Installation. PostHog-Fehlerzugriff fehlt (`error_tracking:read`); täglicher Prüfagent aus. Frühere unveröffentlichte Adminpakete bleiben separat.
+
+[Umfang, Prüfungen und Grenzen](test-reports/multiple-profile-locations-2026-12-09.md). Belege: `/srv/cinegenius/handoffs/20261209-profile-locations/`.
+
 ## Postfach nach Sitzungswechsel · 9. Dezember 2026 · veröffentlicht
 
 Nach Markus’ ausdrücklichem „Ja, jetzt live stellen“ veröffentlicht: Runtime `fe1579c8` / Deployment `dpl_85aooGwWPPai56WbnGu4bKNb3fav`, Abschluss 11:49:13 UTC. Nachgestellter Fehler: nach Sitzungswechsel änderte der Chatklick nur die URL, ohne den Gesprächsverlauf zu laden. Der Entwurfsschutz erhält jetzt die bestehende Routerintegration und reicht Aufrufe aus ausgebauten Guards unverändert durch. Kontoisolation, tatsächliches Zurück, Entwürfe und die neue Gruppennavigation bleiben erhalten.

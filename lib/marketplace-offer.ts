@@ -27,6 +27,7 @@ export type MarketplaceOffer = {
   mode:'rent'|'sale'|'both'|'service'; rent_mode:'fixed'|'negotiable'|'request'; sale_mode:'fixed'|'negotiable'|'request';
   rent_price:number|null; sale_price:number|null; unit:'hour'|'day'|'week'|'month'|'project';
   bundle:'single'|'set'|'package'; fulfilment:string[]; specs:Record<string,string>;
+  price_basis?:'per_item'|'whole_offer';
 } & Partial<Record<typeof MARKETPLACE_COMMON_FIELDS[number],string>>;
 export type MarketplaceDraft = { productionDetails?: ProductionDetails; category:string; values:Record<string,string>; specsByCategory:Record<string,Record<string,string>> };
 export function marketplaceDraft(category='',price=0,metadata:unknown={}):MarketplaceDraft {
@@ -48,6 +49,7 @@ export function serializeMarketplaceDraft(draft:MarketplaceDraft):MarketplaceOff
     mode:(service?'service':v.mode==='service'?'rent':v.mode||'rent') as MarketplaceOffer['mode'], rent_mode:(v.rent_mode||'request') as MarketplaceOffer['rent_mode'],sale_mode:(v.sale_mode||'request') as MarketplaceOffer['sale_mode'],
     rent_price:v.rent_price?.trim()?Number(v.rent_price):null,sale_price:service?null:v.sale_price?.trim()?Number(v.sale_price):null,
     unit:(v.unit||'day') as MarketplaceOffer['unit'],bundle:(service?'single':v.bundle||'single') as MarketplaceOffer['bundle'],
+    ...(!service&&v.price_basis?.trim()?{price_basis:v.price_basis.trim() as MarketplaceOffer['price_basis']}:{}),
     fulfilment:service?[]:(v.fulfilment||'').split(',').filter(Boolean),
     ...Object.fromEntries(marketplaceCommonFields(draft.category).filter(key=>v[key]?.trim()).map(key=>[key,v[key].trim()])),
     specs:Object.fromEntries(marketplaceSpecFields(draft.category).flatMap(key=>{const value=draft.specsByCategory[draft.category]?.[key]?.trim();return value?[[key,value]]:[];})),
@@ -66,8 +68,9 @@ export function validateMarketplaceOffer(category:unknown,type:string,value:unkn
   if(service&&type!=='prop')return 'invalidCategory';
   if(!value||typeof value!=='object'||Array.isArray(value)||!marketplaceCategory(category,type)?.subcategory || !DEPARTMENTS.some(d=>d.groups.some(g=>g.id===category)))return 'invalidCategory';
   const data=value as Record<string,unknown>;
-  const allowed=new Set(['mode','rent_mode','sale_mode','rent_price','sale_price','unit','bundle','fulfilment','specs',...MARKETPLACE_COMMON_FIELDS]);
+  const allowed=new Set(['mode','rent_mode','sale_mode','rent_price','sale_price','unit','bundle','fulfilment','specs','price_basis',...MARKETPLACE_COMMON_FIELDS]);
   if(Object.keys(data).some(key=>!allowed.has(key)))return 'invalidDetails';
+  if(data.price_basis!==undefined&&(service||!['per_item','whole_offer'].includes(String(data.price_basis))||typeof data.price_basis!=='string'))return 'invalidDetails';
   if(!['rent','sale','both','service'].includes(String(data.mode))||service!==(data.mode==='service')||!['hour','day','week','month','project'].includes(String(data.unit))||!['single','set','package'].includes(String(data.bundle)))return 'invalidDetails';
   for(const kind of ['rent','sale']) {
     if(!['fixed','negotiable','request'].includes(String(data[`${kind}_mode`])))return 'invalidPrice';

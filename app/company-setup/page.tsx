@@ -1,4 +1,6 @@
 "use client";
+import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
+import { emptyLocationSettings, readLocationSettings } from "@/lib/profile-locations";
 import CompanyLogoBackgroundField from "@/components/CompanyLogoBackgroundField";
 import { companyLogoBackground, type CompanyLogoBackground } from "@/lib/company-logo-background";
 import { fetchSetup } from "@/lib/setup-fetch";
@@ -127,6 +129,7 @@ export default function CompanySetupPage() {
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [selectedPlaceCityId, setSelectedPlaceCityId] = useState("");
+  const [locationSettings, setLocationSettings] = useState(emptyLocationSettings);
   const [description, setDescription] = useState("");
   const [website, setWebsite] = useState("");
   const [email, setEmail] = useState("");
@@ -225,7 +228,7 @@ export default function CompanySetupPage() {
           setResponsibleAccountId(c.responsible_person?.userId || c.owner_user_id);
 
           setName(c.name ?? "");
-          setCity(placeInputValue(c, c.city ?? "")); setSelectedPlaceCityId(c.place_city_id || "");
+          setCity(placeInputValue(c, c.city ?? "")); setSelectedPlaceCityId(c.place_city_id || ""); setLocationSettings(readLocationSettings(c.location_settings));
           setDescription(c.description ?? "");
           setWebsite(c.website ?? "");
           setEmail(c.email ?? "");
@@ -286,7 +289,7 @@ export default function CompanySetupPage() {
       if (!active) return;
       if (draft) {
         setResponsible(responsiblePersonDraft(draft.responsible));
-        setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setDescription(draft.description ?? "");
+        setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setLocationSettings(readLocationSettings(draft.locationSettings)); setDescription(draft.description ?? "");
         setWebsite(draft.website ?? ""); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
         setEmailPublic(draft.emailPublic === true); setPhonePublic(draft.phonePublic === true); setHqAddressPublic(draft.hqAddressPublic === true);
         setLogoBackground(companyLogoBackground(draft.logoBackground));
@@ -310,13 +313,13 @@ export default function CompanySetupPage() {
 
   const companyDraft = useFormDraft({
     formKey: `company:${existingId ?? "new"}`,
-    value: { creationKey, responsible, name, city, selectedPlaceCityId, description, website, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, logoBackground, coverUrl, portfolioImages, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
+    value: { creationKey, responsible, name, city, selectedPlaceCityId, locationSettings, description, website, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, logoBackground, coverUrl, portfolioImages, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
     ready: !loading && !loadError && (!guidedSetup || !!existingId || companyDraftLoaded),
     busy: uploadingLogo || uploadingCover || uploadingPortfolio || portfolioUploads.some(entry => entry.status === "failed") || saving,
     restore: (draft) => {
         setCreationKey(typeof draft.creationKey === "string" ? draft.creationKey : "");
         setResponsible(responsiblePersonDraft(draft.responsible));
-        setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setDescription(draft.description ?? "");
+        setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setLocationSettings(readLocationSettings(draft.locationSettings)); setDescription(draft.description ?? "");
         setWebsite(draft.website ?? ""); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
         setEmailPublic(draft.emailPublic === true); setPhonePublic(draft.phonePublic === true); setHqAddressPublic(draft.hqAddressPublic === true);
         setLogoBackground(companyLogoBackground(draft.logoBackground));
@@ -507,7 +510,7 @@ export default function CompanySetupPage() {
           id: existingId,
           ...(!existingId && { onboarding_request_key: creationKey }),
           responsible_person: responsible,
-          name, city, selected_place_city_id: selectedPlaceCityId || undefined, description, website, email, phone,
+          name, city, location_settings: locationSettings, selected_place_city_id: selectedPlaceCityId || undefined, description, website, email, phone,
           email_public: emailPublic, phone_public: phonePublic, hq_address_public: hqAddressPublic,
           logo_url: logoUrl || null,
           logo_background: logoBackground,
@@ -629,6 +632,7 @@ export default function CompanySetupPage() {
                     </Field>
                     <Field label={uiText("setup.copy12")} required>
                       <PlaceField id="company-city" value={city} selectedCityId={selectedPlaceCityId} onChange={(value, cityId) => { setCity(value); setSelectedPlaceCityId(cityId || ""); }} required />
+                  <ProfileLocationsEditor company value={locationSettings} onChange={setLocationSettings} primary={{ location: city, selectedCityId: selectedPlaceCityId }} onPrimaryChange={primary => { setCity(primary.location); setSelectedPlaceCityId(primary.selectedCityId); }} />
                     </Field>
                     <fieldset className="space-y-3">
                       <legend className="text-sm font-medium text-text-primary">{uiText.rich("Ui.text_48ee398d531da5", { part1: chunks => (<span className="text-text-muted">{chunks}</span>) })}</legend>
@@ -731,6 +735,7 @@ export default function CompanySetupPage() {
                 <div className="flex items-center gap-2 bg-bg-secondary border border-border rounded-xl px-3.5 focus-within:border-gold transition-colors">
                   <MapPin size={15} className="text-text-muted shrink-0" />
                   <PlaceField id="company-city" value={city} selectedCityId={selectedPlaceCityId} onChange={(value, cityId) => { setCity(value); setSelectedPlaceCityId(cityId || ""); }} required />
+                  <ProfileLocationsEditor company value={locationSettings} onChange={setLocationSettings} primary={{ location: city, selectedCityId: selectedPlaceCityId }} onPrimaryChange={primary => { setCity(primary.location); setSelectedPlaceCityId(primary.selectedCityId); }} />
                   {city && <CheckCircle size={15} className="text-success shrink-0" />}
                 </div>
               </Field>

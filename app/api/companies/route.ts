@@ -1,7 +1,12 @@
+import { getLocale } from "next-intl/server";
+import { getDirectoryCompanies } from "@/lib/company-directory";
+import { matchesBrowsePlace } from "@/lib/browse-radius";
+import { placeSearchMatches } from "@/lib/places/core";
+import { animalCompanySearchText } from "@/lib/animal-taxonomy";
+import { normalizeLocationSettings } from "@/lib/profile-locations-server";
 import { isCompanyLogoBackground } from "@/lib/company-logo-background";
-import { legacyPlaceQuery } from "@/lib/places/core";
 import { cityWriteFields } from "@/lib/places/catalog";
-import { normalizeAnimalCompanyDetails, animalCompanySearchFilter } from "@/lib/animal-taxonomy";
+import { normalizeAnimalCompanyDetails } from "@/lib/animal-taxonomy";
 import { bindResponsiblePerson } from "@/lib/responsible-person";
 import { getTranslations } from "next-intl/server";
 import { accountResponsiblePerson, validateResponsiblePerson, responsibleForCompany } from "@/lib/responsible-person-server";
@@ -34,15 +39,13 @@ function generateSlug(name: string): string {
 
 // Full company data — needed for the company editor/dashboard.
 const COMPANY_COLS_FULL =
-  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, email, phone, " +
+  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, email, phone, " +
   "categories, services, portfolio_images, tagline, bio_short, usp, founded_year, " +
   "legal_form, hq_address, countries, industry_focus, social_links, catering_details, animal_details, published, " +
   "email_public, phone_public, hq_address_public, created_at, updated_at";
 
 // Lighter set for public directory listings.
-const COMPANY_COLS_PUBLIC =
-  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, name, logo_url, logo_background, description, city, categories, services, tagline, " +
-  "founded_year, catering_details, animal_details, published, created_at";
+
 
 // GET — list published companies (with optional filters)
 export async function GET(req: NextRequest) {
@@ -89,46 +92,18 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ data: editableRows }, { headers: { "Cache-Control": "private, no-store" } });
   }
 
-  let query = db
-    .from("companies")
-    .select(COMPANY_COLS_PUBLIC)
-    .eq("published", true)
-    .order("created_at", { ascending: false })
-    .range(from, to);
-
-  if (category) query = query.contains("categories", [category]);
-  if (city) { const expression=legacyPlaceQuery("city",city); query=expression?query.or(expression):query.eq("place_city_id",city.slice(0,100)); }
-  for(const [param,column] of [["country","place_country_code"],["region","place_region_id"]] as const){const value=req.nextUrl.searchParams.get(param);if(value){const expression=legacyPlaceQuery(param,value);query=expression?query.or(expression):query.eq(column,value.slice(0,100));}}
-  if (q) {
-    const safeQ = q.trim().slice(0, 80).replace(/[%,()]/g, "");
-    if (safeQ) query = query.or(`name.ilike.%${safeQ}%,description.ilike.%${safeQ}%,city.ilike.%${safeQ}%${animalCompanySearchFilter(safeQ) ? `,${animalCompanySearchFilter(safeQ)}` : ""}`);
+  try {
+    const locale = await getLocale();
+    const search = (q ?? "").trim().slice(0, 80).toLocaleLowerCase(locale);
+    const places = { country: req.nextUrl.searchParams.get("country") ?? "", region: req.nextUrl.searchParams.get("region") ?? "", city: city ?? "" };
+    const rows = (await getDirectoryCompanies(locale)).filter(company =>
+      (!category || company.categories.includes(category)) && matchesBrowsePlace(company, places)
+      && (!search || [company.name, company.description, company.city, ...company.services, animalCompanySearchText(company.animal_details, company.categories)].join(" ").toLocaleLowerCase(locale).includes(search)
+        || placeSearchMatches(company, search) || (!category && isCateringSearchQuery(search) && company.categories.includes(CATERING_COMPANY_CATEGORY.id))));
+    return NextResponse.json({ data: rows.slice(from, to + 1), page, limit });
+  } catch {
+    return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 });
   }
-
-  const { data, error } = await query;
-  if (error) return NextResponse.json({ error: tResponse('System.requestFailed') }, { status: 500 });
-
-  if (q && !category && isCateringSearchQuery(q)) {
-    let cateringQuery = db
-      .from("companies")
-      .select(COMPANY_COLS_PUBLIC)
-      .eq("published", true)
-      .contains("categories", [CATERING_COMPANY_CATEGORY.id])
-      .order("created_at", { ascending: false })
-      .range(0, Math.max(to, limit - 1));
-    if (city) { const expression=legacyPlaceQuery("city",city); cateringQuery=expression?cateringQuery.or(expression):cateringQuery.eq("place_city_id",city.slice(0,100)); }
-  for(const [param,column] of [["country","place_country_code"],["region","place_region_id"]] as const){const value=req.nextUrl.searchParams.get(param);if(value){const expression=legacyPlaceQuery(param,value);cateringQuery=expression?cateringQuery.or(expression):cateringQuery.eq(column,value.slice(0,100));}}
-    const { data: cateringMatches, error: cateringError } = await cateringQuery;
-    if (cateringError) return NextResponse.json({ error: tResponse('System.requestFailed') }, { status: 500 });
-    const rows = new Map<string, Record<string, unknown>>();
-    for (const company of [...(data ?? []), ...(cateringMatches ?? [])] as unknown as Record<string, unknown>[]) {
-      const id = String(company.id ?? "");
-      if (id) rows.set(id, company);
-    }
-    const merged = [...rows.values()].sort((left, right) => String(right.created_at).localeCompare(String(left.created_at)));
-    return NextResponse.json({ data: merged.slice(from, to + 1), page, limit });
-  }
-
-  return NextResponse.json({ data: data ?? [], page, limit });
 }
 
 // DELETE — delete own company
@@ -204,11 +179,14 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  const locations = body.location_settings === undefined ? undefined : normalizeLocationSettings(body.location_settings, true);
+  if (locations === null) return NextResponse.json({ error: tResponse("ProfileLocations.invalid") }, { status: 400 });
+
   // Update existing
   if (id) {
     const { data: existing } = await db
       .from("companies")
-      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, owner_user_id, responsible_person, logo_url, cover_url, portfolio_images, email_public, phone_public, hq_address_public")
+      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, logo_url, cover_url, portfolio_images, email_public, phone_public, hq_address_public")
       .eq("id", id)
       .single();
 
@@ -248,6 +226,7 @@ export async function POST(req: NextRequest) {
         cover_url: nextCover ?? null,
         description: description?.trim() ?? "",
         ...cityWriteFields(city.trim(), body.selected_place_city_id),
+        ...(locations !== undefined && { location_settings: locations }),
         website: website?.trim() || null,
         email: email?.trim() || null,
         phone: phone?.trim() || null,
@@ -304,7 +283,7 @@ export async function POST(req: NextRequest) {
     slug = `${baseSlug}-start-${onboarding_request_key.replaceAll("-", "").slice(0, 16)}`;
     const { data: existingRequest, error: lookupError } = await db
       .from("companies")
-      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, owner_user_id")
+      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id")
       .eq("slug", slug)
       .maybeSingle();
     if (lookupError) return NextResponse.json({ error: tResponse('System.m_373a87c38471') }, { status: 500 });
@@ -345,6 +324,7 @@ export async function POST(req: NextRequest) {
       cover_url: cover_url ?? null,
       description: description?.trim() ?? "",
       ...cityWriteFields(city.trim(), body.selected_place_city_id),
+        ...(locations !== undefined && { location_settings: locations }),
       website: website?.trim() || null,
       email: email?.trim() || null,
       phone: phone?.trim() || null,

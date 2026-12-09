@@ -1,3 +1,4 @@
+import { publicLocationFields } from "@/lib/profile-locations-server";
 import {getLocale} from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
 import {placeDisplay} from "@/lib/places/core";
@@ -14,7 +15,7 @@ import { isPublicCompanyMembership } from "@/lib/company-membership-requests";
 
 async function getCompany(slug: string) {
   const read = (column: "slug" | "id") => db.from("companies")
-    .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, email_public, phone_public, categories, services, portfolio_images, tagline, bio_short, usp, founded_year, legal_form, hq_address_public, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at")
+    .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, email_public, phone_public, categories, services, portfolio_images, tagline, bio_short, usp, founded_year, legal_form, hq_address_public, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at")
     .eq(column, slug).maybeSingle();
   const bySlug = await read("slug");
   if (bySlug.error) throw new Error("company_read_failed");
@@ -45,7 +46,7 @@ async function getCompany(slug: string) {
 async function getCompanyPublicData(companyId: string, ownerUserId: string, viewerId: string | null = null) {
     const [listingsRes, rawMembersRes, servicesRes, equipmentRes] = await Promise.all([
       db.from("listings")
-        .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, title, type, category, price, city, image_url, created_at, price_currency:metadata->>price_currency, price_negotiable:metadata->price_negotiable, price_on_request:metadata->price_on_request, rental_type:metadata->>rental_type, marketplace:metadata->marketplace")
+        .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, title, type, category, price, city, image_url, created_at, price_currency:metadata->>price_currency, price_negotiable:metadata->price_negotiable, price_on_request:metadata->price_on_request, rental_type:metadata->>rental_type, marketplace:metadata->marketplace")
         .eq("company_id", companyId)
         .eq("published", true)
         .order("created_at", { ascending: false }),
@@ -172,6 +173,7 @@ export default async function CompanyPage({
   delete (publicCompany as Record<string, unknown>).responsible_person;
   const normalised = {
     ...publicCompany,
+    ...publicLocationFields(publicCompany, await getLocale(), true),
     responsible: await publicResponsiblePerson(await responsibleForCompany(company.responsible_person, company.id, company.owner_user_id), userId),
     email: company.email_public === true ? (company as typeof company & { email?: string | null }).email ?? null : null,
     phone: company.phone_public === true ? (company as typeof company & { phone?: string | null }).phone ?? null : null,

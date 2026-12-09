@@ -2041,7 +2041,14 @@
     "serviceHint": "Erbjud dina tjänster självständigt eller genom ditt företag.",
     "serviceUnit": "Debiteringsenhet",
     "serviceOptional": "Frivilliga tjänsteuppgifter",
-    "serviceIncluded": "Tjänster som ingår"
+    "serviceIncluded": "Tjänster som ingår",
+    "priceBasis": "Priset gäller för",
+    "priceBasisUnspecified": "Inte angivet ännu",
+    "perItem": "En artikel",
+    "wholeOffer": "Alla angivna artiklar tillsammans",
+    "perItemShort": "per styck",
+    "wholeOfferShort": "totalt",
+    "quantityHint": "Samla identiska artiklar i en annons. Antalet anger ditt lager; tillgänglighet för önskade datum bekräftas separat."
   },
   "OptionalMedia": {
     "optional": "Valfritt",
@@ -15458,5 +15465,28 @@
     "search": "Sök efter ett område",
     "clearSearch": "Rensa sökning",
     "noResults": "Inget matchande område hittades."
+  },
+  "ProfileLocations": {
+    "title": "Platser",
+    "companyHint": "Ditt företag visas en gång i katalogen. Fler filialer och arbetsområden kan hittas med platsfiltren.",
+    "personHint": "Lägg till fler fasta baser eller platser där du arbetar. Dina sekretessinställningar gäller alla platser.",
+    "primaryLabel": "Huvudplatsens namn (valfritt)",
+    "primaryMap": "Visa huvudplatsen på kartan",
+    "number": "Ytterligare plats {number}",
+    "kind": "Typ av plats",
+    "branch": "Filial / kontor",
+    "base": "Annan fast bas",
+    "work_area": "Arbetsområde",
+    "label": "Platsens namn (valfritt)",
+    "showMap": "Visa på kartan",
+    "areaHint": "Ett arbetsområde hittas via platsfiltren och får ingen egen kartmarkör.",
+    "confirmPlace": "Bekräfta rätt plats bland förslagen för att visa en kartmarkör.",
+    "makePrimary": "Använd som huvudplats",
+    "remove": "Ta bort plats {number}",
+    "removeShort": "Ta bort",
+    "add": "Lägg till plats",
+    "mapHint": "Kartan visar orternas centrum, aldrig privata adresser. Nya extra platser är till en början dolda på kartan.",
+    "primary": "Huvudplats",
+    "invalid": "Kontrollera de extra platserna: ange ort och land, bekräfta platserna och ta bort dubbletter."
   }
 }

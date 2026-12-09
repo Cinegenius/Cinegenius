@@ -2041,7 +2041,14 @@
     "serviceHint": "Ofrece tus servicios como profesional o a través de tu empresa.",
     "serviceUnit": "Unidad de facturación",
     "serviceOptional": "Datos opcionales del servicio",
-    "serviceIncluded": "Servicios incluidos"
+    "serviceIncluded": "Servicios incluidos",
+    "priceBasis": "El precio corresponde a",
+    "priceBasisUnspecified": "Aún sin especificar",
+    "perItem": "Una unidad",
+    "wholeOffer": "Todas las unidades indicadas juntas",
+    "perItemShort": "por unidad",
+    "wholeOfferShort": "en total",
+    "quantityHint": "Agrupa los artículos iguales en un anuncio. La cantidad indica tus existencias; la disponibilidad para las fechas solicitadas se confirma por separado."
   },
   "OptionalMedia": {
     "optional": "Opcional",
@@ -15458,5 +15465,28 @@
     "search": "Buscar una sección",
     "clearSearch": "Borrar búsqueda",
     "noResults": "No se ha encontrado ninguna sección."
+  },
+  "ProfileLocations": {
+    "title": "Ubicaciones",
+    "companyHint": "Tu empresa aparece una sola vez en el directorio. Las demás sucursales y zonas de trabajo se encuentran con los filtros de lugar.",
+    "personHint": "Añade otras sedes habituales o lugares donde trabajas. Tu configuración de privacidad se aplica a todos los lugares.",
+    "primaryLabel": "Nombre de la sede principal (opcional)",
+    "primaryMap": "Mostrar la sede principal en el mapa",
+    "number": "Ubicación adicional {number}",
+    "kind": "Tipo de ubicación",
+    "branch": "Sucursal / oficina",
+    "base": "Otra sede habitual",
+    "work_area": "Zona de trabajo",
+    "label": "Nombre de la ubicación (opcional)",
+    "showMap": "Mostrar en el mapa",
+    "areaHint": "La zona de trabajo aparece en los filtros de lugar, sin marcador propio en el mapa.",
+    "confirmPlace": "Confirma el lugar correcto entre las sugerencias para mostrarlo en el mapa.",
+    "makePrimary": "Usar como sede principal",
+    "remove": "Eliminar ubicación {number}",
+    "removeShort": "Eliminar",
+    "add": "Añadir ubicación",
+    "mapHint": "El mapa muestra centros de ciudades o pueblos, nunca domicilios privados. Las nuevas ubicaciones adicionales están ocultas en el mapa inicialmente.",
+    "primary": "Sede principal",
+    "invalid": "Revisa las ubicaciones adicionales: indica ciudad y país, confirma los lugares y elimina los duplicados."
   }
 }

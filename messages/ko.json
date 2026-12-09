@@ -2063,7 +2063,14 @@
     "serviceHint": "개인 또는 회사 명의로 서비스를 제공하세요.",
     "serviceUnit": "청구 단위",
     "serviceOptional": "선택적 서비스 세부사항",
-    "serviceIncluded": "포함된 서비스"
+    "serviceIncluded": "포함된 서비스",
+    "priceBasis": "가격 기준",
+    "priceBasisUnspecified": "아직 지정되지 않음",
+    "perItem": "한 개",
+    "wholeOffer": "표시된 수량 전체",
+    "perItemShort": "개당",
+    "wholeOfferShort": "총액",
+    "quantityHint": "동일한 물품은 하나의 게시물에 등록하세요. 수량은 보유 재고를 뜻하며, 원하는 날짜의 이용 가능 여부는 별도로 확인합니다."
   },
   "OptionalMedia": {
     "optional": "선택 사항",
@@ -15458,5 +15465,28 @@
     "search": "분야 검색",
     "clearSearch": "검색 지우기",
     "noResults": "일치하는 분야가 없습니다."
+  },
+  "ProfileLocations": {
+    "title": "위치",
+    "companyHint": "회사는 목록에 한 번만 표시됩니다. 추가 지점과 활동 지역은 위치 필터로 찾을 수 있습니다.",
+    "personHint": "다른 고정 거점이나 활동 지역을 추가하세요. 개인정보 설정은 모든 위치에 적용됩니다.",
+    "primaryLabel": "주요 거점 이름(선택)",
+    "primaryMap": "주요 거점을 지도에 표시",
+    "number": "추가 위치 {number}",
+    "kind": "위치 유형",
+    "branch": "지점 / 사무실",
+    "base": "다른 고정 거점",
+    "work_area": "활동 지역",
+    "label": "위치 이름(선택)",
+    "showMap": "지도에 표시",
+    "areaHint": "활동 지역은 위치 필터로 찾을 수 있으며 별도의 지도 표시는 없습니다.",
+    "confirmPlace": "지도에 표시하려면 제안 목록에서 올바른 위치를 확인하세요.",
+    "makePrimary": "주요 거점으로 설정",
+    "remove": "위치 {number} 삭제",
+    "removeShort": "삭제",
+    "add": "위치 추가",
+    "mapHint": "지도에는 도시나 마을의 중심만 표시되며 개인 주소는 표시되지 않습니다. 새로 추가한 위치는 처음에는 지도에서 숨겨집니다.",
+    "primary": "주요 거점",
+    "invalid": "추가 위치를 확인하세요. 도시와 국가를 입력하고 위치를 확인한 후 중복 항목을 삭제하세요."
   }
 }

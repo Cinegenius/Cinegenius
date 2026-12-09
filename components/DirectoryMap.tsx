@@ -1,4 +1,5 @@
 "use client";
+import { directoryEntityCounts } from "@/lib/directory-location-items";
 import CompanyLogo from "@/components/CompanyLogo";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 
@@ -14,7 +15,7 @@ import VerifiedBadge from "./VerifiedBadge";
 import MediaImage from "./MediaImage";
 import MapResultSummary from "./MapResultSummary";
 import ListingImage from "./ListingImage";
-import { mapResultCounts, type MapBounds } from "@/lib/location-map";
+import { type MapBounds } from "@/lib/location-map";
 
 function LoadingMap() {
   const t = useTranslations();
@@ -23,6 +24,7 @@ function LoadingMap() {
 const LocationMap = dynamic(() => import("./LocationMap"), { ssr: false, loading: LoadingMap });
 
 export type DirectoryMapItem = {
+  entityId?: string;
   id: string; title: string; city: string; subtitle: string; href: string; image: string;
   logoBackground?: CompanyLogoBackground;
   verified?: boolean; priceLabel?: string; focalPoint?: { x: number; y: number } | null;
@@ -40,7 +42,7 @@ export default function DirectoryMap({ items, kind, bounds, onBoundsChange, comp
   const [activeId, setActiveId] = useState<string | null>(null);
   const PreviewImage = kind === "marketplace" ? ListingImage : MediaImage;
   const locations = useMemo(() => items.map(item => ({ ...item, titleContent: kind === "marketplace" ? <TranslatedText kind="listing" id={item.id} field="title">{item.title}</TranslatedText> : <>{item.title}{kind === "crew" && <VerifiedBadge verified={item.verified} label={common("verified")} />}</>, type: "", price: 0, lat: item.lat ?? null, lng: item.lng ?? null })), [items, kind, common]);
-  const counts = useMemo(() => mapResultCounts(locations, bounds), [locations, bounds]);
+  const counts = useMemo(() => directoryEntityCounts(items, bounds), [items, bounds]);
   const source = <p className="directory-map-source text-xs text-text-muted">{t.rich("source", { provider: chunks => <a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{chunks}</a>, license: chunks => <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{chunks}</a> })}</p>;
   return <section className={compact ? "directory-map-compact min-w-0" : "mb-6 min-w-0 space-y-3"} aria-label={(kind === "jobs" ? ui("BrowseFilters.jobsMap") : t(kind))}>
     {!compact && <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">

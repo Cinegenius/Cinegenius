@@ -1,4 +1,5 @@
 "use client";
+import { discoveryLocations } from "@/lib/profile-locations";
 
 import { useId, useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -12,7 +13,7 @@ export const EMPTY_PLACE_FILTERS: PlaceFilterValue = { country: "", region: "", 
 export default function PlaceFilters({ rows, value, onChange }: { rows: object[]; value: PlaceFilterValue; onChange: (value: PlaceFilterValue) => void }) {
   const locale = useLocale(), t = useTranslations("Places"), countries = useTranslations("CountryNames"), id = useId();
   const fields = useMemo(() => (["country", "region", "city"] as const).map(kind => {
-    const eligible = kind === "city" && value.region ? rows.filter(row => matchesPlace(row, "region", value.region)) : rows;
+    const eligible = kind === "city" && value.region ? rows.flatMap(discoveryLocations).filter(row => matchesPlace(row, "region", value.region)) : rows;
     const options = placeOptions(eligible, kind, locale, kind === "country" ? "" : value.country)
       .map(option => option.value === UNASSIGNED_COUNTRY ? { ...option, label: t("countryUnassigned") } : kind === "country" && countries.has(option.value) ? { ...option, label: countries(option.value) } : option);
     if (kind === "country") options.sort((a,b) => a.label.localeCompare(b.label, locale));

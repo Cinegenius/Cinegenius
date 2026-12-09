@@ -1,3 +1,4 @@
+import { publicLocationFields } from "@/lib/profile-locations-server";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import { withProjectSeries } from "@/lib/project-series-server";
 import { listingCurrency } from "@/lib/currency";
@@ -300,6 +301,7 @@ export default async function ProfilePage(
     show_pronouns: !identity.error && identity.data?.show_pronouns === true,
   },privacy);
 
+  Object.assign(profile, publicLocationFields(profile, await getLocale()));
   const isOwner = userId === profile.user_id;
   if (!isOwner && !(await canViewProfile(profile.user_id, userId))) notFound();
   const contactVisibility = await getProfileContactVisibility(profile.user_id);

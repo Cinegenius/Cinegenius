@@ -2041,7 +2041,14 @@
     "serviceHint": "Offer your services personally or through your company.",
     "serviceUnit": "Billing unit",
     "serviceOptional": "Optional service details",
-    "serviceIncluded": "Included services"
+    "serviceIncluded": "Included services",
+    "priceBasis": "Price applies to",
+    "priceBasisUnspecified": "Not specified yet",
+    "perItem": "One item",
+    "wholeOffer": "All listed items together",
+    "perItemShort": "per item",
+    "wholeOfferShort": "total",
+    "quantityHint": "Keep identical items in one listing. Quantity describes your stock; availability for the requested dates is confirmed separately."
   },
   "OptionalMedia": {
     "optional": "Optional",
@@ -15458,5 +15465,28 @@
     "search": "Find a section",
     "clearSearch": "Clear search",
     "noResults": "No matching section found."
+  },
+  "ProfileLocations": {
+    "title": "Locations",
+    "companyHint": "Your company appears once in the directory. Additional branches and work areas can be found through place filters.",
+    "personHint": "Add other permanent bases or places where you work. Your privacy settings apply to every location.",
+    "primaryLabel": "Main location name (optional)",
+    "primaryMap": "Show main location on the map",
+    "number": "Additional location {number}",
+    "kind": "Location type",
+    "branch": "Branch / office",
+    "base": "Additional permanent base",
+    "work_area": "Work area",
+    "label": "Location name (optional)",
+    "showMap": "Show on the map",
+    "areaHint": "A work area can be found through place filters and does not receive its own map marker.",
+    "confirmPlace": "Confirm the matching place from the suggestions to display a map marker.",
+    "makePrimary": "Use as main location",
+    "remove": "Remove location {number}",
+    "removeShort": "Remove",
+    "add": "Add location",
+    "mapHint": "The map shows city/town centres, never private addresses. New additional locations are initially hidden from the map.",
+    "primary": "Main location",
+    "invalid": "Please check the additional locations: enter a city and country, confirm matching places and remove duplicates."
   }
 }

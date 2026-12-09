@@ -1,3 +1,5 @@
+import { publicLocationFields } from "./profile-locations-server";
+import { discoveryLocations } from "./profile-locations";
 import 'server-only';
 import {db} from '@/lib/db';
 import {PLACE_COLUMNS,countryCode,countryName} from '@/lib/places/core';
@@ -36,7 +38,7 @@ export async function discoveryInventoryCountries(areas:readonly DiscoveryPlaceA
  const selected=new Set(areas),countries=new Set<string>(),directoryOwners=new Set<string>();
  const signal=AbortSignal.any([requestSignal,AbortSignal.timeout(8000)]),access=createNativeDiscoveryProfileAccess(viewerId,signal);
  const rowCountry=(row:Row,legacy:string)=>countryCode(String(placeReadFields(legacy,row,locale).place_country_code??''));
- const add=(row:Row,legacy:string)=>{const code=rowCountry(row,legacy);if(code)countries.add(code);};
+ const add=(row:Row,legacy:string)=>{for(const place of surface === "directory" ? discoveryLocations({...row,...publicLocationFields(row,locale,"location_settings" in row)}) : [row]){const code=rowCountry(place,String(place.location??place.city??legacy));if(code)countries.add(code);}};
  if(selected.has('crew')){
   if(surface==='directory'){
    // SSR suppresses legacy fallback for its initial96 raw named profiles even
@@ -47,7 +49,7 @@ export async function discoveryInventoryCountries(areas:readonly DiscoveryPlaceA
    for(const row of initial.data)directoryOwners.add(String(row.user_id));
   }
   const qualifications=surface==='directory'?',role,positions,profile_type,profile_types,bio,portfolio_images':'';
-  await eachPage(after=>{let q=db.from('profiles').select(`${PLACE_COLUMNS},user_id,display_name,location${qualifications}`).not('display_name','is',null).neq('display_name','').order('user_id').range(0,PAGE_SIZE-1);if(after)q=q.gt('user_id',after);return q.abortSignal(signal);},'user_id',async rows=>{
+  await eachPage(after=>{let q=db.from('profiles').select(`${PLACE_COLUMNS},user_id,display_name,location,crew${qualifications}`).not('display_name','is',null).neq('display_name','').order('user_id').range(0,PAGE_SIZE-1);if(after)q=q.gt('user_id',after);return q.abortSignal(signal);},'user_id',async rows=>{
    const privacy=await access(rows.map(row=>String(row.user_id)));
    for(const raw of rows){const person=surface==='directory'&&directoryPerson(raw);if(person)directoryOwners.add(String(raw.user_id));const allowed=privacy.get(String(raw.user_id));if(!allowed?.profile||!allowed.location)continue;const row=projectProfilePrivacy(raw,allowed);if(surface==='smart'||person)add(row,String(row.location??''));}
   },signal);
@@ -73,7 +75,7 @@ export async function discoveryInventoryCountries(areas:readonly DiscoveryPlaceA
   }
  }
  if(selected.has('companies')){
-  await eachPage(after=>{let q=db.from('companies').select(`${PLACE_COLUMNS},id,city`).eq('published',true).order('id').range(0,PAGE_SIZE-1);if(after)q=q.gt('id',after);return q.abortSignal(signal);},'id',async rows=>{for(const row of rows)add(row,String(row.city??''));},signal);
+  await eachPage(after=>{let q=db.from('companies').select(`${PLACE_COLUMNS},id,city,location_settings`).eq('published',true).order('id').range(0,PAGE_SIZE-1);if(after)q=q.gt('id',after);return q.abortSignal(signal);},'id',async rows=>{for(const row of rows)add(row,String(row.city??''));},signal);
  }
  signal.throwIfAborted();const collator=new Intl.Collator(locale,{sensitivity:'base'});
  return[...countries].map(id=>({id,name:countryName(id,locale)})).sort((a,b)=>collator.compare(a.name,b.name)||a.id.localeCompare(b.id));

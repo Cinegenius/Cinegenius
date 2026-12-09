@@ -2063,7 +2063,14 @@
     "serviceHint": "Oferuj swoje usługi osobiście lub przez firmę.",
     "serviceUnit": "Jednostka rozliczeniowa",
     "serviceOptional": "Opcjonalne szczegóły usługi",
-    "serviceIncluded": "Usługi wliczone"
+    "serviceIncluded": "Usługi wliczone",
+    "priceBasis": "Cena dotyczy",
+    "priceBasisUnspecified": "Jeszcze nie podano",
+    "perItem": "Jednej sztuki",
+    "wholeOffer": "Wszystkich podanych sztuk łącznie",
+    "perItemShort": "za sztukę",
+    "wholeOfferShort": "łącznie",
+    "quantityHint": "Umieść identyczne przedmioty w jednym ogłoszeniu. Liczba sztuk określa stan magazynowy; dostępność w wybranym terminie jest potwierdzana osobno."
   },
   "OptionalMedia": {
     "optional": "Opcjonalne",
@@ -15458,5 +15465,28 @@
     "search": "Znajdź sekcję",
     "clearSearch": "Wyczyść wyszukiwanie",
     "noResults": "Nie znaleziono pasującej sekcji."
+  },
+  "ProfileLocations": {
+    "title": "Lokalizacje",
+    "companyHint": "Twoja firma pojawia się w katalogu raz. Dodatkowe oddziały i obszary pracy można znaleźć przez filtry miejsc.",
+    "personHint": "Dodaj inne stałe bazy lub miejsca pracy. Ustawienia prywatności dotyczą wszystkich miejsc.",
+    "primaryLabel": "Nazwa głównej siedziby (opcjonalnie)",
+    "primaryMap": "Pokaż główną siedzibę na mapie",
+    "number": "Dodatkowa lokalizacja {number}",
+    "kind": "Rodzaj lokalizacji",
+    "branch": "Oddział / biuro",
+    "base": "Inna stała baza",
+    "work_area": "Obszar pracy",
+    "label": "Nazwa lokalizacji (opcjonalnie)",
+    "showMap": "Pokaż na mapie",
+    "areaHint": "Obszar pracy jest dostępny w filtrach miejsc i nie otrzymuje osobnego znacznika na mapie.",
+    "confirmPlace": "Potwierdź właściwe miejsce z podpowiedzi, aby wyświetlić znacznik na mapie.",
+    "makePrimary": "Ustaw jako główną siedzibę",
+    "remove": "Usuń lokalizację {number}",
+    "removeShort": "Usuń",
+    "add": "Dodaj lokalizację",
+    "mapHint": "Mapa pokazuje centra miejscowości, nigdy prywatne adresy. Nowe dodatkowe lokalizacje są początkowo ukryte na mapie.",
+    "primary": "Główna siedziba",
+    "invalid": "Sprawdź dodatkowe lokalizacje: podaj miejscowość i kraj, potwierdź miejsca i usuń duplikaty."
   }
 }

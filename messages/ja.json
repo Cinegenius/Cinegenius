@@ -2063,7 +2063,14 @@
     "serviceHint": "個人または会社を通じてサービスを提供してください。",
     "serviceUnit": "請求単位",
     "serviceOptional": "任意のサービス詳細",
-    "serviceIncluded": "含まれるサービス"
+    "serviceIncluded": "含まれるサービス",
+    "priceBasis": "価格の対象",
+    "priceBasisUnspecified": "未指定",
+    "perItem": "1点",
+    "wholeOffer": "記載した全点の合計",
+    "perItemShort": "1点あたり",
+    "wholeOfferShort": "合計",
+    "quantityHint": "同じ商品は1つの掲載にまとめられます。数量は保有数です。希望日の利用可否は別途確認してください。"
   },
   "OptionalMedia": {
     "optional": "任意",
@@ -15458,5 +15465,28 @@
     "search": "カテゴリを検索",
     "clearSearch": "検索をクリア",
     "noResults": "一致するカテゴリが見つかりません。"
+  },
+  "ProfileLocations": {
+    "title": "拠点",
+    "companyHint": "会社は一覧に一度だけ表示されます。追加の支店や活動地域は地域フィルターで検索できます。",
+    "personHint": "他の常設拠点や活動地域を追加できます。プライバシー設定はすべての場所に適用されます。",
+    "primaryLabel": "主な拠点の名前（任意）",
+    "primaryMap": "主な拠点を地図に表示",
+    "number": "追加の場所 {number}",
+    "kind": "場所の種類",
+    "branch": "支店・事務所",
+    "base": "その他の常設拠点",
+    "work_area": "活動地域",
+    "label": "場所の名前（任意）",
+    "showMap": "地図に表示",
+    "areaHint": "活動地域は地域フィルターで検索できますが、個別の地図マーカーは表示されません。",
+    "confirmPlace": "地図マーカーを表示するには、候補から正しい場所を確認してください。",
+    "makePrimary": "主な拠点に設定",
+    "remove": "場所 {number} を削除",
+    "removeShort": "削除",
+    "add": "場所を追加",
+    "mapHint": "地図には市町村の中心部が表示され、個人の住所は表示されません。追加した場所は最初は地図に表示されません。",
+    "primary": "主な拠点",
+    "invalid": "追加の場所を確認してください。市町村と国を入力し、正しい場所を確認して重複を削除してください。"
   }
 }

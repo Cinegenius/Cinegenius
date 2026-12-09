@@ -2063,7 +2063,14 @@
     "serviceHint": "您可以个人或通过公司提供服务。",
     "serviceUnit": "计费单位",
     "serviceOptional": "可选服务详情",
-    "serviceIncluded": "包含的服务"
+    "serviceIncluded": "包含的服务",
+    "priceBasis": "价格适用于",
+    "priceBasisUnspecified": "尚未填写",
+    "perItem": "单件",
+    "wholeOffer": "所有所列物品合计",
+    "perItemShort": "每件",
+    "wholeOfferShort": "总价",
+    "quantityHint": "相同物品可放在同一条信息中。数量表示库存；所需日期是否可用需另行确认。"
   },
   "OptionalMedia": {
     "optional": "可选",
@@ -15458,5 +15465,28 @@
     "search": "搜索栏目",
     "clearSearch": "清除搜索",
     "noResults": "未找到匹配的栏目。"
+  },
+  "ProfileLocations": {
+    "title": "地点",
+    "companyHint": "公司在目录中只显示一次。其他分支机构和工作区域可通过地点筛选找到。",
+    "personHint": "添加其他固定驻地或工作地点。隐私设置适用于所有地点。",
+    "primaryLabel": "主要地点名称（选填）",
+    "primaryMap": "在地图上显示主要地点",
+    "number": "其他地点 {number}",
+    "kind": "地点类型",
+    "branch": "分支机构／办公室",
+    "base": "其他固定驻地",
+    "work_area": "工作区域",
+    "label": "地点名称（选填）",
+    "showMap": "在地图上显示",
+    "areaHint": "工作区域可通过地点筛选找到，但不会有单独的地图标记。",
+    "confirmPlace": "请从建议中确认正确地点，以便显示地图标记。",
+    "makePrimary": "设为主要地点",
+    "remove": "移除地点 {number}",
+    "removeShort": "移除",
+    "add": "添加地点",
+    "mapHint": "地图显示城市或城镇中心，不显示私人地址。新增的其他地点默认不在地图上显示。",
+    "primary": "主要地点",
+    "invalid": "请检查其他地点：填写城市和国家，确认正确地点并删除重复项。"
   }
 }

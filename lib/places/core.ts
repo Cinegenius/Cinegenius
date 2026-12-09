@@ -1,3 +1,4 @@
+import { discoveryLocations } from "../profile-locations";
 import { SUPPORTED_LOCALES } from "../i18n/locales";
 import { COUNTRY_CODES } from './countries';
 export type Place = { countryCode: string; regionId: string | null; cityId: string | null; city: string; region: string; status: 'verified' | 'pending' | 'empty' };
@@ -46,7 +47,7 @@ export function placeDisplay(row: object, fallback: string, locale: string) {
  const p=placeFromRecord(row);return p.status==='verified' ? [cityName(p.cityId,p.city,locale),countryName(p.countryCode,locale)].filter(Boolean).join(', ') : fallback;
 }
 export function placeOptions(rows: object[], kind:'city'|'country'|'region', locale:string, country='') {
- const options=new Map<string,string>();for(const row of rows){const p=placeFromRecord(row);if(country&&p.countryCode!==country)continue;
+ const options=new Map<string,string>();for(const row of rows.flatMap(discoveryLocations)){const p=placeFromRecord(row);if(country&&p.countryCode!==country)continue;
  if(kind==='country'&&p.countryCode)options.set(p.countryCode,countryName(p.countryCode,locale));
  if(kind==='region'&&p.regionId)options.set(p.regionId,p.region);
  if(kind==='city'&&p.status==='verified'&&p.cityId)options.set(p.cityId,[cityName(p.cityId,p.city,locale),p.region,countryName(p.countryCode,locale)].filter(Boolean).join(', '));}
@@ -57,6 +58,7 @@ const LEGACY_CITY_PREFIX = 'legacy:';
 export function legacyCityFilter(value: string) { return value.startsWith(LEGACY_CITY_PREFIX) ? value.slice(LEGACY_CITY_PREFIX.length) : null; }
 /** Discovery-only text choices do not promote member text to a verified identity. */
 export function browsePlaceOptions(rows: object[], kind:'city'|'country'|'region', locale:string, country='', unassignedLabel='') {
+ rows=rows.flatMap(discoveryLocations);
  const eligible=country ? rows.filter(row=>matchesPlace(row,'country',country)) : rows;
  const options=new Map(placeOptions(eligible,kind,locale).map(option=>[option.value,option.label]));
  for(const row of eligible){const p=placeFromRecord(row);
@@ -91,12 +93,14 @@ export function canonicalFilterValue(value:string,rows:object[],kind:'city'|'cou
  if(kind==='country')return countryCode(value)||value;
  if(kind==='city'&&value.startsWith('geonames:'))return value;
  const candidates=new Set<string>();
- for(const row of rows){const p=placeFromRecord(row),record=row as Record<string,unknown>;const id=kind==='city'?p.cityId:p.regionId;
+ for(const row of rows.flatMap(discoveryLocations)){const p=placeFromRecord(row),record=row as Record<string,unknown>;const id=kind==='city'?p.cityId:p.regionId;
  const labels=kind==='city'?[p.city,...Object.values(p.cityId?names[p.cityId]??{}:{})]:[p.region,...(Array.isArray(record.place_region_aliases)?record.place_region_aliases.filter((value):value is string=>typeof value==='string'):[])];
  if(id&&labels.some(label=>placeKey(label)===placeKey(value)))candidates.add(id);}
  return candidates.size===1?[...candidates][0]:value;
 }
-export function placeSearchMatches(input:object,query:string) {
+export function placeSearchMatches(input:object,query:string): boolean {
+ const extra = discoveryLocations(input).slice(1);
+ if (extra.some(place => placeSearchMatches(place, query))) return true;
  const row=input as Record<string,unknown>,p=placeFromRecord(input),key=placeKey(query);
  if(!key)return true;
  const terms=[p.city,p.region,p.countryCode,...(Array.isArray(row.place_search_terms)?row.place_search_terms.filter((value):value is string=>typeof value==='string'):[]),...Object.values(p.cityId?names[p.cityId]??{}:{})];

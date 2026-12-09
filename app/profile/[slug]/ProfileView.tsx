@@ -1,4 +1,5 @@
 "use client";
+import ProfileLocations from "@/components/ProfileLocations";
 import {CareerStageBadge} from "@/components/CareerStageField";
 import ProjectCreditRows from "@/components/ProjectCreditRows";
 import { profilePresentationFromCrew, presentationPortrait } from "@/lib/profile-presentation";
@@ -1175,6 +1176,7 @@ function ModelProfile({ appsSection, organizationSection, profile, isOwner, proj
         )}
 
 
+        <ProfileLocations row={profile} />
         {companyMembership?.length && (
           <>
             <Divider />
@@ -1275,7 +1277,7 @@ function GenericProfile({ appsSection, organizationSection, profile, isOwner, pr
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
   const contactDetails = profile as UserProfile & { phone?: string; contact_email?: string; tiktok_url?: string; vimeo_url?: string };
-  const hasProfileDetails = Boolean(companyMembership?.length || organizationSection || cleanProfileBio(profile.bio)
+  const hasProfileDetails = Boolean(profile.additional_locations?.length || companyMembership?.length || organizationSection || cleanProfileBio(profile.bio)
     || languages.length || profile.day_rate || travel || profile.crew?.experience_years || skills.length || memberships.length
     || externalProfiles.length || software.length || certificates.length || profile.contact_requires_sign_in
     || [profile.instagram_url, profile.youtube_url, profile.linkedin_url, profile.website_url, contactDetails.tiktok_url, contactDetails.vimeo_url].some(safeLink)
@@ -1354,6 +1356,7 @@ function GenericProfile({ appsSection, organizationSection, profile, isOwner, pr
         {/* Only affiliations occupy the sidebar; the portrait appears once in the header. */}
         {hasProfileDetails && <div className="grid min-w-0 max-w-full grid-cols-1 md:has-[>aside:not(:empty)]:grid-cols-[200px_minmax(0,1fr)] lg:has-[>aside:not(:empty)]:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-8 lg:gap-10 mb-6 sm:mb-10">
           <aside className="min-w-0 max-w-full space-y-6 sm:space-y-8 empty:hidden">
+            <ProfileLocations row={profile} />
             {(companyMembership?.length ?? 0) > 0 && (
               <CompanyBadge membership={companyMembership} />
             )}

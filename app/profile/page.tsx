@@ -1,4 +1,6 @@
 "use client";
+import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
+import { emptyLocationSettings, readLocationSettings } from "@/lib/profile-locations";
 import {EDUCATION_PROJECT_TYPES, projectTypeLabel} from "@/lib/project-type-labels";
 import CareerStageField, {CareerDepartmentField} from "@/components/CareerStageField";
 import {careerDepartmentIds, careerStageFromCrew, isLearningStage, type CareerStage} from "@/lib/career-stage";
@@ -447,6 +449,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     city: "",
     country: "",
     selected_place_city_id: "",
+    locationSettings: emptyLocationSettings(),
     website: "",
     bio: "",
     available: true,
@@ -638,6 +641,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
             city:          placeInputValue(profile, profile.location ?? ""),
             country:       "",
             selected_place_city_id: typeof profile.place_city_id === "string" ? profile.place_city_id : "",
+            locationSettings: readLocationSettings(profile.crew?.location_settings),
             website:       profile.website_url         ?? profile.portfolio_url ?? "",
             bio:           profile.bio                 ?? "",
             available:     profile.available           ?? true,
@@ -1054,7 +1058,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
         day_rate:       dayRate ? Number(dayRate) : null,
         filmography,
         video_links:    videoLinks,
-        crew: { ...crewDataRef.current, careerStage: form.careerStage, careerDepartments: form.careerDepartments, price_currency: dayRateCurrency, occupationForm, profilePresentation: normalizeProfilePresentation(form.profilePresentation), additionalOccupation, occupations: selectedCrewOccupations(positions, occupationSelections, null, primaryOccupation), certificates: crewCertificates, primaryOccupation: occupationReference(primaryOccupationForPositions(primaryOccupation, positions)) },
+        crew: { ...crewDataRef.current, location_settings: form.locationSettings, careerStage: form.careerStage, careerDepartments: form.careerDepartments, price_currency: dayRateCurrency, occupationForm, profilePresentation: normalizeProfilePresentation(form.profilePresentation), additionalOccupation, occupations: selectedCrewOccupations(positions, occupationSelections, null, primaryOccupation), certificates: crewCertificates, primaryOccupation: occupationReference(primaryOccupationForPositions(primaryOccupation, positions)) },
       };
 
       if (!isCurrentEditor()) return;
@@ -1286,7 +1290,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
 
   const restoreEditorDraft = useCallback((saved: ReturnType<typeof buildEditorDraft>) => {
           if (!isCurrentEditor()) return;
-          if (saved.form && typeof saved.form === "object") setForm((current) => ({ ...current, ...(saved.form as Partial<typeof current>), selected_place_city_id: typeof (saved.form as Partial<typeof current>).selected_place_city_id === "string" ? (saved.form as typeof current).selected_place_city_id : "" }));
+          if (saved.form && typeof saved.form === "object") setForm((current) => ({ ...current, ...(saved.form as Partial<typeof current>), locationSettings: readLocationSettings((saved.form as Partial<typeof current>).locationSettings), selected_place_city_id: typeof (saved.form as Partial<typeof current>).selected_place_city_id === "string" ? (saved.form as typeof current).selected_place_city_id : "" }));
           if (Array.isArray(saved.skills)) setSkills(saved.skills.filter((item: unknown): item is string => typeof item === "string"));
           if (Array.isArray(saved.memberships)) setMemberships(saved.memberships.filter((item: unknown): item is string => typeof item === "string"));
           if (Array.isArray(saved.positions)) setPositions(saved.positions.filter((item: unknown): item is string => typeof item === "string"));
@@ -1860,8 +1864,10 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                         className="w-full bg-bg-elevated border border-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-gold transition-colors" />
                       <p className="text-xs text-text-muted mt-1">{uiText("Ui.text_dc41a8ec6e6813")}</p>
                     </div>
+                    <p className="text-sm font-semibold text-text-primary">{uiText("ProfileLocations.primary")}</p>
                     <PlaceField personal id="profile-city" selectedCityId={form.selected_place_city_id} value={[form.city, form.country].filter(Boolean).join(", ")} onChange={(value,cityId) => { setForm(p => ({ ...p, city: value, country: "", selected_place_city_id: cityId ?? "" })); setFieldErrors(p => ({ ...p, city: undefined })); }} required />
                     {fieldErrors.city && <p id="profile-city-error" role="alert" className="text-sm text-error">{fieldErrors.city}</p>}
+                    <ProfileLocationsEditor value={form.locationSettings} onChange={locationSettings => setForm(current => ({ ...current, locationSettings }))} primary={{ location: [form.city, form.country].filter(Boolean).join(", "), selectedCityId: form.selected_place_city_id }} onPrimaryChange={primary => setForm(current => ({ ...current, city: primary.location, country: "", selected_place_city_id: primary.selectedCityId }))} />
                     {/* Profil-URL / Slug */}
                     <div>
                       <label className="text-xs uppercase tracking-widest text-text-muted font-semibold block mb-1.5">

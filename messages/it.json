@@ -2041,7 +2041,14 @@
     "serviceHint": "Offri i tuoi servizi come professionista o tramite la tua azienda.",
     "serviceUnit": "Unità di fatturazione",
     "serviceOptional": "Dettagli facoltativi del servizio",
-    "serviceIncluded": "Servizi inclusi"
+    "serviceIncluded": "Servizi inclusi",
+    "priceBasis": "Il prezzo si riferisce a",
+    "priceBasisUnspecified": "Non ancora specificato",
+    "perItem": "Un pezzo",
+    "wholeOffer": "Tutti i pezzi indicati insieme",
+    "perItemShort": "al pezzo",
+    "wholeOfferShort": "totale",
+    "quantityHint": "Riunisci gli articoli identici in un annuncio. La quantità indica le scorte; la disponibilità per le date richieste viene confermata separatamente."
   },
   "OptionalMedia": {
     "optional": "Facoltativo",
@@ -15458,5 +15465,28 @@
     "search": "Cerca una sezione",
     "clearSearch": "Cancella ricerca",
     "noResults": "Nessuna sezione corrispondente."
+  },
+  "ProfileLocations": {
+    "title": "Sedi",
+    "companyHint": "La tua azienda appare una sola volta nella directory. Filiali e zone di lavoro aggiuntive si trovano con i filtri geografici.",
+    "personHint": "Aggiungi altre basi fisse o luoghi in cui lavori. Le tue impostazioni di privacy si applicano a tutte le sedi.",
+    "primaryLabel": "Nome della sede principale (facoltativo)",
+    "primaryMap": "Mostra la sede principale sulla mappa",
+    "number": "Sede aggiuntiva {number}",
+    "kind": "Tipo di sede",
+    "branch": "Filiale / ufficio",
+    "base": "Altra base fissa",
+    "work_area": "Zona di lavoro",
+    "label": "Nome della sede (facoltativo)",
+    "showMap": "Mostra sulla mappa",
+    "areaHint": "La zona di lavoro compare nei filtri geografici senza un proprio punto sulla mappa.",
+    "confirmPlace": "Conferma il luogo corretto tra i suggerimenti per mostrarlo sulla mappa.",
+    "makePrimary": "Usa come sede principale",
+    "remove": "Rimuovi sede {number}",
+    "removeShort": "Rimuovi",
+    "add": "Aggiungi sede",
+    "mapHint": "La mappa mostra i centri delle località, mai indirizzi privati. Le nuove sedi aggiuntive sono inizialmente nascoste sulla mappa.",
+    "primary": "Sede principale",
+    "invalid": "Controlla le sedi aggiuntive: indica città e paese, conferma i luoghi ed elimina i duplicati."
   }
 }
