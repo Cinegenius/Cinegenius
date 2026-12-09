@@ -1,5 +1,13 @@
 # Smart development access and member preview
 
+9 December 2026: `SMART_BETA_USER_IDS` adds a separate server-only Smart grant.
+It uses the same exact, fail-closed account-list parser, but does not grant
+administration, personal Genie quality, daily-limit exemptions or native analysis.
+The current layout, unified search, native discovery and Genie interpretation all
+read it; existing admin and full Genie beta grants remain valid. The operator
+requested this for one verified existing country-team account. Activation and
+limits: [current evidence](test-reports/molo-smart-access-2026-12-09.md).
+
 30 November 2026: the targeted two-account beta release adds the server-only
 `GENIE_BETA_USER_IDS` product grant alongside the existing admin policy. It grants
 Smart, never administration. The current-account-only `ServerSmartContext`

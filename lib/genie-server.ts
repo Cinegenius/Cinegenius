@@ -28,7 +28,7 @@ function isPersonalGenieAccount(userId: string | null): boolean {
 export function genieConfiguration(userId: string | null = null): GenieConfiguration {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey || process.env.GENIE_ENABLED?.trim().toLowerCase() === "false") throw new GenieError("unavailable", 503);
-  return { apiKey, personalQuality: isPersonalGenieAccount(userId), smartSearch: unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS).canInterpret };
+  return { apiKey, personalQuality: isPersonalGenieAccount(userId), smartSearch: unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS, process.env.SMART_BETA_USER_IDS).canInterpret };
 }
 
 /** Bound actual streamed bytes, including requests without Content-Length. */

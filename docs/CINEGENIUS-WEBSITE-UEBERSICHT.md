@@ -1,3 +1,7 @@
+## Gezielter Smart-Zugang für Molo · 9. Dezember 2026 · vorbereitet
+
+Markus beauftragt Smart für Molo. Bestehendes Mexiko-Konto frisch über bestätigte Anmeldung, Profilname und zwölf aktive Länder-Prüfrechte eindeutig zugeordnet. Neue serverseitige `SMART_BETA_USER_IDS` erlaubt ausschließlich Smart; vorhandene Admin-/Genie-Betalisten, Qualität und Tageslimits bleiben erhalten. Gemeinsame Website-/Discovery-/Interpretationsregeln, keine native Installation oder zusätzliche Verwaltungsrechte. 138 Fachfälle und gezieltes ESLint bestanden; volle Bau-/Veröffentlichungsbelege stehen noch aus. Keine Mitgliedsanmeldung simuliert oder Kundenmail gesendet. [Vertrag und Prüfgrenzen](test-reports/molo-smart-access-2026-12-09.md).
+
 ## Rigging-Kategorien und Firmenangebote · 9. Dezember 2026 · veröffentlicht
 
 Als Runtime `6eb79a9d` / Deployment `dpl_GX67XCzJEDFPGMJEwS4hneUFLYAd` am 9. Dezember um 15:36:07 UTC veröffentlicht, beide .co-Einstiege nachgeprüft. Neue Firmenbranchen **Rigging-Schule & Weiterbildung** und **Rigging-Service**, bestehendes `grip-verleih` klar als **Grip- & Rigging-Verleih**. Schulen erhalten **Rigging** als feste Fachrichtung. Alle 17 Sprachen, Mehrfachauswahl, feste IDs und vorhandene Such-/Filterregeln; keine automatische Umklassifizierung von APEX. Die zuvor veröffentlichte Standort-/Stückzahlerweiterung bleibt erhalten.

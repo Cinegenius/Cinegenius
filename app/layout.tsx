@@ -154,7 +154,7 @@ export default async function RootLayout({
               <FormDraftProvider>
                 <GlobalEffects />
                 <GlobalSearch />
-                <ServerSmartProvider userId={unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS).canReadResults ? userId : null}>
+                <ServerSmartProvider userId={unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS, process.env.SMART_BETA_USER_IDS).canReadResults ? userId : null}>
                   <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null}>{children}</AppChrome>
                 </ServerSmartProvider>
                 <CookieBanner />
