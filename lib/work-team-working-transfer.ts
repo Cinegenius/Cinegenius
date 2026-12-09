@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {inspectWorkingManifest,inspectWorkingSummary,type WorkingAsset} from './work-team-working-content';
+import {inspectWorkingManifest,inspectWorkingSummary,type WorkingAsset,type WorkingManifest} from './work-team-working-content';
 import {validateTeamDocumentContent} from './work-team-document-content';
 import {teamFileUUID,teamFileHash} from './work-team-files';
 
@@ -13,6 +13,7 @@ export type WorkingTransferIO={
  sign:(bucket:string,path:string)=>Promise<{signedUrl:string;path:string;token:string}>;
  validateImage:(bytes:Buffer,mime:string)=>Promise<void>;
  storageOrigin:string;
+ validateManifest?:(caller:WorkingCaller,team:string,bundle:string,manifest:WorkingManifest)=>Promise<void>;
 };
 const bad=(status=503,code='unavailable'):never=>{throw new WorkingTransferError(status,code);};
 const sha=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
@@ -67,12 +68,14 @@ export function createWorkingTransfer(io:WorkingTransferIO) {
    const object=part(v,c,team,bundle);need(object.assetId===asset);
    const bytes=await checkedBytes(object);let verifiedTitle:string|undefined;
    if(asset===null) {
-    const manifest=inspectWorkingManifest(bytes),reserved=inspectWorkingSummary({tool:before.tool,size:before.size,sha256:before.sha256,assets:before.assets});
+    let manifest:WorkingManifest;try{manifest=inspectWorkingManifest(bytes);}catch{return bad(400,'invalid');}
+    const reserved=inspectWorkingSummary({tool:before.tool,size:before.size,sha256:before.sha256,assets:before.assets});
     need(manifest.tool===reserved.tool&&manifest.bytes===reserved.size&&manifest.sha256===reserved.sha256&&sameAssets(manifest.assets,reserved.assets),400,'invalid');verifiedTitle=manifest.title;
+    await io.validateManifest?.(c,team,bundle,manifest);
    }else if(object.mime.startsWith('image/'))await io.validateImage(bytes,object.mime);
    else if(object.mime.startsWith('application/vnd.cinegenius.')) {
     need(['application/vnd.cinegenius.floorplan+json','application/vnd.cinegenius.shotmaker+json'].includes(object.mime),400,'invalid');
-    validateTeamDocumentContent(bytes,'original.'+(object.mime.includes('floorplan')?'cgplan':'cgshot'),object.mime);
+    try{validateTeamDocumentContent(bytes,'original.'+(object.mime.includes('floorplan')?'cgplan':'cgshot'),object.mime);}catch{return bad(400,'invalid');}
    }else {
     need(['application/pdf','text/plain','text/csv'].includes(object.mime),400,'invalid');
     if(object.mime==='application/pdf')need(bytes.subarray(0,5).toString('ascii')==='%PDF-',400,'invalid');

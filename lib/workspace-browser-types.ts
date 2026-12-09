@@ -35,8 +35,8 @@ export type WorkspaceBrowserClient = {
   /** Recheck current membership and exact opened revision without downloading assets. */
   assertReceiptCurrent(receipt: WorkspaceBrowserReceipt): Promise<void>;
   validate(tool: WorkspaceBrowserTool, bytes: Uint8Array): Promise<void>;
-  create(project: WorkspaceBrowserProject, folder: WorkspaceBrowserFolder, bytes: Uint8Array): Promise<WorkspaceBrowserOpen>;
-  save(receipt: WorkspaceBrowserReceipt, bytes: Uint8Array): Promise<WorkspaceBrowserOpen>;
+  create(project: WorkspaceBrowserProject, folder: WorkspaceBrowserFolder, bytes: Uint8Array, options?: {resume?: boolean}): Promise<WorkspaceBrowserOpen>;
+  save(receipt: WorkspaceBrowserReceipt, bytes: Uint8Array, options?: {resume?: boolean}): Promise<WorkspaceBrowserOpen>;
   /** Makes outstanding replies unusable and forgets in-memory private document state. */
   dispose(): void;
 };
