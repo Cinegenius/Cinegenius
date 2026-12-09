@@ -95,7 +95,16 @@ export function createWorkspaceBrowserClient(options:{accountId:string;assertCur
   catch(e){if(!(e instanceof WorkspaceBrowserError)||e.status!==404)throw e;}
   if(r){
    if(r.teamId!==intent.p.teamId||!teamFileUUID(r.bundleId)||!teamFileUUID(r.fileId)||r.folderId!==folder.id||r.tool!==info.tool||r.requestKey!==intent.key||typeof r.sameSession!=='boolean'||old&&r.fileId!==old.file.id)return invalid();intent.bundleId=r.bundleId;
-   if(r.state==='pending'&&!r.sameSession){if(!resume)throw new WorkspaceBrowserError('resumeRequired',409);r=await work(p.id,'resume',{bundleId:r.bundleId,requestKey:intent.key,sha256:digest});}
+   if(r.state==='pending'){
+    const until=typeof r.commitUntil==='string'?Date.parse(r.commitUntil):NaN;if(!Number.isFinite(until))return invalid();
+    if(!resume&&(!r.sameSession||until<=Date.now()))throw new WorkspaceBrowserError('resumeRequired',409);
+    if(resume)r=await work(p.id,'resume',{bundleId:r.bundleId,requestKey:intent.key,sha256:digest});
+   }else if(r.state==='committed'&&!old){
+    // Reimporting the same original opens its existing current version, explicitly
+    // reported to the UI. It never pretends that another file was created.
+    if(!record(r.proof)||r.proof.sha256!==digest||r.proof.size!==made.bytes.length||!validWorkingTeamFile(r.file,String(intent.p.teamId))||r.file.folderId!==folder.id||r.file.tool!==info.tool)return invalid();
+    const existing=await client.open(p,presented(r.file));intent.source.fill(0);intent.manifestBytes.fill(0);intents.delete(cache);return{...existing,reused:true};
+   }
   }else{
    if(old){const f=await selectedFile(p,old.file.id,old.file.teamId);if(f.revision!==old.file.revision||f.versionId!==old.file.versionId)throw new WorkspaceBrowserError('changed',409);}
    r=await status(p,intent);

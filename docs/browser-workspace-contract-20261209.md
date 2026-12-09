@@ -120,3 +120,13 @@ Testloader-/Fixturefehler und die anfangs nicht simulierte Token-Ablauffrist sin
 in den getrennten Vorläufen erhalten. Im positiven Byte-Cleanup-Test wird ausschließlich
 die lokale Providerzeit vorgezogen und der originale Trigger vor dem Worker wieder
 aktiviert; keine reale Frist oder Abnahme wurde geändert.
+
+
+Gezielte Folgenachlese: Eine abgelaufene offene Übertragung derselben Sitzung verlangt
+jetzt ebenfalls die bewusste Fortsetzung und nimmt `resume:true` an. Identischer
+Wiederimport in denselben Projektordner ist ausdrücklich „Vorhandene Version öffnen“:
+`reused:true` informiert die Oberfläche, auch wenn die vorhandene Datei inzwischen
+bearbeitet wurde. Eine neue Datei wird dabei nicht behauptet. 16 aktuelle tatsächliche
+Transferfälle einschließlich dieser beiden Gegenfälle bestehen
+(`browser-transfer-r11.log`, überlappend mit den 14 obigen Transferfällen);
+TypeScript erneut bestanden (`browser-typecheck-r6.log`).

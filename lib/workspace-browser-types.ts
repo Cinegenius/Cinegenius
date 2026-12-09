@@ -19,6 +19,8 @@ export type WorkspaceBrowserReceipt = Readonly<{readonly kind: 'workspace-browse
 export type WorkspaceBrowserOpen = {
   tool: WorkspaceBrowserTool; bytes: Uint8Array; receipt: WorkspaceBrowserReceipt;
   file: WorkspaceBrowserFile;
+  /** An identical import already existed; the current version was opened. */
+  reused?: boolean;
 };
 export type WorkspaceBrowserListing = {
   project: WorkspaceBrowserProject; folders: WorkspaceBrowserFolder[];
