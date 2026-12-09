@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Kuchyňský vůz",
       "x_972b71d2de11": "Chladírenský vůz",
       "x_1a2e09542f64": "Mobilní výdejna",
-      "x_e4357a80b814": "Nezávislé napájení"
+      "x_e4357a80b814": "Nezávislé napájení",
+      "company_grip_rigging_rental": "Pronájem gripu a riggingu"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Filmová distribuce",
       "filmvertrieb": "Mezinárodní prodej filmů",
       "medizin-requisitenverleih": "Pronájem zdravotnických rekvizit a vybavení scény",
-      "medizin-motivservice": "Zdravotnické lokace a lokační služby"
+      "medizin-motivservice": "Zdravotnické lokace a lokační služby",
+      "rigging-service": "Riggingové služby",
+      "rigging-schulung": "Riggingová škola a školení"
     },
     "groups": {
       "production": "Produkce",
@@ -14467,7 +14470,8 @@
       "services": "Zázemí a logistika",
       "animals": "Filmová zvířata",
       "distribution": "Distribuce a média",
-      "other": "Další oblasti"
+      "other": "Další oblasti",
+      "education": "Školy a vzdělávání"
     },
     "search": "Hledat firemní služby",
     "selected": "Vybráno: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Rádio a podcasty",
       "games-xr": "Hry a XR",
       "media-studies": "Filmová a mediální studia",
-      "stunts": "Kaskadérství a scénický boj"
+      "stunts": "Kaskadérství a scénický boj",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Další zaměření (volitelné)",
     "subjectHelp": "Vyberte všechny obory, které skutečně nabízíte. Doplňující text nemění kategorie.",

@@ -1,6 +1,6 @@
 /** Stable search facets, independent of institution and qualification type. */
 export const SCHOOL_SUBJECTS = [
-  'filmmaking', 'directing', 'screenwriting', 'cinematography', 'lighting',
+  'filmmaking', 'directing', 'screenwriting', 'cinematography', 'lighting', 'rigging',
   'editing', 'color', 'animation', 'vfx', 'virtual-production', 'documentary',
   'television', 'broadcast', 'journalism', 'acting', 'producing',
   'production-management', 'production-design', 'costume', 'makeup',
@@ -20,6 +20,7 @@ const aliases: Record<SchoolSubject, string> = {
   screenwriting: 'drehbuch screenwriting screenplay script guion roteiro scenario',
   cinematography: 'kamera kameraschule camera cinematography cinematografia cinematographie dop bildgestaltung fotografía',
   lighting: 'licht beleuchtung lighting gaffer éclairage iluminacion iluminacao',
+  rigging: 'rigging rigger riggingschule riggingkurse riggingseminare veranstaltungsrigging traversen anschlagmittel truss accroche levage izaje içamento',
   editing: 'schnitt montage editing postproduktion postproduction edição edicion',
   color: 'color colour grading farbkorrektur étalonnage cor',
   animation: 'animation animacion animacao 2d 3d',

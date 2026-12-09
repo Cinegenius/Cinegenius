@@ -1,6 +1,6 @@
 # Marktplatz: Stückzahl und Preisbezug
 
-9. Dezember 2026 · vorbereitet, nicht veröffentlicht.
+9. Dezember 2026 · als Runtime `5620ea6e` veröffentlicht.
 
 Das gemeinsame `MarketplaceOfferFields` zeigt die bereits vorhandene optionale Stückzahl direkt bei Preisen statt im geschlossenen Bereich freiwilliger Artikeldaten. Das gilt für Inserat erstellen, geführte Einrichtung, Bearbeitung sowie betreute Angebote, soweit sie denselben Baustein verwenden. Erlaubt sind ganze Zahlen von 1 bis 1.000.000; leer bedeutet nicht angegeben. Dienstleistungen blenden beide Felder aus.
 

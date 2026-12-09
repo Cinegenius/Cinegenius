@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Kitchen truck",
       "x_972b71d2de11": "Refrigerated vehicle",
       "x_1a2e09542f64": "Mobile serving station",
-      "x_e4357a80b814": "Independent power supply"
+      "x_e4357a80b814": "Independent power supply",
+      "company_grip_rigging_rental": "Grip & rigging rental"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Film distribution",
       "filmvertrieb": "International film sales",
       "medizin-requisitenverleih": "Medical props and set equipment rental",
-      "medizin-motivservice": "Medical locations and location services"
+      "medizin-motivservice": "Medical locations and location services",
+      "rigging-service": "Rigging services",
+      "rigging-schulung": "Rigging school & training"
     },
     "groups": {
       "production": "Production",
@@ -14467,7 +14470,8 @@
       "services": "Facilities & logistics",
       "animals": "Film animals",
       "distribution": "Distribution & media",
-      "other": "Other areas"
+      "other": "Other areas",
+      "education": "Schools & training"
     },
     "search": "Search company services",
     "selected": "Selected: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Radio & podcasts",
       "games-xr": "Games & XR",
       "media-studies": "Film & media studies",
-      "stunts": "Stunts & stage combat"
+      "stunts": "Stunts & stage combat",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Additional specialisms (optional)",
     "subjectHelp": "Select all disciplines you actually offer. Additional notes do not change the categories.",

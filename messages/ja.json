@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "キッチン車",
       "x_972b71d2de11": "冷蔵車",
       "x_1a2e09542f64": "移動式配膳所",
-      "x_e4357a80b814": "独立電源"
+      "x_e4357a80b814": "独立電源",
+      "company_grip_rigging_rental": "グリップ・リギング機材レンタル"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "映画配給",
       "filmvertrieb": "海外映画セールス",
       "medizin-requisitenverleih": "医療小道具・セット機材レンタル",
-      "medizin-motivservice": "医療ロケ地・ロケーションサービス"
+      "medizin-motivservice": "医療ロケ地・ロケーションサービス",
+      "rigging-service": "リギングサービス",
+      "rigging-schulung": "リギングスクール・研修"
     },
     "groups": {
       "production": "制作",
@@ -14467,7 +14470,8 @@
       "services": "設備・ロジスティクス",
       "animals": "撮影用動物",
       "distribution": "配給・メディア",
-      "other": "その他の分野"
+      "other": "その他の分野",
+      "education": "スクール・研修"
     },
     "search": "企業のサービスを検索",
     "selected": "選択済み：{count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "ラジオ・ポッドキャスト",
       "games-xr": "ゲーム・XR",
       "media-studies": "映画・メディア研究",
-      "stunts": "スタント・舞台殺陣"
+      "stunts": "スタント・舞台殺陣",
+      "rigging": "リギング"
     },
     "subjectNotes": "その他の専門分野（任意）",
     "subjectHelp": "実際に提供している分野をすべて選択してください。補足はカテゴリーに影響しません。",

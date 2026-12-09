@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Köksbil",
       "x_972b71d2de11": "Kylfordon",
       "x_1a2e09542f64": "Mobil serveringsstation",
-      "x_e4357a80b814": "Fristående elförsörjning"
+      "x_e4357a80b814": "Fristående elförsörjning",
+      "company_grip_rigging_rental": "Uthyrning av grip och rigging"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Filmdistribution",
       "filmvertrieb": "Internationell filmförsäljning",
       "medizin-requisitenverleih": "Uthyrning av medicinsk rekvisita och scenutrustning",
-      "medizin-motivservice": "Medicinska inspelningsplatser och platsservice"
+      "medizin-motivservice": "Medicinska inspelningsplatser och platsservice",
+      "rigging-service": "Riggingtjänster",
+      "rigging-schulung": "Riggingskola och utbildning"
     },
     "groups": {
       "production": "Produktion",
@@ -14467,7 +14470,8 @@
       "services": "Service och logistik",
       "animals": "Filmdjur",
       "distribution": "Distribution och medier",
-      "other": "Övriga områden"
+      "other": "Övriga områden",
+      "education": "Skolor och utbildning"
     },
     "search": "Sök företagstjänster",
     "selected": "Valda: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Radio och poddar",
       "games-xr": "Spel och XR",
       "media-studies": "Film- och medievetenskap",
-      "stunts": "Stunts och scenisk kamp"
+      "stunts": "Stunts och scenisk kamp",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Andra inriktningar (valfritt)",
     "subjectHelp": "Välj alla ämnen ni faktiskt erbjuder. Tillägg ändrar inte kategorierna.",

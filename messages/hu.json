@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Konyhakocsi",
       "x_972b71d2de11": "Hűtőkocsi",
       "x_1a2e09542f64": "Mobil ételkiadó",
-      "x_e4357a80b814": "Önálló áramellátás"
+      "x_e4357a80b814": "Önálló áramellátás",
+      "company_grip_rigging_rental": "Grip- és riggingeszközök kölcsönzése"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Filmforgalmazás",
       "filmvertrieb": "Nemzetközi filmértékesítés",
       "medizin-requisitenverleih": "Orvosi kellékek és díszletfelszerelés kölcsönzése",
-      "medizin-motivservice": "Egészségügyi forgatási helyszínek és helyszínszolgáltatás"
+      "medizin-motivservice": "Egészségügyi forgatási helyszínek és helyszínszolgáltatás",
+      "rigging-service": "Rigging szolgáltatások",
+      "rigging-schulung": "Rigging iskola és továbbképzés"
     },
     "groups": {
       "production": "Gyártás",
@@ -14467,7 +14470,8 @@
       "services": "Ellátás és logisztika",
       "animals": "Filmes állatok",
       "distribution": "Forgalmazás és média",
-      "other": "Egyéb területek"
+      "other": "Egyéb területek",
+      "education": "Iskolák és képzések"
     },
     "search": "Céges szolgáltatások keresése",
     "selected": "Kiválasztva: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Rádió és podcast",
       "games-xr": "Játékok és XR",
       "media-studies": "Film- és médiatudomány",
-      "stunts": "Kaszkadőrmunka és színpadi harc"
+      "stunts": "Kaszkadőrmunka és színpadi harc",
+      "rigging": "Rigging"
     },
     "subjectNotes": "További szakirányok (opcionális)",
     "subjectHelp": "Válaszd ki az összes ténylegesen kínált szakirányt. A kiegészítések nem módosítják a kategóriákat.",

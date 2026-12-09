@@ -1,6 +1,6 @@
 # Mehrere Profilstandorte und Stückzahlen im Marktplatz
 
-Stand: 9. Dezember 2026. Auf `e19ac0e26e9578056afe75a4c05e40966bd23e01` vorbereitet, Branch `codex/multiple-profile-locations-20261209`. **Noch nicht veröffentlicht.** Die unveröffentlichten älteren Adminpakete bleiben auf ihrem bisherigen Zweig.
+Stand: 9. Dezember 2026. Auf `e19ac0e26e9578056afe75a4c05e40966bd23e01` vorbereitet, Branch `codex/multiple-profile-locations-20261209`. **Als Runtime `5620ea6e` veröffentlicht; nachträglich gefundene Firmen-Angebotsregression wird im Rigging-Folgepaket korrigiert.** Die unveröffentlichten älteren Adminpakete bleiben auf ihrem bisherigen Zweig.
 
 ## Umfang
 
@@ -21,7 +21,7 @@ Geprüft wurden insbesondere:
 - tatsächliche Inseratshandler mit synthetischem Transport: drei Lampen anlegen, lesen, Einzelpreis in Gesamtpreis ändern, ungültige Stückzahlen abweisen, Werte bewusst entfernen;
 - Preisarten Miete/Kauf/beides, Festpreis/VB/Anfrage, alte Preise ohne vermuteten Preisbezug, Dienstleistungsabgrenzung und bestehende geführte Inseratswege.
 
-Die neue Firmenmigration wurde in lokalem PGlite ausgeführt; vorhandene Zeilen bleiben unverändert/NULL, gültige Werte werden angenommen und ungültige JSON-Formen abgewiesen. **Keine gehostete Migration oder Kundenänderung.** Die Firmenänderung benötigt vor einer späteren Veröffentlichung aktuelle Schema-, Konto-/Team-/Restoreprüfungen und Bindungen.
+Die neue Firmenmigration wurde in lokalem PGlite ausgeführt; vorhandene Zeilen bleiben unverändert/NULL, gültige Werte werden angenommen und ungültige JSON-Formen abgewiesen. Anschließend kontrolliert auf dem aktuellen gehosteten Schema angewendet: 93 bestehende Firmenzeilen, 298 bestehende Funktionen und alte Spalten/Rechte erhalten; Konto-/Team-/Restoreverträge frisch geprüft und gebunden. Keine automatische Kundenstandortänderung.
 
 ## Tatsächliche Browserprüfungen
 
@@ -37,7 +37,7 @@ Die Browserseiten sind lokale Komponentenintegrationen; die Konten-/Firmen-/Inse
 
 Der vollständige Standort-Next-/TypeScript-Bau bestand mit Exit 0; alle 2880 gebundenen Eingaben waren danach unverändert. Anschließend kam Markus’ zusätzlicher Stückzahlwunsch hinzu. Der vollständige abschließende Next-/TypeScript-Gesamtbau mit dieser Erweiterung bestand mit Exit 0 in 97,591 Sekunden; alle 2880 gebundenen Eingaben blieben unverändert. Ein vorheriger Gesamtbau wurde nach erfolgreicher Kompilierung während TypeScript mit Exit 143 beendet, ohne fachliche Fehlermeldung; die Ursache ist nicht belegt und der Vorlauf bleibt erhalten. 22 Designfälle bestanden. ESLint über 37 geänderte Produktdateien meldet 20 bereits auf dem Ausgangsstand vorhandene Befunde und keine neu eingeführten. `git diff --check` bestanden.
 
-17 Sprachkataloge mit 12.928 Schlüsseln bestehen die Übersetzungsprüfung. Keine neuen Analytikereignisse, Rechtevergaben, Kundenmails oder Produktionsaktivierung.
+17 Sprachkataloge mit 12.928 Schlüsseln bestehen die Übersetzungsprüfung. Keine neuen Analytikereignisse, Rechtevergaben oder Kundenmails. Produktionsveröffentlichung siehe unten.
 
 ## Aufbewahrte Gegenläufe und Grenzen
 
@@ -48,3 +48,11 @@ Die Smart-Suche bleibt eine Suche nach dem Hauptort; sie respektiert den Hauptka
 PostHog kann mit der aktuellen Verbindung keine Fehlernachlese liefern: `error_tracking:read` fehlt. Daraus wird weder Fehlerfreiheit noch Erfolg abgeleitet. Keine zusätzliche Messung; täglicher Websiteprüfagent bleibt deaktiviert.
 
 Vertrag: [Mehrere Standorte](../multiple-profile-locations.md). Belege: `/srv/cinegenius/handoffs/20261209-profile-locations/`.
+
+## Produktionsnachprüfung und Folgekorrektur
+
+Deployment `dpl_2ZS2mZumVgUEDh3QG2VLSKq3v1Jz`, Abschluss 15:19:56 UTC. Vollständiger normaler gehosteter Bau Exit 0/188,887 Sekunden, 2880 unveränderte Eingaben und 42 Umgebungsmetadaten. 20 HTTP-Fälle und sechs anonyme Chromium-Konfigurationen bestanden. Frühere Selektor-/Timing-/Test-Routenfehler separat erhalten; abschließend `cg_content_original=1`, dadurch keine automatischen Übersetzungs-Schreibaufrufe. Die erste Browserprüfung prüfte Profilaufruf und Rückweg, nicht enthaltene Firmenangebote.
+
+Runtime-Nachlese fand zehn `42703`-Fehler in der Firmen-Angebotsabfrage: `location_settings` gehört zur Firma, nicht zur Tabelle `listings`. Die fremde Spalte wurde gezielt entfernt. Ein schemawacher Test reproduziert vor der Änderung die leere Angebotsliste und besteht danach; bestehende Privatheits-/Filtertests bleiben erhalten. Lesend wurden zehn weiterhin veröffentlichte Angebote der geprüften Firma bestätigt. Zusätzliche vier Community-Fotofehler kamen auch vor diesem Release vor; daraus wird kein neuer Fehler und keine pauschale Fehlerfreiheit abgeleitet. Finale tatsächliche Angebotsprüfung gehört zum Folgebeleg unter `20261209-rigging-categories/production`.
+
+Gehostete Sicherheitswarnungen auf gleicher WARN-Stufe verglichen: fünf vorher und nachher, keine neue; zusätzliche INFO-Zeilen sind kein neuer WARN-Befund. Kein abschließender Anbieter-/Backupabschluss einer Kontolöschung aktiviert. Originalbeleg: `/srv/cinegenius/handoffs/20261209-profile-locations/production/receipt.safe.json`.

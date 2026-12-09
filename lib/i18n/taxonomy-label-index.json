@@ -1941,5 +1941,8 @@
   "Krankenhaus": "menu.locationTypes.hospital",
   "Arztpraxis": "menu.locationTypes.practice",
   "Therapie-Reha": "menu.locationTypes.rehab",
-  "Pathologie": "menu.locationTypes.pathology"
+  "Pathologie": "menu.locationTypes.pathology",
+  "Rigging-Service": "CompanyDirections.categories.rigging-service",
+  "Rigging-Schule & Weiterbildung": "CompanyDirections.categories.rigging-schulung",
+  "Grip- & Rigging-Verleih": "Taxonomy.extra.company_grip_rigging_rental"
 }

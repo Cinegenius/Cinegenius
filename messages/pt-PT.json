@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Viatura cozinha",
       "x_972b71d2de11": "Viatura refrigerada",
       "x_1a2e09542f64": "Ponto de serviço móvel",
-      "x_e4357a80b814": "Alimentação elétrica autónoma"
+      "x_e4357a80b814": "Alimentação elétrica autónoma",
+      "company_grip_rigging_rental": "Aluguer de grip e rigging"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Distribuição cinematográfica",
       "filmvertrieb": "Vendas internacionais de filmes",
       "medizin-requisitenverleih": "Aluguer de adereços e equipamento médico para filmagens",
-      "medizin-motivservice": "Locais médicos e serviços de localização"
+      "medizin-motivservice": "Locais médicos e serviços de localização",
+      "rigging-service": "Serviços de rigging",
+      "rigging-schulung": "Escola e formação de rigging"
     },
     "groups": {
       "production": "Produção",
@@ -14467,7 +14470,8 @@
       "services": "Serviços e logística",
       "animals": "Animais para cinema",
       "distribution": "Distribuição e media",
-      "other": "Outras áreas"
+      "other": "Outras áreas",
+      "education": "Escolas e formação"
     },
     "search": "Pesquisar serviços de empresas",
     "selected": "Selecionados: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Rádio e podcasts",
       "games-xr": "Videojogos e XR",
       "media-studies": "Estudos de cinema e dos media",
-      "stunts": "Duplos e combate cénico"
+      "stunts": "Duplos e combate cénico",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Outras especializações (opcional)",
     "subjectHelp": "Seleciona todas as áreas que realmente oferecem. As notas não alteram as categorias.",

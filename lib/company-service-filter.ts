@@ -1,5 +1,7 @@
 import { COMPANY_CATEGORIES } from "./companyCategories";
 const categories = new Map(COMPANY_CATEGORIES.flatMap(category => [[category.id,category.id],[category.label,category.id]] as [string,string][]));
+// Keep the previous exact catalogue label usable in older saved service selections.
+categories.set("Grip & Rigging", "grip-verleih");
 type CompanyServices = { categories?: readonly string[];services?: readonly string[] };
 /** Existing public catalogue IDs and their exact stored labels only. Free-text
  * services stay searchable but never become an inferred professional category. */

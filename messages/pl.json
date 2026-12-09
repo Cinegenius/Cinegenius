@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Pojazd kuchenny",
       "x_972b71d2de11": "Samochód chłodniczy",
       "x_1a2e09542f64": "Mobilny punkt wydawania posiłków",
-      "x_e4357a80b814": "Niezależne zasilanie"
+      "x_e4357a80b814": "Niezależne zasilanie",
+      "company_grip_rigging_rental": "Wynajem sprzętu grip i riggingowego"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Dystrybucja filmów",
       "filmvertrieb": "Międzynarodowa sprzedaż filmów",
       "medizin-requisitenverleih": "Wynajem rekwizytów i wyposażenia medycznego do filmów",
-      "medizin-motivservice": "Lokacje medyczne i obsługa lokacji"
+      "medizin-motivservice": "Lokacje medyczne i obsługa lokacji",
+      "rigging-service": "Usługi riggingowe",
+      "rigging-schulung": "Szkoła i szkolenia riggingowe"
     },
     "groups": {
       "production": "Produkcja",
@@ -14467,7 +14470,8 @@
       "services": "Zaplecze i logistyka",
       "animals": "Zwierzęta filmowe",
       "distribution": "Dystrybucja i media",
-      "other": "Pozostałe obszary"
+      "other": "Pozostałe obszary",
+      "education": "Szkoły i szkolenia"
     },
     "search": "Szukaj usług firm",
     "selected": "Wybrano: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Radio i podcasty",
       "games-xr": "Gry i XR",
       "media-studies": "Filmoznawstwo i medioznawstwo",
-      "stunts": "Kaskaderstwo i walka sceniczna"
+      "stunts": "Kaskaderstwo i walka sceniczna",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Inne specjalizacje (opcjonalnie)",
     "subjectHelp": "Wybierz wszystkie faktycznie oferowane kierunki. Dodatkowe informacje nie zmieniają kategorii.",

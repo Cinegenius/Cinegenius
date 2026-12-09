@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "厨房车",
       "x_972b71d2de11": "冷藏车",
       "x_1a2e09542f64": "移动供餐点",
-      "x_e4357a80b814": "独立供电"
+      "x_e4357a80b814": "独立供电",
+      "company_grip_rigging_rental": "拍摄辅助与吊挂设备租赁"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "电影发行",
       "filmvertrieb": "国际电影销售",
       "medizin-requisitenverleih": "医疗道具及场景设备租赁",
-      "medizin-motivservice": "医疗拍摄场地及场地服务"
+      "medizin-motivservice": "医疗拍摄场地及场地服务",
+      "rigging-service": "吊挂服务",
+      "rigging-schulung": "吊挂技术学校与培训"
     },
     "groups": {
       "production": "制片",
@@ -14467,7 +14470,8 @@
       "services": "配套服务与后勤",
       "animals": "影视动物",
       "distribution": "发行与媒体",
-      "other": "其他领域"
+      "other": "其他领域",
+      "education": "学校与培训"
     },
     "search": "搜索公司服务",
     "selected": "已选：{count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "广播与播客",
       "games-xr": "游戏与扩展现实",
       "media-studies": "电影与媒体研究",
-      "stunts": "特技与舞台打斗"
+      "stunts": "特技与舞台打斗",
+      "rigging": "吊挂技术"
     },
     "subjectNotes": "其他专长（可选）",
     "subjectHelp": "可多选：请选择实际开设的所有专业。补充说明不会改变分类。",

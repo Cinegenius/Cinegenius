@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Keukenwagen",
       "x_972b71d2de11": "Koelwagen",
       "x_1a2e09542f64": "Mobiel uitgiftepunt",
-      "x_e4357a80b814": "Zelfstandige stroomvoorziening"
+      "x_e4357a80b814": "Zelfstandige stroomvoorziening",
+      "company_grip_rigging_rental": "Grip- & riggingverhuur"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Filmdistributie",
       "filmvertrieb": "Internationale filmverkoop",
       "medizin-requisitenverleih": "Verhuur van medische rekwisieten en decorapparatuur",
-      "medizin-motivservice": "Medische locaties en locatieservice"
+      "medizin-motivservice": "Medische locaties en locatieservice",
+      "rigging-service": "Riggingdiensten",
+      "rigging-schulung": "Riggingschool & opleidingen"
     },
     "groups": {
       "production": "Productie",
@@ -14467,7 +14470,8 @@
       "services": "Voorzieningen en logistiek",
       "animals": "Filmdieren",
       "distribution": "Distributie en media",
-      "other": "Overige gebieden"
+      "other": "Overige gebieden",
+      "education": "Scholen & opleidingen"
     },
     "search": "Bedrijfsdiensten zoeken",
     "selected": "Geselecteerd: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Radio en podcasts",
       "games-xr": "Games en XR",
       "media-studies": "Film- en mediawetenschap",
-      "stunts": "Stunts en toneelgevechten"
+      "stunts": "Stunts en toneelgevechten",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Andere specialisaties (optioneel)",
     "subjectHelp": "Selecteer alle vakgebieden die jullie daadwerkelijk aanbieden. Aanvullingen veranderen de categorieën niet.",

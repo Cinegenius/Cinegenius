@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "주방 차량",
       "x_972b71d2de11": "냉장 차량",
       "x_1a2e09542f64": "이동식 배식대",
-      "x_e4357a80b814": "독립 전원 공급"
+      "x_e4357a80b814": "독립 전원 공급",
+      "company_grip_rigging_rental": "그립 및 리깅 장비 대여"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "영화 배급",
       "filmvertrieb": "해외 영화 판매",
       "medizin-requisitenverleih": "의료 소품 및 세트 장비 대여",
-      "medizin-motivservice": "의료 촬영 장소 및 장소 서비스"
+      "medizin-motivservice": "의료 촬영 장소 및 장소 서비스",
+      "rigging-service": "리깅 서비스",
+      "rigging-schulung": "리깅 학교 및 교육"
     },
     "groups": {
       "production": "제작",
@@ -14467,7 +14470,8 @@
       "services": "지원 시설 및 물류",
       "animals": "촬영 동물",
       "distribution": "배급 및 미디어",
-      "other": "기타 분야"
+      "other": "기타 분야",
+      "education": "학교 및 교육"
     },
     "search": "업체 서비스 검색",
     "selected": "선택됨: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "라디오와 팟캐스트",
       "games-xr": "게임과 XR",
       "media-studies": "영화와 미디어 연구",
-      "stunts": "스턴트와 무대 액션"
+      "stunts": "스턴트와 무대 액션",
+      "rigging": "리깅"
     },
     "subjectNotes": "추가 전문 분야(선택)",
     "subjectHelp": "실제로 제공하는 모든 분야를 선택하세요. 추가 설명은 분류를 변경하지 않습니다.",

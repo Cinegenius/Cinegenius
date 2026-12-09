@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Veicolo cucina",
       "x_972b71d2de11": "Veicolo refrigerato",
       "x_1a2e09542f64": "Punto di distribuzione mobile",
-      "x_e4357a80b814": "Alimentazione elettrica autonoma"
+      "x_e4357a80b814": "Alimentazione elettrica autonoma",
+      "company_grip_rigging_rental": "Noleggio grip e rigging"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Distribuzione cinematografica",
       "filmvertrieb": "Vendite cinematografiche internazionali",
       "medizin-requisitenverleih": "Noleggio di oggetti e attrezzature mediche di scena",
-      "medizin-motivservice": "Location mediche e servizi location"
+      "medizin-motivservice": "Location mediche e servizi location",
+      "rigging-service": "Servizi di rigging",
+      "rigging-schulung": "Scuola e formazione di rigging"
     },
     "groups": {
       "production": "Produzione",
@@ -14467,7 +14470,8 @@
       "services": "Servizi e logistica",
       "animals": "Animali per il cinema",
       "distribution": "Distribuzione e media",
-      "other": "Altri settori"
+      "other": "Altri settori",
+      "education": "Scuole e formazione"
     },
     "search": "Cerca servizi aziendali",
     "selected": "Selezionati: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Radio e podcast",
       "games-xr": "Videogiochi e XR",
       "media-studies": "Studi cinematografici e dei media",
-      "stunts": "Stunt e combattimento scenico"
+      "stunts": "Stunt e combattimento scenico",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Altre specializzazioni (facoltativo)",
     "subjectHelp": "Seleziona tutte le discipline effettivamente offerte. Le note non modificano le categorie.",

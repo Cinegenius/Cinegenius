@@ -7132,7 +7132,8 @@
       "x_921b3fed8ffd": "Küchenmobil",
       "x_972b71d2de11": "Kühlfahrzeug",
       "x_1a2e09542f64": "Mobile Ausgabe",
-      "x_e4357a80b814": "Autarke Stromversorgung"
+      "x_e4357a80b814": "Autarke Stromversorgung",
+      "company_grip_rigging_rental": "Grip- & Rigging-Verleih"
     },
     "roleForms": {
       "produktion": {
@@ -14455,7 +14456,9 @@
       "filmverleih": "Filmverleih",
       "filmvertrieb": "Filmvertrieb & Weltvertrieb",
       "medizin-requisitenverleih": "Medizinischer Requisiten- und Ausstattungsverleih",
-      "medizin-motivservice": "Medizinische Locations und Motivservice"
+      "medizin-motivservice": "Medizinische Locations und Motivservice",
+      "rigging-service": "Rigging-Service",
+      "rigging-schulung": "Rigging-Schule & Weiterbildung"
     },
     "groups": {
       "production": "Produktion",
@@ -14467,7 +14470,8 @@
       "services": "Versorgung & Logistik",
       "animals": "Filmtiere",
       "distribution": "Vertrieb & Medien",
-      "other": "Weitere Bereiche"
+      "other": "Weitere Bereiche",
+      "education": "Schulen & Weiterbildung"
     },
     "search": "Firmenbereiche suchen",
     "selected": "Ausgewählt: {count}",
@@ -15401,7 +15405,8 @@
       "radio-podcast": "Radio & Podcast",
       "games-xr": "Games & XR",
       "media-studies": "Film- & Medienwissenschaft",
-      "stunts": "Stunts & Bühnenkampf"
+      "stunts": "Stunts & Bühnenkampf",
+      "rigging": "Rigging"
     },
     "subjectNotes": "Weitere Schwerpunkte (optional)",
     "subjectHelp": "Mehrfachauswahl: Wähle alle Fachrichtungen, die ihr tatsächlich anbietet. Zusätzliche Angaben ändern die Kategorien nicht.",

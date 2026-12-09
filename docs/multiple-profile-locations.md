@@ -1,6 +1,6 @@
 # Mehrere Standorte für Crew und Firmen
 
-Stand: 9. Dezember 2026. Auf dem aktuellen Hauptstand `e19ac0e2` vorbereitet; noch nicht veröffentlicht. Zusätzlich wurde der spätere Stückzahlwunsch im Marktplatz ergänzt; [eigener Vertrag](marketplace-quantity.md). Frühere unveröffentlichte Adminpakete bleiben auf ihrem eigenen Zweig.
+Stand: 9. Dezember 2026. Auf dem aktuellen Hauptstand `e19ac0e2` vorbereitet und als Runtime `5620ea6e` veröffentlicht. Zusätzlich wurde der spätere Stückzahlwunsch im Marktplatz ergänzt; [eigener Vertrag](marketplace-quantity.md). Frühere unveröffentlichte Adminpakete bleiben auf ihrem eigenen Zweig.
 
 ## Bedienung
 
@@ -27,7 +27,7 @@ Die gemeinsamen Websiteformulare, Profile und Verzeichnisse erhalten diese Ände
 
 ## Veröffentlichung
 
-Vor einer Veröffentlichung muss die neue Firmenmigration kontrolliert auf dem aktuellen gehosteten Schema geprüft und angewendet werden. Die Website darf nicht vor der Spalte veröffentlicht werden. Bestehende Konto-/Team-/Restoreverträge und Metadaten sind dabei frisch zu prüfen und entsprechend dem bestehenden Veröffentlichungsweg zu binden. Es werden keine Kundenstandorte automatisch ergänzt oder umgedeutet und keine bestehenden Daten manuell geändert.
+Die neue Firmenmigration wurde vor Veröffentlichung kontrolliert auf dem aktuellen gehosteten Schema geprüft und angewendet. Die Website wurde erst nach der Spalte veröffentlicht. Bestehende Konto-/Team-/Restoreverträge und Metadaten sind dabei frisch zu prüfen und entsprechend dem bestehenden Veröffentlichungsweg zu binden. Es werden keine Kundenstandorte automatisch ergänzt oder umgedeutet und keine bestehenden Daten manuell geändert.
 
 Die aktuelle Arbeit enthält keinen Livegang, keine gehostete Migration, keine Rechtevergabe, keine Kundenmail und keine neue Datenerfassung. PostHog-Fehlernachlese ist mit der aktuellen Verbindung wegen fehlendem `error_tracking:read` nicht möglich; der tägliche Prüfagent bleibt aus.
 

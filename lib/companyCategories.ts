@@ -20,7 +20,7 @@ export const COMPANY_CATEGORIES: CompanyCategory[] = [
   { id: "lichtverleih",       label: "Lichtverleih",         color: "text-amber-400",   bg: "bg-amber-500/10 border-amber-500/20",   examples: "HMI, LED, Daylight" },
   { id: "kameraverleih",      label: "Kameraverleih",        color: "text-sky-400",     bg: "bg-sky-500/10 border-sky-500/20",       examples: "ARRI, RED, Blackmagic" },
   { id: "tonverleih",         label: "Ton & Audio",          color: "text-teal-400",    bg: "bg-teal-500/10 border-teal-500/20",     examples: "Wireless, Boom, Mixer" },
-  { id: "grip-verleih",       label: "Grip & Rigging",       color: "text-slate-400",   bg: "bg-slate-500/10 border-slate-500/20",   examples: "Dolly, Kran, Track" },
+  { id: "grip-verleih",       label: "Grip- & Rigging-Verleih", color: "text-slate-400", bg: "bg-slate-500/10 border-slate-500/20", examples: "Dolly, Kran, Track, Rigging-Equipment" },
   { id: "tonstudio",          label: "Tonstudio",            color: "text-purple-400",  bg: "bg-purple-500/10 border-purple-500/20", examples: "Aufnahme, Mix, Mastering" },
   { id: "kostumfundus",       label: "Kostümfundus",         color: "text-rose-400",    bg: "bg-rose-500/10 border-rose-500/20",     examples: "Historisch, Modern, Spezial" },
   { id: "requisite",          label: "Requisite & Ausstattung", color: "text-violet-400", bg: "bg-violet-500/10 border-violet-500/20", examples: "Möbel, Props, Set-Dressing" },
