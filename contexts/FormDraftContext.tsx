@@ -90,18 +90,24 @@ export default function FormDraftProvider({ children }: { children: ReactNode })
   useEffect(() => {
     const previousPush = history.pushState;
     const previousReplace = history.replaceState;
+    let active = true;
     let current = position(history.state) ?? { session: crypto.randomUUID(), index: 0 };
     let restoring = false;
     let replay: number | null = null;
     let afterRestore: (() => void) | null = null;
     const stamp = (state: unknown, value: HistoryPosition) => ({ ...(state && typeof state === "object" ? state : {}), [HISTORY_KEY]: value });
     previousReplace.call(history, stamp(history.state, current), "");
-    history.pushState = function (data, unused, url) {
+    const push: History["pushState"] = function (this: History, data, unused, url) {
+      if (!active) return previousPush.call(this, data, unused, url);
       const next = { ...current, index: current.index + 1 };
       previousPush.call(this, stamp(data, next), unused, url);
       current = next;
     };
-    history.replaceState = function (data, unused, url) { previousReplace.call(this, stamp(data, current), unused, url); };
+    const replace: History["replaceState"] = function (this: History, data, unused, url) {
+      previousReplace.call(this, active ? stamp(data, current) : data, unused, url);
+    };
+    history.pushState = push;
+    history.replaceState = replace;
     const pop = (event: PopStateEvent) => {
       const target = position(event.state);
       if (restoring) {
@@ -123,7 +129,12 @@ export default function FormDraftProvider({ children }: { children: ReactNode })
     };
     window.addEventListener("popstate", pop, true);
     return () => {
-      history.pushState = previousPush; history.replaceState = previousReplace;
+      // Next may wrap these methods after this effect. A session remount must
+      // preserve that router wrapper, which keeps useSearchParams in sync.
+      // If it still delegates to this retired guard, pass through unchanged.
+      active = false;
+      if (history.pushState === push) history.pushState = previousPush;
+      if (history.replaceState === replace) history.replaceState = previousReplace;
       window.removeEventListener("popstate", pop, true);
     };
   }, [leave, unsafe]);

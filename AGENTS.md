@@ -1,3 +1,11 @@
+## Postfach nach Sitzungswechsel · 9. Dezember 2026 · geprüft, Livegang beauftragt
+
+Der bei FFF Filmcatering gemeldete Klick ohne Gesprächsöffnung ist in einer tatsächlichen Next-Produktionsfixture nach Sitzungswechsel reproduziert. Der Entwurfsschutz entfernte beim Neuaufbau die Routerintegration der Browserhistorie. Zentrale Korrektur erhält fremde Wrapper und macht alte eigene Wrapper zu unverändernden Durchreichern; Kontoisolation, echte Rückwege und Entwurfsschutz bleiben erhalten. Eine Produktdatei, keine API-/Rechte-/Datenänderung.
+
+295 Fachfälle und 35 tatsächliche Chromium-Konfigurationen über 17 Sprachen bestanden: Einzel-, Gruppen- und Supportgespräche, Antworten, Anhänge, Lade-/Sende-Wiederholung, Lesestatus, Zurück/Vorwärts, ungespeicherte Eingaben und Kontowechsel. 22 Designfälle und ESLint bestanden. Erster Gesamtbau fand fehlende Typangaben; enger Typfix erzeugt bytegleiches JavaScript. Abschließender vollständiger Next-/TypeScript-Bau Exit 0/126.705 Sekunden, 3436 unveränderte Eingaben. Markus hat den Livegang anschließend ausdrücklich freigegeben. Keine Veröffentlichung dieses Folgepakets, echten Testnachrichten, Kundenmail, Migration oder native Installation. Echte Anmeldung/Svens MacBook, WebKit und physische Geräte separat; PostHog weiterhin ohne `action:read`, täglicher Agent aus.
+
+[Prüfbericht](docs/test-reports/message-opening-2026-12-09.md). Belege: `/srv/cinegenius/handoffs/20261209-message-opening/`.
+
 ## Gruppierte Website-Navigation · 9. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell live“ veröffentlicht: Runtime `70742da8` / Deployment `dpl_CzAjUFBLsyJpBgw1KZRw17QZc57J`, Abschluss 11:30 UTC. Crew direkt, drei gemeinsame Gruppen am Desktop und als Akkordeon mit Bereichssuche am Handy; die einzelne untere Leiste behält ihre fünf Ziele. Nur das geprüfte Navigationspaket auf aktuellen Hauptstand übernommen; unveröffentlichte Adminaufgaben/Servicevergabe und deren Migration bleiben ausgeschlossen.
