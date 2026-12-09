@@ -1,3 +1,7 @@
+## Rigging und Firmenangebote · 9. Dezember 2026 · gemeinsamer Server veröffentlicht
+
+Runtime `6eb79a9d` ergänzt Firmen-IDs `rigging-service` und `rigging-schulung`, die Schul-Fachrichtung `rigging` sowie 17 Sprachfassungen. Bestehendes `grip-verleih` bleibt erhalten und heißt eindeutig „Grip- & Rigging-Verleih“; alter exakter Dienstleistungsname bleibt Alias. Schulung unter neuer Pickergruppe `education`. Die Firmen-Angebotsabfrage wurde gezielt korrigiert; zehn echte veröffentlichte Angebote auf beiden .co-Einstiegen im Browser geprüft. Keine native Änderung/Installation oder behauptete Geräteabnahme. Dokumentierter gemeinsamer Vertrag, keine Nachricht an einen anderen Chat.
+
 ## Mehrere Standorte und Stückzahlen · 9. Dezember 2026 · Web/API veröffentlicht
 
 Optionaler gemeinsamer Standortvertrag: `crew.location_settings` bzw. `companies.location_settings`, öffentliche `additional_locations` mit Stadtmittelpunkten. Hauptort plus feste Basen/Filialen oder Einsatzorte; Kartenwahl je festem Standort und ein Verzeichniseintrag je Profil. Weglassen durch ältere Profil-/Firmenclients erhält die gespeicherten Standorte. Keine automatische Länder-/Adminrechtevergabe. Native Ortsformulare und eigenständige Smart-Filialsuche sind damit nicht als umgesetzt behauptet.

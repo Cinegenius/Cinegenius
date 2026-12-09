@@ -1,6 +1,6 @@
 # Rigging bei Firmen und Schulen
 
-Stand: 9. Dezember 2026. Auf dem veröffentlichten Standort-/Stückzahlstand `5620ea6e` vorbereitet; Veröffentlichung noch nicht abgeschlossen.
+Stand: 9. Dezember 2026. Auf dem Standort-/Stückzahlstand `5620ea6e` aufgebaut und als Runtime `6eb79a9d` / Deployment `dpl_GX67XCzJEDFPGMJEwS4hneUFLYAd` veröffentlicht.
 
 ## Befund und Änderung
 
@@ -26,4 +26,16 @@ In Runtime `5620ea6e` wurde versehentlich die neue firmeneigene Spalte `location
 
 Der neue Schema-Gegenfall in `company-public-access.test.mjs` scheiterte vor der Korrektur an der leeren Angebotsliste und besteht danach. 15 zusätzliche Fachfälle zu echten Firmenhandlern, Sichtbarkeit, Standortrechten, vollständigem Verzeichnis und fehlenden Datenbankseiten bestehen. Drei alte Verzeichnistests benötigten zunächst den fehlenden Import des aktuellen Standortresolvers im Testadapter; nur der Adapter wurde berichtigt, vorherige Fehler separat erhalten. ESLint der Firmenprofilseite besteht. Lesend sind die zehn öffentlichen Angebote der Live-Testfirma weiterhin vorhanden. Der finale oben genannte Gesamtbau bindet auch diese Reparatur.
 
-Die tatsächlichen Live-Angebote müssen nach dem Folge-Deploy ausdrücklich im Firmenprofil geprüft werden; die vorige Profil-/Rückwegprüfung genügte dafür nicht. Keine weitere Datenmigration und keine Umklassifizierung von APEX.
+Die tatsächlichen Live-Angebote wurden nach dem Folge-Deploy ausdrücklich im Firmenprofil geprüft; die vorige Profil-/Rückwegprüfung genügte dafür nicht. Keine weitere Datenmigration und keine Umklassifizierung von APEX.
+
+## Veröffentlichung und echte öffentliche Nachprüfung
+
+Normaler geschützter Produktionsaufruf auf sauberem `main == origin/main == remote main`, Abschluss 15:36:07 UTC. Vollständiger gehosteter Next-/TypeScript-Bau Exit 0/175,696 Sekunden. Alle 2749 gebundenen Baueingaben und 42 Umgebungsmetadaten blieben unverändert. Beide .co-Aliase liefern Runtime `6eb79a9d`, .de nur Provider-READY-Metadatum.
+
+20 HTTP-Fälle und vier anonyme Chromium-Konfigurationen (beide .co-Einstiege, 320/1280 Pixel) bestanden. Pro Konfiguration: vier echte Angebotsvorschauen, alle zehn bestehenden Angebote nach Aufklappen mit korrekten Titeln/Links, Öffnen eines Angebots und Browser-Zurück, gültiger Rigging-Schulfilter, neue Firmenkatalogschlüssel im ausgelieferten Dokument, kein horizontaler Überlauf, keine Seiten-/Konsolenfehler und keine API-Schreibaufrufe. Der vorherige öffentliche HTML-Aufruf bestätigte noch den fehlenden Angebotslink. Ein finales Handybild wurde visuell geprüft.
+
+Der erste Liveharness erwartete einen unmaskierten HTML-Ampersand und traf einmal während des Streamings zwei Optionsknoten. Nach UTF-Escape-Berücksichtigung und Warten auf den eindeutigen Optionsknoten bestehen alle vier Konfigurationen; ausschließlich Teständerungen, kein weiterer Deploy. Originalprotokolle bleiben erhalten.
+
+Frische Runtime-Nachlese von 15:36:07 bis 15:37:52 UTC ohne Fehler. Das ist ein begrenztes Fenster, keine dauerhafte Überwachung oder Aussage über nicht bediente private Abläufe. PostHog bleibt durch fehlendes `error_tracking:read` begrenzt. Kein Versand, keine Umklassifizierung von APEX, keine weitere Migration. Die 15 Firmenfälle überschneiden sich teilweise mit dem vorigen Standortpaket; keine behauptete Gesamtsumme durch Addition.
+
+Endbeleg: `/srv/cinegenius/handoffs/20261209-rigging-categories/production/receipt.safe.json`.

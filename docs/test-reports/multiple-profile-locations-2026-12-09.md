@@ -1,6 +1,6 @@
 # Mehrere Profilstandorte und Stückzahlen im Marktplatz
 
-Stand: 9. Dezember 2026. Auf `e19ac0e26e9578056afe75a4c05e40966bd23e01` vorbereitet, Branch `codex/multiple-profile-locations-20261209`. **Als Runtime `5620ea6e` veröffentlicht; nachträglich gefundene Firmen-Angebotsregression wird im Rigging-Folgepaket korrigiert.** Die unveröffentlichten älteren Adminpakete bleiben auf ihrem bisherigen Zweig.
+Stand: 9. Dezember 2026. Auf `e19ac0e26e9578056afe75a4c05e40966bd23e01` vorbereitet, Branch `codex/multiple-profile-locations-20261209`. **Als Runtime `5620ea6e` veröffentlicht; nachträglich gefundene Firmen-Angebotsregression wurde im Rigging-Folgepaket `6eb79a9d` korrigiert.** Die unveröffentlichten älteren Adminpakete bleiben auf ihrem bisherigen Zweig.
 
 ## Umfang
 
@@ -56,3 +56,5 @@ Deployment `dpl_2ZS2mZumVgUEDh3QG2VLSKq3v1Jz`, Abschluss 15:19:56 UTC. Vollstän
 Runtime-Nachlese fand zehn `42703`-Fehler in der Firmen-Angebotsabfrage: `location_settings` gehört zur Firma, nicht zur Tabelle `listings`. Die fremde Spalte wurde gezielt entfernt. Ein schemawacher Test reproduziert vor der Änderung die leere Angebotsliste und besteht danach; bestehende Privatheits-/Filtertests bleiben erhalten. Lesend wurden zehn weiterhin veröffentlichte Angebote der geprüften Firma bestätigt. Zusätzliche vier Community-Fotofehler kamen auch vor diesem Release vor; daraus wird kein neuer Fehler und keine pauschale Fehlerfreiheit abgeleitet. Finale tatsächliche Angebotsprüfung gehört zum Folgebeleg unter `20261209-rigging-categories/production`.
 
 Gehostete Sicherheitswarnungen auf gleicher WARN-Stufe verglichen: fünf vorher und nachher, keine neue; zusätzliche INFO-Zeilen sind kein neuer WARN-Befund. Kein abschließender Anbieter-/Backupabschluss einer Kontolöschung aktiviert. Originalbeleg: `/srv/cinegenius/handoffs/20261209-profile-locations/production/receipt.safe.json`.
+
+Folgekorrektur abgeschlossen: Runtime `6eb79a9d` / Deployment `dpl_GX67XCzJEDFPGMJEwS4hneUFLYAd`. Die vier neuen Live-Browserkonfigurationen belegen alle zehn Angebote der betroffenen Testfirma samt Detail/Rückweg auf beiden .co-Einstiegen. Originalfehler und erste unzureichende Browserprüfung bleiben dokumentiert. [Folgebericht](rigging-categories-2026-12-09.md).
