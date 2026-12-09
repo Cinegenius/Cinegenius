@@ -1,5 +1,5 @@
 /** Bounded UTF-8 JSON with no duplicate (including escaped-equivalent) keys. */
-export function parseTeamDocumentJSON(bytes:Buffer,limits:{maxBytes?:number;maxDepth?:number;maxKeys?:number}={}):unknown {
+export function parseTeamDocumentJSON(bytes:Uint8Array,limits:{maxBytes?:number;maxDepth?:number;maxKeys?:number}={}):unknown {
  const fail=():never=>{throw new Error('invalid');};
  const maxBytes=limits.maxBytes??25*1024*1024,maxDepth=limits.maxDepth??32,maxKeys=limits.maxKeys??128;
  if(!Number.isSafeInteger(maxBytes)||maxBytes<1||maxBytes>25*1024*1024||!Number.isSafeInteger(maxDepth)||maxDepth<1||maxDepth>64||!Number.isSafeInteger(maxKeys)||maxKeys<1||maxKeys>100_000)fail();
