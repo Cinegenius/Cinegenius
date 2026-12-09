@@ -81,7 +81,10 @@
     "apps": "Apps & Tools",
     "myApps": "내 앱",
     "schools": "학교와 아카데미",
-    "mySchool": "학교 프로필 관리"
+    "mySchool": "학교 프로필 관리",
+    "forShoot": "촬영 준비",
+    "jobsEducation": "일자리·교육",
+    "explore": "둘러보기"
   },
   "footer": {
     "tagline": "촬영지, 스태프, 소품, 장비를 한 곳에서 만나는 올인원 영화 및 미디어 제작 마켓플레이스.",
@@ -15438,5 +15441,22 @@
     "limit": "시도 횟수가 너무 많습니다. 15분 후에 시도하세요.",
     "unavailable": "지금은 확인할 수 없습니다. 다시 시도하세요.",
     "passwordRequired": "이 계정에는 아직 비밀번호가 없습니다. 계정을 열고 “보안”을 선택하세요."
+  },
+  "NavigationGroups": {
+    "productionHint": "제작에 필요한 모든 것",
+    "educationHint": "다음 단계를 향해",
+    "exploreHint": "영화의 세계 둘러보기",
+    "locationsDescription": "촬영 장소·스튜디오",
+    "marketplaceDescription": "장비, 차량 등",
+    "companiesDescription": "대여 업체·서비스 제공업체",
+    "jobsDescription": "프로젝트·채용 정보",
+    "schoolsDescription": "학위 과정·직업 교육·심화 교육",
+    "newsDescription": "업계 소식·현장 이야기",
+    "projectsDescription": "영화, 시리즈·학생 프로젝트",
+    "organizationsDescription": "협회·네트워크",
+    "appsDescription": "촬영을 위한 디지털 도구",
+    "search": "분야 검색",
+    "clearSearch": "검색 지우기",
+    "noResults": "일치하는 분야가 없습니다."
   }
 }

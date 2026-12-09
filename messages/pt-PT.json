@@ -81,7 +81,10 @@
     "apps": "Apps & Tools",
     "myApps": "As minhas aplicações",
     "schools": "Escolas e academias",
-    "mySchool": "Gerir perfil da escola"
+    "mySchool": "Gerir perfil da escola",
+    "forShoot": "Para a rodagem",
+    "jobsEducation": "Emprego e formação",
+    "explore": "Descobrir"
   },
   "footer": {
     "tagline": "O mercado tudo-em-um para produção de cinema e media. Locais, equipa, adereços, equipamento — tudo num só lugar.",
@@ -15438,5 +15441,22 @@
     "limit": "Demasiadas tentativas. Aguarda 15 minutos.",
     "unavailable": "A verificação está indisponível. Tenta novamente.",
     "passwordRequired": "A tua conta ainda não tem palavra-passe. Abre a tua conta e escolhe «Segurança»."
+  },
+  "NavigationGroups": {
+    "productionHint": "Tudo para a tua produção",
+    "educationHint": "O teu próximo passo",
+    "exploreHint": "Explora o mundo do cinema",
+    "locationsDescription": "Locais de rodagem e estúdios",
+    "marketplaceDescription": "Equipamento, veículos e mais",
+    "companiesDescription": "Empresas de aluguer e serviços",
+    "jobsDescription": "Projetos e ofertas de emprego",
+    "schoolsDescription": "Estudos, formação e especialização",
+    "newsDescription": "Notícias e perspetivas do setor",
+    "projectsDescription": "Filmes, séries e projetos escolares",
+    "organizationsDescription": "Associações e redes",
+    "appsDescription": "Ferramentas digitais para a rodagem",
+    "search": "Procurar uma secção",
+    "clearSearch": "Limpar pesquisa",
+    "noResults": "Nenhuma secção correspondente."
   }
 }

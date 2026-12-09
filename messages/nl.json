@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "Mijn apps",
     "schools": "Scholen en academies",
-    "mySchool": "Schoolprofiel beheren"
+    "mySchool": "Schoolprofiel beheren",
+    "forShoot": "Voor je opnames",
+    "jobsEducation": "Werk & opleiding",
+    "explore": "Ontdekken"
   },
   "footer": {
     "tagline": "De alles-in-éénmarktplaats voor film- en mediaproductie. Locaties, crew, rekwisieten, apparatuur — alles op één plek.",
@@ -15438,5 +15441,22 @@
     "limit": "Te veel pogingen. Wacht 15 minuten.",
     "unavailable": "Verificatie is momenteel niet beschikbaar. Probeer het opnieuw.",
     "passwordRequired": "Je account heeft nog geen wachtwoord. Open je account en kies ‘Beveiliging’."
+  },
+  "NavigationGroups": {
+    "productionHint": "Alles voor je productie",
+    "educationHint": "Je volgende stap",
+    "exploreHint": "Ontdek de filmwereld",
+    "locationsDescription": "Filmlocaties & studio’s",
+    "marketplaceDescription": "Apparatuur, voertuigen & meer",
+    "companiesDescription": "Verhuurders & dienstverleners",
+    "jobsDescription": "Opdrachten & vacatures",
+    "schoolsDescription": "Studie, opleiding & bijscholing",
+    "newsDescription": "Nieuws & inzichten uit de sector",
+    "projectsDescription": "Films, series & schoolprojecten",
+    "organizationsDescription": "Verenigingen & netwerken",
+    "appsDescription": "Digitale hulpmiddelen voor opnames",
+    "search": "Onderdeel zoeken",
+    "clearSearch": "Zoekopdracht wissen",
+    "noResults": "Geen passend onderdeel gevonden."
   }
 }

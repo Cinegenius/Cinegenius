@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "Mis apps",
     "schools": "Escuelas y academias",
-    "mySchool": "Gestionar escuela"
+    "mySchool": "Gestionar escuela",
+    "forShoot": "Para tu rodaje",
+    "jobsEducation": "Empleo y formación",
+    "explore": "Descubrir"
   },
   "footer": {
     "tagline": "El mercado todo en uno para producción de cine y medios. Locaciones, Crew, utilería y equipo — todo en un lugar.",
@@ -15438,5 +15441,22 @@
     "limit": "Demasiados intentos. Espera 15 minutos.",
     "unavailable": "No se puede verificar ahora. Inténtalo de nuevo.",
     "passwordRequired": "Tu cuenta aún no tiene contraseña. Abre tu cuenta y elige «Seguridad»."
+  },
+  "NavigationGroups": {
+    "productionHint": "Todo para tu producción",
+    "educationHint": "Tu próximo paso",
+    "exploreHint": "Explora el mundo audiovisual",
+    "locationsDescription": "Localizaciones y estudios",
+    "marketplaceDescription": "Equipos, vehículos y más",
+    "companiesDescription": "Empresas de alquiler y servicios",
+    "jobsDescription": "Proyectos y ofertas de empleo",
+    "schoolsDescription": "Estudios, formación y especialización",
+    "newsDescription": "Noticias del sector y novedades",
+    "projectsDescription": "Películas, series y proyectos académicos",
+    "organizationsDescription": "Asociaciones y redes",
+    "appsDescription": "Herramientas digitales para el rodaje",
+    "search": "Buscar una sección",
+    "clearSearch": "Borrar búsqueda",
+    "noResults": "No se ha encontrado ninguna sección."
   }
 }

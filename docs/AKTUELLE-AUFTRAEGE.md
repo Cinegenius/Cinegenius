@@ -1,3 +1,11 @@
+## Gruppierte Website-Navigation · 9. Dezember 2026 · geprüft, unveröffentlicht
+
+Nach Markus’ freigegebener Collage umgesetzt: **Crew** direkt, **Für den Dreh** (Locations/Marktplatz/Firmen), **Jobs & Bildung** (Jobs/Schulen), **Entdecken** (News/Projekte/Organisationen/Apps). Desktop mit drei Dropdowns und gemessenem Platzbedarf; Handy mit gleichen Akkordeongruppen und Bereichssuche. Die untere Websiteleiste bleibt bei fünf direkten Zielen und ist auch im offenen Menü bedienbar. Persönliche und native Einstiege bleiben erhalten.
+
+353 Fachfälle, 22 Designfälle, 17 Kataloge, gezieltes ESLint und vollständiger lokaler Next-/TypeScript-Bau Exit 0 bestanden. 34 Chromium-Konfigurationen über alle Sprachen sowie zwei zusätzliche mit echtem Footer bestanden, ohne Seiten-/Konsolenfehler. Früher Resize-Fokusfehler korrigiert; Testadapterfehler und ein durch erneuten Bau unterbrochener Schriftdatei-Zugriff separat erhalten. Abschließende Browserartefakte sind vom Bau entkoppelt. WebKit wegen fehlender Serverbibliotheken, echte Anmeldungen und physische Geräte separat. PostHog weiterhin ohne `action:read`, keine neue Messung, täglicher Agent aus. Kein Release, keine Daten-/Rechte-/Nativeänderung; vorherige unveröffentlichte Adminpakete bleiben erhalten.
+
+[Umfang und Prüfgrenzen](test-reports/grouped-navigation-2026-12-09.md). Beleg: `/srv/cinegenius/handoffs/20261209-grouped-navigation/`.
+
 ## Persönlicher Admin-Passwortschutz · 8. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ veröffentlicht: Runtime `57270383` / Deployment `dpl_DoKa7csUjTAdUVS4oH93pP5EXocP`. Beide .co-Einstiege am 8. Dezember um 17:50:54 Uhr MEZ geprüft. Hauptadmins einschließlich Markus und Mathias sowie Länder-/Serviceteams entsperren ihren Bereich mit dem eigenen CineGenius-Kontopasswort. Einrichtung über die bestehende Kontoverwaltung, ausdrückliche Rücksetzung und maximal 30 Minuten an Konto/Sitzung gebundene Freigabe; Länder-/Bereichsrechte bleiben zusätzlich erforderlich. Aktuelle Foto-/Mitgliederdaten-Sicherungen und Abhängigkeiten erhalten; separates Schulbrett samt zwei Migrationen ausgeschlossen.

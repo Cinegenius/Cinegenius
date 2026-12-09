@@ -81,7 +81,10 @@
     "apps": "Apps & Tools",
     "myApps": "我的应用",
     "schools": "学校与学院",
-    "mySchool": "管理学校主页"
+    "mySchool": "管理学校主页",
+    "forShoot": "拍摄所需",
+    "jobsEducation": "工作与教育",
+    "explore": "发现"
   },
   "footer": {
     "tagline": "影视制作一站式市场。场地、剧组、道具、设备——尽在掌握。",
@@ -15438,5 +15441,22 @@
     "limit": "尝试次数过多，请等待15分钟。",
     "unavailable": "暂时无法验证，请重试。",
     "passwordRequired": "此账户尚未设置密码。请打开账户并选择“安全”。"
+  },
+  "NavigationGroups": {
+    "productionHint": "为你的制作提供所需资源",
+    "educationHint": "开启下一步",
+    "exploreHint": "探索影视世界",
+    "locationsDescription": "拍摄场地与摄影棚",
+    "marketplaceDescription": "设备、车辆及更多",
+    "companiesDescription": "租赁公司与服务商",
+    "jobsDescription": "项目机会与招聘职位",
+    "schoolsDescription": "学位、职业培训与进修",
+    "newsDescription": "行业资讯与幕后见闻",
+    "projectsDescription": "电影、剧集与学生项目",
+    "organizationsDescription": "协会与专业网络",
+    "appsDescription": "拍摄实用数字工具",
+    "search": "搜索栏目",
+    "clearSearch": "清除搜索",
+    "noResults": "未找到匹配的栏目。"
   }
 }

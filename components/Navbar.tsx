@@ -9,6 +9,7 @@ import {
   Menu, Search, Loader2, User,
   LogOut, MessageSquare, Bell,
 } from "lucide-react";
+import HeaderNavigation from "@/components/HeaderNavigation";
 import NavigationIcon from "@/components/NavigationIcon";
 import { Logo } from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -18,7 +19,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useToast } from "@/contexts/ToastContext";
 import { useAuthenticatedInbox } from "@/lib/use-authenticated-inbox";
 import { subscribeToProfileUpdated } from "@/lib/profile-update-events";
-import { ACCOUNT_NAV_ITEMS, DESKTOP_NAV_ITEMS, visibleHeaderItemCount, activeNavigationId, routeMatches, SITE_NAV_MENU_ID, SITE_NAV_SIGN_OUT_EVENT } from "@/lib/site-navigation";
+import { ACCOUNT_NAV_ITEMS, activeNavigationId, routeMatches, SITE_NAV_MENU_ID, SITE_NAV_SIGN_OUT_EVENT } from "@/lib/site-navigation";
 import { useSiteNavigation } from "@/contexts/SiteNavigationContext";
 import { useAdminSupportUnread } from "@/lib/use-admin-support-unread";
 import { announceNativeHeaderAction, dismissNativeHeaderUtility, useNativeHeaderAction } from "@/lib/native-header-utility";
@@ -32,7 +33,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
 
   const t = useTranslations("nav");
   const { leave } = useFormNavigation();
-  const {menuOpen, openMenu, closeMenu, desktopVisibleIds = [], setDesktopVisibleIds} = useSiteNavigation();
+  const {menuOpen, openMenu, closeMenu} = useSiteNavigation();
   const [scrolled, setScrolled] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [profileData, setProfileData] = useState<{
@@ -197,41 +198,6 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
   }, []);
 
   const activeId = activeNavigationId(pathname);
-  const desktopNavRef = useRef<HTMLElement>(null);
-  const navMeasureRef = useRef<HTMLDivElement>(null);
-  const moreButtonRef = useRef<HTMLButtonElement>(null);
-  useLayoutEffect(() => {
-    const nav = desktopNavRef.current;
-    const measure = navMeasureRef.current;
-    if (nativeAppearance || !nav || !measure) return;
-    let frame = 0;
-    let disposed = false;
-    const update = () => {
-      if (disposed) return;
-      const widths = Array.from(measure.children, item => item.getBoundingClientRect().width);
-      const count = visibleHeaderItemCount(nav.clientWidth - 2, widths.slice(0, -1), widths.at(-1) ?? 0);
-      const ids = DESKTOP_NAV_ITEMS.slice(0, count).map(item => item.id);
-      const focusedLink = document.activeElement instanceof HTMLElement ? document.activeElement.closest<HTMLElement>("[data-header-destination]") : null;
-      if (focusedLink && nav.contains(focusedLink) && !ids.includes(focusedLink.dataset.headerDestination ?? "")) moreButtonRef.current?.focus({preventScroll: true});
-      setDesktopVisibleIds(previous => {
-        // The modal makes the header inert. Keep its destinations in the menu
-        // when font loading or the disappearing scrollbar adds header space.
-        const visible = menuOpen ? ids.slice(0, previous.length) : ids;
-        return previous.length === visible.length && previous.every((id, index) => id === visible[index]) ? previous : visible;
-      });
-    };
-    const schedule = () => { if (!disposed) { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); } };
-    const observer = new ResizeObserver(schedule);
-    observer.observe(nav);
-    observer.observe(measure);
-    schedule();
-    void document.fonts.ready.then(schedule);
-    document.fonts.addEventListener("loadingdone", schedule);
-    return () => { disposed = true; cancelAnimationFrame(frame); observer.disconnect(); document.fonts.removeEventListener("loadingdone", schedule); };
-  }, [locale, nativeAppearance, hasSignedInSession, menuOpen, setDesktopVisibleIds]);
-  // When not scrolled (over hero), use white text for contrast against dark image overlay
-  const navBase   = scrolled ? "text-text-secondary hover:text-gold" : "text-white/80 hover:text-white";
-  const navActive = scrolled ? "text-gold" : "text-white";
   const accountAvatar = (className: string, iconSize: number) => (
     <span className={`relative flex items-center justify-center overflow-hidden rounded-full bg-gold/10 border border-gold/20 ${className}`} aria-hidden="true">
       {accountImageUrl ? (
@@ -338,21 +304,11 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
             <Logo />
 
             {/* Desktop nav */}
-            <nav ref={desktopNavRef} aria-label={t("discover")} className="site-header-primary relative hidden min-w-0 flex-1 items-center justify-center lg:flex">
-              <div aria-hidden="true" inert className="pointer-events-none invisible absolute inset-0 overflow-hidden">
-                <div ref={navMeasureRef} className="flex w-max">
-                  {DESKTOP_NAV_ITEMS.map(item => <span key={item.id} className="site-header-item">{t(item.key)}</span>)}
-                  <span className="site-header-item">{t("more")}</span>
-                </div>
-              </div>
-              {DESKTOP_NAV_ITEMS.filter(item => desktopVisibleIds.includes(item.id)).map(item => <Link
-                key={item.id} data-header-destination={item.id} href={item.href} prefetch={authRoute || signingOut ? false : null} aria-current={routeMatches(pathname, item.href) ? "page" : undefined}
-                className={`site-header-item ${routeMatches(pathname, item.href) ? navActive : navBase}`}
-              >{t(item.key)}</Link>)}
-              <button ref={moreButtonRef} type="button" onClick={event => {event.currentTarget.focus({preventScroll:true});openMenu();}} aria-expanded={menuOpen} aria-controls={SITE_NAV_MENU_ID} aria-haspopup="dialog"
-                className={`site-header-item ${menuOpen || (activeId === "more" && !DESKTOP_NAV_ITEMS.some(item => desktopVisibleIds.includes(item.id) && routeMatches(pathname, item.href))) ? navActive : navBase}`}
-              >{t("more")}</button>
-            </nav>
+            <HeaderNavigation
+              key={JSON.stringify([pathname, locale, authenticatedUserId, authenticatedSessionId])}
+              prefetch={authRoute || signingOut ? false : null}
+              onOpen={() => setUserMenuOpen(false)}
+            />
 
             {/* Desktop CTA */}
             <div className="site-header-actions hidden lg:flex shrink-0 items-center gap-1">

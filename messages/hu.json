@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "Saját alkalmazások",
     "schools": "Iskolák és akadémiák",
-    "mySchool": "Iskolai profil kezelése"
+    "mySchool": "Iskolai profil kezelése",
+    "forShoot": "A forgatáshoz",
+    "jobsEducation": "Munka és képzés",
+    "explore": "Felfedezés"
   },
   "footer": {
     "tagline": "Az all-in-one piactér film- és médiaprodukcióhoz. Helyszínek, stáb, kellékek, felszerelés — minden egy helyen.",
@@ -15438,5 +15441,22 @@
     "limit": "Túl sok próbálkozás. Várj 15 percet.",
     "unavailable": "Az ellenőrzés jelenleg nem érhető el. Próbáld újra.",
     "passwordRequired": "A fiókodnak még nincs jelszava. Nyisd meg a fiókodat, és válaszd a „Biztonság” lehetőséget."
+  },
+  "NavigationGroups": {
+    "productionHint": "Minden a produkciódhoz",
+    "educationHint": "A következő lépésed",
+    "exploreHint": "Fedezd fel a film világát",
+    "locationsDescription": "Forgatási helyszínek és stúdiók",
+    "marketplaceDescription": "Felszerelések, járművek és egyebek",
+    "companiesDescription": "Kölcsönzők és szolgáltatók",
+    "jobsDescription": "Megbízások és állásajánlatok",
+    "schoolsDescription": "Tanulmányok, szakképzés és továbbképzés",
+    "newsDescription": "Szakmai hírek és betekintések",
+    "projectsDescription": "Filmek, sorozatok és iskolai projektek",
+    "organizationsDescription": "Egyesületek és szakmai hálózatok",
+    "appsDescription": "Digitális eszközök a forgatáshoz",
+    "search": "Terület keresése",
+    "clearSearch": "Keresés törlése",
+    "noResults": "Nincs megfelelő terület."
   }
 }

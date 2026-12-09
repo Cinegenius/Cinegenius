@@ -59,7 +59,10 @@
     "apps": "Apps & Tools",
     "myApps": "Moje aplikace",
     "schools": "Školy a akademie",
-    "mySchool": "Správa profilu školy"
+    "mySchool": "Správa profilu školy",
+    "forShoot": "Pro natáčení",
+    "jobsEducation": "Práce a vzdělávání",
+    "explore": "Objevovat"
   },
   "footer": {
     "tagline": "Komplexní tržiště pro filmovou a mediální produkci. Lokace, štáb, rekvizity, vybavení — vše na jednom místě.",
@@ -15438,5 +15441,22 @@
     "limit": "Příliš mnoho pokusů. Počkej 15 minut.",
     "unavailable": "Ověření nyní není dostupné. Zkus to znovu.",
     "passwordRequired": "Tvůj účet ještě nemá heslo. Otevři svůj účet a vyber „Zabezpečení“."
+  },
+  "NavigationGroups": {
+    "productionHint": "Vše pro vaši produkci",
+    "educationHint": "Váš další krok",
+    "exploreHint": "Objevte svět filmu",
+    "locationsDescription": "Filmové lokace a studia",
+    "marketplaceDescription": "Technika, vozidla a další",
+    "companiesDescription": "Půjčovny a poskytovatelé služeb",
+    "jobsDescription": "Zakázky a pracovní nabídky",
+    "schoolsDescription": "Studium, odborná příprava a další vzdělávání",
+    "newsDescription": "Novinky a pohledy do oboru",
+    "projectsDescription": "Filmy, seriály a školní projekty",
+    "organizationsDescription": "Asociace a profesní sítě",
+    "appsDescription": "Digitální nástroje pro natáčení",
+    "search": "Hledat sekci",
+    "clearSearch": "Vymazat hledání",
+    "noResults": "Žádná odpovídající sekce."
   }
 }
