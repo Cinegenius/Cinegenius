@@ -109,7 +109,11 @@ CREATE TRIGGER workspace_browser_collaboration_channels BEFORE INSERT OR UPDATE 
 CREATE TRIGGER workspace_browser_collaboration_conversations BEFORE INSERT OR UPDATE ON public.conversations FOR EACH ROW EXECUTE FUNCTION public.workspace_team_file_browser_collaboration_trigger();
 
 CREATE FUNCTION public.workspace_team_file_browser_collaboration_v1(p_actor text,p_session_hash text,p_action text,p jsonb) RETURNS jsonb
-LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET lock_timeout='2s' SET cg.workspace_project='' AS $$
+LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET lock_timeout='2s' AS $$
+DECLARE cg_prior_context text := current_setting('cg.workspace_project',true);cg_result jsonb;
+BEGIN
+ PERFORM set_config('cg.workspace_project','',true);
+ <<cg_call>>
 DECLARE pid uuid;team uuid;project workspace_team_browser_projects;myrole text;target text;newrole text;oldstatus text;
  prior workspace_team_browser_collaboration_operations;key text;fp bytea;output jsonb;allrows jsonb;ctx text;isnew boolean;
 BEGIN
@@ -123,7 +127,7 @@ BEGIN
  -- Existing identities and operations retain the exact original implementation.
  IF p_action IN('list_projects','create_project') AND p->>'scope' IS DISTINCT FROM 'project'
  OR p_action IN('rename_project','project','attach_file','list','create_folder') AND NOT EXISTS(SELECT 1 FROM workspace_team_browser_collaboration_projects WHERE project_id=pid)
- THEN RETURN workspace_team_file_browser_v1(p_actor,p_session_hash,p_action,p);END IF;
+ THEN cg_result := workspace_team_file_browser_v1(p_actor,p_session_hash,p_action,p);EXIT cg_call;END IF;
  IF p_action='list_projects' OR p_action='invitations' THEN
   SELECT coalesce(jsonb_agg(CASE WHEN p_action='invitations' THEN
    jsonb_build_object('projectId',b.id,'title',b.title,'revision',b.revision,'role',r.role)
@@ -135,7 +139,7 @@ BEGIN
   WHERE m.status=CASE WHEN p_action='invitations' THEN 'invited' ELSE 'active' END
   AND m.role=CASE WHEN r.role='viewer' THEN 'member' ELSE 'admin' END
   AND NOT workspace_team_file_purge_private.blocked(t.id,'team',t.id);
-  RETURN jsonb_build_object('version',1,'accountId',p_actor,CASE WHEN p_action='invitations' THEN 'invitations' ELSE 'projects' END,allrows);
+  cg_result := jsonb_build_object('version',1,'accountId',p_actor,CASE WHEN p_action='invitations' THEN 'invitations' ELSE 'projects' END,allrows);EXIT cg_call;
  END IF;
  IF p_action IN('create_project','rename_project','invite','accept','decline','leave','remove','set_role') THEN
   key:=p->>'key';IF key IS NULL OR key!~'^[A-Za-z0-9_-]{8,128}$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='project_key';END IF;
@@ -147,7 +151,7 @@ BEGIN
  IF p_action='create_project' THEN
   IF prior.actor IS NOT NULL THEN
    PERFORM workspace_team_file_browser_collaboration_enter(p_actor,p_session_hash,prior.project_id);
-   RETURN jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(prior.project_id,p_actor));
+   cg_result := jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(prior.project_id,p_actor));EXIT cg_call;
   END IF;
   IF p->>'teamId' IS NOT NULL OR p->>'title' IS NULL OR p->>'title'<>btrim(p->>'title') OR length(p->>'title') NOT BETWEEN 1 AND 80 OR p->>'title'~'[[:cntrl:]]'
   THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='project_title';END IF;
@@ -161,7 +165,7 @@ BEGIN
   INSERT INTO workspace_team_browser_collaboration_projects VALUES(pid,team);
   INSERT INTO workspace_team_browser_collaboration_members VALUES(pid,team,p_actor,'manager');
   INSERT INTO workspace_team_browser_collaboration_operations VALUES(p_actor,key,fp,pid);
-  RETURN jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(pid,p_actor));
+  cg_result := jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(pid,p_actor));EXIT cg_call;
  END IF;
  SELECT team_id INTO team FROM workspace_team_browser_collaboration_projects WHERE project_id=pid;
  IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE='PT404',MESSAGE='project_unavailable';END IF;
@@ -172,14 +176,14 @@ BEGIN
  SELECT r.role,m.status INTO myrole,oldstatus FROM workspace_team_browser_collaboration_members r
  JOIN workspace_team_members m ON m.team_id=r.team_id AND m.user_id=r.user_id WHERE r.project_id=pid AND r.user_id=p_actor;
  IF prior.actor IS NOT NULL AND prior.project_id=pid AND p_action IN('decline','leave') AND oldstatus IN('declined','left')
- THEN RETURN jsonb_build_object('version',1,'accountId',p_actor,'project',NULL);END IF;
+ THEN cg_result := jsonb_build_object('version',1,'accountId',p_actor,'project',NULL);EXIT cg_call;END IF;
  IF oldstatus IS NULL OR oldstatus<>'active' AND NOT(p_action IN('accept','decline') AND oldstatus='invited')
  THEN RAISE EXCEPTION USING ERRCODE='PT404',MESSAGE='project_unavailable';END IF;
  ctx:=jsonb_build_object('actor',p_actor,'session',p_session_hash,'project',pid,'team',team,'purpose','membership')::text;
  PERFORM set_config('cg.workspace_project',ctx,true);
  IF prior.actor IS NOT NULL THEN
   IF oldstatus<>'active' THEN RAISE EXCEPTION USING ERRCODE='PT404',MESSAGE='project_unavailable';END IF;
-  RETURN jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(pid,p_actor));
+  cg_result := jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(pid,p_actor));EXIT cg_call;
  END IF;
  IF p_action IN('project','members') THEN
   PERFORM workspace_team_file_browser_collaboration_guard(p_actor,p_session_hash,team);
@@ -190,12 +194,12 @@ BEGIN
    WHERE r.project_id=pid AND (m.status='active' OR myrole='manager' AND m.status='invited');
    output:=output||jsonb_build_object('members',allrows);
   END IF;
-  RETURN output;
+  cg_result := output;EXIT cg_call;
  END IF;
  IF p_action IN('list','create_folder','attach_file') THEN
   PERFORM workspace_team_file_browser_collaboration_guard(p_actor,p_session_hash,team,p_action<>'list');
   output:=workspace_team_file_browser_v1(p_actor,p_session_hash,p_action,p);
-  RETURN output||jsonb_build_object('project',workspace_team_file_browser_collaboration_json(pid,p_actor));
+  cg_result := output||jsonb_build_object('project',workspace_team_file_browser_collaboration_json(pid,p_actor));EXIT cg_call;
  END IF;
  IF (p->>'revision')::integer IS DISTINCT FROM project.revision THEN RAISE EXCEPTION USING ERRCODE='PT409',MESSAGE='project_changed';END IF;
  IF p_action IN('rename_project','invite','remove','set_role') AND myrole<>'manager' THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='project_manager';END IF;
@@ -243,12 +247,22 @@ BEGIN
  UPDATE workspace_team_browser_projects SET revision=revision+1 WHERE id=pid;
  UPDATE workspace_teams SET revision=revision+1 WHERE id=team;
  INSERT INTO workspace_team_browser_collaboration_operations VALUES(p_actor,key,fp,pid);
- RETURN jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(pid,p_actor));
+ cg_result := jsonb_build_object('version',1,'accountId',p_actor,'project',workspace_team_file_browser_collaboration_json(pid,p_actor));EXIT cg_call;
+END cg_call;
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RETURN cg_result;
+EXCEPTION WHEN OTHERS THEN
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RAISE;
 END $$;
 
 -- Gate existing native-original and library implementations without converting bytes.
 CREATE FUNCTION public.workspace_team_file_browser_collaboration_library(p_actor text,p_session_hash text,p_project uuid,p_action text,p jsonb) RETURNS jsonb
-LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET cg.workspace_project='' AS $$
+LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp AS $$
+DECLARE cg_prior_context text := current_setting('cg.workspace_project',true);cg_result jsonb;
+BEGIN
+ PERFORM set_config('cg.workspace_project','',true);
+ <<cg_call>>
 DECLARE result jsonb;r text;
 BEGIN
  IF EXISTS(SELECT 1 FROM workspace_team_browser_collaboration_projects WHERE project_id=p_project) THEN
@@ -262,10 +276,20 @@ BEGIN
   END IF;
   IF r='viewer' AND result?'libraryFile' THEN result:=jsonb_set(result,'{libraryFile}',result->'libraryFile'||jsonb_build_object('canEdit',false,'canDelete',false));END IF;
  END IF;
- RETURN result;
+ cg_result := result;EXIT cg_call;
+END cg_call;
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RETURN cg_result;
+EXCEPTION WHEN OTHERS THEN
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RAISE;
 END $$;
 CREATE FUNCTION public.workspace_team_file_browser_collaboration_working(p_actor text,p_session_hash text,p_project uuid,p_action text,p jsonb) RETURNS jsonb
-LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET cg.workspace_project='' AS $$
+LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp AS $$
+DECLARE cg_prior_context text := current_setting('cg.workspace_project',true);cg_result jsonb;
+BEGIN
+ PERFORM set_config('cg.workspace_project','',true);
+ <<cg_call>>
 DECLARE result jsonb;r text;
 BEGIN
  IF EXISTS(SELECT 1 FROM workspace_team_browser_collaboration_projects WHERE project_id=p_project) THEN
@@ -273,11 +297,21 @@ BEGIN
  END IF;
  result:=workspace_team_file_browser_working(p_actor,p_session_hash,p_project,p_action,p);
  IF r IS NOT NULL AND result?'project' THEN result:=jsonb_set(result,'{project}',workspace_team_file_browser_collaboration_json(p_project,p_actor));END IF;
- RETURN result;
+ cg_result := result;EXIT cg_call;
+END cg_call;
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RETURN cg_result;
+EXCEPTION WHEN OTHERS THEN
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RAISE;
 END $$;
 
 CREATE FUNCTION public.workspace_team_file_browser_collaboration_purges(p_actor text,p_session_hash text,p_action text,p jsonb) RETURNS jsonb
-LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET cg.workspace_project='' AS $$
+LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp AS $$
+DECLARE cg_prior_context text := current_setting('cg.workspace_project',true);cg_result jsonb;
+BEGIN
+ PERFORM set_config('cg.workspace_project','',true);
+ <<cg_call>>
 DECLARE pid uuid;r text;
 BEGIN
  SELECT project_id INTO pid FROM workspace_team_browser_collaboration_projects WHERE team_id=(p->>'teamId')::uuid;
@@ -285,10 +319,20 @@ BEGIN
   r:=workspace_team_file_browser_collaboration_enter(p_actor,p_session_hash,pid,p_action<>'status');
   IF (p_action='purge_team' OR p_action='preview' AND p->>'kind'='team') AND r<>'manager' THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='project_manager';END IF;
  END IF;
- RETURN workspace_team_file_purges_v1(p_actor,p_session_hash,p_action,p);
+ cg_result := workspace_team_file_purges_v1(p_actor,p_session_hash,p_action,p);EXIT cg_call;
+END cg_call;
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RETURN cg_result;
+EXCEPTION WHEN OTHERS THEN
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RAISE;
 END $$;
 CREATE FUNCTION public.workspace_team_file_browser_collaboration_restore(p_actor text,p_session_hash text,p jsonb,p_scope_digest text DEFAULT NULL) RETURNS jsonb
-LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET cg.workspace_project='' AS $$
+LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp AS $$
+DECLARE cg_prior_context text := current_setting('cg.workspace_project',true);cg_result jsonb;
+BEGIN
+ PERFORM set_config('cg.workspace_project','',true);
+ <<cg_call>>
 DECLARE pid uuid;r text;
 BEGIN
  SELECT project_id INTO pid FROM workspace_team_browser_collaboration_projects WHERE team_id=(p->>'teamId')::uuid;
@@ -296,14 +340,24 @@ BEGIN
   r:=workspace_team_file_browser_collaboration_enter(p_actor,p_session_hash,pid,true);
   IF p->>'action'='purge_team' AND r<>'manager' THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='project_manager';END IF;
  END IF;
- IF p_scope_digest IS NULL THEN RETURN workspace_team_file_restore_scope(p_actor,p_session_hash,p);END IF;
- RETURN workspace_team_file_restore_ack(p_actor,p_session_hash,p,p_scope_digest);
+ IF p_scope_digest IS NULL THEN cg_result := workspace_team_file_restore_scope(p_actor,p_session_hash,p);EXIT cg_call;END IF;
+ cg_result := workspace_team_file_restore_ack(p_actor,p_session_hash,p,p_scope_digest);EXIT cg_call;
+END cg_call;
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RETURN cg_result;
+EXCEPTION WHEN OTHERS THEN
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RAISE;
 END $$;
 
 -- References also support existing REAL private/team browser projects. Virtual
 -- Team roots are collections, not silently minted collaboration projects.
 CREATE FUNCTION public.workspace_team_file_browser_collaboration_references(p_actor text,p_session_hash text,p_project uuid,p_action text,p jsonb) RETURNS jsonb
-LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET lock_timeout='2s' SET cg.workspace_project='' AS $$
+LANGUAGE plpgsql SECURITY INVOKER SET search_path=public,pg_temp SET lock_timeout='2s' AS $$
+DECLARE cg_prior_context text := current_setting('cg.workspace_project',true);cg_result jsonb;
+BEGIN
+ PERFORM set_config('cg.workspace_project','',true);
+ <<cg_call>>
 DECLARE project workspace_team_browser_projects;r text;can_edit boolean;ref workspace_team_browser_collaboration_references;
  prior workspace_team_browser_collaboration_operations;key text;fp bytea;rows jsonb;refkind text;source text;output jsonb;
 BEGIN
@@ -319,7 +373,7 @@ BEGIN
   SELECT role='admin' INTO can_edit FROM workspace_team_members WHERE team_id=project.team_id AND user_id=p_actor AND status='active';
  END IF;
  output:=jsonb_build_object('version',1,'accountId',p_actor,'project',CASE WHEN r IS NULL THEN workspace_team_file_browser_json(project) ELSE workspace_team_file_browser_collaboration_json(p_project,p_actor) END,'canEdit',can_edit);
- IF p_action='project' THEN RETURN output;END IF;
+ IF p_action='project' THEN cg_result := output;EXIT cg_call;END IF;
  IF p_action NOT IN('list','add','update','remove') THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='project_reference_action';END IF;
  IF p_action='list' THEN
   IF p->>'kind' IS NOT NULL AND p->>'kind' NOT IN('crew','location','marketplace') THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='project_reference_kind';END IF;
@@ -327,7 +381,7 @@ BEGIN
    SELECT id,kind,coalesce(profile_user_id,listing_id::text) AS "sourceId",role,note,revision FROM workspace_team_browser_collaboration_references
    WHERE project_id=p_project AND (p->>'kind' IS NULL OR kind=p->>'kind') AND (p->>'cursor' IS NULL OR id>(p->>'cursor')::uuid) ORDER BY id LIMIT 51
   ) q;
-  RETURN output||jsonb_build_object('references',CASE WHEN jsonb_array_length(rows)>50 THEN rows-50 ELSE rows END,'nextCursor',CASE WHEN jsonb_array_length(rows)>50 THEN rows->49->>'id' END);
+  cg_result := output||jsonb_build_object('references',CASE WHEN jsonb_array_length(rows)>50 THEN rows-50 ELSE rows END,'nextCursor',CASE WHEN jsonb_array_length(rows)>50 THEN rows->49->>'id' END);EXIT cg_call;
  END IF;
  IF NOT can_edit THEN RAISE EXCEPTION USING ERRCODE='42501',MESSAGE='project_readonly';END IF;
  key:=p->>'key';IF key IS NULL OR key!~'^[A-Za-z0-9_-]{8,128}$' THEN RAISE EXCEPTION USING ERRCODE='22023',MESSAGE='project_key';END IF;
@@ -368,8 +422,14 @@ BEGIN
  END IF;
  IF prior.actor IS NULL THEN UPDATE workspace_team_file_spaces SET revision=revision+1 WHERE team_id=project.team_id;END IF;
  INSERT INTO workspace_team_browser_collaboration_operations VALUES(p_actor,key,fp,p_project) ON CONFLICT DO NOTHING;
- IF p_action='remove' THEN RETURN output||jsonb_build_object('removed',true);END IF;
- RETURN output||jsonb_build_object('reference',jsonb_build_object('id',ref.id,'kind',ref.kind,'sourceId',coalesce(ref.profile_user_id,ref.listing_id::text),'role',ref.role,'note',ref.note,'revision',ref.revision));
+ IF p_action='remove' THEN cg_result := output||jsonb_build_object('removed',true);EXIT cg_call;END IF;
+ cg_result := output||jsonb_build_object('reference',jsonb_build_object('id',ref.id,'kind',ref.kind,'sourceId',coalesce(ref.profile_user_id,ref.listing_id::text),'role',ref.role,'note',ref.note,'revision',ref.revision));EXIT cg_call;
+END cg_call;
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RETURN cg_result;
+EXCEPTION WHEN OTHERS THEN
+ PERFORM set_config('cg.workspace_project',coalesce(cg_prior_context,''),true);
+ RAISE;
 END $$;
 
 -- Private form recovery has no session-hash argument. It reads only fresh
