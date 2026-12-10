@@ -1,10 +1,10 @@
-## Klare Projektnavigation · 10. Dezember 2026 · vorbereitet
+## Klare Projektnavigation · 10. Dezember 2026 · veröffentlicht
 
 Markus’ bestätigte Vereinfachung: oben nur Projekte und Werkzeuge; bestehende Teams bei ihren bisherigen Ablagen. Im Projekt zwei Gruppen Projekt und Planung, Crewplanung ausdrücklich getrennt von Beteiligte & Rechte. Projektname einmal, direkte Location-hinzufügen-Aktion, sinnvolle leere Ansicht, Filter erst bei Einträgen und Vergleich ab zwei Auswahlen. Bestehende Originale, private Projekte, Rollen, Teamablagen und genau die drei Pilotkonten erhalten.
 
 15 Fachfälle, 22 Designfälle, 15 lokale Chromium-Bediengruppen, 34 Sprach-/Breitenkonfigurationen und drei reale History-/Entwurfsgruppen bestanden; Überschneidungen nicht addieren. 17 Kataloge und gezieltes ESLint bestanden. Vollständiger lokaler Next-/TypeScript-Bau Exit 0/143.438 Sekunden bei 3660 unveränderten Eingaben. Frühe Selektor-/Ausgabeordnerprobleme und ein mit 143 unterbrochener Sprachlauf separat erhalten; abschließende geteilte Läufe vollständig bestanden. Keine Aussage über echte angemeldete Live-Safari-/Gerätebedienung.
 
-Noch nicht veröffentlicht. Keine neue Migration, Rechte-/Pilot-/Kundendatenänderung oder native Installation. Große Moodboard-Medien-/Feedbackerweiterung separat; PostHog ohne error_tracking:read, täglicher Prüfagent aus. Belege: `/srv/cinegenius/handoffs/20261210-work-navigation/`. Bericht: `docs/test-reports/work-navigation-2026-12-10.md`.
+Veröffentlicht als Runtime `563f5c24` / Deployment `dpl_5STjSwGE8U76gQWQe1vA2gJrCGKW`. Regulärer vollständiger gehosteter Bau Exit 0/137.077 Sekunden, 3660 unveränderte Eingaben und 44 unveränderte Umgebungsmetadaten. 40 lesende Live-HTTP-Fälle und 4 anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bestanden; keine Seiten-/Konsolenfehler oder API-Schreibaufrufe. Kurze Runtime-Nachlese separat gebunden, keine dauerhafte oder echte angemeldete Safari-Abnahme. Beleg: `/srv/cinegenius/handoffs/20261210-work-navigation/production/receipt.safe.json`, SHA256 `5da313ddc3d2a307b823c3adbc0109b0075e0d9d1203368b47718cf873e31e9b`. Keine neue Migration, Rechte-/Pilot-/Kundendatenänderung oder native Installation. Große Moodboard-Medien-/Feedbackerweiterung separat; PostHog ohne error_tracking:read, täglicher Prüfagent aus. Belege: `/srv/cinegenius/handoffs/20261210-work-navigation/`. Bericht: `docs/test-reports/work-navigation-2026-12-10.md`.
 
 ## Work-Ladefehler: Sperrreihenfolge · 10. Dezember 2026 · veröffentlicht
 

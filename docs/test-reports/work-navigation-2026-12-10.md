@@ -20,4 +20,6 @@ Der lokale Seitenbau meldet wie der vorangegangene Bau zwei abgefangene fehlende
 
 ## Veröffentlichungsstand
 
-Vorbereitet; dieser Bericht behauptet noch keinen Livegang. Der spätere Produktionsbeleg bindet sauberes main/origin/main, bestehenden geschützten Releaseweg, unveränderte Baueingaben und Umgebungsmetadaten sowie lesende Live-Nachprüfungen.
+Veröffentlicht als Runtime `563f5c24` / Deployment `dpl_5STjSwGE8U76gQWQe1vA2gJrCGKW`. Regulärer vollständiger gehosteter Bau Exit 0/137.077 Sekunden, 3660 unveränderte Eingaben und 44 unveränderte Umgebungsmetadaten. 40 lesende Live-HTTP-Fälle und 4 anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bestanden; keine Seiten-/Konsolenfehler oder API-Schreibaufrufe. Kurze Runtime-Nachlese separat gebunden, keine dauerhafte oder echte angemeldete Safari-Abnahme. Beleg: `/srv/cinegenius/handoffs/20261210-work-navigation/production/receipt.safe.json`, SHA256 `5da313ddc3d2a307b823c3adbc0109b0075e0d9d1203368b47718cf873e31e9b`.
+
+Der PostHog-Fehlerzugriff bleibt blockiert, täglicher Prüfagent aus. Genau die bestehenden Pilotkonten und Berechtigungen bleiben unverändert. Keine native Installation oder zusätzliche Datenbankmigration.
