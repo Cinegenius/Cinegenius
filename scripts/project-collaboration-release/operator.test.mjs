@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createWorkspaceBrowserFixture} from '../../lib/test-support/workspace-browser-fixture.mjs';
-import {generate,loadBundle,sha,semanticSHA,migrationSHA,normalizedGroups,compactFunctionBodies,tableLockPlan} from './operator.mjs';
+import {generate,loadBundle,sha,semanticSHA,migrationSHA,normalizedGroups,compactFunctionBodies,tableLockPlan,postgresAdditions} from './operator.mjs';
 import {snapshotSQL,dataScope,quote,controls,relation} from './snapshot.mjs';
 const out=process.env.CG_OPERATOR_EVIDENCE_DIR,bundleDir=process.env.CG_OPERATOR_BUNDLE;
 let f,bundle,baseline,baselineRaw,review,reviewRaw,generated,query,migration;
@@ -77,9 +77,39 @@ test('reconstructed complete expectation equals the independently frozen predece
  const expectedLiteral=original.slice(start,end);assert.ok(expectedLiteral.startsWith("E'")&&expectedLiteral.endsWith('::jsonb'));
  try{await f.h.pg.exec(generated.rehearsal.slice(0,generated.rehearsal.indexOf('-- BEGIN IMMUTABLE MIGRATION')));
   const originalExpected=await f.h.value('SELECT pg_temp.cg_function_bodies('+expectedLiteral+') v'),reconstructed=await f.h.value('SELECT value v FROM cg_expected_catalog');
+  if(baseline.context.version.startsWith('PostgreSQL 17.')){
+   // Independent predecessor model: remove only its 16 new redundant constraint rows.
+   const names=new Set(bundle['expected-semantic-additions.safe.json'].additions.constraints.filter(c=>c.definition.startsWith('NOT NULL ')).map(c=>c.schema+'.'+c.table+'.'+c.name));
+   const originalCount=originalExpected.constraints.length;
+   originalExpected.constraints=originalExpected.constraints.filter(c=>!names.has(c.schema+'.'+c.table+'.'+c.name));
+   assert.equal(originalCount-originalExpected.constraints.length,16);
+  }
   assert.deepEqual(reconstructed,originalExpected);
  }finally{await f.h.pg.exec('ROLLBACK');}
  assert.deepEqual(comparable(await read()),comparable(baseline));
+});
+test('version-bound additions preserve all 16 required columns and every non-NOT-NULL constraint; unknown versions fail closed',()=>{
+ const raw=JSON.stringify(bundle),a17=postgresAdditions('PostgreSQL 17.6 on SYNTHETIC',bundle),a18=postgresAdditions('PostgreSQL 18.6 on SYNTHETIC',bundle);
+ assert.equal(a17.identityDeltas.constraints,20);assert.equal(a18.identityDeltas.constraints,36);assert.deepEqual(postgresAdditions('PostgreSQL 18.6 (PGlite 0.5.11) on SYNTHETIC',bundle),a18);
+ assert.equal(a17.additions.columns.filter(c=>c.notNull).length,16);assert.deepEqual(a17.additions.columns,a18.additions.columns);
+ for(const key of Object.keys(a18.additions))if(key!=='constraints')assert.deepEqual(a17.additions[key],a18.additions[key]);
+ assert.deepEqual(a17.additions.constraints,a18.additions.constraints.filter(c=>!c.definition.startsWith('NOT NULL ')));assert.equal(JSON.stringify(bundle),raw);
+ for(const version of ['PostgreSQL 16.9 on x','PostgreSQL 19.0 on x','PostgreSQL 17beta1 on x','17.6',null]){const b=structuredClone(baseline);b.context.version=version;assert.throws(()=>compile(b,reviewFor(b)));}
+ const changed=structuredClone(bundle);changed['expected-semantic-additions.safe.json'].additions.columns.find(c=>c.notNull).notNull=false;
+ assert.throws(()=>postgresAdditions('PostgreSQL 17.6 on SYNTHETIC',changed),/required column/);
+});
+test('the original PG18-only model actually fails and rolls back on a real PG17 engine',async t=>{
+ if(!baseline.context.version.startsWith('PostgreSQL 17.'))return t.skip('PG17-specific counterexample; PG18 full model verified separately');
+ const predecessor=await import(pathToFileURL(resolve(bundleDir,'operator/frozen-cf1db5d7/sources/scripts/project-collaboration-release/operator.mjs')));
+ const original=predecessor.generate({baselineRaw,reviewRaw,reviewSHA256:sha(reviewRaw),bundle:predecessor.loadBundle(bundleDir),migration,now:Date.parse(review.reviewedAt)}).rehearsal;
+ await rejectedSQL(original,/complete semantic catalog mismatch/);
+});
+test('dropping a required non-key column rule is rejected even without PG18 constraint rows',async()=>{
+ await rejectedSQL(generated.rehearsal.replace('-- END IMMUTABLE MIGRATION','ALTER TABLE public.workspace_team_browser_collaboration_references ALTER COLUMN note DROP NOT NULL;\n-- END IMMUTABLE MIGRATION'),/complete semantic catalog mismatch/);
+});
+test('dropping a new ordinary CHECK constraint still aborts before pins',async()=>{
+ const constraint=bundle['expected-semantic-additions.safe.json'].additions.constraints.find(c=>c.definition.startsWith('CHECK '));assert.ok(constraint);
+ await rejectedSQL(generated.rehearsal.replace('-- END IMMUTABLE MIGRATION','ALTER TABLE '+relation(constraint.schema+'.'+constraint.table)+' DROP CONSTRAINT "'+constraint.name+'";\n-- END IMMUTABLE MIGRATION'),/complete semantic catalog mismatch/);
 });
 test('full generated rehearsal passes, then the whole catalog/control/data state is actually restored',async()=>{
  const results=await f.h.pg.exec(generated.rehearsal),receipt=results.flatMap(r=>r.rows??[]).find(r=>r.receipt)?.receipt;assert.equal(receipt?.semanticChecksPassed,true);assert.equal(receipt.active,true);assert.equal(receipt.closure,false);assert.deepEqual(comparable(await read()),comparable(baseline));

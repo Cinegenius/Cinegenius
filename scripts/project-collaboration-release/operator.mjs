@@ -43,6 +43,23 @@ function freeze(value){if(value&&typeof value==='object'){for(const v of Object.
 export function loadBundle(path){const bundle=freeze(Object.fromEntries(Object.entries(trusted).map(([name,hash])=>{const raw=readFileSync(resolve(path,name));requireThat(sha(raw)===hash,'trusted candidate artifact changed: '+name);return[name,JSON.parse(raw)];})));verifiedBundles.add(bundle);return bundle;}
 const catalogKeys=['schemas','functions','relations','columns','constraints','indexes','policies','enums','domains','defaultAcls','roleFlags','triggers','roleMemberships','rules'];
 const identityDeltas={functions:11,relations:14,constraints:36,indexes:10,triggers:37,schemas:0,types:8,policies:0,roles:0,defaultACLs:0,rules:0,roleMemberships:0};
+/** PostgreSQL 17 keeps NOT NULL in pg_attribute; 18 additionally has pg_constraint rows. */
+export function postgresAdditions(version,bundle){
+ const match=typeof version==='string'&&version.match(/^PostgreSQL (17|18)\.\d+(?: \(PGlite \d+\.\d+\.\d+\))? on .+$/);
+ requireThat(match,'unsupported PostgreSQL catalog version');
+ const major=Number(match[1]),additions=structuredClone(bundle['expected-semantic-additions.safe.json'].additions);
+ const notNull=additions.constraints.filter(c=>/^NOT NULL /.test(c.definition));
+ requireThat(notNull.length===16&&additions.constraints.length===36,'unexpected sealed NOT NULL representation');
+ const bound=new Set();
+ for(const constraint of notNull){
+  const name=constraint.definition.slice('NOT NULL '.length),key=constraint.schema+'.'+constraint.table+'.'+name;
+  const columns=additions.columns.filter(c=>c.schema===constraint.schema&&c.table===constraint.table&&c.name===name);
+  requireThat(columns.length===1&&columns[0].notNull===true&&!bound.has(key),'NOT NULL representation lacks its required column');bound.add(key);
+ }
+ requireThat(additions.columns.filter(c=>c.notNull).length===bound.size,'unbound required candidate column');
+ if(major===17)additions.constraints=additions.constraints.filter(c=>!notNull.includes(c));
+ return {major,additions,identityDeltas:{...identityDeltas,constraints:major===17?20:36}};
+}
 const migrationVersion='20261210105916',migrationName='workspace_project_collaboration';
 export function hasHistory(catalog){return catalog.relations.some(r=>r.schema==='supabase_migrations'&&r.name==='schema_migrations');}
 function validateHistory(catalog,history){
@@ -97,7 +114,7 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  requireThat(verifiedBundles.has(bundle),'unverified candidate bundle');
  requireThat(/^[a-f0-9]{64}$/.test(reviewSHA256??'')&&sha(reviewRaw)===reviewSHA256,'independent review digest missing or mismatched');
  const b=JSON.parse(baselineRaw),review=JSON.parse(reviewRaw);requireThat(sha(baselineRaw)===review.baselineSHA256,'baseline digest mismatch');requireThat(sha(migration)===migrationSHA,'migration source mismatch');
- const scope=validateBaseline(b,review,now,bundle),expected=structuredClone(b.catalog),defs=bundle['expected-definitions.private.json'],additions=structuredClone(bundle['expected-semantic-additions.safe.json'].additions);
+ const scope=validateBaseline(b,review,now,bundle),expected=structuredClone(b.catalog),defs=bundle['expected-definitions.private.json'],variant=postgresAdditions(b.context.version,bundle),additions=variant.additions;
  for(const target of bundle['contract.safe.json'].targets){const def=defs.find(d=>d.schema===target.schema&&d.name===target.name);requireThat(def&&sha(def.definition)===target.expectedDefinitionSHA256,'expected target body mismatch');expected.functions.find(f=>f.schema===target.schema&&f.name===target.name&&f.identityArguments===target.identityArguments).definition=def.definition;}
  const fnACL=aclAfter(b.context.creationDefaults.f,'f'),tableACL=aclAfter(b.context.creationDefaults.r,'r');
  for(const f of additions.functions){const target=bundle['contract.safe.json'].newFunctions.find(t=>t.name===f.name&&t.identityArguments===f.identityArguments);requireThat(target&&sha(f.definition)===target.expectedDefinitionSHA256,'new body mismatch');f.owner='postgres';f.acl=fnACL;}
@@ -117,7 +134,7 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  const inner=migration.replace(/^BEGIN;$/m,'').replace(/^COMMIT;$/m,'');requireThat((migration.match(/^BEGIN;$/gm)||[]).length===1&&(migration.match(/^COMMIT;$/gm)||[]).length===1,'unexpected migration transaction structure');
  const historyRow={version:migrationVersion,statements:[migration],name:migrationName};
  const check=(condition,message)=>`PERFORM pg_temp.cg_assert(${condition},${quote(message)});`;
- const countGuards=Object.entries(identityDeltas).map(([k,n])=>check(`jsonb_array_length(a->'identities'->${quote(k)})=jsonb_array_length(b->'identities'->${quote(k)})+${n}`,'identity delta '+k)).join('\n');
+ const countGuards=Object.entries(variant.identityDeltas).map(([k,n])=>check(`jsonb_array_length(a->'identities'->${quote(k)})=jsonb_array_length(b->'identities'->${quote(k)})+${n}`,'identity delta '+k)).join('\n');
  const commonChecks=(name,controlExpression,pinned=false)=>`DO $cg$ DECLARE a jsonb;b jsonb;e jsonb; BEGIN
  SELECT value INTO a FROM ${name};SELECT value INTO b FROM cg_expected_baseline;SELECT value INTO e FROM cg_expected_catalog;
  ${check("pg_temp.cg_norm(pg_temp.cg_function_bodies(a->'catalog'))=pg_temp.cg_norm(e)",'complete semantic catalog mismatch')}
@@ -207,7 +224,7 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  END $cg$;
  SELECT jsonb_build_object('format','cg-project-release-receipt-v1','sourceCommit',${quote(review.sourceCommit)},'migrationSHA256',${quote(migrationSHA)},'baselineSHA256',${quote(review.baselineSHA256)},'reviewSHA256',${quote(reviewSHA256)},'environment',${quote(b.environment)},'projectRef',${quote(b.projectRef)},'semanticChecksPassed',true,'oldIdentitiesPreserved',true,'dataPreserved',true,'migrationRegistry',${quote(b.history.present?'existing-registry-exact-version':'preserved-absent')},'active',(value->'readiness'->'active'),'closure',(value->'readiness'->'closure'),'fingerprints',value->'fingerprints','baselineCatalogStableJSONSHA256',${quote(review.baselineCatalogStableJSONSHA256)},'finalCatalogPostgresJSONBSHA256',encode(sha256(convert_to(pg_temp.cg_norm(value->'catalog')::text,'UTF8')),'hex')) receipt FROM cg_final;
  `;
- return {rehearsal:body+'ROLLBACK;\n',apply:body+'COMMIT;\n',manifest:{sourceCommit:review.sourceCommit,baselineSHA256:review.baselineSHA256,reviewSHA256,migrationSHA256:migrationSHA,environment:b.environment,projectRef:b.projectRef,dataTables:scope.length,lockedTables:lockTables.length,providerReadOnlyReferences:locks.filter(x=>x.mode==='ACCESS SHARE').map(x=>x.table),providerLockEvidenceSHA256,migrationRegistry:b.history.present?'existing-registry-exact-version':'preserved-absent',expiresAt:review.expiresAt,executionAuthorized:false}};
+ return {rehearsal:body+'ROLLBACK;\n',apply:body+'COMMIT;\n',manifest:{sourceCommit:review.sourceCommit,baselineSHA256:review.baselineSHA256,reviewSHA256,migrationSHA256:migrationSHA,environment:b.environment,projectRef:b.projectRef,dataTables:scope.length,lockedTables:lockTables.length,providerReadOnlyReferences:locks.filter(x=>x.mode==='ACCESS SHARE').map(x=>x.table),providerLockEvidenceSHA256,postgresMajor:variant.major,expectedIdentityDeltas:variant.identityDeltas,migrationRegistry:b.history.present?'existing-registry-exact-version':'preserved-absent',expiresAt:review.expiresAt,executionAuthorized:false}};
 }
 
 function cli(args){
