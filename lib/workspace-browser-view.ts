@@ -3,7 +3,7 @@ import type {WorkspaceBrowserProject} from './workspace-browser-types';
 
 export type WorkspaceView='projects'|'teams'|'tools';
 export type WorkspaceProjectFilter='all'|'mine'|'shared';
-export type WorkspaceSection='overview'|'material'|'moodboards'|'crew'|'locations'|'equipment'|'members';
+export type WorkspaceSection='overview'|'material'|'moodboards'|'crew'|'locations'|'equipment'|'members'|'tasks'|'calendar';
 export type WorkspaceToolIntent='plans'|'shotmaker'|'moodboard';
 export type WorkspaceRoute={
   view:WorkspaceView;filter:WorkspaceProjectFilter;search:string;teamId:string|null;
@@ -11,7 +11,7 @@ export type WorkspaceRoute={
   section:WorkspaceSection;tool:WorkspaceToolIntent|null;invalid:boolean;
 };
 const idPattern=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-const sections:WorkspaceSection[]=['overview','material','moodboards','crew','locations','equipment','members'];
+const sections:WorkspaceSection[]=['overview','material','moodboards','crew','locations','equipment','members','tasks','calendar'];
 
 /** URLs contain selection IDs only. Content and authorization are always reread. */
 export function readWorkspaceRoute(params:Pick<URLSearchParams,'get'>):WorkspaceRoute{

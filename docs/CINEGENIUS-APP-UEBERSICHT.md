@@ -1,3 +1,7 @@
+## Web-Planungsvertrag · 10. Dezember 2026 · ausschließlich lokal vorbereitet
+
+Der Browser erhält projektgebundene Auswahl-/Einsatzangaben, Aufgaben und Kalender. APP-Backend `a520ca8f` ist im Webzweig als `a549465b` integriert; separate Planungsversion, dieselben Projekt-/Quell-/Dateiidentitäten und aktuellen Rechte. Die bestehende native Datei-/Projektantwort bleibt unverändert. SQL-Migration nur lokal angewandt. Keine native Oberfläche, Geräteprüfung, Installation oder Produktionsfreigabe daraus ableiten. [Gemeinsamer Backendvertrag](workspace-planning-contract-20261210.md), [Webprüfung und Grenzen](test-reports/workspace-planning-2026-12-10.md). Fortgeschrittene Disposition und allgemeines Feedback bleiben getrennte Ausbauschritte.
+
 ## Schulwebsite, Organisationsfilter und Folgen · 10. Dezember 2026 · gemeinsamer Webserver veröffentlicht
 
 Runtime `e69b7c69` / Deployment `dpl_BAHExF1aM2BwicgFygxcFqw9WoaE`, 15:32:35 UTC: selbst bedienbare Schulwebsite-Verbindung mit ausdrücklicher Zustimmung, Seminarkarten, Zwei-Minuten-Abgleich ohne KI und optionalem WordPress-Änderungssignal; Organisationsfilter nach Kategorie/Land/Stadt mit Suche und Sortierung; getrennte optionale Folgennummer und Titel im gemeinsamen Projektvertrag. Bestehende Kundenverbindungen werden nicht automatisch aktiviert. Native Listen-/Kartenansicht und vorhandene Quellrechte erhalten; keine native Installation oder Geräteabnahme daraus ableiten.

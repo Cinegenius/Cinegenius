@@ -44,11 +44,11 @@ export default function FormDraftProvider({ children }: { children: ReactNode })
   }, [unsafe]);
   const leave = useCallback((action: () => void, options?: LeaveOptions) => {
     if (pending.current || working.current) return false;
-    if (!options?.withinSurface) announceFormNavigation();
+    const restoreSurface = options?.withinSurface ? undefined : announceFormNavigation();
     if (!unsafe().length) { action(); return true; }
     const version = ++attempt.current;
     pending.current = action;
-    pendingStay.current = options?.onStay ?? null;
+    pendingStay.current = restoreSurface || options?.onStay ? () => { restoreSurface?.(); options?.onStay?.(); } : null;
     setCanSave(unsafe().every(entry => !!entry.flush));
     working.current = true;
     setSaving(true); setFailed(false); setDialog(true);

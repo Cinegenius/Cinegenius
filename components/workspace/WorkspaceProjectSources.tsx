@@ -12,75 +12,67 @@ import {useExistingDraftProtection} from '@/lib/use-form-draft';
 import type {WorkspaceBrowserProject} from '@/lib/workspace-browser-types';
 import type {WorkspaceProjectClient,WorkspaceProjectReference,WorkspaceProjectSource,WorkspaceProjectSourceKind} from '@/lib/workspace-project-types';
 import styles from './Workspace.module.css';
+import ui from './WorkspacePlanning.module.css';
+import WorkspacePlanningDialog,{WorkspacePlanningLink,usePlanningNavigation} from './WorkspacePlanningDialog';
+import type {WorkspacePlanningClient,WorkspacePlanningDetail} from '@/lib/workspace-planning-types';
+import type {WorkspaceProjectMember} from '@/lib/workspace-project-types';
+import {loadPlanning,loadReferences,planningSearch} from '@/lib/workspace-planning-view';
+import {WorkspaceReferenceDetails} from './WorkspaceReferenceDetails';
 
-type Props={project:WorkspaceBrowserProject;client:WorkspaceProjectClient;kind:WorkspaceProjectSourceKind;assertCurrent:()=>void;registerResumeCheck:(check:()=>Promise<void>)=>()=>void};
+type Props={project:WorkspaceBrowserProject;client:WorkspaceProjectClient;planning:WorkspacePlanningClient;kind:WorkspaceProjectSourceKind;assertCurrent:()=>void;registerResumeCheck:(check:()=>Promise<void>)=>()=>void};
 function errorKey(cause:unknown){const status=(cause as {status?:number})?.status;return status===409?'conflict':[401,403,404].includes(status??0)?'permissionLost':'loadFailed';}
 
 /** Project notes and canonical source data deliberately have separate edit paths. */
-export default function WorkspaceProjectSources({project,client,kind,assertCurrent,registerResumeCheck}:Props){
-  const t=useTranslations('BrowserWorkspace'),{leave}=useFormNavigation();
-  const [references,setReferences]=useState<WorkspaceProjectReference[]>([]),[cursor,setCursor]=useState<string|null>(null),[canEdit,setCanEdit]=useState(false);
-  const [busy,setBusy]=useState(true),[error,setErrorKey]=useState(''),[refresh,setRefresh]=useState(0),[picker,setPicker]=useState(false),[removing,setRemoving]=useState<WorkspaceProjectReference|null>(null);
-  const generation=useRef(0),pending=useRef(false),seen=useRef(new Set<string>()),latest=useRef(references),dirtyReferences=useRef(new Set<string>());
+export default function WorkspaceProjectSources({project,client,planning,kind,assertCurrent,registerResumeCheck}:Props){
+  const t=useTranslations('BrowserWorkspace'),p=useTranslations('WorkspacePlanning'),{leave}=useFormNavigation();
+  const [references,setReferences]=useState<WorkspaceProjectReference[]>([]),[details,setDetails]=useState<WorkspacePlanningDetail[]>([]),[members,setMembers]=useState<WorkspaceProjectMember[]>([]);
+  const [canEdit,setCanEdit]=useState(false),[busy,setBusy]=useState(true),[error,setErrorKey]=useState(''),[picker,setPicker]=useState(false),[removing,setRemoving]=useState<WorkspaceProjectReference|null>(null);
+  const [query,setQuery]=useState(''),[filter,setFilter]=useState('all'),[sort,setSort]=useState('name'),[view,setView]=useState<'list'|'cards'>('list'),[selected,setSelected]=useState<string|null>(null),[comparison,setComparison]=useState<string[]>([]),[compare,setCompare]=useState(false);
+  const generation=useRef(0),latest=useRef(references),selectedRef=useRef(selected),pending=useRef(false),dirtyReferences=useRef(new Set<string>());
   const [removedIds,setRemovedIds]=useState<Set<string>>(()=>new Set());
   const reportDirty=useCallback((id:string,dirty:boolean)=>{if(dirty)dirtyReferences.current.add(id);else dirtyReferences.current.delete(id);},[]);
-  useLayoutEffect(()=>{latest.current=references;},[references]);
-  const projectRef=useRef(project),currentCheck=useRef(assertCurrent);useLayoutEffect(()=>{currentCheck.current=assertCurrent;projectRef.current=project;},[assertCurrent,project]);
-  useEffect(()=>{
-    const sequence=generation,request=++sequence.current;seen.current.clear();pending.current=true;
-    void client.references(projectRef.current,{kind}).then(page=>{
-      currentCheck.current();if(request!==generation.current)return;
-      setReferences(page.references);setRemovedIds(new Set());setCursor(page.nextCursor);setCanEdit(page.canEdit);setErrorKey('');
-    }).catch(cause=>{if(request===generation.current){setReferences([]);setCursor(null);setCanEdit(false);setErrorKey(errorKey(cause));}}).finally(()=>{if(request===generation.current){setBusy(false);pending.current=false;}});
-    return()=>{sequence.current++;};
-  },[client,project.id,project.scope,project.teamId,kind,refresh]);
-  // Resume refreshes current source visibility without replacing unsaved notes.
-  useEffect(()=>registerResumeCheck(async()=>{
-    const request=++generation.current, wanted=new Set(latest.current.map(item=>item.id)), loaded:WorkspaceProjectReference[]=[];
-    const visited=new Set<string>();let next:string|undefined,editable=false;
-    pending.current=true;setBusy(true);
+  useLayoutEffect(()=>{latest.current=references;selectedRef.current=selected;},[references,selected]);
+  const refresh=useCallback(async()=>{
+    const request=++generation.current;setBusy(true);setErrorKey('');
     try{
-      do{const page=await client.references(projectRef.current,{kind,cursor:next});currentCheck.current();if(request!==generation.current)throw new Error('Source selection changed');
-        editable=page.canEdit;loaded.push(...page.references);for(const item of page.references)wanted.delete(item.id);next=page.nextCursor??undefined;
-        if(next){if(visited.has(next))throw new Error('Repeated reference page');visited.add(next);}
-      }while(next&&wanted.size);
-      // A peer may unlink a row while its local note is dirty. Keep only its
-      // in-memory editor, with no stale source title/image/links or saved notes.
-      const removed=latest.current.filter(item=>wanted.has(item.id)&&dirtyReferences.current.has(item.id)).map(item=>({...item,source:null,state:'unavailable' as const,role:'',note:''}));
-      const fresh=[...loaded,...removed];latest.current=fresh;setReferences(fresh);setRemovedIds(new Set(removed.map(item=>item.id)));setCursor(next??null);setCanEdit(editable);setErrorKey('');
-    }finally{if(request===generation.current){pending.current=false;setBusy(false);}}
-  }),[client,project.id,project.scope,project.teamId,kind,registerResumeCheck]);
-  const reload=()=>{setBusy(true);setReferences([]);setCursor(null);setRefresh(value=>value+1);};
-  async function more(){
-    if(!cursor||pending.current)return;const request=generation.current,next=cursor;pending.current=true;setBusy(true);setErrorKey('');
-    try{
-      if(seen.current.has(next))throw new Error('Repeated reference page');
-      const page=await client.references(projectRef.current,{kind,cursor:next});assertCurrent();if(request!==generation.current)return;
-      if(page.nextCursor===next||page.nextCursor&&seen.current.has(page.nextCursor))throw new Error('Repeated reference page');
-      seen.current.add(next);setReferences(previous=>[...previous,...page.references.filter(item=>!previous.some(existing=>existing.id===item.id))]);setCursor(page.nextCursor);setCanEdit(page.canEdit);
-    }catch(cause){if(request===generation.current){setErrorKey(errorKey(cause));if([401,403,404].includes((cause as {status?:number}).status??0)){setReferences([]);setCursor(null);setCanEdit(false);}}}
-    finally{if(request===generation.current){setBusy(false);pending.current=false;}}
-  }
+      const [page,planningPage,people]=await Promise.all([loadReferences(client,project,assertCurrent,kind),loadPlanning(planning,project,'detail',assertCurrent),planning.participants(project)]);assertCurrent();if(request!==generation.current)return;
+      const removed=latest.current.filter(item=>!page.items.some(fresh=>fresh.id===item.id)&&(selectedRef.current===item.id||dirtyReferences.current.has(item.id))).map(item=>({...item,source:null,state:'unavailable' as const,role:'',note:''}));
+      const fresh=[...page.items,...removed];latest.current=fresh;setReferences(fresh);setDetails(planningPage.items);setMembers(people.participants.map(person=>({userId:person.userId,status:'active',role:'viewer',profile:person.displayName?{name:person.displayName,href:'',image:null}:null})));setRemovedIds(new Set(removed.map(item=>item.id)));setCanEdit(page.canEdit&&planningPage.canEdit);
+      setComparison(old=>old.filter(id=>page.items.some(item=>item.id===id&&item.source)));
+    }catch(cause){if(request===generation.current){if([401,403,404].includes((cause as {status?:number}).status??0)){setReferences([]);setDetails([]);setMembers([]);setCanEdit(false);setComparison([]);setSelected(null);}setErrorKey(errorKey(cause));}throw cause;}
+    finally{if(request===generation.current)setBusy(false);}
+  },[client,planning,project,assertCurrent,kind]);
+  useEffect(()=>{const sequence=generation;let active=true;queueMicrotask(()=>{if(active)void refresh().catch(()=>{});});return()=>{active=false;sequence.current++;};},[refresh]);
+  useEffect(()=>registerResumeCheck(refresh),[registerResumeCheck,refresh]);
+  const reload=()=>void refresh().catch(()=>{});
+  const selectedReference=references.find(item=>item.id===selected);
+  const byId=new Map(details.map(item=>[item.id,item]));
+  const shown=references.filter(item=>!removedIds.has(item.id)&&(!query||planningSearch([item.source?.title,item.role,item.note,byId.get(item.id)?.department,byId.get(item.id)?.functionName].join(' ')).includes(planningSearch(query)))&&(filter==='all'||filter==='unavailable'&&!item.source||byId.get(item.id)?.status===filter)).sort((a,b)=>sort==='department'?(byId.get(a.id)?.department??'').localeCompare(byId.get(b.id)?.department??'')||(a.source?.title??'').localeCompare(b.source?.title??''):(a.source?.title??'').localeCompare(b.source?.title??''));
   async function remove(){
-    if(!removing||pending.current)return;const request=generation.current;pending.current=true;setBusy(true);setErrorKey('');
-    try{await client.removeReference(project,removing);assertCurrent();if(request!==generation.current)return;setRemoving(null);reload();}
-    catch(cause){if(request===generation.current)setErrorKey(errorKey(cause));}
-    finally{if(request===generation.current){setBusy(false);pending.current=false;}}
+    if(!removing||pending.current)return;pending.current=true;setBusy(true);setErrorKey('');
+    try{await client.removeReference(project,removing);assertCurrent();setRemoving(null);setSelected(null);await refresh();}catch(cause){setErrorKey(errorKey(cause));}finally{pending.current=false;setBusy(false);}
   }
+  const close=()=>setSelected(null);
   return <div className={styles.dashboard}>
-    <header className={styles.dashboardHeading}><div><span className={styles.eyebrow}>{project.title}</span><h1>{t('projectSources_'+kind)}</h1><p>{t('projectSourcesHint')}</p></div>{canEdit&&<button type="button" className={styles.primary} disabled={busy} onClick={()=>leave(()=>{reload();setPicker(true);},{withinSurface:true})}><Plus size={18}/>{t('linkExistingSource')}</button>}</header>
-    {error&&<div role="alert" className={styles.error}>{t(error)}<button type="button" disabled={busy} onClick={()=>leave(reload,{withinSurface:true})}>{t('refresh')}</button></div>}
-    {busy&&<p role="status" className={styles.hint}>{t('loading')}</p>}
-    <div className={styles.referenceList}>{references.map(reference=><ReferenceRow key={reference.id} project={project} reference={reference} removed={removedIds.has(reference.id)} onDirty={reportDirty} canEdit={canEdit&&!removedIds.has(reference.id)} busy={busy} client={client} assertCurrent={assertCurrent} onSaved={fresh=>{latest.current=latest.current.map(item=>item.id===fresh.id?fresh:item);setReferences(latest.current);}} onRemove={()=>leave(()=>{const selected=latest.current.find(item=>item.id===reference.id);reload();if(selected)setRemoving(selected);},{withinSurface:true})}/>)}</div>
-    {!busy&&!error&&!references.length&&<p className={styles.emptyMessage}>{t('noProjectSources')}</p>}
-    {cursor&&<button type="button" disabled={busy} onClick={()=>void more()}>{t('moreFiles')}</button>}
-    {picker&&<WorkspaceSourcePicker project={project} client={client} kind={kind} assertCurrent={assertCurrent} onClose={()=>setPicker(false)} onChoose={async source=>{await client.addReference(project,{kind:source.kind,sourceId:source.sourceId});assertCurrent();setPicker(false);reload();}}/>}
-    {removing&&<MessagingDialog open compact title={t('unlinkSource')} onClose={()=>{if(!busy)setRemoving(null);}} busy={busy} footer={<><button type="button" disabled={busy} onClick={()=>setRemoving(null)}>{t('cancelAction')}</button><button type="button" disabled={busy} className={styles.danger} onClick={()=>void remove()}>{t('unlinkSource')}</button></>}><p>{t('unlinkSourceHint')}</p></MessagingDialog>}
+    <header className={styles.dashboardHeading}><div><span className={styles.eyebrow}>{project.title}</span><h1>{t('projectSources_'+kind)}</h1><p>{t('projectSourcesHint')}</p></div>{canEdit&&<button type='button' className={styles.primary} disabled={busy} onClick={()=>leave(()=>setPicker(true),{withinSurface:true})}><Plus size={18}/>{t('linkExistingSource')}</button>}</header>
+    {error&&<div role='alert' className={styles.error}>{error==='conflict'?p('conflict'):t(error)}<button type='button' disabled={busy} onClick={()=>leave(reload,{withinSurface:true})}>{t('refresh')}</button></div>}
+    <div className={ui.toolbar}><label>{t('searchAction')}<input type='search' maxLength={120} value={query} onChange={e=>setQuery(e.target.value)}/></label><label>{p('selection')}<select aria-label={p('selection')} value={filter} onChange={e=>setFilter(e.target.value)}>{['all','shortlisted','selected','rejected','unavailable'].map(s=><option key={s} value={s}>{p(s)}</option>)}</select></label><label>{p('sort')}<select aria-label={p('sort')} value={sort} onChange={e=>setSort(e.target.value)}><option value='name'>{p('name')}</option><option value='department'>{p('department')}</option></select></label><div className={ui.switch}>{(['list','cards'] as const).map(v=><button key={v} type='button' aria-pressed={view===v} onClick={()=>setView(v)}>{p(v)}</button>)}</div></div>
+    <div className={styles.toolstrip}><span className={ui.count}>{p('count',{count:shown.length})}</span>{kind==='location'&&<button type='button' disabled={comparison.length<2||busy} onClick={()=>setCompare(true)}>{p('compare')} ({comparison.length}/3)</button>}</div>
+    {busy&&<p role='status' className={styles.hint}>{t('loading')}</p>}
+    <div className={view==='cards'?ui.cards:ui.list}>{shown.map(reference=>{const detail=byId.get(reference.id);return <article key={reference.id} className={ui.row}><button type='button' className={ui.open} disabled={busy} onClick={()=>setSelected(reference.id)}>{reference.source?.image&&<MediaImage src={reference.source.image} alt='' width={56} height={56}/>}<span className={ui.title}><strong>{reference.source?.title??t('sourceUnavailable')}</strong><small>{[detail?.department,detail?.functionName||reference.role].filter(Boolean).join(' · ')||p('projectDetails')}</small>{detail?.status&&<span className={ui.badge}>{p(detail.status)}</span>}</span></button>{kind==='location'&&reference.source&&<label className={ui.select}><input type='checkbox' aria-label={p('compareItem',{name:reference.source.title})} checked={comparison.includes(reference.id)} disabled={busy||comparison.length===3&&!comparison.includes(reference.id)} onChange={e=>setComparison(old=>e.target.checked?[...old,reference.id]:old.filter(id=>id!==reference.id))}/></label>}</article>;})}</div>
+    {!busy&&!error&&!shown.length&&<p className={ui.empty}>{references.length?t('noMatchingSources'):t('noProjectSources')}</p>}
+    {selectedReference&&<WorkspacePlanningDialog title={selectedReference.source?.title??t('sourceUnavailable')} onClose={close}>
+      <ReferenceRow key={selectedReference.id} project={project} reference={selectedReference} removed={removedIds.has(selectedReference.id)} onDirty={reportDirty} canEdit={canEdit&&!removedIds.has(selectedReference.id)} busy={busy} client={client} assertCurrent={assertCurrent} onSaved={fresh=>{latest.current=latest.current.map(item=>item.id===fresh.id?fresh:item);setReferences(latest.current);}} onRemove={()=>{setSelected(null);setRemoving(selectedReference);}}/>
+      <WorkspaceReferenceDetails key={'detail'+selectedReference.id} project={project} referenceId={selectedReference.id} legacyRole={selectedReference.role} removed={removedIds.has(selectedReference.id)} details={byId.get(selectedReference.id)} client={planning} canEdit={canEdit&&!busy&&!removedIds.has(selectedReference.id)} members={members} assertCurrent={assertCurrent} onSaved={fresh=>setDetails(old=>[...old.filter(item=>item.id!==fresh.id),fresh])}/>
+    </WorkspacePlanningDialog>}
+    {compare&&<MessagingDialog open title={p('compare')} onClose={()=>setCompare(false)} className={ui.dialog}><p className={styles.hint}>{p('planningOnly')}</p><div className={ui.compare}>{comparison.map(id=>{const ref=references.find(item=>item.id===id),detail=byId.get(id);return ref?.source?<article key={id}>{ref.source.image&&<MediaImage src={ref.source.image} alt='' width={200} height={130}/>}<h3>{ref.source.title}</h3><dl><dt>{p('selection')}</dt><dd>{detail?.status?p(detail.status):p('unspecified')}</dd><dt>{p('from')} / {p('through')}</dt><dd>{detail?.deployment?detail.deployment.startDate+' – '+detail.deployment.endDate:p('unspecified')}</dd><dt>{p('estimatedCost')}</dt><dd>{detail?.estimatedCost?detail.estimatedCost.amount+' '+detail.estimatedCost.currency:p('unspecified')}</dd><dt>{t('notes')}</dt><dd>{ref.note||p('unspecified')}</dd></dl><Link className={styles.quietLink} href={ref.source.previewHref??ref.source.href}>{t('openSource')}<ExternalLink size={15}/></Link></article>:null;})}</div></MessagingDialog>}
+    {picker&&<WorkspaceSourcePicker project={project} client={client} kind={kind} assertCurrent={assertCurrent} onClose={()=>setPicker(false)} onChoose={async source=>{await client.addReference(project,{kind:source.kind,sourceId:source.sourceId});assertCurrent();setPicker(false);await refresh();}}/>}
+    {removing&&<MessagingDialog open compact title={t('unlinkSource')} onClose={()=>{if(!busy)setRemoving(null);}} busy={busy} footer={<><button type='button' disabled={busy} onClick={()=>setRemoving(null)}>{t('cancelAction')}</button><button type='button' disabled={busy} className={styles.danger} onClick={()=>void remove()}>{t('unlinkSource')}</button></>}><p>{t('unlinkSourceHint')}</p></MessagingDialog>}
   </div>;
 }
 
 function ReferenceRow({project,reference,removed,onDirty,canEdit,busy,client,assertCurrent,onSaved,onRemove}:{project:WorkspaceBrowserProject;reference:WorkspaceProjectReference;removed:boolean;onDirty:(id:string,dirty:boolean)=>void;canEdit:boolean;busy:boolean;client:WorkspaceProjectClient;assertCurrent:()=>void;onSaved:(reference:WorkspaceProjectReference)=>void;onRemove:()=>void}){
-  const t=useTranslations('BrowserWorkspace'),source=reference.source;
+  const t=useTranslations('BrowserWorkspace'),p=useTranslations('WorkspacePlanning'),source=reference.source,navigate=usePlanningNavigation();
   const initial={role:reference.role,note:reference.note};
   const [draft,setDraft]=useState({value:initial,ack:initial,revision:reference.revision,observed:reference.revision}),[saving,setSaving]=useState(false),[error,setErrorKey]=useState('');
   if(draft.observed!==reference.revision)setDraft(draft.value===draft.ack?{value:initial,ack:initial,revision:reference.revision,observed:reference.revision}:{...draft,observed:reference.revision});
@@ -103,14 +95,14 @@ function ReferenceRow({project,reference,removed,onDirty,canEdit,busy,client,ass
     finally{pending.current=false;if(alive.current)setSaving(false);}
   }
   return <article className={styles.referenceCard}>
-    <header>{source?.image&&<MediaImage src={source.image} alt="" width={64} height={64} className={styles.referenceImage}/>}<div><h2>{source?.title??t('sourceUnavailable')}</h2>{source?.publication&&<span className={styles.hint}>{t('sourcePublication_'+source.publication)}</span>}</div>{canEdit&&<button type="button" disabled={busy||saving} aria-label={t('unlinkSource')} onClick={onRemove}><Trash2 size={17}/></button>}</header>
-    {source?<div className={styles.toolstrip}>{(!source.publication||source.publication==='public')&&<Link className={styles.quietLink} href={source.href}>{t('openSource')}<ExternalLink size={15}/></Link>}{source.editHref&&<Link className={styles.quietLink} href={source.editHref}>{t('editSourceOriginal')}</Link>}{source.previewHref&&<Link className={styles.quietLink} href={source.previewHref}>{t('previewSource')}</Link>}</div>:<p className={styles.hint}>{t('sourceUnavailableHint')}</p>}
-    {canEdit||value!==ack?<details className={styles.cardMetadata}><summary>{t('projectOnlyNotes')}</summary><form className={styles.referenceForm} onSubmit={event=>{event.preventDefault();void save();}}><label>{t('projectSourceRole')}<input maxLength={100} value={value.role} disabled={busy||saving} readOnly={!canEdit} onChange={event=>{setValue({...value,role:event.target.value});}}/></label><label>{t('projectSourceNote')}<textarea aria-label={t('projectSourceNote')} maxLength={2000} value={value.note} disabled={busy||saving} readOnly={!canEdit} onChange={event=>{setValue({...value,note:event.target.value});}}/></label><p className={styles.hint}>{t('projectOnlyNotesHint')}</p>{!canEdit&&<p role='alert'>{t(removed?'conflict':'readOnly')}</p>}{error&&<p role="alert">{t(error)}</p>}<button type="submit" disabled={busy||saving}>{t('save')}</button></form></details>:<>{reference.role&&<p>{reference.role}</p>}{reference.note&&<p className={styles.boardDescription}>{reference.note}</p>}</>}
+    <header>{source?.image&&<MediaImage src={source.image} alt="" width={64} height={64} className={styles.referenceImage}/>}<div><h2>{source?.title??t('sourceUnavailable')}</h2>{source?.publication&&<span className={styles.hint}>{t('sourcePublication_'+source.publication)}</span>}</div>{canEdit&&<button type="button" disabled={busy||saving} aria-label={t('unlinkSource')} onClick={()=>navigate(onRemove)}><Trash2 size={17}/></button>}</header>
+    {source?<div className={styles.toolstrip}>{(!source.publication||source.publication==='public')&&<WorkspacePlanningLink className={styles.quietLink} href={source.href}>{t('openSource')}<ExternalLink size={15}/></WorkspacePlanningLink>}{source.editHref&&<WorkspacePlanningLink className={styles.quietLink} href={source.editHref}>{t('editSourceOriginal')}</WorkspacePlanningLink>}{source.previewHref&&<WorkspacePlanningLink className={styles.quietLink} href={source.previewHref}>{t('previewSource')}</WorkspacePlanningLink>}</div>:<p className={styles.hint}>{t('sourceUnavailableHint')}</p>}
+    {canEdit||value!==ack?<details className={styles.cardMetadata}><summary>{t('projectOnlyNotes')}</summary><form className={styles.referenceForm} onSubmit={event=>{event.preventDefault();void save();}}><label>{t('projectSourceNote')}<textarea aria-label={t('projectSourceNote')} maxLength={2000} value={value.note} disabled={busy||saving} readOnly={!canEdit} onChange={event=>{setValue({...value,note:event.target.value});}}/></label><p className={styles.hint}>{t('projectOnlyNotesHint')}</p>{!canEdit&&<p role='alert'>{t(removed?'conflict':'readOnly')}</p>}{error&&<p role="alert">{error==='conflict'?p('conflict'):t(error)}</p>}<button type="submit" disabled={busy||saving}>{t('save')}</button></form></details>:<>{reference.note&&<p className={styles.boardDescription}>{reference.note}</p>}</>}
   </article>;
 }
 
 export function WorkspaceSourcePicker({project,client,kind,inviteOnly=false,assertCurrent,onChoose,onClose,children}:{project:WorkspaceBrowserProject;client:WorkspaceProjectClient;kind:WorkspaceProjectSourceKind;inviteOnly?:boolean;assertCurrent:()=>void;onChoose:(source:WorkspaceProjectSource)=>Promise<void>;onClose:()=>void;children?:ReactNode}){
-  const t=useTranslations('BrowserWorkspace'),nav=useTranslations('nav'),[query,setQuery]=useState(''),[own,setOwn]=useState(false),[items,setItems]=useState<WorkspaceProjectSource[]>([]),[cursor,setCursor]=useState<string|null>(null),[busy,setBusy]=useState(true),[saving,setSaving]=useState(false),[error,setErrorKey]=useState(''),[retry,setRetry]=useState(0);
+  const t=useTranslations('BrowserWorkspace'),p=useTranslations('WorkspacePlanning'),nav=useTranslations('nav'),[query,setQuery]=useState(''),[own,setOwn]=useState(false),[items,setItems]=useState<WorkspaceProjectSource[]>([]),[cursor,setCursor]=useState<string|null>(null),[busy,setBusy]=useState(true),[saving,setSaving]=useState(false),[error,setErrorKey]=useState(''),[retry,setRetry]=useState(0);
   const generation=useRef(0),pending=useRef(false),seen=useRef(new Set<string>()),current=useRef({assertCurrent,onClose});
   useLayoutEffect(()=>{current.current={assertCurrent,onClose};});
   useEffect(()=>{const sequence=generation;const hide=()=>{if(document.visibilityState==='hidden')current.current.onClose();};document.addEventListener('visibilitychange',hide);return()=>{sequence.current++;document.removeEventListener('visibilitychange',hide);};},[]);
@@ -131,7 +123,7 @@ export function WorkspaceSourcePicker({project,client,kind,inviteOnly=false,asse
     {children}<p className={styles.hint}>{t(inviteOnly?'workspacePilotInviteHint':'projectSourcesHint')}</p><label className={styles.imageSearch}><Search size={18}/><span className="sr-only">{t('searchProjectSources')}</span><input type="search" maxLength={120} disabled={saving} value={query} placeholder={t('searchProjectSources')} onChange={event=>{generation.current++;setItems([]);setCursor(null);setBusy(true);setQuery(event.target.value);}}/></label>
     {!inviteOnly&&kind!=='crew'&&<div className={styles.toolstrip}><Link className={styles.quietLink} href={`/inserat?group=${kind==='location'?'drehorte':'marktplatz'}`}>{nav('createListing')}</Link><Link className={styles.quietLink} href='/dashboard?tab=listings'>{nav('myOffers')}</Link></div>}
     {kind!=='crew'&&<label className={styles.checkboxLabel}><input type="checkbox" disabled={saving} checked={own} onChange={event=>{generation.current++;setItems([]);setCursor(null);setBusy(true);setOwn(event.target.checked);}}/>{t('onlyMySources')}</label>}
-    {error&&<div role="alert" className={styles.error}>{t(error)}<button type="button" disabled={busy||saving} onClick={()=>setRetry(value=>value+1)}>{t('refresh')}</button></div>}
+    {error&&<div role="alert" className={styles.error}>{error==='conflict'?p('conflict'):t(error)}<button type="button" disabled={busy||saving} onClick={()=>setRetry(value=>value+1)}>{t('refresh')}</button></div>}
     <div className={styles.sourceResults}>{items.map(source=><article key={source.kind+source.sourceId}><div>{source.image&&<MediaImage src={source.image} alt="" width={48} height={48}/>}<strong>{source.title}</strong></div><button type="button" disabled={busy||saving||inviteOnly&&!source.canInvite} onClick={()=>void choose(source)}><Link2 size={16}/>{t(inviteOnly?'chooseMember':'linkSource')}</button>{inviteOnly&&!source.canInvite&&<p className={styles.hint}>{t('workspaceInviteUnavailable')}</p>}</article>)}</div>
     {busy&&<p role="status">{t('loading')}</p>}{!busy&&!error&&!items.length&&<p className={styles.emptyMessage}>{t('noMatchingSources')}</p>}{cursor&&<button type="button" disabled={busy||saving} onClick={()=>void more()}>{t('moreFiles')}</button>}
   </MessagingDialog>;

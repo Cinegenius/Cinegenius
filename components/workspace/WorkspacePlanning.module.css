@@ -1,0 +1,53 @@
+.toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:18px 0; }
+.toolbar label { flex:1 1 160px; }
+.toolbar label:first-child { flex:2 1 240px; }
+.switch { display:flex; flex-wrap:wrap; gap:3px; border:1px solid var(--work-line); border-radius:10px; padding:3px; }
+.switch [aria-pressed=true] { background:#c8f42a19; color:#d3fa55; }
+.count { color:#95a5b9; font-size:12px; }
+.list { display:grid; gap:8px; }
+.row { display:flex; align-items:center; gap:12px; min-width:0; border:1px solid var(--work-line); border-radius:12px; padding:10px; background:var(--work-panel); }
+.row .open { flex:1; justify-content:flex-start; text-align:start; min-width:0; gap:12px; }
+.row img { width:56px; height:56px; object-fit:contain; border-radius:8px; flex-shrink:0; }
+.title { display:grid; gap:5px; min-width:0; overflow-wrap:anywhere; }
+.title strong { font-size:14px; font-weight:600; }
+.title small { font-size:12px; color:#a4b2c5; white-space:pre-line; }
+.badge { display:inline-flex; width:fit-content; padding:3px 8px; border:1px solid #c8f42a32; border-radius:5px; color:#d3fa55; font-size:11px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); gap:12px; }
+.cards .row { align-items:stretch; flex-direction:column; }
+.cards .open { flex-direction:column; align-items:flex-start; width:100%; }
+.cards img { width:100%; height:120px; }
+.row .select { display:flex; align-items:center; gap:5px; min-height:44px; min-width:44px; }
+.row .select input { width:18px; min-height:18px; }
+.dialog { max-width:780px; }
+.form { display:grid; gap:16px; }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.form fieldset { min-width:0; border:1px solid var(--work-line); padding:12px; border-radius:10px; }
+.form legend { font-size:12px; padding:0 6px; color:#a4b2c5; }
+.form .choices { display:grid; gap:4px; max-height:180px; overflow:auto; }
+.form .choice { display:flex; align-items:center; gap:8px; min-height:44px; overflow-wrap:anywhere; }
+.form .choice input { width:18px; min-height:18px; flex-shrink:0; }
+.form footer { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; }
+.form h3 { font-size:16px; font-weight:600; margin-top:12px; }
+.compare { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.compare article { min-width:0; overflow-wrap:anywhere; padding:12px; border:1px solid var(--work-line); border-radius:10px; }
+.compare h3 { font-size:15px; margin:8px 0; }
+.compare img { width:100%; height:130px; object-fit:contain; }
+.compare dl { display:grid; gap:5px; font-size:13px; }
+.compare dt { color:#95a5b9; margin-top:12px; }
+.compare dd { white-space:pre-wrap; }
+.kanban { display:grid; grid-template-columns:repeat(4,minmax(200px,1fr)); overflow-x:auto; gap:12px; padding-bottom:12px; }
+.column { min-width:0; border:1px solid var(--work-line); border-radius:12px; padding:10px; background:#101822; }
+.column h2 { font-size:13px; margin:4px 4px 12px; }
+.column .row { margin-bottom:8px; }
+.calendar { display:grid; gap:16px; }
+.day { border:1px solid var(--work-line); border-radius:12px; background:#101822; padding:12px; }
+.day h2 { font-size:14px; font-weight:600; margin:0 0 10px; color:#d3fa55; }
+.empty { border:1px dashed var(--work-line); padding:28px; border-radius:12px; color:#a4b2c5; text-align:center; }
+@media(max-width:640px){.fields,.compare { grid-template-columns:1fr; }.row { gap:4px; padding:6px; }.row img{width:44px;height:44px}.row .open{padding:6px}.cards img{width:100%;height:120px}.toolbar {gap:8px}.toolbar label{flex:1 1 calc(50% - 4px);min-width:0}.toolbar label:first-child{flex-basis:100%}.switch{width:100%}.switch button{flex:1}.kanban{grid-template-columns:repeat(4,minmax(245px,82vw));scroll-snap-type:x proximity}.column{scroll-snap-align:start}}
+.month { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; margin-bottom:20px; }
+.month button { display:flex; flex-direction:column; min-height:58px; padding:5px; background:#161e29; border:1px solid var(--work-line); }
+.month [aria-pressed=true] { border-color:#c8f42a; color:#d3fa55; }
+.month small { color:#d3fa55; font-size:11px; }
+@media(max-width:390px){.month{gap:2px}.month button{min-width:0;min-height:48px;border-radius:4px}}
+.weekday { text-align:center; color:#95a5b9; font-size:11px; padding-block:5px; min-width:0; overflow:hidden; }
+@media(max-width:640px){.form input,.form select,.form textarea,.toolbar input,.toolbar select{font-size:16px}}
