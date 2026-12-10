@@ -22,7 +22,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
   const nativeAppearance = useNativeAppAppearance();
   const adminArea = pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/services" || pathname.startsWith("/services/");
   const guidedSetup = pathname.startsWith("/profile-setup");
-  const browserWorkspace = pathname === '/work' || pathname === '/app/workspace';
+  const browserWorkspace = pathname === '/work' || pathname.startsWith('/work/') || pathname === '/app/workspace';
   const teamContainer=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer)&&pathname==="/work/teams";
   useLayoutEffect(()=>{
     if(!teamContainer)return;
@@ -46,7 +46,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
     <SiteNavigationProvider>
     <NavigationRestoration />
     <Navbar initialIsSignedIn={initialIsSignedIn} initialAdminUserId={initialAdminUserId} initialWorkspaceUserId={initialWorkspaceUserId} />
-    <main ref={content} data-native-app-surface={nativeAppearance ? "v1" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""}`}>
+    <main ref={content} data-browser-workspace={!nativeAppearance && browserWorkspace ? "v1" : undefined} data-native-app-surface={nativeAppearance ? "v1" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""}`}>
       <LegalLanguageNotice />
       <NativeProjectBrowseMemory>{children}</NativeProjectBrowseMemory>
     </main>

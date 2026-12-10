@@ -164,6 +164,7 @@ body {
   .site-navigation-web::backdrop { background: rgb(0 0 0 / 30%); }
 }
 .site-main { padding-top: calc(var(--site-header-height) - 4rem); }
+.site-main[data-browser-workspace="v1"] { padding-top: var(--site-header-height); }
 
 /* A second row on the smallest phones preserves the full wordmark and every
    direct utility action without shrinking their 44px touch targets. */
