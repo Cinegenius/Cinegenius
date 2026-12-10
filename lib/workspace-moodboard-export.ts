@@ -2,10 +2,11 @@ import {encodeWorkspaceMoodboard,workspaceMoodboardAssetIds,type WorkspaceMoodbo
 import {WorkspaceBrowserError} from './workspace-browser-client';
 import type {WorkspaceBrowserProject} from './workspace-browser-types';
 import type {WorkspaceBrowserLibraryClient,WorkspaceMoodboardOpen,WorkspaceLibraryFile} from './workspace-browser-library-types';
+import {renderWorkspaceBoardSVG} from './workspace-moodboard-svg';
 import {groupWorkspaceMoodboard} from './workspace-moodboard-view';
 
 const EXPORT_IMAGE_LIMIT=40*1024*1024;
-export type WorkspaceBoardExport={document:WorkspaceMoodboard;revision:number;images:Map<string,string>};
+export type WorkspaceBoardExport={document:WorkspaceMoodboard;revision:number;images:Map<string,string>;references?:Map<string,{title:string;href:string}>};
 
 /** Export only a currently readable, exact saved revision and its referenced images.
  * No unreferenced files, signed URLs, receipt tokens or project metadata leave here. */
@@ -46,6 +47,11 @@ const safeLink=(value:string)=>{try{const parsed=new URL(value);return ['http:',
 export function renderWorkspaceBoardExport(value:WorkspaceBoardExport,labels:{language:string;revision:string;privateCopy:string;ungrouped:string;categories:Record<WorkspaceMoodboardCategory,string>}):string{
   const board=value.document;
   encodeWorkspaceMoodboard(board);
+  if(board.version===3){
+    const groups=groupWorkspaceMoodboard(board,labels.ungrouped).filter(g=>g.cards.length),pages=groups.length?groups:[{id:'ungrouped',title:board.title,cards:board.cards}];
+    const content=pages.map(g=>{const ids=new Set(g.cards.map(c=>c.id)),cards=g.cards.filter(c=>c.kind!=='connector'||ids.has(c.from)&&ids.has(c.to));const section={...board,title:board.groups?.length?board.title+' · '+g.title:board.title,cards,groups:board.groups?.filter(f=>f.id===g.id)??[]};return '<section>'+renderWorkspaceBoardSVG({...value,document:section})+'</section>';}).join('');
+    return `<!doctype html><html lang="${escape(labels.language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(board.title)}</title><style>body{margin:0;background:#0e1319;color:#e6edf4;font:14px/1.5 system-ui}header{padding:20px 30px}header p{white-space:pre-wrap}section{padding:20px;break-after:page}section:last-child{break-after:auto}svg{display:block;width:100%;height:auto;max-height:90vh}small{color:#b9c4d0}@page{size:A3 landscape;margin:10mm}@media print{body{background:white;color:#18212b}header{padding:0 0 5mm}section{padding:0}svg{max-width:100%;max-height:240mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><header><small>CineGenius Work · ${escape(labels.revision)}</small><p>${escape(board.description)}</p><small>${escape(labels.privateCopy)}</small></header>${content}</body></html>`;
+  }
   const groups=groupWorkspaceMoodboard(board,labels.ungrouped);
   const cards=groups.map(group=>(board.groups?.length?`<h2>${escape(group.title)}</h2>`:'')+'<section class="board">'+group.cards.map(card=>{
     let body='';
@@ -59,6 +65,10 @@ export function renderWorkspaceBoardExport(value:WorkspaceBoardExport,labels:{la
       const href=safeLink(card.url);if(!href)throw new WorkspaceBrowserError('invalid',400);
       body=`<h2>${escape(card.title)}</h2><p>${escape(card.description)}</p><a href="${escape(href)}" rel="noopener noreferrer" referrerpolicy="no-referrer">${escape(card.url)}</a>`;
     }
+    if(card.kind==='reference'){const source=value.references?.get(card.referenceId);body=`<h2>${escape(source?.title??'—')}</h2><p>${escape(card.note)}</p>`;}
+    if(card.kind==='shape')body=`<div style="background:${card.color};border-radius:${card.shape==='ellipse'?'50%':'4px'};padding:30px;color:#142014">${escape(card.text)}</div>`;
+    if(card.kind==='connector')body=`<p>${escape(card.label)}</p>`;
+    if(card.film)body+='<dl>'+Object.entries(card.film).filter(([,v])=>v).map(([,v])=>`<dd>${escape(v)}</dd>`).join('')+'</dl>';
     if(card.category)body+=`<small>${escape(labels.categories[card.category])}</small>`;
     if(card.source){const href=card.source.url?safeLink(card.source.url):null;body+=href?`<p><a href="${escape(href)}" rel="noopener noreferrer" referrerpolicy="no-referrer">${escape(card.source.label||card.source.url)}</a></p>`:`<p>${escape(card.source.label)}</p>`;}
     return `<article class="card${card.span===2?' wide':''}${card.kind==='note'&&card.tone==='accent'?' accent':''}">${body}</article>`;
