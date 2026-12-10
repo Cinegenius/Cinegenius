@@ -24,3 +24,9 @@ export function applyBoardTemplate(board:WorkspaceMoodboard,template:BoardTempla
  const cards=groups.map((g,i)=>({id:crypto.randomUUID(),kind:'note' as const,span:1 as const,tone:'plain' as const,text:labels[sections[i]+'Hint'],groupId:g.id,placement:{x:offset+24+i*720,y:100,width:620,height:160,rotation:0,locked:false,layer:i}}));
  return validateWorkspaceMoodboard({...base,groups:[...base.groups!,...groups],cards:[...base.cards,...cards]});
 }
+/** Attach at the rotated card boundary so the arrowhead remains visible. */
+export function boardConnection(a:WorkspaceBoardPlacement,b:WorkspaceBoardPlacement){
+ const center=(p:WorkspaceBoardPlacement)=>({x:p.x+p.width/2,y:p.y+p.height/2});
+ const edge=(p:WorkspaceBoardPlacement,t:{x:number;y:number})=>{const c=center(p),dx=t.x-c.x,dy=t.y-c.y,r=p.rotation*Math.PI/180,lx=dx*Math.cos(r)+dy*Math.sin(r),ly=-dx*Math.sin(r)+dy*Math.cos(r);if(!dx&&!dy)return c;const f=Math.min(1,lx?p.width/2/Math.abs(lx):Infinity,ly?p.height/2/Math.abs(ly):Infinity);return{x:c.x+dx*f,y:c.y+dy*f};};
+ return{from:edge(a,center(b)),to:edge(b,center(a))};
+}

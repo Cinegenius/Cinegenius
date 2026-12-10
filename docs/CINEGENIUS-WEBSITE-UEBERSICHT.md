@@ -2,7 +2,7 @@
 
 Im isolierten Entwicklungsstand ist das vorhandene Moodboard als freie Arbeitsfläche umgesetzt: Zoom, Mehrfachauswahl, Position/Größe/Drehung, Gruppen/Präsentationsbereiche, Sperren/Ebenen, verbundene Pfeile, Text/Link/Form/Farbe, bestehende private Bilder, Ausschnitt/Filmnotizen, elf Vorlagen und bestätigtes Autosave. Alte v1/v2-Boards bleiben erhalten; räumliche Bearbeitung verwendet ein strikt geprüftes v3-Format. Projektquellenkarten speichern bestehende Referenz-IDs, keine Stammdatenkopien. SVG-Export und mehrseitige private HTML-/PDF-Druckansicht verwenden jedes Original nur einmal. WEBs vereinfachter Projekteinstieg einschließlich entferntem Material-Menü ist integriert.
 
-119 Fach-/Integrationsfälle, 12 Kern- und sieben Rechte-/Recovery-Browsergruppen, 34 Sprachkonfigurationen, tatsächlicher PDF-Druck sowie abschließender vollständiger Next-/TypeScript-Bau bestanden. Keine neue Datenbankmigration, Pilotfreigabe, bezahlte Generierung oder Veröffentlichung. Video/Audio, gemeinsame Shot-Verknüpfung, Kommentare/Gäste, benannte Freigaben und öffentliche Präsentationen sind weitere Ausbaustufen. [Vertrag, Priorisierung und Prüfgrenzen](workspace-moodboard-studio.md).
+120 Fach-/Integrationsfälle, 13 Kern- und sieben Rechte-/Recovery-Browsergruppen, 34 Sprachkonfigurationen, tatsächlicher PDF-Druck sowie abschließender vollständiger Next-/TypeScript-Bau bestanden. Keine neue Datenbankmigration, Pilotfreigabe, bezahlte Generierung oder Veröffentlichung. Video/Audio, gemeinsame Shot-Verknüpfung, Kommentare/Gäste, benannte Freigaben und öffentliche Präsentationen sind weitere Ausbaustufen. [Vertrag, Priorisierung und Prüfgrenzen](workspace-moodboard-studio.md).
 
 ## Einfacher Work-Einstieg ohne Material-Menü · 10. Dezember 2026 · lokal vorbereitet
 
