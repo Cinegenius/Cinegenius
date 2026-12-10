@@ -2,6 +2,12 @@
 
 Kompaktere normale Browserfläche und direkte Ebenenaktionen lokal geprüft, responsive320/393px eingeschlossen. Keine native Code-/Bridge-/Installationsänderung; AV-Grenzen aus ff20150e unverändert. Browserbelege sind keine physische Abnahme. Finale Webintegration/Vollbau separat bei WEB. [Prüfbericht](test-reports/moodboard-canvas-layout-2026-12-11.md).
 
+## Private Moodboard-Medien · 10. Dezember 2026 · Datenbank bereit
+
+Datenbankteil des geprüften Webpakets `e0a125fe` am 10. Dezember um 23:53:34 Uhr MEZ atomar angewandt und separat vollständig nachgelesen. Genau zwei bestehende Funktionskörper und vier zusätzliche MIME-Typen im privaten 25-MiB-Bucket; 186 übrige Datentabellen, alte Rechte und Identitäten erhalten. 22 lokale Operatorfälle, 19 Wiederherstellungsfälle und alle 16 abschließenden Nachleseprüfungen bestanden. Externe Wiederherstellungsbindung aktualisiert und frisch bestätigt; aktive Bereinigung an, endgültiger Provider-/Backupabschluss aus. Frühe Probe-/Anwendungsabweichungen des technischen Anfragezählers bleiben dokumentiert.
+
+Der Website-Livegang mit größerer Arbeitsfläche und sichtbaren Werkzeugen liegt weiterhin bei WEB. Native37 erhält damit keinen neuen AV-Downloadpfad; keine neue Geräteinstallation oder echte angemeldete/physische Abnahme. [Vertrag, Anwendung und Prüfgrenzen](test-reports/workspace-moodboard-media-database-2026-12-10.md).
+
 ## Moodboard-Workflow · lokaler Webausbau
 
 Neues Browserformat v4 mit privaten AV-Karten, Bildmarkierungen und gemeinsamen Feedbacknotizen; FileIDs, Quelle und bestehende Konto-/Dateilebensdauer bleiben erhalten. Native v4-Bedienung und Code-Rollback nach ersten v4-Dateien gesondert abstimmen. Kein neuer Kommentar-/Gastdienst. Übergabe und Prüfgrenzen siehe workspace-moodboard-workflow.md. Der neue Scroll-/Vollbild-Hotfix von WEB bleibt vollständig erhalten.
