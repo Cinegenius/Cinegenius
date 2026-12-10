@@ -1,7 +1,8 @@
 # Browser Work · privater Dreierpilot
 
-Stand: 10. Dezember 2026, lokal vollständig gebaut; produktive Migration,
-Konfiguration und Veröffentlichung vor dem Release gesondert nachweisen.
+Veröffentlicht am 10. Dezember 2026 um 00:01:19 UTC als Runtime
+`7499bcc05e263a7fba499499603019aafc3476db`, Deployment
+`dpl_2xnGK31virsVMJjRMrgyxNo8Rata`. Beide .co-Einstiege nachgeprüft.
 Markus hat Bau und Livegang für sich, Mathias und Molo im lokalen APP-Auftrag
 ausdrücklich beauftragt. WEB veröffentlicht den Browserteil; APP koordiniert den
 geprüften Datenbankanschluss und den nativen Dateivertrag. Keine globale Freigabe.
@@ -79,14 +80,51 @@ Die zwei tatsächlichen Browser-Speicherausgaben liegen mit Hashes unter
 `web-native-save-r9/`. Sie enthalten einen manuellen Grundriss und eine daraus
 erstellte Shotmaker-Basis mit Kamera, 35-%-Lampe und Szene 4. Der große Importtest
 enthält ausdrücklich einen synthetischen opaken Blob und ist kein RoomPlan-Scan.
-Die native Leser-Gegenprobe wird separat vom lokalen APP dokumentiert.
+Die echte native37-Leser-Gegenprobe besteht für beide Dateien: Inspect, Import,
+Neubindung, Validierung, Reencode und erneutes Inspect. Eine unabhängige externe
+Nachlese prüft alle Schlüssel, Arrayreihenfolge, UTF-8-exakte Zeichenketten und
+Zahl-/Bool-Typen. Ausschließlich die ausdrücklich vorgesehenen lokalen Import-IDs,
+Projektzuordnung und Revision ändern sich. Keine Schemaausnahme, kein Sensoraufruf.
+Originalbelege und eingefrorene Swift-Quellen liegen im Paket
+`actual-browser-native37-import-handoff-r1.tar.gz`, SHA256
+`4e9f84b7433c18338ffc4bd5ccc315bee2bb66db207134a13bb248716f68e274`.
+
+## Tatsächliche Veröffentlichung
+
+APP hat die geprüfte Migration SHA256 `652b23df4bb742899c136f5bd27f7778be56cc07f7676ea43b53f96b7c85c9a8`
+atomar angewendet. Sechs bestehende Funktionskörper additiv geändert; drei Tabellen,
+sieben Funktionen und sieben Trigger ergänzt. Vorhandene Identitäten, ACLs,
+Eigentümer und Aufbewahrung erhalten. Aktive Bereinigung bleibt aktiviert,
+endgültiger Provider-/Backupabschluss deaktiviert. Frische getrennte Datenbank-
+und PostgREST-Nachlese bestanden; nach Release erneut identische Fingerprints.
+
+Die drei bestehenden Konten wurden um 23:51:27 UTC frisch geprüft. Die neue
+sensible Produktionseinstellung `WORKSPACE_BROWSER_USER_IDS` bindet genau diese
+drei IDs; alle 43 bestehenden Einstellungen blieben erhalten. Fünf benötigte
+Work-Schalter wurden über einzelne lesende Anbieteraufrufe als bereits aktiviert
+bestätigt. Kein Konto, keine Teammitgliedschaft oder Adminrolle wurde ergänzt.
+
+Normaler geschützter Produktionsaufruf mit vollständigem gehostetem Next-/TypeScript-
+Bau: Exit 0, 294,822 Sekunden. Sauberes `main == origin/main`, alle 3.833 gebundenen
+Eingaben sowie 44 Umgebungsmetadaten vor/nach unverändert. 22 lesende Live-HTTP-Fälle
+und vier anonyme Chromium-Konfigurationen bei 393/1280 Pixeln auf beiden .co-
+Einstiegen bestanden, ohne Seiten-/Konsolenfehler oder API-Schreibaufrufe.
+Kurze Runtime-Nachlese vom 00:01:19 bis 00:02:08 UTC ohne Fehler/Fatal-Treffer;
+kein langfristiger Wirksamkeitsbeweis. .de ist ausschließlich Provider-Metadatum.
+
+Vor Veröffentlichung wies eine alte gespeicherte API-Sitzung den ersten Metadaten-
+Abruf mit 403 ab. Reguläres CLI-Whoami erneuerte sie; Identität anschließend bestätigt.
+Eine separate APP-Hilfsprüfung über CLI `env run` legte unerwartet ein zusätzliches
+Prüfprojekt an. Der Livegang wurde angehalten. Das exakt zugeordnete Prüfprojekt
+enthielt nur den sicheren Boolean-Prüfer, keine Geheimnisse oder Produktquellen;
+APP entfernte es mit HTTP 204 und bestätigte Projekt/Deployment jeweils mit 404.
+CineGenius-Projekt, Verknüpfung und Einstellungen blieben unverändert. Erst nach
+diesem Beleg wurde der reguläre CineGenius-Release gestartet. Originalfehler und
+Bereinigungsbelege bleiben erhalten; kein zweiter CineGenius-Deploy.
+
+Abschlussbeleg: `production/receipt.safe.json` im genannten Belegverzeichnis.
 
 ## Freigabegrenzen
-
-Vor Livegang: APP wendet ausschließlich die geprüfte Migration mit frischen
-Account-/Team-/Restorebindungen an. WEB bindet `WORKSPACE_BROWSER_USER_IDS` an die
-drei frisch bestätigten Konten, erhält alle anderen Einstellungen und verwendet
-sauberes `main == origin/main` sowie `npm run deploy:production`.
 
 Echte Anmeldung und Bedienung mit den drei Konten, physische Geräte und historische
 Provider-/Backupaufbewahrung sind nicht durch lokale Browserprüfungen bewiesen.
