@@ -9,13 +9,19 @@ CREATE UNIQUE INDEX projects_series_episode_number_unique
 
 CREATE FUNCTION public.project_episode_number(value jsonb) RETURNS integer
 LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SECURITY INVOKER SET search_path='' AS $$
-DECLARE raw text;
+DECLARE raw text; number_value numeric;
 BEGIN
- IF value IS NULL OR value='null'::jsonb THEN RETURN NULL; END IF;
- IF jsonb_typeof(value) NOT IN ('number','string') THEN RAISE SQLSTATE 'PT400' USING MESSAGE='invalid_episode_number'; END IF;
- raw:=ltrim(btrim(value#>>'{}'),'0');
- IF raw !~ '^[1-9][0-9]{0,3}$' THEN RAISE SQLSTATE 'PT400' USING MESSAGE='invalid_episode_number'; END IF;
- RETURN raw::integer;
+ IF value IS NULL OR value='null'::jsonb OR value='""'::jsonb THEN RETURN NULL; END IF;
+ IF jsonb_typeof(value)='string' THEN
+  raw:=value#>>'{}';
+  IF raw !~ '^[0-9]{1,4}$' THEN RAISE SQLSTATE 'PT400' USING MESSAGE='invalid_episode_number'; END IF;
+  number_value:=raw::numeric;
+ ELSIF jsonb_typeof(value)='number' THEN
+  number_value:=(value#>>'{}')::numeric;
+ ELSE RAISE SQLSTATE 'PT400' USING MESSAGE='invalid_episode_number';
+ END IF;
+ IF number_value NOT BETWEEN 1 AND 9999 OR number_value<>trunc(number_value) THEN RAISE SQLSTATE 'PT400' USING MESSAGE='invalid_episode_number'; END IF;
+ RETURN number_value::integer;
 END; $$;
 
 CREATE FUNCTION public.project_creation_key_v2(p_title text,p_type text,p_year integer,p_parent uuid,p_episode text,p_season integer,p_episode_number integer) RETURNS text
