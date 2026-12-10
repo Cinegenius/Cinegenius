@@ -1,3 +1,9 @@
+## Organisationsfilter und Folgennummern · 10. Dezember 2026 · gemeinsam vorbereitet
+
+Das Organisationsverzeichnis erhält Kategorien, Länder, Städte, Suche sowie alphabetische/neueste Sortierung. Nur belegte Auswahlmöglichkeiten, weltweiter Einstieg, jede Organisation einmal; URL und tatsächlicher Profilrückweg erhalten. Zusammen mit separat optionaler Folgennummer und Folgentitel in den nächsten öffentlichen Release integriert. Work bleibt Voraussetzung und wird zuerst abgeschlossen.
+
+Aktuelle Integration: 69 Folgen-/Serien-/Prüffälle, 23 Organisations-/Freigabefälle, je 19 tatsächliche Chromium-Konfigurationen über 17 Sprachen und 22 Designfälle bestanden. Die Fälle überlappen frühere Paketbelege; keine Addition zu einem neuen Gesamtsuiteanspruch. Vollständiger integrierter Folgenbau vor dem Organisationspaket Exit 0/302,638 Sekunden; gemeinsamer finaler Bau steht noch aus. Genau 36 Folgenprodukt-/Test-/SQL-Dateien und sieben Organisationsprodukt-/Test-Dateien entsprechen den freigegebenen Quellen, 17 Kataloge zusammengeführt. Geprüfter Work-Opsnachfolger e557d985 in drei nicht eingebundenen Hilfsdateien erhalten. Keine Live-Schemaänderung, Veröffentlichung, Kundenmail oder Rechteänderung. Schulwebsite-Anbindung ist ein neuer separater Auftrag und hier noch nicht enthalten. [Prüfbericht](docs/test-reports/organization-directory-2026-12-10.md).
+
 ## Folgennummer und Folgentitel · 10. Dezember 2026 · Livegang freigegeben, vorbereitet
 
 Separate optionale Folgennummer (1–9999) neben Titel und Staffel in Erstellung, Entwürfen, Admin-/Länderprüfung und Serienverwaltung. Anzeige in Projektdetail, Serie, Dublettenhinweis und Profilmitwirkungen; numerische Sortierung. Gleiches Serien-/Staffel-/Nummernpaar einschließlich nummerierter Wurzel bleibt eindeutig. Alte Aufrufe erhalten vorhandene Nummern, bewusstes Leeren entfernt sie. Keine Altfolge automatisch nummeriert.

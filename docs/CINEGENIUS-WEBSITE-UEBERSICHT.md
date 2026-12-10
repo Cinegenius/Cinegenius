@@ -4,7 +4,7 @@
 
 23 Fachfälle, 22 Designfälle, ESLint, alle 17 Sprachkataloge und 19 tatsächliche Chromium-Konfigurationen bestanden. Browserprüfung verwendet echte Webkomponenten und Verzeichnisleser mit synthetischen öffentlichen/privaten Datensätzen und adaptiertem Framework, keine echten Kontositzungen. Vollständiger finaler Next-/TypeScript-Bau Exit 0/145,546 Sekunden. Der frühere Baumonitor endete nach vollständig ausgegebener Routenliste mit 143; frühere ausschließlich lokale Fixturefehler separat erhalten. Öffentliches Live-Verzeichnis nur als Ausgangsstand lesend geprüft (sieben Einträge), keine neue Livefunktion daraus abgeleitet. PostHog-Nachlese weiterhin durch fehlendes `error_tracking:read` blockiert; keine neue Erfassung, täglicher Agent aus.
 
-Noch nicht veröffentlicht. Keine Migration, Daten-/Rechteänderung oder Kundenmail. Tatsächliche native Gerätebedienung, WebKit und angemeldete Livebedienung separat. Prüfdaten: `/tmp/cinegenius-organization-directory/receipt.safe.json`.
+Noch nicht veröffentlicht. Keine Migration, Daten-/Rechteänderung oder Kundenmail. Tatsächliche native Gerätebedienung, WebKit und angemeldete Livebedienung separat. Originalbelege dauerhaft unter `/srv/cinegenius/handoffs/20261210-organizations-release/original-evidence/`. Mit Folgennummern zur freigegebenen Folge-Veröffentlichung integriert; 23 aktuelle Fachfälle und 19 aktuelle Chromium-Konfigurationen bestanden. [Prüfbericht](test-reports/organization-directory-2026-12-10.md).
 
 ## Folgennummer und Folgentitel · 10. Dezember 2026 · Livegang freigegeben, vorbereitet
 
