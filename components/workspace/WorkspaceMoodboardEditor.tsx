@@ -13,33 +13,34 @@ type Props={initial:WorkspaceMoodboard;saved:boolean;revision?:number;canEdit:bo
 export default function WorkspaceMoodboardEditor({initial,saved,revision,canEdit,documentReplacement,assertCurrent,onSave,onReload,onUpload,imageSource}:Props){
   const t=useTranslations('BrowserWorkspace'),ft=useTranslations('WorkTeamFiles');
   const [history,setHistory]=useState({past:[] as WorkspaceMoodboard[],present:initial,future:[] as WorkspaceMoodboard[]}),[ack,setAck]=useState<WorkspaceMoodboard|null>(saved?initial:null);
-  const current=useRef(history),pending=useRef(false),alive=useRef(true),serial=useRef(0),root=useRef<HTMLDivElement>(null),upload=useRef<HTMLInputElement>(null);
+  const current=useRef(history),unconfirmedSave=useRef<WorkspaceMoodboard|null>(null),pending=useRef(false),alive=useRef(true),serial=useRef(0),root=useRef<HTMLDivElement>(null),upload=useRef<HTMLInputElement>(null);
   const [stamp,setStamp]=useState(0),[busy,setBusy]=useState(false),[error,setErrorKey]=useState(''),[resume,setResume]=useState<'image'|'save'|null>(null),[pendingImage,setPendingImage]=useState<File|null>(null),[preview,setPreview]=useState(!canEdit),[link,setLink]=useState({url:'',title:''}),[addingLink,setAddingLink]=useState(false);
   useLayoutEffect(()=>{current.current=history;},[history]);
   useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
-  const dirty=history.present!==ack,disabled=busy||documentReplacement||!canEdit;
+  const dirty=history.present!==ack,disabled=busy||documentReplacement||!canEdit||resume==='save';
   function currentAccount(){assertCurrent();if(!alive.current)throw new Error('closed');}
   function report(cause:unknown){const v=cause as {status?:number;code?:string;reason?:string};setErrorKey(v.status===409?'conflict':v.reason==='limit'?'tooLarge':v.reason?'editInvalid':'saveFailed');}
-  function change(next:WorkspaceMoodboard){currentAccount();if(pending.current||documentReplacement||!canEdit)return;const value={past:[...current.current.past.slice(-19),current.current.present],present:next,future:[]};current.current=value;setHistory(value);setStamp(++serial.current);setErrorKey('');setResume(null);}
+  function change(next:WorkspaceMoodboard){currentAccount();if(pending.current||unconfirmedSave.current||documentReplacement||!canEdit)return;const value={past:[...current.current.past.slice(-19),current.current.present],present:next,future:[]};current.current=value;setHistory(value);setStamp(++serial.current);setErrorKey('');setResume(null);}
   function mutate(action:()=>WorkspaceMoodboard){try{change(action());}catch(cause){report(cause);}}
   // Inputs may temporarily be incomplete. Validate the whole document at the
   // explicit save boundary; never prevent editing a URL or title mid-keystroke.
   function patchCard(id:string,patch:Record<string,unknown>){change({...current.current.present,cards:current.current.present.cards.map(card=>card.id===id?{...card,...patch} as WorkspaceMoodboardCard:card)});}
   async function save(retry=false){
-    if(pending.current||documentReplacement||!canEdit)return false;
-    try{currentAccount();if(root.current?.querySelector('input:invalid,textarea:invalid')||addingLink)throw {reason:'invalid'};const snapshot=current.current.present;validateWorkspaceMoodboard(snapshot);pending.current=true;setBusy(true);setErrorKey('');
-      const confirmed=await onSave(snapshot,retry);currentAccount();
+    if(pending.current||documentReplacement||!canEdit||unconfirmedSave.current&&!retry)return false;
+    let snapshot:WorkspaceMoodboard|null=null,submitted=false;
+    try{currentAccount();if(root.current?.querySelector('input:invalid,textarea:invalid')||addingLink)throw {reason:'invalid'};snapshot=retry&&unconfirmedSave.current?unconfirmedSave.current:current.current.present;validateWorkspaceMoodboard(snapshot);pending.current=true;setBusy(true);setErrorKey('');
+      submitted=true;const confirmed=await onSave(snapshot,retry);currentAccount();
       // A recovered create may refer to a newer document. Never acknowledge an
       // unseen peer version as this editor's saved content.
       if(JSON.stringify(confirmed)!==JSON.stringify(snapshot))throw {status:409};
-      setAck(snapshot);setResume(null);return current.current.present===snapshot;
-    }catch(cause){if(alive.current){if((cause as {code?:string}).code==='resumeRequired'){setResume('save');setErrorKey('');}else report(cause);}return false;}
+      unconfirmedSave.current=null;setAck(snapshot);setResume(null);return current.current.present===snapshot;
+    }catch(cause){if(alive.current){const failure=cause as {code?:string;status?:number};if(submitted&&snapshot&&(failure.code==='resumeRequired'||failure.code==='uploadNotConfirmed'||failure.code==='unavailable'||(failure.status??500)>=500)){unconfirmedSave.current=snapshot;setResume('save');setErrorKey('');}else report(cause);}return false;}
     finally{pending.current=false;if(alive.current)setBusy(false);}
   }
   useExistingDraftProtection({value:{revision:stamp,link:addingLink?link:null},ready:true,busy:busy||documentReplacement,enabled:canEdit,saved:()=>!dirty&&!addingLink,save:()=>save()});
-  function travel(undo:boolean){currentAccount();if(disabled||pending.current)return;const h=current.current,next=undo?h.past.at(-1):h.future[0];if(!next)return;const value=undo?{past:h.past.slice(0,-1),present:next,future:[h.present,...h.future].slice(0,20)}:{past:[...h.past.slice(-19),h.present],present:next,future:h.future.slice(1)};current.current=value;setHistory(value);setStamp(++serial.current);setErrorKey('');}
+  function travel(undo:boolean){currentAccount();if(disabled||pending.current||unconfirmedSave.current)return;const h=current.current,next=undo?h.past.at(-1):h.future[0];if(!next)return;const value=undo?{past:h.past.slice(0,-1),present:next,future:[h.present,...h.future].slice(0,20)}:{past:[...h.past.slice(-19),h.present],present:next,future:h.future.slice(1)};current.current=value;setHistory(value);setStamp(++serial.current);setErrorKey('');}
   async function addImage(file:File,retry=false){
-    if(pending.current||documentReplacement||!canEdit)return;pending.current=true;setBusy(true);setErrorKey('');setPendingImage(file);setResume(null);
+    if(pending.current||unconfirmedSave.current||documentReplacement||!canEdit)return;pending.current=true;setBusy(true);setErrorKey('');setPendingImage(file);setResume(null);
     try{currentAccount();const stored=await onUpload(file,retry);currentAccount();const next=addWorkspaceMoodboardCard(current.current.present,{kind:'image',assetId:stored.id,alt:'',caption:''});pending.current=false;change(next);setPendingImage(null);}
     catch(cause){if(alive.current){if((cause as {code?:string}).code==='resumeRequired'){setResume('image');}else report(cause);}}
     finally{pending.current=false;if(alive.current)setBusy(false);}
@@ -52,7 +53,7 @@ export default function WorkspaceMoodboardEditor({initial,saved,revision,canEdit
       <button disabled={busy||documentReplacement} aria-pressed={preview} onClick={()=>setPreview(v=>!v)}>{t(preview?'editBoard':'previewBoard')}</button><button className={styles.primary} disabled={disabled||!dirty} onClick={()=>void save()}><Save size={17}/>{t('save')}</button>
     </div></header>
     {error&&<div role="alert" className={styles.error}>{t(error)}{onReload&&<button disabled={busy||documentReplacement} onClick={onReload}>{t('loadLatest')}</button>}</div>}
-    {resume&&<div role="alert" className={styles.error}>{ft('uploadNotConfirmed')}<button disabled={disabled} onClick={()=>resume==='image'&&pendingImage?void addImage(pendingImage,true):void save(true)}>{ft('retryUpload')}</button></div>}
+    {resume&&<div role="alert" className={styles.error}>{ft('uploadNotConfirmed')}<button disabled={busy||documentReplacement||!canEdit} onClick={()=>resume==='image'&&pendingImage?void addImage(pendingImage,true):void save(true)}>{ft('retryUpload')}</button></div>}
     <div className={styles.boardBody}>
       {!preview?<><div className={styles.boardFields}><label>{t('boardTitle')}<input required maxLength={800} value={value.title} disabled={disabled} onChange={e=>change({...value,title:e.target.value})}/></label><label>{t('boardDescription')}<textarea aria-label={t('boardDescription')} maxLength={8000} value={value.description} disabled={disabled} onChange={e=>change({...value,description:e.target.value})}/></label></div>
         <div className={styles.toolstrip}><button disabled={disabled} onClick={()=>upload.current?.click()}><ImagePlus size={18}/>{t('addImage')}</button><button disabled={disabled} onClick={()=>mutate(()=>addWorkspaceMoodboardCard(value,{kind:'note',text:'',tone:'plain'}))}><Plus size={18}/>{t('addNote')}</button><button disabled={disabled} onClick={()=>setAddingLink(v=>!v)}><Link2 size={18}/>{t('addLink')}</button></div>

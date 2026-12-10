@@ -230,7 +230,7 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
     }catch(cause){if(request===epoch.current&&alive.current)report(cause);}finally{if(request===epoch.current&&alive.current)setLoading(false);}
   }
   async function saveBoard(document:WorkspaceMoodboard,resume=false){
-    assertCurrent();const selected=boardRef.current,library=libraryRef.current;if(!selected||!library||writing.current)throw new WorkspaceEditError('invalid');writing.current=true;setLoading(true);
+    assertCurrent();const selected=boardRef.current,library=libraryRef.current;if(!selected||!library||writing.current)throw new WorkspaceEditError('invalid');if(selected.reloadFile)throw Object.assign(new Error('changed'),{status:409});writing.current=true;setLoading(true);
     try{
       const result=selected.open?await library.saveMoodboard(selected.open.receipt,document,{resume}):await library.createMoodboard(selected.project,selected.folder,document,{resume});assertCurrent();
       if(boardRef.current?.key!==selected.key)throw new WorkspaceEditError('invalid');
