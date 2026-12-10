@@ -66,7 +66,7 @@ Mehrfach verwendete Originale werden im gesamten HTML beziehungsweise je SVG gen
 
 Geprüfte Vergleichspunkte: (1) bestehende Work-Navigation einschließlich entferntem Materialeintrag, (2) Typografie und vollständige sichtbare Werkzeugbeschriftung, (3) dunkle Flächen/Lime-Akzent und einheitliche Symbolstriche, (4) großzügige, im Viewport bedienbare Arbeitsfläche statt Kartenformularraster, (5) Bildbeschnitt bei unveränderten Originalen, (6) ruhige Präsentation mit Bereichsfokus, (7) Reflow und erreichbare Werkzeuge bei 320/393 Pixeln. Gefundene Korrekturen: Auswahl-/Formularbeschriftungen, überhohe Arbeitsfläche, kompaktere mobile Leiste, ausreichend große Zoom-/Resize-Treffflächen, außerhalb vorhandener Referenzen angehängte Vorlagen sowie Kopierzeitpunkt und entfernte Gruppen beim Einfügen.
 
-Nicht veröffentlicht. Exakte abschließende Prüfergebnisse und Commit stehen im Handoff an WEB CODEX; diese Funktionsbeschreibung ist keine Livefreigabe.
+Nach dem abschließenden Handoff durch WEB CODEX auf Markus’ direkten Auftrag „stell live was du kannst“ gemeinsam mit dem vereinfachten Einstieg veröffentlicht. Der ursprüngliche lokale Prüfstand und seine Grenzen bleiben unten dokumentiert; der tatsächliche Liveabschluss folgt danach.
 
 ## Abschließender Prüfstand
 
@@ -77,3 +77,13 @@ Finaler vollständiger Next-/TypeScript-Bau: Exit 0 nach 124,558 Sekunden. Alle 
 Belege und ausführbare Browser-/Druckharness-Dateien: `/srv/cinegenius/handoffs/20261210-moodboard-studio/`. Der reine Versionstest für künftig nicht unterstützte Formate wurde von 3 auf 4 fortgeschrieben; die nun unterstützte Version 3 ist durch eigene positive und negative Fälle geprüft. Frühe UI-Prüfungen fanden fehlende exakte Formularbeschriftung und einen aus dem Dokument ragenden versteckten Dateieingang; beide Fehler sind im endgültigen Browser-/Sprachlauf behoben.
 
 Die letzte Geometrieprüfung stellt zusätzlich sicher, dass Verbindungspfeile an gedrehten Kartenrändern enden und beim Bewegen mitwandern. So bleiben Pfeilspitzen sichtbar, statt unter dem Zielbild zu verschwinden. Die abschließenden 120 Fachfälle, 13 Kern-Browsergruppen und der unveränderte Vollbau binden diese Korrektur ein.
+
+## Work-Einstieg und Moodboard Studio · 10. Dezember 2026 · veröffentlicht
+
+Nach Markus’ direktem „stell live was du kannst“ als Runtime `e3bfe0ac96194b9b657334aa96501fc0842cb291` / Deployment `dpl_7R5JbiDaC2bhpCpAjD4XFzPb2DMU` veröffentlicht; Abschluss am 10. Dezember um 20:06:00 UTC. Der aktuelle Hauptstand einschließlich Schulwebsite-Verbindung bleibt erhalten. Einfacher Projekteinstieg, direkte Dateiablage und Upload, getrennte Moodboards, optionale Ordner/Werkzeuge; „Material“ entfällt als Menüpunkt. Freie Moodboard-Fläche mit Mehrfachauswahl, Gruppen, Pfeilen, elf Vorlagen, bestehender Quellenbindung, bestätigtem Autosave, Präsentation und selbstenthaltendem SVG-/HTML-/PDF-Druckexport. Bestehende Originale, Rechte und genau die drei Pilotkonten bleiben erhalten.
+
+Finaler integrierter lokaler Next-/TypeScript-Bau Exit 0/124,558 Sekunden; 120 Moodboard-Fachfälle, 13 Kern- und sieben Rechte-/Recovery-Browsergruppen sowie 34 Sprachkonfigurationen bleiben gebunden. Die separaten Einstiegsprüfungen stehen im Bericht; überlappende Fälle nicht addieren. Regulärer geschützter vollständiger gehosteter Bau Exit 0/161,875 Sekunden, alle 2760 Baueingaben und 44 Umgebungsmetadaten unverändert. 32 lesende Live-HTTP-Fälle und vier tatsächliche anonyme Chromium-Konfigurationen bei 393/1280 Pixeln auf beiden .co-Einstiegen bestanden, ohne Seiten-/Konsolenfehler oder API-Schreibaufrufe. Kurzes Runtimefenster bis 20:06:56 UTC ohne Fehler; kein dauerhafter Erfolgsbeweis.
+
+Keine Migration, neue Pilot-/Teamrechte, Kundenmail, native Installation oder Tarif-/Anbieteränderung. Echte angemeldete Live-Bedienung, Safari/WebKit und physische Geräte bleiben separate Prüfgrenzen. PostHog weiterhin ohne `error_tracking:read`, keine neue Messung, täglicher Prüfagent aus; .de nur Provider-Metadatum. Weitergehende strukturierte Fachlisten, gemeinsame Aufgaben/Kalender und Produktionsplanung sind abgestimmt, aber nicht Bestandteil dieser Veröffentlichung.
+
+[Einstieg und Prüfung](test-reports/work-entry-simple-2026-12-10.md), [Moodboard-Vertrag](workspace-moodboard-studio.md). Beleg: `/srv/cinegenius/handoffs/20261210-work-entry-simple/production/receipt.safe.json`, SHA256 `2f44fb1f92cfccd43dc5b9c079e93614b5dd57b5d0534a58c41cbbec540270df`.
