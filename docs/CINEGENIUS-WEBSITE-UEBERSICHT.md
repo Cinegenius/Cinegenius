@@ -1,3 +1,7 @@
+## Einfacher Work-Einstieg ohne Material-Menü · 10. Dezember 2026 · lokal vorbereitet
+
+„Material“ entfällt als eigener Menüpunkt. Dateien stehen direkt in der Projektübersicht, Moodboards getrennt mit passender Neuanlage. Kompakte Filmprojektliste, sichtbares „Neues Projekt“, optionale Ordner/Werkzeuge und erhaltene alte Links. Erster Upload ohne Vorlage samt unterbrochener Bestätigung lokal geprüft; bestehende Inhalte, Quellrechte und Pilotfreigaben unverändert. Alle 17 Sprachen, lokale Browserabläufe, Design/Lint und vollständiger lokaler Bau bestanden. Keine Veröffentlichung oder gehostete Datenänderung. Native Bedienung und separate Moodboard-Weiterentwicklung nicht Teil dieses Pakets. [Umfang und Prüfgrenzen](test-reports/work-entry-simple-2026-12-10.md).
+
 ## Schulwebsites, Organisationsfilter und Folgennummern · 10. Dezember 2026 · veröffentlicht
 
 Nach Markus’ ausdrücklichem Liveauftrag als Runtime `e69b7c6996767fd60ffbcb6cb8d92cedf9201667` / Deployment `dpl_BAHExF1aM2BwicgFygxcFqw9WoaE` veröffentlicht, Abschluss 15:32:35 UTC. Regulärer geschützter vollständiger Next-/TypeScript-Produktionsbau Exit 0/198,978 Sekunden; 3634 Baueingaben und 44 Umgebungsmetadaten unverändert. Aktueller Work-Stand `0ee55ff5` einschließlich geprüfter reiner Build-Speicheranpassung erhalten.

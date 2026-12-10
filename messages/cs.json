@@ -15512,7 +15512,7 @@
     "files": "Soubory",
     "allFiles": "Všechny soubory",
     "projectName": "Název projektu",
-    "newProject": "Vytvořit projekt",
+    "newProject": "Nový projekt",
     "selectTeam": "Vybrat tým",
     "manageTeams": "Spravovat týmy",
     "welcome": "Váš pracovní prostor pro produkci",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "Lokace",
     "projectSection_equipment": "Technika a nabídky",
     "projectSection_members": "Lidé a oprávnění",
-    "projectImageNumber": "Obrázek projektu {number}"
+    "projectImageNumber": "Obrázek projektu {number}",
+    "yourFilmProjects": "Tvé filmové projekty",
+    "projectsSimpleHint": "Naplánuj natáčení, shromáždi podklady a spolupracuj se svým štábem.",
+    "projectFilesHint": "Zde najdeš soubory a podklady pro své natáčení.",
+    "moreWorkOptions": "Další sekce"
   },
   "WebsiteSync": {
     "title": "Propojit web",

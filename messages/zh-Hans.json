@@ -15512,7 +15512,7 @@
     "files": "文件",
     "allFiles": "所有文件",
     "projectName": "项目名称",
-    "newProject": "创建项目",
+    "newProject": "新建项目",
     "selectTeam": "选择团队",
     "manageTeams": "管理团队",
     "welcome": "你的制作工作区",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "拍摄地",
     "projectSection_equipment": "设备与刊登信息",
     "projectSection_members": "参与者与权限",
-    "projectImageNumber": "项目图片 {number}"
+    "projectImageNumber": "项目图片 {number}",
+    "yourFilmProjects": "你的影视项目",
+    "projectsSimpleHint": "规划拍摄、整理文档，并与剧组协作。",
+    "projectFilesHint": "在这里查找拍摄所需的文件和资料。",
+    "moreWorkOptions": "更多功能"
   },
   "WebsiteSync": {
     "title": "连接网站",

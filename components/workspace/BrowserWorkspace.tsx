@@ -17,6 +17,7 @@ import {createWorkspaceBrowserLibraryClient} from '@/lib/workspace-browser-libra
 import {WORKSPACE_BROWSER_TEMPLATES} from '@/lib/workspace-browser-library-types';
 import Link from 'next/link';
 import type {WorkspaceBrowserLibraryClient,WorkspaceLibraryListing,WorkspaceLibraryFolder,WorkspaceLibraryFile,WorkspaceMoodboardOpen,WorkspaceBrowserTemplate} from '@/lib/workspace-browser-library-types';
+import {teamFileName,teamFileType,TEAM_FILE_MAX_BYTES} from '@/lib/work-team-files';
 import {createWorkspaceMoodboard,encodeWorkspaceMoodboard,type WorkspaceMoodboard} from '@/lib/browser-workspace-moodboard';
 import {loadWorkspaceBoardExport} from '@/lib/workspace-moodboard-export';
 import {loadWorkspaceBoardReferences} from '@/lib/workspace-moodboard-sources';
@@ -64,6 +65,7 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
   const openedRef=useRef(opened),upload=useRef<HTMLInputElement>(null),writing=useRef(false);
   const [refreshIndex,setRefreshIndex]=useState(0);
   const [pendingFile,setPendingFile]=useState<File|null>(null);const fileUpload=useRef<HTMLInputElement>(null);
+  const fileTargets=useRef(new WeakMap<File,WorkspaceLibraryFolder>());
   const [deleteTarget,setDeleteTarget]=useState<WorkspaceDeleteTarget|null>(null);
   const [accessAttempt,setAccessAttempt]=useState(0),[pendingImport,setPendingImport]=useState<File|null>(null),[notice,setNotice]=useState('');
   function invalidateReads(){epoch.current++;}
@@ -148,7 +150,7 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
   const navigate=(action:()=>void)=>{if(!writing.current)leave(()=>{setPendingImport(null);setPendingFile(null);setDeleteTarget(null);setNotice('');action();},{withinSurface:true});};
   const selectRoute=(patch:Partial<WorkspaceRoute>,replace=false)=>navigate(()=>{const next={...route,...patch};if(replace)router.replace(workspaceRouteHref(next),{scroll:false});else router.push(workspaceRouteHref(next),{scroll:false});});
   const selectProject=(selected:WorkspaceBrowserProject)=>selectRoute({view:'projects',projectId:selected.id,folderId:null,fileId:null,fileKind:null,section:route.tool==='moodboard'?'moodboards':'overview'});
-  const selectFolder=(selected:WorkspaceBrowserFolder|null)=>selectRoute({folderId:selected?.id===workspaceLogicalRootId(project,libraryListing?.folders??[])?null:selected?.id??null,fileId:null,fileKind:null,section:'material',tool:null});
+  const selectFolder=(selected:WorkspaceBrowserFolder|null)=>selectRoute({folderId:selected?.id===workspaceLogicalRootId(project,libraryListing?.folders??[])?null:selected?.id??null,fileId:null,fileKind:null,section:'overview',tool:null});
   const selectNative=(selected:WorkspaceBrowserFile)=>selectRoute({fileId:selected.id,fileKind:'native',folderId:selected.folderId,section:'material'});
   const selectLibrary=(selected:WorkspaceLibraryFile)=>selected.kind==='moodboard'?selectRoute({fileId:selected.id,fileKind:'library',folderId:selected.folderId,section:'moodboards'}):navigate(()=>void openLibrary(selected));
   function acknowledgeFile(id:string,destination:WorkspaceBrowserFolder,kind:'native'|'library'){setFolder(destination);const folderId=destination.id;const next={...route,view:'projects' as const,projectId:project?.id??null,folderId,fileId:id,fileKind:kind,section:kind==='library'?'moodboards' as const:'material' as const};const href=workspaceRouteHref(next);skipRoute.current=href;router.replace(href,{scroll:false});}
@@ -309,11 +311,26 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
     catch(cause){if(alive.current)report(cause);}finally{writing.current=false;if(alive.current)setLoading(false);}
   }
   async function uploadRegular(file:File,resume=false){
-    if(!project||!folder||!libraryRef.current||writing.current)return;
-    const destination=libraryListing?.folders.find(f=>f.id===folder.id);if(!destination)return;
+    if(!project||!project.canEdit||!libraryRef.current||!libraryListing||writing.current)return;
+    let target=fileTargets.current.get(file)??libraryListing.folders.find(item=>item.id===(folder?.id??workspaceLogicalRootId(project,libraryListing.folders)));
+    if(target?.tool||!target&&(folder||project.scope!=='project'))return;
     writing.current=true;setLoading(true);setErrorKey('');setPendingFile(null);
-    try{await libraryRef.current.uploadFile(project,destination,file,{resume});assertCurrent();await loadProject(project,folder);}
-    catch(cause){if(alive.current){if((cause as {code?:string}).code==='resumeRequired')setPendingFile(file);else report(cause);}}
+    try{
+      if(!teamFileName(file.name)||!teamFileType(file.name)||file.size<1||file.size>TEAM_FILE_MAX_BYTES)throw new WorkspaceEditError('invalid');
+      if(!target){
+        // The existing library creates the project root on its first folder write.
+        // Bootstrap only for an explicit upload, without adding a whole template.
+        const fresh=await libraryRef.current.list(project);assertCurrent();
+        target=fresh.folders.find(item=>item.id===workspaceLogicalRootId(project,fresh.folders));
+        if(!target){target=await libraryRef.current.createFolder(project,{parentId:null,name:t('files')});assertCurrent();}
+        setLibraryListing(await libraryRef.current.list(project));assertCurrent();
+      }
+      // An interrupted first upload must resume in the same physical folder.
+      fileTargets.current.set(file,target);
+      await libraryRef.current.uploadFile(project,target,file,{resume});assertCurrent();
+      fileTargets.current.delete(file);await loadProject(project,folder??undefined);
+    }
+    catch(cause){if(alive.current){const code=(cause as {code?:string}).code;if(target&&['resumeRequired','uploadNotConfirmed','unavailable'].includes(code??''))setPendingFile(file);else report(cause);}}
     finally{writing.current=false;if(alive.current)setLoading(false);}
   }
   async function moreLibrary(){
@@ -323,12 +340,17 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
   }
   const files=(listing?.files??[]).filter(file=>route.section!=='moodboards'&&(!route.tool||route.tool===file.tool)),visibleFolders=useMemo(()=>workspaceVisibleFolders(project,libraryListing?.folders??[],folder?.id??null),[project,libraryListing,folder]);
   const logicalRootId=workspaceLogicalRootId(project,libraryListing?.folders??[]),visibleFolder=folder?.id===logicalRootId?null:folder,folderTrail=workspaceFolderTrail(project,libraryListing?.folders??[],folder?.id??null);
+  const isBoardList=route.section==='moodboards'||route.tool==='moodboard';
+  const activeTool=route.tool??(folder?.tool==='plans'||folder?.tool==='shotmaker'?folder.tool:null);
+  const canUpload=!!libraryListing&&(!folder&&project?.scope==='project'||libraryListing.folders.some(item=>item.id===(folder?.id??logicalRootId)&&!item.tool));
+  const isProjectFiles=!isBoardList&&!activeTool&&['overview','material'].includes(route.section);
   const goHome=()=>selectRoute({projectId:null,folderId:null,fileId:null,fileKind:null,section:'overview'});
   const tool=(name:'plans'|'shotmaker'|'moodboard')=>navigate(()=>void(name==='moodboard'?createBoard():createDocument(name)));
+  const folderActions=project?.canEdit&&isProjectFiles?<div className={styles.projectUtilities}><WorkspaceFolderForm key={`${project.id}:${folder?.id??'root'}`} projectId={project.id} parentId={workspaceFolderParentId(project,libraryListing?.folders??[],folder?.id??null)} busy={loading} onCreate={addFolder}/><details className={styles.createPanel}><summary><Layers3 size={18}/>{t('projectTemplate')}</summary><p className={styles.hint}>{t('templateHelp')}</p><label>{t('projectTemplate')}<select aria-label={t('projectTemplate')} value={template} onChange={event=>setTemplate(event.target.value as WorkspaceBrowserTemplate)} disabled={loading}>{(['film','commercial','education'] as const).map(id=><option key={id} value={id}>{t(`template${id[0].toUpperCase()+id.slice(1)}`)}</option>)}</select></label><button disabled={loading} onClick={()=>void applyTemplate()}>{t('applyTemplate')}</button></details></div>:null;
   if(userId!==accountId||activeSession!==sessionId)return null;
   return <section className={styles.workspace} aria-label={t('workspace')}>
     <header className={styles.topbar}><div className={styles.brand}><Layers3 size={24}/><span>{t('brand')}</span></div><nav className={styles.tabs} aria-label={t('workspace')}>
-      {(['projects','teams','tools'] as const).map(name=><button key={name} type="button" aria-pressed={tab===name} disabled={!ready||loading} onClick={()=>selectRoute({view:name,teamId:null,projectId:null,folderId:null,fileId:null,fileKind:null,tool:null,section:'overview'})}>{t(name)}</button>)}
+      <button type="button" aria-pressed={tab==='projects'} disabled={!ready||loading} onClick={()=>selectRoute({view:'projects',teamId:null,projectId:null,folderId:null,fileId:null,fileKind:null,tool:null,section:'overview'})}>{t('projects')}</button><details className={styles.workOptions}><summary>{t('moreWorkOptions')}</summary><div>{(['teams','tools'] as const).map(name=><button key={name} type="button" aria-pressed={tab===name} disabled={!ready||loading} onClick={event=>{event.currentTarget.closest('details')?.removeAttribute('open');selectRoute({view:name,teamId:null,projectId:null,folderId:null,fileId:null,fileKind:null,tool:null,section:'overview'});}}>{t(name==='teams'?'manageTeams':'projectTools')}</button>)}</div></details>
     </nav><span className={styles.privateLabel}><LockKeyhole size={15}/> {t('workspacePrivateHint')}</span></header>
     {error&&<div className={styles.error} role="alert">{t(error)} <button type="button" disabled={loading} onClick={()=>navigate(()=>{if(!ready){setLoading(true);setErrorKey('');setAccessAttempt(n=>n+1);}else setRefreshIndex(n=>n+1);})}>{t('refresh')}</button></div>}
     {pendingImport&&<div className={styles.error} role="alert">{ft('uploadNotConfirmed')} <button type="button" disabled={loading} onClick={()=>{if(pendingImport){const file=pendingImport;navigate(()=>void importFile(file,true));}}}>{ft('retryUpload')}</button></div>}
@@ -340,8 +362,8 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
     {!ready?<div className={styles.empty} role="status">{loading?t('loading'):t('notEnabled')}</div>:<div className={project&&tab!=='tools'?styles.layout:styles.homeLayout} hidden={covered} inert={covered} style={covered?{display:'none'}:undefined}>
       {project&&tab!=='tools'&&<aside className={styles.sidebar} aria-label={t('projects')}>
         <button type="button" onClick={goHome} disabled={loading}><ArrowLeft size={17}/>{t('backToProjects')}</button><h2>{project.title}</h2>
-        <button type="button" disabled={loading} aria-current={!opened&&!board&&!folder&&route.section==='overview'} onClick={()=>selectRoute({section:'overview',folderId:null,fileId:null,fileKind:null,tool:null})}><Layers3 size={18}/>{t('projectOverview')}</button>
-        {(['material','moodboards',...(!isWorkspaceCollection(project)?['crew','locations','equipment']:[]),...(project.scope==='project'?['members']:[])] as const).map(section=><button key={section} disabled={loading} aria-current={!opened&&!board&&route.section===section} onClick={()=>selectRoute({section:section as WorkspaceRoute['section'],folderId:null,fileId:null,fileKind:null,tool:null})}>{t('projectSection_'+section)}</button>)}
+        <button type="button" disabled={loading} aria-current={!opened&&!board&&['overview','material'].includes(route.section)} onClick={()=>selectRoute({section:'overview',folderId:null,fileId:null,fileKind:null,tool:null})}><Layers3 size={18}/>{t('projectOverview')}</button>
+        {(['moodboards',...(!isWorkspaceCollection(project)?['crew','locations','equipment']:[]),...(project.scope==='project'?['members']:[])] as const).map(section=><button key={section} disabled={loading} aria-current={!opened&&!board&&route.section===section} onClick={()=>selectRoute({section:section as WorkspaceRoute['section'],folderId:null,fileId:null,fileKind:null,tool:null})}>{t('projectSection_'+section)}</button>)}
 
       </aside>}
       <div className={styles.main}>
@@ -357,11 +379,11 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
           </div></details></div>
           {!opened&&!board&&projectClient&&!isWorkspaceCollection(project)&&['crew','locations','equipment'].includes(route.section)?<WorkspaceProjectSources key={`${project.id}:${route.section}:${refreshIndex}`} project={project} client={projectClient} kind={route.section==='crew'?'crew':route.section==='locations'?'location':'marketplace'} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck}/>:!opened&&!board&&projectClient&&route.section==='members'&&project.scope==='project'?<WorkspaceProjectMembers project={project} client={projectClient} accountId={accountId} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck} onLeave={()=>{goHome();setRefreshIndex(n=>n+1);}}/>:board&&libraryRef.current?<WorkspaceMoodboardEditor key={board.key} initial={board.document} saved={!!board.open} revision={board.open?.file.revision} canEdit={project.canEdit&&(board.open?.file.canEdit??true)} documentReplacement={loading} assertCurrent={assertCurrent} onSave={saveBoard} onReload={board.reloadFile||board.open?()=>navigate(()=>void openLibrary(board.reloadFile??board.open!.file,true)):undefined} onListReferences={projectClient&&!isWorkspaceCollection(board.project)?()=>loadWorkspaceBoardReferences(projectClient,board.project,assertCurrent):undefined} imageSource={id=>libraryRef.current!.imageSource(board.project,id)} onUpload={(file,resume)=>libraryRef.current!.uploadImage(board.project,board.folder,file,{resume})} onListImages={options=>libraryRef.current!.list(board.project,options)} onExport={board.open&&!board.reloadFile?async()=>{const snapshot=await loadWorkspaceBoardExport(libraryRef.current!,board.project,board.open!,assertCurrent);if(projectClient&&snapshot.document.cards.some(c=>c.kind==='reference')){const refs=await loadWorkspaceBoardReferences(projectClient,board.project,assertCurrent);snapshot.references=new Map(refs.filter(r=>r.source).map(r=>[r.id,{title:r.source!.title,href:r.source!.href}]));}return snapshot;}:undefined}/>
           :opened?<><div className={styles.toolstrip}><button disabled={loading||!project.canEdit} onClick={()=>tool('plans')}><Plus size={17}/>{t('newPlan')}</button><button disabled={loading||!project.canEdit} onClick={()=>tool('shotmaker')}><Clapperboard size={17}/>{t('newShotmaker')}</button><button disabled={loading||!project.canEdit} onClick={()=>tool('moodboard')}><ImagePlus size={17}/>{t('newMoodboard')}</button></div><WorkspaceEditor key={opened.key} initial={opened.initial} source={opened.source} saved={!!opened.file} revision={opened.file?.revision} canEdit={project.canEdit&&(opened.file?.canEdit??true)} documentReplacement={loading} assertCurrent={assertCurrent} onSave={save} ShotmakerEditor={WorkspaceShotmakerEditor} onReload={opened.file?()=>navigate(()=>void openFile(opened.file!,true)):undefined}/></>
-          :<div className={styles.dashboard}><header className={styles.dashboardHeading}><div><span className={styles.eyebrow}>{t('projectOverview')}</span><h1>{visibleFolder?folderLabel(visibleFolder):route.tool?t(route.tool==='plans'?'floorplans':route.tool==='shotmaker'?'shotmaker':'moodboards'):route.section==='overview'?project.title:t('projectSection_'+route.section)}</h1></div><button disabled={loading||!project.canEdit} className={styles.primary} onClick={()=>tool(route.tool??'moodboard')}><Plus size={18}/>{t(route.tool==='plans'?'newPlan':route.tool==='shotmaker'?'newShotmaker':'newMoodboard')}</button></header>
-            {!folder&&route.section==='overview'&&!route.tool&&<WorkspaceToolCards disabled={loading||!project.canEdit} onOpen={tool}/>}
-            {project.canEdit&&folder&&!folder.tool&&<div className={styles.toolstrip}><button type="button" disabled={loading} onClick={()=>fileUpload.current?.click()}><FileUp size={18}/>{ft('upload')}</button><span className={styles.hint}>{ft('uploadHint')}</span></div>}{project.canEdit&&route.section==='material'&&<div className={styles.projectUtilities}><WorkspaceFolderForm key={`${project.id}:${folder?.id??'root'}`} projectId={project.id} parentId={workspaceFolderParentId(project,libraryListing?.folders??[],folder?.id??null)} busy={loading} onCreate={addFolder}/><details className={styles.createPanel}><summary><Layers3 size={18}/>{t('projectTemplate')}</summary><p className={styles.hint}>{t('templateHelp')}</p><label>{t('projectTemplate')}<select aria-label={t('projectTemplate')} value={template} onChange={event=>setTemplate(event.target.value as WorkspaceBrowserTemplate)} disabled={loading}>{(['film','commercial','education'] as const).map(id=><option key={id} value={id}>{t(`template${id[0].toUpperCase()+id.slice(1)}`)}</option>)}</select></label><button disabled={loading} onClick={()=>void applyTemplate()}>{t('applyTemplate')}</button></details></div>}
+          :<div className={styles.dashboard}><header className={styles.dashboardHeading}><div><h1>{isBoardList?t('moodboards'):visibleFolder?folderLabel(visibleFolder):activeTool?t(activeTool==='plans'?'floorplans':'shotmaker'):project.title}</h1>{isProjectFiles&&<p>{t('projectFilesHint')}</p>}</div>{project.canEdit&&(isBoardList||activeTool?<button disabled={loading} className={styles.primary} onClick={()=>tool(isBoardList?'moodboard':activeTool!)}><Plus size={18}/>{t(isBoardList?'newMoodboard':activeTool==='plans'?'newPlan':'newShotmaker')}</button>:canUpload?<button type="button" disabled={loading} className={styles.primary} onClick={()=>fileUpload.current?.click()}><FileUp size={18}/>{ft('upload')}</button>:null)}</header>
+            {!visibleFolder&&isProjectFiles&&<details className={styles.folderDisclosure}><summary><Layers3 size={18}/>{t('projectTools')}</summary><WorkspaceToolCards disabled={loading||!project.canEdit} onOpen={tool}/></details>}
+
             {folder?.tool&&!['plans','shotmaker'].includes(folder.tool)&&<p className={styles.hint}>{t('nativeFolderHint')}{project.scope==='team'&&project.teamId&&<> <Link className={styles.quietLink} href={`/work/teams?team=${encodeURIComponent(project.teamId)}&view=files`}>{t('manageTeams')}</Link></>}</p>}
-            <WorkspaceContents onDelete={file=>navigate(()=>setDeleteTarget({project,file}))} showEmpty={!!folder&&(!folder.tool||['plans','shotmaker'].includes(folder.tool))} folders={route.section==='moodboards'||route.tool?[]:visibleFolders} nativeFiles={files} libraryFiles={route.tool==='plans'||route.tool==='shotmaker'?[]:(libraryListing?.files??[]).filter(file=>route.section!=='moodboards'&&route.tool!=='moodboard'||file.kind==='moodboard')} busy={loading} onFolder={selectFolder} onNative={selectNative} onLibrary={selectLibrary} folderName={folderLabel}/>
+            <WorkspaceContents folderActions={folderActions} collapseFolders={!visibleFolder} moodboards={isBoardList} onDelete={file=>navigate(()=>setDeleteTarget({project,file}))} showEmpty={isBoardList||!folder||!folder.tool||['plans','shotmaker'].includes(folder.tool)} folders={route.section==='moodboards'||route.tool?[]:visibleFolders} nativeFiles={isBoardList?[]:files} libraryFiles={route.tool==='plans'||route.tool==='shotmaker'?[]:(libraryListing?.files??[]).filter(file=>isBoardList?file.kind==='moodboard':file.kind!=='moodboard')} busy={loading} onFolder={selectFolder} onNative={selectNative} onLibrary={selectLibrary} folderName={folderLabel}/>
             {(listing?.nextCursor||libraryListing?.nextCursor)&&<button disabled={loading} onClick={()=>void(listing?.nextCursor?moreFiles():moreLibrary())}>{t('moreFiles')}</button>}
           </div>}
         </>}

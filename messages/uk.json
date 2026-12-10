@@ -15512,7 +15512,7 @@
     "files": "Файли",
     "allFiles": "Усі файли",
     "projectName": "Назва проєкту",
-    "newProject": "Створити проєкт",
+    "newProject": "Новий проєкт",
     "selectTeam": "Вибрати команду",
     "manageTeams": "Керувати командами",
     "welcome": "Ваш робочий простір для виробництва",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "Локації",
     "projectSection_equipment": "Обладнання й оголошення",
     "projectSection_members": "Учасники й права доступу",
-    "projectImageNumber": "Зображення проєкту {number}"
+    "projectImageNumber": "Зображення проєкту {number}",
+    "yourFilmProjects": "Твої кінопроєкти",
+    "projectsSimpleHint": "Плануй зйомки, збирай документи та працюй разом зі знімальною групою.",
+    "projectFilesHint": "Тут розміщені файли й документи для твоїх зйомок.",
+    "moreWorkOptions": "Інші розділи"
   },
   "WebsiteSync": {
     "title": "Підключити сайт",

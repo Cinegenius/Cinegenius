@@ -15512,7 +15512,7 @@
     "files": "Файлы",
     "allFiles": "Все файлы",
     "projectName": "Название проекта",
-    "newProject": "Создать проект",
+    "newProject": "Новый проект",
     "selectTeam": "Выбрать команду",
     "manageTeams": "Управление командами",
     "welcome": "Ваше рабочее пространство для производства",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "Локации",
     "projectSection_equipment": "Оборудование и объявления",
     "projectSection_members": "Участники и права",
-    "projectImageNumber": "Изображение проекта {number}"
+    "projectImageNumber": "Изображение проекта {number}",
+    "yourFilmProjects": "Твои кинопроекты",
+    "projectsSimpleHint": "Планируй съёмки, собирай документы и работай вместе со съёмочной группой.",
+    "projectFilesHint": "Здесь находятся файлы и документы для твоих съёмок.",
+    "moreWorkOptions": "Другие разделы"
   },
   "WebsiteSync": {
     "title": "Подключить сайт",

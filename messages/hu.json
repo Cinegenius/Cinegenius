@@ -15512,7 +15512,7 @@
     "files": "Fájlok",
     "allFiles": "Összes fájl",
     "projectName": "Projekt neve",
-    "newProject": "Projekt létrehozása",
+    "newProject": "Új projekt",
     "selectTeam": "Csapat kiválasztása",
     "manageTeams": "Csapatok kezelése",
     "welcome": "A produkciós munkaterületed",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "Helyszínek",
     "projectSection_equipment": "Technika és hirdetések",
     "projectSection_members": "Résztvevők és jogosultságok",
-    "projectImageNumber": "Projektkép {number}"
+    "projectImageNumber": "Projektkép {number}",
+    "yourFilmProjects": "Filmprojektjeid",
+    "projectsSimpleHint": "Tervezd meg a forgatást, gyűjtsd össze a dokumentumokat, és dolgozz együtt a stáboddal.",
+    "projectFilesHint": "Itt találod a forgatáshoz tartozó fájlokat és dokumentumokat.",
+    "moreWorkOptions": "További részek"
   },
   "WebsiteSync": {
     "title": "Weboldal összekapcsolása",

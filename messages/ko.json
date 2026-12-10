@@ -15512,7 +15512,7 @@
     "files": "파일",
     "allFiles": "모든 파일",
     "projectName": "프로젝트 이름",
-    "newProject": "프로젝트 만들기",
+    "newProject": "새 프로젝트",
     "selectTeam": "팀 선택",
     "manageTeams": "팀 관리",
     "welcome": "제작을 위한 나의 작업 공간",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "촬영지",
     "projectSection_equipment": "장비 및 매물",
     "projectSection_members": "참여자 및 권한",
-    "projectImageNumber": "프로젝트 이미지 {number}"
+    "projectImageNumber": "프로젝트 이미지 {number}",
+    "yourFilmProjects": "내 영상 프로젝트",
+    "projectsSimpleHint": "촬영을 계획하고, 자료를 모으고, 제작진과 협업하세요.",
+    "projectFilesHint": "촬영에 필요한 파일과 자료를 여기에서 확인하세요.",
+    "moreWorkOptions": "다른 기능"
   },
   "WebsiteSync": {
     "title": "웹사이트 연결",

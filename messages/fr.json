@@ -15512,7 +15512,7 @@
     "files": "Fichiers",
     "allFiles": "Tous les fichiers",
     "projectName": "Nom du projet",
-    "newProject": "Créer un projet",
+    "newProject": "Nouveau projet",
     "selectTeam": "Choisir une équipe",
     "manageTeams": "Gérer les équipes",
     "welcome": "Votre espace de travail de production",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "Lieux de tournage",
     "projectSection_equipment": "Matériel et annonces",
     "projectSection_members": "Participants et droits",
-    "projectImageNumber": "Image du projet {number}"
+    "projectImageNumber": "Image du projet {number}",
+    "yourFilmProjects": "Tes projets audiovisuels",
+    "projectsSimpleHint": "Prépare ton tournage, rassemble les documents et collabore avec ton équipe.",
+    "projectFilesHint": "Retrouve ici les fichiers et documents de ton tournage.",
+    "moreWorkOptions": "Autres rubriques"
   },
   "WebsiteSync": {
     "title": "Connecter le site",

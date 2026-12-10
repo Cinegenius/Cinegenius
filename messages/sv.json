@@ -15512,7 +15512,7 @@
     "files": "Filer",
     "allFiles": "Alla filer",
     "projectName": "Projektnamn",
-    "newProject": "Skapa projekt",
+    "newProject": "Nytt projekt",
     "selectTeam": "Välj team",
     "manageTeams": "Hantera team",
     "welcome": "Din arbetsyta för produktion",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "Inspelningsplatser",
     "projectSection_equipment": "Utrustning och annonser",
     "projectSection_members": "Deltagare och behörigheter",
-    "projectImageNumber": "Projektbild {number}"
+    "projectImageNumber": "Projektbild {number}",
+    "yourFilmProjects": "Dina filmprojekt",
+    "projectsSimpleHint": "Planera inspelningen, samla dokument och samarbeta med ditt filmteam.",
+    "projectFilesHint": "Här hittar du filer och dokument för din inspelning.",
+    "moreWorkOptions": "Fler områden"
   },
   "WebsiteSync": {
     "title": "Anslut webbplats",

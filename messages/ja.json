@@ -15512,7 +15512,7 @@
     "files": "ファイル",
     "allFiles": "すべてのファイル",
     "projectName": "プロジェクト名",
-    "newProject": "プロジェクトを作成",
+    "newProject": "新規プロジェクト",
     "selectTeam": "チームを選択",
     "manageTeams": "チームを管理",
     "welcome": "制作のためのワークスペース",
@@ -15829,7 +15829,11 @@
     "projectSection_locations": "ロケ地",
     "projectSection_equipment": "機材と掲載情報",
     "projectSection_members": "参加者と権限",
-    "projectImageNumber": "プロジェクト画像 {number}"
+    "projectImageNumber": "プロジェクト画像 {number}",
+    "yourFilmProjects": "あなたの映像プロジェクト",
+    "projectsSimpleHint": "撮影を計画し、資料を集め、クルーと共同作業しましょう。",
+    "projectFilesHint": "撮影に必要なファイルと資料をここで確認できます。",
+    "moreWorkOptions": "その他の機能"
   },
   "WebsiteSync": {
     "title": "ウェブサイトを接続",
