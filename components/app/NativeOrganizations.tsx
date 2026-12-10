@@ -16,6 +16,7 @@ import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useViewState } from "@/lib/use-view-state";
 import { browseCountryChoice } from "@/lib/browse-country";
 import { countryName } from "@/lib/places/core";
+import { isOrganizationTopic } from "@/lib/organization-taxonomy";
 import { hasCoordinates } from "@/lib/location-map";
 import type { OrganizationDirectoryData, OrganizationDirectoryEntry } from "@/lib/organization-directory";
 import { organizationDirectoryHref, type OrganizationDirectoryFilters } from "@/lib/organization-directory-filters";
@@ -57,6 +58,14 @@ export default function NativeOrganizations({ data, children }: { data: Organiza
           <NativeBrowseQuickFilter key="city" kind="place" label={places("city")} value={data.filters.city}
             options={[{ value: "", label: places("allCities") }, ...data.cities.map(city => ({ ...city, label: city.label || places("city") }))]} onChange={city => change({ city })} />,
         ]} viewControls={<DirectoryViewControls views={["list", "map"]} value={view === "map" ? "map" : "list"} onChange={setView} />} />
+      <div className="my-3 grid min-w-0 grid-cols-2 gap-2">
+        <NativeBrowseQuickFilter kind="category" label={ui("BrowseFilters.marketplace")} value={data.filters.topic || ""}
+          options={[{value: "", label: ui("common.all")}, ...data.topics.map(item => ({value:item.value,label:ui(`Organizations.topic.${item.value}`)}))]}
+          onChange={topic => change({topic: isOrganizationTopic(topic) ? topic : "", city: ""})} />
+        <NativeBrowseQuickFilter kind="sort" label={ui("creators.sort")} value={data.filters.sort || "name"}
+          options={[{value:"name",label:ui("creators.sortAlphabetical")},{value:"newest",label:ui("OrganizationBrowser.newest")}]}
+          onChange={sort => change({sort:sort === "newest" ? "newest" : "name"})} />
+      </div>
       {pending && <p role="status">{ui("common.loading")}</p>}
       {view === "map" && <section className={styles.map} aria-label={discovery("organizations")}>
         <div className={styles.mapFrame}><LocationMap locations={locations} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
@@ -66,7 +75,7 @@ export default function NativeOrganizations({ data, children }: { data: Organiza
         <p role="status">{t("mapScope", { mapped, loaded: locations.length })}</p><p>{ui("directoryMap.cityNotice")}</p>
       </section>}
       <div className={styles.results} data-organization-results>{data.organizations.length ? data.organizations.map(org => <article key={org.id}>{card(org)}</article>) : <p>{t("empty")}</p>}</div>
-      {(data.filters.country || data.filters.city || data.filters.q) && <Link className={styles.reset} href={organizationDirectoryHref({ country: "", city: "", q: "", page: 1 })}>{ui("common.resetFilters")}</Link>}
+      {(data.filters.country || data.filters.city || data.filters.q || data.filters.topic) && <Link className={styles.reset} href={organizationDirectoryHref({ country: "", city: "", q: "", page: 1, topic: "", sort: "name" })}>{ui("common.resetFilters")}</Link>}
       <p className={styles.scope}>{t("pageScope", { page: data.filters.page, loaded: data.organizations.length, total: data.count })}</p>
       <nav className={styles.pagination} aria-label={discovery("pages")}>
         {data.filters.page > 1 ? <Link href={organizationDirectoryHref({ ...data.filters, page: data.filters.page - 1 })}>{discovery("previous")}</Link> : <span />}

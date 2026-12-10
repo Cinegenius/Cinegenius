@@ -1,3 +1,11 @@
+## Organisationsverzeichnis: Kategorien und Orte · 10. Dezember 2026 · vorbereitet
+
+`/organizations` erhält Suche sowie feste Kategorien, Länder, Städte und sichtbare Sortierung (alphabetisch/neuste zuerst). Einstieg weltweit, nur Kategorien und Länder mit veröffentlichten Einträgen, Mehrfachthemen ohne doppelte Organisationen. Filter greifen vor der Seitenauswahl und bleiben beim Neuladen und tatsächlichen Zurück vom Profil erhalten. Bestehende Logos, öffentliche Freigaben, Hintergrund und native Listen-/Kartenansicht bleiben erhalten; die native Darstellung ergänzt Kategorie/Sortierung.
+
+23 Fachfälle, 22 Designfälle, ESLint, alle 17 Sprachkataloge und 19 tatsächliche Chromium-Konfigurationen bestanden. Browserprüfung verwendet echte Webkomponenten und Verzeichnisleser mit synthetischen öffentlichen/privaten Datensätzen und adaptiertem Framework, keine echten Kontositzungen. Vollständiger finaler Next-/TypeScript-Bau Exit 0/145,546 Sekunden. Der frühere Baumonitor endete nach vollständig ausgegebener Routenliste mit 143; frühere ausschließlich lokale Fixturefehler separat erhalten. Öffentliches Live-Verzeichnis nur als Ausgangsstand lesend geprüft (sieben Einträge), keine neue Livefunktion daraus abgeleitet. PostHog-Nachlese weiterhin durch fehlendes `error_tracking:read` blockiert; keine neue Erfassung, täglicher Agent aus.
+
+Noch nicht veröffentlicht. Keine Migration, Daten-/Rechteänderung oder Kundenmail. Tatsächliche native Gerätebedienung, WebKit und angemeldete Livebedienung separat. Prüfdaten: `/tmp/cinegenius-organization-directory/receipt.safe.json`.
+
 ## Folgennummer und Folgentitel · 10. Dezember 2026 · Livegang freigegeben, vorbereitet
 
 Separate optionale Folgennummer (1–9999) neben Titel und Staffel in Erstellung, Entwürfen, Admin-/Länderprüfung und Serienverwaltung. Anzeige in Projektdetail, Serie, Dublettenhinweis und Profilmitwirkungen; numerische Sortierung. Gleiches Serien-/Staffel-/Nummernpaar einschließlich nummerierter Wurzel bleibt eindeutig. Alte Aufrufe erhalten vorhandene Nummern, bewusstes Leeren entfernt sie. Keine Altfolge automatisch nummeriert.
