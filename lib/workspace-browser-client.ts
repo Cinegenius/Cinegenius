@@ -13,10 +13,10 @@ const record=(v:unknown):v is Row=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const integer=(v:unknown)=>Number.isSafeInteger(v)&&Number(v)>0;
 const sameKeys=(v:Row,keys:string[])=>Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 export function readWorkspaceBrowserProject(v:unknown):WorkspaceBrowserProject {
- if(!record(v)||!teamFileUUID(v.id)||!['mine','team','project'].includes(String(v.scope))||typeof v.title!=='string'||!v.title.trim()||v.title.length>160||!integer(v.revision)||typeof v.canEdit!=='boolean'||(v.scope==='team'?!teamFileUUID(v.teamId):v.teamId!==null))return invalid();
+ if(!record(v)||!teamFileUUID(v.id)||typeof v.scope!=='string'||!['mine','team','project'].includes(v.scope)||typeof v.title!=='string'||!v.title.trim()||v.title.length>160||!integer(v.revision)||typeof v.canEdit!=='boolean'||(v.scope==='team'?!teamFileUUID(v.teamId):v.teamId!==null))return invalid();
  const base=['id','scope','title','revision','teamId','canEdit'];
  if(v.scope==='project'){
-  if(!sameKeys(v,[...base,'role','capabilities','isShared'])||typeof v.isShared!=='boolean'||!['manager','editor','viewer'].includes(String(v.role))||!record(v.capabilities)||!sameKeys(v.capabilities,['canManage','canInvite','canLinkSources','canDeleteProject'])||Object.values(v.capabilities).some(x=>typeof x!=='boolean')||v.canEdit!==(v.role!=='viewer')||v.capabilities.canManage!==(v.role==='manager')||v.capabilities.canInvite!==v.capabilities.canManage||v.capabilities.canDeleteProject!==v.capabilities.canManage||v.capabilities.canLinkSources!==v.canEdit)return invalid();
+  if(!sameKeys(v,[...base,'role','capabilities','isShared'])||typeof v.isShared!=='boolean'||typeof v.role!=='string'||!['manager','editor','viewer'].includes(v.role)||!record(v.capabilities)||!sameKeys(v.capabilities,['canManage','canInvite','canLinkSources','canDeleteProject'])||Object.values(v.capabilities).some(x=>typeof x!=='boolean')||v.canEdit!==(v.role!=='viewer')||v.capabilities.canManage!==(v.role==='manager')||v.capabilities.canInvite!==v.capabilities.canManage||v.capabilities.canDeleteProject!==v.capabilities.canManage||v.capabilities.canLinkSources!==v.canEdit)return invalid();
  }else if(!sameKeys(v,base))return invalid();
  return v as WorkspaceBrowserProject;
 }
