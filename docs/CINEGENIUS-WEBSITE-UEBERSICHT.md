@@ -1,3 +1,7 @@
+## Gleiche Firmenstandorte auf der Karte · 10. Dezember 2026 · vorbereitet
+
+Hauptstandort und Filiale am selben öffentlichen Stadtmittelpunkt erzeugen künftig einen Kartenpunkt je Firma. Andere Städte und andere Firmen bleiben getrennt; Datenschutz-/Ortsfilter werden vor dem Zusammenführen angewendet. Dieselbe gemeinsame Crew-Kartenfunktion erhält diesen Schutz. Keine Profil-/Filialdaten geändert oder gelöscht. 51 Fachfälle und neun tatsächliche Chromium-Konfigurationen bestanden; noch kein Livegang oder vollständiger Paketbau. [Prüfbericht](test-reports/company-map-city-dedup-2026-12-10.md).
+
 ## Browser Work: Projekte, Teams und Moodboards · 10. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem Bau-/Liveauftrag als Runtime `18258c7f` / Deployment `dpl_8ef3fC1fEn2FMiVPjTMxH2gCaNDe` am 10. Dezember um 09:32:47 UTC veröffentlicht. Work-Leiste unter globaler Navbar, private/gemeinsame Projektübersichten, tatsächliche Teamerstellung mit Einladung, additive Ordnerstrukturen, private Moodboards mit Bildern/Notizen/Links und Präsentation, reguläre Uploads/Originaldownloads und bestehende bestätigte Löschung. Unbestätigte Speicherung wiederholt ausdrücklich den ursprünglichen Stand; neuere Versionen bleiben geschützt. Native Originale, Rechte und genau die bestehenden drei Konten erhalten.
