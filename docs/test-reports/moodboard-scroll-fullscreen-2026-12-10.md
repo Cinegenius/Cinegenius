@@ -1,6 +1,6 @@
 # Moodboard: Scrollen und direkter Vollbildwechsel · 10. Dezember 2026
 
-Status: isoliert vorbereitet, noch nicht veröffentlicht. Auftrag: normales Moodboard lässt sich nicht nach unten scrollen; Vollbild soll mit einem Klick geöffnet und geschlossen werden. Vorheriger aktueller Hauptstand 37d532eb, veröffentlichte Runtime fccadda5.
+Status: veröffentlicht am 10. Dezember 2026 um 22:04:31 UTC als Runtime `6db9fe83` / Deployment `dpl_WxTx3UXP5z1TwakX7EPca9N9ULcB`. Auftrag: normales Moodboard lässt sich nicht nach unten scrollen; Vollbild soll mit einem Klick geöffnet und geschlossen werden. Vorheriger aktueller Hauptstand 37d532eb, veröffentlichte Runtime fccadda5.
 
 ## Änderung und Ursache
 
@@ -25,3 +25,9 @@ Keine gehostete Migration, neue Pilotfreigabe, Rechte-/Anbieter-/Tarifänderung,
 Belege: `/srv/cinegenius/handoffs/20261210-moodboard-scroll-fullscreen/`.
 
 Separater neuer Livebefund während der Freigabe: wiederholte Projektanfragen mit 40P01/55P03. Datenbanksperren werden in APP Entwicklung unabhängig untersucht; diese reine UI-Korrektur behauptet dafür keine Behebung. Beleg: `/srv/cinegenius/handoffs/20261210-workspace-load-investigation/`.
+
+## Veröffentlichung und Nachlese
+
+Regulärer geschützter Produktionsaufruf von sauberem main=origin/main mit vollem gehostetem Next-/TypeScript-Bau, Exit 0/139.350 Sekunden. Alle 3658 Produkteingaben und 44 Umgebungsmetadaten unverändert. 40 lesende HTTP-Fälle und vier anonyme Chromium-Konfigurationen bei 393/1280px auf beiden .co-Einstiegen bestanden; keine Seiten-/Konsolenfehler oder API-Schreibaufrufe. Private Work-Einstiege leiten ohne Anmeldung korrekt weiter. .de ausschließlich als Provider-Metadatum bestätigt. Runtimefenster 22:04:31–22:05:01 UTC ohne erfasste Fehler; keine dauerhafte oder angemeldete Funktionsgarantie daraus. Keine zusätzliche Migration für diesen UI-Release.
+
+Produktionsbeleg: `/srv/cinegenius/handoffs/20261210-moodboard-scroll-fullscreen/production/receipt.safe.json`.
