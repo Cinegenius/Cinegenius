@@ -16035,7 +16035,11 @@
     "template_commercial": "Реклама / музыкальный клип",
     "template_documentary": "Документальное исследование",
     "template_pitch": "Презентация проекта",
-    "template_storyboard": "Референсы раскадровки"
+    "template_storyboard": "Референсы раскадровки",
+    "stepForward": "На один слой вперёд",
+    "stepBackward": "На один слой назад",
+    "bringToFront": "На передний план",
+    "sendToBack": "На задний план"
   },
   "WorkspacePlanning": {
     "projectDetails": "Данные проекта",

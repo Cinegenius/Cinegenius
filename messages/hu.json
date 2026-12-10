@@ -16035,7 +16035,11 @@
     "template_commercial": "Reklám / videóklip",
     "template_documentary": "Dokumentumfilm-kutatás",
     "template_pitch": "Pitchbemutató",
-    "template_storyboard": "Storyboard-referenciák"
+    "template_storyboard": "Storyboard-referenciák",
+    "stepForward": "Egy szinttel előrébb",
+    "stepBackward": "Egy szinttel hátrébb",
+    "bringToFront": "Legelőre hozás",
+    "sendToBack": "Leghátra küldés"
   },
   "WorkspacePlanning": {
     "projectDetails": "Projektadatok",

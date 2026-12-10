@@ -16035,7 +16035,11 @@
     "template_commercial": "Reklama / videoklip",
     "template_documentary": "Dokumentární rešerše",
     "template_pitch": "Prezentace projektu",
-    "template_storyboard": "Reference storyboardu"
+    "template_storyboard": "Reference storyboardu",
+    "stepForward": "Posunout vpřed",
+    "stepBackward": "Posunout vzad",
+    "bringToFront": "Zcela dopředu",
+    "sendToBack": "Zcela dozadu"
   },
   "WorkspacePlanning": {
     "projectDetails": "Údaje projektu",

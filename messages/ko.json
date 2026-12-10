@@ -16035,7 +16035,11 @@
     "template_commercial": "광고 / 뮤직비디오",
     "template_documentary": "다큐멘터리 조사",
     "template_pitch": "기획 발표",
-    "template_storyboard": "스토리보드 참고 자료"
+    "template_storyboard": "스토리보드 참고 자료",
+    "stepForward": "한 단계 앞으로",
+    "stepBackward": "한 단계 뒤로",
+    "bringToFront": "맨 앞으로",
+    "sendToBack": "맨 뒤로"
   },
   "WorkspacePlanning": {
     "projectDetails": "프로젝트 정보",

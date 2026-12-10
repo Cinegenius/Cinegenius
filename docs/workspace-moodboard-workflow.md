@@ -42,3 +42,8 @@ Lokale Browser-/SQL-/Storageprüfungen verwenden synthetische Konten und echte P
 
 
 APPs Folgeentwurf ff20150e (`docs/app-private-av-open-contract-20261210.md` im getrennten APP-Zweig) ist ausschließlich Dokumentation. Native37 verweigert die vier AV-MIMEs beim nativen Öffnen; Auswahlversionsbindung, ein eigener Projektbibliotheksadapter sowie die Wiederprüfung vor Export/Wiederaufnahme und physische Abnahme fehlen weiterhin. Keine native AV-Unterstützung oder Freigabe aus dem Browsernachweis ableiten.
+
+
+## Größere normale Fläche und direkte Ebenenaktionen
+
+Das reine UI-Folgepaket startet Eigenschaften geschlossen und bündelt die Hauptaktionen oben. Einfügen liegt links, mobil kompakt darüber; Auswahlwerkzeuge liegen außerhalb der Zoomtransformation. Präsentations-/Exportumfang und Lookvergleich liegen während der Bearbeitung in Mehr. Eine Ebene vor/zurück sowie ganz vorne/hinten verwenden bestehende Placement-Layer und stabile Karten-IDs mit derselben Undo-/Speicherfunktion. Gesperrte Auswahl und Lesende ändern darüber nichts. Keine neue Dokumentversion oder SQL-Abhängigkeit. Prüfbericht: test-reports/moodboard-canvas-layout-2026-12-11.md.

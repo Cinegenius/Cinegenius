@@ -16035,7 +16035,11 @@
     "template_commercial": "Commercial / music video",
     "template_documentary": "Documentary research",
     "template_pitch": "Pitch presentation",
-    "template_storyboard": "Storyboard references"
+    "template_storyboard": "Storyboard references",
+    "stepForward": "Bring forward",
+    "stepBackward": "Send backward",
+    "bringToFront": "Bring to front",
+    "sendToBack": "Send to back"
   },
   "WorkspacePlanning": {
     "projectDetails": "Project details",

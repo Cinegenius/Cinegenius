@@ -16035,7 +16035,11 @@
     "template_commercial": "Publicité / clip",
     "template_documentary": "Recherche documentaire",
     "template_pitch": "Présentation du projet",
-    "template_storyboard": "Références de storyboard"
+    "template_storyboard": "Références de storyboard",
+    "stepForward": "Avancer d’un plan",
+    "stepBackward": "Reculer d’un plan",
+    "bringToFront": "Mettre au premier plan",
+    "sendToBack": "Mettre à l’arrière-plan"
   },
   "WorkspacePlanning": {
     "projectDetails": "Informations du projet",

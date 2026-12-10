@@ -16035,7 +16035,11 @@
     "template_commercial": "Reklam / musikvideo",
     "template_documentary": "Dokumentärresearch",
     "template_pitch": "Pitchpresentation",
-    "template_storyboard": "Storyboardreferenser"
+    "template_storyboard": "Storyboardreferenser",
+    "stepForward": "Ett lager framåt",
+    "stepBackward": "Ett lager bakåt",
+    "bringToFront": "Längst fram",
+    "sendToBack": "Längst bak"
   },
   "WorkspacePlanning": {
     "projectDetails": "Projektuppgifter",

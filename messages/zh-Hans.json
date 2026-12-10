@@ -16035,7 +16035,11 @@
     "template_commercial": "广告 / 音乐视频",
     "template_documentary": "纪录片调研",
     "template_pitch": "项目提案",
-    "template_storyboard": "分镜参考"
+    "template_storyboard": "分镜参考",
+    "stepForward": "上移一层",
+    "stepBackward": "下移一层",
+    "bringToFront": "置于顶层",
+    "sendToBack": "置于底层"
   },
   "WorkspacePlanning": {
     "projectDetails": "项目信息",

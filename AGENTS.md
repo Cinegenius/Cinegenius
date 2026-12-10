@@ -1,3 +1,7 @@
+## Moodboard: größere normale Fläche und direkte Ebenenaktionen · UI-Folgepaket
+
+Kompakter Editor oben, Einfügen links/auf schmalen Geräten darüber, kontextuelle zoomunabhängige Auswahl-/Ebenenaktionen direkt auf der Fläche, Eigenschaften bei Bedarf. Vier Layeraktionen mit vorhandenen Placement-/Undo-Daten, kein Format-/Backend-/SQL-/Native-Delta. 15 lokale Browsergruppen im vollen Work-Rahmen,17Kataloge und ESLint bestanden; WEB übernimmt vollständigen gemeinsamen Next-/TypeScript-Bau und Veröffentlichung. Quellfreeze und aktuelle Grenzen: [Prüfbericht](docs/test-reports/moodboard-canvas-layout-2026-12-11.md).
+
 ## Moodboard-Workflow · 10. Dezember 2026 · lokaler Integrationsstand
 
 Mehrfachimport mit Screenshot-Paste und bestehender Projektmedien-Sammelansicht, Referenzzweck, direkte Textbearbeitung, private Audio-/Videokarten, Bildmarkierungen, gemeinsame Feedbacknotizen, A/B-Vergleich und Inhaltsauswahl für Präsentation/Export. v4 bleibt strikt, v1–v3 verlustfrei. Bestehende Pilotkonten und Rechte erhalten; Feedback hat keine importierbare Autorenbehauptung und keinen eigenen Kommentarservice. WEBs Planung aus a549465b/fccadda5 ist integriert; deren Veröffentlichung bleibt getrennt von diesem Moodboardausbau. Lokale Media-Migration 20261210221915 nicht gehostet angewendet. Keine Moodboard-Veröffentlichung aus einem lokalen Bau ableiten.

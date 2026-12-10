@@ -16035,7 +16035,11 @@
     "template_commercial": "広告 / ミュージックビデオ",
     "template_documentary": "ドキュメンタリー調査",
     "template_pitch": "企画プレゼン",
-    "template_storyboard": "絵コンテの参考資料"
+    "template_storyboard": "絵コンテの参考資料",
+    "stepForward": "一つ前面へ",
+    "stepBackward": "一つ背面へ",
+    "bringToFront": "最前面へ",
+    "sendToBack": "最背面へ"
   },
   "WorkspacePlanning": {
     "projectDetails": "プロジェクト情報",

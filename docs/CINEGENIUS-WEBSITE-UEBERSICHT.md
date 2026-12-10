@@ -1,3 +1,7 @@
+## Moodboard-Arbeitsfläche · UI-Folgepaket lokal geprüft
+
+Normale Fläche breiter/größer sichtbar, kompakte Hauptleiste, Einfügedock, Eigenschaften bei Bedarf; direkte Aktionen für eine Ebene vor/zurück und ganz vorne/hinten. Bestehende Funktionen bleiben auffindbar; Zoom/Raster/Hand unabhängig von Inhaltszoom, mobile Bottomnav berücksichtigt. 15 gezielte Browsergruppen/17Kataloge/ESLint bestanden; finaler gemeinsamer Vollbau und Livegang bei WEB noch offen. [Prüfbericht](test-reports/moodboard-canvas-layout-2026-12-11.md).
+
 ## Moodboard-Workflow · lokaler Ausbau am 10. Dezember 2026
 
 Neue Sammlung/Mehrfachimport, Referenzzweck, Inline-Text, Bildmarkierungen, private AV-Karten, offene/erledigte gemeinsame Feedbacknotizen, A/B und gewählter Pitchinhalt sind im isolierten integrierten Boardzweig umgesetzt. Bestehende Projektmedien/IDs, Dateigrößen, Rechte, v1–v3 und bestätigte Speicherung bleiben erhalten. Dokument v4; keine Autoren-/Gast-/Kommentarrechte im importierbaren JSON. Media-SQL nur lokal, keine Moodboard-Veröffentlichung. WEBs veröffentlichte Planung und Navigation bleiben erhalten; der neue Medienausbau benötigt eine eigene Freigabe. Vertrag: [Moodboard-Workflow](workspace-moodboard-workflow.md), Abnahme: [Prüfbericht](test-reports/moodboard-workflow-2026-12-10.md).

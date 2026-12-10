@@ -16035,7 +16035,11 @@
     "template_commercial": "Werbefilm / Musikvideo",
     "template_documentary": "Dokumentarfilm-Recherche",
     "template_pitch": "Pitch-Präsentation",
-    "template_storyboard": "Storyboard-Referenzen"
+    "template_storyboard": "Storyboard-Referenzen",
+    "stepForward": "Eine Ebene nach vorne",
+    "stepBackward": "Eine Ebene nach hinten",
+    "bringToFront": "Ganz nach vorne",
+    "sendToBack": "Ganz nach hinten"
   },
   "WorkspacePlanning": {
     "projectDetails": "Projektangaben",

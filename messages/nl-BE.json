@@ -16035,7 +16035,11 @@
     "template_commercial": "Reclame / muziekvideo",
     "template_documentary": "Documentaireonderzoek",
     "template_pitch": "Pitchpresentatie",
-    "template_storyboard": "Storyboardreferenties"
+    "template_storyboard": "Storyboardreferenties",
+    "stepForward": "Eén laag naar voren",
+    "stepBackward": "Eén laag naar achteren",
+    "bringToFront": "Helemaal naar voren",
+    "sendToBack": "Helemaal naar achteren"
   },
   "WorkspacePlanning": {
     "projectDetails": "Projectgegevens",

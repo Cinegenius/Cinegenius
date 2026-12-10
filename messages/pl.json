@@ -16035,7 +16035,11 @@
     "template_commercial": "Reklama / teledysk",
     "template_documentary": "Badania dokumentalne",
     "template_pitch": "Prezentacja projektu",
-    "template_storyboard": "Referencje storyboardu"
+    "template_storyboard": "Referencje storyboardu",
+    "stepForward": "Przesuń o warstwę do przodu",
+    "stepBackward": "Przesuń o warstwę do tyłu",
+    "bringToFront": "Przenieś na wierzch",
+    "sendToBack": "Przenieś na spód"
   },
   "WorkspacePlanning": {
     "projectDetails": "Dane projektu",

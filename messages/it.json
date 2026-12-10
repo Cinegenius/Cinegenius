@@ -16035,7 +16035,11 @@
     "template_commercial": "Spot / videoclip",
     "template_documentary": "Ricerca documentaristica",
     "template_pitch": "Presentazione del progetto",
-    "template_storyboard": "Riferimenti storyboard"
+    "template_storyboard": "Riferimenti storyboard",
+    "stepForward": "Porta avanti di un livello",
+    "stepBackward": "Porta indietro di un livello",
+    "bringToFront": "Porta in primo piano",
+    "sendToBack": "Porta sullo sfondo"
   },
   "WorkspacePlanning": {
     "projectDetails": "Dati del progetto",

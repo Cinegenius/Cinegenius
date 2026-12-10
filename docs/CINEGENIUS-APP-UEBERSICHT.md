@@ -1,3 +1,7 @@
+## Moodboard-Arbeitsfläche · reine Web-UI-Fortsetzung
+
+Kompaktere normale Browserfläche und direkte Ebenenaktionen lokal geprüft, responsive320/393px eingeschlossen. Keine native Code-/Bridge-/Installationsänderung; AV-Grenzen aus ff20150e unverändert. Browserbelege sind keine physische Abnahme. Finale Webintegration/Vollbau separat bei WEB. [Prüfbericht](test-reports/moodboard-canvas-layout-2026-12-11.md).
+
 ## Moodboard-Workflow · lokaler Webausbau
 
 Neues Browserformat v4 mit privaten AV-Karten, Bildmarkierungen und gemeinsamen Feedbacknotizen; FileIDs, Quelle und bestehende Konto-/Dateilebensdauer bleiben erhalten. Native v4-Bedienung und Code-Rollback nach ersten v4-Dateien gesondert abstimmen. Kein neuer Kommentar-/Gastdienst. Übergabe und Prüfgrenzen siehe workspace-moodboard-workflow.md. Der neue Scroll-/Vollbild-Hotfix von WEB bleibt vollständig erhalten.
