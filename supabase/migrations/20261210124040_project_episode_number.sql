@@ -3,9 +3,10 @@ BEGIN;
 ALTER TABLE public.projects ADD COLUMN episode_number integer
  CONSTRAINT projects_episode_number_range CHECK (episode_number BETWEEN 1 AND 9999);
 -- A missing season is its own namespace, never inferred to mean season 1.
+-- The root can itself be a numbered production in the same series.
 CREATE UNIQUE INDEX projects_series_episode_number_unique
- ON public.projects(series_parent_id,coalesce(season_number,0),episode_number)
- WHERE series_parent_id IS NOT NULL AND episode_number IS NOT NULL;
+ ON public.projects(coalesce(series_parent_id,id),coalesce(season_number,0),episode_number)
+ WHERE episode_number IS NOT NULL;
 
 CREATE FUNCTION public.project_episode_number(value jsonb) RETURNS integer
 LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE SECURITY INVOKER SET search_path='' AS $$
@@ -36,8 +37,9 @@ LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 DECLARE identity_key text;
 BEGIN
  -- Apply the number invariant to INSERT and UPDATE, including grouping via the old RPC.
- IF NEW.series_parent_id IS NOT NULL AND NEW.episode_number IS NOT NULL AND EXISTS(
-  SELECT 1 FROM public.projects p WHERE p.id<>NEW.id AND p.series_parent_id=NEW.series_parent_id
+ IF NEW.episode_number IS NOT NULL AND EXISTS(
+  SELECT 1 FROM public.projects p WHERE p.id<>NEW.id
+   AND coalesce(p.series_parent_id,p.id)=coalesce(NEW.series_parent_id,NEW.id)
    AND p.season_number IS NOT DISTINCT FROM NEW.season_number AND p.episode_number=NEW.episode_number
  ) THEN RAISE SQLSTATE 'PT409' USING MESSAGE='project_duplicate'; END IF;
  identity_key:=public.project_creation_key_v2(NEW.title,NEW.type,NEW.year,NEW.series_parent_id,NEW.episode_title,NEW.season_number,NEW.episode_number);
