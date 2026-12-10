@@ -1540,7 +1540,10 @@
       "loading_access": "Carico e scarico",
       "access_notes": "Accesso",
       "availability_notes": "Disponibilità e note",
-      "rental_type": "Noleggio o vendita"
+      "rental_type": "Noleggio o vendita",
+      "episode_number": "Numero episodio",
+      "season_number": "Stagione",
+      "episode_title": "Titolo episodio"
     },
     "queueTitle": "Esamina contenuti",
     "queueNotice": "Tutte le fonti supportate, comprese le bozze private. L’anteprima non pubblica nulla.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Serie e singoli titoli",
-    "explanation": "Film o episodi possono avere titoli propri e lo stesso anno. Il numero di stagione è facoltativo.",
+    "explanation": "Film ed episodi possono avere titoli propri. Stagione e numero di episodio sono facoltativi; puoi inserire sia il numero sia il titolo.",
     "parent": "Fa parte della serie",
     "standalone": "Serie indipendente",
     "unavailable": "Serie non disponibile",
@@ -14423,8 +14426,10 @@
     "addEntry": "Aggiungi film / episodio / anno",
     "manage": "Gestisci serie e voci",
     "preserve": "Il raggruppamento è reversibile. Crediti, permessi delle immagini e link restano invariati.",
-    "invalid": "Controlla serie, titolo individuale e stagione facoltativa.",
-    "changed": "La serie è cambiata. Ricarica e verifica il raggruppamento."
+    "invalid": "Controlla la serie, il titolo dell’episodio e i numeri di stagione ed episodio.",
+    "changed": "La serie è cambiata. Ricarica e verifica il raggruppamento.",
+    "episodeNumberOptional": "Numero episodio (facoltativo)",
+    "episode": "Episodio {number}"
   },
   "AdminAttention": {
     "heading": "Da verificare",
@@ -14988,7 +14993,8 @@
       "target_id": "Posizione su CineGenius",
       "moderation_status": "Stato del record",
       "published": "Pubblicato",
-      "rating": "Valutazione"
+      "rating": "Valutazione",
+      "episode_number": "Numero episodio"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

@@ -1,7 +1,7 @@
 import { PROJECT_DETAIL_METADATA_FIELDS } from "@/lib/project-record";
 
 const ALLOWED_DRAFT_FIELDS = new Set([
-  "series_parent_id", "season_number", "episode_title",
+  "series_parent_id", "season_number", "episode_number", "episode_title",
   "adminReason", "title", "year", "type", "description", "director", "poster_url", "images", "mediaRights",
   "myRole", "genre", "productionCompany", "location", "selected_place_city_id", "equipment", "link", "alsoOnCrewUnited",
   "linked_companies", "linked_locations", "crew_entries", "status", "logline", "runtime_minutes",

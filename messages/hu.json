@@ -1540,7 +1540,10 @@
       "loading_access": "Be- és kirakodás",
       "access_notes": "Megközelítés",
       "availability_notes": "Elérhetőség és megjegyzések",
-      "rental_type": "Bérlés vagy eladás"
+      "rental_type": "Bérlés vagy eladás",
+      "episode_number": "Epizódszám",
+      "season_number": "Évad",
+      "episode_title": "Epizódcím"
     },
     "queueTitle": "Tartalmak ellenőrzése",
     "queueNotice": "Minden támogatott forrás, a privát piszkozatokkal együtt. Az előnézet semmit sem tesz közzé.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Sorozat és egyedi címek",
-    "explanation": "A filmeknek vagy epizódoknak lehet saját címük és azonos évük. Az évadszám nem kötelező.",
+    "explanation": "A filmeknek és epizódoknak saját címük lehet. Az évad és az epizód száma nem kötelező; szám és cím együtt is megadható.",
     "parent": "Ehhez a sorozathoz tartozik",
     "standalone": "Önálló sorozat",
     "unavailable": "A sorozat nem érhető el",
@@ -14423,8 +14426,10 @@
     "addEntry": "Film / epizód / év hozzáadása",
     "manage": "Sorozat és bejegyzések kezelése",
     "preserve": "A csoportosítás visszavonható. A közreműködések, képjogok és hivatkozások megmaradnak.",
-    "invalid": "Ellenőrizd a sorozatot, az egyedi címet és az opcionális évadot.",
-    "changed": "A sorozat megváltozott. Töltsd be újra, és ellenőrizd a csoportosítást."
+    "invalid": "Ellenőrizd a sorozatot, az epizód címét, valamint az évad és az epizód számát.",
+    "changed": "A sorozat megváltozott. Töltsd be újra, és ellenőrizd a csoportosítást.",
+    "episodeNumberOptional": "Epizódszám (nem kötelező)",
+    "episode": "{number}. epizód"
   },
   "AdminAttention": {
     "heading": "Ellenőrzésre vár",
@@ -14988,7 +14993,8 @@
       "target_id": "CineGenius-hely",
       "moderation_status": "Bejegyzés állapota",
       "published": "Közzétéve",
-      "rating": "Értékelés"
+      "rating": "Értékelés",
+      "episode_number": "Epizódszám"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

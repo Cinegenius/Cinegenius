@@ -20,5 +20,9 @@ export function reviewProjectPatch(input: unknown): Record<string, unknown> | nu
   const year = value.year === "" || value.year == null ? null : Number(value.year);
   if (year !== null && (!Number.isInteger(year) || year < 1800 || year > new Date().getFullYear() + 10)) return null;
   const series = seriesFields({ ...value, type: patch.type });
-  return series ? { ...patch, year, ...series } : null;
+  if (!series) return null;
+  const result: Record<string, unknown> = { ...patch, year, ...series };
+  // Older forms omit the new field; only an explicit empty value clears it.
+  if (!Object.hasOwn(value, "episode_number")) delete result.episode_number;
+  return result;
 }

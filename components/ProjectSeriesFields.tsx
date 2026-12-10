@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { isSeriesProject, projectYears, type SeriesEntry } from "@/lib/project-series";
 
-export type SeriesForm = { series_parent_id?: unknown; season_number?: unknown; episode_title?: unknown };
+export type SeriesForm = { series_parent_id?: unknown; season_number?: unknown; episode_number?: unknown; episode_title?: unknown };
 const input = "mt-1 min-h-11 w-full rounded-xl border border-border bg-bg-elevated p-3 text-sm text-text-primary";
 export default function ProjectSeriesFields({ type, value, onChange, excludeId, disabled = false }: {
   type: string; value: SeriesForm; onChange: (patch: Record<string, string>) => void; excludeId?: string; disabled?: boolean;
@@ -40,7 +40,10 @@ export default function ProjectSeriesFields({ type, value, onChange, excludeId, 
     {current && <Link className="inline-flex min-h-11 items-center text-sm text-gold" target="_blank" href={`/projects/${current.id}`}>{t("viewSeries", { title: current.title })}</Link>}
     {failed && <p role="alert" className="text-sm">{ui("System.requestFailed")} <button type="button" className="min-h-11 text-gold" onClick={() => setAttempt(value => value + 1)}>{ui("setup.copy49")}</button></p>}
     {!entries && !failed && <p role="status" className="text-sm">{ui("common.loading")}</p>}
+    <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+      <label className="block min-w-0 text-sm">{t("seasonOptional")}<input type="number" min={1} max={9999} step={1} inputMode="numeric" className={input} value={String(value.season_number ?? "")} onChange={event => onChange({ season_number: event.target.value })} /></label>
+      <label className="block min-w-0 text-sm">{t("episodeNumberOptional")}<input type="number" min={1} max={9999} step={1} inputMode="numeric" className={input} value={String(value.episode_number ?? "")} onChange={event => onChange({ episode_number: event.target.value })} /></label>
+    </div>
     <label className="block text-sm">{t("episodeTitle")}<input maxLength={300} className={input} value={String(value.episode_title ?? "")} onChange={event => onChange({ episode_title: event.target.value })} /></label>
-    <label className="block text-sm">{t("seasonOptional")}<input type="number" min={1} max={9999} className={input} value={String(value.season_number ?? "")} onChange={event => onChange({ season_number: event.target.value })} /></label>
   </fieldset>;
 }

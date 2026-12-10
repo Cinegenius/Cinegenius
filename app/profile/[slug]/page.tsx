@@ -132,7 +132,7 @@ export async function generateMetadata(
 async function getProjectCredits(userId: string): Promise<ProjectCredit[]> {
   const { data, error } = await db
     .from("project_credits")
-    .select("id, role, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by, series_parent_id, season_number, episode_title)")
+    .select("id, role, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by, series_parent_id, season_number, episode_number, episode_title)")
     .eq("user_id", userId)
     .order("created_at", { ascending: false })
     .limit(50);

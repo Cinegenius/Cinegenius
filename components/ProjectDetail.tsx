@@ -1,5 +1,5 @@
 "use client";
-import ProjectSeriesPanel from "@/components/ProjectSeriesPanel";
+import ProjectSeriesPanel, { ProjectSeriesHeading } from "@/components/ProjectSeriesPanel";
 import type { ProjectSeries } from "@/lib/project-series";
 
 import { TranslatedText } from "@/components/ContentTranslation";
@@ -115,6 +115,9 @@ type TvRelease = {
 
 type Project = {
   updated_at?: string | null;
+  season_number?: number | null;
+  episode_number?: number | null;
+  episode_title?: string | null;
   id: string;
   title: string;
   alt_title?: string | null;
@@ -561,7 +564,7 @@ export default function ProjectDetail({
                       className="font-display text-3xl sm:text-4xl font-bold bg-bg-secondary border border-gold rounded-xl px-4 py-2 w-full focus:outline-none mb-3" />
                   : <h1 className="break-words font-display text-3xl sm:text-4xl font-bold text-text-primary mb-3 leading-tight">{project.title}</h1>
                 }
-                {series?.entries.find(entry => entry.id === project.id)?.episode_title && <p className="mb-3 text-lg text-text-secondary">{series.entries.find(entry => entry.id === project.id)?.episode_title}</p>}
+                <ProjectSeriesHeading project={initialProject} series={series} />
                 <div className="flex items-center gap-2.5 flex-wrap mb-4">
                   {project.type && <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${typeColor}`}>{projectTypeLabel(project.type, uiText)}</span>}
                   {project.year && <span className="flex items-center gap-1.5 text-sm text-text-muted"><Calendar size={14} />{project.year}</span>}

@@ -1540,7 +1540,10 @@
       "loading_access": "Loading access",
       "access_notes": "Access notes",
       "availability_notes": "Availability notes",
-      "rental_type": "Rental or sale"
+      "rental_type": "Rental or sale",
+      "episode_number": "Episode number",
+      "season_number": "Season",
+      "episode_title": "Episode title"
     },
     "queueTitle": "Review content",
     "queueNotice": "All supported review sources, including private drafts. Previewing publishes nothing.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Series and individual titles",
-    "explanation": "Films or episodes can have their own titles and share a year. Season numbers are optional.",
+    "explanation": "Films and episodes can have their own titles. Season and episode numbers are optional; you can enter both an episode number and a title.",
     "parent": "Part of series",
     "standalone": "Standalone series",
     "unavailable": "Series unavailable",
@@ -14423,8 +14426,10 @@
     "addEntry": "Add film / episode / year",
     "manage": "Manage series and entries",
     "preserve": "Grouping is reversible. Credits, image permissions and existing links are preserved.",
-    "invalid": "Check the series, individual title and optional season.",
-    "changed": "The series has changed. Reload and check the grouping."
+    "invalid": "Please check the series, episode title, season number and episode number.",
+    "changed": "The series has changed. Reload and check the grouping.",
+    "episodeNumberOptional": "Episode number (optional)",
+    "episode": "Episode {number}"
   },
   "AdminAttention": {
     "heading": "Awaiting review",
@@ -14988,7 +14993,8 @@
       "target_id": "CineGenius location",
       "moderation_status": "Record status",
       "published": "Published",
-      "rating": "Rating"
+      "rating": "Rating",
+      "episode_number": "Episode number"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

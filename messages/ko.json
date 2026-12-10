@@ -1562,7 +1562,10 @@
       "loading_access": "하역 접근",
       "access_notes": "접근 관련 메모",
       "availability_notes": "이용 가능성 메모",
-      "rental_type": "임대 또는 판매"
+      "rental_type": "임대 또는 판매",
+      "episode_number": "에피소드 번호",
+      "season_number": "시즌",
+      "episode_title": "에피소드 제목"
     },
     "queueTitle": "검토 내용",
     "queueNotice": "모든 지원되는 검토 출처, 비공개 초안 포함. 미리보기는 게시하지 않습니다.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "시리즈와 개별 작품",
-    "explanation": "영화나 에피소드에 별도 제목을 지정하고 같은 연도를 사용할 수 있습니다. 시즌 번호는 선택 사항입니다.",
+    "explanation": "영화와 에피소드에는 개별 제목을 입력할 수 있습니다. 시즌과 에피소드 번호는 선택 사항이며, 번호와 제목을 함께 입력할 수 있습니다.",
     "parent": "소속 시리즈",
     "standalone": "독립 시리즈",
     "unavailable": "시리즈를 사용할 수 없습니다",
@@ -14423,8 +14426,10 @@
     "addEntry": "영화 / 에피소드 / 연도 추가",
     "manage": "시리즈 및 작품 관리",
     "preserve": "그룹화는 취소할 수 있습니다. 참여 기록, 이미지 권한 및 기존 링크가 유지됩니다.",
-    "invalid": "시리즈, 개별 제목 및 선택한 시즌을 확인하세요.",
-    "changed": "시리즈가 변경되었습니다. 새로고침 후 그룹을 확인하세요."
+    "invalid": "시리즈, 에피소드 제목, 시즌 번호와 에피소드 번호를 확인해 주세요.",
+    "changed": "시리즈가 변경되었습니다. 새로고침 후 그룹을 확인하세요.",
+    "episodeNumberOptional": "에피소드 번호 (선택)",
+    "episode": "{number}화"
   },
   "AdminAttention": {
     "heading": "검토 대기",
@@ -14988,7 +14993,8 @@
       "target_id": "CineGenius 위치",
       "moderation_status": "기록 상태",
       "published": "게시됨",
-      "rating": "평점"
+      "rating": "평점",
+      "episode_number": "에피소드 번호"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

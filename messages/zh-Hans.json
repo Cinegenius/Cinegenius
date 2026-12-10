@@ -1562,7 +1562,10 @@
       "loading_access": "装卸通道",
       "access_notes": "通行备注",
       "availability_notes": "可用性备注",
-      "rental_type": "出租或出售"
+      "rental_type": "出租或出售",
+      "episode_number": "集数",
+      "season_number": "季",
+      "episode_title": "单集标题"
     },
     "queueTitle": "审核内容",
     "queueNotice": "所有支持的审核来源，包括私人草稿。预览不发布任何内容。",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "系列与单独作品",
-    "explanation": "电影或单集可以有独立标题，也可在同一年制作。季数为选填。",
+    "explanation": "影片和单集可以有独立标题。季数和集数均为可选项；可以同时填写集数和标题。",
     "parent": "所属系列",
     "standalone": "独立系列",
     "unavailable": "系列不可用",
@@ -14423,8 +14426,10 @@
     "addEntry": "添加电影／单集／年份",
     "manage": "管理系列与作品",
     "preserve": "分组可以撤销。参与记录、图片授权与原有链接均会保留。",
-    "invalid": "请检查系列、单独标题与选填的季数。",
-    "changed": "系列已更改。请重新加载并检查分组。"
+    "invalid": "请检查剧集、单集标题、季数和集数。",
+    "changed": "系列已更改。请重新加载并检查分组。",
+    "episodeNumberOptional": "集数（可选）",
+    "episode": "第 {number} 集"
   },
   "AdminAttention": {
     "heading": "待审核",
@@ -14988,7 +14993,8 @@
       "target_id": "CineGenius位置",
       "moderation_status": "记录状态",
       "published": "已发布",
-      "rating": "评分"
+      "rating": "评分",
+      "episode_number": "集数"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

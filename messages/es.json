@@ -1540,7 +1540,10 @@
       "loading_access": "Carga y descarga",
       "access_notes": "Acceso",
       "availability_notes": "Disponibilidad y notas",
-      "rental_type": "Alquiler o venta"
+      "rental_type": "Alquiler o venta",
+      "episode_number": "Número de episodio",
+      "season_number": "Temporada",
+      "episode_title": "Título del episodio"
     },
     "queueTitle": "Revisar contenido",
     "queueNotice": "Todas las fuentes admitidas, incluidos los borradores privados. La vista previa no publica nada.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Serie y títulos individuales",
-    "explanation": "Los filmes o episodios pueden tener títulos propios y compartir año. El número de temporada es opcional.",
+    "explanation": "Las películas y los episodios pueden tener títulos propios. La temporada y el número de episodio son opcionales; puedes indicar tanto el número como el título.",
     "parent": "Pertenece a la serie",
     "standalone": "Serie independiente",
     "unavailable": "Serie no disponible",
@@ -14423,8 +14426,10 @@
     "addEntry": "Añadir filme / episodio / año",
     "manage": "Gestionar serie y entradas",
     "preserve": "La agrupación es reversible. Se conservan créditos, permisos de imagen y enlaces.",
-    "invalid": "Revisa la serie, el título individual y la temporada opcional.",
-    "changed": "La serie ha cambiado. Recarga y comprueba la agrupación."
+    "invalid": "Revisa la serie, el título del episodio y los números de temporada y episodio.",
+    "changed": "La serie ha cambiado. Recarga y comprueba la agrupación.",
+    "episodeNumberOptional": "Número de episodio (opcional)",
+    "episode": "Episodio {number}"
   },
   "AdminAttention": {
     "heading": "Pendiente de revisión",
@@ -14988,7 +14993,8 @@
       "target_id": "Ubicación en CineGenius",
       "moderation_status": "Estado del registro",
       "published": "Publicado",
-      "rating": "Valoración"
+      "rating": "Valoración",
+      "episode_number": "Número de episodio"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

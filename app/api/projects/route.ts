@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     if (authResult instanceof NextResponse) return authResult;
     const { userId } = authResult;
 
-    const columns = "id, title, year, type, director, poster_url, metadata, created_by";
+    const columns = "id, title, year, type, director, poster_url, metadata, created_by, series_parent_id, season_number, episode_number, episode_title";
     const [created, participated] = await Promise.all([
       db.from("projects").select(columns).eq("created_by", userId).order("created_at", { ascending: false }),
       db.from("project_credits").select(`projects!inner(${columns})`).eq("user_id", userId).order("created_at", { ascending: false }),

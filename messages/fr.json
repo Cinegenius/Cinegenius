@@ -1562,7 +1562,10 @@
       "loading_access": "Accès de chargement",
       "access_notes": "Notes d’accès",
       "availability_notes": "Notes de disponibilité",
-      "rental_type": "Location ou vente"
+      "rental_type": "Location ou vente",
+      "episode_number": "Numéro d’épisode",
+      "season_number": "Saison",
+      "episode_title": "Titre de l’épisode"
     },
     "queueTitle": "Revue du contenu",
     "queueNotice": "Toutes les sources de revue prises en charge, y compris les brouillons privés. La prévisualisation ne publie rien.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Série et titres individuels",
-    "explanation": "Les films ou épisodes peuvent avoir leurs propres titres et la même année. Le numéro de saison est facultatif.",
+    "explanation": "Les films et épisodes peuvent avoir leur propre titre. La saison et le numéro d’épisode sont facultatifs ; vous pouvez saisir à la fois le numéro et le titre.",
     "parent": "Appartient à la série",
     "standalone": "Série indépendante",
     "unavailable": "Série indisponible",
@@ -14423,8 +14426,10 @@
     "addEntry": "Ajouter film / épisode / année",
     "manage": "Gérer la série et les entrées",
     "preserve": "Le regroupement est réversible. Crédits, droits des images et liens sont conservés.",
-    "invalid": "Vérifiez la série, le titre individuel et la saison facultative.",
-    "changed": "La série a changé. Rechargez et vérifiez le regroupement."
+    "invalid": "Vérifiez la série, le titre de l’épisode et les numéros de saison et d’épisode.",
+    "changed": "La série a changé. Rechargez et vérifiez le regroupement.",
+    "episodeNumberOptional": "Numéro d’épisode (facultatif)",
+    "episode": "Épisode {number}"
   },
   "AdminAttention": {
     "heading": "À vérifier",
@@ -14988,7 +14993,8 @@
       "target_id": "Emplacement CineGenius",
       "moderation_status": "Statut de l’enregistrement",
       "published": "Publié",
-      "rating": "Note"
+      "rating": "Note",
+      "episode_number": "Numéro d’épisode"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

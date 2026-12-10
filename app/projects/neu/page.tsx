@@ -120,7 +120,7 @@ export default function NeuesProjektPage() {
     myRole: "",
     productionCompany: "",
     country: "",
-    series_parent_id: "", season_number: "", episode_title: "",
+    series_parent_id: "", season_number: "", episode_number: "", episode_title: "",
   });
 
   // Team members (ghost profiles)
@@ -185,6 +185,7 @@ export default function NeuesProjektPage() {
           country: form.country || null,
           series_parent_id: isSeriesProject(form.type) ? form.series_parent_id || null : null,
           season_number: isSeriesProject(form.type) ? form.season_number || null : null,
+          episode_number: isSeriesProject(form.type) ? form.episode_number || null : null,
           episode_title: isSeriesProject(form.type) ? form.episode_title || null : null,
           crew_entries: teamMembers.map((member) => ({
             name: member.name,

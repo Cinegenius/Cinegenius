@@ -1540,7 +1540,10 @@
       "loading_access": "Lastning och lossning",
       "access_notes": "Tillfart och tillträde",
       "availability_notes": "Tillgänglighet och information",
-      "rental_type": "Hyra eller försäljning"
+      "rental_type": "Hyra eller försäljning",
+      "episode_number": "Avsnittsnummer",
+      "season_number": "Säsong",
+      "episode_title": "Avsnittstitel"
     },
     "queueTitle": "Granska innehåll",
     "queueNotice": "Alla innehållskällor som stöds, inklusive privata utkast. Förhandsvisning publicerar ingenting.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Serie och enskilda titlar",
-    "explanation": "Filmer eller avsnitt kan ha egna titlar och samma år. Säsongsnummer är valfria.",
+    "explanation": "Filmer och avsnitt kan ha egna titlar. Säsong och avsnittsnummer är valfria; du kan ange både nummer och titel.",
     "parent": "Tillhör serie",
     "standalone": "Fristående serie",
     "unavailable": "Serien är inte tillgänglig",
@@ -14423,8 +14426,10 @@
     "addEntry": "Lägg till film / avsnitt / år",
     "manage": "Hantera serie och poster",
     "preserve": "Grupperingen kan ångras. Medverkan, bildrättigheter och befintliga länkar bevaras.",
-    "invalid": "Kontrollera serie, enskild titel och valfri säsong.",
-    "changed": "Serien har ändrats. Ladda om och kontrollera grupperingen."
+    "invalid": "Kontrollera serien, avsnittstiteln samt säsongs- och avsnittsnumret.",
+    "changed": "Serien har ändrats. Ladda om och kontrollera grupperingen.",
+    "episodeNumberOptional": "Avsnittsnummer (valfritt)",
+    "episode": "Avsnitt {number}"
   },
   "AdminAttention": {
     "heading": "Att granska",
@@ -14988,7 +14993,8 @@
       "target_id": "Plats på CineGenius",
       "moderation_status": "Postens status",
       "published": "Publicerat",
-      "rating": "Betyg"
+      "rating": "Betyg",
+      "episode_number": "Avsnittsnummer"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

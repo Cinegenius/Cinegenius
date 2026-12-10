@@ -5,6 +5,7 @@ import { normalizedCatalogueSearch, projectTypeLabel, projectTypeOptions } from 
 export type BrowseProject = {
   series_parent_id?: string | null;
   season_number?: number | null;
+  episode_number?: number | null;
   episode_title?: string | null;
   alt_title?: string | null;
   series_years?: string;

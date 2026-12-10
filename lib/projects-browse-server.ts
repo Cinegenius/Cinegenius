@@ -25,7 +25,7 @@ export async function getBrowseProjects(): Promise<BrowseProject[]> {
   const pageSize = 250;
   for (let offset = 0; ; offset += pageSize) {
     const { data, error } = await db.from("projects")
-      .select("id, title, year, type, director, poster_url, metadata, created_by, created_at, updated_at, series_parent_id, season_number, episode_title")
+      .select("id, title, year, type, director, poster_url, metadata, created_by, created_at, updated_at, series_parent_id, season_number, episode_number, episode_title")
       .order("id").range(offset, offset + pageSize - 1);
     if (error) throw new Error("Unable to load the public project directory.");
     for (const raw of data ?? []) {
@@ -34,7 +34,7 @@ export async function getBrowseProjects(): Promise<BrowseProject[]> {
       const country = details.country;
       projects.push({ place_country_code: countryCode(typeof country === "string" ? country : ""), id: project.id, title: project.title, year: project.year, type: project.type,
         director: project.director, poster_url: project.poster_url, created_at: project.created_at,
-        updated_at: project.updated_at, crew_count: 0, series_parent_id: project.series_parent_id, season_number: project.season_number, episode_title: project.episode_title, alt_title: details.alt_title });
+        updated_at: project.updated_at, crew_count: 0, series_parent_id: project.series_parent_id, season_number: project.season_number, episode_number: project.episode_number, episode_title: project.episode_title, alt_title: details.alt_title });
     }
     if (!data || data.length < pageSize) break;
   }

@@ -1,6 +1,6 @@
 import { isSeriesProject, seriesFields, type SeriesEntry } from "@/lib/project-series";
 export type ProjectMatch = SeriesEntry;
-export type ProjectCandidate = { title?: unknown; type?: unknown; year?: unknown; series_parent_id?: unknown; episode_title?: unknown; season_number?: unknown };
+export type ProjectCandidate = { title?: unknown; type?: unknown; year?: unknown; series_parent_id?: unknown; episode_title?: unknown; season_number?: unknown; episode_number?: unknown };
 
 export function projectDuplicateCandidate(value: ProjectCandidate) {
   if (typeof value.title !== "string" || !value.title.trim() || value.title.length > 500) return null;
@@ -14,5 +14,5 @@ export function projectDuplicateCandidate(value: ProjectCandidate) {
 }
 export function isProjectDuplicateError(error: { code?: string; message?: string } | null | undefined) {
   return (error?.code === "PT409" && error.message === "project_duplicate")
-    || (error?.code === "23505" && error.message?.includes("projects_creation_identity_unique"));
+    || (error?.code === "23505" && (error.message?.includes("projects_creation_identity_unique") || error.message?.includes("projects_series_episode_number_unique")));
 }

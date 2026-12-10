@@ -144,7 +144,7 @@ export async function GET(req: NextRequest) {
 
   const { data: credits, error } = await db
     .from("project_credits")
-    .select("id, role, created_at, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by, series_parent_id, season_number, episode_title)")
+    .select("id, role, created_at, project_id, projects(id, title, year, type, director, poster_url, metadata, created_by, series_parent_id, season_number, episode_number, episode_title)")
     .eq("user_id", user_id)
     .order("created_at", { ascending: false });
 

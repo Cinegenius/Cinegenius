@@ -1,3 +1,11 @@
+## Folgennummer und Folgentitel · 10. Dezember 2026 · vorbereitet
+
+Separate optionale Folgennummer (1–9999) neben Titel und Staffel in Erstellung, Entwürfen, Admin-/Länderprüfung und Serienverwaltung. Anzeige in Projektdetail, Serie, Dublettenhinweis und Profilmitwirkungen; numerische Sortierung. Gleiches Serien-/Staffel-/Nummernpaar einschließlich nummerierter Wurzel bleibt eindeutig. Alte Aufrufe erhalten vorhandene Nummern, bewusstes Leeren entfernt sie. Keine Altfolge automatisch nummeriert.
+
+116 unterschiedliche Fachfälle einschließlich 31 finaler tatsächlicher lokaler Datenbankfälle, 19 Chromium-Komponentenkonfigurationen/17 Sprachen, 22 Designfälle, Kataloge und ESLint bestanden. Finaler vollständiger lokaler Next-/TypeScript-Bau Exit 0/108,024 Sekunden, 3559 unveränderte Eingaben. APP-Nachlese fand veralteten Überschriftzustand; korrigiert und Browsergegenfälle bestanden. Leere Nummern und Root-/Child-Dublettenfehler durch echte rote SQL-Fälle reproduziert und korrigiert. Frühere Fehlversuche separat erhalten.
+
+Noch nicht veröffentlicht oder gehostet angewendet; vor späterem Livegang frische Schema-/Account-/Restorebindung notwendig. Angemeldete Livebedienung, WebKit und physische Geräte nicht behauptet. Keine Kunden-/Rechte-/Flagänderung, Mail oder native Installation. PostHog ohne `error_tracking:read`, täglicher Agent aus. [Vertrag und Prüfgrenzen](docs/test-reports/project-episode-number-2026-12-10.md). Belege: `/srv/cinegenius/handoffs/20261210-project-episode-number/`.
+
 ## Projektarbeit und gemeinsame Quellen · 10. Dezember 2026 · Livegang freigegeben, integriert
 
 Projektzentrierter Work-Einstieg mit optionalen echten Teams, ausdrücklichen Projektbeteiligten/Rollen und bestehenden Crew-/Location-/Marktplatzquellen. Private Originale bleiben an ihrer vorhandenen Quelle mit aktueller Berechtigungsprüfung. Moodboards erhalten gemeinsame Projektbilder, Kategorien/Gruppen/Farben, Großansicht und einen ausdrücklich gespeicherten selbstenthaltenden Export. Logische Projektwurzel, tatsächliche Zurück-Navigation und nur lokal geänderte Konfliktnotizen erhalten; Leserechte erlauben kein Schreiben. Genau die bestehenden drei Pilotkonten. Frische direkte Work-/Datenbankfreigabe im lokalen APP-Original gelesen; separater Folgennummernauftrag nicht enthalten.

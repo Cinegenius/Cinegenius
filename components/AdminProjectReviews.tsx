@@ -15,7 +15,7 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 const inputClass = "min-h-11 w-full rounded-xl border border-border bg-bg-elevated p-3 text-sm text-text-primary";
 const buttonClass = "min-h-11 rounded-xl border border-border px-4 py-2 text-sm disabled:opacity-50";
 const editable = ["title", "alt_title", "type", "year", "director", "production_company", "description"] as const;
-const textFields = (draft: ProjectReviewDraft) => Object.fromEntries([...editable, "series_parent_id", "season_number", "episode_title"].map(key => [key, String(draft.draft_data[key] ?? "")]));
+const textFields = (draft: ProjectReviewDraft) => Object.fromEntries([...editable, "series_parent_id", "season_number", "episode_number", "episode_title"].map(key => [key, String(draft.draft_data[key] ?? "")]));
 
 export default function AdminProjectReviews({ onPublished }: { onPublished: () => void }) {
   const t = useTranslations();
@@ -104,7 +104,7 @@ function Review({ draft, onDone }: { draft: ProjectReviewDraft; onDone: () => vo
       <Link className="inline-flex min-h-11 items-center text-sm text-gold" href={`/admin/review/project_draft/${draft.id}`} target="_blank">{t("ProjectReview.allDetails")}</Link>
       <fieldset disabled={busy} className="grid gap-3 sm:grid-cols-2">{editable.map(key => <label key={key} className={key === "description" ? "sm:col-span-2" : ""}>
         {t(`ProjectReview.fields.${key}`)}{key === "description" ? <textarea rows={4} className={inputClass} value={fields[key]} onChange={event => setFields(previous => ({ ...previous, [key]: event.target.value }))} /> :
-          <input type={key === "year" ? "number" : "text"} className={inputClass} value={fields[key]} onChange={event => setFields(previous => ({ ...previous, [key]: event.target.value, ...(key === "type" && !isSeriesProject(event.target.value) ? { series_parent_id: "", season_number: "", episode_title: "" } : {}) }))} />}
+          <input type={key === "year" ? "number" : "text"} className={inputClass} value={fields[key]} onChange={event => setFields(previous => ({ ...previous, [key]: event.target.value, ...(key === "type" && !isSeriesProject(event.target.value) ? { series_parent_id: "", season_number: "", episode_number: "", episode_title: "" } : {}) }))} />}
       </label>)}</fieldset>
       <ProjectSeriesFields type={fields.type} value={fields} disabled={busy} onChange={patch => setFields(value => ({ ...value, ...patch }))} />
       <ProjectDuplicateCheck candidate={fields} disabled={busy} onUseSeries={project => {

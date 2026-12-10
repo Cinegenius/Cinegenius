@@ -1540,7 +1540,10 @@
       "loading_access": "Be- und Entladung",
       "access_notes": "Zufahrt und Zugang",
       "availability_notes": "Verfügbarkeit und Hinweise",
-      "rental_type": "Miete oder Verkauf"
+      "rental_type": "Miete oder Verkauf",
+      "episode_number": "Folgennummer",
+      "season_number": "Staffel",
+      "episode_title": "Einzeltitel"
     },
     "queueTitle": "Inhalte prüfen",
     "queueNotice": "Alle unterstützten Prüfquellen einschließlich privater Entwürfe. Eine Vorschau veröffentlicht nichts.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Serie und Einzelteile",
-    "explanation": "Einzelne Filme oder Folgen können eigene Titel und dasselbe Jahr haben. Eine Staffelnummer ist freiwillig.",
+    "explanation": "Filme und Folgen können eigene Titel haben. Staffel und Folgennummer sind optional; Nummer und Titel können zusammen eingetragen werden.",
     "parent": "Gehört zur Serie",
     "standalone": "Eigenständige Serie",
     "unavailable": "Serie nicht verfügbar",
@@ -14423,8 +14426,10 @@
     "addEntry": "Film / Folge / Jahr ergänzen",
     "manage": "Serie und Teile verwalten",
     "preserve": "Zuordnungen sind umkehrbar. Mitwirkungen, Bilderrechte und bisherige Links bleiben erhalten.",
-    "invalid": "Bitte Serienzuordnung, Einzeltitel und optionale Staffel prüfen.",
-    "changed": "Die Serie wurde inzwischen geändert. Neu laden und Zuordnung prüfen."
+    "invalid": "Bitte Serie, Folgentitel sowie Staffel- und Folgennummer prüfen.",
+    "changed": "Die Serie wurde inzwischen geändert. Neu laden und Zuordnung prüfen.",
+    "episodeNumberOptional": "Folgennummer (optional)",
+    "episode": "Folge {number}"
   },
   "AdminAttention": {
     "heading": "Zur Prüfung",
@@ -14988,7 +14993,8 @@
       "target_id": "Fundstelle auf CineGenius",
       "moderation_status": "Stand des Eintrags",
       "published": "Veröffentlicht",
-      "rating": "Bewertung"
+      "rating": "Bewertung",
+      "episode_number": "Folgennummer"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

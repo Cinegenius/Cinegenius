@@ -1540,7 +1540,10 @@
       "loading_access": "Nakládka a vykládka",
       "access_notes": "Příjezd a přístup",
       "availability_notes": "Dostupnost a poznámky",
-      "rental_type": "Pronájem nebo prodej"
+      "rental_type": "Pronájem nebo prodej",
+      "episode_number": "Číslo epizody",
+      "season_number": "Řada",
+      "episode_title": "Název epizody"
     },
     "queueTitle": "Kontrola obsahu",
     "queueNotice": "Všechny podporované zdroje včetně soukromých konceptů. Náhled nic nezveřejňuje.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Seriál a jednotlivé tituly",
-    "explanation": "Filmy či epizody mohou mít vlastní názvy a stejný rok. Číslo řady je volitelné.",
+    "explanation": "Filmy a epizody mohou mít vlastní názvy. Číslo řady i epizody je nepovinné; číslo epizody a název lze zadat současně.",
     "parent": "Patří k seriálu",
     "standalone": "Samostatný seriál",
     "unavailable": "Seriál není dostupný",
@@ -14423,8 +14426,10 @@
     "addEntry": "Přidat film / epizodu / rok",
     "manage": "Spravovat seriál a záznamy",
     "preserve": "Seskupení lze vrátit. Účast, práva k obrázkům a původní odkazy zůstanou zachovány.",
-    "invalid": "Zkontrolujte seriál, jednotlivý název a volitelnou řadu.",
-    "changed": "Seriál se změnil. Načtěte jej znovu a zkontrolujte seskupení."
+    "invalid": "Zkontrolujte seriál, název epizody a čísla řady a epizody.",
+    "changed": "Seriál se změnil. Načtěte jej znovu a zkontrolujte seskupení.",
+    "episodeNumberOptional": "Číslo epizody (nepovinné)",
+    "episode": "Epizoda {number}"
   },
   "AdminAttention": {
     "heading": "Ke kontrole",
@@ -14988,7 +14993,8 @@
       "target_id": "Místo na CineGenius",
       "moderation_status": "Stav záznamu",
       "published": "Zveřejněno",
-      "rating": "Hodnocení"
+      "rating": "Hodnocení",
+      "episode_number": "Číslo epizody"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

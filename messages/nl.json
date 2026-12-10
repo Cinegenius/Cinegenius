@@ -1540,7 +1540,10 @@
       "loading_access": "Laden en lossen",
       "access_notes": "Aanrijroute en toegang",
       "availability_notes": "Beschikbaarheid en opmerkingen",
-      "rental_type": "Huur of verkoop"
+      "rental_type": "Huur of verkoop",
+      "episode_number": "Afleveringsnummer",
+      "season_number": "Seizoen",
+      "episode_title": "Afleveringstitel"
     },
     "queueTitle": "Inhoud beoordelen",
     "queueNotice": "Alle ondersteunde beoordelingsbronnen, inclusief privéconcepten. Een voorbeeldweergave publiceert niets.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Serie en afzonderlijke titels",
-    "explanation": "Films of afleveringen kunnen eigen titels hebben en hetzelfde jaar delen. Een seizoennummer is optioneel.",
+    "explanation": "Films en afleveringen kunnen een eigen titel hebben. Seizoen- en afleveringsnummers zijn optioneel; je kunt zowel een nummer als een titel invoeren.",
     "parent": "Onderdeel van serie",
     "standalone": "Zelfstandige serie",
     "unavailable": "Serie niet beschikbaar",
@@ -14423,8 +14426,10 @@
     "addEntry": "Film / aflevering / jaar toevoegen",
     "manage": "Serie en onderdelen beheren",
     "preserve": "Groeperen is omkeerbaar. Credits, beeldrechten en bestaande links blijven behouden.",
-    "invalid": "Controleer de serie, afzonderlijke titel en het optionele seizoen.",
-    "changed": "De serie is gewijzigd. Laad opnieuw en controleer de groepering."
+    "invalid": "Controleer de serie, de afleveringstitel en het seizoen- en afleveringsnummer.",
+    "changed": "De serie is gewijzigd. Laad opnieuw en controleer de groepering.",
+    "episodeNumberOptional": "Afleveringsnummer (optioneel)",
+    "episode": "Aflevering {number}"
   },
   "AdminAttention": {
     "heading": "Te beoordelen",
@@ -14988,7 +14993,8 @@
       "target_id": "Plaats op CineGenius",
       "moderation_status": "Status van de vermelding",
       "published": "Gepubliceerd",
-      "rating": "Beoordeling"
+      "rating": "Beoordeling",
+      "episode_number": "Afleveringsnummer"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

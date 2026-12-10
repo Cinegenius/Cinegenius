@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
-import { projectYears, seriesEntryName, type ProjectSeries, type SeriesEntry } from "@/lib/project-series";
+import { projectYears, seriesEntryName, seriesEntryNumbers, type ProjectSeries, type SeriesEntry } from "@/lib/project-series";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 
 export default function ProjectSeriesPanel({ series, projectId, admin }: { series: ProjectSeries; projectId: string; admin: boolean }) {
@@ -22,8 +22,8 @@ export default function ProjectSeriesPanel({ series, projectId, admin }: { serie
       <h3 className="text-xs font-semibold text-text-muted">{year ?? t("unknownYear")}</h3>
       <ul>{series.entries.filter(entry => entry.year === year).map(entry => <li key={entry.id}>
         <Link aria-current={entry.id === projectId ? "page" : undefined} href={`/projects/${entry.id}`} className={`flex min-h-11 flex-wrap items-center gap-x-3 rounded-lg px-3 py-2 text-sm ${entry.id === projectId ? "bg-gold/10 text-gold" : "hover:bg-bg-elevated"}`}>
+          {seriesEntryNumbers(entry, t) && <span className="text-xs">{seriesEntryNumbers(entry, t)}</span>}
           <span className="min-w-0 [overflow-wrap:anywhere]">{seriesEntryName(entry, series.root.title) || entry.title}</span>
-          {entry.season_number != null && <span>{t("season", { number: entry.season_number })}</span>}
           {entry.id === projectId && <span className="text-xs">{t("current")}</span>}
         </Link>
       </li>)}</ul>
@@ -41,7 +41,7 @@ function AdminSeriesEditor({ entry, parentRevision }: { entry: SeriesEntry; pare
   const t = useTranslations("ProjectSeries"), ui = useTranslations(), router = useRouter();
   const [open, setOpen] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState("");
   const [reason, setReason] = useState("");
-  const [fields, setFields] = useState<Record<string, string>>({ series_parent_revision: parentRevision, series_parent_id: entry.series_parent_id ?? "", season_number: String(entry.season_number ?? ""), episode_title: entry.episode_title ?? "" });
+  const [fields, setFields] = useState<Record<string, string>>({ series_parent_revision: parentRevision, series_parent_id: entry.series_parent_id ?? "", season_number: String(entry.season_number ?? ""), episode_number: String(entry.episode_number ?? ""), episode_title: entry.episode_title ?? "" });
   async function save() {
     if (busy) return; setBusy(true); setError("");
     try {
@@ -60,4 +60,15 @@ function AdminSeriesEditor({ entry, parentRevision }: { entry: SeriesEntry; pare
       <button disabled={busy || reason.trim().length < 5} className="min-h-11 rounded-xl bg-gold px-4 text-sm text-bg-primary disabled:opacity-50" onClick={save}>{ui("profile.save")}</button>
     </div>}
   </>;
+}
+
+/** Use refreshed server entries even while the surrounding detail editor keeps its local draft. */
+export function ProjectSeriesHeading({ project, series }: {
+  project: Pick<SeriesEntry, "id" | "season_number" | "episode_number" | "episode_title">;
+  series?: ProjectSeries | null;
+}) {
+  const t = useTranslations("ProjectSeries");
+  const entry = series?.entries.find(item => item.id === project.id) ?? project;
+  const text = [seriesEntryNumbers(entry, t), entry.episode_title].filter(Boolean).join(" · ");
+  return text ? <p className="mb-3 text-base text-text-secondary [overflow-wrap:anywhere]">{text}</p> : null;
 }

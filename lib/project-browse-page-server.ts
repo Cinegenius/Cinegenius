@@ -33,7 +33,7 @@ async function metadataProjection(): Promise<Projection> {
       const p = raw, details = projectRecordWithDetails(raw);
       return { id: p.id, title: p.title, year: p.year, type: p.type, director: p.director, poster_url: null,
         created_at: p.created_at, updated_at: p.updated_at, series_parent_id: p.series_parent_id,
-        season_number: p.season_number, episode_title: p.episode_title, alt_title: details.alt_title,
+        season_number: p.season_number, episode_number: p.episode_number, episode_title: p.episode_title, alt_title: details.alt_title,
         place_country_code: countryCode(typeof details.country === "string" ? details.country : ""), crew_count: 0 } as BrowseProject;
     });
     const result = { revision: data.revision, projects };

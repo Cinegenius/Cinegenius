@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { isSeriesProject, sortSeriesEntries, type ProjectSeries, type SeriesEntry } from "@/lib/project-series";
 
-export const SERIES_COLUMNS = "id,title,year,type,series_parent_id,season_number,episode_title,updated_at";
+export const SERIES_COLUMNS = "id,title,year,type,series_parent_id,season_number,episode_number,episode_title,updated_at";
 export async function getSeriesEntries(): Promise<SeriesEntry[]> {
   const entries: SeriesEntry[] = [];
   for (let offset = 0; ; offset += 250) {

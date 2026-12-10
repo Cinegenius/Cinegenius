@@ -1562,7 +1562,10 @@
       "loading_access": "搬入アクセス",
       "access_notes": "アクセスに関する注意事項",
       "availability_notes": "利用可能日時の注意事項",
-      "rental_type": "レンタルまたは販売"
+      "rental_type": "レンタルまたは販売",
+      "episode_number": "エピソード番号",
+      "season_number": "シーズン",
+      "episode_title": "エピソード名"
     },
     "queueTitle": "レビュー内容",
     "queueNotice": "すべての対応レビュー元、プライベート下書きを含む。プレビューは公開しません。",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "シリーズと個別作品",
-    "explanation": "映画や各話には独自のタイトルを付けられ、同じ年でも登録できます。シーズン番号は任意です。",
+    "explanation": "映画や各エピソードに個別のタイトルを付けられます。シーズンとエピソード番号は任意で、番号とタイトルの両方を入力できます。",
     "parent": "所属シリーズ",
     "standalone": "独立したシリーズ",
     "unavailable": "シリーズを利用できません",
@@ -14423,8 +14426,10 @@
     "addEntry": "映画・各話・年を追加",
     "manage": "シリーズと作品を管理",
     "preserve": "グループ化は取り消せます。参加記録、画像の利用許諾、既存リンクは保持されます。",
-    "invalid": "シリーズ、個別タイトル、任意のシーズン番号を確認してください。",
-    "changed": "シリーズが変更されました。再読み込みして所属を確認してください。"
+    "invalid": "シリーズ、エピソードのタイトル、シーズン番号、エピソード番号を確認してください。",
+    "changed": "シリーズが変更されました。再読み込みして所属を確認してください。",
+    "episodeNumberOptional": "エピソード番号（任意）",
+    "episode": "第{number}話"
   },
   "AdminAttention": {
     "heading": "審査待ち",
@@ -14988,7 +14993,8 @@
       "target_id": "CineGeniusの場所",
       "moderation_status": "記録ステータス",
       "published": "公開済み",
-      "rating": "評価"
+      "rating": "評価",
+      "episode_number": "エピソード番号"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

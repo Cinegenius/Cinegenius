@@ -1562,7 +1562,10 @@
       "loading_access": "Dostęp do załadunku",
       "access_notes": "Uwagi dotyczące dostępu",
       "availability_notes": "Uwagi dotyczące dostępności",
-      "rental_type": "Wynajem lub sprzedaż"
+      "rental_type": "Wynajem lub sprzedaż",
+      "episode_number": "Numer odcinka",
+      "season_number": "Sezon",
+      "episode_title": "Tytuł odcinka"
     },
     "queueTitle": "Przegląd treści",
     "queueNotice": "Wszystkie obsługiwane źródła recenzji, w tym prywatne wersje robocze. Podgląd nie publikuje niczego.",
@@ -14407,7 +14410,7 @@
   },
   "ProjectSeries": {
     "heading": "Serial i poszczególne tytuły",
-    "explanation": "Filmy lub odcinki mogą mieć własne tytuły i ten sam rok. Numer sezonu jest opcjonalny.",
+    "explanation": "Filmy i odcinki mogą mieć własne tytuły. Numery sezonu i odcinka są opcjonalne; można podać zarówno numer, jak i tytuł.",
     "parent": "Należy do serialu",
     "standalone": "Samodzielny serial",
     "unavailable": "Serial niedostępny",
@@ -14423,8 +14426,10 @@
     "addEntry": "Dodaj film / odcinek / rok",
     "manage": "Zarządzaj serialem i wpisami",
     "preserve": "Grupowanie jest odwracalne. Udziały, prawa do zdjęć i dotychczasowe linki pozostają.",
-    "invalid": "Sprawdź serial, osobny tytuł i opcjonalny sezon.",
-    "changed": "Serial został zmieniony. Odśwież i sprawdź grupowanie."
+    "invalid": "Sprawdź serial, tytuł odcinka oraz numery sezonu i odcinka.",
+    "changed": "Serial został zmieniony. Odśwież i sprawdź grupowanie.",
+    "episodeNumberOptional": "Numer odcinka (opcjonalnie)",
+    "episode": "Odcinek {number}"
   },
   "AdminAttention": {
     "heading": "Do sprawdzenia",
@@ -14988,7 +14993,8 @@
       "target_id": "Lokalizacja CineGenius",
       "moderation_status": "Status rekordu",
       "published": "Opublikowano",
-      "rating": "Ocena"
+      "rating": "Ocena",
+      "episode_number": "Numer odcinka"
     },
     "brand": "CineGenius",
     "supportSender": "CineGenius Support",

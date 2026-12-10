@@ -52,7 +52,7 @@ export async function countryDetail(actor:CountryActor,kind:CountryAdminKind,id:
   :['organization','entry'].includes(kind)?['approved','changes_requested','rejected','hidden',...(kind==='entry'&&['approved','ended'].includes(src.item.status)?['ended']:[])]
   :kind==='report'?['reviewed','resolved','dismissed']:kind==='community'&&src.item.status==='published'?['hide']:[];
  const project=kind==='project_draft'?(r.draft_data??{}) as Record<string,unknown>:r;
- const projectFields=['project','project_draft'].includes(kind)?Object.fromEntries(['title','type','year','description','director','alt_title','production_company','series_parent_id','season_number','episode_title'].map(k=>[k,project[k]??(['year','series_parent_id','season_number'].includes(k)?null:'')])):null;
+ const projectFields=['project','project_draft'].includes(kind)?Object.fromEntries(['title','type','year','description','director','alt_title','production_company','series_parent_id','season_number','episode_number','episode_title'].map(k=>[k,project[k]??(['year','series_parent_id','season_number','episode_number'].includes(k)?null:'')])):null;
  if(kind==='entry'&&typeof r.organization_id==='string'){
   const parent=await db.from('organizations').select('name').eq('id',r.organization_id).maybeSingle();
   if(parent.error)throw new ReviewError('loadError',503);
@@ -77,7 +77,7 @@ export async function countryDecision(actor:CountryActor,b:CountryAdminCommand){
  if(b.decision==='edit'){
   const parsed=reviewProjectPatch(b.payload.fields);if(!parsed)throw new ReviewError('sourceMismatch',400);patch=parsed;
   // Existing project edits in this view preserve grouping and production credits.
-  if(b.kind==='project')for(const key of ['series_parent_id','season_number','episode_title'])delete patch[key];
+  if(b.kind==='project')for(const key of ['series_parent_id','season_number','episode_number','episode_title'])delete patch[key];
  }
  if(b.kind==='project_draft'&&b.decision==='approve'){
   const d=src.record.draft_data as Record<string,unknown>;

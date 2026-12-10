@@ -4,7 +4,7 @@ import { projectYears } from "@/lib/project-series";
 
 /** Page before deduplication so eight matching parts do not crowd out other series. */
 export async function searchGroupedProjects(search: string, limit: number) {
-  const columns = "id,title,year,type,director,poster_url,metadata,created_by,series_parent_id,episode_title,season_number";
+  const columns = "id,title,year,type,director,poster_url,metadata,created_by,series_parent_id,episode_title,season_number,episode_number";
   const term = search.slice(0, 150).replace(/[%,()\"\\_*]/g, " ").trim();
   const groups = new Map<string, Record<string, unknown>>();
   for (let offset = 0; ; offset += 250) {

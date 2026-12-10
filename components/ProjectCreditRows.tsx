@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { projectYears, seriesEntryName, type SeriesEntry } from "@/lib/project-series";
+import { projectYears, seriesEntryName, seriesEntryNumbers, sortSeriesEntries, type SeriesEntry } from "@/lib/project-series";
 import { projectTypeLabel } from "@/lib/project-type-labels";
 
 export type FilmCredit = { id: string; project_id: string; role: string; projects: SeriesEntry | null; series?: SeriesEntry | null };
@@ -12,6 +12,9 @@ export function groupFilmCredits(credits: readonly FilmCredit[]) {
     const root = credit.series ?? credit.projects;
     const group = groups.get(root.id) ?? { root, credits: [] };
     group.credits.push(credit); groups.set(root.id, group);
+  }
+  for (const group of groups.values()) {
+    group.credits = sortSeriesEntries(group.credits.map(credit => ({ ...credit.projects!, credit }))).map(entry => entry.credit);
   }
   return [...groups.values()].sort((a, b) => Math.max(...b.credits.map(c => c.projects?.year ?? 0)) - Math.max(...a.credits.map(c => c.projects?.year ?? 0)));
 }
@@ -50,7 +53,7 @@ export default function ProjectCreditRows({ credits, headingRole }: { credits: r
     // Only omit an exact repetition of the occupation heading; retain specialisms and collaborators.
     if (headingRole && parts[0]?.toLowerCase() === headingRole.trim().toLowerCase()) parts.shift();
     return [
-      credit.projects?.season_number != null ? t("season", { number: credit.projects.season_number }) : "",
+      credit.projects ? seriesEntryNumbers(credit.projects, t) : "",
       ...parts,
     ].filter(Boolean).join(" · ");
   }

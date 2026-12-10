@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { isSeriesProject, seriesEntryName } from "@/lib/project-series";
+import { isSeriesProject, seriesEntryName, seriesEntryNumbers } from "@/lib/project-series";
 import { projectDuplicateCandidate, type ProjectCandidate, type ProjectMatch } from "@/lib/project-duplicates";
 import { projectTypeLabel } from "@/lib/project-type-labels";
 
@@ -42,7 +42,7 @@ export default function ProjectDuplicateCheck({ candidate, disabled = false, onU
     <ul className="mt-2 divide-y divide-border">
       {result.projects.map(project => <li key={project.id} className="py-2">
         <p className="text-sm font-semibold [overflow-wrap:anywhere]">{project.title}</p>
-        <p className="text-xs text-text-muted [overflow-wrap:anywhere]">{[project.year, project.type ? projectTypeLabel(project.type, t) : "", seriesEntryName(project, project.title)].filter(Boolean).join(" · ")}</p>
+        <p className="text-xs text-text-muted [overflow-wrap:anywhere]">{[project.year, project.type ? projectTypeLabel(project.type, t) : "", seriesEntryNumbers(project, (key, values) => t(`ProjectSeries.${key}`, values)), seriesEntryName(project, project.title)].filter(Boolean).join(" · ")}</p>
         <div className="flex flex-wrap gap-x-5">
           <Link href={`/projects/${project.id}`} className="inline-flex min-h-11 items-center text-sm text-gold">{t("ProjectDuplicate.open")}</Link>
           {onUseSeries && isSeriesProject(project.type) && !project.series_parent_id && candidate.series_parent_id !== project.id &&

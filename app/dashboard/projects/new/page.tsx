@@ -246,7 +246,7 @@ export default function NewProjectPage() {
   const [form, setForm] = useState({
     title: "", type: "", year: "", director: "", myRole: "",
     genre: "", productionCompany: "", location: "", selected_place_city_id: "", description: "",
-    poster_url: "", link: "", series_parent_id: "", season_number: "", episode_title: "",
+    poster_url: "", link: "", series_parent_id: "", season_number: "", episode_number: "", episode_title: "",
   });
 
   // Linked entities
@@ -340,6 +340,7 @@ export default function NewProjectPage() {
           type: form.type || null,
           series_parent_id: isSeriesProject(form.type) ? form.series_parent_id || null : null,
           season_number: isSeriesProject(form.type) ? form.season_number || null : null,
+          episode_number: isSeriesProject(form.type) ? form.episode_number || null : null,
           episode_title: isSeriesProject(form.type) ? form.episode_title || null : null,
           year: form.year || null,
           director: form.director || null,
