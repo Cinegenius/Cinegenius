@@ -5,8 +5,8 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createWorkspaceBrowserFixture} from '../../lib/test-support/workspace-browser-fixture.mjs';
-import {generate,loadBundle,sha,semanticSHA,migrationSHA,normalizedGroups,compactFunctionBodies} from './operator.mjs';
-import {snapshotSQL,dataScope,quote} from './snapshot.mjs';
+import {generate,loadBundle,sha,semanticSHA,migrationSHA,normalizedGroups,compactFunctionBodies,tableLockPlan} from './operator.mjs';
+import {snapshotSQL,dataScope,quote,controls,relation} from './snapshot.mjs';
 const out=process.env.CG_OPERATOR_EVIDENCE_DIR,bundleDir=process.env.CG_OPERATOR_BUNDLE;
 let f,bundle,baseline,baselineRaw,review,reviewRaw,generated,query,migration;
 function reviewFor(value){const now=Date.now();return{format:'cg-project-release-review-v1',environment:'synthetic',projectRef:'synthetic-local-only',sourceCommit:'a'.repeat(40),baselineSHA256:sha(JSON.stringify(value)),baselineCatalogStableJSONSHA256:semanticSHA(value.catalog),migrationSHA256:migrationSHA,reviewedAt:new Date(now).toISOString(),expiresAt:new Date(now+30*60000).toISOString(),reviewer:'SYNTHETIC separate fixture reviewer',checks:{oldCatalog:true,identities:true,controls:true,dataScope:true,defaultACL:true,candidateDelta:true,migrationHistory:true}};}
@@ -16,6 +16,13 @@ function comparable(b){return{...b,capturedAt:null,catalog:normalizedGroups(b.ca
 before(async()=>{
  assert.ok(bundleDir,'CG_OPERATOR_BUNDLE must select the immutable local candidate bundle');bundle=loadBundle(bundleDir);migration=readFileSync('supabase/migrations/20261210105916_workspace_project_collaboration.sql','utf8');
  f=await createWorkspaceBrowserFixture({library:true,collaboration:false});const old=JSON.parse(readFileSync(resolve(bundleDir,'../catalog.private.json'),'utf8')).rows[0].catalog;
+ await f.h.pg.exec(`CREATE ROLE supabase_storage_admin;CREATE ROLE synthetic_provider_reader;
+ GRANT pg_read_all_data TO synthetic_provider_reader;GRANT USAGE,CREATE ON SCHEMA storage TO supabase_storage_admin;
+ SET ROLE supabase_storage_admin;
+ CREATE TABLE storage.buckets_vectors(id integer);CREATE TABLE storage.vector_indexes(id integer);CREATE TABLE storage.migrations(id integer,value text);
+ INSERT INTO storage.migrations VALUES(1,'SYNTHETIC provider row');
+ ALTER TABLE storage.buckets_vectors ENABLE ROW LEVEL SECURITY;ALTER TABLE storage.vector_indexes ENABLE ROW LEVEL SECURITY;ALTER TABLE storage.migrations ENABLE ROW LEVEL SECURITY;
+ GRANT SELECT ON storage.buckets_vectors,storage.vector_indexes TO service_role,anon,authenticated;RESET ROLE;`);
  for(const target of bundle['contract.safe.json'].targets)await f.h.pg.exec(old.functions.find(x=>x.schema===target.schema&&x.name===target.name).definition);
  await f.h.pg.exec("UPDATE account_erasure_private.policy SET enabled=false,backup_days=NULL,provider_days=NULL,receipt_days=NULL;");await f.h.approve();
  await f.h.pg.exec("UPDATE account_erasure_private.policy SET enabled=false,backup_days=NULL,provider_days=NULL,receipt_days=NULL;UPDATE workspace_team_file_purge_private.runtime SET reviewed_fingerprint=workspace_team_file_purge_private.fingerprint();");
@@ -79,6 +86,26 @@ test('full generated rehearsal passes, then the whole catalog/control/data state
  if(out)writeFileSync(resolve(out,'rehearsal-receipt.synthetic.json'),JSON.stringify(receipt,null,2));
 });
 async function rejectedSQL(sql,pattern){try{await assert.rejects(()=>f.h.pg.exec(sql),e=>{assert.match(e.message,pattern);return true;});}finally{await f.h.pg.exec('ROLLBACK');}assert.deepEqual(comparable(await read()),comparable(baseline));}
+test('lock plan retains every relation exactly once; only the three pinned provider references use ACCESS SHARE',()=>{
+ const tables=[...new Set([...dataScope(baseline.catalog),...Object.values(controls)])],plan=tableLockPlan(baseline.catalog,tables);
+ assert.deepEqual(plan.map(x=>x.table),tables.sort());assert.deepEqual(plan.filter(x=>x.mode==='ACCESS SHARE').map(x=>x.table),['storage.buckets_vectors','storage.migrations','storage.vector_indexes']);
+ assert.ok(plan.filter(x=>x.mode!=='ACCESS SHARE').every(x=>x.mode==='SHARE ROW EXCLUSIVE'));assert.throws(()=>tableLockPlan(baseline.catalog,[tables[0],tables[0]]),/duplicate lock relation/);
+ for(const mutate of [r=>{r.owner='postgres';},r=>{r.acl=['postgres=r/postgres'];},r=>{r.rls=false;}]){const catalog=structuredClone(baseline.catalog);mutate(catalog.relations.find(r=>r.schema==='storage'&&r.name==='buckets_vectors'));assert.throws(()=>tableLockPlan(catalog,tables),/unreviewed provider/);}
+ assert.deepEqual(tableLockPlan({relations:[]},['storage.unexpected_provider']),[{table:'storage.unexpected_provider',mode:'SHARE ROW EXCLUSIVE'}]);
+});
+test('actual select-only actor cannot take the old provider lock but can take exactly the new read-reference locks',async()=>{
+ await rejectedSQL('BEGIN;SET LOCAL ROLE synthetic_provider_reader;LOCK TABLE storage.buckets_vectors IN SHARE ROW EXCLUSIVE MODE;',/permission denied/);
+ const locks=tableLockPlan(baseline.catalog,['storage.buckets_vectors','storage.migrations','storage.vector_indexes']);
+ await f.h.pg.exec('BEGIN;SET LOCAL ROLE synthetic_provider_reader;'+locks.map(x=>'LOCK TABLE '+relation(x.table)+' IN '+x.mode+' MODE;').join('')+'ROLLBACK;');
+ assert.deepEqual(comparable(await read()),comparable(baseline));
+});
+test('an unreviewed select-only provider relation is never silently assigned the weaker lock',async()=>{
+ const plan=tableLockPlan({relations:[]},['storage.unexpected_provider']);
+ await rejectedSQL('BEGIN;CREATE TABLE storage.unexpected_provider(id integer);ALTER TABLE storage.unexpected_provider OWNER TO supabase_storage_admin;SET LOCAL ROLE synthetic_provider_reader;LOCK TABLE '+relation(plan[0].table)+' IN '+plan[0].mode+' MODE;',/permission denied/);
+});
+test('own provider data mutation is still caught by the unchanged full transaction digest and rolled back',async()=>{
+ await rejectedSQL(generated.rehearsal.replace('-- END IMMUTABLE MIGRATION',"UPDATE storage.migrations SET value='SYNTHETIC unexpected mutation';\n-- END IMMUTABLE MIGRATION"),/existing customer\/system data changed/);
+});
 test('forged reviewed non-target function body is rejected against the actual raw catalog before migration',async()=>{
  const b=structuredClone(baseline),fn=b.catalog.functions.find(x=>x.name==='workspace_team_file_browser_json'&&x.schema==='public');assert.ok(fn);fn.definition+='\n-- SYNTHETIC body drift';
  await rejectedSQL(compile(b,reviewFor(b)).rehearsal,/baseline semantic drift/);

@@ -25,6 +25,19 @@ export function compactFunctionBodies(catalog){
   const {definition,...metadata}=fn;return {...metadata,definitionSHA256:sha(definition)};
  })};
 }
+const providerLockEvidenceSHA256='f480be5b64edb4a83c04797f59b7f2b7b12572d889fed6da6f443c44a1c9c62e';
+const vectorACL=['supabase_storage_admin=arwdDxtm/supabase_storage_admin','service_role=r/supabase_storage_admin','anon=r/supabase_storage_admin','authenticated=r/supabase_storage_admin'];
+const providerReadReferences=new Map([['storage.buckets_vectors',vectorACL],['storage.migrations',null],['storage.vector_indexes',vectorACL]]);
+export function tableLockPlan(catalog,tables){
+ requireThat(new Set(tables).size===tables.length,'duplicate lock relation');
+ return [...tables].sort().map(table=>{
+  if(!providerReadReferences.has(table))return{table,mode:'SHARE ROW EXCLUSIVE'};
+  const rows=catalog.relations.filter(r=>r.schema+'.'+r.name===table),r=rows[0],acl=providerReadReferences.get(table);
+  requireThat(rows.length===1&&r.owner==='supabase_storage_admin'&&r.kind==='r'&&r.rls===true&&r.forceRls===false,'unreviewed provider relation/owner: '+table);
+  requireThat(stable(r.acl===null?null:[...r.acl].sort())===stable(acl===null?null:[...acl].sort()),'unreviewed provider ACL: '+table);
+  return{table,mode:'ACCESS SHARE'};
+ });
+}
 const verifiedBundles=new WeakSet();
 function freeze(value){if(value&&typeof value==='object'){for(const v of Object.values(value))freeze(v);Object.freeze(value);}return value;}
 export function loadBundle(path){const bundle=freeze(Object.fromEntries(Object.entries(trusted).map(([name,hash])=>{const raw=readFileSync(resolve(path,name));requireThat(sha(raw)===hash,'trusted candidate artifact changed: '+name);return[name,JSON.parse(raw)];})));verifiedBundles.add(bundle);return bundle;}
@@ -98,6 +111,9 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  const preControls=structuredClone(b.controls);preControls.guardedTables.push({schema_name:'public',table_name:'workspace_team_browser_collaboration_members',fields:['user_id']},{schema_name:'public',table_name:'workspace_team_browser_collaboration_operations',fields:['actor']});
  const json=v=>quote(JSON.stringify(v))+'::jsonb';
  const snapshot=snapshotSQL(scope,{...b,historyPresent:b.history.present}),lockTables=[...new Set([...scope,...Object.values(controls),...(b.history.present?['supabase_migrations.schema_migrations']:[])])].sort();
+ const locks=tableLockPlan(b.catalog,lockTables),lockGroups=[];
+ for(const lock of locks){const last=lockGroups.at(-1);if(last?.mode===lock.mode)last.tables.push(lock.table);else lockGroups.push({mode:lock.mode,tables:[lock.table]});}
+ const lockSQL=lockGroups.map(group=>'LOCK TABLE '+group.tables.map(relation).join(',')+' IN '+group.mode+' MODE;').join('\n ');
  const inner=migration.replace(/^BEGIN;$/m,'').replace(/^COMMIT;$/m,'');requireThat((migration.match(/^BEGIN;$/gm)||[]).length===1&&(migration.match(/^COMMIT;$/gm)||[]).length===1,'unexpected migration transaction structure');
  const historyRow={version:migrationVersion,statements:[migration],name:migrationName};
  const check=(condition,message)=>`PERFORM pg_temp.cg_assert(${condition},${quote(message)});`;
@@ -122,7 +138,7 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  SET LOCAL standard_conforming_strings=on;
  SET LOCAL search_path=public,pg_catalog,pg_temp;
  SET LOCAL lock_timeout='5s'; SET LOCAL statement_timeout='60s'; SET LOCAL idle_in_transaction_session_timeout='60s';
- LOCK TABLE ${lockTables.map(relation).join(',')} IN SHARE ROW EXCLUSIVE MODE;
+ ${lockSQL}
  CREATE FUNCTION pg_temp.cg_assert(ok boolean,message text) RETURNS void LANGUAGE plpgsql AS $cg$ BEGIN IF ok IS DISTINCT FROM true THEN RAISE EXCEPTION '%',message;END IF;END $cg$;
  CREATE FUNCTION pg_temp.cg_norm(v jsonb) RETURNS jsonb LANGUAGE sql IMMUTABLE AS $cg$ SELECT jsonb_object_agg(k,(SELECT coalesce(jsonb_agg(x ORDER BY x::text COLLATE "C"),'[]') FROM jsonb_array_elements(CASE WHEN jsonb_typeof(value)='array' THEN value ELSE '[]'::jsonb END) x)) FROM jsonb_each(v-'exportedAt') q(k,value) $cg$;
  CREATE FUNCTION pg_temp.cg_function_bodies(v jsonb) RETURNS jsonb LANGUAGE plpgsql IMMUTABLE AS $cg$
@@ -191,7 +207,7 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  END $cg$;
  SELECT jsonb_build_object('format','cg-project-release-receipt-v1','sourceCommit',${quote(review.sourceCommit)},'migrationSHA256',${quote(migrationSHA)},'baselineSHA256',${quote(review.baselineSHA256)},'reviewSHA256',${quote(reviewSHA256)},'environment',${quote(b.environment)},'projectRef',${quote(b.projectRef)},'semanticChecksPassed',true,'oldIdentitiesPreserved',true,'dataPreserved',true,'migrationRegistry',${quote(b.history.present?'existing-registry-exact-version':'preserved-absent')},'active',(value->'readiness'->'active'),'closure',(value->'readiness'->'closure'),'fingerprints',value->'fingerprints','baselineCatalogStableJSONSHA256',${quote(review.baselineCatalogStableJSONSHA256)},'finalCatalogPostgresJSONBSHA256',encode(sha256(convert_to(pg_temp.cg_norm(value->'catalog')::text,'UTF8')),'hex')) receipt FROM cg_final;
  `;
- return {rehearsal:body+'ROLLBACK;\n',apply:body+'COMMIT;\n',manifest:{sourceCommit:review.sourceCommit,baselineSHA256:review.baselineSHA256,reviewSHA256,migrationSHA256:migrationSHA,environment:b.environment,projectRef:b.projectRef,dataTables:scope.length,lockedTables:lockTables.length,migrationRegistry:b.history.present?'existing-registry-exact-version':'preserved-absent',expiresAt:review.expiresAt,executionAuthorized:false}};
+ return {rehearsal:body+'ROLLBACK;\n',apply:body+'COMMIT;\n',manifest:{sourceCommit:review.sourceCommit,baselineSHA256:review.baselineSHA256,reviewSHA256,migrationSHA256:migrationSHA,environment:b.environment,projectRef:b.projectRef,dataTables:scope.length,lockedTables:lockTables.length,providerReadOnlyReferences:locks.filter(x=>x.mode==='ACCESS SHARE').map(x=>x.table),providerLockEvidenceSHA256,migrationRegistry:b.history.present?'existing-registry-exact-version':'preserved-absent',expiresAt:review.expiresAt,executionAuthorized:false}};
 }
 
 function cli(args){
