@@ -4,8 +4,8 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {snapshotSQL,dataScope,controls,quote,relation} from './snapshot.mjs';
-export const migrationSHA='5a21955b9b43c6ff7fab3cb0e43cf58aca44ee963764ffc015021d07ec8b0843';
-const trusted={'contract.safe.json':'a01208789be81c5e2b2a44903f235df805246bad43d31e9046f39a9006141ffe','expected-definitions.private.json':'575c42c62836f2ab65e674020c3d7432a5898fde9321b6764beda51c25e36ae0','expected-semantic-additions.safe.json':'2b989d6d8603dc4e1103feaeabb67954c2887577c53cd004cc8a650e6d932267'};
+export const migrationSHA='62983a36b549484bff8bf8da4a05fe1b2d73a2725113135e442c4e09422e6d58';
+const trusted={'contract.safe.json':'d81271f7b161fb0d1b0f2401b4e354e08ff357d77c26448135d60477c322fba2','expected-definitions.private.json':'457583773b67ec19d84a666ccb8c8a768ac5010f71c44b0e40f19c012fee1ab6','expected-semantic-additions.safe.json':'128482380ed1b06d9d5022243f19e3c6777c6f5a2e3fc81ae42ad34b16bb74e8'};
 export const sha=value=>createHash('sha256').update(value).digest('hex');
 const fail=message=>{throw Error(message);};
 const requireThat=(value,message)=>{if(!value)fail(message);};
@@ -60,7 +60,7 @@ export function postgresAdditions(version,bundle){
  if(major===17)additions.constraints=additions.constraints.filter(c=>!notNull.includes(c));
  return {major,additions,identityDeltas:{...identityDeltas,constraints:major===17?20:36}};
 }
-const migrationVersion='20261210105916',migrationName='workspace_project_collaboration';
+const migrationVersion='20261210142248',migrationName='workspace_project_collaboration_context';
 export function hasHistory(catalog){return catalog.relations.some(r=>r.schema==='supabase_migrations'&&r.name==='schema_migrations');}
 function validateHistory(catalog,history){
  keys(history,['present','rows'],'migration history');requireThat(typeof history.present==='boolean'&&history.present===hasHistory(catalog),'unbound registry presence');
@@ -235,7 +235,7 @@ function cli(args){
   writeFileSync(options['--out'],"-- PREPARED ONLY; later authorized read, no hosted invocation here.\nBEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;\nSET LOCAL search_path=public,pg_catalog,pg_temp;\nSET LOCAL statement_timeout='60s';\n"+snapshotSQL(dataScope(catalog),{...envelope,historyPresent:hasHistory(catalog)})+';\nROLLBACK;\n',{mode:0o600,flag:'wx'});return;
  }
  requireThat(command==='generate','use capture or generate');keys(options,['--baseline','--review','--review-sha256','--bundle','--repo','--out-dir'],'generator arguments');
- const output=generate({baselineRaw:readFileSync(options['--baseline'],'utf8'),reviewRaw:readFileSync(options['--review'],'utf8'),reviewSHA256:options['--review-sha256'],bundle:loadBundle(options['--bundle']),migration:readFileSync(resolve(options['--repo'],'supabase/migrations/20261210105916_workspace_project_collaboration.sql'),'utf8')});
+ const output=generate({baselineRaw:readFileSync(options['--baseline'],'utf8'),reviewRaw:readFileSync(options['--review'],'utf8'),reviewSHA256:options['--review-sha256'],bundle:loadBundle(options['--bundle']),migration:readFileSync(resolve(options['--repo'],'supabase/migrations/20261210142248_workspace_project_collaboration_context.sql'),'utf8')});
  mkdirSync(options['--out-dir'],{recursive:false,mode:0o700});for(const name of ['rehearsal','apply'])writeFileSync(resolve(options['--out-dir'],name+'.sql'),output[name],{mode:0o600,flag:'wx'});
  writeFileSync(resolve(options['--out-dir'],'manifest.safe.json'),JSON.stringify({...output.manifest,rehearsalSHA256:sha(output.rehearsal),applySHA256:sha(output.apply)},null,2)+'\n',{mode:0o600,flag:'wx'});console.log(JSON.stringify({prepared:true,executed:false,outputDirectory:options['--out-dir']}));
 }

@@ -13,7 +13,7 @@ test('only timezone-aware ISO dates are accepted; RFC comments cannot terminate 
 
 test('final timestamp guard rejects comments in all four inputs and preserves both proven SQL pairs byte-for-byte',()=>{
  const directory=process.env.CG_OPERATOR_VERIFIED_OUTPUT,bundle=loadBundle(process.env.CG_OPERATOR_BUNDLE);
- const migration=readFileSync('supabase/migrations/20261210105916_workspace_project_collaboration.sql','utf8');
+ const migration=readFileSync('supabase/migrations/20261210142248_workspace_project_collaboration_context.sql','utf8');
  for(const suffix of ['','registry']){
   const path=resolve(directory,suffix),baselineRaw=readFileSync(resolve(path,'baseline.synthetic.json'),'utf8'),reviewRaw=readFileSync(resolve(path,'review.synthetic.json'),'utf8');
   const review=JSON.parse(reviewRaw),baseline=JSON.parse(baselineRaw),now=Date.parse(review.reviewedAt);
