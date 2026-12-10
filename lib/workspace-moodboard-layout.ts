@@ -9,11 +9,15 @@ export function boardBounds(board:WorkspaceMoodboard,ids?:string[]){
 }
 export function transformBoard(board:WorkspaceMoodboard,ids:string[],patch:(p:WorkspaceBoardPlacement,index:number)=>WorkspaceBoardPlacement){const next=spatialBoard(board);return validateWorkspaceMoodboard({...next,cards:next.cards.map((c,i)=>ids.includes(c.id)&&c.kind!=='connector'&&!c.placement!.locked?{...c,placement:patch(c.placement!,i)}:c)});}
 export function arrangeBoard(board:WorkspaceMoodboard,ids:string[]){let n=0;return transformBoard(board,ids,p=>({...p,x:80+(n%3)*340,y:80+Math.floor(n++/3)*300,width:300,height:260,rotation:0}));}
-export function duplicateBoardCards(board:WorkspaceMoodboard,ids:string[]){
- const next=spatialBoard(board),selected=next.cards.filter(c=>ids.includes(c.id)),map=new Map(selected.map(c=>[c.id,crypto.randomUUID()]));
- const added=selected.filter(c=>c.kind!=='connector'||map.has(c.from)&&map.has(c.to)).map((c,i)=>({...c,id:map.get(c.id)!,...(c.kind==='connector'?{from:map.get(c.from)!,to:map.get(c.to)!}:{placement:{...c.placement!,x:c.placement!.x+32,y:c.placement!.y+32,locked:false,layer:next.cards.length+i}})} as WorkspaceMoodboardCard));
+export function pasteBoardCards(board:WorkspaceMoodboard,source:WorkspaceMoodboard,ids:string[]){
+ const next=spatialBoard(board),from=spatialBoard(source),wanted=new Set(ids.map(id=>id.toLowerCase())),selected=from.cards.filter(c=>wanted.has(c.id.toLowerCase())),map=new Map(selected.map(c=>[c.id.toLowerCase(),crypto.randomUUID()])),groups=new Set(next.groups!.map(g=>g.id.toLowerCase()));
+ const added=selected.filter(c=>c.kind!=='connector'||map.has(c.from.toLowerCase())&&map.has(c.to.toLowerCase())).map((c,i)=>{
+  const item={...c,id:map.get(c.id.toLowerCase())!,...(c.kind==='connector'?{from:map.get(c.from.toLowerCase())!,to:map.get(c.to.toLowerCase())!}:{placement:{...c.placement!,x:c.placement!.x+32,y:c.placement!.y+32,locked:false,layer:next.cards.length+i}})} as WorkspaceMoodboardCard;
+  if(item.groupId&&!groups.has(item.groupId.toLowerCase()))delete item.groupId;return item;
+ });
  return{document:validateWorkspaceMoodboard({...next,cards:[...next.cards,...added]}),ids:added.map(c=>c.id)};
 }
+export function duplicateBoardCards(board:WorkspaceMoodboard,ids:string[]){return pasteBoardCards(board,board,ids);}
 export const templateSections:Record<BoardTemplate,string[]>={film:['look','light','camera','art'],treatment:['brief','story','look'],camera:['camera','light','composition'],scene:['place','characters','action','look'],locations:['candidates','light','access'],casting:['characters','crew','references'],art:['costume','makeup','props','materials'],commercial:['brief','look','rhythm','delivery'],documentary:['research','characters','places','questions'],pitch:['brief','story','look','team'],storyboard:['opening','development','ending']};
 export function applyBoardTemplate(board:WorkspaceMoodboard,template:BoardTemplate,labels:Record<string,string>){
  const base=spatialBoard(board),sections=templateSections[template],bounds=boardBounds(base),offset=base.cards.length?bounds.x+bounds.width+120:60,groups=sections.map((key,i)=>({id:crypto.randomUUID(),title:labels[key],placement:{x:offset+i*720,y:40,width:680,height:680,rotation:0,locked:false,layer:-10}}));
