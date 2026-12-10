@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Indicazione della fonte",
     "boardSourceUrl": "Link alla fonte (facoltativo)",
     "boardSourceHint": "L’indicazione della fonte documenta la provenienza. Non concede il permesso di pubblicare.",
-    "projectSources_crew": "Troupe del progetto",
+    "projectSources_crew": "Pianificazione della troupe",
     "projectSources_location": "Location del progetto",
     "projectSources_marketplace": "Attrezzature e annunci",
     "projectSourcesHint": "Collega profili e annunci esistenti. Gestisci l’originale in un unico posto.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Questo link al progetto è incompleto o non valido. Apri il progetto dalla panoramica.",
     "projectSection_material": "Materiali",
     "projectSection_moodboards": "Moodboard",
-    "projectSection_crew": "Troupe",
+    "projectSection_crew": "Pianificazione della troupe",
     "projectSection_locations": "Location",
     "projectSection_equipment": "Attrezzature e annunci",
     "projectSection_members": "Partecipanti e permessi",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Qui trovi i file e i documenti per le tue riprese.",
     "moreWorkOptions": "Altre sezioni",
     "projectSection_tasks": "Attività",
-    "projectSection_calendar": "Calendario"
+    "projectSection_calendar": "Calendario",
+    "navigationProject": "Progetto",
+    "navigationPlanning": "Pianificazione",
+    "addLocation": "Aggiungi location",
+    "crewPlanningHint": "Organizza la troupe qui. Assegna l’accesso al progetto in «{access}».",
+    "emptyLocations": "Nessuna location ancora prevista. Aggiungi le location e raccogli qui la selezione e gli appunti."
   },
   "WebsiteSync": {
     "title": "Collega sito web",

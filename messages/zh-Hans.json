@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "来源说明",
     "boardSourceUrl": "来源链接（可选）",
     "boardSourceHint": "来源说明用于记录出处，并不代表获得了发布许可。",
-    "projectSources_crew": "项目剧组",
+    "projectSources_crew": "剧组规划",
     "projectSources_location": "项目拍摄地",
     "projectSources_marketplace": "设备与刊登信息",
     "projectSourcesHint": "关联现有档案和刊登信息，在一处维护原始内容。",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "此项目链接不完整或无效，请从总览打开项目。",
     "projectSection_material": "素材",
     "projectSection_moodboards": "情绪板",
-    "projectSection_crew": "剧组",
+    "projectSection_crew": "剧组规划",
     "projectSection_locations": "拍摄地",
     "projectSection_equipment": "设备与刊登信息",
     "projectSection_members": "参与者与权限",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "在这里查找拍摄所需的文件和资料。",
     "moreWorkOptions": "更多功能",
     "projectSection_tasks": "任务",
-    "projectSection_calendar": "日历"
+    "projectSection_calendar": "日历",
+    "navigationProject": "项目",
+    "navigationPlanning": "筹备",
+    "addLocation": "添加拍摄地点",
+    "crewPlanningHint": "在这里规划剧组。在“{access}”中授予工作项目的访问权限。",
+    "emptyLocations": "尚未规划拍摄地点。添加合适的地点，在这里整理候选地点和笔记。"
   },
   "WebsiteSync": {
     "title": "连接网站",

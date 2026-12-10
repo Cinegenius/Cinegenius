@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Uvedení zdroje",
     "boardSourceUrl": "Odkaz na zdroj (nepovinný)",
     "boardSourceHint": "Uvedení zdroje zaznamenává původ. Neuděluje souhlas se zveřejněním.",
-    "projectSources_crew": "Štáb projektu",
+    "projectSources_crew": "Plánování štábu",
     "projectSources_location": "Lokace projektu",
     "projectSources_marketplace": "Technika a nabídky",
     "projectSourcesHint": "Propojte existující profily a nabídky. Originál spravujte na jednom místě.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Tento odkaz na projekt je neúplný nebo neplatný. Otevřete projekt z přehledu.",
     "projectSection_material": "Materiály",
     "projectSection_moodboards": "Moodboardy",
-    "projectSection_crew": "Štáb",
+    "projectSection_crew": "Plánování štábu",
     "projectSection_locations": "Lokace",
     "projectSection_equipment": "Technika a nabídky",
     "projectSection_members": "Lidé a oprávnění",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Zde najdeš soubory a podklady pro své natáčení.",
     "moreWorkOptions": "Další sekce",
     "projectSection_tasks": "Úkoly",
-    "projectSection_calendar": "Kalendář"
+    "projectSection_calendar": "Kalendář",
+    "navigationProject": "Projekt",
+    "navigationPlanning": "Plánování",
+    "addLocation": "Přidat lokaci",
+    "crewPlanningHint": "Zde naplánujte svůj štáb. Přístup k pracovnímu projektu udělíte v části „{access}“.",
+    "emptyLocations": "Zatím nejsou naplánovány žádné lokace. Přidejte vhodné lokace a uchovávejte zde svůj výběr a poznámky."
   },
   "WebsiteSync": {
     "title": "Propojit web",

@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Indicação da fonte",
     "boardSourceUrl": "Ligação à fonte (opcional)",
     "boardSourceHint": "A indicação da fonte documenta a origem. Não concede autorização para publicar.",
-    "projectSources_crew": "Equipa técnica do projeto",
+    "projectSources_crew": "Planeamento da equipa",
     "projectSources_location": "Locais de rodagem do projeto",
     "projectSources_marketplace": "Equipamento e anúncios",
     "projectSourcesHint": "Associe perfis e anúncios existentes. Mantenha o original num único local.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Esta ligação de projeto está incompleta ou é inválida. Abra o projeto a partir da vista geral.",
     "projectSection_material": "Materiais",
     "projectSection_moodboards": "Moodboards",
-    "projectSection_crew": "Equipa técnica",
+    "projectSection_crew": "Planeamento da equipa",
     "projectSection_locations": "Locais de rodagem",
     "projectSection_equipment": "Equipamento e anúncios",
     "projectSection_members": "Participantes e permissões",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Aqui encontras os ficheiros e documentos para as tuas filmagens.",
     "moreWorkOptions": "Mais secções",
     "projectSection_tasks": "Tarefas",
-    "projectSection_calendar": "Calendário"
+    "projectSection_calendar": "Calendário",
+    "navigationProject": "Projeto",
+    "navigationPlanning": "Planeamento",
+    "addLocation": "Adicionar local",
+    "crewPlanningHint": "Planeia aqui a tua equipa. Atribui acesso ao projeto em «{access}».",
+    "emptyLocations": "Ainda não há locais planeados. Adiciona locais e guarda aqui a tua seleção e notas."
   },
   "WebsiteSync": {
     "title": "Ligar website",

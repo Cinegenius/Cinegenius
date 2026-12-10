@@ -1,3 +1,11 @@
+## Klare Projektnavigation · 10. Dezember 2026 · vorbereitet
+
+Markus’ bestätigte Vereinfachung: oben nur Projekte und Werkzeuge; bestehende Teams bei ihren bisherigen Ablagen. Im Projekt zwei Gruppen Projekt und Planung, Crewplanung ausdrücklich getrennt von Beteiligte & Rechte. Projektname einmal, direkte Location-hinzufügen-Aktion, sinnvolle leere Ansicht, Filter erst bei Einträgen und Vergleich ab zwei Auswahlen. Bestehende Originale, private Projekte, Rollen, Teamablagen und genau die drei Pilotkonten erhalten.
+
+15 Fachfälle, 22 Designfälle, 15 lokale Chromium-Bediengruppen, 34 Sprach-/Breitenkonfigurationen und drei reale History-/Entwurfsgruppen bestanden; Überschneidungen nicht addieren. 17 Kataloge und gezieltes ESLint bestanden. Vollständiger lokaler Next-/TypeScript-Bau Exit 0/143.438 Sekunden bei 3660 unveränderten Eingaben. Frühe Selektor-/Ausgabeordnerprobleme und ein mit 143 unterbrochener Sprachlauf separat erhalten; abschließende geteilte Läufe vollständig bestanden. Keine Aussage über echte angemeldete Live-Safari-/Gerätebedienung.
+
+Noch nicht veröffentlicht. Keine neue Migration, Rechte-/Pilot-/Kundendatenänderung oder native Installation. Große Moodboard-Medien-/Feedbackerweiterung separat; PostHog ohne error_tracking:read, täglicher Prüfagent aus. Belege: `/srv/cinegenius/handoffs/20261210-work-navigation/`. Bericht: `docs/test-reports/work-navigation-2026-12-10.md`.
+
 ## Work: private Projekte zuverlässig parallel laden · 10. Dezember 2026 · Serverkorrektur aktiv
 
 Die belegte gegenseitige Blockierung zwischen privaten Projekt-, Datei- und Planungsabfragen ist serverseitig korrigiert: vorhandener Projekthelfer sperrt jetzt wie die Planung zuerst den Teamcontainer. Am 10. Dezember um 23:14:24 Uhr MEZ atomar angewandt, Quellen `fae57434` / integriert `1e06f7dd`. Bestehende private/gemeinsame Projekte, native Teamwurzeln, Rechte und Daten erhalten; 72 tatsächliche parallele lokale RPC-Aufrufe und getrennte PostgreSQL-17-Katalog-/Rücknahmeprüfungen bestanden. Keine neue native Installation oder Änderung des Antwortformats.

@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "出典",
     "boardSourceUrl": "出典リンク（任意）",
     "boardSourceHint": "出典の表記は由来を記録するものであり、公開の許可を与えるものではありません。",
-    "projectSources_crew": "プロジェクトのスタッフ",
+    "projectSources_crew": "クルーの編成",
     "projectSources_location": "プロジェクトのロケ地",
     "projectSources_marketplace": "機材と掲載情報",
     "projectSourcesHint": "既存のプロフィールや掲載情報を関連付けます。元の情報は一か所で管理します。",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "このプロジェクトリンクは不完全か無効です。一覧からプロジェクトを開いてください。",
     "projectSection_material": "資料",
     "projectSection_moodboards": "ムードボード",
-    "projectSection_crew": "スタッフ",
+    "projectSection_crew": "クルーの編成",
     "projectSection_locations": "ロケ地",
     "projectSection_equipment": "機材と掲載情報",
     "projectSection_members": "参加者と権限",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "撮影に必要なファイルと資料をここで確認できます。",
     "moreWorkOptions": "その他の機能",
     "projectSection_tasks": "タスク",
-    "projectSection_calendar": "カレンダー"
+    "projectSection_calendar": "カレンダー",
+    "navigationProject": "プロジェクト",
+    "navigationPlanning": "準備",
+    "addLocation": "ロケ地を追加",
+    "crewPlanningHint": "ここでクルーを編成できます。作業プロジェクトへのアクセス権は「{access}」で設定してください。",
+    "emptyLocations": "ロケ地はまだ登録されていません。候補地を追加して、選定内容やメモをここにまとめましょう。"
   },
   "WebsiteSync": {
     "title": "ウェブサイトを接続",

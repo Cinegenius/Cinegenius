@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "출처 표기",
     "boardSourceUrl": "출처 링크(선택 사항)",
     "boardSourceHint": "출처 표기는 자료의 유래를 기록할 뿐, 공개할 권한을 부여하지 않습니다.",
-    "projectSources_crew": "프로젝트 스태프",
+    "projectSources_crew": "스태프 구성",
     "projectSources_location": "프로젝트 촬영지",
     "projectSources_marketplace": "장비 및 매물",
     "projectSourcesHint": "기존 프로필과 매물을 연결하세요. 원본은 한곳에서 관리합니다.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "이 프로젝트 링크가 불완전하거나 유효하지 않습니다. 개요에서 프로젝트를 여세요.",
     "projectSection_material": "자료",
     "projectSection_moodboards": "무드보드",
-    "projectSection_crew": "스태프",
+    "projectSection_crew": "스태프 구성",
     "projectSection_locations": "촬영지",
     "projectSection_equipment": "장비 및 매물",
     "projectSection_members": "참여자 및 권한",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "촬영에 필요한 파일과 자료를 여기에서 확인하세요.",
     "moreWorkOptions": "다른 기능",
     "projectSection_tasks": "작업",
-    "projectSection_calendar": "캘린더"
+    "projectSection_calendar": "캘린더",
+    "navigationProject": "프로젝트",
+    "navigationPlanning": "계획",
+    "addLocation": "촬영 장소 추가",
+    "crewPlanningHint": "여기에서 스태프를 구성하세요. 작업 프로젝트 접근 권한은 “{access}”에서 부여합니다.",
+    "emptyLocations": "아직 계획된 촬영 장소가 없습니다. 장소를 추가하고 후보 목록과 메모를 여기에 모으세요."
   },
   "WebsiteSync": {
     "title": "웹사이트 연결",

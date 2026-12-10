@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Указание источника",
     "boardSourceUrl": "Ссылка на источник (необязательно)",
     "boardSourceHint": "Указание источника фиксирует происхождение материала. Оно не даёт разрешения на публикацию.",
-    "projectSources_crew": "Съёмочная группа проекта",
+    "projectSources_crew": "Планирование команды",
     "projectSources_location": "Локации проекта",
     "projectSources_marketplace": "Оборудование и объявления",
     "projectSourcesHint": "Связывайте существующие профили и объявления. Обновляйте оригинал в одном месте.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Эта ссылка на проект неполная или недействительная. Откройте проект из обзора.",
     "projectSection_material": "Материалы",
     "projectSection_moodboards": "Мудборды",
-    "projectSection_crew": "Съёмочная группа",
+    "projectSection_crew": "Планирование команды",
     "projectSection_locations": "Локации",
     "projectSection_equipment": "Оборудование и объявления",
     "projectSection_members": "Участники и права",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Здесь находятся файлы и документы для твоих съёмок.",
     "moreWorkOptions": "Другие разделы",
     "projectSection_tasks": "Задачи",
-    "projectSection_calendar": "Календарь"
+    "projectSection_calendar": "Календарь",
+    "navigationProject": "Проект",
+    "navigationPlanning": "Планирование",
+    "addLocation": "Добавить локацию",
+    "crewPlanningHint": "Планируйте съёмочную команду здесь. Доступ к рабочему проекту предоставляется в разделе «{access}».",
+    "emptyLocations": "Локации пока не запланированы. Добавляйте подходящие места и собирайте здесь свой выбор и заметки."
   },
   "WebsiteSync": {
     "title": "Подключить сайт",

@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Crédito de la fuente",
     "boardSourceUrl": "Enlace de la fuente (opcional)",
     "boardSourceHint": "Indicar la fuente documenta el origen. No concede permiso para publicar.",
-    "projectSources_crew": "Equipo técnico del proyecto",
+    "projectSources_crew": "Planificación del equipo",
     "projectSources_location": "Localizaciones del proyecto",
     "projectSources_marketplace": "Equipo y anuncios",
     "projectSourcesHint": "Vincula perfiles y anuncios existentes. Mantén el original en un solo lugar.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Este enlace de proyecto está incompleto o no es válido. Abre el proyecto desde la vista general.",
     "projectSection_material": "Materiales",
     "projectSection_moodboards": "Moodboards",
-    "projectSection_crew": "Equipo técnico",
+    "projectSection_crew": "Planificación del equipo",
     "projectSection_locations": "Localizaciones",
     "projectSection_equipment": "Equipo y anuncios",
     "projectSection_members": "Participantes y permisos",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Aquí encontrarás los archivos y documentos de tu rodaje.",
     "moreWorkOptions": "Más secciones",
     "projectSection_tasks": "Tareas",
-    "projectSection_calendar": "Calendario"
+    "projectSection_calendar": "Calendario",
+    "navigationProject": "Proyecto",
+    "navigationPlanning": "Planificación",
+    "addLocation": "Añadir localización",
+    "crewPlanningHint": "Planifica tu equipo aquí. Concede acceso al proyecto en «{access}».",
+    "emptyLocations": "Todavía no hay localizaciones previstas. Añade localizaciones y reúne aquí tu selección y tus notas."
   },
   "WebsiteSync": {
     "title": "Conectar sitio web",

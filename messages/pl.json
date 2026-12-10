@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Oznaczenie źródła",
     "boardSourceUrl": "Link do źródła (opcjonalnie)",
     "boardSourceHint": "Oznaczenie źródła dokumentuje pochodzenie. Nie stanowi zgody na publikację.",
-    "projectSources_crew": "Ekipa projektu",
+    "projectSources_crew": "Planowanie ekipy",
     "projectSources_location": "Lokacje projektu",
     "projectSources_marketplace": "Sprzęt i ogłoszenia",
     "projectSourcesHint": "Powiąż istniejące profile i ogłoszenia. Zarządzaj oryginałem w jednym miejscu.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Ten link do projektu jest niekompletny lub nieprawidłowy. Otwórz projekt z widoku ogólnego.",
     "projectSection_material": "Materiały",
     "projectSection_moodboards": "Moodboardy",
-    "projectSection_crew": "Ekipa",
+    "projectSection_crew": "Planowanie ekipy",
     "projectSection_locations": "Lokacje",
     "projectSection_equipment": "Sprzęt i ogłoszenia",
     "projectSection_members": "Uczestnicy i uprawnienia",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Tutaj znajdziesz pliki i dokumenty do swoich zdjęć.",
     "moreWorkOptions": "Więcej sekcji",
     "projectSection_tasks": "Zadania",
-    "projectSection_calendar": "Kalendarz"
+    "projectSection_calendar": "Kalendarz",
+    "navigationProject": "Projekt",
+    "navigationPlanning": "Planowanie",
+    "addLocation": "Dodaj lokację",
+    "crewPlanningHint": "Zaplanuj tutaj ekipę. Dostęp do projektu nadajesz w sekcji „{access}”.",
+    "emptyLocations": "Nie zaplanowano jeszcze lokacji. Dodaj lokacje i zbieraj tutaj wybrane miejsca oraz notatki."
   },
   "WebsiteSync": {
     "title": "Połącz stronę",

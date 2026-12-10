@@ -29,7 +29,7 @@ export default function WorkspaceProjectMembers({project,accountId,client,assert
   const canManage=value?.project.capabilities?.canManage===true,canInvite=value?.project.capabilities?.canInvite===true;
   const self=value?.members.find(member=>member.userId===accountId),lastManager=self?.role==='manager'&&value?.members.filter(member=>member.status==='active'&&member.role==='manager').length===1;
   return <div className={styles.dashboard}>
-    <header className={styles.dashboardHeading}><div><span className={styles.eyebrow}>{project.title}</span><h1>{t('projectMembers')}</h1><p>{t('projectMembersHint')}</p></div>{canInvite&&<button type="button" className={styles.primary} disabled={busy} onClick={()=>setInviting(true)}><Plus size={18}/>{t('inviteProjectMember')}</button>}</header>
+    <header className={styles.dashboardHeading}><div><h1>{t('projectMembers')}</h1><p>{t('projectMembersHint')}</p></div>{canInvite&&<button type="button" className={styles.primary} disabled={busy} onClick={()=>setInviting(true)}><Plus size={18}/>{t('inviteProjectMember')}</button>}</header>
     <p className={styles.hint}>{t('workspacePilotInviteHint')}</p>
     {error&&<div role="alert" className={styles.error}>{t(error)}<button type="button" disabled={busy} onClick={reload}>{t('refresh')}</button></div>}
     {busy&&<p role="status">{t('loading')}</p>}

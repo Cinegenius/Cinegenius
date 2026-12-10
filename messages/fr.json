@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Crédit de la source",
     "boardSourceUrl": "Lien de la source (facultatif)",
     "boardSourceHint": "La mention de la source indique la provenance. Elle ne constitue pas une autorisation de publication.",
-    "projectSources_crew": "Équipe technique du projet",
+    "projectSources_crew": "Équipe prévue",
     "projectSources_location": "Lieux de tournage du projet",
     "projectSources_marketplace": "Matériel et annonces",
     "projectSourcesHint": "Liez des profils et annonces existants. Gérez l’original à un seul endroit.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Ce lien de projet est incomplet ou invalide. Ouvrez le projet depuis la vue d’ensemble.",
     "projectSection_material": "Documents",
     "projectSection_moodboards": "Moodboards",
-    "projectSection_crew": "Équipe technique",
+    "projectSection_crew": "Équipe prévue",
     "projectSection_locations": "Lieux de tournage",
     "projectSection_equipment": "Matériel et annonces",
     "projectSection_members": "Participants et droits",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Retrouve ici les fichiers et documents de ton tournage.",
     "moreWorkOptions": "Autres rubriques",
     "projectSection_tasks": "Tâches",
-    "projectSection_calendar": "Calendrier"
+    "projectSection_calendar": "Calendrier",
+    "navigationProject": "Projet",
+    "navigationPlanning": "Préparation",
+    "addLocation": "Ajouter un lieu",
+    "crewPlanningHint": "Préparez votre équipe ici. Accordez l’accès au projet dans « {access} ».",
+    "emptyLocations": "Aucun lieu prévu pour le moment. Ajoutez des lieux et rassemblez ici votre sélection et vos notes."
   },
   "WebsiteSync": {
     "title": "Connecter le site",

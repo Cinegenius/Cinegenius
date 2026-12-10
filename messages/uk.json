@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Зазначення джерела",
     "boardSourceUrl": "Посилання на джерело (необов’язково)",
     "boardSourceHint": "Зазначення джерела документує походження. Воно не надає дозволу на публікацію.",
-    "projectSources_crew": "Знімальна група проєкту",
+    "projectSources_crew": "Планування команди",
     "projectSources_location": "Локації проєкту",
     "projectSources_marketplace": "Обладнання й оголошення",
     "projectSourcesHint": "Пов’язуйте наявні профілі й оголошення. Оригінал оновлюйте в одному місці.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Це посилання на проєкт неповне або недійсне. Відкрийте проєкт з огляду.",
     "projectSection_material": "Матеріали",
     "projectSection_moodboards": "Мудборди",
-    "projectSection_crew": "Знімальна група",
+    "projectSection_crew": "Планування команди",
     "projectSection_locations": "Локації",
     "projectSection_equipment": "Обладнання й оголошення",
     "projectSection_members": "Учасники й права доступу",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Тут розміщені файли й документи для твоїх зйомок.",
     "moreWorkOptions": "Інші розділи",
     "projectSection_tasks": "Завдання",
-    "projectSection_calendar": "Календар"
+    "projectSection_calendar": "Календар",
+    "navigationProject": "Проєкт",
+    "navigationPlanning": "Планування",
+    "addLocation": "Додати локацію",
+    "crewPlanningHint": "Плануйте знімальну команду тут. Доступ до робочого проєкту надається в розділі «{access}».",
+    "emptyLocations": "Локації ще не заплановані. Додавайте відповідні місця та збирайте тут свій вибір і нотатки."
   },
   "WebsiteSync": {
     "title": "Підключити сайт",

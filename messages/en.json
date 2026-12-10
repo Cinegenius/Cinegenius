@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Source credit",
     "boardSourceUrl": "Source link (optional)",
     "boardSourceHint": "A source credit records provenance. It does not grant permission to publish.",
-    "projectSources_crew": "Project crew",
+    "projectSources_crew": "Crew planning",
     "projectSources_location": "Project locations",
     "projectSources_marketplace": "Equipment & listings",
     "projectSourcesHint": "Link existing profiles and listings. Maintain the original in one place.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "This project link is incomplete or invalid. Open the project from the overview.",
     "projectSection_material": "Materials",
     "projectSection_moodboards": "Moodboards",
-    "projectSection_crew": "Crew",
+    "projectSection_crew": "Crew planning",
     "projectSection_locations": "Locations",
     "projectSection_equipment": "Equipment & listings",
     "projectSection_members": "People & permissions",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Find the files and documents for your shoot here.",
     "moreWorkOptions": "More areas",
     "projectSection_tasks": "Tasks",
-    "projectSection_calendar": "Calendar"
+    "projectSection_calendar": "Calendar",
+    "navigationProject": "Project",
+    "navigationPlanning": "Planning",
+    "addLocation": "Add location",
+    "crewPlanningHint": "Plan your crew here. Grant access to this workspace under “{access}”.",
+    "emptyLocations": "No locations planned yet. Add suitable locations and keep your shortlist and notes here."
   },
   "WebsiteSync": {
     "title": "Connect website",

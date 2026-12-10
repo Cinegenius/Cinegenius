@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Bronvermelding",
     "boardSourceUrl": "Bronlink (optioneel)",
     "boardSourceHint": "Een bronvermelding legt de herkomst vast. Ze geeft geen toestemming om te publiceren.",
-    "projectSources_crew": "Crew van het project",
+    "projectSources_crew": "Crewplanning",
     "projectSources_location": "Projectlocaties",
     "projectSources_marketplace": "Apparatuur en advertenties",
     "projectSourcesHint": "Koppel bestaande profielen en advertenties. Beheer het origineel op één plek.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Deze projectlink is onvolledig of ongeldig. Open het project vanuit het overzicht.",
     "projectSection_material": "Materiaal",
     "projectSection_moodboards": "Moodboards",
-    "projectSection_crew": "Crew",
+    "projectSection_crew": "Crewplanning",
     "projectSection_locations": "Locaties",
     "projectSection_equipment": "Apparatuur en advertenties",
     "projectSection_members": "Deelnemers en rechten",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Hier vind je de bestanden en documenten voor je opnames.",
     "moreWorkOptions": "Meer onderdelen",
     "projectSection_tasks": "Taken",
-    "projectSection_calendar": "Kalender"
+    "projectSection_calendar": "Kalender",
+    "navigationProject": "Project",
+    "navigationPlanning": "Planning",
+    "addLocation": "Locatie toevoegen",
+    "crewPlanningHint": "Plan hier je crew. Geef toegang tot het werkproject via ‘{access}’.",
+    "emptyLocations": "Er zijn nog geen locaties gepland. Voeg locaties toe en bewaar hier je selectie en notities."
   },
   "WebsiteSync": {
     "title": "Website verbinden",

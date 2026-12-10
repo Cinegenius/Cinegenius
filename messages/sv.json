@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Källangivelse",
     "boardSourceUrl": "Källänk (valfritt)",
     "boardSourceHint": "En källangivelse dokumenterar ursprunget. Den ger inte tillstånd att publicera.",
-    "projectSources_crew": "Projektets filmteam",
+    "projectSources_crew": "Teamplanering",
     "projectSources_location": "Projektets inspelningsplatser",
     "projectSources_marketplace": "Utrustning och annonser",
     "projectSourcesHint": "Länka befintliga profiler och annonser. Underhåll originalet på ett ställe.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Den här projektlänken är ofullständig eller ogiltig. Öppna projektet från översikten.",
     "projectSection_material": "Material",
     "projectSection_moodboards": "Moodboards",
-    "projectSection_crew": "Filmteam",
+    "projectSection_crew": "Teamplanering",
     "projectSection_locations": "Inspelningsplatser",
     "projectSection_equipment": "Utrustning och annonser",
     "projectSection_members": "Deltagare och behörigheter",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Här hittar du filer och dokument för din inspelning.",
     "moreWorkOptions": "Fler områden",
     "projectSection_tasks": "Uppgifter",
-    "projectSection_calendar": "Kalender"
+    "projectSection_calendar": "Kalender",
+    "navigationProject": "Projekt",
+    "navigationPlanning": "Planering",
+    "addLocation": "Lägg till inspelningsplats",
+    "crewPlanningHint": "Planera ditt filmteam här. Ge åtkomst till arbetsprojektet under ”{access}”.",
+    "emptyLocations": "Inga inspelningsplatser är planerade ännu. Lägg till platser och samla ditt urval och dina anteckningar här."
   },
   "WebsiteSync": {
     "title": "Anslut webbplats",

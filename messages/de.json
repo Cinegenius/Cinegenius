@@ -15759,7 +15759,7 @@
     "boardSourceLabel": "Quellenangabe",
     "boardSourceUrl": "Quellenlink (optional)",
     "boardSourceHint": "Eine Quellenangabe dokumentiert die Herkunft. Sie ist keine Erlaubnis zur Veröffentlichung.",
-    "projectSources_crew": "Crew im Projekt",
+    "projectSources_crew": "Crewplanung",
     "projectSources_location": "Locations im Projekt",
     "projectSources_marketplace": "Equipment & Angebote",
     "projectSourcesHint": "Vorhandene Profile und Angebote verknüpfen. Änderungen am Original bleiben an einer Stelle.",
@@ -15825,7 +15825,7 @@
     "invalidSelection": "Dieser Projektlink ist unvollständig oder ungültig. Öffne das Projekt über die Übersicht.",
     "projectSection_material": "Material",
     "projectSection_moodboards": "Moodboards",
-    "projectSection_crew": "Crew",
+    "projectSection_crew": "Crewplanung",
     "projectSection_locations": "Locations",
     "projectSection_equipment": "Equipment & Angebote",
     "projectSection_members": "Beteiligte & Rechte",
@@ -15835,7 +15835,12 @@
     "projectFilesHint": "Hier findest du die Dateien und Unterlagen für deinen Dreh.",
     "moreWorkOptions": "Weitere Bereiche",
     "projectSection_tasks": "Aufgaben",
-    "projectSection_calendar": "Kalender"
+    "projectSection_calendar": "Kalender",
+    "navigationProject": "Projekt",
+    "navigationPlanning": "Planung",
+    "addLocation": "Location hinzufügen",
+    "crewPlanningHint": "Plane hier deine Crew. Zugriff auf das Arbeitsprojekt vergibst du unter „{access}“.",
+    "emptyLocations": "Noch keine Locations geplant. Füge passende Locations hinzu und sammle hier deine Auswahl und Notizen."
   },
   "WebsiteSync": {
     "title": "Website verbinden",
