@@ -43,6 +43,10 @@
     {
       "path": "/api/cron/apps-cleanup",
       "schedule": "30 3 * * *"
+    },
+    {
+      "path": "/api/cron/school-websites",
+      "schedule": "*/2 * * * *"
     }
   ],
   "git": {

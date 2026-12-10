@@ -1,0 +1,6 @@
+{
+  "title": "Website verbinden",
+  "pushHelp": "Normalerweise prüfen wir alle zwei Minuten. Mit unserem WordPress-Plugin meldet die Website Änderungen direkt. Plugin installieren und die hier erzeugte URL und den Schlüssel dort eintragen.",
+  "invalid": "Verwende eine HTTPS-Seite der im Profil hinterlegten Website.",
+  "token": "Verbindungsschlüssel erstellen"
+}

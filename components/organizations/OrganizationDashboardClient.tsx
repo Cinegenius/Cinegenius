@@ -1,6 +1,7 @@
 "use client";
 
 import CompanyLogo from '@/components/CompanyLogo';
+import WebsiteConnection from '@/components/schools/WebsiteConnection';
 import SchoolPresentation from '@/components/schools/SchoolPresentation';
 import AppDescriptionEditor from '@/components/apps/AppDescriptionEditor';
 import SchoolFields from '@/components/schools/SchoolFields';
@@ -261,6 +262,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
       <summary className="flex min-h-11 cursor-pointer items-center text-gold">{uiText('Apps.formatting.preview')}</summary>
       <div className="mt-4"><SchoolPresentation preview school={organization.schoolDetails} name={organization.name || schoolText('create')} logo={organization.logoUrl} city={organization.city} description={organization.description} website={organization.websiteUrl}/></div>
     </details>}
+    {workspace.organizations.filter(item => item.id === (mode === 'organization' ? organization.id : entry.organizationId)).map(item => <WebsiteConnection key={`${item.id}:${item.website_url}:${item.moderation_status}`} organizationId={item.id} website={item.website_url || ''} approved={item.moderation_status === 'approved'}/>)}
     {(mode === "organization" ? organization.id : entry.organizationId) && <OrganizationAccessPanel key={mode === "organization" ? organization.id : entry.organizationId} organizationId={mode === "organization" ? organization.id : entry.organizationId} onLeave={leaveOrganization} />}
   </main>;
 }

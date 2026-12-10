@@ -1,3 +1,4 @@
+import WebsitePublic from '@/components/schools/WebsitePublic';
 import { TranslatedText } from "@/components/ContentTranslation";
 import Link from "next/link";
 import { db } from "@/lib/db";
@@ -62,6 +63,7 @@ export default async function OrganizationPage({ params, searchParams }: { param
           <p className="whitespace-pre-line break-words text-sm leading-7 text-text-secondary sm:text-base"><TranslatedText kind="organization" id={organization.id} field="description">{organization.description}</TranslatedText></p>
         </section>
       )}
+      <WebsitePublic organizationId={organization.id}/>
       <PublicOrganizationEntries filters={{ ...filters, page: browse.page }} result={browse}>
         <OrganizationNewsCards slug={organization.slug} entries={entries} />
       </PublicOrganizationEntries>

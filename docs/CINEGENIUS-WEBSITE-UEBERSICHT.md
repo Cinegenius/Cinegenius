@@ -1,3 +1,9 @@
+## Schulwebsites und Seminare · 10. Dezember 2026 · vorbereitet, Livegang beauftragt
+
+Selbst bedienbare Websiteverbindung im Organisations-/Schuldashboard: Vorschau, Zustimmung, automatische Seminarkarten unter dem eigenen Profil, Pause/Entfernen und optionales WordPress-Plugin für unmittelbare Änderungsmeldungen. Normaler Abgleich alle zwei Minuten, ohne KI-Aufrufe. Vorhandene Website und aktuelle Organisationsrechte erneut geprüft; manuelle Beiträge separat. Öffentliche APEX-Quelle mit 13 Angeboten gelesen, keine Kundenverbindung aktiviert.
+
+74 abschließende Fachfälle einschließlich 11 echter lokaler Datenbankfälle, 19 Chromium-Konfigurationen über 17 Sprachen, PHP-Prüfungen, 22 Designfälle, ESLint und alle Kataloge bestanden. Vollständiger finaler lokaler Next-/TypeScript-Bau Exit 0/234,848 Sekunden; 3633 unveränderte Eingaben. Tatsächliche Datenbankanwendung, geschützte Veröffentlichung und Liveprüfung stehen noch aus. WordPress-Installation, echte angemeldete Bedienung und physische Geräte separat; keine vollständige Erkennung beliebiger Websites behauptet. Markus hat die APEX-Mail selbst versendet; keine zweite Mail. [Vertrag und Prüfgrenzen](test-reports/school-website-sync-2026-12-10.md). Belege: `/srv/cinegenius/handoffs/20261210-school-website-sync/`.
+
 ## Organisationsverzeichnis: Kategorien und Orte · 10. Dezember 2026 · vorbereitet
 
 `/organizations` erhält Suche sowie feste Kategorien, Länder, Städte und sichtbare Sortierung (alphabetisch/neuste zuerst). Einstieg weltweit, nur Kategorien und Länder mit veröffentlichten Einträgen, Mehrfachthemen ohne doppelte Organisationen. Filter greifen vor der Seitenauswahl und bleiben beim Neuladen und tatsächlichen Zurück vom Profil erhalten. Bestehende Logos, öffentliche Freigaben, Hintergrund und native Listen-/Kartenansicht bleiben erhalten; die native Darstellung ergänzt Kategorie/Sortierung.

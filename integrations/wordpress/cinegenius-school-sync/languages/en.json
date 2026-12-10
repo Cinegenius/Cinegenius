@@ -1,0 +1,6 @@
+{
+  "title": "Connect website",
+  "pushHelp": "We normally check every two minutes. Our WordPress plugin notifies us directly of website changes. Install it and enter the URL and key generated here.",
+  "invalid": "Use an HTTPS page from the website saved in this profile.",
+  "token": "Create connection key"
+}

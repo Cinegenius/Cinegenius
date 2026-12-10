@@ -1,0 +1,6 @@
+{
+  "title": "Anslut webbplats",
+  "pushHelp": "Vi kontrollerar normalt varannan minut. Vårt WordPress-tillägg meddelar ändringar direkt. Installera det och ange URL och nyckel som skapas här.",
+  "invalid": "Använd en HTTPS-sida från webbplatsen som sparats i profilen.",
+  "token": "Skapa anslutningsnyckel"
+}

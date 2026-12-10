@@ -1,0 +1,6 @@
+{
+  "title": "Ligar website",
+  "pushHelp": "Normalmente verificamos a cada dois minutos. O nosso plugin WordPress comunica as alterações diretamente. Instala-o e introduz o URL e a chave gerados aqui.",
+  "invalid": "Usa uma página HTTPS do site guardado neste perfil.",
+  "token": "Criar chave de ligação"
+}

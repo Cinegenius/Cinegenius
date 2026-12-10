@@ -1,0 +1,6 @@
+{
+  "title": "Połącz stronę",
+  "pushHelp": "Zwykle sprawdzamy co dwie minuty. Nasza wtyczka WordPress zgłasza zmiany bezpośrednio. Zainstaluj ją i wprowadź wygenerowany tutaj URL i klucz.",
+  "invalid": "Użyj strony HTTPS z witryny zapisanej w tym profilu.",
+  "token": "Utwórz klucz połączenia"
+}

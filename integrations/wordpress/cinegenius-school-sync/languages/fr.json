@@ -1,0 +1,6 @@
+{
+  "title": "Connecter le site",
+  "pushHelp": "Nous vérifions normalement toutes les deux minutes. Notre extension WordPress signale directement les changements. Installez-la et saisissez l’URL et la clé générées ici.",
+  "invalid": "Utilisez une page HTTPS du site enregistré dans ce profil.",
+  "token": "Créer une clé de connexion"
+}

@@ -1,3 +1,4 @@
+import WebsitePublic from '@/components/schools/WebsitePublic';
 import {notFound, permanentRedirect} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
 import Link from 'next/link';
@@ -23,6 +24,7 @@ export default async function SchoolPage({params, searchParams}: {params: Promis
   const org = result.organization;
   return <main className="min-h-screen"><div className="site-container py-6 pb-28"><Link href="/schools" className="mb-4 inline-flex min-h-11 items-center text-sm text-gold">{t('directory')}</Link>
     <SchoolPresentation school={school} name={org.name} logo={org.logo_url} city={org.city} description={org.description} website={schoolExternalUrl(org.website_url)}/>
+    <WebsitePublic organizationId={org.id}/>
     <section id="school-exchange" className="scroll-mt-28 py-5"><h2 className="mb-4 font-display text-2xl text-text-primary">{t('exchange')}</h2>
       <PublicOrganizationEntries filters={{...filters, page: entries.page}} result={entries}><OrganizationNewsCards slug={org.slug} entries={entries.entries}/></PublicOrganizationEntries>
     </section>

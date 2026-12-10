@@ -1,0 +1,6 @@
+{
+  "title": "Conectar sitio web",
+  "pushHelp": "Normalmente comprobamos cada dos minutos. Nuestro plugin de WordPress comunica los cambios directamente. Instálalo e introduce la URL y la clave generadas aquí.",
+  "invalid": "Utiliza una página HTTPS de la web guardada en este perfil.",
+  "token": "Crear clave de conexión"
+}

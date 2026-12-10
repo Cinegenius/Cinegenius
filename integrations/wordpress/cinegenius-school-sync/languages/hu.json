@@ -1,0 +1,6 @@
+{
+  "title": "Weboldal összekapcsolása",
+  "pushHelp": "Általában kétpercenként ellenőrzünk. WordPress-bővítményünk közvetlenül jelzi a változásokat. Telepítsd, majd add meg az itt létrehozott URL-t és kulcsot.",
+  "invalid": "A profilban mentett weboldal HTTPS-oldalát használd.",
+  "token": "Kapcsolati kulcs létrehozása"
+}

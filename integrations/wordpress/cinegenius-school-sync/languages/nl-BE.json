@@ -1,0 +1,6 @@
+{
+  "title": "Website verbinden",
+  "pushHelp": "We controleren normaal elke twee minuten. Onze WordPress-plugin meldt wijzigingen direct. Installeer de plugin en vul de hier gemaakte URL en sleutel in.",
+  "invalid": "Gebruik een HTTPS-pagina van de website die in dit profiel is opgeslagen.",
+  "token": "Verbindingssleutel maken"
+}

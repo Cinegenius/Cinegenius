@@ -1,0 +1,6 @@
+{
+  "title": "Collega sito web",
+  "pushHelp": "Di norma controlliamo ogni due minuti. Il nostro plugin WordPress segnala direttamente le modifiche. Installalo e inserisci l’URL e la chiave generati qui.",
+  "invalid": "Usa una pagina HTTPS del sito salvato in questo profilo.",
+  "token": "Crea chiave di collegamento"
+}

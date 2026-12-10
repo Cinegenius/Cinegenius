@@ -1,0 +1,6 @@
+{
+  "title": "Propojit web",
+  "pushHelp": "Obvykle kontrolujeme každé dvě minuty. Náš plugin WordPress hlásí změny přímo. Nainstalujte jej a zadejte zde vytvořenou URL a klíč.",
+  "invalid": "Použijte HTTPS stránku webu uloženého v tomto profilu.",
+  "token": "Vytvořit klíč propojení"
+}
