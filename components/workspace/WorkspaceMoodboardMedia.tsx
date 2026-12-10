@@ -1,0 +1,19 @@
+"use client";
+import {useEffect,useRef,useState} from 'react';
+import {useTranslations} from 'next-intl';
+import {Play} from 'lucide-react';
+import {clipSeconds} from '@/lib/workspace-moodboard-workflow';
+import type {WorkspaceMoodboardMedia as MediaCard} from '@/lib/browser-workspace-moodboard';
+import s from './WorkspaceMoodboardWorkflow.module.css';
+import WorkspaceMoodboardDialog from './WorkspaceMoodboardDialog';
+/** Playback is an explicit fresh, hash-verified private read. Object URLs are
+ * revoked on hide/unmount; a later playback requests current permission again. */
+export default function WorkspaceMoodboardMedia({card,onRead,assertCurrent,zoom=1}:{zoom?:number;card:MediaCard;onRead?:(id:string)=>Promise<{bytes:Uint8Array;mime:string}>;assertCurrent:()=>void}){
+ const t=useTranslations('MoodboardWorkflow'),[url,setUrl]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(false),[duration,setDuration]=useState<number|null>(null);const resource=useRef(''),epoch=useRef(0),player=useRef<HTMLMediaElement|null>(null);
+ function invalidate(){epoch.current++;}
+ useEffect(()=>{const clear=()=>{epoch.current++;player.current?.pause();if(resource.current)URL.revokeObjectURL(resource.current);resource.current='';setUrl('');setBusy(false);};const hide=()=>{if(document.visibilityState==='hidden')clear();};document.addEventListener('visibilitychange',hide);return()=>{invalidate();player.current?.pause();if(resource.current)URL.revokeObjectURL(resource.current);resource.current='';document.removeEventListener('visibilitychange',hide);};},[card.assetId]);
+ async function load(){if(!onRead||busy)return;const turn=++epoch.current;setBusy(true);setError(false);try{assertCurrent();const data=await onRead(card.assetId);assertCurrent();if(turn!==epoch.current){data.bytes.fill(0);return;}if(card.kind==='video'?!['video/mp4','video/webm'].includes(data.mime):!['audio/mpeg','audio/wav'].includes(data.mime))throw Error();const source=URL.createObjectURL(new Blob([new Uint8Array(data.bytes)],{type:data.mime}));data.bytes.fill(0);if(resource.current)URL.revokeObjectURL(resource.current);resource.current=source;setUrl(source);}catch{if(turn===epoch.current)setError(true);}finally{if(turn===epoch.current)setBusy(false);}}
+ const props={controls:true,preload:'metadata',onLoadedMetadata:(e:React.SyntheticEvent<HTMLMediaElement>)=>{const media=e.currentTarget;setDuration(Number.isFinite(media.duration)?media.duration:null);media.currentTime=Math.min(card.start,Number.isFinite(media.duration)?media.duration:card.start);},onTimeUpdate:(e:React.SyntheticEvent<HTMLMediaElement>)=>{if(card.end!==null&&e.currentTarget.currentTime>=card.end){e.currentTarget.pause();e.currentTarget.currentTime=card.start;}},onError:()=>{setError(true);if(resource.current)URL.revokeObjectURL(resource.current);resource.current='';setUrl('');},src:url,ref:(node:HTMLMediaElement|null)=>{player.current=node;}};
+ function close(){invalidate();player.current?.pause();if(resource.current)URL.revokeObjectURL(resource.current);resource.current='';setUrl('');setBusy(false);}
+ return <div className={s.media}>{url&&<WorkspaceMoodboardDialog title={card.caption||t(card.kind)} onClose={close}><div className={s.player}>{card.kind==='video'?<video {...props} playsInline/>:<audio {...props}/>}</div></WorkspaceMoodboardDialog>}{zoom<.4?<span>{t('zoomMedia')}</span>:<button data-board-interactive style={{minHeight:44/zoom,minWidth:44/zoom}} disabled={busy||!onRead} onClick={()=>void load()}><Play size={24}/>{t(busy?'loading':card.kind==='video'?'loadVideo':'loadAudio')}</button>}<p>{card.caption||t(card.kind==='video'?'video':'audio')}</p><small>{clipSeconds(card.start)}{card.end!==null?' – '+clipSeconds(card.end):duration!==null?' / '+clipSeconds(duration):''}</small>{duration!==null&&card.start>=duration&&<p role="status">{t('clipOutside')}</p>}{error&&<p role="alert">{t('mediaFailed')}</p>}</div>;
+}

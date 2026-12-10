@@ -21,3 +21,5 @@
 .studio[data-expanded=true] .canvas{height:calc(100dvh - 210px)}.studio[data-expanded=true] .inspector{max-height:calc(100dvh - 210px)}
 .fullscreenToggle{flex-shrink:0}
 @media(max-width:760px){.header .actions{flex-wrap:wrap}.fullscreenToggle span{display:none}.studio[data-expanded=true] .canvas{height:65dvh}}
+
+.canvasArea[data-preview=true] .canvasBottom>span{display:none}.canvasArea[data-preview=true] .canvasBottom{justify-content:flex-end}

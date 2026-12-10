@@ -1,0 +1,12 @@
+"use client";
+import {useEffect,useId,useRef,useState,type PointerEvent} from 'react';
+import {useTranslations} from 'next-intl';
+import type {WorkspaceBoardAnnotation} from '@/lib/browser-workspace-moodboard';
+import s from './WorkspaceMoodboardWorkflow.module.css';
+export default function WorkspaceMoodboardAnnotations({marks,tool,onAdd,onGesture}:{onGesture?:(active:boolean)=>void;marks:WorkspaceBoardAnnotation[];tool?:'arrow'|'circle';onAdd?:(mark:WorkspaceBoardAnnotation)=>void}){
+ const t=useTranslations('MoodboardWorkflow'),marker=useId().replaceAll(':',''),root=useRef<SVGSVGElement>(null),start=useRef<{x:number;y:number;pointer:number}|null>(null),[draft,setDraft]=useState<WorkspaceBoardAnnotation|null>(null);
+ useEffect(()=>()=>onGesture?.(false),[onGesture]);
+ function point(e:PointerEvent){const matrix=root.current!.getScreenCTM();if(!matrix)return{x:0,y:0};const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());return{x:Math.max(0,Math.min(100,p.x)),y:Math.max(0,Math.min(100,p.y))};}
+ function end(e:PointerEvent,cancel=false){const initial=start.current;start.current=null;onGesture?.(false);if(initial&&!cancel&&tool){const p=point(e);if(Math.hypot(p.x-initial.x,p.y-initial.y)>2)onAdd?.({id:crypto.randomUUID(),kind:tool,x:initial.x,y:initial.y,x2:p.x,y2:p.y,color:'#C8F42A'});}setDraft(null);}
+ return <svg ref={root} className={s.annotations} viewBox="0 0 100 100" preserveAspectRatio="none" data-board-interactive={tool?'true':undefined} style={{pointerEvents:tool?'auto':'none',touchAction:tool?'none':undefined}} role="img" aria-label={t('annotations')} onPointerDown={e=>{if(!tool)return;e.stopPropagation();e.currentTarget.setPointerCapture(e.pointerId);start.current={...point(e),pointer:e.pointerId};onGesture?.(true);}} onPointerMove={e=>{if(start.current&&tool){const p=point(e);setDraft({id:'draft',kind:tool,x:start.current.x,y:start.current.y,x2:p.x,y2:p.y,color:'#C8F42A'});}}} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>end(e,true)}><defs><marker id={marker} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#C8F42A"/></marker></defs>{[...marks,...(draft?[draft]:[])].map(a=>a.kind==='arrow'?<line key={a.id} x1={a.x} y1={a.y} x2={a.x2} y2={a.y2} stroke={a.color} strokeWidth=".7" markerEnd={`url(#${marker})`}/>:<ellipse key={a.id} cx={(a.x+a.x2)/2} cy={(a.y+a.y2)/2} rx={Math.abs(a.x-a.x2)/2} ry={Math.abs(a.y-a.y2)/2} fill="none" stroke={a.color} strokeWidth=".7"/>)}</svg>;
+}

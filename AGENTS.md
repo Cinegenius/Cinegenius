@@ -1,3 +1,9 @@
+## Moodboard-Workflow · 10. Dezember 2026 · lokaler Integrationsstand
+
+Mehrfachimport mit Screenshot-Paste und bestehender Projektmedien-Sammelansicht, Referenzzweck, direkte Textbearbeitung, private Audio-/Videokarten, Bildmarkierungen, gemeinsame Feedbacknotizen, A/B-Vergleich und Inhaltsauswahl für Präsentation/Export. v4 bleibt strikt, v1–v3 verlustfrei. Bestehende Pilotkonten und Rechte erhalten; Feedback hat keine importierbare Autorenbehauptung und keinen eigenen Kommentarservice. WEBs Planung aus a549465b/fccadda5 ist integriert; deren Veröffentlichung bleibt getrennt von diesem Moodboardausbau. Lokale Media-Migration 20261210221915 nicht gehostet angewendet. Keine Moodboard-Veröffentlichung aus einem lokalen Bau ableiten.
+
+[Funktions- und Medienvertrag](docs/workspace-moodboard-workflow.md), [Prüfbericht](docs/test-reports/moodboard-workflow-2026-12-10.md). Finaler Commit und unveränderte Baueingaben stehen im separaten Handoff; angemeldete Produktion, Safari und physische Geräte gesondert.
+
 ## Klare Projektnavigation · 10. Dezember 2026 · veröffentlicht
 
 Markus’ bestätigte Vereinfachung: oben nur Projekte und Werkzeuge; bestehende Teams bei ihren bisherigen Ablagen. Im Projekt zwei Gruppen Projekt und Planung, Crewplanung ausdrücklich getrennt von Beteiligte & Rechte. Projektname einmal, direkte Location-hinzufügen-Aktion, sinnvolle leere Ansicht, Filter erst bei Einträgen und Vergleich ab zwei Auswahlen. Bestehende Originale, private Projekte, Rollen, Teamablagen und genau die drei Pilotkonten erhalten.

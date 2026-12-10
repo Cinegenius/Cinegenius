@@ -1,3 +1,4 @@
+import {validMoodboardMedia} from './workspace-moodboard-media-content';
 import sharp from 'sharp';
 import {inflateRawSync} from 'node:zlib';
 import {TEAM_FILE_MAX_BYTES,teamFileType} from './work-team-files';
@@ -82,6 +83,7 @@ export async function validateTeamFileContent(bytes:Buffer,name:string,mime:stri
   if(metadata.format!==wanted||(metadata.pages??1)!==1)throw new Error('invalid');
   await image.stats();return;
  }
+ if(['video/mp4','video/webm','audio/mpeg','audio/wav'].includes(mime)&&validMoodboardMedia(bytes,mime))return;
  if(mime==='application/pdf'&&bytes.subarray(0,5).toString('ascii')==='%PDF-')return;
  if(mime==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'&&office(bytes,'word/document.xml','application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml'))return;
  if(mime==='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'&&office(bytes,'xl/workbook.xml','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml'))return;

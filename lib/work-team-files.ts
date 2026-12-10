@@ -7,6 +7,7 @@ export const TEAM_FILE_COMMIT_SECONDS = 15 * 60;
 export const TEAM_FILE_STORAGE_TOKEN_SECONDS = 2 * 60 * 60;
 export const TEAM_FILE_SYSTEM_KEYS = ['dispos','schedules','screenplays','locations','plans','crew','cast','appointments','safety'] as const;
 export const TEAM_FILE_TYPES = {
+ mp4:'video/mp4',webm:'video/webm',mp3:'audio/mpeg',wav:'audio/wav',
  pdf:'application/pdf',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',
  txt:'text/plain',csv:'text/csv',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
  xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

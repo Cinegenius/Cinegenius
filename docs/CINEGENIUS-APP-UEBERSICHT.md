@@ -1,3 +1,7 @@
+## Moodboard-Workflow · lokaler Webausbau
+
+Neues Browserformat v4 mit privaten AV-Karten, Bildmarkierungen und gemeinsamen Feedbacknotizen; FileIDs, Quelle und bestehende Konto-/Dateilebensdauer bleiben erhalten. Native v4-Bedienung und Code-Rollback nach ersten v4-Dateien gesondert abstimmen. Kein neuer Kommentar-/Gastdienst. Übergabe und Prüfgrenzen siehe workspace-moodboard-workflow.md. Der neue Scroll-/Vollbild-Hotfix von WEB bleibt vollständig erhalten.
+
 ## Klare Projektnavigation · 10. Dezember 2026 · veröffentlicht
 
 Markus’ bestätigte Vereinfachung: oben nur Projekte und Werkzeuge; bestehende Teams bei ihren bisherigen Ablagen. Im Projekt zwei Gruppen Projekt und Planung, Crewplanung ausdrücklich getrennt von Beteiligte & Rechte. Projektname einmal, direkte Location-hinzufügen-Aktion, sinnvolle leere Ansicht, Filter erst bei Einträgen und Vergleich ab zwei Auswahlen. Bestehende Originale, private Projekte, Rollen, Teamablagen und genau die drei Pilotkonten erhalten.

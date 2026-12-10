@@ -40,7 +40,7 @@ export async function browserLibraryTransfer(c:TeamFileCaller,project:string,act
   if(state.libraryKind==='moodboard'){
    let board;try{board=decodeWorkspaceMoodboard(bytes);}catch{return invalid();}
    if(pending.name!==board.id.toLowerCase()+'.cgmood.txt')return invalid();
-   return{verifiedDocumentId:board.id.toLowerCase(),verifiedTitle:board.title,verifiedAssets:workspaceMoodboardAssetIds(board)};
+   return{verifiedDocumentId:board.id.toLowerCase(),verifiedTitle:board.title,verifiedAssets:workspaceMoodboardAssetIds(board),verifiedVideoAssets:[...new Set(board.cards.flatMap(c=>c.kind==='video'?[c.assetId.toLowerCase()]:[]))].sort(),verifiedAudioAssets:[...new Set(board.cards.flatMap(c=>c.kind==='audio'?[c.assetId.toLowerCase()]:[]))].sort()};
   }
   return{};
  }});

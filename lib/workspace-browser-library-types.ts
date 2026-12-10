@@ -21,6 +21,7 @@ export type WorkspaceBrowserLibraryClient = {
  assertReceiptCurrent(receipt:WorkspaceMoodboardReceipt):Promise<void>;
  uploadFile(project:WorkspaceBrowserProject,folder:WorkspaceLibraryFolder,file:File,options?:{resume?:boolean}):Promise<WorkspaceLibraryFile>;
  uploadImage(project:WorkspaceBrowserProject,folder:WorkspaceLibraryFolder,file:File,options?:{resume?:boolean}):Promise<WorkspaceLibraryFile>;
+ readMedia(project:WorkspaceBrowserProject,id:string):Promise<{bytes:Uint8Array;name:string;mime:string}>;
  downloadFile(project:WorkspaceBrowserProject,file:WorkspaceLibraryFile):Promise<{bytes:Uint8Array;name:string;mime:string}>;
  imageSource(project:WorkspaceBrowserProject,assetId:string):string;
  previewDelete(project:WorkspaceBrowserProject,file:WorkspaceLibraryFile):Promise<WorkspaceBrowserDeletePreview>;

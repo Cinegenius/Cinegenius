@@ -1,0 +1,20 @@
+"use client";
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useTranslations} from 'next-intl';
+import {FileAudio,Film,Check} from 'lucide-react';
+import WorkspaceMoodboardDialog from './WorkspaceMoodboardDialog';
+import MediaImage from '@/components/MediaImage';
+import type {WorkspaceLibraryFile,WorkspaceLibraryListing} from '@/lib/workspace-browser-library-types';
+import {moodboardMediaKind} from '@/lib/workspace-moodboard-workflow';
+import s from './WorkspaceMoodboardWorkflow.module.css';
+export default function WorkspaceMoodboardLibrary({onList,imageSource,assertCurrent,used,onSelect,onClose}:{onList:(options:{cursor?:string;search?:string})=>Promise<WorkspaceLibraryListing>;imageSource:(id:string)=>string;assertCurrent:()=>void;used:string[];onSelect:(files:WorkspaceLibraryFile[])=>void;onClose:()=>void}){
+ const t=useTranslations('MoodboardWorkflow'),[files,setFiles]=useState<WorkspaceLibraryFile[]>([]),[chosen,setChosen]=useState<Map<string,WorkspaceLibraryFile>>(new Map()),[cursor,setCursor]=useState<string|null>(null),[search,setSearch]=useState(''),[query,setQuery]=useState(''),[unused,setUnused]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(false);const epoch=useRef(0),load=useRef(onList);useLayoutEffect(()=>{load.current=onList;},[onList]);
+ async function fetchPage(next?:string,q=query){const turn=++epoch.current;setBusy(true);setError(false);try{assertCurrent();const page=await load.current({cursor:next,search:q||undefined});assertCurrent();if(turn!==epoch.current)return;setFiles(rows=>next?[...rows,...page.files.filter(f=>!rows.some(r=>r.id===f.id))]:page.files);setCursor(page.nextCursor);}catch{if(turn===epoch.current){setError(true);setFiles([]);setChosen(new Map());}}finally{if(turn===epoch.current)setBusy(false);}}
+ function invalidate(){epoch.current++;}
+ useEffect(()=>{const tick=requestAnimationFrame(()=>void fetchPage());const hide=()=>{if(document.visibilityState==='hidden')onClose();};document.addEventListener('visibilitychange',hide);return()=>{cancelAnimationFrame(tick);invalidate();document.removeEventListener('visibilitychange',hide);};
+ // Initial request uses current callback refs; all subsequent requests are explicit.
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[]);
+ const visible=files.filter(f=>moodboardMediaKind(f.mime)&&(!unused||!used.includes(f.id.toLowerCase())));
+ return <WorkspaceMoodboardDialog title={t('library')} onClose={onClose}><div className={s.library}><header><p>{t('libraryHint')}</p></header><form onSubmit={e=>{e.preventDefault();setQuery(search);void fetchPage(undefined,search);}}><label>{t('search')}<input value={search} maxLength={100} onChange={e=>setSearch(e.target.value)}/></label><button disabled={busy}>{t('search')}</button></form><label className={s.check}><input type="checkbox" checked={unused} onChange={e=>setUnused(e.target.checked)}/>{t('unused')}</label>{error&&<p role="alert">{t('loadFailed')} <button onClick={()=>void fetchPage()}>{t('retry')}</button></p>}<div className={s.libraryGrid}>{visible.map(f=><button key={f.id} aria-pressed={chosen.has(f.id)} onClick={()=>setChosen(previous=>{const next=new Map(previous);if(next.has(f.id))next.delete(f.id);else next.set(f.id,f);return next;})}>{f.kind==='image'?<MediaImage src={imageSource(f.id)} alt="" unoptimized width={240} height={160}/>:f.mime.startsWith('video/')?<Film size={36}/>:<FileAudio size={36}/>}<span>{/^[a-f0-9]{64}\./i.test(f.title)?t('image'):f.title}</span>{chosen.has(f.id)&&<Check size={18}/>}</button>)}</div>{!busy&&!error&&!visible.length&&<p>{t('emptyLibrary')}</p>}{busy&&<p role="status">{t('loading')}</p>}{cursor&&<button disabled={busy} onClick={()=>void fetchPage(cursor)}>{t('loadMore')}</button>}<footer><span>{t('selected',{count:chosen.size})}</span><button disabled={!chosen.size||busy||error} onClick={()=>{assertCurrent();onSelect([...chosen.values()]);}}>{t('addSelected')}</button></footer></div></WorkspaceMoodboardDialog>;
+}
