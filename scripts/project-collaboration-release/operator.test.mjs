@@ -3,8 +3,9 @@ import test,{before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {createWorkspaceBrowserFixture} from '../../lib/test-support/workspace-browser-fixture.mjs';
-import {generate,loadBundle,sha,semanticSHA,migrationSHA,normalizedGroups} from './operator.mjs';
+import {generate,loadBundle,sha,semanticSHA,migrationSHA,normalizedGroups,compactFunctionBodies} from './operator.mjs';
 import {snapshotSQL,dataScope,quote} from './snapshot.mjs';
 const out=process.env.CG_OPERATOR_EVIDENCE_DIR,bundleDir=process.env.CG_OPERATOR_BUNDLE;
 let f,bundle,baseline,baselineRaw,review,reviewRaw,generated,query,migration;
@@ -40,11 +41,53 @@ test('source mutation and stale independent review fail closed',()=>{
  const r=structuredClone(review);r.expiresAt=new Date(Date.now()-1).toISOString();assert.throws(()=>compile(baseline,r),/stale or invalid/);
 });
 test('rehearsal and apply are byte-identical except final transaction disposition',()=>{assert.equal(generated.rehearsal.slice(0,-'ROLLBACK;\n'.length),generated.apply.slice(0,-'COMMIT;\n'.length));assert.ok(generated.apply.indexOf('complete semantic catalog mismatch')<generated.apply.indexOf('INSERT INTO account_erasure_private.schema_review'));});
+test('compact expectations hash every raw function body once and preserve all other metadata without mutating originals',()=>{
+ const before=JSON.stringify(baseline.catalog),compact=compactFunctionBodies(baseline.catalog);
+ assert.equal(JSON.stringify(baseline.catalog),before);assert.equal(compact.functions.length,baseline.catalog.functions.length);
+ for(let i=0;i<compact.functions.length;i++){const {definition,...metadata}=baseline.catalog.functions[i];assert.deepEqual(compact.functions[i],{...metadata,definitionSHA256:sha(definition)});}
+ for(const key of Object.keys(baseline.catalog).filter(k=>k!=='functions'))assert.deepEqual(compact[key],baseline.catalog[key]);
+ for(const definition of [null,123,undefined])assert.throws(()=>compactFunctionBodies({functions:[{definition}]}),/raw function definition/);
+ assert.throws(()=>compactFunctionBodies(compact),/already compact/);
+});
+test('Postgres and JavaScript bind identical UTF-8 function bytes including Unicode, quotes, escapes and CRLF',async()=>{
+ const functions=["CREATE FUNCTION synth() RETURNS text AS $$ Grüße 東京 🎬 e\u0301 ' \\\n$$ LANGUAGE sql;","line1\r\nline2\n",'a'.repeat(100000)].map((definition,i)=>({schema:'public',name:'synthetic_'+i,definition,acl:['postgres=X/postgres'],config:null}));
+ const catalog={functions,other:[{retain:'all metadata'}]};
+ try{await f.h.pg.exec(generated.rehearsal.slice(0,generated.rehearsal.indexOf('-- BEGIN IMMUTABLE MIGRATION')));const result=await f.h.value('SELECT pg_temp.cg_function_bodies('+quote(JSON.stringify(catalog))+'::jsonb) v');assert.deepEqual(result,compactFunctionBodies(catalog));}
+ finally{await f.h.pg.exec('ROLLBACK');}
+ assert.deepEqual(comparable(await read()),comparable(baseline));
+});
+test('Postgres refuses already compact function expectations instead of silently double hashing',async()=>{
+ const catalog=compactFunctionBodies({functions:[{definition:'SYNTHETIC raw definition'}]});
+ try{await f.h.pg.exec(generated.rehearsal.slice(0,generated.rehearsal.indexOf('-- BEGIN IMMUTABLE MIGRATION')));await assert.rejects(()=>f.h.rows('SELECT pg_temp.cg_function_bodies('+quote(JSON.stringify(catalog))+'::jsonb)'),/already compact/);}
+ finally{await f.h.pg.exec('ROLLBACK');}
+ assert.deepEqual(comparable(await read()),comparable(baseline));
+});
+test('reconstructed complete expectation equals the independently frozen predecessor model in every group and field',async()=>{
+ const predecessor=await import(pathToFileURL(resolve(bundleDir,'operator/frozen-cf1db5d7/sources/scripts/project-collaboration-release/operator.mjs')));
+ const original=predecessor.generate({baselineRaw,reviewRaw,reviewSHA256:sha(reviewRaw),bundle:predecessor.loadBundle(bundleDir),migration,now:Date.parse(review.reviewedAt)}).rehearsal;
+ const startMarker='CREATE TEMP TABLE cg_expected_catalog(value jsonb) ON COMMIT DROP; INSERT INTO cg_expected_catalog VALUES(',endMarker=');\n CREATE TEMP TABLE cg_expected_controls';
+ const start=original.indexOf(startMarker)+startMarker.length,end=original.indexOf(endMarker,start);assert.ok(start>=startMarker.length&&end>start);
+ const expectedLiteral=original.slice(start,end);assert.ok(expectedLiteral.startsWith("E'")&&expectedLiteral.endsWith('::jsonb'));
+ try{await f.h.pg.exec(generated.rehearsal.slice(0,generated.rehearsal.indexOf('-- BEGIN IMMUTABLE MIGRATION')));
+  const originalExpected=await f.h.value('SELECT pg_temp.cg_function_bodies('+expectedLiteral+') v'),reconstructed=await f.h.value('SELECT value v FROM cg_expected_catalog');
+  assert.deepEqual(reconstructed,originalExpected);
+ }finally{await f.h.pg.exec('ROLLBACK');}
+ assert.deepEqual(comparable(await read()),comparable(baseline));
+});
 test('full generated rehearsal passes, then the whole catalog/control/data state is actually restored',async()=>{
  const results=await f.h.pg.exec(generated.rehearsal),receipt=results.flatMap(r=>r.rows??[]).find(r=>r.receipt)?.receipt;assert.equal(receipt?.semanticChecksPassed,true);assert.equal(receipt.active,true);assert.equal(receipt.closure,false);assert.deepEqual(comparable(await read()),comparable(baseline));
  if(out)writeFileSync(resolve(out,'rehearsal-receipt.synthetic.json'),JSON.stringify(receipt,null,2));
 });
 async function rejectedSQL(sql,pattern){try{await assert.rejects(()=>f.h.pg.exec(sql),e=>{assert.match(e.message,pattern);return true;});}finally{await f.h.pg.exec('ROLLBACK');}assert.deepEqual(comparable(await read()),comparable(baseline));}
+test('forged reviewed non-target function body is rejected against the actual raw catalog before migration',async()=>{
+ const b=structuredClone(baseline),fn=b.catalog.functions.find(x=>x.name==='workspace_team_file_browser_json'&&x.schema==='public');assert.ok(fn);fn.definition+='\n-- SYNTHETIC body drift';
+ await rejectedSQL(compile(b,reviewFor(b)).rehearsal,/baseline semantic drift/);
+});
+test('actual non-target function body change with the same signature, owner, ACL and OID aborts after migration',async()=>{
+ const fn=baseline.catalog.functions.find(x=>x.name==='workspace_team_file_browser_json'&&x.schema==='public');assert.ok(fn.definition.includes('AS $function$'));
+ const changed=fn.definition.replace('AS $function$','AS $function$\n-- SYNTHETIC non-target body drift é');
+ await rejectedSQL(generated.rehearsal.replace('-- END IMMUTABLE MIGRATION',changed+';\n-- END IMMUTABLE MIGRATION'),/complete semantic catalog mismatch/);
+});
 test('a rehashed forged baseline still cannot omit a non-target identity or replace an OID under the lock',async()=>{const b=structuredClone(baseline);b.identities.functions[0].oid+=10000000;const candidate=compile(b,reviewFor(b));await rejectedSQL(candidate.rehearsal,/baseline old OID/);});
 test('actual unexpected old ACL mutation is caught before any approval pins',async()=>{const injected=generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',"GRANT EXECUTE ON FUNCTION public.workspace_team_files_v1(text,text,text,jsonb) TO authenticated;\n-- BEGIN IMMUTABLE MIGRATION");await rejectedSQL(injected,/complete semantic catalog mismatch/);});
 test('unexpected global default ACL mutation is caught by full metadata comparison',async()=>{const injected=generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',"ALTER DEFAULT PRIVILEGES GRANT EXECUTE ON FUNCTIONS TO authenticated;\n-- BEGIN IMMUTABLE MIGRATION");await rejectedSQL(injected,/complete semantic catalog mismatch/);});

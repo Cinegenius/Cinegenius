@@ -17,6 +17,14 @@ const keys=(v,expected,label)=>requireThat(v&&typeof v==='object'&&!Array.isArra
 export function stable(value){return JSON.stringify(value,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);}
 export function normalizedGroups(groups){return Object.fromEntries(Object.entries(groups).filter(([k])=>k!=='exportedAt').map(([k,v])=>[k,(v??[]).map(x=>JSON.parse(stable(x))).sort((a,b)=>stable(a)<stable(b)?-1:stable(a)>stable(b)?1:0)]));}
 export const semanticSHA=catalog=>sha(stable(normalizedGroups(catalog)));
+/** Raw baselines stay intact; only embedded expectations replace function text with its UTF-8 digest. */
+export function compactFunctionBodies(catalog){
+ requireThat(catalog&&Array.isArray(catalog.functions),'missing raw catalog functions');
+ return {...catalog,functions:catalog.functions.map(fn=>{
+  requireThat(typeof fn.definition==='string'&&!Object.hasOwn(fn,'definitionSHA256'),'raw function definition required; already compact input rejected');
+  const {definition,...metadata}=fn;return {...metadata,definitionSHA256:sha(definition)};
+ })};
+}
 const verifiedBundles=new WeakSet();
 function freeze(value){if(value&&typeof value==='object'){for(const v of Object.values(value))freeze(v);Object.freeze(value);}return value;}
 export function loadBundle(path){const bundle=freeze(Object.fromEntries(Object.entries(trusted).map(([name,hash])=>{const raw=readFileSync(resolve(path,name));requireThat(sha(raw)===hash,'trusted candidate artifact changed: '+name);return[name,JSON.parse(raw)];})));verifiedBundles.add(bundle);return bundle;}
@@ -82,6 +90,11 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  for(const f of additions.functions){const target=bundle['contract.safe.json'].newFunctions.find(t=>t.name===f.name&&t.identityArguments===f.identityArguments);requireThat(target&&sha(f.definition)===target.expectedDefinitionSHA256,'new body mismatch');f.owner='postgres';f.acl=fnACL;}
  for(const r of additions.relations){r.owner='postgres';r.acl=tableACL;}
  for(const k of catalogKeys)expected[k]=[...(expected[k]??[]),...(additions[k]??[])];delete expected.exportedAt;
+ const functionChanges=bundle['contract.safe.json'].targets.map(target=>{
+  const fn=expected.functions.find(f=>f.schema===target.schema&&f.name===target.name&&f.identityArguments===target.identityArguments);
+  return {schema:fn.schema,name:fn.name,identityArguments:fn.identityArguments,definitionSHA256:sha(fn.definition)};
+ });
+ const expectationDelta={functions:functionChanges,additions:compactFunctionBodies(additions)};
  const preControls=structuredClone(b.controls);preControls.guardedTables.push({schema_name:'public',table_name:'workspace_team_browser_collaboration_members',fields:['user_id']},{schema_name:'public',table_name:'workspace_team_browser_collaboration_operations',fields:['actor']});
  const json=v=>quote(JSON.stringify(v))+'::jsonb';
  const snapshot=snapshotSQL(scope,{...b,historyPresent:b.history.present}),lockTables=[...new Set([...scope,...Object.values(controls),...(b.history.present?['supabase_migrations.schema_migrations']:[])])].sort();
@@ -91,7 +104,7 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  const countGuards=Object.entries(identityDeltas).map(([k,n])=>check(`jsonb_array_length(a->'identities'->${quote(k)})=jsonb_array_length(b->'identities'->${quote(k)})+${n}`,'identity delta '+k)).join('\n');
  const commonChecks=(name,controlExpression,pinned=false)=>`DO $cg$ DECLARE a jsonb;b jsonb;e jsonb; BEGIN
  SELECT value INTO a FROM ${name};SELECT value INTO b FROM cg_expected_baseline;SELECT value INTO e FROM cg_expected_catalog;
- ${check("pg_temp.cg_norm(a->'catalog')=pg_temp.cg_norm(e)",'complete semantic catalog mismatch')}
+ ${check("pg_temp.cg_norm(pg_temp.cg_function_bodies(a->'catalog'))=pg_temp.cg_norm(e)",'complete semantic catalog mismatch')}
  ${check("a->'context'=b->'context'",'operator/default ACL context drift')}
  ${check("a->'data'=b->'data'",'existing customer/system data changed')}
  ${check("a->'history'=(SELECT value FROM cg_expected_history)",'migration registry invariant changed')}
@@ -112,14 +125,32 @@ export function generate({baselineRaw,reviewRaw,reviewSHA256,bundle,migration,no
  LOCK TABLE ${lockTables.map(relation).join(',')} IN SHARE ROW EXCLUSIVE MODE;
  CREATE FUNCTION pg_temp.cg_assert(ok boolean,message text) RETURNS void LANGUAGE plpgsql AS $cg$ BEGIN IF ok IS DISTINCT FROM true THEN RAISE EXCEPTION '%',message;END IF;END $cg$;
  CREATE FUNCTION pg_temp.cg_norm(v jsonb) RETURNS jsonb LANGUAGE sql IMMUTABLE AS $cg$ SELECT jsonb_object_agg(k,(SELECT coalesce(jsonb_agg(x ORDER BY x::text COLLATE "C"),'[]') FROM jsonb_array_elements(CASE WHEN jsonb_typeof(value)='array' THEN value ELSE '[]'::jsonb END) x)) FROM jsonb_each(v-'exportedAt') q(k,value) $cg$;
+ CREATE FUNCTION pg_temp.cg_function_bodies(v jsonb) RETURNS jsonb LANGUAGE plpgsql IMMUTABLE AS $cg$
+ DECLARE f jsonb;rows jsonb:='[]'::jsonb; BEGIN
+ IF jsonb_typeof(v->'functions') IS DISTINCT FROM 'array' THEN RAISE EXCEPTION 'missing raw catalog functions';END IF;
+ FOR f IN SELECT value FROM jsonb_array_elements(v->'functions') LOOP
+ IF jsonb_typeof(f->'definition') IS DISTINCT FROM 'string' OR f ? 'definitionSHA256' THEN RAISE EXCEPTION 'raw function definition required; already compact input rejected';END IF;
+ rows:=rows||jsonb_build_array((f-'definition')||jsonb_build_object('definitionSHA256',encode(sha256(convert_to(f->>'definition','UTF8')),'hex')));
+ END LOOP;RETURN jsonb_set(v,'{functions}',rows);END $cg$;
  DO $cg$ BEGIN ${check("pg_try_advisory_xact_lock(hashtextextended('cinegenius:project-collaboration-release',0))",'another project release is running')} END $cg$;
- CREATE TEMP TABLE cg_expected_baseline(value jsonb) ON COMMIT DROP; INSERT INTO cg_expected_baseline VALUES(${json(b)});
- CREATE TEMP TABLE cg_expected_catalog(value jsonb) ON COMMIT DROP; INSERT INTO cg_expected_catalog VALUES(${json(expected)});
+ CREATE TEMP TABLE cg_expected_baseline(value jsonb) ON COMMIT DROP; INSERT INTO cg_expected_baseline VALUES(${json({...b,catalog:compactFunctionBodies(b.catalog)})});
+ -- Reconstruct solely from bound constants, never from a live after-migration snapshot.
+ CREATE TEMP TABLE cg_expected_catalog ON COMMIT DROP AS
+ WITH delta AS (SELECT ${json(expectationDelta)} value)
+ SELECT jsonb_object_agg(k,
+  (CASE WHEN k='functions' THEN
+   (SELECT jsonb_agg(CASE WHEN change.value IS NULL THEN f.value ELSE jsonb_set(f.value,'{definitionSHA256}',change.value->'definitionSHA256') END ORDER BY f.ordinality)
+    FROM jsonb_array_elements(v) WITH ORDINALITY f(value,ordinality)
+    LEFT JOIN LATERAL (SELECT x.value FROM jsonb_array_elements(delta.value->'functions') x
+     WHERE x.value->'schema'=f.value->'schema' AND x.value->'name'=f.value->'name' AND x.value->'identityArguments'=f.value->'identityArguments') change ON true)
+   WHEN jsonb_typeof(v)='array' THEN v ELSE '[]'::jsonb END)
+  ||coalesce(delta.value->'additions'->k,'[]'::jsonb)) value
+ FROM delta,jsonb_each((SELECT value->'catalog' FROM cg_expected_baseline)-'exportedAt') g(k,v);
  CREATE TEMP TABLE cg_expected_controls(value jsonb) ON COMMIT DROP; INSERT INTO cg_expected_controls VALUES(${json(preControls)});
  CREATE TEMP TABLE cg_expected_history(value jsonb) ON COMMIT DROP; INSERT INTO cg_expected_history VALUES(${json(b.history)});
  CREATE TEMP TABLE cg_before ON COMMIT DROP AS SELECT baseline value FROM (${snapshot}) s;
  DO $cg$ DECLARE a jsonb;b jsonb; BEGIN SELECT value INTO a FROM cg_before;SELECT value INTO b FROM cg_expected_baseline;
- ${check("pg_temp.cg_norm(a->'catalog')=pg_temp.cg_norm(b->'catalog')",'baseline semantic drift')}
+ ${check("pg_temp.cg_norm(pg_temp.cg_function_bodies(a->'catalog'))=pg_temp.cg_norm(b->'catalog')",'baseline semantic drift')}
  ${check("pg_temp.cg_norm(a->'identities')=pg_temp.cg_norm(b->'identities')",'baseline old OID/owner drift')}
  ${check("pg_temp.cg_norm(a->'controls')=pg_temp.cg_norm(b->'controls')",'baseline controls drift')}
  ${check("a->'data'=b->'data'",'baseline data drift')}
