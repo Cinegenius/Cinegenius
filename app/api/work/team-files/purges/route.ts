@@ -8,7 +8,7 @@ export const runtime='nodejs';
 export const dynamic='force-dynamic';
 export const maxDuration=150;
 async function call(caller:TeamFileCaller,action:string,p:Record<string,unknown>) {
- const {data,error}=await db.rpc('workspace_team_file_purges_v1',{p_actor:caller.userId,p_session_hash:caller.sessionHash,p_action:action,p});
+ const {data,error}=await db.rpc('workspace_team_file_browser_collaboration_purges',{p_actor:caller.userId,p_session_hash:caller.sessionHash,p_action:action,p});
  if(error){const status=error.code==='PT404'?404:error.code==='42501'?403:['PT409','55P03'].includes(error.code??'')?409:['22023','22P02'].includes(error.code??'')?400:error.code==='PT413'?413:503;throw new TeamFileError(status===409?'changed':status===404?'notFound':status===403?'notAllowed':status===400?'invalid':'unavailable',status);}
  const valid=action==='preview'?validTeamFilePurgePreview(data,caller.userId,String(p.teamId)):validTeamFilePurgeEnvelope(data,caller.userId,String(p.teamId));
  if(!valid)throw new TeamFileError();

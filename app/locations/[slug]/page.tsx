@@ -1,13 +1,14 @@
 import { getServiceListingProvider } from "@/lib/managed-services-server";
 import { publicProductionDetails } from '@/lib/listing-production-details';
 import { listingCurrency } from "@/lib/currency";
-import { publicListingIds } from "@/lib/profile-privacy-server";
+import {canReadListingPresentation,listingPresentationMode,type ListingPresentationMode,type ListingPresentationParams} from "@/lib/listing-presentation-access";
+import ListingPreviewNotice from "@/components/ListingPreviewNotice";
+export const dynamic="force-dynamic";
 import { readPublicLocationArea } from "@/lib/location-privacy";
 import { getTranslations as getPageTranslations } from "next-intl/server";
 import {getLocale, getTranslations } from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
 import {placeDisplay} from "@/lib/places/core";
-import { canEditListing } from "@/lib/listing-access";
 import JsonLd from "@/components/JsonLd";
 import { listingPriceLabel } from "@/lib/listing-price";
 import { notFound } from "next/navigation";
@@ -15,7 +16,6 @@ import { db } from "@/lib/db";
 import type { Metadata } from "next";
 import LocationDetail from "@/components/LocationDetail";
 import { fetchRatingSummaries } from "@/lib/ratings";
-import { auth } from "@clerk/nextjs/server";
 
 async function geocodeCity(city: string): Promise<{ lat: number | null; lng: number | null }> {
   try {
@@ -32,7 +32,7 @@ async function geocodeCity(city: string): Promise<{ lat: number | null; lng: num
   return { lat: null, lng: null };
 }
 
-async function getLocation(slug: string, viewerId: string | null = null) {
+async function getLocation(slug: string, mode: ListingPresentationMode) {
   const modelText = await getTranslations();
   const { data, error } = await db
     .from("listings")
@@ -43,11 +43,11 @@ async function getLocation(slug: string, viewerId: string | null = null) {
 
   if (error) throw new Error(`Location konnte nicht geladen werden: ${error.message}`);
   if (!data) return null;
-  if (!(await publicListingIds([data.id])).has(data.id) && (!viewerId || !await canEditListing(viewerId, data))) return null;
+  if (!await canReadListingPresentation(data,mode)) return null;
 
   const [{ lat, lng }, provider, ratingMap] = await Promise.all([
     Promise.resolve(readPublicLocationArea(data.metadata)).then(area => area ?? geocodeCity(data.city ?? "")),
-    getServiceListingProvider(data, viewerId),
+    getServiceListingProvider(data, null),
     fetchRatingSummaries([data.id], "listing"),
   ]);
   const summary = ratingMap[data.id] ?? { rating: 0, reviews: 0, ratingOnly: 0 };
@@ -100,15 +100,14 @@ async function getLocation(slug: string, viewerId: string | null = null) {
 }
 
 export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+  params,searchParams,
+}: ListingPresentationParams): Promise<Metadata> {
   const pageCopy = await getPageTranslations("PageCopy");
   const { slug } = await params;
-  const { userId } = await auth();
-  const location = await getLocation(slug, userId);
-  if (!location) return {};
+  const mode=await listingPresentationMode(searchParams);
+  const location = await getLocation(slug, mode);
+  if (!location) return {robots:{index:false,follow:false}};
+  if(mode.preview)return{title:location.title,robots:{index:false,follow:false}};
   return {
     alternates: { canonical: `https://www.cinegenius.co/locations/${encodeURIComponent(slug)}` },
     title: location.title,
@@ -122,15 +121,13 @@ export async function generateMetadata({
 }
 
 export default async function LocationPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+  params,searchParams,
+}: ListingPresentationParams) {
   const pageCopy = await getPageTranslations("PageCopy");
-  const uiText = await getTranslations();
 
   const { slug } = await params;
-  const location = await getLocation(slug);
+  const mode=await listingPresentationMode(searchParams);
+  const location = await getLocation(slug, mode);
   if (!location) notFound();
 
   const locale=await getLocale();
@@ -161,7 +158,7 @@ export default async function LocationPage({
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      {mode.preview?<ListingPreviewNotice id={location.id}/>:<JsonLd data={jsonLd} />}
       <LocationDetail location={displayLocation} />
     </>
   );

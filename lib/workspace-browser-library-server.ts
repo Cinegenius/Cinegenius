@@ -8,7 +8,7 @@ import {teamFileUUID,teamFileKey,teamFileName,teamFileHash,teamFileType,TEAM_FIL
 import {WORKSPACE_BROWSER_TEMPLATES} from './workspace-browser-library-types';
 type Row=Record<string,unknown>;
 export async function browserLibraryRPC(c:TeamFileCaller,projectId:string,action:string,p:Row){
- const {data,error}=await db.rpc('workspace_team_file_browser_library',{p_actor:c.userId,p_session_hash:c.sessionHash,p_project:projectId,p_action:action,p});
+ const {data,error}=await db.rpc('workspace_team_file_browser_collaboration_library',{p_actor:c.userId,p_session_hash:c.sessionHash,p_project:projectId,p_action:action,p});
  if(error){const code=error.code,status=code==='PT404'?404:code==='42501'?403:code==='PT410'?410:code==='PT413'?413:['PT409','55P03','23505'].includes(code??'')?409:['22023','22P02','23514','23502'].includes(code??'')?400:503;throw new TeamFileError(status===409?'changed':status===410?'expired':status===413?'tooLarge':status===404?'notFound':status===403?'notAllowed':status===400?'invalid':'unavailable',status);}
  if(!data||typeof data!=='object'||Array.isArray(data)||data.version!==1||data.accountId!==c.userId)throw new TeamFileError();return data as Row;
 }

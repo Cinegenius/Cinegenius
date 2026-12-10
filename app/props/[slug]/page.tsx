@@ -1,6 +1,8 @@
 import { getServiceListingProvider } from "@/lib/managed-services-server";
 import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
-import { publicListingIds } from "@/lib/profile-privacy-server";
+import {canReadListingPresentation,listingPresentationMode,type ListingPresentationMode,type ListingPresentationParams} from "@/lib/listing-presentation-access";
+import ListingPreviewNotice from "@/components/ListingPreviewNotice";
+export const dynamic="force-dynamic";
 import { getTranslations as getPageTranslations } from "next-intl/server";
 import {getLocale, getTranslations } from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
@@ -12,10 +14,8 @@ import { db } from "@/lib/db";
 import type { Metadata } from "next";
 import PropDetail from "@/components/PropDetail";
 import { parseProductionCredits } from "@/lib/production-credits";
-import { auth } from "@clerk/nextjs/server";
-import { getCompanyAccess } from "@/lib/company-access";
 
-async function getProp(slug: string, viewerId?: string | null) {
+async function getProp(slug: string, mode: ListingPresentationMode) {
   const modelText = await getTranslations();
   try {
     const { data, error } = await db
@@ -29,13 +29,9 @@ async function getProp(slug: string, viewerId?: string | null) {
 
     if (!data) return null;
 
-    if (!(await publicListingIds([data.id])).has(data.id)) {
-      const ownsPersonalListing = !!viewerId && !data.company_id && data.user_id === viewerId;
-      const hasCompanyAccess = !!viewerId && !!data.company_id && !!(await getCompanyAccess(data.company_id, viewerId));
-      if (!ownsPersonalListing && !hasCompanyAccess) return null;
-    }
+    if (!await canReadListingPresentation(data,mode)) return null;
 
-    const provider = await getServiceListingProvider(data, viewerId ?? null);
+    const provider = await getServiceListingProvider(data, null);
 
     const rawMetadata = data.metadata && typeof data.metadata === "object" && !Array.isArray(data.metadata)
       ? data.metadata as Record<string, unknown>
@@ -61,7 +57,10 @@ async function getProp(slug: string, viewerId?: string | null) {
       focalPoint: typeof focalPoint?.x === "number" && typeof focalPoint?.y === "number"
         ? { x: focalPoint.x, y: focalPoint.y }
         : null,
-      productionCredits: parseProductionCredits(rawMetadata.production_credits),
+      productionCredits: parseProductionCredits(Array.isArray(rawMetadata.production_credits)
+        ? rawMetadata.production_credits.filter((entry: unknown) => entry && typeof entry === "object" &&
+          (entry as {visibility?: string; public?: boolean}).visibility !== "private" &&
+          (entry as {public?: boolean}).public !== false) : []),
       description: data.description ?? "",
       ownerId: provider.contactUserId ?? "",
       ownerName: provider.name,
@@ -75,14 +74,14 @@ async function getProp(slug: string, viewerId?: string | null) {
 }
 
 export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+  params,searchParams,
+}: ListingPresentationParams): Promise<Metadata> {
   const pageCopy = await getPageTranslations("PageCopy");
   const { slug } = await params;
-  const prop = await getProp(slug);
-  if (!prop) return {};
+  const mode=await listingPresentationMode(searchParams);
+  const prop = await getProp(slug,mode);
+  if (!prop) return {robots:{index:false,follow:false}};
+  if(mode.preview)return{title:prop.title,robots:{index:false,follow:false}};
   return {
     alternates: { canonical: `https://www.cinegenius.co/props/${encodeURIComponent(slug)}` },
     title: prop.title,
@@ -96,16 +95,13 @@ export async function generateMetadata({
 }
 
 export default async function PropDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+  params,searchParams,
+}: ListingPresentationParams) {
   const pageCopy = await getPageTranslations("PageCopy");
-  const uiText = await getTranslations();
 
   const { slug } = await params;
-  const { userId } = await auth();
-  const prop = await getProp(slug, userId);
+  const mode=await listingPresentationMode(searchParams);
+  const prop = await getProp(slug,mode);
   if (!prop) notFound();
 
   const locale=await getLocale();
@@ -128,7 +124,7 @@ export default async function PropDetailPage({
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      {mode.preview?<ListingPreviewNotice id={prop.id}/>:<JsonLd data={jsonLd} />}
       <PropDetail prop={displayProp} />
     </>
   );

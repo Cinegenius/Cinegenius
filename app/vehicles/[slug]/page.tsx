@@ -1,7 +1,9 @@
 import { getServiceListingProvider } from "@/lib/managed-services-server";
 import ListingProductionSummary from '@/components/ListingProductionSummary';
 import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
-import { publicListingIds } from "@/lib/profile-privacy-server";
+import {canReadListingPresentation,listingPresentationMode,type ListingPresentationMode,type ListingPresentationParams} from "@/lib/listing-presentation-access";
+import ListingPreviewNotice from "@/components/ListingPreviewNotice";
+export const dynamic="force-dynamic";
 import { getTranslations as getPageTranslations } from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
 import {placeDisplay} from "@/lib/places/core";
@@ -25,9 +27,8 @@ import ReviewsSection from "@/components/ReviewsSection";
 import ReportButton from "@/components/ReportButton";
 import VehicleImageGallery from "@/components/VehicleImageGallery";
 import ListingProviderCard from "@/components/ListingProviderCard";
-import { getCompanyAccess } from "@/lib/company-access";
 
-async function getVehicle(slug: string, viewerId?: string | null) {
+async function getVehicle(slug: string, mode: ListingPresentationMode) {
   const locale=await getLocale();
   try {
     const { data, error } = await db
@@ -39,13 +40,9 @@ async function getVehicle(slug: string, viewerId?: string | null) {
 
     if (error) throw new Error(`Fahrzeug konnte nicht geladen werden: ${error.message}`);
     if (!data) { console.error("[getVehicle] no listing found for slug:", slug); return null; }
-    if (!(await publicListingIds([data.id])).has(data.id)) {
-      const ownsPersonalListing = !!viewerId && !data.company_id && data.user_id === viewerId;
-      const hasCompanyAccess = !!viewerId && !!data.company_id && !!(await getCompanyAccess(data.company_id, viewerId));
-      if (!ownsPersonalListing && !hasCompanyAccess) return null;
-    }
+    if (!await canReadListingPresentation(data,mode)) return null;
 
-  const provider = await getServiceListingProvider(data, viewerId ?? null);
+  const provider = await getServiceListingProvider(data, null);
   const ownerName = provider.name;
 
   const rawMetadata = data.metadata && typeof data.metadata === "object" && !Array.isArray(data.metadata)
@@ -93,16 +90,16 @@ async function getVehicle(slug: string, viewerId?: string | null) {
 }
 
 export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+  params,searchParams,
+}: ListingPresentationParams): Promise<Metadata> {
   const pageCopy = await getPageTranslations("PageCopy");
   try {
     const { slug } = await params;
-    const vehicle = await getVehicle(slug);
+    const mode=await listingPresentationMode(searchParams);
+    const vehicle = await getVehicle(slug,mode);
     const market=await getTranslations("MarketplaceOffer"),locale=await getLocale();
-    if (!vehicle) return {};
+    if (!vehicle) return {robots:{index:false,follow:false}};
+    if(mode.preview)return{title:vehicle.title,robots:{index:false,follow:false}};
     const title = vehicle.title ?? "Fahrzeug";
     return {
     alternates: { canonical: `https://www.cinegenius.co/vehicles/${encodeURIComponent(slug)}` },
@@ -121,16 +118,15 @@ export async function generateMetadata({
 }
 
 export default async function VehicleDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+  params,searchParams,
+}: ListingPresentationParams) {
   const pageCopy = await getPageTranslations("PageCopy");
   const uiText = await getTranslations();
 
   const { slug } = await params;
   const { userId } = await auth();
-  const vehicle = await getVehicle(slug, userId);
+  const mode=await listingPresentationMode(searchParams);
+  const vehicle = await getVehicle(slug,mode);
   const market=await getTranslations("MarketplaceOffer"),locale=await getLocale();
   if (!vehicle) notFound();
   const isOwner = !!userId && userId === vehicle.ownerId;
@@ -147,7 +143,7 @@ export default async function VehicleDetailPage({
 
   return (
     <div className="pt-16 min-h-screen">
-      <JsonLd data={jsonLd} />
+      {mode.preview?<ListingPreviewNotice id={vehicle.id}/>:<JsonLd data={jsonLd} />}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex items-center gap-2 text-xs text-text-muted mb-6">
           <Link href="/" className="hover:text-gold transition-colors">{uiText("Ui.text_3a78695388b38b")}</Link>

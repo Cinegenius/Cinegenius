@@ -25,8 +25,8 @@ async function rpc(name:string,c:TeamFileCaller,args:Row){
  if(error)throw rpcError(error);
  if(!data||typeof data!=='object'||Array.isArray(data)||data.version!==1||data.accountId!==c.userId)throw new TeamFileError();return data as Row;
 }
-export const browserProjectRPC=(c:TeamFileCaller,action:string,p:Row)=>rpc('workspace_team_file_browser_v1',c,{p_action:action,p});
-export function browserWorkingRPC(c:TeamFileCaller,projectId:string,action:string,p:Row){return rpc('workspace_team_file_browser_working',c,{p_project:projectId,p_action:action,p});}
+export const browserProjectRPC=(c:TeamFileCaller,action:string,p:Row)=>rpc('workspace_team_file_browser_collaboration_v1',c,{p_action:action,p});
+export function browserWorkingRPC(c:TeamFileCaller,projectId:string,action:string,p:Row){return rpc('workspace_team_file_browser_collaboration_working',c,{p_project:projectId,p_action:action,p});}
 export async function browserProjectStorage(c:TeamFileCaller,projectId:string){
  const r=await browserProjectRPC(c,'project',{projectId});if(typeof r.storageTeamId!=='string')throw new TeamFileError();return r.storageTeamId;
 }

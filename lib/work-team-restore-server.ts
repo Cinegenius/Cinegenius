@@ -18,5 +18,5 @@ async function rpc(name:string,caller:TeamFileCaller,p:TeamFilePurgeConfirmation
  return data;
 }
 export async function acceptTeamPurgeWithRestoreFence(caller:TeamFileCaller,p:TeamFilePurgeConfirmation,accept:()=>Promise<unknown>){
- return createTeamRestoreFence({scope:(c,b)=>rpc('workspace_team_file_restore_scope',c,b),recordMany:recordAppRestoreIntents,revalidate:()=>revalidateRestoreSession(caller),ack:(c,b,d)=>rpc('workspace_team_file_restore_ack',c,b,d),accept})(caller,p);
+ return createTeamRestoreFence({scope:(c,b)=>rpc('workspace_team_file_browser_collaboration_restore',c,b),recordMany:recordAppRestoreIntents,revalidate:()=>revalidateRestoreSession(caller),ack:(c,b,d)=>rpc('workspace_team_file_browser_collaboration_restore',c,b,d),accept})(caller,p);
 }

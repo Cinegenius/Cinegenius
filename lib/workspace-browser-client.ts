@@ -12,9 +12,15 @@ const invalid=():never=>{throw new WorkspaceBrowserError('invalid',400);};
 const record=(v:unknown):v is Row=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const integer=(v:unknown)=>Number.isSafeInteger(v)&&Number(v)>0;
 const sameKeys=(v:Row,keys:string[])=>Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
-function project(v:unknown):WorkspaceBrowserProject {
- if(!record(v)||!sameKeys(v,['id','scope','title','revision','teamId','canEdit'])||!teamFileUUID(v.id)||!['mine','team'].includes(String(v.scope))||typeof v.title!=='string'||!v.title.trim()||v.title.length>160||!integer(v.revision)||typeof v.canEdit!=='boolean'||(v.scope==='mine'?v.teamId!==null:!teamFileUUID(v.teamId)))return invalid();return v as WorkspaceBrowserProject;
+export function readWorkspaceBrowserProject(v:unknown):WorkspaceBrowserProject {
+ if(!record(v)||!teamFileUUID(v.id)||!['mine','team','project'].includes(String(v.scope))||typeof v.title!=='string'||!v.title.trim()||v.title.length>160||!integer(v.revision)||typeof v.canEdit!=='boolean'||(v.scope==='team'?!teamFileUUID(v.teamId):v.teamId!==null))return invalid();
+ const base=['id','scope','title','revision','teamId','canEdit'];
+ if(v.scope==='project'){
+  if(!sameKeys(v,[...base,'role','capabilities','isShared'])||typeof v.isShared!=='boolean'||!['manager','editor','viewer'].includes(String(v.role))||!record(v.capabilities)||!sameKeys(v.capabilities,['canManage','canInvite','canLinkSources','canDeleteProject'])||Object.values(v.capabilities).some(x=>typeof x!=='boolean')||v.canEdit!==(v.role!=='viewer')||v.capabilities.canManage!==(v.role==='manager')||v.capabilities.canInvite!==v.capabilities.canManage||v.capabilities.canDeleteProject!==v.capabilities.canManage||v.capabilities.canLinkSources!==v.canEdit)return invalid();
+ }else if(!sameKeys(v,base))return invalid();
+ return v as WorkspaceBrowserProject;
 }
+const project=readWorkspaceBrowserProject;
 const presented=(f:WorkingTeamFile):WorkspaceBrowserFile=>({id:f.id,title:f.title,tool:f.tool,revision:f.revision,versionId:f.versionId,folderId:f.folderId,modifiedAt:f.updatedAt,canEdit:true});
 const folderView=(f:WorkingTeamListing['folders'][number]):WorkspaceBrowserFolder=>({id:f.id,name:f.name,parentId:f.parentId,tool:f.tool,revision:f.revision,usesToolLabel:f.usesToolLabel});
 type Bound={project:WorkspaceBrowserProject;file:WorkingTeamFile;manifest:WorkspaceSourceManifest;source:Uint8Array;busy:boolean};
@@ -49,7 +55,7 @@ export function createWorkspaceBrowserClient(options:{accountId:string;assertCur
  }
  async function selectedFile(p:WorkspaceBrowserProject,id:string,team:string){const r=await work(p.id,'select',{fileId:id});if(r.teamId!==team||!validWorkingTeamFile(r.file,team)||r.file.id!==id)return invalid();return r.file;}
  function remember(p:WorkspaceBrowserProject,f:WorkingTeamFile,m:WorkspaceSourceManifest,source:Uint8Array):WorkspaceBrowserOpen {
-  current();const receipt:WorkspaceBrowserReceipt=Object.freeze({kind:'workspace-browser-receipt'});receipts.set(receipt,{project:p,file:f,manifest:m,source:source.slice(),busy:false});return{tool:m.tool,bytes:source.slice(),receipt,file:{...presented(f),canDelete:p.scope==='mine'||roles.get(f.teamId)==='admin'||f.uploadedBy===accountId}};
+  current();const receipt:WorkspaceBrowserReceipt=Object.freeze({kind:'workspace-browser-receipt'});receipts.set(receipt,{project:p,file:f,manifest:m,source:source.slice(),busy:false});return{tool:m.tool,bytes:source.slice(),receipt,file:{...presented(f),canEdit:p.scope==='project'?p.canEdit:true,canDelete:p.scope==='project'?p.canEdit:p.scope==='mine'||roles.get(f.teamId)==='admin'||f.uploadedBy===accountId}};
  }
  async function read(p:WorkspaceBrowserProject,f:WorkingTeamFile,asset:string|null,mime:string,size:number,sha:string){
   const q=new URLSearchParams({version:f.versionId,revision:String(f.revision)});if(asset)q.set('asset',asset);
@@ -127,7 +133,7 @@ export function createWorkspaceBrowserClient(options:{accountId:string;assertCur
   async listProjects(scope,teamId){const q=new URLSearchParams({scope});if(teamId)q.set('team',teamId);const r=await json('/api/work/browser/projects?'+q);if(!Array.isArray(r.projects)||r.projects.length>12000)return invalid();const list=r.projects.map(project);if(new Set(list.map(p=>p.id)).size!==list.length||list.some(p=>p.scope!==scope||teamId&&p.teamId!==teamId))return invalid();return list;},
   async createProject(input){const k=retainedKey('project',input),r=await post('/api/work/browser/projects','create_project',{...input,teamId:input.teamId??null,key:k.key}),p=project(r.project);keys.delete(k.cache);if(p.scope!==input.scope||p.title!==input.title||input.teamId&&p.teamId!==input.teamId)return invalid();return p;},
   async renameProject(p,title){const args={projectId:p.id,revision:p.revision,title},k=retainedKey('rename',args),r=await post('/api/work/browser/projects','rename_project',{...args,key:k.key}),fresh=project(r.project);keys.delete(k.cache);if(fresh.id!==p.id||fresh.title!==title)return invalid();return fresh;},
-  async listFiles(p,o){const r=await listing(p,o);return{project:r.project,folders:r.listing.folders.filter(f=>f.live).map(folderView),files:r.listing.files.map(f=>({...presented(f),canDelete:r.listing.role==='admin'||f.uploadedBy===accountId})),nextCursor:r.listing.nextCursor};},
+  async listFiles(p,o){const r=await listing(p,o);return{project:r.project,folders:r.listing.folders.filter(f=>f.live).map(folderView),files:r.listing.files.map(f=>({...presented(f),canEdit:r.project.scope==='project'?r.project.canEdit:true,canDelete:r.project.scope==='project'?r.project.canEdit:r.listing.role==='admin'||f.uploadedBy===accountId})),nextCursor:r.listing.nextCursor};},
   async createFolder(p,input){const before=await listing(p);if(input.tool){const existing=before.listing.folders.find(f=>f.tool===input.tool&&f.parentId===null&&f.live);if(!existing||input.parentId!==null)return invalid();return folderView(existing);}
    const args={teamRevision:before.listing.teamRevision,parentId:input.parentId,name:input.name},k=retainedKey('folder:'+p.id,args),r=await work(p.id,'create_folder',{...args,key:k.key});if(!record(r.result)||!teamFileUUID(r.result.folderId))return invalid();const folderId=r.result.folderId;const fresh=await listing(p),f=fresh.listing.folders.find(f=>f.id===folderId);if(!f)return invalid();keys.delete(k.cache);return folderView(f);},
   async open(p,f){project(p);if(!teamFileUUID(f.id))return invalid();const r=await work(p.id,'select',{fileId:f.id});if(!teamFileUUID(r.teamId)||!validWorkingTeamFile(r.file,r.teamId)||r.file.id!==f.id||r.file.revision!==f.revision||r.file.versionId!==f.versionId)throw new WorkspaceBrowserError('changed',409);const file=r.file;
@@ -137,7 +143,7 @@ export function createWorkspaceBrowserClient(options:{accountId:string;assertCur
   async create(p,f,bytes,o){return write(p,f,bytes,undefined,o?.resume===true);},
   async save(receipt,bytes,o){current();const b=receipts.get(receipt);if(!b)throw new WorkspaceBrowserError('accountChanged',401);if(b.busy)throw new WorkspaceBrowserError('busy',429);b.busy=true;try{const l=await listing(b.project),f=l.listing.folders.find(f=>f.id===b.file.folderId&&f.live);if(!f)throw new WorkspaceBrowserError('changed',409);const result=await write(b.project,folderView(f),bytes,b,o?.resume===true);b.source.fill(0);receipts.delete(receipt);return result;}finally{b.busy=false;}},
   async previewDelete(p,file){
-   current();if(!file&&p.scope!=='mine')throw new WorkspaceBrowserError('notAllowed',403);
+   current();if(!file&&p.scope!=='mine'&&!(p.scope==='project'&&p.capabilities?.canDeleteProject))throw new WorkspaceBrowserError('notAllowed',403);
    const l=await listing(p),team=l.listing.teamId,selected=file?await selectedFile(p,file.id,team):undefined;
    if(selected&&(selected.revision!==file!.revision||selected.versionId!==file!.versionId))throw new WorkspaceBrowserError('changed',409);
    if(l.listing.role!=='admin'&&selected?.uploadedBy!==accountId)throw new WorkspaceBrowserError('notAllowed',403);

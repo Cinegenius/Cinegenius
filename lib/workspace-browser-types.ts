@@ -1,11 +1,16 @@
 /** Browser Workspace UI contract. Internal storage containers and upload credentials
  * are deliberately confined to the client facade, never presentation state. */
 import type {TeamFilePurgeConfirmation,TeamFilePurgeState} from './work-team-file-purge';
-export type WorkspaceBrowserScope = 'mine' | 'team';
+export type WorkspaceBrowserScope = 'mine' | 'team' | 'project';
 export type WorkspaceBrowserTool = 'plans' | 'shotmaker';
 export type WorkspaceBrowserProject = {
   id: string; scope: WorkspaceBrowserScope; title: string; revision: number;
   teamId: string | null; canEdit: boolean;
+  /** Only the explicit project mode has independent membership and roles. */
+  role?: import('./workspace-project-types').WorkspaceProjectRole;
+  /** Current accepted participants > 1; pending invitations never make it shared. */
+  isShared?: boolean;
+  capabilities?: import('./workspace-project-types').WorkspaceProjectCapabilities;
 };
 export type WorkspaceBrowserFolder = {
   id: string; name: string; parentId: string | null; tool: string | null;
