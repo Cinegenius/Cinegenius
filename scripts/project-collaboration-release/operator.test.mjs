@@ -14,7 +14,7 @@ function compile(value=baseline,proof=review){return generate({baselineRaw:JSON.
 const read=async()=> (await f.h.rows(query))[0].baseline;
 function comparable(b){return{...b,capturedAt:null,catalog:normalizedGroups(b.catalog),controls:normalizedGroups(b.controls),identities:normalizedGroups(b.identities)};}
 before(async()=>{
- assert.ok(bundleDir,'CG_OPERATOR_BUNDLE must select the immutable local candidate bundle');bundle=loadBundle(bundleDir);migration=readFileSync('supabase/migrations/20261210105916_workspace_project_collaboration.sql','utf8');
+ assert.ok(bundleDir,'CG_OPERATOR_BUNDLE must select the immutable local candidate bundle');bundle=loadBundle(bundleDir);migration=readFileSync('supabase/migrations/20261210142248_workspace_project_collaboration_context.sql','utf8');
  f=await createWorkspaceBrowserFixture({library:true,collaboration:false});const old=JSON.parse(readFileSync(resolve(bundleDir,'../catalog.private.json'),'utf8')).rows[0].catalog;
  await f.h.pg.exec(`CREATE ROLE supabase_storage_admin;CREATE ROLE synthetic_provider_reader;
  GRANT pg_read_all_data TO synthetic_provider_reader;GRANT USAGE,CREATE ON SCHEMA storage TO supabase_storage_admin;
@@ -69,9 +69,15 @@ test('Postgres refuses already compact function expectations instead of silently
  finally{await f.h.pg.exec('ROLLBACK');}
  assert.deepEqual(comparable(await read()),comparable(baseline));
 });
-test('reconstructed complete expectation equals the independently frozen predecessor model in every group and field',async()=>{
- const predecessor=await import(pathToFileURL(resolve(bundleDir,'operator/frozen-cf1db5d7/sources/scripts/project-collaboration-release/operator.mjs')));
- const original=predecessor.generate({baselineRaw,reviewRaw,reviewSHA256:sha(reviewRaw),bundle:predecessor.loadBundle(bundleDir),migration,now:Date.parse(review.reviewedAt)}).rehearsal;
+async function originalModelSQL(){
+ const originalBundle=resolve(bundleDir,'../release-plan');
+ const predecessor=await import(pathToFileURL(resolve(originalBundle,'operator/frozen-cf1db5d7/sources/scripts/project-collaboration-release/operator.mjs')));
+ const originalReviewRaw=JSON.stringify({...review,migrationSHA256:predecessor.migrationSHA});
+ const originalMigration=readFileSync(resolve(originalBundle,'operator/frozen-e557d985/bundle/migration.sql'),'utf8');
+ return predecessor.generate({baselineRaw,reviewRaw:originalReviewRaw,reviewSHA256:sha(originalReviewRaw),bundle:predecessor.loadBundle(originalBundle),migration:originalMigration,now:Date.parse(review.reviewedAt)}).rehearsal;
+}
+test('reconstructed complete expectation preserves the frozen predecessor model except the six exact reviewed boundaries and PG17 representation',async()=>{
+ const original=await originalModelSQL();
  const startMarker='CREATE TEMP TABLE cg_expected_catalog(value jsonb) ON COMMIT DROP; INSERT INTO cg_expected_catalog VALUES(',endMarker=');\n CREATE TEMP TABLE cg_expected_controls';
  const start=original.indexOf(startMarker)+startMarker.length,end=original.indexOf(endMarker,start);assert.ok(start>=startMarker.length&&end>start);
  const expectedLiteral=original.slice(start,end);assert.ok(expectedLiteral.startsWith("E'")&&expectedLiteral.endsWith('::jsonb'));
@@ -84,6 +90,9 @@ test('reconstructed complete expectation equals the independently frozen predece
    originalExpected.constraints=originalExpected.constraints.filter(c=>!names.has(c.schema+'.'+c.table+'.'+c.name));
    assert.equal(originalCount-originalExpected.constraints.length,16);
   }
+  const updated=bundle['expected-semantic-additions.safe.json'].additions.functions.filter(f=>['v1','library','working','purges','restore','references'].some(suffix=>f.name==='workspace_team_file_browser_collaboration_'+suffix));
+  assert.equal(updated.length,6);
+  for(const current of updated){const previous=originalExpected.functions.find(f=>f.schema===current.schema&&f.name===current.name&&f.identityArguments===current.identityArguments);assert.ok(previous);assert.ok(previous.config.includes('cg.workspace_project='));assert.deepEqual(previous.config.filter(v=>v!=='cg.workspace_project='),current.config);previous.config=current.config;previous.definitionSHA256=sha(current.definition);}
   assert.deepEqual(reconstructed,originalExpected);
  }finally{await f.h.pg.exec('ROLLBACK');}
  assert.deepEqual(comparable(await read()),comparable(baseline));
@@ -100,8 +109,7 @@ test('version-bound additions preserve all 16 required columns and every non-NOT
 });
 test('the original PG18-only model actually fails and rolls back on a real PG17 engine',async t=>{
  if(!baseline.context.version.startsWith('PostgreSQL 17.'))return t.skip('PG17-specific counterexample; PG18 full model verified separately');
- const predecessor=await import(pathToFileURL(resolve(bundleDir,'operator/frozen-cf1db5d7/sources/scripts/project-collaboration-release/operator.mjs')));
- const original=predecessor.generate({baselineRaw,reviewRaw,reviewSHA256:sha(reviewRaw),bundle:predecessor.loadBundle(bundleDir),migration,now:Date.parse(review.reviewedAt)}).rehearsal;
+ const original=await originalModelSQL();
  await rejectedSQL(original,/complete semantic catalog mismatch/);
 });
 test('dropping a required non-key column rule is rejected even without PG18 constraint rows',async()=>{
