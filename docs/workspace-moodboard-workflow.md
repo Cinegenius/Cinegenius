@@ -1,3 +1,5 @@
+> Veröffentlicht mit Browser-Runtime `7f92692b`; Datenbank separat bestätigt. Native37-AV-Unterstützung bleibt offen. Aktueller Abschluss: [Prüfbericht](test-reports/moodboard-workflow-2026-12-10.md).
+
 # Moodboard: Sammeln, vergleichen und präsentieren
 
 Lokale Fortsetzung des veröffentlichten Moodboard Studios vom 10. Dezember 2026. Dieser Stand ist nicht veröffentlicht. WEBs Aufgaben-/Kalenderstand wurde aus a549465b/fccadda5 integriert; die Moodboard-Erweiterung bleibt ein eigener Vertrag.

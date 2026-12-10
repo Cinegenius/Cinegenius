@@ -1,3 +1,5 @@
+> Live als Browser-Runtime `7f92692b` / Deployment `dpl_2MtzKkb2eDkMuWNMKnWdAnUCZ13s`. Abschließender kombinierter Next-/TypeScript-Bau und regulärer gehosteter Bau bestanden; aktueller Abschlussbeleg `/srv/cinegenius/handoffs/20261210-moodboard-release/production/receipt.safe.json`. Die nachstehenden lokalen Prüfgrenzen bleiben bestehen.
+
 # Moodboard-Arbeitsfläche und Ebenen · lokales UI-Folgepaket
 
 Separater Folgecommit auf e0a125fe. Normale Arbeitsfläche nutzt die Breite; Eigenschaften starten geschlossen. Eine kompakte Hauptleiste bündelt Speichern, Präsentation, Export, Vollbild und Eigenschaften. Einfügen liegt links, auf schmalen Geräten kompakt darüber. Ansichts-/Exportumfang und Lookvergleich bleiben über Mehr erreichbar; Bereiche direkt auf der Fläche. Auswahl/Hand/Raster und vier kontextuelle Ebenenaktionen sind von der Welttransformation getrennt. Zoom/Einpassen bleiben unten erreichbar. Keine Backend-, Format-, SQL-, Auth- oder native Änderung.
