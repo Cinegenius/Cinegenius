@@ -8,19 +8,20 @@ import {useFormDraft} from '@/lib/use-form-draft';
 import FormDraftStatus from '@/components/FormDraftStatus';
 import type {WorkspaceBrowserFile,WorkspaceBrowserProject} from '@/lib/workspace-browser-types';
 import type {WorkspaceBrowserTemplate,WorkspaceLibraryFile,WorkspaceLibraryFolder} from '@/lib/workspace-browser-library-types';
+import {workspaceProjectGroups,filterWorkspaceProjects,type WorkspaceProjectFilter,type WorkspaceToolIntent} from '@/lib/workspace-browser-view';
 import styles from './Workspace.module.css';
 
 export type WorkspaceTeam={id:string;name:string;status:'active'|'invited';role?:'admin'|'member'};
 export const folderLabelKeys:Record<string,string>={brief:'folderBrief',moodboards:'folderMoodboards',references:'folderReferences',storyboards:'folderStoryboards',production:'folderProduction',delivery:'folderDelivery',research:'folderResearch',assignments:'folderAssignments'};
 
-export function WorkspaceProjectForm({scope,teamId,busy,onCreate}:{scope:'mine'|'team';teamId:string;busy:boolean;onCreate:(title:string,template:WorkspaceBrowserTemplate|'')=>Promise<boolean>}) {
+export function WorkspaceProjectForm({scope,teamId,busy,onCreate}:{scope:'mine'|'team'|'project';teamId:string;busy:boolean;onCreate:(title:string,template:WorkspaceBrowserTemplate|'')=>Promise<boolean>}) {
   const t=useTranslations('BrowserWorkspace'),[value,setValue]=useState({title:'',template:''}),pending=useRef(false);
   const draft=useFormDraft({formKey:`browser-project-new:${scope}:${teamId||'personal'}`,value,busy,restore:saved=>setValue({title:typeof saved.title==='string'?saved.title:'',template:['film','commercial','education'].includes(saved.template)?saved.template:''})});
-  async function submit(){if(pending.current||busy||!value.title.trim())return;pending.current=true;try{if(await onCreate(value.title.trim(),value.template as WorkspaceBrowserTemplate|'')){await draft.complete();setValue({title:'',template:''});draft.resume();}}finally{pending.current=false;}}
+  async function submit(){if(pending.current||busy||!draft.loaded||!value.title.trim()||value.title.trim().length>80)return;pending.current=true;try{if(await onCreate(value.title.trim(),value.template as WorkspaceBrowserTemplate|'')){await draft.complete();setValue({title:'',template:''});draft.resume();}}finally{pending.current=false;}}
   return <details className={styles.createPanel}><summary><FolderPlus size={19}/>{t('newProject')}</summary><form onSubmit={event=>{event.preventDefault();void submit();}}>
-    <label>{t('projectName')}<input value={value.title} maxLength={160} disabled={busy||!draft.loaded} onChange={event=>{draft.resume();setValue({...value,title:event.target.value});}} required/></label>
+    <label>{t('projectName')}<input value={value.title} maxLength={80} disabled={busy||!draft.loaded} onChange={event=>{draft.resume();setValue({...value,title:event.target.value});}} required/></label>
     <label>{t('projectTemplate')}<select aria-label={t('projectTemplate')} value={value.template} disabled={busy||!draft.loaded} onChange={event=>{draft.resume();setValue({...value,template:event.target.value});}}><option value="">{t('templateEmpty')}</option>{(['film','commercial','education'] as const).map(id=><option key={id} value={id}>{t(`template${id[0].toUpperCase()+id.slice(1)}`)}</option>)}</select></label>
-    <p className={styles.hint}>{t(scope==='mine'?'projectScopePrivate':'projectScopeTeam')}</p><FormDraftStatus draft={draft}/><button className={styles.primary} disabled={busy||!draft.loaded||!value.title.trim()}>{t('createProjectAction')}</button>
+    <p className={styles.hint}>{t(scope==='project'?'projectScopeOptional':scope==='mine'?'projectScopePrivate':'projectScopeTeam')}</p><FormDraftStatus draft={draft}/><button className={styles.primary} disabled={busy||!draft.loaded||!value.title.trim()}>{t('createProjectAction')}</button>
   </form></details>;
 }
 
@@ -39,14 +40,20 @@ export function WorkspaceTeamDashboard({teams,busy,onOpen,onCreate}:{teams:Works
   </div>;
 }
 
-export function WorkspaceProjectDashboard({projects,scope,team,busy,onOpen,onCreate,onBack}:{projects:WorkspaceBrowserProject[];scope:'mine'|'team';team?:WorkspaceTeam;busy:boolean;onOpen:(project:WorkspaceBrowserProject)=>void;onCreate:(title:string,template:WorkspaceBrowserTemplate|'')=>Promise<boolean>;onBack:()=>void}) {
-  const t=useTranslations('BrowserWorkspace');
+export function WorkspaceProjectDashboard({projects,team,busy,filter,search,tool,onFilter,onSearch,onOpen,onCreate,onBack}:{projects:WorkspaceBrowserProject[];team?:WorkspaceTeam;busy:boolean;filter:WorkspaceProjectFilter;search:string;tool:WorkspaceToolIntent|null;onFilter:(filter:WorkspaceProjectFilter)=>void;onSearch:(search:string)=>void;onOpen:(project:WorkspaceBrowserProject)=>void;onCreate:(title:string,template:WorkspaceBrowserTemplate|'')=>Promise<boolean>;onBack:()=>void}) {
+  const t=useTranslations('BrowserWorkspace'),groups=workspaceProjectGroups(projects),visible=filterWorkspaceProjects(groups.projects,filter,search,team?.id??null),collections=filterWorkspaceProjects(groups.collections,'all',search,team?.id??null);
+  const [searchDraft,setSearchDraft]=useState({saved:search,text:search});
+  if(searchDraft.saved!==search)setSearchDraft({saved:search,text:search});
+  const query=searchDraft.saved===search?searchDraft.text:search;
   return <div className={styles.dashboard}>
-    {scope==='team'&&<button className={styles.breadcrumb} onClick={onBack}>{t('backToTeams')}</button>}
-    <header className={styles.dashboardHeading}><div><span className={styles.eyebrow}>{t(scope==='mine'?'privateOnly':'teamOnly')}</span><h1>{team?.name??t('homeTitle')}</h1><p>{t('homeHint')}</p></div>{team&&<Link className={styles.quietLink} href={`/work/teams?team=${encodeURIComponent(team.id)}&view=members`}>{t('teamMembers')}</Link>}</header>
-    <WorkspaceProjectForm key={team?.id??'mine'} scope={scope} teamId={team?.id??''} busy={busy} onCreate={onCreate}/>
-    <h2 className={styles.sectionHeading}>{t('projects')}</h2><div className={styles.projectGrid}>{projects.map(project=><button type="button" className={styles.projectCard} key={project.id} disabled={busy} onClick={()=>onOpen(project)}><Folder size={26}/><h3>{project.title}</h3><span>{t(project.canEdit?(scope==='mine'?'privateOnly':'teamOnly'):'readOnly')}</span><span className={styles.cardLink}>{t('openProject')}<ArrowRight size={18}/></span></button>)}</div>
-    {!busy&&!projects.length&&<p className={styles.emptyMessage}>{t('noProjects')}</p>}
+    {team&&<button className={styles.breadcrumb} onClick={onBack}>{t('allProjects')}</button>}
+    <header className={styles.dashboardHeading}><div><span className={styles.eyebrow}>{t('brand')}</span><h1>{team?.name??t('projects')}</h1><p>{t('projectsFirstHint')}</p></div></header>
+    {tool&&<p className={styles.intentNotice}>{t('chooseProjectForTool',{tool:t(tool==='plans'?'floorplans':tool==='shotmaker'?'shotmaker':'moodboards')})}</p>}
+    <div className={styles.projectFilters}><nav aria-label={t('projectFilter')}>{(['all','mine','shared'] as const).map(item=><button type="button" disabled={busy} aria-pressed={filter===item} key={item} onClick={()=>onFilter(item)}>{t('projectFilter_'+item)}</button>)}</nav><form key={search} onSubmit={event=>{event.preventDefault();onSearch(query);}}><input type="search" aria-label={t('searchProjects')} placeholder={t('searchProjects')} maxLength={120} value={query} onChange={event=>setSearchDraft({saved:search,text:event.target.value})}/><button type="submit" disabled={busy}>{t('searchAction')}</button></form></div>
+    <WorkspaceProjectForm key={team?.id??'project'} scope={team?'team':'project'} teamId={team?.id??''} busy={busy} onCreate={onCreate}/>
+    <div className={styles.projectGrid}>{visible.map(project=><button type="button" className={styles.projectCard} key={project.id} disabled={busy} onClick={()=>onOpen(project)}><Folder size={26}/><h2>{project.title}</h2><span>{t(project.scope==='team'||project.isShared?'projectFilter_shared':'privateOnly')}{!project.canEdit?` · ${t('readOnly')}`:''}</span><span className={styles.cardLink}>{t('openProject')}<ArrowRight size={18}/></span></button>)}</div>
+    {!busy&&!visible.length&&<p className={styles.emptyMessage}>{t('noProjects')}</p>}
+    {!!collections.length&&<details className={styles.collections}><summary>{t('teamCollections')}</summary><p className={styles.hint}>{t('teamCollectionsHint')}</p><div className={styles.folderGrid}>{collections.map(collection=><button key={collection.id} disabled={busy} onClick={()=>onOpen(collection)}><Folder size={20}/><span>{collection.title}</span><ArrowRight size={16}/></button>)}</div></details>}
   </div>;
 }
 

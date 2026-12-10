@@ -1,3 +1,4 @@
+import {LISTING_EDITOR_COLUMNS} from '@/lib/listing-editor-fields';
 import { directorySections, readDirectorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { isCurrencyCode } from "@/lib/currency";
@@ -10,7 +11,7 @@ import { cityWriteFields, placeReadFields, placeSearchFilter } from "@/lib/place
 import { placeCitySearchAliases } from "@/lib/places/core";
 import { DEPARTMENTS, ALL_VALUES, MARKETPLACE_SECTION_ORDER, marketplaceBrowseSection, marketplaceFilterValues, deptValues, groupValues, marketplaceCategory, marketplaceSearchCategories } from "@/lib/marketplaceCategories";
 import { validateMarketplaceOffer } from "@/lib/marketplace-offer";
-import { attemptedApproval, OFFER_MODERATION_COLUMNS } from "@/lib/offer-moderation";
+import { attemptedApproval } from "@/lib/offer-moderation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { bindResponsiblePerson } from "@/lib/responsible-person";
 import { accountResponsiblePerson, validateResponsiblePerson } from "@/lib/responsible-person-server";
@@ -27,10 +28,7 @@ import { getTranslations as getResponseTranslations } from "next-intl/server";
 
 // Explicit column list — avoids SELECT * sending unused data over the wire.
 // Update this list if new listing columns are added.
-const LISTING_COLS =
-  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, user_id, responsible_person, type, category, title, description, price, city, " +
-  "image_url, company_id, published, metadata, blocked_dates, " +
-  "floor_plan_url, extra_images, created_at," + OFFER_MODERATION_COLUMNS;
+const LISTING_COLS = LISTING_EDITOR_COLUMNS;
 
 // Public callers only need fields used by listings and search cards. Keep
 // internal ownership IDs, arbitrary metadata and private availability data on

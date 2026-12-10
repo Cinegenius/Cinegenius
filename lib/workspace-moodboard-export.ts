@@ -1,0 +1,67 @@
+import {encodeWorkspaceMoodboard,workspaceMoodboardAssetIds,type WorkspaceMoodboard,type WorkspaceMoodboardCategory} from './browser-workspace-moodboard';
+import {WorkspaceBrowserError} from './workspace-browser-client';
+import type {WorkspaceBrowserProject} from './workspace-browser-types';
+import type {WorkspaceBrowserLibraryClient,WorkspaceMoodboardOpen,WorkspaceLibraryFile} from './workspace-browser-library-types';
+import {groupWorkspaceMoodboard} from './workspace-moodboard-view';
+
+const EXPORT_IMAGE_LIMIT=40*1024*1024;
+export type WorkspaceBoardExport={document:WorkspaceMoodboard;revision:number;images:Map<string,string>};
+
+/** Export only a currently readable, exact saved revision and its referenced images.
+ * No unreferenced files, signed URLs, receipt tokens or project metadata leave here. */
+export async function loadWorkspaceBoardExport(library:WorkspaceBrowserLibraryClient,project:WorkspaceBrowserProject,opened:WorkspaceMoodboardOpen,assertCurrent:()=>void):Promise<WorkspaceBoardExport>{
+  assertCurrent();await library.assertReceiptCurrent(opened.receipt);assertCurrent();
+  const fresh=await library.openMoodboard(project,opened.file);assertCurrent();
+  const expected=encodeWorkspaceMoodboard(opened.document),actual=encodeWorkspaceMoodboard(fresh.document);
+  if(fresh.file.revision!==opened.file.revision||fresh.file.versionId!==opened.file.versionId||expected.length!==actual.length||expected.some((byte,index)=>byte!==actual[index]))throw new WorkspaceBrowserError('changed',409);
+  const remaining=new Set(workspaceMoodboardAssetIds(fresh.document)),files=new Map<string,WorkspaceLibraryFile>(),seen=new Set<string>();
+  let cursor:string|undefined;
+  while(remaining.size){
+    const page=await library.list(project,{cursor});assertCurrent();
+    for(const file of page.files){const id=file.id.toLowerCase();if(remaining.has(id)&&file.kind==='image'){remaining.delete(id);files.set(id,file);}}
+    if(!remaining.size)break;
+    if(!page.nextCursor)throw new WorkspaceBrowserError('notFound',404);
+    if(seen.has(page.nextCursor))throw new WorkspaceBrowserError('invalid',400);
+    seen.add(page.nextCursor);cursor=page.nextCursor;
+  }
+  if([...files.values()].reduce((total,file)=>total+file.size,0)>EXPORT_IMAGE_LIMIT)throw new WorkspaceBrowserError('tooLarge',413);
+  let total=0;const images=new Map<string,string>();
+  // Bounded sequential reads avoid allocating many large private originals at once.
+  for(const file of files.values()){
+    const image=await library.downloadFile(project,file);assertCurrent();total+=image.bytes.byteLength;
+    if(!['image/jpeg','image/png','image/webp'].includes(image.mime))throw new WorkspaceBrowserError('invalid',400);
+    if(total>EXPORT_IMAGE_LIMIT)throw new WorkspaceBrowserError('tooLarge',413);
+    let binary='';for(let offset=0;offset<image.bytes.length;offset+=32768)binary+=String.fromCharCode(...image.bytes.subarray(offset,offset+32768));
+    images.set(file.id.toLowerCase(),`data:${image.mime};base64,${btoa(binary)}`);
+  }
+  await library.assertReceiptCurrent(opened.receipt);assertCurrent();
+  return {document:fresh.document,revision:opened.file.revision,images};
+}
+
+const escape=(text:string)=>text.replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]!));
+const safeLink=(value:string)=>{try{const parsed=new URL(value);return ['http:','https:'].includes(parsed.protocol)&&!parsed.username&&!parsed.password?parsed.href:null;}catch{return null;}};
+
+/** A self-contained, printable HTML presentation. Text is escaped; the document
+ * contains no script, tracking, remote image requests or account information. */
+export function renderWorkspaceBoardExport(value:WorkspaceBoardExport,labels:{language:string;revision:string;privateCopy:string;ungrouped:string;categories:Record<WorkspaceMoodboardCategory,string>}):string{
+  const board=value.document;
+  encodeWorkspaceMoodboard(board);
+  const groups=groupWorkspaceMoodboard(board,labels.ungrouped);
+  const cards=groups.map(group=>(board.groups?.length?`<h2>${escape(group.title)}</h2>`:'')+'<section class="board">'+group.cards.map(card=>{
+    let body='';
+    if(card.kind==='image'){
+      const image=value.images.get(card.assetId.toLowerCase());
+      if(!image||!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(image))throw new WorkspaceBrowserError('notFound',404);
+      body=`<img src="${image}" alt="${escape(card.alt)}"><p>${escape(card.caption)}</p>`;
+    }else if(card.kind==='note')body=`<p>${escape(card.text)}</p>`;
+    else if(card.kind==='color')body=`<div class="swatch" style="background-color:${card.value}"></div><h2>${escape(card.label||card.value)}</h2><p>${escape(card.description)}</p><code>${card.value}</code>`;
+    else if(card.kind==='link'){
+      const href=safeLink(card.url);if(!href)throw new WorkspaceBrowserError('invalid',400);
+      body=`<h2>${escape(card.title)}</h2><p>${escape(card.description)}</p><a href="${escape(href)}" rel="noopener noreferrer" referrerpolicy="no-referrer">${escape(card.url)}</a>`;
+    }
+    if(card.category)body+=`<small>${escape(labels.categories[card.category])}</small>`;
+    if(card.source){const href=card.source.url?safeLink(card.source.url):null;body+=href?`<p><a href="${escape(href)}" rel="noopener noreferrer" referrerpolicy="no-referrer">${escape(card.source.label||card.source.url)}</a></p>`:`<p>${escape(card.source.label)}</p>`;}
+    return `<article class="card${card.span===2?' wide':''}${card.kind==='note'&&card.tone==='accent'?' accent':''}">${body}</article>`;
+  }).join('')+'</section>').join('');
+  return `<!doctype html><html lang="${escape(labels.language)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${escape(board.title)}</title><style>body{margin:0;background:#10151d;color:#eef1f5;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:40px 24px}header{border-bottom:1px solid #354151;margin-bottom:24px;padding-bottom:20px}small{color:#b9c4d0}h1{font-size:32px;line-height:1.2}p{white-space:pre-wrap;overflow-wrap:anywhere}a{color:#c8f42a;overflow-wrap:anywhere}.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:28px}.card{min-width:0;border:1px solid #354151;border-radius:12px;padding:20px;break-inside:avoid;background:#19232e}.wide{grid-column:1/-1}.accent{background:#263025}.swatch{height:140px;border-radius:8px;border:1px solid #888;print-color-adjust:exact;-webkit-print-color-adjust:exact}img{width:100%;height:auto;max-height:640px;object-fit:contain}h2{font-size:21px}@media(max-width:640px){main{padding:20px 14px}.board{grid-template-columns:1fr}.wide{grid-column:auto}}@media print{body{background:white;color:#18212b}main{padding:0}a,small{color:#293d18}.card{background:#f4f6f8;border-color:#c4cbd3}.accent{background:#edf3df}img{max-height:100mm}header{break-after:avoid}}</style></head><body><main><header><small>CineGenius Work · ${escape(labels.revision)}</small><h1>${escape(board.title)}</h1><p>${escape(board.description)}</p><small>${escape(labels.privateCopy)}</small></header>${cards}</main></body></html>`;
+}

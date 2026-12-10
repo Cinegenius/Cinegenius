@@ -1,3 +1,11 @@
+## Projektarbeit und gemeinsame Quellen · 10. Dezember 2026 · vorbereitet, nicht veröffentlicht
+
+Projektzentrierter Work-Einstieg mit optionalen echten Teams, ausdrücklichen Projektbeteiligten/Rollen und bestehenden Crew-/Location-/Marktplatzquellen. Private Originale bleiben an ihrer vorhandenen Quelle mit aktueller Berechtigungsprüfung. Moodboards erhalten gemeinsame Projektbilder, Kategorien/Gruppen/Farben, Großansicht und einen ausdrücklich gespeicherten selbstenthaltenden Export. Logische Projektwurzel, tatsächliche Zurück-Navigation und nur lokal geänderte Konfliktnotizen erhalten; Leserechte erlauben kein Schreiben. Genau die bestehenden drei Pilotkonten; keine neue Produktionsfreigabe.
+
+37 unabhängige Editor-/Entwurfsfälle, 17 reine Fachfälle, 15 Browserregressionen, 21 Quellen-/Mitgliederkonfigurationen, 15 Medien-/Ordnerfälle, 19 tatsächliche Shellkonfigurationen mit geschlossenem Genie, zwei abschließende vollständige Aktionsgeometrien und vier letzte Recovery-/Rollenfälle bestanden. Die jeweiligen Quellbindungen und Überschneidungen stehen im Bericht; keine Addition zu einer behaupteten nativen Abnahme. 17 Sprachkataloge; sechs alte Dashboard-Lintmeldungen, keine neue Meldung. Vollständiger finaler Next-/TypeScript-Bau Exit 0/123,494 Sekunden, 3586 unveränderte Produkteingaben. Erster Bau fehlgeschlagen, zweiter für letzten Reviewbefund unterbrochen; Gegenbelege erhalten.
+
+Keine gehostete Migration, echte Einladung, Kundenmail, neue Messung, native Installation oder Veröffentlichung. Organisationsfilter und Budapest-Kartendopplung sind getrennte Pakete. PostHog ohne Fehler-Leserecht; täglicher Prüfagent aus. [Vertrag und Prüfgrenzen](test-reports/platform-unification-2026-12-10.md). Belege: `/srv/cinegenius/handoffs/20261210-platform-unification/web/final/`.
+
 ## Gleiche Firmenstandorte auf der Karte · 10. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell auch live“ als Runtime `e5c99c93` / Deployment `dpl_GMzCCnA3c3TEXVmnX4meufw3s3oa` am 10. Dezember um 12:35:41 UTC veröffentlicht. Hauptstandort und Filiale am selben öffentlichen Stadtmittelpunkt ergeben einen Kartenpunkt je Firma. Andere Firmen und Städte sowie bestehende Orts-/Datenschutzfilter bleiben erhalten; dieselbe gemeinsame Crew-Funktion profitiert. Keine gespeicherten Profil-/Filialdaten geändert.

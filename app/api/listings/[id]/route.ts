@@ -1,3 +1,5 @@
+import {LISTING_EDITOR_COLUMNS,isListingEditorRow} from '@/lib/listing-editor-fields';
+import {accountResponsiblePerson} from '@/lib/responsible-person-server';
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { jobSchedule } from "@/lib/job-metadata";
 import { cityWriteFields } from "@/lib/places/catalog";
@@ -14,6 +16,28 @@ import { NextRequest, NextResponse } from "next/server";
 import { maxImagesForListingType, normalizeListingImageGallery } from "@/lib/listing-image-gallery";
 import { canEditListing } from "@/lib/listing-access";
 import { getTranslations as getResponseTranslations } from "next-intl/server";
+
+const editorHeaders={"Cache-Control":"private, no-store, max-age=0","CDN-Cache-Control":"no-store","Vercel-CDN-Cache-Control":"no-store","X-Content-Type-Options":"nosniff"};
+/** Canonical private editor lookup, independent of directory pagination. */
+export async function GET(req:NextRequest,{params}:{params:Promise<{id:string}>}){
+  const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:editorHeaders});
+  const t=await getResponseTranslations(),auth=await requireAuth();
+  if(auth instanceof NextResponse){for(const [key,value]of Object.entries(editorHeaders))auth.headers.set(key,value);return auth;}
+  if(req.headers.get('X-Listing-Account')!==auth.userId)return reply({error:t('System.requestFailed')},403);
+  const {id}=await params;if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id))return reply({error:t('System.m_6031a8e7b450')},404);
+  try{
+    const permission=await db.from('listings').select('id,user_id,company_id').eq('id',id).maybeSingle();
+    if(permission.error)throw new Error('listing_editor_unavailable');
+    if(!permission.data||!await canEditListing(auth.userId,permission.data))return reply({error:t('System.m_6031a8e7b450')},404);
+    const {data:row,error}=await db.from('listings').select(LISTING_EDITOR_COLUMNS).eq('id',id).maybeSingle();
+    if(error)throw new Error('listing_editor_unavailable');
+    if(row!==null&&!isListingEditorRow(row,id))throw new Error('listing_editor_invalid_record');
+    const data:unknown=row;
+    if(!isListingEditorRow(data,id)||!await canEditListing(auth.userId,data))return reply({error:t('System.m_6031a8e7b450')},404);
+    const account=!data.responsible_person&&!data.company_id&&data.user_id===auth.userId?await accountResponsiblePerson(auth.userId):null;
+    return reply({accountId:auth.userId,data:{...data,responsible_person:data.responsible_person||(!data.company_id&&data.user_id===auth.userId?bindResponsiblePerson(account,auth.userId):null)}});
+  }catch{return reply({error:t('System.requestFailed')},503);}
+}
 
 // PATCH /api/listings/[id] — edit own listing
 export async function PATCH(

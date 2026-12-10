@@ -1,6 +1,8 @@
 /** Private form snapshots only. These keys never publish or change the underlying content. */
 export const FORM_DRAFT_LIMIT = 250_000;
 export function validFormDraftKey(key: unknown): key is string {
+  const uuid='[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+  if(typeof key==='string'&&new RegExp(`^(browser-project-new:(?:(mine|project):personal|team:${uuid})|browser-folder-new:${uuid}:(root|${uuid}))$`).test(key))return true;
   if (typeof key === "string" && /^app-catalog:(new|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(key)) return true;
   if (key === "workspace-team-delete") return true; // Own opaque pending deletion receipt, no team contents.
   if (typeof key === "string" && /^workspace-team-(?:files|settings):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(key)) return true;

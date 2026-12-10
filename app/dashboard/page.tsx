@@ -288,13 +288,18 @@ function DashboardContent() {
   }, [setEditingId, setEditResponsible, setEditResponsibleErrors, setEditJob, setEditForm, setEditGallery, setEditBlockedDates, setNewBlockedDate, setEditMarketplace, setEditAnimalMeta, setEditLocationMeta, setEditGalleryState, setEditError]);
 
   useEffect(() => {
-    if (!editListingParam || activeTab !== "listings" || listingsLoading || editingId) return;
-    const listing = myListings.find((item) => item.id === editListingParam);
-    if (!listing) return;
-    startEdit(listing);
-    router.replace("/dashboard?tab=listings", { scroll: false });
-    window.setTimeout(() => document.getElementById(`listing-${editListingParam}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
-  }, [activeTab, editListingParam, editingId, listingsLoading, myListings, router, startEdit]);
+    if (!editListingParam || activeTab !== "listings" || listingsLoading || editingId || !user?.id) return;
+    const controller=new AbortController(),accountId=user.id;
+    void fetch(`/api/listings/${encodeURIComponent(editListingParam)}`,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:controller.signal,headers:{'X-Listing-Account':accountId}}).then(async response=>{
+      const result=await response.json();if(controller.signal.aborted)return;
+      if(!response.ok)throw new Error(typeof result.error==='string'?result.error:uiText('System.requestFailed'));
+      if(result.accountId!==accountId||result.data?.id!==editListingParam||typeof result.data.title!=='string')throw new Error(uiText('System.requestFailed'));
+      setMyListings(previous=>[result.data,...previous.filter(item=>item.id!==result.data.id)]);
+      startEdit(result.data);router.replace('/dashboard?tab=listings',{scroll:false});
+    }).catch(cause=>{if(!controller.signal.aborted)setListingsError(cause.message||uiText('System.requestFailed'));});
+    return()=>controller.abort();
+  }, [activeTab,editListingParam,editingId,listingsLoading,user?.id,router,startEdit,uiText]);
+
 
   const uploadEditImage = async (file: File) => {
     setEditUploading(true);

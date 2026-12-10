@@ -3,9 +3,26 @@ import { canManageOrganization } from "@/lib/organization-access";
 import { db } from "@/lib/db";
 import { canEditListing } from "@/lib/listing-access";
 import { hasCompanyCapability } from "@/lib/company-access";
+import {canUseWorkspaceBrowser} from './workspace-browser-access';
+import {validFormDraftKey} from './form-draft';
 
 /** Recheck current edit rights before exposing a recovery copy of existing content. */
 export async function canUseFormDraft(userId: string, key: string) {
+  if(key.startsWith('browser-project-new:')||key.startsWith('browser-folder-new:')){
+    if(!validFormDraftKey(key)||!canUseWorkspaceBrowser(userId,process.env.WORKSPACE_BROWSER_USER_IDS)
+      ||['WORK_TEAM_FILES_ENABLED','WORK_TEAM_WORKING_ENABLED','WORK_TEAM_DOCUMENTS_ENABLED'].some(name=>process.env[name]!=='true'))return false;
+    const blocked=await db.rpc('workspace_team_file_actor_blocked',{actor:userId});
+    if(blocked.error||typeof blocked.data!=='boolean')throw new Error('draft_access_unavailable');
+    if(blocked.data)return false;
+    const [kind,scope,target]=key.split(':');
+    if(kind==='browser-project-new'){
+      if(scope==='mine'||scope==='project')return target==='personal';
+      const access=await db.rpc('workspace_team_draft_access',{p_actor:userId,p_kind:'workspace-team-settings',p_id:target});
+      if(access.error)throw new Error('draft_access_unavailable');return access.data===true;
+    }
+    const access=await db.rpc('workspace_team_file_browser_collaboration_draft',{p_actor:userId,p_project:scope,p_folder:target==='root'?null:target});
+    if(access.error)throw new Error('draft_access_unavailable');return access.data===true;
+  }
   if (key.startsWith("workspace-team-files:") || key.startsWith("workspace-team-settings:")) {
     const id = key.slice(key.indexOf(":") + 1);
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) return false;

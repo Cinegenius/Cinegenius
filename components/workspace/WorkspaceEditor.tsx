@@ -50,7 +50,7 @@ export default function WorkspaceEditor({initial,source,saved,revision,canEdit,d
   // The shared guard fingerprints only an in-memory revision token, never a
   // 25 MiB portable file or its embedded originals on every input event.
   const guardValue={revision:stateRevision};
-  useExistingDraftProtection({value:guardValue,ready:true,busy:busy||documentReplacement,save:async snapshot=>snapshot.revision===serial.current&&await save(current.current.present),saved:()=>!dirty,enabled:canEdit});
+  useExistingDraftProtection({value:guardValue,ready:true,busy:busy||documentReplacement,save:async snapshot=>snapshot.revision===serial.current&&await save(current.current.present),saved:()=>!dirty,enabled:canEdit||dirty});
   function travel(direction: 'undo'|'redo') {
     try{assertCurrent();if(saving.current||documentReplacement||!canEdit)return;
       const next=(direction==='undo'?undoWorkspaceHistory:redoWorkspaceHistory)(current.current);current.current=next;setHistory(next);setStateRevision(++serial.current);setError('');

@@ -24,7 +24,7 @@ export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
   { id: "news", href: "/news", key: "news", icon: "news" },
   { id: "schools", href: "/schools", key: "schools", icon: "schools" },
   { id: "organizations", href: "/organizations", key: "organizations", icon: "organizations" },
-  { id: "projects", href: "/projects", key: "projects", icon: "projects" },
+  { id: "projects", href: "/projects", key: "productions", icon: "projects" },
   { id: "apps", href: "/apps", key: "apps", icon: "apps" },
 ];
 
