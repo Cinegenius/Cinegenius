@@ -1,10 +1,10 @@
-## Folgennummer und Folgentitel · 10. Dezember 2026 · vorbereitet
+## Folgennummer und Folgentitel · 10. Dezember 2026 · Livegang freigegeben, vorbereitet
 
 Separate optionale Folgennummer (1–9999) neben Titel und Staffel in Erstellung, Entwürfen, Admin-/Länderprüfung und Serienverwaltung. Anzeige in Projektdetail, Serie, Dublettenhinweis und Profilmitwirkungen; numerische Sortierung. Gleiches Serien-/Staffel-/Nummernpaar einschließlich nummerierter Wurzel bleibt eindeutig. Alte Aufrufe erhalten vorhandene Nummern, bewusstes Leeren entfernt sie. Keine Altfolge automatisch nummeriert.
 
 116 unterschiedliche Fachfälle einschließlich 31 finaler tatsächlicher lokaler Datenbankfälle, 19 Chromium-Komponentenkonfigurationen/17 Sprachen, 22 Designfälle, Kataloge und ESLint bestanden. Finaler vollständiger lokaler Next-/TypeScript-Bau Exit 0/108,024 Sekunden, 3559 unveränderte Eingaben. APP-Nachlese fand veralteten Überschriftzustand; korrigiert und Browsergegenfälle bestanden. Leere Nummern und Root-/Child-Dublettenfehler durch echte rote SQL-Fälle reproduziert und korrigiert. Frühere Fehlversuche separat erhalten.
 
-Noch nicht veröffentlicht oder gehostet angewendet; vor späterem Livegang frische Schema-/Account-/Restorebindung notwendig. Angemeldete Livebedienung, WebKit und physische Geräte nicht behauptet. Keine Kunden-/Rechte-/Flagänderung, Mail oder native Installation. PostHog ohne `error_tracking:read`, täglicher Agent aus. [Vertrag und Prüfgrenzen](test-reports/project-episode-number-2026-12-10.md). Belege: `/srv/cinegenius/handoffs/20261210-project-episode-number/`.
+Markus hat nach der Statusübersicht ausdrücklich „dann stell live“ beauftragt. Noch nicht veröffentlicht oder gehostet angewendet; nach dem getrennten Work-Livegang folgen eigene frische Schema-/Account-/Restorebindung und Veröffentlichung. Angemeldete Livebedienung, WebKit und physische Geräte nicht behauptet. Keine Kunden-/Rechte-/Flagänderung, Mail oder native Installation. PostHog ohne `error_tracking:read`, täglicher Agent aus. [Vertrag und Prüfgrenzen](test-reports/project-episode-number-2026-12-10.md). Belege: `/srv/cinegenius/handoffs/20261210-project-episode-number/`.
 
 ## Projektarbeit und gemeinsame Quellen · 10. Dezember 2026 · Livegang freigegeben, integriert
 

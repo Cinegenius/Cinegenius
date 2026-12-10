@@ -37,6 +37,6 @@ Der erste Gesamtbau wurde nach dem gefundenen Überschriftfehler kontrolliert be
 
 ## Stand
 
-**Lokal umgesetzt, noch nicht veröffentlicht.** Die letzte Produktionsfreigabe bezog sich auf die bereits veröffentlichte Kartenkorrektur; diese Serienerweiterung hat noch keinen eigenen Livegang. Kein Main-/Origin-/Hosted-Schema-, Rechte-, Konto-, Flag- oder Kundendatenwechsel. Keine Kundenmail oder native Installation.
+**Livegang am 10. Dezember ausdrücklich freigegeben, noch nicht veröffentlicht.** Markus bestätigte nach der Statusübersicht zu Work und Folgennummern „dann stell live“ (Originalturn `01a2603d-ccbc-7143-8d8c-92fc4dad4c06`). Die Work-Veröffentlichung wird zuerst abgeschlossen; dieses Folgenpaket folgt mit eigener frischer Datenbank-/Restorebindung und regulärem Release. Kein Main-/Origin-/Hosted-Schema-, Rechte-, Konto-, Flag- oder Kundendatenwechsel. Keine Kundenmail oder native Installation.
 
 Vor einem später freigegebenen Livegang muss die exakte Migration mit aktuellem Schema-, Account- und Restore-Abgleich angewendet werden. Die neue Spalte und Triggerfunktion ändern den bestehenden Schemafingerprint; bloßes Anwenden ohne diese Bindung ist nicht ausreichend. Anschließend ausschließlich sauberer aktueller Hauptstand und reguläres `npm run deploy:production`, danach gezielte Live-Nachprüfung. Separate Work- und Organisationspakete bleiben außerhalb dieses Umfangs. Der tägliche Prüfagent bleibt aus.
