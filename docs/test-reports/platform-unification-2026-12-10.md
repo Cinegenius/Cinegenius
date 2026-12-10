@@ -2,7 +2,7 @@
 
 ## Status und Bindung
 
-Vorbereitet, nicht veröffentlicht. WEB integriert den von Markus beauftragten Projektablauf mit APPs geprüftem Kollaborationsvertrag. Ausgangspunkt `5465ea9490f03c44e7c86c233eb0c8a7d1bae048`; integrierte Vorarbeiten `6c30136c`, `fa650b9a`, `a106d395`, unabhängige Zugriffsprüfungen `8164b049` und APPs Releaseplan `6fbc5fe7`. Der aktuelle Produktionsstand wird weder zurückgesetzt noch durch diese Prüffassung ersetzt. Organisationsfilter sind ein eigener geprüfter Commit `c5b2e00d` in einem anderen Checkout.
+Am 10. Dezember um 15:04:08 UTC als Runtime `0ee55ff5` veröffentlicht; im späteren gemeinsamen Webstand `e69b7c69` erhalten. Historie der geprüften Integration: WEB integriert den von Markus beauftragten Projektablauf mit APPs geprüftem Kollaborationsvertrag. Ausgangspunkt `5465ea9490f03c44e7c86c233eb0c8a7d1bae048`; integrierte Vorarbeiten `6c30136c`, `fa650b9a`, `a106d395`, unabhängige Zugriffsprüfungen `8164b049` und APPs Releaseplan `6fbc5fe7`. Der aktuelle Produktionsstand wird weder zurückgesetzt noch durch diese Prüffassung ersetzt. Organisationsfilter sind ein eigener geprüfter Commit `c5b2e00d` in einem anderen Checkout.
 
 ## Fachlicher Ablauf
 
@@ -42,7 +42,7 @@ Frühe Testloaderfehler, eine zu breite Formularbeschriftung und ein unvollstän
 
 PostHog kann weiterhin mangels `error_tracking:read` nicht für eine Fehler-Nachlese verwendet werden. Daraus wird kein fehlerfreier Livebetrieb abgeleitet; täglicher Prüfagent und zusätzliche Erfassung bleiben aus.
 
-## Vor einer Veröffentlichung
+## Historische Veröffentlichungsvoraussetzungen
 
 Neue menschliche Freigabe für dieses Paket, abschließender aktueller Hauptstandsvergleich, geschützte Veröffentlichung und die von APP dokumentierte kontrollierte Anwendung der exakt geprüften Migration sind erforderlich. Migration `20261210105916_workspace_project_collaboration.sql`, SHA256 `5a21955b9b43c6ff7fab3cb0e43cf58aca44ee963764ffc015021d07ec8b0843`, bleibt in diesem WEB-Schnitt unverändert. Keine Behauptung über schon angewendete produktive Migration, aktive neue Rechte oder echte Drei-Konten-Bedienung.
 
@@ -52,4 +52,12 @@ Markus hat im lokalen APP-Chat unmittelbar auf die konkrete Veröffentlichung ei
 
 Der vollständige finale Integrationsbau besteht mit Exit 0 nach 341,868 Sekunden; alle 3594 Eingaben unverändert. 120 unterschiedliche lokale Integrationsfälle bestanden, einschließlich der 26 Operatorfälle und zehn Exportfälle. Im ersten Aufruf fehlten nur der Transformmodus für den Exporttest sowie die verpflichtende Operator-Testumgebung; Originalfehler sind erhalten, allein die Aufrufe berichtigt, keine Produktdatei verändert. Zwei tatsächliche integrierte Chromium-Shellkonfigurationen bei 320/393 Pixeln und 22 Designfälle bestanden; 17 Kataloge mit 13.260 Schlüsseln. Die vorherigen ausführlichen Chromium- und zwei unabhängigen WebKit-Konfigurationen sind über unveränderte Produktdateien gebunden, nicht als erneut ausgeführt gezählt.
 
-Belege: `/srv/cinegenius/handoffs/20261210-platform-unification/web-release/`. 44 Produktions-Umgebungsmetadaten und alle Aliasmetadaten stimmen lesend mit dem letzten Kartenrelease überein. Datenbank-/Restoreabschluss und tatsächliche Website-Veröffentlichung werden erst nach ihrem jeweiligen Beleg ergänzt; der bisherige lokale Erfolg bestätigt keine Liveanmeldung.
+Belege: `/srv/cinegenius/handoffs/20261210-platform-unification/web-release/`. 44 Produktions-Umgebungsmetadaten und alle Aliasmetadaten stimmen lesend mit dem letzten Kartenrelease überein. Der nachfolgende Produktionsabschluss ergänzt die tatsächliche Datenbank-/Restoreanwendung und Veröffentlichung; der lokale Erfolg allein bestätigt keine Liveanmeldung.
+
+## Tatsächlicher Produktionsabschluss
+
+Runtime `0ee55ff578d0393081b17113177e7dbd160b5d2d`, Deployment `dpl_78gR2o2gZgPc8sJsm3wZQgW8NZAj`, Abschluss 15:04:08 UTC. Geprüfte Datenbankerweiterung tatsächlich angewendet und Restorebindung nachgelesen. Erster gehosteter Versuch wegen V8-Speichergrenze fehlgeschlagen und separat erhalten; nur die Build-Speichergrenze im geschützten Skript und zugehörigem Test auf 4096 MiB angepasst, 20 Guardfälle bestanden. Keine Prüfungs-/Typcheckumgehung, Tarif- oder Laufzeitumgebungsänderung.
+
+Regulärer vollständiger gehosteter Next-/TypeScript-Bau Exit 0/193,352 Sekunden, 3595 unveränderte Eingaben und 44 unveränderte Umgebungsmetadaten. 26 lesende HTTP-Fälle und vier tatsächliche anonyme Chromium-Konfigurationen bestanden; kurzes Runtime-Fehlerfenster ohne Treffer. Keine Behauptung echter angemeldeter Drei-Konten-/Gerätebedienung. .de nur Provider-Metadatum. PostHog `error_tracking:read` fehlt, keine neue Erfassung, täglicher Agent aus. Keine Kundenmail, zusätzliche Pilotfreigabe oder native Installation.
+
+Abschluss: `/srv/cinegenius/handoffs/20261210-platform-unification/web-release/production/receipt.safe.json`, SHA256 `d1cc31e234aab834a069d85943bc7bee086443439893ebd5baa9bcede4dc60fc`. Dieser Produktstand ist im folgenden separat beauftragten Schul-/Organisations-/Folgenrelease `e69b7c69` erhalten.
