@@ -1,0 +1,65 @@
+/** Synthetic fresh OIDs/fingerprints. No network or hosted execution. */
+import test,{before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {createWorkspaceBrowserFixture} from '../../lib/test-support/workspace-browser-fixture.mjs';
+import {generate,loadBundle,sha,semanticSHA,migrationSHA,normalizedGroups} from './operator.mjs';
+import {snapshotSQL,dataScope,quote} from './snapshot.mjs';
+const out=process.env.CG_OPERATOR_EVIDENCE_DIR,bundleDir=process.env.CG_OPERATOR_BUNDLE;
+let f,bundle,baseline,baselineRaw,review,reviewRaw,generated,query,migration;
+function reviewFor(value){const now=Date.now();return{format:'cg-project-release-review-v1',environment:'synthetic',projectRef:'synthetic-local-only',sourceCommit:'a'.repeat(40),baselineSHA256:sha(JSON.stringify(value)),baselineCatalogStableJSONSHA256:semanticSHA(value.catalog),migrationSHA256:migrationSHA,reviewedAt:new Date(now).toISOString(),expiresAt:new Date(now+30*60000).toISOString(),reviewer:'SYNTHETIC separate fixture reviewer',checks:{oldCatalog:true,identities:true,controls:true,dataScope:true,defaultACL:true,candidateDelta:true,migrationHistory:true}};}
+function compile(value=baseline,proof=review){return generate({baselineRaw:JSON.stringify(value),reviewRaw:JSON.stringify(proof),reviewSHA256:sha(JSON.stringify(proof)),bundle,migration});}
+const read=async()=> (await f.h.rows(query))[0].baseline;
+function comparable(b){return{...b,capturedAt:null,catalog:normalizedGroups(b.catalog),controls:normalizedGroups(b.controls),identities:normalizedGroups(b.identities)};}
+before(async()=>{
+ assert.ok(bundleDir,'CG_OPERATOR_BUNDLE must select the immutable local candidate bundle');bundle=loadBundle(bundleDir);migration=readFileSync('supabase/migrations/20261210105916_workspace_project_collaboration.sql','utf8');
+ f=await createWorkspaceBrowserFixture({library:true,collaboration:false});const old=JSON.parse(readFileSync(resolve(bundleDir,'../catalog.private.json'),'utf8')).rows[0].catalog;
+ for(const target of bundle['contract.safe.json'].targets)await f.h.pg.exec(old.functions.find(x=>x.schema===target.schema&&x.name===target.name).definition);
+ await f.h.pg.exec("UPDATE account_erasure_private.policy SET enabled=false,backup_days=NULL,provider_days=NULL,receipt_days=NULL;");await f.h.approve();
+ await f.h.pg.exec("UPDATE account_erasure_private.policy SET enabled=false,backup_days=NULL,provider_days=NULL,receipt_days=NULL;UPDATE workspace_team_file_purge_private.runtime SET reviewed_fingerprint=workspace_team_file_purge_private.fingerprint();");
+ const catalog=(await f.h.rows(readFileSync(new URL('./catalog.sql',import.meta.url),'utf8')))[0].catalog;
+ query=snapshotSQL(dataScope(catalog),{environment:'synthetic',projectRef:'synthetic-local-only'});baseline=await read();baselineRaw=JSON.stringify(baseline);review=reviewFor(baseline);reviewRaw=JSON.stringify(review);generated=compile();
+ if(out){mkdirSync(out,{recursive:true});for(const [name,value]of [['baseline.synthetic.json',baselineRaw],['review.synthetic.json',reviewRaw],['rehearsal.sql',generated.rehearsal],['apply.sql',generated.apply]])writeFileSync(resolve(out,name),value,{mode:0o600});}
+});
+after(async()=>{await f?.close();});
+test('complete snapshot covers global defaults, role memberships, rules, old identities and every table digest',()=>{assert.ok(baseline.catalog.roleFlags.length>4);for(const group of ['roleMemberships','rules'])assert.ok(Array.isArray(baseline.catalog[group]));assert.ok(baseline.identities.functions.every(x=>Number.isSafeInteger(x.oid)));assert.deepEqual(Object.keys(baseline.data).sort(),dataScope(baseline.catalog));assert.ok(Object.keys(baseline.data).length>40);});
+test('missing separate review digest, partial review and unbound baseline all fail before SQL emission',()=>{
+ assert.throws(()=>generate({baselineRaw,reviewRaw,bundle,migration}),/review digest/);
+ const r=structuredClone(review);r.checks.oldCatalog=false;assert.throws(()=>compile(baseline,r),/incomplete independent review/);
+ const b=structuredClone(baseline);b.context.database='INJECTED';assert.throws(()=>compile(b,review),/baseline digest mismatch/);
+ assert.throws(()=>generate({baselineRaw,reviewRaw,reviewSHA256:sha(reviewRaw),bundle:structuredClone(bundle),migration}),/unverified candidate bundle/);
+});
+test('SQL literal encoding preserves quotes and backslashes independently of string mode',async()=>{const value="SYNTHETIC \\'; SELECT false; --\n'";for(const mode of ['on','off']){await f.h.pg.exec('SET standard_conforming_strings='+mode);assert.equal(await f.h.value('SELECT '+quote(value)+' v'),value);}await f.h.pg.exec('SET standard_conforming_strings=on');});
+test('duplicate/omitted non-target identity at unchanged count is rejected',()=>{const b=structuredClone(baseline);b.identities.functions[1]=structuredClone(b.identities.functions[0]);assert.throws(()=>compile(b,reviewFor(b)),/duplicate old OID/);});
+test('missing fingerprint, partial data and forbidden closure policy never become expectations',()=>{
+ for(const mutate of [b=>{b.fingerprints.restore=null;},b=>{delete b.data[Object.keys(b.data)[0]];},b=>{b.controls.policy[0].enabled=true;}]){const b=structuredClone(baseline);mutate(b);assert.throws(()=>compile(b,reviewFor(b)));}
+});
+test('source mutation and stale independent review fail closed',()=>{
+ assert.throws(()=>generate({baselineRaw,reviewRaw,reviewSHA256:sha(reviewRaw),bundle,migration:migration+'\n'}),/migration source mismatch/);
+ const r=structuredClone(review);r.expiresAt=new Date(Date.now()-1).toISOString();assert.throws(()=>compile(baseline,r),/stale or invalid/);
+});
+test('rehearsal and apply are byte-identical except final transaction disposition',()=>{assert.equal(generated.rehearsal.slice(0,-'ROLLBACK;\n'.length),generated.apply.slice(0,-'COMMIT;\n'.length));assert.ok(generated.apply.indexOf('complete semantic catalog mismatch')<generated.apply.indexOf('INSERT INTO account_erasure_private.schema_review'));});
+test('full generated rehearsal passes, then the whole catalog/control/data state is actually restored',async()=>{
+ const results=await f.h.pg.exec(generated.rehearsal),receipt=results.flatMap(r=>r.rows??[]).find(r=>r.receipt)?.receipt;assert.equal(receipt?.semanticChecksPassed,true);assert.equal(receipt.active,true);assert.equal(receipt.closure,false);assert.deepEqual(comparable(await read()),comparable(baseline));
+ if(out)writeFileSync(resolve(out,'rehearsal-receipt.synthetic.json'),JSON.stringify(receipt,null,2));
+});
+async function rejectedSQL(sql,pattern){try{await assert.rejects(()=>f.h.pg.exec(sql),e=>{assert.match(e.message,pattern);return true;});}finally{await f.h.pg.exec('ROLLBACK');}assert.deepEqual(comparable(await read()),comparable(baseline));}
+test('a rehashed forged baseline still cannot omit a non-target identity or replace an OID under the lock',async()=>{const b=structuredClone(baseline);b.identities.functions[0].oid+=10000000;const candidate=compile(b,reviewFor(b));await rejectedSQL(candidate.rehearsal,/baseline old OID/);});
+test('actual unexpected old ACL mutation is caught before any approval pins',async()=>{const injected=generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',"GRANT EXECUTE ON FUNCTION public.workspace_team_files_v1(text,text,text,jsonb) TO authenticated;\n-- BEGIN IMMUTABLE MIGRATION");await rejectedSQL(injected,/complete semantic catalog mismatch/);});
+test('unexpected global default ACL mutation is caught by full metadata comparison',async()=>{const injected=generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',"ALTER DEFAULT PRIVILEGES GRANT EXECUTE ON FUNCTIONS TO authenticated;\n-- BEGIN IMMUTABLE MIGRATION");await rejectedSQL(injected,/complete semantic catalog mismatch/);});
+test('unexpected role membership is caught by full metadata comparison',async()=>{const injected=generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',"GRANT service_role TO authenticated;\n-- BEGIN IMMUTABLE MIGRATION");await rejectedSQL(injected,/complete semantic catalog mismatch/);});
+test('unexpected rewrite rule is caught by full semantic comparison',async()=>{const injected=generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',"CREATE RULE synthetic_release_rule AS ON INSERT TO public.profiles DO INSTEAD NOTHING;\n-- BEGIN IMMUTABLE MIGRATION");await rejectedSQL(injected,/complete semantic catalog mismatch/);});
+test('actual old owner and function config drift abort before approval pins',async()=>{for(const sql of ['ALTER FUNCTION public.workspace_team_files_v1(text,text,text,jsonb) OWNER TO authenticated','ALTER FUNCTION public.workspace_team_files_v1(text,text,text,jsonb) SET lock_timeout TO \'3s\''])await rejectedSQL(generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',sql+';\n-- BEGIN IMMUTABLE MIGRATION'),/complete semantic catalog mismatch/);});
+test('drop/recreate with identical old body and ACL still fails the old OID guard',async()=>{const fn=baseline.catalog.functions.find(x=>x.name==='workspace_team_file_browser_json'&&x.schema==='public');const injected=generated.rehearsal.replace('-- END IMMUTABLE MIGRATION',`DROP FUNCTION public.workspace_team_file_browser_json(public.workspace_team_browser_projects);\n${fn.definition};\nREVOKE ALL ON FUNCTION public.workspace_team_file_browser_json(public.workspace_team_browser_projects) FROM PUBLIC,anon,authenticated;\nGRANT EXECUTE ON FUNCTION public.workspace_team_file_browser_json(public.workspace_team_browser_projects) TO service_role;\n-- END IMMUTABLE MIGRATION`);await rejectedSQL(injected,/old OID\/owner identity changed/);});
+test('unexpected user data, runtime flag and delete-rule changes abort the entire transaction',async()=>{
+ for(const [sql,pattern]of [["INSERT INTO profiles(user_id,display_name) VALUES('user_Unexpected','SYNTHETIC')",/existing customer\/system data changed/],["UPDATE workspace_team_file_working_runtime SET enabled=false",/policy\/runtime\/review\/guard\/delete invariant changed/],["DELETE FROM account_erasure_private.delete_rules WHERE position=(SELECT min(position) FROM account_erasure_private.delete_rules)",/policy\/runtime\/review\/guard\/delete invariant changed/]])await rejectedSQL(generated.rehearsal.replace('-- BEGIN IMMUTABLE MIGRATION',sql+';\n-- BEGIN IMMUTABLE MIGRATION'),pattern);
+});
+test('failure after pin writes rolls the pins and complete schema back together',async()=>{const injected=generated.rehearsal.replace('CREATE TEMP TABLE cg_final',"UPDATE account_erasure_private.active_runtime SET enabled=false;\nCREATE TEMP TABLE cg_final");await rejectedSQL(injected,/policy\/runtime\/review\/guard\/delete invariant changed/);});
+test('full apply commits only the reviewed schema and atomic pins while retaining policy, data and old identities',async()=>{
+ const results=await f.h.pg.exec(generated.apply),receipt=results.flatMap(r=>r.rows??[]).find(r=>r.receipt)?.receipt;assert.equal(receipt?.active,true);assert.equal(receipt.closure,false);
+ const post=await read();assert.equal(receipt.migrationRegistry,'preserved-absent');assert.deepEqual(post.history,{present:false,rows:null});assert.deepEqual(post.data,baseline.data);for(const key of ['policy','activeRuntime','teamRuntime','workingRuntime','shotConfig','shotReview','deleteRules'])assert.deepEqual(post.controls[key],baseline.controls[key]);
+ for(const [kind,old]of Object.entries(baseline.identities))for(const item of old)assert.ok(post.identities[kind].some(x=>JSON.stringify(x)===JSON.stringify(item)),kind+':'+item.oid);
+ assert.equal(post.controls.purgeRuntime[0].reviewed_fingerprint,post.fingerprints.purge);assert.equal(post.fingerprints.shot,baseline.fingerprints.shot);
+ if(out)writeFileSync(resolve(out,'apply-receipt.synthetic.json'),JSON.stringify(receipt,null,2));
+});

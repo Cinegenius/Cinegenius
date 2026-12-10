@@ -1,0 +1,60 @@
+# Offline project-collaboration release compiler
+
+This tool **writes SQL files only**. It has no database connection, network client, deployment command or external restore-pin writer. Generated files are prepared candidates; their manifest explicitly says `executionAuthorized: false`. Human release authorization and independent review remain separate requirements.
+
+The immutable migration is `20261210105916_workspace_project_collaboration.sql`, SHA-256 `5a21955b9b43c6ff7fab3cb0e43cf58aca44ee963764ffc015021d07ec8b0843`. `operator.mjs` also pins the three independently prepared contract/definition/addition artifacts in `/srv/cinegenius/handoffs/20261210-platform-unification/database/release-plan`. It rejects changed bytes, unverified bundles, stale reviews, unsupported catalogs and incomplete bindings. It does not generate or approve its own production review.
+
+## Prepared workflow
+
+After the separate human release decision, the authorized operator must obtain a fresh catalog and its raw SHA-256 through the existing project-bound read-only connection. Example placeholders below are **not executable release values**:
+
+```sh
+node scripts/project-collaboration-release/operator.mjs capture \
+  --catalog CATALOG_JSON --catalog-sha256 REVIEWED_RAW_SHA256 \
+  --environment production --project-ref wfxnoysluvnwarwuyfhn \
+  --out NEW_PRIVATE_CAPTURE_SQL
+```
+
+This only writes a read-only, repeatable-read transaction containing one combined snapshot SELECT. Run that SQL separately through the authorized connection, retain the returned `baseline` object as exact JSON bytes, and have it independently reviewed. A missing privilege or fingerprint is a stop, not permission to weaken the checks. All saved production snapshots/reviews/SQL are private operator artifacts, never public test fixtures.
+
+The exact review fields are `format: "cg-project-release-review-v1"`, `environment`, `projectRef`, `sourceCommit`, `baselineSHA256`, `baselineCatalogStableJSONSHA256`, `migrationSHA256`, `reviewedAt`, `expiresAt`, `reviewer`, and `checks`. The seven checks are `oldCatalog`, `identities`, `controls`, `dataScope`, `defaultACL`, `candidateDelta`, `migrationHistory`, all explicitly true following actual review. `baselineSHA256` binds the raw baseline bytes; supply the separate review's raw SHA-256 independently. Review and execution expire within one hour of the baseline and before the unchanged active-runtime expiry. A hash alone proves neither correctness nor approval.
+
+```sh
+node scripts/project-collaboration-release/operator.mjs generate \
+  --baseline PRIVATE_BASELINE_JSON --review PRIVATE_REVIEW_JSON \
+  --review-sha256 INDEPENDENT_REVIEW_RAW_SHA256 \
+  --bundle /srv/cinegenius/handoffs/20261210-platform-unification/database/release-plan \
+  --repo REVIEWED_REPOSITORY --out-dir NEW_PRIVATE_OUTPUT_DIRECTORY
+```
+
+The new directory contains `rehearsal.sql`, `apply.sql`, and `manifest.safe.json`; existing paths are never overwritten. Directory mode is 0700 and files 0600. The two SQL files have byte-identical prefixes and differ only in their final `ROLLBACK`/`COMMIT`. Review both before executing either. After the authorized rehearsal, a fresh read must prove the entire prior state restored before the unchanged apply file is considered.
+
+## Transaction contract
+
+The transaction locks all included existing data/control tables, and an existing migration registry, **before** comparing its snapshot to the approved baseline. It uses repeatable read, an advisory lock, fixed search path, and bounded lock/statement/idle timeouts. It compares complete selected-schema definitions, ACLs, owners, policies, rules, constraints, indexes and triggers, plus global default ACLs, all roles and role memberships. Every old object identity must survive; duplicate or omitted identities fail. Exactly the reviewed 13 function-body changes, 11 new functions and four tables with their exact dependents are allowed. Anonymous/authenticated access remains denied. Customer/system rows are compared by per-table counts and sorted full-row hashes; contents are not printed.
+
+Only after semantic, identity, data, runtime and permission assertions pass are Account/Team review fingerprints and the single purge fingerprint updated in the same transaction. Old reviews remain; policy, runtime settings, closure state, deadlines and Shot pins stay unchanged. The final snapshot rechecks all invariants. A failure even after pin or registry writes rolls back the entire transaction. A receipt row emitted before COMMIT is not itself proof of successful commit: retain the actual process result and fresh post-transaction read.
+
+Migration history is explicitly bound. If `supabase_migrations.schema_migrations` is absent in the reviewed baseline, it must stay absent; no registry is invented. If present, only the supported ordinary three-column schema (`version text`, `statements text[]`, `name text`), version primary key and optional NOT NULL constraints are accepted, with no custom triggers/rules. All old row hashes remain, and the transaction registers exactly version `20261210105916`, name `workspace_project_collaboration`, and a one-element `statements` array containing the exact original migration bytes. Unknown schemas or an already registered target stop generation. No bulk migration push or unrelated history repair is provided.
+
+## Hash meanings
+
+`baselineCatalogStableJSONSHA256` is the **before-migration** catalog hash using the exported JS `semanticSHA`: omit `exportedAt`, normalize null groups to empty arrays, recursively sort object keys, sort each top-level group's rows by stable JSON, then SHA-256 UTF-8 JSON bytes.
+
+`finalCatalogPostgresJSONBSHA256` is the **after-migration and pin/registry binding** catalog hash using PostgreSQL `pg_temp.cg_norm(value->'catalog')::text`, then SHA-256 UTF-8 bytes. PostgreSQL jsonb text has its own key order/spacing. These fields intentionally differ in both phase and serialization; **never compare them for equality**. The transaction's authoritative before/after checks use full normalized JSON equality, not cross-serializer hash equality. Raw baseline, review, migration and SQL hashes separately bind exact artifact bytes.
+
+## Local verification and limits
+
+The two `operator*.test.mjs` suites use PGlite, actual reconstructed migration bodies and clearly synthetic runtime approvals/data. Set `CG_OPERATOR_BUNDLE` to the immutable bundle and optionally `CG_OPERATOR_EVIDENCE_DIR` to a new private evidence directory, then run:
+
+```sh
+node --test --test-concurrency=1 \
+  scripts/project-collaboration-release/operator.test.mjs \
+  scripts/project-collaboration-release/operator-registry.test.mjs
+```
+
+Cases exercise complete rollback and apply, exact CLI output, absent/present registry, stale or forged inputs, ACL/owner/function configuration/role/default-ACL/rule drift, drop/recreate OID drift, customer rows, runtime/deletion rules and failure after pins/history writes. They are local database proofs, not hosted, browser, signed-in or iPhone checks.
+
+The bound 24-case run passed with unchanged inputs (Exit 0, 72.605 seconds). Independent review then found that permissive `Date.parse` accepted RFC date comments containing the SQL dollar delimiter. The narrow correction requires timezone-aware ISO for all four input timestamps. Two subsequent pure JS cases passed (Exit 0, 4.600 seconds): reject that format through the actual generator and regenerate both already proven SQL pairs byte-for-byte. Set `CG_OPERATOR_VERIFIED_OUTPUT` to that prior run's evidence directory and run `node --test scripts/project-collaboration-release/operator-timestamps.test.mjs` to repeat this binding check. The prior SQL run and the final code follow-up are deliberately reported separately; no hosted exploit or hosted execution is claimed.
+
+The included schemas are explicit in `snapshot.mjs`; this is not a cluster-wide backup or a claim about other services. Hosted private fingerprints/current OIDs, actual payload acceptance, locks/hash-scan cost and complete hosted metadata parity remain unverified until the separately authorized fresh rehearsal. Unexpected drift or timeout stops execution. Restore-operator file replacement remains a separate, fail-closed step after verified database commit; no backup/provider completion or restore permission is enabled here. See `docs/workspace-project-release-plan-20261210.md` for release and recovery boundaries.
