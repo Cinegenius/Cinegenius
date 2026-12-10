@@ -20,13 +20,16 @@ export default function WorkspaceMoodboardCanvas({board,selection,onSelect,onCha
  // View changes deliberately exclude edits and selection-only changes.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[size.width,size.height,focus,frame]);
- useEffect(()=>{const down=(e:KeyboardEvent)=>{if(e.code==='Space'&&!(e.target as HTMLElement)?.closest('input,textarea,select,button,[contenteditable]')){space.current=true;e.preventDefault();}};const up=()=>{space.current=false;};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',up);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',up);};},[]);
+ useEffect(()=>{const down=(e:KeyboardEvent)=>{if(e.code==='Space'&&root.current?.contains(document.activeElement)&&!(e.target as HTMLElement)?.closest('input,textarea,select,button,[contenteditable]')){space.current=true;e.preventDefault();}};const up=()=>{space.current=false;};window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',up);return()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',up);};},[]);
  useEffect(()=>{if(!disabled)return;gesture.current=null;const tick=requestAnimationFrame(()=>{setDraft(null);onGesture?.(false);});return()=>cancelAnimationFrame(tick);},[disabled,onGesture]);
  function zoom(factor:number,cx=size.width/2,cy=size.height/2){setView(v=>{const z=Math.min(2.5,Math.max(.08,v.zoom*factor));return{x:cx-(cx-v.x)*z/v.zoom,y:cy-(cy-v.y)*z/v.zoom,zoom:z};});}
- useEffect(()=>{const el=root.current;if(!el)return;const wheel=(e:WheelEvent)=>{e.preventDefault();if(e.ctrlKey||e.metaKey){const b=el.getBoundingClientRect(),cx=e.clientX-b.left,cy=e.clientY-b.top,factor=Math.exp(-e.deltaY*.008);setView(v=>{const z=Math.min(2.5,Math.max(.08,v.zoom*factor));return{x:cx-(cx-v.x)*z/v.zoom,y:cy-(cy-v.y)*z/v.zoom,zoom:z};});}else setView(v=>({...v,x:v.x-e.deltaX,y:v.y-e.deltaY}));};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel);},[]);
+ useEffect(()=>{const el=root.current;if(!el)return;const wheel=(e:WheelEvent)=>{if(!hand&&!space.current&&!e.ctrlKey&&!e.metaKey)return;if((e.target as HTMLElement).closest('[data-board-interactive],input,textarea,select'))return;e.preventDefault();if(e.ctrlKey||e.metaKey){const b=el.getBoundingClientRect(),cx=e.clientX-b.left,cy=e.clientY-b.top,factor=Math.exp(-e.deltaY*.008);setView(v=>{const z=Math.min(2.5,Math.max(.08,v.zoom*factor));return{x:cx-(cx-v.x)*z/v.zoom,y:cy-(cy-v.y)*z/v.zoom,zoom:z};});}else setView(v=>({...v,x:v.x-e.deltaX,y:v.y-e.deltaY}));};el.addEventListener('wheel',wheel,{passive:false});return()=>el.removeEventListener('wheel',wheel);},[hand]);
  function start(e:PointerEvent,id?:string,resize=false,frameId?:string){
   if(e.button!==0&&e.button!==1)return;if((e.target as HTMLElement).closest('[data-board-interactive]')&&!resize)return;
-  e.stopPropagation();e.preventDefault();root.current?.focus({preventScroll:true});const pan=e.button===1||hand||space.current||e.altKey;
+  e.stopPropagation();
+  // A first finger gesture scrolls the page; select a card before dragging it.
+  if(e.pointerType==='touch'&&!hand&&!space.current&&!e.altKey&&!resize&&(!id||!selection.includes(id))){if(id)onSelect([id]);return;}
+  e.preventDefault();root.current?.focus({preventScroll:true});const pan=e.button===1||hand||space.current||e.altKey;
   if(pan||!id&&!frameId){if(!pan)onSelect([]);gesture.current={pointer:e.pointerId,start:{x:e.clientX,y:e.clientY},view,board:latest.current,ids:[],mode:'pan'};}
   else{
    let ids=frameId?latest.current.cards.filter(c=>c.groupId?.toLowerCase()===frameId.toLowerCase()).map(c=>c.id):selection.includes(id!)?selection:[id!];

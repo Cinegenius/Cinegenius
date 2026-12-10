@@ -15914,6 +15914,7 @@
     "exportImage": "Exportovat obrázek SVG",
     "properties": "Vlastnosti",
     "fullscreen": "Celá obrazovka",
+    "exitFullscreen": "Ukončit celou obrazovku",
     "chooseTemplate": "Vybrat šablonu",
     "applyTemplate": "Doplnit šablonu",
     "templateHint": "Přidá upravitelné oblasti. Stávající reference zůstanou.",

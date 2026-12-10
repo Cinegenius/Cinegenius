@@ -15914,6 +15914,7 @@
     "exportImage": "SVG-kép exportálása",
     "properties": "Tulajdonságok",
     "fullscreen": "Teljes képernyő",
+    "exitFullscreen": "Kilépés a teljes képernyőből",
     "chooseTemplate": "Sablon kiválasztása",
     "applyTemplate": "Sablon hozzáadása",
     "templateHint": "Szerkeszthető területeket ad hozzá. A meglévő referenciák megmaradnak.",

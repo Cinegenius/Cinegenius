@@ -15914,6 +15914,7 @@
     "exportImage": "Eksportuj obraz SVG",
     "properties": "Właściwości",
     "fullscreen": "Pełny ekran",
+    "exitFullscreen": "Wyjdź z pełnego ekranu",
     "chooseTemplate": "Wybierz szablon",
     "applyTemplate": "Dodaj szablon",
     "templateHint": "Dodaje edytowalne obszary. Istniejące referencje pozostają.",

@@ -15914,6 +15914,7 @@
     "exportImage": "Exportera SVG-bild",
     "properties": "Egenskaper",
     "fullscreen": "Helskärm",
+    "exitFullscreen": "Avsluta helskärm",
     "chooseTemplate": "Välj mall",
     "applyTemplate": "Lägg till mall",
     "templateHint": "Lägger till redigerbara områden. Befintliga referenser behålls.",

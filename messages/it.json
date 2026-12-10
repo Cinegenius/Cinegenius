@@ -15914,6 +15914,7 @@
     "exportImage": "Esporta immagine SVG",
     "properties": "Proprietà",
     "fullscreen": "Schermo intero",
+    "exitFullscreen": "Esci da schermo intero",
     "chooseTemplate": "Scegli modello",
     "applyTemplate": "Aggiungi modello",
     "templateHint": "Aggiunge aree modificabili. Mantiene i riferimenti esistenti.",

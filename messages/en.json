@@ -15914,6 +15914,7 @@
     "exportImage": "Export SVG image",
     "properties": "Properties",
     "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
     "chooseTemplate": "Choose a template",
     "applyTemplate": "Add template",
     "templateHint": "Adds editable areas. Existing references stay on the board.",

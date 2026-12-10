@@ -15914,6 +15914,7 @@
     "exportImage": "SVG 이미지 내보내기",
     "properties": "속성",
     "fullscreen": "전체 화면",
+    "exitFullscreen": "전체 화면 종료",
     "chooseTemplate": "템플릿 선택",
     "applyTemplate": "템플릿 추가",
     "templateHint": "편집 가능한 영역을 추가합니다. 기존 참고 자료는 유지됩니다.",

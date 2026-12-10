@@ -15914,6 +15914,7 @@
     "exportImage": "导出 SVG 图片",
     "properties": "属性",
     "fullscreen": "全屏",
+    "exitFullscreen": "退出全屏",
     "chooseTemplate": "选择模板",
     "applyTemplate": "添加模板",
     "templateHint": "添加可编辑区域，保留现有参考。",

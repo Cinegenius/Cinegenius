@@ -15914,6 +15914,7 @@
     "exportImage": "Exportar imagen SVG",
     "properties": "Propiedades",
     "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
     "chooseTemplate": "Elegir plantilla",
     "applyTemplate": "Añadir plantilla",
     "templateHint": "Añade áreas editables. Conserva las referencias existentes.",

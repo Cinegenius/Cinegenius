@@ -15914,6 +15914,7 @@
     "exportImage": "SVG-afbeelding exporteren",
     "properties": "Eigenschappen",
     "fullscreen": "Volledig scherm",
+    "exitFullscreen": "Volledig scherm verlaten",
     "chooseTemplate": "Sjabloon kiezen",
     "applyTemplate": "Sjabloon toevoegen",
     "templateHint": "Voegt bewerkbare gebieden toe. Bestaande referenties blijven behouden.",

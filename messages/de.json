@@ -15914,6 +15914,7 @@
     "exportImage": "SVG-Bild exportieren",
     "properties": "Eigenschaften",
     "fullscreen": "Vollbild",
+    "exitFullscreen": "Vollbild verlassen",
     "chooseTemplate": "Vorlage auswählen",
     "applyTemplate": "Vorlage ergänzen",
     "templateHint": "Ergänzt bearbeitbare Bereiche. Vorhandene Referenzen bleiben erhalten.",

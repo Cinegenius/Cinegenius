@@ -15914,6 +15914,7 @@
     "exportImage": "SVG画像を書き出し",
     "properties": "プロパティ",
     "fullscreen": "全画面表示",
+    "exitFullscreen": "全画面表示を終了",
     "chooseTemplate": "テンプレートを選択",
     "applyTemplate": "テンプレートを追加",
     "templateHint": "編集可能なエリアを追加します。既存の参考資料は残ります。",
