@@ -955,3 +955,9 @@ aufzuhalten. Modell und unabhängige Prüfung bleiben. Neue private Migration vo
 Livegang nötig; noch nicht aktiviert. Zehn neue lokale Batch-/Datenbankprüfungen
 bestanden; echte Erzeugung und Kostenmessung offen.
 [Bestand/Stile](profile-art-stock.md) · [Batch-Vertrag](profile-art-batch.md).
+## Work: private Projekte zuverlässig parallel laden · 10. Dezember 2026 · Serverkorrektur aktiv
+
+Die belegte gegenseitige Blockierung zwischen privaten Projekt-, Datei- und Planungsabfragen ist serverseitig korrigiert: vorhandener Projekthelfer sperrt jetzt wie die Planung zuerst den Teamcontainer. Am 10. Dezember um 23:14:24 Uhr MEZ atomar angewandt, Quellen `fae57434` / integriert `1e06f7dd`. Bestehende private/gemeinsame Projekte, native Teamwurzeln, Rechte und Daten erhalten; 72 tatsächliche parallele lokale RPC-Aufrufe und getrennte PostgreSQL-17-Katalog-/Rücknahmeprüfungen bestanden. Keine neue native Installation oder Änderung des Antwortformats.
+
+Die strikte Nachlese dokumentiert eine unabhängig geprüfte Betriebsabweichung des Anfragezählers nach dem Commit; alle 187 Tabellen waren innerhalb der Transaktion unverändert, 186 auch bei der separaten Nachlese. Aktive Bereinigung und externe Wiederherstellungsbindungen frisch bestätigt; endgültiger Abschluss weiter aus. Echte angemeldete/iPhone-Bedienung und weitere mögliche Ursachen des allgemeinen Ladefehlers bleiben separat. [Befund, Anwendung und genaue Prüfgrenzen](test-reports/workspace-project-lock-order-2026-12-10.md).
+
