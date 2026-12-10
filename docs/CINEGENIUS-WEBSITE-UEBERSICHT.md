@@ -1,6 +1,8 @@
-## Gleiche Firmenstandorte auf der Karte · 10. Dezember 2026 · vorbereitet
+## Gleiche Firmenstandorte auf der Karte · 10. Dezember 2026 · veröffentlicht
 
-Hauptstandort und Filiale am selben öffentlichen Stadtmittelpunkt erzeugen künftig einen Kartenpunkt je Firma. Andere Städte und andere Firmen bleiben getrennt; Datenschutz-/Ortsfilter werden vor dem Zusammenführen angewendet. Dieselbe gemeinsame Crew-Kartenfunktion erhält diesen Schutz. Keine Profil-/Filialdaten geändert oder gelöscht. 51 Fachfälle und neun tatsächliche Chromium-Konfigurationen bestanden; noch kein Livegang oder vollständiger Paketbau. [Prüfbericht](test-reports/company-map-city-dedup-2026-12-10.md).
+Nach Markus’ direktem „stell auch live“ als Runtime `e5c99c93` / Deployment `dpl_GMzCCnA3c3TEXVmnX4meufw3s3oa` am 10. Dezember um 12:35:41 UTC veröffentlicht. Hauptstandort und Filiale am selben öffentlichen Stadtmittelpunkt ergeben einen Kartenpunkt je Firma. Andere Firmen und Städte sowie bestehende Orts-/Datenschutzfilter bleiben erhalten; dieselbe gemeinsame Crew-Funktion profitiert. Keine gespeicherten Profil-/Filialdaten geändert.
+
+51 Fachfälle, neun lokale Chromium-Konfigurationen, vollständiger lokaler Next-/TypeScript-Bau Exit 0/287,928 Sekunden und regulärer gehosteter Bau Exit 0/137,691 Sekunden bestanden. 3555 Baueingaben und 44 Umgebungsmetadaten unverändert. Echter Vorherlauf reproduzierte Kraft Rentals Cluster 2; vier anonyme Live-Konfigurationen bei 393/1280 Pixeln auf beiden .co-Einstiegen zeigen nun genau einen Punkt, ohne Seiten-/Konsolenfehler oder API-Schreibaufrufe. 16 lesende HTTP-Fälle bestanden; die erste Testannahme zur geschützten Serienauswahl wurde im Test auf den vorhandenen 401 korrigiert. Separate Work-RPC meldete im kurzen Runtimefenster PT404; kein pauschal fehlerfreier Betrieb behauptet. Keine Migration, Kundenmail oder native Installation. PostHog-Fehlerleserecht fehlt, täglicher Agent bleibt aus. Beleg: `/srv/cinegenius/handoffs/20261210-company-map-city-dedup/production/receipt.safe.json`.
 
 ## Browser Work: Projekte, Teams und Moodboards · 10. Dezember 2026 · veröffentlicht
 
