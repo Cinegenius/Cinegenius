@@ -47,3 +47,12 @@ Markus beanstandete außerdem die zu ähnlichen Farben. Die Startseitenpalette t
 Der abschließende vollständige Bau, die Folge-Runtime, erneute tatsächliche Livebedienung und die kurze Fehlernachlese werden im Folgebeleg festgehalten. Keine Migration, Kundendatenänderung, Nachricht, neue Erfassung, Tarifänderung oder native Veröffentlichung. PostHog fehlt weiterhin `error_tracking:read`; Vercel-Fehlernachlese ist ein begrenztes Zeitfenster. Safari/WebKit und physische Geräte bleiben eigene Prüfgrenzen.
 
 Abschließender vollständiger lokaler Next-/TypeScript-Bau am endgültigen Produktstand: Exit 0, 143,324 Sekunden, 3707 unveränderte Eingaben. 17 Kataloge mit 13.781 Schlüsseln und null neuen ungeprüften Quelltextliteralen bestanden. Nur diese Fassung bindet auch die letzte Handy-Legende. Veröffentlichung weiterhin separat zu bestätigen.
+
+
+## Bestätigter Abschluss der Folgeversion
+
+Als Runtime `cd2d69ca` / Deployment `dpl_Gy6dCvPvi3FLKdPnyiAeLuPskYx1` am 11. Dezember um 16:11:37 UTC veröffentlicht. Regulärer vollständiger gehosteter Bau Exit 0/145,261 Sekunden, 4022 unveränderte Eingaben und 44 unveränderte Umgebungsmetadaten. Acht Live-HTTP-Fälle und vier tatsächliche anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bei 320/1280 Pixeln bestanden: alle initialen Punkte sichtbar/anklickbar, angezeigte Summe entspricht den anonymen API-Zahlen, neun Farben, kleine aufklappbare Handy-Legende, Großansicht/Escape/Fokus und Seitenscrollen. Der Prüfbrowser schloss sich im ersten vierten Ablauf; die drei bestandenen Fälle bleiben separat erhalten, genau dieser letzte Ablauf bestand im frischen Browser ohne Produktänderung. Kurzes Runtimefenster bis 16:13:54 UTC ohne Fehler; keine dauerhafte oder angemeldete Geräteabnahme.
+
+Keine Migration, Kundendaten-/Rechte-/Einstellungsänderung oder zweite technische Veröffentlichung dafür. Die gespeicherten ursprünglichen Fehler und abgebrochenen Zwischenbauten bleiben erhalten. PostHog vor/nach mit fehlendem Fehler-Leserecht, täglicher Agent aus; .de nur Provider-Metadatum, Safari/WebKit/physische Geräte nicht als geprüft behauptet.
+
+Abschlussbeleg: `/srv/cinegenius/handoffs/20261211-homepage-map/mobile-followup/production/receipt.safe.json`, SHA256 `60da4cb997aa9e6899459eef42a6e61713fd7ff199824687acdafc7084b02cc3`. Nach Abschluss nur dieser Veröffentlichungsvermerk in den Dokumentationsdateien; keine neue Websiteveröffentlichung.
