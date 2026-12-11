@@ -56,3 +56,12 @@ Als Runtime `cd2d69ca` / Deployment `dpl_Gy6dCvPvi3FLKdPnyiAeLuPskYx1` am 11. De
 Keine Migration, Kundendaten-/Rechte-/Einstellungsänderung oder zweite technische Veröffentlichung dafür. Die gespeicherten ursprünglichen Fehler und abgebrochenen Zwischenbauten bleiben erhalten. PostHog vor/nach mit fehlendem Fehler-Leserecht, täglicher Agent aus; .de nur Provider-Metadatum, Safari/WebKit/physische Geräte nicht als geprüft behauptet.
 
 Abschlussbeleg: `/srv/cinegenius/handoffs/20261211-homepage-map/mobile-followup/production/receipt.safe.json`, SHA256 `60da4cb997aa9e6899459eef42a6e61713fd7ff199824687acdafc7084b02cc3`. Nach Abschluss nur dieser Veröffentlichungsvermerk in den Dokumentationsdateien; keine neue Websiteveröffentlichung.
+
+
+## Schlichte Kartensteuerung
+
+Auf Markus’ direkte Korrektur an der gerade veröffentlichten Karte: schwarze Zoomflächen und Trennlinien entfernt, gemeinsame Crew-Symbole mit unveränderter 44-Pixel-Trefffläche wiederverwendet. Auch das deaktivierte Minus hat keinen grauen Kasten; Vollbild wird als passendes freistehendes Symbol angezeigt. Produktänderung ausschließlich in `components/HomeMap.module.css`. Kleine Handy-Legende, Farben, Kartenpunkte, Datenschutz und übrige Karten bleiben erhalten.
+
+Vier tatsächliche lokale Chromium-Breiten (320/393/768/1280), Vergleich mit der echten öffentlichen Crew-Karte und 22 gemeinsame Designfälle bestanden. Der erste Browseradapter hatte einen falschen lokalen Port; vor Seitenstart korrigiert und separat erhalten. Vollständiger endgültiger Next-/TypeScript-Bau Exit 0/98,018 Sekunden, 3707 unveränderte Produkteingaben. Zwei vorherige Verbindungs-/Prozessläufe endeten mit 143 ohne Abschlussbeleg; Ursache nicht belegt. Derselbe unveränderte Bau bestand anschließend als unabhängig gestarteter Prozess; keine Prüfungen oder Einstellungen geändert. Belege einschließlich Gegenversuchen unter `/srv/cinegenius/handoffs/20261211-homepage-map/controls-followup/`. Liveprüfung folgt nach Veröffentlichung. Kein neuer Datentest für die reine CSS-Änderung. PostHog-Fehlerleserecht weiterhin separat begrenzt; täglicher Prüfagent bleibt aus.
+
+Browser-Plugin nicht vorhanden; vorhandenes Playwright ohne neue Abhängigkeiten verwendet. Geprüfter Ablauf: Startkarte öffnen, transparente und rahmenlose Knöpfe einschließlich deaktiviertem Minus und 44-Pixel-Treffflächen prüfen, hinein-/herauszoomen, anonymen Punkt anklicken, Großansicht öffnen/schließen. Screenshotvergleich mit `/creators?view=map`. Keine neue Übersetzung oder Änderung der Daten-/Interaktionslogik.
