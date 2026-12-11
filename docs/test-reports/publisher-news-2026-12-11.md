@@ -1,6 +1,6 @@
 # Schulen, Firmen-News und CineGenius-News · 11. Dezember 2026
 
-Status: abschließend lokal geprüft; Veröffentlichung ausdrücklich beauftragt, noch nicht abgeschlossen.
+Status: veröffentlicht und auf beiden .co-Einstiegen anonym nachgeprüft. Runtime `d0c0ca655b021b6d3a1ac87f88e53e9394cb3258`; Deployment `dpl_EdiqEHWw7TEdzCBeRy3E9A5gB4Zm`.
 
 ## Auftrag und Ergebnis
 
@@ -34,3 +34,18 @@ Der fest gebundene Herausgeber „CineGenius Redaktion“ wurde zusätzlich lese
 Keine Datenmigration, Kundeneinträge, automatisch angelegte Organisationen/Links, neuen Mitgliedschaften, echte Nachricht oder Kundenmail. Keine Tarif-, Umgebungs-, KI- oder Cronänderung. Der getrennte Entwurf wählbarer Website-Abgleichintervalle ist nicht Teil dieses Pakets. Native Oberfläche/Installation, echte angemeldete Live-Bedienung und Safari-/Geräteabnahme bleiben separat. PostHog-Leserecht `error_tracking:read` fehlt weiterhin; täglicher Prüfagent bleibt aus.
 
 Belege: `/srv/cinegenius/handoffs/20261211-publisher-news/`. Veröffentlichung nur aus sauberem `main` gleich `origin/main` über den vorhandenen geschützten `npm run deploy:production`, anschließend beide .co-Einstiege lesend prüfen. .de bleibt ohne eigenen Bediennachweis nur Provider-Metadatum.
+
+## Erster Produktionsversuch
+
+Der erste reguläre Vercel-Bau `dpl_Bra2A2HAEtzscDFRwV3JiEAYpFNU` kompilierte erfolgreich, meldete aber ab 11:53:48 UTC keinen weiteren Fortschritt in der Typprüfung. Nach über sieben Minuten wurde genau dieser eigene, erneut als BUILDING bestätigte Bau kontrolliert beendet; CANCELED um 12:01:00 UTC separat nachgelesen. Der ursprüngliche CLI-Aufruf endete anschließend mit Exit 1/539,186 Sekunden. Alle 3699 Eingaben und die vorherigen Produktionsdomains blieben erhalten. Ursache nicht belegt, insbesondere kein behaupteter Cachedefekt oder OOM. Derselbe Commit wird ausschließlich über die vorhandene geschützte Option `npm run deploy:production -- --fresh` erneut vollständig gebaut; keine parallelen Builds, Prüfungsumgehung oder Tarif-/Projekteinstellungsänderung.
+
+## Abschließender Livegang
+
+Nach bestätigtem Ende des ersten Versuchs derselbe unveränderte Commit aus sauberem main gleich origin/main über den vorhandenen geschützten `npm run deploy:production -- --fresh` veröffentlicht. Vollständiger gehosteter Next-/TypeScript-Bau Exit 0/230,347 Sekunden; 3699 Produkteingaben und 44 Umgebungsmetadaten unverändert. READY für alle bestehenden Alias-Metadaten bestätigt; beide .co-Einstiege tatsächlich geprüft. Keine parallelen Produktionsbauten oder neue Datenmigration.
+
+26 lesende Live-HTTP-Fälle bestanden, einschließlich öffentlicher Schul-/Firmen-/Newsseiten, Schulhilfe im Registrierungs-HTML, Anmeldeweiterleitung der privaten Einstiege und 401/no-store für private APIs. Vier tatsächliche anonyme Chromium-Konfigurationen (393/1280 Pixel, www/bare .co) bestanden: Schulhilfe auf-/zuklappen, lesbare Registrierung, geschützte Firmen-/Adminnews, Firmenprofil und echtes Zurück, öffentliche News. Keine Seiten-/Konsolenfehler oder API-Schreibaufrufe. Handy-Screenshot zusätzlich visuell geprüft. Kein reales Konto erstellt, kein echter Newsbeitrag eingereicht.
+
+Vercel-Runtimefehler im engen Fenster 12:05:08–12:06:18 UTC: keine Treffer, keine ausgelassenen Intervalle oder Folgeseiten. Kein dauerhafter Erfolgsbeweis. PostHog erneut ohne `error_tracking:read`; kein ausbleibendes Fehlerereignis daraus behauptet. Native Installation, angemeldete Live-Bearbeitung und Safari-/Gerätebedienung bleiben eigenständige Prüfgrenzen.
+
+Endbeleg: `/srv/cinegenius/handoffs/20261211-publisher-news/production/receipt.safe.json`
+SHA256: `ff664b9a13ec397e7c246289063d7a98bbe2bb857cd6b220cd36fa5b22c52e8e`
