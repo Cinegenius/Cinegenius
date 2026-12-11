@@ -1,9 +1,7 @@
 import HomeApps from '@/components/apps/HomeApps';
+import HomeMap from '@/components/HomeMap';
 import { companyLogoBackground } from "@/lib/company-logo-background";
 import { TranslatedText } from "@/components/ContentTranslation";
-import { occupationFormFromCrew } from "@/lib/occupation-form";
-import { profileOccupationPreview } from "@/lib/crew-occupations";
-import { homeCrewProfiles } from "@/lib/home-crew";
 import { homeMarketplaceOffers } from "@/lib/home-marketplace";
 import { homeCompanies } from "@/lib/home-companies";
 import { preferredBrowsePlace } from "@/lib/browse-preference-server";
@@ -15,7 +13,6 @@ import { getListingProviders } from "@/lib/listing-provider";
 import { listingDetailPath } from "@/lib/listing-routes";
 import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
-import Image from "@/components/MediaImage";
 import ListingImage from "@/components/ListingImage";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Fragment, Suspense } from "react";
@@ -38,7 +35,7 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 export const revalidate = 60;
 
 import {
-  MapPin, Briefcase, ArrowRight, CheckCircle,
+  MapPin, Briefcase, ArrowRight,
   Clock, Package2, Film, Building2, UsersRound, Newspaper, Smartphone,
 } from "lucide-react";
 import HeroSearch from "@/components/HeroSearch";
@@ -47,18 +44,14 @@ import HomeCompanyPartners from "@/components/HomeCompanyPartners";
 import HomeCardRail from "@/components/HomeCardRail";
 import { PageBackdrop } from "@/components/PageHeader";
 import AiDisclosureBadge from "@/components/AiDisclosureBadge";
+import { taxonomyLabel } from "@/lib/departments";
 import { COMPANY_CATEGORIES } from "@/lib/companyCategories";
 import { HomePhotoDiscovery, type DiscoverPhoto } from "@/components/HomePhotoDiscovery";
-import { PROFILE_TYPE_LABELS, type ProfileType } from "@/lib/profile-types";
-import { taxonomyLabel } from "@/lib/departments";
 import { getCommunityMedia } from "@/lib/community-media-server";
 import { getTranslations as getMetadataTranslations } from "next-intl/server";
 
-function getLocalizedProfileTypeLabels(translate: (key: string) => string): typeof PROFILE_TYPE_LABELS { return { actor: translate("menu.crewActors"), model: translate("MarketplaceOffer.fields.model"), extra: translate("Ui.text_359b6b495d37ee"), host: translate("Ui.text_0a95f0e5c8dfe9"), dancer: translate("Ui.text_edbf4c8ebb46d7"), stunt: translate("Ui.text_b84275027d70dc"), voiceover: translate("Ui.text_ecd65813175a41"), creator: translate("Ui.text_d952b2e69292db"), camera: translate("menu.crewCamera"), lighting: translate("Ui.text_df58636dc4a76c"), sound: translate("menu.crewSound"), director_of_photography: translate("Ui.text_e0e64895eb6431"), director: translate("menu.crewDirection"), production: translate("menu.crewProduction"), makeup: translate("Ui.text_93c744e1d17b9a"), costume: translate("Ui.text_a21ae87ef519df"), postproduction: translate("Ui.text_212f3b80ce86c2"), vfx: translate("Ui.text_23d20474305ac3"), sfx: translate("menu.marketSfx"), art_department: translate("Ui.text_a92fc587a90c16"), broadcast: translate("Ui.text_17bc9178343601"), filmmaker: translate("Ui.text_93ecd734fdc054"), writer: translate("Ui.text_fec099ea8a39bd"), photographer: translate("menu.crewPhotographer"), editor: translate("Ui.text_0e4eb4156e02e7"), motion_designer: translate("Ui.text_8213a51cdbc986"), art_director: translate("Ui.text_2d3b48143ed2b9"), location: translate("locations.vendorSection"), equipment: translate("props.vendorSection"), vehicle: translate("Ui.text_758a6eefc6f22f"), studio: translate("Ui.text_3e35f07c14a89e"), props: translate("Ui.text_54d1cc854cc30d") }; }
-
 async function getHomeData() {
   const [uiProfileText, market, marketLocale] = await Promise.all([getTranslations(), getTranslations("MarketplaceOffer"), getLocale()]);
-  const PROFILE_TYPE_LABELS = getLocalizedProfileTypeLabels(uiProfileText);
   const currentTime = Date.now();
   const hasSupabaseCredentials = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY,
@@ -78,7 +71,6 @@ async function getHomeData() {
       liveJobs: [],
       liveProps: [],
       companies: [],
-      newCrew: [],
       currentTime,
     };
   }
@@ -97,7 +89,6 @@ async function getHomeData() {
     }, 4, preferred),
     homeMarketplaceOffers(currentTime, preferred),
     homeCompanies(currentTime, preferred),
-    homeCrewProfiles(currentTime, preferred),
   ]);
   if (results.some(result => result.error)) throw new Error("Homepage recommendations unavailable");
   const [
@@ -105,32 +96,9 @@ async function getHomeData() {
     { data: recentJobs },
     { data: recentProps },
     { data: liveCompanies },
-    { data: profilesRaw },
   ] = results;
 
   const propProviders = await getListingProviders((recentProps ?? []).map((p) => ({ user_id: p.user_id, company_id: p.company_id, responsible_person: p.responsible_person })));
-  // Selection already has fresh public-profile and field permissions applied.
-  // Keep its rotating, registration-independent order through serialization.
-  const newCrew = (profilesRaw ?? []).map((profile) => {
-    const positions = profileOccupationPreview(profile);
-    if (positions.length === 0) {
-      const profileTypes = [...new Set([profile.profile_type, ...(profile.profile_types ?? [])].filter((type): type is string => Boolean(type)))];
-      positions.push(...profileTypes
-        .filter((type): type is ProfileType => type in PROFILE_TYPE_LABELS)
-        .map((type) => PROFILE_TYPE_LABELS[type]));
-    }
-    return {
-      id: profile.user_id,
-      slug: profile.slug || profile.user_id,
-      name: profile.display_name ?? uiProfileText("Ui.text_51fb8dfa65e81e"),
-      tagline: profile.tagline ?? undefined,
-      avatar: profile.avatar_url?.trim() || undefined,
-      city: profile.location?.split(",")[0]?.trim() ?? "",
-      verified: profile.verified ?? false,
-      positions,
-      occupationForm: occupationFormFromCrew(profile.crew),
-    };
-  });
   const liveLocations = (recentLocations ?? []).map((l) => ({
     id: l.id as string,
     title: l.title as string,
@@ -180,7 +148,6 @@ async function getHomeData() {
     liveJobs,
     liveProps,
     companies,
-    newCrew,
     currentTime,
   };
 }
@@ -202,59 +169,6 @@ async function HomeLocations({ dataPromise }: { dataPromise: HomeDataPromise }) 
   </section>;
 }
 
-async function HomeCrew({ dataPromise }: { dataPromise: HomeDataPromise }) {
-  const [data, t, tc, uiText] = await Promise.all([dataPromise, getTranslations("home"), getTranslations("common"), getTranslations()]);
-  if (!data?.newCrew.length) return null;
-  const { newCrew } = data;
-  return <section className="home-section-divider home-section-divider--intro min-w-0" aria-labelledby="home-crew-title">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><h2 id="home-crew-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("newCrewTitle")}</h2><Link href="/creators" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{tc("viewAll")} <ArrowRight size={13} /></Link></div>
-      <HomeCardRail id="home-crew-rail" labelledBy="home-crew-title" hint={t("crewScrollHint")} itemCount={newCrew.length} variant="crew" wide>
-        {newCrew.map((c) => (
-                <Link
-                  key={c.id}
-                  href={`/profile/${c.slug}`}
-                  className="group rounded-2xl border border-border bg-bg-secondary hover:border-gold/30 transition-colors overflow-hidden flex flex-col"
-                >
-                  <div className="relative aspect-square bg-bg-elevated overflow-hidden">
-                    {c.avatar ? (
-                      <Image
-                        src={c.avatar}
-                        alt={c.name}
-                        fill
-                        mediaSize="thumbnail"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                        sizes="(max-width:640px) 50vw,25vw"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 bg-gradient-to-br from-gold/10 to-bg-elevated flex items-center justify-center">
-                        <span className="text-4xl font-display font-bold text-gold/40">
-                          {c.name.slice(0, 2).toUpperCase()}
-                        </span>
-                      </div>
-                    )}
-                    {c.verified && (
-                      <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-gold flex items-center justify-center">
-                        <CheckCircle size={11} className="text-bg-primary" />
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-3 flex flex-col flex-1">
-                    <h3 className="font-semibold text-text-primary text-sm leading-snug mb-0.5">{c.name}</h3>
-                    {c.positions.length > 0 && <p className="mb-1 line-clamp-2 text-[11px] leading-snug text-gold">{c.positions.map(label => taxonomyLabel(label, uiText, c.occupationForm)).join(" · ")}</p>}
-                    {c.city && (
-                      <p className="text-[11px] text-text-muted flex items-center gap-1 mb-1.5">
-                        <MapPin size={9} /> {c.city}
-                      </p>
-                    )}
-                    {c.tagline && (
-                      <p className="text-xs text-text-secondary leading-relaxed line-clamp-2 flex-1 mb-2"><TranslatedText kind="profile" id={c.id} field="tagline">{c.tagline}</TranslatedText></p>
-                    )}
-                  </div>
-                </Link>
-              ))}
-      </HomeCardRail>
-    </section>;
-}
 
 async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromise }) {
   const [uiText, uiLocale, t, tc, data] = await Promise.all([getTranslations(), getLocale(), getTranslations("home"), getTranslations("common"), dataPromise]);
@@ -417,7 +331,7 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-        <Suspense fallback={null}><HomeCrew dataPromise={dataPromise} /></Suspense>
+        <HomeMap />
       </div>
       <AiDisclosureBadge source="/hero-bg-v2.jpg" subtle className="absolute bottom-0.5 right-4 z-10 sm:right-6 lg:right-8" />
     </section>

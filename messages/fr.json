@@ -13332,8 +13332,8 @@
       "friends": "Amis acceptés uniquement",
       "hidden": "Moi uniquement"
     },
-    "homeCrew": "Afficher dans Crew sur la page d’accueil",
-    "homeCrewHelp": "Seuls les profils publics figurent dans cette sélection. Modifiable ensuite dans Paramètres → Confidentialité."
+    "homeCrew": "Inclure dans les totaux de la carte d’accueil",
+    "homeCrewHelp": "Les villes publiques que vous autorisez à afficher sont comptées anonymement. Aucun nom, photo ou lien de profil n’y apparaît. Vous pouvez modifier ce réglage à tout moment."
   },
   "UnifiedSearch": {
     "productionCompanies": "Production cinématographique",
@@ -16350,5 +16350,17 @@
     "companyProfile": "Voir le profil d’entreprise de {company}",
     "publisher": "Éditeur : {publisher}",
     "notLinked": "Cet éditeur n’a pas encore d’association confirmée avec l’entreprise. Vérifiez la demande et sa confirmation."
+  },
+  "HomeMap": {
+    "label": "CineGenius sur la carte",
+    "legend": "Catégories de la carte",
+    "loading": "Chargement de la carte…",
+    "error": "Impossible de charger la carte. Veuillez réessayer.",
+    "empty": "Aucun lieu public n’est actuellement disponible sur la carte.",
+    "educationOrganizations": "Écoles et organisations",
+    "expand": "Agrandir la carte",
+    "collapse": "Fermer la vue agrandie",
+    "entries": "{count} entrées",
+    "pointCount": "{area}: {count}"
   }
 }

@@ -60,6 +60,7 @@ function getAdminIds(): Set<string> {
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 const RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
+  "/api/home/map": { limit: 20, windowMs: 60_000 },
   "/api/genie": { limit: 20, windowMs: 60_000 },
   "/api/content-translations": { limit: 120, windowMs: 60_000 },
   "/api/media": { limit: 120, windowMs: 60_000 },
@@ -214,6 +215,7 @@ const isWebhookRoute = createRouteMatcher(["/api/webhooks/(.*)"]);
 // API routes where GET is public — mutations (POST/PATCH/PUT/DELETE) require auth.
 // This prevents a missed requireAuth() in a handler from opening write access.
 const isPublicApiGet = createRouteMatcher([
+  "/api/home/map",
   "/api/browse-preference",
   "/api/places",
   "/api/places/options",

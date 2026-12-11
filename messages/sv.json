@@ -13332,8 +13332,8 @@
       "friends": "Bara bekräftade vänner",
       "hidden": "Bara jag"
     },
-    "homeCrew": "Visa i Crew på startsidan",
-    "homeCrewHelp": "Endast offentliga profiler visas i detta urval. Du kan ändra detta senare under Inställningar → Integritet."
+    "homeCrew": "Räkna med på startsidans karta",
+    "homeCrewHelp": "Offentliga orter som du har valt att visa räknas anonymt. Namn, foton och profillänkar visas inte där. Du kan ändra inställningen när som helst."
   },
   "UnifiedSearch": {
     "productionCompanies": "Filmproduktion",
@@ -16350,5 +16350,17 @@
     "companyProfile": "Till företagsprofilen för {company}",
     "publisher": "Utgivare: {publisher}",
     "notLinked": "Den här utgivaren har ännu ingen bekräftad koppling till företaget. Kontrollera förfrågan och bekräftelsen."
+  },
+  "HomeMap": {
+    "label": "CineGenius på kartan",
+    "legend": "Kartkategorier",
+    "loading": "Laddar kartan…",
+    "error": "Kartan kunde inte laddas. Försök igen.",
+    "empty": "Det finns för närvarande inga offentliga platser på kartan.",
+    "educationOrganizations": "Skolor och organisationer",
+    "expand": "Förstora kartan",
+    "collapse": "Stäng förstorad vy",
+    "entries": "{count} poster",
+    "pointCount": "{area}: {count}"
   }
 }

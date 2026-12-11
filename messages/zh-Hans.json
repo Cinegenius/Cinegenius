@@ -13332,8 +13332,8 @@
       "friends": "仅限已接受的朋友",
       "hidden": "仅自己可见"
     },
-    "homeCrew": "在首页 Crew 栏目中展示",
-    "homeCrewHelp": "此处仅展示公开个人资料。之后可在“设置 → 隐私”中更改。"
+    "homeCrew": "计入首页地图统计",
+    "homeCrewHelp": "你允许公开显示的城市位置会匿名计入统计。地图不会显示姓名、照片或个人资料链接。你可以随时更改此设置。"
   },
   "UnifiedSearch": {
     "productionCompanies": "电影制片",
@@ -16350,5 +16350,17 @@
     "companyProfile": "查看{company}的公司主页",
     "publisher": "发布方：{publisher}",
     "notLinked": "该发布方与公司的关联尚未确认。请检查申请及其确认状态。"
+  },
+  "HomeMap": {
+    "label": "地图上的 CineGenius",
+    "legend": "地图分类",
+    "loading": "正在加载地图…",
+    "error": "无法加载地图，请重试。",
+    "empty": "目前没有可公开显示的地图位置。",
+    "educationOrganizations": "学校与组织",
+    "expand": "放大地图",
+    "collapse": "关闭放大视图",
+    "entries": "{count} 个条目",
+    "pointCount": "{area}: {count}"
   }
 }

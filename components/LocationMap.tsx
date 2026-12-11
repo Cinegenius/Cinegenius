@@ -29,9 +29,14 @@ type Location = {
   metadata?: Record<string, unknown>;
   focalPoint?: { x: number; y: number } | null;
   markerColor?: string;
+  /** Anonymous homepage totals; ordinary directory locations always count as one. */
+  count?: number;
   titleContent?: ReactNode;
 };
 type Props = {
+  presentation?: "directory" | "home";
+  /** Embedded homepage maps leave one-finger/wheel scrolling to the page. */
+  pageScroll?: boolean;
   preserveViewport?: boolean;
   /** Native Smart keeps the map mounted while hidden; pause zero-size work. */
   viewportActive?: boolean;
@@ -54,7 +59,7 @@ function viewportReady(active: boolean | undefined, container: HTMLDivElement | 
   return active === undefined || !!active && !!container && container.clientWidth > 0 && container.clientHeight > 0;
 }
 
-export default function LocationMap({ preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview }: Props) {
+export default function LocationMap({ presentation = "directory", pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview }: Props) {
   const managesViewport = viewportActive !== undefined;
   const clusterLabel = labels?.cluster;
   const t = useTranslations("locationMap");
@@ -74,6 +79,15 @@ export default function LocationMap({ preserveViewport = false, viewportActive, 
   const pendingInitialBounds = useRef<MapBounds | null>(null);
   const viewportActivity = useRef(viewportActive);
   const [map, setMap] = useState<Leaflet.Map | null>(null);
+  useEffect(() => {
+    if (presentation !== "home" || !map || !appliedBounds || viewportActive === false) return;
+    map.fitBounds([[appliedBounds.south, appliedBounds.west], [appliedBounds.north, appliedBounds.east]], { animate: false });
+  }, [presentation, map, appliedBounds, viewportActive]);
+  useEffect(() => {
+    if (!map || presentation !== "home") return;
+    if (pageScroll) map.scrollWheelZoom.disable(); else map.scrollWheelZoom.enable();
+    if (pageScroll && window.matchMedia("(pointer: coarse)").matches) map.dragging.disable(); else map.dragging.enable();
+  }, [map, pageScroll, presentation]);
   useEffect(() => {
     viewportActivity.current = viewportActive;
     if (viewportActive !== undefined && map && mapRef.current === map && viewportReady(viewportActive, containerRef.current)) {
@@ -241,17 +255,23 @@ export default function LocationMap({ preserveViewport = false, viewportActive, 
           const members = pending.filter(other => !used.has(other.id)
             && point.distanceTo(projected.get(other.id)!) <= 44);
           members.forEach(member => used.add(member.id));
-          const clustered = members.length > 1;
+          const total = presentation === "home" ? members.reduce((sum, member) => sum + (member.count ?? 1), 0) : members.length;
+          const clustered = total > 1;
           const markerStyle = mapMarkerStyle(members.map(member => member.markerColor), clustered);
           const marker = L.marker([
             members.reduce((sum, member) => sum + member.lat, 0) / members.length,
             members.reduce((sum, member) => sum + member.lng, 0) / members.length,
           ], {
-            title: clustered ? (clusterLabel?.(members.length) ?? t("cluster", { count: members.length })) : location.title,
+            title: clustered ? (clusterLabel?.(total) ?? t("cluster", { count: total })) : location.title,
             icon: L.divIcon({ className: "location-map-marker", iconSize: [44, 44], iconAnchor: [22, 22],
-              html: `<span class="location-map-marker__dot${clustered ? " location-map-marker__cluster" : ""}"${markerStyle ? ` style="${markerStyle}"` : ""}>${clustered ? members.length : ""}</span>` }),
+              html: `<span class="location-map-marker__dot${clustered ? " location-map-marker__cluster" : ""}"${markerStyle ? ` style="${markerStyle}"` : ""}>${clustered ? total : ""}</span>` }),
           }).addTo(group!);
           marker.on("click", () => {
+            if (presentation === "home") {
+              // Homepage overview is anonymous. No identity, preview or navigation on click.
+              if (map!.getZoom() < 18) map!.fitBounds(L.latLngBounds(members.map(member => [member.lat, member.lng])), { padding: [50, 50], maxZoom: Math.min(18, map!.getZoom() + 3) });
+              return;
+            }
             if (readOnly) return;
             if (clustered) {
               if (map!.getZoom() >= 18) {
@@ -274,7 +294,7 @@ export default function LocationMap({ preserveViewport = false, viewportActive, 
     let cleanupRender = () => {};
     void initializeMarkers();
     return () => { cancelled = true; cleanupRender(); group?.remove(); };
-  }, [map, locations, t, readOnly, automaticBounds, clusterLabel]);
+  }, [map, locations, t, readOnly, automaticBounds, clusterLabel, presentation]);
 
   useEffect(() => {
     if (!map || mapRef.current !== map) return;
@@ -323,10 +343,10 @@ export default function LocationMap({ preserveViewport = false, viewportActive, 
   return (
     <div className="location-map relative isolate h-full min-h-0 w-full overflow-hidden rounded-xl border border-border bg-bg-secondary" aria-label={labels?.label ?? t("label")}>
       <div ref={containerRef} className="h-full w-full" />
-      <div className="location-map-count pointer-events-none absolute left-3 top-3 z-[500] text-xs font-medium">
+      {presentation !== "home" && <div className="location-map-count pointer-events-none absolute left-3 top-3 z-[500] text-xs font-medium">
         <BrowseResultCount count={countPending || (!basemapReady && !failed) ? null : visibleCount ?? locations.length}
           label={countPending ? labels?.results ?? mapUi("loading") : !basemapReady && !failed ? mapUi("loading") : labels?.results ?? locationsText("results", { count: visibleCount ?? locations.length })} />
-      </div>
+      </div>}
       {!readOnly && !automaticBounds && <div className={`absolute left-3 top-16 z-[500] flex max-w-[calc(100%-5rem)] flex-wrap gap-2 ${labels?.nativeApplyArea ? styles.nativeActions : ""}`}>
         {moved && <button data-map-bounds-action="apply" type="button" onClick={() => { if (!map) return; const b = map.getBounds(); onApplyBounds({ south: b.getSouth(), north: b.getNorth(), west: b.getWest(), east: b.getEast() }); setMoved(false); }} className={`min-h-11 rounded-lg border border-border bg-bg-primary px-3 text-sm text-text-primary ${labels?.nativeApplyArea ? `${styles.applyButton} ${styles.nativeApplyButton}` : ""}`}>
           {labels?.nativeApplyArea ? <><span className={styles.nativeCopy}><MapPin size={15} aria-hidden="true" />{labels.nativeApplyArea}</span>{" "}<span className={styles.webCopy}>{labels.applyArea ?? t("searchArea")}</span></> : labels?.applyArea ?? t("searchArea")}
@@ -338,7 +358,7 @@ export default function LocationMap({ preserveViewport = false, viewportActive, 
       {(labels?.unknownCoordinates ?? true) && locations.some(location => !hasCoordinates(location)) && <p className="absolute bottom-8 left-3 z-[400] rounded bg-bg-primary px-2 py-1 text-xs text-text-muted">{labels?.unknownCoordinates ?? t("unknownCoordinates")}</p>}
       {failed && <div role="alert" className={`${styles.errorState} absolute inset-x-3 top-16 z-[600] flex flex-wrap items-center gap-2 rounded-xl border border-border bg-bg-secondary p-3 text-sm text-text-secondary`}><p className="min-w-0 flex-1">{labels?.error ?? t("error")}</p><button type="button" onClick={() => { setFailed(false); setBasemapReady(false); setMap(null); setAttempt(value => value + 1); }} className="min-h-11 rounded-lg border border-border px-3 text-gold">{commonUi("retry")}</button></div>}
       {basemapReady && !failed && !countPending && (visibleCount ?? locations.length) === 0 && <p role="status" className={`${styles.emptyState} absolute inset-x-3 top-3 z-[500] rounded-lg border border-border bg-bg-primary p-4 text-sm text-text-secondary`}>{labels?.empty ?? t("empty")}</p>}
-      {(selected || clusterLocations.length > 0) && (
+      {presentation !== "home" && (selected || clusterLocations.length > 0) && (
         <div className="location-map-preview absolute inset-x-3 bottom-16 z-[1100] mx-auto max-h-[calc(100%-9rem)] max-w-sm overflow-y-auto rounded-xl border border-border bg-bg-secondary shadow-xl">
           <button type="button" aria-label={t("closePreview")} onClick={() => { select(null); }} className="absolute right-0 top-0 z-10 flex size-11 items-center justify-center rounded-full bg-bg-primary/90 text-text-primary"><X size={18} /></button>
           {selected ? (renderPreview ? renderPreview(selected) : (

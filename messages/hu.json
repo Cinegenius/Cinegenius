@@ -13332,8 +13332,8 @@
       "friends": "Csak visszaigazolt ismerősök",
       "hidden": "Csak én"
     },
-    "homeCrew": "Megjelenés a kezdőlap Crew részében",
-    "homeCrewHelp": "Ebben a válogatásban csak nyilvános profilok jelennek meg. Később módosítható: Beállítások → Adatvédelem."
+    "homeCrew": "Szerepeljen a kezdőlap térképének összesítésében",
+    "homeCrewHelp": "Az engedélyezett nyilvános városi helyszínek névtelenül számítanak bele az összesítésbe. Nevek, fotók és profillinkek nem jelennek meg. A beállítás bármikor módosítható."
   },
   "UnifiedSearch": {
     "productionCompanies": "Filmgyártás",
@@ -16350,5 +16350,17 @@
     "companyProfile": "A(z) {company} céges profilja",
     "publisher": "Kiadó: {publisher}",
     "notLinked": "Ennek a kiadónak még nincs jóváhagyott kapcsolata a céggel. Ellenőrizd a kérelmet és annak jóváhagyását."
+  },
+  "HomeMap": {
+    "label": "CineGenius a térképen",
+    "legend": "Térképkategóriák",
+    "loading": "Térkép betöltése…",
+    "error": "A térkép nem tölthető be. Próbáld újra.",
+    "empty": "Jelenleg nincsenek nyilvános helyszínek a térképen.",
+    "educationOrganizations": "Iskolák és szervezetek",
+    "expand": "Térkép nagyítása",
+    "collapse": "Nagyított nézet bezárása",
+    "entries": "{count} bejegyzés",
+    "pointCount": "{area}: {count}"
   }
 }

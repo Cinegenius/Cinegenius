@@ -13332,8 +13332,8 @@
       "friends": "承認済みの友達のみ",
       "hidden": "自分のみ"
     },
-    "homeCrew": "ホームページのCrewに表示する",
-    "homeCrewHelp": "この一覧には公開プロフィールのみが表示されます。後から「設定 → プライバシー」で変更できます。"
+    "homeCrew": "ホームページの地図の集計に含める",
+    "homeCrewHelp": "公開を許可した都市の位置を匿名で集計します。名前、写真、プロフィールへのリンクは表示されません。この設定はいつでも変更できます。"
   },
   "UnifiedSearch": {
     "productionCompanies": "映画制作会社",
@@ -16350,5 +16350,17 @@
     "companyProfile": "{company}の企業プロフィールへ",
     "publisher": "発信元：{publisher}",
     "notLinked": "この発信元と企業の関連付けはまだ承認されていません。申請と承認の状況を確認してください。"
+  },
+  "HomeMap": {
+    "label": "CineGenius マップ",
+    "legend": "地図のカテゴリー",
+    "loading": "地図を読み込み中…",
+    "error": "地図を読み込めませんでした。もう一度お試しください。",
+    "empty": "現在、地図に表示できる公開の所在地はありません。",
+    "educationOrganizations": "学校・団体",
+    "expand": "地図を拡大",
+    "collapse": "拡大表示を閉じる",
+    "entries": "{count} 件",
+    "pointCount": "{area}: {count}"
   }
 }

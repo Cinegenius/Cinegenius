@@ -13332,8 +13332,8 @@
       "friends": "Accepted friends only",
       "hidden": "Only me"
     },
-    "homeCrew": "Show in Crew on the homepage",
-    "homeCrewHelp": "Only public profiles appear in this selection. You can change this later under Settings → Privacy."
+    "homeCrew": "Include in homepage map totals",
+    "homeCrewHelp": "Public city locations you have chosen to show are counted anonymously. Names, photos and profile links are not shown there. You can change this setting at any time."
   },
   "UnifiedSearch": {
     "productionCompanies": "Film production",
@@ -16350,5 +16350,17 @@
     "companyProfile": "View {company}’s company profile",
     "publisher": "Publisher: {publisher}",
     "notLinked": "This publisher does not yet have a confirmed link to the company. Check the request and its confirmation."
+  },
+  "HomeMap": {
+    "label": "CineGenius on the map",
+    "legend": "Map categories",
+    "loading": "Loading map…",
+    "error": "The map could not be loaded. Please try again.",
+    "empty": "No public map locations are currently available.",
+    "educationOrganizations": "Schools & organizations",
+    "expand": "Expand map",
+    "collapse": "Close expanded view",
+    "entries": "{count} entries",
+    "pointCount": "{area}: {count}"
   }
 }

@@ -13332,8 +13332,8 @@
       "friends": "Alleen bevestigde vrienden",
       "hidden": "Alleen ik"
     },
-    "homeCrew": "Tonen bij Crew op de homepage",
-    "homeCrewHelp": "Alleen openbare profielen verschijnen in deze selectie. Later te wijzigen via Instellingen → Privacy."
+    "homeCrew": "Meetellen op de kaart van de startpagina",
+    "homeCrewHelp": "Openbare plaatslocaties die je toestaat, tellen anoniem mee. Namen, foto’s en profiellinks worden daar niet getoond. Je kunt deze instelling altijd wijzigen."
   },
   "UnifiedSearch": {
     "productionCompanies": "Filmproductie",
@@ -16350,5 +16350,17 @@
     "companyProfile": "Naar het bedrijfsprofiel van {company}",
     "publisher": "Uitgever: {publisher}",
     "notLinked": "Deze uitgever heeft nog geen bevestigde koppeling met het bedrijf. Controleer de aanvraag en de bevestiging."
+  },
+  "HomeMap": {
+    "label": "CineGenius op de kaart",
+    "legend": "Kaartcategorieën",
+    "loading": "Kaart laden…",
+    "error": "De kaart kon niet worden geladen. Probeer het opnieuw.",
+    "empty": "Er zijn momenteel geen openbare kaartlocaties beschikbaar.",
+    "educationOrganizations": "Scholen en organisaties",
+    "expand": "Kaart vergroten",
+    "collapse": "Vergrote weergave sluiten",
+    "entries": "{count} vermeldingen",
+    "pointCount": "{area}: {count}"
   }
 }

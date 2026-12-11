@@ -13332,8 +13332,8 @@
       "friends": "Pouze potvrzení přátelé",
       "hidden": "Pouze já"
     },
-    "homeCrew": "Zobrazovat v sekci Crew na úvodní stránce",
-    "homeCrewHelp": "V tomto výběru se zobrazují jen veřejné profily. Později lze změnit v Nastavení → Soukromí."
+    "homeCrew": "Zahrnout do počtů na mapě úvodní stránky",
+    "homeCrewHelp": "Veřejné městské lokality, které povolíš zobrazit, se započítávají anonymně. Jména, fotky ani odkazy na profily se nezobrazují. Nastavení můžeš kdykoli změnit."
   },
   "UnifiedSearch": {
     "productionCompanies": "Filmová produkce",
@@ -16350,5 +16350,17 @@
     "companyProfile": "Přejít na firemní profil {company}",
     "publisher": "Vydavatel: {publisher}",
     "notLinked": "Tento vydavatel zatím nemá potvrzené propojení s firmou. Zkontrolujte žádost a její potvrzení."
+  },
+  "HomeMap": {
+    "label": "CineGenius na mapě",
+    "legend": "Kategorie na mapě",
+    "loading": "Načítání mapy…",
+    "error": "Mapu se nepodařilo načíst. Zkuste to znovu.",
+    "empty": "Momentálně nejsou k dispozici žádná veřejná místa na mapě.",
+    "educationOrganizations": "Školy a organizace",
+    "expand": "Zvětšit mapu",
+    "collapse": "Zavřít zvětšený náhled",
+    "entries": "{count} záznamů",
+    "pointCount": "{area}: {count}"
   }
 }
