@@ -6,6 +6,7 @@ import { getTranslations, getLocale, getNow } from "next-intl/server";
 import NewsGallery from "@/components/organizations/NewsGallery";
 import PageHeader from "@/components/PageHeader";
 import { approvedEntryBySlugs } from "@/lib/organization-data";
+import { publicCompanyForPublisher } from "@/lib/company-news-server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
   if (!result) notFound();
   const { entry, organization } = result;
   if (organization.slug !== organizationSlug || entry.slug !== entrySlug) permanentRedirect(`/news/${encodeURIComponent(organization.slug)}/${encodeURIComponent(entry.slug)}`);
-  const t = await getTranslations("Organizations");
+  const [t, companyText, company] = await Promise.all([getTranslations("Organizations"), getTranslations("CompanyNews"), publicCompanyForPublisher(organization.id).catch(() => null)]);
   const locale = await getLocale();
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Berlin" });
   const now = await getNow();
@@ -41,6 +42,7 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
       <div className="mt-10 flex flex-wrap gap-3">
         {entry.registration_url && !ended && <a href={entry.registration_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-bg-primary">{t("registerExternal")}</a>}
         {entry.external_url && <a href={entry.external_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-text-secondary">{t("moreInformation")}</a>}
+        {company && <Link href={`/companies/${encodeURIComponent(company.slug)}`} className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-gold">{companyText("companyProfile", { company: company.name })}</Link>}
         <Link href={`/organizations/${organization.slug}`} className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-text-secondary">{organization.name}</Link>
       </div>
     </article>

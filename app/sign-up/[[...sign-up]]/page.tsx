@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import AuthForm from "@/components/AuthForm";
+import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
 import { AuthSessionTaskGate } from "@/components/AuthSessionTask";
 import { getAuthSwitchDestination, getSignUpSetupDestination, safeAuthRedirect } from "@/lib/auth-redirect";
 
@@ -33,6 +34,7 @@ export default async function SignUpPage({ searchParams }: { searchParams: Searc
           signInDestination={getAuthSwitchDestination("sign-in", destination)}
         />
         </AuthSessionTaskGate>
+        <div className="my-6"><SchoolProfileGuide compact initiallyOpen={destination.split(/[?#]/)[0] === "/schools/manage"}/></div>
       </div>
     </div>
   );

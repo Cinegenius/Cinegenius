@@ -77,5 +77,5 @@ export async function organizationEntryBrowse(scope: OrganizationReadScope, para
   }
   const entries = await readOrganizationEntries<EntrySummary>(ids, INDEX_COLUMNS);
   const publishers: EntryPublisher[] = organizations.map(item => ({ id: item.id, name: item.name, slug: item.slug, moderation_status: item.moderation_status }));
-  return browseOrganizationEntries(entries, publishers, parseEntryFilters(params));
+  return browseOrganizationEntries(params.get('type') === 'news' ? entries.filter(entry => entry.entry_type === 'news') : entries, publishers, parseEntryFilters(params));
 }

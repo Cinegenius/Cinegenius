@@ -5,6 +5,7 @@ import {parseSchool, type SchoolDetails} from '@/lib/schools';
 import { useViewState } from "@/lib/use-view-state";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { useLocale, useTranslations } from "next-intl";
 import { Building2, CalendarDays, ExternalLink, RefreshCw, Search } from "lucide-react";
@@ -112,7 +113,18 @@ function AdminOrganizationWorkspace() {
   const ot = (key: string) => organizationText(key as Parameters<typeof organizationText>[0]);
   const [payload, setPayload] = useState<Payload>({ organizations: [], entries: [] });
   const [search, setSearch] = useState("");
-  const [sectionMode, setSectionMode] = useViewState<'entries' | 'organizations'>('admin.organizationSection', 'entries');
+  const searchParams = useSearchParams();
+  const router = useRouter(), pathname = usePathname();
+  const [storedSectionMode, setSectionMode] = useViewState<'entries' | 'organizations'>('admin.organizationSection', 'entries');
+  const requestedSection = searchParams.get('news_section');
+  const sectionMode = requestedSection === 'entries' || requestedSection === 'organizations' ? requestedSection : storedSectionMode;
+  const changeSection = (value: 'entries' | 'organizations') => {
+    setSectionMode(value);
+    if (requestedSection) {
+      const next = new URLSearchParams(searchParams.toString()); next.set('news_section', value);
+      router.replace(`${pathname}?${next}`, {scroll: false});
+    }
+  };
   const [browserRevision, setBrowserRevision] = useState(0);
   const [opening, setOpening] = useState(false);
   const detailRequest = useRef<AbortController | null>(null);
@@ -226,7 +238,7 @@ function AdminOrganizationWorkspace() {
       <div className="rounded-xl border border-border bg-bg-elevated p-4 text-sm text-text-secondary">
         {t("description")}
       </div>
-      <div className="flex flex-wrap gap-2">{(['entries', 'organizations'] as const).map(value => <button key={value} type="button" onClick={() => setSectionMode(value)} aria-pressed={sectionMode === value} className={`min-h-11 rounded-xl border px-4 text-sm ${sectionMode === value ? 'border-gold/40 bg-gold/10 text-gold' : 'border-border text-text-secondary'}`}>{t(value)}</button>)}</div>
+      <div className="flex flex-wrap gap-2">{(['entries', 'organizations'] as const).map(value => <button key={value} type="button" onClick={() => changeSection(value)} aria-pressed={sectionMode === value} className={`min-h-11 rounded-xl border px-4 text-sm ${sectionMode === value ? 'border-gold/40 bg-gold/10 text-gold' : 'border-border text-text-secondary'}`}>{t(value)}</button>)}</div>
       {sectionMode === 'entries' && <OrganizationEntryBrowser admin revision={browserRevision} disabled={opening || !!acting} onSelect={id => void openEntry(id)} />}
       {sectionMode === 'organizations' && <div className="flex flex-wrap items-center gap-3">
         <label className="relative min-w-0 flex-1 sm:max-w-md">

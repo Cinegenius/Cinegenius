@@ -5,10 +5,10 @@ import MediaImage from "@/components/ListingImage";
 import { NEWS_GALLERY_LIMIT, type NewsGalleryImage } from "@/lib/news-gallery";
 
 type Value = {imageUrl: string; imageGallery?: NewsGalleryImage[]};
-type Props = {value: Value; onChange: (value: Value) => void; disabled: boolean; onBusy: (busy: boolean) => void; onError: () => void};
+type Props = {canUpload?: boolean; adminPreviewReferences?: string[]; value: Value; onChange: (value: Value) => void; disabled: boolean; onBusy: (busy: boolean) => void; onError: () => void};
 const field = "mt-1 min-h-11 w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-text-primary";
 const emptyCredits = (url: string): NewsGalleryImage => ({url, altText: "", creator: "", sourceUrl: "", licenseName: "", licenseUrl: "", changes: "", caption: "", imageTitle: "", attribution: "", credit: ""});
-export default function NewsGalleryEditor({value, onChange, disabled, onBusy, onError}: Props) {
+export default function NewsGalleryEditor({canUpload = true, adminPreviewReferences = [], value, onChange, disabled, onBusy, onError}: Props) {
   const t = useTranslations("NewsGallery"), organizations = useTranslations("Organizations");
   const pending = useRef(false);
   const gallery = value.imageGallery ?? [];
@@ -16,7 +16,7 @@ export default function NewsGalleryEditor({value, onChange, disabled, onBusy, on
   const update = (image: NewsGalleryImage) => onChange({...value, imageGallery: gallery.some(item => item.url === image.url) ? gallery.map(item => item.url === image.url ? image : item) : [...gallery, image]});
   const remove = (url: string) => onChange({imageUrl: value.imageUrl === url ? urls.find(item => item !== url) ?? "" : value.imageUrl, imageGallery: gallery.filter(item => item.url !== url)});
   const upload = async (files: FileList | null) => {
-    if (!files?.length || pending.current || disabled) return;
+    if (!canUpload || !files?.length || pending.current || disabled) return;
     pending.current = true; onBusy(true);
     let next = value;
     try {
@@ -39,7 +39,7 @@ export default function NewsGalleryEditor({value, onChange, disabled, onBusy, on
       const image = gallery.find(item => item.url === url);
       return <details key={url} className="rounded-xl border border-border p-3">
         <summary className="min-h-11 cursor-pointer text-sm text-text-primary">{t("position", {current: index + 1, total: urls.length})}</summary>
-        <MediaImage src={url} alt={image?.altText || ""} width={320} height={200} className="mb-3 h-32 w-full object-contain" />
+        <MediaImage src={adminPreviewReferences.includes(url) ? `/api/admin/organizations/media?reference=${encodeURIComponent(url)}` : url} alt={image?.altText || ""} width={320} height={200} className="mb-3 h-32 w-full object-contain" />
         {!image && <button type="button" className="min-h-11 text-sm text-gold" onClick={() => update(emptyCredits(url))}>{t("addCredits")}</button>}
         {image && <div className="grid min-w-0 gap-3 sm:grid-cols-2">
           {(["altText", "caption", "creator", "imageTitle", "sourceUrl", "licenseName", "licenseUrl", "changes", "attribution", "credit"] as const).map(key => <label key={key} className="min-w-0 text-xs text-text-secondary">{t(key)}
@@ -52,7 +52,7 @@ export default function NewsGalleryEditor({value, onChange, disabled, onBusy, on
         </div>
       </details>;
     })}
-    {urls.length < NEWS_GALLERY_LIMIT && <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-border px-4 py-2 text-sm text-text-primary">
+    {canUpload && urls.length < NEWS_GALLERY_LIMIT && <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-border px-4 py-2 text-sm text-text-primary">
       {organizations("uploadImage")}<input className="sr-only" type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={disabled} onChange={event => {void upload(event.target.files); event.currentTarget.value = "";}} />
     </label>}
   </fieldset>;

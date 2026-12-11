@@ -1,5 +1,6 @@
 "use client";
 import CompanyLogo from "@/components/CompanyLogo";
+import { companyNewsHref } from "@/lib/company-news";
 import CompanyOfferEntry from "@/components/CompanyOfferEntry";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import CurrencySelect from "@/components/CurrencySelect";
@@ -203,6 +204,7 @@ function OverviewTab({ company, setTab, canDelete, canEdit }: { company: Company
       <div>
         <h1 className="font-display text-2xl font-bold text-text-primary mb-1">{uiText("nav.accountOverview")}</h1>
         <p className="text-sm text-text-muted">{uiText("Ui.text_c9639d579cfb61")}</p>
+        {canEdit && <div className="mt-4 space-y-2"><p className="max-w-2xl text-sm leading-6 text-text-secondary">{uiText("CompanyNews.description")}</p><Link href={companyNewsHref(company.id)} className="inline-flex min-h-11 items-center rounded-xl border border-border px-4 py-2 text-sm font-semibold text-gold">{uiText("CompanyNews.write")}</Link></div>}
       </div>
 
       {/* Stats */}

@@ -8,6 +8,14 @@ import {validFormDraftKey} from './form-draft';
 
 /** Recheck current edit rights before exposing a recovery copy of existing content. */
 export async function canUseFormDraft(userId: string, key: string) {
+  if (key.startsWith('organization:company-')) {
+    return validFormDraftKey(key) && hasCompanyCapability(key.slice('organization:company-'.length), userId, 'edit_company');
+  }
+  if (key.startsWith('organization-entry:admin:') || key.startsWith('organization-entry:company:')) {
+    if (!validFormDraftKey(key)) return false;
+    const {canUsePublisherDraft} = await import('./publisher-draft-access');
+    return canUsePublisherDraft(userId, key);
+  }
   if(key.startsWith('browser-project-new:')||key.startsWith('browser-folder-new:')){
     if(!validFormDraftKey(key)||!canUseWorkspaceBrowser(userId,process.env.WORKSPACE_BROWSER_USER_IDS)
       ||['WORK_TEAM_FILES_ENABLED','WORK_TEAM_WORKING_ENABLED','WORK_TEAM_DOCUMENTS_ENABLED'].some(name=>process.env[name]!=='true'))return false;

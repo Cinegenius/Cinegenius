@@ -1,4 +1,5 @@
 "use client";
+import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
 import { readLocationSettings } from "@/lib/profile-locations";
 import CareerStageField from "@/components/CareerStageField";
@@ -795,6 +796,7 @@ function ProfileSetupContent() {
     const company = draft.sections.company ?? createQuickStartIntentData();
     return <div className="space-y-4">
       <p className="text-sm leading-6 text-text-secondary">{companyCopy("contactHint")}</p>
+      <p className="rounded-xl border border-border bg-bg-primary p-4 text-sm leading-6 text-text-secondary">{uiText("CompanyNews.description")}</p>
       <ResponsiblePersonFields errors={responsibleErrors} company value={company.responsible ?? NEW_RESPONSIBLE_PERSON} onChange={value => updateSection("company", { responsible: value })} accountPrefill />
       <div><label htmlFor="quick-start-company-title" className="mb-2 block text-sm font-medium text-text-primary">{t("copy13")}<span className="text-gold">*</span></label><input id="quick-start-company-title" autoComplete="organization" maxLength={200} value={company.title} onChange={(event) => updateSection("company", { title: event.target.value })} placeholder={t("copy14")} className={inputClass} /></div>
       <div><label htmlFor="quick-start-company-city" className="mb-2 block text-sm font-medium text-text-primary">{t("copy15")}<span className="text-gold">*</span></label><PlaceField id="quick-start-company-city" value={company.city} selectedCityId={company.selected_place_city_id} onChange={(value, cityId) => updateSection("company", { city: value, selected_place_city_id: cityId || "" })} required /></div>
@@ -890,6 +892,8 @@ function ProfileSetupContent() {
         {draft.step === "location" && needsProfile && <ProfileLocationsEditor value={readLocationSettings(draft.personLocationSettings ?? savedProfile?.crew?.location_settings)} onChange={value => update("personLocationSettings", value)} primary={{location: [draft.personCity, draft.personCountry].filter(Boolean).join(", "), selectedCityId: draft.personPlaceCityId ?? ""}} onPrimaryChange={place => { const parts = place.location.split(","); setDraft(current => ({...current, personCity: parts.slice(0,-1).join(",").trim(), personCountry: parts.at(-1)?.trim() ?? "", personPlaceCityId: place.selectedCityId, completed: {...current.completed, profile: false}})); }} />}
 
         {draft.step === "goals" && <div id="quick-start-goals" tabIndex={-1} role="radiogroup" aria-label={uiText("setup.goalsTitle")} className="grid gap-3 sm:grid-cols-2">{paths.map(({ id, detail, Icon }) => { const selected = draft.intents.length === 1 && draft.intents[0] === id; return <label key={id} className={`flex min-h-24 min-w-0 cursor-pointer focus-within:ring-2 focus-within:ring-gold items-start gap-3 rounded-xl border p-4 text-left transition-colors ${selected ? "border-gold bg-gold/10" : "border-border bg-bg-primary hover:border-gold/50"}`}><input type="radio" name="quick-start-intent" value={id} checked={selected} onChange={() => toggleIntent(id)} className="sr-only" /><span className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-gold/15 text-gold" : "bg-bg-elevated text-text-muted"}`}><Icon size={19} /></span><span className="min-w-0 flex-1"><span className="block break-words text-sm font-semibold text-text-primary">{t(`${id}Intent`)}</span><span className="mt-1 block break-words text-xs leading-5 text-text-muted">{localizeSetupMessage(detail, t)}</span></span><span aria-hidden="true" className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs ${selected ? "border-gold bg-gold text-bg-primary" : "border-border text-transparent"}`}>✓</span></label>; })}</div>}
+
+        {draft.step === "goals" && <div className="mt-4"><SchoolProfileGuide compact showStartAction initiallyOpen={redirectTo.split(/[?#]/)[0] === "/schools/manage"} /></div>}
 
         {draft.step === "details" && <div>
           {detailIntents.length > 1 && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-primary px-3 py-2"><span className="text-xs text-text-muted">{t("areaCounter", {current:activeDetailIndex+1,total:detailIntents.length})}</span><span className="text-xs font-medium text-text-primary">{t(`${activeIntent}Intent`)}</span></div>}

@@ -1,3 +1,9 @@
+## Schul-Einstieg, Firmen- und CineGenius-News · 11. Dezember 2026 · vorbereitet
+
+Schulprofile erklären beim Einstieg ihren gemeinsamen Auftritt in Schulen und Organisationen. Firmenverwaltung führt zu News und bestehenden ausdrücklichen Herausgeberverknüpfungen; freigegebene aktuelle Beiträge erscheinen beim verknüpften Firmenprofil. Hauptadmins verfassen unter `/admin/news` mit aktuellem Passwortschutz für den festen CineGenius-Herausgeber; Entwurf, Einreichung und Beitragsfreigabe bleiben getrennt. Interne Urheberschaft, Privatentwürfe und bestehende Medienrechte bleiben erhalten.
+
+138 gemeinsame Fachfälle sowie 25 überlappende abschließende Firmenfälle, 17 Kataloge und 22 Designfälle bestanden. 47 Chromium-Prüfgruppen und zwei ergänzende Firmenlayouts bestanden. Vollständiger Next-/TypeScript-Bau Exit 0/213,995 Sekunden bei 3699 unveränderten Eingaben; erster unterbrochener Versuch getrennt erhalten. Veröffentlichung steht noch aus. Keine Migration, automatische Kundenverknüpfung, echten Beiträge, Kundenmail oder native Installation. Wählbare Website-Abgleichintervalle bleiben separat. PostHog ohne Fehler-Leserecht; täglicher Agent aus. [Umfang und Prüfgrenzen](test-reports/publisher-news-2026-12-11.md). Belege: `/srv/cinegenius/handoffs/20261211-publisher-news/`.
+
 ## Moodboard-Bedienung, Vorlagen und Stift · 11. Dezember 2026 · veröffentlicht
 
 Browser Work enthält beschriftete Werkzeuge, begrenzte Menüs, neun Formen mit Stilen, vier Eckgriffe, Drehung, Gruppierung und Ebenen. 20 additive Vorlagen einschließlich Continuity und gemeinsamer Projektarbeit; Zeichnen mit Maus/Stift, einheitlicher geschützter Bildimport. Bestehende Projekte, Dateien, Originale und Rechte bleiben erhalten. Native v5-Bearbeitung ist separat offen.

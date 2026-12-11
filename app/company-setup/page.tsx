@@ -607,6 +607,7 @@ export default function CompanySetupPage() {
               {existingId ? uiText("Ui.text_75a59c9d1a5466") : uiText("Ui.text_e01bd5dbacf726")}
             </h1>
             <p className="text-text-secondary max-w-sm mx-auto leading-relaxed text-sm">{uiText("Ui.text_5e6995c30fe4a1")}</p>
+            <p className="mt-3 text-text-secondary max-w-xl mx-auto text-sm leading-6">{uiText("CompanyNews.description")}</p>
 
           </div>
 

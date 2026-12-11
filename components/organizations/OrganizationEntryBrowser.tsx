@@ -10,7 +10,7 @@ import MediaImage from '@/components/MediaImage';
 import { countryName } from '@/lib/places/core';
 import { ENTRY_FILTER_KEYS, ENTRY_STATUSES, emptyEntryFilters, entryCountry, entrySource, parseEntryFilters, type EntryBrowseResult, type EntryFilters } from '@/lib/organization-entry-browser';
 
-type Props = { schoolsOnly?: boolean; admin?: boolean; revision?: number; onSelect: (id: string) => void; disabled?: boolean };
+type Props = { schoolsOnly?: boolean; admin?: boolean; cinegeniusNews?: boolean; fixedPublisher?: string; revision?: number; onSelect: (id: string) => void; disabled?: boolean };
 const PREFIX = 'news_';
 const priorityCountries = ['MX', 'IT', 'HU', 'FR', 'ES', 'CZ'];
 export default function OrganizationEntryBrowser(props: Props) {
@@ -19,17 +19,18 @@ export default function OrganizationEntryBrowser(props: Props) {
   return isLoaded && user ? <EntryBrowser key={user.id} {...props} /> : null;
 }
 
-function EntryBrowser({ schoolsOnly = false, admin = false, revision = 0, onSelect, disabled }: Props) {
+function EntryBrowser({ schoolsOnly = false, admin = false, cinegeniusNews = false, fixedPublisher, revision = 0, onSelect, disabled }: Props) {
   const t = useTranslations('OrganizationBrowser'), ot = useTranslations('Organizations');
   const locale = useLocale(), router = useRouter(), pathname = usePathname(), params = useSearchParams();
   const filters = parseEntryFilters(new URLSearchParams(params.toString()), PREFIX);
+  if (fixedPublisher) filters.publisher = fixedPublisher;
   const [draft, setDraft] = useState({ search: filters.search, value: filters.search });
   if (draft.search !== filters.search) setDraft({ search: filters.search, value: filters.search });
   const query = draft.search === filters.search ? draft.value : filters.search;
   const setQuery = (value: string) => setDraft({ search: filters.search, value });
   const [retry, setRetry] = useState(0);
   const [state, setState] = useState<{ key: string; result?: EntryBrowseResult; error?: boolean }>({ key: '' });
-  const endpoint = admin ? '/api/admin/organizations/entry-browser' : '/api/organizations/entry-browser';
+  const endpoint = cinegeniusNews ? '/api/admin/news' : admin ? '/api/admin/organizations/entry-browser' : '/api/organizations/entry-browser';
   const paramsString = params.toString();
   const update = useCallback((changes: Partial<EntryFilters>, replace = false) => {
     const next = new URLSearchParams(paramsString);
@@ -50,6 +51,7 @@ function EntryBrowser({ schoolsOnly = false, admin = false, revision = 0, onSele
   }, [query, filters.search, update]);
   const requestParams = new URLSearchParams(Object.entries(filters).map(([key, value]) => [key, String(value)]));
   if (schoolsOnly) requestParams.set('schools', '1');
+  if (fixedPublisher) requestParams.set('type', 'news');
   const requestKey = `${endpoint}?${requestParams}&revision=${revision}&retry=${retry}`;
   useEffect(() => {
     const controller = new AbortController();
@@ -76,14 +78,14 @@ function EntryBrowser({ schoolsOnly = false, admin = false, revision = 0, onSele
     return [{ value: '', label: t('all') }, ...keys.map(value => ({ value, label: `${label(value)}${loading ? "" : ` (${count(values[value] ?? 0)})`}` }))];
   };
   const facets = result?.facets;
-  const active = (['publisher', 'country', 'topic', 'source', 'status', 'search'] as const).filter(key => filters[key]);
+  const active = (['publisher', 'country', 'topic', 'source', 'status', 'search'] as const).filter(key => filters[key] && !(key === 'publisher' && fixedPublisher));
   const activeLabel = (key: typeof active[number]) => key === 'country' ? countryLabel(filters[key]) : key === 'topic' ? topicLabel(filters[key]) : key === 'source' ? sourceLabel(filters[key]) : key === 'status' ? ot(`status.${filters[key]}`) : key === 'publisher' ? result?.publishers.find(item => item.id === filters[key])?.name ?? t('publisher') : filters[key];
   return <section className="min-w-0 space-y-4" aria-label={t('title')}>
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold text-text-primary">{t('title')}</h2><button type="button" onClick={() => setRetry(value => value + 1)} aria-label={t('refresh')} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl border border-border px-3 text-sm text-text-secondary"><RefreshCw size={16} /><span className="hidden sm:inline">{t('refresh')}</span></button></div>
     <div className="rounded-2xl border border-border bg-bg-secondary p-3 sm:p-4">
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <label className="relative min-w-0"><span className="sr-only">{t('search')}</span><Search size={17} aria-hidden className="pointer-events-none absolute left-3 top-3.5 text-text-muted" /><input value={query} onChange={event => setQuery(event.target.value)} maxLength={160} placeholder={t('search')} className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-primary py-2 pl-10 pr-3 text-base text-text-primary outline-none focus:border-gold" /></label>
-        <BrowseSelect label={t('publisher')} value={filters.publisher} onChange={value => update({ publisher: value })} options={[{ value: '', label: t('allPublishers') }, ...(result?.publishers ?? []).map(item => ({ value: item.id, label: `${item.name}${loading ? "" : ` (${count(item.count)})`}` }))]} />
+        {!fixedPublisher && <BrowseSelect label={t('publisher')} value={filters.publisher} onChange={value => update({ publisher: value })} options={[{ value: '', label: t('allPublishers') }, ...(result?.publishers ?? []).map(item => ({ value: item.id, label: `${item.name}${loading ? "" : ` (${count(item.count)})`}` }))]} />}
       </div>
       <div className="mt-3 grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="min-w-0"><p className="mb-1 text-xs text-text-muted">{t('country')}</p><BrowseSelect label={t('country')} value={filters.country} options={options(facets?.countries ?? {}, filters.country, countryLabel)} onChange={value => update({ country: value })} /></div>
