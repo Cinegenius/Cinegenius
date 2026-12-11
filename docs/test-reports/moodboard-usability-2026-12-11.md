@@ -1,6 +1,6 @@
 # Moodboard aus Nutzersicht · 11. Dezember 2026
 
-Status: Browserpaket lokal geprüft; vollständiger Next-/TypeScript-Bau bestanden. Noch nicht veröffentlicht. Ausgangsstand `dbbdfa71f0b240ce6b4d280b819a94521321666c`, Branch `codex/work-navigation-20261210`. Der vorausgehende veröffentlichte Moodboard-Stand bleibt ein separater Release.
+Status: Browserpaket nach erneuter direkter Livefreigabe veröffentlicht: Runtime `b67497ce77d2d98837f3523bbf088bea02534f93`, Deployment `dpl_HgYxZPWDUT2SSbCyJCD95muvQkBG`, Abschluss 11. Dezember 2026 um 11:47:45 Uhr MEZ. Ausgangsstand `dbbdfa71f0b240ce6b4d280b819a94521321666c`. Der vorausgehende Moodboard-Release bleibt separat dokumentiert.
 
 ## Auftrag und Verhalten
 
@@ -43,10 +43,18 @@ Lokaler Prüfbestand: `/tmp/cinegenius-moodboard-usability-20261211/`. Dauerhaft
 
 Vorher/Nachher: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/moodboard-20261211/vergleich.png`. Mobile Vorlage: derselbe Ordner, `vorlagen-handy.png`. Dies sind tatsächliche lokale Browseraufnahmen mit Beispieldaten.
 
+## Produktionsfreigabe und Nachlese
+
+Der erste Git-Übernahmeversuch wurde vor Ausführung durch automatische Freigabeprüfung blockiert. Nach ausdrücklicher erneuter Antwort „stell live“ auf die konkrete Übernahme-/Push-/Veröffentlichungsfrage wurde der unveränderte geprüfte Commit regulär nach sauberem `main = origin/main` übertragen. Der geschützte `npm run deploy:production` führte den vollständigen gehosteten Next-/TypeScript-Bau aus, Exit 0/170,557 Sekunden; keine Prüfungen umgangen und keine zweite Veröffentlichung.
+
+Alle 3685 gebundenen Eingaben und 44 Umgebungsmetadaten unverändert. Beide .co-Einstiege bestätigen denselben neuen READY-Stand. 44 lesende HTTP-Fälle und vier anonyme Chromium-Konfigurationen (393/1280 Pixel, beide Hosts) bestanden: öffentliche Seiten, geschützter Work-/Workspace-Einstieg und verweigerte private API-Zugriffe; keine Seiten-/Konsolenfehler oder API-Schreibaufrufe. .de ausschließlich als Provider-Metadatum geprüft. Kurze Runtime-Nachlese 10:47:45–10:48:23 UTC ohne Fehlereintrag; keine Aussage über dauerhafte Fehlerfreiheit oder angemeldete Bearbeitung.
+
+Beleg: `/srv/cinegenius/handoffs/20261211-moodboard-usability/production/receipt.safe.json`, SHA-256 `739cc50ea87047dd108672977484cd7587c09ed3b57ca5e6041b45b17be4d7b7`. Kein Schema-/Rechte-/Pilot-/Tarifwechsel oder Kundenversand. Der normale Vercel-Anmeldeaufruf erneuerte den bestehenden Zugang nach einem anfänglichen 403; kein Anbieterwechsel oder neues Konto.
+
 ## Offene Grenzen
 
-Keine gehostete Veröffentlichung oder Datenänderung, echte Einladung, Kundenmail, native Installation oder Geräteabnahme. Native v5-Dekodierung/Darstellung und Bearbeitung sind noch nicht integriert oder abgenommen; Native37 hatte bereits die separate v4-AV-Grenze. Die ausdrücklich autorisierte Übergabe an APP Entwicklung scheitert am Nachrichtentransport (`127.0.0.1:52192/mcp`); kein Versand/Empfang behauptet. Der Vertrag liegt im Repository bereit. Neue Formate dürfen erst nach geklärter nativer Kompatibilität gemeinsam freigegeben werden.
+Keine produktive Datenänderung, echte Einladung, Kundenmail, native Installation oder Geräteabnahme. Native v5-Dekodierung/Darstellung und Bearbeitung sind noch nicht integriert oder abgenommen; Native37 hatte bereits die separate v4-AV-Grenze. Die gebundenen Native37-Importquellen prüfen Format/Werkzeug/Version vor dem ersten lokalen Schreibzugriff und importieren keine Moodboards; Quick Look hat keinen Rückspeicherpfad. Keine dedizierte Unsupported-Anzeige oder native Laufzeitabnahme nachgewiesen. Quelle und Hashes: `production/native-compatibility.safe.json`. Browser-Versionswechsel erfolgen auch bei Rechteck/Ellipse-Formaktionen, Stilen, Bündeln und Übernahme aus v5, nicht nur bei neuen Formen und Zeichnungen. Der gewöhnliche Öffnen-/Speichern-Weg erhält die Version. Nach früheren Transportfehlern blockierte die automatische Prüfung die APP-Übergabe; neue Zustimmung wurde angefragt, kein Versand/Empfang behauptet. Der Browser-Livegang behauptet keine vollständige native v5-Freigabe.
 
 CDP-Stift/Touch und Browser-Mausrad sind simulierte Eingaben, kein Nachweis für einen physischen Apple Pencil, Android-Stift, Trackpad, Palm-Rejection, VoiceOver oder native Scrollträgheit. Safari/WebKit und echter System-PDF-Druckdialog sind nicht abgenommen. Präsentations-HTML enthält die gewählten Originale; keine Behauptung, es sei ein importierbares Rohprojekt.
 
-Kein neues Tracking. PostHog-Fehlerleserecht war im letzten bestätigten Stand nicht vorhanden; für dieses lokale Paket kein neuer Live-Fehlerabruf. Der tägliche Prüfagent bleibt aus. Der separat dokumentierte sporadische Startseitenfehler ist nicht Gegenstand dieser Änderung.
+Kein neues Tracking. PostHog wurde vor und nach dem Livegang angefragt; der vorhandenen Verbindung fehlt weiterhin `error_tracking:read`. Keine Fehlerfreiheit aus fehlendem Zugriff ableiten. Der tägliche Prüfagent bleibt aus. Der separat dokumentierte sporadische Startseitenfehler ist nicht Gegenstand dieser Änderung.

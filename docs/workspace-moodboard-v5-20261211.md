@@ -2,7 +2,7 @@
 
 Work and Workplace name the **same project workspace**. This contract extends its existing moodboard document and original-file pipeline. It does not define a second project, library, account, team, or source collection.
 
-This is the implementation handoff contract, not a release report, deployment authorization, or native acceptance record. The APP coordination send currently fails at the transport layer: **delivery, receipt, acknowledgement, and native acceptance are not established**. Native source is unavailable in this workspace. The document is available for APP review; writing it does not deliver the failed message.
+This is the implementation handoff contract, not a release report, deployment authorization, or native acceptance record. The APP coordination previously failed at transport and is currently blocked by automatic approval review; fresh supplemental permission was requested. **Delivery, receipt, acknowledgement, and native acceptance are not established.** Bound Native37 archive sources were inspected read-only for import safety, not modified or accepted as a native v5 implementation. Browser release evidence is separate in [the release report](test-reports/moodboard-usability-2026-12-11.md).
 
 ## Wire format and version boundary
 
@@ -243,4 +243,4 @@ Native decoding, encoding, rendering, selection/manipulation, group locks and ex
 
 The existing Native37 limitation predates v5: it did not support native opening of the v4 AV MIME types `video/mp4`, `video/webm`, `audio/mpeg`, and `audio/wav`, as recorded in the [existing workflow contract](workspace-moodboard-workflow.md). Do not label that gap a v5 regression or imply it has now been fixed. No native source change, decoder/renderer test, physical iPad/Android stylus acceptance, installation, or native release is established by this handoff.
 
-APP delivery is still unconfirmed because the coordination send failed at transport. The common Work/Workplace area and this contract are the agreed integration target; there is no delivered-message or APP acceptance claim. Existing original retention and explicit unsupported rejection remain required while native support is pending.
+APP delivery is still unconfirmed: earlier transport failure was followed by automatic approval rejection. Bound Native37 plan/shot import decoders reject moodboard content before their first import write; generic text Quick Look has no reverse-save path in the inspected source. This does not establish a dedicated unsupported-v5 message or native v5 editing. The common Work/Workplace area and this contract are the agreed integration target; there is no delivered-message or APP acceptance claim. Existing original retention and explicit unsupported rejection remain required while native support is pending.
