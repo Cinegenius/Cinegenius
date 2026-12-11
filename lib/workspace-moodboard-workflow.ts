@@ -3,7 +3,7 @@ import {spatialBoard} from './workspace-moodboard-layout';
 
 export const MOODBOARD_MEDIA_TYPES=['video/mp4','video/webm','audio/mpeg','audio/wav'] as const;
 export const moodboardMediaKind=(mime:string)=>mime.startsWith('image/')?'image':MOODBOARD_MEDIA_TYPES.includes(mime as typeof MOODBOARD_MEDIA_TYPES[number])?mime.startsWith('video/')?'video':'audio':null;
-export function workflowBoard(board:WorkspaceMoodboard):WorkspaceMoodboard{return {...spatialBoard(board),version:4};}
+export function workflowBoard(board:WorkspaceMoodboard):WorkspaceMoodboard{return {...spatialBoard(board),version:board.version>=4?board.version:4};}
 /** A detached subset, keeping IDs and only connectors with both endpoints present.
  * Callers must verify the full saved revision before exporting this projection. */
 export function projectMoodboard(board:WorkspaceMoodboard,ids?:string[]):WorkspaceMoodboard{

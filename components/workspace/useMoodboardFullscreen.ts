@@ -11,7 +11,7 @@ export function useMoodboardFullscreen(root:RefObject<HTMLDivElement|null>){
   alive.current=true;
   const sync=()=>setNative(document.fullscreenElement===root.current);
   const escape=(event:KeyboardEvent)=>{
-   if(event.key!=='Escape'||document.fullscreenElement!==root.current||document.querySelector('dialog[open]'))return;
+   if(event.key!=='Escape'||document.fullscreenElement!==root.current||document.querySelector('dialog[open],[data-moodboard-panel]'))return;
    event.preventDefault();event.stopPropagation();void document.exitFullscreen().catch(()=>{});
   };
   document.addEventListener('fullscreenchange',sync);document.addEventListener('keydown',escape,true);
@@ -23,7 +23,7 @@ export function useMoodboardFullscreen(root:RefObject<HTMLDivElement|null>){
   const unlockBody=lockBodyScroll();
   const controls=()=>Array.from(element.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"],summary')).filter(e=>e.getClientRects().length>0);
   const key=(event:KeyboardEvent)=>{
-   if(document.querySelector('dialog[open]'))return;
+   if(document.querySelector('dialog[open],[data-moodboard-panel]'))return;
    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();setExpanded(false);}
    else if(event.key==='Tab'){const list=controls(),first=list[0],last=list.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}
   };

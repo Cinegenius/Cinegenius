@@ -1,4 +1,7 @@
 import {parseTeamDocumentJSON} from './work-team-document-json';
+import {WORKSPACE_MOODBOARD_SHAPES, type WorkspaceMoodboardShapeName, type WorkspaceMoodboardShapeStyle} from './workspace-moodboard-shapes';
+export {WORKSPACE_MOODBOARD_SHAPES} from './workspace-moodboard-shapes';
+export type {WorkspaceMoodboardShapeName, WorkspaceMoodboardShapeStyle} from './workspace-moodboard-shapes';
 
 /** Browser project content. Membership, revision and media authority are checked
  * separately by the current project API; importing a board grants no rights. */
@@ -13,7 +16,7 @@ export type WorkspaceBoardAnnotation = {id:string;kind:'arrow'|'circle';x:number
 export type WorkspaceBoardFeedback = {id:string;text:string;resolved:boolean};
 export type WorkspaceMoodboardCardBase = {
   id: string; span: 1 | 2; placement?:WorkspaceBoardPlacement; favorite?:boolean; film?:WorkspaceBoardFilm; purpose?:string; feedback?:WorkspaceBoardFeedback[];
-  groupId?: string; category?: WorkspaceMoodboardCategory; source?: WorkspaceMoodboardSource;
+  bundleId?: string; groupId?: string; category?: WorkspaceMoodboardCategory; source?: WorkspaceMoodboardSource;
 };
 export type WorkspaceMoodboardNote = WorkspaceMoodboardCardBase & {
   kind: 'note'; text: string; tone: 'plain' | 'accent';
@@ -27,13 +30,16 @@ export type WorkspaceMoodboardLink = WorkspaceMoodboardCardBase & {
 export type WorkspaceMoodboardColor = WorkspaceMoodboardCardBase & {
   kind: 'color'; value: string; label: string; description: string;
 };
-export type WorkspaceMoodboardShape = WorkspaceMoodboardCardBase & {kind:'shape';shape:'rectangle'|'ellipse';color:string;text:string};
+export type WorkspaceMoodboardShape = WorkspaceMoodboardCardBase & {kind:'shape';shape:WorkspaceMoodboardShapeName;color:string;text:string;style?:WorkspaceMoodboardShapeStyle};
+export type WorkspaceMoodboardDrawingPoint = {x:number;y:number;pressure:number};
+export type WorkspaceMoodboardDrawingStroke = {points:WorkspaceMoodboardDrawingPoint[];color:string;width:number;opacity:number};
+export type WorkspaceMoodboardDrawing = WorkspaceMoodboardCardBase & {kind:'drawing';strokes:WorkspaceMoodboardDrawingStroke[]};
 export type WorkspaceMoodboardConnector = WorkspaceMoodboardCardBase & {kind:'connector';from:string;to:string;label:string};
 export type WorkspaceMoodboardReference = WorkspaceMoodboardCardBase & {kind:'reference';referenceId:string;note:string};
 export type WorkspaceMoodboardMedia = WorkspaceMoodboardCardBase & ({kind:'video'}|{kind:'audio'}) & {assetId:string;caption:string;start:number;end:number|null};
-export type WorkspaceMoodboardCard = WorkspaceMoodboardMedia | WorkspaceMoodboardShape | WorkspaceMoodboardConnector | WorkspaceMoodboardReference | WorkspaceMoodboardNote | WorkspaceMoodboardImage | WorkspaceMoodboardLink | WorkspaceMoodboardColor;
+export type WorkspaceMoodboardCard = WorkspaceMoodboardDrawing | WorkspaceMoodboardMedia | WorkspaceMoodboardShape | WorkspaceMoodboardConnector | WorkspaceMoodboardReference | WorkspaceMoodboardNote | WorkspaceMoodboardImage | WorkspaceMoodboardLink | WorkspaceMoodboardColor;
 export type WorkspaceMoodboard = {
-  format: 'cinegenius.workspace.moodboard'; version: 1 | 2 | 3 | 4; id: string;
+  format: 'cinegenius.workspace.moodboard'; version: 1 | 2 | 3 | 4 | 5; id: string;
   title: string; description: string; cards: WorkspaceMoodboardCard[];
   /** Required in v2; forbidden in v1. Never added while reading old bytes. */
   groups?: WorkspaceMoodboardGroup[];
@@ -44,12 +50,15 @@ export type WorkspaceMoodboardCardInput =
   | Omit<WorkspaceMoodboardLink, 'id' | 'span'> & {span?: 1 | 2};
 export type WorkspaceMoodboardCardV2Input = Omit<WorkspaceMoodboardMedia,'id'|'span'> & {span?:1|2} | WorkspaceMoodboardCardInput
   | Omit<WorkspaceMoodboardColor, 'id' | 'span'> & {span?: 1 | 2}
+  | Omit<WorkspaceMoodboardDrawing, 'id' | 'span'> & {span?: 1 | 2}
   | Omit<WorkspaceMoodboardShape, 'id' | 'span'> & {span?: 1 | 2}
   | Omit<WorkspaceMoodboardConnector, 'id' | 'span'> & {span?: 1 | 2}
   | Omit<WorkspaceMoodboardReference, 'id' | 'span'> & {span?: 1 | 2};
 export const WORKSPACE_MOODBOARD_LIMIT = 1024 * 1024;
 export const WORKSPACE_MOODBOARD_CARD_LIMIT = 200;
 export const WORKSPACE_MOODBOARD_GROUP_LIMIT = 32;
+export const WORKSPACE_MOODBOARD_DRAWING_STROKE_LIMIT = 64;
+export const WORKSPACE_MOODBOARD_DRAWING_POINT_LIMIT = 512;
 export class WorkspaceMoodboardError extends Error {
   readonly reason: 'invalid' | 'bounds' | 'limit' | 'missing';
   constructor(reason: WorkspaceMoodboardError['reason']) {super(reason); this.reason = reason;}
@@ -99,7 +108,7 @@ function link(value: unknown): string {
   if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname || parsed.username || parsed.password) return fail('bounds');
   return raw;
 }
-function card(value: unknown, version: 1 | 2 | 3 | 4, groups: ReadonlySet<string>): WorkspaceMoodboardCard {
+function card(value: unknown, version: 1 | 2 | 3 | 4 | 5, groups: ReadonlySet<string>): WorkspaceMoodboardCard {
   const row = record(value);
   const common = ['id', 'span', 'kind'];
   if (version >= 2) {
@@ -119,13 +128,33 @@ function card(value: unknown, version: 1 | 2 | 3 | 4, groups: ReadonlySet<string
     if(Object.hasOwn(row,'film')){common.push('film');const f=record(row.film);keys(f,['framing','angle','movement','lens','lighting']);for(const v of Object.values(f))text(v,300);}
     if(row.kind==='image'&&Object.hasOwn(row,'crop')){common.push('crop');const c=record(row.crop);keys(c,['x','y','fit','aspect']);if(!['cover','contain'].includes(String(c.fit))||!['free','16:9','9:16','4:3','2.39:1'].includes(String(c.aspect)))fail();finite(c.x,0,100);finite(c.y,0,100);}
   }
-  if(version===4){
+  if(version>=4){
     if(Object.hasOwn(row,'purpose')){common.push('purpose');text(row.purpose,2000,false,true);}
     if(Object.hasOwn(row,'feedback')){common.push('feedback');const ids=new Set<string>();for(const item of jsonArray(row.feedback,32)){const f=record(item);keys(f,['id','text','resolved']);const id=uuid(f.id).toLowerCase();if(ids.has(id)||typeof f.resolved!=='boolean')fail();ids.add(id);text(f.text,2000,true,true);}}
     if(row.kind==='image'&&Object.hasOwn(row,'annotations')){common.push('annotations');const ids=new Set<string>();for(const item of jsonArray(row.annotations,64)){const a=record(item);keys(a,['id','kind','x','y','x2','y2','color']);const id=uuid(a.id).toLowerCase();if(ids.has(id)||!['arrow','circle'].includes(String(a.kind))||typeof a.color!=='string'||!/^#[0-9a-f]{6}$/i.test(a.color))fail();ids.add(id);for(const k of ['x','y','x2','y2'])finite(a[k],0,100);}}
   }
-  if((row.kind==='video'||row.kind==='audio')&&version===4){keys(row,[...common,'assetId','caption','start','end']);uuid(row.assetId);text(row.caption,2000,false,true);finite(row.start,0,86400);if(row.end!==null){finite(row.end,0,86400);if(Number(row.end)<=Number(row.start))fail('bounds');}}
-  else if(row.kind==='shape'&&version>=3){keys(row,[...common,'shape','color','text']);if(!['rectangle','ellipse'].includes(String(row.shape))||typeof row.color!=='string'||!/^#[0-9a-f]{6}$/i.test(row.color))fail();text(row.text,2000,false,true);}
+  if(version>=5&&Object.hasOwn(row,'bundleId')){common.push('bundleId');uuid(row.bundleId);}
+  if((row.kind==='video'||row.kind==='audio')&&version>=4){keys(row,[...common,'assetId','caption','start','end']);uuid(row.assetId);text(row.caption,2000,false,true);finite(row.start,0,86400);if(row.end!==null){finite(row.end,0,86400);if(Number(row.end)<=Number(row.start))fail('bounds');}}
+  else if(row.kind==='shape'&&version>=3){
+    if(version>=5&&Object.hasOwn(row,'style')){
+      common.push('style');const style=record(row.style);keys(style,['fill','stroke','strokeWidth','opacity']);
+      if((style.fill!=='solid'&&style.fill!=='none')||typeof style.stroke!=='string'||!/^#[0-9a-f]{6}$/i.test(style.stroke))fail();
+      finite(style.strokeWidth,0,40);finite(style.opacity,0,1);
+    }
+    keys(row,[...common,'shape','color','text']);
+    const shapes:readonly string[]=version>=5?WORKSPACE_MOODBOARD_SHAPES:['rectangle','ellipse'];
+    if(typeof row.shape!=='string'||!shapes.includes(row.shape)||typeof row.color!=='string'||!/^#[0-9a-f]{6}$/i.test(row.color))fail();text(row.text,2000,false,true);
+  }
+  else if(row.kind==='drawing'&&version>=5){
+    keys(row,[...common,'strokes']);
+    for(const item of jsonArray(row.strokes,WORKSPACE_MOODBOARD_DRAWING_STROKE_LIMIT)){
+      const stroke=record(item);keys(stroke,['points','color','width','opacity']);
+      if(typeof stroke.color!=='string'||!/^#[0-9a-f]{6}$/i.test(stroke.color))fail();
+      finite(stroke.width,0,40);finite(stroke.opacity,0,1);
+      const points=jsonArray(stroke.points,WORKSPACE_MOODBOARD_DRAWING_POINT_LIMIT);if(!points.length)fail('bounds');
+      for(const item of points){const point=record(item);keys(point,['x','y','pressure']);finite(point.x,0,1);finite(point.y,0,1);finite(point.pressure,0,1);}
+    }
+  }
   else if(row.kind==='connector'&&version>=3){keys(row,[...common,'from','to','label']);uuid(row.from);uuid(row.to);if(row.from===row.to)fail();text(row.label,200);}
   else if(row.kind==='reference'&&version>=3){keys(row,[...common,'referenceId','note']);uuid(row.referenceId);text(row.note,2000,false,true);}
   else if (row.kind === 'note') {
@@ -154,12 +183,12 @@ function finite(value:unknown,min:number,max:number){if(typeof value!=='number'|
 function placement(value:unknown){const p=record(value);keys(p,['x','y','width','height','rotation','locked','layer']);finite(p.x,-20000,20000);finite(p.y,-20000,20000);finite(p.width,80,6000);finite(p.height,60,6000);finite(p.rotation,-360,360);finite(p.layer,-10000,10000);if(typeof p.locked!=='boolean')fail();}
 export function validateWorkspaceMoodboard(value: unknown): WorkspaceMoodboard {
   const row = record(value);
-  if (row.format !== 'cinegenius.workspace.moodboard' || (row.version !== 1 && row.version !== 2 && row.version !== 3 && row.version !== 4)) return fail();
+  if (row.format !== 'cinegenius.workspace.moodboard' || (row.version !== 1 && row.version !== 2 && row.version !== 3 && row.version !== 4 && row.version !== 5)) return fail();
   keys(row, ['format', 'version', 'id', 'title', 'description', 'cards', ...(Number(row.version) >= 2 ? ['groups'] : [])]);
   uuid(row.id); text(row.title, 100, true); text(row.description, 2000, false, true);
   const groups = new Set<string>();
   if (Number(row.version) >= 2) for (const item of jsonArray(row.groups, WORKSPACE_MOODBOARD_GROUP_LIMIT)) {
-    const group = record(item); keys(group, ['id', 'title',...(row.version===4&&Object.hasOwn(group,'present')?['present']:[]),...(Number(row.version)>=3&&Object.hasOwn(group,'placement')?['placement']:[])]);if(Object.hasOwn(group,'placement'))placement(group.placement);if(Object.hasOwn(group,'present')&&typeof group.present!=='boolean')fail();
+    const group = record(item); keys(group, ['id', 'title',...(Number(row.version)>=4&&Object.hasOwn(group,'present')?['present']:[]),...(Number(row.version)>=3&&Object.hasOwn(group,'placement')?['placement']:[])]);if(Object.hasOwn(group,'placement'))placement(group.placement);if(Object.hasOwn(group,'present')&&typeof group.present!=='boolean')fail();
     const key = uuid(group.id).toLowerCase(); text(group.title, 100, true);
     if (groups.has(key)) return fail(); groups.add(key);
   }
@@ -183,13 +212,18 @@ export function decodeWorkspaceMoodboard(bytes: Uint8Array): WorkspaceMoodboard 
 export function encodeWorkspaceMoodboard(board: WorkspaceMoodboard): Uint8Array {
   return new TextEncoder().encode(JSON.stringify(validateWorkspaceMoodboard(board)));
 }
-export function createWorkspaceMoodboard(title: string, id: string = crypto.randomUUID(), version: 1 | 2 | 3 | 4 = 2): WorkspaceMoodboard {
+export function createWorkspaceMoodboard(title: string, id: string = crypto.randomUUID(), version: 1 | 2 | 3 | 4 | 5 = 2): WorkspaceMoodboard {
   return validateWorkspaceMoodboard({format: 'cinegenius.workspace.moodboard', version, id, title, description: '', cards: [], ...(version >= 2 ? {groups: []} : {})});
 }
 /** Explicit opt-in before the first v2 feature; reading/editing v1 never calls this. */
 export function upgradeWorkspaceMoodboard(board: WorkspaceMoodboard): WorkspaceMoodboard {
   const next = validateWorkspaceMoodboard(board);
   return next.version >= 2 ? next : validateWorkspaceMoodboard({...next, version: 2, groups: []});
+}
+/** Explicit opt-in for v5 shapes/styles/bundles; never called by a reader. */
+export function upgradeWorkspaceMoodboardV5(board: WorkspaceMoodboard): WorkspaceMoodboard {
+  const next=validateWorkspaceMoodboard(board);
+  return validateWorkspaceMoodboard({...next,version:5,groups:next.groups??[]});
 }
 export function updateWorkspaceMoodboard(board: WorkspaceMoodboard, patch: {title?: string; description?: string}): WorkspaceMoodboard {
   const next = validateWorkspaceMoodboard(board);
@@ -203,7 +237,7 @@ export function addWorkspaceMoodboardCard(board: WorkspaceMoodboard, input: Work
   if (Object.hasOwn(input, 'id')) return fail();
   return validateWorkspaceMoodboard({...next, cards: [...next.cards, {...input, span: input.span === undefined ? 1 : input.span, id}]});
 }
-export function updateWorkspaceMoodboardCard(board: WorkspaceMoodboard, id: string, patch: Partial<Omit<WorkspaceMoodboardCard, 'id' | 'kind'>> & {text?: string; tone?: 'plain' | 'accent'; assetId?: string; alt?: string; caption?: string; url?: string; title?: string; description?: string; value?: string; label?: string}): WorkspaceMoodboard {
+export function updateWorkspaceMoodboardCard(board: WorkspaceMoodboard, id: string, patch: Partial<Omit<WorkspaceMoodboardCard, 'id' | 'kind'>> & {strokes?:WorkspaceMoodboardDrawingStroke[];shape?:WorkspaceMoodboardShapeName;style?:WorkspaceMoodboardShapeStyle;color?:string;text?: string; tone?: 'plain' | 'accent'; assetId?: string; alt?: string; caption?: string; url?: string; title?: string; description?: string; value?: string; label?: string}): WorkspaceMoodboard {
   const next = validateWorkspaceMoodboard(board), match = uuid(id).toLowerCase();
   record(patch);
   if (Object.hasOwn(patch, 'id') || Object.hasOwn(patch, 'kind')) return fail();
@@ -241,6 +275,7 @@ export function removeWorkspaceMoodboardGroup(board: WorkspaceMoodboard, id: str
   const next = groupedBoard(board), match = uuid(id).toLowerCase();
   const index = next.groups.findIndex(group => group.id.toLowerCase() === match);
   if (index < 0) return fail('missing');
+  if (next.groups[index].placement?.locked) return board;
   next.groups.splice(index, 1);
   for (const item of next.cards) if (item.groupId?.toLowerCase() === match) delete item.groupId;
   return validateWorkspaceMoodboard(next);
