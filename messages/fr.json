@@ -16352,6 +16352,7 @@
     "notLinked": "Cet éditeur n’a pas encore d’association confirmée avec l’entreprise. Vérifiez la demande et sa confirmation."
   },
   "HomeMap": {
+    "legendToggle": "Légende",
     "label": "CineGenius sur la carte",
     "legend": "Catégories de la carte",
     "loading": "Chargement de la carte…",

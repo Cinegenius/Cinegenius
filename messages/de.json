@@ -16352,6 +16352,7 @@
     "notLinked": "Für diesen Herausgeber besteht noch keine bestätigte Verknüpfung mit der Firma. Prüfe die Anfrage und die Bestätigung."
   },
   "HomeMap": {
+    "legendToggle": "Legende",
     "label": "CineGenius auf der Karte",
     "legend": "Bereiche auf der Karte",
     "loading": "Karte wird geladen …",

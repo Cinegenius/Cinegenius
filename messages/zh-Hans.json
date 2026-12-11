@@ -16352,6 +16352,7 @@
     "notLinked": "该发布方与公司的关联尚未确认。请检查申请及其确认状态。"
   },
   "HomeMap": {
+    "legendToggle": "图例",
     "label": "地图上的 CineGenius",
     "legend": "地图分类",
     "loading": "正在加载地图…",

@@ -16352,6 +16352,7 @@
     "notLinked": "이 발행 주체는 아직 회사와의 연결이 승인되지 않았습니다. 요청과 승인 상태를 확인하세요."
   },
   "HomeMap": {
+    "legendToggle": "범례",
     "label": "CineGenius 지도",
     "legend": "지도 카테고리",
     "loading": "지도를 불러오는 중…",

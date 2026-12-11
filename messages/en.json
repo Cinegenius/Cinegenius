@@ -16352,6 +16352,7 @@
     "notLinked": "This publisher does not yet have a confirmed link to the company. Check the request and its confirmation."
   },
   "HomeMap": {
+    "legendToggle": "Legend",
     "label": "CineGenius on the map",
     "legend": "Map categories",
     "loading": "Loading map…",

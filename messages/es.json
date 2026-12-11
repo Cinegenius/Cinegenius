@@ -16352,6 +16352,7 @@
     "notLinked": "Esta entidad editora aún no tiene una vinculación confirmada con la empresa. Comprueba la solicitud y su confirmación."
   },
   "HomeMap": {
+    "legendToggle": "Leyenda",
     "label": "CineGenius en el mapa",
     "legend": "Categorías del mapa",
     "loading": "Cargando mapa…",

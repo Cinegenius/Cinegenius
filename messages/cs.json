@@ -16352,6 +16352,7 @@
     "notLinked": "Tento vydavatel zatím nemá potvrzené propojení s firmou. Zkontrolujte žádost a její potvrzení."
   },
   "HomeMap": {
+    "legendToggle": "Legenda",
     "label": "CineGenius na mapě",
     "legend": "Kategorie na mapě",
     "loading": "Načítání mapy…",

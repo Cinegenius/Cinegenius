@@ -101,7 +101,7 @@ type ResultPage = SearchGroup & { listPage?: SearchGroup };
 type ProfilePage = { data: Row[]; error: null; privacy: Awaited<ReturnType<typeof profileAccessFor>> };
 type ReadProfilePage = (offset: number) => Promise<ProfilePage>;
 type ReadDiscoveryAccess = ReturnType<typeof createNativeDiscoveryProfileAccess>;
-async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, offset: number, locale: string, viewerId: string | null, signal: AbortSignal, view: "list" | "map" | "combined", nearbyAfter?: NearbyCursor, segment?: string, rankAfter?: SearchRankCursor, readProfilePage?: ReadProfilePage, discoverySeed?: string, discoveryAfter?: DiscoveryCursor, readDiscoveryAccess?: ReadDiscoveryAccess, browseFilters?: SearchBrowseFilters): Promise<ResultPage> {
+async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, offset: number, locale: string, viewerId: string | null, signal: AbortSignal, view: "list" | "map" | "combined", nearbyAfter?: NearbyCursor, segment?: string, rankAfter?: SearchRankCursor, readProfilePage?: ReadProfilePage, discoverySeed?: string, discoveryAfter?: DiscoveryCursor, readDiscoveryAccess?: ReadDiscoveryAccess, browseFilters?: SearchBrowseFilters, mapProjection: "public" | "city" = "public"): Promise<ResultPage> {
   const wish = plan.searches[wishIndex];
   const taxonomy = await getTranslations({ locale, namespace: "Taxonomy" });
   const productionCrew = area === "crew" && !wish.department && isProductionCrewQuery(wish.query);
@@ -177,7 +177,7 @@ async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, 
     if (view !== "list") {
       // Never geocode private fields or use an offer's exact coordinates. Crew
       // map opt-out is already projected above; locations expose only their area.
-      const areaPoint = area === "locations" ? readPublicLocationArea({ location_area: row.location_area }) : null;
+      const areaPoint = area === "locations" && mapProjection !== "city" ? readPublicLocationArea({ location_area: row.location_area }) : null;
       const point = areaPoint ?? publicMapPoint(row);
       result.mapPoint = point.lat !== null && point.lng !== null
         ? { lat: point.lat, lng: point.lng, ...(areaPoint ? { radiusMeters: areaPoint.radius_meters } : {}) } : null;
@@ -330,7 +330,7 @@ export function validSearchCursor(plan: SearchPlan, cursor: SearchCursor, discov
   }
   return plan.version !== 2 && !browseActive || cursor.offset === 0 || !!cursor.nearby || !!cursor.rank || shuffled && !!cursor.discovery;
 }
-export async function executeUnifiedSearch(plan: SearchPlan, locale: string, viewerId: string | null, signal: AbortSignal, cursor?: SearchCursor, view: "list" | "map" | "combined" = "list", discoverySeed?: string, browseFilters?: SearchBrowseFilters) {
+export async function executeUnifiedSearch(plan: SearchPlan, locale: string, viewerId: string | null, signal: AbortSignal, cursor?: SearchCursor, view: "list" | "map" | "combined" = "list", discoverySeed?: string, browseFilters?: SearchBrowseFilters, mapProjection: "public" | "city" = "public") {
   if (browseFilters !== undefined) { const validated = readSearchBrowseFilters(browseFilters); if (!validated) throw new Error("invalid_request"); browseFilters = validated; }
   if (discoverySeed !== undefined && (!isDiscoverySeed(discoverySeed) || JSON.stringify(plan) !== JSON.stringify(nativeDiscoveryPlan()))) throw new Error("invalid_request");
   // The seeded full scan reuses only this viewer's relationships within this
@@ -364,7 +364,7 @@ export async function executeUnifiedSearch(plan: SearchPlan, locale: string, vie
   await Promise.all(Array.from({ length: Math.min(tasks.length, 4) }, async () => {
     while (next < tasks.length) {
       const index = next++, task = tasks[index];
-      pages[index] = await readGroup(plan, task.wishIndex, task.area, task.offset, locale, viewerId, signal, view, task.nearby, task.segment, task.rank, readProfilePage, discoverySeed, task.discovery, readDiscoveryAccess, browseFilters);
+      pages[index] = await readGroup(plan, task.wishIndex, task.area, task.offset, locale, viewerId, signal, view, task.nearby, task.segment, task.rank, readProfilePage, discoverySeed, task.discovery, readDiscoveryAccess, browseFilters, mapProjection);
     }
   }));
   const groups = pages.map(({ listPage, ...group }) => view === "combined" && listPage ? listPage : group);

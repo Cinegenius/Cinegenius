@@ -1,6 +1,18 @@
 import type { SearchArea } from "./unified-search";
 
 export const HOME_MAP_AREAS = ["crew", "locations", "marketplace", "companies", "jobs", "animals", "projects", "news", "organizations"] as const satisfies readonly SearchArea[];
+/** Distinct hues for the dense anonymous overview; one source for pins and legend. */
+export const HOME_MAP_COLORS: Record<typeof HOME_MAP_AREAS[number], string> = {
+  crew: "#fb7185",
+  locations: "#38bdf8",
+  marketplace: "#facc15",
+  companies: "#a78bfa",
+  jobs: "#a3e635",
+  animals: "#34d399",
+  projects: "#fb923c",
+  news: "#e2e8f0",
+  organizations: "#e879f9",
+};
 /** Request-local identity for deduplication; never sent to the browser. */
 export type HomeMapCandidate = { id: string; area: SearchArea; lat: number; lng: number };
 /** Anonymous city totals only: no member/offer IDs, names, photos, cities or links. */

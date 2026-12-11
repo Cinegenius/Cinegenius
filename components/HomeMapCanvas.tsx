@@ -6,8 +6,7 @@ import { Maximize2, Minimize2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import LocationMap from "./LocationMap";
 import HomeMapLegend from "./HomeMapLegend";
-import { NATIVE_SMART_MAP_COLORS } from "@/lib/native-smart-colors";
-import type { HomeMapPoint } from "@/lib/home-map";
+import { HOME_MAP_COLORS, type HomeMapPoint } from "@/lib/home-map";
 import type { MapBounds } from "@/lib/location-map";
 import styles from "./HomeMap.module.css";
 
@@ -22,7 +21,7 @@ function MapView({ entries, expanded, onToggle, initialBounds, onBoundsChange, a
     id: `${entry.area}:${entry.lat}:${entry.lng}`, type: entry.area,
     title: t("pointCount", { area: entry.area === "organizations" ? t("educationOrganizations") : areas(`areas.${entry.area}`), count: entry.count }),
     city: "", price: 0, image: "", lat: entry.lat, lng: entry.lng, count: entry.count,
-    markerColor: NATIVE_SMART_MAP_COLORS[entry.area],
+    markerColor: HOME_MAP_COLORS[entry.area],
   })), [entries, t, areas]);
   return <div className={`${styles.frame} ${expanded ? styles.expanded : ""}`}>
     <div className={styles.map}>

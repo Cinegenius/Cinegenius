@@ -16352,6 +16352,7 @@
     "notLinked": "Den här utgivaren har ännu ingen bekräftad koppling till företaget. Kontrollera förfrågan och bekräftelsen."
   },
   "HomeMap": {
+    "legendToggle": "Teckenförklaring",
     "label": "CineGenius på kartan",
     "legend": "Kartkategorier",
     "loading": "Laddar kartan…",

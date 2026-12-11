@@ -184,7 +184,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
         const L = leaflet.default;
         if (cancelled || !containerRef.current) return;
         const animate = !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-        instance = L.map(containerRef.current, { center: [51, 10], zoom: 6, minZoom: 2, maxZoom: 19, maxBounds: [[-85, -Infinity], [85, Infinity]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
+        instance = L.map(containerRef.current, { center: [51, 10], zoom: 6, minZoom: presentation === "home" ? 0 : 2, maxZoom: 19, maxBounds: [[-85, -Infinity], [85, Infinity]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
           // Native Smart's observer owns resize while its mounted map is hidden.
           // Leaflet's independent window handler would otherwise measure 0px.
           trackResize: !managesViewport });
@@ -221,7 +221,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
       vectorMap.current = null;
       zoom.current = null;
     };
-  }, [attempt, managesViewport]);
+  }, [attempt, managesViewport, presentation]);
 
   // Hover only changes marker styling; it never destroys an open touch preview.
   useEffect(() => {
@@ -259,8 +259,8 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
           const clustered = total > 1;
           const markerStyle = mapMarkerStyle(members.map(member => member.markerColor), clustered);
           const marker = L.marker([
-            members.reduce((sum, member) => sum + member.lat, 0) / members.length,
-            members.reduce((sum, member) => sum + member.lng, 0) / members.length,
+            presentation === "home" ? location.lat : members.reduce((sum, member) => sum + member.lat, 0) / members.length,
+            presentation === "home" ? location.lng : members.reduce((sum, member) => sum + member.lng, 0) / members.length,
           ], {
             title: clustered ? (clusterLabel?.(total) ?? t("cluster", { count: total })) : location.title,
             icon: L.divIcon({ className: "location-map-marker", iconSize: [44, 44], iconAnchor: [22, 22],

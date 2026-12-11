@@ -16352,6 +16352,7 @@
     "notLinked": "Deze uitgever heeft nog geen bevestigde koppeling met het bedrijf. Controleer de aanvraag en de bevestiging."
   },
   "HomeMap": {
+    "legendToggle": "Legenda",
     "label": "CineGenius op de kaart",
     "legend": "Kaartcategorieën",
     "loading": "Kaart laden…",

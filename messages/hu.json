@@ -16352,6 +16352,7 @@
     "notLinked": "Ennek a kiadónak még nincs jóváhagyott kapcsolata a céggel. Ellenőrizd a kérelmet és annak jóváhagyását."
   },
   "HomeMap": {
+    "legendToggle": "Jelmagyarázat",
     "label": "CineGenius a térképen",
     "legend": "Térképkategóriák",
     "loading": "Térkép betöltése…",

@@ -6,7 +6,6 @@ import { isPeopleDirectoryProfile } from "./profile-provider-filters";
 import { publicLocationFields } from "./profile-locations-server";
 import { mappedLocations } from "./profile-locations";
 import { PLACE_COLUMNS } from "./places/core";
-import { publicMapPoint } from "./places/public-map-point";
 import { executeUnifiedSearch } from "./unified-search-server";
 import type { SearchArea, SearchPlan } from "./unified-search";
 import { HOME_MAP_AREAS, aggregateHomeMapPoints, type HomeMapCandidate, type HomeMapPoint } from "./home-map";
@@ -58,13 +57,13 @@ async function searchArea(area: SearchArea, locale: string, signal: AbortSignal)
   const entries: HomeMapCandidate[] = [];
   let offset = 0;
   for (;;) {
-    const { groups } = await executeUnifiedSearch(plan, locale, null, signal, { area, wishIndex: 0, offset }, "map");
+    const { groups } = await executeUnifiedSearch(plan, locale, null, signal, { area, wishIndex: 0, offset }, "map", undefined, undefined, "city");
     const group = groups[0];
     for (const result of group.results) {
-      if (!result.mapPoint) continue;
-      // The overview never exposes a location's published 500 m area: use its town.
-      const point = publicMapPoint({ location: result.subtitle });
-      if (point.lat === null || point.lng === null) continue;
+      // The search projects canonical town centres before translating labels.
+      // Never parse display text or publish a location's more precise public area.
+      const point = result.mapPoint;
+      if (!point) continue;
       entries.push({ id: String(result.sourceId ?? result.id), area, lat: point.lat, lng: point.lng });
     }
     if (group.nextOffset === null) break;
