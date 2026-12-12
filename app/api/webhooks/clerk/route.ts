@@ -1,3 +1,4 @@
+import { persistRegistrationTerms } from "@/lib/registration-terms-server";
 import { eraseCountryAdminAccount } from "@/lib/country-admin-erasure";
 import { requestErasure } from "@/lib/account-erasure-server";
 import {emailLayout, emailButton} from "@/lib/email-layout";
@@ -111,6 +112,8 @@ export async function POST(req: Request) {
   }
 
   if (event.type === "user.created") {
+    try { await persistRegistrationTerms(event.data); }
+    catch { return new Response("Registration receipt unavailable", { status: 503 }); }
     const user = event.data as {
       email_addresses?: { email_address: string; id: string }[];
       primary_email_address_id?: string;

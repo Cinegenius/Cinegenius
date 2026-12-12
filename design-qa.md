@@ -1,3 +1,11 @@
+# Registration terms · 12 December 2026
+
+The existing registration page gains one required, initially unchecked terms checkbox, with the privacy-information link below it. Existing sign-in, email verification, profile setup, colors, spacing and authentication fields remain. The operator explicitly authorized this additional registration requirement and publication. No mandatory marketing or blanket privacy consent.
+
+Actual AuthForm/React browser checks use the shared compiled CSS and all 17 existing catalogs at 320/1280 CSS px. Scope: keyboard selection, disabled submit, receipt failure/retry, preserved input, email-code step and reset. No screenshots or IDs are sent to analytics. Evidence is kept outside the repository at `/srv/cinegenius/handoffs/20261212-registration-terms/`; final outcomes and live limits are in the release report. Browser plugin absent; existing Playwright used. Real provider account creation, email delivery and physical/native device operation remain separate from controlled browser tests.
+
+---
+
 # Homepage discovery links · 12 December 2026
 
 - Source visual truth: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/home-discovery-20261212/v3-direktleiste/cinegenius-startseite-direktleiste.png` (approved V3).

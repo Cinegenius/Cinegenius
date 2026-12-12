@@ -11,6 +11,7 @@ import { finalizeThenNavigate, getMfaResendChannel, getPasswordSignInAction, res
 import { classifyPasswordResetError, getPasswordResetRequestErrorMessage, PASSWORD_RESET_NEUTRAL_MESSAGE, PASSWORD_RESET_RESEND_COOLDOWN_SECONDS, validateNewPassword } from "@/lib/password-reset-flow";
 import { readableAuthError, type AuthErrorContext } from "@/lib/auth-error-message";
 import { useSetupAnalytics } from "@/lib/use-setup-analytics";
+import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_METADATA_KEY } from "@/lib/registration-terms";
 
 type AuthMode = "sign-in" | "sign-up";
 type SignInStep = "credentials" | "email-code" | "mfa" | "reset-code" | "new-password";
@@ -623,6 +624,7 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [legalAccepted, setLegalAccepted] = useState(false);
+  const legalInput = useRef<HTMLInputElement>(null);
   const signUpAttemptStarted = useRef(false);
   const captureSetup = useSetupAnalytics({flow: "registration", step, area: "unselected", ready: isLoaded && !isSignedIn,
     errorCode: error || errors.global ? "validation_or_request" : null});
@@ -683,11 +685,28 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
         setError(uiText("auth.passwordLength"));
         return;
       }
+      if (!legalAccepted) {
+        setError(uiText("auth.requiredFields"));
+        legalInput.current?.focus();
+        return;
+      }
+      let receipt: string;
+      try {
+        const response = await fetch("/api/registration/terms", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accepted: true, version: REGISTRATION_TERMS_VERSION, email: email.trim(), locale: activeLocale }) });
+        const data = await response.json();
+        if (!response.ok || typeof data.receipt !== "string" || !data.receipt) throw new Error("Receipt unavailable");
+        receipt = data.receipt;
+      } catch {
+        setError(uiText("auth.registrationError"));
+        return;
+      }
       signUpAttemptStarted.current = true;
       const additionalFields = {
         ...(required.has("first_name") && firstName.trim() ? { firstName: firstName.trim() } : {}),
         ...(required.has("last_name") && lastName.trim() ? { lastName: lastName.trim() } : {}),
-        ...(required.has("legal_accepted") ? { legalAccepted } : {}),
+        legalAccepted: true,
+        unsafeMetadata: { ...signUp.unsafeMetadata, [REGISTRATION_TERMS_METADATA_KEY]: receipt },
       };
       const result = await runAuthAction(uiText, () => signUp.password({ emailAddress: email.trim(), password, ...additionalFields , locale: activeLocale }), setError, uiText("auth.registrationError"), "sign-up");
       if (!result || result.error) {
@@ -768,6 +787,7 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
       setCode("");
       setPassword("");
       setRequiredFields([]);
+      setLegalAccepted(false);
       setMessage("");
       setError("");
     } finally {
@@ -791,13 +811,13 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
           {required.has("last_name") && <label className="block text-sm font-medium text-text-primary">{t("lastName")}<input autoComplete="family-name" required value={lastName} onChange={(event) => setLastName(event.target.value)} className={inputClass} />
             {errors.fields.lastName && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.lastName, t("requiredFields"))}</span>}
           </label>}
-          {required.has("legal_accepted") && <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary">
-            <input type="checkbox" required checked={legalAccepted} onChange={(event) => setLegalAccepted(event.target.checked)} className="h-5 w-5 accent-[var(--color-gold)]" />
+          <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary">
+            <input ref={legalInput} id="registration-terms" name="legalAccepted" type="checkbox" required disabled={busy} checked={legalAccepted} onChange={(event) => setLegalAccepted(event.target.checked)} className="h-5 w-5 accent-[var(--color-gold)]" />
             <span>{t.rich("acceptTerms", {terms: chunks => <Link href="/agb" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>})}</span>
             {errors.fields.legalAccepted && <span className="text-sm text-red-400">{readableAuthError(uiText, errors.fields.legalAccepted, t("requiredFields"))}</span>}
-          </label>}
-          <p className="text-xs leading-5 text-text-muted">{t.rich(required.has("legal_accepted") ? "registrationPrivacyNotice" : "registrationLegalNotice", {terms: chunks => <Link href="/agb" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>, privacy: chunks => <Link href="/datenschutz" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>})}</p>
-          <button type="submit" disabled={!isLoaded || !signUp || busy || (required.has("legal_accepted") && !legalAccepted)} className={buttonClass}>{!isLoaded ? t("loadingService") : busy ? t("creatingAccount") : t("createAccount")}</button>
+          </label>
+          <p className="text-xs leading-5 text-text-muted">{t.rich("registrationPrivacyNotice", {terms: chunks => <Link href="/agb" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>, privacy: chunks => <Link href="/datenschutz" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>})}</p>
+          <button type="submit" disabled={!isLoaded || !signUp || busy || !legalAccepted} className={buttonClass}>{!isLoaded ? t("loadingService") : busy ? t("creatingAccount") : t("createAccount")}</button>
           <p className="text-center text-xs leading-5 text-text-muted">{t("accountOnly")}</p>
           <div id="clerk-captcha" />
         </form>

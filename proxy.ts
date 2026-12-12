@@ -323,6 +323,8 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     // This exact endpoint already required authentication before its IP limit.
     // Origin protection above and the handler's own session/quota checks still
     // apply. No other method/path skips the normal auth.protect() rules.
+  } else if (request.method === "POST" && request.nextUrl.pathname === "/api/registration/terms") {
+    // Exact stateless consent receipt before sign-up; origin and bounded input are checked again in the handler.
   } else if (isPublicNewsletterAction) {
     // Newsletter opt-in and signed confirmation/unsubscribe links also serve
     // visitors without a member account. Origin checks above still apply;
