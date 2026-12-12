@@ -1,3 +1,9 @@
+## Öffentliche Profilstandorte · 12. Dezember 2026 · geprüft, Livegang autorisiert
+
+Gleiche Stadt als Haupt- und Zusatzstandort wird öffentlich einmal geführt. Der zusätzliche Standortblock erscheint nur bei einer tatsächlich weiteren Stadt. Länder/Regionen und verschiedene kanonische Stadt-IDs bleiben unterscheidbar; gespeicherte Filialen, Kartenwahl und Privatgrenzen unverändert. Gemeinsame Crew-/Firmenanzeige mit lesbaren, bei wenig Platz untereinander stehenden Karten; keine zerrissenen Typbezeichnungen mehr.
+
+73 Fachfälle, 20 tatsächliche Chromium-Konfigurationen über 17 Sprachen, gezieltes ESLint und 22 Designfälle bestanden; vollständiger lokaler Next-/TypeScript-Bau Exit 0/367.453 Sekunden mit 3710 unveränderten Produkteingaben. Erster Harness-Zeichensatzfehler separat erhalten. Tatsächliche Budapest-Dopplung öffentlich vorab nachgewiesen; keine Kundendatenänderung. Markus hat den Livegang direkt beauftragt. PostHog ohne Fehler-Leserecht, täglicher Agent aus; keine angemeldete Safari-/Geräteabnahme. [Umfang und Prüfgrenzen](test-reports/profile-location-display-2026-12-12.md). Belege: `/srv/cinegenius/handoffs/20261212-profile-location-display/`.
+
 ## Schlichte Startkarten-Bedienung · 11. Dezember 2026 · veröffentlicht
 
 Auf Markus’ direkte Korrektur an der gerade veröffentlichten Karte: schwarze Zoomflächen und Trennlinien entfernt, gemeinsame Crew-Symbole mit unveränderter 44-Pixel-Trefffläche wiederverwendet. Auch das deaktivierte Minus hat keinen grauen Kasten; Vollbild wird als passendes freistehendes Symbol angezeigt. Produktänderung ausschließlich in `components/HomeMap.module.css`. Kleine Handy-Legende, Farben, Kartenpunkte, Datenschutz und übrige Karten bleiben erhalten.

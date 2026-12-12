@@ -1,21 +1,27 @@
 "use client";
 import { useLocale, useTranslations } from "next-intl";
 import { MapPin } from "lucide-react";
-import { placeDisplay } from "@/lib/places/core";
-import { discoveryLocations } from "@/lib/profile-locations";
+import { profileLocationRows } from "@/lib/profile-location-display";
+import styles from "./ProfileLocations.module.css";
 
 export default function ProfileLocations({ row }: { row: object }) {
   const t = useTranslations("ProfileLocations"), locale = useLocale();
-  const locations = discoveryLocations(row);
-  if (locations.length < 2) return null;
-  return <section className="min-w-0 space-y-3" aria-label={t("title")}>
-    <h2 className="text-sm font-semibold text-text-primary">{t("title")}</h2>
-    <ul className="grid min-w-0 gap-2 sm:grid-cols-2">
-      {locations.map((location, i) => <li key={String(location.id ?? "primary")} className="min-w-0 rounded-xl border border-border bg-bg-secondary p-3 text-sm [overflow-wrap:anywhere]">
-        <p className="flex items-center gap-2 font-medium text-text-primary"><MapPin size={16} className="shrink-0 text-gold" aria-hidden="true" />{i === 0 ? t("primary") : t(location.kind === "work_area" ? "work_area" : location.kind === "branch" ? "branch" : "base")}</p>
-        {!!(i === 0 ? location.primary_location_label : location.label) && <p className="mt-1 text-text-primary">{String(i === 0 ? location.primary_location_label : location.label)}</p>}
-        <p className="mt-1 text-text-secondary">{placeDisplay(location, String(location.location ?? location.city ?? ""), locale)}</p>
-      </li>)}
+  const locations = profileLocationRows(row, locale);
+  if (!locations.some(location => !location.primary)) return null;
+  return <section className={styles.section} aria-label={t("title")}>
+    <h2 className={styles.heading}>{t("title")}</h2>
+    <ul className={styles.list}>
+      {locations.map(({ place, primary, display }, index) => {
+        const label = String((primary ? place.primary_location_label : place.label) ?? "").trim();
+        return <li key={primary ? "primary" : `${String(place.id ?? "place")}-${index}`} className={styles.item}>
+          <MapPin size={17} className={styles.icon} aria-hidden="true" />
+          <div className={styles.body}>
+            <p className={styles.kind}>{primary ? t("primary") : t(place.kind === "work_area" ? "work_area" : place.kind === "branch" ? "branch" : "base")}</p>
+            <p className={styles.place}>{display}</p>
+            {label && <p className={styles.label}>{label}</p>}
+          </div>
+        </li>;
+      })}
     </ul>
   </section>;
 }

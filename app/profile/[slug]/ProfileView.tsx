@@ -1,5 +1,6 @@
 "use client";
 import ProfileLocations from "@/components/ProfileLocations";
+import { profileLocationRows } from "@/lib/profile-location-display";
 import {CareerStageBadge} from "@/components/CareerStageField";
 import ProjectCreditRows from "@/components/ProjectCreditRows";
 import { profilePresentationFromCrew, presentationPortrait } from "@/lib/profile-presentation";
@@ -1277,7 +1278,7 @@ function GenericProfile({ appsSection, organizationSection, profile, isOwner, pr
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
   const contactDetails = profile as UserProfile & { phone?: string; contact_email?: string; tiktok_url?: string; vimeo_url?: string };
-  const hasProfileDetails = Boolean(profile.additional_locations?.length || companyMembership?.length || organizationSection || cleanProfileBio(profile.bio)
+  const hasProfileDetails = Boolean(profileLocationRows(profile, priceLocale).some(location => !location.primary) || companyMembership?.length || organizationSection || cleanProfileBio(profile.bio)
     || languages.length || profile.day_rate || travel || profile.crew?.experience_years || skills.length || memberships.length
     || externalProfiles.length || software.length || certificates.length || profile.contact_requires_sign_in
     || [profile.instagram_url, profile.youtube_url, profile.linkedin_url, profile.website_url, contactDetails.tiktok_url, contactDetails.vimeo_url].some(safeLink)
