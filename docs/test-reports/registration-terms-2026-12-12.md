@@ -29,3 +29,14 @@ PostHog was consulted again and still rejects error reads without `error_trackin
 625 final automated cases across four non-overlapping test groups passed: 263 AuthForm, 24 proxy access, 31 receipt/route/webhook and 307 related registration/mail/deletion/localization cases. The 22 shared design checks and focused ESLint also passed. All 34 actual Chromium component configurations passed with no page/console errors. The final full Next.js/TypeScript build exited 0 in 141.397 seconds; all 3716 captured non-documentation inputs stayed identical. All 17 catalogs passed (13,781 keys). Local prerender warnings about missing local Supabase credentials are retained; the guarded hosted build uses the existing production environment.
 
 The production release and live checks are recorded below after completion. The user has already authorized publication; no further approval is required.
+
+
+## Published and verified
+
+Published runtime `20fbf9cccbb046b5e6fa7dc4f279219c3e81630a`, deployment `dpl_F9kKjsu5DJnuaxEwtLQRowb6tJez`, completed 12 December 2026 at 21:04:12 UTC / 22:04:12 MEZ. The existing guarded production command completed with exit 0 in 193.111 seconds, including the full hosted Next.js/TypeScript build. All 4034 tracked release inputs and all 44 environment metadata entries stayed unchanged. Both .co entries and the .de aliases point to that READY deployment; .de was checked through provider metadata only.
+
+18 live HTTP cases passed, including the real registration/privacy/terms pages, protected dashboard redirect, rejected origins/input and an anonymous, stateless synthetic consent receipt with correct server time/version and no plain email. Four actual anonymous Chromium configurations (320/1280 px through both .co entry addresses) passed: initially unchecked required checkbox, keyboard selection/unselection, separate legal links, actual terms popup, normal sign-in and browser Back, no horizontal overflow, no page/console errors or attempted application-API writes. No account or email was created by these tests. The primary-domain redirect, footer newsletter's second submit button and hidden menu's sign-in link required narrower test selectors; initial failures are retained and no second product deploy was needed.
+
+Vercel returned zero error records from 21:04:12 through 21:06:52 UTC, with no excluded intervals. This is a short release observation only. The hosted build's homepage recommendation-unavailable warning is retained separately; no permanent absence of unrelated errors is claimed. PostHog remains blocked by the missing error-read scope, and the daily agent remains off.
+
+Final receipt: `/srv/cinegenius/handoffs/20261212-registration-terms/receipt.safe.json`. Real provider account creation, the subsequent live private-metadata write, email delivery and physical device usage remain explicit test boundaries; those code paths were checked with signature-verified synthetic webhook/provider fixtures.
