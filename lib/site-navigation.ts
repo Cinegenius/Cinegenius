@@ -28,6 +28,13 @@ export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
   { id: "apps", href: "/apps", key: "apps", icon: "apps" },
 ];
 
+/** Reuse a public destination without creating another site-wide menu. */
+export function publicNavigationItem(id: SiteNavigationIcon) {
+  const item = BROWSE_NAV_ITEMS.find(item => item.id === id);
+  if (!item) throw new Error(`Unknown public navigation destination: ${id}`);
+  return item;
+}
+
 export const DESKTOP_NAV_ITEMS = PRIMARY_NAV_ITEMS;
 export const NAVIGATION_GROUPS = [
   { id: "production", key: "forShoot", hintKey: "productionHint", ids: ["locations", "marketplace", "companies"] },

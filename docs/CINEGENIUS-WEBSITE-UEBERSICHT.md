@@ -1,3 +1,9 @@
+## Kompakte Startseiten-Direktlinks · 12. Dezember 2026 · vorbereitet
+
+Markus bestätigt die dritte Collage und beauftragt anschließend den Livegang. Zehn direkte öffentliche Ziele ersetzen die sechs großen Entdeckenkarten: Crew, Locations, Marktplatz, Firmen, Jobs, Schulen, News, Produktionen, Organisationen und Apps. Zwei Spalten unter 1024 Pixeln, fünf darüber; gleiche Mindesthöhe, farbige bestehende Symbole und vollständige Übersetzungen. Originalhintergrund, Karte und übrige Startseitenbereiche bleiben erhalten. Reine Darstellung; keine zusätzlichen Datenabrufe oder Rechte.
+
+103 abschließende Startseiten-/Navigationsfälle, bestehende Kartenfälle, 39 tatsächliche Chromium-Komponentenkonfigurationen über 17 Sprachen, ESLint und gemeinsame Designprüfung bestanden. Vollständiger lokaler Next-/TypeScript-Bau Exit 0/145,410 Sekunden; 3711 Programmeingaben unverändert, nur der begleitende Designbericht wurde währenddessen dokumentiert. Produktion noch unverändert. Frühere Sechs-Link-/Beschreibungserwartungen und Erkennung einer zweiten direkten Menümodell-Nutzung dokumentiert und eng korrigiert. PostHog ohne `error_tracking:read`; täglicher Agent aus. Keine Migration, Kundenmail oder native Änderung. [Umfang und Prüfgrenzen](test-reports/home-discovery-links-2026-12-12.md).
+
 ## Öffentliche Profilstandorte · 12. Dezember 2026 · veröffentlicht
 
 Gleiche Stadt als Haupt- und Zusatzstandort wird öffentlich einmal geführt. Der zusätzliche Standortblock erscheint nur bei einer tatsächlich weiteren Stadt. Länder/Regionen und verschiedene kanonische Stadt-IDs bleiben unterscheidbar; gespeicherte Filialen, Kartenwahl und Privatgrenzen unverändert. Gemeinsame Crew-/Firmenanzeige mit lesbaren, bei wenig Platz untereinander stehenden Karten.

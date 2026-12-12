@@ -1,5 +1,6 @@
 import HomeApps from '@/components/apps/HomeApps';
 import HomeMap from '@/components/HomeMap';
+import HomeDiscovery from '@/components/HomeDiscovery';
 import { companyLogoBackground } from "@/lib/company-logo-background";
 import { TranslatedText } from "@/components/ContentTranslation";
 import { homeMarketplaceOffers } from "@/lib/home-marketplace";
@@ -36,7 +37,7 @@ export const revalidate = 60;
 
 import {
   MapPin, Briefcase, ArrowRight,
-  Clock, Package2, Film, Building2, UsersRound, Newspaper, Smartphone,
+  Clock, Package2, Film, Smartphone,
 } from "lucide-react";
 import HeroSearch from "@/components/HeroSearch";
 import HomeCommunityBoard from "@/components/HomeCommunityBoard";
@@ -289,14 +290,6 @@ export default async function HomePage() {
   });
   const [{ userId }, t] = await Promise.all([auth(), getTranslations("home")]);
   const isLoggedIn = !!userId;
-  const findCards = [
-    { title: t("findLocationsTitle"), description: t("findLocationsDescription"), href: "/locations", icon: MapPin },
-    { title: t("findCrewTitle"), description: t("findCrewDescription"), href: "/creators", icon: UsersRound },
-    { title: t("findEquipmentTitle"), description: t("findEquipmentDescription"), href: "/props", icon: Package2 },
-    { title: t("findCompaniesTitle"), description: t("findCompaniesDescription"), href: "/companies", icon: Building2 },
-    { title: t("findJobsTitle"), description: t("findJobsDescription"), href: "/jobs", icon: Briefcase },
-    { title: t("newsShortcut"), description: t("newsShortcutDescription"), href: "/news", icon: Newspaper },
-  ];
   return <main className="home-page relative isolate min-h-screen">
     <PageBackdrop optimizeImage image="/hero-bg-v2.jpg" imagePosition="center 42%" imageOpacity={100} overlayClassName="absolute inset-0 bg-bg-primary/72" className="pointer-events-none fixed inset-0 z-[-1]" />
     <section className="relative isolate pt-16">
@@ -313,24 +306,7 @@ export default async function HomePage() {
           <p data-home-app-notice className="mb-4 flex items-center gap-2 text-sm text-gold"><Smartphone size={18} className="shrink-0" aria-hidden="true" /><span>{t("appComingSoon")}</span></p>
           <HeroSearch />
         </div>
-      {/* Finden: kompakte, direkte Einstiege in die bestehenden Verzeichnisse */}
-      <section className="home-section-divider home-section-divider--intro min-w-0" aria-labelledby="home-find-title">
-        <div className="min-w-0">
-          <div className="mb-4">
-            <p className="text-xs uppercase tracking-widest text-gold font-semibold mb-1">{t("findLabel")}</p>
-            <h2 id="home-find-title" className="font-display text-xl sm:text-2xl font-bold text-text-primary">{t("findTitle")}</h2>
-          </div>
-          <div className="grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            {findCards.map(({ title, description, href, icon: Icon }) => (
-              <Link key={href} href={href} className="group h-full min-h-11 min-w-0 rounded-xl border border-border bg-bg-secondary/90 p-3.5 transition-colors hover:border-gold/40 sm:p-4">
-                <Icon size={18} className="mb-2 text-gold" aria-hidden="true" />
-                <h3 className="break-words text-sm font-semibold leading-snug text-text-primary group-hover:text-gold">{title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-text-muted">{description}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+        <HomeDiscovery />
         <HomeMap />
       </div>
       <AiDisclosureBadge source="/hero-bg-v2.jpg" subtle className="absolute bottom-0.5 right-4 z-10 sm:right-6 lg:right-8" />
