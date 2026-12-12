@@ -9,7 +9,7 @@
 
 - Typography: existing DM Sans body, Playfair Display heading. 14px mobile / 15px larger labels; 24/30px heading. Whole labels wrap rather than truncate, including the school title. At 320px long names can wrap; all ten links grow equally.
 - Layout: two columns below 1024px, five above, equal rows, 56px minimum height, 10/12px gaps. Same compact pill form as reference. Shared website margins and existing section placement intentionally retained rather than reproducing presentation-board padding.
-- Colors: original background and 72% overlay unchanged in product. Existing readable surface and border tokens; map category colors reused, school/app lime as approved. Focus, hover and active states have visible contrast.
+- Colors: original background and 72% overlay unchanged in product. Existing readable surface and border tokens; map category colors reused, school/organization purple after the requested legend alignment; unmapped apps neutral. Focus, hover and active states have visible contrast.
 - Assets: unchanged repository photograph, original variable fonts and actual Lucide icons. No invented images or replacement assets.
 - Copy: ten existing translated public destinations; Crew & Talente uses the established homepage label. No hard-coded product text or catalog changes.
 
@@ -22,3 +22,5 @@
 No actionable P0/P1/P2 visual issues. Before browser review, the hover token was corrected to the existing token. Existing homepage tests expected removed description text and six links; updated to the approved content and all 17 languages. The shared-menu design guard correctly identified a second direct model consumer; public destination lookup now lives in the existing navigation module, preserving the single site-wide menu. Original failing logs retained.
 
 final result: passed
+
+User steering after initial publication: match the map legend, including schools. The earlier selected mock remains the layout reference; the actual map legend supersedes its school/app accent colors. Follow-up local browser verification passed at 393/1200 CSS px: all nine mapped shortcut colors equal the shared map palette; schools equal organizations, apps use the existing neutral token. Both screenshots visually reviewed; layout, equal heights, focus and real link/back behavior preserved. Final production color comparison follows release.

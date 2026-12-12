@@ -11,11 +11,11 @@ const areas = [
   { id: "marketplace", icon: Package2, color: HOME_MAP_COLORS.marketplace },
   { id: "companies", icon: Building2, color: HOME_MAP_COLORS.companies },
   { id: "jobs", icon: Briefcase, color: HOME_MAP_COLORS.jobs },
-  { id: "schools", icon: GraduationCap, color: "var(--color-gold)" },
+  { id: "schools", icon: GraduationCap, color: HOME_MAP_COLORS.organizations },
   { id: "news", icon: Newspaper, color: HOME_MAP_COLORS.news },
   { id: "projects", icon: Clapperboard, color: HOME_MAP_COLORS.projects },
   { id: "organizations", icon: Network, color: HOME_MAP_COLORS.organizations },
-  { id: "apps", icon: AppWindow, color: "var(--color-gold)" },
+  { id: "apps", icon: AppWindow, color: "var(--color-text-muted)" },
 ] as const;
 
 export default async function HomeDiscovery() {
