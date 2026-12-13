@@ -259,3 +259,32 @@
 }
 
 .folderDisclosure>.projectUtilities { margin:0; padding:0 12px 12px; }
+
+/* Only AppChrome's validated dedicated native reader receives these materials.
+   Browser Work keeps its original canvas/chrome; drawing and member media
+   retain their own colours. The native host owns the underlying app canvas. */
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace { background: transparent; }
+:global(html[data-cg-native-work-browser-container="v1"]) .brand,
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace [data-work-brand] { display: none; }
+:global(html[data-cg-native-work-browser-container="v1"]) .topbar { min-height: 0; padding: 8px 16px; gap: 8px; }
+:global(html[data-cg-native-work-browser-container="v1"]) .dashboard { padding: clamp(16px,2vw,24px); }
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace :is(.sidebar,.editorHeader,.properties,.tabs) {
+  background: var(--cg-app-material-highlight),var(--cg-app-material-fill);
+  border-color: var(--work-line);
+}
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace :is(.projectCard,.createPanel,.referenceCard,.toolCards>button,.folderGrid>button,.imageChoices>button,.overviewStats>div,.shotList) {
+  background: var(--cg-app-material-highlight),var(--cg-app-material-fill);
+  border-color: var(--work-line);
+  box-shadow: var(--cg-app-material-shadow);
+}
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace :is(.projectActions>div,input,select,textarea) {
+  background: var(--cg-app-material-solid);
+  border-color: var(--work-line);
+}
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace :is(.privateLabel,label,.emptyMessage,.eyebrow,.dashboardHeading p,.projectCard p,.projectCard>span:not(.cardLink),.sidebar h2,.sidebar small,.fileRows small,.fileRows time,.projectBar>span,.breadcrumb,.editorHeader p) { color: var(--color-text-muted); }
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace .hint { color: var(--color-text-muted); }
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace .canvasWrap .hint { color: #44586b; }
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace :is(input,textarea)::placeholder { color: var(--color-text-muted); opacity: 1; }
+@media (forced-colors:active) {
+  :global(html[data-cg-native-work-browser-container="v1"]) .workspace :is(button,input,select,textarea,a,[tabindex]):focus-visible { outline-color: Highlight; }
+}
