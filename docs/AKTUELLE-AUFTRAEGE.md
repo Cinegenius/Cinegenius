@@ -1,3 +1,11 @@
+## Google-Sichtbarkeit · 13. Dezember 2026 · lesend geprüft, Search Console offen
+
+Markus fragt nach Google-Suchzahlen und Verbesserungen; Einrichtung der Search Console ist ihm noch nicht bekannt. Öffentliche Liveprüfung: Schulen, Apps, Organisationen und News fehlen in der Sitemap; allgemeine Titel auf mehreren neuen Haupt-/Detailseiten, doppelter Markenname bei Apps und veraltete DACH-Beschreibungen. Sprachvarianten teilen dieselbe URL ohne geprüfte hreflang-Verweise. Empfehlungen und öffentlich lesbare Belege gespeichert; keine SEO-Produktänderung oder zusätzliche Veröffentlichung. Die 458 Sitemap-URLs sind ausdrücklich keine Such-/Besucher-/Indexzahlen. Tatsächliche Suchbegriffe, Klicks und Einblendungen erfordern den verfügbaren Search-Console-Bericht. Privatsphäre der Crewprofile erhalten.
+
+## Nativer Work-Anschluss · 13. Dezember 2026 · WEB-Liveauftrag abgeschlossen
+
+Exakter gemeinsamer Kandidat `ec64bd76` nach APPs signierter Bereitschaft regulär veröffentlicht; Deployment `dpl_4hon2YJbwAChCpSfxajFspE8Cijq`, 09:52:43 UTC. Vollständige lokale/gehostete Bauten und frische Liveprüfungen bestanden; keine DB-/Flag-/Pilotänderung. Native Auslieferung und echte Geräteprüfung bleiben bei APP. [Prüfbericht](test-reports/native-work-reader-2026-12-13.md); Abschlussbeleg `/srv/cinegenius/handoffs/20261213-native-work-reader-web/production/receipt.safe.json`.
+
 ## Websiteverbindung, Organisationssortierung und Folgen · 10. Dezember 2026 · Liveauftrag abgeschlossen
 
 Markus’ Auftrag „konzentriere dich auf die live schaltung“ ist umgesetzt: Runtime `e69b7c69` / Deployment `dpl_BAHExF1aM2BwicgFygxcFqw9WoaE`, Abschluss 15:32:35 UTC. Schulprofil verwalten → Website verbinden → Vorschau → ausdrückliche Zustimmung. Automatische Seminare im eigenen Profil, normal alle zwei Minuten ohne KI, optional WordPress-Signal. APEX ist nicht automatisch verbunden; Markus hat die Erklärung bereits selbst versendet, keine zweite Mail. Organisationsfilter und getrennte Folgennummer/Titel sind ebenfalls enthalten.

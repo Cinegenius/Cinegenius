@@ -1,8 +1,12 @@
-## Nativer Work-Reader · 13. Dezember 2026 · WEB-Kandidat, nicht veröffentlicht
+## Nativer Work-Reader · 13. Dezember 2026 · Websiteverbindung veröffentlicht
 
-Optionaler eigener `/work`-Reader mit gebundenem Initial-/Resume-/Leave-Handshake, tatsächlicher erneuter Zugriffsprüfung und bestehendem Entwurfsschutz. Doppelte Website-Navigation und schwebender Genie werden ausschließlich in diesem neuen Container ausgeblendet; normale Website, alter Teamreader, Rechte und drei Piloten unverändert. Lokale React-/SQL- und Protokollprüfungen liegen vor; gemeinsame native Prüfung und Veröffentlichung stehen aus. [Umfang und Prüfgrenzen](test-reports/native-work-reader-2026-12-13.md).
+Optionaler eigener `/work`-Reader mit Konto-/Dokumentbindung, erneuter tatsächlicher Quellen-/Projektprüfung und bestehendem Entwurfsschutz. Quellen-/Profil-/Teamlinks öffnen über einen eng begrenzten Browserauftrag und genau eine Entwurfsentscheidung; der Work-Editor bleibt erhalten. Doppelte Website-Navigation und schwebender Genie entfallen nur im gültigen neuen Container. Normale Website, vorhandener Teamreader, drei Pilotkonten und Rechte erhalten.
 
-Nachprüfung vor Release: Quellen-/Profil-/Teamlinks im eigenen Reader erhalten ausdrückliche Browseraktionen mit einmaligem bestehendem Entwurfsschutz und wiederhergestelltem Bearbeitungsdialog. 70 Protokoll-/Pfadfälle und neun tatsächliche React-/SQL-Browserabläufe bestanden; native Systembrowser-/WK-Prüfung bleibt bei APP. Noch nicht veröffentlicht.
+Nach Markus’ bestätigtem Updateauftrag und APPs signiertem Build-38-Archiv als Runtime `ec64bd76` / Deployment `dpl_4hon2YJbwAChCpSfxajFspE8Cijq` am 13. Dezember um 09:52:43 UTC veröffentlicht. Vollständiger lokaler Next-/TypeScript-Bau Exit 0/234,195 Sekunden; regulärer vollständiger gehosteter Bau Exit 0/155,057 Sekunden. 4044 Releaseeingaben und 44 Umgebungsmetadaten unverändert. 70 Protokoll-/Pfadfälle, neun ergänzende tatsächliche React-/SQL-Abläufe und die vorherigen 14 Readerabläufe dokumentiert; Mengen nicht als unabhängige Gerätefälle addieren.
+
+22 lesende Live-HTTP-Fälle und vier tatsächliche anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bei 393/1280 Pixeln bestanden, ohne Seiten-/Konsolenfehler oder API-Schreibaufrufe; Handyaufnahme nachgesehen. Kurzes Runtimefenster bis 09:53:24 UTC ohne Fehler, keine dauerhafte Fehlerfreiheit daraus. Angemeldete WK-/Gerätebedienung und Apple-Verarbeitung bleiben eigene APP-Prüfgrenzen. Keine Migration, Flag-/Rechteänderung, Kundenmail oder neue Messung. PostHog ohne `error_tracking:read`, täglicher Agent aus; .de nur Provider-Metadatum. Frühere Test-/Prüfstopps bleiben separat erhalten.
+
+[Umfang und Prüfgrenzen](test-reports/native-work-reader-2026-12-13.md). Beleg: `/srv/cinegenius/handoffs/20261213-native-work-reader-web/production/receipt.safe.json`.
 
 ## Kompakte Startseiten-Direktlinks · 12. Dezember 2026 · veröffentlicht
 

@@ -1,4 +1,16 @@
-# Eigener nativer Work-Reader · WEB-Kandidat · 13. Dezember 2026
+# Eigener nativer Work-Reader · Website veröffentlicht · 13. Dezember 2026
+
+## Veröffentlichung und aktuelle Prüfgrenzen
+
+Optionaler eigener `/work`-Reader mit Konto-/Dokumentbindung, erneuter tatsächlicher Quellen-/Projektprüfung und bestehendem Entwurfsschutz. Quellen-/Profil-/Teamlinks öffnen über einen eng begrenzten Browserauftrag und genau eine Entwurfsentscheidung; der Work-Editor bleibt erhalten. Doppelte Website-Navigation und schwebender Genie entfallen nur im gültigen neuen Container. Normale Website, vorhandener Teamreader, drei Pilotkonten und Rechte erhalten.
+
+Nach Markus’ bestätigtem Updateauftrag und APPs signiertem Build-38-Archiv als Runtime `ec64bd76` / Deployment `dpl_4hon2YJbwAChCpSfxajFspE8Cijq` am 13. Dezember um 09:52:43 UTC veröffentlicht. Vollständiger lokaler Next-/TypeScript-Bau Exit 0/234,195 Sekunden; regulärer vollständiger gehosteter Bau Exit 0/155,057 Sekunden. 4044 Releaseeingaben und 44 Umgebungsmetadaten unverändert. 70 Protokoll-/Pfadfälle, neun ergänzende tatsächliche React-/SQL-Abläufe und die vorherigen 14 Readerabläufe dokumentiert; Mengen nicht als unabhängige Gerätefälle addieren.
+
+22 lesende Live-HTTP-Fälle und vier tatsächliche anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bei 393/1280 Pixeln bestanden, ohne Seiten-/Konsolenfehler oder API-Schreibaufrufe; Handyaufnahme nachgesehen. Kurzes Runtimefenster bis 09:53:24 UTC ohne Fehler, keine dauerhafte Fehlerfreiheit daraus. Angemeldete WK-/Gerätebedienung und Apple-Verarbeitung bleiben eigene APP-Prüfgrenzen. Keine Migration, Flag-/Rechteänderung, Kundenmail oder neue Messung. PostHog ohne `error_tracking:read`, täglicher Agent aus; .de nur Provider-Metadatum. Frühere Test-/Prüfstopps bleiben separat erhalten.
+
+Abschlussbeleg: `/srv/cinegenius/handoffs/20261213-native-work-reader-web/production/receipt.safe.json`, SHA256 `f562f3d99855b16f1edf48f2c43f4cab20c6aacd6872df8a1ad32a7dbbfe632d`. APPs konkreter Bereitschaftsbeleg SHA256 `f5117d6954ee549ee42942738294424c5b9f56d08c959ad38da18c8c267ac3ef` wurde vor Veröffentlichung nachgelesen. Rein dokumentarischer Nachtrag nach Liveprüfung; kein zweiter Deploy.
+
+## Historische Kandidatenphase
 
 Status: **lokal vorbereitet, nicht veröffentlicht, keine native Geräteabnahme**. Ausgangspunkt `6e82686f8ab5cb5db9b0c70dde3f240413ec45f3`; dieser vorherige Kundenkorrektur-Release bleibt unabhängig live. Der lokale Chat APP hat Markus' anschließendes „dann date es up“ als nativen Anschlussauftrag bestätigt. WEB/APP stimmen den neuen Reader gemeinsam ab; vor dem gemeinsamen Review kein weiterer vollständiger Website-Bau oder Livegang.
 
