@@ -1550,3 +1550,11 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
   .directory-app-preview h3 { font-size: 1rem; }
   .directory-app-preview > div:last-child > span { max-width: 100%; }
 }
+
+/* App entry fields keep their visible labels and native file selection affordance. */
+.app-editor-upload::file-selector-button { min-height: 44px; margin-inline-end: 12px; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg-elevated); color: var(--color-text-primary); font: inherit; cursor: pointer; }
+.app-editor-upload:not(:disabled)::file-selector-button:hover { border-color: var(--color-gold); }
+.app-editor-form [aria-invalid="true"], .app-editor-field[data-invalid] button[aria-haspopup="listbox"] { border-color: var(--color-crimson-light, #f87171); outline: 1px solid var(--color-crimson-light, #f87171); outline-offset: 1px; }
+/* The whole filmography search is one control, including its leading icon. */
+.profile-project-search:focus-within { border-color: var(--color-gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-gold) 18%, transparent); }
+.profile-project-search > input:focus, .profile-project-search > input:focus-visible { box-shadow: none; outline: none; }

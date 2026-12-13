@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Verifica i dati evidenziati e la conferma richiesta.",
+      "field": "Controlla «{field}».",
       "forbidden": "Non hai accesso a questa voce.",
       "session": "La sessione è cambiata. Riapri questa pagina.",
       "rate": "Troppe richieste. Riprova tra poco.",

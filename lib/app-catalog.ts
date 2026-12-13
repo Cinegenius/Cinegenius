@@ -62,8 +62,16 @@ export function validateAppContent(input:unknown,submit=false):{content?:AppCont
  if(!Array.isArray(x.languages)||x.languages.length>50||x.languages.some(v=>typeof v!=='string'||!/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(v)))return {field:'languages'};
  out.languages=[...new Set(x.languages)] as string[];
  if(!x.links||typeof x.links!=='object'||Array.isArray(x.links)||Object.keys(x.links).some(k=>!(APP_PLATFORMS as readonly string[]).includes(k)))return {field:'links'};
- for(const platform of APP_PLATFORMS){const value=(x.links as Record<string,unknown>)[platform];if(value===undefined||value==='')continue;if(typeof value!=='string'||!appLinkIdentity(platform,value))return {field:`links.${platform}`};out.links[platform]=appExternalUrl(value)!;}
- if(out.website&&!appExternalUrl(out.website))return {field:'website'};
+ // Private drafts retain unfinished destinations as text; only submission makes
+ // them eligible for review, clickable public output and duplicate identities.
+ for(const platform of APP_PLATFORMS){
+  const value=(x.links as Record<string,unknown>)[platform];if(value===undefined||value==='')continue;
+  if(!text(value,2000))return {field:`links.${platform}`};
+  const trimmed=value.trim();if(!trimmed)continue;
+  if(submit&&!appLinkIdentity(platform,trimmed))return {field:`links.${platform}`};
+  out.links[platform]=appLinkIdentity(platform,trimmed)?appExternalUrl(trimmed)!:trimmed;
+ }
+ if(submit&&out.website&&!appExternalUrl(out.website))return {field:'website'};
  if(out.logo&&!protectedMediaKey(out.logo))return {field:'logo'};
  if(!Array.isArray(x.screenshots)||x.screenshots.length>6||x.screenshots.some(v=>typeof v!=='string'||!protectedMediaKey(v)))return {field:'screenshots'};
  out.screenshots=[...new Set(x.screenshots)] as string[];
@@ -71,5 +79,5 @@ export function validateAppContent(input:unknown,submit=false):{content?:AppCont
  return {content:out};
 }
 export function appMedia(content:AppContent){return [...new Set([content.logo,...content.screenshots].filter(Boolean))];}
-export function appIdentities(content:AppContent){return [...new Set(APP_PLATFORMS.flatMap(p=>content.links[p]?[appLinkIdentity(p,content.links[p]!)!]:[]))];}
+export function appIdentities(content:AppContent){return [...new Set(APP_PLATFORMS.flatMap(p=>{const identity=content.links[p]?appLinkIdentity(p,content.links[p]!):null;return identity?[identity]:[];}))];}
 export const APP_PUBLIC_COLUMNS='id,content,status,revision,created_at,updated_at';

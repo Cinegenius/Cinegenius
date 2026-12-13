@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Ellenőrizd a megjelölt adatokat és a szükséges megerősítést.",
+      "field": "Ellenőrizd ezt a mezőt: „{field}”.",
       "forbidden": "Nincs hozzáférésed ehhez a bejegyzéshez.",
       "session": "A bejelentkezésed megváltozott. Nyisd meg újra az oldalt.",
       "rate": "Túl sok kérés. Próbáld újra hamarosan.",

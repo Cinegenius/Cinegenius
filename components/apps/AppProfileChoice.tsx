@@ -24,6 +24,7 @@ export default function AppProfileChoice({value,onChange,call,disabled}:{value:A
  const unavailable=value?.kind==='company'&&!companies.some(c=>c.id===value.companyId);
  const options=[{value:'person',label:t('profileLink.person')},{value:'none',label:t('profileLink.none')},...companies.map(c=>({value:c.id,label:t('profileLink.company',{name:c.name})})),...(unavailable?[{value:selection,label:t(state==='ready'?'profileLink.unavailable':'loading')}]:[])];
  return <fieldset disabled={disabled} className="min-w-0 space-y-2">
+  <label htmlFor="app-profileAssociation" className="block text-sm">{t('profileLink.label')}</label>
   <BrowseSelect id="app-profileAssociation" label={t('profileLink.label')} value={selection} options={options} disabled={disabled} onChange={v=>onChange(v==='none'?null:v==='person'?{kind:'person'}:{kind:'company',companyId:v})}/>
   <p className="text-sm text-text-muted">{t('profileLink.help')}</p>
   {state==='loading'&&<p role="status" className="text-sm text-text-muted">{t('loading')}</p>}

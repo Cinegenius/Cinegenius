@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Controleer de gemarkeerde gegevens en de vereiste bevestiging.",
+      "field": "Controleer ‘{field}’.",
       "forbidden": "Je hebt geen toegang tot deze vermelding.",
       "session": "Je aanmelding is gewijzigd. Open deze pagina opnieuw.",
       "rate": "Te veel aanvragen. Probeer het zo opnieuw.",

@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Kontrollera de markerade uppgifterna och den nödvändiga bekräftelsen.",
+      "field": "Kontrollera ”{field}”.",
       "forbidden": "Du har inte åtkomst till denna post.",
       "session": "Din inloggning har ändrats. Öppna sidan igen.",
       "rate": "För många förfrågningar. Försök snart igen.",

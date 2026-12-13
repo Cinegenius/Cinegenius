@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Sprawdź zaznaczone dane i wymagane potwierdzenie.",
+      "field": "Sprawdź pole „{field}”.",
       "forbidden": "Nie masz dostępu do tego wpisu.",
       "session": "Twoje logowanie się zmieniło. Otwórz stronę ponownie.",
       "rate": "Zbyt wiele żądań. Spróbuj ponownie za chwilę.",

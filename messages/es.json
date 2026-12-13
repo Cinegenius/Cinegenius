@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Revisa los datos marcados y la confirmación requerida.",
+      "field": "Revisa «{field}».",
       "forbidden": "No tienes acceso a esta entrada.",
       "session": "Tu sesión ha cambiado. Vuelve a abrir esta página.",
       "rate": "Demasiadas solicitudes. Inténtalo de nuevo en un momento.",

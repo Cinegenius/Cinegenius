@@ -2100,7 +2100,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                   {/* Search existing project */}
                   {!showNewProject && (
                     <div className="space-y-2">
-                      <div className="flex items-center gap-2 bg-bg-elevated border border-border rounded-lg px-3 focus-within:border-gold transition-colors">
+                      <div className="profile-project-search flex min-w-0 items-center gap-2 bg-bg-elevated border border-border rounded-lg px-3 transition-colors">
                         {searchingProjects
                           ? <Loader2 size={14} className="text-text-muted shrink-0 animate-spin" />
                           : <Film size={14} className="text-text-muted shrink-0" />}
@@ -2112,11 +2112,13 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                             searchProjects(e.target.value);
                           }}
                           placeholder={t("searchProjectPlaceholder")}
-                          className="flex-1 bg-transparent border-none py-2.5 text-sm focus:outline-none"
+                          aria-label={t("searchProjectPlaceholder")}
+                          className="min-h-11 min-w-0 flex-1 bg-transparent border-none py-2.5 text-sm focus:outline-none"
                         />
                         {projectSearch && (
                           <button type="button" onClick={() => { setProjectSearch(""); setProjectResults([]); }}
-                            className="text-text-muted hover:text-crimson-light transition-colors">
+                            aria-label={uiText("search.clearSearch")}
+                            className="flex min-h-11 min-w-11 items-center justify-center text-text-muted hover:text-crimson-light transition-colors">
                             <X size={13} />
                           </button>
                         )}

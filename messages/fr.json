@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Vérifiez les informations signalées et la confirmation requise.",
+      "field": "Vérifie « {field} ».",
       "forbidden": "Vous n’avez pas accès à cette fiche.",
       "session": "Votre connexion a changé. Rouvrez cette page.",
       "rate": "Trop de requêtes. Réessayez dans un instant.",

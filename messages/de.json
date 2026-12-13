@@ -15297,6 +15297,7 @@
     },
     "errors": {
       "invalid": "Bitte prüfe die markierten Angaben und die erforderliche Bestätigung.",
+      "field": "Bitte prüfe „{field}“.",
       "forbidden": "Du hast keinen Zugriff auf diesen Eintrag.",
       "session": "Deine Anmeldung hat sich geändert. Bitte öffne die Seite erneut.",
       "rate": "Zu viele Anfragen. Bitte versuche es gleich noch einmal.",
