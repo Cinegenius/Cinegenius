@@ -1,8 +1,10 @@
 'use client';
 import {useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {flushSync} from 'react-dom';
+import {announceFormNavigation} from './form-navigation-events';
+import {nativeWorkExternalHref} from './native-work-browser-path';
 import {useFormNavigation} from '@/contexts/FormDraftContext';
-import {createWorkBrowserSession, nativeWorkBrowserContainer, nativeWorkBrowserContainerAvailable, nativeWorkBrowserContainerServer, nativeWorkBrowserContainerSubscribe, postWorkBrowser, WORK_BROWSER_EVENTS} from './native-work-browser-container';
+import {createWorkBrowserSession, nativeWorkBrowserContainer, nativeWorkBrowserContainerAvailable, nativeWorkBrowserContainerServer, nativeWorkBrowserContainerSubscribe, postWorkBrowser, postWorkBrowserExternal, WORK_BROWSER_EVENTS} from './native-work-browser-container';
 
 type Props = {accountId: string; sessionId: string; canCheck: boolean; failed: boolean; retry: () => void; assertCurrent: () => void; check: (assertCurrent: () => void) => Promise<void>};
 export function useNativeWorkBrowserContainer(props: Props) {
@@ -28,17 +30,43 @@ export function useNativeWorkBrowserContainer(props: Props) {
       // Commit refreshed content before the native cover can be removed.
       cover: value => { if (value) setCovered(true); else flushSync(() => setCovered(false)); },
       post: (binding, action) => postWorkBrowser(container, binding, action),
-      leave: (action, options) => latest.current.leave(action, options),
+      external: (binding, path) => postWorkBrowserExternal(container, binding, path),
+      leave: (action, options) => {
+        const restore = announceFormNavigation();
+        try {
+          const accepted = latest.current.leave(() => {
+            try { action(); } finally { restore?.(); }
+          }, {...options, onStay: () => { restore?.(); options.onStay(); }});
+          if (!accepted) restore?.();
+          return accepted;
+        } catch (cause) { restore?.(); throw cause; }
+      },
     });
     session.current = bridge;
     const cover = (e: Event) => bridge.receive('cover', (e as CustomEvent).detail);
     const resume = (e: Event) => bridge.receive('resume', (e as CustomEvent).detail);
     const request = (e: Event) => bridge.receive('leave', (e as CustomEvent).detail);
+    // Window capture precedes document-level draft protection and React/Next
+    // handlers, including links inside portalled HTML dialogs. Native then asks
+    // for exactly one guarded leave; WEB never starts a second guard here.
+    const openExternal = (event: MouseEvent) => {
+      const anchor = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!current() || !anchor || anchor.hasAttribute('download')) return;
+      let url: URL;
+      try { url = new URL(anchor.href); } catch { return; }
+      if (url.origin !== window.location.origin || url.pathname === '/work') return;
+      event.preventDefault(); event.stopImmediatePropagation();
+      if (!event.isTrusted || event.button > 1) return;
+      const path = nativeWorkExternalHref(anchor.href, window.location.origin);
+      if (path) bridge.openExternal(path);
+    };
     const hidden = () => { if (document.visibilityState === 'hidden') bridge.cover(); };
     window.addEventListener(WORK_BROWSER_EVENTS.cover, cover);
     window.addEventListener(WORK_BROWSER_EVENTS.resume, resume);
     window.addEventListener(WORK_BROWSER_EVENTS.leave, request);
     document.addEventListener('visibilitychange', hidden);
+    window.addEventListener('click', openExternal, true);
+    window.addEventListener('auxclick', openExternal, true);
     bridge.notify();
     return () => {
       bridge.dispose(); session.current = null;
@@ -46,6 +74,8 @@ export function useNativeWorkBrowserContainer(props: Props) {
       window.removeEventListener(WORK_BROWSER_EVENTS.resume, resume);
       window.removeEventListener(WORK_BROWSER_EVENTS.leave, request);
       document.removeEventListener('visibilitychange', hidden);
+      window.removeEventListener('click', openExternal, true);
+      window.removeEventListener('auxclick', openExternal, true);
     };
   }, [available, props.accountId, props.sessionId]);
   useEffect(() => { session.current?.notify(); });

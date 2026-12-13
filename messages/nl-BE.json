@@ -15503,6 +15503,7 @@
     "invalid": "Controleer de extra locaties: vul plaats en land in, bevestig de juiste plaatsen en verwijder dubbele vermeldingen."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Openen in browser",
     "workspace": "Werkruimte",
     "mine": "Mijn bestanden",
     "team": "Teams",

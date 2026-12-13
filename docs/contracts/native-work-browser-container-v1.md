@@ -6,7 +6,7 @@ ENTRY: exact configured HTTPS origin, path /work, query values from the closed e
 
 GLOBAL: window.__cgNativeWorkBrowserContainer, Object.freeze, main frame atDocumentStart. Keys exactly: version:1, accountId:string, nonce:lowercaseUUID, documentEpoch:lowercaseUUID, leaseId:lowercaseUUID, sequence:positiveSafeInteger, requestId:lowercaseUUID. Initial sequence=1; fresh document = new nonce/documentEpoch, initial requestId and lease. Value itself grants no rights. Script handler: cinegeniusWorkBrowserContainer.
 
-COMMON ENVELOPE: version, accountId, nonce, documentEpoch, leaseId, sequence, requestId. Native UUIDs lowercase canonical; version/sequence reject Boolean/coercion. Every WEB response adds exactly action. Native accepts only its own WKWebView, main frame, current same origin /work document, exact immutable account/nonce/epoch, CURRENT lease+sequence and the actual pending requestId for that action. Unknown/missing fields or stale response ignored. No arbitrary URLs, files, accounts or JS commands in this protocol.
+COMMON ENVELOPE: version, accountId, nonce, documentEpoch, leaseId, sequence, requestId. Native UUIDs lowercase canonical; version/sequence reject Boolean/coercion. Every standard WEB response adds exactly action. The explicit openExternal request adds exactly action and path (9 fields); all five standard responses retain 8 fields. Native accepts only its own WKWebView, main frame, current same origin /work document, exact immutable account/nonce/epoch, CURRENT lease+sequence and the actual pending requestId for that action. Unknown/missing fields or stale response ignored. No arbitrary URLs, files, accounts or JS commands in this protocol.
 
 WEB -> NATIVE actions: ready, resumeFailed, cover, leaveGranted, leaveStayed. All only the seven envelope keys + action. Initial ready echoes initial requestId. Resume ready/resumeFailed echoes requested resume requestId. Leave responses echo leave requestId. cover can use current readiness requestId; native handles it only under the current full binding, immediately covers and revokes its lease. It confers no navigation permission.
 
@@ -24,3 +24,20 @@ PRESENTATION: AppChrome recognizes only validated global + actual native handler
 DOWNLOADS: existing inline AV stays in WKWebView under WEB authorization and blob lifecycle. Native TeamFile/CGWORK contracts untouched. Normal WEB HTML/SVG/CSV exports use WKDownload, including blob NSURLResponse (not necessarily HTTP). Scope to attached ready reader and exact origin blob/user initiated pending download; private bounded local file, no redirects, no credential URL/external streams. Separate narrow implementation and tests. No new privateMediaOpen capability or claim of native team AV support.
 
 VERSION/PUBLISH: WEB enables only when this new optional presentation binding exists; preserve all ordinary browser behavior. WEB and Native exact constants/tests must agree before releasing app. No DB/flags/user changes.
+
+## Explicit browser departures (v1, before first release)
+
+WEB -> Native `openExternal`: exactly version/accountId/nonce/documentEpoch/leaseId/sequence/requestId/action/path. RequestId is a fresh lowercase UUID from the explicit user click, not the ready requestId. Current ready document/lease/sequence required. Native captures one allowed destination and starts its existing leave-request with a fresh requestId. WEB has not started a guard yet. Only the matching leaveGranted for that current native pending action permits opening the fixed configured CineGenius origin + path through UIApplication. A cover, newer lease, changed document/account or timeout invalidates the pending destination. No route mutation or dismissal of the retained Work reader occurs.
+
+Allowed path grammar (exact spelling/order; lower-case UUID):
+- `/profile/{segment}`: canonical encodeURIComponent of 1–200 Unicode letters/numbers/underscore/hyphen only. Encoded slash, dot, percent, space and control characters rejected.
+- `/(locations|props|vehicles)/{uuid}` with optional exact `?preview=true`.
+- `/dashboard`, `/dashboard?tab=listings`, `/dashboard?tab=listings&editListing={uuid}`.
+- `/inserat` with optional exact `?group=drehorte` or `?group=marktplatz`.
+- `/work/teams` with optional `?team={uuid}`, optionally followed by `&view=files` or `&view=members`.
+- `/datenschutz` only, for the actually present cookie/privacy link.
+No other query keys, duplicate keys, fragments, credentials, absolute URL, API/auth/admin paths, blobs, schemes or redirect parameters. Total path <=2048 characters. Executable parity examples: `native-work-browser-path-vectors.json`.
+
+WEB captures same-origin outgoing anchors at window capture phase before both Next routing and document-level draft protection. Downloads and within-/work navigation retain their existing paths. Source/editor links display an external icon and translated browser label. The native leave handler announces the existing top-layer navigation event once, then uses FormDraftProvider once; it restores the original dialog after Stay or completion because the native reader remains mounted.
+
+User-entered foreign HTTPS moodboard links retain ordinary target=_blank anchors with noopener/noreferrer. They do NOT enter the path-only bridge. Native accepts only its own actual main-frame .linkActivated navigation with current source/security origin and clean HTTPS without userinfo, cancels the WK navigation/new-window, then uses the same single leave/guard sequence before UIApplication.open. No iframe, custom scheme or download is promoted into that flow. Native URL observation remains a fail-closed scope-loss fallback.

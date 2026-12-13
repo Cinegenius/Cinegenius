@@ -15503,6 +15503,7 @@
     "invalid": "Controlla le sedi aggiuntive: indica città e paese, conferma i luoghi ed elimina i duplicati."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Apri nel browser",
     "workspace": "Spazio di lavoro",
     "mine": "I miei file",
     "team": "Team",

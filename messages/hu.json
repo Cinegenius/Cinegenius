@@ -15503,6 +15503,7 @@
     "invalid": "Ellenőrizze a további helyeket: adja meg a várost és az országot, erősítse meg a helyeket, és törölje az ismétlődéseket."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Megnyitás böngészőben",
     "workspace": "Munkaterület",
     "mine": "Saját fájlok",
     "team": "Csapatok",

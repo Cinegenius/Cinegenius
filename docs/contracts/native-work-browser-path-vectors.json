@@ -1,0 +1,230 @@
+[
+  {
+    "path": "/profile/user_Alpha",
+    "allowed": true
+  },
+  {
+    "path": "/profile/markus-mueller",
+    "allowed": true
+  },
+  {
+    "path": "/profile/m%C3%BCller",
+    "allowed": true
+  },
+  {
+    "path": "/profile/%E6%9D%8E",
+    "allowed": true
+  },
+  {
+    "path": "/locations/10000000-0000-4000-8000-000000000001",
+    "allowed": true
+  },
+  {
+    "path": "/props/10000000-0000-4000-8000-000000000001?preview=true",
+    "allowed": true
+  },
+  {
+    "path": "/vehicles/10000000-0000-4000-8000-000000000001",
+    "allowed": true
+  },
+  {
+    "path": "/dashboard",
+    "allowed": true
+  },
+  {
+    "path": "/dashboard?tab=listings",
+    "allowed": true
+  },
+  {
+    "path": "/dashboard?tab=listings&editListing=10000000-0000-4000-8000-000000000001",
+    "allowed": true
+  },
+  {
+    "path": "/inserat",
+    "allowed": true
+  },
+  {
+    "path": "/inserat?group=drehorte",
+    "allowed": true
+  },
+  {
+    "path": "/inserat?group=marktplatz",
+    "allowed": true
+  },
+  {
+    "path": "/work/teams",
+    "allowed": true
+  },
+  {
+    "path": "/work/teams?team=10000000-0000-4000-8000-000000000001",
+    "allowed": true
+  },
+  {
+    "path": "/work/teams?team=10000000-0000-4000-8000-000000000001&view=files",
+    "allowed": true
+  },
+  {
+    "path": "/work/teams?team=10000000-0000-4000-8000-000000000001&view=members",
+    "allowed": true
+  },
+  {
+    "path": "/datenschutz",
+    "allowed": true
+  },
+  {
+    "path": "",
+    "allowed": false
+  },
+  {
+    "path": "/work",
+    "allowed": false
+  },
+  {
+    "path": "/work?project=10000000-0000-4000-8000-000000000001",
+    "allowed": false
+  },
+  {
+    "path": "/api/work/teams",
+    "allowed": false
+  },
+  {
+    "path": "/admin",
+    "allowed": false
+  },
+  {
+    "path": "/sign-in",
+    "allowed": false
+  },
+  {
+    "path": "//evil.test/dashboard",
+    "allowed": false
+  },
+  {
+    "path": "https://www.cinegenius.co/dashboard",
+    "allowed": false
+  },
+  {
+    "path": "https://evil.test/dashboard",
+    "allowed": false
+  },
+  {
+    "path": "javascript:alert(1)",
+    "allowed": false
+  },
+  {
+    "path": "blob:https://www.cinegenius.co/10000000-0000-4000-8000-000000000001",
+    "allowed": false
+  },
+  {
+    "path": "/dashboard?redirect=https://evil.test",
+    "allowed": false
+  },
+  {
+    "path": "/dashboard?tab=listings&tab=listings",
+    "allowed": false
+  },
+  {
+    "path": "/dashboard?editListing=10000000-0000-4000-8000-000000000001",
+    "allowed": false
+  },
+  {
+    "path": "/dashboard?tab=listings&token=secret",
+    "allowed": false
+  },
+  {
+    "path": "/inserat?group=jobs",
+    "allowed": false
+  },
+  {
+    "path": "/work/teams?team=10000000-0000-4000-8000-000000000001&view=secrets",
+    "allowed": false
+  },
+  {
+    "path": "/work/teams?team=not-uuid",
+    "allowed": false
+  },
+  {
+    "path": "/locations/not-uuid",
+    "allowed": false
+  },
+  {
+    "path": "/props/10000000-0000-4000-8000-000000000001?preview=false",
+    "allowed": false
+  },
+  {
+    "path": "/locations/10000000-0000-4000-8000-000000000001?preview=true&token=secret",
+    "allowed": false
+  },
+  {
+    "path": "/profile/.",
+    "allowed": false
+  },
+  {
+    "path": "/profile/..",
+    "allowed": false
+  },
+  {
+    "path": "/profile/%2E%2E",
+    "allowed": false
+  },
+  {
+    "path": "/profile/a%2Fb",
+    "allowed": false
+  },
+  {
+    "path": "/profile/a%5Cb",
+    "allowed": false
+  },
+  {
+    "path": "/profile/a%252Fb",
+    "allowed": false
+  },
+  {
+    "path": "/profile/a%00b",
+    "allowed": false
+  },
+  {
+    "path": "/profile/a%20b",
+    "allowed": false
+  },
+  {
+    "path": "/profile/m%c3%bcller",
+    "allowed": false
+  },
+  {
+    "path": "/profile/müller",
+    "allowed": false
+  },
+  {
+    "path": "/profile/alice?secret=x",
+    "allowed": false
+  },
+  {
+    "path": "/profile/alice#hash",
+    "allowed": false
+  },
+  {
+    "path": "/datenschutz?next=/admin",
+    "allowed": false
+  },
+  {
+    "path": "/dashboard\\evil",
+    "allowed": false
+  },
+  {
+    "path": "/dashboard\n",
+    "allowed": false
+  },
+  {
+    "path": "/dashboard#token",
+    "allowed": false
+  },
+  {
+    "path": "/work/teams/../dashboard",
+    "allowed": false
+  },
+  {
+    "path": "/api/../dashboard",
+    "allowed": false
+  }
+]

@@ -15503,6 +15503,7 @@
     "invalid": "Zkontrolujte další místa: zadejte město a zemi, potvrďte místa a odstraňte duplicity."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Otevřít v prohlížeči",
     "workspace": "Pracovní prostor",
     "mine": "Moje soubory",
     "team": "Týmy",

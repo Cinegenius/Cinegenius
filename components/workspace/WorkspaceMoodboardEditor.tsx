@@ -25,6 +25,7 @@ import {useMoodboardFullscreen} from './useMoodboardFullscreen';
 import {useExistingDraftProtection} from '@/lib/use-form-draft';
 import {addWorkspaceMoodboardCard,validateWorkspaceMoodboard,upgradeWorkspaceMoodboard,addWorkspaceMoodboardGroup,removeWorkspaceMoodboardGroup,moveWorkspaceMoodboardGroup,WORKSPACE_MOODBOARD_CATEGORIES,type WorkspaceMoodboardCategory,type WorkspaceMoodboard,type WorkspaceMoodboardCard} from '@/lib/browser-workspace-moodboard';
 import type {WorkspaceLibraryFile,WorkspaceLibraryListing} from '@/lib/workspace-browser-library-types';
+import WorkspaceLink from './WorkspaceLink';
 import {renderWorkspaceBoardExport,type WorkspaceBoardExport} from '@/lib/workspace-moodboard-export';
 import {workspaceBoardGroupSelection} from '@/lib/workspace-moodboard-view';
 import WorkspaceMoodboardCanvas from './WorkspaceMoodboardCanvas';
@@ -215,7 +216,7 @@ export default function WorkspaceMoodboardEditor({registerResumeCheck,initial,sa
     if(card.kind==='color')return <div className={styles.color}><div className={styles.swatch} style={{background:card.value}}/><div className={styles.colorLabel}>{card.label}<code>{card.value}</code></div></div>;
     if(card.kind==='drawing'){const p=placementFor(card,value.cards.indexOf(card));return <svg viewBox={`0 0 ${p.width} ${p.height}`} width="100%" height="100%" preserveAspectRatio="none" style={{overflow:'hidden',pointerEvents:'none'}} aria-hidden="true">{drawingGeometry(card,p.width,p.height).map((g,i)=><path key={i} d={g.path} fill={g.fill} opacity={g.opacity} stroke="none"/>)}</svg>;}
     if(card.kind==='shape'){const p=placementFor(card,value.cards.indexOf(card));return <WorkspaceMoodboardShape card={card} width={p.width} height={p.height}/>;}
-    if(card.kind==='reference'){const ref=sources.find(r=>r.id.toLowerCase()===card.referenceId.toLowerCase()),source=ref?.source;return <div className={styles.linkCard}>{source?.image&&<MediaImage src={source.image} alt="" width={480} height={240} className={styles.sourceImage}/>}<h2>{source?.title??t('sourceUnavailable')}</h2><p>{card.note}</p>{source&&<a data-board-interactive href={source.href} target="_blank" rel="noopener noreferrer">{t('openSource')}</a>}{!source&&<p>{t('sourceUnavailableHint')}</p>}</div>;}
+    if(card.kind==='reference'){const ref=sources.find(r=>r.id.toLowerCase()===card.referenceId.toLowerCase()),source=ref?.source;return <div className={styles.linkCard}>{source?.image&&<MediaImage src={source.image} alt="" width={480} height={240} className={styles.sourceImage}/>}<h2>{source?.title??t('sourceUnavailable')}</h2><p>{card.note}</p>{source&&<WorkspaceLink data-board-interactive href={source.href} target="_blank" rel="noopener noreferrer">{t('openSource')}</WorkspaceLink>}{!source&&<p>{t('sourceUnavailableHint')}</p>}</div>;}
     if(card.kind==='link')return <div className={styles.linkCard}><Link2 size={22}/><h2>{card.title||st('reference')}</h2><p>{card.description}</p><a data-board-interactive href={safeBoardLink(card.url)} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">{safeBoardLink(card.url)?new URL(card.url).hostname:st('invalidLink')}</a></div>;
     return null;
   }

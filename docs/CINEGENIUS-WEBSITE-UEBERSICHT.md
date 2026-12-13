@@ -2,6 +2,8 @@
 
 Optionaler eigener `/work`-Reader mit gebundenem Initial-/Resume-/Leave-Handshake, tatsächlicher erneuter Zugriffsprüfung und bestehendem Entwurfsschutz. Doppelte Website-Navigation und schwebender Genie werden ausschließlich in diesem neuen Container ausgeblendet; normale Website, alter Teamreader, Rechte und drei Piloten unverändert. Lokale React-/SQL- und Protokollprüfungen liegen vor; gemeinsame native Prüfung und Veröffentlichung stehen aus. [Umfang und Prüfgrenzen](test-reports/native-work-reader-2026-12-13.md).
 
+Nachprüfung vor Release: Quellen-/Profil-/Teamlinks im eigenen Reader erhalten ausdrückliche Browseraktionen mit einmaligem bestehendem Entwurfsschutz und wiederhergestelltem Bearbeitungsdialog. 70 Protokoll-/Pfadfälle und neun tatsächliche React-/SQL-Browserabläufe bestanden; native Systembrowser-/WK-Prüfung bleibt bei APP. Noch nicht veröffentlicht.
+
 ## Kompakte Startseiten-Direktlinks · 12. Dezember 2026 · veröffentlicht
 
 Markus bestätigt die dritte Collage und beauftragt anschließend den Livegang. Zehn direkte öffentliche Ziele ersetzen die sechs großen Entdeckenkarten: Crew, Locations, Marktplatz, Firmen, Jobs, Schulen, News, Produktionen, Organisationen und Apps. Zwei Spalten unter 1024 Pixeln, fünf darüber; gleiche Mindesthöhe, farbige bestehende Symbole und vollständige Übersetzungen. Originalhintergrund, Karte und übrige Startseitenbereiche bleiben erhalten. Reine Darstellung; keine zusätzlichen Datenabrufe oder Rechte.

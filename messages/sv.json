@@ -15503,6 +15503,7 @@
     "invalid": "Kontrollera de extra platserna: ange ort och land, bekräfta platserna och ta bort dubbletter."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Öppna i webbläsare",
     "workspace": "Arbetsyta",
     "mine": "Mina filer",
     "team": "Team",

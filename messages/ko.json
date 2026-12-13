@@ -15503,6 +15503,7 @@
     "invalid": "추가 위치를 확인하세요. 도시와 국가를 입력하고 위치를 확인한 후 중복 항목을 삭제하세요."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "브라우저에서 열기",
     "workspace": "작업 공간",
     "mine": "내 파일",
     "team": "팀",

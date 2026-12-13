@@ -22,7 +22,7 @@ import CreateTeamDialog from '@/components/work/CreateTeamDialog';
 import type {TeamWrite} from '@/lib/work-team-create';
 import {createWorkspaceBrowserLibraryClient} from '@/lib/workspace-browser-library-client';
 import {WORKSPACE_BROWSER_TEMPLATES} from '@/lib/workspace-browser-library-types';
-import Link from 'next/link';
+import Link from './WorkspaceLink';
 import type {WorkspaceBrowserLibraryClient,WorkspaceLibraryListing,WorkspaceLibraryFolder,WorkspaceLibraryFile,WorkspaceMoodboardOpen,WorkspaceBrowserTemplate} from '@/lib/workspace-browser-library-types';
 import {teamFileName,teamFileType,TEAM_FILE_MAX_BYTES} from '@/lib/work-team-files';
 import {createWorkspaceMoodboard,encodeWorkspaceMoodboard,type WorkspaceMoodboard} from '@/lib/browser-workspace-moodboard';

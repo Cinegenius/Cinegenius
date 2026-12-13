@@ -15503,6 +15503,7 @@
     "invalid": "请检查其他地点：填写城市和国家，确认正确地点并删除重复项。"
   },
   "BrowserWorkspace": {
+    "openInBrowser": "在浏览器中打开",
     "workspace": "工作区",
     "mine": "我的文件",
     "team": "团队",

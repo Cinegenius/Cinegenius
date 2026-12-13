@@ -1,3 +1,4 @@
+import {nativeWorkExternalPath} from './native-work-browser-path';
 /** Presentation handshake for the dedicated native /work reader. It never grants
  * account, pilot, project or source access; those remain server-authorized. */
 export type WorkBrowserBinding = {
@@ -42,6 +43,10 @@ export function postWorkBrowser(container: WorkBrowserBinding, binding: WorkBrow
   if (nativeWorkBrowserContainer() !== container) return;
   (window as NativeWindow).webkit!.messageHandlers!.cinegeniusWorkBrowserContainer!.postMessage({...binding, action});
 }
+export function postWorkBrowserExternal(container: WorkBrowserBinding, binding: WorkBrowserBinding, path: string) {
+  if (nativeWorkBrowserContainer() !== container || nativeWorkExternalPath(path) === null) return;
+  (window as NativeWindow).webkit!.messageHandlers!.cinegeniusWorkBrowserContainer!.postMessage({...binding, action: 'openExternal', path});
+}
 const sameDocument = (a: WorkBrowserBinding, b: WorkBrowserBinding) =>
   a.accountId === b.accountId && a.nonce === b.nonce && a.documentEpoch === b.documentEpoch;
 const sameLease = (a: WorkBrowserBinding, b: WorkBrowserBinding) => sameDocument(a, b) && a.leaseId === b.leaseId && a.sequence === b.sequence;
@@ -53,6 +58,7 @@ type SessionOptions = {
   cover: (value: boolean) => void;
   resume?: () => void;
   post: (binding: WorkBrowserBinding, action: WorkBrowserAction) => void;
+  external?: (binding: WorkBrowserBinding, path: string) => void;
   leave: (action: () => void, options: {withinSurface: true; onStay: () => void}) => boolean;
 };
 /** Volatile per-document state. A newer lease invalidates every pending promise
@@ -99,9 +105,14 @@ export function createWorkBrowserSession(initial: WorkBrowserBinding, options: S
     try { if (!options.leave(() => finish('leaveGranted'), {withinSurface: true, onStay: () => finish('leaveStayed')})) finish('leaveStayed'); }
     catch { finish('leaveStayed'); }
   }
+  function openExternal(path: string) {
+    if (!current() || phase !== 'ready' || pendingLeave || !options.canCheck() || !options.external || nativeWorkExternalPath(path) === null) return false;
+    options.external({...binding, requestId: crypto.randomUUID()}, path);
+    return true;
+  }
   function cover() {
     if (!current() || phase === 'covered') return;
     generation++; pendingLeave = null; phase = 'covered'; options.cover(true); post(binding, 'cover');
   }
-  return {notify, receive, cover, dispose() {alive = false; generation++; pendingLeave = null;}};
+  return {notify, receive, cover, openExternal, dispose() {alive = false; generation++; pendingLeave = null;}};
 }

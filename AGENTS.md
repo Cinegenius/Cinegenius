@@ -2,6 +2,8 @@
 
 Optionaler eigener `/work`-Reader mit gebundenem Initial-/Resume-/Leave-Handshake, tatsächlicher erneuter Zugriffsprüfung und bestehendem Entwurfsschutz. Doppelte Website-Navigation und schwebender Genie werden ausschließlich in diesem neuen Container ausgeblendet; normale Website, alter Teamreader, Rechte und drei Piloten unverändert. Lokale React-/SQL- und Protokollprüfungen liegen vor; gemeinsame native Prüfung und Veröffentlichung stehen aus. [Umfang und Prüfgrenzen](docs/test-reports/native-work-reader-2026-12-13.md).
 
+Nachprüfung vor Release: Quellen-/Profil-/Teamlinks im eigenen Reader erhalten ausdrückliche Browseraktionen mit einmaligem bestehendem Entwurfsschutz und wiederhergestelltem Bearbeitungsdialog. 70 Protokoll-/Pfadfälle und neun tatsächliche React-/SQL-Browserabläufe bestanden; native Systembrowser-/WK-Prüfung bleibt bei APP. Noch nicht veröffentlicht.
+
 ## Registrierung mit ausdrücklicher AGB-Zustimmung · 12. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „ok lass es machen und live stellen“ als Runtime `20fbf9cc` / Deployment `dpl_F9kKjsu5DJnuaxEwtLQRowb6tJez` um 22:04:12 Uhr MEZ veröffentlicht. Neues Registrierungsformular mit zunächst leerem Pflichtkästchen für Nutzungsbedingungen und separatem Datenschutzlink. Signierter, an E-Mail/Version/Sprache/Serverzeit gebundener Nachweis wird nach verifiziertem Clerk-Erstellungsereignis in privaten Kontometadaten gespeichert. Vorhandene Metadaten, Passwort-/Codeprüfung und normale Anmeldung erhalten; keine erfundene Zustimmung für Altkonten. Instanzweite Clerk-Einstellung und unabhängige native Anmeldewege nicht verändert.

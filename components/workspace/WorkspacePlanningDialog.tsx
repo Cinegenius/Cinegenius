@@ -1,6 +1,6 @@
 "use client";
 import {createContext,useContext,useEffect,useRef,type ReactNode,type MouseEvent} from 'react';
-import Link from 'next/link';
+import Link from './WorkspaceLink';
 import {useRouter} from 'next/navigation';
 import MessagingDialog from '@/components/messaging/MessagingDialog';
 import {useFormNavigation} from '@/contexts/FormDraftContext';

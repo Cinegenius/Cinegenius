@@ -2,7 +2,7 @@
 
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {useTranslations} from 'next-intl';
-import Link from 'next/link';
+import Link from './WorkspaceLink';
 import {Plus,Users,Trash2} from 'lucide-react';
 import MessagingDialog from '@/components/messaging/MessagingDialog';
 import MediaImage from '@/components/MediaImage';

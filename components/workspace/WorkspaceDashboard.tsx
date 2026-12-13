@@ -2,7 +2,7 @@
 
 import {useRef,useState,type ReactNode} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
-import Link from 'next/link';
+import Link from './WorkspaceLink';
 import {ArrowRight,Clapperboard,File,Folder,FolderPlus,ImagePlus,Layers3,Plus,Trash2,Users} from 'lucide-react';
 import {useFormDraft} from '@/lib/use-form-draft';
 import FormDraftStatus from '@/components/FormDraftStatus';

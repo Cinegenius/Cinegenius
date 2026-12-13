@@ -15503,6 +15503,7 @@
     "invalid": "Verifique as localizações adicionais: indique cidade e país, confirme os locais e remova duplicados."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Abrir no navegador",
     "workspace": "Área de trabalho",
     "mine": "Os meus ficheiros",
     "team": "Equipas",

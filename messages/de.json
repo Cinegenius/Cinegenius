@@ -15503,6 +15503,7 @@
     "invalid": "Bitte prüfe die zusätzlichen Orte: Stadt und Land angeben, passende Orte bestätigen und doppelte Einträge entfernen."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Im Browser öffnen",
     "workspace": "Arbeitsbereich",
     "mine": "Meins",
     "team": "Teams",

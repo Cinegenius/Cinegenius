@@ -15503,6 +15503,7 @@
     "invalid": "Please check the additional locations: enter a city and country, confirm matching places and remove duplicates."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Open in browser",
     "workspace": "Workspace",
     "mine": "Mine",
     "team": "Teams",

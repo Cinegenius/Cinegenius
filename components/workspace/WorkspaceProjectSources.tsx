@@ -3,7 +3,7 @@
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import {flushSync} from 'react-dom';
-import Link from 'next/link';
+import Link from './WorkspaceLink';
 import {ExternalLink,Link2,Plus,Search,Trash2} from 'lucide-react';
 import MessagingDialog from '@/components/messaging/MessagingDialog';
 import MediaImage from '@/components/MediaImage';

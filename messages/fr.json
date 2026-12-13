@@ -15503,6 +15503,7 @@
     "invalid": "Vérifiez les lieux supplémentaires : indiquez la ville et le pays, confirmez les lieux et supprimez les doublons."
   },
   "BrowserWorkspace": {
+    "openInBrowser": "Ouvrir dans le navigateur",
     "workspace": "Espace de travail",
     "mine": "Mes fichiers",
     "team": "Équipes",
