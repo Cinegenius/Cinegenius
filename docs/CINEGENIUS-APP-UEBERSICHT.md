@@ -1031,6 +1031,6 @@ bestanden; echte Erzeugung und Kostenmessung offen.
 [Bestand/Stile](profile-art-stock.md) · [Batch-Vertrag](profile-art-batch.md).
 
 
-## 13 December 2026 — Work presentation live; Build39 pending
+## 13 December 2026 — Work presentation live; Build39 in TestFlight
 
-The validated Work reader now shares existing app materials and transparent host canvas without repeated inner branding; light drawing hints retain dark ink. Native1.0(39) with direct project entry, Files & Tools, guarded return/photo/Genie fixes is signed/verified but not confirmed in TestFlight: Xcode sign-in is required after a pre-transfer account-selection failure. Native files/formats and75 RoomScannerCore sources remain; physical device acceptance is open. [Evidence](test-reports/native-work-presentation-2026-12-13.md).
+The validated Work reader now shares existing app materials and transparent host canvas without repeated inner branding; light drawing hints retain dark ink. Native 1.0 (39), including direct project entry, Files & Tools and guarded return/photo/Genie fixes, is processed by Apple and shown as “Im Test” for CineGenius Intern, Mathias and Molo. Local APP Safari readback at 16:23:07 Berlin confirmed exactly these three existing groups and three invitations; server completion receipts are hash-verified. The original account-selection failure is preserved separately from the successful bound recovery. Native files/formats and 75 RoomScannerCore sources remain; no new testers/groups, public App Store submission or installation. Physical device acceptance is open. [Evidence](test-reports/native-work-presentation-2026-12-13.md).

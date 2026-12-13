@@ -728,4 +728,4 @@ Nachweise liegen im lokalen App-Auftrag unter `work/app-unified-followup-2026112
 
 ## App screenshot fixes — 13 December 2026
 
-The native-only Web counterpart is live as8a44d00c; public filter changes remain. Native1.0(39) is signed/verified but Apple upload/processing/group availability remains pending Xcode sign-in. The first attempt failed before package transfer at account selection; evidence/intent preserved. No new groups, public App Store submission, migration or installation. [Evidence](test-reports/native-work-presentation-2026-12-13.md).
+The native-only Web counterpart is live as `8a44d00c`; public filter changes remain. Native 1.0 (39) is processed and shown as “Im Test” for the existing CineGenius Intern, Mathias and Molo groups, confirmed by the local APP operator at 16:23:07 Berlin. Server readback verified the completion bundle and its four receipts. The original pre-transfer account failure and consumed intent remain; one separately bound recovery succeeded. No new groups/testers, public App Store submission, migration or installation; physical device acceptance remains open. [Evidence](test-reports/native-work-presentation-2026-12-13.md).
