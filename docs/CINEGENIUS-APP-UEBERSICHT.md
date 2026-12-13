@@ -1,6 +1,6 @@
-## Vereinfachte Web-Filter · 13. Dezember 2026 · separat vorbereitet
+## Vereinfachte Web-Filter · 13. Dezember 2026 · veröffentlicht
 
-Crew, Locations und Marktplatz erhalten auf der normalen Website direkte Orts-/Kategorie-/Land-/Umkreisfelder. Die vorhandene native Leiste bleibt eigenständig; ihr Darstellungsmerkmal wurde separat in den drei Verzeichnissen geprüft. Keine Wire-/DB-/Rechteänderung oder native Installation. Das separate native Work-Paket wird dadurch weder geändert noch freigegeben. Vollständiger lokaler Website-Bau bestanden, noch nicht veröffentlicht. [WEB-Umfang und Prüfgrenzen](test-reports/browse-filters-2026-12-13.md).
+Markus’ direkter WEB-Liveauftrag ist umgesetzt: Runtime `5fdbe63c`, Deployment `dpl_AkKFRibTihx44dSxbPcTTVDBmXsY`, Abschluss 13:35:50 UTC. Nur die normalen Crew-/Location-/Marktplatzfilter wurden vereinfacht. Die vorhandene native Leiste bleibt separat; keine Wire-/DB-/Rechteänderung oder native Installation. Vier anonyme Live-Chromium-Konfigurationen plus zwei Trefferlisten-Nachprüfungen bestanden; keine echte native Geräteabnahme. Das getrennte native Work-Paket `56a92c41` wurde nicht übernommen. [WEB-Umfang und Prüfgrenzen](test-reports/browse-filters-2026-12-13.md).
 
 ## Google-Auffindbarkeit · 13. Dezember 2026 · veröffentlicht
 
