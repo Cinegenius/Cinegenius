@@ -1,3 +1,7 @@
+## Google-Auffindbarkeit · 13. Dezember 2026 · veröffentlicht
+
+Nach Markus’ ausdrücklichem „ja“ als Runtime `6b172528` / Deployment `dpl_2hrjziCuTCReSaCWCjnPMX6Z7FtM` um 12:39:22 UTC veröffentlicht. Regulärer geschützter Produktionsbau Exit 0/147,733 Sekunden; 4046 Releaseeingaben und 44 Umgebungsmetadaten unverändert. Beide .co-Einstiege geprüft: 18 lesende HTTP-Fälle bestanden, Sitemap jeweils 584 eindeutige URLs einschließlich drei Apps, einer Schule, sechs Organisationen und 112 Newsdetails. Vier Verzeichnisse und je ein echter öffentlicher Detailpfad mit Titel, Beschreibung, kanonischer URL und Social-Metadaten geprüft. Keine privaten Profilpfade oder künstlichen statischen Änderungszeitpunkte. Keine neue Migration, Rechteänderung, native Installation oder Google-Indexierungsanfrage. Google-Indexierungserfolg, neue Sprachadressen und Fach-/Ortsseiten nicht behauptet. PostHog-Fehlerleserecht fehlt weiterhin; täglicher Agent aus. Beleg: `/srv/cinegenius/handoffs/20261213-google-discovery/production/receipt.safe.json`.
+
 # Google-Auffindbarkeit · 13. Dezember 2026 · vorbereitet
 
 Eigenständiger Zweig vom Hauptstand `4a7e4eb7`. Keine Veröffentlichung, Datenmigration oder neue Rechte. Neue Haupteinstiege und öffentliche Detailseiten für Apps, Schulen, Organisationen und News in der Sitemap; bestehende öffentliche Freigabeleser wiederverwendet. Ungültige Schulprofile werden ausgelassen. Keine privaten Profile/Entwürfe ergänzt. Statische Seiten erhalten keine erfundenen Änderungszeitpunkte.

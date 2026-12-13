@@ -1,3 +1,7 @@
+## Google-Auffindbarkeit · 13. Dezember 2026 · veröffentlicht
+
+Nach Markus’ ausdrücklichem „ja“ als Runtime `6b172528` / Deployment `dpl_2hrjziCuTCReSaCWCjnPMX6Z7FtM` um 12:39:22 UTC veröffentlicht. Regulärer geschützter Produktionsbau Exit 0/147,733 Sekunden; 4046 Releaseeingaben und 44 Umgebungsmetadaten unverändert. Beide .co-Einstiege geprüft: 18 lesende HTTP-Fälle bestanden, Sitemap jeweils 584 eindeutige URLs einschließlich drei Apps, einer Schule, sechs Organisationen und 112 Newsdetails. Vier Verzeichnisse und je ein echter öffentlicher Detailpfad mit Titel, Beschreibung, kanonischer URL und Social-Metadaten geprüft. Keine privaten Profilpfade oder künstlichen statischen Änderungszeitpunkte. Keine neue Migration, Rechteänderung, native Installation oder Google-Indexierungsanfrage. Google-Indexierungserfolg, neue Sprachadressen und Fach-/Ortsseiten nicht behauptet. PostHog-Fehlerleserecht fehlt weiterhin; täglicher Agent aus. Beleg: `/srv/cinegenius/handoffs/20261213-google-discovery/production/receipt.safe.json`.
+
 ## Öffentliche Suchvorschauen · 13. Dezember 2026 · WEB-Vorbereitung
 
 WEB ergänzt öffentliche Metadaten und Sitemap-Einstiege sowie internationale Beschreibungen in bestehenden 17 Sprachkatalogen. Keine native Navigation, Work-Sitzung oder Rechte geändert; kein neuer App-Bau oder Livegang durch dieses Paket. Die parallel gemeldeten nativen Screenshotprobleme werden dadurch nicht als behoben erklärt. [WEB-Prüfbericht](test-reports/google-discovery-2026-12-13.md).
