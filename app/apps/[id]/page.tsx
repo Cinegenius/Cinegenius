@@ -1,3 +1,4 @@
+import {publicPageMetadata} from '@/lib/public-page-metadata';
 import ContextBackLink from '@/components/ContextBackLink';
 import {notFound} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
@@ -8,6 +9,11 @@ import {appUuid} from '@/lib/app-catalog';
 import {getCurrentUser} from '@/lib/auth';
 import {appProviderHref} from '@/lib/app-provider-server';
 export const dynamic='force-dynamic';
+export async function generateMetadata({params}:{params:Promise<{id:string}>}){
+ const {id}=await params;if(!appUuid(id))notFound();const {rows}=await browseApps({id});if(!rows.length)notFound();
+ return publicPageMetadata(`/apps/${rows[0].id}`,rows[0].content.name,rows[0].content.summary);
+}
+
 export default async function AppPage({params}:{params:Promise<{id:string}>}){
  const [{id},t]=await Promise.all([params,getTranslations('Apps')]);if(!appUuid(id))notFound();
  const [{rows},user]=await Promise.all([browseApps({id}),getCurrentUser()]);if(!rows.length)notFound();

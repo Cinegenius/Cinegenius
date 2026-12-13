@@ -1,10 +1,11 @@
+import {publicPageMetadata} from '@/lib/public-page-metadata';
 import {getTranslations} from 'next-intl/server';
 import DirectoryPage from '@/components/DirectoryPage';
 import PageHeader from '@/components/PageHeader';
 import AppBrowse from '@/components/apps/AppBrowse';
 import {appFilters,browseAppDirectory} from '@/lib/app-catalog-server';
 export const dynamic='force-dynamic';
-export async function generateMetadata(){const t=await getTranslations('Apps');return {title:`${t('title')} | CineGenius`,description:t('subtitle')};}
+export async function generateMetadata(){const t=await getTranslations('Apps');return publicPageMetadata('/apps',t('title'),t('subtitle'));}
 export default async function AppsPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const [p,t]=await Promise.all([searchParams,getTranslations('Apps')]);
  // Start worldwide; only the visitor's explicit filters restrict discovery.

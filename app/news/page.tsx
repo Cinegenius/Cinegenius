@@ -1,3 +1,4 @@
+import {publicPageMetadata} from '@/lib/public-page-metadata';
 import NewsObservation from "@/components/organizations/NewsObservation";
 import { TranslatedText, ContentTranslationNotice } from "@/components/ContentTranslation";
 import Image from "@/components/MediaImage";
@@ -16,6 +17,8 @@ import NativeNewsOrganizations from "@/components/app/NativeNewsOrganizations";
 import { Suspense } from "react";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(){const t=await getTranslations('Organizations');return publicPageMetadata('/news',`${t('newsTitleLead')} ${t('newsTitleHighlight')}`,t('newsDescription'));}
 
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ type?: string; topic?: string; q?: string; page?: string; country?: string; geo?: string }> }) {
   const uiText = await getTranslations();

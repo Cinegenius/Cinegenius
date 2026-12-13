@@ -1,3 +1,4 @@
+import {publicPageMetadata} from '@/lib/public-page-metadata';
 import NewsObservation from "@/components/organizations/NewsObservation";
 import { TranslatedText } from "@/components/ContentTranslation";
 import Link from "next/link";
@@ -9,6 +10,11 @@ import { approvedEntryBySlugs } from "@/lib/organization-data";
 import { publicCompanyForPublisher } from "@/lib/company-news-server";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({params}:{params:Promise<{organizationSlug:string;entrySlug:string}>}){
+ const {organizationSlug,entrySlug}=await params;const result=await approvedEntryBySlugs(organizationSlug,entrySlug);if(!result)notFound();
+ return publicPageMetadata(`/news/${encodeURIComponent(result.organization.slug)}/${encodeURIComponent(result.entry.slug)}`,result.entry.title,result.entry.summary);
+}
 
 export default async function EntryPage({ params }: { params: Promise<{ organizationSlug: string; entrySlug: string }> }) {
   const { organizationSlug, entrySlug } = await params;

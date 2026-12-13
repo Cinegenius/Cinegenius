@@ -1,3 +1,7 @@
+## Google-Auffindbarkeit · 13. Dezember 2026 · vorbereitet, nicht veröffentlicht
+
+Öffentliche Apps-/Schul-/Organisations-/News-Hauptseiten und freigegebene Details in der Sitemap ergänzt; passende Titel, Beschreibungen, kanonische URLs und Social-Vorschauen, Apps ohne doppelte Marke. Internationale Startseiten-/Firmenbeschreibungen in 17 Sprachen; künstliche Änderungsdaten entfernt. Private Profile/Entwürfe, Rechte und vorhandene Adressen erhalten. 68 Metadaten-Konfigurationen, Paginierungs-/Vorschauassertionen, Sprachen, ESLint und vollständiger finaler Next-/TypeScript-Bau bestanden; 4045 Eingaben unverändert. Noch keine Veröffentlichung oder Indexierungsanfrage. Neue Fach-/Ortsseiten und Sprachadressen sowie konkrete Index-URL-Korrekturen bleiben offen. [Prüfbericht](test-reports/google-discovery-2026-12-13.md).
+
 ## Nativer Work-Reader · 13. Dezember 2026 · Websiteverbindung veröffentlicht
 
 Optionaler eigener `/work`-Reader mit Konto-/Dokumentbindung, erneuter tatsächlicher Quellen-/Projektprüfung und bestehendem Entwurfsschutz. Quellen-/Profil-/Teamlinks öffnen über einen eng begrenzten Browserauftrag und genau eine Entwurfsentscheidung; der Work-Editor bleibt erhalten. Doppelte Website-Navigation und schwebender Genie entfallen nur im gültigen neuen Container. Normale Website, vorhandener Teamreader, drei Pilotkonten und Rechte erhalten.

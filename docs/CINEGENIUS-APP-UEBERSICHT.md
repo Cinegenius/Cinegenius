@@ -1,3 +1,7 @@
+## Öffentliche Suchvorschauen · 13. Dezember 2026 · WEB-Vorbereitung
+
+WEB ergänzt öffentliche Metadaten und Sitemap-Einstiege sowie internationale Beschreibungen in bestehenden 17 Sprachkatalogen. Keine native Navigation, Work-Sitzung oder Rechte geändert; kein neuer App-Bau oder Livegang durch dieses Paket. Die parallel gemeldeten nativen Screenshotprobleme werden dadurch nicht als behoben erklärt. [WEB-Prüfbericht](test-reports/google-discovery-2026-12-13.md).
+
 ## Separater Browser-Work-Reader · 13. Dezember 2026 · Website live, native Auslieferung separat
 
 APP hat den eigenen Reader und die begrenzten Browseraktionen unabhängig geprüft sowie ein signiertes optimiertes Build-38-Archiv bestätigt; Originalquellen/Übersetzungen und alte native Werkzeuge bleiben erhalten. Dessen konkrete Freigabe ist unverändert unter `/srv/cinegenius/handoffs/20261213-native-work-reader-web/native-counterpart-ready.safe.json` erhalten. Sie bestätigt noch keine Apple-Verarbeitung oder physische Gerätebedienung.

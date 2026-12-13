@@ -1,3 +1,4 @@
+import {publicPageMetadata} from '@/lib/public-page-metadata';
 import Link from 'next/link';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {GraduationCap, ArrowRight} from 'lucide-react';
@@ -8,6 +9,8 @@ import {SCHOOL_KINDS, type SchoolKind} from '@/lib/schools';
 import {SCHOOL_SUBJECTS, isSchoolSubject, schoolSubjectIds, schoolMatchesSearch} from '@/lib/school-subjects';
 import {countryName} from '@/lib/places/core';
 export const dynamic = 'force-dynamic';
+export async function generateMetadata(){const t=await getTranslations('Schools');return publicPageMetadata('/schools',t('directory'),t('description'));}
+
 export default async function SchoolsPage({searchParams}: {searchParams: Promise<Record<string, string | string[] | undefined>>}) {
   const [params, rows, t, locale, shared] = await Promise.all([searchParams, schoolDirectory(), getTranslations('Schools'), getLocale(), getTranslations('OrganizationDiscovery')]);
   const q = typeof params.q === 'string' ? params.q.trim().slice(0, 120) : '';

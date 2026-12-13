@@ -1,3 +1,4 @@
+import {publicPageMetadata} from '@/lib/public-page-metadata';
 import WebsitePublic from '@/components/schools/WebsitePublic';
 import { TranslatedText } from "@/components/ContentTranslation";
 import Link from "next/link";
@@ -14,6 +15,11 @@ import PublicOrganizationEntries from '@/components/organizations/PublicOrganiza
 import OrganizationNewsCards from '@/components/organizations/OrganizationNewsCards';
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;const result=await approvedOrganizationBySlug(slug,false);if(!result)notFound();const org=result.organization;
+ return publicPageMetadata(`/${org.school_details?'schools':'organizations'}/${encodeURIComponent(org.slug)}`,[org.name,org.city].filter(Boolean).join(' – '),org.description);
+}
 
 export default async function OrganizationPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { slug } = await params;

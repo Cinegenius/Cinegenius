@@ -1,3 +1,4 @@
+import {publicPageMetadata} from '@/lib/public-page-metadata';
 import WebsitePublic from '@/components/schools/WebsitePublic';
 import {notFound, permanentRedirect} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
@@ -10,6 +11,12 @@ import {parsePublicEntryFilters} from '@/lib/public-organization-entries';
 import PublicOrganizationEntries from '@/components/organizations/PublicOrganizationEntries';
 import OrganizationNewsCards from '@/components/organizations/OrganizationNewsCards';
 export const dynamic = 'force-dynamic';
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;const result=await approvedOrganizationBySlug(slug,false);
+ if(!result || !parseSchool(result.organization.school_details))notFound();const org=result.organization;
+ return publicPageMetadata(`/schools/${encodeURIComponent(org.slug)}`,[org.name,org.city].filter(Boolean).join(' – '),org.description);
+}
+
 export default async function SchoolPage({params, searchParams}: {params: Promise<{slug: string}>; searchParams: Promise<Record<string, string | string[] | undefined>>}) {
   const {slug} = await params;
   const result = await approvedOrganizationBySlug(slug, false);
