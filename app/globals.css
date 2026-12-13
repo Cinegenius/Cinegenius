@@ -1558,3 +1558,7 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 /* The whole filmography search is one control, including its leading icon. */
 .profile-project-search:focus-within { border-color: var(--color-gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-gold) 18%, transparent); }
 .profile-project-search > input:focus, .profile-project-search > input:focus-visible { box-shadow: none; outline: none; }
+
+/* Only the dedicated /work reader owns its surrounding native navigation. */
+html[data-cg-native-work-browser-container="v1"] { --site-header-height: 0px; --mobile-nav-height: 0px; --mobile-nav-clearance: 0px; }
+html[data-cg-native-work-browser-container="v1"], html[data-cg-native-work-browser-container="v1"] body { background: var(--color-bg-primary); background-image: none; }

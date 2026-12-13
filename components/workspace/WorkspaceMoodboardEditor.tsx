@@ -33,8 +33,8 @@ import type {WorkspaceProjectReference} from '@/lib/workspace-project-types';
 import {renderWorkspaceBoardSVG} from '@/lib/workspace-moodboard-svg';
 import styles from './WorkspaceMoodboard.module.css';
 
-type Props={initial:WorkspaceMoodboard;saved:boolean;revision?:number;canEdit:boolean;documentReplacement:boolean;assertCurrent:()=>void;onSave:(document:WorkspaceMoodboard,resume?:boolean)=>Promise<WorkspaceMoodboard>;onReload?:()=>void;onUpload:(file:File,resume?:boolean)=>Promise<WorkspaceLibraryFile>;onListImages:(options:{cursor?:string;search?:string})=>Promise<WorkspaceLibraryListing>;onUploadMedia?:(file:File,resume?:boolean)=>Promise<WorkspaceLibraryFile>;onReadMedia?:(id:string)=>Promise<{bytes:Uint8Array;mime:string}>;onExport?:(ids?:string[])=>Promise<WorkspaceBoardExport>;imageSource:(id:string)=>string;onListReferences?:()=>Promise<WorkspaceProjectReference[]>};
-export default function WorkspaceMoodboardEditor({initial,saved,revision,canEdit,documentReplacement,assertCurrent,onSave,onReload,onUpload,onListImages,onExport,imageSource,onListReferences,onUploadMedia,onReadMedia}:Props){
+type Props={registerResumeCheck?:(check:()=>Promise<void>)=>()=>void;initial:WorkspaceMoodboard;saved:boolean;revision?:number;canEdit:boolean;documentReplacement:boolean;assertCurrent:()=>void;onSave:(document:WorkspaceMoodboard,resume?:boolean)=>Promise<WorkspaceMoodboard>;onReload?:()=>void;onUpload:(file:File,resume?:boolean)=>Promise<WorkspaceLibraryFile>;onListImages:(options:{cursor?:string;search?:string})=>Promise<WorkspaceLibraryListing>;onUploadMedia?:(file:File,resume?:boolean)=>Promise<WorkspaceLibraryFile>;onReadMedia?:(id:string)=>Promise<{bytes:Uint8Array;mime:string}>;onExport?:(ids?:string[])=>Promise<WorkspaceBoardExport>;imageSource:(id:string)=>string;onListReferences?:()=>Promise<WorkspaceProjectReference[]>};
+export default function WorkspaceMoodboardEditor({registerResumeCheck,initial,saved,revision,canEdit,documentReplacement,assertCurrent,onSave,onReload,onUpload,onListImages,onExport,imageSource,onListReferences,onUploadMedia,onReadMedia}:Props){
   const st=useTranslations('MoodboardStudio'),wt=useTranslations('MoodboardWorkflow'),ut=useTranslations('MoodboardUsability');
   const t=useTranslations('BrowserWorkspace'),ft=useTranslations('WorkTeamFiles'),locale=useLocale();
   const [history,setHistory]=useState({past:[] as WorkspaceMoodboard[],present:initial,future:[] as WorkspaceMoodboard[]}),[ack,setAck]=useState<WorkspaceMoodboard|null>(saved?initial:null);
@@ -47,7 +47,7 @@ export default function WorkspaceMoodboardEditor({initial,saved,revision,canEdit
   const [selection,setSelection]=useState<string[]>([]),[focus,setFocus]=useState(0),[gesture,setGesture]=useState(false),[inspector,setInspector]=useState(false),[frame,setFrame]=useState<string|undefined>(),[sources,setSources]=useState<WorkspaceProjectReference[]>([]),[sourcesBusy,setSourcesBusy]=useState(false),[sourcesError,setSourcesError]=useState(false);
   const [imports,setImports]=useState<{files:File[];key:number}|null>(null),[queuePending,setQueuePending]=useState(false),[feedbackPending,setFeedbackPending]=useState(false),[inline,setInline]=useState<{id:string;text:string}|null>(null),[annotation,setAnnotation]=useState<'arrow'|'circle'|undefined>(),[compare,setCompare]=useState(false),[scope,setScope]=useState<'all'|'favorites'|'selection'|'areas'>('all');
   const importCounter=useRef(0),queuedLayout=useRef(new Map<File,{x:number;y:number;width:number;height:number;rotation:number;locked:boolean;layer:number}>()),queuedCards=useRef<string[]>([]);
-  const copied=useRef<{board:WorkspaceMoodboard;ids:string[]}|null>(null),loadSourcesRef=useRef(onListReferences);useLayoutEffect(()=>{loadSourcesRef.current=onListReferences;},[onListReferences]);
+  const copied=useRef<{board:WorkspaceMoodboard;ids:string[]}|null>(null),loadSourcesRef=useRef(onListReferences),sourceReadEpoch=useRef(0);useLayoutEffect(()=>{loadSourcesRef.current=onListReferences;},[onListReferences]);
   const [addingGroup,setAddingGroup]=useState(false),[groupTitle,setGroupTitle]=useState('');
   type Panel='images'|'shapes'|'more'|'templates'|'sources'|'arrange'|'link'|'area';
   const [panel,setPanel]=useState<{kind:Panel;anchor:HTMLElement}|null>(null),[notice,setNotice]=useState(''),[checking,setChecking]=useState(false);
@@ -185,7 +185,14 @@ export default function WorkspaceMoodboardEditor({initial,saved,revision,canEdit
   function linkSelection(){if(selection.length!==2)return;mutate(()=>addWorkspaceMoodboardCard(spatialBoard(value),{kind:'connector',from:selection[0],to:selection[1],label:''}));}
   function areaSelection(){const base=spatialBoard(value),id=crypto.randomUUID();change({...base,groups:[...base.groups!,{id,title:groupTitle.trim()||st('newArea')}],cards:base.cards.map(c=>selection.includes(c.id)&&!cardLocked(c.id)?{...c,groupId:id}:c)});setGroupTitle('');setAddingGroup(false);closePanel();}
   function groupSelection(){mutate(()=>bundleBoardSelection(current.current.present,selection));closePanel();}
-  async function refreshSources(){if(!loadSourcesRef.current)return;setSourcesBusy(true);setSourcesError(false);try{currentAccount();const rows=await loadSourcesRef.current();currentAccount();setSources(rows);}catch{if(alive.current){setSources([]);setSourcesError(true);}}finally{if(alive.current)setSourcesBusy(false);}}
+  async function refreshSources(strict=false){
+    if(!loadSourcesRef.current)return;const attempt=++sourceReadEpoch.current;setSourcesBusy(true);setSourcesError(false);
+    try{currentAccount();const rows=await loadSourcesRef.current();currentAccount();if(attempt!==sourceReadEpoch.current)throw new Error('Moodboard sources changed');setSources(rows);}
+    catch(cause){if(alive.current&&attempt===sourceReadEpoch.current){setSources([]);setSourcesError(true);}if(strict)throw cause;}
+    finally{if(alive.current&&attempt===sourceReadEpoch.current)setSourcesBusy(false);}
+  }
+  const refreshSourcesRef=useRef(refreshSources);useLayoutEffect(()=>{refreshSourcesRef.current=refreshSources;});
+  useEffect(()=>registerResumeCheck?.(()=>refreshSourcesRef.current(true)),[registerResumeCheck]);
   useEffect(()=>{void refreshSources();const reload=()=>{if(document.visibilityState==='visible')void refreshSources();};document.addEventListener('visibilitychange',reload);window.addEventListener('focus',reload);return()=>{document.removeEventListener('visibilitychange',reload);window.removeEventListener('focus',reload);};
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[]);

@@ -17,6 +17,8 @@ import { useNativeAppBootReadiness } from "@/lib/use-native-app-boot-readiness";
 import styles from "@/components/app/NativeAppSurface.module.css";
 import {nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWorkTeamContainerSubscribe} from "@/lib/native-work-team-container";
 
+import {nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer,nativeWorkBrowserContainerSubscribe} from '@/lib/native-work-browser-container';
+
 export default function AppChrome({ children, initialIsSignedIn, initialAdminUserId = null, initialWorkspaceUserId = null }: { children: ReactNode; initialIsSignedIn: boolean; initialAdminUserId?: string | null; initialWorkspaceUserId?: string | null }) {
   const pathname = usePathname();
   const nativeAppearance = useNativeAppAppearance();
@@ -24,6 +26,13 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
   const guidedSetup = pathname.startsWith("/profile-setup");
   const browserWorkspace = pathname === '/work' || pathname.startsWith('/work/') || pathname === '/app/workspace';
   const teamContainer=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer)&&pathname==="/work/teams";
+  const workContainer=useSyncExternalStore(nativeWorkBrowserContainerSubscribe,nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer)&&pathname==='/work';
+  useLayoutEffect(()=>{
+    if(!workContainer)return;
+    const root=document.documentElement,previous=root.getAttribute('data-cg-native-work-browser-container');
+    root.setAttribute('data-cg-native-work-browser-container','v1');
+    return()=>{if(previous===null)root.removeAttribute('data-cg-native-work-browser-container');else root.setAttribute('data-cg-native-work-browser-container',previous);};
+  },[workContainer]);
   useLayoutEffect(()=>{
     if(!teamContainer)return;
     const root=document.documentElement,previous=root.getAttribute('data-cg-native-work-team-container');
@@ -35,6 +44,8 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
   const content = useRef<HTMLElement>(null);
   useNativeAppContentRegion(nativeAppearance && !guidedSetup, content);
   useNativeAppBootReadiness(nativeAppearance, pathname);
+
+  if(workContainer)return <ServerAdminContext.Provider value={initialAdminUserId}><SiteNavigationProvider><NavigationRestoration/><main data-native-work-browser-container="v1" className="min-h-dvh min-w-0 bg-bg-primary text-text-primary">{children}</main></SiteNavigationProvider></ServerAdminContext.Provider>;
 
   if(teamContainer)return <ServerAdminContext.Provider value={initialAdminUserId}><SiteNavigationProvider><NavigationRestoration/><main data-native-work-team-container="v1" className="flex h-dvh max-h-dvh min-h-0 min-w-0 flex-col overflow-hidden bg-transparent text-text-primary">{children}</main></SiteNavigationProvider></ServerAdminContext.Provider>;
 

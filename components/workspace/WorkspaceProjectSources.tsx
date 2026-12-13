@@ -35,7 +35,7 @@ export default function WorkspaceProjectSources({project,client,planning,kind,as
   const refresh=useCallback(async()=>{
     const request=++generation.current;setBusy(true);setErrorKey('');
     try{
-      const [page,planningPage,people]=await Promise.all([loadReferences(client,project,assertCurrent,kind),loadPlanning(planning,project,'detail',assertCurrent),planning.participants(project)]);assertCurrent();if(request!==generation.current)return;
+      const [page,planningPage,people]=await Promise.all([loadReferences(client,project,assertCurrent,kind),loadPlanning(planning,project,'detail',assertCurrent),planning.participants(project)]);assertCurrent();if(request!==generation.current)throw new Error('Work sources changed');
       const removed=latest.current.filter(item=>!page.items.some(fresh=>fresh.id===item.id)&&(selectedRef.current===item.id||dirtyReferences.current.has(item.id))).map(item=>({...item,source:null,state:'unavailable' as const,role:'',note:''}));
       const fresh=[...page.items,...removed];latest.current=fresh;setReferences(fresh);setDetails(planningPage.items);setMembers(people.participants.map(person=>({userId:person.userId,status:'active',role:'viewer',profile:person.displayName?{name:person.displayName,href:'',image:null}:null})));setRemovedIds(new Set(removed.map(item=>item.id)));setCanEdit(page.canEdit&&planningPage.canEdit);
       setComparison(old=>old.filter(id=>page.items.some(item=>item.id===id&&item.source)));

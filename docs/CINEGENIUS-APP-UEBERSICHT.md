@@ -1,3 +1,7 @@
+## Separater Browser-Work-Reader · 13. Dezember 2026 · in gemeinsamer Vorbereitung
+
+APP bearbeitet den nativen Anschluss nach Markus' „dann date es up“. WEB bereitet ausschließlich den neuen optionalen `/work`-Handshake und die angepasste eingebettete Darstellung vor. Bestehende native Meins/Teams/Tools und Originale bleiben erhalten; der neue Reader verwendet weder die alte Workspace-Capability noch den Teamcontainer. WEB-Prüfungen sind keine native Geräte-/TestFlight-Abnahme. Gemeinsames Review, vollständige Releaseprüfungen und Veröffentlichung stehen aus. [WEB-Vertrag und Prüfgrenzen](test-reports/native-work-reader-2026-12-13.md).
+
 ## Schul-Einstieg, Firmen- und CineGenius-News · 11. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem Liveauftrag als Runtime `d0c0ca65` / Deployment `dpl_EdiqEHWw7TEdzCBeRy3E9A5gB4Zm` am 11. Dezember um 13:05 Uhr MEZ veröffentlicht. Schulprofile erklären ihren gemeinsamen Auftritt in Schulen und Organisationen. Firmenverwaltung führt zu News und bestehenden ausdrücklichen Herausgeberverknüpfungen; freigegebene aktuelle Beiträge erscheinen beim verknüpften Firmenprofil. Hauptadmins verfassen unter `/admin/news` mit aktuellem Passwortschutz für den festen CineGenius-Herausgeber. Entwurf, Einreichung und Beitragsfreigabe bleiben getrennt; interne Urheberschaft, Privatentwürfe und bestehende Medienrechte erhalten.

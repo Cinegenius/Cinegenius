@@ -4,7 +4,10 @@ import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'rea
 import {useAuth} from '@clerk/nextjs';
 import {useTranslations} from 'next-intl';
 import {useSearchParams,useRouter} from 'next/navigation';
-import {readWorkspaceRoute,workspaceRouteHref,workspaceProjectGroups,workspaceVisibleFolders,workspaceLogicalRootId,workspaceFolderParentId,workspaceFolderTrail,isWorkspaceCollection,type WorkspaceRoute} from '@/lib/workspace-browser-view';
+import {readWorkspaceRoute,workspaceRouteHref,workspaceVisibleFolders,workspaceLogicalRootId,workspaceFolderParentId,workspaceFolderTrail,isWorkspaceCollection,type WorkspaceRoute} from '@/lib/workspace-browser-view';
+import {loadWorkspaceIndex} from '@/lib/workspace-browser-index';
+import {nativeWorkBrowserContainer} from '@/lib/native-work-browser-container';
+import {useNativeWorkBrowserContainer} from '@/lib/use-native-work-browser-container';
 import {loadWorkspaceSelection} from '@/lib/workspace-browser-selection';
 import {createWorkspaceProjectClient} from '@/lib/workspace-project-client';
 import type {WorkspaceProjectClient,WorkspaceProjectInvitation} from '@/lib/workspace-project-types';
@@ -62,9 +65,10 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
   const [client,setClient]=useState<WorkspaceBrowserClient|null>(null),[ready,setReady]=useState(false),[covered,setCovered]=useState(false),[error,setErrorKey]=useState(''),[loading,setLoading]=useState(true);
   const [teams,setTeams]=useState<Team[]>([]),[projects,setProjects]=useState<WorkspaceBrowserProject[]>([]),[project,setProject]=useState<WorkspaceBrowserProject|null>(null),[listing,setListing]=useState<WorkspaceBrowserListing|null>(null),[folder,setFolder]=useState<WorkspaceBrowserFolder|null>(null),[opened,setOpened]=useState<Opened|null>(null),[creating,setCreating]=useState(false);
   const [libraryListing,setLibraryListing]=useState<WorkspaceLibraryListing|null>(null),[board,setBoard]=useState<BoardOpened|null>(null),[createTeam,setCreateTeam]=useState(false),[template,setTemplate]=useState<WorkspaceBrowserTemplate>('film');
-  const resumeEpoch=useRef(0),resumeCheck=useRef<(()=>Promise<void>)|null>(null);
+  const resumeEpoch=useRef(0),resumeCheck=useRef<{route:string;check:()=>Promise<void>}|null>(null);
+  const [,setResumeReaderVersion]=useState(0),routeRef=useRef(routeKey);useLayoutEffect(()=>{routeRef.current=routeKey;},[routeKey]);
   const selectedRef=useRef({project,folder});useLayoutEffect(()=>{selectedRef.current={project,folder};},[project,folder]);
-  const registerResumeCheck=useCallback((check:()=>Promise<void>)=>{resumeCheck.current=check;return()=>{if(resumeCheck.current===check)resumeCheck.current=null;};},[]);
+  const registerResumeCheck=useCallback((check:()=>Promise<void>)=>{const reader={route:routeKey,check};resumeCheck.current=reader;setResumeReaderVersion(n=>n+1);return()=>{if(resumeCheck.current===reader){resumeCheck.current=null;}};},[routeKey]);
   const boardRef=useRef(board);useLayoutEffect(()=>{boardRef.current=board;},[board]);
   const createTrigger=useRef<HTMLButtonElement>(null);
   const openedRef=useRef(opened),upload=useRef<HTMLInputElement>(null),writing=useRef(false);
@@ -90,9 +94,11 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
       } catch(cause){if(!controller.signal.aborted&&alive.current){report(cause);setLoading(false);}}
     };void start();
     const visibility=()=>{
+      // The dedicated native reader supplies monotonically bound cover/resume requests.
+      if(nativeWorkBrowserContainer())return;
       const attempt=++resumeState.current;setCovered(true);
       if(document.visibilityState==='hidden')return;
-      const selectedProject=selectedRef.current,selected=openedRef.current,selectedBoard=boardRef.current,check=resumeCheck.current;
+      const selectedProject=selectedRef.current,selected=openedRef.current,selectedBoard=boardRef.current,check=resumeCheck.current?.check;
       const current=()=>{assertCurrent();if(attempt!==resumeState.current||document.visibilityState==='hidden'||selectedRef.current.project?.id!==selectedProject.project?.id)throw Object.assign(new Error('Resume replaced'),{staleResume:true});};
       void (async()=>{
         await api.access();current();
@@ -117,14 +123,9 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
     if(!client||!projectClient||!ready)return;
     const state=indexEpoch,request=++state.current;queueMicrotask(()=>{if(request===state.current){setIndexReady(false);setLoading(true);}});
     void (async()=>{
-      const response=await fetch('/api/work/teams',{cache:'no-store',credentials:'same-origin',redirect:'error',signal:AbortSignal.timeout(20000),headers:{'X-Team-Account':accountId}});assertCurrent();
-      if(!response.ok)throw Object.assign(new Error('teams'),{status:response.status});const value=await response.json();assertCurrent();
-      if(value.accountId!==accountId||!Array.isArray(value.teams))throw new WorkspaceEditError('invalid');
-      const available:Team[]=value.teams.filter((item:Team)=>typeof item.id==='string'&&typeof item.name==='string'&&['active','invited'].includes(item.status));
-      const [mine,collaborative,pending,...teamProjects]=await Promise.all([client.listProjects('mine'),client.listProjects('project'),projectClient.invitations(),...available.filter(team=>team.status==='active').map(team=>client.listProjects('team',team.id))]);assertCurrent();
+      const result=await loadWorkspaceIndex(accountId,client,projectClient,assertCurrent);
       if(request!==state.current)return;
-      const all=[...mine,...collaborative,...teamProjects.flat()];workspaceProjectGroups(all);
-      setTeams(available);setProjects(all);setInvitations(pending);setIndexReady(true);setErrorKey('');
+      setTeams(result.teams);setProjects(result.projects);setInvitations(result.invitations);setIndexReady(true);setErrorKey('');
     })().catch(cause=>{if(request===state.current&&alive.current){setProjects([]);setTeams([]);report(cause);setLoading(false);}});
     return()=>{state.current++;};
   },[client,projectClient,ready,accountId,assertCurrent,report,refreshIndex]);
@@ -151,6 +152,33 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
     });
     return()=>{state.current++;};
   },[client,indexReady,projects,route,assertCurrent,formats,report]);
+
+  const needsResumeReader=!!board||!!project&&!opened&&(
+    !isWorkspaceCollection(project)&&['crew','locations','equipment','tasks','calendar'].includes(route.section)||project.scope==='project'&&route.section==='members');
+  const nativeReader=useNativeWorkBrowserContainer({accountId,sessionId,assertCurrent,
+    retry:()=>{if(!ready){setErrorKey('');setLoading(true);setAccessAttempt(n=>n+1);}else if(!indexReady){setErrorKey('');setLoading(true);setRefreshIndex(n=>n+1);}},
+    canCheck:ready&&indexReady&&!loading&&!writing.current&&!route.invalid&&(!route.projectId||project?.id.toLowerCase()===route.projectId)&&(!needsResumeReader||resumeCheck.current?.route===routeKey),
+    failed:!loading&&['loadFailed','permissionLost','invalidSelection','notEnabled'].includes(error),
+    check:async bindingCurrent=>{
+      const api=clientRef.current,library=libraryRef.current,selected=selectedRef.current,openedBefore=openedRef.current,boardBefore=boardRef.current,reader=resumeCheck.current,selection=routeRef.current;
+      const current=()=>{bindingCurrent();assertCurrent();if(routeRef.current!==selection||selectedRef.current.project?.id!==selected.project?.id||selectedRef.current.folder?.id!==selected.folder?.id||openedRef.current?.key!==openedBefore?.key||boardRef.current?.key!==boardBefore?.key)throw new Error('Work selection changed');};
+      if(!api||!library||!projectClient)throw new Error('Work not loaded');
+      await api.access();current();
+      if(!selected.project){
+        const result=await loadWorkspaceIndex(accountId,api,projectClient,current);current();
+        setTeams(result.teams);setProjects(result.projects);setInvitations(result.invitations);setIndexReady(true);setErrorKey('');return;
+      }
+      const options=selected.folder?{folderId:selected.folder.id}:undefined;
+      const [files,materials]=await Promise.all([api.listFiles(selected.project,options),library.list(selected.project,options)]);current();
+      if(needsResumeReader){if(!reader||reader.route!==selection)throw new Error('Work section not loaded');await reader.check();current();}
+      try{
+        if(openedBefore?.receipt)await api.assertReceiptCurrent(openedBefore.receipt.receipt);
+        if(boardBefore?.open)await library.assertReceiptCurrent(boardBefore.open.receipt);
+      }catch(cause){current();if((cause as {status?:number}).status!==409)throw cause;setErrorKey('conflict');}
+      current();setProject(files.project);setListing(files);setLibraryListing(materials);
+    },
+  });
+  const contentCovered=covered||nativeReader.covered;
 
   const navigate=(action:()=>void)=>{if(!writing.current)leave(()=>{setPendingImport(null);setPendingFile(null);setDeleteTarget(null);setNotice('');action();},{withinSurface:true});};
   const selectRoute=(patch:Partial<WorkspaceRoute>,replace=false)=>navigate(()=>{const next={...route,...patch};if(replace)router.replace(workspaceRouteHref(next),{scroll:false});else router.push(workspaceRouteHref(next),{scroll:false});});
@@ -367,8 +395,8 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
     {notice&&<p role="status" className={styles.status}>{t(notice)}</p>}
     {client&&ready&&<WorkspaceDeletion accountId={accountId} client={client} library={libraryRef.current??undefined} target={deleteTarget} assertCurrent={assertCurrent} onClose={()=>setDeleteTarget(null)} onAccepted={selected=>{setOpened(null);setBoard(null);router.replace(workspaceRouteHref({...route,projectId:selected.file?selected.project.id:null,fileId:null,fileKind:null,folderId:null,section:'overview'}),{scroll:false});setRefreshIndex(n=>n+1);}}/>}
     {createTeam&&<CreateTeamDialog accountId={accountId} api={teamApi} onClose={()=>leave(()=>{setCreateTeam(false);createTrigger.current?.focus();})} onCreated={id=>{setCreateTeam(false);selectRoute({view:'projects',teamId:id});setRefreshIndex(n=>n+1);}}/>}
-    {covered&&<div className={styles.empty} role="status">{t('checkingAccess')}</div>}
-    {!ready?<div className={styles.empty} role="status">{loading?t('loading'):t('notEnabled')}</div>:<div className={project&&tab!=='tools'?styles.layout:styles.homeLayout} hidden={covered} inert={covered} style={covered?{display:'none'}:undefined}>
+    {contentCovered&&<div className={styles.empty} role="status">{t('checkingAccess')}</div>}
+    {!ready?<div className={styles.empty} role="status">{loading?t('loading'):t('notEnabled')}</div>:<div className={project&&tab!=='tools'?styles.layout:styles.homeLayout} hidden={contentCovered} inert={contentCovered} style={contentCovered?{display:'none'}:undefined}>
       {project&&tab!=='tools'&&<aside className={styles.sidebar} aria-label={t('projects')}>
         <button type="button" onClick={goHome} disabled={loading}><ArrowLeft size={17}/>{t('backToProjects')}</button>
         {projectNavigation.map(group=><nav key={group.label} className={styles.sidebarGroup} aria-label={group.label}><h2>{group.label}</h2>{group.sections.map(section=><button key={section} type="button" disabled={loading} aria-current={!opened&&!board&&(section==='overview'?['overview','material'].includes(route.section):route.section===section)} onClick={()=>selectRoute({section,folderId:null,fileId:null,fileKind:null,tool:null})}>{section==='overview'&&<Layers3 size={18}/>} {t(section==='overview'?'projectOverview':'projectSection_'+section)}</button>)}</nav>)}
@@ -384,7 +412,7 @@ function WorkspaceSession({accountId,sessionId,formats}: {accountId:string;sessi
             {(opened?.file?.canDelete||board?.open?.file.canDelete)&&<button className={styles.danger} disabled={loading} onClick={()=>navigate(()=>setDeleteTarget({project,file:board?.open?.file??opened!.file!}))}><Trash2 size={16}/>{ft('deletePermanently')}</button>}
             {(project.scope==='mine'||project.capabilities?.canDeleteProject)&&<button className={styles.danger} disabled={loading} onClick={()=>navigate(()=>setDeleteTarget({project}))}><Trash2 size={16}/>{t('deleteProject')}</button>}
           </div></details></div>
-          {!opened&&!board&&client&&libraryRef.current&&projectClient&&planningClient&&!isWorkspaceCollection(project)&&['tasks','calendar'].includes(route.section)?<WorkspacePlanning key={`${project.id}:${route.section}:${refreshIndex}`} project={project} client={planningClient} sources={projectClient} accountId={accountId} native={client} library={libraryRef.current!} onDownload={openLibrary} section={route.section as 'tasks'|'calendar'} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck}/>:!opened&&!board&&projectClient&&planningClient&&!isWorkspaceCollection(project)&&['crew','locations','equipment'].includes(route.section)?<WorkspaceProjectSources key={`${project.id}:${route.section}:${refreshIndex}`} project={project} client={projectClient} planning={planningClient} kind={route.section==='crew'?'crew':route.section==='locations'?'location':'marketplace'} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck}/>:!opened&&!board&&projectClient&&route.section==='members'&&project.scope==='project'?<WorkspaceProjectMembers project={project} client={projectClient} accountId={accountId} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck} onLeave={()=>{goHome();setRefreshIndex(n=>n+1);}}/>:board&&libraryRef.current?<WorkspaceMoodboardEditor key={board.key} initial={board.document} saved={!!board.open} revision={board.open?.file.revision} canEdit={project.canEdit&&(board.open?.file.canEdit??true)} documentReplacement={loading} assertCurrent={assertCurrent} onSave={saveBoard} onReload={board.reloadFile||board.open?()=>navigate(()=>void openLibrary(board.reloadFile??board.open!.file,true)):undefined} onListReferences={projectClient&&!isWorkspaceCollection(board.project)?()=>loadWorkspaceBoardReferences(projectClient,board.project,assertCurrent):undefined} imageSource={id=>libraryRef.current!.imageSource(board.project,id)} onUpload={(file,resume)=>libraryRef.current!.uploadImage(board.project,board.folder,file,{resume})} onListImages={options=>libraryRef.current!.list(board.project,options)} onUploadMedia={(file,resume)=>libraryRef.current!.uploadFile(board.project,board.folder,file,{resume})} onReadMedia={id=>libraryRef.current!.readMedia(board.project,id)} onExport={board.open&&!board.reloadFile?async ids=>{const snapshot=await loadWorkspaceBoardExport(libraryRef.current!,board.project,board.open!,assertCurrent,ids);if(projectClient&&snapshot.document.cards.some(c=>c.kind==='reference')){const refs=await loadWorkspaceBoardReferences(projectClient,board.project,assertCurrent);snapshot.references=new Map(refs.filter(r=>r.source).map(r=>[r.id.toLowerCase(),{title:r.source!.title,href:r.source!.href}]));}await libraryRef.current!.assertReceiptCurrent(board.open!.receipt);assertCurrent();return snapshot;}:undefined}/>
+          {!opened&&!board&&client&&libraryRef.current&&projectClient&&planningClient&&!isWorkspaceCollection(project)&&['tasks','calendar'].includes(route.section)?<WorkspacePlanning key={`${project.id}:${route.section}:${refreshIndex}`} project={project} client={planningClient} sources={projectClient} accountId={accountId} native={client} library={libraryRef.current!} onDownload={openLibrary} section={route.section as 'tasks'|'calendar'} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck}/>:!opened&&!board&&projectClient&&planningClient&&!isWorkspaceCollection(project)&&['crew','locations','equipment'].includes(route.section)?<WorkspaceProjectSources key={`${project.id}:${route.section}:${refreshIndex}`} project={project} client={projectClient} planning={planningClient} kind={route.section==='crew'?'crew':route.section==='locations'?'location':'marketplace'} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck}/>:!opened&&!board&&projectClient&&route.section==='members'&&project.scope==='project'?<WorkspaceProjectMembers project={project} client={projectClient} accountId={accountId} assertCurrent={assertCurrent} registerResumeCheck={registerResumeCheck} onLeave={()=>{goHome();setRefreshIndex(n=>n+1);}}/>:board&&libraryRef.current?<WorkspaceMoodboardEditor key={board.key} registerResumeCheck={registerResumeCheck} initial={board.document} saved={!!board.open} revision={board.open?.file.revision} canEdit={project.canEdit&&(board.open?.file.canEdit??true)} documentReplacement={loading} assertCurrent={assertCurrent} onSave={saveBoard} onReload={board.reloadFile||board.open?()=>navigate(()=>void openLibrary(board.reloadFile??board.open!.file,true)):undefined} onListReferences={projectClient&&!isWorkspaceCollection(board.project)?()=>loadWorkspaceBoardReferences(projectClient,board.project,assertCurrent):undefined} imageSource={id=>libraryRef.current!.imageSource(board.project,id)} onUpload={(file,resume)=>libraryRef.current!.uploadImage(board.project,board.folder,file,{resume})} onListImages={options=>libraryRef.current!.list(board.project,options)} onUploadMedia={(file,resume)=>libraryRef.current!.uploadFile(board.project,board.folder,file,{resume})} onReadMedia={id=>libraryRef.current!.readMedia(board.project,id)} onExport={board.open&&!board.reloadFile?async ids=>{const snapshot=await loadWorkspaceBoardExport(libraryRef.current!,board.project,board.open!,assertCurrent,ids);if(projectClient&&snapshot.document.cards.some(c=>c.kind==='reference')){const refs=await loadWorkspaceBoardReferences(projectClient,board.project,assertCurrent);snapshot.references=new Map(refs.filter(r=>r.source).map(r=>[r.id.toLowerCase(),{title:r.source!.title,href:r.source!.href}]));}await libraryRef.current!.assertReceiptCurrent(board.open!.receipt);assertCurrent();return snapshot;}:undefined}/>
           :opened?<><div className={styles.toolstrip}><button disabled={loading||!project.canEdit} onClick={()=>tool('plans')}><Plus size={17}/>{t('newPlan')}</button><button disabled={loading||!project.canEdit} onClick={()=>tool('shotmaker')}><Clapperboard size={17}/>{t('newShotmaker')}</button><button disabled={loading||!project.canEdit} onClick={()=>tool('moodboard')}><ImagePlus size={17}/>{t('newMoodboard')}</button></div><WorkspaceEditor key={opened.key} initial={opened.initial} source={opened.source} saved={!!opened.file} revision={opened.file?.revision} canEdit={project.canEdit&&(opened.file?.canEdit??true)} documentReplacement={loading} assertCurrent={assertCurrent} onSave={save} ShotmakerEditor={WorkspaceShotmakerEditor} onReload={opened.file?()=>navigate(()=>void openFile(opened.file!,true)):undefined}/></>
           :<div className={styles.dashboard}><header className={styles.dashboardHeading}><div><h1>{isBoardList?t('moodboards'):visibleFolder?folderLabel(visibleFolder):activeTool?t(activeTool==='plans'?'floorplans':'shotmaker'):t('projectOverview')}</h1>{isProjectFiles&&<p>{t('projectFilesHint')}</p>}</div>{project.canEdit&&(isBoardList||activeTool?<button disabled={loading} className={styles.primary} onClick={()=>tool(isBoardList?'moodboard':activeTool!)}><Plus size={18}/>{t(isBoardList?'newMoodboard':activeTool==='plans'?'newPlan':'newShotmaker')}</button>:canUpload?<button type="button" disabled={loading} className={styles.primary} onClick={()=>fileUpload.current?.click()}><FileUp size={18}/>{ft('upload')}</button>:null)}</header>
             {!visibleFolder&&isProjectFiles&&<details className={styles.folderDisclosure}><summary><Layers3 size={18}/>{t('projectTools')}</summary><WorkspaceToolCards disabled={loading||!project.canEdit} onOpen={tool}/></details>}
