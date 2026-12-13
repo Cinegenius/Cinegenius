@@ -1334,7 +1334,7 @@ html[data-cg-native-community-appearance="app"][data-native-workspace-covered]:n
 /* Shared app material: controls, cards and dialogs follow the same neutral glass
    as Work. The canvas/background selection and member images keep their colors.
    Native Team readers have their own scoped host, without Community chrome. */
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) {
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) {
   color-scheme:dark;
   --cg-app-ink:#f0f2f6 !important;
   --cg-app-accent:#c2f135 !important;
@@ -1370,28 +1370,28 @@ html[data-cg-native-work-team-container="v1"] {
   --color-text-muted:#c2c9d5; --color-border:rgb(218 229 245 / 22%);
   --color-gold:#c2f135;
 }
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) :is(
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) :is(
   [class*="rounded"][class*="bg-bg-"],.browse-card,.browse-popup-surface,dialog
 ):not(.company-logo) {
   background:var(--cg-app-material-highlight),var(--cg-app-material-fill) !important;
   border-color:var(--color-border);
   box-shadow:var(--cg-app-material-shadow);
 }
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) :is(dialog,.browse-popup-surface) {
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) :is(dialog,.browse-popup-surface) {
   background:var(--cg-app-material-solid) !important;
   -webkit-backdrop-filter:blur(24px) saturate(125%);
   backdrop-filter:blur(24px) saturate(125%);
 }
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) dialog::backdrop {
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) dialog::backdrop {
   background:rgb(12 20 33 / 28%);
   -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
-  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) {
+  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) {
     --cg-app-material-fill:var(--cg-app-material-solid);
     --cg-app-surface-raised:var(--cg-app-material-solid) !important;
   }
-  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) :is(dialog,.browse-popup-surface,dialog::backdrop) {
+  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) :is(dialog,.browse-popup-surface,dialog::backdrop) {
     -webkit-backdrop-filter:none; backdrop-filter:none;
   }
 }
@@ -1414,13 +1414,13 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
   outline:2px solid var(--color-gold);
   outline-offset:2px;
 }
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) [data-messaging-dialog] .messaging-field {
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) [data-messaging-dialog] .messaging-field {
   background:color-mix(in srgb,var(--cg-app-material-solid) 75%,#18283f) !important;
   border-color:rgb(218 229 245 / 50%);
   box-shadow:inset 0 1px 3px rgb(12 20 33 / 12%);
 }
 @media (forced-colors:active) {
-  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]):is(:root,[data-cg-app-theme]) [data-messaging-dialog] .messaging-field {
+  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]):is(:root,[data-cg-app-theme]) [data-messaging-dialog] .messaging-field {
     background:Canvas !important;
     --color-text-primary:CanvasText;
     color:CanvasText;
@@ -1430,9 +1430,9 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
   }
 }
 
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) .text-red-400 { color:#ffc1c7; }
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) .text-red-400 { color:#ffc1c7; }
 @media (forced-colors:active) {
-  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) {
+  :is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) {
     --cg-app-material-fill:Canvas; --cg-app-material-highlight:none;
     --cg-app-material-shadow:none; --cg-app-material-solid:Canvas;
     color-scheme:light dark;
@@ -1453,7 +1453,7 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 }
 
 /* Irreversible Team confirmations must stay readable without backdrop filtering. */
-:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"]) dialog.team-delete-dialog {
+:is(html[data-cg-native-community-appearance="app"],html[data-cg-native-work-team-container="v1"],html[data-cg-native-work-browser-container="v1"]) dialog.team-delete-dialog {
   --cg-app-material-fill:var(--cg-app-material-solid);
 }
 
@@ -1561,4 +1561,7 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 
 /* Only the dedicated /work reader owns its surrounding native navigation. */
 html[data-cg-native-work-browser-container="v1"] { --site-header-height: 0px; --mobile-nav-height: 0px; --mobile-nav-clearance: 0px; }
-html[data-cg-native-work-browser-container="v1"], html[data-cg-native-work-browser-container="v1"] body { background: var(--color-bg-primary); background-image: none; }
+/* The transparent WKWebView sits on the native host’s selected canvas. */
+html[data-cg-native-work-browser-container="v1"],
+html[data-cg-native-work-browser-container="v1"] body,
+html[data-cg-native-work-browser-container="v1"] [data-native-work-browser-container="v1"] { background: transparent; background-image: none; }
