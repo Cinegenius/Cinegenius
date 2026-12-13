@@ -1,0 +1,15 @@
+# Native Work presentation — 13 December 2026
+
+The app-only Web counterpart is live at `8a44d00ceb8763f18423a18da44134bb6ffba79c`, deployment `dpl_22JmDLACcotBELw39yJfBuMBsgBC`, completed 15:05 Berlin. Exactly three presentation files were ported onto e122576b; all 23 newer filter-style lines remain. The validated native Work reader shares existing material tokens and transparent host-canvas roots, without redundant inner branding. Project names/headings and the normal website remain. No protocol, access, database or feature-flag change.
+
+Review found pale hint ink on the light drawing canvas (1.252:1). Final scoped rules preserve dark canvas ink (6.437:1) and pale outside ink (6.458:1 under increased contrast). Original negative evidence is preserved.
+
+Six actual React/AppChrome/local-SQL configurations at 320/393/1280px and four actual WorkspaceCanvas React map/retained-unrenderable-template configurations passed. Accounts/native marker are synthetic; no physical WK/iPhone claim. Design, ESLint and 17 catalogs passed. The local full Next/TypeScript build passed in363.004s with4047 inputs unchanged; handled missing local service-config prerender logs are retained. The normal guarded hosted full build separately passed in132.017s with4047 inputs and44 environment metadata records unchanged. No prebuilt/promote/env-run workaround. Fresh22 read-only HTTP checks and four anonymous Chromium configurations (393/1280px, both.co hosts) passed with no page/console errors or API writes. All four provider aliases point to the runtime; .de is metadata-only. Runtime14:05:04–14:05:45UTC returned zero errors; no lasting guarantee. No authenticated live Work save/device acceptance or new PostHog permission.
+
+## Native1.0(39) remains pending Xcode sign-in
+
+Native39 is signed and independently verified: direct project overview, preserved Files & Tools, guarded reader return, shared profile-photo state, /apps appearance and the existing Genie in a native header slot. Archive/verification/distribution export/verification passed; manifest63708ff596f1b56b5ad435b54e5bff56e20ea53fece7e44b0804f46e79d0f83e binds1750 inputs. Original formats/files and75 RoomScannerCore Swift sources remain; physical iPhone acceptance is open.
+
+One guarded upload invocation stopped before package transfer at Xcode account selection: no App Store Connect account available. Original archive, IPA, sources, failure and consumed intent remain. No Apple acknowledgement/processing or Build39 group availability was observed; the last actual list read showed38. The user was asked to sign in under Xcode > Settings > Apple Accounts. A separate reviewed one-shot recovery is prepared, unexecuted, and requires actual fresh account/team UI, Apple absent39 check and bound review. Do not reset the old intent or mark39 shipped. Only the existing three groups; no public App Store submission or installation.
+
+Receipt: /srv/cinegenius/handoffs/20261213-native-work-presentation/release39-web-r1/production/receipt.safe.json; SHA25673a694045d66e1cbc7416f3f61102faf271217b2f7ab23be2d3c6edf06837b3d. Documentation successor is Markdown only; no second deployment.

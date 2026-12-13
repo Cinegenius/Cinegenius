@@ -1029,3 +1029,8 @@ aufzuhalten. Modell und unabhängige Prüfung bleiben. Neue private Migration vo
 Livegang nötig; noch nicht aktiviert. Zehn neue lokale Batch-/Datenbankprüfungen
 bestanden; echte Erzeugung und Kostenmessung offen.
 [Bestand/Stile](profile-art-stock.md) · [Batch-Vertrag](profile-art-batch.md).
+
+
+## 13 December 2026 — Work presentation live; Build39 pending
+
+The validated Work reader now shares existing app materials and transparent host canvas without repeated inner branding; light drawing hints retain dark ink. Native1.0(39) with direct project entry, Files & Tools, guarded return/photo/Genie fixes is signed/verified but not confirmed in TestFlight: Xcode sign-in is required after a pre-transfer account-selection failure. Native files/formats and75 RoomScannerCore sources remain; physical device acceptance is open. [Evidence](test-reports/native-work-presentation-2026-12-13.md).

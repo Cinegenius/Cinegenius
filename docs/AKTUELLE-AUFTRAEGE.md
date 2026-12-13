@@ -724,3 +724,8 @@ Die folgende Liste erhält den damaligen Vorbereitungsstand. Veröffentlichung u
 - E-Mail: Postfachverbindung und Weiterleitungsadresse sind Fragen/Vorschlag, **noch nicht implementiert oder aktiviert**. TestFlight bleibt eigener offener Auftrag.
 
 Nachweise liegen im lokalen App-Auftrag unter `work/app-unified-followup-20261121`, `native-inbox-panel-20261121`, `native-work-smooth-handoff-20261121`, `native-plan-editor-catalog-20261121`, `native-palette-mauve-20261121` und `persistent-personal-genie-20261121`. Erst gemeinsame Quelle einfrieren, vollständig bauen, via GitHub Desktop veröffentlichen und anschließend frisch gesichert installieren; niemals Zwischenstand als bereits auf dem iPhone behaupten.
+
+
+## App screenshot fixes — 13 December 2026
+
+The native-only Web counterpart is live as8a44d00c; public filter changes remain. Native1.0(39) is signed/verified but Apple upload/processing/group availability remains pending Xcode sign-in. The first attempt failed before package transfer at account selection; evidence/intent preserved. No new groups, public App Store submission, migration or installation. [Evidence](test-reports/native-work-presentation-2026-12-13.md).

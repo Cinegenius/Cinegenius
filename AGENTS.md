@@ -1141,3 +1141,8 @@ Modell/Qualität und separate Bildprüfung bleiben erhalten; keine kostenpflicht
 Erzeugungswiederholung bei unklarem Ausgang. Profilabschluss darf nie auf neue
 Bildreserve warten. Geprüften Quellstand, Migration und tatsächliche Aktivierung
 getrennt nachweisen; siehe docs/profile-art-batch.md.
+
+
+## Native Work and Build39 state — 13 December 2026
+
+App-only material/transparency/brand fixes are live as8a44d00c; preserve current public filters and dark ink on the light drawing canvas. Native1.0(39) is signed/verified; TestFlight availability is not confirmed after a pre-transfer Xcode account-selection failure. Do not mark39 shipped or reset its consumed upload intent. Await actual Xcode account/team sign-in and the fresh bound recovery workflow; existing three tester groups only. See docs/test-reports/native-work-presentation-2026-12-13.md.

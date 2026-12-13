@@ -1004,3 +1004,8 @@ aufzuhalten. Modell und unabhängige Prüfung bleiben. Neue private Migration vo
 Livegang nötig; noch nicht aktiviert. Zehn neue lokale Batch-/Datenbankprüfungen
 bestanden; echte Erzeugung und Kostenmessung offen.
 [Bestand/Stile](profile-art-stock.md) · [Batch-Vertrag](profile-art-batch.md).
+
+
+## 13 December 2026 — native Work counterpart8a44d00c
+
+App-only materials/transparency/brand correction is live behind the validated native Work marker. Ordinary website and current Crew/Locations/Marketplace filters remain; no wire/database/permissions/flags changed. Full hosted Next/TypeScript,22 HTTP checks and four anonymous Chromium configurations passed. Native39 distribution is a separate pending Xcode-authentication step. [Evidence](test-reports/native-work-presentation-2026-12-13.md).
