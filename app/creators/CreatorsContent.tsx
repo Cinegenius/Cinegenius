@@ -2,6 +2,7 @@
 import { directoryLocationItems } from "@/lib/directory-location-items";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
+import CityPlaceFilter from "@/components/CityPlaceFilter";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
 import VerifiedBadge from "@/components/VerifiedBadge";
 
@@ -234,7 +235,7 @@ function CreatorsInner({
   const countryOptions = useMemo(() => placeOptions(allCreators, "country", locale), [allCreators, locale]);
   const regionOptions = useMemo(() => placeOptions(allCreators, "region", locale), [allCreators, locale]);
   const availableLanguages = useMemo(() => [...new Set(allCreators.flatMap(c => normalizeCrewLanguages(c.languages)))].sort((a,b) => crewLanguageLabel(a,locale).localeCompare(crewLanguageLabel(b,locale),locale)), [allCreators,locale]);
-  const placeLabels = useDiscoveryPlaceLabels(cityFilter || near?.id || "");
+  const placeLabels = useDiscoveryPlaceLabels(cityFilter || near?.id || "", true);
   const cityLabel = (value: string) => placeLabels("city", value, cityOptions.find(o => o.value === value)?.label ?? value);
   const countryLabel = (value: string) => value === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeLabels("country", value, countryOptions.find(o => o.value === value)?.label ?? value);
   const regionLabel = (value: string) => placeLabels("region", value, regionOptions.find(option => option.value === value)?.label ?? value);
@@ -515,7 +516,8 @@ function CreatorsInner({
       {near && <p className="site-container text-xs text-text-muted py-2">{uiText("Genie.radiusHint")}</p>}
       <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setViewMode(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
 
-      <MobileBrowseControls nativeCategory={{label:uiText("BrowseFilters.crew"),value:isProviderFilter(sidebarDept)?"":sidebarDept??"",options:activeDepts.map(dept => ({value:dept.id,label:getDeptLabel(dept,locale,animals,taxonomyText)})),onChange:value => {setSelectedRoles(new Set());chooseSidebarDept(value||null);}}} nativePlaceFilters={<NativeBrowsePlaceFilters area="crew" rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} onChange={value => {changePlaceFilters(value);setNear(null);}} radius={near ? {...near,city:near.id,km:near.radius} : null} onRadiusChange={value => {setNear(value ? {id:value.city,name:cityLabel(value.city),lat:value.lat,lng:value.lng,radius:value.km} : null); if(value)setCityFilter("");else if(near?.id)setCityFilter(near.id);}} />} nativeFilterArea="crew" placeFilters={<PlaceFilters rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={changePlaceFilters} />} nativeCategoryKind="departments"
+      <MobileBrowseControls primaryFilters={category => <CityPlaceFilter surface="directory" areas={["crew"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} label={cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "")} onChange={value => {changePlaceFilters(value);setCityText("");setNear(null);}} radiusKm={near?.radius ?? null} onRadiusChange={(km,city) => {setNear(km && city?.center ? {id:city.id,name:city.name,...city.center,radius:km} : null);if(city)setCityFilter(km ? "" : city.id);}}>{category}</CityPlaceFilter>}
+        nativeCategory={{label:uiText("BrowseFilters.crew"),value:isProviderFilter(sidebarDept)?"":sidebarDept??"",options:activeDepts.map(dept => ({value:dept.id,label:getDeptLabel(dept,locale,animals,taxonomyText)})),onChange:value => {setSelectedRoles(new Set());chooseSidebarDept(value||null);}}} nativePlaceFilters={<NativeBrowsePlaceFilters area="crew" rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} onChange={value => {changePlaceFilters(value);setNear(null);}} radius={near ? {...near,city:near.id,km:near.radius} : null} onRadiusChange={value => {setNear(value ? {id:value.city,name:cityLabel(value.city),lat:value.lat,lng:value.lng,radius:value.km} : null); if(value)setCityFilter("");else if(near?.id)setCityFilter(near.id);}} />} nativeFilterArea="crew" placeFilters={<PlaceFilters rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={changePlaceFilters} />} nativeCategoryKind="departments"
         query={query}
         onQueryChange={setQuery}
         searchPlaceholder={t("searchPlaceholder")}

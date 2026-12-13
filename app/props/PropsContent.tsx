@@ -1,6 +1,7 @@
 "use client";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import NativeMarketplaceFilterChoices from "@/components/app/NativeMarketplaceFilterChoices";
+import CityPlaceFilter from "@/components/CityPlaceFilter";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
 import { inBrowseRadius, matchesBrowsePlace } from "@/lib/browse-radius";
 import { useNativeBrowseRadius } from "@/lib/use-native-browse-radius";
@@ -118,8 +119,8 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   if (!initialParameters.get("dept") && !initialParameters.get("sub") && initialDepartment) initialParameters.set("dept", initialDepartment);
   const initial = readMarketplaceBrowseState(initialParameters);
   const [placeFilters, setPlaceFilters] = useViewState("props.placeFilters", () => ({ country: searchParams.get("country") ?? "", region: searchParams.get("region") ?? "", city: searchParams.get("city") ?? "" }));
-  const placeLabels = useDiscoveryPlaceLabels(placeFilters.city);
-  const [radius, setRadius] = useNativeBrowseRadius("props", placeFilters.city);
+  const placeLabels = useDiscoveryPlaceLabels(placeFilters.city, true);
+  const [radius, setRadius] = useNativeBrowseRadius("props", placeFilters.city, true);
   const [cityText, setCityText] = useViewState("props.cityText", () => searchParams.get("cityText")?.trim() ?? "");
   const [query, setQuery] = useViewState("marketplace.query", initial.query);
   const [department, setDepartment] = useViewState<string | null>("marketplace.selectedDept", initial.department);
@@ -145,7 +146,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     const next = marketplaceCategorySelection(nextDepartment, nextSubcategory ?? "");
     setDepartment(next.department); setSubcategory(next.subcategory);
   };
-  const updatePlaceFilters = (next: typeof placeFilters) => { setPlaceFilters(next); if (next.city) setCityText(""); };
+  const updatePlaceFilters = (next: typeof placeFilters) => { setRadius(null); setPlaceFilters(next); setCityText(""); };
   const activeDepartment = departments.find(row => row.id === selectedDept);
   const activeSubcategory = activeDepartment?.groups.find(row => row.id === selectedSub);
   const sortOptions = [{ value: "featured", label: geography.preferred ? uiText("BrowseGeography.recommended") : navigation("newest") }, { value: "price-asc", label: t("sortPriceAsc") }, { value: "price-desc", label: t("sortPriceDesc") }];
@@ -386,6 +387,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     setRadius(null); setPlaceFilters(EMPTY_PLACE_FILTERS); setCityText(""); changeCategory(null); setQuery(""); setCurrency(""); setSort("featured"); setOffer("alle");
   };
   const chips: BrowseChip[] = [
+    ...(radius ? [{id:"radius",label:uiText("locations.inRadius",{radius:radius.km}),onRemove:()=>setRadius(null)}] : []),
     ...(activeCurrency ? [{id:"currency",label:activeCurrency,onRemove:()=>{setCurrency("");setSort("featured");}}] : []),
     ...(activeDepartment ? [{ id: "category", label: activeDepartment.label, onRemove: () => changeCategory(null) }] : []),
     ...(activeSubcategory ? [{ id: "subcategory", label: activeSubcategory.label, onRemove: () => changeCategory(null) }] : []),
@@ -401,7 +403,8 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const renderProp = (row: Prop) => <PropCard key={row.id} p={row} ratingSpace={ratingSpace} list={viewMode !== "grid"} ratingData={liveRatings[row.id]} myRating={myRatings[row.id]} canRate={!!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)} onRate={star => handleRate(row.id, row.ownerId, star)} isFavorited={favorites.has(row.id)} onFavorite={isSignedIn ? event => { void handleFavorite(event, row.id); } : undefined} />;
   return <div className="min-h-screen mobile-bottom-nav-clear">
     <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setView(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
-      <MobileBrowseControls nativeCategoryPanel={<NativeMarketplaceFilterChoices options={departments.map(row => ({value:row.id,label:row.label}))} selected={selectedDept?[selectedDept]:[]} onChange={value => changeCategory(value===selectedDept?null:value)}>{categoryDetailField}</NativeMarketplaceFilterChoices>} nativeAdditionalFilters={<>{currencyField}{offerField}</>} nativePlaceFilters={<NativeBrowsePlaceFilters area="marketplace" rows={facetRows} value={placeFilters} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="marketplace" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as MarketplaceSort); }} categoryLabel={navigation("category")} allCategoryLabel={navigation("allCategories")} categories={departments.map(row => ({ value: row.id, label: row.label }))} categoryValue={selectedDept ?? ""} onCategoryChange={value => changeCategory(value || null)} categoryPlacement="filters" resultCount={!hasRemote || browseLoading || ((viewMode === "map" || radius) && !remote?.complete) ? null : resultCount} resultSummary={countNotice ?? (browseLoading ? navigation("loading") : t("results", { count: resultCount }))} viewControls={viewControls} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("clearAllFilters")} showResultsLabel={t("results", { count: resultCount })}>
+      <MobileBrowseControls primaryFilters={category => <CityPlaceFilter surface="directory" areas={["marketplace"]} layout="toolbar" value={placeFilters} label={placeFilters.city ? placeLabels("city",placeFilters.city,placeFilters.city) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCityText("");updatePlaceFilters(value);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
+        nativeCategoryPanel={<NativeMarketplaceFilterChoices options={departments.map(row => ({value:row.id,label:row.label}))} selected={selectedDept?[selectedDept]:[]} onChange={value => changeCategory(value===selectedDept?null:value)}>{categoryDetailField}</NativeMarketplaceFilterChoices>} nativeAdditionalFilters={<>{currencyField}{offerField}</>} nativePlaceFilters={<NativeBrowsePlaceFilters area="marketplace" rows={facetRows} value={placeFilters} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="marketplace" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as MarketplaceSort); }} categoryLabel={navigation("category")} allCategoryLabel={navigation("allCategories")} categories={departments.map(row => ({ value: row.id, label: row.label }))} categoryValue={selectedDept ?? ""} onCategoryChange={value => changeCategory(value || null)} categoryPlacement="filters" resultCount={!hasRemote || browseLoading || ((viewMode === "map" || radius) && !remote?.complete) ? null : resultCount} resultSummary={countNotice ?? (browseLoading ? navigation("loading") : t("results", { count: resultCount }))} viewControls={viewControls} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("clearAllFilters")} showResultsLabel={t("results", { count: resultCount })}>
       {currencyField}<PlaceFilters rows={facetRows} value={placeFilters} onChange={value => { geography.setEnabled(false); updatePlaceFilters(value); }} />{categoryDetailField}{offerField}
     </MobileBrowseControls>
 

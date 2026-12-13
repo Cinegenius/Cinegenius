@@ -38,6 +38,8 @@ type MobileBrowseControlsProps = {
   /** Same real place fields in a separate dropdown in native appearance. */
   placeFilters?: ReactNode;
   nativePlaceFilters?: ReactNode;
+  /** Visible place/category controls on the website; native keeps its existing toolbar. */
+  primaryFilters?: (category: ReactNode) => ReactNode;
   nativeAdditionalFilters?: ReactNode;
   nativeFilterArea?: "crew" | "marketplace" | "locations" | "companies" | "jobs" | "projects";
   nativeCategory?: { label: string; value: string; options: BrowseOption[]; onChange: (value: string) => void };
@@ -57,13 +59,14 @@ type MobileBrowseControlsProps = {
 export default function MobileBrowseControls({
   query, onQueryChange, searchPlaceholder, sortValue, sortOptions, onSortChange,
   categoryLabel, allCategoryLabel, categories, categoryValue, onCategoryChange, categoryPlacement = "filters",
-  resultSummary, resultCount, resultActions, viewControls, nativeViewControls, nativeQuickFilters, nativeCategoryKind = "category", placeFilters, nativePlaceFilters, nativeAdditionalFilters, nativeFilterArea, nativeCategory, nativeCategoryPanel, nativeMoreCategory, filterCount, chips = [], onReset, resetLabel, showResultsLabel, preference, onSearch, children,
+  resultSummary, resultCount, resultActions, viewControls, nativeViewControls, nativeQuickFilters, nativeCategoryKind = "category", placeFilters, nativePlaceFilters, primaryFilters, nativeAdditionalFilters, nativeFilterArea, nativeCategory, nativeCategoryPanel, nativeMoreCategory, filterCount, chips = [], onReset, resetLabel, showResultsLabel, preference, onSearch, children,
 }: MobileBrowseControlsProps) {
   const uiText = useTranslations();
   const nativeAppearance = useNativeAppAppearance();
 
   const [open, setOpen] = useState(false);
   const [placeResetEpoch,setPlaceResetEpoch]=useState(0);
+  const resetFilters = () => { setPlaceResetEpoch(epoch => epoch + 1); onReset(); };
   const [nativePanel, setNativePanel] = useState<"place" | "category" | "more" | null>(null);
   const placeTrigger = useRef<HTMLButtonElement>(null), categoryTrigger = useRef<HTMLButtonElement>(null);
   const nativeCategoryValue = nativeCategory?.value ?? categoryValue;
@@ -127,8 +130,14 @@ export default function MobileBrowseControls({
   }, [open, nativeAppearance]);
 
   return (
-    <section className="mobile-browse-controls" aria-label={uiText("Ui.text_18e437adcea246")}>
+    <section className={`mobile-browse-controls${primaryFilters && !nativeAppearance ? " mobile-browse-controls--primary" : ""}`} aria-label={uiText("Ui.text_18e437adcea246")}>
       <div className="site-container mobile-browse-controls__inner">
+        {!nativeAppearance && primaryFilters && <div className="mobile-browse-primary">
+          <Fragment key={placeResetEpoch}>{primaryFilters(<MobileFilterField label={categoryLabel}>
+            <MobileFilterSelect label={categoryLabel} value={categoryValue} onChange={onCategoryChange} options={categories} placeholder={allCategoryLabel} />
+          </MobileFilterField>)}</Fragment>
+        </div>}
+
         <label className={`mobile-browse-search${nativeAppearance ? " native-browse-search" : ""}`}>
           <Search size={18} aria-hidden="true" />
           <span className="sr-only">{searchPlaceholder}</span>
@@ -137,14 +146,15 @@ export default function MobileBrowseControls({
           {query && <button type="button" aria-label={uiText("locations.landingClear")} onClick={() => onQueryChange("")}><X size={17} /></button>}
         </label>
 
+
         {!nativeAppearance && <div className="mobile-browse-controls__row">
-          <button type="button" className="mobile-browse-action" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>{uiText.rich("Ui.text_91811d44ec1fe7", { part1: () => (<SlidersHorizontal size={16} />), part2: chunks => (<span>{chunks}</span>), value3: () => (filterCount > 0 && <span className="mobile-browse-count">{filterCount}</span>) })}</button>
+          <button type="button" className="mobile-browse-action" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>{primaryFilters ? <><SlidersHorizontal size={16} aria-hidden="true" /><span>{uiText("creators.moreFilters")}</span>{filterCount > 0 && <span className="mobile-browse-count">{filterCount}</span>}</> : uiText.rich("Ui.text_91811d44ec1fe7", { part1: () => (<SlidersHorizontal size={16} />), part2: chunks => (<span>{chunks}</span>), value3: () => (filterCount > 0 && <span className="mobile-browse-count">{filterCount}</span>) })}</button>
           <BrowseSelect label={uiText("creators.sort")} value={sortValue} options={sortOptions} onChange={onSortChange}
             icon={<ArrowUpDown size={15} />} className="flex-1" triggerClassName="mobile-browse-sort w-full text-left" />
           {preference}
         </div>}
 
-        {!nativeAppearance && categoryPlacement === "toolbar" && <label className="mobile-browse-category">
+        {!nativeAppearance && !primaryFilters && categoryPlacement === "toolbar" && <label className="mobile-browse-category">
           <span>{categoryLabel}</span>
           <MobileFilterSelect label={categoryLabel} value={categoryValue} onChange={onCategoryChange} options={categories} placeholder={allCategoryLabel} />
         </label>}
@@ -163,7 +173,7 @@ export default function MobileBrowseControls({
             : viewControls ? <div className="mobile-browse-summary-row">{resultActions ? <div className="mobile-browse-summary-with-actions"><BrowseResultCount count={resultCount} label={resultSummary} /><div className="mobile-browse-result-actions">{resultActions}</div></div> : <BrowseResultCount count={resultCount} label={resultSummary} />}{viewControls}</div> : <BrowseResultCount count={resultCount} label={resultSummary} />}
           {chips.length > 0 && (
             <div className="mobile-browse-chips" aria-label={uiText("Ui.text_75e581194056a5")}>
-              <button type="button" className="min-h-11 px-2 text-xs underline" onClick={onReset}>{resetLabel}</button>
+              <button type="button" className="min-h-11 px-2 text-xs underline" onClick={resetFilters}>{resetLabel}</button>
               {chips.slice(0, 3).map((chip) => (
                 <span key={chip.id} className="mobile-browse-chip">
                   <span className="truncate">{chip.label}</span>
@@ -234,9 +244,10 @@ export default function MobileBrowseControls({
               </label>}
               {placeFilters}
               {children}
+              {primaryFilters && !nativeAppearance && <p className="text-xs text-text-muted"><a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{uiText("Places.source")}</a>{" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{uiText("Places.sourceLicense")}</a>{" · "}{uiText("Places.sourceChanges")}</p>}
             </div>
             <footer className="mobile-filter-panel__footer">
-              <button type="button" className="mobile-filter-reset" onClick={onReset}>{resetLabel}</button>
+              <button type="button" className="mobile-filter-reset" onClick={resetFilters}>{resetLabel}</button>
               <button type="button" className="mobile-filter-apply" onClick={() => { setOpen(false); onSearch?.(); }}>{showResultsLabel}</button>
             </footer>
           </section>

@@ -326,6 +326,29 @@ body {
 /* Shared directory controls leave the cinematic page backdrop visible. */
 .mobile-browse-controls { border-bottom: 1px solid color-mix(in srgb, var(--color-border) 55%, transparent); background: transparent; }
 .mobile-browse-controls__inner { display: grid; gap: 10px; padding-block: 12px; }
+/* Direct place/category choices for Crew, Locations and Marketplace. */
+.mobile-browse-primary { grid-column: 1 / -1; min-width: 0; }
+.browse-primary-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; align-items: start; }
+.browse-primary-filters__city { min-width: 0; position: relative; }
+.browse-primary-filters__city > label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--color-text-muted); }
+.browse-primary-filters__city > [role="listbox"] { position: absolute; z-index: 35; inset-inline-start: 0; top: 70px; width: min(340px, calc(100vw - 40px)); box-shadow: 0 12px 28px #0005; }
+.browse-primary-filters__city > p { margin-top: 6px; }
+.browse-primary-filters__category { min-width: 0; }
+.browse-primary-filters__place { display: contents; }
+.browse-primary-filters .mobile-filter-field > label { display: block; color: var(--color-text-muted); font-size: 12px; font-weight: 600; }
+.mobile-browse-controls--primary .mobile-browse-controls__row { flex-wrap: wrap; }
+.mobile-browse-controls--primary .mobile-browse-sort { font-size: 13px; }
+@media (max-width: 479px) {
+  .browse-primary-filters__city, .browse-primary-filters__category { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) {
+  .browse-primary-filters { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .85fr); }
+}
+@media (min-width: 1280px) {
+  .mobile-browse-controls--primary .mobile-browse-primary { grid-row: 1; }
+  .mobile-browse-controls--primary .mobile-browse-search { grid-row: 2; }
+  .mobile-browse-controls--primary .mobile-browse-controls__row { grid-row: 2; }
+}
 .browse-preference { display: flex; flex: 0 0 auto; align-items: center; }
 .browse-preference-toggle { display: inline-flex; width: 44px; min-height: 44px; flex: 0 0 44px; align-items: center; justify-content: center; border-radius: 12px; color: var(--color-text-secondary); }
 .browse-preference-toggle[data-active="true"] { color: var(--color-gold); }
