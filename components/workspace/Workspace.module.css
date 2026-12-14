@@ -305,3 +305,6 @@
   .projectAdd>div { left:0; right:auto; }
   .projectAdd+.projectActions { margin-left:auto; }
 }
+:global(html[data-cg-native-work-browser-container="v1"]) .workspace :is(.toolCards p,.toolCards small,.appFunction,.projectAdd p) {
+  color:var(--color-text-muted);
+}
