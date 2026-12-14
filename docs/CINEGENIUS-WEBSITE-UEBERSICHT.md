@@ -1,3 +1,7 @@
+## Standortkorrektur · 14. Dezember 2026 · vorbereitet
+
+Crew erscheint nur am optional sichtbaren Hauptort auf Karten; weitere Orte bleiben im Profil und in der Ortssuche. Firmenfilialen behalten ihre eigenen Kartenwahlen. [Stand und Prüfgrenzen](test-reports/crew-primary-map-2026-12-14.md). Vollständiger Bau und Livegang noch offen.
+
 ## Vereinfachte Crew-/Location-/Marktplatzfilter · 13. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ als Runtime `5fdbe63c` / Deployment `dpl_AkKFRibTihx44dSxbPcTTVDBmXsY` um 13:35:50 UTC veröffentlicht. Stadt/Ort, Gewerk/Kategorie, Land und optionaler Umkreis direkt sichtbar; zusätzliche Optionen unter „Mehr Filter“. Crew bleibt zunächst weltweit gemischt. Native Leiste, Kundendaten, Rechte und bestehende Kataloge erhalten.

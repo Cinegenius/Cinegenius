@@ -15486,7 +15486,7 @@
   "ProfileLocations": {
     "title": "Locaties",
     "companyHint": "Je bedrijf verschijnt één keer in de lijst. Extra vestigingen en werkgebieden zijn via de plaatsfilters te vinden.",
-    "personHint": "Voeg andere vaste locaties of werkplaatsen toe. Je privacyinstellingen gelden voor alle locaties.",
+    "personHint": "Alleen je hoofdlocatie verschijnt op de kaart. Andere locaties en werkgebieden blijven op je profiel staan en zijn via zoeken op locatie te vinden. Je privacyinstellingen blijven gelden.",
     "primaryLabel": "Naam van de hoofdlocatie (optioneel)",
     "primaryMap": "Hoofdlocatie op de kaart tonen",
     "number": "Extra locatie {number}",
@@ -15502,7 +15502,7 @@
     "remove": "Locatie {number} verwijderen",
     "removeShort": "Verwijderen",
     "add": "Locatie toevoegen",
-    "mapHint": "De kaart toont stads- en dorpscentra, nooit privéadressen. Nieuwe extra locaties zijn aanvankelijk verborgen op de kaart.",
+    "mapHint": "De kaart toont stads- en dorpscentra, geen privéadressen.",
     "primary": "Hoofdlocatie",
     "invalid": "Controleer de extra locaties: vul plaats en land in, bevestig de juiste plaatsen en verwijder dubbele vermeldingen."
   },

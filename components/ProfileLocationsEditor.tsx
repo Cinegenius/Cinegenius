@@ -34,7 +34,7 @@ export default function ProfileLocationsEditor({ value, onChange, primary, onPri
         <input value={item.label} maxLength={100} onChange={event => update(index, { label: event.target.value })} className="mt-1 min-h-11 w-full rounded-lg border border-border bg-bg-primary px-3 text-text-primary" />
       </label>}
       <PlaceField id={`${base}-${item.id}-place`} personal value={item.location} selectedCityId={item.selectedCityId} onChange={(location, selectedCityId) => update(index, { location, selectedCityId: selectedCityId ?? "" })} required />
-      {item.kind === "work_area" ? <p className="text-sm text-text-muted">{t("areaHint")}</p> : <>
+      {item.kind === "work_area" ? <p className="text-sm text-text-muted">{t("areaHint")}</p> : company && <>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-primary"><input type="checkbox" checked={item.mapVisible} onChange={event => update(index, { mapVisible: event.target.checked })} className="size-5 shrink-0 accent-gold" />{t("showMap")}</label>
         {item.mapVisible && !item.selectedCityId && <p role="status" className="text-sm text-text-muted">{t("confirmPlace")}</p>}
       </>}

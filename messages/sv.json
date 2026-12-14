@@ -15486,7 +15486,7 @@
   "ProfileLocations": {
     "title": "Platser",
     "companyHint": "Ditt företag visas en gång i katalogen. Fler filialer och arbetsområden kan hittas med platsfiltren.",
-    "personHint": "Lägg till fler fasta baser eller platser där du arbetar. Dina sekretessinställningar gäller alla platser.",
+    "personHint": "Endast din huvudort visas på kartan. Övriga orter och arbetsområden finns kvar i din profil och kan hittas via platssökningen. Dina integritetsinställningar gäller fortfarande.",
     "primaryLabel": "Huvudplatsens namn (valfritt)",
     "primaryMap": "Visa huvudplatsen på kartan",
     "number": "Ytterligare plats {number}",
@@ -15502,7 +15502,7 @@
     "remove": "Ta bort plats {number}",
     "removeShort": "Ta bort",
     "add": "Lägg till plats",
-    "mapHint": "Kartan visar orternas centrum, aldrig privata adresser. Nya extra platser är till en början dolda på kartan.",
+    "mapHint": "Kartan visar stads- och ortscentrum, inte privata adresser.",
     "primary": "Huvudplats",
     "invalid": "Kontrollera de extra platserna: ange ort och land, bekräfta platserna och ta bort dubbletter."
   },

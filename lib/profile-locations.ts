@@ -19,7 +19,7 @@ export function readLocationSettings(value: unknown): LocationSettings {
       && typeof item.id === "string" && typeof item.location === "string" && ["base", "branch", "work_area"].includes(item.kind)).slice(0, MAX_EXTRA_LOCATIONS).map(item => ({
       id: item.id.slice(0, 64), label: typeof item.label === "string" ? item.label.slice(0, 100) : "", kind: item.kind,
       location: item.location.slice(0, 300), selectedCityId: typeof item.selectedCityId === "string" ? item.selectedCityId.slice(0, 100) : "",
-      mapVisible: item.kind !== "work_area" && item.mapVisible === true,
+      mapVisible: item.kind === "branch" && item.mapVisible === true,
     })),
   };
 }
@@ -35,15 +35,17 @@ export function discoveryLocations(row: object): Record<string, unknown>[] {
   return [record, ...additional];
 }
 export function mappedLocations(row: object) {
-  return discoveryLocations(row).filter(place => place.map_visible !== false && place.kind !== "work_area");
+  return discoveryLocations(row).filter((place, index) => index === 0
+    ? place.map_visible !== false
+    : place.kind === "branch" && place.map_visible === true);
 }
 export function swapPrimaryLocation(settings: LocationSettings, index: number, primary: { location: string; selectedCityId: string }, company: boolean) {
   const selected = settings.additional[index];
   if (!selected || selected.kind === "work_area") return null;
   return { primary: { location: selected.location, selectedCityId: selected.selectedCityId }, settings: {
-    ...settings, primary: { label: selected.label, mapVisible: selected.mapVisible }, additional: settings.additional.map((item, i) => i === index ? {
+    ...settings, primary: { label: selected.label, mapVisible: company ? selected.mapVisible : settings.primary.mapVisible }, additional: settings.additional.map((item, i) => i === index ? {
       ...item, label: settings.primary.label, kind: company ? "branch" as const : "base" as const,
-      ...primary, mapVisible: settings.primary.mapVisible,
+      ...primary, mapVisible: company && settings.primary.mapVisible,
     } : item),
   } };
 }

@@ -6,7 +6,7 @@ import { hasCoordinates, inMapBounds, type MapBounds } from "./location-map";
 export function directoryLocationItems(item: DirectoryMapItem, row: object, locale: string, acceptsPlace?: (place: object) => boolean): DirectoryMapItem[] {
   const record = row as Record<string, unknown>;
   const first = { ...item, entityId: item.id };
-  const items = [(!acceptsPlace || acceptsPlace(row)) ? first : {...first, lat: null, lng: null}, ...discoveryLocations(record).slice(1).filter(place => place.map_visible === true && place.kind !== "work_area" && (!acceptsPlace || acceptsPlace(place))).map(place => ({
+  const items = [(!acceptsPlace || acceptsPlace(row)) ? first : {...first, lat: null, lng: null}, ...discoveryLocations(record).slice(1).filter(place => place.map_visible === true && place.kind === "branch" && (!acceptsPlace || acceptsPlace(place))).map(place => ({
     ...item, entityId: item.id, id: `${item.id}:place:${String(place.id)}`,
     title: place.label ? `${item.title} · ${String(place.label)}` : item.title,
     city: placeDisplay(place, String(place.location ?? place.city ?? ""), locale),

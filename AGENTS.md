@@ -1,3 +1,7 @@
+## Crew-Karte nur am Hauptstandort · 14. Dezember 2026 · vorbereitet
+
+Markus verlangt genau einen optionalen Kartenpunkt je Crew-Mitglied am Hauptort. Zusätzliche Städte bleiben Profil-/Suchangaben; Firmenfilialen bleiben getrennt mappbar. Alte zusätzliche Crew-Kartenwahlen werden in der gemeinsamen Projektion unterdrückt, ohne Kundendaten zu löschen. Hauptortwechsel erhält die primäre Sichtbarkeitswahl. 121 Fachfälle,21 Chromium-Konfigurationen/17 Sprachen,22 Designfälle und ESLint bestanden; volle Bau-/Liveprüfung noch offen. Lokale externe Kartenkacheln nicht geladen, sichtbare Kartenabnahme deshalb separat; Editor-/Eintragsprüfungen bestanden. [Prüfbericht](docs/test-reports/crew-primary-map-2026-12-14.md).
+
 ## Location-Fotos mit ausdrücklicher Freigabe · 14. Dezember 2026 · veröffentlicht
 
 Nach Markus’ Liveauftrag und freier Wahl ausdrücklich auch für Wohnungen/Häuser als Runtime `956f2de7` / Deployment `dpl_BKhQFqpe2AXRyJeqNUjvn58ENZc6` um 12:49:03 UTC veröffentlicht. Reguläre Location-Formulare mit öffentlicher/geschützter Wahl je Zusatzbild, separate weichgezeichnete Vorschauen, Originale erst nach konkreter Anfrage und Anbieterfreigabe, Widerruf und kontogebundene Entwürfe. Bestehende Fotos unverändert, keine automatische Kategorieumstellung, keine Kundenmail.

@@ -15486,7 +15486,7 @@
   "ProfileLocations": {
     "title": "Ubicaciones",
     "companyHint": "Tu empresa aparece una sola vez en el directorio. Las demás sucursales y zonas de trabajo se encuentran con los filtros de lugar.",
-    "personHint": "Añade otras sedes habituales o lugares donde trabajas. Tu configuración de privacidad se aplica a todos los lugares.",
+    "personHint": "Solo tu ubicación principal aparece en el mapa. Las ubicaciones adicionales y zonas de trabajo siguen en tu perfil y se pueden encontrar mediante la búsqueda por lugar. Se mantienen tus ajustes de privacidad.",
     "primaryLabel": "Nombre de la sede principal (opcional)",
     "primaryMap": "Mostrar la sede principal en el mapa",
     "number": "Ubicación adicional {number}",
@@ -15502,7 +15502,7 @@
     "remove": "Eliminar ubicación {number}",
     "removeShort": "Eliminar",
     "add": "Añadir ubicación",
-    "mapHint": "El mapa muestra centros de ciudades o pueblos, nunca domicilios privados. Las nuevas ubicaciones adicionales están ocultas en el mapa inicialmente.",
+    "mapHint": "El mapa muestra centros de ciudades o localidades, no direcciones privadas.",
     "primary": "Sede principal",
     "invalid": "Revisa las ubicaciones adicionales: indica ciudad y país, confirma los lugares y elimina los duplicados."
   },
