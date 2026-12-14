@@ -15488,7 +15488,7 @@
   "ProfileLocations": {
     "title": "Implantations",
     "companyHint": "Votre entreprise apparaît une seule fois dans l’annuaire. Les autres établissements et zones de travail sont accessibles par les filtres de lieu.",
-    "personHint": "Ajoutez d’autres bases fixes ou lieux de travail. Vos paramètres de confidentialité s’appliquent à tous les lieux.",
+    "personHint": "Seul votre lieu principal apparaît sur la carte. Vos autres lieux et zones de travail restent sur votre profil et accessibles par la recherche géographique. Vos paramètres de confidentialité restent applicables.",
     "primaryLabel": "Nom du site principal (facultatif)",
     "primaryMap": "Afficher le site principal sur la carte",
     "number": "Lieu supplémentaire {number}",
@@ -15504,7 +15504,7 @@
     "remove": "Supprimer le lieu {number}",
     "removeShort": "Supprimer",
     "add": "Ajouter un lieu",
-    "mapHint": "La carte indique les centres des localités, jamais les adresses privées. Les nouveaux lieux supplémentaires sont initialement masqués sur la carte.",
+    "mapHint": "La carte indique les centres des villes ou communes, pas les adresses privées.",
     "primary": "Site principal",
     "invalid": "Vérifiez les lieux supplémentaires : indiquez la ville et le pays, confirmez les lieux et supprimez les doublons."
   },

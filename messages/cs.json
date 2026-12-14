@@ -15488,7 +15488,7 @@
   "ProfileLocations": {
     "title": "Lokality",
     "companyHint": "Vaše firma se v seznamu zobrazí jednou. Další pobočky a pracovní oblasti lze najít pomocí filtrů místa.",
-    "personHint": "Přidejte další stálé základny nebo místa, kde pracujete. Nastavení soukromí platí pro všechna místa.",
+    "personHint": "Na mapě se zobrazuje pouze vaše hlavní místo. Další místa a oblasti působení zůstávají v profilu a lze je najít vyhledáváním podle místa. Vaše nastavení soukromí nadále platí.",
     "primaryLabel": "Název hlavního sídla (volitelné)",
     "primaryMap": "Zobrazit hlavní sídlo na mapě",
     "number": "Další místo {number}",
@@ -15504,7 +15504,7 @@
     "remove": "Odebrat místo {number}",
     "removeShort": "Odebrat",
     "add": "Přidat místo",
-    "mapHint": "Mapa zobrazuje centra měst a obcí, nikdy soukromé adresy. Nová další místa jsou na mapě zpočátku skrytá.",
+    "mapHint": "Mapa zobrazuje středy měst a obcí, nikoli soukromé adresy.",
     "primary": "Hlavní sídlo",
     "invalid": "Zkontrolujte další místa: zadejte město a zemi, potvrďte místa a odstraňte duplicity."
   },

@@ -15488,7 +15488,7 @@
   "ProfileLocations": {
     "title": "Locations",
     "companyHint": "Your company appears once in the directory. Additional branches and work areas can be found through place filters.",
-    "personHint": "Add other permanent bases or places where you work. Your privacy settings apply to every location.",
+    "personHint": "Only your primary location appears on the map. Additional locations and work areas remain on your profile and can be found through location search. Your privacy settings still apply.",
     "primaryLabel": "Main location name (optional)",
     "primaryMap": "Show main location on the map",
     "number": "Additional location {number}",
@@ -15504,7 +15504,7 @@
     "remove": "Remove location {number}",
     "removeShort": "Remove",
     "add": "Add location",
-    "mapHint": "The map shows city/town centres, never private addresses. New additional locations are initially hidden from the map.",
+    "mapHint": "The map shows city or town centres, not private addresses.",
     "primary": "Main location",
     "invalid": "Please check the additional locations: enter a city and country, confirm matching places and remove duplicates."
   },

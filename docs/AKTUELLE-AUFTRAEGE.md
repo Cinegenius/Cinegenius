@@ -1,3 +1,9 @@
+## Crew-Kartenpunkt und Location-Bildfreigabe · 14. Dezember 2026 · veröffentlicht
+
+Crew-Korrektur `e8b593e8`: genau ein optionaler Hauptstandort auf der Karte, Zusatzorte im Profil, Firmenfilialen erhalten. Vollständige Bauten und Live-Nachlese bestanden; [Prüfbericht](test-reports/crew-primary-map-2026-12-14.md). Vorherige Location-Bildfreigabe `956f2de7` ebenfalls veröffentlicht, ohne automatische Änderung bestehender Fotos; [Prüfbericht](test-reports/location-photo-privacy-2026-12-14.md).
+
+Separater Work40-Kandidat war mit Location integriert und vollständig lokal gebaut (`98fdcc28`,359,399s). Jetzt isolierte Folgeintegration auf tatsächlichen Hauptstand `c3f15061` einschließlich Crew-Korrektur; neuer vollständiger Gesamtbau erforderlich und noch offen. Main/Produktion bleiben bis zur tatsächlich signierten/exportierten nativen Bereitschaft unverändert. Native Fertigstellung und spätere Work-Veröffentlichung liegen in der abgestimmten APP-Fortsetzung.
+
 ## Vereinfachte Crew-/Location-/Marktplatzfilter · 13. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ als Runtime `5fdbe63c` / Deployment `dpl_AkKFRibTihx44dSxbPcTTVDBmXsY` um 13:35:50 UTC veröffentlicht. Stadt/Ort, Gewerk/Kategorie, Land und optionaler Umkreis direkt sichtbar; zusätzliche Optionen unter „Mehr Filter“. Crew bleibt zunächst weltweit gemischt. Native Leiste, Kundendaten, Rechte und bestehende Kataloge erhalten.

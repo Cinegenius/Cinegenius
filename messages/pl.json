@@ -15488,7 +15488,7 @@
   "ProfileLocations": {
     "title": "Lokalizacje",
     "companyHint": "Twoja firma pojawia się w katalogu raz. Dodatkowe oddziały i obszary pracy można znaleźć przez filtry miejsc.",
-    "personHint": "Dodaj inne stałe bazy lub miejsca pracy. Ustawienia prywatności dotyczą wszystkich miejsc.",
+    "personHint": "Na mapie pojawia się tylko Twoja główna lokalizacja. Pozostałe lokalizacje i obszary pracy pozostają w profilu i można je znaleźć przez wyszukiwanie miejsc. Ustawienia prywatności nadal obowiązują.",
     "primaryLabel": "Nazwa głównej siedziby (opcjonalnie)",
     "primaryMap": "Pokaż główną siedzibę na mapie",
     "number": "Dodatkowa lokalizacja {number}",
@@ -15504,7 +15504,7 @@
     "remove": "Usuń lokalizację {number}",
     "removeShort": "Usuń",
     "add": "Dodaj lokalizację",
-    "mapHint": "Mapa pokazuje centra miejscowości, nigdy prywatne adresy. Nowe dodatkowe lokalizacje są początkowo ukryte na mapie.",
+    "mapHint": "Mapa pokazuje centra miast i miejscowości, a nie prywatne adresy.",
     "primary": "Główna siedziba",
     "invalid": "Sprawdź dodatkowe lokalizacje: podaj miejscowość i kraj, potwierdź miejsca i usuń duplikaty."
   },

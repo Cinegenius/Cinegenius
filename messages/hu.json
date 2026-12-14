@@ -15488,7 +15488,7 @@
   "ProfileLocations": {
     "title": "Helyszínek",
     "companyHint": "Cége egyszer jelenik meg a listában. A további fióktelepek és munkavégzési területek helyszűrőkkel kereshetők.",
-    "personHint": "Adjon meg további állandó bázisokat vagy munkavégzési helyeket. Adatvédelmi beállításai minden helyre érvényesek.",
+    "personHint": "A térképen csak a fő helyszíned jelenik meg. A további helyszínek és munkaterületek a profilodon és a hely szerinti keresésben továbbra is megtalálhatók. Az adatvédelmi beállításaid továbbra is érvényesek.",
     "primaryLabel": "Fő telephely neve (nem kötelező)",
     "primaryMap": "Fő telephely megjelenítése a térképen",
     "number": "További hely {number}",
@@ -15504,7 +15504,7 @@
     "remove": "{number}. hely eltávolítása",
     "removeShort": "Eltávolítás",
     "add": "Hely hozzáadása",
-    "mapHint": "A térkép településközpontokat mutat, nem magáncímeket. Az új további helyek kezdetben rejtve maradnak a térképen.",
+    "mapHint": "A térkép város- és településközpontokat mutat, nem magáncímeket.",
     "primary": "Fő telephely",
     "invalid": "Ellenőrizze a további helyeket: adja meg a várost és az országot, erősítse meg a helyeket, és törölje az ismétlődéseket."
   },

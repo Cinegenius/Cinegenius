@@ -27,7 +27,7 @@ export function normalizeLocationSettings(value: unknown, company = false): Loca
     if (places.has(key)) return null;
     ids.add(item.id); places.add(key);
     additional.push({ id: item.id, label: item.label.trim(), kind: item.kind as ExtraLocation["kind"], location: fields.location,
-      selectedCityId: fields.place_city_id ?? "", mapVisible: item.mapVisible });
+      selectedCityId: fields.place_city_id ?? "", mapVisible: company && item.mapVisible });
   }
   return { version: 1, primary: { label: primary.label.trim(), mapVisible: primary.mapVisible }, additional };
 }
@@ -40,7 +40,8 @@ export function publicLocationFields(row: object, locale = "de", company = false
   const primaryVisible = record.map_visible !== false && !!settings?.primary.mapVisible;
   const additional_locations = (settings?.additional ?? []).map(item => {
     const fields = profilePlaceWriteFields(item.location, item.selectedCityId || undefined)!;
-    const map_visible = record.map_visible !== false && item.mapVisible && item.kind !== "work_area";
+    // Personal secondary towns remain searchable, but never create extra Crew pins.
+    const map_visible = company && record.map_visible !== false && item.mapVisible && item.kind === "branch";
     return { id: item.id, label: item.label, kind: item.kind, location: fields.location, city: fields.place_city_name,
       ...placeReadFields(fields.location, fields, locale), map_visible, ...publicMapPoint({ ...fields, map_visible }) };
   });

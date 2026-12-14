@@ -15488,7 +15488,7 @@
   "ProfileLocations": {
     "title": "Sedi",
     "companyHint": "La tua azienda appare una sola volta nella directory. Filiali e zone di lavoro aggiuntive si trovano con i filtri geografici.",
-    "personHint": "Aggiungi altre basi fisse o luoghi in cui lavori. Le tue impostazioni di privacy si applicano a tutte le sedi.",
+    "personHint": "Sulla mappa appare solo la tua sede principale. Le altre sedi e aree di lavoro restano nel profilo e sono reperibili tramite la ricerca per luogo. Le tue impostazioni di privacy restano valide.",
     "primaryLabel": "Nome della sede principale (facoltativo)",
     "primaryMap": "Mostra la sede principale sulla mappa",
     "number": "Sede aggiuntiva {number}",
@@ -15504,7 +15504,7 @@
     "remove": "Rimuovi sede {number}",
     "removeShort": "Rimuovi",
     "add": "Aggiungi sede",
-    "mapHint": "La mappa mostra i centri delle località, mai indirizzi privati. Le nuove sedi aggiuntive sono inizialmente nascoste sulla mappa.",
+    "mapHint": "La mappa mostra i centri delle città o dei paesi, non indirizzi privati.",
     "primary": "Sede principale",
     "invalid": "Controlla le sedi aggiuntive: indica città e paese, conferma i luoghi ed elimina i duplicati."
   },

@@ -15488,7 +15488,7 @@
   "ProfileLocations": {
     "title": "Standorte",
     "companyHint": "Dein Firmenprofil bleibt einmal in der Übersicht. Weitere Filialen und Einsatzorte sind über die Ortssuche auffindbar.",
-    "personHint": "Ergänze weitere feste Standorte oder Orte, an denen du arbeitest. Deine Privatsphäre-Einstellungen gelten für alle Orte.",
+    "personHint": "Auf der Karte erscheint nur dein Hauptstandort. Weitere Standorte und Einsatzorte bleiben in deinem Profil und über die Ortssuche auffindbar. Deine Privatsphäre-Einstellungen gelten weiterhin.",
     "primaryLabel": "Name des Hauptstandorts (optional)",
     "primaryMap": "Hauptstandort auf der Karte anzeigen",
     "number": "Weiterer Ort {number}",
@@ -15504,7 +15504,7 @@
     "remove": "Ort {number} entfernen",
     "removeShort": "Entfernen",
     "add": "Standort hinzufügen",
-    "mapHint": "Die Karte zeigt Stadt-/Ortsmittelpunkte, keine privaten Anschriften. Neue zusätzliche Standorte sind zunächst nicht auf der Karte sichtbar.",
+    "mapHint": "Die Karte zeigt Stadt-/Ortsmittelpunkte, keine privaten Anschriften.",
     "primary": "Hauptstandort",
     "invalid": "Bitte prüfe die zusätzlichen Orte: Stadt und Land angeben, passende Orte bestätigen und doppelte Einträge entfernen."
   },
