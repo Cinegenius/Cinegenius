@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "プロジェクト承認済み",
     "projectReviewChanges": "プロジェクトの修正依頼",
     "projectReviewRemoved": "プロジェクト削除済み",
-    "projectReviewTitle": "プロジェクト: {title}"
+    "projectReviewTitle": "プロジェクト: {title}",
+    "locationPhotosRequest": "ロケ地写真の新しいリクエスト",
+    "locationPhotosApproved": "ロケ地写真へのアクセスが承認されました",
+    "locationPhotosRejected": "写真のリクエストは却下されました",
+    "locationPhotosRevoked": "写真へのアクセスが取り消されました"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}、{value2}拠点。CineGeniusで今すぐお問い合わせください。",
@@ -16365,5 +16369,39 @@
     "collapse": "拡大表示を閉じる",
     "entries": "{count} 件",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "住宅やアパートを含むすべてのロケ地で選択できます。メイン写真は公開され、その他の写真は公開または承認制に設定できます。保護された写真はぼかしたプレビューで表示されます。",
+    "visibility": "公開範囲",
+    "photoChoice": "写真 {number} の公開範囲",
+    "mainPublic": "メイン写真 · 公開",
+    "public": "公開",
+    "private": "承認後のみ",
+    "reupload": "保護を設定する前に、この写真を再アップロードしてください。",
+    "unavailable": "写真のアクセス権を読み込めないか保存できませんでした。再試行してください。",
+    "invalid": "リクエストを10～1500文字で説明してください。",
+    "profileRequired": "先にプロフィールに名前を入力してください。",
+    "conflict": "状態が変わりました。アクセス権を更新してください。",
+    "tryLater": "再リクエストまで1日お待ちください。",
+    "request": "写真をリクエスト",
+    "manage": "写真のアクセス管理",
+    "heading": "追加写真はリクエスト制",
+    "refresh": "更新",
+    "visitorHelp": "ぼかしたプレビューで雰囲気を確認できます。オリジナルを見るには、提供者に具体的なリクエストを送ってください。",
+    "signIn": "ログインして写真をリクエスト",
+    "ownerHelp": "リクエストごとに判断できます。承認は現在保護されている写真に適用され、取り消せます。ダウンロード済みの画像は回収できません。",
+    "noRequests": "リクエストはまだありません。",
+    "pending": "送信済み · 承認待ち",
+    "approved": "写真へのアクセスが承認されました",
+    "rejected": "リクエストは却下されました",
+    "revoked": "アクセスが取り消されました",
+    "expired": "写真または提供者が変更されました · 再リクエスト",
+    "approve": "承認",
+    "reject": "却下",
+    "revoke": "アクセスを取り消す",
+    "context": "プロジェクトについて",
+    "contextHint": "例：映像プロジェクト、予定日、ロケ地の利用目的。",
+    "shareNotice": "プロフィール名とリクエストは提供者に表示されます。送信しても公開はされず、すぐにアクセス権が得られるわけではありません。",
+    "send": "リクエストを送信"
   }
 }

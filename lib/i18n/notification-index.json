@@ -624,5 +624,37 @@
     ],
     "legacy": "Projekt: {title}",
     "template": "Projekt: {title}"
+  },
+  "locationPhotosRequest": {
+    "field": "title",
+    "types": [
+      "location_photos"
+    ],
+    "legacy": "Neue Anfrage für Location-Bilder",
+    "template": "Neue Anfrage für Location-Bilder"
+  },
+  "locationPhotosApproved": {
+    "field": "title",
+    "types": [
+      "location_photos"
+    ],
+    "legacy": "Location-Bilder freigegeben",
+    "template": "Location-Bilder freigegeben"
+  },
+  "locationPhotosRejected": {
+    "field": "title",
+    "types": [
+      "location_photos"
+    ],
+    "legacy": "Anfrage für Location-Bilder abgelehnt",
+    "template": "Anfrage für Location-Bilder abgelehnt"
+  },
+  "locationPhotosRevoked": {
+    "field": "title",
+    "types": [
+      "location_photos"
+    ],
+    "legacy": "Freigabe für Location-Bilder widerrufen",
+    "template": "Freigabe für Location-Bilder widerrufen"
   }
 }

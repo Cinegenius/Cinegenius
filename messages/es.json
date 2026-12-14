@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Proyecto aprobado",
     "projectReviewChanges": "Se requieren cambios en el proyecto",
     "projectReviewRemoved": "Proyecto eliminado",
-    "projectReviewTitle": "Proyecto: {title}"
+    "projectReviewTitle": "Proyecto: {title}",
+    "locationPhotosRequest": "Nueva solicitud de fotos de la localización",
+    "locationPhotosApproved": "Fotos de la localización autorizadas",
+    "locationPhotosRejected": "Solicitud de fotos rechazada",
+    "locationPhotosRevoked": "Acceso a fotos retirado"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, en {value2}. Envía una consulta en CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Cerrar vista ampliada",
     "entries": "{count} entradas",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Tú decides para cada localización, incluidas casas y pisos: la foto principal es pública. Las demás pueden ser públicas o requerir autorización. Las fotos protegidas aparecen como vistas previas difuminadas.",
+    "visibility": "Visibilidad",
+    "photoChoice": "Visibilidad de la foto {number}",
+    "mainPublic": "Foto principal · pública",
+    "public": "Pública",
+    "private": "Requiere autorización",
+    "reupload": "Vuelve a subir esta foto antes de protegerla.",
+    "unavailable": "No se pudieron cargar o guardar los permisos. Inténtalo de nuevo.",
+    "invalid": "Describe tu solicitud con entre 10 y 1500 caracteres.",
+    "profileRequired": "Añade primero tu nombre al perfil.",
+    "conflict": "El estado ha cambiado. Actualiza los permisos.",
+    "tryLater": "Espera un día antes de volver a solicitarlo.",
+    "request": "Solicitar fotos",
+    "manage": "Gestionar acceso a fotos",
+    "heading": "Más fotos previa solicitud",
+    "refresh": "Actualizar",
+    "visitorHelp": "Las vistas previas difuminadas dan una primera impresión. Envía una solicitud concreta al proveedor para ver los originales.",
+    "signIn": "Iniciar sesión y solicitar fotos",
+    "ownerHelp": "Tú decides sobre cada solicitud. La autorización cubre las fotos protegidas actuales y se puede retirar. Las imágenes ya descargadas no se pueden recuperar.",
+    "noRequests": "Todavía no hay solicitudes.",
+    "pending": "Solicitud enviada · pendiente",
+    "approved": "Fotos autorizadas",
+    "rejected": "Solicitud rechazada",
+    "revoked": "Acceso retirado",
+    "expired": "Fotos o proveedor modificados · solicitar de nuevo",
+    "approve": "Autorizar",
+    "reject": "Rechazar",
+    "revoke": "Retirar acceso",
+    "context": "Tu proyecto",
+    "contextHint": "Por ejemplo: proyecto de cine, fechas previstas y uso de la localización.",
+    "shareNotice": "El proveedor verá tu nombre de perfil y esta solicitud. La solicitud no publica nada ni concede acceso todavía.",
+    "send": "Enviar solicitud"
   }
 }

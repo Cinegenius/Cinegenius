@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Projekt freigegeben",
     "projectReviewChanges": "Projekt: Änderung nötig",
     "projectReviewRemoved": "Projekt entfernt",
-    "projectReviewTitle": "Projekt: {title}"
+    "projectReviewTitle": "Projekt: {title}",
+    "locationPhotosRequest": "Neue Anfrage für Location-Bilder",
+    "locationPhotosApproved": "Location-Bilder freigegeben",
+    "locationPhotosRejected": "Anfrage für Location-Bilder abgelehnt",
+    "locationPhotosRevoked": "Freigabe für Location-Bilder widerrufen"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} ist {value1} aus {value2}. Jetzt auf CineGenius anfragen.",
@@ -16365,5 +16369,39 @@
     "collapse": "Großansicht schließen",
     "entries": "{count} Einträge",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Du entscheidest bei jeder Location, auch bei Wohnungen und Häusern: Das Hauptbild ist öffentlich. Weitere Fotos kannst du öffentlich zeigen oder nur nach Freigabe öffnen. Geschützte Bilder erscheinen als unscharfe Vorschau.",
+    "visibility": "Sichtbarkeit",
+    "photoChoice": "Sichtbarkeit von Foto {number}",
+    "mainPublic": "Hauptbild · öffentlich",
+    "public": "Öffentlich",
+    "private": "Nur nach Freigabe",
+    "reupload": "Bitte lade dieses Foto neu hoch, bevor du es schützt.",
+    "unavailable": "Die Bildfreigaben konnten nicht geladen oder gespeichert werden. Bitte erneut versuchen.",
+    "invalid": "Bitte beschreibe deine Anfrage mit 10 bis 1500 Zeichen.",
+    "profileRequired": "Bitte ergänze zuerst deinen Namen im Profil.",
+    "conflict": "Der Stand hat sich geändert. Bitte aktualisiere die Freigaben.",
+    "tryLater": "Bitte warte einen Tag, bevor du erneut anfragst.",
+    "request": "Bilder anfragen",
+    "manage": "Bildfreigaben verwalten",
+    "heading": "Weitere Bilder auf Anfrage",
+    "refresh": "Aktualisieren",
+    "visitorHelp": "Die unscharfen Vorschauen geben einen ersten Eindruck. Für die Originale sende dem Anbieter eine konkrete Anfrage.",
+    "signIn": "Anmelden und Bilder anfragen",
+    "ownerHelp": "Du entscheidest für jede Anfrage. Eine Freigabe gilt für die aktuell geschützten Fotos und kann widerrufen werden. Bereits heruntergeladene Bilder lassen sich nicht zurückholen.",
+    "noRequests": "Noch keine Anfragen.",
+    "pending": "Anfrage gesendet · Freigabe ausstehend",
+    "approved": "Bilder freigegeben",
+    "rejected": "Anfrage abgelehnt",
+    "revoked": "Freigabe widerrufen",
+    "expired": "Bilder oder Anbieter geändert · neu anfragen",
+    "approve": "Freigeben",
+    "reject": "Ablehnen",
+    "revoke": "Freigabe entziehen",
+    "context": "Dein Vorhaben",
+    "contextHint": "Zum Beispiel: Filmprojekt, geplanter Zeitraum und wofür du die Location suchst.",
+    "shareNotice": "Dein Profilname und diese Anfrage werden dem Anbieter angezeigt. Deine Anfrage veröffentlicht nichts und gibt dir noch keinen Zugriff.",
+    "send": "Anfrage senden"
   }
 }

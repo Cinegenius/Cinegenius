@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "项目已批准",
     "projectReviewChanges": "项目需要修改",
     "projectReviewRemoved": "项目已移除",
-    "projectReviewTitle": "项目: {title}"
+    "projectReviewTitle": "项目: {title}",
+    "locationPhotosRequest": "新的场地照片请求",
+    "locationPhotosApproved": "场地照片已获批准",
+    "locationPhotosRejected": "照片请求被拒绝",
+    "locationPhotosRevoked": "照片权限已撤回"
   },
   "ServerCopy": {
     "s_dc8fca324cdb": "目标档案属于您的管理员账户。已阻止发送给自己。",
@@ -16365,5 +16369,39 @@
     "collapse": "关闭放大视图",
     "entries": "{count} 个条目",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "每个场地都由你自行决定，包括住宅和公寓：主图公开，其他照片可公开或仅在批准后查看。受保护照片以模糊预览显示。",
+    "visibility": "可见范围",
+    "photoChoice": "照片 {number} 的可见范围",
+    "mainPublic": "主图 · 公开",
+    "public": "公开",
+    "private": "批准后可见",
+    "reupload": "请重新上传此照片后再设置保护。",
+    "unavailable": "无法加载或保存照片权限，请重试。",
+    "invalid": "请用 10 至 1500 个字符描述你的请求。",
+    "profileRequired": "请先在个人资料中填写姓名。",
+    "conflict": "状态已更改，请刷新权限。",
+    "tryLater": "请等待一天后再提交请求。",
+    "request": "申请查看照片",
+    "manage": "管理照片权限",
+    "heading": "更多照片需申请",
+    "refresh": "刷新",
+    "visitorHelp": "模糊预览可供初步了解。如需查看原图，请向提供方发送具体请求。",
+    "signIn": "登录并申请查看照片",
+    "ownerHelp": "每项请求由你决定。批准适用于当前受保护照片，可随时撤回；已下载的图片无法收回。",
+    "noRequests": "暂无请求。",
+    "pending": "请求已发送 · 等待批准",
+    "approved": "照片已获批准",
+    "rejected": "请求被拒绝",
+    "revoked": "权限已撤回",
+    "expired": "照片或提供方已更改 · 请重新申请",
+    "approve": "批准",
+    "reject": "拒绝",
+    "revoke": "撤回权限",
+    "context": "你的项目",
+    "contextHint": "例如：影视项目、计划日期及场地用途。",
+    "shareNotice": "提供方将看到你的资料姓名和请求。提交请求不会公开任何内容，也不会立即授予访问权限。",
+    "send": "发送请求"
   }
 }

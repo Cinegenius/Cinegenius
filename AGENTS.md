@@ -1,3 +1,9 @@
+## Location-Fotos mit ausdrücklicher Freigabe · 14. Dezember 2026 · zur Veröffentlichung vorbereitet
+
+Markus’ freigegebene weichere Vorschau und „stell live“, zuletzt freie Wahl ausdrücklich auch für Wohnungen/Häuser. Reguläre Location-Formulare erhalten eine öffentliche/geschützte Wahl je Zusatzbild; Hauptbild und bisherige Fotos bleiben öffentlich. Getrennte verschwommene Raster, aktuelle Originalberechtigung, konkrete Anfrage, persönliche/Firmenfreigabe und Widerruf, sichere Entwurfswiederaufnahme und vorhandene Kontobenachrichtigungen. Keine automatische Kategorieumstellung und keine E-Mail.
+
+13 Datenbankfälle, 11 API-/Hilfsfälle, 94 angrenzende Fälle, 22 Designfälle und 26 Chromium-Konfigurationen/17 Sprachen bestanden. Gehostete Migration samt exakt additiver Fingerprint-Prüfung zurückgerollt und ursprünglicher Zustand nachgelesen; 339 bestehende Funktionen/173 Tabellen und Kundenzeilen erhalten. Produktive Anwendung/Veröffentlichung separat nachweisen. 163 kanonische Zusatzfotos ohne Legacy-Public-Referenz. PostHog ohne `error_tracking:read`, täglicher Agent aus. Keine native Installation oder echte Kundenanfrage. [Vertrag und Prüfgrenzen](docs/test-reports/location-photo-privacy-2026-12-14.md).
+
 ## Vereinfachte Crew-/Location-/Marktplatzfilter · 13. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ als Runtime `5fdbe63c` / Deployment `dpl_AkKFRibTihx44dSxbPcTTVDBmXsY` um 13:35:50 UTC veröffentlicht. Stadt/Ort, Gewerk/Kategorie, Land und optionaler Umkreis direkt sichtbar; zusätzliche Optionen unter „Mehr Filter“. Crew bleibt zunächst weltweit gemischt. Native Leiste, Kundendaten, Rechte und bestehende Kataloge erhalten.

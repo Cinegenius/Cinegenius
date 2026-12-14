@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Project goedgekeurd",
     "projectReviewChanges": "Projectwijzigingen gevraagd",
     "projectReviewRemoved": "Project verwijderd",
-    "projectReviewTitle": "Project: {title}"
+    "projectReviewTitle": "Project: {title}",
+    "locationPhotosRequest": "Nieuwe aanvraag voor locatiefoto’s",
+    "locationPhotosApproved": "Locatiefoto’s vrijgegeven",
+    "locationPhotosRejected": "Aanvraag voor locatiefoto’s afgewezen",
+    "locationPhotosRevoked": "Toegang tot locatiefoto’s ingetrokken"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1} uit {value2}. Vraag nu aan op CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Vergrote weergave sluiten",
     "entries": "{count} vermeldingen",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Je kiest voor elke locatie, ook woningen en appartementen: de hoofdfoto is openbaar. Andere foto’s kunnen openbaar zijn of toestemming vereisen. Beschermde foto’s verschijnen als vervaagde voorbeelden.",
+    "visibility": "Zichtbaarheid",
+    "photoChoice": "Zichtbaarheid van foto {number}",
+    "mainPublic": "Hoofdfoto · openbaar",
+    "public": "Openbaar",
+    "private": "Alleen na toestemming",
+    "reupload": "Upload deze foto opnieuw voordat je hem beschermt.",
+    "unavailable": "De fotorechten konden niet worden geladen of opgeslagen. Probeer opnieuw.",
+    "invalid": "Beschrijf je aanvraag in 10 tot 1500 tekens.",
+    "profileRequired": "Voeg eerst je naam toe aan je profiel.",
+    "conflict": "De situatie is veranderd. Vernieuw de toestemmingen.",
+    "tryLater": "Wacht één dag voordat je opnieuw een aanvraag doet.",
+    "request": "Foto’s aanvragen",
+    "manage": "Fototoegang beheren",
+    "heading": "Meer foto’s op aanvraag",
+    "refresh": "Vernieuwen",
+    "visitorHelp": "Vervaagde voorbeelden geven een eerste indruk. Stuur de aanbieder een concrete aanvraag om de originelen te zien.",
+    "signIn": "Inloggen om foto’s aan te vragen",
+    "ownerHelp": "Je beslist per aanvraag. Toestemming geldt voor de huidige beschermde foto’s en kan worden ingetrokken. Eerder gedownloade beelden kunnen niet worden teruggehaald.",
+    "noRequests": "Nog geen aanvragen.",
+    "pending": "Aanvraag verstuurd · wacht op toestemming",
+    "approved": "Foto’s vrijgegeven",
+    "rejected": "Aanvraag afgewezen",
+    "revoked": "Toegang ingetrokken",
+    "expired": "Foto’s of aanbieder gewijzigd · opnieuw aanvragen",
+    "approve": "Toestaan",
+    "reject": "Afwijzen",
+    "revoke": "Toegang intrekken",
+    "context": "Je project",
+    "contextHint": "Bijvoorbeeld: filmproject, geplande data en waarvoor je de locatie zoekt.",
+    "shareNotice": "De aanbieder ziet je profielnaam en deze aanvraag. Je aanvraag publiceert niets en geeft nog geen toegang.",
+    "send": "Aanvraag versturen"
   }
 }

@@ -8,6 +8,11 @@ import {validFormDraftKey} from './form-draft';
 
 /** Recheck current edit rights before exposing a recovery copy of existing content. */
 export async function canUseFormDraft(userId: string, key: string) {
+  if(key.startsWith('location-photos:')){
+    if(!validFormDraftKey(key))return false;
+    const result=await db.rpc('location_photo_state',{p_id:key.split(':')[1],p_actor:userId});
+    if(result.error)throw new Error('draft_access_unavailable');return Boolean(result.data&&!result.data.editor);
+  }
   if (key.startsWith('organization:company-')) {
     return validFormDraftKey(key) && hasCompanyCapability(key.slice('organization:company-'.length), userId, 'edit_company');
   }

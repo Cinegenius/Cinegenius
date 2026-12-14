@@ -1,4 +1,5 @@
 export type NotificationType =
+  | "location_photos"
   | "project_review"
   | "booking_confirmed"
   | "booking_request"
@@ -36,6 +37,7 @@ export function timeAgo(iso: string, locale = "de"): string {
 }
 
 export const notificationMeta: Record<NotificationType, { color: string; dot: string }> = {
+  location_photos: { color: "text-gold", dot: "bg-gold" },
   project_review: { color: "text-gold", dot: "bg-gold" },
   booking_confirmed:     { color: "text-success",       dot: "bg-success" },
   booking_request:       { color: "text-gold",           dot: "bg-gold" },

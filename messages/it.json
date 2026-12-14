@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Progetto approvato",
     "projectReviewChanges": "Modifiche al progetto richieste",
     "projectReviewRemoved": "Progetto rimosso",
-    "projectReviewTitle": "Progetto: {title}"
+    "projectReviewTitle": "Progetto: {title}",
+    "locationPhotosRequest": "Nuova richiesta di foto della location",
+    "locationPhotosApproved": "Foto della location autorizzate",
+    "locationPhotosRejected": "Richiesta di foto rifiutata",
+    "locationPhotosRevoked": "Accesso alle foto revocato"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, a {value2}. Invia una richiesta su CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Chiudi vista ingrandita",
     "entries": "{count} voci",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Decidi per ogni location, comprese case e appartamenti: la foto principale è pubblica. Le altre possono essere pubbliche o richiedere approvazione. Le foto protette appaiono come anteprime sfocate.",
+    "visibility": "Visibilità",
+    "photoChoice": "Visibilità della foto {number}",
+    "mainPublic": "Foto principale · pubblica",
+    "public": "Pubblica",
+    "private": "Solo dopo approvazione",
+    "reupload": "Carica nuovamente questa foto prima di proteggerla.",
+    "unavailable": "Impossibile caricare o salvare le autorizzazioni. Riprova.",
+    "invalid": "Descrivi la richiesta con 10–1500 caratteri.",
+    "profileRequired": "Aggiungi prima il tuo nome al profilo.",
+    "conflict": "Lo stato è cambiato. Aggiorna le autorizzazioni.",
+    "tryLater": "Attendi un giorno prima di inviare un’altra richiesta.",
+    "request": "Richiedi foto",
+    "manage": "Gestisci accesso alle foto",
+    "heading": "Altre foto su richiesta",
+    "refresh": "Aggiorna",
+    "visitorHelp": "Le anteprime sfocate danno una prima impressione. Invia una richiesta specifica al fornitore per vedere gli originali.",
+    "signIn": "Accedi per richiedere foto",
+    "ownerHelp": "Decidi per ogni richiesta. L’approvazione vale per le foto attualmente protette e può essere revocata. Le immagini già scaricate non possono essere recuperate.",
+    "noRequests": "Nessuna richiesta per ora.",
+    "pending": "Richiesta inviata · in attesa",
+    "approved": "Foto autorizzate",
+    "rejected": "Richiesta rifiutata",
+    "revoked": "Accesso revocato",
+    "expired": "Foto o fornitore cambiati · richiedi di nuovo",
+    "approve": "Approva",
+    "reject": "Rifiuta",
+    "revoke": "Revoca accesso",
+    "context": "Il tuo progetto",
+    "contextHint": "Ad esempio: progetto cinematografico, date previste e utilizzo della location.",
+    "shareNotice": "Il fornitore vedrà il tuo nome del profilo e questa richiesta. La richiesta non pubblica nulla e non concede ancora l’accesso.",
+    "send": "Invia richiesta"
   }
 }

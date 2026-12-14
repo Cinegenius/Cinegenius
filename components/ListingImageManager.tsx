@@ -24,7 +24,8 @@ type Entry = {
 
 type UploadState = { uploading: boolean; failed: number };
 
-type Props = {
+export type Props = {
+  renderImageOptions?: (url:string,index:number)=>import("react").ReactNode;
   value: string[];
   onChange: (images: string[]) => void;
   onStatusChange?: (state: UploadState) => void;
@@ -72,7 +73,7 @@ function uploadFile(translate: (key: string, values?: Record<string, string | nu
   });
 }
 
-export default function ListingImageManager({ value, onChange, onStatusChange, label, maxImages = MAX_LISTING_IMAGES, uploadUrl = "/api/upload", previewUrl }: Props) {
+export default function ListingImageManager({ value, onChange, onStatusChange, label, maxImages = MAX_LISTING_IMAGES, uploadUrl = "/api/upload", previewUrl, renderImageOptions }: Props) {
   const uiText = useTranslations();
   if (label === undefined) label = uiText("Ui.text_62e0c060c11ffc");
 
@@ -345,6 +346,8 @@ export default function ListingImageManager({ value, onChange, onStatusChange, l
                     <span className="absolute inset-x-2 top-10 rounded bg-bg-primary/90 px-2 py-1 text-center text-[10px] text-red-300">{uiText("Ui.text_cf27208a7750fb")}</span>
                   )}
                 </div>
+
+                {entry.url && renderImageOptions?.(entry.url,index)}
 
                 {entry.error && (
                   <p role="alert" className="px-2 pt-2 text-[11px] leading-4 text-red-300">{entry.error}</p>

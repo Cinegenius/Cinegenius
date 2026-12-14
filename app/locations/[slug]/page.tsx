@@ -1,3 +1,4 @@
+import {publicLocationPhotos} from "@/lib/location-photos";
 import { getServiceListingProvider } from "@/lib/managed-services-server";
 import { publicProductionDetails } from '@/lib/listing-production-details';
 import { listingCurrency } from "@/lib/currency";
@@ -51,6 +52,7 @@ async function getLocation(slug: string, mode: ListingPresentationMode) {
     fetchRatingSummaries([data.id], "listing"),
   ]);
   const summary = ratingMap[data.id] ?? { rating: 0, reviews: 0, ratingOnly: 0 };
+  const photos = publicLocationPhotos(data.id, data.image_url ?? "", data.extra_images ?? [], data.metadata);
   const rawMetadata = data.metadata && typeof data.metadata === "object" && !Array.isArray(data.metadata)
     ? data.metadata as Record<string, unknown>
     : {};
@@ -95,7 +97,8 @@ async function getLocation(slug: string, mode: ListingPresentationMode) {
       metadata: publicMetadata,
       blocked_dates: data.blocked_dates ?? [],
       floor_plan_url: data.floor_plan_url ?? null,
-      extra_images: data.extra_images ?? [],
+      extra_images: photos.filter(p=>p.reference!==data.image_url).map(p=>p.reference),
+      lockedImages: photos.filter(p=>p.locked).map(p=>p.reference),
     };
 }
 

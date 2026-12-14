@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Projekt zatwierdzony",
     "projectReviewChanges": "Wymagane zmiany w projekcie",
     "projectReviewRemoved": "Projekt usunięty",
-    "projectReviewTitle": "Projekt: {title}"
+    "projectReviewTitle": "Projekt: {title}",
+    "locationPhotosRequest": "Nowa prośba o zdjęcia lokacji",
+    "locationPhotosApproved": "Zdjęcia lokacji udostępnione",
+    "locationPhotosRejected": "Prośba o zdjęcia odrzucona",
+    "locationPhotosRevoked": "Dostęp do zdjęć cofnięty"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, z siedzibą w {value2}. Zapytaj teraz na CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Zamknij powiększony widok",
     "entries": "{count} wpisów",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Decydujesz dla każdej lokacji, także domów i mieszkań: zdjęcie główne jest publiczne. Pozostałe mogą być publiczne lub wymagać zgody. Chronione zdjęcia pojawiają się jako rozmyte podglądy.",
+    "visibility": "Widoczność",
+    "photoChoice": "Widoczność zdjęcia {number}",
+    "mainPublic": "Zdjęcie główne · publiczne",
+    "public": "Publiczne",
+    "private": "Tylko za zgodą",
+    "reupload": "Prześlij to zdjęcie ponownie, zanim je zabezpieczysz.",
+    "unavailable": "Nie udało się wczytać lub zapisać uprawnień. Spróbuj ponownie.",
+    "invalid": "Opisz prośbę, używając od 10 do 1500 znaków.",
+    "profileRequired": "Najpierw dodaj swoje imię i nazwisko w profilu.",
+    "conflict": "Stan się zmienił. Odśwież uprawnienia.",
+    "tryLater": "Odczekaj jeden dzień przed kolejną prośbą.",
+    "request": "Poproś o zdjęcia",
+    "manage": "Zarządzaj dostępem do zdjęć",
+    "heading": "Więcej zdjęć na prośbę",
+    "refresh": "Odśwież",
+    "visitorHelp": "Rozmyte podglądy dają pierwsze wrażenie. Wyślij właścicielowi konkretną prośbę, aby zobaczyć oryginały.",
+    "signIn": "Zaloguj się, aby poprosić o zdjęcia",
+    "ownerHelp": "Decydujesz o każdej prośbie. Zgoda obejmuje aktualnie chronione zdjęcia i może zostać cofnięta. Pobranych już zdjęć nie da się odzyskać.",
+    "noRequests": "Brak próśb.",
+    "pending": "Prośba wysłana · oczekuje na zgodę",
+    "approved": "Zdjęcia udostępnione",
+    "rejected": "Prośba odrzucona",
+    "revoked": "Dostęp cofnięty",
+    "expired": "Zdjęcia lub właściciel się zmienili · poproś ponownie",
+    "approve": "Zezwól",
+    "reject": "Odrzuć",
+    "revoke": "Cofnij dostęp",
+    "context": "Twój projekt",
+    "contextHint": "Na przykład: projekt filmowy, planowany termin i sposób wykorzystania lokacji.",
+    "shareNotice": "Właściciel zobaczy twoją nazwę profilu i tę prośbę. Prośba niczego nie publikuje i jeszcze nie daje dostępu.",
+    "send": "Wyślij prośbę"
   }
 }

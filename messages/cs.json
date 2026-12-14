@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Projekt schválen",
     "projectReviewChanges": "Požadovány změny projektu",
     "projectReviewRemoved": "Projekt odstraněn",
-    "projectReviewTitle": "Projekt: {title}"
+    "projectReviewTitle": "Projekt: {title}",
+    "locationPhotosRequest": "Nová žádost o fotografie lokace",
+    "locationPhotosApproved": "Fotografie lokace zpřístupněny",
+    "locationPhotosRejected": "Žádost o fotografie zamítnuta",
+    "locationPhotosRevoked": "Přístup k fotografiím odvolán"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, lokalita: {value2}. Pošlete poptávku na CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Zavřít zvětšený náhled",
     "entries": "{count} záznamů",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "U každé lokace, včetně domů a bytů, rozhodujete sami: hlavní fotografie je veřejná. Další mohou být veřejné nebo vyžadovat schválení. Chráněné fotografie se zobrazují jako rozmazané náhledy.",
+    "visibility": "Viditelnost",
+    "photoChoice": "Viditelnost fotografie {number}",
+    "mainPublic": "Hlavní fotografie · veřejná",
+    "public": "Veřejná",
+    "private": "Pouze po schválení",
+    "reupload": "Před ochranou nahrajte tuto fotografii znovu.",
+    "unavailable": "Oprávnění k fotografiím se nepodařilo načíst nebo uložit. Zkuste to znovu.",
+    "invalid": "Popište žádost v rozsahu 10 až 1500 znaků.",
+    "profileRequired": "Nejprve doplňte své jméno v profilu.",
+    "conflict": "Stav se změnil. Aktualizujte oprávnění.",
+    "tryLater": "Před další žádostí počkejte jeden den.",
+    "request": "Požádat o fotografie",
+    "manage": "Spravovat přístup k fotografiím",
+    "heading": "Další fotografie na vyžádání",
+    "refresh": "Aktualizovat",
+    "visitorHelp": "Rozmazané náhledy poskytují první dojem. Pro zobrazení originálů pošlete poskytovateli konkrétní žádost.",
+    "signIn": "Přihlásit se a požádat o fotografie",
+    "ownerHelp": "Rozhodujete o každé žádosti. Schválení platí pro aktuálně chráněné fotografie a lze ho odvolat. Již stažené obrázky nelze získat zpět.",
+    "noRequests": "Zatím žádné žádosti.",
+    "pending": "Žádost odeslána · čeká na schválení",
+    "approved": "Fotografie zpřístupněny",
+    "rejected": "Žádost zamítnuta",
+    "revoked": "Přístup odvolán",
+    "expired": "Fotografie nebo poskytovatel se změnili · požádejte znovu",
+    "approve": "Schválit",
+    "reject": "Zamítnout",
+    "revoke": "Odvolat přístup",
+    "context": "Váš záměr",
+    "contextHint": "Například: filmový projekt, plánovaný termín a využití lokace.",
+    "shareNotice": "Poskytovatel uvidí vaše profilové jméno a tuto žádost. Žádost nic nezveřejňuje a zatím neuděluje přístup.",
+    "send": "Odeslat žádost"
   }
 }

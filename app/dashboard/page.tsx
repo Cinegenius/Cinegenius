@@ -52,6 +52,8 @@ import {
 import { useUser } from "@clerk/nextjs";
 import { compressImage, MAX_FUNCTION_UPLOAD_BYTES } from "@/lib/compressImage";
 import ListingImageManager from "@/components/ListingImageManager";
+import LocationImageManager from "@/components/LocationImageManager";
+import {privateLocationPhotos} from "@/lib/location-photos";
 import { MAX_LOCATION_IMAGES, MAX_LISTING_IMAGES } from "@/lib/listing-image-gallery";
 import { subscribeToProfileUpdated } from "@/lib/profile-update-events";
 import { uiErrorMessage } from "@/lib/ui-error-message";
@@ -230,7 +232,7 @@ function DashboardContent() {
     indoor_outdoor: "innen", sqm: "", ceiling_height_m: "", max_crew: "", parking_spots: "",
     power_available: false, power_details: "", natural_light: false, blackout_possible: false,
     loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", price_on_request: true, price_negotiable: false,
-    rooms: [] as string[], amenities: [] as string[],
+    rooms: [] as string[], amenities: [] as string[], private_photos: [] as string[],
   });
   const [editGalleryState, setEditGalleryState] = useState({ uploading: false, failed: 0 });
   const [editSaving, setEditSaving] = useState(false);
@@ -247,7 +249,7 @@ function DashboardContent() {
         setEditJob(draft.job ?? jobEditValue(draft.form.description, listing.metadata));
         setEditForm({ ...draft.form, description: draft.job ? draft.form.description : parseJobDescription(draft.form.description).description });
       } else setEditForm(draft.form);
-      if(draft.marketplace)setEditMarketplace(draft.marketplace); setEditResponsible(draft.responsible); setEditGallery(draft.gallery); setEditBlockedDates(draft.blockedDates); setEditLocationMeta({...draft.locationMeta, production_details: productionDetailsDraft(draft.locationMeta?.production_details, "location")});
+      if(draft.marketplace)setEditMarketplace(draft.marketplace); setEditResponsible(draft.responsible); setEditGallery(draft.gallery); setEditBlockedDates(draft.blockedDates); setEditLocationMeta({...draft.locationMeta, private_photos:privateLocationPhotos(draft.locationMeta), production_details: productionDetailsDraft(draft.locationMeta?.production_details, "location")});
       if (draft.animalMeta) setEditAnimalMeta(draft.animalMeta); setNewBlockedDate(draft.newBlockedDate); },
   });
 
@@ -264,6 +266,7 @@ function DashboardContent() {
     setEditMarketplace(marketplaceDraft(l.category??"",l.price,meta));
     setEditAnimalMeta({training_level:String(meta.training_level ?? ""),special_skills:String(meta.special_skills ?? ""),count:String(meta.count ?? "1"),handler_included:meta.handler_included === true});
     setEditLocationMeta({
+      private_photos: privateLocationPhotos(meta),
       production_details: productionDetailsDraft(meta.production_details, "location"),
       indoor_outdoor: typeof meta.indoor_outdoor === "string" ? meta.indoor_outdoor : "innen",
       sqm: meta.sqm == null ? "" : String(meta.sqm),
@@ -376,6 +379,7 @@ function DashboardContent() {
             availability_notes: editLocationMeta.availability_notes,
             price_on_request: editLocationMeta.price_on_request,
             price_currency: editForm.currency, price_negotiable: editLocationMeta.price_negotiable,
+            private_photos: editLocationMeta.private_photos.filter(x=>editGallery.slice(1).includes(x)),
             rooms: editLocationMeta.rooms,
             amenities: editLocationMeta.amenities,
           } } : editingListing?.type === "creator" ? {metadata:{price_currency:editForm.currency}} : editingListing?.type === "job" ? { metadata: { price_currency: editForm.currency, job: { employmentType: editJob.employmentType, startDate: editJob.startDate, endDate: editJob.endDate } } } : editingListing?.type === "animal" ? {metadata:editAnimalMeta} : usesGallery ? (validateMarketplaceOffer(editMarketplace.category,editingListing?.type??"",serializeMarketplaceDraft(editMarketplace),editingListing?.published) ? {} : {category:editMarketplace.category,metadata:marketplaceMetadataPatch(editMarketplace)}) : {}),
@@ -413,7 +417,8 @@ function DashboardContent() {
                 availability_notes: editLocationMeta.availability_notes,
                 price_on_request: editLocationMeta.price_on_request,
             price_currency: editForm.currency, price_negotiable: editLocationMeta.price_negotiable,
-                rooms: editLocationMeta.rooms,
+                private_photos: editLocationMeta.private_photos.filter(x=>editGallery.slice(1).includes(x)),
+            rooms: editLocationMeta.rooms,
                 amenities: editLocationMeta.amenities,
               } } : l.type === "animal" ? { metadata: { ...l.metadata, ...editAnimalMeta } } : ["prop", "vehicle"].includes(l.type) ? {metadata:{...l.metadata,...marketplaceMetadataPatch(editMarketplace)}} : {}),
               ...(savedListing ? {category:savedListing.category,price:savedListing.price,metadata:savedListing.metadata} : {}),
@@ -854,7 +859,13 @@ function DashboardContent() {
                     {l.type === "location" && <PrivateLocationEditor key={l.id} id={l.id} onSaved={() => { void fetch("/api/listings?mine=true", { cache: "no-store" }).then(r => r.json()).then(body => { if (Array.isArray(body.data)) setMyListings(body.data); }).catch(() => {}); }} />}
                     {/* Image upload */}
                     {l.type === "prop" || l.type === "vehicle" || l.type === "animal" || l.type === "location" ? (
-                      <ListingImageManager
+                      l.type === "location" ? <LocationImageManager
+                        value={editGallery} maxImages={MAX_LOCATION_IMAGES}
+                        privatePhotos={editLocationMeta.private_photos}
+                        onPrivacyChange={private_photos=>setEditLocationMeta(current=>({...current,private_photos}))}
+                        onChange={urls=>{setEditGallery(urls);setEditForm(current=>({...current,image_url:urls[0]??""}));}}
+                        onStatusChange={setEditGalleryState} label={uiText("Ui.text_fdff84960c7129")}
+                      /> : <ListingImageManager
                         value={editGallery}
                         maxImages={l.type === "location" ? MAX_LOCATION_IMAGES : MAX_LISTING_IMAGES}
                         onChange={(urls) => {

@@ -5,12 +5,14 @@ import { useRef, useState } from "react";
 import type { ReactNode, TouchEvent as ReactTouchEvent } from "react";
 import Image from "@/components/MediaImage";
 import dynamic from "next/dynamic";
-import { Expand, ImageOff, ImageIcon } from "lucide-react";
+import { Expand, ImageOff, ImageIcon, LockKeyhole } from "lucide-react";
 import { getListingGalleryPreview } from "@/lib/listing-image-gallery";
 
 const Lightbox = dynamic(() => import("@/components/Lightbox"), { ssr: false });
 
-type ListingPhotoGalleryProps = {
+export type ListingPhotoGalleryProps = {
+  lockedImages?: string[];
+  onRequestPhotos?: () => void;
   images: string[];
   title: string;
   alt?: string;
@@ -28,8 +30,11 @@ export default function ListingPhotoGallery({
   fallback,
   priority = true,
   focalPoint,
+  lockedImages = [],
+  onRequestPhotos,
 }: ListingPhotoGalleryProps) {
   const t = useTranslations("MediaGallery");
+  const privacy = useTranslations("LocationPhotos");
   const optionalMedia = useTranslations("OptionalMedia");
   const galleryLabel = label || t("listingPhotos");
   const images = [...new Set(rawImages.filter((url) => typeof url === "string").map((url) => url.trim()).filter(Boolean))];
@@ -48,9 +53,14 @@ export default function ListingPhotoGallery({
     ? t("more", { count: preview.additionalCount })
     : t("allCount", { count: images.length });
 
+  const unlocked = images.filter(url => !lockedImages.includes(url));
+  const activeLocked = lockedImages.includes(images[safeActiveIndex]);
+  const openActive = () => activeLocked ? onRequestPhotos?.() : setLightboxOpen(true);
+  const lockBadge = <span className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-bg-primary/85 px-2 py-1 text-xs text-white"><LockKeyhole size={14} aria-hidden="true"/><span className="hidden sm:inline">{privacy("private")}</span></span>;
+
   const selectImage = (index: number, open = false) => {
     setActiveIndex(index);
-    if (open) setLightboxOpen(true);
+    if (open && !lockedImages.includes(images[index])) setLightboxOpen(true);
   };
 
   const onTouchStart = (event: ReactTouchEvent) => {
@@ -109,9 +119,9 @@ export default function ListingPhotoGallery({
                 ? renderUnavailable("absolute inset-0")
                 : <button
                     type="button"
-                    aria-label={t("enlarge", { number: safeActiveIndex + 1 })}
+                    aria-label={activeLocked ? privacy("request") : t("enlarge", { number: safeActiveIndex + 1 })}
                     className="absolute inset-0 block h-full w-full cursor-zoom-in"
-                    onClick={() => setLightboxOpen(true)}
+                    onClick={openActive}
                   >
                     <Image
                       src={preview.activeImage}
@@ -129,6 +139,7 @@ export default function ListingPhotoGallery({
                 {fallback ?? <ImageOff size={48} aria-hidden="true" />}
               </div>
             )}
+            {activeLocked && lockBadge}
             {images.length > 0 && (
               <>
                 <span className="absolute bottom-3 left-3 rounded-lg border border-border bg-bg-primary/85 px-2.5 py-1 text-xs text-text-secondary backdrop-blur-sm">
@@ -136,10 +147,10 @@ export default function ListingPhotoGallery({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  className="absolute bottom-3 right-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-bg-primary/85 px-3 text-xs text-text-secondary backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
+                  onClick={openActive}
+                  className="absolute bottom-3 right-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-primary/85 px-3 text-xs text-text-secondary backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
                 >
-                  <Expand size={13} /> {t(images.length > 1 ? "all" : "enlargeOne")}
+                  {activeLocked ? <LockKeyhole size={14}/> : <Expand size={13}/>} {activeLocked ? privacy("request") : t(images.length > 1 ? "all" : "enlargeOne")}
                 </button>
               </>
             )}
@@ -166,6 +177,7 @@ export default function ListingPhotoGallery({
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         sizes="(min-width: 1280px) 22vw, 20vw"
                       />}
+                  {lockedImages.includes(url) && lockBadge}
                   {preview.additionalCount > 0 && thumbnailIndex === preview.thumbnails.length - 1 && (
                     <span className="absolute inset-0 flex items-center justify-center bg-black/55 px-2 text-center text-sm font-semibold text-white backdrop-blur-[1px]">
                       {t("moreShort", { count: preview.additionalCount })}
@@ -178,8 +190,8 @@ export default function ListingPhotoGallery({
         </div>
 
         {preview.thumbnails.length > 0 && (
-          <div className="mt-2 flex min-w-0 gap-2 overflow-x-auto pb-1 sm:hidden" aria-label={galleryLabel}>
-            {preview.thumbnails.map(({ url, index }) => (
+          <div className={`mt-2 flex min-w-0 gap-2 overflow-x-auto pb-1 ${lockedImages.length > 0 && images.length > 5 ? "" : "sm:hidden"}`} aria-label={galleryLabel}>
+            {(lockedImages.length ? images.map((url,index)=>({url,index})) : preview.thumbnails).map(({ url, index }) => (
               <button
                 key={url}
                 type="button"
@@ -191,12 +203,13 @@ export default function ListingPhotoGallery({
                 {failedImages.has(url)
                   ? <ImageOff size={18} className="absolute inset-0 m-auto text-text-muted" aria-hidden="true" />
                   : <Image src={url} alt="" fill mediaSize="thumbnail" onError={() => handleImageError(url)} className="object-cover" sizes="80px" />}
+                {lockedImages.includes(url) && lockBadge}
               </button>
             ))}
-            {preview.additionalCount > 0 && (
+            {preview.additionalCount > 0 && !lockedImages.length && (
               <button
                 type="button"
-                onClick={() => setLightboxOpen(true)}
+                onClick={openActive}
                 className="inline-flex h-16 min-w-24 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-elevated px-3 text-center text-xs font-medium text-text-secondary"
               >
                 {additionalLabel}
@@ -206,14 +219,14 @@ export default function ListingPhotoGallery({
         )}
       </section>
 
-      {lightboxOpen && images.length > 0 && (
+      {lightboxOpen && !activeLocked && unlocked.length > 0 && (
         <Lightbox
-          images={images}
-          activeIndex={safeActiveIndex}
+          images={unlocked}
+          activeIndex={Math.max(0, unlocked.indexOf(images[safeActiveIndex]))}
           alt={alt ?? title}
           onClose={() => setLightboxOpen(false)}
-          onPrev={() => setActiveIndex((index) => (index - 1 + images.length) % images.length)}
-          onNext={() => setActiveIndex((index) => (index + 1) % images.length)}
+          onPrev={() => setActiveImage(unlocked[(unlocked.indexOf(images[safeActiveIndex]) - 1 + unlocked.length) % unlocked.length])}
+          onNext={() => setActiveImage(unlocked[(unlocked.indexOf(images[safeActiveIndex]) + 1) % unlocked.length])}
         />
       )}
     </>

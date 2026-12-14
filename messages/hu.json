@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Projekt jóváhagyva",
     "projectReviewChanges": "A projekt módosítása szükséges",
     "projectReviewRemoved": "Projekt eltávolítva",
-    "projectReviewTitle": "Projekt: {title}"
+    "projectReviewTitle": "Projekt: {title}",
+    "locationPhotosRequest": "Új kérés a helyszín képeihez",
+    "locationPhotosApproved": "Helyszínképek engedélyezve",
+    "locationPhotosRejected": "Képkérés elutasítva",
+    "locationPhotosRevoked": "Képekhez való hozzáférés visszavonva"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, település: {value2}. Érdeklődj most a CineGeniuson.",
@@ -16365,5 +16369,39 @@
     "collapse": "Nagyított nézet bezárása",
     "entries": "{count} bejegyzés",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Minden helyszínnél te döntesz, házaknál és lakásoknál is: a fő kép nyilvános. A többi kép lehet nyilvános vagy engedélyhez kötött. A védett képek elmosott előnézetként jelennek meg.",
+    "visibility": "Láthatóság",
+    "photoChoice": "A(z) {number}. kép láthatósága",
+    "mainPublic": "Fő kép · nyilvános",
+    "public": "Nyilvános",
+    "private": "Csak engedéllyel",
+    "reupload": "A védelem beállítása előtt töltsd fel újra ezt a képet.",
+    "unavailable": "A képengedélyeket nem sikerült betölteni vagy menteni. Próbáld újra.",
+    "invalid": "Írd le a kérésedet 10–1500 karakterben.",
+    "profileRequired": "Először add meg a nevedet a profilodban.",
+    "conflict": "Az állapot megváltozott. Frissítsd az engedélyeket.",
+    "tryLater": "Új kérés előtt várj egy napot.",
+    "request": "Képek kérése",
+    "manage": "Képengedélyek kezelése",
+    "heading": "További képek kérésre",
+    "refresh": "Frissítés",
+    "visitorHelp": "Az elmosott előnézetek első benyomást adnak. Az eredeti képekhez küldj konkrét kérést a szolgáltatónak.",
+    "signIn": "Bejelentkezés a képek kéréséhez",
+    "ownerHelp": "Minden kérésről te döntesz. Az engedély a jelenleg védett képekre vonatkozik és visszavonható. A már letöltött képek nem hívhatók vissza.",
+    "noRequests": "Még nincs kérés.",
+    "pending": "Kérés elküldve · engedélyre vár",
+    "approved": "Képek engedélyezve",
+    "rejected": "Kérés elutasítva",
+    "revoked": "Hozzáférés visszavonva",
+    "expired": "A képek vagy a szolgáltató megváltozott · kérd újra",
+    "approve": "Engedélyezés",
+    "reject": "Elutasítás",
+    "revoke": "Hozzáférés visszavonása",
+    "context": "A projekted",
+    "contextHint": "Például: filmprojekt, tervezett időpont és a helyszín tervezett használata.",
+    "shareNotice": "A szolgáltató látni fogja a profilnevedet és ezt a kérést. A kérés semmit nem tesz közzé, és még nem ad hozzáférést.",
+    "send": "Kérés küldése"
   }
 }

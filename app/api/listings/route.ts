@@ -1,3 +1,4 @@
+import {privatePhotoSelection} from "@/lib/location-photos";
 import {LISTING_EDITOR_COLUMNS} from '@/lib/listing-editor-fields';
 import { directorySections, readDirectorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
@@ -239,6 +240,7 @@ export async function POST(req: Request) {
   const animalData = type === "animal" ? (await import("@/lib/animal-taxonomy")).animalPortfolioMetadata(category, metadata, rental_type) : null;
   if (type === "animal" && !animalData) return privateNoStoreJson({ error: (await getTranslations("FilmAnimals"))("portfolioHelp") }, 400);
   // rental_type column doesn't exist — store it inside metadata
+  if(type === 'location' && metadata?.private_photos !== undefined && !privatePhotoSelection(metadata.private_photos,[image_url??'',...(extra_images??[])]))return privateNoStoreJson({error:(await getTranslations('LocationPhotos'))('invalid')},400);
   const mergedMetadata = {
     ...(type === "animal" ? animalData : metadata ?? {}),
     ...(metadata?.production_details !== undefined && { production_details: mergeProductionDetails(undefined, metadata.production_details) }),

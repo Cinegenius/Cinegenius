@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Project approved",
     "projectReviewChanges": "Project changes requested",
     "projectReviewRemoved": "Project removed",
-    "projectReviewTitle": "Project: {title}"
+    "projectReviewTitle": "Project: {title}",
+    "locationPhotosRequest": "New location photo request",
+    "locationPhotosApproved": "Location photos approved",
+    "locationPhotosRejected": "Location photo request declined",
+    "locationPhotosRevoked": "Location photo access withdrawn"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, based in {value2}. Enquire now on CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Close expanded view",
     "entries": "{count} entries",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "You choose for every location, including homes and apartments: the main photo is public. Other photos can be public or require approval. Protected photos appear as blurred previews.",
+    "visibility": "Visibility",
+    "photoChoice": "Visibility of photo {number}",
+    "mainPublic": "Main photo · public",
+    "public": "Public",
+    "private": "Approval required",
+    "reupload": "Please upload this photo again before protecting it.",
+    "unavailable": "Photo permissions could not be loaded or saved. Please try again.",
+    "invalid": "Please describe your request in 10 to 1500 characters.",
+    "profileRequired": "Please add your name to your profile first.",
+    "conflict": "This has changed. Please refresh the permissions.",
+    "tryLater": "Please wait one day before requesting again.",
+    "request": "Request photos",
+    "manage": "Manage photo access",
+    "heading": "More photos on request",
+    "refresh": "Refresh",
+    "visitorHelp": "Blurred previews give a first impression. Send the provider a specific request to see the originals.",
+    "signIn": "Sign in to request photos",
+    "ownerHelp": "You decide on each request. Approval covers the currently protected photos and can be withdrawn. Previously downloaded images cannot be retrieved.",
+    "noRequests": "No requests yet.",
+    "pending": "Request sent · awaiting approval",
+    "approved": "Photos approved",
+    "rejected": "Request declined",
+    "revoked": "Access withdrawn",
+    "expired": "Photos or provider changed · request again",
+    "approve": "Approve",
+    "reject": "Decline",
+    "revoke": "Withdraw access",
+    "context": "Your project",
+    "contextHint": "For example: your film project, planned dates and how you would use the location.",
+    "shareNotice": "Your profile name and request will be shown to the provider. Your request publishes nothing and does not yet grant access.",
+    "send": "Send request"
   }
 }

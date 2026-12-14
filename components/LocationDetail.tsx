@@ -34,7 +34,7 @@ import ReportButton from "@/components/ReportButton";
 import { ProductionCreditsDisplay } from "@/components/ProductionCredits";
 import { parseProductionCredits } from "@/lib/production-credits";
 import ListingProviderCard from "@/components/ListingProviderCard";
-import ListingPhotoGallery from "@/components/ListingPhotoGallery";
+import LocationPhotoGallery from "@/components/LocationPhotoGallery";
 import type { ListingProvider } from "@/lib/listing-provider";
 
 interface LocationMeta {
@@ -72,6 +72,7 @@ type Location = {
   blocked_dates?: string[];
   floor_plan_url?: string | null;
   extra_images?: string[];
+  lockedImages?: string[];
   focalPoint?: { x: number; y: number } | null;
   // Legacy fields
   sqft?: number; capacity?: number;
@@ -231,7 +232,7 @@ export default function LocationDetail({ location }: { location: Location }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <ListingPhotoGallery
+        <LocationPhotoGallery listingId={location.id} lockedImages={location.lockedImages}
           images={allImages}
           title={location.title}
           label={uiText("Ui.text_e6ba89e6f89b71")}

@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Projekt godkänt",
     "projectReviewChanges": "Projektändringar begärda",
     "projectReviewRemoved": "Projekt borttaget",
-    "projectReviewTitle": "Projekt: {title}"
+    "projectReviewTitle": "Projekt: {title}",
+    "locationPhotosRequest": "Ny förfrågan om platsbilder",
+    "locationPhotosApproved": "Platsbilder godkända",
+    "locationPhotosRejected": "Bildförfrågan nekad",
+    "locationPhotosRevoked": "Bildåtkomst återkallad"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1} från {value2}. Skicka en förfrågan på CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Stäng förstorad vy",
     "entries": "{count} poster",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Du väljer för varje inspelningsplats, även hus och lägenheter: huvudbilden är offentlig. Andra bilder kan vara offentliga eller kräva godkännande. Skyddade bilder visas som suddiga förhandsvisningar.",
+    "visibility": "Synlighet",
+    "photoChoice": "Synlighet för bild {number}",
+    "mainPublic": "Huvudbild · offentlig",
+    "public": "Offentlig",
+    "private": "Kräver godkännande",
+    "reupload": "Ladda upp bilden igen innan du skyddar den.",
+    "unavailable": "Bildbehörigheterna kunde inte hämtas eller sparas. Försök igen.",
+    "invalid": "Beskriv din förfrågan med 10 till 1500 tecken.",
+    "profileRequired": "Lägg först till ditt namn i profilen.",
+    "conflict": "Läget har ändrats. Uppdatera behörigheterna.",
+    "tryLater": "Vänta en dag innan du frågar igen.",
+    "request": "Begär bilder",
+    "manage": "Hantera bildåtkomst",
+    "heading": "Fler bilder på begäran",
+    "refresh": "Uppdatera",
+    "visitorHelp": "Suddiga förhandsvisningar ger ett första intryck. Skicka en konkret förfrågan till ägaren för att se originalen.",
+    "signIn": "Logga in för att begära bilder",
+    "ownerHelp": "Du bestämmer för varje förfrågan. Godkännandet gäller de bilder som nu är skyddade och kan återkallas. Redan nedladdade bilder kan inte återtas.",
+    "noRequests": "Inga förfrågningar ännu.",
+    "pending": "Förfrågan skickad · väntar på godkännande",
+    "approved": "Bilder godkända",
+    "rejected": "Förfrågan nekad",
+    "revoked": "Åtkomst återkallad",
+    "expired": "Bilder eller ägare har ändrats · fråga igen",
+    "approve": "Godkänn",
+    "reject": "Neka",
+    "revoke": "Återkalla åtkomst",
+    "context": "Ditt projekt",
+    "contextHint": "Till exempel: filmprojekt, planerade datum och hur du vill använda platsen.",
+    "shareNotice": "Ägaren ser ditt profilnamn och denna förfrågan. Förfrågan publicerar inget och ger ännu ingen åtkomst.",
+    "send": "Skicka förfrågan"
   }
 }

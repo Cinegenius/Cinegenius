@@ -1,3 +1,4 @@
+import {privatePhotoSelection} from "@/lib/location-photos";
 import {LISTING_EDITOR_COLUMNS,isListingEditorRow} from '@/lib/listing-editor-fields';
 import {accountResponsiblePerson} from '@/lib/responsible-person-server';
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
@@ -171,6 +172,11 @@ export async function PATCH(
         ? { ...(current.metadata as Record<string, unknown>) }
         : {};
       if (current.type !== "location" && Object.keys(incoming).some(key => !["price_negotiable", "price_on_request", "price_currency", "marketplace", "rental_type", "production_details"].includes(key))) return NextResponse.json({ error: tResponse('System.m_edc5de5cf373') }, { status: 400 });
+      if (current.type === "location" && "private_photos" in incoming) {
+        const photos=privatePhotoSelection(incoming.private_photos,[String(updates.image_url??current.image_url??""),...((updates.extra_images??current.extra_images??[]) as string[])]);
+        if(!photos)return NextResponse.json({error:(await getTranslations('LocationPhotos'))('invalid')},{status:400});
+        merged.private_photos=photos;
+      }
       if ("production_details" in incoming) merged.production_details = mergeProductionDetails(merged.production_details, incoming.production_details);
       if ("price_currency" in incoming) merged.price_currency = incoming.price_currency;
       const numericFields: Record<string, number> = { sqm: 1000000, ceiling_height_m: 1000, max_crew: 100000, parking_spots: 100000 };

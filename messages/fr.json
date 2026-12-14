@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Projet approuvé",
     "projectReviewChanges": "Modifications du projet demandées",
     "projectReviewRemoved": "Projet supprimé",
-    "projectReviewTitle": "Projet: {title}"
+    "projectReviewTitle": "Projet: {title}",
+    "locationPhotosRequest": "Nouvelle demande de photos du lieu",
+    "locationPhotosApproved": "Photos du lieu autorisées",
+    "locationPhotosRejected": "Demande de photos du lieu refusée",
+    "locationPhotosRevoked": "Accès aux photos du lieu retiré"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, basé·e à {value2}. Contactez dès maintenant sur CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Fermer la vue agrandie",
     "entries": "{count} entrées",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Vous choisissez pour chaque lieu, y compris les maisons et appartements : la photo principale est publique. Les autres photos peuvent être publiques ou soumises à autorisation. Les photos protégées apparaissent en aperçu flouté.",
+    "visibility": "Visibilité",
+    "photoChoice": "Visibilité de la photo {number}",
+    "mainPublic": "Photo principale · publique",
+    "public": "Publique",
+    "private": "Sur autorisation",
+    "reupload": "Veuillez téléverser à nouveau cette photo avant de la protéger.",
+    "unavailable": "Impossible de charger ou d’enregistrer les autorisations. Veuillez réessayer.",
+    "invalid": "Décrivez votre demande en 10 à 1500 caractères.",
+    "profileRequired": "Ajoutez d’abord votre nom à votre profil.",
+    "conflict": "La situation a changé. Actualisez les autorisations.",
+    "tryLater": "Attendez un jour avant de renouveler votre demande.",
+    "request": "Demander les photos",
+    "manage": "Gérer l’accès aux photos",
+    "heading": "Autres photos sur demande",
+    "refresh": "Actualiser",
+    "visitorHelp": "Les aperçus floutés donnent une première impression. Envoyez une demande précise au propriétaire pour voir les originaux.",
+    "signIn": "Se connecter pour demander les photos",
+    "ownerHelp": "Vous décidez pour chaque demande. L’autorisation concerne les photos actuellement protégées et peut être retirée. Les images déjà téléchargées ne peuvent pas être récupérées.",
+    "noRequests": "Aucune demande pour le moment.",
+    "pending": "Demande envoyée · en attente",
+    "approved": "Photos autorisées",
+    "rejected": "Demande refusée",
+    "revoked": "Autorisation retirée",
+    "expired": "Photos ou propriétaire modifiés · renouveler la demande",
+    "approve": "Autoriser",
+    "reject": "Refuser",
+    "revoke": "Retirer l’autorisation",
+    "context": "Votre projet",
+    "contextHint": "Par exemple : projet de film, dates envisagées et utilisation prévue du lieu.",
+    "shareNotice": "Votre nom de profil et cette demande seront visibles par le propriétaire. La demande ne publie rien et ne donne pas encore accès aux photos.",
+    "send": "Envoyer la demande"
   }
 }

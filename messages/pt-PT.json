@@ -12292,7 +12292,11 @@
     "projectReviewApproved": "Projeto aprovado",
     "projectReviewChanges": "Alterações ao projeto solicitadas",
     "projectReviewRemoved": "Projeto removido",
-    "projectReviewTitle": "Projeto: {title}"
+    "projectReviewTitle": "Projeto: {title}",
+    "locationPhotosRequest": "Novo pedido de fotos do local",
+    "locationPhotosApproved": "Fotos do local autorizadas",
+    "locationPhotosRejected": "Pedido de fotos recusado",
+    "locationPhotosRevoked": "Acesso às fotos retirado"
   },
   "PageCopy": {
     "p_c2b9b41e4402": "{value0} — {value1}, sediado em {value2}. Contacte agora no CineGenius.",
@@ -16365,5 +16369,39 @@
     "collapse": "Fechar vista ampliada",
     "entries": "{count} entradas",
     "pointCount": "{area}: {count}"
+  },
+  "LocationPhotos": {
+    "choiceHelp": "Escolhes em cada local, incluindo casas e apartamentos: a foto principal é pública. As restantes podem ser públicas ou exigir autorização. As fotos protegidas aparecem como pré-visualizações desfocadas.",
+    "visibility": "Visibilidade",
+    "photoChoice": "Visibilidade da foto {number}",
+    "mainPublic": "Foto principal · pública",
+    "public": "Pública",
+    "private": "Após autorização",
+    "reupload": "Carrega novamente esta foto antes de a protegeres.",
+    "unavailable": "Não foi possível carregar ou guardar as permissões. Tenta novamente.",
+    "invalid": "Descreve o pedido com 10 a 1500 caracteres.",
+    "profileRequired": "Adiciona primeiro o teu nome ao perfil.",
+    "conflict": "O estado mudou. Atualiza as permissões.",
+    "tryLater": "Espera um dia antes de voltares a pedir.",
+    "request": "Pedir fotos",
+    "manage": "Gerir acesso às fotos",
+    "heading": "Mais fotos mediante pedido",
+    "refresh": "Atualizar",
+    "visitorHelp": "As pré-visualizações desfocadas dão uma primeira impressão. Envia um pedido concreto ao responsável para veres os originais.",
+    "signIn": "Iniciar sessão para pedir fotos",
+    "ownerHelp": "Decides sobre cada pedido. A autorização abrange as fotos atualmente protegidas e pode ser retirada. As imagens já descarregadas não podem ser recuperadas.",
+    "noRequests": "Ainda não há pedidos.",
+    "pending": "Pedido enviado · a aguardar autorização",
+    "approved": "Fotos autorizadas",
+    "rejected": "Pedido recusado",
+    "revoked": "Acesso retirado",
+    "expired": "Fotos ou responsável alterados · pedir novamente",
+    "approve": "Autorizar",
+    "reject": "Recusar",
+    "revoke": "Retirar acesso",
+    "context": "O teu projeto",
+    "contextHint": "Por exemplo: projeto de cinema, datas previstas e utilização do local.",
+    "shareNotice": "O responsável verá o teu nome de perfil e este pedido. O pedido não publica nada nem concede acesso imediato.",
+    "send": "Enviar pedido"
   }
 }
