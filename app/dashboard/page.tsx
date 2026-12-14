@@ -867,13 +867,13 @@ function DashboardContent() {
                         onStatusChange={setEditGalleryState} label={uiText("Ui.text_fdff84960c7129")}
                       /> : <ListingImageManager
                         value={editGallery}
-                        maxImages={l.type === "location" ? MAX_LOCATION_IMAGES : MAX_LISTING_IMAGES}
+                        maxImages={MAX_LISTING_IMAGES}
                         onChange={(urls) => {
                           setEditGallery(urls);
                           setEditForm((current) => ({ ...current, image_url: urls[0] ?? "" }));
                         }}
                         onStatusChange={setEditGalleryState}
-                        label={l.type === "location" ? uiText("Ui.text_fdff84960c7129") : uiText("Ui.text_62e0c060c11ffc")}
+                        label={uiText("Ui.text_62e0c060c11ffc")}
                       />
                     ) : <div>
                       <label className="text-xs uppercase tracking-widest text-text-muted font-semibold block mb-1">{uiText("Ui.text_375e84034b8ff2")}</label>
