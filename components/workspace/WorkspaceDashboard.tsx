@@ -3,7 +3,7 @@
 import {useRef,useState,type ReactNode} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
 import Link from './WorkspaceLink';
-import {ArrowRight,Clapperboard,File,Folder,FolderPlus,ImagePlus,Layers3,Plus,Trash2,Users} from 'lucide-react';
+import {ArrowRight,Clapperboard,File,Folder,FolderPlus,ImagePlus,Plus,Trash2,Users} from 'lucide-react';
 import {useFormDraft} from '@/lib/use-form-draft';
 import FormDraftStatus from '@/components/FormDraftStatus';
 import type {WorkspaceBrowserFile,WorkspaceBrowserProject} from '@/lib/workspace-browser-types';
@@ -40,7 +40,7 @@ export function WorkspaceTeamDashboard({teams,busy,onOpen,onCreate}:{teams:Works
   </div>;
 }
 
-export function WorkspaceProjectDashboard({projects,team,busy,filter,search,tool,onFilter,onSearch,onOpen,onCreate,onBack,onManageTeams}:{projects:WorkspaceBrowserProject[];team?:WorkspaceTeam;busy:boolean;filter:WorkspaceProjectFilter;search:string;tool:WorkspaceToolIntent|null;onFilter:(filter:WorkspaceProjectFilter)=>void;onSearch:(search:string)=>void;onOpen:(project:WorkspaceBrowserProject)=>void;onCreate:(title:string,template:WorkspaceBrowserTemplate|'')=>Promise<boolean>;onBack:()=>void;onManageTeams?:()=>void}) {
+export function WorkspaceProjectDashboard({projects,team,busy,filter,search,tool,onFilter,onSearch,onOpen,onCreate,onBack,onManageTeams,onDeviceFiles}:{projects:WorkspaceBrowserProject[];team?:WorkspaceTeam;busy:boolean;filter:WorkspaceProjectFilter;search:string;tool:WorkspaceToolIntent|null;onFilter:(filter:WorkspaceProjectFilter)=>void;onSearch:(search:string)=>void;onOpen:(project:WorkspaceBrowserProject)=>void;onCreate:(title:string,template:WorkspaceBrowserTemplate|'')=>Promise<boolean>;onBack:()=>void;onManageTeams?:()=>void;onDeviceFiles?:()=>void}) {
   const t=useTranslations('BrowserWorkspace'),groups=workspaceProjectGroups(projects),visible=filterWorkspaceProjects(groups.projects,filter,search,team?.id??null),collections=filterWorkspaceProjects(groups.collections,'all',search,team?.id??null);
   const [searchDraft,setSearchDraft]=useState({saved:search,text:search}),[createOpen,setCreateOpen]=useState(false);
   const showFilters=groups.projects.length>5||filter!=='all'||!!search||groups.projects.some(p=>p.scope==='team'||p.isShared);
@@ -49,6 +49,7 @@ export function WorkspaceProjectDashboard({projects,team,busy,filter,search,tool
   return <div className={styles.dashboard}>
     {team&&<button className={styles.breadcrumb} onClick={onBack}>{t('allProjects')}</button>}
     <header className={styles.dashboardHeading}><div><span className={styles.eyebrow} data-work-brand>{t('brand')}</span><h1>{team?.name??t('yourFilmProjects')}</h1><p>{t('projectsSimpleHint')}</p></div><button type="button" className={styles.primary} disabled={busy} aria-expanded={createOpen} aria-controls="workspace-new-project" onClick={()=>setCreateOpen(!createOpen)}><Plus size={18}/>{t('newProject')}</button></header>
+    {onDeviceFiles&&<button type="button" className={styles.quietLink} disabled={busy} onClick={onDeviceFiles}>{t('deviceFiles')}</button>}
     {tool&&<p className={styles.intentNotice}>{t('chooseProjectForTool',{tool:t(tool==='plans'?'floorplans':tool==='shotmaker'?'shotmaker':'moodboards')})}</p>}
     {showFilters&&<div className={styles.projectFilters}><nav aria-label={t('projectFilter')}>{(['all','mine','shared'] as const).map(item=><button type="button" disabled={busy} aria-pressed={filter===item} key={item} onClick={()=>onFilter(item)}>{t('projectFilter_'+item)}</button>)}</nav><form key={search} onSubmit={event=>{event.preventDefault();onSearch(query);}}><input type="search" aria-label={t('searchProjects')} placeholder={t('searchProjects')} maxLength={120} value={query} onChange={event=>setSearchDraft({saved:search,text:event.target.value})}/><button type="submit" disabled={busy}>{t('searchAction')}</button></form></div>}
     <WorkspaceProjectForm key={team?.id??'project'} scope={team?'team':'project'} teamId={team?.id??''} busy={busy} expanded={createOpen} onExpandedChange={setCreateOpen} onCreate={async(title,template)=>{const created=await onCreate(title,template);if(created)setCreateOpen(false);return created;}}/>
@@ -56,12 +57,6 @@ export function WorkspaceProjectDashboard({projects,team,busy,filter,search,tool
     {!busy&&!visible.length&&<p className={styles.emptyMessage}>{t('noProjects')}</p>}
     {(groups.collections.length>0||onManageTeams)&&<details className={styles.collections}><summary>{t('teamCollections')}</summary><p className={styles.hint}>{t('teamCollectionsHint')}</p><div className={styles.folderGrid}>{collections.map(collection=><button key={collection.id} disabled={busy} onClick={()=>onOpen(collection)}><Folder size={20}/><span>{collection.title}</span><ArrowRight size={16}/></button>)}</div>{onManageTeams&&<button type="button" disabled={busy} className={styles.quietLink} onClick={onManageTeams}>{t('manageTeams')}</button>}</details>}
   </div>;
-}
-
-export function WorkspaceToolCards({disabled,onOpen}:{disabled:boolean;onOpen:(tool:'plans'|'shotmaker'|'moodboard')=>void}) {
-  const t=useTranslations('BrowserWorkspace');
-  const items=[{id:'plans' as const,titleKey:'floorplans',hintKey:'floorplanToolHint',Icon:Layers3},{id:'shotmaker' as const,titleKey:'shotmaker',hintKey:'shotmakerToolHint',Icon:Clapperboard},{id:'moodboard' as const,titleKey:'moodboards',hintKey:'moodboardHint',Icon:ImagePlus}];
-  return <div className={styles.toolCards}>{items.map(({id,titleKey,hintKey,Icon})=><button type="button" key={id} disabled={disabled} onClick={()=>onOpen(id)}><Icon size={23}/><strong>{t(titleKey)}</strong><span>{t(hintKey)}</span><ArrowRight size={18}/></button>)}</div>;
 }
 
 export function WorkspaceContents({showEmpty=true,collapseFolders=false,moodboards=false,folderActions,folders,nativeFiles,libraryFiles,busy,onFolder,onNative,onLibrary,onDelete,folderName}:{showEmpty?:boolean;collapseFolders?:boolean;moodboards?:boolean;folderActions?:ReactNode;folders:WorkspaceLibraryFolder[];nativeFiles:WorkspaceBrowserFile[];libraryFiles:WorkspaceLibraryFile[];busy:boolean;onFolder:(folder:WorkspaceLibraryFolder)=>void;onNative:(file:WorkspaceBrowserFile)=>void;onLibrary:(file:WorkspaceLibraryFile)=>void;onDelete:(file:WorkspaceBrowserFile|WorkspaceLibraryFile)=>void;folderName:(folder:WorkspaceLibraryFolder)=>string}) {

@@ -13832,7 +13832,9 @@
     "planSolarDirectionSW": "西南",
     "planSolarDirectionW": "西",
     "planSolarDirectionNW": "西北",
-    "planSolarAnchorMissing": "草图关联已更改，请重新设置光线参考点。"
+    "planSolarAnchorMissing": "草图关联已更改，请重新设置光线参考点。",
+    "wpDeviceTeamArchives": "本地团队存档",
+    "wpTeamFiles": "团队文件"
   },
   "AccountActivity": {
     "states": {},
@@ -15842,7 +15844,17 @@
     "navigationPlanning": "筹备",
     "addLocation": "添加拍摄地点",
     "crewPlanningHint": "在这里规划剧组。在“{access}”中授予工作项目的访问权限。",
-    "emptyLocations": "尚未规划拍摄地点。添加合适的地点，在这里整理候选地点和笔记。"
+    "emptyLocations": "尚未规划拍摄地点。添加合适的地点，在这里整理候选地点和笔记。",
+    "addToProject": "添加",
+    "addToProjectHint": "用于“{project}”",
+    "deviceFiles": "此设备上的文件",
+    "continuity": "场记",
+    "continuityHint": "记录拍摄连续性和现场笔记。",
+    "appOnly": "可在 CineGenius 应用中使用。",
+    "nativeLocalProjectHint": "请在应用中选择本地项目。网站项目不会自动关联。",
+    "scanRoom": "扫描房间",
+    "toolsOverviewHint": "先选择工具，再选择项目。应用专属功能会单独标明。",
+    "nativeToolUnavailable": "应用功能尚未就绪。请等待工作区加载后重试。"
   },
   "WebsiteSync": {
     "title": "连接网站",

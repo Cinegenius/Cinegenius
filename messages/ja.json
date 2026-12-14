@@ -13832,7 +13832,9 @@
     "planSolarDirectionSW": "南西",
     "planSolarDirectionW": "西",
     "planSolarDirectionNW": "北西",
-    "planSolarAnchorMissing": "スケッチの参照先が変わりました。光の基準点を再設定してください。"
+    "planSolarAnchorMissing": "スケッチの参照先が変わりました。光の基準点を再設定してください。",
+    "wpDeviceTeamArchives": "ローカルのチームアーカイブ",
+    "wpTeamFiles": "チームファイル"
   },
   "AccountActivity": {
     "states": {},
@@ -15842,7 +15844,17 @@
     "navigationPlanning": "準備",
     "addLocation": "ロケ地を追加",
     "crewPlanningHint": "ここでクルーを編成できます。作業プロジェクトへのアクセス権は「{access}」で設定してください。",
-    "emptyLocations": "ロケ地はまだ登録されていません。候補地を追加して、選定内容やメモをここにまとめましょう。"
+    "emptyLocations": "ロケ地はまだ登録されていません。候補地を追加して、選定内容やメモをここにまとめましょう。",
+    "addToProject": "追加",
+    "addToProjectHint": "「{project}」に追加",
+    "deviceFiles": "このデバイス内",
+    "continuity": "コンティニュイティ",
+    "continuityHint": "撮影のつながりや現場のメモを記録します。",
+    "appOnly": "CineGeniusアプリで利用できます。",
+    "nativeLocalProjectHint": "アプリでローカルプロジェクトを選択してください。ウェブのプロジェクトとは自動で連携されません。",
+    "scanRoom": "部屋をスキャン",
+    "toolsOverviewHint": "ツールを選んでからプロジェクトを選択してください。アプリ専用機能は別途表示されます。",
+    "nativeToolUnavailable": "アプリ機能の準備ができていません。ワークスペースの読み込みを待って再試行してください。"
   },
   "WebsiteSync": {
     "title": "ウェブサイトを接続",

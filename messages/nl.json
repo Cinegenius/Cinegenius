@@ -13832,7 +13832,9 @@
     "planSolarDirectionSW": "Zuidwest",
     "planSolarDirectionW": "West",
     "planSolarDirectionNW": "Noordwest",
-    "planSolarAnchorMissing": "Schetsverwijzing gewijzigd – stel het lichtpunt opnieuw in."
+    "planSolarAnchorMissing": "Schetsverwijzing gewijzigd – stel het lichtpunt opnieuw in.",
+    "wpDeviceTeamArchives": "Lokale teamarchieven",
+    "wpTeamFiles": "Teambestanden"
   },
   "AccountActivity": {
     "states": {},
@@ -15842,7 +15844,17 @@
     "navigationPlanning": "Planning",
     "addLocation": "Locatie toevoegen",
     "crewPlanningHint": "Plan hier je crew. Geef toegang tot het werkproject via ‘{access}’.",
-    "emptyLocations": "Er zijn nog geen locaties gepland. Voeg locaties toe en bewaar hier je selectie en notities."
+    "emptyLocations": "Er zijn nog geen locaties gepland. Voeg locaties toe en bewaar hier je selectie en notities.",
+    "addToProject": "Toevoegen",
+    "addToProjectHint": "Voor ‘{project}’",
+    "deviceFiles": "Op dit apparaat",
+    "continuity": "Continuïteit",
+    "continuityHint": "Leg continuïteit en notities van je opnames vast.",
+    "appOnly": "Beschikbaar in de CineGenius-app.",
+    "nativeLocalProjectHint": "Kies een lokaal project in de app. Websiteprojecten worden niet automatisch gekoppeld.",
+    "scanRoom": "Ruimte scannen",
+    "toolsOverviewHint": "Kies een hulpmiddel en daarna je project. Appfuncties worden apart aangeduid.",
+    "nativeToolUnavailable": "De appfunctie is nog niet gereed. Wacht tot de werkruimte is geladen en probeer het opnieuw."
   },
   "WebsiteSync": {
     "title": "Website verbinden",

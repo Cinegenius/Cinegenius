@@ -13832,7 +13832,9 @@
     "planSolarDirectionSW": "Sudoeste",
     "planSolarDirectionW": "Oeste",
     "planSolarDirectionNW": "Noroeste",
-    "planSolarAnchorMissing": "A referência do esboço mudou – volte a definir o ponto de luz."
+    "planSolarAnchorMissing": "A referência do esboço mudou – volte a definir o ponto de luz.",
+    "wpDeviceTeamArchives": "Arquivos locais das equipas",
+    "wpTeamFiles": "Ficheiros da equipa"
   },
   "AccountActivity": {
     "states": {},
@@ -15842,7 +15844,17 @@
     "navigationPlanning": "Planeamento",
     "addLocation": "Adicionar local",
     "crewPlanningHint": "Planeia aqui a tua equipa. Atribui acesso ao projeto em «{access}».",
-    "emptyLocations": "Ainda não há locais planeados. Adiciona locais e guarda aqui a tua seleção e notas."
+    "emptyLocations": "Ainda não há locais planeados. Adiciona locais e guarda aqui a tua seleção e notas.",
+    "addToProject": "Adicionar",
+    "addToProjectHint": "Para «{project}»",
+    "deviceFiles": "Neste dispositivo",
+    "continuity": "Continuidade",
+    "continuityHint": "Regista a continuidade e as notas da rodagem.",
+    "appOnly": "Disponível na aplicação CineGenius.",
+    "nativeLocalProjectHint": "Escolhe um projeto local na aplicação. Os projetos do site não são associados automaticamente.",
+    "scanRoom": "Digitalizar uma divisão",
+    "toolsOverviewHint": "Escolhe uma ferramenta e depois o projeto. As funções da aplicação estão identificadas separadamente.",
+    "nativeToolUnavailable": "A função da aplicação ainda não está pronta. Aguarda que o espaço de trabalho carregue e tenta novamente."
   },
   "WebsiteSync": {
     "title": "Ligar website",

@@ -1,3 +1,7 @@
+## Gemeinsame Work-Werkzeuge · 14. Dezember 2026 · isoliert vorbereitet
+
+Gemeinsamer Werkzeugkatalog, untergeordnete Gerätedateien und ein „Hinzufügen“-Menü im bestehenden Projekt. Neue native Ziele ausschließlich über separate Capability und bestehenden einmaligen Entwurfsschutz, keine automatische lokale/Cloud-Projektverbindung. 17 Sprachen und zwei additive native Labels. Keine Main-Integration, gehostete Änderung oder Veröffentlichung; separates Anmeldepaket ausgeschlossen. [Umfang, Prüfungen und Grenzen](docs/test-reports/work-tools-unification-2026-12-14.md).
+
 ## Vereinfachte Crew-/Location-/Marktplatzfilter · 13. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ als Runtime `5fdbe63c` / Deployment `dpl_AkKFRibTihx44dSxbPcTTVDBmXsY` um 13:35:50 UTC veröffentlicht. Stadt/Ort, Gewerk/Kategorie, Land und optionaler Umkreis direkt sichtbar; zusätzliche Optionen unter „Mehr Filter“. Crew bleibt zunächst weltweit gemischt. Native Leiste, Kundendaten, Rechte und bestehende Kataloge erhalten.

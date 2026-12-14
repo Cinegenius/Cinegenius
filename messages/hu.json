@@ -13832,7 +13832,9 @@
     "planSolarDirectionSW": "Délnyugat",
     "planSolarDirectionW": "Nyugat",
     "planSolarDirectionNW": "Északnyugat",
-    "planSolarAnchorMissing": "A vázlat hivatkozása megváltozott – állítsd be újra a fénypontot."
+    "planSolarAnchorMissing": "A vázlat hivatkozása megváltozott – állítsd be újra a fénypontot.",
+    "wpDeviceTeamArchives": "Helyi csapatarchívumok",
+    "wpTeamFiles": "Csapatfájlok"
   },
   "AccountActivity": {
     "states": {},
@@ -15842,7 +15844,17 @@
     "navigationPlanning": "Tervezés",
     "addLocation": "Helyszín hozzáadása",
     "crewPlanningHint": "Itt tervezheted meg a stábot. A projekthez a „{access}” részben adhatsz hozzáférést.",
-    "emptyLocations": "Még nincsenek tervezett helyszínek. Adj hozzá helyszíneket, és gyűjtsd itt a kiválasztottakat és a jegyzeteidet."
+    "emptyLocations": "Még nincsenek tervezett helyszínek. Adj hozzá helyszíneket, és gyűjtsd itt a kiválasztottakat és a jegyzeteidet.",
+    "addToProject": "Hozzáadás",
+    "addToProjectHint": "Ehhez: „{project}”",
+    "deviceFiles": "Ezen az eszközön",
+    "continuity": "Folytonosság",
+    "continuityHint": "Rögzítsd a jelenetek folytonosságát és a forgatási jegyzeteket.",
+    "appOnly": "A CineGenius alkalmazásban érhető el.",
+    "nativeLocalProjectHint": "Válassz egy helyi projektet az alkalmazásban. A webes projektek nem kapcsolódnak automatikusan.",
+    "scanRoom": "Szoba szkennelése",
+    "toolsOverviewHint": "Válassz eszközt, majd projektet. Az alkalmazás funkcióit külön jelöljük.",
+    "nativeToolUnavailable": "Az alkalmazás funkciója még nem áll készen. Várd meg a munkaterület betöltését, majd próbáld újra."
   },
   "WebsiteSync": {
     "title": "Weboldal összekapcsolása",

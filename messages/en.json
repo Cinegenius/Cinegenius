@@ -13832,7 +13832,9 @@
     "planSolarDirectionSW": "Southwest",
     "planSolarDirectionW": "West",
     "planSolarDirectionNW": "Northwest",
-    "planSolarAnchorMissing": "Sketch reference changed – set the light point again."
+    "planSolarAnchorMissing": "Sketch reference changed – set the light point again.",
+    "wpDeviceTeamArchives": "Local team archives",
+    "wpTeamFiles": "Team files"
   },
   "AccountActivity": {
     "states": {},
@@ -15842,7 +15844,17 @@
     "navigationPlanning": "Planning",
     "addLocation": "Add location",
     "crewPlanningHint": "Plan your crew here. Grant access to this workspace under “{access}”.",
-    "emptyLocations": "No locations planned yet. Add suitable locations and keep your shortlist and notes here."
+    "emptyLocations": "No locations planned yet. Add suitable locations and keep your shortlist and notes here.",
+    "addToProject": "Add",
+    "addToProjectHint": "For “{project}”",
+    "deviceFiles": "On this device",
+    "continuity": "Continuity",
+    "continuityHint": "Keep continuity records and notes for your shoot.",
+    "appOnly": "Available in the CineGenius app.",
+    "nativeLocalProjectHint": "Choose a local project in the app. Website projects are not linked automatically.",
+    "scanRoom": "Scan a room",
+    "toolsOverviewHint": "Choose a tool, then your project. App features are labelled separately.",
+    "nativeToolUnavailable": "The app feature is not ready. Wait for the workspace to load, then try again."
   },
   "WebsiteSync": {
     "title": "Connect website",

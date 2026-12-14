@@ -1,14 +1,15 @@
 'use client';
-import {useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
+import {useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {flushSync} from 'react-dom';
 import {announceFormNavigation} from './form-navigation-events';
 import {nativeWorkExternalHref} from './native-work-browser-path';
 import {useFormNavigation} from '@/contexts/FormDraftContext';
-import {createWorkBrowserSession, nativeWorkBrowserContainer, nativeWorkBrowserContainerAvailable, nativeWorkBrowserContainerServer, nativeWorkBrowserContainerSubscribe, postWorkBrowser, postWorkBrowserExternal, WORK_BROWSER_EVENTS} from './native-work-browser-container';
+import {createWorkBrowserSession, nativeWorkBrowserContainer, nativeWorkBrowserContainerAvailable, nativeWorkBrowserContainerServer, nativeWorkBrowserContainerSubscribe, postWorkBrowser, postWorkBrowserExternal, postWorkBrowserNative, nativeWorkBrowserTools, nativeWorkBrowserToolsServer, type WorkNativeDestination, WORK_BROWSER_EVENTS} from './native-work-browser-container';
 
 type Props = {accountId: string; sessionId: string; canCheck: boolean; failed: boolean; retry: () => void; assertCurrent: () => void; check: (assertCurrent: () => void) => Promise<void>};
 export function useNativeWorkBrowserContainer(props: Props) {
   const available = useSyncExternalStore(nativeWorkBrowserContainerSubscribe, nativeWorkBrowserContainerAvailable, nativeWorkBrowserContainerServer);
+  const tools = useSyncExternalStore(nativeWorkBrowserContainerSubscribe, nativeWorkBrowserTools, nativeWorkBrowserToolsServer);
   const {leave} = useFormNavigation();
   const latest = useRef({...props, leave});
   const session = useRef<ReturnType<typeof createWorkBrowserSession> | null>(null);
@@ -31,6 +32,7 @@ export function useNativeWorkBrowserContainer(props: Props) {
       cover: value => { if (value) setCovered(true); else flushSync(() => setCovered(false)); },
       post: (binding, action) => postWorkBrowser(container, binding, action),
       external: (binding, path) => postWorkBrowserExternal(container, binding, path),
+      native: (binding, destination) => postWorkBrowserNative(container, binding, destination),
       leave: (action, options) => {
         const restore = announceFormNavigation();
         try {
@@ -79,5 +81,6 @@ export function useNativeWorkBrowserContainer(props: Props) {
     };
   }, [available, props.accountId, props.sessionId]);
   useEffect(() => { session.current?.notify(); });
-  return {active: available, covered: available && covered};
+  const openNative = useCallback((destination: WorkNativeDestination) => session.current?.openNative(destination) ?? false, []);
+  return {active: available, covered: available && covered, tools, openNative};
 }

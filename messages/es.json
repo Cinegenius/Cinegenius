@@ -13832,7 +13832,9 @@
     "planSolarDirectionSW": "Suroeste",
     "planSolarDirectionW": "Oeste",
     "planSolarDirectionNW": "Noroeste",
-    "planSolarAnchorMissing": "Ha cambiado la referencia del dibujo: vuelve a fijar el punto de luz."
+    "planSolarAnchorMissing": "Ha cambiado la referencia del dibujo: vuelve a fijar el punto de luz.",
+    "wpDeviceTeamArchives": "Archivos locales de equipos",
+    "wpTeamFiles": "Archivos del equipo"
   },
   "AccountActivity": {
     "states": {},
@@ -15842,7 +15844,17 @@
     "navigationPlanning": "Planificación",
     "addLocation": "Añadir localización",
     "crewPlanningHint": "Planifica tu equipo aquí. Concede acceso al proyecto en «{access}».",
-    "emptyLocations": "Todavía no hay localizaciones previstas. Añade localizaciones y reúne aquí tu selección y tus notas."
+    "emptyLocations": "Todavía no hay localizaciones previstas. Añade localizaciones y reúne aquí tu selección y tus notas.",
+    "addToProject": "Añadir",
+    "addToProjectHint": "Para «{project}»",
+    "deviceFiles": "En este dispositivo",
+    "continuity": "Continuidad",
+    "continuityHint": "Guarda registros de continuidad y notas del rodaje.",
+    "appOnly": "Disponible en la app de CineGenius.",
+    "nativeLocalProjectHint": "Elige un proyecto local en la app. Los proyectos de la web no se vinculan automáticamente.",
+    "scanRoom": "Escanear una habitación",
+    "toolsOverviewHint": "Elige una herramienta y después tu proyecto. Las funciones de la app se indican por separado.",
+    "nativeToolUnavailable": "La función de la app aún no está lista. Espera a que se cargue el espacio de trabajo e inténtalo de nuevo."
   },
   "WebsiteSync": {
     "title": "Conectar sitio web",
