@@ -13836,7 +13836,9 @@
     "planSolarDirectionSW": "Jihozápad",
     "planSolarDirectionW": "Západ",
     "planSolarDirectionNW": "Severozápad",
-    "planSolarAnchorMissing": "Odkaz na náčrt se změnil – nastavte znovu světelný bod."
+    "planSolarAnchorMissing": "Odkaz na náčrt se změnil – nastavte znovu světelný bod.",
+    "wpDeviceTeamArchives": "Místní archivy týmů",
+    "wpTeamFiles": "Týmové soubory"
   },
   "AccountActivity": {
     "states": {},
@@ -15846,7 +15848,17 @@
     "navigationPlanning": "Plánování",
     "addLocation": "Přidat lokaci",
     "crewPlanningHint": "Zde naplánujte svůj štáb. Přístup k pracovnímu projektu udělíte v části „{access}“.",
-    "emptyLocations": "Zatím nejsou naplánovány žádné lokace. Přidejte vhodné lokace a uchovávejte zde svůj výběr a poznámky."
+    "emptyLocations": "Zatím nejsou naplánovány žádné lokace. Přidejte vhodné lokace a uchovávejte zde svůj výběr a poznámky.",
+    "addToProject": "Přidat",
+    "addToProjectHint": "Pro „{project}“",
+    "deviceFiles": "V tomto zařízení",
+    "continuity": "Kontinuita",
+    "continuityHint": "Zaznamenávej návaznost záběrů a poznámky z natáčení.",
+    "appOnly": "Dostupné v aplikaci CineGenius.",
+    "nativeLocalProjectHint": "V aplikaci vyber místní projekt. Webové projekty se nepropojují automaticky.",
+    "scanRoom": "Skenovat místnost",
+    "toolsOverviewHint": "Vyber nástroj a potom projekt. Funkce aplikace jsou označeny zvlášť.",
+    "nativeToolUnavailable": "Funkce aplikace ještě není připravena. Počkej na načtení pracovního prostoru a zkus to znovu."
   },
   "WebsiteSync": {
     "title": "Propojit web",

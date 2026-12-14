@@ -13836,7 +13836,9 @@
     "planSolarDirectionSW": "Sydväst",
     "planSolarDirectionW": "Väster",
     "planSolarDirectionNW": "Nordväst",
-    "planSolarAnchorMissing": "Skissreferensen har ändrats – ange ljuspunkten igen."
+    "planSolarAnchorMissing": "Skissreferensen har ändrats – ange ljuspunkten igen.",
+    "wpDeviceTeamArchives": "Lokala teamarkiv",
+    "wpTeamFiles": "Teamfiler"
   },
   "AccountActivity": {
     "states": {},
@@ -15846,7 +15848,17 @@
     "navigationPlanning": "Planering",
     "addLocation": "Lägg till inspelningsplats",
     "crewPlanningHint": "Planera ditt filmteam här. Ge åtkomst till arbetsprojektet under ”{access}”.",
-    "emptyLocations": "Inga inspelningsplatser är planerade ännu. Lägg till platser och samla ditt urval och dina anteckningar här."
+    "emptyLocations": "Inga inspelningsplatser är planerade ännu. Lägg till platser och samla ditt urval och dina anteckningar här.",
+    "addToProject": "Lägg till",
+    "addToProjectHint": "För ”{project}”",
+    "deviceFiles": "På den här enheten",
+    "continuity": "Kontinuitet",
+    "continuityHint": "Dokumentera kontinuitet och anteckningar från inspelningen.",
+    "appOnly": "Tillgängligt i CineGenius-appen.",
+    "nativeLocalProjectHint": "Välj ett lokalt projekt i appen. Webbplatsens projekt kopplas inte automatiskt.",
+    "scanRoom": "Skanna ett rum",
+    "toolsOverviewHint": "Välj ett verktyg och sedan ditt projekt. Appfunktioner är separat markerade.",
+    "nativeToolUnavailable": "Appfunktionen är inte redo. Vänta tills arbetsytan har laddats och försök igen."
   },
   "WebsiteSync": {
     "title": "Anslut webbplats",

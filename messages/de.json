@@ -13836,7 +13836,9 @@
     "planSolarDirectionSW": "Südwest",
     "planSolarDirectionW": "West",
     "planSolarDirectionNW": "Nordwest",
-    "planSolarAnchorMissing": "Skizzenbezug geändert – Lichtpunkt neu setzen."
+    "planSolarAnchorMissing": "Skizzenbezug geändert – Lichtpunkt neu setzen.",
+    "wpDeviceTeamArchives": "Lokale Teamarchive",
+    "wpTeamFiles": "Teamdateien"
   },
   "AccountActivity": {
     "states": {},
@@ -15846,7 +15848,17 @@
     "navigationPlanning": "Planung",
     "addLocation": "Location hinzufügen",
     "crewPlanningHint": "Plane hier deine Crew. Zugriff auf das Arbeitsprojekt vergibst du unter „{access}“.",
-    "emptyLocations": "Noch keine Locations geplant. Füge passende Locations hinzu und sammle hier deine Auswahl und Notizen."
+    "emptyLocations": "Noch keine Locations geplant. Füge passende Locations hinzu und sammle hier deine Auswahl und Notizen.",
+    "addToProject": "Hinzufügen",
+    "addToProjectHint": "Für „{project}“",
+    "deviceFiles": "Auf diesem Gerät",
+    "continuity": "Continuity",
+    "continuityHint": "Anschlüsse und Notizen zum Dreh festhalten.",
+    "appOnly": "In der CineGenius-App verfügbar.",
+    "nativeLocalProjectHint": "Wähle in der App ein lokales Projekt. Website-Projekte werden nicht automatisch verbunden.",
+    "scanRoom": "Raum scannen",
+    "toolsOverviewHint": "Wähle ein Werkzeug und anschließend dein Projekt. App-Funktionen sind separat gekennzeichnet.",
+    "nativeToolUnavailable": "Die App-Funktion ist gerade nicht bereit. Warte, bis der Arbeitsbereich geladen ist, und versuche es erneut."
   },
   "WebsiteSync": {
     "title": "Website verbinden",

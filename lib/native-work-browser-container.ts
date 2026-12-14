@@ -12,7 +12,10 @@ export const WORK_BROWSER_EVENTS = {
   resume: 'cinegenius:work-browser-resume-request',
   leave: 'cinegenius:work-browser-leave-request',
 } as const;
+export type WorkNativeDestination = 'deviceFiles' | 'scan' | 'continuity';
+export type WorkBrowserTools = {version: 1; destinations: WorkNativeDestination[]};
 type NativeWindow = Window & {
+  __cgNativeWorkTools?: WorkBrowserTools;
   __cgNativeWorkBrowserContainer?: WorkBrowserBinding;
   webkit?: {messageHandlers?: {cinegeniusWorkBrowserContainer?: {postMessage: (value: unknown) => void}}};
 };
@@ -32,6 +35,26 @@ export function nativeWorkBrowserContainer(): WorkBrowserBinding | null {
   const host = window as NativeWindow;
   return typeof host.webkit?.messageHandlers?.cinegeniusWorkBrowserContainer?.postMessage === 'function'
     ? readWorkBrowserBinding(host.__cgNativeWorkBrowserContainer) : null;
+}
+/** A separate capability leaves the original seven-field v1 envelope intact. */
+export function readWorkBrowserTools(value: unknown): WorkBrowserTools | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const v = value as Record<string, unknown>;
+  if (Object.keys(v).length !== 2 || !Object.hasOwn(v, 'version') || !Object.hasOwn(v, 'destinations') || v.version !== 1 ||
+      !Array.isArray(v.destinations) || v.destinations.length < 2 || v.destinations.length > 3 ||
+      new Set(v.destinations).size !== v.destinations.length ||
+      !v.destinations.every(d => d === 'deviceFiles' || d === 'scan' || d === 'continuity') ||
+      !v.destinations.includes('deviceFiles') || !v.destinations.includes('continuity')) return null;
+  return value as WorkBrowserTools;
+}
+export function nativeWorkBrowserTools(): WorkBrowserTools | null {
+  return nativeWorkBrowserContainer() ? readWorkBrowserTools((window as NativeWindow).__cgNativeWorkTools) : null;
+}
+export const nativeWorkBrowserToolsServer = () => null;
+export function postWorkBrowserNative(container: WorkBrowserBinding, binding: WorkBrowserBinding, destination: WorkNativeDestination) {
+  if (nativeWorkBrowserContainer() !== container || !nativeWorkBrowserTools()?.destinations.includes(destination)) return false;
+  (window as NativeWindow).webkit!.messageHandlers!.cinegeniusWorkBrowserContainer!.postMessage({...binding, action: 'openNative', destination});
+  return true;
 }
 export const nativeWorkBrowserContainerAvailable = () => nativeWorkBrowserContainer() !== null;
 export const nativeWorkBrowserContainerServer = () => false;
@@ -59,6 +82,7 @@ type SessionOptions = {
   resume?: () => void;
   post: (binding: WorkBrowserBinding, action: WorkBrowserAction) => void;
   external?: (binding: WorkBrowserBinding, path: string) => void;
+  native?: (binding: WorkBrowserBinding, destination: WorkNativeDestination) => boolean;
   leave: (action: () => void, options: {withinSurface: true; onStay: () => void}) => boolean;
 };
 /** Volatile per-document state. A newer lease invalidates every pending promise
@@ -110,9 +134,16 @@ export function createWorkBrowserSession(initial: WorkBrowserBinding, options: S
     options.external({...binding, requestId: crypto.randomUUID()}, path);
     return true;
   }
+  function openNative(destination: WorkNativeDestination) {
+    if (!current() || phase !== 'ready' || pendingLeave || !options.canCheck() || !options.native ||
+        !['deviceFiles', 'scan', 'continuity'].includes(destination)) return false;
+    // Native owns the single guarded leave and rechecks the binding afterwards.
+    // No project identifiers or file contents cross this presentation boundary.
+    return options.native({...binding, requestId: crypto.randomUUID()}, destination);
+  }
   function cover() {
     if (!current() || phase === 'covered') return;
     generation++; pendingLeave = null; phase = 'covered'; options.cover(true); post(binding, 'cover');
   }
-  return {notify, receive, cover, openExternal, dispose() {alive = false; generation++; pendingLeave = null;}};
+  return {notify, receive, cover, openExternal, openNative, dispose() {alive = false; generation++; pendingLeave = null;}};
 }

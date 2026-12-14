@@ -1,0 +1,45 @@
+# Gemeinsame Work-Werkzeuge · 14. Dezember 2026
+
+Vorbereitet in einer getrennten Arbeitskopie auf `ebd6abc5`. Keine Veröffentlichung, Main-Integration, Datenmigration oder Änderung echter Konten. Der gesonderte Anmeldefix ist nicht Bestandteil dieses Pakets.
+
+## Verhalten
+
+- Ein Werkzeugkatalog: Moodboards, Grundrisse, Shotmaker, Continuity. Ohne neue native Capability bleibt Continuity eine verständlich bezeichnete App-Funktion ohne scheinbaren Startknopf.
+- „Auf diesem Gerät“ ist ein untergeordneter Einstieg in der Projektübersicht. Projektanlage, bestehende Teams und Teamverwaltung bleiben erreichbar, auch bei noch keinen Teams.
+- Ein gemeinsames „Hinzufügen“-Menü im geöffneten Projekt ersetzt den zweiten Projektkatalog und die allgemeine Erstellungsleiste im Editor. Die drei vorhandenen Erstellungswege behalten das ausgewählte Projekt und den bestehenden Entwurfsschutz. Spezifische Neu-Aktionen in Werkzeuglisten bleiben erhalten.
+- Datei-Upload aus einem Werkzeug landet in einem normalen Ordner desselben Projekts und zeigt anschließend das bestätigte Ziel. Wiederaufnahme bleibt an den bereits gewählten Ordner gebunden.
+- Native Scan-/Continuity-Aktionen nennen ausdrücklich die lokale Projektwahl. Keine automatische Verbindung, ID-Übertragung oder Vermischung von lokalen und Website-Projekten.
+- 17 Web-Sprachkataloge ergänzt; zusätzlich nur die zwei vereinbarten `NativeRoomScanner`-Schlüssel aus dem aktuellen App-Kandidaten übernommen.
+
+## App-Vertrag
+
+Die bestehende siebenfeldrige `__cgNativeWorkBrowserContainer`-Bindung bleibt unverändert. Nur eine zusätzliche Capability `__cgNativeWorkTools` mit exakt `version` und `destinations` wird akzeptiert. Pflichtziele sind `deviceFiles` und `continuity`, `scan` ist optional; unbekannte/duplizierte Werte werden verworfen. Die Capability benötigt weiterhin den gültigen bestehenden `/work`-Container.
+
+`openNative` wird nur aus einer aktuellen, bereiten und prüfbaren Sitzung mit frischer UUID versendet: exakt die sieben Bindungsfelder, `action` und `destination`. Kein URL-, Datei- oder Projektpayload, kein vorgeschalteter Web-Leave. Native übernimmt den vorhandenen Entwurfsschutz einmal und prüft danach den Kontext nochmals. Cover/Wiederaufnahme startet keine vorgemerkte Aktion automatisch.
+
+Der übergebene Native-Quellenstand wurde vollständig gegen sein Manifest geprüft. Ursprung, Hauptframe, Konto/Sitzung, Lease, aktive Darstellung, Hardwareverfügbarkeit, Replay-Schutz und Kontextnachprüfung wurden lesend gegengeprüft. Dies ist kein Beleg für einen realen Geräteablauf. APP hat umgekehrt Bridge, Hook, Integration und gemeinsamen Werkzeug-/Projektpfad gelesen. Die anschließende visuelle Gegenprüfung fand unzureichenden Kontrast in neuen nativen Hilfstexten. Eine ausschließlich an den bestehenden nativen Container gebundene Regel verwendet nun den vorhandenen helleren Textwert für diese Hinweise; normale Website und Canvas-Ausnahmen bleiben unverändert. APP hat diesen konkreten P2 vor dem abschließenden Bau ausdrücklich geschlossen; kein weiterer konkreter Befund. Der Gegenreview ist in `mutual-review.safe.json` gebunden.
+
+## Prüfungen und Grenzen
+
+- 84 gezielte Bridge-/Routingfälle bestanden, einschließlich alter Reader, falscher/fehlender Capability, Hardwareziele, exakter Nachrichtenschlüssel, fehlender Bereitschaft, Entwurfsschutz und Cover/Wiederaufnahme.
+- 33 tatsächliche Chromium-Navigationskonfigurationen bestanden: normaler Browser, alter Reader, neuer Reader ohne/mit Scanner, Teamverwaltung, Menübedienung und 17 Sprachen bei 320 px. Native Handler, Auth und Speicher sind künstliche Adapter; React-Komponenten und lokale SQL-Verträge sind echt.
+- Vier zusätzliche tatsächliche Speicherabläufe bestanden: Moodboard, Grundriss und Shotmaker mit bestätigter Datei-Verknüpfung sowie Upload aus dem Grundrissordner in ein sichtbares normales Ziel desselben Projekts.
+- 17 Kataloge/13.795 Schlüssel, gemeinsame Designprüfung (22 Fälle) und gezieltes ESLint bestanden.
+- Die letzte mobile Sichtprüfung fand einen zu engen Projekttitel und ein links angeschnittenes Menü. Eng auf die Projektleiste unter 640 px begrenzt korrigiert; alle 33 abschließenden Browserkonfigurationen bestanden einschließlich beider horizontaler Menükanten in 17 Sprachen. Die vier Speicherabläufe binden denselben Produktcode; danach änderte sich ausschließlich diese CSS-Regel.
+- Vier enge tatsächliche Kontrastkonfigurationen bestanden: normale Website unverändert (7,56:1), alte/neue native Werkzeugkarten (6,87:1), native Projekthinweise (6,46:1). Berechnete Textfarbe und tatsächlich gerenderte Hintergrundpixel geprüft; künstlicher nativer Rahmen, keine physische Geräteabnahme.
+- Erster vollständiger Next-Bau des Vorstands `d3ae41bd` nach Eingang des konkreten Kontrastbefunds kontrolliert während der Kompilierung beendet (143). Dieser Vorlauf ist kein bestandener Gesamtbau; Protokoll bleibt erhalten. Nach ausdrücklich geschlossenem Gegenreview bestand der nachfolgende volle Bau des korrigierten, eingefrorenen Stands; beide Läufe bleiben getrennt dokumentiert.
+- Erste eigenständige Typprüfung am lokalen Standardlimit von 2 GB mit OOM abgebrochen; zweiter Lauf mit lokalem 4-GB-Rahmen endete ohne Compilerdiagnose mit 143; kein bestandener Typnachweis daraus. Beide Versuche bleiben getrennt vom nachfolgenden vollständigen Next-Bau. Keine Anbieter-/Tarif-/Produktionsänderung.
+- Frühe Browserprüfannahmen korrigiert: DOM-Markierung erst nach vorhandenem Dokument, erwartete Commit-Vorprobe `uploadNotConfirmed` ist kein endgültiger Speicherfehler, Datei-Verknüpfung statt Zwischenstatus abwarten. Ursprüngliche Fehlprotokolle bleiben erhalten.
+- Keine echte Anmeldung, Kundenmail, gehostete Mutation, Veröffentlichung, Apple-Installation oder physische iPad-/Android-/Safari-Abnahme. PostHog-Fehlerleserecht steht weiterhin nicht zur Verfügung, der tägliche Prüfagent bleibt aus.
+
+Prüfunterlagen dauerhaft unter `/srv/cinegenius/handoffs/20261214-work-tools-unification/web/`; lokale Arbeitsbelege zusätzlich unter `/tmp/cg-work-tools-20261214/` und `/tmp/cg-work-tools-*-20261214.log`. Der endgültige Build- und Quellenabschluss ist in `final-build-process.safe.json` und `final-build-integrity.safe.json` gebunden.
+
+Visuell geprüfte tatsächliche Screenshots im Belegordner: `tools-web-320.png`, `project-add-web-320.png` (abschließend volle Titelzeile und vollständig sichtbares Menü), `tools-scan-1280.png`, `project-add-scan-1280.png`. Browser- und Speicherbelege: `browser.safe.json`, `flows.safe.json`.
+
+Enge Kontrastnachprüfung: `contrast.safe.json`, `contrast-tools-web.png`, `contrast-tools-old.png`, `contrast-tools-scan.png` und `contrast-project-scan.png`. Website- und App-Produktübersicht führen diesen Kandidaten ausdrücklich als VORBEREITET; die belegten Veröffentlichungen `8a44d00c` / Build 39 bleiben erhalten.
+
+## Abschließender lokaler Bau
+
+Nach geschlossenem gegenseitigem Review vollständiger lokaler Next-/TypeScript-Bau auf `86b72d91c7ac1829e77f077f950aef3969bb0a1a` mit Exit 0 in 469,932 Sekunden bestanden. Die vorhandene vollständige Bauroutine blieb erhalten; nur der lokale Node-Speicherrahmen betrug 4 GB. Alle 4.051 getrackten Eingaben waren vor/nach dem Bau identisch, Arbeitskopie sauber. Der Bau meldete separat `[homepage] Recommendations unavailable`; daraus wird keine erfolgreiche Empfehlungsabfrage abgeleitet. Keine neue Work-Compiler- oder Typdiagnose. Anschließend ausschließlich diese Abschlussdokumentation, AGENTS und die beiden vorbereiteten Produktübersichten ergänzt; keine weitere Produktänderung.
+
+Der Web-Kandidat ist lokal fertig geprüft und bleibt getrennt. Native Simulator-/Geräteabnahme und eine spätere gemeinsame Veröffentlichung sind eigene Schritte; diese Websiteprüfung belegt weder eine native Installation noch einen Livegang.
