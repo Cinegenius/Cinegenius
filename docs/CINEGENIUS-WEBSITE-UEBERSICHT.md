@@ -1,6 +1,6 @@
-## Standortkorrektur · 14. Dezember 2026 · vorbereitet
+## Standortkorrektur · 14. Dezember 2026 · veröffentlicht
 
-Crew erscheint nur am optional sichtbaren Hauptort auf Karten; weitere Orte bleiben im Profil und in der Ortssuche. Firmenfilialen behalten ihre eigenen Kartenwahlen. [Stand und Prüfgrenzen](test-reports/crew-primary-map-2026-12-14.md). Vollständiger Bau und Livegang noch offen.
+Crew erscheint nur am optional sichtbaren Hauptort auf Karten; weitere Orte bleiben im Profil und in der Ortssuche. Firmenfilialen behalten ihre eigenen Kartenwahlen. [Stand und Prüfgrenzen](test-reports/crew-primary-map-2026-12-14.md). Runtime `e8b593e8` / Deployment `dpl_7ciwKT3QTKoiixqAviNwEzCvQDP5`: vollständige lokale/gehostete Bauten,26 Live-HTTP-Prüfungen und4 Chromium-Konfigurationen bestanden. Gemeldetes Profil live nur in Barcelona, Zusatzorte erhalten. Echte angemeldete Safari-/Geräteabnahme separat.
 
 ## Vereinfachte Crew-/Location-/Marktplatzfilter · 13. Dezember 2026 · veröffentlicht
 
