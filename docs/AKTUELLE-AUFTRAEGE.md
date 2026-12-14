@@ -1,3 +1,9 @@
+## Work-Werkzeuge · 14. Dezember 2026 · WEB-Liveauftrag abgeschlossen
+
+Nach Markus’ direktem Liveauftrag und bestätigter signierter/exportierter Native40-Fassung als Runtime `7c045da0` / Deployment `dpl_8QrLN9Rcu8pXSifkdPvjtCxfiMjH` am 14. Dezember um 13:46:29 UTC veröffentlicht. Gemeinsamer Work-Werkzeugkatalog, untergeordnete Gerätedateien und projektgebundenes „Hinzufügen“; bestehender Entwurfsschutz, Rollen und alte Reader erhalten. Neue native Ziele nur mit eigener Capability; keine automatische Vermischung lokaler und Website-Projekte. Aktuelle Location-Bildfreigabe und Crew-Hauptstandortregel vollständig erhalten.
+
+Websiteprüfung abgeschlossen; Native40 signiert/exportiert vorbereitet. Der tatsächliche Apple-Upload und die TestFlight-Bereitstellung werden separat vom APP-Chat ausgeführt und nachgelesen. Kein Installations- oder Benachrichtigungsnachweis aus dem Website-Livegang. Native40-Archiv, Signatur, Export und Verteilungsprüfung über9übertrageneArtefakte frisch gebunden; native Apple-Auslieferung und physische/angemeldete Geräteabnahme bleiben getrennte APP-Schritte. Keine neueMigration, Kundenmail, Konten-/Rechte-/Tarifänderung. PostHog weiterhin ohne`error_tracking:read`, täglicherPrüfagent aus; .de nurProvider-Metadatum. [Umfang und Grenzen](test-reports/work-tools-unification-2026-12-14.md). Beleg:`/srv/cinegenius/handoffs/20261214-work-tools-unification/production40/current-main/production/receipt.safe.json`.
+
 ## Crew-Kartenpunkt und Location-Bildfreigabe · 14. Dezember 2026 · veröffentlicht
 
 Crew-Korrektur `e8b593e8`: genau ein optionaler Hauptstandort auf der Karte, Zusatzorte im Profil, Firmenfilialen erhalten. Vollständige Bauten und Live-Nachlese bestanden; [Prüfbericht](test-reports/crew-primary-map-2026-12-14.md). Vorherige Location-Bildfreigabe `956f2de7` ebenfalls veröffentlicht, ohne automatische Änderung bestehender Fotos; [Prüfbericht](test-reports/location-photo-privacy-2026-12-14.md).

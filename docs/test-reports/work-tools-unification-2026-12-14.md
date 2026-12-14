@@ -1,6 +1,18 @@
 # Gemeinsame Work-Werkzeuge · 14. Dezember 2026
 
-Vorbereitet in einer getrennten Arbeitskopie auf `ebd6abc5`. Keine Veröffentlichung, Main-Integration, Datenmigration oder Änderung echter Konten. Der gesonderte Anmeldefix ist nicht Bestandteil dieses Pakets.
+## Tatsächliche Website-Veröffentlichung
+
+Nach Markus’ direktem Liveauftrag und bestätigter signierter/exportierter Native40-Fassung als Runtime `7c045da0` / Deployment `dpl_8QrLN9Rcu8pXSifkdPvjtCxfiMjH` am 14. Dezember um 13:46:29 UTC veröffentlicht. Gemeinsamer Work-Werkzeugkatalog, untergeordnete Gerätedateien und projektgebundenes „Hinzufügen“; bestehender Entwurfsschutz, Rollen und alte Reader erhalten. Neue native Ziele nur mit eigener Capability; keine automatische Vermischung lokaler und Website-Projekte. Aktuelle Location-Bildfreigabe und Crew-Hauptstandortregel vollständig erhalten.
+
+Neuer integrierter lokaler Next-/TypeScript-Bau auf `650d9f36` Exit0/304,400s mit2.994 unveränderten Produkteingaben; anschließender Releasecommit7c045 nurDokumentation. Regulärer vollständiger gehosteter Bau Exit0/146,649s,4.063 Releaseeingaben und44Umgebungsmetadaten unverändert. 22Live-HTTP-Fälle und4abschließende anonymeChromium-Konfigurationen auf beiden.co-Einstiegen bei320/1440px bestanden: Work-Anmeldegrenzen, geladene Crewlisten, keine Überbreite, keine Seiten-/Konsolenfehler oder API-Schreibaufrufe. Erster mobiler Überschriftenselektor traf sichtbaren und versteckten Streaminginhalt; nurHarnesskorrigiert, Vorlauf erhalten. Zwei zusätzliche Paint-Aufnahmen sind keine weiteren unabhängigenFälle. KurzzeitigeRuntime-Nachlese bis13:49:35.986UTC ohneFehlerdatensätze; keinDauerbeweis. BekannteRecommendations-Warnung imBau erhalten.
+
+Native40-Archiv, Signatur, Export und Verteilungsprüfung über9übertrageneArtefakte frisch gebunden; native Apple-Auslieferung und physische/angemeldete Geräteabnahme bleiben getrennte APP-Schritte. Keine neueMigration, Kundenmail, Konten-/Rechte-/Tarifänderung. PostHog weiterhin ohne`error_tracking:read`, täglicherPrüfagent aus; .de nurProvider-Metadatum. Beleg:`/srv/cinegenius/handoffs/20261214-work-tools-unification/production40/current-main/production/receipt.safe.json`.
+
+Die folgenden Vorbereitungsabschnitte dokumentieren ihre jeweiligen früheren Stände; der aktuelle Website-Status steht oben. Die signierte native40-Quittung `feb84f32…` bindet exakt Runtime7c045 und Produkt650. Der zusätzliche unabhängige Native-Ausgabeabschluss wurde von APP als PASS gemeldet; diese Websiteprüfung ersetzt keine lokale Geräteabnahme.
+
+## Ursprüngliche Vorbereitung
+
+Ursprünglich vorbereitet in einer getrennten Arbeitskopie auf `ebd6abc5`. Keine Veröffentlichung, Main-Integration, Datenmigration oder Änderung echter Konten. Der gesonderte Anmeldefix ist nicht Bestandteil dieses Pakets.
 
 ## Verhalten
 
