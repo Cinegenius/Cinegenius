@@ -2,7 +2,7 @@
 
 Crew-Korrektur `e8b593e8`: genau ein optionaler Hauptstandort auf der Karte, Zusatzorte im Profil, Firmenfilialen erhalten. Vollständige Bauten und Live-Nachlese bestanden; [Prüfbericht](test-reports/crew-primary-map-2026-12-14.md). Vorherige Location-Bildfreigabe `956f2de7` ebenfalls veröffentlicht, ohne automatische Änderung bestehender Fotos; [Prüfbericht](test-reports/location-photo-privacy-2026-12-14.md).
 
-Separater Work40-Kandidat war mit Location integriert und vollständig lokal gebaut (`98fdcc28`,359,399s). Jetzt isolierte Folgeintegration auf tatsächlichen Hauptstand `c3f15061` einschließlich Crew-Korrektur; neuer vollständiger Gesamtbau erforderlich und noch offen. Main/Produktion bleiben bis zur tatsächlich signierten/exportierten nativen Bereitschaft unverändert. Native Fertigstellung und spätere Work-Veröffentlichung liegen in der abgestimmten APP-Fortsetzung.
+Aktuelle Folgeintegration auf Hauptstand `c3f15061` als isolierter Kandidat `650d9f36`: vollständiger neuer Next-/TypeScript-Bau Exit 0/304,400 Sekunden mit 2.994 unveränderten Produkteingaben. Alle 24 Work-Produktdateien und 51 zwischenzeitlich live geänderten Produktdateien erhalten; 3.531 gespeicherte Produktdateien samt exakt kombinierten Sprachschlüsseln abgeglichen. Sechs erneut ausgeführte Work-Bridgefälle (Teilmenge der bisherigen 84), 17 Kataloge/13.831 Schlüssel und 22 Designfälle bestanden. Main und Produktion bleiben unverändert; Work wartet auf tatsächlich signierte/exportierte native Bereitschaft. Belege: `/srv/cinegenius/handoffs/20261214-work-tools-unification/production40/current-main/`.
 
 ## Vereinfachte Crew-/Location-/Marktplatzfilter · 13. Dezember 2026 · veröffentlicht
 

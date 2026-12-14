@@ -8,6 +8,9 @@ Ein gemeinsamer Werkzeugkatalog mit Moodboards, Grundrissen, Shotmaker und geken
 
 Getrennt vorbereiteter Kandidat, noch nicht veröffentlicht oder installiert. Die veröffentlichte Crew-Runtime `e8b593e8` und der belegte TestFlight-Stand 1.0 (39) werden dadurch nicht ersetzt. Keine Main-Integration, Datenbank-/Rechteänderung oder Apple-Auslieferung. Gegenseitiger Review geschlossen; vollständiger finaler lokaler Next-/TypeScript-Bau auf `86b72d91` bestanden (469,932 Sekunden, 4.051 unveränderte Eingaben). Anschließende Ergänzung nur Dokumentation; Browseradapter ersetzen keine native Geräteabnahme. [Umfang und Prüfgrenzen](test-reports/work-tools-unification-2026-12-14.md).
 
+
+Aktuelle Folgeintegration auf Hauptstand `c3f15061` als isolierter Kandidat `650d9f36`: vollständiger neuer Next-/TypeScript-Bau Exit 0/304,400 Sekunden mit 2.994 unveränderten Produkteingaben. Alle 24 Work-Produktdateien und 51 zwischenzeitlich live geänderten Produktdateien erhalten; 3.531 gespeicherte Produktdateien samt exakt kombinierten Sprachschlüsseln abgeglichen. Sechs erneut ausgeführte Work-Bridgefälle (Teilmenge der bisherigen 84), 17 Kataloge/13.831 Schlüssel und 22 Designfälle bestanden. Main und Produktion bleiben unverändert; Work wartet auf tatsächlich signierte/exportierte native Bereitschaft. Belege: `/srv/cinegenius/handoffs/20261214-work-tools-unification/production40/current-main/`.
+
 ## Vereinfachte Crew-/Location-/Marktplatzfilter · 13. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem „stell live“ als Runtime `5fdbe63c` / Deployment `dpl_AkKFRibTihx44dSxbPcTTVDBmXsY` um 13:35:50 UTC veröffentlicht. Stadt/Ort, Gewerk/Kategorie, Land und optionaler Umkreis direkt sichtbar; zusätzliche Optionen unter „Mehr Filter“. Crew bleibt zunächst weltweit gemischt. Native Leiste, Kundendaten, Rechte und bestehende Kataloge erhalten.
