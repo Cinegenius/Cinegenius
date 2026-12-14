@@ -28,3 +28,11 @@ Lesende Bestandsprüfung: 163 weitere Location-Fotos, sämtliche mit kanonischer
 - PostHog-Abfrage aktuell durch fehlendes `error_tracking:read` gesperrt. Keine neue Erfassung; täglicher Prüfagent bleibt aus.
 
 Belege: `/srv/cinegenius/handoffs/20261214-location-photo-privacy/`. Gehostete Veröffentlichung, echte angemeldete Livebedienung, Safari und physische Geräte sind unterschiedliche Nachweise; keine pauschale Abnahme.
+
+## Tatsächlicher Livegang
+
+Veröffentlicht als `956f2de7` / `dpl_BKhQFqpe2AXRyJeqNUjvn58ENZc6`, Abschluss 14. Dezember 2026, 12:49:03 UTC. Vollständiger lokaler Bau Exit 0 / 304,608 Sekunden / 2.992 unveränderte Produkteingaben. Ein Typprüfungsbefund in bereits eingegrenzten Formularzweigen wurde vorher korrigiert; ein weiterer Bau scheiterte am vollen lokalen Cache. Ausschließlich regenerierbare Build-Caches dieses Chats bereinigt. Alle Vorläufe erhalten. Regulärer geschützter gehosteter Bau Exit 0 / 199,852 Sekunden; sämtliche 4.059 Releaseeingaben und 44 Umgebungsmetadaten unverändert.
+
+Migration atomar angewendet und frisch nachgelesen: Kundenzeilen unverändert, private Anfragetabelle leer, RLS/Clientrechte geprüft. Aktive Löschung und Purge weiter bereit; Abschlussregel aus. Exakte Konto-/Teamprüfsummen und die anhand ihrer Bestandteile geprüfte neue Purge-Prüfsumme gebunden; Restore-Operator-Quellen, Ledger und Zugangsdaten unverändert. Keine echte Anfrage oder Kundenbenachrichtigung erzeugt.
+
+25 HTTP-Fälle auf beiden .co-Einstiegen sowie vier anonyme Chromium-Konfigurationen (320/1440px) bestanden, vorhandene öffentliche Galerie/Lightbox und gleichhostige Anmeldung erreichbar, keine Seiten-/Konsolenfehler oder Browser-API-Schreibaufrufe. Der erste HTTP-Harness folgte einem POST-308 nicht; ausschließlich auf explizites gleichpfadiges Weiterleiten zum geprüften www-Host korrigiert. Kein zweiter Deploy. Frisches kurzes Runtime-Fenster bis 12:50:11 UTC ohne Fehler; kein dauerhafter Erfolgsbeweis. Echte angemeldete Freigabe zwischen zwei Konten, Safari und physische Geräte separat. .de ausschließlich Provider-Metadatum.
