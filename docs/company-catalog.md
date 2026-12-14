@@ -1,6 +1,6 @@
 # Firmenkatalog und Marktplatz-Auswahl
 
-Stand: 14. Dezember 2026, lokale Implementierung; noch nicht veröffentlicht und Migration nicht auf Produktion angewendet.
+Stand: 14. Dezember 2026, Website veröffentlicht als Runtime `a53b19bb` mit geprüfter Produktionsmigration. [Live-Nachweis und Prüfgrenzen](test-reports/company-catalog-2026-12-14.md).
 
 ## Vereinbarter Umfang
 
