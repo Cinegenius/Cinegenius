@@ -1,5 +1,5 @@
 export const MESSAGE_HISTORY_KEY = "cinegeniusMessageNavigation";
-export type MessageDestination = { conversationId?: string | null; recipientId?: string | null; companySlug?: string | null };
+export type MessageDestination = { conversationId?: string | null; recipientId?: string | null; companySlug?: string | null; equipmentId?:string|null };
 type MessageHistoryEntry = { owner: string; current: string; previous: string | null };
 
 const localHref = (url: URL) => url.pathname + url.search + url.hash;
@@ -8,7 +8,7 @@ const localHref = (url: URL) => url.pathname + url.search + url.hash;
 export function navigateMessageView(browser: Window, owner: string, destination: MessageDestination, replace = false): boolean {
   if (!owner || browser.location.pathname !== "/messages") return false;
   const target = new URL(browser.location.href);
-  for (const key of ["conv", "to", "company_slug", "homies"]) target.searchParams.delete(key);
+  for (const key of ["conv", "to", "company_slug", "equipment_id", "homies"]) target.searchParams.delete(key);
   if (destination.conversationId || destination.recipientId) {
     target.searchParams.delete("view");
     target.searchParams.delete("requests");
@@ -16,6 +16,7 @@ export function navigateMessageView(browser: Window, owner: string, destination:
   if (destination.conversationId) target.searchParams.set("conv", destination.conversationId);
   if (destination.recipientId) target.searchParams.set("to", destination.recipientId);
   if (destination.recipientId && destination.companySlug) target.searchParams.set("company_slug", destination.companySlug);
+  if(destination.recipientId && destination.companySlug && destination.equipmentId) target.searchParams.set("equipment_id",destination.equipmentId);
   const current = localHref(new URL(browser.location.href));
   const next = localHref(target);
   if (current === next) return false;
@@ -61,7 +62,7 @@ export function inboxHomies(params: Pick<URLSearchParams, "get">): boolean {
 export function navigateInboxView(browser: Window, view: InboxView, options: { homies?: boolean; nativeGroups?: boolean } = {}): boolean {
   if (browser.location.pathname !== "/messages") return false;
   const target = new URL(browser.location.href);
-  for (const key of ["conv", "to", "company_slug", "requests", "view", "homies"]) target.searchParams.delete(key);
+  for (const key of ["conv", "to", "company_slug", "equipment_id", "requests", "view", "homies"]) target.searchParams.delete(key);
   if (view === "friends" || view === "notices") target.searchParams.set("view", view);
   if (view === "groups" && options.nativeGroups) target.searchParams.set("view", "groups");
   if (view === "friends" && options.homies) target.searchParams.set("homies", "1");

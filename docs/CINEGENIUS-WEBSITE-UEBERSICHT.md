@@ -1,3 +1,9 @@
+## Firmenkatalog und CSV-Import · 14. Dezember 2026 · VORBEREITET
+
+200 veröffentlichte Artikel je Firma und 50 ausdrücklich ausgewählte Artikel zusätzlich im Marktplatz, mit derselben Artikelidentität. Firmenkatalog mit Suche/Kategorien/Miete-Kauf, CSV-Vorschau und Aktualisierung per Referenz, privaten Entwürfen und bestehender Freigabe. Marktplatz mit Anbieterfilter und gemischter Standardsortierung. Artikelanfragen öffnen das vorhandene Firmenpostfach mit geprüftem Artikelbezug. Start kostenlos; serverseitige Kontingente bereiten spätere Pakete vor, ohne Zahlung zu aktivieren.
+
+Noch keine gehostete Migration, Veröffentlichung, Kundendatenübernahme oder Kundenmail. Kein automatischer Website-/Bildimport. [Vertrag](company-catalog.md) · [Prüfbericht und Grenzen](test-reports/company-catalog-2026-12-14.md).
+
 ## Gemeinsame Work-Werkzeuge · 14. Dezember 2026 · Website veröffentlicht
 
 Nach Markus’ direktem Liveauftrag und bestätigter signierter/exportierter Native40-Fassung als Runtime `7c045da0` / Deployment `dpl_8QrLN9Rcu8pXSifkdPvjtCxfiMjH` am 14. Dezember um 13:46:29 UTC veröffentlicht. Gemeinsamer Work-Werkzeugkatalog, untergeordnete Gerätedateien und projektgebundenes „Hinzufügen“; bestehender Entwurfsschutz, Rollen und alte Reader erhalten. Neue native Ziele nur mit eigener Capability; keine automatische Vermischung lokaler und Website-Projekte. Aktuelle Location-Bildfreigabe und Crew-Hauptstandortregel vollständig erhalten.

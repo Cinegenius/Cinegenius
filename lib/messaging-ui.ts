@@ -1,6 +1,6 @@
 import type { OccupationForm } from "./occupation-form";
 export type MessagePerson = { id: string; name: string; avatar?: string | null; role?: string | null; occupationForm?: OccupationForm; location?: string | null };
-export type MessageDestination = { conversationId?: string | null; recipientId?: string | null; companySlug?: string | null };
+export type MessageDestination = { conversationId?: string | null; recipientId?: string | null; companySlug?: string | null; equipmentId?:string|null };
 import {restoredAttachments,type MessageAttachment} from './message-attachments';
 export type ChatMessage = { id: string; sender_id: string; content: string; created_at: string; read_at: string | null; attachments?:MessageAttachment[] };
 export const validMessageRequestKey = (value: unknown): value is string => typeof value === "string" && /^[A-Za-z0-9_-]{8,128}$/.test(value);

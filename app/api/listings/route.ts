@@ -108,13 +108,15 @@ export async function GET(req: NextRequest) {
   }
   const overview = marketplaceOnly && req.nextUrl.searchParams.get("sections") === "1" && !department && !subcategory;
   const read = (clause: string | null, range: {from:number;to:number} | null, section?: string, exact = true) => {
-  let query = db.from("privacy_visible_listings").select(LISTING_COLS_PUBLIC,{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
+  let query = db.from(marketplaceOnly ? "marketplace_catalog_offers" : "privacy_visible_listings").select(LISTING_COLS_PUBLIC + (marketplaceOnly ? ",catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible" : ""),{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
   const selectedDepartment = section ? DEPARTMENTS.find(row => row.id === section) : selected;
   const other = (section ?? department) === "__other";
   if(currency)query=currency==="EUR"?query.or("metadata->>price_currency.eq.EUR,metadata->>price_currency.is.null"):query.eq("metadata->>price_currency",currency);
   if(marketplaceOnly)query=query.in("type",["prop","vehicle"]);
   else if(type)query=query.eq("type",type);
   if(marketplaceOnly){
+    const provider=req.nextUrl.searchParams.get("provider");
+    if(provider==="company"||provider==="private")query=query.eq("provider_kind",provider);
     if(other)query=query.eq("type","prop").or(`category.is.null,category.not.in.(${marketplaceFilterValues(ALL_VALUES)})`);
     else if(group)query=query.in("category",groupValues(group));
     else if(selectedDepartment?.id==='fahrzeuge')query=query.or(`type.eq.vehicle,category.in.(${deptValues(selectedDepartment).map(value=>JSON.stringify(value)).join(',')})`);
@@ -139,9 +141,9 @@ export async function GET(req: NextRequest) {
     query = query.or(`city.ilike.${pattern},place_city_name.ilike.${pattern},place_region_name.ilike.${pattern}${aliases ? `,${aliases}` : ""}${legacyAliases ? `,${legacyAliases}` : ""}`);
   }
   for(const [param,column] of [['country','place_country_code'],['region','place_region_id'],['city','place_city_id']] as const){const value=req.nextUrl.searchParams.get(param);if(value){const expression=legacyPlaceQuery(param,value);query=expression?query.or(expression):query.eq(column,value.slice(0,100));}}
-  query=sort==='price-asc'||sort==='price-desc'?query.order("price",{ascending:sort==='price-asc'}).order("id"):query.order("created_at",{ascending:false}).order("id");
+  query=sort==='price-asc'||sort==='price-desc'?query.order(marketplaceOnly && req.nextUrl.searchParams.get("offer")==="kauf" ? "sale_sort_price" : "price",{ascending:sort==='price-asc',nullsFirst:false}).order("id"):(marketplaceOnly ? query.order("provider_rank") : query).order("created_at",{ascending:false}).order("id");
   if (clause) query = query.or(clause);
-  return range ? query.range(range.from, range.to) : query;
+  return (range ? query.range(range.from, range.to) : query).returns<Record<string, unknown>[]>();
   };
   if (overview) {
     try {

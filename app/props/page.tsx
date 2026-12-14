@@ -32,10 +32,11 @@ export default async function PropsPage() {
   const facetRows = await marketplaceFacetRows(locale);
   try {
     const { data, error } = await db
-      .from("privacy_visible_listings")
-      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id,type,title,category,city,price,image_url,description,created_at,price_currency:metadata->>price_currency,price_negotiable:metadata->price_negotiable,price_on_request:metadata->price_on_request,rental_type:metadata->>rental_type,marketplace:metadata->marketplace,condition:metadata->>condition,delivery:metadata->delivery,focal_point:metadata->focal_point")
+      .from("marketplace_catalog_offers")
+      .select("catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible,place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id,type,title,category,city,price,image_url,description,created_at,price_currency:metadata->>price_currency,price_negotiable:metadata->price_negotiable,price_on_request:metadata->price_on_request,rental_type:metadata->>rental_type,marketplace:metadata->marketplace,condition:metadata->>condition,delivery:metadata->delivery,focal_point:metadata->focal_point")
       .eq("published", true)
       .in("type", ["prop", "vehicle"])
+      .order("provider_rank")
       .order("created_at", { ascending: false })
       .limit(300);
     serverError = !!error;
@@ -43,7 +44,7 @@ export default async function PropsPage() {
       ...marketplaceCardData(row),
       ...placeReadFields(String(row.city ?? ""), row, locale),
       ...publicMapPoint(row),
-      vendor: t("vendorPrivate"),
+      vendor: String(row.vendor_name || t("vendorPrivate")),
     }));
   } catch {
     serverError = true;

@@ -37,7 +37,7 @@ function legacyCityPoint(row: Record<string, unknown>) {
 export function publicMapPoint(record: object): { lat: number | null; lng: number | null } {
   const row = record as Record<string, unknown>;
   const settings = storedLocationSettings(row) as { version?: number; primary?: { mapVisible?: boolean } } | undefined;
-  if (row.map_visible === false || (settings != null && (settings.version !== 1 || settings.primary?.mapVisible !== true))) return { lat: null, lng: null };
+  if ((row.catalog_source === "company_catalog" && row.catalog_map_visible !== true) || row.map_visible === false || (settings != null && (settings.version !== 1 || settings.primary?.mapVisible !== true))) return { lat: null, lng: null };
   if (row.place_city_id) {
     const point = typeof row.place_city_id === 'string' && Object.hasOwn(points, row.place_city_id)
       ? points[row.place_city_id] : undefined;

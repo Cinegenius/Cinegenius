@@ -1,7 +1,7 @@
 "use client";
+import CompanyCatalog from "@/components/companies/CompanyCatalog";
 import ProfileLocations from "@/components/ProfileLocations";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
-import { formatOfferAmount } from "@/lib/currency";
 
 import { TranslatedText } from "@/components/ContentTranslation";
 
@@ -29,7 +29,7 @@ import { normalizeAnimalCompanyDetails, isAnimalCompany, animalCategoryLabel } f
 import { safetyMedicalCompanyCategoryLabel, safetyMedicalCompanyServiceLabel } from "@/lib/safety-medical-taxonomy";
 import { CATERING_COMPANY_CATEGORY, normalizeCateringCompanyDetails } from "@/lib/catering-taxonomy";
 import {
-  EQUIPMENT_CATEGORY_BY_ID, CONDITION_LABELS, CONDITION_COLORS, SERVICE_TYPE_BY_ID,
+  SERVICE_TYPE_BY_ID,
 } from "@/lib/equipment-categories";
 import { COMPANY_PUBLIC_TITLE_SUGGESTIONS, normalizeCompanyPublicTitles } from "@/lib/company-roles";
 import { groupPublicCompanyTeam } from "@/lib/company-team";
@@ -60,13 +60,6 @@ type Member = {
 type ServiceItem = {
   id: string; type: string; title: string; description: string | null;
   use_cases: string[]; price_on_request: boolean; price_note: string | null;
-};
-
-type EquipmentItem = {
-  id: string; category: string; subcategory: string | null; name: string;
-  brand: string | null; model: string | null; condition: string; available: boolean;
-  currency?: string; price_day: number | null; price_week: number | null; price_on_request: boolean;
-  pickup_available: boolean; delivery_available: boolean; insured: boolean; quantity: number;
 };
 
 type Company = {
@@ -105,7 +98,7 @@ type Company = {
 };
 
 export default function CompanyDetail({
-  appsSection, organizationSection, company, listings, members, services, equipment, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
+  appsSection, organizationSection, company, listings, members, services, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
 }: {
   appsSection?: React.ReactNode;
   organizationSection?: React.ReactNode;
@@ -113,7 +106,6 @@ export default function CompanyDetail({
   listings: CompanyListing[];
   members: Member[];
   services: ServiceItem[];
-  equipment: EquipmentItem[];
   myMembership: { id: string; status: string; role?: string; title?: string | null; public_titles?: string[] } | null;
   myTitleChangeRequest: { id: string; status: string; created_at: string } | null;
   currentUserId: string | null;
@@ -663,49 +655,7 @@ export default function CompanyDetail({
               </section>
             )}
 
-            {/* Equipment */}
-            {equipment.length > 0 && (
-              <section>
-                <SectionLabel>{uiText.rich("Ui.text_f6e57176396281", { value1: () => (equipment.length) })}</SectionLabel>
-                <div className="space-y-2">
-                  {equipment.slice(0, 12).map((item) => {
-                    const cat = EQUIPMENT_CATEGORY_BY_ID[item.category];
-                    return (
-                      <div key={item.id} className="flex items-center gap-3 py-2.5 border-b border-border last:border-0">
-                        <span className="text-lg shrink-0">{cat?.emoji ?? "📦"}</span>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <p className="text-sm font-medium text-text-primary truncate">{item.name}</p>
-                            {item.brand && <span className="text-xs text-text-muted">{item.brand}{item.model ? uiText("Ui.text_50843318c9cf54", { value1: String(item.model) }) : ""}</span>}
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded border font-medium ${CONDITION_COLORS[item.condition]}`}>
-                              {CONDITION_LABELS[item.condition]}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2 mt-0.5 text-[11px] text-text-muted">
-                            {cat && <span>{categoryLabel(cat.id, cat.label)}</span>}
-                            {item.subcategory && <span>· {item.subcategory}</span>}
-                            {item.quantity > 1 && <span>· {item.quantity}×</span>}
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          {!item.price_on_request && item.price_day ? (
-                            <p className="text-sm font-semibold text-gold">{formatOfferAmount(item.price_day, item.currency ?? "EUR", marketLocale)}<span className="text-text-muted font-normal text-xs">{uiText("common.perDay")}</span></p>
-                          ) : (
-                            <p className="text-xs text-text-muted">{uiText("common.onRequest")}</p>
-                          )}
-                          <p className={`text-[10px] mt-0.5 ${item.available ? "text-emerald-400" : "text-text-muted"}`}>
-                            {item.available ? uiText("common.available") : uiText("common.unavailable")}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                  {equipment.length > 12 && (
-                    <p className="text-xs text-text-muted pt-1">{uiText.rich("Ui.text_c0d4ba989eebe2", { value1: () => (equipment.length - 12) })}</p>
-                  )}
-                </div>
-              </section>
-            )}
+            <CompanyCatalog slug={company.slug} />
 
 
           </div>

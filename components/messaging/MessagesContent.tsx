@@ -123,8 +123,9 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
   const noticesOnly = view === "notices";
   const utilityView = friendsOnly || noticesOnly;
   const requestedCompanySlug = toParam ? (embedded ? embedded.destination.companySlug?.slice(0, 200) : searchParams.get("company_slug")?.slice(0, 200)) : null;
-  const [companyContact, setCompanyContact] = useState<{ name: string; slug: string; recipient: string; ownerId:string } | null>(null);
-  const verifiedCompany = companyContact?.ownerId === user?.id && companyContact?.recipient === toParam && companyContact?.slug === requestedCompanySlug ? companyContact : null;
+  const requestedEquipmentId = requestedCompanySlug ? (embedded ? embedded.destination.equipmentId : searchParams.get("equipment_id")) : null;
+  const [companyContact, setCompanyContact] = useState<{ name: string; slug: string; recipient: string; ownerId:string; item?:{id:string;name:string;href:string} } | null>(null);
+  const verifiedCompany = companyContact?.ownerId === user?.id && companyContact?.recipient === toParam && companyContact?.slug === requestedCompanySlug && (companyContact?.item?.id ?? null) === (requestedEquipmentId ?? null) ? companyContact : null;
   const companyLabel = verifiedCompany?.name;
   const companySlug = verifiedCompany?.slug;
 
@@ -132,12 +133,13 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
     if (!readerEnabled || !toParam || !requestedCompanySlug || !user?.id) return;
     const controller = new AbortController();
     const query = new URLSearchParams({ slug: requestedCompanySlug, recipient: toParam });
+    if(requestedEquipmentId)query.set("equipment_id",requestedEquipmentId);
     fetch(`/api/companies/contact-context?${query}`, { signal: controller.signal, cache: "no-store" })
       .then(async response => response.ok ? response.json() : { company: null })
       .then(({ company }) => { if (!controller.signal.aborted) setCompanyContact(company ? { ...company, recipient: toParam,ownerId:user.id } : null); })
       .catch(() => { if (!controller.signal.aborted) setCompanyContact(null); });
     return () => controller.abort();
-  }, [toParam, requestedCompanySlug, user?.id,readerEnabled]);
+  }, [toParam, requestedCompanySlug, requestedEquipmentId, user?.id,readerEnabled]);
 
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -509,7 +511,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
   function messageSent(message: ChatMessage, conversationId: string) {
     if (!user?.id || currentUserRef.current !== user.id) return;
     if (newConvRecipient) {
-      const target={conversationId, recipientId:requestedCompanySlug ? newConvRecipient : null, companySlug:requestedCompanySlug};
+      const target={conversationId, recipientId:requestedCompanySlug ? newConvRecipient : null, companySlug:requestedCompanySlug,equipmentId:requestedEquipmentId};
       if (embedded) embedded.onDestination(target); else navigateMessageView(window, user.id, target, true);
     } else if (activeIdRef.current === conversationId) {
       messageRequestSequence.current += 1;
@@ -718,7 +720,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
 
 
         {(sendError||messageNotice)&&<div className="shrink-0 px-3 py-2 text-xs">{sendError&&<p role="alert" className="text-red-400 [[data-theme=light]_&]:text-red-700">{sendError}</p>}{messageNotice&&<p role="status" className="text-gold">{messageNotice}</p>}</div>}
-        {user?.id&&(activeId||newConvRecipient)&&activeConv?.teamChannel?.canWrite!==false&&<MessageComposer key={`${user.id}:${activeId?`conversation:${activeId}`:`recipient:${newConvRecipient}`}`} accountId={user.id} destination={{conversationId:activeId,recipientId:newConvRecipient}} onSent={messageSent}/>}
+        {user?.id&&(activeId||newConvRecipient)&&activeConv?.teamChannel?.canWrite!==false&&<MessageComposer key={`${user.id}:${activeId?`conversation:${activeId}`:`recipient:${newConvRecipient}`}`} accountId={user.id} inquiryItem={(!activeId && newConvRecipient === verifiedCompany?.recipient || activeConv?.kind === "direct" && (activeConv.sender_id === user.id ? activeConv.receiver_id : activeConv.sender_id) === verifiedCompany?.recipient) ? verifiedCompany?.item : undefined} destination={{conversationId:activeId,recipientId:newConvRecipient}} onSent={messageSent}/>}
       </>:<div className="m-auto max-w-sm p-8 text-center"><MessageSquare size={40} className="mx-auto mb-4 text-text-muted"/><h2 className="font-display text-xl text-text-primary">{t("startChat")}</h2><p className="mt-2 text-sm text-text-muted">{t("choosePeople")}</p><button type="button" onClick={()=>setNewMessageOpen(true)} className="mt-5 min-h-11 rounded-xl bg-gold px-4 text-sm font-semibold text-bg-primary">{t("newMessage")}</button></div>}
     </section>}
     {user?.id&&<NewMessageDialog key={user.id} open={newMessageOpen} forceGroup={embedded?.initialCompose === "group" ? true : undefined} accountId={user.id} contacts={people} contactsError={contactsError} onRetryContacts={()=>void loadContacts()} onContacts={embedded ? undefined : ()=>leave(()=>{setNewMessageOpen(false);navigateInboxView(window,"friends");})} onClose={closeNewMessage} onOpen={openDestination}/>}

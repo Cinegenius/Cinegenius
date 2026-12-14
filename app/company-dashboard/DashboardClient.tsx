@@ -1,4 +1,6 @@
 "use client";
+import { useFormNavigation } from "@/contexts/FormDraftContext";
+import CompanyCatalogManager from "@/components/companies/CompanyCatalogManager";
 import CompanyLogo from "@/components/CompanyLogo";
 import { companyNewsHref } from "@/lib/company-news";
 import CompanyOfferEntry from "@/components/CompanyOfferEntry";
@@ -65,7 +67,7 @@ type TitleChangeRequest = {
   profile: { display_name: string; avatar_url: string | null; slug: string | null; role: string | null } | null;
 };
 
-type Tab = "overview" | "services" | "team";
+type Tab = "overview" | "services" | "team" | "catalog";
 
 // ─── Main component ────────────────────────────────────────────────────────────
 
@@ -77,13 +79,16 @@ export default function DashboardClient({ company, permissionRole, companyOption
   const uiText = useTranslations();
 
   const searchParams = useSearchParams();
-  const [tab, setTab] = useState<Tab>(() => searchParams.get("tab") === "team" ? "team" : "overview");
+  const { leave } = useFormNavigation();
+  const [tab, setActiveTab] = useState<Tab>(() => searchParams.get("tab") === "catalog" ? "catalog" : searchParams.get("tab") === "team" ? "team" : "overview");
   const isOwner = permissionRole === "owner";
   const canManageTeam = permissionRole === "owner" || permissionRole === "admin";
+  const setTab = (next: Tab) => { leave(() => setActiveTab(next)); };
   const canEditCompany = permissionRole !== "member";
 
   const tabs: { id: Tab; label: string; icon: React.ElementType }[] = [
     { id: "overview",  label: uiText("nav.accountOverview"),  icon: LayoutDashboard },
+    { id: "catalog", label: uiText("CompanyCatalog.title"), icon: Package },
     { id: "services",  label: uiText("AdminReview.fields.services"),   icon: Briefcase },
     { id: "team",      label: uiText("Ui.text_5985039f106df0"),       icon: Users },
   ];
@@ -156,6 +161,7 @@ export default function DashboardClient({ company, permissionRole, companyOption
         </div>
 
         <div className="p-6 lg:p-8 max-w-3xl">
+          {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany} />}
           {tab === "overview"  && <OverviewTab company={company} setTab={setTab} canDelete={isOwner} canEdit={canEditCompany} />}
           {tab === "services"  && <ServicesTab companyId={company.id} canEdit={canEditCompany} />}
           {tab === "team"      && <TeamTab companyId={company.id} permissionRole={permissionRole} canManageTeam={canManageTeam} />}

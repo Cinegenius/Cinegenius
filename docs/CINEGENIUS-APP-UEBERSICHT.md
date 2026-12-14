@@ -1,3 +1,7 @@
+## Firmenkatalog · 14. Dezember 2026 · WEB-Vorbereitung
+
+Der getrennte Websitekandidat ergänzt Firmenartikel im Marktplatz. Gemeinsame Datenschnittstelle kennzeichnet diese mit `catalog_source=company_catalog`, `company_slug` und Artikel-ID; Ziel ist `/companies/<slug>/catalog/<id>`. Keine gewöhnlichen Inserataktionen auf diese IDs anwenden. Der bestehende Firmenkontakt erhält optional `equipment_id`. Native Reader-/Navigationsabgleich und physische Geräteabnahme stehen aus; keine native Änderung, Installation oder Veröffentlichung aus den Websiteprüfungen ableiten. [Vertrag](company-catalog.md) · [WEB-Prüfbericht](test-reports/company-catalog-2026-12-14.md).
+
 ## Gemeinsame Work-Werkzeuge · 14. Dezember 2026 · Website veröffentlicht
 
 Nach Markus’ direktem Liveauftrag und bestätigter signierter/exportierter Native40-Fassung als Runtime `7c045da0` / Deployment `dpl_8QrLN9Rcu8pXSifkdPvjtCxfiMjH` am 14. Dezember um 13:46:29 UTC veröffentlicht. Gemeinsamer Work-Werkzeugkatalog, untergeordnete Gerätedateien und projektgebundenes „Hinzufügen“; bestehender Entwurfsschutz, Rollen und alte Reader erhalten. Neue native Ziele nur mit eigener Capability; keine automatische Vermischung lokaler und Website-Projekte. Aktuelle Location-Bildfreigabe und Crew-Hauptstandortregel vollständig erhalten.

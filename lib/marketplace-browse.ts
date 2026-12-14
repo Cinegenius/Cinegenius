@@ -1,3 +1,4 @@
+import { catalogItemHref } from "./company-catalog";
 import { DEPARTMENTS, marketplaceCategory, marketplaceBrowseSection } from "./marketplaceCategories";
 
 export const MARKETPLACE_PAGE_SIZE = 24;
@@ -23,6 +24,7 @@ export function readMarketplaceBrowseState(params: Pick<URLSearchParams, "get">)
   return {
     ...category,
     query: params.get("q") ?? "",
+    provider: params.get("provider") === "company" ? "company" : params.get("provider") === "private" ? "private" : "all",
     offer: (offer === "miete" || offer === "kauf" || offer === "dienstleistung" ? offer : "alle") as MarketplaceOfferFilter,
     sort: (sort === "price-asc" || sort === "price-desc" ? sort : "featured") as MarketplaceSort,
     view: params.get("view") === "map" ? "map" as const : params.get("view") === "list" ? "list" as const : "grid" as const,
@@ -48,7 +50,8 @@ export function marketplaceCardData(row: Record<string, unknown>) {
     id: String(row.id), title: String(row.title ?? ""), type: String(row.type ?? "prop"),
     category: String(row.category ?? ""), location: String(row.city ?? ""),
     dailyRate: Number(row.price) || 0, image: String(row.image_url ?? ""),
-    vendor: "", condition: mode !== "service" && typeof meta.condition === "string" ? meta.condition : "",
+    href: row.catalog_source === "company_catalog" && typeof row.company_slug === "string" ? catalogItemHref(row.company_slug, String(row.id)) : undefined,
+    vendor: typeof row.vendor_name === "string" ? row.vendor_name : "", condition: mode !== "service" && typeof meta.condition === "string" ? meta.condition : "",
     era: null, delivery: mode !== "service" && (meta.delivery === true || (Array.isArray(offer?.fulfilment) && offer.fulfilment.includes("delivery"))),
     rentalType: (rentalType === "kauf" || rentalType === "beides" || rentalType === "dienstleistung" ? rentalType : "miete") as "miete" | "kauf" | "beides" | "dienstleistung",
     focalPoint: focal && typeof focal === "object" && typeof (focal as { x?: unknown }).x === "number" && typeof (focal as { y?: unknown }).y === "number" ? focal as { x: number; y: number } : null,

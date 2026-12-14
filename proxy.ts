@@ -229,6 +229,7 @@ const isPublicApiGet = createRouteMatcher([
   "/api/search(.*)",
   "/api/external-profiles(.*)",
   "/api/projects(.*)",
+  "/api/company-catalog",
   "/api/companies",
   "/api/companies/(.*)",
   "/api/community-posts(.*)",

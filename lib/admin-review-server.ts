@@ -107,7 +107,7 @@ export async function loadAdminReview(rawKind: string, rawId: string, countryRev
       href: !countryReview && userId && providerProfile ? reviewPath("profile", userId) : null,
       companyHref: !countryReview && providerCompany ? reviewPath("company", String(providerCompany.id)) : null },
     technicalCreator: text(record.user_id) || text(record.created_by) || text(record.author_id) || text(record.owner_user_id),
-    publicHref: kind === "company_equipment" && companySlug ? `/companies/${encodeURIComponent(companySlug)}` : publicHref,
+    publicHref: kind === "company_equipment" && companySlug ? `/companies/${encodeURIComponent(companySlug)}/catalog/${encodeURIComponent(id)}` : publicHref,
     ...(offer ? { moderation: { status: String(record.moderation_status || (published ? "legacy_review_required" : "draft")), reason: text(record.moderation_reason), submittedAt: text(record.submitted_at), reviewedAt: text(record.reviewed_at), contentRevision: Number(record.content_revision || 1), events: (history.data ?? []).map(row => ({ event: String(row.event), actor: row.actor_user_id as string | null, status: String(row.to_status), revision: Number(row.content_revision), reason: row.reason as string | null, at: String(row.created_at) })) } } : {}),
     issues, blockingIssues, canPublish: (offer || kind === "company") && blockingIssues.length === 0,
     support: !countryReview && (kind === "listing" || kind === "company" || kind === "profile") ? { type: kind, id } : null,

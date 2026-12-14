@@ -68,7 +68,7 @@ function PropCard({ p, list, ratingSpace, ratingData, myRating, onRate, canRate,
   const uiText = useTranslations();
   const navigation = useTranslations("MarketplaceNavigation");
   const market = useTranslations("MarketplaceOffer"), locale = useLocale();
-  const href = p.type === "vehicle" ? `/vehicles/${p.id}` : `/props/${p.id}`;
+  const href = typeof p.href === "string" ? p.href : p.type === "vehicle" ? `/vehicles/${p.id}` : `/props/${p.id}`;
   const favorite = onFavorite && <button type="button" onClick={onFavorite} aria-label={navigation(isFavorited ? "removeFavorite" : "saveFavorite")} aria-pressed={!!isFavorited}
     className={`directory-entry-favorite flex min-h-11 min-w-11 items-center justify-center rounded-full border transition-colors ${isFavorited ? "border-crimson/50 bg-crimson/20 text-crimson-light" : "border-border bg-bg-primary/70 text-text-muted hover:text-crimson-light"}`}>
     <Heart size={17} aria-hidden="true" className={isFavorited ? "fill-current" : ""} />
@@ -83,8 +83,10 @@ function PropCard({ p, list, ratingSpace, ratingData, myRating, onRate, canRate,
           : <div className="flex h-full items-center justify-center text-text-muted"><Package size={24} aria-hidden="true" /></div>}
       </div>
       <div className="directory-entry-body bg-bg-secondary">
-        <h3 className="directory-entry-title" title={p.title}><TranslatedText kind="listing" id={p.id} field="title">{p.title}</TranslatedText></h3>
+        <span className="line-clamp-1 text-xs font-medium text-gold">{market(p.rentalType === "kauf" ? "sale" : p.rentalType === "beides" ? "both" : p.rentalType === "dienstleistung" ? "service" : "rent")}</span>
+        <h3 className="directory-entry-title" title={p.title}>{p.catalog_source === "company_catalog" ? p.title : <TranslatedText kind="listing" id={p.id} field="title">{p.title}</TranslatedText>}</h3>
         <p className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={p.location || p.vendor}>{p.location || p.vendor}</span></p>
+        {p.provider_kind === "company" && <p className="truncate text-xs text-text-muted" title={p.vendor}>{p.vendor}</p>}
         <p className="directory-entry-price font-bold">{listingPriceLabel(p.dailyRate, { ...p.meta, rental_type: p.rentalType }, "/Tag", locale, market)}</p>
       </div>
     </Link>
@@ -125,6 +127,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const [query, setQuery] = useViewState("marketplace.query", initial.query);
   const [department, setDepartment] = useViewState<string | null>("marketplace.selectedDept", initial.department);
   const [subcategory, setSubcategory] = useViewState("marketplace.subcategory", initial.subcategory);
+  const [provider, setProvider] = useViewState("marketplace.provider", initial.provider);
   const [offer, setOffer] = useViewState<MarketplaceOfferFilter>("marketplace.rentalTypeFilter", initial.offer);
   const [currency, setCurrency] = useViewState("marketplace.currency", () => isCurrencyCode(searchParams.get("currency")) ? searchParams.get("currency")! : "");
   const [sort, setSort] = useViewState<MarketplaceSort>("marketplace.sortKey", initial.sort);
@@ -149,13 +152,14 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const updatePlaceFilters = (next: typeof placeFilters) => { setRadius(null); setPlaceFilters(next); setCityText(""); };
   const activeDepartment = departments.find(row => row.id === selectedDept);
   const activeSubcategory = activeDepartment?.groups.find(row => row.id === selectedSub);
-  const sortOptions = [{ value: "featured", label: geography.preferred ? uiText("BrowseGeography.recommended") : navigation("newest") }, { value: "price-asc", label: t("sortPriceAsc") }, { value: "price-desc", label: t("sortPriceDesc") }];
-  const filterKey = JSON.stringify([placeFilters.country, placeFilters.region, placeFilters.city, cityText.trim(), selectedDept, selectedSub, query.trim(), rentalTypeFilter, sortKey, activeCurrency, geography.key, radius]);
+  const sortOptions = [{ value: "featured", label: geography.preferred ? uiText("BrowseGeography.recommended") : uiText("CompanyCatalog.balanced") }, { value: "price-asc", label: t("sortPriceAsc") }, { value: "price-desc", label: t("sortPriceDesc") }];
+  const filterKey = JSON.stringify([placeFilters.country, placeFilters.region, placeFilters.city, cityText.trim(), selectedDept, selectedSub, query.trim(), rentalTypeFilter, sortKey, activeCurrency, geography.key, radius, provider]);
   const overview = viewMode === "grid" && !selectedDept && !selectedSub && !query.trim();
   const requestKey = JSON.stringify([filterKey, locale, overview]);
   const visibleCount = pagination.filterKey === filterKey ? pagination.visibleCount : MARKETPLACE_PAGE_SIZE;
   const currentPage = Math.max(1, Math.ceil(visibleCount / MARKETPLACE_PAGE_SIZE));
   const parameters = new URLSearchParams();
+  if (provider !== "all") parameters.set("provider", provider);
   if (activeCurrency) parameters.set("currency", activeCurrency);
   if (query) parameters.set("q", query);
   if (cityText) parameters.set("cityText", cityText);
@@ -172,6 +176,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     const categories = search ? marketplaceSearchCategories(query, catalog) : [];
     const matchingDepartments = search ? departments.filter(row => row.label.toLocaleLowerCase(locale).includes(search) || row.id.includes(search)) : [];
     const rows = serverListings.filter(row => {
+      if (provider !== "all" && (row.provider_kind ?? "private") !== provider) return false;
       if (activeCurrency && listingCurrency(row.meta) !== activeCurrency) return false;
       if ((selectedDept || selectedSub) && !marketplaceMatches(row.category, selectedDept, selectedSub || null, row.type)) return false;
       if (!matchesBrowsePlace(row,placeFilters,radius)) return false;
@@ -183,10 +188,10 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
         || categories.some(category => marketplaceMatches(row.category, null, category, row.type))
         || matchingDepartments.some(category => marketplaceMatches(row.category, category.id, null));
     });
-    if (sortKey === "price-asc") rows.sort((a, b) => a.dailyRate - b.dailyRate);
-    if (sortKey === "price-desc") rows.sort((a, b) => b.dailyRate - a.dailyRate);
+    const sortPrice = (row:Prop) => { const canonical=row.meta?.marketplace as {sale_price?:number|null}|undefined;return rentalTypeFilter==="kauf" ? canonical?.sale_price ?? (row.rentalType==="kauf" ? row.dailyRate : Infinity) : row.meta?.price_on_request || !row.dailyRate ? Infinity : row.dailyRate; };
+    if (sortKey === "price-asc" || sortKey === "price-desc") rows.sort((a,b)=>{const x=sortPrice(a),y=sortPrice(b);return x===y?0:!Number.isFinite(x)?1:!Number.isFinite(y)?-1:sortKey==="price-asc"?x-y:y-x;});
     return prioritizeGeographically(rows, geography.preferred);
-  }, [serverListings, query, locale, catalog, departments, selectedDept, selectedSub, placeFilters, cityText, rentalTypeFilter, sortKey, activeCurrency, geography.preferred, radius]);
+  }, [serverListings, query, locale, catalog, departments, selectedDept, selectedSub, placeFilters, cityText, rentalTypeFilter, sortKey, activeCurrency, geography.preferred, radius, provider]);
   const [remote, setRemote] = useState<{ key: string; rows: Prop[]; count: number; pages: number; complete?: boolean; sections?: boolean } | null>(null);
   const remoteRef = useRef(remote);
   useEffect(() => { remoteRef.current = remote; }, [remote]);
@@ -201,6 +206,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
       const previous = remoteRef.current;
       const pages = previous?.key === requestKey && previous.pages >= currentPage - 1 && currentPage > 1 ? [currentPage] : Array.from({ length: currentPage }, (_, index) => index + 1);
       const base = new URLSearchParams({ marketplace: "1", limit: String(MARKETPLACE_PAGE_SIZE), sort: sortKey });
+      if(provider !== "all")base.set("provider", provider);
       if(activeCurrency)base.set("currency",activeCurrency);
       if (geography.preferred) base.set("nearby", "1");
       for (const kind of ["country", "region", "city"] as const) if (placeFilters[kind] && !radius) base.set(kind, placeFilters[kind]);
@@ -223,7 +229,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
             const result = await response.json();
             if (!Array.isArray(result.data) || !Number.isSafeInteger(result.count) || result.count < 0) throw new Error("invalid_listing_response");
             if (controller.signal.aborted || serial !== requestSerial.current) return;
-            rows.push(...result.data.map((row: Record<string, unknown>) => ({ ...marketplaceCardData(row), vendor: privateVendor })));
+            rows.push(...result.data.map((row: Record<string, unknown>) => ({ ...marketplaceCardData(row), vendor: String(row.vendor_name || privateVendor) })));
             const complete = result.data.length < 100 || page * 100 >= result.count;
             const eligible = rows.filter(row => inBrowseRadius(row, radius));
             setRemote({ key: requestKey, rows: [...new Map(eligible.map(row => [row.id, row])).values()], count: radius ? eligible.length : result.count, pages: Math.ceil(rows.length / MARKETPLACE_PAGE_SIZE), complete });
@@ -239,7 +245,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
           .then(result => {
             if(controller.signal.aborted || serial !== requestSerial.current)return;
             if(result.sections!==true || !Array.isArray(result.data) || !Number.isSafeInteger(result.count) || result.count<0)throw new Error("invalid_listing_response");
-            setRemote({key:requestKey,rows:result.data.map((row:Record<string,unknown>)=>({...marketplaceCardData(row),vendor:privateVendor})),count:result.count,pages:1,sections:true});
+            setRemote({key:requestKey,rows:result.data.map((row:Record<string,unknown>)=>({...marketplaceCardData(row),vendor:String(row.vendor_name || privateVendor)})),count:result.count,pages:1,sections:true});
           }).catch(()=>{if(!controller.signal.aborted && serial===requestSerial.current)setBrowseError(requestKey);});
         return;
       }
@@ -252,13 +258,13 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
         return result as { data: Record<string, unknown>[]; count: number };
       })).then(results => {
         if (controller.signal.aborted || serial !== requestSerial.current) return;
-        const rows: Prop[] = results.flatMap(result => result.data.map(row => ({ ...marketplaceCardData(row), vendor: privateVendor })));
+        const rows: Prop[] = results.flatMap(result => result.data.map(row => ({ ...marketplaceCardData(row), vendor: String(row.vendor_name || privateVendor) })));
         setRemote(current => ({ key: requestKey, rows: [...new Map([...(pages[0] > 1 && current?.key === requestKey ? current.rows : []), ...rows].map(row => [row.id, row])).values()], count: results[0]?.count ?? 0, pages: currentPage }));
         setBrowseError(null);
       }).catch(() => { if (!controller.signal.aborted && serial === requestSerial.current) setBrowseError(requestKey); });
     }, 250);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [requestKey, currentPage, retry, sortKey, placeFilters, cityText, selectedDept, selectedSub, query, rentalTypeFilter, privateVendor, viewMode, geography.preferred, radius, overview, activeCurrency, awaitingGeography]);
+  }, [requestKey, currentPage, retry, sortKey, placeFilters, cityText, selectedDept, selectedSub, query, rentalTypeFilter, privateVendor, viewMode, geography.preferred, radius, overview, activeCurrency, awaitingGeography, provider]);
   const hasRemote = remote?.key === requestKey;
   const failed = browseError === requestKey;
   const browseLoading = !failed && (awaitingGeography || !hasRemote || (viewMode === "map" || radius ? !remote.complete : !overview && remote.pages < currentPage));
@@ -271,12 +277,12 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     const params = new URLSearchParams(genieLaunch), next = readMarketplaceBrowseState(params);
     map.setBounds(null);
     setQuery(next.query); setDepartment(next.department); setSubcategory(next.subcategory);
-    setOffer(next.offer); setSort(next.sort); setView(next.view);
+    setOffer(next.offer); setSort(next.sort); setView(next.view); setProvider(next.provider);
     setCurrency(isCurrencyCode(params.get("currency")) ? params.get("currency")! : "");
     setCityText(params.get("cityText") ?? "");
     setPlaceFilters({ country: params.get("country") ?? "", region: "", city: "" });
     setPagination({ filterKey: "", visibleCount: MARKETPLACE_PAGE_SIZE });
-  }, [genieLaunch, map.setBounds, setQuery, setDepartment, setSubcategory, setOffer, setSort, setView, setCurrency, setCityText, setPlaceFilters, setPagination]);
+  }, [genieLaunch, setProvider, map.setBounds, setQuery, setDepartment, setSubcategory, setOffer, setSort, setView, setCurrency, setCityText, setPlaceFilters, setPagination]);
   const resultCount = hasRemote ? remote.count : filtered.length;
   const countNotice = !hasRemote || ((viewMode === "map" || radius) && !remote.complete)
     ? navigation(failed ? "filterError" : "loading") : undefined;
@@ -286,11 +292,11 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const visibleRows = overview ? (hasRemote && (remote.sections || remote.complete) && !browseLoading ? sections.flatMap(section => section.rows) : []) : map.rows.slice(0, visibleCount);
   const mapItems = useMemo(() => resultRows.map(row => ({
     id: row.id, title: row.title, city: row.location, subtitle: marketplaceCategoryLabel(row.category, catalog),
-    href: row.type === "vehicle" ? `/vehicles/${encodeURIComponent(row.id)}` : `/props/${encodeURIComponent(row.id)}`,
+    href: typeof row.href === "string" ? row.href : row.type === "vehicle" ? `/vehicles/${encodeURIComponent(row.id)}` : `/props/${encodeURIComponent(row.id)}`,
     image: row.image, focalPoint: row.focalPoint, lat: row.lat, lng: row.lng,
     priceLabel: listingPriceLabel(row.dailyRate, { ...row.meta, rental_type: row.rentalType }, "/Tag", locale, key => uiText(`MarketplaceOffer.${key}`)),
   })), [resultRows, catalog, locale, uiText]);
-  const visibleIds = visibleRows.map(row => row.id).sort().join(",");
+  const visibleIds = visibleRows.filter(row => row.catalog_source !== "company_catalog").map(row => row.id).sort().join(",");
   const [ratingState, setRatingState] = useState<RatingState>({ owner, ratings: {}, mine: {}, eligible: new Set() });
   const [favoriteState, setFavoriteState] = useState<{ owner: string; ids: Set<string> }>({ owner, ids: new Set() });
   const pendingFavorites = useRef(new Set<string>()), pendingRatings = useRef(new Set<string>());
@@ -384,9 +390,10 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     } finally { pendingRatings.current.delete(key); }
   };
   const clearAll = () => {
-    setRadius(null); setPlaceFilters(EMPTY_PLACE_FILTERS); setCityText(""); changeCategory(null); setQuery(""); setCurrency(""); setSort("featured"); setOffer("alle");
+    setProvider("all"); setRadius(null); setPlaceFilters(EMPTY_PLACE_FILTERS); setCityText(""); changeCategory(null); setQuery(""); setCurrency(""); setSort("featured"); setOffer("alle");
   };
   const chips: BrowseChip[] = [
+    ...(provider !== "all" ? [{id:"provider",label:uiText(`CompanyCatalog.${provider === "company" ? "companies" : "private"}`),onRemove:()=>setProvider("all")}] : []),
     ...(radius ? [{id:"radius",label:uiText("locations.inRadius",{radius:radius.km}),onRemove:()=>setRadius(null)}] : []),
     ...(activeCurrency ? [{id:"currency",label:activeCurrency,onRemove:()=>{setCurrency("");setSort("featured");}}] : []),
     ...(activeDepartment ? [{ id: "category", label: activeDepartment.label, onRemove: () => changeCategory(null) }] : []),
@@ -395,17 +402,18 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     ...(["country", "region", "city"] as const).flatMap(kind => placeFilters[kind] ? [{ id: `place-${kind}`, label: placeFilters[kind] === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeLabels(kind, placeFilters[kind], placeOptions(facetRows, kind, locale).find(option => option.value === placeFilters[kind])?.label ?? placeFilters[kind]), onRemove: () => updatePlaceFilters(kind === "country" ? EMPTY_PLACE_FILTERS : kind === "region" ? { ...placeFilters, region: "", city: "" } : { ...placeFilters, city: "" }) }] : []),
     ...(rentalTypeFilter !== "alle" ? [{ id: "offer", label: navigation(rentalTypeFilter === "dienstleistung" ? "service" : rentalTypeFilter === "miete" ? "rent" : "buy"), onRemove: () => setOffer("alle") }] : []),
   ];
+  const providerField = <MobileFilterField label={uiText("CompanyCatalog.provider")}><MobileFilterSelect value={provider === "all" ? "" : provider} onChange={value => setProvider(value === "company" || value === "private" ? value : "all")} placeholder={uiText("common.all")} options={[{value:"company",label:uiText("CompanyCatalog.companies")},{value:"private",label:uiText("CompanyCatalog.private")}]} /></MobileFilterField>;
   const currencyField = <MobileFilterField label={uiText("Regional.currency")}><MobileFilterSelect value={activeCurrency} onChange={value => {setCurrency(value);if(!value)setSort("featured");}} placeholder={uiText("Regional.allCurrencies")} options={currencyOptions(locale)} /></MobileFilterField>;
   const categoryDetailField = activeDepartment && <MobileFilterField label={navigation("subcategory")}><MobileFilterSelect value={selectedSub} onChange={value => changeCategory(selectedDept, value)} placeholder={navigation("allInCategory", { category: activeDepartment.label })} options={activeDepartment.groups.map(row => ({ value: row.id, label: row.label }))} /></MobileFilterField>;
   const offerField = <MobileFilterField label={navigation("offerType")}><MobileFilterSelect value={rentalTypeFilter === "alle" ? "" : rentalTypeFilter} onChange={value => setOffer(value === "miete" || value === "kauf" || value === "dienstleistung" ? value : "alle")} placeholder={uiText("common.all")} options={[{ value: "miete", label: navigation("rent") }, { value: "kauf", label: navigation("buy") }, { value: "dienstleistung", label: navigation("service") }].filter(option => facetRows.some(row => row.rentalType === option.value || (row.rentalType === "beides" && option.value !== "dienstleistung")))} /></MobileFilterField>;
   const viewControls = <DirectoryViewControls value={viewMode} onChange={setView} />;
   const ratingSpace = map.rows.some(row => !!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)) ? "actions" : map.rows.some(row => (liveRatings[row.id]?.count ?? 0) > 0) ? "summary" : undefined;
-  const renderProp = (row: Prop) => <PropCard key={row.id} p={row} ratingSpace={ratingSpace} list={viewMode !== "grid"} ratingData={liveRatings[row.id]} myRating={myRatings[row.id]} canRate={!!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)} onRate={star => handleRate(row.id, row.ownerId, star)} isFavorited={favorites.has(row.id)} onFavorite={isSignedIn ? event => { void handleFavorite(event, row.id); } : undefined} />;
+  const renderProp = (row: Prop) => <PropCard key={row.id} p={row} ratingSpace={ratingSpace} list={viewMode !== "grid"} ratingData={liveRatings[row.id]} myRating={myRatings[row.id]} canRate={row.catalog_source !== "company_catalog" && !!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)} onRate={star => handleRate(row.id, row.ownerId, star)} isFavorited={favorites.has(row.id)} onFavorite={isSignedIn && row.catalog_source !== "company_catalog" ? event => { void handleFavorite(event, row.id); } : undefined} />;
   return <div className="min-h-screen mobile-bottom-nav-clear">
     <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setView(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
       <MobileBrowseControls primaryFilters={category => <CityPlaceFilter surface="directory" areas={["marketplace"]} layout="toolbar" value={placeFilters} label={placeFilters.city ? placeLabels("city",placeFilters.city,placeFilters.city) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCityText("");updatePlaceFilters(value);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
-        nativeCategoryPanel={<NativeMarketplaceFilterChoices options={departments.map(row => ({value:row.id,label:row.label}))} selected={selectedDept?[selectedDept]:[]} onChange={value => changeCategory(value===selectedDept?null:value)}>{categoryDetailField}</NativeMarketplaceFilterChoices>} nativeAdditionalFilters={<>{currencyField}{offerField}</>} nativePlaceFilters={<NativeBrowsePlaceFilters area="marketplace" rows={facetRows} value={placeFilters} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="marketplace" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as MarketplaceSort); }} categoryLabel={navigation("category")} allCategoryLabel={navigation("allCategories")} categories={departments.map(row => ({ value: row.id, label: row.label }))} categoryValue={selectedDept ?? ""} onCategoryChange={value => changeCategory(value || null)} categoryPlacement="filters" resultCount={!hasRemote || browseLoading || ((viewMode === "map" || radius) && !remote?.complete) ? null : resultCount} resultSummary={countNotice ?? (browseLoading ? navigation("loading") : t("results", { count: resultCount }))} viewControls={viewControls} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("clearAllFilters")} showResultsLabel={t("results", { count: resultCount })}>
-      {currencyField}<PlaceFilters rows={facetRows} value={placeFilters} onChange={value => { geography.setEnabled(false); updatePlaceFilters(value); }} />{categoryDetailField}{offerField}
+        nativeCategoryPanel={<NativeMarketplaceFilterChoices options={departments.map(row => ({value:row.id,label:row.label}))} selected={selectedDept?[selectedDept]:[]} onChange={value => changeCategory(value===selectedDept?null:value)}>{categoryDetailField}</NativeMarketplaceFilterChoices>} nativeAdditionalFilters={<>{currencyField}{offerField}{providerField}</>} nativePlaceFilters={<NativeBrowsePlaceFilters area="marketplace" rows={facetRows} value={placeFilters} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="marketplace" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as MarketplaceSort); }} categoryLabel={navigation("category")} allCategoryLabel={navigation("allCategories")} categories={departments.map(row => ({ value: row.id, label: row.label }))} categoryValue={selectedDept ?? ""} onCategoryChange={value => changeCategory(value || null)} categoryPlacement="filters" resultCount={!hasRemote || browseLoading || ((viewMode === "map" || radius) && !remote?.complete) ? null : resultCount} resultSummary={countNotice ?? (browseLoading ? navigation("loading") : t("results", { count: resultCount }))} viewControls={viewControls} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("clearAllFilters")} showResultsLabel={t("results", { count: resultCount })}>
+      {currencyField}<PlaceFilters rows={facetRows} value={placeFilters} onChange={value => { geography.setEnabled(false); updatePlaceFilters(value); }} />{categoryDetailField}{offerField}{providerField}
     </MobileBrowseControls>
 
     <div ref={resultsRef} className="site-container scroll-mt-24 py-4 sm:py-6">

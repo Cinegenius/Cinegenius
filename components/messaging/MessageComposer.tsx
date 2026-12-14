@@ -12,8 +12,8 @@ import FormDraftStatus from "@/components/FormDraftStatus";
 import {messageDestinationKey, confirmedChatMessage, validConversationId, restoredMessageValue, validMessageRequestKey, type ChatMessage, type MessageDestination} from "@/lib/messaging-ui";
 import {uiErrorMessage} from "@/lib/ui-error-message";
 
-export default function MessageComposer({accountId, destination, onSent}: {accountId: string; destination: MessageDestination; onSent: (message: ChatMessage, conversationId: string) => void}) {
-  const t = useTranslations("Messaging");
+export default function MessageComposer({accountId, destination, onSent, inquiryItem}: {inquiryItem?:{id:string;name:string;href:string}; accountId: string; destination: MessageDestination; onSent: (message: ChatMessage, conversationId: string) => void}) {
+  const t = useTranslations("Messaging"), catalog = useTranslations("CompanyCatalog");
   const {user, isLoaded} = useUser();
   const key = messageDestinationKey(destination);
   const [value, setValue] = useState({destination:key, content:"", requestKey:"",attachments:[] as MessageAttachment[]});
@@ -61,6 +61,7 @@ export default function MessageComposer({accountId, destination, onSent}: {accou
   }
   if (!sameAccount) return <p role="status" className="p-3 text-sm text-text-muted">{t("loading")}</p>;
   return <form onSubmit={event => void submit(event)} className="max-h-[70%] shrink-0 overflow-y-auto border-t border-border px-3 pt-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:px-4">
+    {inquiryItem && <div className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-border p-2 text-sm"><a className="min-h-11 flex-1 break-words p-2 text-gold" href={inquiryItem.href}>{inquiryItem.name}</a><button type="button" disabled={phase!=="idle"||!draft.loaded||wrongTarget||value.content.includes(inquiryItem.href)} className="min-h-11 rounded-lg border border-border px-3 disabled:opacity-40" onClick={()=>{const text=`${inquiryItem.name}\nhttps://www.cinegenius.co${inquiryItem.href}`;if(value.content.length+text.length+2>5000){setError(catalog('invalid'));return;}draft.resume();setValue(current=>({...current,content:[current.content,text].filter(Boolean).join('\n\n'),requestKey:crypto.randomUUID()}));}}>{catalog('attachItem')}</button></div>}
     {wrongTarget && <p role="alert" className="mb-2 text-sm text-red-400 [[data-theme=light]_&]:text-red-700">{t("wrongTarget")}</p>}
     {error && <p role="alert" className="mb-2 break-words text-sm text-red-400 [[data-theme=light]_&]:text-red-700">{error}</p>}
     {(value.content || value.attachments.length>0 || draft.status === "error" || !draft.loaded) && <FormDraftStatus draft={draft}/>}
