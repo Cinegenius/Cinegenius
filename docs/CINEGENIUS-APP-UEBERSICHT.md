@@ -2,7 +2,7 @@
 
 Vorbereiteter gemeinsamer Work-Einstieg: neuer Reader kann Gerätedateien, Continuity und bei unterstützter Hardware den Scanner ausdrücklich anbieten. Die bestehende siebenfeldrige Bindung bleibt unverändert; eine separate Capability erlaubt eng begrenzte native Ziele. Vor dem Wechsel gilt genau einmal der vorhandene Entwurfsschutz. Lokale Projekte werden weiterhin ausdrücklich gewählt; keine automatische Zuordnung zu Website-Projekten.
 
-Getrennt vorbereiteter Kandidat, noch nicht veröffentlicht oder installiert. Website-Runtime `8a44d00c` und der belegte TestFlight-Stand 1.0 (39) werden dadurch nicht ersetzt. Keine Main-Integration, Datenbank-/Rechteänderung oder Apple-Auslieferung. Gegenseitiger Review und vollständiger finaler Bau werden gesondert abgeschlossen; Browseradapter ersetzen keine Geräteabnahme. [Umfang und Prüfgrenzen](test-reports/work-tools-unification-2026-12-14.md).
+Getrennt vorbereiteter Kandidat, noch nicht veröffentlicht oder installiert. Website-Runtime `8a44d00c` und der belegte TestFlight-Stand 1.0 (39) werden dadurch nicht ersetzt. Keine Main-Integration, Datenbank-/Rechteänderung oder Apple-Auslieferung. Gegenseitiger Review geschlossen; vollständiger finaler lokaler Next-/TypeScript-Bau auf `86b72d91` bestanden (469,932 Sekunden, 4.051 unveränderte Eingaben). Anschließende Ergänzung nur Dokumentation; Browseradapter ersetzen keine native Geräteabnahme. [Umfang und Prüfgrenzen](test-reports/work-tools-unification-2026-12-14.md).
 
 ## Vereinfachte Web-Filter · 13. Dezember 2026 · veröffentlicht
 
