@@ -1,3 +1,9 @@
+## Work-Verbindung · 15. Dezember 2026 · Native 40 in TestFlight bestätigt
+
+Beide .co-Aliase wurden um 12:30:39 Uhr MEZ frisch lesend auf Website-Runtime `a53b19bb` / Deployment `dpl_BZQxBmwzuDWHJgfsYpxYYcUkUjpm` bestätigt. Der gemeinsame Work-Vertrag aus `7c045da0` ist enthalten: sieben Code-/Vertragsdateien und acht Work-/NativeRoomScanner-Namensräume in allen 17 Sprachen unverändert. APP bestätigte anschließend Native 1.0 (40) um 12:44:19 Uhr MEZ tatsächlich als „Im Test“ in den drei bisherigen Gruppen CineGenius Intern, Mathias und Molo; automatische Testerbenachrichtigung übermittelt.
+
+Die Übernahme dieses Abschlusses ist reine Dokumentation, kein weiterer Website-Livegang. 16 übertragene Abschlussdateien wurden serverseitig per Manifest geprüft; keine neue angemeldete Browser- oder physische Geräteabnahme. Vorherige Work-Vorbereitungen und Build 39 bleiben als Historie erhalten. [Abschluss, Belege und Grenzen](test-reports/work-tools-unification-2026-12-14.md).
+
 ## Firmenkatalog und CSV-Import · 14. Dezember 2026 · VORBEREITET
 
 200 veröffentlichte Artikel je Firma und 50 ausdrücklich ausgewählte Artikel zusätzlich im Marktplatz, mit derselben Artikelidentität. Firmenkatalog mit Suche/Kategorien/Miete-Kauf, CSV-Vorschau und Aktualisierung per Referenz, privaten Entwürfen und bestehender Freigabe. Marktplatz mit Anbieterfilter und gemischter Standardsortierung. Artikelanfragen öffnen das vorhandene Firmenpostfach mit geprüftem Artikelbezug. Start kostenlos; serverseitige Kontingente bereiten spätere Pakete vor, ohne Zahlung zu aktivieren.

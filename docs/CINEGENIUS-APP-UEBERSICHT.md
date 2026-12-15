@@ -1,3 +1,9 @@
+## Gemeinsame Work-Werkzeuge · 15. Dezember 2026 · TestFlight 1.0 (40)
+
+Gemeinsamer Projekteinstieg, ein Werkzeugkatalog, projektbezogenes Hinzufügen und klar getrennte Gerätedateien sind in Native 1.0 (40) für die bestehenden Testgruppen CineGenius Intern, Mathias und Molo bereit. APP bestätigte nach dem erfolgreichen Upload die abgeschlossene Apple-Verarbeitung und jede Gruppe tatsächlich in App Store Connect; letzte Nachlese am 15. Dezember um 12:44:19 Uhr MEZ. Deutsche Testhinweise gespeichert, automatische Testerbenachrichtigung übermittelt. Keine zusätzlichen Gruppen oder Tester und keine öffentliche App-Store-Veröffentlichung.
+
+16 Abschlussartefakte serverseitig gegen das Manifest verifiziert. Die Website-Runtime `a53b19bb` enthält unverändert den gemeinsamen Work-Vertrag aus `7c045da0`; native Formate und bestehende Datenidentitäten bleiben laut gebundenem Quellenabschluss erhalten. Postfachzustellung, Installation und physische Geräteabnahme bleiben getrennte Nachweise. Build 39 und die nachfolgenden vorbereiteten Work-Stände bleiben historische Einträge; der aktuelle Verteilungsstand ist 40. [Vollständiger Abschluss und Belege](test-reports/work-tools-unification-2026-12-14.md).
+
 ## Firmenkatalog · 14. Dezember 2026 · WEB-Vorbereitung
 
 Der getrennte Websitekandidat ergänzt Firmenartikel im Marktplatz. Gemeinsame Datenschnittstelle kennzeichnet diese mit `catalog_source=company_catalog`, `company_slug` und Artikel-ID; Ziel ist `/companies/<slug>/catalog/<id>`. Keine gewöhnlichen Inserataktionen auf diese IDs anwenden. Der bestehende Firmenkontakt erhält optional `equipment_id`. Native Reader-/Navigationsabgleich und physische Geräteabnahme stehen aus; keine native Änderung, Installation oder Veröffentlichung aus den Websiteprüfungen ableiten. [Vertrag](company-catalog.md) · [WEB-Prüfbericht](test-reports/company-catalog-2026-12-14.md).

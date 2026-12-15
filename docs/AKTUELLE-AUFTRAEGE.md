@@ -1,4 +1,10 @@
-## Work-Werkzeuge · 14. Dezember 2026 · WEB-Liveauftrag abgeschlossen
+## Work-Werkzeuge · 15. Dezember 2026 · Website und TestFlight 40 bereit
+
+Native 1.0 (40) ist nach tatsächlicher Apple-Verarbeitung für genau die bestehenden Gruppen CineGenius Intern, Mathias und Molo als „Im Test“ bestätigt. APP prüfte jede Gruppe einzeln und die neu geladene Hauptliste abschließend um 12:44:19 Uhr MEZ. Deutsche Testhinweise gespeichert und automatische Testerbenachrichtigung übermittelt. Die öffentliche App-Store-Veröffentlichung, bestätigte Mailzustellung und physische Geräteabnahme sind dadurch nicht erledigt.
+
+Serverseitig 16 Abschlussdateien gegen das übertragene Manifest geprüft; keine erneute Testmatrix oder Veröffentlichung. Der aktuelle Website-Stand `a53b19bb` enthält weiterhin unverändert den Work-Vertrag aus `7c045da0`. [Abschluss, Belege und verbleibende Prüfgrenzen](test-reports/work-tools-unification-2026-12-14.md). Der unmittelbar folgende Eintrag hält den Websiteabschluss vom 14. Dezember historisch fest; die dort noch ausstehende Apple-Auslieferung ist mit diesem Eintrag nachgewiesen.
+
+## Work-Werkzeuge · 14. Dezember 2026 · historischer WEB-Liveabschluss
 
 Nach Markus’ direktem Liveauftrag und bestätigter signierter/exportierter Native40-Fassung als Runtime `7c045da0` / Deployment `dpl_8QrLN9Rcu8pXSifkdPvjtCxfiMjH` am 14. Dezember um 13:46:29 UTC veröffentlicht. Gemeinsamer Work-Werkzeugkatalog, untergeordnete Gerätedateien und projektgebundenes „Hinzufügen“; bestehender Entwurfsschutz, Rollen und alte Reader erhalten. Neue native Ziele nur mit eigener Capability; keine automatische Vermischung lokaler und Website-Projekte. Aktuelle Location-Bildfreigabe und Crew-Hauptstandortregel vollständig erhalten.
 

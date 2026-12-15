@@ -1,6 +1,34 @@
 # Gemeinsame Work-Werkzeuge · 14. Dezember 2026
 
-## Tatsächliche Website-Veröffentlichung
+## Ergänzung vom 15. Dezember: Native 1.0 (40) in TestFlight
+
+Der APP-Operator bestätigte den tatsächlichen Abschluss in Safari/App Store Connect, zuletzt am 15. Dezember 2026 um 11:44:19.005 UTC / 12:44:19 Uhr MEZ. Apple-Build-ID `ae2b2756-40d4-41b6-935d-0648285f76d9`, Version 1.0 (40), Metadaten „Überprüft“, Upload „Abgeschlossen“ und Hauptliste „Im Test“.
+
+| Bestehende Gruppe | Tatsächlich beobachteter Build-Status | Nachlese am 15. Dezember, MEZ |
+| --- | --- | --- |
+| CineGenius Intern | 1.0 (40), Im Test | 12:43:52 |
+| Mathias | 1.0 (40), Im Test | 12:43:29 |
+| Molo | 1.0 (40), Im Test | 12:43:37 |
+
+Alle drei Gruppen behalten jeweils einen Tester. Keine neuen Gruppen oder Tester, keine Zuordnung zu den zwei anderen Gruppen. Deutsche Testhinweise wurden gespeichert; „Tester automatisch benachrichtigen“ war aktiviert und die Übermittlung endete um 12:42:44 Uhr MEZ. Dies belegt keine Zustellung in den Postfächern, Geräteinstallation oder physische Bedienungsabnahme. Keine öffentliche App-Store-Einreichung.
+
+Der ursprüngliche Uploadversuch scheiterte vor der Übertragung am Xcode-Konto und bleibt unverändert dokumentiert. Nach tatsächlicher frischer Anmeldung und bestätigter Abwesenheit von Build 40 erhielt genau ein begrenzter, unabhängig geprüfter Recovery-Upload am 15. Dezember um 11:34:59 UTC den Apple-Erfolgsnachweis (Exit 0, 182,334 Sekunden). Beide Upload-Intents bleiben verbraucht. Der Quellenabschluss bindet unveränderte Originalquellen, Archiv und exportierte IPA; die Dokumentationsübernahme führt keinen weiteren Upload aus.
+
+### Serverseitige Nachlese und Belegbindung
+
+Alle 16 übertragenen Dateien wurden auf dem Server gegen `artifacts.sha256.json` geprüft. Die Abschlussangaben zu Build, Apple-Verarbeitung, drei bestehenden Gruppen und Benachrichtigung stimmen zwischen `completion.safe.json` und `apple-and-groups.safe.json` überein. Das ist eine Nachprüfung der übertragenen Operatorbelege, keine zusätzliche Apple-UI- oder Gerätebedienung durch WEB.
+
+Belegverzeichnis: `/srv/cinegenius/handoffs/20261214-work-tools-unification/native40-completion-20261215-r1/`.
+
+- `completion.safe.json`: SHA256 `9e27db56854a416e0acb580f3de89d9a13376689384af38bd5e6194966aedc93`.
+- `apple-and-groups.safe.json`: SHA256 `05b72ecb94a45fada4210f28f89eeff3ae5553fb2eaca33acc689d82c0ec6b00`.
+- `artifacts.sha256.json`: SHA256 `155f31b3ed67d32e29537214428c72e379395b1b151cbd3ced5872bae11817e0`.
+
+Der frische lesende Vercel-Abgleich vom 15. Dezember um 11:30:39 UTC bestätigt beide .co-Aliase auf Runtime `a53b19bb6770d0bb91cac3a33da168370db505ed`, Deployment `dpl_BZQxBmwzuDWHJgfsYpxYYcUkUjpm`, production/READY. Work-Release `7c045da0` ist ein Vorfahr; seine sieben geänderten Code-/Vertragsdateien (sechs Produktdateien und ein Test) sowie acht relevante Namensräume in allen 17 Sprachkatalogen sind in Runtime und damaligem sauberem Main `7475c0cb` identisch. Beleg: `/srv/cinegenius/handoffs/20261215-work-web-readonly/20261215T113039Z/receipt.safe.json`, SHA256 `52607349a90e354c770cd9ed9c5f65867d165274f22e87eb008d112a1cefefc0`.
+
+Die bisherigen Website-Livebelege, Build-39-Abschlüsse und früheren Fehlversuche bleiben erhalten. Diese Ergänzung verändert nur die bestehenden Serverunterlagen; kein Website-Deploy, Produktcode, Datenbank, Flag, neuer Testlauf oder native Eingriff. Die folgenden Abschnitte beschreiben ihre jeweiligen früheren Vorbereitungs- und Veröffentlichungsstände.
+
+## Tatsächliche Website-Veröffentlichung am 14. Dezember
 
 Nach Markus’ direktem Liveauftrag und bestätigter signierter/exportierter Native40-Fassung als Runtime `7c045da0` / Deployment `dpl_8QrLN9Rcu8pXSifkdPvjtCxfiMjH` am 14. Dezember um 13:46:29 UTC veröffentlicht. Gemeinsamer Work-Werkzeugkatalog, untergeordnete Gerätedateien und projektgebundenes „Hinzufügen“; bestehender Entwurfsschutz, Rollen und alte Reader erhalten. Neue native Ziele nur mit eigener Capability; keine automatische Vermischung lokaler und Website-Projekte. Aktuelle Location-Bildfreigabe und Crew-Hauptstandortregel vollständig erhalten.
 
