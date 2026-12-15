@@ -1,6 +1,10 @@
-## Hintergrund · 15. Dezember 2026 · Veröffentlichung beauftragt
+## Website-Hintergrund · 15. Dezember 2026 · veröffentlicht
 
-Gewählter Mauve-Anthrazit-Verlauf mit statischen Lichtbögen ersetzt das Personenfoto auf Startseite, öffentlichen Verzeichnissen und im Community-Kopf. Native Paletten bleiben separat; keine Schnittstellen-, Daten- oder Sprachänderung. 23 angrenzende Fachfälle, ESLint, 22 Designprüfungen und sechs isolierte Chromium-Konfigurationen bestanden. Vollständiger Bau und Liveprüfung folgen. Belege: `/srv/cinegenius/handoffs/20261215-website-backdrop/`.
+Nach Markus’ „stell live“ als Runtime `baf4ffc1` / Deployment `dpl_5grqQ1q1jdvKrBEvZG8SEsCSgJUA` am 15. Dezember um 23:01:01 UTC veröffentlicht. Gewählter Mauve-Anthrazit-Verlauf mit statischen Lichtbögen ersetzt das Personenfoto auf Startseite, öffentlichen Verzeichnissen und im Community-Kopf. Native Paletten, Inhalte, APIs, Kundendaten und Sprachen erhalten. Diese Wahl ersetzt die älteren Vorgaben zum durchgehenden Hintergrundfoto.
+
+23 angrenzende Fachfälle, ESLint, 22 Designfälle und sechs isolierte Chromium-Konfigurationen bestanden. Vollständiger lokaler Next-/TypeScript-Bau Exit 0; lokale Supabase-Zugangsdaten fehlen, entsprechende Prerender-Fallbackfehler im Originalprotokoll erhalten. Regulärer vollständiger gehosteter Bau Exit 0/188,487 Sekunden; 4078 Releaseeingaben und 44 Umgebungsmetadaten unverändert. Beide .co-Einstiege READY. 14 anonyme Chromium-Konfigurationen bei 320/1440 Pixeln bestanden: zwölf Hintergrund-/Scroll-/Überlaufprüfungen, zwei Community-Anmeldeweiterleitungen. Kein Seitenfehler und keine API-Schreibanfrage im finalen Browserablauf. Die erste Browserprüfung erwartete irrtümlich einen öffentlichen Community-Hintergrund; ausschließlich Testablauf korrigiert, Gegenbeleg erhalten.
+
+Vercel-Nachlese bis 23:03:50 UTC enthält acht Fehlerprotokolle: Foto-Entdeckung/Datenbanklesevorgänge, Ortsabfrage und redaktioneller Speicher-Timeout. Vergleich des vorherigen Deployments im letzten Stundenfenster ohne Treffer; Ursache und Fortbestand nicht belegt. Der Hintergrunddiff ändert keine Datenbank-/APIlogik; keine pauschale Fehlerfreiheit behaupten. PostHog weiterhin ohne `error_tracking:read`; täglicher Agent aus. Keine native Installation, Migration oder echte Konto-/Geräteprüfung. Beleg: `/srv/cinegenius/handoffs/20261215-website-backdrop/receipt.safe.json`.
 
 ## Work-Verbindung · 15. Dezember 2026 · Native 40 in TestFlight bestätigt
 
