@@ -43,8 +43,7 @@ import HeroSearch from "@/components/HeroSearch";
 import HomeCommunityBoard from "@/components/HomeCommunityBoard";
 import HomeCompanyPartners from "@/components/HomeCompanyPartners";
 import HomeCardRail from "@/components/HomeCardRail";
-import { PageBackdrop } from "@/components/PageHeader";
-import AiDisclosureBadge from "@/components/AiDisclosureBadge";
+import { SiteBackdrop } from "@/components/PageHeader";
 import { taxonomyLabel } from "@/lib/departments";
 import { COMPANY_CATEGORIES } from "@/lib/companyCategories";
 import { HomePhotoDiscovery, type DiscoverPhoto } from "@/components/HomePhotoDiscovery";
@@ -291,7 +290,7 @@ export default async function HomePage() {
   const [{ userId }, t] = await Promise.all([auth(), getTranslations("home")]);
   const isLoggedIn = !!userId;
   return <main className="home-page relative isolate min-h-screen">
-    <PageBackdrop optimizeImage image="/hero-bg-v2.jpg" imagePosition="center 42%" imageOpacity={100} overlayClassName="absolute inset-0 bg-bg-primary/72" className="pointer-events-none fixed inset-0 z-[-1]" />
+    <SiteBackdrop className="pointer-events-none fixed inset-0 z-[-1]" />
     <section className="relative isolate pt-16">
       <div className="site-container grid items-start gap-5 py-6 sm:py-8 lg:gap-9">
         <div className="min-w-0">
@@ -309,7 +308,6 @@ export default async function HomePage() {
         <HomeDiscovery />
         <HomeMap />
       </div>
-      <AiDisclosureBadge source="/hero-bg-v2.jpg" subtle className="absolute bottom-0.5 right-4 z-10 sm:right-6 lg:right-8" />
     </section>
     <Suspense fallback={null}><HomeOrganizations /></Suspense>
     <Suspense fallback={<div aria-hidden="true" className="site-container py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>

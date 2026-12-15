@@ -25,13 +25,6 @@ html[data-cg-native-community-appearance="app"] .native-browse-search {
 html[data-cg-native-community-appearance="app"] .native-browse-search input { flex:1; width:100%; min-width:0; min-height:44px; padding:8px 6px; font-size:16px; }
 html[data-cg-native-community-appearance="app"] .native-browse-search :is(button[type="submit"],button[data-search-submit]) { display:grid; place-items:center; flex:0 0 44px; width:44px; height:44px; min-width:44px; min-height:44px; border-radius:50%; background:var(--color-gold); color:var(--color-bg-primary); }
 
-/* The approved directory background keeps the homepage's darkness. A small crop
-   also makes left/right framing visible on wide screens without changing home. */
-.directory-page-backdrop img {
-  transform: scale(1.08);
-  transform-origin: var(--directory-image-position, center 42%);
-}
-
 /* ═══════════════════════════════════════════════════════════════════════════
    CINEGENIUS — Design Tokens
    Cinematic · Premium · Minimal

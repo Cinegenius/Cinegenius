@@ -1,3 +1,7 @@
+## Hintergrund · 15. Dezember 2026 · Veröffentlichung beauftragt
+
+Gewählter Mauve-Anthrazit-Verlauf mit statischen Lichtbögen ersetzt das Personenfoto auf Startseite, öffentlichen Verzeichnissen und im Community-Kopf. Native Paletten bleiben separat; keine Schnittstellen-, Daten- oder Sprachänderung. 23 angrenzende Fachfälle, ESLint, 22 Designprüfungen und sechs isolierte Chromium-Konfigurationen bestanden. Vollständiger Bau und Liveprüfung folgen. Belege: `/srv/cinegenius/handoffs/20261215-website-backdrop/`.
+
 ## Work-Verbindung · 15. Dezember 2026 · Native 40 in TestFlight bestätigt
 
 Beide .co-Aliase wurden um 12:30:39 Uhr MEZ frisch lesend auf Website-Runtime `a53b19bb` / Deployment `dpl_BZQxBmwzuDWHJgfsYpxYYcUkUjpm` bestätigt. Der gemeinsame Work-Vertrag aus `7c045da0` ist enthalten: sieben Code-/Vertragsdateien und acht Work-/NativeRoomScanner-Namensräume in allen 17 Sprachen unverändert. APP bestätigte anschließend Native 1.0 (40) um 12:44:19 Uhr MEZ tatsächlich als „Im Test“ in den drei bisherigen Gruppen CineGenius Intern, Mathias und Molo; automatische Testerbenachrichtigung übermittelt.
