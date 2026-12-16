@@ -74,6 +74,15 @@ function trustedClientIp(request: Request): string {
   return candidate.length <= 45 && isIP(candidate) ? candidate : "unknown";
 }
 
+/** Anonymous catalogue reads have their own durable bucket and never spend AI quota.
+ * Missing configuration shares one conservative bucket; client IDs cannot split it.
+ */
+export function publicSearchGuestRateKey(request: Request): string {
+  const key = process.env.OPENAI_API_KEY?.trim();
+  const digest = key ? createHmac("sha256", key).update(`smart:guest:${trustedClientIp(request)}`).digest("hex") : "shared";
+  return `unified-search:guest:${digest}`;
+}
+
 /** Counters are the only application writes; failed requests never refund them. */
 export async function reserveGenieUsage(request: Request, userId: string | null, config: GenieConfiguration): Promise<void> {
   const digest = (value: string) => createHmac("sha256", config.apiKey).update(value).digest("hex");

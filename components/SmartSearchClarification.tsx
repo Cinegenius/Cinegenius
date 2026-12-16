@@ -69,7 +69,7 @@ export default function SmartSearchClarification({ question, requestText, onUnau
     setPending(true); setError(null); setActivity(Date.now());
     const timer = window.setTimeout(() => controller.abort(), 35_000);
     try {
-      const response = await fetch("/api/genie", {
+      const response = await fetch("/api/search/interpret", {
         method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
         cache: "no-store", referrerPolicy: "no-referrer", signal: controller.signal,
         body: JSON.stringify(validated.value),

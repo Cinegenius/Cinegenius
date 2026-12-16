@@ -1,3 +1,9 @@
+## Smart für Gäste und Mitglieder · 16. Dezember 2026 · vorbereitet
+
+Markus öffnet Smart ausdrücklich auch für Besucher ohne Konto. Öffentlicher Einstieg, Ergebnissuche und begrenzte Interpretation über den neuen exakten `POST /api/search/interpret`; vorhandene private Genie-/Schreib-/Audioendpunkte bleiben angemeldet. Frische serverseitige Identität, Sichtbarkeit, Konto-/Anfragewechsel, Herkunft, strenge Eingaben und dauerhafte Limits erhalten. Gäste nutzen vorhandene 5/min und 20/Tag pro geschützter IP-Zuordnung; gewöhnliche Mitglieder 10/min und 30/Tag, gemeinsame IP-Grenze 20/min. Öffentliche Ergebnissuche kostet keine KI-Anfrage und erhält einen eigenen begrenzten Gastzähler. Keine neuen persönlichen Quoten oder Adminrechte. Vollständiger lokaler Bau bestanden (Exit 0, 105 Sekunden, 4095 unveränderte Eingaben); erster SIGTERM-Abbruch getrennt dokumentiert.
+
+Angemeldete native Discovery behält ihre echte Kontobindung; Gast im Web-App-Einstieg nutzt die öffentliche Suche. Keine native Installation, Migration, Kundennachricht oder Konfigurationsänderung. Work-Veröffentlichung und Smart bleiben getrennt, Work zuerst. PostHog-Fehlerleserecht fehlt; täglicher Prüfagent aus. Veröffentlichung und tatsächliche Liveprüfung stehen noch aus. [Prüfstand und Grenzen](docs/test-reports/public-smart-2026-12-16.md).
+
 ## Work: nur Werkzeuge · 16. Dezember 2026 · vorbereitet
 
 Isoliert umgesetzt: vier Werkzeuge, eine Dateiliste je Werkzeug, direkte Browser-Neuanlage sowie Einladungen zu genau einer Datei für bestehende registrierte Konten. Projekte, Teams, Aufgaben und Kalender bleiben in der vereinfachten Ansicht verborgen; Code und Bestandsdaten werden erhalten. Native40 und explizite alte Weblinks behalten ihren bisherigen Vertrag. Neue Native41-Präsentation ist getrennt versioniert und gewährt keine Rechte. Bestehende private Originale, Versionen, Entwurfsschutz, Annahme und aktueller Widerruf bleiben verbindlich.
