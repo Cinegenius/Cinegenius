@@ -1,3 +1,9 @@
+## Community-Hinweis auf dem Handy kompakter · 16. Dezember 2026 · veröffentlicht
+
+Nach Markus’ Freigabe nur die Handyregeln angepasst: Überschrift 21px/600 statt27px/700, kleinere Abstände, vollständiger Text und CineGenius neben einem schlichten Mitgestalten-Link mit mindestens44px Tippziel. Bei390px ist die Karte325 statt445px hoch; bei320px364 statt528px. Desktop unverändert. Keine Sprach-, Daten- oder APIänderung.
+
+Runtime `28a85a8a`, Deployment `dpl_5v7WgEarojRa41uN1BCy1KVwwZhT`. 20 isolierte Chromium-Konfigurationen über17Sprachen und voller gehosteter Next-/TypeScript-Bau bestanden (129.782s, 4129 unveränderte Eingaben,44unveränderte Umgebungsmetadaten). Vier tatsächliche Live-Browserprüfungen auf beiden.co-Einstiegen bei320/1400px und sechs HTML-Prüfungen bestanden:21px-Titel,schlichter Link,gemeinsame Abschlusszeile,kein Überlauf,Tastatur/44px-Ziel. Kein neuer vollständiger lokaler Bau für den reinenCSS-Diff. Keine E-Mail gesendet; physisches Safari/iPhone nicht geprüft. Kurze Runtime-Nachlese separat,kein Dauerbeweis. Beleg:`/srv/cinegenius/handoffs/20261216-home-community-mobile/receipt.safe.json`. [Prüfbericht](docs/test-reports/home-community-note-2026-12-16.md).
+
 ## Native 1.0 (41): interner TestFlight-Zugang bestätigt · 16. Dezember 2026
 
 Der lokale APP-Abschluss belegt die echte angemeldete Safari-Nachlese in App Store Connect am 16. Dezember um 15:41:06 UTC (16:41:06 MEZ): Build **1.0 (41)** ist verarbeitet und der vorhandenen internen Gruppe **CineGenius Intern** genau einmal zugeordnet. Nach erneutem Laden: zwölf Builds, Build 41 **„Im Test“**, Ablauf in 90 Tagen. Die Gruppe enthält genau einen bestehenden Tester, den anfragenden Markus. Ein tatsächlicher Upload; keine neuen Tester/Gruppen, keine externe Verteilung.
