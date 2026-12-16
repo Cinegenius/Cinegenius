@@ -21,7 +21,7 @@ Der zusätzliche alte Gesamttest `home-search-destinations.test.mjs` scheitert a
 Vollständiger unveränderter Next-/TypeScript-Bau Exit 0, 105 Sekunden, 4095 unveränderte Eingaben. Erster Lauf endete während TypeScript durch SIGTERM/143 ohne Produktfehlermeldung; Ursache nicht belegt. Zweiter Lauf mit unabhängigem Prozessmonitor erfolgreich, ohne Änderung an Buildkommando, Heap oder Prüfungen. Lokaler Bau ohne Produktionsgeheimnisse meldete die bekannten fehlenden Supabase-Konfigurationswerte beim Prerendern und schloss erfolgreich ab; echte öffentliche Daten werden nach Veröffentlichung nachgeprüft.
 
 ## Veröffentlichung
-Noch nicht veröffentlicht. Lokaler Smart-Gesamtbau erfolgreich abgeschlossen. Vereinbarte Reihenfolge: gepaarter Work-Release vor Smart. Keine Änderungen an Work, Provider-Konfiguration, Tarif, Heapvorgabe oder Datenbank.
+Am 16. Dezember um 12:45:28 UTC veröffentlicht: Runtime `d51e5b11`, Deployment `dpl_DZbm8pfeyeQpdLYEahZD5wU8HVTz`. Die abgestimmte Reihenfolge Work vor Smart wurde eingehalten; Root bestätigte den Native41-UploadSTART, bevor Smart den Produktionsplatz übernahm. Keine Änderungen an Work, Provider-Konfiguration, Tarif, Heapvorgabe oder Datenbank.
 PostHog-Nachlese derzeit ohne `error_tracking:read`/`llm_skill:read`; keine neue Erfassung, täglicher Agent aus.
 
 ## Integration nach Work
@@ -30,3 +30,11 @@ Auf dem eingefrorenen Work-Kopf `68a56720` als `5b017d06` additiv vorbereitet; n
 Kombinierter vollständiger Next-/TypeScript-Bau Exit 0, 101,632 Sekunden, 4119 unveränderte Eingaben. Vorlauf endete 137/„Killed“ während TypeScript bei parallel laufenden eigenen Tests; keine abschließend belegte Ursache, Originalbeleg erhalten. Abschließender Bau lief allein, ohne Prüfungs-/Heap-/Tarifänderung. Nicht mit dem vorherigen SIGTERM/143 gleichsetzen.
 
 APP hat die Work→Smart-Reihenfolge ausdrücklich bestätigt: Native41 wird an den eingefrorenen Work-Stand gebunden erstellt. Smart bleibt der separate Folgerelease. Seit der letzten bestätigten Abstimmung ist der lokale Chattransport nicht erreichbar; zwei Sendungen scheiterten vor Zustellung, eine lesende Statusanfrage wurde nach Wartezeit beendet. Keine stillschweigende Änderung der Veröffentlichungsreihenfolge. Hauptstand unverändert, keine Smart-Produktionsveröffentlichung oder Liveabnahme behauptet. Sobald Work-LIVE/Mainslot bestätigt ist, aktuellen Hauptstand additiv abgleichen und regulär veröffentlichen; vorbereitete `live-http.py` und `live-browser.mjs` danach ausführen.
+
+## Tatsächlicher Produktionsabschluss
+
+Regulärer geschützter gehosteter Bau Exit 0/224,596 Sekunden; alle 4.119 Releaseeingaben und 44 Umgebungsmetadaten unverändert. 18 Live-HTTP-Prüfungen und vier tatsächliche anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bei 320/1440px bestanden. Gast-Einstieg, öffentliche Treffer, deterministische Kataloginterpretation und private Anmeldegrenzen geprüft. Kein privates Kontakt-/Adressfeld in Suchantworten; kein unerwarteter API-Schreibaufruf, keine Seiten-/Konsolenfehler. Nicht als echte bezahlte Modellgenerierung oder physische Geräteabnahme behauptet.
+
+Erster HTTP-Lauf erwartete auf dem Apex 200 statt der tatsächlichen kanonischen 308-Weiterleitung. Nur der Prüfer wurde auf die exakte eigene www-Adresse angepasst, Originalfehler bleibt erhalten. Erste Screenshots lagen vor fertigem Kartenladen; zwei weitere Kartenaufnahmen zeigen die vollständig gerenderten Karten. Deren anfänglicher automatischer Lade-Label-Selektor war unzutreffend; Canvas/Marker wurden tatsächlich abgewartet und die Bilder anschließend visuell geprüft. Vorbereiteter Selektor korrigiert, keine Produktänderung und keine weitere Veröffentlichung.
+
+Runtime-Nachlese bis 12:47:12 UTC ohne Fehlerrecords; begrenztes Zeitfenster. Work68 und dessen Datenvertrag bleiben unverändert; sein Produktionsbeleg bleibt separat historisch gebunden. Firmen-Webseitenanschluss bleibt ein getrennter Folgeauftrag mit eigener Datenbankprüfung. Endbeleg: `/srv/cinegenius/handoffs/20261216-public-smart/receipt.safe.json`.
