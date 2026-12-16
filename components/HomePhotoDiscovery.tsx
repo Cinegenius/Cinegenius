@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowRight, Image as ImageIcon, Pause, Play, Star, X, Share2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Image as ImageIcon, ChevronLeft, ChevronRight, Star, X, Share2 } from "lucide-react";
 import PhotoLikeButton from "@/components/PhotoLikeButton";
 import ResilientPublicImage from "@/components/ResilientPublicImage";
-import { markPhotoNavigation, markPhotoNavigationWithAnimation, photoHref } from "@/lib/photo-link";
-import { getPhotoBandFillerCount, selectHomeDiscoveryPhotos, repeatForSeamlessLoop, shouldAnimatePhotoBand } from "@/lib/home-discovery";
+import { markPhotoNavigation, photoHref } from "@/lib/photo-link";
+import { selectHomeDiscoveryPhotos } from "@/lib/home-discovery";
 import { communityPreviewUrl } from "@/lib/community-preview";
 import { useTranslations } from "next-intl";
 import { uiErrorMessage } from "@/lib/ui-error-message";
@@ -148,12 +148,32 @@ function PhotoBandCard({
 }) {
   const uiText = useTranslations();
 
+  const card = useRef<HTMLElement>(null);
+  const [loadedUrl, setLoadedUrl] = useState("");
+  const ready = loadedUrl === photo.imageUrl;
+  useEffect(() => {
+    const node = card.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setLoadedUrl(photo.imageUrl));
+      return () => cancelAnimationFrame(frame);
+    }
+    // The document viewport AND the clipping scroll container must intersect.
+    // Browser lazy-loading alone fetches far-ahead horizontal carousel images.
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setLoadedUrl(photo.imageUrl); observer.disconnect();
+      }
+    }, { rootMargin: "120px 0px", threshold: 0.01 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [photo.imageUrl]);
   const href = photoHref(photo.profileId, photo.imageUrl);
   return (
-    <article aria-hidden={pointerOnly || undefined} className="home-photo-band-card group relative aspect-[4/3] w-[165px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-bg-elevated sm:w-[200px] lg:w-[240px] xl:w-[250px]">
+    <article ref={card} aria-hidden={pointerOnly || undefined} className="home-photo-band-card group relative aspect-[4/3] w-[165px] shrink-0 overflow-hidden rounded-xl border border-white/10 bg-bg-elevated sm:w-[200px] lg:w-[240px] xl:w-[250px]">
       {!failed ? <Link prefetch={false} href={href} onClick={onPhotoOpen ?? (() => markPhotoNavigation())} aria-label={pointerOnly ? undefined : uiText("Ui.text_7f81266d201363", { value1: String(photo.caption || uiText("Ui.text_be242ab339bc9b", { value1: String(photo.author) })) })} tabIndex={pointerOnly ? -1 : undefined} className="absolute inset-0 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
         {/* eslint-disable-next-line @next/next/no-img-element -- endpoint guarantees bounded pixels, including oversized originals */}
-        <img src={communityPreviewUrl(photo.imageUrl)} alt={pointerOnly ? "" : photo.caption || uiText("Ui.text_504589ed9cc129", { value1: String(photo.author) })} loading="lazy" decoding="async" onError={() => onImageError(photo.imageUrl)} draggable={false} className={`absolute inset-0 h-full w-full ${photo.fit === "contain" ? "object-contain p-4" : "object-cover"}`} />
+        {ready ? <img src={communityPreviewUrl(photo.imageUrl)} alt={pointerOnly ? "" : photo.caption || uiText("Ui.text_504589ed9cc129", { value1: String(photo.author) })} loading="lazy" decoding="async" onError={() => onImageError(photo.imageUrl)} draggable={false} className={`absolute inset-0 h-full w-full ${photo.fit === "contain" ? "object-contain p-4" : "object-cover"}`} /> : <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-text-muted"><ImageIcon size={28} /></span>}
       </Link> : <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-bg-elevated to-bg-primary text-text-muted"><div className="flex flex-col items-center gap-2">{uiText.rich("Ui.text_ec28ffddc5e6f4", { part1: () => (<ImageIcon size={28} />), part2: chunks => (<span className="text-xs">{chunks}</span>) })}</div></div>}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
       <PhotoLikeButton profileId={photo.profileId} imageUrl={photo.imageUrl} initialCount={photo.likeCount ?? 0} initialLiked={photo.likedByMe ?? false} disabled={photo.canLike === false} blurBackground={false} tabIndex={pointerOnly ? -1 : undefined} className="absolute right-3 top-3 z-10" />
@@ -168,279 +188,55 @@ function PhotoBandCard({
 
 export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: DiscoverPhoto[]; newPhotos: DiscoverPhoto[] }) {
   const uiText = useTranslations();
-
   const photos = selectHomeDiscoveryPhotos(ratedPhotos.length >= 3 ? ratedPhotos : newPhotos);
-  const photoTotal = photos.length;
   const isRatedSelection = ratedPhotos.length >= 3;
-  const sectionRef = useRef<HTMLElement>(null);
-  const bandViewportRef = useRef<HTMLDivElement>(null);
-  const trackRefs = useRef<Array<HTMLDivElement | null>>([null, null]);
-  const groupRefs = useRef<Array<HTMLDivElement | null>>([null, null]);
-  const returnAnimationTimes = useRef<Array<number | null>>([null, null]);
-  const pointerRef = useRef<{ id: number; row: number; lastX: number; startX: number; startY: number; moved: boolean } | null>(null);
-  const suppressClickRef = useRef(false);
-  const suppressClickTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [reducedMotion, setReducedMotion] = useState(true);
-  const [isInView, setIsInView] = useState(false);
-  const [tabVisible, setTabVisible] = useState(true);
-  const [userPaused, setUserPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [cycleDurations, setCycleDurations] = useState<[number, number]>([60, 60]);
-  const [fillerCardCounts, setFillerCardCounts] = useState<[number, number]>(() => [
-    getPhotoBandFillerCount(1320, 250, Math.ceil(photoTotal / 2)),
-    getPhotoBandFillerCount(1320, 250, Math.floor(photoTotal / 2)),
-  ]);
+  const strip = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ first: true, last: photos.length < 2 });
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
-  const animated = shouldAnimatePhotoBand(photos.length, reducedMotion);
-  const shouldRun = animated && isInView && tabVisible && !userPaused && !hovered && !focused && !isDragging;
-  const staticGallery = !animated;
-
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
+    const node = strip.current;
+    if (!node) return;
+    const update = () => setEdges({ first: node.scrollLeft <= 1, last: node.scrollLeft + node.clientWidth >= node.scrollWidth - 2 });
+    try {
+      const saved = Number(sessionStorage.getItem("cinegenius-photo-strip-offset"));
+      if (Number.isFinite(saved) && saved > 0) node.scrollLeft = saved;
+    } catch { /* Browsing remains available when session storage is disabled. */ }
     update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    try {
-      const stored = window.sessionStorage.getItem("cinegenius-photo-band-time");
-      if (stored !== null) {
-        const time = Number(stored);
-        if (Number.isFinite(time) && time >= 0) returnAnimationTimes.current[0] = time;
-        window.sessionStorage.removeItem("cinegenius-photo-band-time");
-      }
-      const reverseStored = window.sessionStorage.getItem("cinegenius-photo-band-time-reverse");
-      if (reverseStored !== null) {
-        const time = Number(reverseStored);
-        if (Number.isFinite(time) && time >= 0) returnAnimationTimes.current[1] = time;
-        window.sessionStorage.removeItem("cinegenius-photo-band-time-reverse");
-      }
-    } catch { /* The animation starts from its natural position when storage is unavailable. */ }
-  }, []);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (typeof IntersectionObserver === "undefined") {
-      const frame = requestAnimationFrame(() => setIsInView(true));
-      return () => cancelAnimationFrame(frame);
-    }
-    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), { threshold: 0.01 });
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const updateVisibility = () => setTabVisible(document.visibilityState === "visible");
-    updateVisibility();
-    document.addEventListener("visibilitychange", updateVisibility);
-    return () => document.removeEventListener("visibilitychange", updateVisibility);
-  }, []);
-
-  useEffect(() => {
-    const groups = groupRefs.current.filter((group): group is HTMLDivElement => group !== null);
-    const viewport = bandViewportRef.current;
-    if (groups.length === 0 || !viewport || !animated) return;
-    const updateDuration = () => {
-      const viewportWidth = viewport.clientWidth;
-      setFillerCardCounts((current) => {
-        const next: [number, number] = [...current];
-        let changed = false;
-        for (const row of [0, 1] as const) {
-          const group = groupRefs.current[row];
-          const cardWidth = group?.firstElementChild?.getBoundingClientRect().width ?? 0;
-          const photoCount = row === 0 ? Math.ceil(photoTotal / 2) : Math.floor(photoTotal / 2);
-          const fillerCount = getPhotoBandFillerCount(viewportWidth, cardWidth, photoCount);
-          if (next[row] !== fillerCount) {
-            next[row] = fillerCount;
-            changed = true;
-          }
-        }
-        return changed ? next : current;
-      });
-      setCycleDurations((current) => {
-        const next: [number, number] = [...current];
-        let changed = false;
-        for (const row of [0, 1] as const) {
-          const width = groupRefs.current[row]?.getBoundingClientRect().width ?? 0;
-          if (width > 0) {
-            const duration = Math.max(36, width / 26);
-            if (next[row] !== duration) {
-              next[row] = duration;
-              changed = true;
-            }
-          }
-        }
-        return changed ? next : current;
-      });
-    };
-    updateDuration();
-    const observer = new ResizeObserver(updateDuration);
-    groups.forEach((group) => observer.observe(group));
-    observer.observe(viewport);
-    return () => observer.disconnect();
-  }, [animated, photoTotal]);
-
-  useEffect(() => () => {
-    if (suppressClickTimerRef.current) clearTimeout(suppressClickTimerRef.current);
-  }, []);
-
-  useEffect(() => {
-    if (!shouldRun || !returnAnimationTimes.current.some((time) => time !== null)) return;
-    const frame = window.requestAnimationFrame(() => {
-      returnAnimationTimes.current.forEach((time, row) => {
-        const animation = trackRefs.current[row]?.getAnimations()[0];
-        if (time === null || !animation) return;
-        animation.pause();
-        animation.currentTime = time;
-        returnAnimationTimes.current[row] = null;
-        animation.play();
-      });
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [shouldRun]);
-
-  function markImageFailed(imageUrl: string) {
-    setFailedImages((previous) => new Set(previous).add(imageUrl));
+    node.addEventListener("scroll", update, { passive: true });
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    resize?.observe(node);
+    return () => { node.removeEventListener("scroll", update); resize?.disconnect(); };
+  }, [photos.length]);
+  function move(direction: number) {
+    const node = strip.current;
+    if (!node) return;
+    const card = node.firstElementChild;
+    node.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? node.clientWidth) + 12), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
-
-  function beginPointerDrag(event: ReactPointerEvent<HTMLDivElement>) {
-    if (!animated || !event.isPrimary || event.button !== 0) return;
-    if ((event.target as HTMLElement).closest("button, input, textarea, select")) return;
-
-    const track = (event.target as HTMLElement).closest<HTMLElement>("[data-photo-band-row]");
-    const row = track ? Number(track.dataset.photoBandRow) : event.clientY < event.currentTarget.getBoundingClientRect().top + event.currentTarget.clientHeight / 2 ? 0 : 1;
-    pointerRef.current = {
-      id: event.pointerId,
-      row: row === 1 ? 1 : 0,
-      lastX: event.clientX,
-      startX: event.clientX,
-      startY: event.clientY,
-      moved: false,
-    };
+  function remember() {
+    markPhotoNavigation();
+    try { sessionStorage.setItem("cinegenius-photo-strip-offset", String(strip.current?.scrollLeft ?? 0)); } catch { /* Optional scroll restoration. */ }
   }
-
-  function movePointerDrag(event: ReactPointerEvent<HTMLDivElement>) {
-    const pointer = pointerRef.current;
-    if (!pointer || pointer.id !== event.pointerId) return;
-
-    const totalX = event.clientX - pointer.startX;
-    const totalY = event.clientY - pointer.startY;
-    if (!pointer.moved && Math.max(Math.abs(totalX), Math.abs(totalY)) < 6) return;
-    if (!pointer.moved && Math.abs(totalY) > Math.abs(totalX)) {
-      pointerRef.current = null;
-      setIsDragging(false);
-      return;
-    }
-
-    if (!pointer.moved) {
-      // Capture only an intentional horizontal drag; a tap must retain its link target.
-      event.currentTarget.setPointerCapture(event.pointerId);
-      setIsDragging(true);
-    }
-    pointer.moved = true;
-    const cycleWidth = groupRefs.current[pointer.row]?.getBoundingClientRect().width ?? 0;
-    const animation = trackRefs.current[pointer.row]?.getAnimations()[0];
-    const durationMs = cycleDurations[pointer.row] * 1000;
-    if (cycleWidth > 0 && durationMs > 0 && animation && typeof animation.currentTime === "number") {
-      const deltaX = event.clientX - pointer.lastX;
-      const direction = pointer.row === 0 ? -1 : 1;
-      const nextTime = animation.currentTime + direction * (deltaX / cycleWidth) * durationMs;
-      animation.currentTime = ((nextTime % durationMs) + durationMs) % durationMs;
-    }
-    pointer.lastX = event.clientX;
-  }
-
-  function endPointerDrag(event: ReactPointerEvent<HTMLDivElement>) {
-    const pointer = pointerRef.current;
-    if (!pointer || pointer.id !== event.pointerId) return;
-
-    if (pointer.moved) {
-      suppressClickRef.current = true;
-      if (suppressClickTimerRef.current) clearTimeout(suppressClickTimerRef.current);
-      suppressClickTimerRef.current = setTimeout(() => {
-        suppressClickRef.current = false;
-        suppressClickTimerRef.current = null;
-      }, 400);
-    }
-    pointerRef.current = null;
-    setIsDragging(false);
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-  }
-
-  function suppressDraggedClick(event: ReactMouseEvent<HTMLDivElement>) {
-    if (!suppressClickRef.current) return;
-    event.preventDefault();
-    event.stopPropagation();
-    suppressClickRef.current = false;
-    if (suppressClickTimerRef.current) clearTimeout(suppressClickTimerRef.current);
-    suppressClickTimerRef.current = null;
-  }
-
-  const markHomePhotoOpen = () => {
-    const currentTimes = trackRefs.current.map((track) => track?.getAnimations()[0]?.currentTime);
-    markPhotoNavigationWithAnimation(typeof currentTimes[0] === "number" ? currentTimes[0] : undefined);
-    try {
-      if (typeof currentTimes[1] === "number") window.sessionStorage.setItem("cinegenius-photo-band-time-reverse", String(currentTimes[1]));
-    } catch { /* A blocked session store must not prevent opening a photo. */ }
-  };
-
-  return (
-    <section ref={sectionRef} className="home-section-divider home-section-divider--wide home-section-divider--border border-y border-transparent bg-bg-primary py-6 sm:py-8">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4 sm:mb-5">
-          <div className="min-w-0">
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold">{isRatedSelection ? uiText("Ui.text_9e73c0551842cc") : uiText("Ui.text_cc1aa58bac3624")}</p>
-            <h2 className="font-display text-xl font-bold text-text-primary sm:text-2xl">{isRatedSelection ? uiText("Ui.text_8164423ceb0d22") : uiText("Ui.text_00d91ff46043ce")}</h2>
-            {!isRatedSelection && <p className="mt-1 text-xs text-text-muted">{uiText("Ui.text_9ea95e425aef59")}</p>}
-          </div>
-          <div className="flex min-w-0 max-w-full items-center gap-2">{uiText.rich("Ui.text_a32e5e57280170", { value1: () => (animated && <button type="button" onClick={() => setUserPaused((paused) => !paused)} aria-label={userPaused ? uiText("Ui.text_e050882385dd5b") : uiText("Ui.text_ed9d7fe735c3ea")} aria-pressed={userPaused} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted transition-colors hover:border-gold hover:text-gold">{userPaused ? <Play size={16} /> : <Pause size={16} />}</button>), part3: () => (<ArrowRight size={14} />), part2: chunks => (<Link href="/photo" className="inline-flex min-h-11 min-w-0 items-center gap-1 text-sm font-medium text-gold hover:text-gold-light [overflow-wrap:anywhere]">{chunks}</Link>) })}</div>
+  const title = uiText(isRatedSelection ? "Ui.text_8164423ceb0d22" : "Ui.text_00d91ff46043ce");
+  return <section className="home-section-divider home-section-divider--wide home-section-divider--border border-y border-transparent bg-bg-primary py-6 sm:py-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold">{uiText(isRatedSelection ? "Ui.text_9e73c0551842cc" : "Ui.text_cc1aa58bac3624")}</p>
+          <h2 className="font-display text-xl font-bold text-text-primary sm:text-2xl">{title}</h2>
+          {!isRatedSelection && <p className="mt-1 text-xs text-text-muted">{uiText("Ui.text_9ea95e425aef59")}</p>}
         </div>
-        {photos.length > 0 ? <div
-          ref={bandViewportRef}
-          className="home-photo-band-viewport outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-bg-primary"
-          data-dragging={isDragging ? "true" : "false"}
-          data-draggable={animated ? "true" : "false"}
-          role="region"
-          aria-label={staticGallery ? uiText("MediaGallery.gallery") : uiText("Ui.text_83a7b8be81d85f")}
-          aria-roledescription={staticGallery ? undefined : uiText("Ui.text_bc7e48db0ef9e2")}
-          tabIndex={0}
-          onPointerDown={beginPointerDrag}
-          onPointerMove={movePointerDrag}
-          onPointerUp={endPointerDrag}
-          onPointerCancel={endPointerDrag}
-          onClickCapture={suppressDraggedClick}
-          onDragStart={(event) => event.preventDefault()}
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocus={() => setFocused(true)}
-          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}
-        >
-          {staticGallery ? <div className="home-photo-band-static-grid">
-            {photos.map((photo) => <PhotoBandCard key={`${photo.profileId}:${photo.imageUrl}`} photo={photo} isRatedSelection={isRatedSelection} failed={failedImages.has(photo.imageUrl)} onImageError={markImageFailed} onPhotoOpen={markHomePhotoOpen} />)}
-          </div> : <div className="home-photo-band-stack">
-            {[0, 1].map((row) => {
-              const rowPhotos = photos.filter((_, index) => index % 2 === row);
-              if (row === 1) rowPhotos.reverse();
-              const fillerPhotos = Array.from({ length: fillerCardCounts[row] }, (_, index) => rowPhotos[index % rowPhotos.length]);
-              const filledRowPhotos = [...rowPhotos, ...fillerPhotos];
-              const rowLoopPhotos = repeatForSeamlessLoop(filledRowPhotos);
-              return <div key={`photo-band-row-${row}`} ref={(element) => { trackRefs.current[row] = element; }} className={`home-photo-band-track ${row === 0 ? "home-photo-band-track--left" : "home-photo-band-track--right"}`} data-paused={!shouldRun} data-photo-band-row={row} style={{ "--photo-band-duration": `${cycleDurations[row]}s` } as CSSProperties}>
-                {[0, 1].map((copy) => <div key={`photo-band-row-${row}-copy-${copy}`} ref={(element) => { if (copy === 0) groupRefs.current[row] = element; }} className="home-photo-band-group" aria-hidden={copy === 1 || undefined}>
-                  {rowLoopPhotos.slice(copy * filledRowPhotos.length, (copy + 1) * filledRowPhotos.length).map((photo, index) => <PhotoBandCard key={`${row}:${copy}:${index}:${photo.profileId}:${photo.imageUrl}`} photo={photo} isRatedSelection={isRatedSelection} failed={failedImages.has(photo.imageUrl)} onImageError={markImageFailed} pointerOnly={copy === 1 || index >= rowPhotos.length} onPhotoOpen={markHomePhotoOpen} />)}
-                </div>)}
-              </div>;
-            })}
-          </div>}
-          {!staticGallery && <span className="sr-only" aria-live="polite">{userPaused ? uiText("Ui.text_c3d36d33a15022") : uiText("Ui.text_35051a3b72baae")}</span>}
-          {reducedMotion && <span className="sr-only">{uiText("Ui.text_b7bc98ee7d95a7")}</span>}
-        </div> : <div className="rounded-xl border border-border bg-bg-secondary px-4 py-8 text-center text-sm text-text-muted">{uiText("Ui.text_f6e1c9e8c598bf")}</div>}
-        {photos.length > 1 && animated && <p className="mt-1 flex items-center justify-center gap-1.5 text-[11px] text-text-muted sm:justify-end">{uiText.rich("Ui.text_84a538647f62df", { part1: chunks => (<span aria-hidden="true">{chunks}</span>) })}</p>}
+        <div className="flex max-w-full items-center gap-2">
+          <Link prefetch={false} href="/photo" onClick={remember} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-gold hover:text-gold-light">{uiText("MediaGallery.all")}<ArrowRight size={14} /></Link>
+          {photos.length > 1 && <>
+            <button type="button" onClick={() => move(-1)} disabled={edges.first} aria-label={uiText("MediaGallery.previous")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronLeft size={18} /></button>
+            <button type="button" onClick={() => move(1)} disabled={edges.last} aria-label={uiText("MediaGallery.next")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronRight size={18} /></button>
+          </>}
+        </div>
       </div>
-    </section>
-  );
+      {photos.length ? <div ref={strip} className="home-photo-strip" role="region" aria-label={title} tabIndex={0}>
+        {photos.map(photo => <PhotoBandCard key={`${photo.profileId}:${photo.imageUrl}`} photo={photo} isRatedSelection={isRatedSelection} failed={failedImages.has(photo.imageUrl)} onImageError={url => setFailedImages(previous => new Set(previous).add(url))} onPhotoOpen={remember} />)}
+      </div> : <div className="rounded-xl border border-border bg-bg-secondary px-4 py-8 text-center text-sm text-text-muted">{uiText("Ui.text_f6e1c9e8c598bf")}</div>}
+    </div>
+  </section>;
 }

@@ -31,8 +31,12 @@ export default async function PhotoPage({ searchParams }: { searchParams: Promis
   const page = Math.max(1, Number.parseInt(typeof params.page === "string" ? params.page : "1", 10) || 1);
   const { userId } = await auth();
   const { photos: gridItems, total } = await getCommunityMedia({ page, viewerId: userId });
+  // Reuse only this request's freshly permission-checked grid, never a stored
+  // preview. A deep link outside the current page still needs its own lookup.
+  const selectedInGrid = profileParam && imageParam ? gridItems.find(photo =>
+    photo.imageUrl === imageParam && (profileParam.startsWith("media:") || photo.profileId === profileParam)) : null;
   const selectedWithLikes = profileParam && imageParam
-    ? (await getCommunityMedia({ ownerId: profileParam.startsWith("media:") ? undefined : profileParam, imageUrl: imageParam, limit: 1, viewerId: userId })).photos[0] ?? null : null;
+    ? selectedInGrid ?? (await getCommunityMedia({ ownerId: profileParam.startsWith("media:") ? undefined : profileParam, imageUrl: imageParam, limit: 1, viewerId: userId, includeTotal: false })).photos[0] ?? null : null;
   return (
     <div className="relative min-h-screen bg-bg-primary">
       <div className="relative z-10">

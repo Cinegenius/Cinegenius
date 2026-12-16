@@ -5,6 +5,7 @@ import { Heart, AlertCircle } from "lucide-react";
 import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { readFavorite } from "@/lib/favorites-batch";
 
 interface Props {
   listingId: string;
@@ -38,15 +39,13 @@ export default function FavoriteButton({ listingId, listingType, className = "",
     if (!isLoaded || !isSignedIn || !userId) return;
     const controller = new AbortController(), version = ++generation.current;
     const current = () => !controller.signal.aborted && currentScope.current === scope && generation.current === version;
-    void fetch(`/api/favorites?${new URLSearchParams({ id: listingId })}`, { cache: "no-store", headers: { "X-Favorites-Account": userId }, signal: controller.signal })
-      .then(async response => {
-        const data = await response.json();
+    void readFavorite(userId, sessionId, listingId, controller.signal)
+      .then(value => {
         if (!current()) return;
-        if (!response.ok || typeof data.isFavorited !== "boolean") throw new Error();
-        setSnapshot({ scope, value: data.isFavorited }); setFailedScope("");
+        setSnapshot({ scope, value }); setFailedScope("");
       }).catch(() => { if (current()) setFailedScope(scope); });
     return () => controller.abort();
-  }, [listingId, isLoaded, isSignedIn, userId, scope]);
+  }, [listingId, isLoaded, isSignedIn, userId, sessionId, scope]);
 
   async function toggle(event: React.MouseEvent) {
     event.preventDefault(); event.stopPropagation();
