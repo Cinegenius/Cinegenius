@@ -6,6 +6,9 @@ export const ADDITIONAL_COMPANY_DIRECTIONS = [
   ["virtual-production", "Virtual Production"],
   ["animationsstudio", "Animationsstudio"],
   ["motion-design", "Motion Design"],
+  ["concept-art", "Concept Art"],
+  ["concept-design", "Concept Design"],
+  ["concept-illustration", "Concept Illustration & Illustration"],
   ["setbau-dekorbau", "Setbau & Dekorbau"],
   ["sfx-pyrotechnik", "SFX & Pyrotechnik"],
   ["stunt-service", "Stunt-Service"],
@@ -27,6 +30,9 @@ export const ADDITIONAL_COMPANY_DIRECTIONS = [
 
 // Search-only vocabulary: it never classifies a company's free-text services.
 export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  "concept-art": ["concept art", "concept artist", "conceptart", "Konzeptkunst", "Konzept Art", "visual development", "visuelle Entwicklung", "Vorproduktion", "preproduction", "pre-production", "préproduction", "preproducción", "arte conceptual"],
+  "concept-design": ["concept design", "concept designer", "conceptdesign", "Konzeptdesign", "Konzept Design", "visual development", "Vorproduktion", "preproduction", "pre-production", "préproduction", "preproducción", "diseño conceptual", "conception visuelle"],
+  "concept-illustration": ["concept illustration", "concept illustrator", "illustration", "Illustrator", "Konzeptillustration", "Konzept Illustration", "Vorproduktion", "preproduction", "pre-production", "préproduction", "preproducción", "ilustración", "ilustração"],
   "sanitaetsdienst-brandschutz": ["Medical Team", "Medical-Team", "Medical Services", "Set Medic", "Setmedic", "Set-Medic", "Set-Arzt", "Set-Ärztin", "Set Doctor", "Notfallsanitäter", "Notfallsanitäterin", "Sanitätsdienst", "Sanitaetsdienst", "Medizinische Fachberatung", "Brandwache", "Brandschutz", "fire watch", "fire safety", "equipe médica", "equipo médico", "équipe médicale"],
   "medizin-requisitenverleih": ["medical props", "Medizintechnik", "Krankenbett", "Rollstuhl", "hospital equipment", "utilería médica", "adereços médicos", "accessoires médicaux"],
   "medizin-motivservice": ["Krankenhaus", "Arztpraxis", "hospital location", "medical locations", "localizaciones médicas", "locais médicos", "lieux médicaux"],
@@ -50,6 +56,7 @@ export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[
 };
 
 export const COMPANY_DIRECTION_GROUPS = [
+  { id: "development", categories: ["concept-art", "concept-design", "concept-illustration"] },
   { id: "production", categories: ["filmproduktion", "produktionsservice", "hochzeit", "werbeagentur"] },
   { id: "rental", categories: ["lichtverleih", "kameraverleih", "tonverleih", "grip-verleih", "rigging-service", "fahrzeugverleih", "drohnen", "equipment-hersteller", "medizin-requisitenverleih"] },
   { id: "studios", categories: ["film-tv-studio", "fotostudio", "virtual-production", "tonstudio", "musikproduktion"] },

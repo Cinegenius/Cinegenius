@@ -82,7 +82,7 @@
     "myApps": "내 앱",
     "schools": "학교와 아카데미",
     "mySchool": "학교 프로필 관리",
-    "forShoot": "촬영 준비",
+    "forShoot": "제작을 위한 서비스",
     "jobsEducation": "일자리·교육",
     "explore": "둘러보기",
     "productions": "영상 제작"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "의료 소품 및 세트 장비 대여",
       "medizin-motivservice": "의료 촬영 장소 및 장소 서비스",
       "rigging-service": "리깅 서비스",
-      "rigging-schulung": "리깅 학교 및 교육"
+      "rigging-schulung": "리깅 학교 및 교육",
+      "concept-art": "콘셉트 아트",
+      "concept-design": "콘셉트 디자인",
+      "concept-illustration": "콘셉트 일러스트·일러스트"
     },
     "groups": {
       "production": "제작",
@@ -14489,7 +14492,8 @@
       "animals": "촬영 동물",
       "distribution": "배급 및 미디어",
       "other": "기타 분야",
-      "education": "학교 및 교육"
+      "education": "학교 및 교육",
+      "development": "기획·프리프로덕션"
     },
     "search": "업체 서비스 검색",
     "selected": "선택됨: {count}",

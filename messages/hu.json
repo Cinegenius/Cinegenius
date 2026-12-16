@@ -60,7 +60,7 @@
     "myApps": "Saját alkalmazások",
     "schools": "Iskolák és akadémiák",
     "mySchool": "Iskolai profil kezelése",
-    "forShoot": "A forgatáshoz",
+    "forShoot": "A produkciódhoz",
     "jobsEducation": "Munka és képzés",
     "explore": "Felfedezés",
     "productions": "Produkciók"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "Orvosi kellékek és díszletfelszerelés kölcsönzése",
       "medizin-motivservice": "Egészségügyi forgatási helyszínek és helyszínszolgáltatás",
       "rigging-service": "Rigging szolgáltatások",
-      "rigging-schulung": "Rigging iskola és továbbképzés"
+      "rigging-schulung": "Rigging iskola és továbbképzés",
+      "concept-art": "Látványtervezés (concept art)",
+      "concept-design": "Koncepciótervezés",
+      "concept-illustration": "Koncepcióillusztráció és illusztráció"
     },
     "groups": {
       "production": "Gyártás",
@@ -14489,7 +14492,8 @@
       "animals": "Filmes állatok",
       "distribution": "Forgalmazás és média",
       "other": "Egyéb területek",
-      "education": "Iskolák és képzések"
+      "education": "Iskolák és képzések",
+      "development": "Fejlesztés és előkészítés"
     },
     "search": "Céges szolgáltatások keresése",
     "selected": "Kiválasztva: {count}",

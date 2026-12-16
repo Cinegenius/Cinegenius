@@ -60,7 +60,7 @@
     "myApps": "Moje aplikace",
     "schools": "Školy a akademie",
     "mySchool": "Správa profilu školy",
-    "forShoot": "Pro natáčení",
+    "forShoot": "Pro vaši produkci",
     "jobsEducation": "Práce a vzdělávání",
     "explore": "Objevovat",
     "productions": "Produkce"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "Pronájem zdravotnických rekvizit a vybavení scény",
       "medizin-motivservice": "Zdravotnické lokace a lokační služby",
       "rigging-service": "Riggingové služby",
-      "rigging-schulung": "Riggingová škola a školení"
+      "rigging-schulung": "Riggingová škola a školení",
+      "concept-art": "Konceptuální umění",
+      "concept-design": "Konceptuální design",
+      "concept-illustration": "Konceptuální ilustrace a ilustrace"
     },
     "groups": {
       "production": "Produkce",
@@ -14489,7 +14492,8 @@
       "animals": "Filmová zvířata",
       "distribution": "Distribuce a média",
       "other": "Další oblasti",
-      "education": "Školy a vzdělávání"
+      "education": "Školy a vzdělávání",
+      "development": "Vývoj a předprodukce"
     },
     "search": "Hledat firemní služby",
     "selected": "Vybráno: {count}",

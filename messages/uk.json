@@ -82,7 +82,7 @@
     "myApps": "Мої застосунки",
     "schools": "Школи та академії",
     "mySchool": "Керування профілем школи",
-    "forShoot": "Для зйомок",
+    "forShoot": "Для вашого виробництва",
     "jobsEducation": "Робота й навчання",
     "explore": "Відкривати",
     "productions": "Кінопроєкти"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "Оренда медичного реквізиту та обладнання для зйомок",
       "medizin-motivservice": "Медичні локації та супровід зйомок",
       "rigging-service": "Послуги ригінгу",
-      "rigging-schulung": "Школа та курси ригінгу"
+      "rigging-schulung": "Школа та курси ригінгу",
+      "concept-art": "Концепт-арт",
+      "concept-design": "Концепт-дизайн",
+      "concept-illustration": "Концептуальна ілюстрація та ілюстрація"
     },
     "groups": {
       "production": "Виробництво",
@@ -14489,7 +14492,8 @@
       "animals": "Тварини для кіно",
       "distribution": "Дистрибуція та медіа",
       "other": "Інші напрями",
-      "education": "Школи та навчання"
+      "education": "Школи та навчання",
+      "development": "Розробка та препродакшн"
     },
     "search": "Пошук послуг компаній",
     "selected": "Вибрано: {count}",

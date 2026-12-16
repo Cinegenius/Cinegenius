@@ -60,7 +60,7 @@
     "myApps": "My apps",
     "schools": "Schools & academies",
     "mySchool": "Manage school profile",
-    "forShoot": "For your shoot",
+    "forShoot": "For your production",
     "jobsEducation": "Jobs & education",
     "explore": "Discover",
     "productions": "Productions"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "Medical props and set equipment rental",
       "medizin-motivservice": "Medical locations and location services",
       "rigging-service": "Rigging services",
-      "rigging-schulung": "Rigging school & training"
+      "rigging-schulung": "Rigging school & training",
+      "concept-art": "Concept Art",
+      "concept-design": "Concept Design",
+      "concept-illustration": "Concept Illustration & Illustration"
     },
     "groups": {
       "production": "Production",
@@ -14489,7 +14492,8 @@
       "animals": "Film animals",
       "distribution": "Distribution & media",
       "other": "Other areas",
-      "education": "Schools & training"
+      "education": "Schools & training",
+      "development": "Development & pre-production"
     },
     "search": "Search company services",
     "selected": "Selected: {count}",

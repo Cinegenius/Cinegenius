@@ -25,6 +25,7 @@ import { canonicalFilterValue,placeDisplay,browsePlaceOptions as placeOptions, U
 
 import { useViewState } from "@/lib/use-view-state";
 
+import { companyCardDescription } from "@/lib/company-card-description";
 import CompanyLogo from "@/components/CompanyLogo";
 import MobileBrowseControls,{ type BrowseChip } from "@/components/MobileBrowseControls";
 import { CATERING_COMPANY_CATEGORY,getCateringCompanySearchTerms,normalizeCateringCompanyDetails } from "@/lib/catering-taxonomy";
@@ -256,12 +257,14 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
 function CompanyIdentity({ company, serviceLabels = [] }: { company: Company; serviceLabels?: string[] }) {
   const locale = useLocale();
   const t = useTranslations("common");
+  const description = companyCardDescription(company.description);
   return <div className="directory-entry-body">
     <div className="directory-company-title">
       <h3 className="directory-entry-title" title={company.name}>{company.name}</h3>
       {company.verified && <CheckCircle size={13} aria-label={t("verified")} />}
     </div>
     {serviceLabels.length > 0 && <p className="directory-company-services" title={serviceLabels.join(" · ")}>{serviceLabels.join(" · ")}</p>}
+    {description && <p className="directory-company-description">{description}</p>}
     {company.city && <p className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={placeDisplay(company, company.city, locale)}>{placeDisplay(company, company.city, locale)}</span></p>}
   </div>;
 }

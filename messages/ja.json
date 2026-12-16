@@ -82,7 +82,7 @@
     "myApps": "自分のアプリ",
     "schools": "学校・アカデミー",
     "mySchool": "学校プロフィールの管理",
-    "forShoot": "撮影の準備",
+    "forShoot": "制作のために",
     "jobsEducation": "仕事と学び",
     "explore": "見つける",
     "productions": "映像制作"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "医療小道具・セット機材レンタル",
       "medizin-motivservice": "医療ロケ地・ロケーションサービス",
       "rigging-service": "リギングサービス",
-      "rigging-schulung": "リギングスクール・研修"
+      "rigging-schulung": "リギングスクール・研修",
+      "concept-art": "コンセプトアート",
+      "concept-design": "コンセプトデザイン",
+      "concept-illustration": "コンセプトイラスト・イラスト"
     },
     "groups": {
       "production": "制作",
@@ -14489,7 +14492,8 @@
       "animals": "撮影用動物",
       "distribution": "配給・メディア",
       "other": "その他の分野",
-      "education": "スクール・研修"
+      "education": "スクール・研修",
+      "development": "企画開発・プリプロダクション"
     },
     "search": "企業のサービスを検索",
     "selected": "選択済み：{count}",

@@ -1,3 +1,5 @@
+import { COMPANY_CATEGORY_BY_ID, companyCategoryMatchesQuery } from "@/lib/companyCategories";
+import { taxonomyLabel } from "@/lib/departments";
 import { validateProfileLinks } from '@/lib/profile-links';
 import { getLocale } from "next-intl/server";
 import { getDirectoryCompanies } from "@/lib/company-directory";
@@ -100,6 +102,7 @@ export async function GET(req: NextRequest) {
     const rows = (await getDirectoryCompanies(locale)).filter(company =>
       (!category || company.categories.includes(category)) && matchesBrowsePlace(company, places)
       && (!search || [company.name, company.description, company.city, ...company.services, animalCompanySearchText(company.animal_details, company.categories)].join(" ").toLocaleLowerCase(locale).includes(search)
+        || company.categories.some(id => companyCategoryMatchesQuery(id, search, taxonomyLabel(COMPANY_CATEGORY_BY_ID[id]?.label ?? id, tResponse)))
         || placeSearchMatches(company, search) || (!category && isCateringSearchQuery(search) && company.categories.includes(CATERING_COMPANY_CATEGORY.id))));
     return NextResponse.json({ data: rows.slice(from, to + 1), page, limit });
   } catch {

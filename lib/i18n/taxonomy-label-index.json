@@ -1944,5 +1944,8 @@
   "Pathologie": "menu.locationTypes.pathology",
   "Rigging-Service": "CompanyDirections.categories.rigging-service",
   "Rigging-Schule & Weiterbildung": "CompanyDirections.categories.rigging-schulung",
-  "Grip- & Rigging-Verleih": "Taxonomy.extra.company_grip_rigging_rental"
+  "Grip- & Rigging-Verleih": "Taxonomy.extra.company_grip_rigging_rental",
+  "Concept Art": "CompanyDirections.categories.concept-art",
+  "Concept Design": "CompanyDirections.categories.concept-design",
+  "Concept Illustration & Illustration": "CompanyDirections.categories.concept-illustration"
 }

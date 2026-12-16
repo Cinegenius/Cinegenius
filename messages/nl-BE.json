@@ -60,7 +60,7 @@
     "myApps": "Mijn apps",
     "schools": "Scholen en academies",
     "mySchool": "Schoolprofiel beheren",
-    "forShoot": "Voor je opnames",
+    "forShoot": "Voor je productie",
     "jobsEducation": "Werk & opleiding",
     "explore": "Ontdekken",
     "productions": "Producties"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "Verhuur van medische rekwisieten en decorapparatuur",
       "medizin-motivservice": "Medische locaties en locatieservice",
       "rigging-service": "Riggingdiensten",
-      "rigging-schulung": "Riggingschool & opleidingen"
+      "rigging-schulung": "Riggingschool & opleidingen",
+      "concept-art": "Concept art",
+      "concept-design": "Conceptdesign",
+      "concept-illustration": "Conceptillustratie & illustratie"
     },
     "groups": {
       "production": "Productie",
@@ -14489,7 +14492,8 @@
       "animals": "Filmdieren",
       "distribution": "Distributie en media",
       "other": "Overige gebieden",
-      "education": "Scholen & opleidingen"
+      "education": "Scholen & opleidingen",
+      "development": "Ontwikkeling & preproductie"
     },
     "search": "Bedrijfsdiensten zoeken",
     "selected": "Geselecteerd: {count}",

@@ -60,7 +60,7 @@
     "myApps": "Mina appar",
     "schools": "Skolor och akademier",
     "mySchool": "Hantera skolprofil",
-    "forShoot": "För inspelningen",
+    "forShoot": "För din produktion",
     "jobsEducation": "Jobb & utbildning",
     "explore": "Upptäck",
     "productions": "Produktioner"
@@ -14476,7 +14476,10 @@
       "medizin-requisitenverleih": "Uthyrning av medicinsk rekvisita och scenutrustning",
       "medizin-motivservice": "Medicinska inspelningsplatser och platsservice",
       "rigging-service": "Riggingtjänster",
-      "rigging-schulung": "Riggingskola och utbildning"
+      "rigging-schulung": "Riggingskola och utbildning",
+      "concept-art": "Konceptkonst",
+      "concept-design": "Konceptdesign",
+      "concept-illustration": "Konceptillustration & illustration"
     },
     "groups": {
       "production": "Produktion",
@@ -14489,7 +14492,8 @@
       "animals": "Filmdjur",
       "distribution": "Distribution och medier",
       "other": "Övriga områden",
-      "education": "Skolor och utbildning"
+      "education": "Skolor och utbildning",
+      "development": "Utveckling & förproduktion"
     },
     "search": "Sök företagstjänster",
     "selected": "Valda: {count}",

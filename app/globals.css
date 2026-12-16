@@ -1527,12 +1527,13 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
 .directory-company-sections { gap: 24px; min-width: 0; }
 .directory-company-sections .directory-category-section { min-width: 0; }
 .directory-company-sections .company-directory-grid:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
-.company-directory-grid .directory-company { height: 224px; min-height: 224px; padding: 11px; }
+.company-directory-grid .directory-company { height: 276px; min-height: 276px; padding: 11px; }
 .company-directory-grid .directory-company-logo { height: 92px; }
 .company-directory-grid .directory-company-logo img { padding: 6px; }
 .company-directory-grid .directory-entry-title { font-size: 13px; min-height: 0; }
 .company-directory-grid .directory-company .directory-entry-link { min-height: 0; gap: 10px; }
 .company-directory-grid .directory-company .directory-entry-body { min-height: 0; gap: 5px; }
+.directory-company-description { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; flex-shrink: 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.4; }
 .company-directory-grid .directory-company-services { color: var(--color-text-secondary); font-size: 11px; line-height: 1.4; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex-shrink: 0; }
 .company-directory-grid .directory-entry-place span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (max-width: 767px) {
