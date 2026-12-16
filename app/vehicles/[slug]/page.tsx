@@ -1,3 +1,5 @@
+import ProfileLinks from '@/components/ProfileLinks';
+import {publicProfileLinks} from '@/lib/profile-links';
 import { getServiceListingProvider } from "@/lib/managed-services-server";
 import ListingProductionSummary from '@/components/ListingProductionSummary';
 import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
@@ -67,6 +69,7 @@ async function getVehicle(slug: string, mode: ListingPresentationMode) {
     vendor: ownerName,
     dailyRate: data.price ?? 0,
     productionDetails: publicProductionDetails(rawMetadata.production_details, productionContext('vehicle',data.category,listingPriceMetadata(rawMetadata).marketplace?.mode ?? (rawMetadata.rental_type === 'kauf' ? 'sale' : undefined))!),
+    profileLinks: publicProfileLinks(rawMetadata.profile_links),
     pricing: listingPriceMetadata(rawMetadata),
       marketplaceCategory:data.category ?? "Bild-Fahrzeug",
     image: data.image_url ?? "",
@@ -213,6 +216,7 @@ export default async function VehicleDetailPage({
               </p>
             </div>
 
+            <ProfileLinks value={vehicle.profileLinks}/>
             <MarketplaceOfferSummary category={vehicle.marketplaceCategory} price={vehicle.dailyRate} metadata={vehicle.pricing} />
             <ListingProductionSummary context={productionContext("vehicle",vehicle.marketplaceCategory,vehicle.pricing.marketplace?.mode ?? (vehicle.pricing.rental_type === "kauf" ? "sale" : undefined))!} value={vehicle.productionDetails} />
 

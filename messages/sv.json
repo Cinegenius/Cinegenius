@@ -1548,7 +1548,8 @@
       "catalog_mode": "Typ av erbjudande",
       "catalog_sale_price": "Försäljningspris",
       "catalog_rent_unit": "Hyresperiod",
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "profile_links": "Länkar · valfritt"
     },
     "queueTitle": "Granska innehåll",
     "queueNotice": "Alla innehållskällor som stöds, inklusive privata utkast. Förhandsvisning publicerar ingenting.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Begagnad",
       "wartung": "Under underhåll"
     }
+  },
+  "ProfileLinks": {
+    "title": "Länkar · valfritt",
+    "help": "Upp till två offentliga länkar, t.ex. webbplats, portfolio eller produktsida.",
+    "label": "Namn · valfritt",
+    "url": "Webbadress",
+    "add": "Lägg till en andra länk",
+    "remove": "Ta bort länk {number}",
+    "invalid": "Ange giltiga, olika webbadresser (högst två).",
+    "number": "Länk {number}",
+    "example": "Webbplats, portfolio, bokning …"
   }
 }

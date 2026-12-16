@@ -1531,7 +1531,8 @@
       "catalog_mode": "Tipo de oferta",
       "catalog_sale_price": "Preço de venda",
       "catalog_rent_unit": "Unidade de aluguer",
-      "currency": "Moeda"
+      "currency": "Moeda",
+      "profile_links": "Ligações · opcional"
     },
     "queueTitle": "Rever conteúdo",
     "queueNotice": "Todas as fontes de revisão suportadas, incluindo rascunhos privados. A pré-visualização não publica nada.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Usado",
       "wartung": "Em manutenção"
     }
+  },
+  "ProfileLinks": {
+    "title": "Ligações · opcional",
+    "help": "Até duas ligações públicas, por exemplo site, portefólio ou página do produto.",
+    "label": "Nome · opcional",
+    "url": "Endereço web",
+    "add": "Adicionar segunda ligação",
+    "remove": "Remover ligação {number}",
+    "invalid": "Introduza endereços web válidos e diferentes (no máximo dois).",
+    "number": "Ligação {number}",
+    "example": "Site, portefólio, reservas …"
   }
 }

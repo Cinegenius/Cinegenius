@@ -1,3 +1,4 @@
+import {publicProfileLinks} from '@/lib/profile-links';
 import { getServiceListingProvider } from "@/lib/managed-services-server";
 import { productionContext, publicProductionDetails } from '@/lib/listing-production-details';
 import {canReadListingPresentation,listingPresentationMode,type ListingPresentationMode,type ListingPresentationParams} from "@/lib/listing-presentation-access";
@@ -49,6 +50,7 @@ async function getProp(slug: string, mode: ListingPresentationMode) {
       ...placeReadFields(data.city ?? "",data),
       dailyRate: data.price ?? 0,
       productionDetails: publicProductionDetails(rawMetadata.production_details, productionContext('prop',data.category,listingPriceMetadata(rawMetadata).marketplace?.mode ?? (rawMetadata.rental_type === 'kauf' ? 'sale' : undefined))!),
+      profileLinks: publicProfileLinks(rawMetadata.profile_links),
       pricing: listingPriceMetadata(rawMetadata),
       image: data.image_url ?? "",
       condition: listingPriceMetadata(rawMetadata).marketplace?.condition || (typeof rawMetadata.condition === "string" ? rawMetadata.condition : ""),

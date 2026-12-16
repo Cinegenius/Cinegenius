@@ -1,4 +1,6 @@
 'use client';
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit} from '@/lib/profile-links';
 import {useState,useRef,useLayoutEffect} from 'react';
 import {useAuth} from '@clerk/nextjs';
 import {useTranslations} from 'next-intl';
@@ -13,7 +15,7 @@ import type {CatalogEquipment} from '@/lib/company-catalog';
 export default function CompanyCatalogEditor({companyId,account,item,onSaved,onClose}:{companyId:string;account:string;item:CatalogEquipment;onSaved:()=>void;onClose:()=>void}){
  const t=useTranslations('CompanyCatalog'),market=useTranslations('MarketplaceOffer'),taxonomy=useTranslations('MarketplaceCatalog'),ui=useTranslations();
  const {userId}=useAuth(),owner=useRef(userId);useLayoutEffect(()=>{owner.current=userId;return()=>{owner.current=undefined;};},[userId]);
- const [value,setValue]=useState({id:item.id,reference:item.catalog_reference??(item.content_revision?item.id:''),name:item.name,category:item.category,mode:item.catalog_mode??'rent',currency:item.currency??'EUR',rent_price:item.price_on_request?'':String(item.price_day??''),sale_price:String(item.catalog_sale_price??''),unit:item.catalog_rent_unit??'day',quantity:String(item.quantity??1),brand:item.brand??'',model:item.model??'',description:item.description??'',images:item.images??[] as string[],revision:item.content_revision??null});
+ const [value,setValue]=useState({profileLinks:profileLinksForEdit(item.profile_links),id:item.id,reference:item.catalog_reference??(item.content_revision?item.id:''),name:item.name,category:item.category,mode:item.catalog_mode??'rent',currency:item.currency??'EUR',rent_price:item.price_on_request?'':String(item.price_day??''),sale_price:String(item.catalog_sale_price??''),unit:item.catalog_rent_unit??'day',quantity:String(item.quantity??1),brand:item.brand??'',model:item.model??'',description:item.description??'',images:item.images??[] as string[],revision:item.content_revision??null});
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),pending=useRef(false);
  const same=account===userId;
  const draft=useFormDraft({formKey:`company-catalog:${companyId}:${item.content_revision?item.id:"new"}`,value,restore:setValue,busy,enabled:same});
@@ -40,6 +42,7 @@ export default function CompanyCatalogEditor({companyId,account,item,onSaved,onC
    {value.mode!=='sale'&&<><label className="text-sm text-text-secondary">{market('rentPrice')}<input className={control} inputMode="decimal" value={value.rent_price} placeholder={market('request')} onChange={e=>set('rent_price',e.target.value)}/></label><label className="text-sm text-text-secondary">{market('unit')}<select className={control} value={value.unit} onChange={e=>set('unit',e.target.value)}>{['hour','day','week','month','project'].map(unit=><option value={unit} key={unit}>{market(unit)}</option>)}</select></label></>}
    {value.mode!=='rent'&&<label className="text-sm text-text-secondary">{market('salePrice')}<input className={control} inputMode="decimal" value={value.sale_price} placeholder={market('request')} onChange={e=>set('sale_price',e.target.value)}/></label>}
    <label className="text-sm text-text-secondary sm:col-span-2">{ui('AdminReview.fields.description')}<textarea className={`${control} min-h-36 py-3`} rows={5} maxLength={6000} value={value.description} onChange={e=>set('description',e.target.value)}/></label>
+   <div className="min-w-0 sm:col-span-2"><ProfileLinksEditor value={profileLinksForEdit(value.profileLinks)} onChange={links=>{draft.resume();setValue(v=>({...v,profileLinks:links}));}}/></div>
    <div className="min-w-0 space-y-3 sm:col-span-2"><p className="text-sm text-text-secondary">{t('images')}</p><div className="flex flex-wrap gap-3">{value.images.map((src,index)=><div className="w-24" key={src}><MediaImage src={src} alt="" width={96} height={72} className="h-20 w-24 rounded-lg object-contain"/><button type="button" className="min-h-11 w-full text-sm text-gold" onClick={()=>{draft.resume();setValue(v=>({...v,images:v.images.filter((_,i)=>i!==index)}));}}>{t('remove')}</button></div>)}</div><input className="min-h-11 max-w-full text-sm" type="file" accept="image/jpeg,image/png,image/webp" aria-label={t('images')} disabled={value.images.length>=12||busy} onChange={e=>{void upload(e.target.files?.[0]);e.target.value='';}}/></div>
   </fieldset>
   {error&&<p role="alert" className="text-sm text-red-400">{error}</p>}

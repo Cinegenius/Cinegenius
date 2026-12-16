@@ -1570,7 +1570,8 @@
       "catalog_mode": "제안 유형",
       "catalog_sale_price": "판매 가격",
       "catalog_rent_unit": "대여 단위",
-      "currency": "통화"
+      "currency": "통화",
+      "profile_links": "링크 · 선택 사항"
     },
     "queueTitle": "검토 내용",
     "queueNotice": "모든 지원되는 검토 출처, 비공개 초안 포함. 미리보기는 게시하지 않습니다.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "중고",
       "wartung": "점검 중"
     }
+  },
+  "ProfileLinks": {
+    "title": "링크 · 선택 사항",
+    "help": "웹사이트, 포트폴리오, 제품 페이지 등 공개 링크를 최대 2개 추가할 수 있습니다.",
+    "label": "이름 · 선택 사항",
+    "url": "웹 주소",
+    "add": "두 번째 링크 추가",
+    "remove": "링크 {number} 삭제",
+    "invalid": "서로 다른 유효한 웹 주소를 입력하세요(최대 2개).",
+    "number": "링크 {number}",
+    "example": "웹사이트, 포트폴리오, 예약…"
   }
 }

@@ -501,6 +501,7 @@ export interface UserProfile {
   youtube_url: string | null;
   linkedin_url: string | null;
   website_url: string | null;
+  profile_links?: import("./profile-links").ProfileLink[] | null;
   tiktok_url?: string | null;
   vimeo_url?: string | null;
   imdb_url?: string | null;

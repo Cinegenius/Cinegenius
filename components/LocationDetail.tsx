@@ -1,4 +1,5 @@
 "use client";
+import ProfileLinks from '@/components/ProfileLinks';
 import ListingProductionSummary from '@/components/ListingProductionSummary';
 import { listingCurrency } from "@/lib/currency";
 
@@ -38,6 +39,7 @@ import LocationPhotoGallery from "@/components/LocationPhotoGallery";
 import type { ListingProvider } from "@/lib/listing-provider";
 
 interface LocationMeta {
+  profile_links?: unknown;
   production_details?: unknown;
   sqm?: number | null;
   ceiling_height_m?: number | null;
@@ -440,7 +442,8 @@ export default function LocationDetail({ location }: { location: Location }) {
                 </p>
               </div>
 
-              <ListingProviderCard provider={location.provider} />
+              <ProfileLinks value={meta.profile_links} className="mb-4"/>
+            <ListingProviderCard provider={location.provider} />
               {location.ownerId ? <InquiryForm serviceScope={location.provider.service?.id} listingId={location.id} listingTitle={location.title} listingType="location"
                 serviceDates={bookingStart && bookingEnd ? `${bookingDateKey(bookingStart)} – ${bookingDateKey(bookingEnd)}` : undefined} ownerId={location.ownerId} ownerName={location.ownerName ?? "Anbieter"} /> : <p className="rounded-xl border border-gold/30 bg-gold/10 p-4 text-xs leading-5 text-text-secondary">{uiText("Ui.text_5a8432095e77f2")}</p>}
             </div>

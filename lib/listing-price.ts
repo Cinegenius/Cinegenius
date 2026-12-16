@@ -1,3 +1,4 @@
+import {validateProfileLinks} from './profile-links';
 import type { MarketplaceOffer } from "./marketplace-offer";
 import { isStoredCurrency, listingCurrency, formatOfferAmount } from './currency';
 export type ListingPriceMetadata = { marketplace?: MarketplaceOffer; price_negotiable?: boolean; price_on_request?: boolean; rental_type?: string; price_currency?: string };
@@ -26,6 +27,7 @@ export function listingPriceLabel(price:number|null|undefined, metadata:unknown=
 export function listingPriceMetadataError(value:unknown,translate?:(key:string)=>string):string|null {
   if(!value||typeof value!=='object'||Array.isArray(value))return translate?translate('System.priceMetadataInvalid'):'Die Preisangaben sind ungültig.';
   const record=value as Record<string,unknown>;
+  if (record.profile_links !== undefined && !validateProfileLinks(record.profile_links).valid) return translate ? translate("ProfileLinks.invalid") : "Invalid links";
   if ('price_currency' in record && !isStoredCurrency(record.price_currency)) return translate?translate('Regional.invalidCurrency'):'Die Preisangaben sind ungültig.';
   for(const key of ['price_negotiable','price_on_request'])if(key in record&&typeof record[key]!=='boolean')return translate?translate('System.priceModeInvalid'):'Bitte wähle eine gültige Preisart aus.';
   if(record.price_negotiable===true&&record.price_on_request===true)return translate?translate('System.priceModeConflict'):'Bitte wähle entweder Verhandlungsbasis oder Preis auf Anfrage.';

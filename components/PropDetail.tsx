@@ -1,4 +1,5 @@
 "use client";
+import ProfileLinks from '@/components/ProfileLinks';
 import ListingProductionSummary from '@/components/ListingProductionSummary';
 import { productionContext } from '@/lib/listing-production-details';
 
@@ -44,6 +45,7 @@ type Prop = {
   delivery: boolean;
   focalPoint?: { x: number; y: number } | null;
   description?: string;
+  profileLinks?: unknown;
   ownerId?: string;
   ownerName?: string;
   provider: ListingProvider;
@@ -233,6 +235,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
               />
             </div>
 
+            <ProfileLinks value={prop.profileLinks} className="mb-4"/>
             <ListingProviderCard provider={prop.provider} />
           </div>
 

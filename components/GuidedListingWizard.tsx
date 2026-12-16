@@ -1,4 +1,6 @@
 "use client";
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit,validateProfileLinks,type ProfileLink} from '@/lib/profile-links';
 import { useUser } from '@clerk/nextjs';
 import { createGuidedListingRecovery } from '@/lib/guided-listing-recovery';
 import ListingProductionFields from '@/components/ListingProductionFields';
@@ -41,6 +43,7 @@ type Kind = "location" | "equipment";
 type Draft = {
   privatePhotos: string[];
   productionDetails?: ProductionDetails;
+  profileLinks?: ProfileLink[];
   responsible?: ResponsiblePerson;
   type: Kind; step: number; category: string; city: string; selected_place_city_id?: string; title: string; description: string;
   price: string; currency: string; priceOnRequest: boolean; priceNegotiable?: boolean; imageUrls: string[];
@@ -103,6 +106,7 @@ function normalizeDraft(value: unknown, kind: Kind): Draft {
     privatePhotos: Array.isArray(input.privatePhotos)?input.privatePhotos.filter((x):x is string=>typeof x==='string'):[],
     responsible: input.responsible ? responsiblePersonDraft(input.responsible) : { ...NEW_RESPONSIBLE_PERSON },
     productionDetails: productionDetailsDraft(input.productionDetails, 'location'),
+    profileLinks:profileLinksForEdit(input.profileLinks),
     type: kind, step: Math.max(1, Math.min(6, Number(input.step) || 1)),
     category: typeof input.category === "string" ? input.category.slice(0, 100) : "",
     requestKey: typeof input.requestKey === "string" && /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(input.requestKey) ? input.requestKey : undefined,
@@ -275,6 +279,7 @@ export default function GuidedListingWizard() {
   }
   async function saveListing() {
     if (operationInFlight.current || createdId || loadedKind !== recovery.owner) return;
+    if (!validateProfileLinks(form.profileLinks??[]).valid) {setError(uiText("ProfileLinks.invalid"));return;}
     if (!form.category || !hasPlaceCity(form.city) || !form.title.trim()) { setError(uiText("Ui.text_acb93cefe7b6a3")); return; }
     if (galleryState.uploading || galleryState.failed > 0) { setError(galleryState.uploading ? uiText("Ui.text_d729b5228d72f5") : uiText("Ui.text_c2bba14675a560")); return; }
     if (kind === "equipment") {
@@ -302,6 +307,7 @@ export default function GuidedListingWizard() {
         onboarding_request_key: snapshot.requestKey,
         responsible_person: form.responsible,
         metadata: kind === "location" ? {
+          profile_links:validateProfileLinks(form.profileLinks??[]).links,
           private_photos: form.privatePhotos.filter(x=>form.imageUrls.slice(1).includes(x)),
           price_currency: form.currency, price_negotiable: form.priceNegotiable === true, price_on_request: form.priceOnRequest,
           production_details: form.productionDetails ?? {},
@@ -318,7 +324,7 @@ export default function GuidedListingWizard() {
           shooting_hours: form.shootingHours,
           availability_notes: form.availabilityNotes,
           amenities: form.amenities,
-        } : marketplaceMetadataPatch(marketplace),
+        } : {...marketplaceMetadataPatch(marketplace),profile_links:validateProfileLinks(form.profileLinks??[]).links},
       }) });
       const data = await response.json().catch(() => ({}));
       if (!recovery.active) return;
@@ -373,6 +379,7 @@ export default function GuidedListingWizard() {
       {form.step === 2 && <><p className="mb-4 text-sm leading-6 text-text-muted">{uiText("Ui.text_aac2e6903f35be")}</p><label htmlFor="city" className="mb-2 block text-sm font-medium text-text-primary">{uiText.rich("Ui.text_f95a1f19f341ce", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</label><PlaceField value={form.city} selectedCityId={form.selected_place_city_id} onChange={(value, cityId) => setForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }))} required />{kind === "location" && <p className="mt-3 text-xs text-text-muted">{uiText("Ui.text_5004f67dfeb4e7")}</p>}</>}
       {form.step === 3 && <><p className="mb-4 text-sm leading-6 text-text-muted">{optionalMedia("galleryHelp", { count: kind === "location" ? MAX_LOCATION_IMAGES : MAX_LISTING_IMAGES })}</p>{kind === "location" ? <LocationImageManager privatePhotos={form.privatePhotos} onPrivacyChange={photos=>update("privatePhotos",photos)} value={form.imageUrls} maxImages={MAX_LOCATION_IMAGES} label={uiText("Ui.text_fdff84960c7129")} onChange={(imageUrls) => update("imageUrls", imageUrls)} onStatusChange={setGalleryState} /> : <ListingImageManager value={form.imageUrls} maxImages={MAX_LISTING_IMAGES} label={uiText("Ui.text_9f761f60e783ae")} onChange={(imageUrls) => update("imageUrls", imageUrls)} onStatusChange={setGalleryState} />}<ContentUsageNotice context="offer" visibility="configured" /></>}
       {form.step === 4 && <div className="space-y-5"><p className="text-sm leading-6 text-text-muted">{uiText("Ui.text_09721293f49bb0")}</p><div><label htmlFor="title" className="mb-2 block text-sm font-medium text-text-primary">{uiText.rich("Ui.text_78c1a52ec8f3ee", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</label><input id="title" maxLength={200} value={form.title} onChange={(event) => update("title", event.target.value)} placeholder={kind === "location" ? uiText("Ui.text_e4e77f0bd4d21e") : uiText("Ui.text_d55cb9291e7b66")} className="min-h-12 w-full rounded-xl border border-border bg-bg-primary px-4 text-sm text-text-primary outline-none focus:border-gold" /></div><div><label htmlFor="description" className="mb-2 block text-sm font-medium text-text-primary">{uiText.rich("Ui.text_717ac9cf70b6b9", { part1: chunks => (<span className="text-text-muted">{chunks}</span>) })}</label><textarea id="description" rows={5} maxLength={3000} value={form.description} onChange={(event) => update("description", event.target.value)} placeholder={kind === "location" ? uiText("Ui.text_ef8ee43810e517") : uiText("Ui.text_b6e68f42fd1cd5")} className="w-full rounded-xl border border-border bg-bg-primary p-4 text-sm text-text-primary outline-none focus:border-gold" /><GenieWritingAssistant area={kind === "location" ? "location" : "marketplace"} value={form.description} onApply={(text) => update("description", text)} maxLength={3000} contextKey={`guided-listing:${kind}:description`} disabled={galleryState.uploading || savingListing} /></div>{kind === "location" && <div className="space-y-4 rounded-xl border border-border bg-bg-primary p-4"><h2 className="text-sm font-semibold text-text-primary">{uiText.rich("Ui.text_d0b2ec02ba7738", { part1: chunks => (<span className="font-normal text-text-muted">{chunks}</span>) })}</h2><div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{([["sqm", "Fläche (m²)"], ["ceilingHeight", "Deckenhöhe (m)"], ["maxCrew", "Crewgröße"], ["parkingSpots", "Parkplätze"]] as const).map(([key, label]) => <label key={key} className="text-xs text-text-muted">{(uiOptionLabels[label] ?? label)}<input type="number" min="0" step={key === "ceilingHeight" ? "0.1" : "1"} value={form[key]} onChange={(event) => update(key, event.target.value)} className="mt-1 min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary" /></label>)}</div><label className="block text-xs text-text-muted">{uiText("Ui.text_e10b1dcf3d4dea")}<select value={form.indoorOutdoor} onChange={(event) => update("indoorOutdoor", event.target.value as Draft["indoorOutdoor"])} className="mt-1 min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary"><option value="innen">{uiText("locations.filterInnen")}</option><option value="außen">{uiText("locations.filterAussen")}</option><option value="beides">{uiText("locations.filterInnenAussen")}</option></select></label><div className="flex flex-wrap gap-2">{([["powerAvailable", "Strom"], ["naturalLight", "Tageslicht"], ["blackoutPossible", "Verdunkelbar"], ["loadingAccess", "Be-/Entladung"]] as const).map(([key, label]) => <button key={key} type="button" aria-pressed={form[key]} onClick={() => update(key, !form[key])} className={`min-h-10 rounded-lg border px-3 text-xs ${form[key] ? "border-gold bg-gold/10 text-gold" : "border-border text-text-secondary"}`}>{form[key] ? "✓ " : ""}{(uiOptionLabels[label] ?? label)}</button>)}</div><input maxLength={160} value={form.shootingHours} onChange={(event) => update("shootingHours", event.target.value)} placeholder={uiText("AdminReview.fields.shooting_hours")} className="min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary" /><input maxLength={240} value={form.accessNotes} onChange={(event) => update("accessNotes", event.target.value)} placeholder={uiText("Ui.text_01231d096c526a")} className="min-h-10 w-full rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary" /><textarea maxLength={500} rows={2} value={form.availabilityNotes} onChange={(event) => update("availabilityNotes", event.target.value)} placeholder={uiText("Ui.text_e6c48894da484b")} className="w-full rounded-lg border border-border bg-bg-secondary p-3 text-sm text-text-primary" /></div>}</div>}
+      {form.step === 4 && <ProfileLinksEditor value={profileLinksForEdit(form.profileLinks)} onChange={value=>update("profileLinks",value)}/>}
       {form.step === 4 && kind === "location" && <ListingProductionFields context="location" value={form.productionDetails ?? {}} onChange={value=>update("productionDetails",value)} />}
       {form.step === 4 && kind === "equipment" && <MarketplaceOfferFields value={marketplace} onChange={updateMarketplace} category={false} prices={false} />}
       {form.step === 5 && kind === "equipment" && <MarketplaceOfferFields value={marketplace} onChange={updateMarketplace} category={false} details={false} />}

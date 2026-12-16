@@ -8,7 +8,7 @@ export function mergeAppCatalogDraft(defaults:AppDraft,saved:Record<string,unkno
  const content=saved.content;
  if(!content||typeof content!=='object'||Array.isArray(content))throw new Error('invalid');
  const source=content as Record<string,unknown>;
- const parsed=validateAppContent({...merged.content,links:source.links??merged.content.links,profileAssociation:source.profileAssociation??null});
+ const parsed=validateAppContent({...merged.content,profileLinks:source.profileLinks,links:source.links??merged.content.links,profileAssociation:source.profileAssociation??null});
  if(!parsed.content||!appUuid(merged.id)||!Number.isSafeInteger(merged.revision)||merged.revision<0)throw new Error('invalid');
  return {id:merged.id,revision:merged.revision,content:parsed.content};
 }

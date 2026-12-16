@@ -88,6 +88,7 @@ export function catalogTemplate() {
 }
 
 export type CatalogEquipment = {
+  profile_links?:import("./profile-links").ProfileLink[]|null;
   id:string;name:string;category:string;brand?:string|null;model?:string|null;description?:string|null;
   images?:string[];currency?:string;price_day?:number|null;price_week?:number|null;price_on_request?:boolean;
   catalog_sale_price?:number|null;catalog_mode?:string;catalog_rent_unit?:string;quantity?:number;available?:boolean;condition?:string|null;

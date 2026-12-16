@@ -1,3 +1,4 @@
+import {profileLinksForEdit,type ProfileLink} from './profile-links';
 import { readLocationSettings, type LocationSettings } from "./profile-locations";
 import {isCareerStage, isLearningStage, type CareerStage} from "./career-stage";
 import { LOCATION_CATEGORIES } from "./location-categories";
@@ -51,6 +52,7 @@ export type QuickStartIntentData = {
   contactEmail: string;
   contactPhone: string;
   website: string;
+  profileLinks?:ProfileLink[];
   services: string[];
   cateringDetails: CateringCompanyDetails;
   animalDetails: AnimalCompanyDetails;
@@ -188,7 +190,8 @@ function normalizeIntentData(value: unknown): QuickStartIntentData {
       : [],
     contactEmail: typeof input.contactEmail === "string" ? input.contactEmail.slice(0, 200) : "",
     contactPhone: typeof input.contactPhone === "string" ? input.contactPhone.slice(0, 80) : "",
-    website: typeof input.website === "string" ? input.website.slice(0, 300) : "",
+    website: typeof input.website === "string" ? input.website.slice(0, 2000) : "",
+    ...(input.profileLinks !== undefined && {profileLinks:profileLinksForEdit(input.profileLinks)}),
     services: Array.isArray(input.services)
       ? [...new Set(input.services
           .filter((item): item is string => typeof item === "string" && item.trim().length > 0)

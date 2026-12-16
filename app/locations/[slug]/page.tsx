@@ -1,3 +1,4 @@
+import {publicProfileLinks} from '@/lib/profile-links';
 import {publicLocationPhotos} from "@/lib/location-photos";
 import { getServiceListingProvider } from "@/lib/managed-services-server";
 import { publicProductionDetails } from '@/lib/listing-production-details';
@@ -63,6 +64,7 @@ async function getLocation(slug: string, mode: ListingPresentationMode) {
         ? rawMetadata[key].filter((entry: unknown) => !entry || typeof entry !== "object" || ((entry as { visibility?: string }).visibility !== "private" && (entry as { public?: boolean }).public !== false))
         : rawMetadata[key]])
   );
+  publicMetadata.profile_links = publicProfileLinks(rawMetadata.profile_links);
   publicMetadata.production_details = publicProductionDetails(rawMetadata.production_details, "location");
   const focalPoint = rawMetadata.focal_point && typeof rawMetadata.focal_point === "object"
     ? rawMetadata.focal_point as { x?: unknown; y?: unknown }

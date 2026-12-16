@@ -1,4 +1,6 @@
 'use client';
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit} from '@/lib/profile-links';
 import {useCallback,useEffect,useState,type ChangeEvent,type ReactNode} from 'react';
 import {useLocale,useTranslations} from 'next-intl';
 import {useFormNavigation} from '@/contexts/FormDraftContext';
@@ -19,7 +21,7 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
  const [validationAttempt,setValidationAttempt]=useState(0);
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[invalid,setInvalid]=useState(''),[rights,setRights]=useState(false);
  // Focus only after rendering the error and re-enabling a failed save.
- useEffect(()=>{if(!busy&&invalid){const target=document.getElementById(invalid==='links'?'app-links.ios':`app-${invalid}`);target?.focus({preventScroll:true});target?.scrollIntoView({block:'center',behavior:'instant'});}},[busy,invalid,validationAttempt]);
+ useEffect(()=>{if(!busy&&invalid){const target=document.getElementById(invalid==='links'?'app-links.ios':invalid==='website'?'app-profileLinks':`app-${invalid}`);target?.focus({preventScroll:true});target?.scrollIntoView({block:'center',behavior:'instant'});}},[busy,invalid,validationAttempt]);
  const restore=useCallback((saved:typeof value)=>{const parsed=validateAppContent(saved.content);if(parsed.content&&appUuid(saved.id)&&Number.isSafeInteger(saved.revision))setValue({...saved,content:parsed.content});},[]);
  const draft=useFormDraft({formKey:`app-catalog:${initial?.id??'new'}`,value,restore,merge:mergeAppCatalogDraft,busy});
  const c=value.content;
@@ -35,8 +37,10 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
   if(field||submit&&!rights){const name=field??'rights';setInvalid(name);setValidationAttempt(n=>n+1);setError(t('errors.field',{field:fieldName(name)}));return;}
   setBusy(true);try{const app=await call({action:'save',...value,content:validation.content,submit,rights}) as CatalogApp;await draft.complete();onSaved(app);}catch(e){setError(e instanceof Error?e.message:t('errors.unavailable'));if(e instanceof Error&&'field' in e&&typeof e.field==='string'&&fieldName(e.field)){setInvalid(e.field);setValidationAttempt(n=>n+1);setError(e.field==='profileAssociation'?e.message:t('errors.field',{field:fieldName(e.field)}));}}finally{setBusy(false);}
  }
+ const linksLabel=useTranslations('ProfileLinks')('title');
  const label=(key:string)=>t(`fields.${key}`);
  const fieldName=(key:string):string=>{
+  if(key==='profileLinks'||key==='website')return linksLabel;
   if(key==='rights')return t('rights');
   if(key==='profileAssociation')return t('profileLink.label');
   if(key==='links')return label('platforms');
@@ -55,7 +59,7 @@ export default function AppEditor({initial,call,onBack,onSaved}:{initial:Catalog
    <fieldset disabled={busy} className="grid min-w-0 gap-4 disabled:opacity-70 sm:grid-cols-2"><legend className="sr-only">{t('basics')}</legend>{field('name',100)}{field('publisher',160)}
     {selectField('category',<BrowseSelect id="app-category" label={label('category')} value={c.category} options={APP_CATEGORIES.map(value=>({value,label:t(`categories.${value}`)}))} onChange={v=>set('category',v as AppContent['category'])}/>)}
     {selectField('publisherCountry',<BrowseSelect id="app-publisherCountry" label={label('publisherCountry')} value={c.publisherCountry} options={[{value:'',label:t('choose')},...appCountryOptions(locale)]} onChange={v=>set('publisherCountry',v)}/>)}
-    <div className="sm:col-span-2">{field('summary',180)}</div><div className="sm:col-span-2"><AppDescriptionEditor value={c.description} onChange={value=>{if(invalid==='description')setInvalid('');set('description',value);}} invalid={invalid==='description'} className={appControl}/></div>{field('website',2000)}
+    <div className="sm:col-span-2">{field('summary',180)}</div><div className="sm:col-span-2"><AppDescriptionEditor value={c.description} onChange={value=>{if(invalid==='description')setInvalid('');set('description',value);}} invalid={invalid==='description'} className={appControl}/></div><div id="app-profileLinks" tabIndex={-1} className="sm:col-span-2"><ProfileLinksEditor value={profileLinksForEdit(c.profileLinks,c.website)} onChange={links=>{set('profileLinks',links);set('website',links[0]?.url??'');}} disabled={busy}/></div>
    </fieldset>
    <fieldset disabled={busy} className="min-w-0 space-y-3"><legend className="mb-2 text-lg font-semibold">{label('platforms')}</legend><p className="text-sm text-text-muted">{t('linksHelp')}</p><div className="grid gap-3 sm:grid-cols-2">{APP_PLATFORMS.map(p=><label key={p} className="block text-sm">{t(`platforms.${p}`)}<input type="url" id={`app-links.${p}`} className={`${appControl} mt-1`} value={c.links[p]??''} maxLength={2000} aria-invalid={invalid===`links.${p}`||invalid==='links'} onChange={e=>set('links',{...c.links,[p]:e.target.value})}/></label>)}</div><span id="app-links" tabIndex={-1} className="sr-only">{label('platforms')}</span></fieldset>
    <fieldset disabled={busy} className="min-w-0"><legend className="mb-3 text-lg font-semibold">{t('availability')}</legend>

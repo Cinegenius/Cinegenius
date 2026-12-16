@@ -1,4 +1,5 @@
 "use client";
+import ProfileLinks from "@/components/ProfileLinks";
 
 import SchoolPresentation from '@/components/schools/SchoolPresentation';
 import {parseSchool, type SchoolDetails} from '@/lib/schools';
@@ -27,6 +28,7 @@ type OrganizationItem = {
   city: string | null;
   region: string | null;
   website_url: string | null;
+  profile_links?: unknown;
   public_contact_email: string | null;
   moderation_status: ModerationStatus;
   moderation_reason: string | null;
@@ -273,7 +275,7 @@ function AdminOrganizationWorkspace() {
                 {parseSchool(organization.school_details) && <details className="mt-4"><summary className="min-h-11 cursor-pointer text-sm text-gold">{uiSchool("overview")}</summary><SchoolPresentation school={parseSchool(organization.school_details)!} name={organization.name} logo={organization.logo_url} description="" review/></details>}
                 <dl className="mt-3 grid gap-x-5 gap-y-2 text-xs text-text-secondary sm:grid-cols-2">
                   <div><dt className="font-semibold text-text-muted">{t("responsiblePerson")}</dt><dd className="mt-0.5 break-all">{responsibleName(organization.responsible_person) || t("notProvided")} · {organization.responsible_user_id}</dd></div>
-                  {organization.website_url && <div><dt className="font-semibold text-text-muted">{t("website")}</dt><dd className="mt-0.5"><a href={organization.website_url} target="_blank" rel="noreferrer" className="break-all text-gold">{organization.website_url}</a></dd></div>}
+                  <div><dt className="font-semibold text-text-muted">{t("website")}</dt><dd className="mt-0.5"><ProfileLinks value={organization.profile_links} website={organization.website_url}/></dd></div>
                   {organization.public_contact_email && <div><dt className="font-semibold text-text-muted">{t("publicEmail")}</dt><dd className="mt-0.5 break-all">{organization.public_contact_email}</dd></div>}
                 </dl>
                 {organization.moderation_reason && <p className="mt-2 text-xs text-gold">{organization.moderation_reason}</p>}

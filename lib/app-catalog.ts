@@ -1,3 +1,4 @@
+import {profileLinkUrl,validateProfileLinks, type ProfileLink} from './profile-links';
 import { COUNTRY_CODES } from './places/countries';
 import { protectedMediaKey } from './protected-media';
 
@@ -14,6 +15,7 @@ export type AppContent = {
  pricing:typeof APP_PRICING[number]; priceNote:string; website:string;
  links:Partial<Record<AppPlatform,string>>; logo:string; screenshots:string[];
  profileAssociation?:AppProfileAssociation;
+ profileLinks?:ProfileLink[];
 };
 export type CatalogApp = {id:string; content:AppContent; status:typeof APP_STATES[number]; revision:number; reason:string; created_at:string; updated_at:string; canDecide?:boolean};
 export const emptyAppContent = ():AppContent => ({name:'',publisher:'',summary:'',description:'',category:'production',publisherCountry:'',worldwide:true,countries:[],languages:[],pricing:'free',priceNote:'',website:'',links:{},logo:'',screenshots:[],profileAssociation:{kind:'person'}});
@@ -53,6 +55,11 @@ export function validateAppContent(input:unknown,submit=false):{content?:AppCont
  if(!APP_CATEGORIES.includes(x.category as AppContent['category']))return {field:'category'};
  if(!APP_PRICING.includes(x.pricing as AppContent['pricing']))return {field:'pricing'};
  out.category=x.category as AppContent['category'];out.pricing=x.pricing as AppContent['pricing'];
+ if (x.profileLinks !== undefined) {
+  const parsed=validateProfileLinks(x.profileLinks,!submit);
+  if (!parsed.valid) return {field:"profileLinks"};
+  out.profileLinks=parsed.links;out.website=parsed.links[0]?.url??"";
+ }
  const countries=COUNTRY_CODES as readonly string[];
  if(typeof x.publisherCountry!=='string'||x.publisherCountry!==''&&!countries.includes(x.publisherCountry))return {field:'publisherCountry'};
  out.publisherCountry=x.publisherCountry;
@@ -71,7 +78,7 @@ export function validateAppContent(input:unknown,submit=false):{content?:AppCont
   if(submit&&!appLinkIdentity(platform,trimmed))return {field:`links.${platform}`};
   out.links[platform]=appLinkIdentity(platform,trimmed)?appExternalUrl(trimmed)!:trimmed;
  }
- if(submit&&out.website&&!appExternalUrl(out.website))return {field:'website'};
+ if(submit&&out.website&&!(out.profileLinks ? profileLinkUrl(out.website) : appExternalUrl(out.website)))return {field:'website'};
  if(out.logo&&!protectedMediaKey(out.logo))return {field:'logo'};
  if(!Array.isArray(x.screenshots)||x.screenshots.length>6||x.screenshots.some(v=>typeof v!=='string'||!protectedMediaKey(v)))return {field:'screenshots'};
  out.screenshots=[...new Set(x.screenshots)] as string[];

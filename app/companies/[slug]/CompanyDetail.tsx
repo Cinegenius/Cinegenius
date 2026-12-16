@@ -1,4 +1,5 @@
 "use client";
+import ProfileLinks from '@/components/ProfileLinks';
 import CompanyCatalog from "@/components/companies/CompanyCatalog";
 import ProfileLocations from "@/components/ProfileLocations";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
@@ -16,7 +17,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { useGallerySelection } from "@/lib/use-gallery-selection";
 import {
-  MapPin, Globe, Mail, Phone, CheckCircle,
+  MapPin, Mail, Phone, CheckCircle,
   X,
   Pencil, Users, UserPlus, Clock, Check,
   ExternalLink, MoreHorizontal,
@@ -80,6 +81,7 @@ type Company = {
   industry_focus: string[];
   city: string;
   website: string | null;
+  profile_links?: import("@/lib/profile-links").ProfileLink[] | null;
   email: string | null;
   phone: string | null;
   email_public?: boolean;
@@ -387,12 +389,7 @@ export default function CompanyDetail({
                 <Phone size={13} /> {company.phone}
               </a>
             )}
-            {company.website && (
-              <a href={company.website} target="_blank" rel="noopener noreferrer"
-                className="inline-flex min-w-0 max-w-full items-center gap-1.5 whitespace-normal break-words px-4 py-2 border border-border bg-bg-elevated rounded-lg text-xs text-text-secondary hover:border-gold/40 hover:text-gold transition-colors [overflow-wrap:anywhere]">
-                <Globe size={13} /> {company.website.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-              </a>
-            )}
+            <ProfileLinks value={company.profile_links} website={company.website}/>
             {company.contact_requires_sign_in && !currentUserId && (
               <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/companies/${company.slug}`)}`}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-4 py-2 text-xs text-text-secondary hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_d58af908bdd601", { part1: () => (<Mail size={13} />) })}</Link>

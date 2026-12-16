@@ -1,3 +1,4 @@
+import ProfileLinks from '@/components/ProfileLinks';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import {getLocale,getTranslations} from 'next-intl/server';
@@ -10,7 +11,7 @@ export default async function CatalogItem({params}:{params:Promise<{slug:string;
  const {slug,id}=await params;if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))notFound();
  const [companyResult,t,market,locale,ui]=await Promise.all([db.from('companies').select('id,name,slug,city').eq('slug',slug).eq('published',true).maybeSingle(),getTranslations('CompanyCatalog'),getTranslations('MarketplaceOffer'),getLocale(),getTranslations()]);
  if(companyResult.error)throw new Error('catalog_unavailable');if(!companyResult.data)notFound();const company=companyResult.data;
- const itemResult=await db.from('company_equipment').select('id,name,category,description,images,currency,price_day,price_week,price_on_request,catalog_mode,catalog_sale_price,catalog_rent_unit,quantity,brand,model,condition,available,pickup_available,shipping_available,delivery_available').eq('company_id',company.id).eq('id',id).eq('published',true).maybeSingle();
+ const itemResult=await db.from('company_equipment').select('id,name,category,description,profile_links,images,currency,price_day,price_week,price_on_request,catalog_mode,catalog_sale_price,catalog_rent_unit,quantity,brand,model,condition,available,pickup_available,shipping_available,delivery_available').eq('company_id',company.id).eq('id',id).eq('published',true).maybeSingle();
  if(itemResult.error)throw new Error('catalog_unavailable');if(!itemResult.data)notFound();const item=itemResult.data;
  return <main className="site-container mobile-bottom-nav-clear space-y-6 pb-12 pt-24">
   <Link href={`/companies/${encodeURIComponent(slug)}#catalog`} className="inline-flex min-h-11 items-center text-gold">← {company.name} · {t('title')}</Link>
@@ -27,6 +28,7 @@ export default async function CatalogItem({params}:{params:Promise<{slug:string;
     <Link href={`/companies/${encodeURIComponent(slug)}/message?equipment_id=${encodeURIComponent(id)}`} className="flex min-h-11 items-center justify-center rounded-xl bg-gold px-5 py-3 text-center font-semibold text-bg-primary">{t('inquire')}</Link>
     <p className="text-sm text-text-muted">{t('inquiryHelp')}</p>
     <div className="flex flex-wrap gap-2 text-sm text-text-secondary">{(['pickup','shipping','delivery'] as const).filter(k=>item[`${k}_available`]).map(k=><span className="rounded-lg border border-border px-3 py-2" key={k}>{market(k)}</span>)}</div>
+    <ProfileLinks value={item.profile_links}/>
    </section>
   </div>
   {item.description&&<section className="rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7"><p className="max-w-4xl whitespace-pre-wrap break-words text-base leading-7 text-text-secondary">{item.description}</p></section>}

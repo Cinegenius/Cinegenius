@@ -1,4 +1,6 @@
 "use client";
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit, type ProfileLink} from '@/lib/profile-links';
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
 import { emptyLocationSettings, readLocationSettings } from "@/lib/profile-locations";
 import CompanyLogoBackgroundField from "@/components/CompanyLogoBackgroundField";
@@ -132,6 +134,7 @@ export default function CompanySetupPage() {
   const [locationSettings, setLocationSettings] = useState(emptyLocationSettings);
   const [description, setDescription] = useState("");
   const [website, setWebsite] = useState("");
+  const [profileLinks, setProfileLinks] = useState<ProfileLink[]>([]);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [emailPublic, setEmailPublic] = useState(false);
@@ -230,7 +233,7 @@ export default function CompanySetupPage() {
           setName(c.name ?? "");
           setCity(placeInputValue(c, c.city ?? "")); setSelectedPlaceCityId(c.place_city_id || ""); setLocationSettings(readLocationSettings(c.location_settings));
           setDescription(c.description ?? "");
-          setWebsite(c.website ?? "");
+          setWebsite(c.website ?? ""); setProfileLinks(profileLinksForEdit(c.profile_links,c.website));
           setEmail(c.email ?? "");
           setPhone(c.phone ?? "");
           setEmailPublic(c.email_public === true);
@@ -290,7 +293,7 @@ export default function CompanySetupPage() {
       if (draft) {
         setResponsible(responsiblePersonDraft(draft.responsible));
         setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setLocationSettings(readLocationSettings(draft.locationSettings)); setDescription(draft.description ?? "");
-        setWebsite(draft.website ?? ""); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
+        setWebsite(draft.website ?? ""); setProfileLinks(profileLinksForEdit(draft.profileLinks,draft.website)); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
         setEmailPublic(draft.emailPublic === true); setPhonePublic(draft.phonePublic === true); setHqAddressPublic(draft.hqAddressPublic === true);
         setLogoBackground(companyLogoBackground(draft.logoBackground));
         setLogoUrl(draft.logoUrl ?? ""); setLogoPreview(draft.logoUrl ?? "");
@@ -313,14 +316,14 @@ export default function CompanySetupPage() {
 
   const companyDraft = useFormDraft({
     formKey: `company:${existingId ?? "new"}`,
-    value: { creationKey, responsible, name, city, selectedPlaceCityId, locationSettings, description, website, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, logoBackground, coverUrl, portfolioImages, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
+    value: { creationKey, responsible, name, city, selectedPlaceCityId, locationSettings, description, website, profileLinks, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, logoBackground, coverUrl, portfolioImages, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
     ready: !loading && !loadError && (!guidedSetup || !!existingId || companyDraftLoaded),
     busy: uploadingLogo || uploadingCover || uploadingPortfolio || portfolioUploads.some(entry => entry.status === "failed") || saving,
     restore: (draft) => {
         setCreationKey(typeof draft.creationKey === "string" ? draft.creationKey : "");
         setResponsible(responsiblePersonDraft(draft.responsible));
         setName(draft.name ?? ""); setCity(draft.city ?? ""); setSelectedPlaceCityId(draft.selectedPlaceCityId ?? ""); setLocationSettings(readLocationSettings(draft.locationSettings)); setDescription(draft.description ?? "");
-        setWebsite(draft.website ?? ""); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
+        setWebsite(draft.website ?? ""); setProfileLinks(profileLinksForEdit(draft.profileLinks,draft.website)); setEmail(draft.email ?? ""); setPhone(draft.phone ?? "");
         setEmailPublic(draft.emailPublic === true); setPhonePublic(draft.phonePublic === true); setHqAddressPublic(draft.hqAddressPublic === true);
         setLogoBackground(companyLogoBackground(draft.logoBackground));
         setLogoUrl(draft.logoUrl ?? ""); setLogoPreview(draft.logoUrl ?? "");
@@ -510,7 +513,7 @@ export default function CompanySetupPage() {
           id: existingId,
           ...(!existingId && { onboarding_request_key: creationKey }),
           responsible_person: responsible,
-          name, city, location_settings: locationSettings, selected_place_city_id: selectedPlaceCityId || undefined, description, website, email, phone,
+          name, city, location_settings: locationSettings, selected_place_city_id: selectedPlaceCityId || undefined, description, website, profile_links: profileLinks, email, phone,
           email_public: emailPublic, phone_public: phonePublic, hq_address_public: hqAddressPublic,
           logo_url: logoUrl || null,
           logo_background: logoBackground,
@@ -1034,18 +1037,7 @@ export default function CompanySetupPage() {
             <div className="space-y-4">
               <SectionDivider label={uiText("Organizations.contact")} />
 
-              <Field label={uiText("AdminReview.fields.website")}>
-                <div className="flex items-center gap-2 bg-bg-secondary border border-border rounded-xl px-3.5 focus-within:border-gold transition-colors">
-                  <Globe size={15} className="text-text-muted shrink-0" />
-                  <input
-                    type="url"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                    placeholder={uiText("Ui.text_a5c08721504ebd")}
-                    className="bg-transparent border-none py-3 text-sm flex-1 focus:outline-none"
-                  />
-                </div>
-              </Field>
+              <ProfileLinksEditor value={profileLinks} onChange={links=>{setProfileLinks(links);setWebsite(links[0]?.url??'');}}/>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field label={uiText("profile.fieldEmail")}>

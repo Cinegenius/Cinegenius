@@ -1,4 +1,6 @@
 "use client";
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit,type ProfileLink} from '@/lib/profile-links';
 import ListingProductionFields from '@/components/ListingProductionFields';
 import { productionDetailsDraft, mergeProductionDetails, type ProductionDetails } from '@/lib/listing-production-details';
 import CurrencySelect from "@/components/CurrencySelect";
@@ -223,7 +225,7 @@ function DashboardContent() {
   const [editMarketplace,setEditMarketplace]=useState(()=>marketplaceDraft());
   const marketText=useTranslations("MarketplaceOffer"),marketLocale=useLocale();
   const [editJob, setEditJob] = useState(() => jobEditValue(""));
-  const [editForm, setEditForm] = useState({ title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", image_url: "" });
+  const [editForm, setEditForm] = useState({ profileLinks: [] as ProfileLink[], title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", image_url: "" });
   const [editGallery, setEditGallery] = useState<string[]>([]);
   const [editBlockedDates, setEditBlockedDates] = useState<string[]>([]);
   const [newBlockedDate, setNewBlockedDate] = useState("");
@@ -258,7 +260,7 @@ function DashboardContent() {
     setEditResponsible(responsiblePersonDraft(l.responsible_person));
     setEditResponsibleErrors({});
     setEditJob(jobEditValue(l.description ?? "", l.metadata));
-    setEditForm({ title: l.title, description: l.type === "job" ? parseJobDescription(l.description ?? "").description : l.description ?? "", price: String(l.price), currency: listingCurrency(l.metadata), city: placeInputValue(l, l.city), selected_place_city_id: (l as {place_city_id?: string}).place_city_id || "", image_url: l.image_url ?? "" });
+    setEditForm({ profileLinks:profileLinksForEdit(l.metadata?.profile_links), title: l.title, description: l.type === "job" ? parseJobDescription(l.description ?? "").description : l.description ?? "", price: String(l.price), currency: listingCurrency(l.metadata), city: placeInputValue(l, l.city), selected_place_city_id: (l as {place_city_id?: string}).place_city_id || "", image_url: l.image_url ?? "" });
     setEditGallery([l.image_url, ...(l.extra_images ?? [])].filter((url): url is string => typeof url === "string" && !!url));
     setEditBlockedDates(Array.isArray(l.blocked_dates) ? l.blocked_dates.filter((date): date is string => typeof date === "string") : []);
     setNewBlockedDate("");
@@ -363,6 +365,7 @@ function DashboardContent() {
           ...(usesGallery ? { extra_images: editGallery.slice(1) } : {}),
           ...(editingListing?.type === "location" ? { blocked_dates: editBlockedDates } : {}),
           ...(editingListing?.type === "location" ? { metadata: {
+            profile_links:profileLinksForEdit(editForm.profileLinks),
             production_details: editLocationMeta.production_details,
             indoor_outdoor: editLocationMeta.indoor_outdoor,
             sqm: editLocationMeta.sqm ? Number(editLocationMeta.sqm) : null,
@@ -382,7 +385,7 @@ function DashboardContent() {
             private_photos: editLocationMeta.private_photos.filter(x=>editGallery.slice(1).includes(x)),
             rooms: editLocationMeta.rooms,
             amenities: editLocationMeta.amenities,
-          } } : editingListing?.type === "creator" ? {metadata:{price_currency:editForm.currency}} : editingListing?.type === "job" ? { metadata: { price_currency: editForm.currency, job: { employmentType: editJob.employmentType, startDate: editJob.startDate, endDate: editJob.endDate } } } : editingListing?.type === "animal" ? {metadata:editAnimalMeta} : usesGallery ? (validateMarketplaceOffer(editMarketplace.category,editingListing?.type??"",serializeMarketplaceDraft(editMarketplace),editingListing?.published) ? {} : {category:editMarketplace.category,metadata:marketplaceMetadataPatch(editMarketplace)}) : {}),
+          } } : editingListing?.type === "creator" ? {metadata:{price_currency:editForm.currency}} : editingListing?.type === "job" ? { metadata: { price_currency: editForm.currency, job: { employmentType: editJob.employmentType, startDate: editJob.startDate, endDate: editJob.endDate } } } : editingListing?.type === "animal" ? {metadata:editAnimalMeta} : usesGallery ? (validateMarketplaceOffer(editMarketplace.category,editingListing?.type??"",serializeMarketplaceDraft(editMarketplace),editingListing?.published) ? {} : {category:editMarketplace.category,metadata:{...marketplaceMetadataPatch(editMarketplace),profile_links:profileLinksForEdit(editForm.profileLinks)}}) : {}),
         }),
       });
       const { error, publicationError, data: savedListing } = await res.json();
@@ -853,7 +856,8 @@ function DashboardContent() {
                   <div className="mt-3 p-4 rounded-xl border border-gold/20 bg-gold/5 space-y-3">
                     <p className="text-xs font-semibold text-gold uppercase tracking-widest">{uiText("Ui.text_9f452b430cd77c")}</p>
                     <p className="mb-3 text-xs leading-5 text-text-muted">{moderation("editNotice")}</p><FormDraftStatus draft={editDraft} />
-                    {editError && (
+                    {['location','prop','vehicle'].includes(myListings.find(row=>row.id===editingId)?.type??'') && <ProfileLinksEditor value={profileLinksForEdit(editForm.profileLinks)} onChange={links=>setEditForm(current=>({...current,profileLinks:links}))} disabled={editSaving}/>}
+        {editError && (
                       <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">{editError}</p>
                     )}
                     {l.type === "location" && <PrivateLocationEditor key={l.id} id={l.id} onSaved={() => { void fetch("/api/listings?mine=true", { cache: "no-store" }).then(r => r.json()).then(body => { if (Array.isArray(body.data)) setMyListings(body.data); }).catch(() => {}); }} />}

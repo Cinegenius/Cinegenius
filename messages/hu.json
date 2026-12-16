@@ -1548,7 +1548,8 @@
       "catalog_mode": "Ajánlat típusa",
       "catalog_sale_price": "Eladási ár",
       "catalog_rent_unit": "Bérleti egység",
-      "currency": "Pénznem"
+      "currency": "Pénznem",
+      "profile_links": "Hivatkozások · opcionális"
     },
     "queueTitle": "Tartalmak ellenőrzése",
     "queueNotice": "Minden támogatott forrás, a privát piszkozatokkal együtt. Az előnézet semmit sem tesz közzé.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Használt",
       "wartung": "Karbantartás alatt"
     }
+  },
+  "ProfileLinks": {
+    "title": "Hivatkozások · opcionális",
+    "help": "Legfeljebb két nyilvános hivatkozás, pl. weboldal, portfólió vagy termékoldal.",
+    "label": "Felirat · opcionális",
+    "url": "Webcím",
+    "add": "Második hivatkozás hozzáadása",
+    "remove": "{number}. hivatkozás eltávolítása",
+    "invalid": "Adjon meg érvényes, különböző webcímeket (legfeljebb kettőt).",
+    "number": "{number}. hivatkozás",
+    "example": "Weboldal, portfólió, foglalás …"
   }
 }

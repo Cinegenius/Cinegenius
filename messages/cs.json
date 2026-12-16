@@ -1548,7 +1548,8 @@
       "catalog_mode": "Typ nabídky",
       "catalog_sale_price": "Prodejní cena",
       "catalog_rent_unit": "Jednotka pronájmu",
-      "currency": "Měna"
+      "currency": "Měna",
+      "profile_links": "Odkazy · nepovinné"
     },
     "queueTitle": "Kontrola obsahu",
     "queueNotice": "Všechny podporované zdroje včetně soukromých konceptů. Náhled nic nezveřejňuje.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Použité",
       "wartung": "V údržbě"
     }
+  },
+  "ProfileLinks": {
+    "title": "Odkazy · nepovinné",
+    "help": "Až dva veřejné odkazy, např. web, portfolio nebo stránka produktu.",
+    "label": "Popisek · nepovinný",
+    "url": "Webová adresa",
+    "add": "Přidat druhý odkaz",
+    "remove": "Odebrat odkaz {number}",
+    "invalid": "Zadejte platné, různé webové adresy (nejvýše dvě).",
+    "number": "Odkaz {number}",
+    "example": "Web, portfolio, rezervace …"
   }
 }

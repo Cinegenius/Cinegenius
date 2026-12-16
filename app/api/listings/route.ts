@@ -1,3 +1,4 @@
+import {validateProfileLinks} from '@/lib/profile-links';
 import {privatePhotoSelection} from "@/lib/location-photos";
 import {LISTING_EDITOR_COLUMNS} from '@/lib/listing-editor-fields';
 import { directorySections, readDirectorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
@@ -250,6 +251,7 @@ export async function POST(req: Request) {
     ...(type !== "animal" && rental_type !== undefined && { rental_type }),
   };
 
+  if (metadata?.profile_links !== undefined) Object.assign(mergedMetadata,{profile_links:validateProfileLinks(metadata.profile_links).links});
   if(marketplace && metadata?.marketplace){const offer=metadata.marketplace;const mode=offer.mode==='sale'?offer.sale_mode:offer.rent_mode;Object.assign(mergedMetadata,{rental_type:offer.mode==='service'?'dienstleistung':offer.mode==='sale'?'kauf':offer.mode==='both'?'beides':'miete',price_negotiable:mode==='negotiable',price_on_request:mode==='request'});}
   // A private setup draft can be retried after a lost browser response. Reuse
   // the first row for the persisted request key instead of creating a duplicate.

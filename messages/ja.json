@@ -1570,7 +1570,8 @@
       "catalog_mode": "提供タイプ",
       "catalog_sale_price": "販売価格（€）",
       "catalog_rent_unit": "レンタル単位",
-      "currency": "通貨"
+      "currency": "通貨",
+      "profile_links": "リンク · 任意"
     },
     "queueTitle": "レビュー内容",
     "queueNotice": "すべての対応レビュー元、プライベート下書きを含む。プレビューは公開しません。",
@@ -16483,5 +16484,16 @@
       "gebraucht": "中古",
       "wartung": "メンテナンス中"
     }
+  },
+  "ProfileLinks": {
+    "title": "リンク · 任意",
+    "help": "ウェブサイト、ポートフォリオ、商品ページなど、公開リンクを2件まで追加できます。",
+    "label": "表示名 · 任意",
+    "url": "ウェブアドレス",
+    "add": "2件目のリンクを追加",
+    "remove": "リンク {number} を削除",
+    "invalid": "有効で異なるウェブアドレスを入力してください（最大2件）。",
+    "number": "リンク {number}",
+    "example": "ウェブサイト、作品集、予約…"
   }
 }

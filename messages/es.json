@@ -1548,7 +1548,8 @@
       "catalog_mode": "Tipo de oferta",
       "catalog_sale_price": "Precio de venta",
       "catalog_rent_unit": "Unidad de alquiler",
-      "currency": "Moneda"
+      "currency": "Moneda",
+      "profile_links": "Enlaces · opcional"
     },
     "queueTitle": "Revisar contenido",
     "queueNotice": "Todas las fuentes admitidas, incluidos los borradores privados. La vista previa no publica nada.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Usado",
       "wartung": "En mantenimiento"
     }
+  },
+  "ProfileLinks": {
+    "title": "Enlaces · opcional",
+    "help": "Hasta dos enlaces públicos, p. ej. web, portafolio o página de producto.",
+    "label": "Nombre · opcional",
+    "url": "Dirección web",
+    "add": "Añadir segundo enlace",
+    "remove": "Eliminar enlace {number}",
+    "invalid": "Introduce direcciones web válidas y distintas (máximo dos).",
+    "number": "Enlace {number}",
+    "example": "Web, portafolio, reservas …"
   }
 }

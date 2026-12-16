@@ -1,4 +1,5 @@
 "use client";
+import {publicProfileLinks} from '@/lib/profile-links';
 import ProfileLocations from "@/components/ProfileLocations";
 import { profileLocationRows } from "@/lib/profile-location-display";
 import {CareerStageBadge} from "@/components/CareerStageField";
@@ -566,7 +567,7 @@ function ActorProfile({ appsSection, organizationSection, profile, isOwner, proj
     { label: uiText("Ui.text_fb7accfff8c6f8"),   url: safeLink(profile.youtube_url) },
     { label: uiText("Ui.text_a7a93fd1930a61"),     url: safeLink(pContact.vimeo_url) },
     { label: uiText("Ui.text_dd84425b72da12"),  url: safeLink(profile.linkedin_url) },
-    { label: uiText("AdminReview.fields.website"),   url: safeLink(profile.website_url), icon: true },
+    ...publicProfileLinks(profile.profile_links, profile.website_url),
     pContact.phone?.trim()         ? { label: pContact.phone.trim(),         url: `tel:${pContact.phone.trim()}`,             contactIcon: "phone" as const } : null,
     pContact.contact_email?.trim() ? { label: pContact.contact_email.trim(), url: `mailto:${pContact.contact_email.trim()}`, contactIcon: "mail" as const } : null,
   ] as const).filter((l): l is NonNullable<typeof l> & { url: string } => l !== null && !!l.url) as { label: string; url: string; icon?: boolean; contactIcon?: "phone" | "mail" }[];
@@ -1195,7 +1196,7 @@ function ModelProfile({ appsSection, organizationSection, profile, isOwner, proj
             { label: uiText("Ui.text_fb7accfff8c6f8"),   url: safeLink(profile.youtube_url) },
             { label: uiText("Ui.text_a7a93fd1930a61"),     url: safeLink(gp.vimeo_url) },
             { label: uiText("Ui.text_dd84425b72da12"),  url: safeLink(profile.linkedin_url) },
-            { label: uiText("AdminReview.fields.website"),   url: safeLink(profile.website_url) },
+            ...publicProfileLinks(profile.profile_links, profile.website_url),
             gp.phone?.trim()         ? { label: gp.phone.trim(),         url: `tel:${gp.phone.trim()}`,             contactIcon: "phone" as const } : null,
             gp.contact_email?.trim() ? { label: gp.contact_email.trim(), url: `mailto:${gp.contact_email.trim()}`, contactIcon: "mail" as const } : null,
           ] as const).filter((l): l is NonNullable<typeof l> & { url: string } => l !== null && !!l.url) as { label: string; url: string; contactIcon?: "phone" | "mail" }[];
@@ -1281,6 +1282,7 @@ function GenericProfile({ appsSection, organizationSection, profile, isOwner, pr
   const hasProfileDetails = Boolean(profileLocationRows(profile, priceLocale).some(location => !location.primary) || companyMembership?.length || organizationSection || cleanProfileBio(profile.bio)
     || languages.length || profile.day_rate || travel || profile.crew?.experience_years || skills.length || memberships.length
     || externalProfiles.length || software.length || certificates.length || profile.contact_requires_sign_in
+    || publicProfileLinks(profile.profile_links,profile.website_url).length > 0
     || [profile.instagram_url, profile.youtube_url, profile.linkedin_url, profile.website_url, contactDetails.tiktok_url, contactDetails.vimeo_url].some(safeLink)
     || contactDetails.phone?.trim() || contactDetails.contact_email?.trim());
   const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || reelEmbed || filmRows.length || awards.length || collaborations.length || listings.length || appsSection);
@@ -1424,7 +1426,7 @@ function GenericProfile({ appsSection, organizationSection, profile, isOwner, pr
                 { label: uiText("Ui.text_fb7accfff8c6f8"),   url: safeLink(profile.youtube_url) },
                 { label: uiText("Ui.text_a7a93fd1930a61"),     url: safeLink(gp2.vimeo_url) },
                 { label: uiText("Ui.text_dd84425b72da12"),  url: safeLink(profile.linkedin_url) },
-                { label: uiText("AdminReview.fields.website"),   url: safeLink(profile.website_url) },
+                ...publicProfileLinks(profile.profile_links, profile.website_url),
                 gp2.phone?.trim()         ? { label: gp2.phone.trim(),         url: `tel:${gp2.phone.trim()}`,             contactIcon: "phone" as const } : null,
                 gp2.contact_email?.trim() ? { label: gp2.contact_email.trim(), url: `mailto:${gp2.contact_email.trim()}`, contactIcon: "mail" as const } : null,
               ] as const).filter((l): l is NonNullable<typeof l> & { url: string } => l !== null && !!l.url) as { label: string; url: string; contactIcon?: "phone" | "mail" }[];

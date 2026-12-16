@@ -1,3 +1,4 @@
+import { validateProfileLinks } from '@/lib/profile-links';
 import { getLocale } from "next-intl/server";
 import { getDirectoryCompanies } from "@/lib/company-directory";
 import { matchesBrowsePlace } from "@/lib/browse-radius";
@@ -39,7 +40,7 @@ function generateSlug(name: string): string {
 
 // Full company data — needed for the company editor/dashboard.
 const COMPANY_COLS_FULL =
-  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, email, phone, " +
+  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, profile_links, email, phone, " +
   "categories, services, portfolio_images, tagline, bio_short, usp, founded_year, " +
   "legal_form, hq_address, countries, industry_focus, social_links, catering_details, animal_details, published, " +
   "email_public, phone_public, hq_address_public, created_at, updated_at";
@@ -145,6 +146,8 @@ export async function POST(req: NextRequest) {
   const { userId } = authResult;
 
   const body = await req.json();
+  const suppliedLinks = body.profile_links === undefined ? undefined : validateProfileLinks(body.profile_links);
+  if (suppliedLinks && !suppliedLinks.valid) return NextResponse.json({error:tResponse("ProfileLinks.invalid")},{status:400});
   const {
     id, name, logo_url, logo_background, cover_url, description, city, website, email, phone,
     categories, services, portfolio_images, owner_title, owner_titles,
@@ -227,7 +230,8 @@ export async function POST(req: NextRequest) {
         description: description?.trim() ?? "",
         ...cityWriteFields(city.trim(), body.selected_place_city_id),
         ...(locations !== undefined && { location_settings: locations }),
-        website: website?.trim() || null,
+        website: suppliedLinks ? suppliedLinks.links[0]?.url ?? null : website?.trim() || null,
+        ...(suppliedLinks && {profile_links:suppliedLinks.links}),
         email: email?.trim() || null,
         phone: phone?.trim() || null,
         email_public: typeof email_public === "boolean" ? email_public : existing.email_public === true,
@@ -325,7 +329,8 @@ export async function POST(req: NextRequest) {
       description: description?.trim() ?? "",
       ...cityWriteFields(city.trim(), body.selected_place_city_id),
         ...(locations !== undefined && { location_settings: locations }),
-      website: website?.trim() || null,
+      website: suppliedLinks ? suppliedLinks.links[0]?.url ?? null : website?.trim() || null,
+        ...(suppliedLinks && {profile_links:suppliedLinks.links}),
       email: email?.trim() || null,
       phone: phone?.trim() || null,
       email_public: email_public === true,

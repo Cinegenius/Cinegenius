@@ -1,3 +1,7 @@
+## Zwei Links für Profile und Anbieter · 16. Dezember 2026 · vorbereitet
+
+Bis zu zwei optionale benannte Links für persönliche Anbieter-/Crewprofile, Firmen, Schulen/Organisationen, Apps, Location-/Marktplatz-/Fahrzeuginserate und Firmenartikel. Bestehende Website, Social-Media- und Downloadziele erhalten; alter Website-Schreibvertrag kompatibel. Gemeinsame Eingabe, private Entwürfe, sichere externe Anzeige und vorhandene Freigaben. 101 gezielte Fachfälle, 19 Chromium-Konfigurationen/17 Sprachen und 22 Designfälle bestanden. Gehostete SQL-Probe mit vollständigem Rollback; Migration und Veröffentlichung noch ausstehend. Native Installation und echte angemeldete Geräteprüfung separat. [Vertrag und Prüfgrenzen](test-reports/profile-links-2026-12-16.md).
+
 ## Work-Werkzeuge · 15. Dezember 2026 · Website und TestFlight 40 bereit
 
 Native 1.0 (40) ist nach tatsächlicher Apple-Verarbeitung für genau die bestehenden Gruppen CineGenius Intern, Mathias und Molo als „Im Test“ bestätigt. APP prüfte jede Gruppe einzeln und die neu geladene Hauptliste abschließend um 12:44:19 Uhr MEZ. Deutsche Testhinweise gespeichert und automatische Testerbenachrichtigung übermittelt. Die öffentliche App-Store-Veröffentlichung, bestätigte Mailzustellung und physische Geräteabnahme sind dadurch nicht erledigt.

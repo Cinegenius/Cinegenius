@@ -1,3 +1,4 @@
+import {profileLinksForEdit} from './profile-links';
 import {careerStageFromCrew, isCareerStage, isLearningStage} from "./career-stage";
 import {getProfileTypesForDepartment} from "./departments";
 import { isProfilePresentation, profilePresentationFromCrew } from "./profile-presentation";
@@ -28,6 +29,7 @@ export function needsPublicSetupProfile(intents: readonly string[]) {
 /** Build only the fields explicitly changed in this setup. Provider-only setup
  * preserves existing occupations, media, privacy and company memberships. */
 export function setupProfilePayload(draft: QuickStartDraft, existing: SetupProfileIdentity | null, roles: QuickStartRoleSelection[]) {
+  const linkSection = draft.intents.filter(intent=>intent!=='search'&&intent!=='company').map(intent=>draft.sections[intent]).find(section=>section?.profileLinks!==undefined);
   const personal = draft.intents.includes("crew") || draft.intents.includes("talent");
   const types = [...new Set([
     ...normalizeProfileTypes(existing?.profile_types, existing?.profile_type),
@@ -40,6 +42,7 @@ export function setupProfilePayload(draft: QuickStartDraft, existing: SetupProfi
   const positions = personal ? orderPositionsByPrimary(roles.map(role => role.role), primary) : [];
   const photo = draft.profileAvatarUrl ?? (personal ? draft.sections.crew?.imageUrl || draft.sections.talent?.imageUrl : draft.providerImageUrl);
   return {
+    ...(linkSection && {profile_links:profileLinksForEdit(linkSection.profileLinks),website_url:linkSection.profileLinks?.[0]?.url??null}),
     display_name: draft.name.trim(),
     location: [draft.personCity.trim(), draft.personCountry.trim()].filter(Boolean).join(", "),
     selected_place_city_id: draft.personPlaceCityId || undefined,

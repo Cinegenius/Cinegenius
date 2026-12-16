@@ -1,4 +1,6 @@
 "use client";
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit, type ProfileLink} from '@/lib/profile-links';
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
 import { emptyLocationSettings, readLocationSettings } from "@/lib/profile-locations";
 import {EDUCATION_PROJECT_TYPES, projectTypeLabel} from "@/lib/project-type-labels";
@@ -451,6 +453,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     selected_place_city_id: "",
     locationSettings: emptyLocationSettings(),
     website: "",
+    profileLinks: [] as ProfileLink[],
     bio: "",
     available: true,
     imdbUrl: "",
@@ -643,6 +646,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
             selected_place_city_id: typeof profile.place_city_id === "string" ? profile.place_city_id : "",
             locationSettings: readLocationSettings(profile.crew?.location_settings),
             website:       profile.website_url         ?? profile.portfolio_url ?? "",
+            profileLinks: profileLinksForEdit(profile.profile_links, profile.website_url ?? profile.portfolio_url),
             bio:           profile.bio                 ?? "",
             available:     profile.available           ?? true,
             imdbUrl:       profile.imdb_url            ?? "",
@@ -1052,6 +1056,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
         vimeo_url:      vimeoUrl || null,
         linkedin_url:   linkedinUrl || null,
         website_url:    safeLink(form.website) || null,
+        profile_links: profileLinksForEdit(form.profileLinks, form.website),
         imdb_url:       safeLink(form.imdbUrl) || null,
         phone:          form.phone.trim() || null,
         contact_email:  form.contactEmail.trim() || null,
@@ -1290,7 +1295,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
 
   const restoreEditorDraft = useCallback((saved: ReturnType<typeof buildEditorDraft>) => {
           if (!isCurrentEditor()) return;
-          if (saved.form && typeof saved.form === "object") setForm((current) => ({ ...current, ...(saved.form as Partial<typeof current>), locationSettings: readLocationSettings((saved.form as Partial<typeof current>).locationSettings), selected_place_city_id: typeof (saved.form as Partial<typeof current>).selected_place_city_id === "string" ? (saved.form as typeof current).selected_place_city_id : "" }));
+          if (saved.form && typeof saved.form === "object") setForm((current) => ({ ...current, ...(saved.form as Partial<typeof current>), profileLinks: profileLinksForEdit(saved.form.profileLinks, saved.form.website), locationSettings: readLocationSettings((saved.form as Partial<typeof current>).locationSettings), selected_place_city_id: typeof (saved.form as Partial<typeof current>).selected_place_city_id === "string" ? (saved.form as typeof current).selected_place_city_id : "" }));
           if (Array.isArray(saved.skills)) setSkills(saved.skills.filter((item: unknown): item is string => typeof item === "string"));
           if (Array.isArray(saved.memberships)) setMemberships(saved.memberships.filter((item: unknown): item is string => typeof item === "string"));
           if (Array.isArray(saved.positions)) setPositions(saved.positions.filter((item: unknown): item is string => typeof item === "string"));
@@ -1839,15 +1844,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                         className={`w-full bg-bg-elevated border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-gold transition-colors ${fieldErrors.name ? "border-error" : "border-border"}`} />
                       {fieldErrors.name && <p id="profile-name-error" role="alert" className="mt-1.5 text-sm text-error">{fieldErrors.name}</p>}
                     </div>
-                    <div>
-                      <label className="text-xs uppercase tracking-widest text-text-muted font-semibold block mb-1.5">
-                        {t("fieldWebsite")}
-                      </label>
-                      <input type="url" value={form.website}
-                        onChange={(e) => setForm((p) => ({ ...p, website: e.target.value }))}
-                        placeholder={uiText("setup.copy40")}
-                        className="w-full bg-bg-elevated border border-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-gold transition-colors" />
-                    </div>
+                    <div className="min-w-0 sm:col-span-2"><ProfileLinksEditor value={profileLinksForEdit(form.profileLinks,form.website)} onChange={links=>setForm(p=>({...p,profileLinks:links,website:links[0]?.url??''}))}/></div>
                     <div>
                       <label className="text-xs uppercase tracking-widest text-text-muted font-semibold block mb-1.5">{uiText("Ui.text_5f95a53fd86ffa")}</label>
                       <input type="tel" value={form.phone}

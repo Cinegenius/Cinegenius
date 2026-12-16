@@ -1,3 +1,4 @@
+import { validateProfileLinks } from '@/lib/profile-links';
 import { normalizeLocationSettings } from "@/lib/profile-locations-server";
 import {hasInvalidCareerStage, preserveCareerStage} from "@/lib/career-stage";
 import { isStoredCurrency } from "@/lib/currency";
@@ -34,7 +35,7 @@ const PROFILE_COLS = [
   "travel_ready", "skills", "memberships", "filmography", "portfolio_url", "portfolio_images",
   "profile_images", "showreel_url", "reel_url", "awards", "availability_config",
   "modules", "instagram_url", "tiktok_url", "youtube_url", "vimeo_url",
-  "linkedin_url", "website_url", "video_links",
+  "linkedin_url", "website_url", "profile_links", "video_links",
   "crew", "creative", "vendor", "agency", "focal_point",
   "experience", "updated_at", "created_at",
 ].join(", ");
@@ -135,6 +136,8 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => null);
   if (!body) return NextResponse.json({ error: tResponse('System.m_9c5ea1715bd5') }, { status: 400 });
+  const suppliedLinks = body.profile_links === undefined ? undefined : validateProfileLinks(body.profile_links);
+  if (suppliedLinks && !suppliedLinks.valid) return privateNoStoreJson({error:tResponse("ProfileLinks.invalid")},400);
   const {
     display_name, pronouns, show_pronouns, bio, location, avatar_url, skills, memberships, portfolio_url, positions,
     portfolio_images, profile_images, experience, profile_types, profile_type, slug, phone, contact_email,
@@ -246,7 +249,8 @@ export async function POST(req: NextRequest) {
     youtube_url: youtube_url ?? null,
     vimeo_url: vimeo_url ?? null,
     linkedin_url: linkedin_url ?? null,
-    website_url: website_url ?? null,
+    website_url: suppliedLinks ? suppliedLinks.links[0]?.url ?? null : website_url ?? null,
+    ...(suppliedLinks && {profile_links:suppliedLinks.links}),
     day_rate: day_rate ?? null,
     filmography: filmography ?? [],
     video_links: video_links ?? [],
@@ -308,7 +312,7 @@ const ALLOWED_PATCH_KEYS = new Set([
   // SECURITY: "role", "verified", "account_type" excluded — set via admin routes only
   "display_name", "display_name_alias", "slug", "phone", "contact_email", "location", "bio", "pronouns", "show_pronouns",
   "available", "available_from", "travel_ready",
-  "avatar_url", "cover_image_url", "portfolio_url", "website_url",
+  "avatar_url", "cover_image_url", "portfolio_url", "website_url", "profile_links",
   "skills", "memberships", "positions", "languages", "portfolio_images", "profile_images", "experience",
   "reel_url", "imdb_url",
   "instagram_url", "tiktok_url", "youtube_url", "vimeo_url", "linkedin_url",
@@ -335,6 +339,11 @@ export async function PATCH(req: NextRequest) {
     const safe = Object.fromEntries(
       Object.entries(body).filter(([k]) => ALLOWED_PATCH_KEYS.has(k))
     );
+    if (safe.profile_links !== undefined) {
+      const parsed = validateProfileLinks(safe.profile_links);
+      if (!parsed.valid) return privateNoStoreJson({error:tResponse("ProfileLinks.invalid")},400);
+      safe.profile_links = parsed.links; safe.website_url = parsed.links[0]?.url ?? null;
+    }
     if (Object.keys(safe).length === 0) {
       return NextResponse.json({ error: tResponse('System.m_f1389f5a0bd3') }, { status: 400 });
     }

@@ -1,3 +1,4 @@
+import {validateProfileLinks} from '@/lib/profile-links';
 import {NextRequest,NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
 import {revalidatePath} from 'next/cache';
@@ -10,7 +11,7 @@ import {catalogRowCsv,catalogTemplate,COMPANY_CATALOG_FILE_BYTES,parseCatalogCsv
 
 const headers={'Cache-Control':'private, no-store'};
 const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
-const publicColumns='id,name,category,brand,model,description,images,currency,price_day,price_week,price_on_request,catalog_mode,catalog_sale_price,catalog_rent_unit,quantity,available,condition';
+const publicColumns='profile_links,id,name,category,brand,model,description,images,currency,price_day,price_week,price_on_request,catalog_mode,catalog_sale_price,catalog_rent_unit,quantity,available,condition';
 function response(data:unknown,status=200){return NextResponse.json(data,{status,headers});}
 
 export async function GET(req:NextRequest){
@@ -66,10 +67,12 @@ export async function POST(req:NextRequest){
   if(current.error)return response({error:t('unavailable')},503);
   if(current.data&&current.data.company_id!==body.company_id)return response({error:t('unavailable')},403);
   const v=body.values;
+  const externalLinks=v.profileLinks===undefined?undefined:validateProfileLinks(v.profileLinks);
+  if(externalLinks&&!externalLinks.valid)return response({error:(await getTranslations("ProfileLinks"))("invalid")},422);
   const parsed=parseCatalogCsv(catalogRowCsv([current.data?.catalog_reference??v.reference??body.id,v.name,v.category,v.mode,v.currency,v.rent_price,v.sale_price,v.unit,v.quantity,v.brand,v.model,v.description]),current.data?.category);
   if(parsed.issues.length)return response({error:t('invalid'),issues:parsed.issues},422);
   if(!canPersistCompanyImages(v.images,current.data?.images??[],auth.userId,process.env.NEXT_PUBLIC_SUPABASE_URL??''))return response({error:t('invalid')},422);
-  result=await db.rpc('company_catalog_save',{p_company:body.company_id,p_actor:auth.userId,p_id:body.id,p_revision:body.revision,p_values:parsed.rows[0],p_images:v.images});
+  result=await db.rpc('company_catalog_save',{p_company:body.company_id,p_actor:auth.userId,p_id:body.id,p_revision:body.revision,p_values:{...parsed.rows[0],...(externalLinks&&{profile_links:externalLinks.links})},p_images:v.images});
  }else if(body.action==='hide'){
   if(!uuid(body.id)||!Number.isSafeInteger(body.revision)||body.revision<1)return response({error:t('invalid')},400);
   result=await db.rpc('company_catalog_hide',{p_company:body.company_id,p_actor:auth.userId,p_id:body.id,p_revision:body.revision});

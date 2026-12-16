@@ -1570,7 +1570,8 @@
       "catalog_mode": "报价类型",
       "catalog_sale_price": "出售价格（€）",
       "catalog_rent_unit": "租赁单位",
-      "currency": "货币"
+      "currency": "货币",
+      "profile_links": "链接 · 选填"
     },
     "queueTitle": "审核内容",
     "queueNotice": "所有支持的审核来源，包括私人草稿。预览不发布任何内容。",
@@ -16483,5 +16484,16 @@
       "gebraucht": "二手",
       "wartung": "维护中"
     }
+  },
+  "ProfileLinks": {
+    "title": "链接 · 选填",
+    "help": "最多两个公开链接，例如网站、作品集或产品页面。",
+    "label": "名称 · 选填",
+    "url": "网址",
+    "add": "添加第二个链接",
+    "remove": "移除链接 {number}",
+    "invalid": "请输入有效且不同的网址（最多两个）。",
+    "number": "链接 {number}",
+    "example": "网站、作品集、预订…"
   }
 }

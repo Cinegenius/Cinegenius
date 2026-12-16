@@ -1,3 +1,7 @@
+## Zwei Links für Profile und Anbieter · 16. Dezember 2026 · vorbereitet
+
+Bis zu zwei optionale benannte Links für persönliche Anbieter-/Crewprofile, Firmen, Schulen/Organisationen, Apps, Location-/Marktplatz-/Fahrzeuginserate und Firmenartikel. Bestehende Website, Social-Media- und Downloadziele erhalten; alter Website-Schreibvertrag kompatibel. Gemeinsame Eingabe, private Entwürfe, sichere externe Anzeige und vorhandene Freigaben. 101 gezielte Fachfälle, 19 Chromium-Konfigurationen/17 Sprachen und 22 Designfälle bestanden. Gehostete SQL-Probe mit vollständigem Rollback; Migration und Veröffentlichung noch ausstehend. Native Installation und echte angemeldete Geräteprüfung separat. [Vertrag und Prüfgrenzen](test-reports/profile-links-2026-12-16.md).
+
 ## Gemeinsame Work-Werkzeuge · 15. Dezember 2026 · TestFlight 1.0 (40)
 
 Gemeinsamer Projekteinstieg, ein Werkzeugkatalog, projektbezogenes Hinzufügen und klar getrennte Gerätedateien sind in Native 1.0 (40) für die bestehenden Testgruppen CineGenius Intern, Mathias und Molo bereit. APP bestätigte nach dem erfolgreichen Upload die abgeschlossene Apple-Verarbeitung und jede Gruppe tatsächlich in App Store Connect; letzte Nachlese am 15. Dezember um 12:44:19 Uhr MEZ. Deutsche Testhinweise gespeichert, automatische Testerbenachrichtigung übermittelt. Keine zusätzlichen Gruppen oder Tester und keine öffentliche App-Store-Veröffentlichung.

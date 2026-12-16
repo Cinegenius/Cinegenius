@@ -1,3 +1,4 @@
+import ProfileLinks from '@/components/ProfileLinks';
 import {useLocale,useTranslations} from 'next-intl';
 import Link from 'next/link';
 import {ArrowUpRight} from 'lucide-react';
@@ -26,7 +27,7 @@ export default function AppDetail({app,review=false,providerHref=null}:{app:Cata
   {c.description&&<div className="rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7"><AppDescription text={c.description}/></div>}
   <footer className="rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
    <dl className="grid gap-4 text-sm sm:grid-cols-2"><div><dt className="text-text-muted">{t('fields.countries')}</dt><dd className="mt-1">{c.worldwide?t('worldwide'):c.countries.map(code=>regions.of(code)||code).join(', ')}</dd></div><div><dt className="text-text-muted">{t('fields.languages')}</dt><dd className="mt-1">{c.languages.map(code=>{try{return languages.of(code)||code;}catch{return code;}}).join(', ')}</dd></div></dl>
-   {c.website&&<a href={c.website} target="_blank" rel="noopener noreferrer nofollow" className="mt-4 inline-flex min-h-11 items-center text-gold underline">{t('website')}</a>}
+   <ProfileLinks value={c.profileLinks} website={c.website} className="mt-4"/>
    <p className="mt-4 text-xs leading-relaxed text-text-muted">{t('providerNotice')}</p>
   </footer>
  </article>;

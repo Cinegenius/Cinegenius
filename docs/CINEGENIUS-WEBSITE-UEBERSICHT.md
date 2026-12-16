@@ -1,3 +1,7 @@
+## Zwei Links für Profile und Anbieter · 16. Dezember 2026 · vorbereitet
+
+Bis zu zwei optionale benannte Links für persönliche Anbieter-/Crewprofile, Firmen, Schulen/Organisationen, Apps, Location-/Marktplatz-/Fahrzeuginserate und Firmenartikel. Bestehende Website, Social-Media- und Downloadziele erhalten; alter Website-Schreibvertrag kompatibel. Gemeinsame Eingabe, private Entwürfe, sichere externe Anzeige und vorhandene Freigaben. 101 gezielte Fachfälle, 19 Chromium-Konfigurationen/17 Sprachen und 22 Designfälle bestanden. Gehostete SQL-Probe mit vollständigem Rollback; Migration und Veröffentlichung noch ausstehend. Native Installation und echte angemeldete Geräteprüfung separat. [Vertrag und Prüfgrenzen](test-reports/profile-links-2026-12-16.md).
+
 ## Website-Hintergrund · 15. Dezember 2026 · veröffentlicht
 
 Nach Markus’ „stell live“ als Runtime `baf4ffc1` / Deployment `dpl_5grqQ1q1jdvKrBEvZG8SEsCSgJUA` am 15. Dezember um 23:01:01 UTC veröffentlicht. Gewählter Mauve-Anthrazit-Verlauf mit statischen Lichtbögen ersetzt das Personenfoto auf Startseite, öffentlichen Verzeichnissen und im Community-Kopf. Native Paletten, Inhalte, APIs, Kundendaten und Sprachen erhalten. Diese Wahl ersetzt die älteren Vorgaben zum durchgehenden Hintergrundfoto.

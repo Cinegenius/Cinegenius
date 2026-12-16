@@ -1,3 +1,4 @@
+import ProfileLinks from '@/components/ProfileLinks';
 import {publicPageMetadata} from '@/lib/public-page-metadata';
 import WebsitePublic from '@/components/schools/WebsitePublic';
 import { TranslatedText } from "@/components/ContentTranslation";
@@ -57,7 +58,7 @@ export default async function OrganizationPage({ params, searchParams }: { param
           <div className="flex flex-wrap gap-2">{organization.topics.map((topic: string) => <span key={topic} className="rounded-full border border-border px-3 py-2 text-xs text-text-secondary">{t(`topic.${topic}`)}</span>)}</div>
           {company && <p className="mt-5 text-sm text-text-secondary">{accessT("companyLinks")}: <Link className="text-gold" href={`/companies/${company.slug}`}>{company.name}</Link></p>}
           <div className="mt-5 flex flex-wrap gap-3">
-            {organization.website_url && <a className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-text-secondary" href={organization.website_url} target="_blank" rel="noopener noreferrer">{t("website")}</a>}
+            <ProfileLinks value={organization.profile_links} website={organization.website_url}/>
             {organization.public_contact_email && <a className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-text-secondary" href={`mailto:${organization.public_contact_email}`}>{t("contact")}</a>}
           </div>
         </div>

@@ -1570,7 +1570,8 @@
       "catalog_mode": "Typ oferty",
       "catalog_sale_price": "Cena sprzedaży",
       "catalog_rent_unit": "Jednostka wynajmu",
-      "currency": "Waluta"
+      "currency": "Waluta",
+      "profile_links": "Linki · opcjonalne"
     },
     "queueTitle": "Przegląd treści",
     "queueNotice": "Wszystkie obsługiwane źródła recenzji, w tym prywatne wersje robocze. Podgląd nie publikuje niczego.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Używany",
       "wartung": "W serwisie"
     }
+  },
+  "ProfileLinks": {
+    "title": "Linki · opcjonalne",
+    "help": "Do dwóch publicznych linków, np. strona, portfolio lub strona produktu.",
+    "label": "Etykieta · opcjonalna",
+    "url": "Adres internetowy",
+    "add": "Dodaj drugi link",
+    "remove": "Usuń link {number}",
+    "invalid": "Podaj poprawne, różne adresy internetowe (maksymalnie dwa).",
+    "number": "Link {number}",
+    "example": "Strona, portfolio, rezerwacje …"
   }
 }

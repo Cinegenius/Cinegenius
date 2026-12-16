@@ -1,3 +1,4 @@
+import { validateProfileLinks, PROFILE_LINK_ERROR } from '@/lib/profile-links';
 import { cityWriteFields } from "@/lib/places/catalog";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/auth";
@@ -38,8 +39,10 @@ export async function POST(request: NextRequest) {
   const responsible = await validateResponsiblePerson(body?.responsiblePerson, session.userId, true, true);
   if (responsible.response) return responsible.response;
   const topics = Array.isArray(body?.topics) ? [...new Set(body.topics.filter(isOrganizationTopic))].slice(0, 12) : [];
-  const websiteUrl = safeExternalUrl(body?.websiteUrl);
-  if (body?.websiteUrl && !websiteUrl) return NextResponse.json({ error: "website" }, { status: 400 });
+  const suppliedLinks = body?.profileLinks === undefined ? undefined : validateProfileLinks(body.profileLinks);
+  if (suppliedLinks && !suppliedLinks.valid) return NextResponse.json({error:PROFILE_LINK_ERROR},{status:400});
+  const websiteUrl = suppliedLinks ? suppliedLinks.links[0]?.url ?? null : safeExternalUrl(body?.websiteUrl);
+  if (!suppliedLinks && body?.websiteUrl && !websiteUrl) return NextResponse.json({ error: "website" }, { status: 400 });
   const contactEmail = publicEmail(body?.publicContactEmail);
   const id = crypto.randomUUID();
   const school = body && Object.hasOwn(body, 'schoolDetails') ? await validateSchool(body.schoolDetails, session.userId, id) : undefined;
@@ -53,7 +56,7 @@ export async function POST(request: NextRequest) {
     id, owner_user_id: session.userId, responsible_user_id: session.userId, slug, name,
     ...(school && {school_details: school.school}),
     description: text(body?.description, 5000), topics, ...cityWriteFields(text(body?.city, 320), body?.selected_place_city_id),
-    region: text(body?.region, 120), website_url: websiteUrl, public_contact_email: contactEmail, logo_url: logo.url,
+    region: text(body?.region, 120), website_url: websiteUrl, ...(suppliedLinks && {profile_links:suppliedLinks.links}), public_contact_email: contactEmail, logo_url: logo.url,
     responsible_person: responsible.person, moderation_status: body?.submit === true ? "submitted" : "draft",
     submitted_at: body?.submit === true ? now : null, last_actor_user_id: session.userId, updated_at: now,
   }).select("id,slug,moderation_status,updated_at").single();
@@ -85,8 +88,10 @@ export async function PATCH(request: NextRequest) {
     : { person: existing.responsible_person, response: null };
   if (responsible.response) return responsible.response;
   const topics = Array.isArray(body?.topics) ? [...new Set(body.topics.filter(isOrganizationTopic))].slice(0, 12) : [];
-  const websiteUrl = safeExternalUrl(body?.websiteUrl);
-  if (body?.websiteUrl && !websiteUrl) return NextResponse.json({ error: "website" }, { status: 400 });
+  const suppliedLinks = body?.profileLinks === undefined ? undefined : validateProfileLinks(body.profileLinks);
+  if (suppliedLinks && !suppliedLinks.valid) return NextResponse.json({error:PROFILE_LINK_ERROR},{status:400});
+  const websiteUrl = suppliedLinks ? suppliedLinks.links[0]?.url ?? null : safeExternalUrl(body?.websiteUrl);
+  if (!suppliedLinks && body?.websiteUrl && !websiteUrl) return NextResponse.json({ error: "website" }, { status: 400 });
   const contactEmail = publicEmail(body?.publicContactEmail);
   const logo = await validateOrganizationMediaReference(body?.logoUrl, session.userId, "organization", id);
   if (contactEmail === undefined) return NextResponse.json({ error: "contact" }, { status: 400 });
@@ -101,7 +106,7 @@ export async function PATCH(request: NextRequest) {
     description: text(body?.description, 5000), topics,
     ...(body && Object.hasOwn(body, "city") ? cityWriteFields(text(body.city, 320), body.selected_place_city_id) : {}),
     // The legacy region column may describe a service area rather than an admin1 region.
-    ...(body && Object.hasOwn(body, "region") ? { region: body.region === existing.region ? existing.region : text(body.region, 120) } : {}), website_url: websiteUrl, public_contact_email: contactEmail, logo_url: logo.url, responsible_person: responsible.person,
+    ...(body && Object.hasOwn(body, "region") ? { region: body.region === existing.region ? existing.region : text(body.region, 120) } : {}), website_url: websiteUrl, ...(suppliedLinks && {profile_links:suppliedLinks.links}), public_contact_email: contactEmail, logo_url: logo.url, responsible_person: responsible.person,
     moderation_status: nextStatus, last_actor_user_id: session.userId, updated_at: now,
   };
   if (nextStatus === "submitted") {

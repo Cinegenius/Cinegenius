@@ -1548,7 +1548,8 @@
       "catalog_mode": "Tipo di offerta",
       "catalog_sale_price": "Prezzo vendita",
       "catalog_rent_unit": "Unità di noleggio",
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "profile_links": "Link · facoltativi"
     },
     "queueTitle": "Esamina contenuti",
     "queueNotice": "Tutte le fonti supportate, comprese le bozze private. L’anteprima non pubblica nulla.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Usato",
       "wartung": "In manutenzione"
     }
+  },
+  "ProfileLinks": {
+    "title": "Link · facoltativi",
+    "help": "Fino a due link pubblici, ad es. sito, portfolio o pagina prodotto.",
+    "label": "Etichetta · facoltativa",
+    "url": "Indirizzo web",
+    "add": "Aggiungi secondo link",
+    "remove": "Rimuovi link {number}",
+    "invalid": "Inserisci indirizzi web validi e diversi (massimo due).",
+    "number": "Link {number}",
+    "example": "Sito, portfolio, prenotazioni …"
   }
 }

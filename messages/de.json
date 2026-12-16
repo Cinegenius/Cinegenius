@@ -1548,7 +1548,8 @@
       "catalog_mode": "Angebotsart",
       "catalog_sale_price": "Verkaufspreis",
       "catalog_rent_unit": "Mieteinheit",
-      "currency": "Währung"
+      "currency": "Währung",
+      "profile_links": "Links · freiwillig"
     },
     "queueTitle": "Inhalte prüfen",
     "queueNotice": "Alle unterstützten Prüfquellen einschließlich privater Entwürfe. Eine Vorschau veröffentlicht nichts.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Gebraucht",
       "wartung": "In Wartung"
     }
+  },
+  "ProfileLinks": {
+    "title": "Links · freiwillig",
+    "help": "Bis zu zwei öffentliche Links, z. B. Website, Portfolio oder Produktseite.",
+    "label": "Bezeichnung · freiwillig",
+    "url": "Webadresse",
+    "add": "Zweiten Link hinzufügen",
+    "remove": "Link {number} entfernen",
+    "invalid": "Bitte gültige, unterschiedliche Webadressen eingeben (höchstens zwei).",
+    "number": "Link {number}",
+    "example": "Website, Portfolio, Buchung …"
   }
 }

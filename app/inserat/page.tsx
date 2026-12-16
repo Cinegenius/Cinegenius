@@ -1,4 +1,6 @@
 "use client";
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit,validateProfileLinks,type ProfileLink} from '@/lib/profile-links';
 import ListingProductionFields from '@/components/ListingProductionFields';
 import { productionDetailsDraft, type ProductionDetails } from '@/lib/listing-production-details';
 import { MEDICAL_VEHICLE_CATEGORIES } from "@/lib/medical-offer-catalog";
@@ -552,6 +554,7 @@ export default function InseratPage() {
   const [calMonth, setCalMonth] = useState(() => new Date().getMonth());
 
   const [form, setForm] = useState({
+    profileLinks: [] as ProfileLink[],
     production_details: {} as ProductionDetails,
     title: "",
     description: "",
@@ -983,6 +986,8 @@ export default function InseratPage() {
     setError("");
     const payload = buildPayload();
     if (!payload) { setLoading(false); return; }
+    const externalLinks=validateProfileLinks(profileLinksForEdit(form.profileLinks));
+    if (!externalLinks.valid) {setError(uiText("ProfileLinks.invalid"));setLoading(false);return;}
 
     let json: { error?: string; publicationError?: string; data?: { id?: string; published?: boolean; moderation_status?: string } } = {};
     try {
@@ -991,6 +996,7 @@ export default function InseratPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...payload,
+          ...(["location","prop","vehicle"].includes(payload.type) && {metadata:{...payload.metadata,profile_links:externalLinks.links}}),
           selected_place_city_id: form.selected_place_city_id || undefined,
           responsible_person: responsible,
           image_url: selected?.type === "job" ? null
@@ -2001,7 +2007,8 @@ export default function InseratPage() {
             </div>
 
             </div>
-            {error && (
+            {['location','prop','vehicle'].includes(type) && <ProfileLinksEditor value={profileLinksForEdit(form.profileLinks)} onChange={links=>setForm(current=>({...current,profileLinks:links}))} disabled={loading}/>}
+          {error && (
               <div className="flex items-start gap-3 text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
                 <AlertTriangle size={16} className="shrink-0 mt-0.5" />
                 <span>{error}</span>
@@ -2061,7 +2068,7 @@ export default function InseratPage() {
               setPendingImageFile(null);
               setCreatedId(null);
               setCreatedIsDraft(false); setCreatedPublished(false);
-              setForm({ production_details: {}, title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", make: "", model: "", year: "", fuel_type: "", license_class: "", condition: "", vehicle_subtype: "", sqm: "", ceiling_height: "", max_crew: "", indoor_outdoor: "innen", power_available: false, power_details: "", parking_spots: "", natural_light: false, blackout_possible: false, loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", company: "", projectType: "", employment_type: "", shoot_start: "", shoot_end: "", pay_type: "", role_label: "", urgent: false, content_nudity: false, content_violence: false, content_stunts: false, delivery: false, rental_type: "miete", dimensions: "", safety_note: "", skills: "", experience: "", animal_training: "", animal_handler: true, animal_count: "1", animal_skills: "" });
+              setForm({ profileLinks: [], production_details: {}, title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", make: "", model: "", year: "", fuel_type: "", license_class: "", condition: "", vehicle_subtype: "", sqm: "", ceiling_height: "", max_crew: "", indoor_outdoor: "innen", power_available: false, power_details: "", parking_spots: "", natural_light: false, blackout_possible: false, loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", company: "", projectType: "", employment_type: "", shoot_start: "", shoot_end: "", pay_type: "", role_label: "", urgent: false, content_nudity: false, content_violence: false, content_stunts: false, delivery: false, rental_type: "miete", dimensions: "", safety_note: "", skills: "", experience: "", animal_training: "", animal_handler: true, animal_count: "1", animal_skills: "" });
               setLocAmenities([]); setLocBlockedDates([]); setLocExtraImages([]); setLocFloorPlanUrl(null); setLocFloorPlanPreview(null);
               setLocRooms([]); setLocPriceOnRequest(true); setPriceNegotiable(false); setSelectedCompanyId(""); setFocalPoint(null);
               setArticleImages([]); setLocationGalleryState({ uploading: false, failed: 0 }); setArticleGalleryState({ uploading: false, failed: 0 });

@@ -1548,7 +1548,8 @@
       "catalog_mode": "Soort aanbod",
       "catalog_sale_price": "Verkoopprijs",
       "catalog_rent_unit": "Huureenheid",
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "profile_links": "Links · optioneel"
     },
     "queueTitle": "Inhoud beoordelen",
     "queueNotice": "Alle ondersteunde beoordelingsbronnen, inclusief privéconcepten. Een voorbeeldweergave publiceert niets.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Gebruikt",
       "wartung": "In onderhoud"
     }
+  },
+  "ProfileLinks": {
+    "title": "Links · optioneel",
+    "help": "Maximaal twee openbare links, bijv. website, portfolio of productpagina.",
+    "label": "Naam · optioneel",
+    "url": "Webadres",
+    "add": "Tweede link toevoegen",
+    "remove": "Link {number} verwijderen",
+    "invalid": "Vul geldige, verschillende webadressen in (maximaal twee).",
+    "number": "Link {number}",
+    "example": "Website, portfolio, boeking …"
   }
 }

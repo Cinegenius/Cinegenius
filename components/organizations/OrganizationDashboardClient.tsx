@@ -1,4 +1,6 @@
 "use client";
+import ProfileLinksEditor from '@/components/ProfileLinksEditor';
+import {profileLinksForEdit, PROFILE_LINK_ERROR, type ProfileLink} from '@/lib/profile-links';
 
 import CompanyLogo from '@/components/CompanyLogo';
 import WebsiteConnection from '@/components/schools/WebsiteConnection';
@@ -29,7 +31,7 @@ import { responsiblePersonDraft, type ResponsiblePerson } from "@/lib/responsibl
 
 type Organization = {
   id: string; updated_at: string; slug: string; name: string; description: string; topics: string[]; city: string; region: string;
-  website_url: string | null; public_contact_email: string | null; moderation_status: string; moderation_reason: string;
+  profile_links?: ProfileLink[] | null; website_url: string | null; public_contact_email: string | null; moderation_status: string; moderation_reason: string;
   school_details?: SchoolDetails | null; responsible_person: ResponsiblePerson; logo_url: string | null;
 };
 type Entry = {
@@ -42,7 +44,7 @@ type Workspace = OrganizationDashboardWorkspace;
 export type PublishingContext = { kind: 'company' | 'admin'; organizationId: string; title: string; description: string; backHref?: string; backLabel?: string };
 export type OrganizationSetupContext = {companyId: string; name: string; backHref: string; backLabel: string; description: string};
 type DashboardProps = {organizationSetup?: OrganizationSetupContext;  schoolsOnly?: boolean; accountId: string; initialWorkspace: Workspace; responsiblePerson: ResponsiblePerson; publishingContext?: PublishingContext };
-type OrganizationForm = { schoolDetails?: SchoolDetails | null; selected_place_city_id?: string; id: string; expectedUpdatedAt: string; name: string; description: string; topics: string[]; city: string; region: string; websiteUrl: string; publicContactEmail: string; logoUrl: string; responsiblePerson: ResponsiblePerson };
+type OrganizationForm = { schoolDetails?: SchoolDetails | null; selected_place_city_id?: string; id: string; expectedUpdatedAt: string; name: string; description: string; topics: string[]; city: string; region: string; profileLinks?: ProfileLink[]; websiteUrl: string; publicContactEmail: string; logoUrl: string; responsiblePerson: ResponsiblePerson };
 type EntryForm = { selected_place_city_id?: string; id: string; expectedUpdatedAt: string; organizationId: string; entryType: string; title: string; summary: string; description: string; topic: string; format: string; city: string; venue: string; startsAt: string; endsAt: string; registrationUrl: string; externalUrl: string; imageUrl: string; imageGallery?: NewsGalleryImage[] };
 
 const input = "min-h-11 w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-text-primary outline-none focus:border-gold";
@@ -75,7 +77,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
   const schoolText = useTranslations("Schools");
   const [workspace, setWorkspace] = useState(initialWorkspace);
   const [mode, setMode] = useState<"organization" | "entry">(publishingContext ? "entry" : schoolsOnly || organizationSetup ? "organization" : initialWorkspace.organizations.length ? "entry" : "organization");
-  const [organization, setOrganization] = useState<OrganizationForm>({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
+  const [organization, setOrganization] = useState<OrganizationForm>({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", profileLinks: [], websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
   const [entry, setEntry] = useState<EntryForm>(emptyEntry(defaultPublisher));
   const [canUploadMedia, setCanUploadMedia] = useState(true);
   const [adminMediaReferences, setAdminMediaReferences] = useState<string[]>([]);
@@ -120,7 +122,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
     }
     if (organization.id === organizationId) {
       void organizationDraft.discard();
-      setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
+      setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", profileLinks: [], websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
     }
     setBrowserRevision(value => value + 1);
     setMode("organization");
@@ -169,7 +171,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
       // The write is confirmed; a failed list refresh must not report a failed save.
       await refresh().catch(() => {});
       setMessage({ tone: "ok", text: t((result.organization || result.entry).moderation_status === "submitted" ? "submitted" : "saved") });
-    } catch (error) { setMessage({ tone: "error", text: error instanceof Error && error.message === "school" ? schoolText("invalid") : t(error instanceof Error && error.message === "conflict" ? "conflict" : "saveError") }); }
+    } catch (error) { setMessage({ tone: "error", text: error instanceof Error && error.message === PROFILE_LINK_ERROR ? uiText("ProfileLinks.invalid") : error instanceof Error && error.message === "school" ? schoolText("invalid") : t(error instanceof Error && error.message === "conflict" ? "conflict" : "saveError") }); }
     finally { operationPending.current = false; setBusy(false); }
   };
 
@@ -191,7 +193,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
 
   const editOrganization = (item: Organization) => {
     if (mode === "organization" && organization.id === item.id) return;
-    setOrganization({ ...(item.school_details ? {schoolDetails: item.school_details} : {}), id: item.id, expectedUpdatedAt: item.updated_at, name: item.name, description: item.description || "", topics: item.topics || [], city: placeInputValue(item,item.city || ""), selected_place_city_id: (item as {place_city_id?: string}).place_city_id || "", region: item.region || "", websiteUrl: item.website_url || "", publicContactEmail: item.public_contact_email || "", logoUrl: item.logo_url || "", responsiblePerson: responsiblePersonDraft(item.responsible_person) });
+    setOrganization({ ...(item.school_details ? {schoolDetails: item.school_details} : {}), id: item.id, expectedUpdatedAt: item.updated_at, name: item.name, description: item.description || "", topics: item.topics || [], city: placeInputValue(item,item.city || ""), selected_place_city_id: (item as {place_city_id?: string}).place_city_id || "", region: item.region || "", profileLinks: profileLinksForEdit(item.profile_links,item.website_url), websiteUrl: item.website_url || "", publicContactEmail: item.public_contact_email || "", logoUrl: item.logo_url || "", responsiblePerson: responsiblePersonDraft(item.responsible_person) });
     setMode("organization"); setMessage(null);
   };
   const editEntry = (item: Entry) => {
@@ -253,7 +255,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
         {organization.schoolDetails && <SchoolFields value={organization.schoolDetails} onChange={value => setOrganization(current => ({...current, schoolDetails: value}))} disabled={busy || uploading !== null} onBusy={value => setUploading(value ? "organization" : null)} onError={() => setMessage({tone: "error", text: t("imageError")})}/>}
         {!organization.schoolDetails && <fieldset><legend className="mb-2 text-sm text-text-primary">{t("topics")}</legend><div className="flex flex-wrap gap-2">{ORGANIZATION_TOPICS.map(topic => <label key={topic} className={`cursor-pointer rounded-full border px-3 py-2 text-sm ${organization.topics.includes(topic) ? "border-gold bg-gold/10 text-gold" : "border-border text-text-secondary"}`}><input type="checkbox" className="sr-only" checked={organization.topics.includes(topic)} onChange={() => setOrganization({ ...organization, topics: organization.topics.includes(topic) ? organization.topics.filter(value => value !== topic) : [...organization.topics, topic] })} />{t(`topic.${topic}`)}</label>)}</div></fieldset>}
         <div className="grid gap-4 sm:grid-cols-2"><PlaceField value={organization.city} selectedCityId={organization.selected_place_city_id} onChange={(value, cityId) => setOrganization({ ...organization, city: value, selected_place_city_id: cityId || "" })} /><label className="block text-sm text-text-primary">{places("legacyArea")}<input className={`${input} mt-1`} value={organization.region} onChange={event => setOrganization({ ...organization, region: event.target.value })} /></label></div>
-        <label className="block text-sm text-text-primary">{t("website")}<input type="url" className={`${input} mt-1`} value={organization.websiteUrl} onChange={event => setOrganization({ ...organization, websiteUrl: event.target.value })} /></label>
+        <ProfileLinksEditor value={profileLinksForEdit(organization.profileLinks,organization.websiteUrl)} onChange={links=>setOrganization({...organization,profileLinks:links,websiteUrl:links[0]?.url??''})}/>
         <label className="block text-sm text-text-primary">{t("publicEmail")}<input type="email" className={`${input} mt-1`} value={organization.publicContactEmail} onChange={event => setOrganization({ ...organization, publicContactEmail: event.target.value })} /></label>
         <ResponsiblePersonFields value={organization.responsiblePerson} onChange={value => setOrganization({ ...organization, responsiblePerson: value })} company accountPrefill />
         <FormDraftStatus draft={organizationDraft} />
@@ -284,7 +286,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
         <div className="flex flex-wrap gap-3"><button disabled={busy || uploading !== null} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 font-semibold text-text-primary disabled:opacity-50"><Save size={17} />{t("saveDraft")}</button><button type="button" disabled={busy || uploading !== null} onClick={() => void save("entry", true)} className="min-h-11 rounded-xl bg-gold px-4 py-2 font-semibold text-black disabled:opacity-50">{t("submitReview")}</button></div>
         </fieldset>
       </form>}
-      {mode === "organization" && <aside className="min-w-0 space-y-4"><div className="flex items-center justify-between"><h2 className="font-semibold text-text-primary">{mode === "organization" ? t("yourOrganizations") : t("yourEntries")}</h2><button type="button" disabled={!(mode === "organization" ? organization.id : entry.id)} onClick={() => void changeForm(() => mode === "organization" ? setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) }) : setEntry(emptyEntry(fixedPublisher || workspace.organizations[0]?.id)))} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold"><Plus size={16} />{t("new")}</button></div>
+      {mode === "organization" && <aside className="min-w-0 space-y-4"><div className="flex items-center justify-between"><h2 className="font-semibold text-text-primary">{mode === "organization" ? t("yourOrganizations") : t("yourEntries")}</h2><button type="button" disabled={!(mode === "organization" ? organization.id : entry.id)} onClick={() => void changeForm(() => mode === "organization" ? setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", profileLinks: [], websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) }) : setEntry(emptyEntry(fixedPublisher || workspace.organizations[0]?.id)))} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold"><Plus size={16} />{t("new")}</button></div>
         {workspace.organizations.map(item => {
           const media = item.logo_url;
           return <button type="button" key={item.id} onClick={() => void changeForm(() => editOrganization(item))} className="flex w-full gap-3 rounded-xl border border-border bg-bg-secondary p-3 text-left">
@@ -297,7 +299,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
     </div>
     {mode === 'organization' && organization.schoolDetails && <details className="mt-8 min-w-0 rounded-2xl border border-border bg-bg-secondary p-4">
       <summary className="flex min-h-11 cursor-pointer items-center text-gold">{uiText('Apps.formatting.preview')}</summary>
-      <div className="mt-4"><SchoolPresentation preview school={organization.schoolDetails} name={organization.name || schoolText('create')} logo={organization.logoUrl} city={organization.city} description={organization.description} website={organization.websiteUrl}/></div>
+      <div className="mt-4"><SchoolPresentation preview school={organization.schoolDetails} name={organization.name || schoolText('create')} logo={organization.logoUrl} city={organization.city} description={organization.description} profileLinks={organization.profileLinks} website={organization.websiteUrl}/></div>
     </details>}
     {!publishingContext && workspace.organizations.filter(item => item.id === (mode === 'organization' ? organization.id : entry.organizationId)).map(item => <WebsiteConnection key={`${item.id}:${item.website_url}:${item.moderation_status}`} organizationId={item.id} website={item.website_url || ''} approved={item.moderation_status === 'approved'}/>)}
     {!publishingContext && (mode === "organization" ? organization.id : entry.organizationId) && <OrganizationAccessPanel key={mode === "organization" ? organization.id : entry.organizationId} organizationId={mode === "organization" ? organization.id : entry.organizationId} onLeave={leaveOrganization} />}

@@ -1570,7 +1570,8 @@
       "catalog_mode": "Type d’offre",
       "catalog_sale_price": "Prix de vente",
       "catalog_rent_unit": "Unité de location",
-      "currency": "Devise"
+      "currency": "Devise",
+      "profile_links": "Liens · facultatif"
     },
     "queueTitle": "Revue du contenu",
     "queueNotice": "Toutes les sources de revue prises en charge, y compris les brouillons privés. La prévisualisation ne publie rien.",
@@ -16483,5 +16484,16 @@
       "gebraucht": "Occasion",
       "wartung": "En maintenance"
     }
+  },
+  "ProfileLinks": {
+    "title": "Liens · facultatif",
+    "help": "Jusqu’à deux liens publics : site, portfolio ou page produit.",
+    "label": "Libellé · facultatif",
+    "url": "Adresse web",
+    "add": "Ajouter un deuxième lien",
+    "remove": "Supprimer le lien {number}",
+    "invalid": "Saisissez des adresses web valides et distinctes (deux maximum).",
+    "number": "Lien {number}",
+    "example": "Site, portfolio, réservation …"
   }
 }
