@@ -191,6 +191,7 @@ export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: Di
   const photos = selectHomeDiscoveryPhotos(ratedPhotos.length >= 3 ? ratedPhotos : newPhotos);
   const isRatedSelection = ratedPhotos.length >= 3;
   const strip = useRef<HTMLDivElement>(null);
+  const stopHint = useRef<() => void>(() => {});
   const [edges, setEdges] = useState({ first: true, last: photos.length < 2 });
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
   useEffect(() => {
@@ -205,15 +206,65 @@ export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: Di
     node.addEventListener("scroll", update, { passive: true });
     const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
     resize?.observe(node);
-    return () => { node.removeEventListener("scroll", update); resize?.disconnect(); };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let interacted = false;
+    let hinting = false;
+    let returnTimer: ReturnType<typeof setTimeout> | undefined;
+    let finishTimer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
+      interacted = true;
+      clearTimeout(returnTimer);
+      clearTimeout(finishTimer);
+      if (hinting) {
+        node.scrollTo({ left: node.scrollLeft, behavior: "instant" });
+        node.style.scrollSnapType = "";
+        hinting = false;
+      }
+    };
+    stopHint.current = stop;
+    const events = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+    events.forEach(event => node.addEventListener(event, stop, { passive: true }));
+    motion.addEventListener("change", stop);
+    const hint = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= 0.3)) return;
+      hint?.disconnect();
+      if (interacted || motion.matches || node.scrollLeft > 1 || node.scrollWidth <= node.clientWidth + 1) return;
+      try {
+        if (sessionStorage.getItem("cinegenius-photo-strip-hint-seen")) return;
+        sessionStorage.setItem("cinegenius-photo-strip-hint-seen", "1");
+      } catch { /* The hint remains optional when browser storage is unavailable. */ }
+      hinting = true;
+      node.style.scrollSnapType = "none";
+      node.scrollTo({ left: Math.min(36, node.clientWidth * 0.08), behavior: "smooth" });
+      returnTimer = setTimeout(() => {
+        node.scrollTo({ left: 0, behavior: "smooth" });
+        finishTimer = setTimeout(() => {
+          node.style.scrollSnapType = "";
+          hinting = false;
+          update();
+        }, 450);
+      }, 450);
+    }, { threshold: 0.3 });
+    hint?.observe(node);
+    return () => {
+      stop();
+      hint?.disconnect();
+      events.forEach(event => node.removeEventListener(event, stop));
+      motion.removeEventListener("change", stop);
+      node.removeEventListener("scroll", update);
+      resize?.disconnect();
+      stopHint.current = () => {};
+    };
   }, [photos.length]);
   function move(direction: number) {
+    stopHint.current();
     const node = strip.current;
     if (!node) return;
     const card = node.firstElementChild;
     node.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? node.clientWidth) + 12), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
   function remember() {
+    stopHint.current();
     markPhotoNavigation();
     try { sessionStorage.setItem("cinegenius-photo-strip-offset", String(strip.current?.scrollLeft ?? 0)); } catch { /* Optional scroll restoration. */ }
   }
