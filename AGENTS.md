@@ -1,3 +1,11 @@
+## Firmenfilter wie Crew · 16. Dezember 2026 · veröffentlicht
+
+Ort/Stadt, Branche, Land und Umkreis direkt in der vorhandenen gemeinsamen Filterleiste sichtbar. Wiederverwendung von CityPlaceFilter und MobileBrowseControls; Firmenradius nun auch auf der Website wirksam, als entfernbarer Filter angezeigt. Zusätzliche Filter bleiben erreichbar. Mehrfachbranchen, Kategorienübersicht, Anbieter-/Kartenprojektionen und native Leiste erhalten; keine Daten-/API-/Rechteänderung.
+
+13 Fachfälle und gezieltes ESLint bestanden. 19 lokale Web-Browserkonfigurationen über17Sprachen plus eine native Darstellungsfixture prüfen Stadt, Nachbarort/50km, Kategorie, Land, Reset, Rückweg und Fehler/Wiederholung. Lokaler vollständiger Next-/TypeScript-Bau Exit0/139,226s. Der Eingabenmonitor meldete separat Exit1 wegen vier währenddessen ausschließlich dokumentarisch übernommenen Dateien des abgeschlossenen Home-Releases89d76b74; exakter Diff geprüft, Produkteingaben unverändert. Fehlende alte Testmocks, falscher Testkartenbezug und veraltete native Harnessannahmen separat erhalten und ausschließlich im Test korrigiert.
+
+Runtime `f78bfffe`, Deployment `dpl_6RXnXhyYTkRBWZW7TxvJwTnVQpad`. Regulärer vollständiger gehosteter Bau Exit0/156.974s, 4129 unveränderte Eingaben und44unveränderte Umgebungsmetadaten. Vier tatsächliche anonyme Live-Browserkonfigurationen auf beiden.co-Einstiegen bei320/1280px mit echten Orts-/Firmendaten bestanden; keine Konsolen-/Seitenfehler, APIfehler oder Schreibaufrufe. Physische Safari-/Native-/angemeldete Kundenabnahme offen. Runtime-Kurzfenster separat,kein Dauerbeweis. [Prüfbericht](docs/test-reports/company-primary-filters-2026-12-16.md). Beleg:`/srv/cinegenius/handoffs/20261216-company-primary-filters/receipt.safe.json`.
+
 ## Community-Hinweis auf dem Handy kompakter · 16. Dezember 2026 · veröffentlicht
 
 Nach Markus’ Freigabe nur die Handyregeln angepasst: Überschrift 21px/600 statt27px/700, kleinere Abstände, vollständiger Text und CineGenius neben einem schlichten Mitgestalten-Link mit mindestens44px Tippziel. Bei390px ist die Karte325 statt445px hoch; bei320px364 statt528px. Desktop unverändert. Keine Sprach-, Daten- oder APIänderung.
