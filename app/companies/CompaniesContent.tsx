@@ -17,6 +17,7 @@ import DirectoryResults from "@/components/DirectoryResults";
 import DirectoryViewControls,{ type DirectoryView } from "@/components/DirectoryViewControls";
 import FloatingMapToggle from "@/components/FloatingMapToggle";
 import PlaceFilters from "@/components/PlaceFilters";
+import CityPlaceFilter from "@/components/CityPlaceFilter";
 import type { DirectoryCompany as Company } from "@/lib/company-directory";
 import { useDirectoryMap } from "@/lib/use-directory-map";
 
@@ -76,7 +77,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   const [cityFilter, setCityFilter] = useViewState("companies.cityFilter", "");
   const [countryFilter, setCountryFilter] = useViewState("companies.countryFilter", "");
   const [regionFilter, setRegionFilter] = useViewState("companies.regionFilter", "");
-  const [radius, setRadius] = useNativeBrowseRadius("companies", cityFilter);
+  const [radius, setRadius] = useNativeBrowseRadius("companies", cityFilter, true);
   const [verifiedOnly, setVerifiedOnly] = useViewState("companies.verifiedOnly", false);
   const [sortKey, setSortKey] = useViewState("companies.sortKey", "newest");
   const geography = useBrowseGeography(sortKey === "newest" && !countryFilter && !regionFilter && !cityFilter);
@@ -155,6 +156,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
     ...(cityFilter ? [{ id: "city", label: cityLabel(cityFilter), onRemove: () => setCityFilter("") }] : []),
     ...(countryFilter ? [{ id: "country", label: countryLabel(countryFilter), onRemove: () => { setCountryFilter(""); setRegionFilter(""); setCityFilter(""); } }] : []),
     ...(regionFilter ? [{ id: "region", label: regionLabel(regionFilter), onRemove: () => { setRegionFilter(""); setCityFilter(""); } }] : []),
+    ...(radius ? [{ id: "radius", label: uiText("locations.inRadius", { radius: radius.km }), onRemove: () => setRadius(null) }] : []),
     ...(verifiedOnly ? [{ id: "verified", label: t("filterVerified"), onRemove: () => setVerifiedOnly(false) }] : []),
   ];
 
@@ -165,7 +167,8 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         setViewMode(viewMode === "map" ? "list" : "map");
         requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
       }} />
-      <MobileBrowseControls nativePlaceFilters={<NativeBrowsePlaceFilters area="companies" rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="companies" placeFilters={<PlaceFilters rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} />} preference={<BrowseGeography geography={geography} />}
+      <MobileBrowseControls primaryFilters={category => <CityPlaceFilter surface="directory" areas={["companies"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter}} label={cityFilter ? cityLabel(cityFilter) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
+        nativePlaceFilters={<NativeBrowsePlaceFilters area="companies" rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="companies" placeFilters={<PlaceFilters rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} />} preference={<BrowseGeography geography={geography} />}
         query={search}
         onQueryChange={setSearch}
         searchPlaceholder={t("searchPlaceholder")}
