@@ -1,3 +1,11 @@
+## Native 1.0 (41): interner TestFlight-Zugang bestätigt · 16. Dezember 2026
+
+Der lokale APP-Abschluss belegt die echte angemeldete Safari-Nachlese in App Store Connect am 16. Dezember um 15:41:06 UTC (16:41:06 MEZ): Build **1.0 (41)** ist verarbeitet und der vorhandenen internen Gruppe **CineGenius Intern** genau einmal zugeordnet. Nach erneutem Laden: zwölf Builds, Build 41 **„Im Test“**, Ablauf in 90 Tagen. Die Gruppe enthält genau einen bestehenden Tester, den anfragenden Markus. Ein tatsächlicher Upload; keine neuen Tester/Gruppen, keine externe Verteilung.
+
+E-Mail-Zustellung, physische Installation/Geräteabnahme, öffentliche App-Store-Veröffentlichung und echte angemeldete Live-Work-Abnahme sind weiterhin nicht belegt. Der historische Uploadbeleg bleibt unverändert; erst die spätere Apple-Nachlese bestätigt Verarbeitung und Testverfügbarkeit. Work68 war beim Uploadstart live; spätere Website-Quellkontinuität ist separat belegt und keine neue native Abnahme.
+
+Belege: `/srv/cinegenius/handoffs/20261216-tools-document-workspace/native41-completion-r1/`. Abschluss-SHA256 `472255f7860e084555e160b1c8eb9d01ee391b6f65cd03e4e62d7868bf0b3c97`, Apple-Nachlese `0d3f5307588ccce0305b91d1e610863b26f04fb1a26ec0cb3f7a0a4655d2264d`; alle 45 übertragenen JSON-Nutzdateien erneut anhand ihres Manifests geprüft. Diese Nachführung ändert ausschließlich Dokumentation auf dem aktuellen Hauptstand; keine Website-/Datenbank-/Apple-Aktion. Website-Runtime `44141bf2` einschließlich neuer Home-, Firmen- und Smart-Änderungen bleibt erhalten.
+
 ## Firmenwebsite: Workshops und Termine · 16. Dezember 2026 · veröffentlicht
 
 Nach Markus’ ausdrücklichem Auftrag als Runtime `a04748e9` / Deployment `dpl_5BsYvwCZBUihq7QVD3Jj6v8th1RA` am 16. Dezember um 13:09:37 UTC veröffentlicht. Firmeninhaber und angenommene Firmenadmins können ihre Seminar-/Terminseite im Dashboard unter „Workshops & Termine“ nach Vorschau und ausdrücklicher Bestätigung verbinden. Wahlweise 3/7/14/28 Tage, manuelles Aktualisieren, Pause/Entfernen und WordPress-Änderungsmeldung; keine KI beim Abruf. Anzeige im Firmenprofil, keine automatische Organisation/Newsfreigabe oder Aktivierung vorhandener Links. Work und öffentliches Smart erhalten.
