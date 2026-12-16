@@ -13880,7 +13880,8 @@
     "wpToolsMoodboardDetail": "아이디어를 모으고 함께 만드세요.",
     "wpToolsMoodboard": "무드보드",
     "wpToolsDecline": "거절",
-    "wpToolsCanEdit": "편집 가능"
+    "wpToolsCanEdit": "편집 가능",
+    "nativeGenieGuideWorkBody": "Work에서 무드보드, 평면도, Shotmaker, Continuity를 여세요. 파일을 만들고 기존 CineGenius 회원을 공동 작업에 초대하세요."
   },
   "AccountActivity": {
     "states": {},

@@ -31,7 +31,7 @@ Die ersten Clientvorläufe bewahrten eine fehlende Fixture-Migration, einen alte
 
 ## Sprachen und Belege
 
-WorkTools enthält 56 Schlüssel in allen 17 bestehenden Katalogen. Zusätzlich wurden 36 neue NativeRoomScanner-Schlüssel kanonisch ergänzt: neun gebündelte Sprachwerte exakt aus dem eingefrorenen nativen Delta übernommen, acht weitere Sprachen übersetzt. Bestehende Katalogwerte bleiben erhalten.
+WorkTools enthält 56 Schlüssel in allen 17 bestehenden Katalogen. Zusätzlich wurden 36 neue NativeRoomScanner-Schlüssel kanonisch ergänzt: neun gebündelte Sprachwerte exakt aus dem eingefrorenen nativen Delta übernommen, acht weitere Sprachen übersetzt. Zusätzlich wurde nativeGenieGuideWorkBody in allen 17 kanonischen Katalogen ergänzt, um den bisherigen ausschließlich nativen Hilfehinweis auf Heute/Teams/Projekte gezielt durch die neue Werkzeug-/Dateiführung zu ersetzen. Bestehende kanonische Katalogwerte bleiben erhalten.
 
 Belege: /srv/cinegenius/handoffs/20261216-tools-document-workspace/web/. Die echten Browserbilder liegen unter browser/tools-{320,1280}.png, browser/moodboard-list-{web,native}-{320,1280}.png und browser/members-{web,native}-{320,1280}.png. Chromium nutzt den dunklen Hintergrund seiner transparenten Zeichenfläche; dies ist kein Nachweis der wirklichen nativen Hostdarstellung.
 

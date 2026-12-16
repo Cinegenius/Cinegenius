@@ -13880,7 +13880,8 @@
     "wpToolsMoodboardDetail": "Gyűjts ötleteket és alkossatok együtt.",
     "wpToolsMoodboard": "Moodboard",
     "wpToolsDecline": "Elutasítás",
-    "wpToolsCanEdit": "Szerkesztheti"
+    "wpToolsCanEdit": "Szerkesztheti",
+    "nativeGenieGuideWorkBody": "A Work területen a Moodboard, az Alaprajz, a Shotmaker és a Continuity nyitható meg. Hozz létre fájlokat, és hívj meg meglévő CineGenius-tagokat az együttműködéshez."
   },
   "AccountActivity": {
     "states": {},

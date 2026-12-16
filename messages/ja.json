@@ -13880,7 +13880,8 @@
     "wpToolsMoodboardDetail": "アイデアを集めて一緒に制作します。",
     "wpToolsMoodboard": "ムードボード",
     "wpToolsDecline": "辞退",
-    "wpToolsCanEdit": "編集可能"
+    "wpToolsCanEdit": "編集可能",
+    "nativeGenieGuideWorkBody": "Workでムードボード、間取り図、Shotmaker、Continuityを開けます。ファイルを作成し、登録済みのCineGeniusメンバーを共同作業に招待しましょう。"
   },
   "AccountActivity": {
     "states": {},

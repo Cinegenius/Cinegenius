@@ -13880,7 +13880,8 @@
     "wpToolsMoodboardDetail": "Собирайте идеи и создавайте вместе.",
     "wpToolsMoodboard": "Мудборд",
     "wpToolsDecline": "Отклонить",
-    "wpToolsCanEdit": "Может редактировать"
+    "wpToolsCanEdit": "Может редактировать",
+    "nativeGenieGuideWorkBody": "В Work доступны Мудборд, План помещения, Shotmaker и Continuity. Создавайте файлы и приглашайте существующих участников CineGenius к совместной работе."
   },
   "AccountActivity": {
     "states": {},

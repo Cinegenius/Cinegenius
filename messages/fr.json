@@ -13880,7 +13880,8 @@
     "wpToolsMoodboardDetail": "Rassemblez vos idées et créez ensemble.",
     "wpToolsMoodboard": "Moodboard",
     "wpToolsDecline": "Refuser",
-    "wpToolsCanEdit": "Peut modifier"
+    "wpToolsCanEdit": "Peut modifier",
+    "nativeGenieGuideWorkBody": "Dans Work, ouvrez Moodboard, Plan, Shotmaker et Continuity. Créez des fichiers et invitez des membres déjà inscrits sur CineGenius à collaborer."
   },
   "AccountActivity": {
     "states": {},

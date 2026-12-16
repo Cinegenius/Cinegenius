@@ -13880,7 +13880,8 @@
     "wpToolsMoodboardDetail": "收集灵感，一起创作。",
     "wpToolsMoodboard": "情绪板",
     "wpToolsDecline": "拒绝",
-    "wpToolsCanEdit": "可编辑"
+    "wpToolsCanEdit": "可编辑",
+    "nativeGenieGuideWorkBody": "在 Work 中打开情绪板、平面图、Shotmaker 和 Continuity。创建文件，并邀请已有 CineGenius 账户的成员协作。"
   },
   "AccountActivity": {
     "states": {},
