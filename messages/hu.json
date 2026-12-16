@@ -16451,6 +16451,7 @@
     "remove": "Eltávolítás",
     "close": "Bezárás",
     "importHelp": "Ingyenes import. CSV-fájlonként legfeljebb 5000 sor. Azonos cikkszám frissíti a meglévő terméket; a hiányzó termék nem törlődik. Használd a sablon kategóriáit. Képek később adhatók hozzá.",
+    "importDefaults": "Ezek az értékek a fájlból hiányzó oszlopokra vonatkoznak. A felismert eladási kategóriák eladásként maradnak. Ár nélkül: ár kérésre. Ellenőrizd a kategóriákat az előnézetben.",
     "previewCounts": "{created} új · {updated} módosult · {unchanged} változatlan",
     "ignoredConfirm": "Ezek az oszlopok nem lesznek importálva. Nélkülük szeretnék folytatni:",
     "inquiryHelp": "Az érdeklődés a CineGeniuson jut el a szolgáltatóhoz. Az árat, időpontot és elérhetőséget személyesen erősítik meg.",

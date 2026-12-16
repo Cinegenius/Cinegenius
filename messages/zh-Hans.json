@@ -16451,6 +16451,7 @@
     "remove": "移除",
     "close": "关闭",
     "importHelp": "免费导入。每个 CSV 最多 5,000 行。相同商品编号会更新已有商品；文件中缺少的商品不会被删除。请使用模板中的类别。图片可稍后添加。",
+    "importDefaults": "文件中缺少对应列时使用这些值。已识别的销售分类仍为销售。未提供价格时显示价格面议。请在预览中检查分类。",
     "previewCounts": "新增 {created} · 更新 {updated} · 未变 {unchanged}",
     "ignoredConfirm": "以下列不会导入。我愿意不导入这些列并继续：",
     "inquiryHelp": "咨询通过 CineGenius 发给提供方。价格、日期和库存由双方另行确认。",

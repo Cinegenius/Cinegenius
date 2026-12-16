@@ -16451,6 +16451,7 @@
     "remove": "Rimuovi",
     "close": "Chiudi",
     "importHelp": "Importazione gratuita. Fino a 5.000 righe per CSV. I codici uguali aggiornano gli articoli esistenti; quelli assenti non vengono eliminati. Usa le categorie del modello. Puoi aggiungere immagini in seguito.",
+    "importDefaults": "Questi valori si applicano alle colonne assenti dal file. Le categorie di vendita riconosciute restano in vendita. Senza prezzo: su richiesta. Controlla le categorie nell’anteprima.",
     "previewCounts": "{created} nuovi · {updated} modificati · {unchanged} invariati",
     "ignoredConfirm": "Queste colonne non saranno importate. Desidero continuare senza:",
     "inquiryHelp": "La richiesta raggiunge il fornitore tramite CineGenius. Prezzo, date e disponibilità vengono confermati personalmente.",

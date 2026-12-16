@@ -16451,6 +16451,7 @@
     "remove": "Usuń",
     "close": "Zamknij",
     "importHelp": "Bezpłatny import. Do 5000 wierszy na CSV. Te same numery aktualizują istniejące artykuły; brakujące nie są usuwane. Użyj kategorii z szablonu. Zdjęcia można dodać później.",
+    "importDefaults": "Te wartości dotyczą kolumn, których brakuje w pliku. Rozpoznane kategorie sprzedaży pozostają ofertami sprzedaży. Brak ceny oznacza cenę na zapytanie. Sprawdź kategorie w podglądzie.",
     "previewCounts": "{created} nowych · {updated} zmienionych · {unchanged} bez zmian",
     "ignoredConfirm": "Te kolumny nie zostaną zaimportowane. Chcę kontynuować bez nich:",
     "inquiryHelp": "Zapytanie trafia do dostawcy przez CineGenius. Cena, terminy i dostępność są potwierdzane osobiście.",

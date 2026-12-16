@@ -16451,6 +16451,7 @@
     "remove": "Remover",
     "close": "Fechar",
     "importHelp": "Importação gratuita. Até 5.000 linhas por CSV. Referências iguais atualizam artigos existentes; os ausentes não são eliminados. Usa as categorias do modelo. Podes adicionar imagens depois.",
+    "importDefaults": "Estes valores aplicam-se às colunas em falta no ficheiro. As categorias de venda reconhecidas mantêm-se como venda. Sem preço: sob consulta. Verifique as categorias na pré-visualização.",
     "previewCounts": "{created} novos · {updated} alterados · {unchanged} sem alterações",
     "ignoredConfirm": "Estas colunas não serão importadas. Quero continuar sem elas:",
     "inquiryHelp": "O pedido chega ao fornecedor através do CineGenius. Preço, datas e disponibilidade são confirmados pessoalmente.",

@@ -80,7 +80,8 @@ export async function POST(req:NextRequest){
   if(!uuid(body.id)||typeof body.selected!=='boolean')return response({error:t('invalid')},400);
   result=await db.rpc('company_catalog_select',{p_company:body.company_id,p_actor:auth.userId,p_item:body.id,p_selected:body.selected});
  }else if(body.action==='preview'||body.action==='import'){
-  const parsed=parseCatalogCsv(body.csv);if(parsed.issues.length)return response({error:t('invalid'),issues:parsed.issues,ignored:parsed.ignored},422);
+  const defaults=body.defaults&&typeof body.defaults==='object'&&!Array.isArray(body.defaults)?body.defaults:{};
+  const parsed=parseCatalogCsv(body.csv,undefined,defaults);if(parsed.issues.length)return response({error:t('invalid'),issues:parsed.issues,ignored:parsed.ignored},422);
   if(parsed.ignored.length&&body.action==='import'&&body.acceptIgnored!==true)return response({error:t('ignoredConfirm')},422);
   if(body.action==='import'&&(typeof body.revision!=='string'||!/^[0-9a-f]{32}$/.test(body.revision)))return response({error:t('previewFirst')},409);
   result=await db.rpc('company_catalog_import',{p_company:body.company_id,p_actor:auth.userId,p_rows:parsed.rows,p_expected:body.revision??null,p_apply:body.action==='import'});

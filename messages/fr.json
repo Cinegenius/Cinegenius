@@ -16451,6 +16451,7 @@
     "remove": "Retirer",
     "close": "Fermer",
     "importHelp": "Import gratuit. Jusqu’à 5 000 lignes par fichier CSV. Les références identiques mettent à jour les articles existants ; les articles absents ne sont pas supprimés. Utilisez les catégories du modèle. Ajoutez les images ensuite.",
+    "importDefaults": "Ces valeurs s’appliquent aux colonnes absentes du fichier. Les catégories de vente reconnues restent en vente. Sans prix : sur demande. Vérifiez les catégories dans l’aperçu.",
     "previewCounts": "{created} nouveaux · {updated} modifiés · {unchanged} inchangés",
     "ignoredConfirm": "Ces colonnes ne seront pas importées. Je souhaite continuer sans elles :",
     "inquiryHelp": "Votre demande parvient au prestataire via CineGenius. Le prix, les dates et la disponibilité sont confirmés personnellement.",

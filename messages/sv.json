@@ -16451,6 +16451,7 @@
     "remove": "Ta bort",
     "close": "Stäng",
     "importHelp": "Gratis import. Högst 5 000 rader per CSV. Samma artikelnummer uppdaterar befintliga artiklar; saknade artiklar raderas inte. Använd mallens kategorier. Bilder kan läggas till senare.",
+    "importDefaults": "Dessa värden används när kolumnen saknas i filen. Identifierade försäljningskategorier förblir till salu. Utan pris: pris på förfrågan. Kontrollera kategorierna i förhandsvisningen.",
     "previewCounts": "{created} nya · {updated} ändrade · {unchanged} oförändrade",
     "ignoredConfirm": "Dessa kolumner importeras inte. Jag vill fortsätta utan dem:",
     "inquiryHelp": "Förfrågan når leverantören via CineGenius. Pris, datum och tillgänglighet bekräftas personligen.",

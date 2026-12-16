@@ -4,13 +4,14 @@ import {useEffect,useRef,useState} from 'react';
 import {useAuth} from '@clerk/nextjs';
 import {useTranslations} from 'next-intl';
 import Link from 'next/link';
+import CurrencySelect from '@/components/CurrencySelect';
 import OfferModerationStatus from '@/components/OfferModerationStatus';
 import {COMPANY_CATALOG_FILE_BYTES,type CatalogEquipment,type CatalogIssue} from '@/lib/company-catalog';
 import {DEPARTMENTS} from '@/lib/marketplaceCategories';
 import {marketplaceCategoryLabel} from '@/lib/marketplace-offer';
 
 type Summary={limits:{catalog:number;marketplace:number;storage:number;plan:string};published:number;total:number;selected:string[];categories:string[]};
-type Preview={revision:string;created:number;updated:number;unchanged:number;ignored:string[];sample:Array<{name:string;catalog_reference:string}>};
+type Preview={revision:string;created:number;updated:number;unchanged:number;ignored:string[];sample:Array<{name:string;catalog_reference:string;category:string;catalog_mode:string}>};
 export default function CompanyCatalogManager({companyId,slug,canEdit}:{companyId:string;slug:string;canEdit:boolean}){
  const {userId}=useAuth();return userId?<Manager key={`${userId}:${companyId}`} companyId={companyId} slug={slug} canEdit={canEdit} account={userId}/>:null;
 }
@@ -18,6 +19,8 @@ function Manager({companyId,slug,canEdit,account}:{companyId:string;slug:string;
  const t=useTranslations('CompanyCatalog'),ui=useTranslations(),taxonomy=useTranslations('MarketplaceCatalog');
  const [data,setData]=useState<CatalogEquipment[]>([]),[summary,setSummary]=useState<Summary|null>(null),[count,setCount]=useState(0),[q,setQ]=useState(''),[status,setStatus]=useState(''),[page,setPage]=useState(0),[refresh,setRefresh]=useState(0),[loadedKey,setLoadedKey]=useState('');
  const [editing,setEditing]=useState<CatalogEquipment|null>(null),[importOpen,setImportOpen]=useState(false);
+ const [defaultMode,setDefaultMode]=useState('rent'),[defaultCurrency,setDefaultCurrency]=useState('EUR');
+ const defaults={mode:defaultMode,currency:defaultCurrency};
  const [csv,setCsv]=useState(''),[filename,setFilename]=useState(''),[preview,setPreview]=useState<Preview|null>(null),[issues,setIssues]=useState<CatalogIssue[]>([]),[acceptIgnored,setAcceptIgnored]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
  const fileGeneration=useRef(0),alive=useRef(true);useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
  const key=new URLSearchParams({scope:'manage',company:companyId,q,status,page:String(page)}).toString();
@@ -47,14 +50,18 @@ function Manager({companyId,slug,canEdit,account}:{companyId:string;slug:string;
     <details><summary className="min-h-11 cursor-pointer text-sm text-gold">{t('categoryCodes')}</summary><ul className="max-h-60 overflow-y-auto space-y-2 text-xs text-text-secondary">{DEPARTMENTS.filter(d=>d.id!=='dienstleistungen').flatMap(d=>d.groups).map(g=><li key={g.id}>{marketplaceCategoryLabel(g.id,taxonomy)}: <code>{g.id}</code></li>)}</ul></details>
     <label className="block space-y-2 text-sm"><span>{t('file')}</span><input type="file" accept=".csv,text/csv,text/plain" disabled={busy} onChange={e=>void chooseFile(e.target.files?.[0])} className="block min-h-11 max-w-full file:mr-3 file:rounded-xl file:border file:border-border file:bg-bg-primary file:px-4 file:py-3 file:text-text-primary"/></label>
     {filename&&<p className="break-all text-xs text-text-muted">{filename}</p>}
-    <button type="button" disabled={!csv||busy} className={button} onClick={()=>void action(async()=>{const b=await post({action:'preview',csv});if(alive.current){setPreview(b);setIssues([]);setAcceptIgnored(false);}})}>{t('preview')}</button>
+    <div className="space-y-2"><p className="text-sm text-text-muted">{t('importDefaults')}</p><div className="grid gap-3 sm:grid-cols-2">
+     <label className="min-w-0 text-sm">{ui('MarketplaceOffer.mode')}<select className={control} disabled={busy} value={defaultMode} onChange={e=>{setDefaultMode(e.target.value);setPreview(null);}}><option value="rent">{ui('MarketplaceOffer.rent')}</option><option value="sale">{ui('MarketplaceOffer.sale')}</option><option value="both">{ui('MarketplaceOffer.both')}</option></select></label>
+     <fieldset disabled={busy}><CurrencySelect value={defaultCurrency} onChange={value=>{setDefaultCurrency(value);setPreview(null);}}/></fieldset>
+    </div></div>
+    <button type="button" disabled={!csv||busy} className={button} onClick={()=>void action(async()=>{const b=await post({action:'preview',csv,defaults});if(alive.current){setPreview(b);setIssues([]);setAcceptIgnored(false);}})}>{t('preview')}</button>
     {issues.length>0&&<ul role="alert" className="space-y-2 text-sm text-red-400">{issues.map((issue,i)=><li key={i}>{t('rowIssue',{row:issue.row,field:issue.field||'CSV'})} · {t(`issues.${issue.code}`)}</li>)}</ul>}
     {preview&&<div className="space-y-4 rounded-xl border border-gold/30 bg-gold/5 p-4">
      <p className="text-sm">{t('previewCounts',{created:preview.created,updated:preview.updated,unchanged:preview.unchanged})}</p>
-     <ul className="space-y-1 text-sm text-text-secondary">{preview.sample.map(row=><li className="break-words" key={row.catalog_reference}>{row.catalog_reference} · {row.name}</li>)}</ul>
+     <ul className="space-y-1 text-sm text-text-secondary">{preview.sample.map(row=><li className="break-words" key={row.catalog_reference}>{row.catalog_reference} · {row.name}<span className="block text-xs text-text-muted">{marketplaceCategoryLabel(row.category,taxonomy)} · {ui(`MarketplaceOffer.${row.catalog_mode}`)}</span></li>)}</ul>
      <p className="text-sm text-text-muted">{t('reviewHelp')}</p>
      {preview.ignored.length>0&&<label className="flex min-h-11 items-start gap-3 text-sm"><input className="mt-1 h-5 w-5 shrink-0 accent-gold" type="checkbox" checked={acceptIgnored} onChange={e=>setAcceptIgnored(e.target.checked)}/><span>{t('ignoredConfirm')} <span className="break-words">{preview.ignored.join(', ')}</span></span></label>}
-     <button disabled={busy||(preview.ignored.length>0&&!acceptIgnored)} className={`${button} bg-gold text-bg-primary`} onClick={()=>void action(async()=>{await post({action:'import',csv,revision:preview.revision,acceptIgnored});if(alive.current){setPreview(null);setCsv('');setNotice(t('saved'));setRefresh(n=>n+1);}})}>{t('importSave')}</button>
+     <button disabled={busy||(preview.ignored.length>0&&!acceptIgnored)} className={`${button} bg-gold text-bg-primary`} onClick={()=>void action(async()=>{await post({action:'import',csv,defaults,revision:preview.revision,acceptIgnored});if(alive.current){setPreview(null);setCsv('');setNotice(t('saved'));setRefresh(n=>n+1);}})}>{t('importSave')}</button>
     </div>}
    </div>
   </details>}

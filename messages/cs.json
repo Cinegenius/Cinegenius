@@ -16451,6 +16451,7 @@
     "remove": "Odstranit",
     "close": "Zavřít",
     "importHelp": "Import zdarma. Až 5 000 řádků na CSV. Stejné kódy aktualizují stávající položky; chybějící se nemažou. Použijte kategorie ze šablony. Obrázky lze přidat později.",
+    "importDefaults": "Tyto hodnoty platí pro sloupce chybějící v souboru. Rozpoznané prodejní kategorie zůstávají na prodej. Bez ceny: cena na dotaz. Zkontrolujte kategorie v náhledu.",
     "previewCounts": "{created} nových · {updated} změněných · {unchanged} beze změny",
     "ignoredConfirm": "Tyto sloupce se neimportují. Chci pokračovat bez nich:",
     "inquiryHelp": "Poptávka dorazí poskytovateli přes CineGenius. Cena, termín a dostupnost se potvrzují osobně.",

@@ -16451,6 +16451,7 @@
     "remove": "Verwijderen",
     "close": "Sluiten",
     "importHelp": "Gratis import. Maximaal 5.000 rijen per CSV. Dezelfde artikelnummers werken bestaande artikelen bij; ontbrekende artikelen worden niet verwijderd. Gebruik de sjablooncategorieën. Afbeeldingen kun je later toevoegen.",
+    "importDefaults": "Deze waarden gelden als de kolom ontbreekt. Herkende verkoopcategorieën blijven te koop. Zonder prijs: prijs op aanvraag. Controleer de categorieën in het voorbeeld.",
     "previewCounts": "{created} nieuw · {updated} gewijzigd · {unchanged} ongewijzigd",
     "ignoredConfirm": "Deze kolommen worden niet geïmporteerd. Ik wil zonder deze kolommen doorgaan:",
     "inquiryHelp": "Je aanvraag gaat via CineGenius naar de aanbieder. Prijs, data en beschikbaarheid worden persoonlijk bevestigd.",

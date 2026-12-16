@@ -16451,6 +16451,7 @@
     "remove": "Remove",
     "close": "Close",
     "importHelp": "Free import. Up to 5,000 rows per CSV file. Matching references update existing items; missing items are not deleted. Use the template categories. Images can be added afterwards.",
+    "importDefaults": "These values apply when the file has no matching column. Recognized sale categories remain for sale. Missing prices mean price on request. Check categories in the preview.",
     "previewCounts": "{created} new · {updated} changed · {unchanged} unchanged",
     "ignoredConfirm": "These columns will not be imported. I want to continue without them:",
     "inquiryHelp": "Your enquiry reaches the provider through CineGenius. Price, dates and availability are confirmed personally.",

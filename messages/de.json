@@ -16451,6 +16451,7 @@
     "remove": "Entfernen",
     "close": "Schließen",
     "importHelp": "Import kostenlos. Bis zu 5.000 Zeilen pro CSV-Datei. Gleiche Artikelnummern aktualisieren bestehende Artikel; fehlende Artikel werden nicht gelöscht. Nutze die Kategorien aus der Vorlage. Bilder können anschließend ergänzt werden.",
+    "importDefaults": "Für fehlende Angaben in der Datei gelten diese Werte. Erkannte Verkaufskategorien bleiben Verkauf. Ohne Preis: Preis auf Anfrage. Kategorien bitte in der Vorschau prüfen.",
     "previewCounts": "{created} neu · {updated} geändert · {unchanged} unverändert",
     "ignoredConfirm": "Diese Spalten werden nicht importiert. Ich möchte ohne sie fortfahren:",
     "inquiryHelp": "Die Anfrage geht über CineGenius an den Anbieter. Preis, Zeitraum und Verfügbarkeit werden persönlich bestätigt.",
