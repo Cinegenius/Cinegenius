@@ -1,3 +1,5 @@
+import { uiErrorMessage } from "../ui-error-message";
+
 /** Only known interface copy is looked up; member-authored content is never passed here. */
 const SETUP_KEYS: Record<string,string> = {
   "Foto entfernen": "copy0",
@@ -159,4 +161,9 @@ const SETUP_KEYS: Record<string,string> = {
 };
 export function localizeSetupMessage(value: string, translate: (key:string)=>string):string { const key=SETUP_KEYS[value];return key?translate(key):value; }
 
-export function localizeSetupError(value:string,translate:(key:string)=>string,locale:string):string {const key=SETUP_KEYS[value];return key?translate(key):locale==='de'?value:translate('requestError');}
+/** API errors and uiText errors are already localized. Translate only known
+ * legacy copy; never replace a useful validation message with a network error. */
+export function localizeSetupError(value: string, translate: (key: string) => string): string {
+  const key = SETUP_KEYS[value];
+  return key ? translate(key) : uiErrorMessage(value, translate("requestError"));
+}

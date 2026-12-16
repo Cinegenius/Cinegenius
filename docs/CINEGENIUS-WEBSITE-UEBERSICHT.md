@@ -1,3 +1,7 @@
+## Kompakte Firmenprofile und Fehlerhinweise · 16. Dezember 2026 · vorbereitet
+
+Markus beauftragt Firmenbeschreibung mit kurzer Vorschau/aufklappbarem Volltext, Katalog direkt darunter und Veröffentlichung. Volltext und Kundendaten erhalten, bestehende Katalogfilter unverändert. Übersetzte verständliche Validierungsfehler bleiben beim Firmeneinstieg sichtbar, statt als Verbindungsfehler maskiert zu werden. 31 Fachfälle und 19 tatsächliche Chromium-Konfigurationen/17 Sprachen bestanden; finaler Gesamtbau/Liveprüfung folgen. PIXLOC-Profil vorhanden, öffentlicher Katalog noch leer; keine 200 Artikel importiert. Keine Migration oder Rechteänderung. Gmail-Antwort separat beauftragt und vor Versand an Liveprüfung gebunden. [Umfang und Grenzen](docs/test-reports/company-setup-errors-2026-12-16.md).
+
 ## Zwei Links für Profile und Anbieter · 16. Dezember 2026 · veröffentlicht
 
 Nach Markus’ direktem Liveauftrag als Runtime `5bfbc4e7` / Deployment `dpl_D5BkD6x1w2uUnkWXNyWFKLfkhArU` um 08:43:47 UTC veröffentlicht. Bis zu zwei freiwillige benannte Links für persönliche Anbieter-/Crewprofile, Firmen, Schulen/Organisationen, Apps, Location-/Marktplatz-/Fahrzeuginserate und Firmenartikel. Bestehende Websites, Social-Media-/Downloadziele, private Entwürfe, Rechte und Freigaben erhalten. Ältere Website-Schreiber erhalten den zweiten Link.

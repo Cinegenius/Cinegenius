@@ -1,6 +1,7 @@
 "use client";
 import ProfileLinks from '@/components/ProfileLinks';
 import CompanyCatalog from "@/components/companies/CompanyCatalog";
+import CompanyDescription from "@/components/companies/CompanyDescription";
 import ProfileLocations from "@/components/ProfileLocations";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 
@@ -536,14 +537,15 @@ export default function CompanyDetail({
                     </div>
                   )}
                   {company.description && (
-                    <p className="text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">
+                    <CompanyDescription key={company.id}>
                       <TranslatedText kind="company" id={company.id} field="description">{company.description}</TranslatedText>
-                    </p>
+                    </CompanyDescription>
                   )}
                 </div>
               </section>
             )}
 
+            <CompanyCatalog key={company.id} slug={company.slug} />
             <ProfileLocations row={company} />
             <CompanyListings key={company.id} listings={listings} companySlug={company.slug} />
 
@@ -651,8 +653,6 @@ export default function CompanyDetail({
                 </div>
               </section>
             )}
-
-            <CompanyCatalog slug={company.slug} />
 
 
           </div>
