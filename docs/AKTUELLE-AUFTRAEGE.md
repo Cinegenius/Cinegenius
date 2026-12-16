@@ -1,8 +1,8 @@
-## Community-Hinweis auf der Startseite · 16. Dezember 2026 · vorbereitet
+## Community-Hinweis auf der Startseite · 16. Dezember 2026 · veröffentlicht
 
-Freigegebene Collage umgesetzt: dezente Lime-Tönung, Dank, Hinweis zur KI-Nutzung und Einladung für Ideen, Fotos und Videos direkt über der Weltkarte. Der gesamte Text ist sichtbar; „Mitgestalten“ öffnet eine E-Mail an hello@cinegenius.co. Statische Serverausgabe in 17 Sprachen, keine neuen API-Aufrufe oder automatischen Nachrichten.
+Nach Markus’ freigegebener Collage und ausdrücklichem Liveauftrag als Runtime `1ede27ed` / Deployment `dpl_BDuvoyf9jcgJn2se9a3kGJnCteCH` veröffentlicht. Dezente Lime-Tönung, Dank, Hinweis zur KI-Nutzung und Einladung für Ideen, Fotos und Videos direkt über der Weltkarte. Der gesamte Text bleibt sichtbar; „Mitgestalten“ öffnet eine E-Mail an hello@cinegenius.co. Statische Serverausgabe in 17 Sprachen, keine neuen API-Aufrufe oder automatischen Nachrichten.
 
-20 isolierte Chromium-Konfigurationen sowie Sprach-, Design- und Lintprüfung bestanden. Vollständiger lokaler Next-/TypeScript-Bau bestanden. Veröffentlichung steht noch aus; Markus hat den Livegang ausdrücklich beauftragt. [Prüfstand und Grenzen](test-reports/home-community-note-2026-12-16.md).
+20 isolierte Chromium-Konfigurationen sowie Sprach-, Design- und Lintprüfung bestanden. Vollständiger lokaler Next-/TypeScript-Bau und regulärer gehosteter Bau bestanden; 197.723s, 4129 unveränderte Releaseeingaben und 44 unveränderte Umgebungsmetadaten. Vier tatsächliche anonyme Live-Browserkonfigurationen auf beiden .co-Einstiegen bei 320/1400px und sechs HTML-Prüfungen (de/en/fr) bestanden. Mailto-Aktivierung im Browsertest abgefangen, keine E-Mail versandt. Kurze Runtime-Nachlese separat dokumentiert; kein dauerhafter Erfolgsbeweis. Physische Safari-/Native-/Mailprogramm-Bedienung nicht geprüft. Keine Datenbank-, Konto- oder Rechteänderung; täglicher Prüfagent bleibt aus. [Prüfstand und Grenzen](test-reports/home-community-note-2026-12-16.md). Beleg: `/srv/cinegenius/handoffs/20261216-home-community-note/receipt.safe.json`.
 
 ## Firmenwebsite: Workshops und Termine · 16. Dezember 2026 · veröffentlicht
 
