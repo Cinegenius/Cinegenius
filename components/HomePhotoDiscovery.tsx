@@ -186,20 +186,18 @@ function PhotoBandCard({
   );
 }
 
-export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: DiscoverPhoto[]; newPhotos: DiscoverPhoto[] }) {
-  const uiText = useTranslations();
-  const photos = selectHomeDiscoveryPhotos(ratedPhotos.length >= 3 ? ratedPhotos : newPhotos);
-  const isRatedSelection = ratedPhotos.length >= 3;
+function usePhotoStrip(row: number, photoCount: number) {
+  const offsetKey = `cinegenius-photo-strip-offset-${row}`;
+  const hintKey = `cinegenius-photo-strip-hint-seen-${row}`;
   const strip = useRef<HTMLDivElement>(null);
   const stopHint = useRef<() => void>(() => {});
-  const [edges, setEdges] = useState({ first: true, last: photos.length < 2 });
-  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
+  const [edges, setEdges] = useState({ first: true, last: photoCount < 2 });
   useEffect(() => {
     const node = strip.current;
     if (!node) return;
     const update = () => setEdges({ first: node.scrollLeft <= 1, last: node.scrollLeft + node.clientWidth >= node.scrollWidth - 2 });
     try {
-      const saved = Number(sessionStorage.getItem("cinegenius-photo-strip-offset"));
+      const saved = Number(sessionStorage.getItem(offsetKey));
       if (Number.isFinite(saved) && saved > 0) node.scrollLeft = saved;
     } catch { /* Browsing remains available when session storage is disabled. */ }
     update();
@@ -230,8 +228,8 @@ export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: Di
       hint?.disconnect();
       if (interacted || motion.matches || node.scrollLeft > 1 || node.scrollWidth <= node.clientWidth + 1) return;
       try {
-        if (sessionStorage.getItem("cinegenius-photo-strip-hint-seen")) return;
-        sessionStorage.setItem("cinegenius-photo-strip-hint-seen", "1");
+        if (sessionStorage.getItem(hintKey)) return;
+        sessionStorage.setItem(hintKey, "1");
       } catch { /* The hint remains optional when browser storage is unavailable. */ }
       hinting = true;
       node.style.scrollSnapType = "none";
@@ -255,19 +253,35 @@ export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: Di
       resize?.disconnect();
       stopHint.current = () => {};
     };
-  }, [photos.length]);
+  }, [photoCount, offsetKey, hintKey]);
   function move(direction: number) {
     stopHint.current();
     const node = strip.current;
     if (!node) return;
     const card = node.firstElementChild;
-    node.scrollBy({ left: direction * ((card?.getBoundingClientRect().width ?? node.clientWidth) + 12), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    node.scrollBy({ left: direction * (card?.getBoundingClientRect().width ?? node.clientWidth), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
   function remember() {
     stopHint.current();
-    markPhotoNavigation();
-    try { sessionStorage.setItem("cinegenius-photo-strip-offset", String(strip.current?.scrollLeft ?? 0)); } catch { /* Optional scroll restoration. */ }
+    try { sessionStorage.setItem(offsetKey, String(strip.current?.scrollLeft ?? 0)); } catch { /* Optional scroll restoration. */ }
   }
+  return { strip, edges, move, remember, stopHint };
+}
+
+export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: DiscoverPhoto[]; newPhotos: DiscoverPhoto[] }) {
+  const uiText = useTranslations();
+  const photos = selectHomeDiscoveryPhotos(ratedPhotos.length >= 3 ? ratedPhotos : newPhotos);
+  const isRatedSelection = ratedPhotos.length >= 3;
+  const upper = usePhotoStrip(0, Math.ceil(photos.length / 2));
+  const lower = usePhotoStrip(1, Math.floor(photos.length / 2));
+  const rows = [upper, lower];
+  const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
+  function remember() {
+    markPhotoNavigation();
+    rows.forEach(row => row.remember());
+  }
+  function move(direction: number) { rows.forEach(row => row.move(direction)); }
+  function stopHints() { rows.forEach(row => row.stopHint.current()); }
   const title = uiText(isRatedSelection ? "Ui.text_8164423ceb0d22" : "Ui.text_00d91ff46043ce");
   return <section className="home-section-divider home-section-divider--wide home-section-divider--border border-y border-transparent bg-bg-primary py-6 sm:py-8">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -280,13 +294,19 @@ export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: Di
         <div className="flex max-w-full items-center gap-2">
           <Link prefetch={false} href="/photo" onClick={remember} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-gold hover:text-gold-light">{uiText("MediaGallery.gallery")}<ArrowRight size={14} /></Link>
           {photos.length > 1 && <>
-            <button type="button" onClick={() => move(-1)} disabled={edges.first} aria-label={uiText("MediaGallery.previous")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronLeft size={18} /></button>
-            <button type="button" onClick={() => move(1)} disabled={edges.last} aria-label={uiText("MediaGallery.next")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronRight size={18} /></button>
+            <button type="button" onClick={() => move(-1)} disabled={rows.every(row => row.edges.first)} aria-label={uiText("MediaGallery.previous")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronLeft size={18} /></button>
+            <button type="button" onClick={() => move(1)} disabled={rows.every(row => row.edges.last)} aria-label={uiText("MediaGallery.next")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronRight size={18} /></button>
           </>}
         </div>
       </div>
-      {photos.length ? <div ref={strip} className="home-photo-strip" role="region" aria-label={title} tabIndex={0}>
-        {photos.map(photo => <PhotoBandCard key={`${photo.profileId}:${photo.imageUrl}`} photo={photo} isRatedSelection={isRatedSelection} failed={failedImages.has(photo.imageUrl)} onImageError={url => setFailedImages(previous => new Set(previous).add(url))} onPhotoOpen={remember} />)}
+      {photos.length ? <div className="home-photo-strips" onPointerDownCapture={stopHints} onTouchStartCapture={stopHints} onWheelCapture={stopHints} onKeyDownCapture={stopHints}>
+        {rows.map((row, index) => {
+          const rowPhotos = photos.filter((_, photoIndex) => photoIndex % 2 === index);
+          if (index === 1) rowPhotos.reverse();
+          return rowPhotos.length > 0 ? <div key={index} ref={row.strip} className="home-photo-strip" data-photo-row={index} role="region" aria-label={`${title} · ${index + 1}`} tabIndex={0}>
+            {rowPhotos.map(photo => <PhotoBandCard key={`${photo.profileId}:${photo.imageUrl}`} photo={photo} isRatedSelection={isRatedSelection} failed={failedImages.has(photo.imageUrl)} onImageError={url => setFailedImages(previous => new Set(previous).add(url))} onPhotoOpen={remember} />)}
+          </div> : null;
+        })}
       </div> : <div className="rounded-xl border border-border bg-bg-secondary px-4 py-8 text-center text-sm text-text-muted">{uiText("Ui.text_f6e1c9e8c598bf")}</div>}
     </div>
   </section>;

@@ -565,37 +565,36 @@ body {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-/* Two staggered rows; one optional arrival hint, never an autoplay loop. */
+/* Two continuous film strips, with the original compact photo sizes. */
+.home-photo-strips { display: flex; flex-direction: column; gap: 0; }
 .home-photo-strip {
-  display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: 72%;
-  gap: 12px;
+  display: flex;
+  gap: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
-  padding-block: 4px 12px;
+  scrollbar-width: none;
 }
+.home-photo-strip::-webkit-scrollbar { display: none; }
 .home-photo-strip .home-photo-band-card {
-  width: 100%;
-  border-radius: 12px;
+  width: 165px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 0;
   scroll-snap-align: start;
 }
-.home-photo-strip .home-photo-band-card:nth-child(even) {
-  transform: translateX(22%);
-  scroll-snap-align: none;
-}
 .home-photo-strip .home-photo-band-card:focus-within {
-  border-color: var(--color-gold);
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
 }
 @media (min-width: 640px) {
-  .home-photo-strip { grid-auto-columns: calc((100% - 12px) / 2); }
+  .home-photo-strip .home-photo-band-card { width: 200px; }
 }
 @media (min-width: 1024px) {
-  .home-photo-strip { grid-auto-columns: calc((100% - 36px) / 4); }
+  .home-photo-strip .home-photo-band-card { width: 240px; }
+}
+@media (min-width: 1280px) {
+  .home-photo-strip .home-photo-band-card { width: 250px; }
 }
 @keyframes shimmer {
   0%   { background-position: -800px 0; }
