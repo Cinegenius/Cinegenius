@@ -23,3 +23,10 @@ Vollständiger unveränderter Next-/TypeScript-Bau Exit 0, 105 Sekunden, 4095 un
 ## Veröffentlichung
 Noch nicht veröffentlicht. Lokaler Smart-Gesamtbau erfolgreich abgeschlossen. Vereinbarte Reihenfolge: gepaarter Work-Release vor Smart. Keine Änderungen an Work, Provider-Konfiguration, Tarif, Heapvorgabe oder Datenbank.
 PostHog-Nachlese derzeit ohne `error_tracking:read`/`llm_skill:read`; keine neue Erfassung, täglicher Agent aus.
+
+## Integration nach Work
+Auf dem eingefrorenen Work-Kopf `68a56720` als `5b017d06` additiv vorbereitet; nur drei Dokumentüberschneidungen, kein gemeinsamer Runtimeeingriff. Alle Smart-Produkt-/Testdateien bytegleich zum zuerst geprüften `c4470edc`. 208 kombinierte API-/Proxy-/Discovery-/Privatzugangsfälle bestanden. 18 Browserkonfigurationen und ein zusätzlicher verzögerter Kontowechselfall auf dem kombinierten Stand erneut bestanden.
+
+Kombinierter vollständiger Next-/TypeScript-Bau Exit 0, 101,632 Sekunden, 4119 unveränderte Eingaben. Vorlauf endete 137/„Killed“ während TypeScript bei parallel laufenden eigenen Tests; keine abschließend belegte Ursache, Originalbeleg erhalten. Abschließender Bau lief allein, ohne Prüfungs-/Heap-/Tarifänderung. Nicht mit dem vorherigen SIGTERM/143 gleichsetzen.
+
+APP hat die Work→Smart-Reihenfolge ausdrücklich bestätigt: Native41 wird an den eingefrorenen Work-Stand gebunden erstellt. Smart bleibt der separate Folgerelease. Seit der letzten bestätigten Abstimmung ist der lokale Chattransport nicht erreichbar; zwei Sendungen scheiterten vor Zustellung, eine lesende Statusanfrage wurde nach Wartezeit beendet. Keine stillschweigende Änderung der Veröffentlichungsreihenfolge. Hauptstand unverändert, keine Smart-Produktionsveröffentlichung oder Liveabnahme behauptet. Sobald Work-LIVE/Mainslot bestätigt ist, aktuellen Hauptstand additiv abgleichen und regulär veröffentlichen; vorbereitete `live-http.py` und `live-browser.mjs` danach ausführen.
