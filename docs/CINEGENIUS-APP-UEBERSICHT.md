@@ -1,3 +1,7 @@
+## 16. Dezember 2026: Firmenwebsite-Anbindung im Browser vorbereitet
+
+Responsive Firmenverwaltung/öffentliche Termine verwenden gemeinsame Website-Schnittstellen. Anmelde-/Firmenrechte bleiben servergeprüft. 320px-Browserprüfung vorhanden; keine neue native Oberfläche, Installation oder physische Geräteabnahme. Noch nicht live. [Vertrag](test-reports/company-website-sync-2026-12-16.md).
+
 ## Smart für Gäste und Mitglieder · 16. Dezember 2026 · vorbereitet
 
 Markus öffnet Smart ausdrücklich auch für Besucher ohne Konto. Öffentlicher Einstieg, Ergebnissuche und begrenzte Interpretation über den neuen exakten `POST /api/search/interpret`; vorhandene private Genie-/Schreib-/Audioendpunkte bleiben angemeldet. Frische serverseitige Identität, Sichtbarkeit, Konto-/Anfragewechsel, Herkunft, strenge Eingaben und dauerhafte Limits erhalten. Gäste nutzen vorhandene 5/min und 20/Tag pro geschützter IP-Zuordnung; gewöhnliche Mitglieder 10/min und 30/Tag, gemeinsame IP-Grenze 20/min. Öffentliche Ergebnissuche kostet keine KI-Anfrage und erhält einen eigenen begrenzten Gastzähler. Keine neuen persönlichen Quoten oder Adminrechte. Vollständiger lokaler Bau bestanden (Exit 0, 105 Sekunden, 4095 unveränderte Eingaben); erster SIGTERM-Abbruch getrennt dokumentiert.

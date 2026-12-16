@@ -16595,5 +16595,15 @@
     "mediaLibrary": "Médias du fichier",
     "mediaLibraryHint": "Choisissez les images, vidéos ou sons de ce fichier.",
     "mediaImagesHint": "Importez des médias ou réutilisez ceux du fichier. Vous pouvez aussi les coller ou les glisser."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Ateliers et événements",
+    "consent": "Je suis autorisé à connecter ce site pour l’entreprise et à publier et mettre à jour automatiquement ses événements ici.",
+    "approval": "Le profil de l’entreprise doit être publié. Ajoutez d’abord son propre site au profil.",
+    "pushHelp": "Nous vérifions selon la fréquence choisie. Le plugin WordPress peut nous signaler immédiatement les changements. Saisissez dans le plugin l’adresse de connexion et la clé générées ici.",
+    "interval": "Vérification automatique",
+    "everyDays": "Tous les {days} jours",
+    "saveInterval": "Enregistrer la fréquence",
+    "description": "Affichez les formations et dates de votre site sur ce profil. La synchronisation automatique n’utilise pas d’IA."
   }
 }

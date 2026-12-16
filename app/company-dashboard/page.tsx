@@ -38,5 +38,5 @@ export default async function CompanyDashboardPage({ searchParams }: { searchPar
     logo_url: company.logo_url,
     city: company.city,
   }));
-  return <><DashboardClient company={selected.company} permissionRole={selected.permissionRole} companyOptions={companyOptions} />{["owner", "admin"].includes(selected.permissionRole) && <div className="site-container pb-28"><OrganizationAccessPanel key={selected.company.id} companyId={selected.company.id} /></div>}</>;
+  return <><DashboardClient accountId={userId} company={selected.company} permissionRole={selected.permissionRole} companyOptions={companyOptions} />{["owner", "admin"].includes(selected.permissionRole) && <div className="site-container pb-28"><OrganizationAccessPanel key={selected.company.id} companyId={selected.company.id} /></div>}</>;
 }

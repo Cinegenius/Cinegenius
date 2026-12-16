@@ -16595,5 +16595,15 @@
     "mediaLibrary": "Média souboru",
     "mediaLibraryHint": "Vyber obrázky, video nebo zvuk z tohoto souboru.",
     "mediaImagesHint": "Nahraj média nebo použij média tohoto souboru. Lze je také vložit či přetáhnout."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshopy a akce",
+    "consent": "Mám oprávnění připojit tento web za firmu a automaticky zde zveřejňovat a aktualizovat její akce.",
+    "approval": "Firemní profil musí být zveřejněn. Nejprve do něj přidejte vlastní web firmy.",
+    "pushHelp": "Kontrolujeme ve zvoleném intervalu. Plugin WordPress může změny hlásit okamžitě. Vložte do něj zde vytvořenou adresu připojení a klíč.",
+    "interval": "Automatická kontrola",
+    "everyDays": "Každých {days} dní",
+    "saveInterval": "Uložit interval",
+    "description": "Zobrazte semináře a termíny ze svého webu v tomto profilu. Automatická synchronizace nepoužívá AI."
   }
 }

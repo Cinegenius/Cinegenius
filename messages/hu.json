@@ -16595,5 +16595,15 @@
     "mediaLibrary": "A fájl médiája",
     "mediaLibraryHint": "Válassz a fájl képei, videói vagy hanganyagai közül.",
     "mediaImagesHint": "Tölts fel médiát, vagy használd a fájl meglévő médiáját. Beillesztés és behúzás is lehetséges."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshopok és események",
+    "consent": "Jogosult vagyok a cég weboldalát összekapcsolni, és eseményeit itt automatikusan közzétenni és frissíteni.",
+    "approval": "A céges profilnak nyilvánosnak kell lennie. Először add meg benne a cég saját weboldalát.",
+    "pushHelp": "A választott időközönként ellenőrzünk. A WordPress-bővítmény azonnal jelezheti a változásokat. Add meg benne az itt létrehozott kapcsolati címet és kulcsot.",
+    "interval": "Automatikus ellenőrzés",
+    "everyDays": "{days} naponta",
+    "saveInterval": "Időköz mentése",
+    "description": "Jelenítsd meg weboldalad képzéseit és időpontjait ezen a profilon. Az automatikus szinkronizálás nem használ MI-t."
   }
 }

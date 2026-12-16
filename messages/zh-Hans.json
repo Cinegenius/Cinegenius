@@ -16595,5 +16595,15 @@
     "mediaLibrary": "文件媒体",
     "mediaLibraryHint": "选择此文件中的图片、视频或音频。",
     "mediaImagesHint": "上传媒体或重复使用此文件中的媒体，也可以粘贴或拖入文件。"
+  },
+  "CompanyWebsiteSync": {
+    "tab": "工作坊与活动",
+    "consent": "我有权为公司连接此网站，并在此自动发布和更新其活动。",
+    "approval": "公司资料必须已发布。请先在资料中添加公司自己的网站。",
+    "pushHelp": "我们按所选间隔检查。WordPress 插件可在网站更新后立即通知我们。请在插件中输入此处生成的连接地址和密钥。",
+    "interval": "自动检查",
+    "everyDays": "每 {days} 天",
+    "saveInterval": "保存间隔",
+    "description": "在此资料中展示您网站上的课程和日期。自动同步无需使用 AI。"
   }
 }

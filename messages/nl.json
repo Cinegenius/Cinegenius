@@ -16595,5 +16595,15 @@
     "mediaLibrary": "Bestandsmedia",
     "mediaLibraryHint": "Kies afbeeldingen, video of audio uit dit bestand.",
     "mediaImagesHint": "Upload media of hergebruik media uit dit bestand. Plakken of slepen kan ook."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshops en evenementen",
+    "consent": "Ik mag deze website namens het bedrijf koppelen en de evenementen hier automatisch publiceren en bijwerken.",
+    "approval": "Het bedrijfsprofiel moet gepubliceerd zijn. Voeg eerst de eigen website toe aan het profiel.",
+    "pushHelp": "We controleren op het gekozen interval. De WordPress-plugin kan wijzigingen direct melden. Vul de hier gegenereerde verbindings-URL en sleutel in de plugin in.",
+    "interval": "Automatisch controleren",
+    "everyDays": "Elke {days} dagen",
+    "saveInterval": "Interval opslaan",
+    "description": "Toon cursussen en data van je website op dit profiel. Automatische synchronisatie gebruikt geen AI."
   }
 }

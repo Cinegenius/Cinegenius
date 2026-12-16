@@ -16595,5 +16595,15 @@
     "mediaLibrary": "Multimedia pliku",
     "mediaLibraryHint": "Wybierz obrazy, filmy lub dźwięk z tego pliku.",
     "mediaImagesHint": "Prześlij multimedia lub użyj istniejących w tym pliku. Możesz też wkleić lub przeciągnąć pliki."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Warsztaty i wydarzenia",
+    "consent": "Mam uprawnienia do połączenia tej witryny w imieniu firmy oraz automatycznego publikowania i aktualizowania tutaj jej wydarzeń.",
+    "approval": "Profil firmy musi być opublikowany. Najpierw dodaj do niego własną witrynę firmy.",
+    "pushHelp": "Sprawdzamy w wybranych odstępach. Wtyczka WordPress może natychmiast zgłaszać zmiany. Wpisz we wtyczce wygenerowany tutaj adres połączenia i klucz.",
+    "interval": "Sprawdzaj automatycznie",
+    "everyDays": "Co {days} dni",
+    "saveInterval": "Zapisz częstotliwość",
+    "description": "Pokaż szkolenia i terminy ze swojej strony na tym profilu. Automatyczna synchronizacja nie używa AI."
   }
 }

@@ -8,8 +8,8 @@ export async function readWebsiteSource(id:string):Promise<WebsiteSource|null> {
  const {data,error}=await db.from('organization_website_sources').select(fields).eq('organization_id',id).maybeSingle();
  if(error)throw new Error('load');return data as WebsiteSource|null;
 }
-export function sourceView(s:WebsiteSource|null) {
- return s?{sourceUrl:s.source_url,enabled:s.enabled,revision:s.revision,events:s.events,checkedAt:s.checked_at,succeededAt:s.succeeded_at,error:s.error_code,hasWebhook:!!s.webhook_hash}:null;
+export function sourceView(s:(Omit<WebsiteSource, 'organization_id'> & {interval_days?:number})|null) {
+ return s?{sourceUrl:s.source_url,enabled:s.enabled,revision:s.revision,events:s.events,checkedAt:s.checked_at,succeededAt:s.succeeded_at,error:s.error_code,hasWebhook:!!s.webhook_hash,...(s.interval_days?{intervalDays:s.interval_days}:{})}:null;
 }
 export async function previewWebsite(url:string,website:string,discover=false,providedSignal?:AbortSignal):Promise<WebsiteSnapshot> {
  const signal=providedSignal??AbortSignal.timeout(30_000);const page=await fetchWebsite(url,website,signal);

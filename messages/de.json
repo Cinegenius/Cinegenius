@@ -16595,5 +16595,15 @@
     "mediaLibrary": "Dateimedien",
     "mediaLibraryHint": "Wähle Bilder, Videos oder Audio aus dieser Datei.",
     "mediaImagesHint": "Lade Medien hoch oder verwende Medien dieser Datei. Auch Einfügen und Ziehen sind möglich."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshops & Termine",
+    "consent": "Ich darf diese Website für die Firma verbinden und ihre Termine hier automatisch veröffentlichen und aktualisieren.",
+    "approval": "Das Firmenprofil muss veröffentlicht sein. Hinterlege dort zuerst die eigene Website.",
+    "pushHelp": "Wir prüfen im gewählten Abstand. Mit dem WordPress-Plugin kann deine Website Änderungen sofort melden. Hinterlege dafür die hier erzeugte Verbindungsadresse und den Schlüssel im Plugin.",
+    "interval": "Automatisch prüfen",
+    "everyDays": "Alle {days} Tage",
+    "saveInterval": "Abstand speichern",
+    "description": "Übernimm Seminare und Termine von deiner Website in dieses Profil. Der automatische Abgleich benötigt keine KI."
   }
 }

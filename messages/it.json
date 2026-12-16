@@ -16595,5 +16595,15 @@
     "mediaLibrary": "Media del file",
     "mediaLibraryHint": "Scegli immagini, video o audio di questo file.",
     "mediaImagesHint": "Carica media o riutilizza quelli di questo file. Puoi anche incollarli o trascinarli."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshop ed eventi",
+    "consent": "Sono autorizzato a collegare questo sito per l’azienda e a pubblicare e aggiornare automaticamente i suoi eventi qui.",
+    "approval": "Il profilo aziendale deve essere pubblicato. Aggiungi prima il sito dell’azienda al profilo.",
+    "pushHelp": "Controlliamo con la frequenza scelta. Il plugin WordPress può segnalare subito le modifiche. Inserisci nel plugin l’indirizzo di collegamento e la chiave generati qui.",
+    "interval": "Controllo automatico",
+    "everyDays": "Ogni {days} giorni",
+    "saveInterval": "Salva frequenza",
+    "description": "Mostra seminari e date del tuo sito in questo profilo. La sincronizzazione automatica non usa IA."
   }
 }

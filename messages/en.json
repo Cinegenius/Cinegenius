@@ -16595,5 +16595,15 @@
     "mediaLibrary": "File media",
     "mediaLibraryHint": "Choose images, video or audio belonging to this file.",
     "mediaImagesHint": "Upload media or reuse media from this file. You can also paste or drag files."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshops & events",
+    "consent": "I am authorized to connect this website for the company and automatically publish and update its events here.",
+    "approval": "The company profile must be published. First add its own website to the profile.",
+    "pushHelp": "We check at your selected interval. The WordPress plugin can notify us immediately when your website changes. Enter the connection URL and key generated here in the plugin.",
+    "interval": "Check automatically",
+    "everyDays": "Every {days} days",
+    "saveInterval": "Save interval",
+    "description": "Show seminars and dates from your website on this profile. Automatic syncing does not use AI."
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import CompanyCatalogManager from "@/components/companies/CompanyCatalogManager";
+import CompanyWebsiteConnection from "@/components/companies/CompanyWebsiteConnection";
 import CompanyLogo from "@/components/CompanyLogo";
 import { companyNewsHref } from "@/lib/company-news";
 import CompanyOfferEntry from "@/components/CompanyOfferEntry";
@@ -32,7 +33,7 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 
 type Company = {
   id: string; slug: string; name: string; logo_url: string | null; logo_background?: CompanyLogoBackground;
-  city: string; categories: string[]; published: boolean;
+  website?: string | null; city: string; categories: string[]; published: boolean;
   tagline: string | null; description: string | null;
   social_links: Record<string, string> | null;
 };
@@ -67,12 +68,12 @@ type TitleChangeRequest = {
   profile: { display_name: string; avatar_url: string | null; slug: string | null; role: string | null } | null;
 };
 
-type Tab = "overview" | "services" | "team" | "catalog";
+type Tab = "overview" | "services" | "team" | "catalog" | "website";
 
 // ─── Main component ────────────────────────────────────────────────────────────
 
-export default function DashboardClient({ company, permissionRole, companyOptions = [] }: {
-  company: Company;
+export default function DashboardClient({ accountId, company, permissionRole, companyOptions = [] }: {
+  accountId?: string; company: Company;
   permissionRole: "owner" | "admin" | "editor" | "member";
   companyOptions?: Array<Pick<Company, "id" | "name" | "slug" | "logo_url" | "city">>;
 }) {
@@ -80,7 +81,7 @@ export default function DashboardClient({ company, permissionRole, companyOption
 
   const searchParams = useSearchParams();
   const { leave } = useFormNavigation();
-  const [tab, setActiveTab] = useState<Tab>(() => searchParams.get("tab") === "catalog" ? "catalog" : searchParams.get("tab") === "team" ? "team" : "overview");
+  const [tab, setActiveTab] = useState<Tab>(() => searchParams.get("tab") === "website" && (permissionRole === "owner" || permissionRole === "admin") ? "website" : searchParams.get("tab") === "catalog" ? "catalog" : searchParams.get("tab") === "team" ? "team" : "overview");
   const isOwner = permissionRole === "owner";
   const canManageTeam = permissionRole === "owner" || permissionRole === "admin";
   const setTab = (next: Tab) => { leave(() => setActiveTab(next)); };
@@ -91,6 +92,7 @@ export default function DashboardClient({ company, permissionRole, companyOption
     { id: "catalog", label: uiText("CompanyCatalog.title"), icon: Package },
     { id: "services",  label: uiText("AdminReview.fields.services"),   icon: Briefcase },
     { id: "team",      label: uiText("Ui.text_5985039f106df0"),       icon: Users },
+    ...(canManageTeam ? [{id: "website" as const,label:uiText("CompanyWebsiteSync.tab"),icon:Clock}] : []),
   ];
 
   return (
@@ -161,6 +163,7 @@ export default function DashboardClient({ company, permissionRole, companyOption
         </div>
 
         <div className="p-6 lg:p-8 max-w-3xl">
+          {tab === "website" && canManageTeam && accountId && <CompanyWebsiteConnection accountId={accountId} companyId={company.id} website={company.website??""} published={company.published}/>}
           {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany} />}
           {tab === "overview"  && <OverviewTab company={company} setTab={setTab} canDelete={isOwner} canEdit={canEditCompany} />}
           {tab === "services"  && <ServicesTab companyId={company.id} canEdit={canEditCompany} />}

@@ -16595,5 +16595,15 @@
     "mediaLibrary": "Filens medier",
     "mediaLibraryHint": "Välj bilder, video eller ljud från den här filen.",
     "mediaImagesHint": "Ladda upp medier eller återanvänd filens medier. Du kan också klistra in eller dra filer."
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshoppar och evenemang",
+    "consent": "Jag har rätt att ansluta denna webbplats för företaget och automatiskt publicera och uppdatera dess evenemang här.",
+    "approval": "Företagsprofilen måste vara publicerad. Lägg först till företagets egen webbplats i profilen.",
+    "pushHelp": "Vi kontrollerar med valt intervall. WordPress-tillägget kan meddela ändringar direkt. Ange anslutningsadressen och nyckeln som skapas här i tillägget.",
+    "interval": "Kontrollera automatiskt",
+    "everyDays": "Var {days}:e dag",
+    "saveInterval": "Spara intervall",
+    "description": "Visa kurser och datum från din webbplats på profilen. Automatisk synkronisering använder inte AI."
   }
 }
