@@ -1,0 +1,9 @@
+import {NextResponse} from 'next/server';
+import {toolJSON,toolCaller,toolEnvelope,toolId,toolTransferRPC,toolLibraryTransfer} from '@/lib/workspace-tool-document-server';
+import {browserLibraryMutation} from '@/lib/workspace-browser-library-server';
+import {workingQuery,workingFailure} from '@/lib/work-team-working-api';
+import {TeamFileError} from '@/lib/work-team-file-api';
+import {teamFileUUID} from '@/lib/work-team-files';
+export const runtime='nodejs';export const dynamic='force-dynamic';export const maxDuration=60;type Context={params:Promise<{id:string}>};
+export async function GET(request:Request,{params}:Context){try{const c=await toolCaller(request);if(c instanceof NextResponse)return c;const{id}=await params;toolId(id);const q=workingQuery(request,['folder','cursor','search']),folderId=q.get('folder'),cursor=q.get('cursor'),search=q.get('search')??'';if(folderId!==null&&!teamFileUUID(folderId)||cursor!==null&&!teamFileUUID(cursor)||search.length>160)throw new TeamFileError('invalid',400);return toolJSON(c,await toolTransferRPC(c,id,'library','list',{folderId,cursor,search}));}catch(e){return workingFailure(e);}}
+export async function POST(request:Request,{params}:Context){try{const c=await toolCaller(request,true);if(c instanceof NextResponse)return c;const{id}=await params;toolId(id);const b=await toolEnvelope(request,c.userId,[['action','p']]);if(typeof b.action!=='string'||!b.p||typeof b.p!=='object'||Array.isArray(b.p)||['create_folder','template'].includes(b.action))throw new TeamFileError('invalid',400);const p=browserLibraryMutation(b.action,b.p as Record<string,unknown>);return toolJSON(c,['ticket','inspect','commit'].includes(b.action)?await toolLibraryTransfer(c,id,b.action,p):await toolTransferRPC(c,id,'library',b.action,p));}catch(e){return workingFailure(e);}}

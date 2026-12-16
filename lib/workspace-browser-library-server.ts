@@ -28,8 +28,8 @@ export function browserLibraryMutation(action:string,p:Row){
  }
  return p;
 }
-export async function browserLibraryTransfer(c:TeamFileCaller,project:string,action:string,p:Row){
- const rpc=(caller:TeamFileCaller,a:string,v:Row)=>browserLibraryRPC(caller,project,a,v);
+export async function browserLibraryTransfer(c:TeamFileCaller,project:string,action:string,p:Row,override?:(c:TeamFileCaller,a:string,p:Row)=>Promise<Row>){
+ const rpc=override??((caller:TeamFileCaller,a:string,v:Row)=>browserLibraryRPC(caller,project,a,v));
  const state=await rpc(c,'inspect_upload',{uploadId:p.uploadId});
  if(state.state==='committed')return state;
  if(!teamFileUUID(state.teamId))throw new TeamFileError();
@@ -45,8 +45,8 @@ export async function browserLibraryTransfer(c:TeamFileCaller,project:string,act
   return{};
  }});
 }
-export async function browserLibraryDownload(c:TeamFileCaller,project:string,fileId:string,selection?:{revision:number;versionId:string}){
- const rpc=(caller:TeamFileCaller,a:string,p:Row)=>browserLibraryRPC(caller,project,a,p);
+export async function browserLibraryDownload(c:TeamFileCaller,project:string,fileId:string,selection?:{revision:number;versionId:string},override?:(c:TeamFileCaller,a:string,p:Row)=>Promise<Row>){
+ const rpc=override??((caller:TeamFileCaller,a:string,p:Row)=>browserLibraryRPC(caller,project,a,p));
  const first=await rpc(c,'select',{fileId});if(!teamFileUUID(first.teamId))throw new TeamFileError();
  const value=await teamFileDownload(c,first.teamId,fileId,selection,teamDocumentMime((first.file as Row)?.mime),rpc);
  return{...value,libraryFile:first.libraryFile,documentId:first.documentId};

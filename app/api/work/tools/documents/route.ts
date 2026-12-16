@@ -1,0 +1,8 @@
+import {NextResponse} from 'next/server';
+import {toolJSON,toolCaller,toolEnvelope,toolRPC,toolOpen,workingShape} from '@/lib/workspace-tool-document-server';
+import {workingQuery,workingFailure} from '@/lib/work-team-working-api';
+import {TeamFileError} from '@/lib/work-team-file-api';
+import {teamFileUUID,teamFileKey} from '@/lib/work-team-files';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+export async function GET(request:Request){try{const c=await toolCaller(request);if(c instanceof NextResponse)return c;const q=workingQuery(request,['tool','cursor','limit']),tool=q.get('tool'),cursor=q.get('cursor'),limit=q.has('limit')?Number(q.get('limit')):50;if(!['moodboard','plans','shotmaker','continuity'].includes(tool??'')||cursor!==null&&!teamFileUUID(cursor)||!Number.isSafeInteger(limit)||limit<1||limit>50)throw new TeamFileError('invalid',400);return toolJSON(c,await toolRPC(c,'list',{tool,cursor,limit}));}catch(e){return workingFailure(e);}}
+export async function POST(request:Request){try{const c=await toolCaller(request,true);if(c instanceof NextResponse)return c;const b=await toolEnvelope(request,c.userId,[['action','p']]);if(b.action!=='create')throw new TeamFileError('invalid',400);const p=workingShape(b.p,['key','documentId','tool','title']);if(!teamFileUUID(p.documentId)||!teamFileKey(p.key)||!['moodboard','plans','shotmaker','continuity'].includes(String(p.tool))||typeof p.title!=='string'||p.title.length>80)throw new TeamFileError('invalid',400);await toolRPC(c,'create',p);return toolJSON(c,await toolOpen(c,p.documentId));}catch(e){return workingFailure(e);}}
