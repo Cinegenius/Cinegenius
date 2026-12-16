@@ -1,10 +1,7 @@
 "use client";
 
-import { useContext, useEffect, useId, useRef, useState } from "react";
-import SmartSearchPreview from "@/components/SmartSearchPreview";
+import { useRef, useState } from "react";
 import SmartSearchExamples from "@/components/SmartSearchExamples";
-import { ServerSmartContext } from "@/lib/server-smart-context";
-import { useAuth } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { Search, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -24,46 +21,16 @@ export default function HeroSearch() {
   const tabs = getLocalizedTabs(uiText);
 
   const router = useRouter();
-  const { isLoaded, userId } = useAuth();
   const [activeTab, setActiveTab] = useState("locations");
   const [query, setQuery] = useState("");
   const [city, setCity] = useState("");
-  const [memberHintOpen, setMemberHintOpen] = useState(false);
-  const smartButton = useRef<HTMLButtonElement>(null);
   const queryInput = useRef<HTMLInputElement>(null);
-  const memberHintId = useId();
-  const hint = useRef<HTMLDivElement>(null);
-  const serverSmartId = useContext(ServerSmartContext);
-  const canUseSmart = isLoaded && !!userId && serverSmartId === userId;
-  const showMemberHint = memberHintOpen && !canUseSmart;
-
-  useEffect(() => {
-    if (!showMemberHint) return;
-    const dismissOutside = (event: Event) => {
-      if (!smartButton.current?.contains(event.target as Node) && !hint.current?.contains(event.target as Node)) setMemberHintOpen(false);
-    };
-    const dismissEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMemberHintOpen(false);
-    };
-    document.addEventListener("pointerdown", dismissOutside);
-    document.addEventListener("focusin", dismissOutside);
-    document.addEventListener("keydown", dismissEscape);
-    return () => {
-      document.removeEventListener("pointerdown", dismissOutside);
-      document.removeEventListener("focusin", dismissOutside);
-      document.removeEventListener("keydown", dismissEscape);
-    };
-  }, [showMemberHint]);
 
   const tab = tabs.find((t) => t.id === activeTab)!;
   const cityParam = "cityText";
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (activeTab === "all" && !canUseSmart) {
-      setMemberHintOpen(true);
-      return;
-    }
     const params = new URLSearchParams();
     if (activeTab === "all") params.set("smart", "1");
     if (query.trim()) params.set("q", query.trim());
@@ -75,24 +42,13 @@ export default function HeroSearch() {
   return (
     <div className="w-full rounded-2xl border border-border bg-bg-primary/85 p-2 shadow-lg shadow-black/15 sm:p-3">
       <div className="relative">
-        {showMemberHint && <div ref={hint} id={memberHintId} role="status" className="motion-safe:animate-[fadeIn_150ms_ease-out] absolute top-full left-0 z-20 mt-2 max-h-[min(26rem,60dvh)] w-[min(22rem,calc(100vw-3rem))] max-w-full overflow-y-auto overscroll-contain rounded-xl border border-border bg-bg-secondary px-3 py-3 text-xs font-medium text-text-primary shadow-lg shadow-black/15">
-          {uiText(isLoaded ? "UnifiedSearch.inDevelopment" : "common.loading")}
-          {isLoaded && userId && <SmartSearchPreview />}
-        </div>}
         <div role="group" aria-label={uiText("home.heroSearchAction")} className="mb-2 flex flex-nowrap overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tabs.map((t) => (
             <button
               key={t.id}
               type="button"
-              ref={t.id === "all" ? smartButton : undefined}
               aria-pressed={activeTab === t.id}
-              aria-describedby={t.id === "all" && showMemberHint ? memberHintId : undefined}
               onClick={(event) => {
-                if (t.id === "all" && !canUseSmart) {
-                  setMemberHintOpen(open => !open);
-                  return;
-                }
-                setMemberHintOpen(false);
                 setActiveTab(t.id);
                 event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
               }}
@@ -113,7 +69,7 @@ export default function HeroSearch() {
         onSubmit={handleSearch}
         action={tab.href}
         method="get"
-        className={`flex min-h-[52px] items-center overflow-hidden rounded-xl border border-border bg-bg-secondary shadow-sm transition-colors focus-within:border-gold ${activeTab === "all" && canUseSmart ? "smart-search-input" : ""}`}
+        className={`flex min-h-[52px] items-center overflow-hidden rounded-xl border border-border bg-bg-secondary shadow-sm transition-colors focus-within:border-gold ${activeTab === "all" ? "smart-search-input" : ""}`}
       >
         {activeTab === "all" && <input type="hidden" name="smart" value="1" />}
         {/* Query */}
@@ -153,7 +109,7 @@ export default function HeroSearch() {
           className="m-1 min-h-11 min-w-11 shrink-0 flex items-center justify-center gap-1.5 rounded-lg bg-gold px-3.5 text-sm font-bold text-bg-primary transition-colors hover:bg-gold-light sm:px-4"
         >{uiText.rich("Ui.text_43abcbcce10e6d", { part1: () => (<Search size={15} className="sm:w-3.5 sm:h-3.5" />), part2: chunks => (<span className="hidden sm:inline">{chunks}</span>) })}</button>
       </form>
-      {activeTab === "all" && canUseSmart && <SmartSearchExamples onSelect={value => { setQuery(value); queryInput.current?.focus({ preventScroll: true }); }} />}
+      {activeTab === "all" && <SmartSearchExamples onSelect={value => { setQuery(value); queryInput.current?.focus({ preventScroll: true }); }} />}
     </div>
   );
 }

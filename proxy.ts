@@ -288,7 +288,7 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   const isPublicNewsletterAction = request.method === "POST" && [
     "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/setup-reminders/unsubscribe",
   ].includes(request.nextUrl.pathname);
-  const isSmartSearchRead = request.method === "POST" && request.nextUrl.pathname === "/api/search/unified";
+  const isSmartSearchRead = request.method === "POST" && ["/api/search/unified", "/api/search/interpret"].includes(request.nextUrl.pathname);
   const isPublicReportPost = request.method === "POST" && request.nextUrl.pathname === "/api/public-reports";
   const isProjectBrowseRead = request.method === "POST" && request.nextUrl.pathname === "/api/projects/browse";
   const isPublicTranslationRead = request.method === "POST" && request.nextUrl.pathname === "/api/content-translations";
@@ -343,15 +343,9 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     // Public display only: the handler re-reads canonical public sources, never
     // client text. Exact POST, origin/flood checks and generation budgets remain.
   } else if (isSmartSearchRead) {
-    // Smart search is members-only, including saved/shared result plans.
-    try {
-      const { userId } = await auth();
-      if (!userId) return genieAuthFailure(401);
-      await auth.protect();
-    } catch {
-      return genieAuthFailure(503);
-    }
-    // The handler rechecks membership before quotas, body parsing and database work.
+    // Exact public Smart POSTs: handlers re-read optional authentication,
+    // validate bounded input and enforce durable read/AI limits. Other search
+    // mutations and private Genie endpoints retain authentication below.
   } else if (isApi && !isPublicApiGet(request)) {
     // Private fetch endpoints must not follow Clerk's hosted sign-in redirect
     // after logout/session expiry. Keep the existing authenticated-session

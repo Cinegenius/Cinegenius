@@ -2,10 +2,8 @@
 
 import NativeSmartLanding from "@/components/app/NativeSmartLanding";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
-import SmartSearchPreview from "@/components/SmartSearchPreview";
-import { ServerSmartContext } from "@/lib/server-smart-context";
 import { useAuth } from "@clerk/nextjs";
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -34,23 +32,23 @@ export default function UnifiedSearchResults() {
   const t = useTranslations("UnifiedSearch");
   const common = useTranslations("common");
   const { userId, isLoaded } = useAuth();
-  const serverSmartId = useContext(ServerSmartContext);
   const nativeAppearance = useNativeAppAppearance();
   const entryParams = useSearchParams();
-  const [deniedUserId, setDeniedUserId] = useState<string | null>(null);
-  const denyAccess = useCallback(() => setDeniedUserId(userId ?? null), [userId]);
-  if (nativeAppearance && !entryParams.has("plan") && !entryParams.get("q")?.trim() && !entryParams.has("context")) {
+  const accountScope = userId ?? "guest";
+  const [deniedScope, setDeniedScope] = useState<string | null>(null);
+  const denyAccess = useCallback(() => setDeniedScope(accountScope), [accountScope]);
+  if (nativeAppearance && userId && !entryParams.has("plan") && !entryParams.get("q")?.trim() && !entryParams.has("context")) {
     return <NativeSmartLanding key={userId ?? "guest"} accountId={userId ?? null} loaded={isLoaded}
-      allowed={!!isLoaded && !!userId && serverSmartId === userId && deniedUserId !== userId} onUnavailable={denyAccess} />;
+      allowed={!!isLoaded && deniedScope !== accountScope} onUnavailable={denyAccess} />;
   }
-  if (!isLoaded || !userId || serverSmartId !== userId || deniedUserId === userId) {
+  if (!isLoaded || deniedScope === accountScope) {
     return <main className="min-h-screen pt-16 pb-28 xl:pb-12"><div className="site-container py-7 sm:py-10">
       <h1 className="font-serif text-3xl text-text-primary sm:text-4xl">{t("title")}</h1>
-      <p role="status" className="mt-3 text-sm text-text-secondary">{isLoaded ? t("inDevelopment") : common("loading")}</p>
-      {isLoaded && userId && <SmartSearchPreview />}
+      <p role="status" className="mt-3 text-sm text-text-secondary">{isLoaded ? t("error") : common("loading")}</p>
+      {isLoaded && <button type="button" className="min-h-11 text-gold" onClick={() => setDeniedScope(null)}>{t("retry")}</button>}
     </div></main>;
   }
-  return <AccessibleUnifiedSearchResults key={userId} onUnavailable={denyAccess} />;
+  return <AccessibleUnifiedSearchResults key={accountScope} onUnavailable={denyAccess} />;
 }
 
 function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () => void }) {
@@ -110,7 +108,6 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
         setInput(requestText || summary || "");
       }
       if (!isLoaded) { setLoading(false); return; }
-      if (!userId) { updateClarification(null); setError(SEARCH_ERROR.unauthorized); setLoading(false); return; }
       if (!encodedPlan && !requestText.trim()) { setLoading(false); return; }
       if (encodedPlan && !decoded) { setError(SEARCH_ERROR.invalid); setLoading(false); return; }
       // Locale changes translate the controls without losing the answer draft or
@@ -133,7 +130,7 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
             return;
           }
           interpretationAttempt.current = { text: requestText, retry };
-          const response = await fetch("/api/genie", { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(35_000)]),
+          const response = await fetch("/api/search/interpret", { method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(35_000)]),
             body: JSON.stringify({ area: "general", locale, messages: [{ role: "user", content: requestText }] }) });
           const data = await response.json();
           if (response.status === 401 || (response.status === 403 && data.error === "in_development")) { if (!controller.signal.aborted) onUnavailable(); return; }
@@ -157,7 +154,7 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
       <div className="site-container py-4 sm:py-5">
         <div className="flex items-center justify-between gap-3"><h1 className="font-serif text-3xl text-text-primary sm:text-4xl">{t("tab")}</h1>
           {/* The editor stays outside the locale/result-scoped explorer so unfinished edits survive refreshes. */}
-          {editablePlan && isLoaded && userId && error !== SEARCH_ERROR.unauthorized && <SmartSearchWishes key={dialogueScope} plan={editablePlan} onUnauthorized={onUnavailable} compact />}
+          {editablePlan && isLoaded && error !== SEARCH_ERROR.unauthorized && <SmartSearchWishes key={dialogueScope} plan={editablePlan} onUnauthorized={onUnavailable} compact />}
         </div>
         {!plan && <p className="mt-2 text-sm text-text-secondary">{t("intro")}</p>}
         <form className="smart-search-input mt-4 flex min-h-[52px] items-center gap-2 rounded-xl border p-1" onSubmit={event => {
@@ -175,7 +172,7 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
         <div aria-live="polite" className={`${loading ? "mt-3" : ""} text-sm text-text-secondary`}>
           {loading && <p className="flex items-center gap-2"><Loader2 size={18} className="animate-spin text-gold" />{plan ? t("loading") : t("understanding")}</p>}
         </div>
-        {clarification?.scope === dialogueScope && clarification.retry === retry && !error && userId && <SmartSearchClarification key={`${dialogueScope}:${retry}`}
+        {clarification?.scope === dialogueScope && clarification.retry === retry && !error && <SmartSearchClarification key={`${dialogueScope}:${retry}`}
           question={clarification.question} requestText={requestText} onUnauthorized={onUnavailable} />}
         {resultScope === scope && error && <div role="alert" className="mt-3 text-sm text-text-secondary"><p>{errorText}</p>
           {error === "unauthorized" ? <Link className="inline-flex min-h-11 items-center text-gold" href={`/sign-in?redirect_url=${encodeURIComponent(returnTo)}`}>{genie("signIn")}</Link>
@@ -184,7 +181,7 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
       </div>
     </div>
     {resultScope === scope && !loading && !error && <div className="site-container pb-5">
-      {plan && userId && (nativeAppearance
+      {plan && (nativeAppearance && userId
         ? <NativeControlledSearchExplorer key={scope} plan={plan} initialGroups={groups} initialMapGroups={mapGroups} onUnavailable={onUnavailable} />
         : <SmartSearchExplorer key={scope} plan={plan} initialGroups={groups} initialMapGroups={mapGroups} onUnavailable={onUnavailable} />)}
     </div>}
