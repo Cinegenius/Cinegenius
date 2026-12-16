@@ -16605,5 +16605,14 @@
     "everyDays": "Co {days} dni",
     "saveInterval": "Zapisz częstotliwość",
     "description": "Pokaż szkolenia i terminy ze swojej strony na tym profilu. Automatyczna synchronizacja nie używa AI."
+  },
+  "HomeCommunityNote": {
+    "eyebrow": "OD NAS. Z WAMI.",
+    "title": "Dziękujemy, że jesteście z nami.",
+    "thanks": "Dziękujemy za tak liczne rejestracje i Wasze wsparcie!",
+    "story": "Jako młody startup z niewielkim budżetem korzystamy również z AI przy tworzeniu naszej strony i treści. Wspólnie z Wami chcemy rozwijać CineGenius i naszą obecność w mediach społecznościowych.",
+    "invitation": "Przesyłajcie pomysły, opinie lub własne zdjęcia i filmy. Wasze materiały udostępnimy po uzgodnieniu z Wami i z podaniem Waszego imienia i nazwiska.",
+    "signature": "Markus & Mathias",
+    "action": "Współtwórz z nami"
   }
 }

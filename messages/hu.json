@@ -16605,5 +16605,14 @@
     "everyDays": "{days} naponta",
     "saveInterval": "Időköz mentése",
     "description": "Jelenítsd meg weboldalad képzéseit és időpontjait ezen a profilon. Az automatikus szinkronizálás nem használ MI-t."
+  },
+  "HomeCommunityNote": {
+    "eyebrow": "TŐLÜNK. VELETEK.",
+    "title": "Köszönjük, hogy velünk vagytok.",
+    "thanks": "Köszönjük a sok regisztrációt és a támogatásotokat!",
+    "story": "Kis költségvetésű, fiatal startupként a weboldalunkhoz és tartalmainkhoz mesterséges intelligenciát is használunk. Veletek együtt szeretnénk továbbfejleszteni a CineGeniust és közösségimédia-jelenlétünket.",
+    "invitation": "Küldjétek el ötleteiteket, visszajelzéseiteket vagy saját fotóitokat és videóitokat. Hozzájárulásotokat előzetes egyeztetés után, nevetek feltüntetésével mutatjuk be.",
+    "signature": "Markus & Mathias",
+    "action": "Csatlakozom"
   }
 }

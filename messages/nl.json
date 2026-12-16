@@ -16605,5 +16605,14 @@
     "everyDays": "Elke {days} dagen",
     "saveInterval": "Interval opslaan",
     "description": "Toon cursussen en data van je website op dit profiel. Automatische synchronisatie gebruikt geen AI."
+  },
+  "HomeCommunityNote": {
+    "eyebrow": "VAN ONS. MET JULLIE.",
+    "title": "Bedankt dat jullie erbij zijn.",
+    "thanks": "Bedankt voor de vele aanmeldingen en jullie steun!",
+    "story": "Als jonge startup met een klein budget gebruiken we ook AI voor onze website en inhoud. Samen met jullie willen we CineGenius en onze aanwezigheid op sociale media verder ontwikkelen.",
+    "invitation": "Stuur ons jullie ideeën, feedback of eigen foto’s en video’s. We delen jullie bijdragen in overleg en met naamsvermelding.",
+    "signature": "Markus & Mathias",
+    "action": "Denk mee"
   }
 }

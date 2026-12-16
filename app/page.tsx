@@ -1,3 +1,4 @@
+import HomeCommunityNote from "@/components/HomeCommunityNote";
 import HomeApps from '@/components/apps/HomeApps';
 import HomeMap from '@/components/HomeMap';
 import HomeDiscovery from '@/components/HomeDiscovery';
@@ -306,6 +307,7 @@ export default async function HomePage() {
           <HeroSearch />
         </div>
         <HomeDiscovery />
+        <HomeCommunityNote />
         <HomeMap />
       </div>
     </section>

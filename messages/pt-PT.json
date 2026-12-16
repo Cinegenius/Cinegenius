@@ -16605,5 +16605,14 @@
     "everyDays": "A cada {days} dias",
     "saveInterval": "Guardar frequência",
     "description": "Mostra os seminários e datas do teu site neste perfil. A sincronização automática não usa IA."
+  },
+  "HomeCommunityNote": {
+    "eyebrow": "DE NÓS. CONVOSCO.",
+    "title": "Obrigado por fazerem parte.",
+    "thanks": "Obrigado pelas inúmeras inscrições e pelo vosso apoio!",
+    "story": "Como startup jovem com um orçamento reduzido, também usamos IA no nosso site e nos nossos conteúdos. Juntamente convosco, queremos continuar a desenvolver o CineGenius e a nossa presença nas redes sociais.",
+    "invitation": "Enviem-nos ideias, opiniões ou fotografias e vídeos vossos. Partilharemos os vossos contributos mediante acordo e com indicação do vosso nome.",
+    "signature": "Markus & Mathias",
+    "action": "Participar"
   }
 }

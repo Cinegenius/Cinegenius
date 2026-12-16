@@ -16605,5 +16605,14 @@
     "everyDays": "Every {days} days",
     "saveInterval": "Save interval",
     "description": "Show seminars and dates from your website on this profile. Automatic syncing does not use AI."
+  },
+  "HomeCommunityNote": {
+    "eyebrow": "FROM US. WITH YOU.",
+    "title": "Thanks for being part of it.",
+    "thanks": "Thank you for all your sign-ups and your support!",
+    "story": "As a young startup with a small budget, we also use AI for our website and content. Together with you, we want to keep improving CineGenius and our social media presence.",
+    "invitation": "Send us your ideas, feedback, or your own photos and videos. We’ll share your contributions with your agreement and credit you by name.",
+    "signature": "Markus & Mathias",
+    "action": "Get involved"
   }
 }

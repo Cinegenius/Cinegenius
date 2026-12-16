@@ -1,3 +1,9 @@
+## Community-Hinweis auf der Startseite · 16. Dezember 2026 · vorbereitet
+
+Freigegebene Collage umgesetzt: dezente Lime-Tönung, Dank, Hinweis zur KI-Nutzung und Einladung für Ideen, Fotos und Videos direkt über der Weltkarte. Der gesamte Text ist sichtbar; „Mitgestalten“ öffnet eine E-Mail an hello@cinegenius.co. Statische Serverausgabe in 17 Sprachen, keine neuen API-Aufrufe oder automatischen Nachrichten.
+
+20 isolierte Chromium-Konfigurationen sowie Sprach-, Design- und Lintprüfung bestanden. Vollständiger lokaler Next-/TypeScript-Bau bestanden. Veröffentlichung steht noch aus; Markus hat den Livegang ausdrücklich beauftragt. [Prüfstand und Grenzen](docs/test-reports/home-community-note-2026-12-16.md).
+
 ## Firmenwebsite: Workshops und Termine · 16. Dezember 2026 · veröffentlicht
 
 Nach Markus’ ausdrücklichem Auftrag als Runtime `a04748e9` / Deployment `dpl_5BsYvwCZBUihq7QVD3Jj6v8th1RA` am 16. Dezember um 13:09:37 UTC veröffentlicht. Firmeninhaber und angenommene Firmenadmins können ihre Seminar-/Terminseite im Dashboard unter „Workshops & Termine“ nach Vorschau und ausdrücklicher Bestätigung verbinden. Wahlweise 3/7/14/28 Tage, manuelles Aktualisieren, Pause/Entfernen und WordPress-Änderungsmeldung; keine KI beim Abruf. Anzeige im Firmenprofil, keine automatische Organisation/Newsfreigabe oder Aktivierung vorhandener Links. Work und öffentliches Smart erhalten.

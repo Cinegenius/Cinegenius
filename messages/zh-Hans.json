@@ -16605,5 +16605,14 @@
     "everyDays": "每 {days} 天",
     "saveInterval": "保存间隔",
     "description": "在此资料中展示您网站上的课程和日期。自动同步无需使用 AI。"
+  },
+  "HomeCommunityNote": {
+    "eyebrow": "由我们发起，与你们共创。",
+    "title": "感谢有你们。",
+    "thanks": "感谢大家踊跃注册和支持！",
+    "story": "作为一家预算有限的初创公司，我们也使用 AI 制作网站和内容。我们希望与你们一起完善 CineGenius，以及我们在社交媒体上的呈现。",
+    "invitation": "欢迎分享你们的想法、反馈或自己拍摄的照片和视频。我们会事先与你们商定展示方式，并注明你们的姓名。",
+    "signature": "Markus & Mathias",
+    "action": "参与共创"
   }
 }
