@@ -2,7 +2,7 @@
 
 ## Auftrag und Stand
 
-Markus beauftragt bis zu zwei freiwillige Links in allen Profilarten, ausdrücklich auch bei Marktplatzanbietern, und die Veröffentlichung. Implementiert und lokal geprüft; Veröffentlichung und gehostete Migration noch ausstehend.
+Markus beauftragt bis zu zwei freiwillige Links in allen Profilarten, ausdrücklich auch bei Marktplatzanbietern, und die Veröffentlichung. Veröffentlicht als Runtime `5bfbc4e7`, Deployment `dpl_D5BkD6x1w2uUnkWXNyWFKLfkhArU`, am 16. Dezember um 08:43:47 UTC. Migration angewandt und unabhängig nachgelesen.
 
 ## Vertrag
 
@@ -25,3 +25,13 @@ Erster Bau stoppte an der Sprachprüfung; erzeugte Client-Auslassungen und lokal
 PostHog verweigert Fehlerberichte wegen fehlendem error_tracking:read; keine zusätzliche Erfassung. Täglicher Prüfagent aus. Native Quellen/Installation, physische Safari-/Chrome-/App-Bedienung und angemeldete Kundenschreibvorgänge bleiben separat. Kein Kundenimport, keine Kundenmail, keine Tarif-/Rechte-/Geheimnisänderung. APP-Vertrag in beiden Produktinventaren dokumentiert; keine neue Chatnachricht ohne passende ausdrückliche Versandfreigabe.
 
 Privater Belegordner: /srv/cinegenius/handoffs/20261216-profile-links/.
+
+## Produktionsabschluss
+
+Sauberes main==origin/main, korrekte Projektidentität und regulärer deploy:production. Vollständiger gehosteter Next-/TypeScript-Bau Exit 0/212,994 Sekunden, 4085 Eingaben unverändert. Bestehende Startseiten-Empfehlungswarnung während Prerendering erhalten. Beide .co-Aliase READY auf dem geprüften Commit; .de nur Provider-Metadatum. Alle 44 Umgebungsmetadaten unverändert.
+
+Migration mit aktuellen Funktionshashes, Tabellen-/Rechte-/Zeilenvergleich und erwarteten Fingerprints atomar angewandt. Separater Readback bestätigt vier Spalten, aktive Bereinigung und deaktivierten endgültigen Abschluss. Vorherige Restorebindungsdateien gesichert; ausschließlich geprüfte Datenbank-/Teamfingerprints, Nachweis und erforderliche Nachmigration ergänzt. Vier vorhandene Operatorsourcehashes und Geheimnis-/Ledgerkonfiguration erhalten, kein Restore/Replay.
+
+26 öffentliche HTTP-Prüfungen und vier tatsächliche Chromium-Konfigurationen auf beiden .co-Einstiegen bei 320/1440px bestanden, je bestehende Firma/Organisation. Korrekte alte Websiteziele, externe sichere Verknüpfung, 44px Bedienzonen, kein horizontaler Überlauf, keine Seiten-/Konsolenfehler und keine API-Schreibanfragen. Zwei neue Links wurden lokal mit wirklicher SQL-/API-Speicherung geprüft; keine Kundendaten für einen echten Produktionsschreibtest geändert. Physische Geräte und angemeldete Bedienung bleiben separat.
+
+Vercel-Fehlernachlese 08:43:47–08:44:21.919 UTC: null Einträge. Dieses kurze Fenster ist kein dauerhafter Erfolgsbeweis; PostHog bleibt mangels Leserecht unbeobachtet. Abschlussbeleg: /srv/cinegenius/handoffs/20261216-profile-links/receipt.safe.json.
