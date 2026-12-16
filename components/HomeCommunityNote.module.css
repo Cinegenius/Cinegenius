@@ -39,10 +39,14 @@
 .action:hover { background: #b7db3e26; border-color: #b6da40; }
 .action:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
 @media (max-width: 767px) {
-  .note { grid-template-columns: 1fr; gap: 17px; padding: 21px 19px; }
-  .title { max-width: 300px; margin-bottom: 13px; font-size: 27px; }
-  .paragraph { margin-bottom: 11px; font-size: 13px; }
-  .signature { margin-top: 14px; }
-  .action { min-height: 45px; padding: 12px 15px; font-size: 13px; }
-  .eyebrow { font-size: 9px; }
+  .note { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; padding: 15px; }
+  .copy { display: contents; }
+  .copy > :not(.signature) { grid-column: 1 / -1; }
+  .title { margin-bottom: 8px; font-size: 21px; font-weight: 600; line-height: 1.2; }
+  .paragraph { margin-bottom: 7px; font-size: 13px; line-height: 1.5; }
+  .signature { align-self: center; margin: 0; font-size: 11px; }
+  .action { justify-self: end; min-height: 44px; padding: 6px 0; gap: 6px; border: 0; border-radius: 3px; background: transparent; font-size: 13px; font-weight: 500; }
+  .action:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+  .action svg { width: 16px; height: 16px; }
+  .eyebrow { margin-bottom: 6px; font-size: 9px; }
 }
