@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Camera, ArrowRight } from "lucide-react";
 import { auth } from "@clerk/nextjs/server";
@@ -28,9 +27,9 @@ export default async function PhotoPage({ searchParams }: { searchParams: Promis
   const profileParam = typeof params.profile_id === "string" ? params.profile_id : "";
   const imageParam = typeof params.image_url === "string" ? params.image_url : "";
   const resumeLike = params.action === "like";
-  const page = Math.max(1, Number.parseInt(typeof params.page === "string" ? params.page : "1", 10) || 1);
   const { userId } = await auth();
-  const { photos: gridItems, total } = await getCommunityMedia({ page, viewerId: userId });
+  // Discovery is a single bounded selection, including visits through old page links.
+  const { photos: gridItems } = await getCommunityMedia({ page: 1, limit: 48, viewerId: userId, includeTotal: false });
   // Reuse only this request's freshly permission-checked grid, never a stored
   // preview. A deep link outside the current page still needs its own lookup.
   const selectedInGrid = profileParam && imageParam ? gridItems.find(photo =>
@@ -39,7 +38,7 @@ export default async function PhotoPage({ searchParams }: { searchParams: Promis
     ? selectedInGrid ?? (await getCommunityMedia({ ownerId: profileParam.startsWith("media:") ? undefined : profileParam, imageUrl: imageParam, limit: 1, viewerId: userId, includeTotal: false })).photos[0] ?? null : null;
   return (
     <div className="relative min-h-screen bg-bg-primary">
-      <div className="relative z-10">
+      <div className="relative z-10 pb-24">
         <section className="site-container pb-8 pt-32 sm:pb-10 sm:pt-36">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/5 px-3 py-1.5 text-xs font-semibold text-gold">{uiText.rich("Ui.text_9daae6775df589", { part1: () => (<Camera size={11} />) })}</div>
           <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:gap-6">
@@ -52,7 +51,6 @@ export default async function PhotoPage({ searchParams }: { searchParams: Promis
         </section>
         {imageParam && !selectedWithLikes && <p role="status" className="site-container mb-6 text-sm text-text-muted">{uiText("Ui.text_c115f0a7e58370")}</p>}
         <PhotoGallery items={gridItems} selectedPhoto={selectedWithLikes} resumeLike={resumeLike} />
-        <nav aria-label={uiText("Ui.text_6642485ca65572")} className="site-container flex items-center justify-between gap-3 pb-24 text-sm text-gold">{uiText.rich("Ui.text_366656bc16effa", { value1: () => (page > 1 ? <Link href={`/photo?page=${page - 1}`} className="min-h-11 p-3">{uiText("setup.copy99")}</Link> : <span />), value3: () => (page), value4: () => (total), part2: chunks => (<span className="text-text-muted">{chunks}</span>), value5: () => (page * 48 < total ? <Link href={`/photo?page=${page + 1}`} className="min-h-11 p-3">{uiText("Ui.text_e8ed3a778cde39")}</Link> : <span />) })}</nav>
       </div>
     </div>
   );

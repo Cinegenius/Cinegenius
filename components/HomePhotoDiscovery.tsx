@@ -278,7 +278,7 @@ export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: Di
           {!isRatedSelection && <p className="mt-1 text-xs text-text-muted">{uiText("Ui.text_9ea95e425aef59")}</p>}
         </div>
         <div className="flex max-w-full items-center gap-2">
-          <Link prefetch={false} href="/photo" onClick={remember} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-gold hover:text-gold-light">{uiText("MediaGallery.all")}<ArrowRight size={14} /></Link>
+          <Link prefetch={false} href="/photo" onClick={remember} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-gold hover:text-gold-light">{uiText("MediaGallery.gallery")}<ArrowRight size={14} /></Link>
           {photos.length > 1 && <>
             <button type="button" onClick={() => move(-1)} disabled={edges.first} aria-label={uiText("MediaGallery.previous")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronLeft size={18} /></button>
             <button type="button" onClick={() => move(1)} disabled={edges.last} aria-label={uiText("MediaGallery.next")} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border text-text-muted hover:border-gold disabled:opacity-35"><ChevronRight size={18} /></button>
