@@ -16500,5 +16500,15 @@
     "invalid": "Introduce direcciones web válidas y distintas (máximo dos).",
     "number": "Enlace {number}",
     "example": "Web, portafolio, reservas …"
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Talleres y eventos",
+    "consent": "Tengo autorización para conectar esta web en nombre de la empresa y publicar y actualizar sus eventos aquí automáticamente.",
+    "approval": "El perfil de empresa debe estar publicado. Añade primero su propia web al perfil.",
+    "pushHelp": "Comprobamos los cambios con la frecuencia elegida. El plugin de WordPress puede avisarnos inmediatamente. Introduce en el plugin la dirección de conexión y la clave generadas aquí.",
+    "interval": "Comprobar automáticamente",
+    "everyDays": "Cada {days} días",
+    "saveInterval": "Guardar frecuencia",
+    "description": "Muestra los seminarios y fechas de tu web en este perfil. La sincronización automática no utiliza IA."
   }
 }

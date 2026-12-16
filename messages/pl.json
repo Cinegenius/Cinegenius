@@ -16500,5 +16500,15 @@
     "invalid": "Podaj poprawne, różne adresy internetowe (maksymalnie dwa).",
     "number": "Link {number}",
     "example": "Strona, portfolio, rezerwacje …"
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Warsztaty i wydarzenia",
+    "consent": "Mam uprawnienia do połączenia tej witryny w imieniu firmy oraz automatycznego publikowania i aktualizowania tutaj jej wydarzeń.",
+    "approval": "Profil firmy musi być opublikowany. Najpierw dodaj do niego własną witrynę firmy.",
+    "pushHelp": "Sprawdzamy w wybranych odstępach. Wtyczka WordPress może natychmiast zgłaszać zmiany. Wpisz we wtyczce wygenerowany tutaj adres połączenia i klucz.",
+    "interval": "Sprawdzaj automatycznie",
+    "everyDays": "Co {days} dni",
+    "saveInterval": "Zapisz częstotliwość",
+    "description": "Pokaż szkolenia i terminy ze swojej strony na tym profilu. Automatyczna synchronizacja nie używa AI."
   }
 }

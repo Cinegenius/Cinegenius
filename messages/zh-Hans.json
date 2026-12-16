@@ -16500,5 +16500,15 @@
     "invalid": "请输入有效且不同的网址（最多两个）。",
     "number": "链接 {number}",
     "example": "网站、作品集、预订…"
+  },
+  "CompanyWebsiteSync": {
+    "tab": "工作坊与活动",
+    "consent": "我有权为公司连接此网站，并在此自动发布和更新其活动。",
+    "approval": "公司资料必须已发布。请先在资料中添加公司自己的网站。",
+    "pushHelp": "我们按所选间隔检查。WordPress 插件可在网站更新后立即通知我们。请在插件中输入此处生成的连接地址和密钥。",
+    "interval": "自动检查",
+    "everyDays": "每 {days} 天",
+    "saveInterval": "保存间隔",
+    "description": "在此资料中展示您网站上的课程和日期。自动同步无需使用 AI。"
   }
 }

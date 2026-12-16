@@ -16500,5 +16500,15 @@
     "invalid": "Bitte gültige, unterschiedliche Webadressen eingeben (höchstens zwei).",
     "number": "Link {number}",
     "example": "Website, Portfolio, Buchung …"
+  },
+  "CompanyWebsiteSync": {
+    "tab": "Workshops & Termine",
+    "consent": "Ich darf diese Website für die Firma verbinden und ihre Termine hier automatisch veröffentlichen und aktualisieren.",
+    "approval": "Das Firmenprofil muss veröffentlicht sein. Hinterlege dort zuerst die eigene Website.",
+    "pushHelp": "Wir prüfen im gewählten Abstand. Mit dem WordPress-Plugin kann deine Website Änderungen sofort melden. Hinterlege dafür die hier erzeugte Verbindungsadresse und den Schlüssel im Plugin.",
+    "interval": "Automatisch prüfen",
+    "everyDays": "Alle {days} Tage",
+    "saveInterval": "Abstand speichern",
+    "description": "Übernimm Seminare und Termine von deiner Website in dieses Profil. Der automatische Abgleich benötigt keine KI."
   }
 }

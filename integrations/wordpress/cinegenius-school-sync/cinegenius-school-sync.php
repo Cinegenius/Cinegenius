@@ -25,7 +25,8 @@ function cg_school_options($value) {
  $url = is_array($value) && isset($value['url']) && is_string($value['url']) ? esc_url_raw(trim($value['url'])) : '';
  $parts = wp_parse_url($url);
  $query = array(); parse_str(isset($parts['query']) ? $parts['query'] : '', $query);
- if (empty($parts) || ($parts['scheme'] ?? '') !== 'https' || ($parts['host'] ?? '') !== 'www.cinegenius.co' || ($parts['path'] ?? '') !== '/api/webhooks/school-website' || isset($parts['user']) || isset($parts['pass']) || isset($parts['port']) || isset($parts['fragment']) || count($query) !== 1 || !is_string($query['organizationId'] ?? null) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i', $query['organizationId'] ?? '')) {
+ $owner_id = $query['organizationId'] ?? $query['companyId'] ?? null;
+ if (empty($parts) || ($parts['scheme'] ?? '') !== 'https' || ($parts['host'] ?? '') !== 'www.cinegenius.co' || ($parts['path'] ?? '') !== '/api/webhooks/school-website' || isset($parts['user']) || isset($parts['pass']) || isset($parts['port']) || isset($parts['fragment']) || count($query) !== 1 || !is_string($owner_id) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i', $owner_id ?? '')) {
   add_settings_error('cg_school_sync', 'url', cg_school_text('invalid')); return $old;
  }
  $token = is_array($value) && isset($value['token']) && is_string($value['token']) ? trim($value['token']) : '';
