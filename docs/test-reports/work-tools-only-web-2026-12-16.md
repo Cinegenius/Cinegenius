@@ -1,0 +1,38 @@
+# Work: Werkzeuge und Zusammenarbeit pro Datei · 16. Dezember 2026
+
+Status: **VORBEREITET, nicht veröffentlicht**. Diese Arbeit setzt Markus’ Auftrag „dann bauen“ um. Native40, bisher veröffentlichte Website, alte Projekte und gespeicherte Originale bleiben erhalten. Es gab keine gehostete Migration, Veröffentlichung, echte Einladung, Apple-Verteilung oder Geräteinstallation.
+
+## Verhalten
+
+Der normale Einstieg /work bietet Moodboard, Grundriss, Shotmaker und Continuity. Jedes Werkzeug besitzt eine gemeinsame Dateiliste mit eigenen und freigegebenen Dateien sowie annehmbaren/ablehnbaren Einladungen. Neu öffnet für die drei Browsereditoren unmittelbar eine Datei. Continuity benennt die bestehende native Bearbeitung ausdrücklich; es gibt keinen erfundenen Browsereditor.
+
+Projekt-, Team-, Aufgaben-, Kalender- und Quellenverwaltung werden in diesem reduzierten Modus weder gerendert noch über ihre alten Indexleser nachgeladen. Explizite alte Projektrouten bleiben an ihren bisherigen Zugang gebunden. Native40 ohne neue Präsentationsfähigkeit erhält weiterhin seinen bisherigen Reader.
+
+Die zusätzliche, geschlossene Fähigkeit __cgNativeWorkPresentation besitzt exakt version, surface und tool. Sie verändert weder die sieben bisherigen Reader-Bindungsfelder noch die separate zweifeldrige Werkzeug-Capability. Native41 mit festem Werkzeug zeigt keinen zweiten Werkzeugstarter; URL-Versuche auf ein anderes Werkzeug werden abgewiesen. Die Fähigkeit ist Darstellung, keine Berechtigung.
+
+Zusammenarbeit gehört genau einer kanonischen Datei. Nur vorhandene, aktuell verfügbare CineGenius-Konten mit erlaubter Sichtbarkeit werden angeboten. Zugriff beginnt erst nach Annahme. Rollen sind Ansehen und Bearbeiten; Eigentum wird nicht still übertragen. Mitgliederfehler mit 401/403/404 verdecken die Oberfläche, behalten aber den lokalen Editorentwurf. Eigentümerlöschung mit geteilten Dateien bleibt im bestehenden needs_review-Verfahren; keine Beförderung oder vollständige Anbieter-/Sicherungslöschung wird behauptet.
+
+## Erhaltene Daten- und Editorverträge
+
+Der private Client hält interne Speicherbindungen und opaque Receipts; die Oberfläche erhält keine Projekt-/Teamzuordnung als Einladungsvollmacht. Bestehende private Uploads, Prüfsummen, Originalbytes, Versionen und CAS-Prüfungen werden wiederverwendet. Der bestätigte Dateititel wird aus dem tatsächlich geprüften Inhalt synchronisiert.
+
+Moodboard-Medien werden in diesem Modus als Dateimedien bezeichnet und sind auf dieses Dokument beschränkt. Der vorhandene Projektmodus behält seine bisherigen Bezeichnungen. Die portablen Grundriss-/Shotmaker-Editoren halten bei unbekanntem Speicherergebnis einen festen Snapshot, sperren Änderungen und bestätigen beim Wiederholen genau dieselben Bytes. Ein verlorener abschließender Metadatenabruf legt keine zusätzliche Version an.
+
+## Gebundene Prüfung
+
+- 10 Client-/Routenfälle bestanden: geschlossene Darstellung, alte Reader-/Linkauswahl, alle drei echten Browsercodecs mit lokaler SQL/API, registrierte Mitglieder, Annahme/Widerruf, fremde Datei verweigert und Metadaten-ACK-Wiederholung ohne zweite Version.
+- 31 tatsächliche Chromium-/React-/SQL-Prüfeinträge bestanden: direkte Anlage/Speicherung/Einladung in drei Editoren; Suchabbruch während verzögerter Antwort; Entwurfserhalt bei Rechteverlust und Native Cover/Resume; genau ein sichtbarer Entwurfsschutz mit Dialog-/Fokuswiederherstellung; vier Mitglieder-/Dateilisten-Konfigurationen und alle 17 Sprachen bei 320px.
+- Zwei zusätzliche Prüfungen der vorhandenen portablen Editoren bestanden mit synthetischem Speicherfehler: Eingaben/Undo/Export gesperrt, Wiederholung bytegleich. Dies ist keine echte Server-Speicherung.
+- Fokussierte TypeScript-Prüfung der drei neuen Client-/Routen-/Darstellungsmodule bestanden. Der erste eigenständige Gesamt-Typvorlauf wurde bei parallel laufender fremder Typprüfung vom Betriebssystem mit 137 beendet; er ist ausdrücklich kein bestandener Bau.
+- Sprach-/Literalprüfung, ESLint und Designprüfung werden am eingefrorenen Integrationsstand gebunden. Der vollständige gemeinsame Next-/TypeScript-Bau folgt erst nach Quellenfreeze.
+- Backend b8b60d73 wurde nach unabhängiger Prüfung seiner 17 Quellhashes als a2a4c57d integriert. Backend nennt 19 fokussierte und 74 verschiedene angrenzende erfolgreiche Fälle; diese Zahlen werden nicht zu den überlappenden UI-Gruppen addiert. Vertrag: [Dateizusammenarbeit](../tools-document-collaboration-20261216.md).
+
+Die ersten Clientvorläufe bewahrten eine fehlende Fixture-Migration, einen alten synthetischen Nicht-Clerk-Datensatz und die anschließend behobene Backend-Grenze als negative Belege. Browservorläufe trafen zu früh auf die Überschrift beziehungsweise einen verdeckten, bewusst behaltenen Fehlertext; ausschließlich Prüferwartungen wurden dafür präzisiert.
+
+## Sprachen und Belege
+
+WorkTools enthält 56 Schlüssel in allen 17 bestehenden Katalogen. Zusätzlich wurden 36 neue NativeRoomScanner-Schlüssel kanonisch ergänzt: neun gebündelte Sprachwerte exakt aus dem eingefrorenen nativen Delta übernommen, acht weitere Sprachen übersetzt. Bestehende Katalogwerte bleiben erhalten.
+
+Belege: /srv/cinegenius/handoffs/20261216-tools-document-workspace/web/. Die echten Browserbilder liegen unter browser/tools-{320,1280}.png, browser/moodboard-list-{web,native}-{320,1280}.png und browser/members-{web,native}-{320,1280}.png. Chromium nutzt den dunklen Hintergrund seiner transparenten Zeichenfläche; dies ist kein Nachweis der wirklichen nativen Hostdarstellung.
+
+Clerk-Anmeldung, Storage und Rahmenrouter sind im lokalen Prüfaufbau synthetisch. Geprüft wurden echte React-Editoren, HTTP-Handler und lokale SQL. Kein tatsächliches Livekonto, Safari/WKWebView, physisches iPhone, Postfacheingang oder öffentlicher App-Store-Stand wurde abgenommen.

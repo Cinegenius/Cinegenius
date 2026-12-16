@@ -18,6 +18,13 @@ Regulärer vollständiger gehosteter Bau Exit 0/212,994 Sekunden; 4085 Releaseei
 
 ## Website-Hintergrund · 15. Dezember 2026 · veröffentlicht
 
+## Work: nur Werkzeuge · 16. Dezember 2026 · vorbereitet
+
+Isoliert umgesetzt: vier Werkzeuge, eine Dateiliste je Werkzeug, direkte Browser-Neuanlage sowie Einladungen zu genau einer Datei für bestehende registrierte Konten. Projekte, Teams, Aufgaben und Kalender bleiben in der vereinfachten Ansicht verborgen; Code und Bestandsdaten werden erhalten. Native40 und explizite alte Weblinks behalten ihren bisherigen Vertrag. Neue Native41-Präsentation ist getrennt versioniert und gewährt keine Rechte. Bestehende private Originale, Versionen, Entwurfsschutz, Annahme und aktueller Widerruf bleiben verbindlich.
+
+31 lokale React-/HTTP-/SQL-Browsereinträge, zehn Client-/Routenfälle und zwei portablen Editor-Snapshotprüfungen bestanden; synthetische Anmeldung/Storage, keine echte Geräteabnahme. 17 Webkataloge plus kanonische NativeRoomScanner-Ergänzungen. Vollständiger integrierter Next-/TypeScript-Bau noch separat zu binden. **Nicht veröffentlicht, keine gehostete Migration/echte Einladung/Apple-Verteilung.** Der dokumentierte veröffentlichte Native40- und Website-Stand bleibt erhalten. [Prüfbericht](test-reports/work-tools-only-web-2026-12-16.md).
+
+
 Nach Markus’ „stell live“ als Runtime `baf4ffc1` / Deployment `dpl_5grqQ1q1jdvKrBEvZG8SEsCSgJUA` am 15. Dezember um 23:01:01 UTC veröffentlicht. Gewählter Mauve-Anthrazit-Verlauf mit statischen Lichtbögen ersetzt das Personenfoto auf Startseite, öffentlichen Verzeichnissen und im Community-Kopf. Native Paletten, Inhalte, APIs, Kundendaten und Sprachen erhalten. Diese Wahl ersetzt die älteren Vorgaben zum durchgehenden Hintergrundfoto.
 
 23 angrenzende Fachfälle, ESLint, 22 Designfälle und sechs isolierte Chromium-Konfigurationen bestanden. Vollständiger lokaler Next-/TypeScript-Bau Exit 0; lokale Supabase-Zugangsdaten fehlen, entsprechende Prerender-Fallbackfehler im Originalprotokoll erhalten. Regulärer vollständiger gehosteter Bau Exit 0/188,487 Sekunden; 4078 Releaseeingaben und 44 Umgebungsmetadaten unverändert. Beide .co-Einstiege READY. 14 anonyme Chromium-Konfigurationen bei 320/1440 Pixeln bestanden: zwölf Hintergrund-/Scroll-/Überlaufprüfungen, zwei Community-Anmeldeweiterleitungen. Kein Seitenfehler und keine API-Schreibanfrage im finalen Browserablauf. Die erste Browserprüfung erwartete irrtümlich einen öffentlichen Community-Hintergrund; ausschließlich Testablauf korrigiert, Gegenbeleg erhalten.

@@ -23,28 +23,31 @@ export default function WorkspaceEditor({initial,source,saved,revision,canEdit,d
   const files=useTranslations('WorkTeamFiles'),[resumeRequired,setResumeRequired]=useState(false),[view,setView]=useState<'editing'|'overview'|'materials'>('editing');
   const [savedDocument,setSavedDocument]=useState<WorkspaceEnvelope|null>(saved?initial:null);
   const current=useRef(history),saving=useRef(false),original=useRef(source),editorRoot=useRef<HTMLDivElement>(null);
+  const unconfirmed=useRef<WorkspaceEnvelope|null>(null);
   const serial=useRef(0),[stateRevision,setStateRevision]=useState(0);
   const dirty=history.present!==savedDocument;
   function report(cause: unknown) {
     if(typeof cause==='object'&&cause&&'code' in cause&&cause.code==='resumeRequired'){setResumeRequired(true);setError(files('uploadNotConfirmed'));return;}
-    setResumeRequired(false);
+    setResumeRequired(!!unconfirmed.current);
     const reason=cause instanceof WorkspaceEditError?cause.reason:typeof cause==='object'&&cause&&'status' in cause&&cause.status===409?'conflict':null;
     setError(t(reason==='linkedGeometry'?'linkedGeometry':reason==='referenced'?'referenced':reason==='unsupported'?'unsupported':reason==='limit'?'tooLarge':reason==='conflict'?'conflict':reason==='bounds'||reason==='invalid'?'editInvalid':'saveFailed'));
   }
   function change(value: WorkspaceEnvelope) {
-    assertCurrent();if(saving.current||documentReplacement||!canEdit)return;
+    assertCurrent();if(saving.current||unconfirmed.current||documentReplacement||!canEdit)return;
     const next=changeWorkspaceHistory(current.current,value);current.current=next;setHistory(next);setStateRevision(++serial.current);setError('');setResumeRequired(false);
   }
   async function save(value: WorkspaceEnvelope,resume=false): Promise<boolean> {
-    if(saving.current||documentReplacement||!canEdit)return false;
+    if(saving.current||documentReplacement||!canEdit||unconfirmed.current&&!resume)return false;
+    value=resume&&unconfirmed.current?unconfirmed.current:value;
+    let submitted=false;
     try {
       assertCurrent();if(editorRoot.current?.querySelector('[aria-invalid="true"], input:invalid, textarea:invalid'))throw new WorkspaceEditError('invalid');
       saving.current=true;setBusy(true);setError('');
       const bytes=encodeWorkspaceDocument(original.current,value);
-      await onSave(bytes,value,resume);assertCurrent();setResumeRequired(false);
+      submitted=true;await onSave(bytes,value,resume);assertCurrent();unconfirmed.current=null;setResumeRequired(false);
       original.current={bytes:Uint8Array.from(bytes),envelope:value};setSavedDocument(value);
       return current.current.present===value;
-    } catch(cause) {report(cause);return false;}
+    } catch(cause) {const failure=cause as {code?:string;status?:number};if(submitted&&(failure.code==='resumeRequired'||failure.code==='uploadNotConfirmed'||failure.code==='unavailable'||(failure.status??500)>=500)){unconfirmed.current=value;setResumeRequired(true);setError(files('uploadNotConfirmed'));}else report(cause);return false;}
     finally {saving.current=false;setBusy(false);}
   }
   // The shared guard fingerprints only an in-memory revision token, never a
@@ -52,7 +55,7 @@ export default function WorkspaceEditor({initial,source,saved,revision,canEdit,d
   const guardValue={revision:stateRevision};
   useExistingDraftProtection({value:guardValue,ready:true,busy:busy||documentReplacement,save:async snapshot=>snapshot.revision===serial.current&&await save(current.current.present),saved:()=>!dirty,enabled:canEdit||dirty});
   function travel(direction: 'undo'|'redo') {
-    try{assertCurrent();if(saving.current||documentReplacement||!canEdit)return;
+    try{assertCurrent();if(saving.current||unconfirmed.current||documentReplacement||!canEdit)return;
       const next=(direction==='undo'?undoWorkspaceHistory:redoWorkspaceHistory)(current.current);current.current=next;setHistory(next);setStateRevision(++serial.current);setError('');
     }catch(cause){report(cause);}
   }
@@ -74,15 +77,15 @@ export default function WorkspaceEditor({initial,source,saved,revision,canEdit,d
     <header className={styles.editorHeader}>
       <div><h1>{workspaceDocumentName(history.present)}</h1><p role="status">{busy?t('saving'):!canEdit?t('readOnly'):dirty?t('unsaved'):t('saved')}{revision?` · ${t('version',{number:revision})}`:''}</p></div>
       <div className={styles.actions}>
-        <button type="button" disabled={busy||documentReplacement||!canEdit||!history.past.length} onClick={()=>travel('undo')} aria-label={t('undo')}><Undo2 size={18}/></button>
-        <button type="button" disabled={busy||documentReplacement||!canEdit||!history.future.length} onClick={()=>travel('redo')} aria-label={t('redo')}><Redo2 size={18}/></button>
-        <button type="button" disabled={busy||documentReplacement} onClick={download} aria-label={t('export')}><Download size={18}/></button>
-        <button type="button" className={styles.primary} disabled={busy||documentReplacement||!canEdit||!dirty} onClick={()=>void save(current.current.present)}><Save size={17}/>{t('save')}</button>
+        <button type="button" disabled={busy||resumeRequired||documentReplacement||!canEdit||!history.past.length} onClick={()=>travel('undo')} aria-label={t('undo')}><Undo2 size={18}/></button>
+        <button type="button" disabled={busy||resumeRequired||documentReplacement||!canEdit||!history.future.length} onClick={()=>travel('redo')} aria-label={t('redo')}><Redo2 size={18}/></button>
+        <button type="button" disabled={busy||resumeRequired||documentReplacement} onClick={download} aria-label={t('export')}><Download size={18}/></button>
+        <button type="button" className={styles.primary} disabled={busy||resumeRequired||documentReplacement||!canEdit||!dirty} onClick={()=>void save(current.current.present)}><Save size={17}/>{t('save')}</button>
       </div>
     </header>
     {error&&<div className={styles.error} role="alert">{error}{resumeRequired?<button type="button" disabled={busy||documentReplacement} onClick={()=>void save(current.current.present,true)}>{files('retryUpload')}</button>:onReload&&<button type="button" disabled={busy||documentReplacement} onClick={onReload}>{t('loadLatest')}</button>}</div>}
     {history.present.format==='cinegenius.shotmaker'&&<nav className={styles.toolstrip} aria-label={t('shotmaker')}>{(['editing','overview','materials'] as const).map(item=><button key={item} type="button" aria-pressed={view===item} onClick={()=>setView(item)}>{t(item)}</button>)}</nav>}
-    {history.present.format==='cinegenius.floorplan'?<WorkspaceFloorEditor value={history.present} onChange={change} onError={report} disabled={busy||documentReplacement||!canEdit}/>:view!=='editing'?<WorkspaceOverview value={history.present} view={view} assertCurrent={assertCurrent} onError={report}/>:ShotmakerEditor&&<ShotmakerEditor value={history.present} onChange={change} onError={report} disabled={busy||documentReplacement||!canEdit}/>}
+    {history.present.format==='cinegenius.floorplan'?<WorkspaceFloorEditor value={history.present} onChange={change} onError={report} disabled={busy||resumeRequired||documentReplacement||!canEdit}/>:view!=='editing'?<WorkspaceOverview value={history.present} view={view} assertCurrent={assertCurrent} onError={report}/>:ShotmakerEditor&&<ShotmakerEditor value={history.present} onChange={change} onError={report} disabled={busy||resumeRequired||documentReplacement||!canEdit}/>}
     <div className={styles.status}>{t('saveHint')}</div>
   </div>;
 }

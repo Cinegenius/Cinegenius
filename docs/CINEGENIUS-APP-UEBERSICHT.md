@@ -18,6 +18,13 @@ Regulärer vollständiger gehosteter Bau Exit 0/212,994 Sekunden; 4085 Releaseei
 
 ## Gemeinsame Work-Werkzeuge · 15. Dezember 2026 · TestFlight 1.0 (40)
 
+## Work: nur Werkzeuge · 16. Dezember 2026 · vorbereitet
+
+Isoliert umgesetzt: vier Werkzeuge, eine Dateiliste je Werkzeug, direkte Browser-Neuanlage sowie Einladungen zu genau einer Datei für bestehende registrierte Konten. Projekte, Teams, Aufgaben und Kalender bleiben in der vereinfachten Ansicht verborgen; Code und Bestandsdaten werden erhalten. Native40 und explizite alte Weblinks behalten ihren bisherigen Vertrag. Neue Native41-Präsentation ist getrennt versioniert und gewährt keine Rechte. Bestehende private Originale, Versionen, Entwurfsschutz, Annahme und aktueller Widerruf bleiben verbindlich.
+
+31 lokale React-/HTTP-/SQL-Browsereinträge, zehn Client-/Routenfälle und zwei portablen Editor-Snapshotprüfungen bestanden; synthetische Anmeldung/Storage, keine echte Geräteabnahme. 17 Webkataloge plus kanonische NativeRoomScanner-Ergänzungen. Vollständiger integrierter Next-/TypeScript-Bau noch separat zu binden. **Nicht veröffentlicht, keine gehostete Migration/echte Einladung/Apple-Verteilung.** Der dokumentierte veröffentlichte Native40- und Website-Stand bleibt erhalten. [Prüfbericht](test-reports/work-tools-only-web-2026-12-16.md).
+
+
 Gemeinsamer Projekteinstieg, ein Werkzeugkatalog, projektbezogenes Hinzufügen und klar getrennte Gerätedateien sind in Native 1.0 (40) für die bestehenden Testgruppen CineGenius Intern, Mathias und Molo bereit. APP bestätigte nach dem erfolgreichen Upload die abgeschlossene Apple-Verarbeitung und jede Gruppe tatsächlich in App Store Connect; letzte Nachlese am 15. Dezember um 12:44:19 Uhr MEZ. Deutsche Testhinweise gespeichert, automatische Testerbenachrichtigung übermittelt. Keine zusätzlichen Gruppen oder Tester und keine öffentliche App-Store-Veröffentlichung.
 
 16 Abschlussartefakte serverseitig gegen das Manifest verifiziert. Die Website-Runtime `a53b19bb` enthält unverändert den gemeinsamen Work-Vertrag aus `7c045da0`; native Formate und bestehende Datenidentitäten bleiben laut gebundenem Quellenabschluss erhalten. Postfachzustellung, Installation und physische Geräteabnahme bleiben getrennte Nachweise. Build 39 und die nachfolgenden vorbereiteten Work-Stände bleiben historische Einträge; der aktuelle Verteilungsstand ist 40. [Vollständiger Abschluss und Belege](test-reports/work-tools-unification-2026-12-14.md).
