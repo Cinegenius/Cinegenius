@@ -23,3 +23,16 @@ Keine Änderung an Speicherung, Wiederholungs-/Anfrageschlüsseln, Kontozugriff,
 Keine echte Anmeldung, kein OTP, kein Kundenabschluss, keine Produktionsschreibzugriffe, Kundenmitteilungen oder native Installation durch APP. Browserdarstellung und kurze Fensterhöhe belegen keine physische Safari-/WKWebView-/iPhone-Tastaturbedienung. WebKit ist auf diesem Server weiterhin durch fehlende Laufzeitbibliotheken begrenzt. Der bestehende PostHog-Fehlerzugriff fehlt; keine neue Messung, der tägliche Prüfagent bleibt aus. Unabhängige ältere Foto-/Admin-Ortsfehler werden durch diese Fokuskorrektur nicht als behoben ausgewiesen.
 
 Prüfprotokolle, Screenshots und `receipt.safe.json`: `/srv/cinegenius/handoffs/20261217-setup-app-review/`. Die ausführbare Browserprüfung verwendet das vorhandene Playwright, da der Browser-Plugin-Zugang fehlt. Der nachfolgende gehostete Bau, echte Produktionsstatus und gegebenenfalls Kundenkommunikation liegen separat bei WEB.
+
+
+## Veröffentlichung durch WEB · 17. Dezember 2026
+
+Nach Markus’ ausdrücklichem „dann stell live“ als Runtime `2d7e430a1b0dbfaa5f0122743e0d7933964347f1` / Deployment `dpl_B81fr1r4ecjQW9DnHRLC5bGZrerN` veröffentlicht, Abschluss 16:46:28 UTC. Drei geprüfte Dateien auf sauberen Hauptstand übernommen; `main == origin/main`. Der reguläre geschützte Produktionsaufruf einschließlich vollständigem gehostetem Next-/TypeScript-Bau bestand mit Exit 0 nach 124,872 Sekunden. Alle 4.137 Releaseeingaben und 44 Umgebungsmetadaten unverändert; keine parallele Veröffentlichung.
+
+Zwölf lesende Live-HTTP-Fälle auf beiden .co-Einstiegen sowie vier tatsächliche anonyme Chromium-Konfigurationen für Anmeldung/Registrierung bei 393/1280 Pixeln bestanden. In allen vier Fällen lud Clerk vollständig; keine Seitenfehler, fehlgeschlagenen Requests oder HTTP-Fehler im Browser. Geschützte Profil-/Onboarding-Endpunkte blieben anonym 401/no-store. Keine echte Anmeldung, OTP-Anforderung oder Kundenspeicherung ausgeführt. .de ausschließlich über Provider-Aliasmetadaten bestätigt.
+
+Die kurze Runtime-Nachlese von 16:46:28 bis 16:46:55 UTC lieferte keine Fehlerdatensätze; sie ist kein dauerhafter Wirksamkeitsbeweis. PostHog-Fehlerzugriff weiterhin durch fehlendes `error_tracking:read` begrenzt. Keine neue Messung, Migration, Kapazitäts-/Tarifänderung oder Aktivierung des täglichen Prüfagenten. Native physische Bedienung und tatsächlicher Kundenabschluss bleiben getrennt.
+
+Die zusätzlich beauftragte einmalige Supportmail wird separat abgewickelt: Nach frischer Prüfung blieben elf der ursprünglich 14 Konten offen; drei inzwischen abgeschlossene Konten wurden ausgeschlossen. Für die elf fehlt eine gespeicherte Sprache, deshalb verwendet die Nachricht den ausdrücklich bestätigten englischen Ersatztext. Versand über das bestehende Workspace-Postfach an den zuständigen lokalen Mailchat übergeben; zum Zeitpunkt dieses Berichts noch kein Versandbeleg. Kein automatischer Profilabschluss und keine neue Erinnerungsautomatik.
+
+Produktionsbeleg: `/srv/cinegenius/handoffs/20261217-setup-link-focus-release/receipt.safe.json`. Private Empfänger-/Versandnachweise separat unter `/srv/cinegenius/handoffs/20261217-setup-retry-mail/`.
