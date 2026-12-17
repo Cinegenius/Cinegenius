@@ -1,6 +1,6 @@
 # Profilabschluss: Linkprüfung und sichere Wiederholung · 17. Dezember 2026
 
-Status: isoliert vorbereitet, nicht veröffentlicht. Ausgangspunkt `c978d997948e4dac6fc7ae0c675f738ec6920d62`.
+Status: nach Markus’ ausdrücklichem „dann stell live“ am 17. Dezember 2026 veröffentlicht. Ausgangspunkt `c978d997948e4dac6fc7ae0c675f738ec6920d62`; Runtime `7711b73b5f434500d23e173615fa07ac437dffdc`, Deployment `dpl_FVVSGqZ1MjusxhhFfpQxFFdTJgaQ`.
 
 ## Befund und Änderung
 
@@ -24,6 +24,16 @@ Keine Änderung an Kontozugriff, Identitätsprüfung, Moderation, Veröffentlich
 
 ## Grenzen und Übergabe
 
-Keine echte Anmeldung, kein Kunden-OTP, kein Safari-/WebKit-/physischer App-Test. Die lokale Browserprüfung ersetzt nicht den angemeldeten Liveabschluss. Sie simuliert Fehlerantworten bewusst; daraus keine Behauptung einer fehlerfreien Produktionslaufzeit ableiten. Kein Livegang und keine Änderung an Supabase-/Vercel-Kapazität oder Tarif.
+Keine echte Anmeldung, kein Kunden-OTP, kein Safari-/WebKit-/physischer App-Test. Die lokale Browserprüfung ersetzt nicht den angemeldeten Liveabschluss. Sie simuliert Fehlerantworten bewusst; daraus keine Behauptung einer fehlerfreien Produktionslaufzeit ableiten. Keine Änderung an Supabase-/Vercel-Kapazität oder Tarif.
 
 Private Belege: `/srv/cinegenius/handoffs/20261217-signin-investigation/`. Der frühere allgemeine Anmeldeaudit (`report.md`, `receipt.safe.json`) bleibt unverändert getrennt; die hier beschriebenen Korrekturen sind dessen Folgearbeit. Die frühere breite Testauswahl hatte veraltete Fixtures; ihre Ergebnisse werden nicht als vollständig bestanden dargestellt.
+
+## Veröffentlichung und Nachprüfung
+
+Sauberes main per Fast-forward auf den unveränderten geprüften Commit übernommen und nach origin/main übertragen. Regulärer `npm run deploy:production` mit sämtlichen Schutzprüfungen und vollständigem gehostetem Next-/TypeScript-Bau: Exit 0, 131,284 Sekunden, Abschluss 16:26:22 UTC. 4136 Eingaben während des Livegangs unverändert, 44 Umgebungsmetadaten vorher/nachher identisch. Beide .co-Aliase zeigen READY auf dieselbe Runtime; .de nur über Provider-Metadaten geprüft. Bauhinweis „Recommendations unavailable“ separat erhalten.
+
+Zwölf lesende HTTP-Fälle auf beiden .co-Einstiegen bestanden, einschließlich weiterhin geschützter Profil-/Onboarding-APIs. Vier anonyme Chromium-Konfigurationen bei 393/1280 Pixeln zeigten die Anmelde-/Registrierungsformulare mit vollständig geladenem Clerk-SDK. Ein Desktop-Vorlauf hatte trotz geladenem SDK einen abgebrochenen Client-Request; die gezielte Wiederholung war ohne Seiten-, HTTP- oder Requestfehler. Originalprotokolle bleiben erhalten, keine pauschale Behauptung von vier durchgehend fehlerfreien Läufen. Frühe Screenshots vor vollständig geladenem SDK wurden durch eine strengere Bereitschaftsprüfung ergänzt. Kein Kunden-OTP angefordert oder abgesendet.
+
+Runtime-Kurzfenster 16:26:22–16:26:44,876 UTC ohne Fehlerrecords; kein dauerhafter Wirksamkeitsbeweis. Vor dem Livegang drei bestehende `/api/admin/places`-Fehler mit Code 42703 auf der alten Runtime, außerhalb des geänderten Profilabschlusses. PostHog-Fehlernachlese weiterhin durch fehlendes `error_tracking:read` begrenzt; keine neue Erfassung, täglicher Agent aus. Kunden müssen ihren Profilabschluss selbst bestätigen; bestehende offene Profile wurden nicht automatisch vervollständigt.
+
+Livebeleg: `/srv/cinegenius/handoffs/20261217-signin-investigation/production/receipt.safe.json`. APP Entwicklung ist über Umfang und Veröffentlichung informiert.
