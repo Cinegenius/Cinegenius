@@ -4,16 +4,17 @@ import {useTranslations} from 'next-intl';
 import {Plus, Trash2} from 'lucide-react';
 import {profileLinkUrl, type ProfileLink} from '@/lib/profile-links';
 
-export default function ProfileLinksEditor({value, onChange, disabled = false}: {value: ProfileLink[]; onChange: (value: ProfileLink[]) => void; disabled?: boolean}) {
+export default function ProfileLinksEditor({value, onChange, disabled = false, id: fieldId}: {value: ProfileLink[]; onChange: (value: ProfileLink[]) => void; disabled?: boolean; id?: string}) {
   const t = useTranslations('ProfileLinks');
   const id = useId();
   const rows = value.length ? value : [{label:'', url:''}];
+  const urls = rows.map(row => profileLinkUrl(row.url));
   const update = (index: number, key: keyof ProfileLink, text: string) => onChange(rows.map((row, i) => i === index ? {...row, [key]: text} : row));
-  return <fieldset disabled={disabled} className="min-w-0 space-y-3" aria-describedby={`${id}-help`}>
+  return <fieldset id={fieldId} tabIndex={-1} disabled={disabled} className="min-w-0 space-y-3" aria-describedby={`${id}-help`}>
     <legend className="mb-2 text-sm font-semibold text-text-primary">{t('title')}</legend>
     <p id={`${id}-help`} className="text-xs leading-relaxed text-text-muted">{t('help')}</p>
     {rows.map((row, i) => {
-      const invalid = Boolean(row.url.trim() && !profileLinkUrl(row.url));
+      const invalid = Boolean((row.label.trim() || row.url.trim()) && (!urls[i] || urls.slice(0, i).includes(urls[i])));
       return <div key={i} className="min-w-0 rounded-xl border border-border bg-bg-secondary p-3">
         <div className="mb-2 flex items-center justify-between gap-2"><span className="text-xs text-text-muted">{t('number', {number:i+1})}</span><button type="button" onClick={() => onChange(rows.filter((_, index) => index !== i))} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-text-secondary hover:text-gold" aria-label={t('remove', {number:i+1})}><Trash2 size={16}/></button></div>
         <div className="grid min-w-0 gap-3 sm:grid-cols-2">

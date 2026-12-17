@@ -1,6 +1,6 @@
 "use client";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
-import {profileLinksForEdit,validateProfileLinks} from '@/lib/profile-links';
+import {profileLinksForEdit} from '@/lib/profile-links';
 import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
 import { readLocationSettings } from "@/lib/profile-locations";
@@ -125,6 +125,7 @@ function screenForField(field: string): QuickStartScreen {
   if (field === "personCity" || field === "personCountry") return "location";
   if (field === "goals") return "goals";
   if (field.endsWith("-price")) return "intro";
+  if (field.endsWith("-links")) return "intro";
   if (field.startsWith("company-catering")) return "intro";
   if (field.startsWith("company-photo") || field.startsWith("location-photo") || field.startsWith("equipment-photo")) return "intro";
   if (intentForField(field)) return "details";
@@ -182,6 +183,7 @@ function ProfileSetupContent() {
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [saving, setSaving] = useState(false);
+  const finishInFlight = useRef(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const captureSetup = useSetupAnalytics({flow: "profile_setup", area: setupAnalyticsArea(draft.intents),
@@ -569,9 +571,7 @@ function ProfileSetupContent() {
   }
 
   async function finish() {
-    if (saving || retrySeconds > 0) return;
-    const invalidLinks=draft.intents.find(intent=>intent!=="search" && draft.sections[intent]?.profileLinks!==undefined && !validateProfileLinks(draft.sections[intent]?.profileLinks).valid);
-    if(invalidLinks){setError(uiText("ProfileLinks.invalid"));setDraft(current=>({...current,step:"intro",activeIntent:invalidLinks}));return;}
+    if (saving || retrySeconds > 0 || finishInFlight.current) return;
     captureSetup("setup_submitted");
     if (draft.intents.includes("company") && Object.keys(responsiblePersonErrors(draft.sections.company?.responsible, true)).length) {
       setDraft(current => ({ ...current, step: "details", activeIntent: "company" }));
@@ -589,6 +589,9 @@ function ProfileSetupContent() {
       return;
     }
     if (timer.current) clearTimeout(timer.current);
+    // State updates render later. Lock this attempt synchronously so rapid
+    // clicks cannot create different request keys for the same company/offer.
+    finishInFlight.current = true;
     setSaving(true);
     setError("");
     try {
@@ -608,6 +611,7 @@ function ProfileSetupContent() {
           body: JSON.stringify(prepareArtSave(profilePayload, savedProfile?.updated_at ?? null, [await avatarArt.claim(), await coverArt.claim()], [avatarArt.deletion(), coverArt.deletion()])),
         });
         const result = await response.json().catch(() => ({}));
+        if (response.status === 429) setRetrySeconds(Number(response.headers.get("Retry-After")) || result.retryAfter || 10);
         const profileSaved = response.ok && (profileExists ? result.success === true : Boolean(result.profile?.user_id));
         if (!profileSaved) {
           const firstField = Object.keys(result.fieldErrors ?? {})[0];
@@ -645,6 +649,7 @@ function ProfileSetupContent() {
           }),
         });
         const result = await response.json().catch(() => ({}));
+        if (response.status === 429) setRetrySeconds(Number(response.headers.get("Retry-After")) || result.retryAfter || 10);
         if (!response.ok || !result.data?.id) throw new Error(result.error ?? uiText("Ui.text_d9298fb67de3a4"));
         progress = { ...progress, completed: { ...progress.completed, listings: { ...progress.completed.listings, [intent]: String(result.data.id) } } };
         setDraft(progress);
@@ -673,6 +678,7 @@ function ProfileSetupContent() {
           }),
         });
         const result = await response.json().catch(() => ({}));
+        if (response.status === 429) setRetrySeconds(Number(response.headers.get("Retry-After")) || result.retryAfter || 10);
         if (!response.ok || !result.data?.id) throw new Error(result.error ?? uiText("Ui.text_18bcc117d9aba1"));
         progress = { ...progress, completed: { ...progress.completed, company: String(result.data.id),
           companySlug: typeof result.data.slug === "string" ? result.data.slug : undefined } };
@@ -682,7 +688,7 @@ function ProfileSetupContent() {
       await clearAndContinue(progress);
     } catch (cause) {
       setError(uiErrorMessage(cause, uiText("setup.requestError")));
-    } finally { setSaving(false); }
+    } finally { finishInFlight.current = false; setSaving(false); }
   }
 
   function editReview(step: QuickStartScreen, intent?: QuickStartIntent) {
@@ -823,7 +829,7 @@ function ProfileSetupContent() {
     return <div className="space-y-6">
       {showProvider && <section className="space-y-4"><h3 className="font-semibold text-text-primary">{providerText("title")}</h3>{renderPhotoInput(activeIntent, t("copy22"), true)}<label className="block text-sm text-text-primary">{t("copy24")} {t("copy23")}<textarea value={draft.talentIntro} onChange={event => update("talentIntro", event.target.value)} rows={3} maxLength={1200} className="mt-2 w-full rounded-xl border border-border bg-bg-primary p-3 text-base text-text-primary" /></label><GenieWritingAssistant area="profile" value={draft.talentIntro} onApply={(text) => update("talentIntro", text)} maxLength={1200} contextKey={`quick-start:${activeIntent}:provider-intro`} disabled={uploading || saving || retrySeconds > 0} /><p className="text-xs text-text-muted">{providerText("photoHelp")}</p></section>}
       {offer && draft.sections[activeIntent]?.offerLater ? (!showProvider && <p className="text-sm text-text-muted">{providerText("multiple")}</p>) : renderOfferOptionalDetails()}
-      {activeIntent !== 'search' && <ProfileLinksEditor value={profileLinksForEdit(draft.sections[activeIntent]?.profileLinks,draft.sections[activeIntent]?.website)} onChange={links=>updateSection(activeIntent,{profileLinks:links,website:links[0]?.url??''})}/>}
+      {activeIntent !== 'search' && <ProfileLinksEditor id={`quick-start-${activeIntent}-links`} value={profileLinksForEdit(draft.sections[activeIntent]?.profileLinks,draft.sections[activeIntent]?.website)} onChange={links=>updateSection(activeIntent,{profileLinks:links,website:links[0]?.url??''})}/>}
 
     </div>;
   }

@@ -1,4 +1,4 @@
-import {profileLinksForEdit,type ProfileLink} from './profile-links';
+import {profileLinksForEdit, validateProfileLinks, PROFILE_LINK_ERROR, type ProfileLink} from './profile-links';
 import { readLocationSettings, type LocationSettings } from "./profile-locations";
 import {isCareerStage, isLearningStage, type CareerStage} from "./career-stage";
 import { LOCATION_CATEGORIES } from "./location-categories";
@@ -432,6 +432,13 @@ export function validateQuickStartScreen(draft: QuickStartDraft, screen: QuickSt
     if (intent) return validateQuickStartIntentDetails(draft, intent, translate);
   }
   if (screen === "intro") {
+    for (const intent of activeIntent ? [activeIntent] : draft.intents) {
+      if (intent === "search") continue;
+      const section = draft.sections[intent];
+      if (!validateProfileLinks(profileLinksForEdit(section?.profileLinks, section?.website)).valid) {
+        return {field: `${intent}-links`, message: translate ? translate("ProfileLinks.invalid") : PROFILE_LINK_ERROR};
+      }
+    }
     for (const intent of ["location", "equipment"] as const) {
       const section = draft.sections[intent];
       if (draft.intents.includes(intent) && section && !section.offerLater && !section.priceOnRequest && !(section.priceNegotiable && !section.price.trim()) && (!section.price.trim() || !Number.isFinite(Number(section.price)) || Number(section.price) < 0)) {
