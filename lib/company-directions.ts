@@ -1,3 +1,4 @@
+import { COMPANY_SPECIALISMS } from "./company-specialisms";
 import { MEDICAL_COMPANY_CATEGORIES } from "./medical-offer-catalog";
 /** Additive specialisms. Groups are presentation metadata, never stored categories. */
 export const ADDITIONAL_COMPANY_DIRECTIONS = [
@@ -26,10 +27,12 @@ export const ADDITIONAL_COMPANY_DIRECTIONS = [
   ["filmverleih", "Filmverleih"],
   ["filmvertrieb", "Filmvertrieb & Weltvertrieb"],
   ...MEDICAL_COMPANY_CATEGORIES,
+  ...COMPANY_SPECIALISMS.map(({ id, label }) => [id, label] as const),
 ] as const;
 
 // Search-only vocabulary: it never classifies a company's free-text services.
 export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  ...Object.fromEntries(COMPANY_SPECIALISMS.map(({ id, aliases }) => [id, aliases])),
   "concept-art": ["concept art", "concept artist", "conceptart", "Konzeptkunst", "Konzept Art", "visual development", "visuelle Entwicklung", "Vorproduktion", "preproduction", "pre-production", "préproduction", "preproducción", "arte conceptual"],
   "concept-design": ["concept design", "concept designer", "conceptdesign", "Konzeptdesign", "Konzept Design", "visual development", "Vorproduktion", "preproduction", "pre-production", "préproduction", "preproducción", "diseño conceptual", "conception visuelle"],
   "concept-illustration": ["concept illustration", "concept illustrator", "illustration", "Illustrator", "Konzeptillustration", "Konzept Illustration", "Vorproduktion", "preproduction", "pre-production", "préproduction", "preproducción", "ilustración", "ilustração"],
@@ -39,6 +42,8 @@ export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[
   requisite: ["Requisitenverleih", "Requisitenfundus", "Fundus", "props", "prop rental", "prop house", "locação de objetos", "acervo de objetos", "utilería", "renta de utilería", "accessoires", "location d’accessoires"],
   kostumfundus: ["Kostümverleih", "Fundus", "wardrobe rental", "locação de figurinos", "acervo de figurinos", "renta de vestuario", "location de costumes"],
   produktionsservice: ["production service", "fixer", "produção executiva", "servicios de producción", "production exécutive"],
+  "talent-agentur": ["talent agency", "talent management", "artists management"],
+  animationsstudio: ["2D animation", "3D animation", "Stop Motion", "Stopmotion", "Trickfilm"],
   filmproduktion: ["produtora", "productora", "société de production"],
   lichtverleih: ["lighting rental", "locação de iluminação", "renta de iluminación", "location éclairage"],
   kameraverleih: ["camera rental", "locação de câmeras", "renta de cámaras", "location de caméras"],
@@ -55,17 +60,23 @@ export const COMPANY_DIRECTION_ALIASES: Readonly<Record<string, readonly string[
   untertitelung: ["subtitles", "legendagem", "subtitulación", "sous-titrage"],
 };
 
-export const COMPANY_DIRECTION_GROUPS = [
+const BASE_COMPANY_DIRECTION_GROUPS = [
   { id: "development", categories: ["concept-art", "concept-design", "concept-illustration"] },
-  { id: "production", categories: ["filmproduktion", "produktionsservice", "hochzeit", "werbeagentur"] },
+  { id: "production", categories: ["filmproduktion", "produktionsservice", "hochzeit"] },
   { id: "rental", categories: ["lichtverleih", "kameraverleih", "tonverleih", "grip-verleih", "rigging-service", "fahrzeugverleih", "drohnen", "equipment-hersteller", "medizin-requisitenverleih"] },
   { id: "studios", categories: ["film-tv-studio", "fotostudio", "virtual-production", "tonstudio", "musikproduktion"] },
   { id: "post", categories: ["postproduktion", "schnittstudio", "color-grading", "tonpostproduktion", "vfx-studio", "animationsstudio", "motion-design", "synchronstudio", "untertitelung", "audiodeskription"] },
-  { id: "agencies", categories: ["casting-agentur", "talent-agentur", "location-agentur", "medizin-motivservice"] },
+  { id: "agencies", categories: ["werbeagentur", "casting-agentur", "talent-agentur", "location-agentur", "medizin-motivservice"] },
   { id: "art", categories: ["requisite", "kostumfundus", "setbau-dekorbau", "sfx-pyrotechnik", "stunt-service"] },
   { id: "services", categories: ["produktionslogistik", "transportservice", "mobile-setversorgung", "catering-setverpflegung", "sanitaetsdienst-brandschutz"] },
   { id: "education", categories: ["rigging-schulung"] },
   { id: "animals", categories: ["tiervermittlung", "filmhundagentur", "tiertraining-film-medien"] },
   { id: "distribution", categories: ["filmverleih", "filmvertrieb", "onlinemedien"] },
+  { id: "business", categories: [] },
   { id: "other", categories: ["sonstiges"] },
 ] as const;
+
+export const COMPANY_DIRECTION_GROUPS = BASE_COMPANY_DIRECTION_GROUPS.map(group => ({
+  id: group.id,
+  categories: [...group.categories, ...COMPANY_SPECIALISMS.filter(category => category.group === group.id).map(category => category.id)],
+}));

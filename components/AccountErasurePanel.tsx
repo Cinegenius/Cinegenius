@@ -7,7 +7,8 @@ import {createAccountErasureClient, type ErasureClientSnapshot} from '@/lib/acco
 export default function AccountErasurePanel() {
   const {userId, sessionId, isLoaded, isSignedIn} = useAuth();
   const t = useTranslations('AccountErasure');
-  if (!isLoaded || !isSignedIn || !userId || !sessionId) return <p role="status" className="py-3 text-sm text-text-muted">{t('loading')}</p>;
+  if (!isLoaded) return <p role="status" className="py-3 text-sm text-text-muted">{t('loading')}</p>;
+  if (!isSignedIn || !userId || !sessionId) return <p role="status" className="py-3 text-sm text-text-muted">{t('signedOut')}</p>;
   return <AccountErasureContent key={userId + ':' + sessionId} accountId={userId} sessionId={sessionId}/>;
 }
 
@@ -20,6 +21,7 @@ function AccountErasureContent({accountId, sessionId}: {accountId: string; sessi
   const [result, setResult] = useState<{client: typeof client; value: ErasureClientSnapshot} | null>(null);
   const [activity, setActivity] = useState<{client: typeof client; kind: 'read' | 'write'} | null>(null);
   const [error, setError] = useState<{client: typeof client; key: 'unknown' | 'statusUnavailable'; status: number} | null>(null);
+  const [pollingExpired, setPollingExpired] = useState<typeof client | null>(null);
   const view = result?.client === client ? result.value : null;
   const working = activity?.client === client ? activity.kind : null;
   const failure = error?.client === client ? error : null;
@@ -52,28 +54,52 @@ function AccountErasureContent({accountId, sessionId}: {accountId: string; sessi
     };
   }, [run]);
 
+  const request = view?.request;
+  const pollStatus = !!request && ['pending', 'running'].includes(request.state) && !failure && pollingExpired !== client;
+  useEffect(() => {
+    if (!pollStatus) return;
+    let stopped = false, ticks = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = async () => {
+      if (stopped || !client.current()) return;
+      if (document.visibilityState === 'visible') await run('read');
+      // Read-only, bounded refresh. Hidden tabs never make polling requests;
+      // focus/manual refresh remain available after this five-minute window.
+      if (!stopped) {
+        if (++ticks < 20) timer = setTimeout(tick, 15_000);
+        else setPollingExpired(client);
+      }
+    };
+    timer = setTimeout(tick, 15_000);
+    return () => { stopped = true; clearTimeout(timer); };
+  }, [client, run, pollStatus, request?.id]);
+
   function requestDeletion() {
     if (!client.canRequest() || !window.confirm(t('confirm')) || !client.canRequest()) return;
     void run('write');
   }
 
-  const request = view?.request;
+  const sessionEnded = !!request && failure?.status === 401;
   return <section className="min-w-0 rounded-xl border border-red-500/30 bg-red-500/5 p-5" aria-labelledby="erasure-title">
     <h3 id="erasure-title" className="mb-2 text-sm font-semibold text-red-400">{t('title')}</h3>
     <p className="mb-3 text-sm leading-relaxed text-text-muted">{t('intro')}</p>
     <p className="mb-4 text-sm leading-relaxed text-text-muted">{t('teamUploads')}</p>
     {request ? <div role="status" className="space-y-2 text-sm [overflow-wrap:anywhere]">
-      <p>{t('accepted')}</p><p>{t(`states.${request.state}`)}</p><p>{t('receipt', {id: request.id})}</p>
+      {sessionEnded ? <p>{t('sessionEnded')}</p> : <><p>{t('accepted')}</p><p>{t(`states.${request.state}`)}</p></>}
+      {pollStatus && <p className="text-text-muted">{t('automaticStatus')}</p>}
+      <p>{t('receipt', {id: request.id})}</p>
     </div> : view?.unknown ? failure?.key === 'unknown' ? null : <p role="status" className="text-sm">{t('unknown')}</p> :
       <button type="button" onClick={requestDeletion} disabled={!view?.checked || !!working} aria-busy={working === 'write'} className="min-h-11 rounded-lg border border-red-500/40 px-4 py-2 text-sm text-red-400 disabled:opacity-50">{t(working === 'write' ? 'sending' : 'delete')}</button>}
-    {failure && <p role="alert" className="mt-3 text-sm">{t(failure.key)}</p>}
-    {(request || failure || view?.unknown) && <button type="button" onClick={() => void run('read')} disabled={!!working} aria-busy={working === 'read'} className="mt-3 min-h-11 rounded-lg border border-border px-4 py-2 text-sm">{t('refresh')}</button>}
+    {failure && !sessionEnded && <p role="alert" className="mt-3 text-sm">{t(failure.key)}</p>}
     {(!view?.checked && !failure || working === 'read') && <p role="status" className="mt-2 text-sm text-text-muted">{t('loading')}</p>}
-    {failure?.status === 401 && <>
+    {failure?.status === 401 && !request && <>
       {/* Fetch a fresh authentication document after a rejected session. */}
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/sign-in" className="mt-3 inline-flex min-h-11 items-center text-sm underline">{nav('signIn')}</a>
     </>}
-    <a href="mailto:hello@cinegenius.co" className="mt-3 inline-flex min-h-11 items-center break-all text-sm underline">hello@cinegenius.co</a>
+    <div className="mt-3 flex flex-wrap items-center gap-3">
+      {(request || failure || view?.unknown) && !sessionEnded && <button type="button" onClick={() => void run('read')} disabled={!!working} aria-busy={working === 'read'} className="min-h-11 rounded-lg border border-border px-4 py-2 text-sm">{t('refresh')}</button>}
+      <a href="mailto:hello@cinegenius.co" className="inline-flex min-h-11 items-center break-all text-sm underline">hello@cinegenius.co</a>
+    </div>
   </section>;
 }

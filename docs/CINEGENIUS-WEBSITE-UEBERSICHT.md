@@ -1,3 +1,9 @@
+## Firmenbranchen, Crew-Einstieg und Löschstatus · 17. Dezember 2026 · vorbereitet
+
+140 Firmenbereiche in 13 Gruppen (87 Ergänzungen) mit gemeinsamer Suche/Mehrfachauswahl und stabilen IDs. Crewprofil mit einer Tätigkeitssuche, Gewerkfilter, direkt sichtbarer Auswahl und portionsweiser Liste ohne verschachtelte Scrollflächen; Ausbildungsprofile ohne Berufsbezeichnung bleiben möglich. Kontolöschanzeige aktualisiert pending/running begrenzt automatisch, behandelt abgelaufene/abgemeldete Sitzungen ohne veraltete Vormerkung oder Dauerloader und behauptet keinen endgültigen Abschluss. Der gezeigte Auftrag wurde laut lesender Workflowdiagnose bereits nach rund 78 Sekunden aktiv automatisch gelöscht; keine manuelle Löschung/Schutzänderung. Anbieter-/Backupabschluss weiterhin separat.
+
+17 Sprachen, 201 Fach-/Integrationsfälle, 53 Löschpanel-/Clientfälle und 24+5 lokale Browserkonfigurationen bestanden. Sechs zusätzliche, fachlich teilweise überlappende App-Darstellungsfälle bestanden. Vollständiger abschließender Next-/TypeScript-Bau Exit 0/156,191 Sekunden; lokale Empfehlungen ohne Produktionszugänge separat dokumentiert. Keine Veröffentlichung oder physische Geräteabnahme. [Umfang, Recherche, Vorläufe und Prüfgrenzen](test-reports/company-industries-crew-erasure-2026-12-17.md). Belege:`/srv/cinegenius/handoffs/20261217-company-industries/`.
+
 ## Firmenfilter wie Crew · 16. Dezember 2026 · veröffentlicht
 
 Ort/Stadt, Branche, Land und Umkreis direkt in der vorhandenen gemeinsamen Filterleiste sichtbar. Wiederverwendung von CityPlaceFilter und MobileBrowseControls; Firmenradius nun auch auf der Website wirksam, als entfernbarer Filter angezeigt. Zusätzliche Filter bleiben erreichbar. Mehrfachbranchen, Kategorienübersicht, Anbieter-/Kartenprojektionen und native Leiste erhalten; keine Daten-/API-/Rechteänderung.

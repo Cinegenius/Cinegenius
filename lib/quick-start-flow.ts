@@ -397,8 +397,8 @@ export function validateQuickStartIntentDetails(draft: QuickStartDraft, intent: 
   if (intent === "search") return null;
   const section = draft.sections[intent];
   if (intent === "crew") {
-    if (!section?.departmentIds.length) return { field: "crew-departments", message: (translate ? translate("setup.departmentRequired") : "Wähle mindestens ein Gewerk aus.") };
-    if (!section.roles.length && !isLearningStage(draft.careerStage)) return { field: "crew-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
+    if (!section?.departmentIds.length && isLearningStage(draft.careerStage)) return { field: "crew-departments", message: (translate ? translate("setup.departmentRequired") : "Wähle mindestens ein Gewerk aus.") };
+    if (!section?.roles.length && !isLearningStage(draft.careerStage)) return { field: "crew-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
   }
   if (intent === "talent" && !section?.roles.length) return { field: "talent-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
   if (intent === "location" || intent === "equipment") {

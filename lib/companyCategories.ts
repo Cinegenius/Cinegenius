@@ -52,13 +52,34 @@ export const COMPANY_CATEGORY_BY_ID = Object.fromEntries(
 /** Für Navbar-Dropdown & Suche */
 export const COMPANY_CATEGORY_LABELS = COMPANY_CATEGORIES.map((c) => c.label);
 
+function normalizeCompanyQuery(value: string): string {
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/ß/g, "ss").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+/** One insertion, deletion, substitution or adjacent transposition, only for longer words. */
+function isMinorTypo(query: string, word: string): boolean {
+  if (query.length < 5 || word.length < 4 || Math.abs(query.length - word.length) > 1) return false;
+  let i = 0;
+  while (i < query.length && query[i] === word[i]) i++;
+  if (i === query.length && i === word.length) return true;
+  if (query.length === word.length) {
+    return query.slice(i + 1) === word.slice(i + 1)
+      || (query[i] === word[i + 1] && query[i + 1] === word[i] && query.slice(i + 2) === word.slice(i + 2));
+  }
+  return query.length > word.length ? query.slice(i + 1) === word.slice(i) : query.slice(i) === word.slice(i + 1);
+}
+
 /** Search display labels/aliases, without changing persisted categories. */
 export function companyCategorySearchText(id: string, displayLabel = ""): string {
   const category = COMPANY_CATEGORY_BY_ID[id];
-  return [id, category?.label, category?.examples, displayLabel, ...(id === CATERING_COMPANY_CATEGORY.id ? getCateringCompanySearchTerms() : []), ...(COMPANY_DIRECTION_ALIASES[id] ?? [])].filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const terms = [id, category?.label, category?.examples, displayLabel, ...(id === CATERING_COMPANY_CATEGORY.id ? getCateringCompanySearchTerms() : []), ...(COMPANY_DIRECTION_ALIASES[id] ?? [])].filter(Boolean).join(" ");
+  // Support both umlauts and their common German keyboard spellings.
+  return normalizeCompanyQuery(`${terms} ${terms.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")}`);
 }
 export function companyCategoryMatchesQuery(id: string, query: string, displayLabel = ""): boolean {
-  const words = query.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().split(/\s+/);
+  const words = normalizeCompanyQuery(query).split(/\s+/);
   const haystack = companyCategorySearchText(id, displayLabel);
-  return words.every(word => haystack.includes(word));
+  const candidates = haystack.split(/\s+/);
+  return words.every(word => haystack.includes(word) || candidates.some(candidate => isMinorTypo(word, candidate)));
 }

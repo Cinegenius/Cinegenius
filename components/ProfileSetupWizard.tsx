@@ -4,8 +4,10 @@ import {profileLinksForEdit} from '@/lib/profile-links';
 import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
 import { readLocationSettings } from "@/lib/profile-locations";
+import { isLearningStage } from "@/lib/career-stage";
 import CareerStageField from "@/components/CareerStageField";
 import CompanyCategoryPicker from "@/components/CompanyCategoryPicker";
+import SetupRolePicker from "@/components/SetupRolePicker";
 import ProjectCreditSuggestions from "@/components/ProjectCreditSuggestions";
 import ProfilePresentationPicker from "@/components/ProfilePresentationPicker";
 import { normalizeProfilePresentation, wantsProfileCover } from "@/lib/profile-presentation";
@@ -53,12 +55,12 @@ import {
   Loader2, MapPin, Package, Search, Trash2, Lock, UserRound,
 } from "lucide-react";
 import { compressImage, MAX_FUNCTION_UPLOAD_BYTES } from "@/lib/compressImage";
-import { departments, getDeptLabel, getDepartmentRoleLabel, getDepartmentRoleSearchTerms, getDepartmentRoleFormLabels, taxonomyLabel } from "@/lib/departments";
+import { departments, getDeptLabel, getDepartmentRoleLabel, getDepartmentRoleFormLabels, taxonomyLabel } from "@/lib/departments";
 import { safeAuthRedirect } from "@/lib/auth-redirect";
 import { hasCompletedNonPersonalSetup, hasCompletedPersonalQuickStart, hasProfileBasics, shouldSkipProfileSetup } from "@/lib/profile-setup-flow";
 import { createOnboardingSaveQueue, isQuickStartContentSaved } from "@/lib/onboarding-save";
 import {
-  buildQuickStartScreens, completedCompanyHref, createQuickStartIntentData, findQuickStartRoles, getQuickStartDepartments, getQuickStartIntroIntents,
+  buildQuickStartScreens, completedCompanyHref, createQuickStartIntentData, getQuickStartIntroIntents,
   normalizeQuickStartDraft, selectQuickStartIntent, selectQuickStartOccupationForm, QUICK_START_CATEGORIES, hasSavedSearchSetup,
   START_QUICK_START_DRAFT,
   validateQuickStartDraft, validateQuickStartScreen, validateQuickStartIntentDetails,
@@ -75,8 +77,6 @@ import { SAFETY_MEDICAL_COMPANY_CATEGORY_ID, safetyMedicalCompanyCategoryLabel, 
 import { uiErrorMessage } from "@/lib/ui-error-message";
 
 
-const crewDepartments = getQuickStartDepartments();
-const castDepartment = departments.find((department) => department.id === "cast");
 const inputClass = "min-h-12 w-full rounded-xl border border-border bg-bg-primary px-4 text-base text-text-primary outline-none focus:border-gold focus:ring-2 focus:ring-gold/20";
 
 
@@ -190,8 +190,6 @@ function ProfileSetupContent() {
     step: !ready || loadError ? "loading" : draft.welcomeAcknowledged === false ? "welcome" : draft.step,
     ready: !!user?.id && !finished,
     errorCode: loadError ? "load_failed" : retrySeconds > 0 ? "rate_limited" : Object.keys(responsibleErrors).length ? "required_fields" : error ? "validation_or_request" : null});
-  const [roleSearch, setRoleSearch] = useState("");
-  const [departmentSearch, setDepartmentSearch] = useState("");
 
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [savedProfile, setSavedProfile] = useState<SetupProfileIdentity | null>(null);
@@ -344,10 +342,6 @@ function ProfileSetupContent() {
     ...(draft.sections.crew?.roles ?? []),
     ...(draft.sections.talent?.roles ?? []),
   ].filter((role, index, list) => list.findIndex((other) => other.departmentId === role.departmentId && other.role === role.role) === index), [draft.sections.crew?.roles, draft.sections.talent?.roles]);
-  const filteredDepartments = useMemo(() => {
-    const query = departmentSearch.trim().toLocaleLowerCase("de");
-    return crewDepartments.filter((department) => !query || getDeptLabel(department, locale, animals, taxonomyText).toLocaleLowerCase(locale).includes(query) || [department.label, ...Object.values(department.labels)].some((label) => label.toLocaleLowerCase("de").includes(query)) || department.roles.some((role) => getDepartmentRoleSearchTerms(department, role, getDepartmentRoleLabel(department.id, role, locale, animals, taxonomyText, occupationForm), localizedRoleForms.get(`${department.id}:${role}`)).some((term) => term.toLocaleLowerCase("de").includes(query))));
-  }, [departmentSearch, locale, animals, taxonomyText, occupationForm, localizedRoleForms]);
   const selectedIntentTitles = draft.intents.map((intent) => t(`${intent}Intent`));
   const needsProfile = needsPublicSetupProfile(draft.intents);
   const hasCompanyIntent = draft.intents.includes("company");
@@ -379,18 +373,9 @@ function ProfileSetupContent() {
   }
 
   function toggleIntent(intent: QuickStartIntent) {
-    setRoleSearch(""); setDepartmentSearch("");
+
     setDraft((current) => selectQuickStartIntent(current, intent));
     setError("");
-  }
-
-  function toggleDepartment(departmentId: string) {
-    const current = draft.sections.crew ?? createQuickStartIntentData();
-    const selected = current.departmentIds.includes(departmentId);
-    updateSection("crew", {
-      departmentIds: selected ? current.departmentIds.filter((item) => item !== departmentId) : [...current.departmentIds, departmentId],
-      roles: selected ? current.roles.filter((role) => role.departmentId !== departmentId) : current.roles,
-    });
   }
 
   function toggleRole(item: QuickStartRoleSelection, intent: "crew" | "talent") {
@@ -450,7 +435,7 @@ function ProfileSetupContent() {
         if (!response.ok || result.saved !== true) { setError(result.error || contact("accountSaveError")); return; }
       }
       if (await persist(next)) {
-        setRoleSearch(""); setDepartmentSearch("");
+
         setDraft(next);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -744,48 +729,20 @@ function ProfileSetupContent() {
 
   function renderRolePicker(intent: "crew" | "talent") {
     const data = draft.sections[intent] ?? createQuickStartIntentData();
-    const activeDepartments = intent === "crew" ? data.departmentIds : (castDepartment ? [castDepartment.id] : []);
-    const roleFilter = intent === "crew" && activeDepartments.length ? activeDepartments : intent === "talent" ? activeDepartments : undefined;
-    const matches = findQuickStartRoles(roleSearch, 50, roleFilter, (departmentId, role) => [getDepartmentRoleLabel(departmentId, role, locale, animals, taxonomyText, occupationForm), ...(localizedRoleForms.get(`${departmentId}:${role}`) ?? [])]);
-    return <div className="space-y-4">
-      {intent === "crew" && <CareerStageField value={draft.careerStage} onChange={value => setDraft(current => ({...current, careerStage: value, completed: {...current.completed, profile: false}}))}/>}
-      <OccupationFormSelect value={occupationForm} onChange={value => update("occupationForm", value)} />
-      {intent === "crew" && <details className="rounded-xl border border-border bg-bg-primary p-3" open={activeDepartments.length === 0}>
-        <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-text-primary"><span>{t("copy3")}</span><span className="text-gold" aria-hidden="true">⌄</span></summary>
-        {activeDepartments.length > 0 && <p className="mb-3 text-xs leading-5 text-gold">{activeDepartments.map(id => { const department = crewDepartments.find(item => item.id === id); return department ? getDeptLabel(department, locale, animals, taxonomyText) : ""; }).filter(Boolean).join(" · ")}</p>}
-
-        <div className="relative"><Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" /><input id="quick-start-department-search" aria-label={t("copy3")} value={departmentSearch} onChange={(event) => setDepartmentSearch(event.target.value)} placeholder={t("copy4")} className={`${inputClass} pl-10`} /></div>
-        <div id="quick-start-crew-departments" tabIndex={-1} className="mt-3 grid max-h-48 gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2">
-          {filteredDepartments.map((department) => {
-            const selected = data.departmentIds.includes(department.id);
-            return <button key={department.id} type="button" aria-pressed={selected} onClick={() => toggleDepartment(department.id)} className={`flex min-h-12 min-w-0 items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left ${selected ? "border-gold bg-gold/10" : "border-border bg-bg-primary hover:border-gold/50"}`}><span className="min-w-0 break-words text-sm text-text-primary">{department.emoji} {getDeptLabel(department, locale, animals, taxonomyText)}</span><span className="shrink-0 text-xs text-text-muted">{department.roles.length}</span></button>;
-          })}
-          {!filteredDepartments.length && <p className="col-span-full rounded-xl border border-border p-3 text-sm text-text-muted">{t("copy5")}</p>}
+    return <div className="space-y-5">
+      {intent === "crew" && <CareerStageField value={draft.careerStage} onChange={value => setDraft(current => ({...current, careerStage: value, completed: {...current.completed, profile: false}}))} />}
+      <SetupRolePicker key={intent} intent={intent} value={data.roles} onToggle={item => toggleRole(item, intent)}
+        learningDepartmentIds={intent === "crew" && isLearningStage(draft.careerStage) ? data.departmentIds : undefined}
+        onLearningDepartmentToggle={id => updateSection("crew", { departmentIds: data.departmentIds.includes(id) ? data.departmentIds.filter(value => value !== id || data.roles.some(role => role.departmentId === id)) : [...data.departmentIds, id] })}
+        roleLabel={(id, role) => getDepartmentRoleLabel(id, role, locale, animals, taxonomyText, occupationForm)}
+        departmentLabel={id => getDeptLabel(departments.find(department => department.id === id)!, locale, animals, taxonomyText)}
+        searchLabels={(id, role) => [getDepartmentRoleLabel(id, role, locale, animals, taxonomyText, occupationForm), ...(localizedRoleForms.get(`${id}:${role}`) ?? [])]} />
+      <details className="rounded-xl border border-border px-3">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm text-text-secondary">{uiText("CrewRolePicker.wording")}</summary>
+        <div className="space-y-3 pb-3"><OccupationFormSelect value={occupationForm} onChange={value => update("occupationForm", value)} />
+          <p className="text-xs leading-5 text-text-muted">{uiText("occupation.focusExplanation")}</p>
         </div>
-      </details>}
-      <div>
-        <label htmlFor={`quick-start-${intent}-role-search`} className="mb-2 block text-sm font-medium text-text-primary">{intent === "crew" ? uiText("Ui.text_be345f7f1086d2") : uiText("Ui.text_98ec27e21b84e9")}</label>
-        <div className="relative"><Search size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" /><input id={`quick-start-${intent}-role-search`} autoComplete="off" value={roleSearch} onChange={(event) => setRoleSearch(event.target.value)} placeholder={intent === "crew" ? uiText("Ui.text_3a16b34f55e110") : uiText("Ui.text_9d08ff6f542a8c")} className={`${inputClass} pl-10`} /></div>
-        {roleSearch.trim() ? <div className="mt-3 max-h-56 space-y-1 overflow-y-auto rounded-xl border border-border bg-bg-primary p-2">
-          {matches.map((item) => {
-            const selected = data.roles.some((role) => role.departmentId === item.departmentId && role.role === item.role);
-            return <button key={`${item.departmentId}:${item.role}`} type="button" aria-pressed={selected} onClick={() => toggleRole(item, intent)} className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left ${selected ? "bg-gold/10 text-gold" : "text-text-primary hover:bg-bg-elevated"}`}><span className="min-w-0"><span className="block break-words text-sm font-medium">{getDepartmentRoleLabel(item.departmentId, item.role, locale, animals, taxonomyText, occupationForm)}</span><span className="block text-xs text-text-muted">{getDeptLabel(departments.find(department=>department.id===item.departmentId)!, locale, animals, taxonomyText)}</span></span><span className="shrink-0">{selected ? "✓" : "+"}</span></button>;
-          })}
-          {!matches.length && <p className="px-3 py-4 text-sm text-text-muted">{t("copy6")}</p>}
-        </div> : intent === "talent" ? <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {(castDepartment?.roles ?? []).map((role) => { const selected = data.roles.some((item) => item.role === role); return <button key={role} type="button" aria-pressed={selected} onClick={() => toggleRole({ departmentId: "cast", role }, intent)} className={`flex min-h-11 items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-sm ${selected ? "border-gold bg-gold/10 text-gold" : "border-border bg-bg-primary text-text-primary"}`}><span className="break-words">{getDepartmentRoleLabel("cast", role, locale, animals, taxonomyText, occupationForm)}</span><span className="shrink-0">{selected ? "✓" : "+"}</span></button>; })}
-        </div> : <div className="mt-3 space-y-2">
-          {data.departmentIds.map((id, index) => {
-            const department = departments.find((item) => item.id === id);
-            if (!department) return null;
-            const selectedCount = data.roles.filter((role) => role.departmentId === id).length;
-            return <details key={id} className="rounded-xl border border-border bg-bg-primary" open={index === 0}><summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-text-primary"><span className="break-words">{department.emoji} {getDeptLabel(department, locale, animals, taxonomyText)}</span><span className="shrink-0 text-xs font-normal text-text-muted">{selectedCount ? uiText("Ui.text_fd3252760fa813", { value1: String(selectedCount) }) : uiText("Ui.text_15ffa5773e8f7a", { value1: String(department.roles.length) })}</span></summary><div className="max-h-64 space-y-1 overflow-y-auto overscroll-contain border-t border-border p-2">{[...new Set(department.roles)].map((role) => { const selected = data.roles.some((item) => item.departmentId === id && item.role === role); return <button key={role} type="button" aria-pressed={selected} onClick={() => toggleRole({ departmentId: id, role }, intent)} className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm ${selected ? "bg-gold/10 text-gold" : "text-text-secondary hover:bg-bg-elevated"}`}><span className="break-words">{getDepartmentRoleLabel(id, role, locale, animals, taxonomyText, occupationForm)}</span><span className="shrink-0">{selected ? "✓" : "+"}</span></button>; })}</div></details>;
-          })}
-          {!data.departmentIds.length && <p className="rounded-xl border border-border bg-bg-primary p-3 text-sm text-text-muted">{t("copy7")}</p>}
-        </div>}
-        <p className="mt-3 text-sm leading-6 text-text-secondary">{uiText("occupation.focusExplanation")}</p>
-        <div className="mt-3 flex flex-wrap gap-2">{data.roles.map((item) => <span key={`${item.departmentId}:${item.role}`} className="inline-flex max-w-full items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3 py-2 text-xs text-gold"><span className="break-words">{getDepartmentRoleLabel(item.departmentId, item.role, locale, animals, taxonomyText, occupationForm)}</span><button type="button" aria-label={uiText("Ui.text_f10fe7a27ce274", { value1: String(getDepartmentRoleLabel(item.departmentId, item.role, locale, animals, taxonomyText, occupationForm)) })} onClick={() => toggleRole(item, intent)} className="min-h-11 min-w-11 rounded-full hover:bg-bg-elevated">×</button></span>)}</div>
-      </div>
+      </details>
     </div>;
   }
 

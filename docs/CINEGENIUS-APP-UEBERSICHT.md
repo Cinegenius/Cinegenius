@@ -1,3 +1,7 @@
+## Gemeinsame Firmen-/Crew-Auswahl und Löschstatus · 17. Dezember 2026 · Webvorbereitung
+
+Web hat 140 Firmenbereiche, eine vereinfachte Crew-/Talentauswahl und eine korrigierte Löschstatusanzeige vorbereitet. Gespeicherte Kategorie-/Berufskennungen bleiben stabil; Lernende brauchen weiter keine Berufsbezeichnung. APP lieferte abgegrenzte Textfragmente in 17 Sprachen und eine lesende Löschdiagnose. Sechs lokale Chromium-Fälle mit App-Darstellungsmerkmal und der vollständige Webbau bestanden. Keine Änderung am nativen Programm, keine Installation oder neue Verteilung; Web-Browserfixtures sind keine Geräteabnahme. Noch nicht veröffentlicht. [Gemeinsamer Umfang und Grenzen](test-reports/company-industries-crew-erasure-2026-12-17.md).
+
 ## Native 1.0 (41): interner TestFlight-Zugang bestätigt · 16. Dezember 2026
 
 Der lokale APP-Abschluss belegt die echte angemeldete Safari-Nachlese in App Store Connect am 16. Dezember um 15:41:06 UTC (16:41:06 MEZ): Build **1.0 (41)** ist verarbeitet und der vorhandenen internen Gruppe **CineGenius Intern** genau einmal zugeordnet. Nach erneutem Laden: zwölf Builds, Build 41 **„Im Test“**, Ablauf in 90 Tagen. Die Gruppe enthält genau einen bestehenden Tester, den anfragenden Markus. Ein tatsächlicher Upload; keine neuen Tester/Gruppen, keine externe Verteilung.
