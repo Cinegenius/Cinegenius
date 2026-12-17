@@ -1,6 +1,6 @@
 # Firmenbereiche, Crew-Einstieg und Löschstatus · 17. Dezember 2026
 
-Status: lokal umgesetzt, nicht veröffentlicht. Ausgangspunkt `ec7683a1`; Arbeitszweig `codex/company-industry-expansion-20261217`. Keine neue Livefreigabe für dieses Paket.
+Status: nach Markus’ ausdrücklichem „stell live“ veröffentlicht. Runtime `d3828dec`, Deployment `dpl_HToFiMTgXPqPQFE3c9HdUixCwT2W`, Abschluss 17. Dezember 2026 um 19:08:22 UTC. Ausgangspunkt `ec7683a1`; geprüft auf `codex/company-industry-expansion-20261217`, per Fast-forward in main übernommen.
 
 ## Auftrag und Umfang
 
@@ -40,6 +40,14 @@ Der finale Anbieter-/Backupabschluss ist weiter offen. Workflowfelder sind kein 
 
 Frühere Gegenbelege bleiben erhalten: ein ursprünglicher Bau endete mit 143 nach Beginn der Typprüfung; ein weiterer wurde für den im Review aufgefallenen Talent-Suchhinweis ausdrücklich beendet. Fehlgeschlagene Browserselektoren (übersetztes Key-Grip-Label und japanischer Gruppenname) wurden nur im Prüflauf korrigiert. Zwei fehlende Suchaliasfälle wurden im Produkt ergänzt. Ein erster Navigationslauf fand noch nicht integrierte neue Übersetzungsschlüssel; vollständige spätere Kataloge bestehen. Keine dieser Vorstufen gilt als erfolgreiche Endabnahme.
 
-Browser-Plugin nicht verfügbar, vorhandenes lokales Playwright genutzt. Keine physische Safari-/iPad-/Android-/native Geräteabnahme und keine angemeldete Produktionsbedienung. Keine Veröffentlichung, Datenmigration, Umgebungsänderung, Mail oder zusätzliche Messung. Täglicher Prüfagent bleibt aus.
+Browser-Plugin nicht verfügbar, vorhandenes lokales Playwright genutzt. Keine physische Safari-/iPad-/Android-/native Geräteabnahme und keine angemeldete Produktionsbedienung. In der Vorbereitungsprüfung keine Veröffentlichung, Datenmigration, Umgebungsänderung, Mail oder zusätzliche Messung; tatsächlicher Livegang siehe unten. Täglicher Prüfagent bleibt aus.
 
 Belege: `/srv/cinegenius/handoffs/20261217-company-industries/`.
+
+## Veröffentlichung und Liveprüfung
+
+Regulärer geschützter Produktionsaufruf vom sauberen main gleich origin/main: vollständiger gehosteter Next-/TypeScript-Bau Exit 0/167,434 Sekunden. 4141 Releaseeingaben und 44 Umgebungsmetadaten unverändert. Beide .co-Einstiege sowie die .de-Provideraliase sind dem geprüften READY-Deployment zugeordnet; .de nicht als Browserprüfung ausgegeben.
+
+18 lesende HTTP-Fälle sowie vier anonyme Firmen-Browserkonfigurationen bei 320/1280px auf beiden .co-Einstiegen bestanden: Stadt, Umkreis, Kategorie, Land, Rücksetzen, Escape, 44px und kein horizontaler Überlauf. Vier Anmelde-/Registrierungskonfigurationen bei 393/1280px mit vollständig geladenem Clerk bestanden. Keine Seiten-/Konsolen-/APIfehler oder API-Schreibaufrufe in der Firmenprüfung; keine fehlgeschlagenen Requests in der Auth-Prüfung. Kein echtes Kundenkonto verwendet, keine Kontolöschung ausgelöst. Kurzes Runtimefenster 19:08:22–19:09:13 UTC ohne Fehlerdatensätze; kein dauerhafter Wirksamkeitsbeweis.
+
+Keine Datenmigration, Rechte-, Tarif- oder Konfigurationsänderung und keine Kundenmail. Der endgültige Anbieter-/Backupabschluss bestehender Löschaufträge bleibt getrennt. Angemeldete Live-Speicherung und physische Geräte bleiben Prüfgrenzen. Produktionsbeleg: `/srv/cinegenius/handoffs/20261217-company-industries/production/receipt.safe.json`.

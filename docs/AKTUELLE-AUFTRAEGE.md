@@ -1,6 +1,6 @@
-## Firmenauswahl, Crew-Einstieg und Kontolöschung · 17. Dezember 2026 · geprüft, nicht veröffentlicht
+## Firmenauswahl, Crew-Einstieg und Kontolöschung · 17. Dezember 2026 · veröffentlicht
 
-140 Firmenbereiche in 13 Gruppen, vereinfachte Tätigkeitssuche und automatische Aktualisierung des Löschstatus sind umgesetzt und lokal geprüft. Der gezeigte Löschauftrag wurde bereits durch den bestehenden automatischen Ablauf aktiv bearbeitet; endgültiger Anbieter-/Backupabschluss separat. Keine neue Veröffentlichung, Datenmigration oder manuelle Kontolöschung. [Prüfstand und Grenzen](test-reports/company-industries-crew-erasure-2026-12-17.md).
+140 Firmenbereiche in 13 Gruppen, vereinfachte Tätigkeitssuche und automatische Aktualisierung des Löschstatus sind umgesetzt und lokal geprüft. Der gezeigte Löschauftrag wurde bereits durch den bestehenden automatischen Ablauf aktiv bearbeitet; endgültiger Anbieter-/Backupabschluss separat. Nach Markus’ Liveauftrag als Runtime `d3828dec` veröffentlicht; vollständiger gehosteter Bau und öffentliche Liveprüfungen bestanden. Keine Datenmigration oder manuelle Kontolöschung. [Prüfstand und Grenzen](test-reports/company-industries-crew-erasure-2026-12-17.md).
 
 ## Firmenfilter wie Crew · 16. Dezember 2026 · veröffentlicht
 

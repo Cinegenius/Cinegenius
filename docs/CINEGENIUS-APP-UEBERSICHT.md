@@ -1,6 +1,6 @@
-## Gemeinsame Firmen-/Crew-Auswahl und Löschstatus · 17. Dezember 2026 · Webvorbereitung
+## Gemeinsame Firmen-/Crew-Auswahl und Löschstatus · 17. Dezember 2026 · Website veröffentlicht
 
-Web hat 140 Firmenbereiche, eine vereinfachte Crew-/Talentauswahl und eine korrigierte Löschstatusanzeige vorbereitet. Gespeicherte Kategorie-/Berufskennungen bleiben stabil; Lernende brauchen weiter keine Berufsbezeichnung. APP lieferte abgegrenzte Textfragmente in 17 Sprachen und eine lesende Löschdiagnose. Sechs lokale Chromium-Fälle mit App-Darstellungsmerkmal und der vollständige Webbau bestanden. Keine Änderung am nativen Programm, keine Installation oder neue Verteilung; Web-Browserfixtures sind keine Geräteabnahme. Noch nicht veröffentlicht. [Gemeinsamer Umfang und Grenzen](test-reports/company-industries-crew-erasure-2026-12-17.md).
+Web hat 140 Firmenbereiche, eine vereinfachte Crew-/Talentauswahl und eine korrigierte Löschstatusanzeige vorbereitet. Gespeicherte Kategorie-/Berufskennungen bleiben stabil; Lernende brauchen weiter keine Berufsbezeichnung. APP lieferte abgegrenzte Textfragmente in 17 Sprachen und eine lesende Löschdiagnose. Sechs lokale Chromium-Fälle mit App-Darstellungsmerkmal und der vollständige Webbau bestanden. Keine Änderung am nativen Programm, keine Installation oder neue Verteilung; Web-Browserfixtures sind keine Geräteabnahme. Website als Runtime `d3828dec` veröffentlicht und öffentlich nachgeprüft; keine neue native Installation oder angemeldete Geräteabnahme. [Gemeinsamer Umfang und Grenzen](test-reports/company-industries-crew-erasure-2026-12-17.md).
 
 ## Native 1.0 (41): interner TestFlight-Zugang bestätigt · 16. Dezember 2026
 
