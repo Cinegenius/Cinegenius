@@ -1,6 +1,6 @@
 # Englisch bei unbekannter E-Mail-Sprache · 17. Dezember 2026
 
-Status: umgesetzt und lokal geprüft; nicht veröffentlicht. Auftrag: „ohne sprache dann englisch“. Ausgangspunkt `1375af50`; separater Zweig `codex/email-fallback-english-20261217`.
+Status: nach ausdrücklichem Liveauftrag veröffentlicht und öffentlich geprüft. Auftrag: „ohne sprache dann englisch“. Ausgangspunkt `1375af50`; separater Zweig `codex/email-fallback-english-20261217`.
 
 ## Verhalten
 
@@ -18,4 +18,10 @@ Die vorhandenen Prüfungen umfassen alle 17 gespeicherten Sprachen, unbekannte S
 
 Belege: `/srv/cinegenius/handoffs/20261217-email-fallback-english/`.
 
-Vollständiger finaler Next-/TypeScript-Bau Exit 0/195,757 Sekunden. Erster Bau vor Abschluss mit Tool-Exit143 unterbrochen, Ursache nicht belegt und Originalprotokoll erhalten. Der zweite Bau lief unverändert in einer dauerhaften Sitzung erfolgreich durch. Fehlende lokale Produktionsdatenzugänge erzeugten bestehende Supabase-/Empfehlungsfallbacks; daraus keine Live-Datenprüfung ableiten. Produkt- und Testquellen anhand ihrer Prüfsummen nach Bau unverändert bestätigt. Keine Veröffentlichung; aktuelle Live-Runtime bleibt `254b2564`.
+Vollständiger finaler Next-/TypeScript-Bau Exit 0/195,757 Sekunden. Erster Bau vor Abschluss mit Tool-Exit143 unterbrochen, Ursache nicht belegt und Originalprotokoll erhalten. Der zweite Bau lief unverändert in einer dauerhaften Sitzung erfolgreich durch. Fehlende lokale Produktionsdatenzugänge erzeugten bestehende Supabase-/Empfehlungsfallbacks; daraus keine Live-Datenprüfung ableiten. Produkt- und Testquellen anhand ihrer Prüfsummen nach Bau unverändert bestätigt. Bis zur separaten Livefreigabe blieb Runtime `254b2564` unverändert.
+
+## Veröffentlichung
+
+Nach Markus’ ausdrücklichem „stell ive“ als Runtime `285b2201` / Deployment `dpl_69RtYNjmCWGzQbUMLRiDAi8xoYnm` am 17. Dezember um 19:52:21 UTC veröffentlicht. Regulärer vollständiger gehosteter Next-/TypeScript-Bau Exit 0/164,818 Sekunden; 4144 Eingaben und 44 Umgebungsmetadaten unverändert. Zwölf Live-HTTP-Fälle, vier anonyme Auth-Browserkonfigurationen bei 393/1280 Pixeln auf beiden .co-Einstiegen und zwei abgewiesene unsignierte Webhook-Proben bestanden. Kurzes Runtimefenster bis 19:52:40 UTC ohne Fehler; kein Dauerbeweis. Keine echte E-Mail oder Code-Anforderung, keine Migration, Anbieterkonfigurationsänderung oder native Installation. Direkt vom Anbieter versandte Originalvorlagen bleiben separat; tatsächlicher Postfacheingang nicht neu geprüft. Homepage-Empfehlungsfallback im Bau separat protokolliert, keine Homepageänderung. Produktionsbeleg: `/srv/cinegenius/handoffs/20261217-email-fallback-english/production/receipt.safe.json`.
+
+Die Liveprüfung hat keine Formulardaten eingegeben und keine signierten Ereignisse versandt. Alle Auth-Browserfälle: SDK vollständig geladen, keine Seiten-/Konsolen-/Requestfehler. .de nur als Provider-Metadatum geprüft. Vorbereitung und frühere Fehlerprotokolle bleiben unverändert erhalten.
