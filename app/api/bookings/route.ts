@@ -21,7 +21,7 @@ import { localizedNotification } from "@/lib/i18n/notification-copy";
 // );
 // CREATE INDEX bookings_user_id_idx ON bookings(user_id, created_at DESC);
 
-import {resolveLocale} from "@/lib/i18n/locales";
+import {appLocale, DEFAULT_EMAIL_LOCALE} from "@/lib/i18n/locales";
 import {bookingDays} from "@/lib/booking-request";
 import { db } from "@/lib/db";
 import { requireAuth, getCurrentUser } from "@/lib/auth";
@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
         try {
           ownerUser = await (await clerkClient()).users.getUser(listingData.user_id);
         } catch { /* In-app delivery must not depend on the email account lookup. */ }
-        const ownerLocale = resolveLocale(ownerUser?.locale ?? ownerUser?.privateMetadata?.cinegeniusLocale ?? ownerUser?.unsafeMetadata?.locale ?? ownerUser?.publicMetadata?.locale);
+        const ownerLocale = appLocale(ownerUser?.locale) ?? appLocale(ownerUser?.privateMetadata?.cinegeniusLocale) ?? appLocale(ownerUser?.unsafeMetadata?.cinegeniusLocale) ?? appLocale(ownerUser?.unsafeMetadata?.locale) ?? appLocale(ownerUser?.publicMetadata?.locale) ?? DEFAULT_EMAIL_LOCALE;
         await db.from("notifications").insert({
           user_id: listingData.user_id,
           type: "booking_request",

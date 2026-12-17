@@ -8,7 +8,7 @@ import {db} from '@/lib/db';
 import {clerkClient} from '@clerk/nextjs/server';
 import {erasureId,erasureSummary} from './account-erasure';
 import {accountErasureFiles} from './account-erasure-files';
-import {appLocale} from './i18n/locales';
+import {appLocale,DEFAULT_EMAIL_LOCALE} from './i18n/locales';
 import {isConfiguredAdmin} from './admin-policy';
 import {sendErasureNotice,sendErasureAlert} from './account-erasure-email';
 import {runAccountTeamFileErasure} from './account-team-files-erasure-server';
@@ -126,7 +126,7 @@ export async function runAccountErasure(id?: string) {
       const primary=user.emailAddresses.find(value=>value.id===user.primaryEmailAddressId&&value.verification?.status==='verified');
       if(!primary)return review('provider_review');
       await rpc('identity_prepare',{email:primary.emailAddress,locale:appLocale(user.locale)
-        ??appLocale(user.privateMetadata?.cinegeniusLocale)??appLocale(user.unsafeMetadata?.cinegeniusLocale)??'de'});
+        ??appLocale(user.privateMetadata?.cinegeniusLocale)??appLocale(user.unsafeMetadata?.cinegeniusLocale)??DEFAULT_EMAIL_LOCALE});
     }
     if(user){
       try {const removed=await clerk.users.deleteUser(claim.ownerId);if(removed.id!==claim.ownerId)throw new ErasureError();}

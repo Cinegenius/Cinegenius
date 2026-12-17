@@ -4,7 +4,7 @@ import { randomUUID } from "node:crypto";
 import { clerkClient } from "@clerk/nextjs/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/lib/db";
-import { appLocale, DEFAULT_LOCALE, isAppLocale, type AppLocale } from "@/lib/i18n/locales";
+import { appLocale, DEFAULT_EMAIL_LOCALE, isAppLocale, type AppLocale } from "@/lib/i18n/locales";
 import { listingDetailPath } from "@/lib/listing-routes";
 import { listingFreshnessSchedulerEnabled } from "@/lib/listing-freshness-cron-auth";
 import { buildListingReminderEmail, getListingReminderDeliveryStatus, isFrozenListingReminderEmail, sendListingReminderEmail } from "@/lib/listing-freshness-email";
@@ -161,7 +161,7 @@ export async function runListingFreshnessWorker(options: { limit?: number } = {}
         title: claim.title, stage: claim.stage, graceDays: claim.grace_days,
         locale: isAppLocale(claim.provider_locale) ? claim.provider_locale
           : appLocale(member.locale) ?? appLocale(member.privateMetadata?.cinegeniusLocale)
-            ?? appLocale(member.unsafeMetadata?.cinegeniusLocale) ?? DEFAULT_LOCALE,
+            ?? appLocale(member.unsafeMetadata?.cinegeniusLocale) ?? DEFAULT_EMAIL_LOCALE,
       }) : claim.frozen_payload;
       if (!isFrozenListingReminderEmail(payload) || payload.to !== primary.emailAddress) {
         await finish(claim, claim.first_attempt_at ? "unknown" : "skipped", "recipient_or_payload_changed"); continue;

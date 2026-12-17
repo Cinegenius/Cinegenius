@@ -1,6 +1,8 @@
 export const SUPPORTED_LOCALES = ['de', 'en', 'es', 'it', 'cs', 'hu', 'nl', 'nl-BE', 'sv', 'fr', 'pl', 'pt-PT', 'zh-Hans', 'ja', 'ko', 'ru', 'uk'] as const;
 export type AppLocale = typeof SUPPORTED_LOCALES[number];
 export const DEFAULT_LOCALE: AppLocale = 'de';
+/** Transactional recipient mail uses English when no supported preference is known. */
+export const DEFAULT_EMAIL_LOCALE: AppLocale = 'en';
 export const LANGUAGE_OPTIONS: readonly {code: AppLocale; label: string; flag: string}[] = [
   {code:'de',label:'Deutsch',flag:'🇩🇪'}, {code:'en',label:'English',flag:'🇬🇧'},
   {code:'es',label:'Español',flag:'🇪🇸'}, {code:'it',label:'Italiano',flag:'🇮🇹'},
