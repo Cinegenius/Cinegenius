@@ -416,8 +416,13 @@ function ProfileSetupContent() {
         "crew-roles": "quick-start-crew-role-search",
         "talent-roles": "quick-start-talent-role-search",
       };
-      const target = document.getElementById(fieldIds[field] ?? `quick-start-${field}`) ?? document.querySelector<HTMLElement>("[data-quick-start-invalid='true']");
-      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      const container = document.getElementById(fieldIds[field] ?? `quick-start-${field}`) ?? document.querySelector<HTMLElement>("[data-quick-start-invalid='true']");
+      // Tall fieldsets can center the invalid input behind the sticky actions.
+      // Reveal the editable control itself while retaining existing field targets.
+      const invalidInput = container?.querySelector<HTMLElement>("input[aria-invalid='true'], textarea[aria-invalid='true'], select[aria-invalid='true']");
+      const target = invalidInput ?? container;
+      const scrollTarget = invalidInput?.closest("label") ?? target;
+      scrollTarget?.scrollIntoView({ behavior: "smooth", block: invalidInput ? "start" : "center" });
       target?.focus({ preventScroll: true });
     });
   }
