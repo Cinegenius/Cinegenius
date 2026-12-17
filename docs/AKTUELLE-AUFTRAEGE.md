@@ -1,6 +1,6 @@
-## Katalogimport: verständliche Rückmeldung · 17. Dezember 2026 · vorbereitet
+## Katalogimport: verständliche Rückmeldung · 17. Dezember 2026 · veröffentlicht
 
-Nach bestätigtem CSV-Import werden Dateiauswahl und Filter zurückgesetzt; die bestätigten Importanzahlen erscheinen direkt. Erneute Auswahl derselben Datei möglich, Fehler erhalten die Eingaben, leere Dateien werden erklärt. Fünf eindeutig markierte Musterartikel als geprüfte CSV bereitgestellt. PIXLOC enthielt bei der lesenden Nachprüfung einen privaten Vorlagenartikel; der eigentliche Katalog ist damit nicht als importiert bestätigt. Keine Kundenänderung oder Veröffentlichung. [Prüfstand und Grenzen](test-reports/catalog-import-feedback-2026-12-17.md).
+Nach bestätigtem CSV-Import werden Dateiauswahl und Filter zurückgesetzt; die bestätigten Importanzahlen erscheinen direkt. Erneute Auswahl derselben Datei möglich, Fehler erhalten die Eingaben, leere Dateien werden erklärt. Fünf eindeutig markierte Musterartikel als geprüfte CSV bereitgestellt. PIXLOC enthielt bei der lesenden Nachprüfung einen privaten Vorlagenartikel; der eigentliche Katalog ist damit nicht als importiert bestätigt. Nach Markus’ Auftrag als `fdab45b8` / `dpl_CPRoV7rtXy7ErLmhss7HfJ4976Yo` veröffentlicht: voller gehosteter Bau Exit 0, zwölf HTTP- und vier öffentliche Browserfälle bestanden. Echter Chrome-Uploadtest im eigenen CineGenius-Firmenprofil ist beauftragt, noch offen; keine Kundenmail oder PIXLOC-Katalogänderung. [Prüfstand und Grenzen](test-reports/catalog-import-feedback-2026-12-17.md).
 
 ## Englisch bei unbekannter E-Mail-Sprache · 17. Dezember 2026 · veröffentlicht
 
