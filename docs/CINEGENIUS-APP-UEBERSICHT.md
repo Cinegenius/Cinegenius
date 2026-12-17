@@ -1,3 +1,7 @@
+## Code-Mail-Versand · 17. Dezember 2026 · Serverkorrektur vorbereitet
+
+Gemeinsamer Webhook für Clerk-E-Mails gegen zusätzlichen Versand und falsch aus HTML gelesene Codes korrigiert. Keine native Quelle oder Oberfläche geändert, keine neue App-Verteilung. 270 lokale Fachfälle und voller Websitebau bestanden; nicht live. [Prüfstand und Grenzen](test-reports/auth-mail-duplicates-2026-12-17.md).
+
 ## Gemeinsame Firmen-/Crew-Auswahl und Löschstatus · 17. Dezember 2026 · Website veröffentlicht
 
 Web hat 140 Firmenbereiche, eine vereinfachte Crew-/Talentauswahl und eine korrigierte Löschstatusanzeige vorbereitet. Gespeicherte Kategorie-/Berufskennungen bleiben stabil; Lernende brauchen weiter keine Berufsbezeichnung. APP lieferte abgegrenzte Textfragmente in 17 Sprachen und eine lesende Löschdiagnose. Sechs lokale Chromium-Fälle mit App-Darstellungsmerkmal und der vollständige Webbau bestanden. Keine Änderung am nativen Programm, keine Installation oder neue Verteilung; Web-Browserfixtures sind keine Geräteabnahme. Website als Runtime `d3828dec` veröffentlicht und öffentlich nachgeprüft; keine neue native Installation oder angemeldete Geräteabnahme. [Gemeinsamer Umfang und Grenzen](test-reports/company-industries-crew-erasure-2026-12-17.md).

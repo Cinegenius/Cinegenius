@@ -1,3 +1,7 @@
+## Doppelte Code-Mails · 17. Dezember 2026 · vorbereitet
+
+Signierte E-Mail-Ereignisse mit bereits aktivem Clerk-Versand erzeugen keine zusätzliche Resend-Mail. Strukturierter OTP statt fehleranfälliger HTML-Zahlensuche; ohne OTP-Metadaten bleibt der Originalinhalt erhalten. Stabiler Provider-Idempotenzschlüssel verhindert Wiederholungen innerhalb des Anbieterfensters, ausdrücklich neue Codes bleiben zustellbar. 270 Fachfälle, ESLint und vollständiger Next-/TypeScript-Bau Exit 0/160,624 Sekunden bestanden. Kein Livegang oder echter Versand; konkrete Gmail-Nachlese separat offen. [Prüfstand](test-reports/auth-mail-duplicates-2026-12-17.md).
+
 ## Firmenauswahl, Crew-Einstieg und Kontolöschung · 17. Dezember 2026 · veröffentlicht
 
 140 Firmenbereiche in 13 Gruppen, vereinfachte Tätigkeitssuche und automatische Aktualisierung des Löschstatus sind umgesetzt und lokal geprüft. Der gezeigte Löschauftrag wurde bereits durch den bestehenden automatischen Ablauf aktiv bearbeitet; endgültiger Anbieter-/Backupabschluss separat. Nach Markus’ Liveauftrag als Runtime `d3828dec` veröffentlicht; vollständiger gehosteter Bau und öffentliche Liveprüfungen bestanden. Keine Datenmigration oder manuelle Kontolöschung. [Prüfstand und Grenzen](test-reports/company-industries-crew-erasure-2026-12-17.md).

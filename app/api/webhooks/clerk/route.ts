@@ -16,6 +16,7 @@ function validOtp(value: unknown): string | null {
 import { Webhook } from "svix";
 import { headers } from "next/headers";
 import { Resend } from "resend";
+import { createHash } from "node:crypto";
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -55,9 +56,12 @@ export async function POST(req: Request) {
     try{await requestErasure(event.data.id,"deleted_webhook");await eraseCountryAdminAccount(event.data.id);return new Response("OK",{status:200})}catch{return new Response("Cleanup unavailable",{status:503})}
   }
 
-  // Clerk verification/invitation emails — fired when "Delivered by Clerk" is OFF
+  // Email events can also describe messages already sent by Clerk.
+  // Respect the signed delivery flag instead of sending a second copy.
   if (event.type === "email.created") {
     const e = event.data as {
+      id?: string;
+      delivered_by_clerk?: boolean;
       to_email_address?: string;
       user_id?: string | null;
       locale?: string | null;
@@ -67,6 +71,8 @@ export async function POST(req: Request) {
       slug?: string;
       data?: Record<string, unknown>;
     };
+
+    if (e.delivered_by_clerk === true) return new Response("OK", { status: 200 });
 
     if (e.to_email_address && e.subject) {
       if (!resend) {
@@ -83,8 +89,9 @@ export async function POST(req: Request) {
       if (e.slug === "verification_code" || e.slug === "reset_password_code") {
         const otp =
           validOtp(e.data?.otp_code) ??
-          validOtp(e.data?.code) ??
-          extractOtp(e.body ?? "");
+          validOtp(e.data?.code);
+        // Never guess a code from HTML: a CSS colour, URL or reference may
+        // contain six digits. Without structured OTP data, keep Clerk's body.
         if (otp) {
           subject = copy(e.slug === "reset_password_code" ? "otpPasswordHeading" : "otpVerificationLabel");
           html =
@@ -95,12 +102,16 @@ export async function POST(req: Request) {
       }
 
       try {
+        // Stable across webhook retries and workers, without putting a code
+        // or recipient in the provider key. A new email gets its own key.
+        const deliveryId = typeof e.id === "string" && e.id.trim() ? `email:${e.id}` : `event:${svixId}`;
+        const idempotencyKey = `clerk-email/${createHash("sha256").update(deliveryId).digest("hex")}`;
         const result = await resend.emails.send({
           from: "CineGenius <noreply@cinegenius.co>",
           to: e.to_email_address,
           subject,
           html,
-        });
+        }, { idempotencyKey });
         if (result.error) {
           return new Response(`Resend error: ${JSON.stringify(result.error)}`, { status: 500 });
         }
@@ -146,11 +157,6 @@ export async function POST(req: Request) {
   }
 
   return new Response("OK", { status: 200 });
-}
-
-function extractOtp(body: string): string | null {
-  const match = body.match(/(?<!\d)(\d{6})(?!\d)/);
-  return match?.[1] ?? null;
 }
 
 function buildOtpEmail(otp: string, type: "verification" | "password", locale: AppLocale, t: EmailTranslator): string {
