@@ -1,6 +1,6 @@
-## Code-Mail-Versand · 17. Dezember 2026 · Serverkorrektur vorbereitet
+## Code-Mail-Versand · 17. Dezember 2026 · Serverkorrektur veröffentlicht
 
-Gemeinsamer Webhook für Clerk-E-Mails gegen zusätzlichen Versand und falsch aus HTML gelesene Codes korrigiert. Keine native Quelle oder Oberfläche geändert, keine neue App-Verteilung. 270 lokale Fachfälle und voller Websitebau bestanden; nicht live. [Prüfstand und Grenzen](test-reports/auth-mail-duplicates-2026-12-17.md).
+Gemeinsamer Webhook für Clerk-E-Mails gegen zusätzlichen Versand und falsch aus HTML gelesene Codes korrigiert. Keine native Quelle oder Oberfläche geändert, keine neue App-Verteilung. 270 lokale Fachfälle und voller Websitebau bestanden. Gemeinsamer Server als Runtime `254b2564` veröffentlicht, volle gehostete Typprüfung und öffentliche Auth-/Webhook-Prüfungen bestanden. Keine neue native Verteilung; tatsächliche neue Code-Zustellung im Postfach und echte Gerätebedienung bleiben separat. [Prüfstand und Grenzen](test-reports/auth-mail-duplicates-2026-12-17.md).
 
 ## Gemeinsame Firmen-/Crew-Auswahl und Löschstatus · 17. Dezember 2026 · Website veröffentlicht
 
