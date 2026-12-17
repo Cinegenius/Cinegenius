@@ -17,7 +17,7 @@ Keine Änderung an Anmelde-/Registrierungsoberfläche, Session-, Verifikations- 
 - Acht neue Versandfälle reproduzieren vorher fünf Fehler; Originalgegenbeleg erhalten.
 - 270 finale Fälle für Versand, Wiederholung über getrennte Workerfixtures, neue Codes, Providerfehler, Signaturgrenzen, Originalinhalt, 17-Sprachen-E-Mails und Registrierungsbestätigungen bestanden. Synthetische Transportgrenzen, keine echten Empfänger.
 - Gezieltes ESLint ohne Fehler. Vollständiger Next-/TypeScript-Bau Exit 0/160,624 Sekunden. 17 Kataloge/14120 Schlüssel unverändert, keine neuen UI-Texte. Lokal fehlende Produktionsdatenzugänge sind kein Live-Datenbeleg.
-- Der Server-Leseversuch für Clerk-Vorlagen erhielt HTTP403; keine Rechte erweitert. Der produktive Resend-Schlüssel wurde vom Anbieter nicht als Klartext geliefert; kein Versandprotokoll dadurch gelesen. Die separat ausdrücklich freigegebene Gmail-Nachlese läuft über „Respond to greeting“ auf dem Mac. Die konkrete Ursache der beiden echten Nachrichten wird erst mit diesem Vergleich bestätigt.
+- Der Server-Leseversuch für Clerk-Vorlagen erhielt HTTP403; keine Rechte erweitert. Der produktive Resend-Schlüssel wurde vom Anbieter nicht als Klartext geliefert; kein Versandprotokoll dadurch gelesen. Die ausdrücklich freigegebene Gmail-Nachlese über „Respond to greeting“ auf dem Mac sah zwei Mails um angezeigte 20:13 Uhr: gleicher Code, unterschiedliche deutsche/englische Vorlage. Vollständige Absenderadressen und HTML-/CSS-Abgleich konnten wegen Safari-Zeitüberschreitung nicht geprüft werden. Das ist ein begrenzter Postfachbefund; die konkrete Anbieterzuordnung beider Nachrichten ist nicht vollständig bestätigt. Keine Mails oder Codes verändert/versendet.
 - Keine Veröffentlichung, Migration, Providerkonfigurationsänderung, echte Code-Anforderung oder Kundenmail. Keine echte Anmeldung, Safari-/Geräteabnahme. Täglicher Prüfagent bleibt aus.
 
 ## Quellen
@@ -25,3 +25,7 @@ Keine Änderung an Anmelde-/Registrierungsoberfläche, Session-, Verifikations- 
 [Clerk: E-Mail-Zustellung](https://clerk.com/docs/guides/development/troubleshooting/email-deliverability), [Clerk: Webhooks](https://clerk.com/docs/guides/development/webhooks/overview), [Resend: Idempotenzschlüssel](https://resend.com/changelog/idempotency-keys), abgerufen 17. Dezember 2026. Installierte Clerk-Email-Typen enthalten `deliveredByClerk`; installierter Resend-SDK unterstützt `idempotencyKey` als Requestoption.
 
 Belege: `/srv/cinegenius/handoffs/20261217-auth-mail-duplicates/`.
+
+## Zusätzliche Firmen-Nachfrage
+
+Aktuelle Produktionszuordnung am 17. Dezember erneut gelesen: unverändert Runtime `d3828dec`, 140 Kategorien in 13 Gruppen. Registrierung und Firmeneditor verwenden beide den gemeinsamen vollständigen Picker. Der öffentliche Verzeichnisfilter beschränkt Optionen weiterhin auf Kategorien mit tatsächlich veröffentlichten Firmen. Kein Kategorienverlust festgestellt; keine neue Kategorien-/Filteränderung beauftragt oder vorgenommen.

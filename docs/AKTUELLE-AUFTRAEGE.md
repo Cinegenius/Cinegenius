@@ -1,6 +1,6 @@
 ## Doppelte Code-Mails · 17. Dezember 2026 · vorbereitet
 
-Signierte E-Mail-Ereignisse mit bereits aktivem Clerk-Versand erzeugen keine zusätzliche Resend-Mail. Strukturierter OTP statt fehleranfälliger HTML-Zahlensuche; ohne OTP-Metadaten bleibt der Originalinhalt erhalten. Stabiler Provider-Idempotenzschlüssel verhindert Wiederholungen innerhalb des Anbieterfensters, ausdrücklich neue Codes bleiben zustellbar. 270 Fachfälle, ESLint und vollständiger Next-/TypeScript-Bau Exit 0/160,624 Sekunden bestanden. Kein Livegang oder echter Versand; konkrete Gmail-Nachlese separat offen. [Prüfstand](test-reports/auth-mail-duplicates-2026-12-17.md).
+Signierte E-Mail-Ereignisse mit bereits aktivem Clerk-Versand erzeugen keine zusätzliche Resend-Mail. Strukturierter OTP statt fehleranfälliger HTML-Zahlensuche; ohne OTP-Metadaten bleibt der Originalinhalt erhalten. Stabiler Provider-Idempotenzschlüssel verhindert Wiederholungen innerhalb des Anbieterfensters, ausdrücklich neue Codes bleiben zustellbar. 270 Fachfälle, ESLint und vollständiger Next-/TypeScript-Bau Exit 0/160,624 Sekunden bestanden. Kein Livegang oder echter Versand; begrenzte Gmail-Nachlese bestätigt zwei unterschiedlich gestaltete Mails mit gleichem Code um angezeigte 20:13; vollständige Absender-/HTML-Nachlese durch Safari-Zeitlimit offen. [Prüfstand](test-reports/auth-mail-duplicates-2026-12-17.md).
 
 ## Firmenauswahl, Crew-Einstieg und Kontolöschung · 17. Dezember 2026 · veröffentlicht
 
