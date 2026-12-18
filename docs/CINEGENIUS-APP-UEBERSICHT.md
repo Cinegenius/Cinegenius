@@ -1,6 +1,6 @@
-## News-Vorschau der Website · 18. Dezember 2026 · Web geprüft, Veröffentlichung ausstehend
+## News-Vorschau der Website · 18. Dezember 2026 · Website veröffentlicht
 
-Die Website-Startseite erhält den freigegebenen redaktionellen Newsblock in 19 Sprachen. Gemeinsame Artikel-/Organisationskennungen, Freigaben und Medienrechte bleiben unverändert. Native News-Oberflächen und Datenverträge werden nicht geändert; keine neue Installation oder Geräteabnahme. Website-Bau und lokale Chrome-Prüfungen bestanden. [Website-Prüfstand](test-reports/home-news-editorial-2026-12-18.md).
+Die Website-Startseite erhält den freigegebenen redaktionellen Newsblock in 19 Sprachen. Gemeinsame Artikel-/Organisationskennungen, Freigaben und Medienrechte bleiben unverändert. Native News-Oberflächen und Datenverträge werden nicht geändert; keine neue Installation oder Geräteabnahme. Website als `fe8942ee` / `dpl_FmcVV4gfoSt5kdzTYKKSTbuRoQf8` veröffentlicht; vollständiger gehosteter Bau und öffentliche .co-Nachprüfung bestanden. Keine neue native Veröffentlichung. [Website-Prüfstand](test-reports/home-news-editorial-2026-12-18.md).
 
 ## Gemeinsame Website-Sprachen Arabisch/Kiswahili · 18. Dezember 2026 · Website veröffentlicht
 

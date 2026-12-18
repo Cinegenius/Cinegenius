@@ -1,6 +1,8 @@
-## Redaktioneller Newsblock auf der Startseite · 18. Dezember 2026 · geprüft, Veröffentlichung ausstehend
+## Redaktioneller Newsblock auf der Startseite · 18. Dezember 2026 · veröffentlicht
 
 Freigegebener Slate-Entwurf mit roter NEWS-Wortmarke, echten Beitragsbildern, neutralen Rubriken, kurzen Meldungen und kompakter Organisationszeile umgesetzt. Länder-/Themenwahl, bestehende Freigaben, Bildrechte und 19 Sprachen bleiben erhalten. 91 Fachfälle, 22 Designfälle, 22 lokale Chrome-Konfigurationen und vollständiger Next-/TypeScript-Bau Exit 0/168,790 Sekunden bestanden. 3808 Produkteingaben unverändert. Keine neue Datenbank-/Native-/Tarifänderung. [Umfang und Prüfgrenzen](test-reports/home-news-editorial-2026-12-18.md).
+
+Nach Markus’ ausdrücklichem Auftrag als Runtime `fe8942ee` / Deployment `dpl_FmcVV4gfoSt5kdzTYKKSTbuRoQf8` am 18. Dezember um 12:55:58 UTC veröffentlicht. Regulärer vollständiger gehosteter Bau Exit 0/151,853 Sekunden; 4156 Eingaben und 44 Umgebungsmetadaten unverändert. Zehn öffentliche HTTP-Fälle und vier anonyme Chrome-Konfigurationen auf beiden .co-Einstiegen bei 320/390/1440 Pixeln einschließlich Arabisch bestanden. Themen-/Länderwechsel, gefilterte Newsübersicht, tatsächlicher Artikel und Browser-Zurück sowie Bildnachweise zusätzlich live geprüft. Keine Seiten-/Konsolenfehler; nur bestehende Inhaltsübersetzungs-POSTs, keine Kundendaten-Schreibprüfung. Echte Anmeldung, Safari und physische Geräte separat. Kurzes Runtimefenster ohne Fehler und unveränderte vorhandene PostHog-Zahlen sind kein Dauerbeweis; täglicher Agent bleibt aus. Beleg: `/srv/cinegenius/handoffs/20261218-home-news-editorial/production/receipt.safe.json`.
 
 ## Arabisch, Swahili und englischer Website-Fallback · 18. Dezember 2026 · veröffentlicht
 

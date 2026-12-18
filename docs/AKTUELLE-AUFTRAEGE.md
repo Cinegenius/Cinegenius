@@ -1,6 +1,6 @@
-## Startseiten-News · 18. Dezember 2026 · Bau geprüft, Livegang beauftragt
+## Startseiten-News · 18. Dezember 2026 · veröffentlicht und öffentlich geprüft
 
-Markus hat die ruhige Slate-Collage mit roter NEWS-Wortmarke ausdrücklich zum Bau und Livegang freigegeben. Umsetzung und abschließender vollständiger Website-Bau bestanden. Jetzt regulärer geschützter Livegang mit anschließender öffentlicher Prüfung; vor READY nicht als veröffentlicht melden. Keine Wiederaufnahme älterer Aufgaben oder neuer täglicher Prüfagent. [Prüfbericht](test-reports/home-news-editorial-2026-12-18.md).
+Markus hat die ruhige Slate-Collage mit roter NEWS-Wortmarke ausdrücklich zum Bau und Livegang freigegeben. Umsetzung und abschließender vollständiger Website-Bau bestanden. Regulär als `fe8942ee` / `dpl_FmcVV4gfoSt5kdzTYKKSTbuRoQf8` veröffentlicht und auf beiden .co-Einstiegen geprüft; zehn HTTP-Fälle, vier Chrome-Konfigurationen und echte öffentliche Filter-/Artikel-/Zurückabläufe bestanden. Keine Wiederaufnahme älterer Aufgaben oder neuer täglicher Prüfagent. [Prüfbericht](test-reports/home-news-editorial-2026-12-18.md).
 
 ## Arabisch, Swahili und englischer Website-Fallback · 18. Dezember 2026 · veröffentlicht
 
