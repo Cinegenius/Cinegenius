@@ -16720,5 +16720,13 @@
     "wording": "Occupation wording",
     "empty": "No matching occupation found. Try another term or department.",
     "results": "{count} occupations"
+  },
+  "HomeNews": {
+    "deck": "People, ideas & fresh perspectives.",
+    "education": "Education & workshops",
+    "networking": "Community",
+    "technology": "Technology",
+    "latest": "More stories",
+    "previewCrop": "Preview: cropped image"
   }
 }

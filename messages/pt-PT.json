@@ -16720,5 +16720,13 @@
     "wording": "Apresentação dos nomes das profissões",
     "empty": "Não foi encontrada nenhuma profissão correspondente. Experimenta outro termo ou departamento.",
     "results": "Profissões: {count}"
+  },
+  "HomeNews": {
+    "deck": "Pessoas, ideias e novas perspetivas.",
+    "education": "Formação e workshops",
+    "networking": "Comunidade",
+    "technology": "Tecnologia",
+    "latest": "Mais notícias",
+    "previewCrop": "Pré-visualização: imagem recortada"
   }
 }

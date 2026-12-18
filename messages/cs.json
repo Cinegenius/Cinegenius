@@ -16720,5 +16720,13 @@
     "wording": "Zobrazení názvů profesí",
     "empty": "Nenalezena žádná odpovídající profese. Zkus jiný výraz nebo jiné oddělení.",
     "results": "Počet profesí: {count}"
+  },
+  "HomeNews": {
+    "deck": "Lidé, nápady a nové pohledy.",
+    "education": "Vzdělávání a workshopy",
+    "networking": "Komunita",
+    "technology": "Technologie",
+    "latest": "Další zprávy",
+    "previewCrop": "Náhled: výřez obrázku"
   }
 }

@@ -1,3 +1,7 @@
+## News-Vorschau der Website · 18. Dezember 2026 · Web geprüft, Veröffentlichung ausstehend
+
+Die Website-Startseite erhält den freigegebenen redaktionellen Newsblock in 19 Sprachen. Gemeinsame Artikel-/Organisationskennungen, Freigaben und Medienrechte bleiben unverändert. Native News-Oberflächen und Datenverträge werden nicht geändert; keine neue Installation oder Geräteabnahme. Website-Bau und lokale Chrome-Prüfungen bestanden. [Website-Prüfstand](test-reports/home-news-editorial-2026-12-18.md).
+
 ## Gemeinsame Website-Sprachen Arabisch/Kiswahili · 18. Dezember 2026 · Website veröffentlicht
 
 Website-Kataloge und gemeinsamer Locale-Vertrag erhalten `ar`/`sw`; englischer letzter Website-Fallback und arabische Leserichtung sind als Website-Runtime `695c0448` veröffentlicht. Kein neuer nativer Sprachkatalog, Build, Installation oder Gerätetest. Bestehende native Sitzungsgrenze akzeptiert die gemeinsamen Sprachkennungen; daraus folgt keine native UI-Abnahme. Datenbank-Allowlisten und deren Review-/Restorebindung sind angewendet und unabhängig geprüft. [Website-Prüfstand und Grenzen](test-reports/arabic-swahili-2026-12-18.md).

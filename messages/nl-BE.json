@@ -16720,5 +16720,13 @@
     "wording": "Weergave van functiebenamingen",
     "empty": "Geen passende functie gevonden. Probeer een andere term of een ander vakgebied.",
     "results": "Functies: {count}"
+  },
+  "HomeNews": {
+    "deck": "Mensen, ideeën en nieuwe perspectieven.",
+    "education": "Opleidingen & workshops",
+    "networking": "Community",
+    "technology": "Technologie",
+    "latest": "Meer nieuws",
+    "previewCrop": "Voorbeeld: bijgesneden afbeelding"
   }
 }

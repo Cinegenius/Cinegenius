@@ -16720,5 +16720,13 @@
     "wording": "직종명 표시 방식",
     "empty": "일치하는 직종을 찾을 수 없습니다. 다른 검색어나 부서를 선택해 보세요.",
     "results": "직종 {count}개"
+  },
+  "HomeNews": {
+    "deck": "사람, 아이디어, 새로운 관점.",
+    "education": "교육 및 워크숍",
+    "networking": "커뮤니티",
+    "technology": "기술",
+    "latest": "더 많은 소식",
+    "previewCrop": "미리보기: 잘린 이미지"
   }
 }

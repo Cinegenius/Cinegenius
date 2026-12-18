@@ -16720,5 +16720,13 @@
     "wording": "Visualizzazione dei nomi delle professioni",
     "empty": "Nessuna professione corrispondente. Prova un altro termine o un altro reparto.",
     "results": "Professioni: {count}"
+  },
+  "HomeNews": {
+    "deck": "Persone, idee e nuove prospettive.",
+    "education": "Formazione e workshop",
+    "networking": "Community",
+    "technology": "Tecnologia",
+    "latest": "Altre notizie",
+    "previewCrop": "Anteprima: immagine ritagliata"
   }
 }

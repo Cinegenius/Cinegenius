@@ -1,3 +1,7 @@
+## Redaktioneller Newsblock auf der Startseite · 18. Dezember 2026 · geprüft, Veröffentlichung ausstehend
+
+Freigegebener Slate-Entwurf mit roter NEWS-Wortmarke, echten Beitragsbildern, neutralen Rubriken, kurzen Meldungen und kompakter Organisationszeile umgesetzt. Länder-/Themenwahl, bestehende Freigaben, Bildrechte und 19 Sprachen bleiben erhalten. 91 Fachfälle, 22 Designfälle, 22 lokale Chrome-Konfigurationen und vollständiger Next-/TypeScript-Bau Exit 0/168,790 Sekunden bestanden. 3808 Produkteingaben unverändert. Keine neue Datenbank-/Native-/Tarifänderung. [Umfang und Prüfgrenzen](test-reports/home-news-editorial-2026-12-18.md).
+
 ## Arabisch, Swahili und englischer Website-Fallback · 18. Dezember 2026 · veröffentlicht
 
 Gemeinsame Sprachauswahl um Arabisch und Kiswahili erweitert; ohne passende gespeicherte/browserseitige Sprache oder bestehende Länderzuordnung Englisch. Arabisch erhält Rechts-nach-links-Layout, lateinische Adressen/Codes und Karten behalten ihre Leserichtung. Öffentliche Kataloge werden einmalig vorbereitet, keine KI-Anfrage pro Seitenaufruf. Eigene Formulare und Mailvorlagen eingeschlossen; Clerk-eigene Swahili-Dialoge verwenden mangels Anbieterpaket Englisch. Keine muttersprachliche oder juristische Vollabnahme.

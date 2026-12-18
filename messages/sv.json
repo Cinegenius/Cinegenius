@@ -16720,5 +16720,13 @@
     "wording": "Visning av yrkesbenämningar",
     "empty": "Ingen passande yrkesroll hittades. Prova ett annat sökord eller en annan avdelning.",
     "results": "Yrkesroller: {count}"
+  },
+  "HomeNews": {
+    "deck": "Människor, idéer och nya perspektiv.",
+    "education": "Utbildning & workshoppar",
+    "networking": "Gemenskap",
+    "technology": "Teknik",
+    "latest": "Fler nyheter",
+    "previewCrop": "Förhandsvisning: beskuren bild"
   }
 }

@@ -1,7 +1,7 @@
 # Themenwahl für „Aus der Branche“
 
-Umsetzung der am 16. November 2026 bestätigten Vorschau. Die bestehenden kompakten
-Newszeilen, Quellenlogos/-namen und Organisationen bleiben erhalten. Neben der
+Umsetzung der am 16. November 2026 bestätigten Vorschau. Seit dem freigegebenen Umbau vom 18. Dezember steht die Startseiten-Vorschau als
+bildbetonter Newsblock mit kompakten Meldungen und Organisationslinks bereit. Neben der
 Länderwahl steht die Themenwahl; Technik verwendet den vorhandenen stabilen Wert
 `technology`. Es werden ausschließlich echte freigegebene Beiträge freigegebener
 Organisationen gezeigt, keine Vorschau-Beispiele oder privaten Artikelentwürfe.
@@ -12,8 +12,11 @@ Organisationen gezeigt, keine Vorschau-Beispiele oder privaten Artikelentwürfe.
   Metadatenindex. Themen sind im gewählten Land aktuell vorhanden; Länder haben
   aktuelle Beiträge zum gewählten Thema. Abgelaufene Termine, verborgene und
   beendete Beiträge erzeugen keine Startseitenoptionen.
-- `latestOrganizationEntries(country, topic)` filtert **vor** der Begrenzung auf
-  zwölf Beiträge (je drei pro Rail-Seite). Nach dem Indexlesen werden beide Freigaben beim Inhaltsabruf
+- `latestOrganizationEntries(country, topic)` filtert **vor** der Begrenzung.
+  Die Startseite liest parallel maximal sechs neueste und sechs bebilderte Beiträge
+  unter denselben Filtern (höchstens zwölf Inhaltszeilen); doppelte IDs werden vereinigt.
+  Regionale Bildsuchen prüfen höchstens 200 Kandidaten-IDs pro Anfrage und enden
+  sobald sechs passende Beiträge vorliegen. Nach dem Indexlesen werden beide Freigaben beim Inhaltsabruf
   erneut geprüft; es gibt keinen requestübergreifenden Berechtigungscache.
 - „Alle Beiträge ansehen“ übernimmt Land und Thema in `/news?country=…&topic=…`.
 - Die gemeinsame Länderwahl auf Startseite und Newsseite zeigt `unassigned`
@@ -90,11 +93,27 @@ tatsächlichen freigegebenen Stand abhängig.
   erstellt/veröffentlicht keine Meldungen und aktiviert keinen Prüfagenten.
 
 
-## Homepage paging (17 November 2026)
+## Redaktionelle Startseiten-Vorschau (18. Dezember 2026)
 
-The homepage requests at most twelve currently approved entries using the same
-country/topic and current-event filters. Three compact existing news rows form
-one horizontal page in `HomeCardRail`; visible position dots and sideward swipes
-reach later pages. The surrounding page retains native vertical scrolling. There
-is no inner vertical news scroller, automatic rotation, invented content or
-infinite loop. The all-news link retains the selected country and topic.
+Der genehmigte Entwurf ersetzt das horizontale Nachrichtenkarussell: rote
+lokalisierte NEWS-Wortmarke, ruhige Slate-Fläche, bis zu drei bildbetonte Beiträge,
+maximal drei kompakte Meldungen darunter (am Handy zwei) und Organisationslinks.
+Weitere Inhalte bleiben über die vollständige, gefilterte Newsseite erreichbar.
+Keine zusätzliche Animation, automatische Rotation oder vertikale Innenrolle.
+
+Bilder gehören ausschließlich zum jeweiligen Beitrag. Aktuelle freigegebene
+Bildbeiträge werden bevorzugt; wenn möglich, unterschiedliche bestehende Themen.
+Workshops/Weiterbildung erhalten eine Bildungsrubrik mit passendem Typ-Link.
+Gleiche benachbarte Themen werden ohne erfundene International-/Community-Zuordnung
+zusammen dargestellt. Ohne Bilder bleiben Artikel als Text erreichbar. Die
+Technikzeile erscheint nur mit vorhandenen passenden Beiträgen. Leere Ergebnisse,
+Fehler, Wiederholen und manuelle Länder-/Themenwahl bleiben erhalten.
+
+Bilddateien bleiben am bestehenden geschützten Endpunkt, als Thumbnail und ohne
+geteilten Next-Bildcache. Vorschaubilder werden visuell zugeschnitten; ausklappbare
+Nachweise enthalten diesen Hinweis, Urheber, Quelle, Lizenz, ursprüngliche
+Änderungen und zusätzliche Pflichtnachweise. Keine Originale verändert.
+
+Neue Texte sind in allen 19 aktiven Katalogen enthalten. Keine zusätzliche
+Erfassung, externe Font-Laufzeitabfrage, Übersetzungs-API oder Datenbankmigration.
+Native Newsseiten und Schnittstellen bleiben unverändert.

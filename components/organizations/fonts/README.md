@@ -1,0 +1,1 @@
+Roboto Condensed, weight 850, Google Fonts official subset for NEWS. SIL Open Font License 1.1: see OFL.txt. Served locally; no font requests to Google at runtime. Only Latin NEWS glyphs; other translations use the normal fallback font.

@@ -16720,5 +16720,13 @@
     "wording": "Affichage des intitulés de métiers",
     "empty": "Aucun métier correspondant trouvé. Essaie un autre terme ou un autre département.",
     "results": "Métiers : {count}"
+  },
+  "HomeNews": {
+    "deck": "Des personnes, des idées et de nouvelles perspectives.",
+    "education": "Formation & ateliers",
+    "networking": "Communauté",
+    "technology": "Technologie",
+    "latest": "Autres actualités",
+    "previewCrop": "Aperçu : image recadrée"
   }
 }

@@ -16714,5 +16714,13 @@
     "invitation": "Tuma mawazo yako, maoni, au picha na video zako. Tutashiriki michango yako kwa idhini yako na kukupongeza kwa jina.",
     "signature": "CineGenius",
     "action": "Shiriki"
+  },
+  "HomeNews": {
+    "deck": "Watu, mawazo na mitazamo mipya.",
+    "education": "Elimu na warsha",
+    "networking": "Jumuiya",
+    "technology": "Teknolojia",
+    "latest": "Habari zaidi",
+    "previewCrop": "Hakiki: sehemu ya picha"
   }
 }

@@ -16720,5 +16720,13 @@
     "wording": "Sposób wyświetlania nazw zawodów",
     "empty": "Nie znaleziono pasującego zawodu. Spróbuj innego hasła lub pionu.",
     "results": "Liczba zawodów: {count}"
+  },
+  "HomeNews": {
+    "deck": "Ludzie, pomysły i nowe perspektywy.",
+    "education": "Edukacja i warsztaty",
+    "networking": "Społeczność",
+    "technology": "Technologia",
+    "latest": "Więcej wiadomości",
+    "previewCrop": "Podgląd: wykadrowany obraz"
   }
 }

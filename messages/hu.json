@@ -16720,5 +16720,13 @@
     "wording": "Foglalkozásnevek megjelenítése",
     "empty": "Nincs megfelelő foglalkozás. Próbálj másik kifejezést vagy részleget.",
     "results": "Foglalkozások: {count}"
+  },
+  "HomeNews": {
+    "deck": "Emberek, ötletek és új nézőpontok.",
+    "education": "Képzések és workshopok",
+    "networking": "Közösség",
+    "technology": "Technológia",
+    "latest": "További hírek",
+    "previewCrop": "Előnézet: képkivágás"
   }
 }

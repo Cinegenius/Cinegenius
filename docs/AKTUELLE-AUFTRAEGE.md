@@ -1,3 +1,7 @@
+## Startseiten-News · 18. Dezember 2026 · Bau geprüft, Livegang beauftragt
+
+Markus hat die ruhige Slate-Collage mit roter NEWS-Wortmarke ausdrücklich zum Bau und Livegang freigegeben. Umsetzung und abschließender vollständiger Website-Bau bestanden. Jetzt regulärer geschützter Livegang mit anschließender öffentlicher Prüfung; vor READY nicht als veröffentlicht melden. Keine Wiederaufnahme älterer Aufgaben oder neuer täglicher Prüfagent. [Prüfbericht](test-reports/home-news-editorial-2026-12-18.md).
+
 ## Arabisch, Swahili und englischer Website-Fallback · 18. Dezember 2026 · veröffentlicht
 
 Gemeinsame Sprachauswahl um Arabisch und Kiswahili erweitert; ohne passende gespeicherte/browserseitige Sprache oder bestehende Länderzuordnung Englisch. Arabisch erhält Rechts-nach-links-Layout, lateinische Adressen/Codes und Karten behalten ihre Leserichtung. Öffentliche Kataloge werden einmalig vorbereitet, keine KI-Anfrage pro Seitenaufruf. Eigene Formulare und Mailvorlagen eingeschlossen; Clerk-eigene Swahili-Dialoge verwenden mangels Anbieterpaket Englisch. Keine muttersprachliche oder juristische Vollabnahme.

@@ -16720,5 +16720,13 @@
     "wording": "职业名称显示方式",
     "empty": "未找到匹配的职业。请尝试其他关键词或部门。",
     "results": "{count} 个职业"
+  },
+  "HomeNews": {
+    "deck": "人物、创意与全新视角。",
+    "education": "教育与工作坊",
+    "networking": "社区",
+    "technology": "技术",
+    "latest": "更多资讯",
+    "previewCrop": "预览：裁切图像"
   }
 }

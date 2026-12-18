@@ -16720,5 +16720,13 @@
     "wording": "Anzeige der Berufsbezeichnungen",
     "empty": "Keine passende Tätigkeit gefunden. Versuche einen anderen Begriff oder ein anderes Gewerk.",
     "results": "{count} Tätigkeiten"
+  },
+  "HomeNews": {
+    "deck": "Menschen, Ideen & neue Perspektiven.",
+    "education": "Bildung & Workshops",
+    "networking": "Community",
+    "technology": "Technik",
+    "latest": "Weitere Meldungen",
+    "previewCrop": "Vorschau: Bildausschnitt"
   }
 }
