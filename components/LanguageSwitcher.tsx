@@ -65,11 +65,11 @@ export default function LanguageSwitcher({ inline = false }: { inline?: boolean 
         aria-busy={pending}
         disabled={pending}
       >
-        <span aria-hidden="true">{currentLang?.flag}</span>{inline && <span className="min-w-0 break-words text-left">{t("choose")} · {currentLang?.label}</span>}
+        <span aria-hidden="true">{currentLang?.flag}</span>{inline && <span className="min-w-0 break-words text-start">{t("choose")} · {currentLang?.label}</span>}
       </button>
 
       {open && (
-        <div id={panelId} className={`${inline ? "relative w-full" : "absolute top-full right-0 w-56 max-w-[calc(100vw-2rem)]"} mt-1.5 max-h-[70dvh] overflow-y-auto overscroll-contain browse-popup-surface border border-border rounded-lg shadow-xl z-50`}>
+        <div id={panelId} className={`${inline ? "relative w-full" : "absolute top-full end-0 w-56 max-w-[calc(100vw-2rem)]"} mt-1.5 max-h-[70dvh] overflow-y-auto overscroll-contain browse-popup-surface border border-border rounded-lg shadow-xl z-50`}>
           <ContentTranslationChoice />
           {LANGUAGES.map((lang) => (
             <button
@@ -82,7 +82,7 @@ export default function LanguageSwitcher({ inline = false }: { inline?: boolean 
               }`}
             >
               <span className="leading-none">{lang.flag}</span>
-              <span className="flex-1 min-w-0 break-words text-left">{lang.label}</span>
+              <span lang={lang.code} dir="auto" className="flex-1 min-w-0 break-words text-start">{lang.label}</span>
               {current === lang.code && <Check size={11} className="text-gold shrink-0" />}
             </button>
           ))}

@@ -7,7 +7,7 @@ export const GENIE_SPEECH_VOLUME = 0.85;
 export const GENIE_SPEECH_LOCALES: Readonly<Record<string, string>> = Object.freeze({
   de: "de-DE", en: "en-GB", es: "es-ES", it: "it-IT", cs: "cs-CZ", hu: "hu-HU",
   nl: "nl-NL", "nl-BE": "nl-BE", sv: "sv-SE", fr: "fr-FR", pl: "pl-PL", "pt-PT": "pt-PT",
-  "zh-Hans": "zh-CN", ja: "ja-JP", ko: "ko-KR", ru: "ru-RU", uk: "uk-UA",
+  "zh-Hans": "zh-CN", ja: "ja-JP", ko: "ko-KR", ru: "ru-RU", uk: "uk-UA", ar: "ar-SA", sw: "sw-KE",
 });
 
 /** Preserve the requested accent; prefer higher quality among matching installed voices. */

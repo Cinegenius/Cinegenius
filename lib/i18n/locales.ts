@@ -1,6 +1,8 @@
-export const SUPPORTED_LOCALES = ['de', 'en', 'es', 'it', 'cs', 'hu', 'nl', 'nl-BE', 'sv', 'fr', 'pl', 'pt-PT', 'zh-Hans', 'ja', 'ko', 'ru', 'uk'] as const;
+export const SUPPORTED_LOCALES = ['de', 'en', 'es', 'it', 'cs', 'hu', 'nl', 'nl-BE', 'sv', 'fr', 'pl', 'pt-PT', 'zh-Hans', 'ja', 'ko', 'ru', 'uk', 'ar', 'sw'] as const;
 export type AppLocale = typeof SUPPORTED_LOCALES[number];
 export const DEFAULT_LOCALE: AppLocale = 'de';
+/** Last resort for visitors without a supported language or known country preference. */
+export const DEFAULT_WEBSITE_LOCALE: AppLocale = 'en';
 /** Transactional recipient mail uses English when no supported preference is known. */
 export const DEFAULT_EMAIL_LOCALE: AppLocale = 'en';
 export const LANGUAGE_OPTIONS: readonly {code: AppLocale; label: string; flag: string}[] = [
@@ -14,6 +16,7 @@ export const LANGUAGE_OPTIONS: readonly {code: AppLocale; label: string; flag: s
   {code:'pt-PT',label:'Português (Portugal)',flag:'🇵🇹'}, {code:'zh-Hans',label:'简体中文',flag:'🇨🇳'},
   {code:'ja',label:'日本語',flag:'🇯🇵'}, {code:'ko',label:'한국어',flag:'🇰🇷'},
   {code:'ru',label:'Русский',flag:'🇷🇺'}, {code:'uk',label:'Українська',flag:'🇺🇦'},
+  {code:'ar',label:'العربية',flag:'🌐'}, {code:'sw',label:'Kiswahili',flag:'🌍'},
 ];
 export function isAppLocale(value: unknown): value is AppLocale {
   return typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value);
@@ -41,5 +44,10 @@ export function resolveLocale(saved: unknown, acceptLanguage = '', requestCountr
   // A coarse country is only a last resort. Residence must never override an
   // explicit choice or a supported browser language (including multilingual countries).
   const countryFallback: Record<string, AppLocale> = {DE:'de',AT:'de',CH:'de',IT:'it',ES:'es',MX:'es',CZ:'cs',HU:'hu',NL:'nl',SE:'sv',GB:'en',IE:'en',US:'en',AU:'en',NZ:'en',FR:'fr',PL:'pl',PT:'pt-PT',CN:'zh-Hans',JP:'ja',KR:'ko',RU:'ru',UA:'uk'};
-  return preferred[0]?.locale ?? countryFallback[requestCountry.toUpperCase()] ?? DEFAULT_LOCALE;
+  return preferred[0]?.locale ?? countryFallback[requestCountry.toUpperCase()] ?? DEFAULT_WEBSITE_LOCALE;
+}
+
+/** Direction follows the interface language, never a visitor’s location. */
+export function localeDirection(locale: string): 'rtl' | 'ltr' {
+  return appLocale(locale) === 'ar' ? 'rtl' : 'ltr';
 }

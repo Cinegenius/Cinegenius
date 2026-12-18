@@ -1,9 +1,10 @@
+import { localeDirection } from "@/lib/i18n/locales";
 import { Playfair_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { cookies } from "next/headers";
 import { ContentTranslationProvider } from "@/components/ContentTranslation";
 import { auth } from "@clerk/nextjs/server";
-import { deDE, enUS, esES, csCZ, huHU, itIT, nlNL, nlBE, svSE, frFR, plPL, ptPT, zhCN, jaJP, koKR, ruRU, ukUA } from "@clerk/localizations";
+import { arSA, deDE, enUS, esES, csCZ, huHU, itIT, nlNL, nlBE, svSE, frFR, plPL, ptPT, zhCN, jaJP, koKR, ruRU, ukUA } from "@clerk/localizations";
 import AppIntlProvider from "@/components/AppIntlProvider";
 import { getLocale, getMessages, getNow, getTimeZone } from "next-intl/server";
 import { clientMessages } from "@/lib/i18n/client-messages";
@@ -71,7 +72,7 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
   creator: "CineGenius",
   openGraph: {
     type: "website",
-    locale: ({de: "de_DE", en: "en_US", es: "es_ES", it: "it_IT", cs: "cs_CZ", hu: "hu_HU", nl: "nl_NL", "nl-BE": "nl_BE", sv: "sv_SE", fr: "fr_FR", pl: "pl_PL", "pt-PT": "pt_PT", "zh-Hans": "zh_CN", ja: "ja_JP", ko: "ko_KR", ru: "ru_RU", uk: "uk_UA"} as Record<string, string>)[locale] ?? "de_DE",
+    locale: ({de: "de_DE", en: "en_US", es: "es_ES", it: "it_IT", cs: "cs_CZ", hu: "hu_HU", nl: "nl_NL", "nl-BE": "nl_BE", sv: "sv_SE", fr: "fr_FR", pl: "pl_PL", "pt-PT": "pt_PT", "zh-Hans": "zh_CN", ja: "ja_JP", ko: "ko_KR", ru: "ru_RU", uk: "uk_UA", ar: "ar_SA", sw: "sw_KE"} as Record<string, string>)[locale] ?? "de_DE",
     siteName: "CineGenius",
     title: tMetadata('m_4cae16b2a04c'),
     description:
@@ -101,6 +102,8 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 const CLERK_LOCALIZATIONS: Record<string, typeof deDE> = {
   de: deDE,
   en: enUS,
+  ar: arSA,
+  sw: enUS, // Clerk has no official Swahili bundle; our sign-in/up forms use sw messages.
   es: esES,
   cs: csCZ,
   hu: huHU,
@@ -111,7 +114,7 @@ const CLERK_LOCALIZATIONS: Record<string, typeof deDE> = {
 };
 
 const HTML_LANG: Record<string, string> = {
-  de: "de", en: "en", es: "es", cs: "cs", hu: "hu", it: "it", nl: "nl", "nl-BE": "nl-BE", sv: "sv", fr: "fr", pl: "pl", "pt-PT": "pt-PT", "zh-Hans": "zh-Hans", ja: "ja", ko: "ko", ru: "ru", uk: "uk",
+  de: "de", en: "en", es: "es", cs: "cs", hu: "hu", it: "it", nl: "nl", "nl-BE": "nl-BE", sv: "sv", fr: "fr", pl: "pl", "pt-PT": "pt-PT", "zh-Hans": "zh-Hans", ja: "ja", ko: "ko", ru: "ru", uk: "uk", ar: "ar", sw: "sw",
 };
 
 export default async function RootLayout({
@@ -135,6 +138,7 @@ export default async function RootLayout({
     >
       <html
         lang={htmlLang}
+        dir={localeDirection(locale)}
         data-theme="dark"
         suppressHydrationWarning
         className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable}`}

@@ -174,7 +174,7 @@ function buildOtpEmail(otp: string, type: "verification" | "password", locale: A
     <p style="margin:0 0 8px;color:#b2bbc8;font-size:15px;line-height:1.6">${welcome}</p>
     <h1 style="margin:0 0 16px;color:#f0f2f5;font-size:25px;line-height:1.3">${headline}</h1>
     <p style="margin:0 0 22px;color:#b2bbc8;font-size:15px;line-height:1.7">${subline}</p>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;background:#1e2330;border:1px solid #c2f135;border-radius:12px"><tr><td style="padding:22px 8px;text-align:center"><span style="color:#c2f135;font-size:32px;line-height:40px;font-weight:700;letter-spacing:4px;font-family:'Courier New',monospace">${escapeHtml(otp)}</span></td></tr></table>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;background:#1e2330;border:1px solid #c2f135;border-radius:12px"><tr><td style="padding:22px 8px;text-align:center"><span dir="ltr" style="display:inline-block;direction:ltr;color:#c2f135;font-size:32px;line-height:40px;font-weight:700;letter-spacing:4px;font-family:'Courier New',monospace">${escapeHtml(otp)}</span></td></tr></table>
     <p style="margin:22px 0 0;color:#8995a8;font-size:13px;line-height:1.65">${escapeHtml(t("otpIgnore"))}</p>
   `, {locale, title: t(isPassword ? "otpPasswordHeading" : "otpVerificationHeading"), footerHtml: escapeHtml(t("brandFooter"))});
 }

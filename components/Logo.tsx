@@ -43,6 +43,7 @@ export function Logo({ href = "/", onClick }: { href?: string; onClick?: () => v
   return (
     <Link
       href={href}
+      dir="ltr"
       onClick={handleClick}
       className="flex min-h-11 items-center gap-2.5 max-[420px]:gap-1 shrink-0 group"
       aria-label={uiText("AdminNewsletter.brandName")}

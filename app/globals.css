@@ -1535,3 +1535,22 @@ html[data-cg-native-work-browser-container="v1"] { --site-header-height: 0px; --
 html[data-cg-native-work-browser-container="v1"],
 html[data-cg-native-work-browser-container="v1"] body,
 html[data-cg-native-work-browser-container="v1"] [data-native-work-browser-container="v1"] { background: transparent; background-image: none; }
+
+/* Arabic uses native bidi layout; Latin identifiers and map coordinates retain
+   their own reading order. These rules do not mirror images or canvas content. */
+html[dir="rtl"] .text-left { text-align: start; }
+html[dir="rtl"] .text-right { text-align: end; }
+html[dir="rtl"] input:is([type="email"], [type="url"], [type="tel"], [autocomplete="one-time-code"]) {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="rtl"] :is(.leaflet-container, .maplibregl-map) { direction: ltr; }
+html[dir="rtl"] .tracking-widest { letter-spacing: normal; }
+
+html[dir="rtl"] :is(select.cg-form-select, .mobile-filter-field select, .mobile-browse-category select) {
+  padding-right: 12px;
+  padding-left: 36px;
+  background-position: 13px 50%, 18px 50%;
+}
+html[dir="rtl"] .browse-filter-select { text-align: start; }
+html[dir="rtl"] .browse-directory__details { padding-left: 0; padding-right: 54px; }
