@@ -1,6 +1,6 @@
-## Website-News im Zeitungsstil · 18. Dezember 2026 · vorbereitet
+## Website-News im Zeitungsstil · 18. Dezember 2026 · Website veröffentlicht
 
-Website-Startseite und `/news` erhalten gemeinsame Zeitungsgestaltung, vollständige Fotos und Organisationslogos. NativeNews zeigt den neuen Kopf ausschließlich im Websitezweig; native Liste/Karte/Toolbar, Sprachkennungen und Datenverträge bleiben erhalten. 19 Sprachkonfigurationen des bestehenden nativen Komponentenvertrags mitgeprüft; keine native Installation oder physische Geräteabnahme. Vollständiger Website-Bau bestanden, Veröffentlichung vorbereitet. [Prüfstand](test-reports/news-directory-editorial-2026-12-18.md).
+Website-Startseite und `/news` als Runtime `5d4948f0` / Deployment `dpl_4tBt31DJ91NkpWz1JqzXPYFCh413` veröffentlicht: Zeitungsgestaltung, vollständige Fotos und Organisationslogos, abschließend korrigierter Abstand zur festen Webnavigation. NativeNews zeigt den neuen Kopf ausschließlich im Websitezweig; native Liste/Karte/Toolbar, Sprachkennungen und Datenverträge bleiben erhalten.19Sprachkonfigurationen des nativen Komponentenvertrags mitgeprüft. Vollständige Website-Bauten und öffentliche Liveprüfung bestanden; keine native Installation, tatsächliche Anmeldung oder physische Geräteabnahme. [Prüfstand und Grenzen](test-reports/news-directory-editorial-2026-12-18.md).
 
 ## News-Vorschau der Website · 18. Dezember 2026 · Website veröffentlicht
 

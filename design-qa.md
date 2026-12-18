@@ -1,6 +1,6 @@
 # Design QA · Newspaper News
 
-final result: local correction passed; final live recheck pending
+final result: passed after live header correction
 
 Source visual truth: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/news-zeitung-20261218/cinegenius-news-zeitung-collage.png` and its desktop/handy source captures.
 
@@ -31,3 +31,6 @@ No outstanding P0/P1/P2 issue. Optional P3: newsroom-specific manual headline ed
 ## Live header follow-up
 
 P2 found after the first deployment: the full site's fixed mobile navigation overlapped the News masthead (heading y86, header bottom96 at390px). The original isolated shell did not model shared header clearance, and the eight initial live assertions did not cover top-of-page overlap. Product correction restores PageHeader's remaining4rem in the website paper margin only. The revised harness uses actual shared CSS, site-main and fixed-header height.10 configurations at320/390/820/1024/1440px, guest/member CSS states passed;4 mobile old-margin negative controls reproduce overlap. `header-followup/local-390.png` and `local-1440.png` visually checked. Full local follow-up build Exit0/126.074s,3814 unchanged inputs. Genuine live header verification remains required before closure.
+
+
+Final live verification: runtime5d4948f0 / dpl_4tBt31DJ91NkpWz1JqzXPYFCh413.12 public Chromium configurations on both CO hosts passed, including six actual full-page header-clearance assertions at320/390/820/1024/1440px and Arabic390px.390px header bottom96, masthead top128, heading top150. Actual desktop,390px and320px screenshots viewed after publication; complete previews and no header overlap. `header-followup/production/organization-logos-mobile.png` shows six uncropped logos, legible names, two columns and resettable empty-news state.9 actual article/paging/publisher/filter/Back/page-error checks passed. The first article assertion ran during streaming; readiness fixed only in the test, initial failure retained. No remaining P0/P1/P2 in the reviewed scope. Native/authenticated/physical Safari/device validation remains outside this website-only release.
