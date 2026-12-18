@@ -12,7 +12,7 @@ const output=resolve('public/help/_language-drafts');
 const cache=resolve('.next/cache/cinegenius-language-drafts');
 await mkdir(cache,{recursive:true});
 await mkdir(output,{recursive:true});
-const allowed=['fr','pl','pt-PT','zh-Hans','ja','ko','ru','uk'];
+const allowed=['ar','sw','fr','pl','pt-PT','zh-Hans','ja','ko','ru','uk'];
 let locales=[...allowed];
 try { const plan=JSON.parse(await readFile('scripts/localization/pending-locales.json','utf8')); if(!Array.isArray(plan)||plan.some(locale=>!allowed.includes(locale)))throw new Error('Invalid preparation locale plan'); locales=[...new Set(plan)]; } catch(error) { if(error.code!=='ENOENT')throw error; }
 // Optional public-UI-only checkpoint from an earlier timed preparation.
@@ -33,7 +33,7 @@ async function worker(){
   const locale=locales.shift();
   const code=await new Promise(resolveExit=>{
    const child=spawn(process.execPath,['scripts/localization/translate-catalogs.mjs',locale],{
-    env:{...process.env,CG_TRANSLATION_OUTPUT:output,CG_TRANSLATION_CACHE:cache,CG_TRANSLATION_CONCURRENCY:'2',CG_TRANSLATION_MAX_REQUESTS:'180'},stdio:'inherit',
+    env:{...process.env,CG_TRANSLATION_OUTPUT:output,CG_TRANSLATION_CACHE:cache,CG_TRANSLATION_CONCURRENCY:'2',CG_TRANSLATION_MAX_REQUESTS:'260'},stdio:'inherit',
    });
    const timer=setTimeout(()=>child.kill('SIGTERM'),37*60*1000);
    child.on('error',()=>{clearTimeout(timer);resolveExit(1);});child.on('exit',code=>{clearTimeout(timer);resolveExit(code??1);});

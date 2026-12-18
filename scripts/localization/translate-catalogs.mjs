@@ -6,7 +6,7 @@ import {readFile, writeFile, mkdir, rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {compareCatalogs, flatten} from '../check-i18n.mjs';
-const targets = {'fr':'French','pl':'Polish','pt-PT':'European Portuguese','zh-Hans':'Simplified Chinese','ja':'Japanese','ko':'Korean','ru':'Russian','uk':'Ukrainian'};
+const targets = {'ar':'Modern Standard Arabic','sw':'Swahili (Kiswahili)','fr':'French','pl':'Polish','pt-PT':'European Portuguese','zh-Hans':'Simplified Chinese','ja':'Japanese','ko':'Korean','ru':'Russian','uk':'Ukrainian'};
 const key=process.env.OPENAI_API_KEY?.trim();
 if(!key?.startsWith('sk-') || key.length<35) throw new Error('A usable existing OPENAI_API_KEY is required; no request sent.');
 const output=process.env.CG_TRANSLATION_OUTPUT;
