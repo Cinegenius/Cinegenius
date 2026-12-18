@@ -54,3 +54,7 @@ Kontrollierter lokaler Datenharness mit realen Komponenten und vereinfachtem Hea
 - [x] Vorschaubilder und Grenzen dokumentiert.
 
 Optionale P3-Nachpflege: Redaktionell kürzere Beitragstitel würden auf dem Handy vollständige Überschriften öfter ermöglichen. Keine automatischen Textänderungen für diese Layoutaufgabe.
+
+## Live-Nachprüfung
+
+Auf ausdrücklichen nachfolgenden Liveauftrag am 18. Dezember als `3597cdf5` veröffentlicht. 16 unterschiedliche öffentliche Chrome-Konfigurationen bestanden, einschließlich tatsächlicher Fotos ohne Matte und Überbreite, mobiler Logos sowie Artikeln; 18 HTTP-Fälle und elf Live-Bedien-/Fehlerprüfungen bestanden. Reale Screenshots und Grenzen: `/srv/cinegenius/handoffs/20261218-news-filmjournal/production/`. Vollständiger gehosteter Bau Exit 0/139,548s; Browserkonsole und Seitenfehler leer. Safari und physische Geräte separat. Lokale Vorbereitungsangaben oben sind zeitlich vom Livegang getrennt.
