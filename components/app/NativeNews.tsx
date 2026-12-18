@@ -30,7 +30,7 @@ export type NativeNewsEntry = {
 type Props = {
   controls: NewsBrowseControlsProps; entries: NativeNewsEntry[]; page: number;
   previousHref: string | null; nextHref: string | null; children: ReactNode;
-  notice?: ReactNode; organizationRail?: ReactNode; organizations?: PublicOrganization[]; organizationsHref?: string;
+  notice?: ReactNode; websiteHeader?: ReactNode; organizationRail?: ReactNode; organizations?: PublicOrganization[]; organizationsHref?: string;
 };
 function LoadingMap() {
   const t = useTranslations();
@@ -50,7 +50,7 @@ export function NativeNewsOrganizationRail({ organizations, href, unavailable = 
 }
 
 /** Existing server-approved page only; presentation never creates or geocodes news. */
-export default function NativeNews({ controls, entries, page, previousHref, nextHref, children, notice, organizationRail, organizations = [], organizationsHref = "/organizations" }: Props) {
+export default function NativeNews({ controls, entries, page, previousHref, nextHref, children, notice, websiteHeader, organizationRail, organizations = [], organizationsHref = "/organizations" }: Props) {
   const native = useNativeAppAppearance();
   const [view, setView] = useViewState<DirectoryView>("news.view", "grid");
   const t = useTranslations("Organizations"), news = useTranslations("NativeNews");
@@ -85,6 +85,7 @@ export default function NativeNews({ controls, entries, page, previousHref, next
     <ChevronRight size={17} aria-hidden="true" className={styles.chevron} />
   </Link>;
   return <>
+    {!native && websiteHeader}
     {!native && <div className={styles.websiteNotice} data-native-news-website-notice>{notice}</div>}
     <NativeNewsSections section="entries" country={controls.region.country} />
     <NewsBrowseControls {...controls} nativeViewControls={native ? <DirectoryViewControls value={view} onChange={setView} /> : undefined} />

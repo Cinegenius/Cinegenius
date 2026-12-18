@@ -109,4 +109,4 @@ export async function organizationWorkspace(userId: string, includeEntries = tru
   return { organizations, entries };
 }
 
-export type OrganizationNewsEntry = { id: string; slug: string; entry_type: string; title: string; summary: string | null; topic: string | null; city: string | null; starts_at: string | null; ends_at: string | null; image_url: string | null; moderation_status: string; organization: { name: string; slug: string } | { name: string; slug: string }[] };
+export type OrganizationNewsEntry = { id: string; slug: string; entry_type: string; title: string; summary: string | null; topic: string | null; city: string | null; starts_at: string | null; ends_at: string | null; image_url: string | null; image_gallery?: unknown; created_at?: string; moderation_status: string; organization: { name: string; slug: string; logo_url?: string | null } | { name: string; slug: string; logo_url?: string | null }[] };

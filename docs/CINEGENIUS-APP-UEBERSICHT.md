@@ -1,3 +1,7 @@
+## Website-News im Zeitungsstil · 18. Dezember 2026 · vorbereitet
+
+Website-Startseite und `/news` erhalten gemeinsame Zeitungsgestaltung, vollständige Fotos und Organisationslogos. NativeNews zeigt den neuen Kopf ausschließlich im Websitezweig; native Liste/Karte/Toolbar, Sprachkennungen und Datenverträge bleiben erhalten. 19 Sprachkonfigurationen des bestehenden nativen Komponentenvertrags mitgeprüft; keine native Installation oder physische Geräteabnahme. Vollständiger Website-Bau bestanden, Veröffentlichung vorbereitet. [Prüfstand](test-reports/news-directory-editorial-2026-12-18.md).
+
 ## News-Vorschau der Website · 18. Dezember 2026 · Website veröffentlicht
 
 Die Website-Startseite erhält den freigegebenen redaktionellen Newsblock in 19 Sprachen. Gemeinsame Artikel-/Organisationskennungen, Freigaben und Medienrechte bleiben unverändert. Native News-Oberflächen und Datenverträge werden nicht geändert; keine neue Installation oder Geräteabnahme. Website als `fe8942ee` / `dpl_FmcVV4gfoSt5kdzTYKKSTbuRoQf8` veröffentlicht; vollständiger gehosteter Bau und öffentliche .co-Nachprüfung bestanden. Keine neue native Veröffentlichung. [Website-Prüfstand](test-reports/home-news-editorial-2026-12-18.md).

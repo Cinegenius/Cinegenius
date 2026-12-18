@@ -1,0 +1,71 @@
+import type {ReactNode} from 'react';
+import Link from 'next/link';
+import {ArrowRight, Building2} from 'lucide-react';
+import ListingImage from '@/components/ListingImage';
+import {TranslatedText} from '@/components/ContentTranslation';
+import NewsObservation from './NewsObservation';
+import {newsPreviewImage} from '@/lib/news-gallery';
+import styles from './NewsEditorial.module.css';
+
+export function NewsMasthead({title, eyebrow, deck, date, id, level = 'h2', action}: {
+ title: string; eyebrow: string; deck: string; date?: string; id?: string; level?: 'h1' | 'h2'; action?: ReactNode;
+}) {
+ const Heading = level;
+ return <header className={styles.masthead}>
+  <p className={styles.eyebrow}><span translate="no">CineGenius</span> · {eyebrow}</p>
+  <div className={styles.brand}><p className={styles.deck}>{deck}</p><Heading id={id} className={styles.word}>{title}<span aria-hidden="true">.</span></Heading><div className={styles.edition}>{date && <p>{date}</p>}{action}</div></div>
+ </header>;
+}
+
+export type NewsStoryEntry = {
+ id: string; slug: string; title: string; summary: string | null; image_url: string | null; image_gallery?: unknown; city?: string | null;
+ organization: {name: string; slug: string} | {name: string; slug: string}[];
+};
+type StoryLabels = {type: string; topic?: string; date?: string; dateTime?: string; read: string; ended?: string; creator: string; source: string; changes: string};
+
+/** Public, approved entries only. Image rights and original composition stay intact. */
+export function NewsStory({entry, labels, variant = 'secondary', level = 'h3'}: {
+ entry: NewsStoryEntry; labels: StoryLabels; variant?: 'lead' | 'secondary' | 'compact' | 'brief'; level?: 'h2' | 'h3' | 'h4';
+}) {
+ const org = Array.isArray(entry.organization) ? entry.organization[0] : entry.organization;
+ if (!org?.slug) return null;
+ const photo = variant === 'brief' ? null : newsPreviewImage(entry.image_url, entry.image_gallery);
+ const Heading = level;
+ const heading = <Heading><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></Heading>;
+ const meta = <div className={styles.meta}><span>{labels.topic || labels.type}</span>{labels.topic && <span>{labels.type}</span>}{labels.date && <time dateTime={labels.dateTime}>{labels.date}</time>}{labels.ended && <span>{labels.ended}</span>}</div>;
+ const picture = photo && <div className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} fill loading="lazy" mediaSize="thumbnail" sizes={variant === 'lead' ? '(max-width: 700px) 90vw, 400px' : '(max-width: 700px) 42vw, 350px'} className={styles.image}/></div>;
+ const copy = <div className={styles.copy}>
+  {variant !== 'lead' && <>{meta}{heading}</>}
+  {variant !== 'brief' && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
+  <p className={styles.publisher}>{org.name}{entry.city ? ` · ${entry.city}` : ''}</p>
+  {variant === 'lead' && <span className={styles.read}>{labels.read}<ArrowRight size={15} aria-hidden="true"/></span>}
+ </div>;
+ return <article data-news-observation data-editorial-story={entry.id} className={`${styles.story} ${styles[variant]} ${photo ? styles.withPhoto : ''}`}>
+  <NewsObservation id={entry.id}/>
+  <Link href={`/news/${org.slug}/${entry.slug}`} className={`${styles.storyLink} min-h-11`}>
+   {variant === 'lead' ? <>{meta}{heading}<div className={styles.leadBody}>{picture}{copy}</div></> : <>{picture}{copy}</>}
+  </Link>
+  {photo && (photo.creator || photo.sourceUrl || photo.licenseName || photo.credit || photo.attribution) && <details className={styles.credits}>
+   <summary className="min-h-11">{photo.creator ? `${labels.creator}: ${photo.creator}` : labels.source}</summary>
+   <div>
+    {photo.licenseName && !photo.licenseUrl && <p>{photo.licenseName}</p>}
+    {photo.sourceUrl && <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer" className="min-h-11">{photo.imageTitle || labels.source}</a>}
+    {photo.licenseUrl && <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer" className="min-h-11">{photo.licenseName}</a>}
+    {photo.changes && <p>{labels.changes}: {photo.changes}</p>}
+    {photo.attribution && <p>{photo.attribution}</p>}
+    {photo.credit && photo.credit !== photo.attribution && <p>{photo.credit}</p>}
+   </div>
+  </details>}
+ </article>;
+}
+
+export function NewsOrganizations({organizations, title, allLabel, href = '/organizations'}: {
+ organizations: {id: string; name: string; slug: string; logo_url?: string | null}[]; title: string; allLabel: string; href?: string;
+}) {
+ return <nav className={styles.organizations} aria-label={title} data-news-organizations>
+  <div className={styles.sectionHeader}><h3>{title}</h3><Link href={href} className="min-h-11">{allLabel}<ArrowRight size={14} aria-hidden="true"/></Link></div>
+  {organizations.length > 0 && <ul>{organizations.map(org => <li key={org.id}><Link href={`/organizations/${org.slug}`} className={`${styles.organization} min-h-11`}>
+   <span className={styles.logo}>{org.logo_url ? <ListingImage src={org.logo_url} alt="" width={96} height={64} loading="lazy" mediaSize="thumbnail" className={styles.logoImage}/> : <Building2 size={28} aria-hidden="true"/>}</span><span>{org.name}</span>
+  </Link></li>)}</ul>}
+ </nav>;
+}

@@ -1,3 +1,7 @@
+## Zeitungsgestaltung für Startseite und News · 18. Dezember 2026 · vorbereitet
+
+Nach Markus’ Collageauswahl gemeinsamer roter Serifenschriftzug, Zeitungslinien, vollständig eingepasste Vorschaubilder und sichtbare Organisationslogos umgesetzt. `/news` behält alle Einträge, Filter und Seitennavigation; bestehende Freigaben und Medienrechte bleiben unverändert. 113 gezielte Fälle, 22 Designfälle, 44 lokale Browserkonfigurationen über 19 Sprachen und elf zusätzliche lokale Bedienfälle bestanden. Vollständiger Next-/TypeScript-Bau Exit 0/120.063 Sekunden; Livegang vorbereitet; keine native Installation oder Migration. [Prüfstand](test-reports/news-directory-editorial-2026-12-18.md).
+
 ## Startseiten-News · 18. Dezember 2026 · veröffentlicht und öffentlich geprüft
 
 Markus hat die ruhige Slate-Collage mit roter NEWS-Wortmarke ausdrücklich zum Bau und Livegang freigegeben. Umsetzung und abschließender vollständiger Website-Bau bestanden. Regulär als `fe8942ee` / `dpl_FmcVV4gfoSt5kdzTYKKSTbuRoQf8` veröffentlicht und auf beiden .co-Einstiegen geprüft; zehn HTTP-Fälle, vier Chrome-Konfigurationen und echte öffentliche Filter-/Artikel-/Zurückabläufe bestanden. Keine Wiederaufnahme älterer Aufgaben oder neuer täglicher Prüfagent. [Prüfbericht](test-reports/home-news-editorial-2026-12-18.md).

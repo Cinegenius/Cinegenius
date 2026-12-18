@@ -61,6 +61,10 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     sortValue="newest" sortOptions={[{ value: "newest", label: ui("jobs.sortNewest") }]} onSortChange={() => {}}
     categoryLabel={t("type")} allCategoryLabel={t("all")} categoryValue={draft.type ?? ""} onCategoryChange={type => change({ type })}
     categories={ORGANIZATION_ENTRY_TYPES.filter(type => facets.some(row => row.type === type)).map(type => ({ value: type, label: t(`entryType.${type}`) }))}
+    primaryFilters={() => <div className="grid min-w-0 grid-cols-2 items-end gap-3">
+      <MobileFilterField label={ui("NewsRegion.countryLabel")}><NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} codes={codes} disabled={pending} onChange={country => { const next={...draft,country};setDraft(next);apply(next); }}/></MobileFilterField>
+      <MobileFilterField label={t('topicLabel')}><MobileFilterSelect value={draft.topic ?? ''} onChange={topic => {const next={...draft,topic};setDraft(next);setTopicChanged(true);apply(next,true);}} placeholder={t('all')} options={topicOptions.filter(option => option.value)} /></MobileFilterField>
+    </div>}
     nativeQuickFilters={quickFilters} nativeViewControls={nativeViewControls}
     resultCount={pending ? null : count} resultSummary={pending ? ui("MarketplaceNavigation.loading") : ui("BrowseFilters.results", { count })}
     filterCount={chips.length} chips={chips} onReset={reset} resetLabel={ui("projects.resetFilters")} showResultsLabel={t("search")} onSearch={() => apply()} preference={preference}>

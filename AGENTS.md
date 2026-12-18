@@ -1,3 +1,7 @@
+## Zeitungsgestaltung für Startseite und News · 18. Dezember 2026 · vorbereitet
+
+Nach Markus’ Collageauswahl gemeinsamer roter Serifenschriftzug, Zeitungslinien, vollständig eingepasste Vorschaubilder und sichtbare Organisationslogos umgesetzt. `/news` behält alle Einträge, Filter und Seitennavigation; bestehende Freigaben und Medienrechte bleiben unverändert. 113 gezielte Fälle, 22 Designfälle, 44 lokale Browserkonfigurationen über 19 Sprachen und elf zusätzliche lokale Bedienfälle bestanden. Vollständiger Next-/TypeScript-Bau Exit 0/120.063 Sekunden; Livegang vorbereitet; keine native Installation oder Migration. [Prüfstand](docs/test-reports/news-directory-editorial-2026-12-18.md).
+
 ## Redaktioneller Newsblock auf der Startseite · 18. Dezember 2026 · veröffentlicht
 
 Markus hat den ruhigen Slate-Entwurf mit roter NEWS-Wortmarke, echten Beitragsbildern und neutralen Rubriken zum Bau und Livegang freigegeben. Ausschließlich Homepage; Länder-/Themenpräferenzen, aktuelle Freigaben, Quellenrechte und 19 Sprachen erhalten. Sechs neueste plus sechs bebilderte Beiträge, deduplizierte Vorschau, kompakte Meldungen/Organisationen; vollständige gefilterte News weiterhin erreichbar. Keine erfundenen Themen/Regionen oder veränderten Artikeltexte. Bildnachweise mit Quellen/Lizenzen und Vorschauausschnitt, geschützte Thumbnails; keine Migration oder native Änderung.
