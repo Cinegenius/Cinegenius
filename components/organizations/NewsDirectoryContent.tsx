@@ -23,7 +23,7 @@ export default async function NewsDirectoryContent({entries, now, previousHref, 
   const org = Array.isArray(entry.organization) ? entry.organization[0] : entry.organization;
   return org?.slug ? [[org.slug, {id:org.slug, slug:org.slug, name:org.name, logo_url:org.logo_url}] as const] : [];
  })).values()];
- function story(entry: OrganizationNewsEntry, variant: 'lead' | 'secondary' | 'compact') {
+ function story(entry: OrganizationNewsEntry, variant: 'lead' | 'secondary' | 'brief') {
   const date = entry.entry_type === 'news' ? entry.created_at : entry.starts_at;
   return <NewsStory key={entry.id} entry={entry} variant={variant} level={variant === 'lead' ? 'h2' : 'h3'} labels={{
    type:t(`entryType.${entry.entry_type}`), topic:isOrganizationTopic(entry.topic) ? t(`topic.${entry.topic}`) : undefined,
@@ -34,7 +34,7 @@ export default async function NewsDirectoryContent({entries, now, previousHref, 
  }
  return <section className={`site-container ${styles.content}`} data-news-editorial>
   {entries.length > 0 ? <>
-   <div className={styles.front} data-count={front.length}>{front.map((entry,index) => story(entry,index === 0 ? 'lead' : index === 2 ? 'compact' : 'secondary'))}</div>
+   <div className={styles.front} data-count={front.length}>{story(front[0], 'lead')}{front.length > 1 && <div className={styles.headlines}>{front.slice(1).map(entry => story(entry, 'brief'))}</div>}</div>
    {remaining.length > 0 && <section className={styles.more} aria-labelledby="news-more-title"><h2 id="news-more-title">{editorial('latest')}</h2><div className={styles.grid}>{remaining.map(entry => story(entry,'secondary'))}</div></section>}
   </> : <p className={styles.empty}>{t('empty')}</p>}
   <nav className={styles.pagination} aria-label={t('newsTitle')}>

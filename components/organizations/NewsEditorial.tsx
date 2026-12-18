@@ -8,12 +8,12 @@ import {newsPreviewImage} from '@/lib/news-gallery';
 import styles from './NewsEditorial.module.css';
 
 export function NewsMasthead({title, eyebrow, deck, date, id, level = 'h2', action}: {
- title: string; eyebrow: string; deck: string; date?: string; id?: string; level?: 'h1' | 'h2'; action?: ReactNode;
+ title: string; eyebrow: string; deck: string; date?: string; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode;
 }) {
  const Heading = level;
  return <header className={styles.masthead}>
   <p className={styles.eyebrow}><span translate="no">CineGenius</span> · {eyebrow}</p>
-  <div className={styles.brand}><p className={styles.deck}>{deck}</p><Heading id={id} className={styles.word}>{title}<span aria-hidden="true">.</span></Heading><div className={styles.edition}>{date && <p>{date}</p>}{action}</div></div>
+  <div className={styles.brand}><Heading id={id} className={styles.word}>{title}<span aria-hidden="true">.</span></Heading><div className={styles.edition}>{date && <p>{date}</p>}{action}<p className={styles.deck}>{deck}</p></div></div>
  </header>;
 }
 
@@ -33,9 +33,9 @@ export function NewsStory({entry, labels, variant = 'secondary', level = 'h3'}: 
  const Heading = level;
  const heading = <Heading><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></Heading>;
  const meta = <div className={styles.meta}><span>{labels.topic || labels.type}</span>{labels.topic && <span>{labels.type}</span>}{labels.date && <time dateTime={labels.dateTime}>{labels.date}</time>}{labels.ended && <span>{labels.ended}</span>}</div>;
- const picture = photo && <div className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} fill loading="lazy" mediaSize="thumbnail" sizes={variant === 'lead' ? '(max-width: 700px) 90vw, 400px' : '(max-width: 700px) 42vw, 350px'} className={styles.image}/></div>;
+ const picture = photo && <div className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></div>;
  const copy = <div className={styles.copy}>
-  {variant !== 'lead' && <>{meta}{heading}</>}
+  {meta}{heading}
   {variant !== 'brief' && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
   <p className={styles.publisher}>{org.name}{entry.city ? ` · ${entry.city}` : ''}</p>
   {variant === 'lead' && <span className={styles.read}>{labels.read}<ArrowRight size={15} aria-hidden="true"/></span>}
@@ -43,7 +43,7 @@ export function NewsStory({entry, labels, variant = 'secondary', level = 'h3'}: 
  return <article data-news-observation data-editorial-story={entry.id} className={`${styles.story} ${styles[variant]} ${photo ? styles.withPhoto : ''}`}>
   <NewsObservation id={entry.id}/>
   <Link href={`/news/${org.slug}/${entry.slug}`} className={`${styles.storyLink} min-h-11`}>
-   {variant === 'lead' ? <>{meta}{heading}<div className={styles.leadBody}>{picture}{copy}</div></> : <>{picture}{copy}</>}
+   {variant === 'lead' ? <>{copy}{picture}</> : <>{picture}{copy}</>}
   </Link>
   {photo && (photo.creator || photo.sourceUrl || photo.licenseName || photo.credit || photo.attribution) && <details className={styles.credits}>
    <summary className="min-h-11">{photo.creator ? `${labels.creator}: ${photo.creator}` : labels.source}</summary>
@@ -64,8 +64,8 @@ export function NewsOrganizations({organizations, title, allLabel, href = '/orga
 }) {
  return <nav className={styles.organizations} aria-label={title} data-news-organizations>
   <div className={styles.sectionHeader}><h3>{title}</h3><Link href={href} className="min-h-11">{allLabel}<ArrowRight size={14} aria-hidden="true"/></Link></div>
-  {organizations.length > 0 && <ul>{organizations.map(org => <li key={org.id}><Link href={`/organizations/${org.slug}`} className={`${styles.organization} min-h-11`}>
-   <span className={styles.logo}>{org.logo_url ? <ListingImage src={org.logo_url} alt="" width={96} height={64} loading="lazy" mediaSize="thumbnail" className={styles.logoImage}/> : <Building2 size={28} aria-hidden="true"/>}</span><span>{org.name}</span>
+  {organizations.length > 0 && <ul>{organizations.map(org => <li key={org.id}><Link href={`/organizations/${org.slug}`} title={org.name} className={`${styles.organization} min-h-11`}>
+   <span className={styles.logo}>{org.logo_url ? <ListingImage src={org.logo_url} alt="" width={58} height={30} loading="lazy" mediaSize="thumbnail" className={styles.logoImage}/> : <Building2 size={22} aria-hidden="true"/>}</span><span className={styles.organizationName}>{org.name}</span>
   </Link></li>)}</ul>}
  </nav>;
 }

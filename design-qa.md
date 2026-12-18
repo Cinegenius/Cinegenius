@@ -1,36 +1,56 @@
-# Design QA · Newspaper News
+# Design QA · News-Filmjournal · 18. Dezember 2026
 
-final result: passed after live header correction
+final result: passed
 
-Source visual truth: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/news-zeitung-20261218/cinegenius-news-zeitung-collage.png` and its desktop/handy source captures.
+## Vergleichsgrundlage und Zustand
 
-Implementation: actual shared NewsStory, NewsMasthead, NewsOrganizations, HomeOrganizations and NewsDirectoryContent rendered with real catalogs and controlled public-image fixtures in Chromium at `http://127.0.0.1:4403/` and `/news`. Complete Next page wiring covered separately by component tests and production build. Shell header is intentionally simplified in this isolated harness; final live check covers actual global navigation.
+Gewählt: Variante 3 „Filmjournal“ mit rotem NEWS. Markus änderte danach ausdrücklich die Farbe auf das bestehende Blau-Grau und verlangte natürlich proportionierte Fotos ohne zusätzliche Einpassflächen. Diese beiden Abweichungen von der braunen Referenz sind gewollt.
 
-## Evidence and comparison history
+Quellverzeichnis: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/news-neustart-20261218/variante-3-news-rot/`.
 
-Desktop source 1440×1426, initial implementation 1440×2071; CSS viewport1440×1100, density1. `comparison-desktop-first.png` combines both at identical 0.5 scale. P2: two full sidebar cards forced too much empty space under lead. Corrected third card to compact image/text. Post-fix `comparison-desktop-second.png` combines the same source and the revised1440px implementation. Longer real headline and full country/type/search controls are intentional, not invented mock taxonomy or edited production headlines.
+- `3-desktop.png`: 1040×797 Pixel, 1040 CSS-Pixel breit.
+- `3-mobile.png`: 390×685 Pixel, 390 CSS-Pixel breit.
+- `3-article.png`: 390×838 Pixel, 390 CSS-Pixel breit.
 
-Mobile source390×1819 and implementation390px full capture, CSS viewport390×1500, density1. `mobile-first.png` exposed P2: wordmark dot wrapping alone. Corrected grid proportions and mobile type size; headline previews bounded to four lines. `comparison-handy-second.png` puts source and post-fix implementation together at1:1. Fully contained portrait, landscape and wide images, slimmer side headlines and visible two-column logos inspected. Whole image readable at this scale, including masthead, image boundaries, footer logos and control labels; these are the focused regions within the combined input.
+Gerenderte Umsetzung: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/news-filmjournal-20261218/`.
 
-Final actual captures: `browser/directory-de-1440.png`, `browser/directory-de-390.png`, `browser/home-de-1440.png`, `browser/home-de-390.png`, plus320px/tablet/Arabic/Russian. Viewed home separately after shared fixes; Arab RTL checked.44 configurations across19locales have no overflow and no broken/cropped image elements. The harness deliberately varies organization identities and missing-logo state; live organization links use their existing joined records.
+- `desktop.png`: 1040×1161 Pixel bei 1040 CSS-Pixeln.
+- `mobile.png`: 390×1256 Pixel bei 390 CSS-Pixeln.
+- `article.png`: 390×1394 Pixel bei 390 CSS-Pixeln.
+- `news-vorschau.png`: zusammengestellte Präsentation aller drei tatsächlich gerenderten Ansichten, als Beispielinhalt gekennzeichnet.
 
-## Required surfaces
+Chrome, Dichte 1; keine Hochskalierung für den Vergleich. Browser-/Headerumfeld aus dem Inhaltsvergleich entfernt. Vollständige Vergleichsbilder unter `/srv/cinegenius/handoffs/20261218-news-filmjournal/final/`: `comparison-home-desktop.png`, `comparison-home-mobile.png`, `comparison-article-mobile.png`. Fokussierter Logo-Vergleich: `comparison-logos.png` (beide Ausschnitte gleich vergrößert). Fotos und Artikel wurden zusätzlich in Originalgröße geöffnet.
 
-- Typography: existing Playfair display face reused; red italic masthead, serif headlines, readable sans body. Mobile wordmark reduced to preserve long labels and date/action. No font/provider added. Long side headline clamp is intentional; article text remains intact.
-- Layout: Slate paper, fine/double dividers, large lead and compact sidebar, stacked mobile lead, two side teasers, logo grid. Main directory preserves all24 current-page results and paging; homepage remains bounded to six. Search/type/paging intentionally add height compared with the conceptual collage.
-- Colors: slate#293646, restrained red#ff7276, off-white#f4f1eb; tinted briefs and logo tiles retain selected direction.
-- Images: actual existing public news assets, CSScontain on every preview/logo. No generated photo, fabricated poster, stretched/cropped source or image replacement. Rights and expandable source/credit details retained.
-- Copy: real article titles/summaries, original publisher and city, real translated taxonomy/date/type/end status. Concept copy is not silently published. Existing19catalogs reused. Real country/topic controls replace mock tab labels.
+Die Mockup-Kurztexte unterscheiden sich absichtlich von den langen vorhandenen Beitragstiteln; die Komponentenprüfungen enthalten künstliche Herausgeberzuordnungen als Stressfixture. Dies ist kein Nachweis tatsächlicher Herausgeberdaten. Die Präsentation verwendet passend bezeichnete Logos. Zusätzliche bestehende Filter, Quellenrechte und Artikelaktionen bleiben funktionsfähig und erklären die größere tatsächliche Gesamthöhe. Keine erfundenen Laufzeiten, Leseminuten oder redaktionellen Titelumschreibungen.
 
-## Function and limits
+## Befunde, Korrekturen und erneuter Vergleich
 
-Country/topic selection, reset, empty search, narrowed search, filter dialog/Escape/focus, source detail, article/organization links and actual browser Back exercised. No console page error after final fresh navigation. Local target pages use fixtures; public live route check remains a separate release requirement. No authenticated, WebKit or physical device claim.
+- **P2, behoben – Bildrahmen:** Die vorherige Umsetzung und der braune Artikelentwurf enthielten feste Einpassflächen. Nach Markus’ Korrektur sind Bildumfelder transparent, Breite/Höhe folgen dem Originalformat, mit maximaler Bildhöhe. Der erneute Artikel-/Startseitenvergleich zeigt keine zusätzlichen Balken und keine abgeschnittenen Motive. Unterschiedliche Hoch-/Querformate wurden anhand natürlicher und gerenderter Maße überprüft.
+- **P2, behoben – mobile Quellen-/Zurückziele:** Mehrere Quellenlinks und der kurze koreanische Zurücklink waren unter 44px breit. Mindestbreite und -höhe korrigiert; 23 Artikelkonfigurationen nachgeprüft und der letzte koreanische Fall anschließend separat bestanden. Layout bleibt kompakt, Text vollständig.
+- **P2, behoben – Galerieüberbreite:** Gemischte Bildformate machten bei 390px die Seite 696px breit. Der absolut platzierte Screenreader-Zähler lag außerhalb eines positionierten Bildcontainers. Jeder `figure` ist nun relativ positioniert. Nachher bleiben Dokumentbreite 390px und x=0 bei Bildwechsel 2→3→1. Zusätzlich vier Konfigurationen Deutsch/Arabisch bei 320/1440px bestanden; RTL-Auswahl berücksichtigt negative Scrollwerte. Gegenbelege `gallery-mixed-first.json/.png`; Nachweise `gallery-recheck.log`, `gallery-ltr-rtl.json`, `gallery-de-320.png`, `gallery-ar-320.png`.
 
-No outstanding P0/P1/P2 issue. Optional P3: newsroom-specific manual headline editing could further compact particularly long titles, but would change editorial content and is outside this visual release.
+Keine offenen P0/P1/P2-Befunde in den geprüften Zuständen.
 
-## Live header follow-up
+## Fünf geprüfte Gestaltungsflächen
 
-P2 found after the first deployment: the full site's fixed mobile navigation overlapped the News masthead (heading y86, header bottom96 at390px). The original isolated shell did not model shared header clearance, and the eight initial live assertions did not cover top-of-page overlap. Product correction restores PageHeader's remaining4rem in the website paper margin only. The revised harness uses actual shared CSS, site-main and fixed-header height.10 configurations at320/390/820/1024/1440px, guest/member CSS states passed;4 mobile old-margin negative controls reproduce overlap. `header-followup/local-390.png` and `local-1440.png` visually checked. Full local follow-up build Exit0/126.074s,3814 unchanged inputs. Genuine live header verification remains required before closure.
+1. **Typografie:** Playfair als bestehende Displayschrift, DM Sans für Oberfläche; Serifenschlagzeilen, kompakte serifenlose Handy-Nebenmeldungen und rote Wortmarke entsprechen der Auswahl. Übersichten begrenzen lange Titel; geöffnete Artikel zeigen sie vollständig. Fallbacks, Zeilenhöhen und Umbruch bei 320–1440px geprüft. Kein ungewöhnliches Abschneiden oder Verzerren der Schrift.
+2. **Abstände und Aufbau:** Aufmacher Text links/Bild rechts, kompakte Meldungsspalte, zwei untere Meldungen und kleine Logozeile. Keine mehrzeilig gestreckten Rasterzellen mit großen Leerflächen. Handy stapelt die Bereiche, Organisationen sind horizontal bedienbar. Vollständige Quellenangaben und Artikelaktionen sind bewusst umfangreicher als das Mockup.
+3. **Farben:** Bestehendes Blau-Grau `rgba(41,54,70,.98)`, Text `#f4f1eb`, sekundär `#c5cad1`, Trennlinien `#617085`, rote Wortmarke `#ff7276`, Rubriken `#f49396`. Die braunen Flächen und goldenen Rubriken wurden auf ausdrücklichen Wunsch ersetzt. Kein Hellmodus und keine zusätzlichen bunten Flächen.
+4. **Bilder/Logos:** Vorhandene echte öffentliche Fotos/Logos, unverzerrt und ohne zusätzliche Matte oder Bildrahmen. Geschützte Vorschaumedien bleiben verwendet. Logos mobil 48×22px innerhalb mindestens 44px hoher Links; Namen visuell begrenzt, vollständig zugänglich. Fokussierte Nachprüfung bestätigt erkennbare Logos. Keine gezeichneten Ersatzassets.
+5. **Inhalt:** Bestehende Titel, Vorschautexte, Termine, Autoren, Quellen-/Lizenzangaben und Linkziele erhalten. Kategorien beruhen auf Daten; keine erfundenen Rubriken. 19 Sprachkataloge erhalten. Vollständiger Artikeltext bleibt zugänglich; keine privaten Kontodaten in der Präsentation.
 
+## Bedienung, Konsole und Grenzen
 
-Final live verification: runtime5d4948f0 / dpl_4tBt31DJ91NkpWz1JqzXPYFCh413.12 public Chromium configurations on both CO hosts passed, including six actual full-page header-clearance assertions at320/390/820/1024/1440px and Arabic390px.390px header bottom96, masthead top128, heading top150. Actual desktop,390px and320px screenshots viewed after publication; complete previews and no header overlap. `header-followup/production/organization-logos-mobile.png` shows six uncropped logos, legible names, two columns and resettable empty-news state.9 actual article/paging/publisher/filter/Back/page-error checks passed. The first article assertion ran during streaming; readiness fixed only in the test, initial failure retained. No remaining P0/P1/P2 in the reviewed scope. Native/authenticated/physical Safari/device validation remains outside this website-only release.
+69 lokale Browserkonfigurationen, 19 Bedienprüfungen und vier weitere gemischte Galerie-Konfigurationen bestanden. Geprüft wurden Filter/Leerzustand/Reset, Suche/Dialog/Escape, Tastaturbedienung der Organisationen, Artikelziele, vollständige Überschrift, Quellenaufklappen, tatsächlicher Rückweg mit gültigem vorbereitetem Navigationsdatensatz, Direktaufruf und Galerie. Erfolgreiche Browserläufe ohne Seiten-/Konsolenfehler. Vollständiger finaler Bau Exit 0/120,449s, 3815 unveränderte Eingaben; 82 Fachfälle und 22 Designfälle bestanden.
+
+Kontrollierter lokaler Datenharness mit realen Komponenten und vereinfachtem Header. Kein angemeldeter Kundenablauf, keine echte Provider-Medienrechte- oder Übersetzungsanfrage. Native Erscheinungsoption lokal geprüft, keine physische App-Installation. Safari/WebKit, gehosteter Bau und Liveprüfung bleiben getrennt. Nicht veröffentlicht.
+
+## Abschlussliste
+
+- [x] Freigegebenen Aufbau und spätere Farb-/Bildwünsche umgesetzt.
+- [x] Vollansicht und fokussierte Logo-/Fotobereiche verglichen.
+- [x] Bild-, Tippziel- und Galerieprobleme korrigiert und nachgeprüft.
+- [x] Funktionen, responsive Zustände und Konsole lokal geprüft.
+- [x] Vorschaubilder und Grenzen dokumentiert.
+
+Optionale P3-Nachpflege: Redaktionell kürzere Beitragstitel würden auf dem Handy vollständige Überschriften öfter ermöglichen. Keine automatischen Textänderungen für diese Layoutaufgabe.

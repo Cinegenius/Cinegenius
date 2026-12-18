@@ -6,7 +6,7 @@ import MediaImage from "@/components/ListingImage";
 import { TranslatedText, useTranslatedContent } from "@/components/ContentTranslation";
 import { newsGalleryImages, parseNewsGallery } from "@/lib/news-gallery";
 
-export default function NewsGallery({ cover, gallery, review = false, entryId }: {cover: string | null; gallery?: unknown; review?: boolean; entryId?: string}) {
+export default function NewsGallery({ cover, gallery, review = false, entryId, className = "", naturalSize = false }: {className?: string; naturalSize?: boolean; cover: string | null; gallery?: unknown; review?: boolean; entryId?: string}) {
   const t = useTranslations("NewsGallery");
   const images = newsGalleryImages(cover, gallery);
   const rail = useRef<HTMLDivElement>(null);
@@ -20,14 +20,14 @@ export default function NewsGallery({ cover, gallery, review = false, entryId }:
   const move = (index: number) => {
     rail.current?.children[index]?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "start"});
   };
-  return <section className="mb-8 min-w-0" aria-label={t("title")}>
-    <div ref={rail} tabIndex={images.length > 1 ? 0 : undefined}
+  return <section className={`mb-8 min-w-0 ${className}`} aria-label={t("title")}>
+    <div data-news-gallery-rail ref={rail} tabIndex={images.length > 1 ? 0 : undefined}
       className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl border border-border bg-bg-secondary focus-visible:outline-2 focus-visible:outline-gold"
       onKeyDown={event => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); move(Math.max(0, Math.min(images.length - 1, selected + (event.key === "ArrowRight" ? 1 : -1)))); } }}
-      onScroll={() => { const node = rail.current; if (node?.clientWidth) setSelected(Math.round(node.scrollLeft / node.clientWidth)); }}>
-      {images.map((image, index) => <figure key={image.url} className="w-full min-w-full snap-start">
-        <div className="relative aspect-[16/10] overflow-hidden">
-          <MediaImage src={review ? `/api/admin/organizations/media?reference=${encodeURIComponent(image.url)}` : image.url} alt={(index === selected ? translatedAlt.text : image.altText) || ""} fill sizes="(max-width: 768px) 100vw, 896px" className="object-contain" loading="lazy" />
+      onScroll={() => { const node = rail.current; if (node?.clientWidth) setSelected(Math.max(0, Math.min(images.length - 1, Math.round(Math.abs(node.scrollLeft) / node.clientWidth)))); }}>
+      {images.map((image, index) => <figure key={image.url} className="relative w-full min-w-full snap-start">
+        <div data-news-gallery-image className="relative aspect-[16/10] overflow-hidden">
+          <MediaImage src={review ? `/api/admin/organizations/media?reference=${encodeURIComponent(image.url)}` : image.url} alt={(index === selected ? translatedAlt.text : image.altText) || ""} {...(naturalSize ? {width:1280,height:960} : {fill:true})} sizes="(max-width: 768px) 100vw, 896px" className={naturalSize ? "absolute inset-0 h-full w-full object-contain" : "object-contain"} loading="lazy" />
         </div>
         {image.creator && <figcaption className="space-y-1 border-t border-border px-4 py-3 text-xs leading-relaxed text-text-secondary [overflow-wrap:anywhere]">
           {image.caption && <p className="text-sm text-text-primary">{entryId && !review ? <TranslatedText kind="news" id={entryId} field={`image_${sourceIndex(image.url)}_caption`}>{image.caption}</TranslatedText> : image.caption}</p>}

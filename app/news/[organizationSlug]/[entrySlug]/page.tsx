@@ -6,6 +6,10 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, getLocale, getNow } from "next-intl/server";
 import NewsGallery from "@/components/organizations/NewsGallery";
 import PageHeader from "@/components/PageHeader";
+import ContextBackLink from "@/components/ContextBackLink";
+import {ArrowLeft} from "lucide-react";
+import {NewsMasthead} from "@/components/organizations/NewsEditorial";
+import styles from "./NewsArticle.module.css";
 import { approvedEntryBySlugs } from "@/lib/organization-data";
 import { publicCompanyForPublisher } from "@/lib/company-news-server";
 
@@ -22,16 +26,26 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
   if (!result) notFound();
   const { entry, organization } = result;
   if (organization.slug !== organizationSlug || entry.slug !== entrySlug) permanentRedirect(`/news/${encodeURIComponent(organization.slug)}/${encodeURIComponent(entry.slug)}`);
-  const [t, companyText, company] = await Promise.all([getTranslations("Organizations"), getTranslations("CompanyNews"), publicCompanyForPublisher(organization.id).catch(() => null)]);
+  const [t, companyText, company, discovery, editorial] = await Promise.all([getTranslations("Organizations"), getTranslations("CompanyNews"), publicCompanyForPublisher(organization.id).catch(() => null), getTranslations("OrganizationDiscovery"), getTranslations("HomeNews")]);
   const locale = await getLocale();
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Berlin" });
   const now = await getNow();
   const ended = entry.moderation_status === "ended" || (entry.ends_at && new Date(entry.ends_at).getTime() < now.getTime());
-  return <main data-news-entry="v1" className="min-h-screen bg-bg-primary">
-    <div data-news-observation><NewsObservation id={entry.id} event="news_view" /><PageHeader badge={t(`entryType.${entry.entry_type}`)} title={<TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText>} description={entry.summary ? <TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText> : t("entryFallbackDescription")} /></div>
-    <article className="site-container max-w-4xl py-8 sm:py-12">
+  return <main data-news-entry="v1" className={`min-h-screen bg-bg-primary ${styles.paper}`}>
+    <div data-news-observation><NewsObservation id={entry.id} event="news_view" /><div className={styles.nativeHeader}><PageHeader badge={t(`entryType.${entry.entry_type}`)} title={<TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText>} description={entry.summary ? <TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText> : t("entryFallbackDescription")} /></div></div>
+    <div className={styles.websiteHeader}>
+      <NewsMasthead level="p" title={discovery("title")} eyebrow={discovery("eyebrow")} deck={editorial("deck")}/>
+      <ContextBackLink href="/news" className={styles.back}><ArrowLeft size={14} aria-hidden="true"/>{discovery("title")}</ContextBackLink>
+    </div>
+    <article className={`site-container max-w-4xl py-8 sm:py-12 ${styles.reading}`}>
+      <header className={styles.articleHeader}>
+        <p className={styles.rubric}>{entry.topic ? t(`topic.${entry.topic}`) : t(`entryType.${entry.entry_type}`)}</p>
+        <h1><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></h1>
+        {entry.summary && <p className={styles.standfirst}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
+        <div className={styles.byline}><Link href={`/organizations/${organization.slug}`}>{organization.name}</Link>{entry.created_at && <time dateTime={entry.created_at}>{new Intl.DateTimeFormat(locale, {dateStyle:"medium", timeZone:"Europe/Berlin"}).format(new Date(entry.created_at))}</time>}</div>
+      </header>
       {entry.publication_authority === "editorial" && <p className="mb-5 text-xs text-text-muted">{t("editorialNote")}</p>}
-      <NewsGallery entryId={entry.id} cover={entry.image_url} gallery={entry.image_gallery} />
+      <NewsGallery naturalSize className={styles.gallery} entryId={entry.id} cover={entry.image_url} gallery={entry.image_gallery} />
       <div className="mb-8 flex flex-wrap gap-3 text-sm text-text-secondary">
         {entry.topic && <span>{t(`topic.${entry.topic}`)}</span>}
         {entry.entry_type !== "news" && <span>{t(`format.${entry.format}`)}</span>}
@@ -44,8 +58,8 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
         {(entry.starts_at || entry.ends_at) && <p className="text-xs text-text-muted">{t("timeZoneNotice")}</p>}
         {entry.venue && <p className="break-words">{t("venue")}: {entry.venue}</p>}
       </div>}
-      {entry.description && <div className="whitespace-pre-wrap break-words text-base leading-8 text-text-secondary"><TranslatedText kind="news" id={entry.id} field="description">{entry.description}</TranslatedText></div>}
-      <div className="mt-10 flex flex-wrap gap-3">
+      {entry.description && <div className={`whitespace-pre-wrap break-words text-base leading-8 text-text-secondary ${styles.body}`}><TranslatedText kind="news" id={entry.id} field="description">{entry.description}</TranslatedText></div>}
+      <div className={`mt-10 flex flex-wrap gap-3 ${styles.actions}`}>
         {entry.registration_url && !ended && <a href={entry.registration_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-bg-primary">{t("registerExternal")}</a>}
         {entry.external_url && <a href={entry.external_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-text-secondary">{t("moreInformation")}</a>}
         {company && <Link href={`/companies/${encodeURIComponent(company.slug)}`} className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-gold">{companyText("companyProfile", { company: company.name })}</Link>}

@@ -38,32 +38,33 @@ export default async function HomeOrganizations() {
   failed = true;
  }
  const dates = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'Europe/Berlin'});
- const {front, briefs, briefsSection} = homeNewsLayout(entries, illustrated);
+ const {front, briefs} = homeNewsLayout(entries, illustrated);
+ const headlines = briefs.length ? briefs : front.slice(1);
+ const features = briefs.length ? front.slice(1) : [];
  const sectionLabel = (section: string) => ['education', 'networking', 'technology', 'latest'].includes(section)
   ? editorialT(section) : isOrganizationTopic(section) ? entryT(`topic.${section}`) : editorialT('latest');
  const sectionHref = (section: string) => `/news?${new URLSearchParams({country: region.selection, topic: isOrganizationTopic(section) ? section : topic.selection})}`;
  function article(entry: Entry, variant: 'lead' | 'secondary' | 'compact' | 'brief') {
   const date = entry.entry_type === 'news' ? entry.created_at : entry.starts_at;
-  return <NewsStory key={entry.id} entry={entry} variant={variant} level="h4" labels={{type:entryT(`entryType.${entry.entry_type}`), date:date && Number.isFinite(Date.parse(date)) ? dates.format(new Date(date)) : undefined, dateTime:date || undefined, read:entryT('openEntry'), creator:galleryT('creator'), source:galleryT('source'), changes:galleryT('changes')}}/>;
+  return <NewsStory key={entry.id} entry={entry} variant={variant} level="h4" labels={{type:entryT(`entryType.${entry.entry_type}`), topic:isOrganizationTopic(entry.topic) ? entryT(`topic.${entry.topic}`) : undefined, date:date && Number.isFinite(Date.parse(date)) ? dates.format(new Date(date)) : undefined, dateTime:date || undefined, read:entryT('openEntry'), creator:galleryT('creator'), source:galleryT('source'), changes:galleryT('changes')}}/>;
  }
  return <section className="home-section-divider home-section-divider--wide py-5 sm:py-7" aria-labelledby="home-industry-title">
   <div className="site-container"><div className={styles.panel} data-home-news>
    <NewsMasthead id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')} action={<Link href={newsHref} className="min-h-11">{t('allEntries')}<ArrowRight size={16} aria-hidden="true"/></Link>}/>
    <div className={styles.filters}><HomeNewsRegion key={region.cookieName} region={region} codes={codes} topic={topic} topics={topics} empty={!front.length} failed={failed}/></div>
    {front.length > 0 && <div className={styles.front} data-count={front.length}>
-    {front.map((entry, index) => {
-     const section = homeNewsSection(entry);
-     const continued = index > 1 && homeNewsSection(front[index - 1]) === section;
-     const repeated = front.slice(0, index).some(previous => homeNewsSection(previous) === section);
-     return <div key={entry.id} className={`${styles.column} ${continued ? styles.continued : ''}`}>
-      {!continued && <h3 className={styles.rubric}><Link href={entry.entry_type === 'workshop' || entry.entry_type === 'training' ? `/news?${new URLSearchParams({country:region.selection, topic:topic.selection, type:entry.entry_type})}` : repeated ? newsHref : sectionHref(section)} className="min-h-11">{repeated ? editorialT('latest') : sectionLabel(section)}<ArrowUpRight size={16} aria-hidden="true"/></Link></h3>}
-      {article(entry, index === 0 ? 'lead' : index === 2 ? 'compact' : 'secondary')}
-     </div>;
-    })}
+    <div className={styles.column}>
+     <h3 className={styles.rubric}><Link href={front[0].entry_type === 'workshop' || front[0].entry_type === 'training' ? `/news?${new URLSearchParams({country:region.selection, topic:topic.selection, type:front[0].entry_type})}` : sectionHref(homeNewsSection(front[0]))} className="min-h-11">{sectionLabel(homeNewsSection(front[0]))}<ArrowUpRight size={14} aria-hidden="true"/></Link></h3>
+     {article(front[0], 'lead')}
+    </div>
+    {headlines.length > 0 && <div className={styles.headlines}>
+     <h3 className={styles.rubric}><Link href={newsHref} className="min-h-11">{editorialT('latest')}<ArrowUpRight size={14} aria-hidden="true"/></Link></h3>
+     {headlines.map(entry => <div key={entry.id} className={styles.column}>{article(entry, 'brief')}</div>)}
+    </div>}
    </div>}
-   {briefs.length > 0 && <section className={styles.briefs} aria-labelledby="home-news-briefs-title">
-    <div className={styles.briefsHeader}><h3 id="home-news-briefs-title">{sectionLabel(briefsSection)}</h3><Link href={sectionHref(briefsSection)} className="min-h-11">{t('allEntries')}<ArrowRight size={14} aria-hidden="true"/></Link></div>
-    <div className={styles.briefsGrid}>{briefs.map(entry => article(entry, 'brief'))}</div>
+   {features.length > 0 && <section className={styles.briefs} aria-labelledby="home-news-briefs-title">
+    <div className={styles.briefsHeader}><h3 id="home-news-briefs-title">{[...new Set(features.map(entry => sectionLabel(homeNewsSection(entry))))].join(' · ')}</h3><Link href={newsHref} className="min-h-11">{t('allEntries')}<ArrowRight size={14} aria-hidden="true"/></Link></div>
+    <div className={styles.briefsGrid}>{features.map(entry => article(entry, 'secondary'))}</div>
    </section>}
    {organizations.length > 0 && <NewsOrganizations organizations={organizations} title={t('organizations')} allLabel={t('allOrganizations')}/>}
 
