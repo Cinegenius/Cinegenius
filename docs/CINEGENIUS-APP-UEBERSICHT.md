@@ -1,6 +1,6 @@
-## Gemeinsame Website-Sprachen Arabisch/Kiswahili · 18. Dezember 2026 · vorbereitet
+## Gemeinsame Website-Sprachen Arabisch/Kiswahili · 18. Dezember 2026 · Website veröffentlicht
 
-Website-Kataloge und gemeinsamer Locale-Vertrag erhalten `ar`/`sw`; englischer letzter Website-Fallback und arabische Leserichtung werden lokal geprüft. Kein neuer nativer Sprachkatalog, Build, Installation oder Gerätetest. Bestehende native Sitzungsgrenze akzeptiert die gemeinsamen Sprachkennungen; daraus folgt keine native UI-Abnahme. Datenbank-Allowlisten und deren Review-/Restorebindung bleiben vor einer Aktivierung erforderlich. [Website-Prüfstand und Grenzen](test-reports/arabic-swahili-2026-12-18.md).
+Website-Kataloge und gemeinsamer Locale-Vertrag erhalten `ar`/`sw`; englischer letzter Website-Fallback und arabische Leserichtung sind als Website-Runtime `695c0448` veröffentlicht. Kein neuer nativer Sprachkatalog, Build, Installation oder Gerätetest. Bestehende native Sitzungsgrenze akzeptiert die gemeinsamen Sprachkennungen; daraus folgt keine native UI-Abnahme. Datenbank-Allowlisten und deren Review-/Restorebindung sind angewendet und unabhängig geprüft. [Website-Prüfstand und Grenzen](test-reports/arabic-swahili-2026-12-18.md).
 
 ## Englisch bei unbekannter E-Mail-Sprache · 17. Dezember 2026 · veröffentlicht
 
