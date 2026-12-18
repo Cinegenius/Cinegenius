@@ -1,11 +1,12 @@
 .paper { min-width:0; }
 .nativeHeader { display:none; }
-:global(html:not([data-cg-native-community-appearance="app"])) .paper { max-width:1280px; width:calc(100% - 64px); margin:32px auto; padding:24px 0 8px; color:#f4f1eb; background:rgba(41,54,70,.98); }
+/* site-main reserves the variable header height above 4rem; this replaces the shared PageHeader's remaining 4rem. */
+:global(html:not([data-cg-native-community-appearance="app"])) .paper { max-width:1280px; width:calc(100% - 64px); margin:calc(4rem + 32px) auto 32px; padding:24px 0 8px; color:#f4f1eb; background:rgba(41,54,70,.98); }
 :global(html:not([data-cg-native-community-appearance="app"])) .paper :global(.site-container) { width:100%; max-width:none; padding-inline:32px; }
 :global(html:not([data-cg-native-community-appearance="app"])) .paper :global(.mobile-browse-controls) { border-top:3px double #95a0ae; border-bottom:1px solid #617085; }
 .heading { padding-bottom:12px; }
 :global(html[data-cg-native-community-appearance="app"]) .nativeHeader { display:contents; }
 @media(max-width:700px) {
- :global(html:not([data-cg-native-community-appearance="app"])) .paper { width:calc(100% - 24px); margin:14px auto 110px; padding-top:18px; }
+ :global(html:not([data-cg-native-community-appearance="app"])) .paper { width:calc(100% - 24px); margin:calc(4rem + 14px) auto calc(110px + env(safe-area-inset-bottom, 0px)); padding-top:18px; }
  :global(html:not([data-cg-native-community-appearance="app"])) .paper :global(.site-container) { padding-inline:16px; }
 }

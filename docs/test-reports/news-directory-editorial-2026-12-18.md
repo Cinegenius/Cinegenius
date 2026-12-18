@@ -28,4 +28,8 @@ Belege: `/srv/cinegenius/handoffs/20261218-news-directory-editorial/`. Keine Mig
 
 ## Veröffentlichung
 
-Noch nicht veröffentlicht. Sämtliche lokalen Prüfungen einschließlich vollständigem Bau bestanden; regulärer geschützter Livegang vorbereitet.
+Erster regulärer geschützter Livegang als Runtime `4c28c8fd` / Deployment `dpl_2xMr23T1sMvf7sX9U6VRz64eMjTD` um 20:46:34 UTC: vollständiger gehosteter Bau Exit 0/196,334 Sekunden, 4163 unveränderte Eingaben und 44 unveränderte Umgebungsmetadaten. 14 HTTP-Fälle und acht anonyme Chromium-Konfigurationen auf beiden .co-Einstiegen bestanden; sie prüften Bilder, Wortmarke, Logos, eindeutige Einträge und Breite, aber noch nicht die feste Navigation am Seitenanfang. Erste Wortmarkenassertion traf den versteckten nativen Header; ausschließlich der Testselektor wurde korrigiert. Kurzes Runtimefenster ohne Fehler, kein dauerhafter Erfolgsbeweis.
+
+Die anschließende tatsächliche Sichtprüfung fand eine echte P2-Regression: bei 390 Pixeln lag die Newsüberschrift bei y=86 unter der bis y=96 reichenden festen Navigation. Der neue Zeitungskopf hatte die bisherigen 4rem des gemeinsamen PageHeader noch nicht übernommen. Enge CSS-Korrektur ergänzt nur im Websitezweig diese 4rem und berücksichtigt unten den mobilen Sicherheitsabstand. Homepage und native Regeln bleiben unverändert.
+
+Vollständiger lokaler Folge-Bau Exit 0/126,074 Sekunden, 3814 unveränderte Eingaben. Zehn Chromium-Geometriekonfigurationen bei 320/390/820/1024/1440 Pixeln mit den tatsächlichen globalen Header-CSS-Regeln und simuliertem Gast-/Mitgliedsmerkmal bestanden. Vier mobile Negativkontrollen mit dem alten Abstand reproduzierten den Fehler. Keine echte Mitgliedsanmeldung daraus ableiten. Erster Geometrieharness versuchte ein bereits serialisiertes Ergebnis zweimal zu dekodieren; nur der Harness korrigiert. Desktop-/Handy-Aufnahmen erneut angesehen. Folge-Veröffentlichung und erneute Prüfung mit echtem Liveheader stehen noch aus.

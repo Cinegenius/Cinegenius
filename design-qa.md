@@ -1,6 +1,6 @@
 # Design QA · Newspaper News
 
-final result: passed
+final result: local correction passed; final live recheck pending
 
 Source visual truth: `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/news-zeitung-20261218/cinegenius-news-zeitung-collage.png` and its desktop/handy source captures.
 
@@ -27,3 +27,7 @@ Final actual captures: `browser/directory-de-1440.png`, `browser/directory-de-39
 Country/topic selection, reset, empty search, narrowed search, filter dialog/Escape/focus, source detail, article/organization links and actual browser Back exercised. No console page error after final fresh navigation. Local target pages use fixtures; public live route check remains a separate release requirement. No authenticated, WebKit or physical device claim.
 
 No outstanding P0/P1/P2 issue. Optional P3: newsroom-specific manual headline editing could further compact particularly long titles, but would change editorial content and is outside this visual release.
+
+## Live header follow-up
+
+P2 found after the first deployment: the full site's fixed mobile navigation overlapped the News masthead (heading y86, header bottom96 at390px). The original isolated shell did not model shared header clearance, and the eight initial live assertions did not cover top-of-page overlap. Product correction restores PageHeader's remaining4rem in the website paper margin only. The revised harness uses actual shared CSS, site-main and fixed-header height.10 configurations at320/390/820/1024/1440px, guest/member CSS states passed;4 mobile old-margin negative controls reproduce overlap. `header-followup/local-390.png` and `local-1440.png` visually checked. Full local follow-up build Exit0/126.074s,3814 unchanged inputs. Genuine live header verification remains required before closure.
