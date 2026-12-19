@@ -62,8 +62,8 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
     return `${target}${params.size ? `?${params}` : ""}`;
   };
   const setPhase = (value: string) => {
-    // Keep the actual history entry and its saved controls; Next receives the URL change.
-    window.history.replaceState(window.history.state, "", phaseRoute(path, value));
+    // Update Next's query state as well as the URL, without adding a Back entry.
+    router.replace(phaseRoute(path, value), { scroll: false });
   };
   const [query, setQuery] = useViewState("projects.query", "");
   const [typeFilter, setTypeFilter] = useViewState("projects.typeFilter", "");
