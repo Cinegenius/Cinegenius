@@ -5,6 +5,8 @@ import ListingImage from '@/components/ListingImage';
 import {TranslatedText} from '@/components/ContentTranslation';
 import NewsObservation from './NewsObservation';
 import {newsPreviewImage} from '@/lib/news-gallery';
+import {ownedNewsVideo} from '@/lib/owned-news-videos';
+import NewsVideoPreview from './NewsVideoPreview';
 import styles from './NewsEditorial.module.css';
 
 export function NewsMasthead({title, eyebrow, deck, date, id, level = 'h2', action, titleAction}: {
@@ -20,7 +22,7 @@ export function NewsMasthead({title, eyebrow, deck, date, id, level = 'h2', acti
 
 export type NewsStoryEntry = {
  id: string; slug: string; title: string; summary: string | null; image_url: string | null; image_gallery?: unknown; city?: string | null;
- organization: {name: string; slug: string} | {name: string; slug: string}[];
+ organization: {id?: string; name: string; slug: string} | {id?: string; name: string; slug: string}[];
 };
 type StoryLabels = {type: string; topic?: string; date?: string; dateTime?: string; read: string; ended?: string; creator: string; source: string; changes: string};
 
@@ -30,22 +32,26 @@ export function NewsStory({entry, labels, variant = 'secondary', level = 'h3'}: 
 }) {
  const org = Array.isArray(entry.organization) ? entry.organization[0] : entry.organization;
  if (!org?.slug) return null;
- const photo = variant === 'brief' ? null : newsPreviewImage(entry.image_url, entry.image_gallery);
+ const video = ownedNewsVideo(org.id || '', entry.id);
+ const photo = variant === 'brief' && !video ? null : newsPreviewImage(entry.image_url, entry.image_gallery);
+ const href = `/news/${org.slug}/${entry.slug}`;
  const Heading = level;
  const heading = <Heading><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></Heading>;
  const meta = <div className={styles.meta}><span>{labels.topic || labels.type}</span>{labels.topic && <span>{labels.type}</span>}{labels.date && <time dateTime={labels.dateTime}>{labels.date}</time>}{labels.ended && <span>{labels.ended}</span>}</div>;
- const picture = photo && <div className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></div>;
+ const picture = photo && <span className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></span>;
  const copy = <div className={styles.copy}>
   {meta}{heading}
   {variant !== 'brief' && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
   <p className={styles.publisher}>{org.name}{entry.city ? ` · ${entry.city}` : ''}</p>
   {variant === 'lead' && <span className={styles.read}>{labels.read}<ArrowRight size={15} aria-hidden="true"/></span>}
  </div>;
- return <article data-news-observation data-editorial-story={entry.id} className={`${styles.story} ${styles[variant]} ${photo ? styles.withPhoto : ''}`}>
+ const preview = video && <NewsVideoPreview video={video} entryId={entry.id} title={entry.title} poster={photo?.url || null}>{picture}</NewsVideoPreview>;
+ const linkedCopy = <Link href={href} className="min-h-11">{copy}</Link>;
+ return <article data-news-observation data-editorial-story={entry.id} className={`${styles.story} ${styles[variant]} ${photo ? styles.withPhoto : ''} ${video ? styles.withVideo : ''}`}>
   <NewsObservation id={entry.id}/>
-  <Link href={`/news/${org.slug}/${entry.slug}`} className={`${styles.storyLink} min-h-11`}>
+  {video ? <div className={styles.storyLink}>{variant === 'lead' ? <>{linkedCopy}{preview}</> : <>{preview}{linkedCopy}</>}</div> : <Link href={href} className={`${styles.storyLink} min-h-11`}>
    {variant === 'lead' ? <>{copy}{picture}</> : <>{picture}{copy}</>}
-  </Link>
+  </Link>}
   {photo && (photo.creator || photo.sourceUrl || photo.licenseName || photo.credit || photo.attribution) && <details className={styles.credits}>
    <summary className="min-h-11">{photo.creator ? `${labels.creator}: ${photo.creator}` : labels.source}</summary>
    <div>

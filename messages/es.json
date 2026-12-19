@@ -16722,6 +16722,8 @@
     "results": "Profesiones: {count}"
   },
   "HomeNews": {
+    "playVideo": "Reproducir vídeo",
+    "video": "Vídeo",
     "publishNews": "Publicar noticias",
     "deck": "Personas, ideas y nuevas perspectivas.",
     "education": "Formación y talleres",

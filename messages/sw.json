@@ -16716,6 +16716,8 @@
     "action": "Shiriki"
   },
   "HomeNews": {
+    "playVideo": "Cheza video",
+    "video": "Video",
     "publishNews": "Chapisha habari",
     "deck": "Watu, mawazo na mitazamo mipya.",
     "education": "Elimu na warsha",

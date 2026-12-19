@@ -16722,6 +16722,8 @@
     "results": "Foglalkozások: {count}"
   },
   "HomeNews": {
+    "playVideo": "Videó lejátszása",
+    "video": "Videó",
     "publishNews": "Hír közzététele",
     "deck": "Emberek, ötletek és új nézőpontok.",
     "education": "Képzések és workshopok",

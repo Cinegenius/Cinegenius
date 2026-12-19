@@ -1,0 +1,15 @@
+.preview { min-width:0; }
+.preview [hidden] { display:none; }
+.trigger { display:block; width:fit-content; max-width:100%; min-width:44px; min-height:44px; padding:0; border:0; background:transparent; cursor:pointer; }
+.poster { position:relative; display:block; }
+.trigger:focus-visible { outline:2px solid #ff7276; outline-offset:4px; }
+.play { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.8); border-radius:50%; color:#fff; background:rgba(10,15,23,.82); box-shadow:0 2px 12px rgba(0,0,0,.3); pointer-events:none; }
+.play svg { margin-inline-start:3px; }
+.trigger:hover .play { background:#a92e3b; }
+.duration { display:block; margin-top:4px; color:#f4f1eb; font-size:10px; line-height:1.4; font-weight:600; font-variant-numeric:tabular-nums; pointer-events:none; }
+.player { display:flex; flex-direction:column; align-items:center; gap:6px; margin:0; }
+.player video { display:block; width:min(100%,320px,39.375svh); height:auto; }
+.player figcaption { max-width:100%; color:#c5cad1; font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+.player figcaption a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; text-decoration:underline; text-underline-offset:3px; }
+.player :is(a,video):focus-visible { outline:2px solid #ff7276; outline-offset:3px; }
+@media(max-width:700px) { .play { width:36px; height:36px; } .play svg { width:20px; height:20px; } }
