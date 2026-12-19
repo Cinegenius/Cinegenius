@@ -1,3 +1,5 @@
+> Abschlussnachtrag,19.Dezember2026: Webgegenstück `43aba8ae` veröffentlicht und Native1.0(42) nach einem Upload von Apple verarbeitet, ausschließlich intern für den anfragenden Nutzer verfügbar. Physischer Login-/iPhone-Pass bleibt offen; tatsächlicher Simulator-Kontostart ungeklärt. [Separater Abschluss mit Originalbelegen](native42-testflight-2026-12-19.md). Die folgende Vorbereitung und ihre damaligen Grenzen bleiben historische Originale.
+
 # Native42 auf veröffentlichtem News-Stand · 19. Dezember 2026
 
 Nach bestätigter Apple-Anmeldung beauftragt Native Root die getrennte Zusammenführung vor Signierung/Export. Basis ist der frisch mit dem Remote abgeglichene saubere News-Hauptstand `87446e5e1506a3f03843051d1156aa873006816d`; tatsächlich veröffentlichte News-Runtime `d849bf42da240b18a4dcecc721584f3b8d208dd1`, Deployment `dpl_2Caf9NJ1cqqKjbeMfBgGt1dv3NNv`. Der vollständige WEB-Abschlussbeleg wurde gegen SHA256 `c77f04692c9929cc26348596b78d54150caaa1836efecfbc2a3bae8a4a25e842` nachgelesen. APP42 ist in dieser News-Veröffentlichung noch nicht enthalten.

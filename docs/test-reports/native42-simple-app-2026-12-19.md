@@ -1,3 +1,5 @@
+> Abschlussnachtrag,19.Dezember2026: Webgegenstück `43aba8ae` veröffentlicht und Native1.0(42) nach einem Upload von Apple verarbeitet, ausschließlich intern für den anfragenden Nutzer verfügbar. Physischer Login-/iPhone-Pass bleibt offen; tatsächlicher Simulator-Kontostart ungeklärt. [Separater Abschluss mit Originalbelegen](native42-testflight-2026-12-19.md). Die folgende Vorbereitung und ihre damaligen Grenzen bleiben historische Originale.
+
 # Vereinfachte App für Native42 · 19. Dezember 2026
 
 Isolierter Web-Kandidat ab `2966e0cf2732d482690d9c835159063dac8e876e`, Branch `codex/app-simple42-20261219`. Native Root hat den direkten Nutzerauftrag zur vereinfachten App bestätigt. Keine Veröffentlichung, Migration, Rechte-/Flagänderung, Kundenmail oder native Installation durch dieses Paket. Website-News-Dateien bleiben unverändert.

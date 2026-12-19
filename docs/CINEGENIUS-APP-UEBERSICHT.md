@@ -1,3 +1,9 @@
+## Native42 · intern in TestFlight verfügbar · 19. Dezember 2026
+
+Version1.0(42) ist tatsächlich von Apple verarbeitet und ausschließlich für den anfragenden Nutzer in bestehendem CineGenius Intern verfügbar: genau ein Upload, eine Zuordnung, nach Reload „Im Test“, ein Tester. Shots/News/Smart/Produktionen/Netzwerk und fünf Kopfaktionen; Work nur in der neuen App ausgeblendet, vorhandene Tools, Dateien und Teams erhalten. Web-Gegenstück beim Upload tatsächlich `43aba8ae`;19 Sprachen und ältere App-/Webdarstellung erhalten.
+
+Simulator-Kontostart weiterhin ungeklärt (`accountUnavailable`), kein bestätigter echter Login, iPhone-Start oder physische Installation. TestFlight-Verfügbarkeit ist keine Geräteabnahme und kein öffentlicher App-Store-Start. Native41/Source42/Archiv/IPA und negative Belege bleiben erhalten. Nachfolgende ältere Vorbereitungsabschnitte sind historisch. [Abschluss, Umfang und Nachweise](test-reports/native42-testflight-2026-12-19.md).
+
 ## Vereinfachte Native42-App · 19. Dezember 2026 · Web-Gegenstück geprüft, unveröffentlicht
 
 Der bestätigte Native-APP-Auftrag bündelt fünf Ziele: Shots, News, Smart, Produktionen und Netzwerk. Work wird ausschließlich aus den neuen App-Einstiegen ausgeblendet; Quellen, Dateien, Teams und Zugriffsprüfungen bleiben bestehen. Ein separater genauer Präsentationsvertrag aktiviert die neue Kopfzeile und Navigation nur zusammen mit dem bisherigen Appmarker. Ältere Apps und normale Website behalten ihre Navigation. Netzwerk führt über den neuen öffentlichen Einstieg `/app/network` zu Jobs, Organisationen und Schulen. Navigation und Hub verwenden vorhandene Schlüssel; der zusätzliche Work-Pausenhinweis ist in allen 19 Sprachkatalogen ergänzt. Keine Änderungen an NewsDirectory, Editorial oder NewsBrowseControls.

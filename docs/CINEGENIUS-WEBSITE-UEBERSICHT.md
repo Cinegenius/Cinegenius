@@ -1,3 +1,9 @@
+## Gemeinsames Web-Gegenstück für Native42 · 19. Dezember 2026 · veröffentlicht
+
+Runtime `43aba8ae` / Deployment `dpl_HMkKAtZLZuNj9Nz6PSTgCNDdjffC` seit18:55:03.380UTC live und vor dem tatsächlichen Appleupload erneut eng bestätigt. Nur die genaue Native42-Capability samt Markern aktiviert die neue App-Kopf-/Fußnavigation und Workpause; öffentlicher Netzwerkhub zu Jobs/Organisationen/Schulen. Normale Website, ältere Apps und veröffentlichte News erhalten.4204 Eingaben/44 Umgebungsmetadaten unverändert,24HTTP-/7Browserkonfigurationen bestanden. Erst-OOM/CLI-Statusauthabbruch separat, zweiter Anbieterbau tatsächlich vollständig READY.
+
+Native1.0(42) anschließend für einen bestehenden internen Tester verfügbar; keine öffentliche App-Store-Freigabe oder echte iPhone-Abnahme. Der neue freigegebene News-Collagenauftrag ist separat und erhält eigene Releasebelege. [Gegenstück, TestFlight-Abschluss und Grenzen](test-reports/native42-testflight-2026-12-19.md).
+
 ## Kompakte Newsübersicht und direkte Filter · 19. Dezember 2026 · veröffentlicht
 
 Nach Markus’ ausdrücklichem „dann stell das auch live“ als Runtime `d849bf42` / Deployment `dpl_2Caf9NJ1cqqKjbeMfBgGt1dv3NNv` um 18:14:56.361 UTC veröffentlicht. Beitragsart, Land und Thema direkt sichtbar; hervorgehobener Beitrag und kompakte Bild-/Symbolmeldungen, bestehendes Slate/rotes NEWS, vollständige Fotos und Inlinevideo erhalten. APP42 bleibt separat.
