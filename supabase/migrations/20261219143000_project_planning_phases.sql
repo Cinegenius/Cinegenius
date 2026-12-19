@@ -104,8 +104,11 @@ BEGIN
   publication_metadata := (coalesce(p_metadata, '{}'::jsonb) - 'verified') ||
     jsonb_build_object('project_details', (coalesce(p_metadata->'project_details', '{}'::jsonb) - 'verified') || '{"verified":false}'::jsonb);
 
-  -- Bind the production phase to the locked, reviewed draft, never caller metadata.
-  publication_metadata := jsonb_set(publication_metadata - 'status', '{project_details,status}', coalesce(d.draft_data->'status','null'::jsonb));
+  -- Bind explicit phase edits to the locked draft, never caller metadata.
+  -- Old source drafts may omit the phase; preserve it from the locked source below.
+  IF d.draft_data ? 'status' OR d.source_project_id IS NULL THEN
+    publication_metadata := jsonb_set(publication_metadata - 'status', '{project_details,status}', coalesce(d.draft_data->'status','null'::jsonb));
+  END IF;
 
   IF d.source_project_id IS NULL AND fields.series_parent_id IS NOT NULL THEN
     PERFORM 1 FROM public.projects WHERE id=fields.series_parent_id AND series_parent_id IS NULL
@@ -126,6 +129,17 @@ BEGIN
     IF NOT FOUND THEN RAISE SQLSTATE 'PT404' USING MESSAGE = 'project_not_found'; END IF;
     IF current_project.updated_at IS DISTINCT FROM (d.draft_data->>'updated_at')::timestamptz THEN
       RAISE SQLSTATE 'PT409' USING MESSAGE = 'project_changed';
+    END IF;
+    IF NOT (d.draft_data ? 'status') THEN
+      -- Preserve each old phase key exactly, including absence and legacy unknowns.
+      publication_metadata := (publication_metadata - 'status') ||
+        jsonb_build_object('project_details', (publication_metadata->'project_details') - 'status');
+      IF current_project.metadata ? 'status' THEN
+        publication_metadata := publication_metadata || jsonb_build_object('status',current_project.metadata->'status');
+      END IF;
+      IF current_project.metadata->'project_details' ? 'status' THEN
+        publication_metadata := jsonb_set(publication_metadata,'{project_details,status}',current_project.metadata->'project_details'->'status');
+      END IF;
     END IF;
     v_project_id := current_project.id;
     IF p_metadata->'media_rights' IS NULL OR p_metadata->'media_rights' = 'null'::jsonb THEN
