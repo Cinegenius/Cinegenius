@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight, ArrowUpRight} from 'lucide-react';
+import {ArrowRight, ArrowUpRight, Plus} from 'lucide-react';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {organizationDiscovery, latestOrganizationEntries} from '@/lib/organization-discovery';
 import {newsRegion} from '@/lib/news-region-server';
@@ -50,7 +50,9 @@ export default async function HomeOrganizations() {
  }
  return <section className="home-section-divider home-section-divider--wide py-5 sm:py-7" aria-labelledby="home-industry-title">
   <div className="site-container"><div className={styles.panel} data-home-news>
-   <NewsMasthead id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')} action={<Link href={newsHref} className="min-h-11">{t('allEntries')}<ArrowRight size={16} aria-hidden="true"/></Link>}/>
+   <NewsMasthead id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')}
+    titleAction={<Link href="/organization-dashboard" className={`min-h-11 ${styles.publish}`}><Plus size={15} aria-hidden="true"/>{editorialT('publishNews')}</Link>}
+    action={<Link href={newsHref} className="min-h-11">{t('allEntries')}<ArrowRight size={16} aria-hidden="true"/></Link>}/>
    <div className={styles.filters}><HomeNewsRegion key={region.cookieName} region={region} codes={codes} topic={topic} topics={topics} empty={!front.length} failed={failed}/></div>
    {front.length > 0 && <div className={styles.front} data-count={front.length}>
     <div className={styles.column}>

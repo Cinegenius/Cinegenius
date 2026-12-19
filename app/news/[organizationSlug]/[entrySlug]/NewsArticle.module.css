@@ -1,4 +1,8 @@
 .nativeHeader { display:none; }
+.video { display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 20px; }
+.video video { display:block; width:min(100%,360px,39.375svh); height:auto; }
+.video figcaption { max-width:100%; color:var(--color-text-secondary,#c5cad1); font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+.video figcaption a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; text-decoration:underline; text-underline-offset:3px; }
 .websiteHeader,.articleHeader { display:block; }
 :global(html:not([data-cg-native-community-appearance="app"])) .paper { max-width:1000px; width:calc(100% - 64px); margin:calc(4rem + 32px) auto 32px; padding:24px 32px; color:#f4f1eb; background:rgba(41,54,70,.98); }
 .websiteHeader { border-bottom:1px solid #617085; margin-bottom:20px; }

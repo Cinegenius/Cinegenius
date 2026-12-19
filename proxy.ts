@@ -172,6 +172,9 @@ const isPublicRoute = createRouteMatcher([
   "/sign-up(.*)",
   "/companies(.*)",
   "/news",
+  // These three owned branded films are explicitly public static assets.
+  // Other uploads and all publisher management paths retain their own guards.
+  /^\/editorial-videos\/(?:locations-27d74b93|marketplace-1f56edca|discover-e60f2521)\.mp4$/,
   "/tools",
   "/organizations",
   "/schools",

@@ -16722,6 +16722,7 @@
     "results": "Foglalkozások: {count}"
   },
   "HomeNews": {
+    "publishNews": "Hír közzététele",
     "deck": "Emberek, ötletek és új nézőpontok.",
     "education": "Képzések és workshopok",
     "networking": "Közösség",

@@ -1,4 +1,7 @@
 .panel { color:#f4f1eb; background:rgba(41,54,70,.98); padding:20px 30px; }
+.publish { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 12px; border:1px solid #f49396; border-radius:4px; background:rgba(244,147,150,.1); color:#f4f1eb; font-size:12px; line-height:1.3; font-weight:600; }
+.publish svg { flex-shrink:0; }
+.publish:hover { background:rgba(244,147,150,.18); }
 .panel :is(a,summary) { outline-offset:4px; min-inline-size:44px; }
 .panel :is(a,summary):focus-visible { outline:2px solid #ff7276; }
 .filters { padding:8px 0; margin-bottom:20px; border-top:3px double #c5cad1; border-bottom:1px solid #617085; }

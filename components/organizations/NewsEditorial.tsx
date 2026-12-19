@@ -7,13 +7,14 @@ import NewsObservation from './NewsObservation';
 import {newsPreviewImage} from '@/lib/news-gallery';
 import styles from './NewsEditorial.module.css';
 
-export function NewsMasthead({title, eyebrow, deck, date, id, level = 'h2', action}: {
- title: string; eyebrow: string; deck: string; date?: string; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode;
+export function NewsMasthead({title, eyebrow, deck, date, id, level = 'h2', action, titleAction}: {
+ title: string; eyebrow: string; deck: string; date?: string; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode; titleAction?: ReactNode;
 }) {
  const Heading = level;
+ const word = <Heading id={id} className={styles.word}>{title}<span aria-hidden="true">.</span></Heading>;
  return <header className={styles.masthead}>
   <p className={styles.eyebrow}><span translate="no">CineGenius</span> · {eyebrow}</p>
-  <div className={styles.brand}><Heading id={id} className={styles.word}>{title}<span aria-hidden="true">.</span></Heading><div className={styles.edition}>{date && <p>{date}</p>}{action}<p className={styles.deck}>{deck}</p></div></div>
+  <div className={`${styles.brand} ${titleAction ? styles.withTitleAction : ''}`}>{titleAction ? <div className={styles.titleLine}>{word}{titleAction}</div> : word}<div className={styles.edition}>{date && <p>{date}</p>}{action}<p className={styles.deck}>{deck}</p></div></div>
  </header>;
 }
 
