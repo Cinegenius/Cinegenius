@@ -14,6 +14,10 @@ Eine gemeinsame Prüfung gilt im Entdeckungsindex, vor Zählung/Seiteneinteilung
 - Zwei tatsächliche lokale Chromium-Abläufe (320px Deutsch und 1280px Englisch): DE → JP → KE mit denselben neun Technikartikeln, Thema erhalten, Zurück nach JP, Startseite mit Kenia und vier Technikvorschauen. Kein horizontaler Überlauf oder Produktfehler; je zwei bekannte lokale Clerk-400-Ressourcenmeldungen separat protokolliert.
 - Unabhängige lesende Gegenprüfung durch AGENT TECHNIK: keine Regression gefunden, eigener gezielter Lauf mit 84 bestandenen Fällen.
 - 19 Kataloge mit 14.171 Schlüsseln nach APP-Integration bestanden. PostHog vor Veröffentlichung erneut geprüft: fehlendes error_tracking:read, keine neue Erfassung.
-- Veröffentlichung dieses Pakets noch ausstehend; APP hat den Slot nach seinem belegten Abschluss freigegeben.
+- APP gab den Slot nach seinem belegten Abschluss frei. Anschließender geschützter Produktionsbau auf sauberem main=origin/main Exit0/140,532s,4218 unveränderte Eingaben und44 unveränderte Umgebungsmetadaten. Runtime28ecedf6,Deploymentdpl_Ha5mXqkMRfEotBacCem2J4YigG5p,READY2026-12-19T20:48:56.029Z.
+- Acht tatsächliche öffentliche HTTP-Prüfungen auf beiden.co-Einstiegen: DE/KE/JP liefern dieselben neun Technikmeldungen; Startseite mit Kenia/Technik liefert vier Vorschauen.
+- Tatsächlicher Live-Chromium-Ablauf bei320px Deutsch: Länderwechsel,Thema,Zurück undHome bestanden;nullSeiten-/Konsolenfehler.
+- Runtimefehlerfenster20:48:56.029–20:49:20.650UTC ohneRecords;keinDauerbeweis. PostHog nachVeröffentlichung weiterhin ohneerror_tracking:read. .de ausschließlichAnbietermetadaten.
+- Abschließende Dokumentationsfolge ohne zweiten Deploy. Produktionsbeleg: `/srv/cinegenius/handoffs/20261219-news-all-countries/production/receipt.safe.json`.
 
 Belege: `/srv/cinegenius/handoffs/20261219-news-all-countries/`. Quellencommit `23127690` auf `a8e7e1bb`; APP-Korrektur und Abschlussdokumentation vollständig integriert. Echte Anmeldung und physische Safari-/iPhone-Prüfung bleiben separat. Täglicher Prüfagent bleibt deaktiviert.

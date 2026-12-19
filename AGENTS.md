@@ -1,3 +1,9 @@
+## Allgemeine News in allen Ländern · 19. Dezember 2026 · veröffentlicht
+
+Runtime `28ecedf6` / Deployment `dpl_Ha5mXqkMRfEotBacCem2J4YigG5p` seit20:48:56.029UTC live. Neutrale News erscheinen zusätzlich in jeder Länderansicht; regionale Meldungen und Veranstaltungen behalten ihre Zuordnung. Startseite einschließlich Bildvorschauen, Länderwahl, Themen, Zählung und Pagination verwenden dieselbe Regel. Keine gespeicherten Beiträge geändert.
+
+Geschützter vollständiger Produktionsbau Exit0/140,532s,4218Eingaben und44Umgebungsmetadaten unverändert. AchtHTTP-Fälle aufbeiden.co-Einstiegen und ein tatsächlicher320px-Live-Browserablauf (DE→JP→KE,neunTechnikartikel,Zurück,HomevierVorschauen) ohneBrowserfehler bestanden. 84Fachfälle,unabhängigeTechnikprüfung,zwei lokaleBrowserkonfigurationen und vollerlokalerNext-/TypeScript-Bau gebunden. Runtimefehlerfenster bis20:49:20.650UTC ohneTreffer;keinDauerbeweis. APP74ba+ada4 erhalten. PostHog ohneerror_tracking:read,täglicherPrüfagent aus. KeineMigration/Kundenmail/Nativeinstallation;echteAnmeldung/Safari/iPhone separat. [Prüfbericht](docs/test-reports/news-all-countries-2026-12-19.md). Beleg:`/srv/cinegenius/handoffs/20261219-news-all-countries/production/receipt.safe.json`.
+
 ## Allgemeine News in allen Ländern · 19. Dezember 2026 · vorbereitet
 
 Neutrale Beiträge der Art News ergänzen jetzt jeden Länderfeed, einschließlich Startseitenvorschauen, Bildern, Themen, Trefferzahl und Pagination. Regionale Beiträge und Veranstaltungen bleiben ihrem Land zugeordnet; keine gespeicherten Inhalte geändert. Die gemeinsame Website-/App-Länderwahl bietet bei neutralen News alle Länder an. Markus’ Ergänzung zum zuvor freigegebenen News-Liveauftrag.
