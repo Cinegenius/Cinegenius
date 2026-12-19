@@ -1,6 +1,8 @@
-## Produktionsbilder · 19. Dezember 2026 · Einzelbild ergänzt, Anzeige vorbereitet
+## Produktionsbilder · 19. Dezember 2026 · veröffentlicht
 
-Markus erlaubt ausschließlich rechtlich nutzbare Produktionsbilder.122Projekte geprüft; ein belegtes CC-BY-SA-4.0-Setfoto von Aednikud.ee für Kalev(2022) über den vorhandenen auditierten Projektweg ergänzt. Quelle/Lizenz/Urheber öffentlich, alle121anderenProjekte und bestehenderCrew-Credit unverändert. Drei unbestätigteAltposter nicht freigeschaltet. Kleine responsive Nacharbeit für schmale Bildnachweise und natürliche Bildproportionen:11Medienfälle,22Designfälle,ESLint und drei lokaleChrome-Breiten bestanden. Veröffentlichung derDarstellungsnacharbeit separat; keine neuenRechte,Migration,Mail oderkostenpflichtigeLizenz. [Umfang und Grenzen](docs/test-reports/production-artwork-2026-12-19.md). Belege:`/srv/cinegenius/handoffs/20261218-project-artwork/`.
+122 Produktionen geprüft; ein belegtes CC-BY-SA-4.0-Setfoto von Aednikud.ee für Kalev (2022) über den vorhandenen auditierten Projektweg ergänzt. Quelle/Lizenz/Urheber öffentlich, alle 121 anderen Projekte und vorhandener Crew-Credit unverändert. Drei unbestätigte Altposter nicht freigeschaltet. Ein Setfoto, kein offizielles Filmplakat; keine pauschale Rechtefreigabe abgeleitet.
+
+Kompakte mobile Bildnachweise und natürliche Bildproportionen als Runtime `57248160` / Deployment `dpl_GpE5k1PcMJrvydYhZaqS3g14x5kX` veröffentlicht. 11 Medienfälle, 22 Designfälle, ESLint, drei lokale und drei Live-Chrome-Breiten sowie vier öffentliche HTTP-Fälle bestanden. Regulärer gehosteter Vollbau Exit 0/132,783s, 4166 Dateien unverändert; 44 Umgebungsmetadaten während des Baus erhalten. Keine physische Geräte-/Safariabnahme; keine Migration, neue Rechte, Kundenmail oder bezahlte Lizenz. [Umfang und Grenzen](docs/test-reports/production-artwork-2026-12-19.md). Beleg: `/srv/cinegenius/handoffs/20261218-project-artwork/receipt.safe.json`.
 
 ## Kompaktes News-Filmjournal · 18. Dezember 2026 · veröffentlicht
 

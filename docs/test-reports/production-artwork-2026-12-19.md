@@ -36,3 +36,9 @@ Elf vorhandene Medienrechtefälle, ESLint und 22 gemeinsame Designfälle bestand
 Vorläufe separat erhalten: erster Identitätslookup unter früherer Support-/Testadresse ohne Treffer, danach bestehendes Adminprofil frisch aufgelöst; erste Nachprüfungsroutine behandelte den gespeicherten Datenbankantwortcontainer fälschlich als Array. Die Veröffentlichung war bereits erfolgreich; ausschließlich lesend abgeglichen, kein zweiter Datenupdate. Erster lokaler Turbopack-Start scheiterte am vorhandenen externen node_modules-Link; lokaler Webpack-Start verwendet vorhandene Abhängigkeiten. Sofortige Großbildmessung vor dem Bildladen und ungültiger `scroll top`-Prüfbefehl korrigiert; kein Produktfehler daraus abgeleitet.
 
 Private Belege: `/srv/cinegenius/handoffs/20261218-project-artwork/`. Weiterpflegbare Übersicht aller122Produktionen: `Produktionsbilder-Pruefung.csv`. Das Prüfergebnis ersetzt keine individuelle Freigabe ungeklärter Bilder.
+
+## Veröffentlichter Abschluss
+
+Runtime `57248160a7c53678c4a6a7afc551fffbbe522077`, Deployment `dpl_GpE5k1PcMJrvydYhZaqS3g14x5kX`, READY am 19. Dezember 2026 öffentlich nachgelesen. Regulärer geschützter Produktionsaufruf mit vollständigem gehostetem Next-/TypeScript-Bau: Exit0,132,783Sekunden.4166verfolgteDateien unverändert;44Umgebungsmetadaten zwischen Bau und Abschluss identisch. Alle19Sprachkataloge mit14126Schlüsseln bestanden.
+
+Vier öffentlicheHTTP-Fälle auf beiden.co-Einstiegen sowie drei tatsächlicheChrome-Breiten(320/393/1280px) am veröffentlichtenProfil bestanden. Bild vollständig in natürlichenProportionen, Quellen-/Lizenzangabe sichtbar, kein horizontalerÜberlauf. Bei393px beginnt derFilmtitel bei328px. Vorschau imProjektverzeichnis und vollständigeGalerieaufnahme ebenfalls öffentlich geladen. .de nurProvider-Metadatum. Kein weitererProduktdiff nach derLiveprüfung. Beleg:`/srv/cinegenius/handoffs/20261218-project-artwork/receipt.safe.json`.
