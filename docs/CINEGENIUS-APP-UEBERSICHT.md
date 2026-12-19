@@ -1,3 +1,9 @@
+## Öffentliche Projektphasen und Website-News · 19. Dezember 2026
+
+Auf Markus’ Bestätigung sind 102 fehlende Phasen bestehender öffentlicher Produktionen auf fertiggestellt ergänzt; 20 bereits veröffentlichte Einträge und alle übrigen Projektfelder, Credits und Entwürfe erhalten. Gemeinsame Datenkorrektur öffentlich nachgelesen; keine Änderung privater Work-Projekte oder native Geräteabnahme. [Bestandskorrektur](test-reports/project-completion-2026-12-19.md).
+
+WEB hat die mit AGENT TECHNIK abgestimmte kompaktere Newsübersicht und drei direkte Websitefilter lokal geprüft und vollständig gebaut. Native Newsdarstellung und ihre vorhandenen Schnellfilter bleiben erhalten; keine neue Websiteveröffentlichung oder native Installation. Die separate APP42-Arbeit ist nicht enthalten. [Website-Prüfstand](test-reports/news-clarity-2026-12-19.md).
+
 ## Website-News im Zeitungsstil · 18. Dezember 2026 · Website veröffentlicht
 
 Website-Startseite und `/news` als Runtime `5d4948f0` / Deployment `dpl_4tBt31DJ91NkpWz1JqzXPYFCh413` veröffentlicht: Zeitungsgestaltung, vollständige Fotos und Organisationslogos, abschließend korrigierter Abstand zur festen Webnavigation. NativeNews zeigt den neuen Kopf ausschließlich im Websitezweig; native Liste/Karte/Toolbar, Sprachkennungen und Datenverträge bleiben erhalten.19Sprachkonfigurationen des nativen Komponentenvertrags mitgeprüft. Vollständige Website-Bauten und öffentliche Liveprüfung bestanden; keine native Installation, tatsächliche Anmeldung oder physische Geräteabnahme. [Prüfstand und Grenzen](test-reports/news-directory-editorial-2026-12-18.md).

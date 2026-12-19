@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import Link from 'next/link';
-import {ArrowRight, Building2} from 'lucide-react';
+import {ArrowRight, Building2, Newspaper} from 'lucide-react';
 import ListingImage from '@/components/ListingImage';
 import {TranslatedText} from '@/components/ContentTranslation';
 import NewsObservation from './NewsObservation';
@@ -27,27 +27,28 @@ export type NewsStoryEntry = {
 type StoryLabels = {type: string; topic?: string; date?: string; dateTime?: string; read: string; ended?: string; creator: string; source: string; changes: string};
 
 /** Public, approved entries only. Image rights and original composition stay intact. */
-export function NewsStory({entry, labels, variant = 'secondary', level = 'h3'}: {
+export function NewsStory({entry, labels, variant = 'secondary', level = 'h3', layout}: {
  entry: NewsStoryEntry; labels: StoryLabels; variant?: 'lead' | 'secondary' | 'compact' | 'brief'; level?: 'h2' | 'h3' | 'h4';
+ layout?: 'feature' | 'tile' | 'row';
 }) {
  const org = Array.isArray(entry.organization) ? entry.organization[0] : entry.organization;
  if (!org?.slug) return null;
  const video = ownedNewsVideo(org.id || '', entry.id);
- const photo = variant === 'brief' && !video ? null : newsPreviewImage(entry.image_url, entry.image_gallery);
+ const photo = variant === 'brief' && !video && !layout ? null : newsPreviewImage(entry.image_url, entry.image_gallery);
  const href = `/news/${org.slug}/${entry.slug}`;
  const Heading = level;
  const heading = <Heading><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></Heading>;
  const meta = <div className={styles.meta}><span>{labels.topic || labels.type}</span>{labels.topic && <span>{labels.type}</span>}{labels.date && <time dateTime={labels.dateTime}>{labels.date}</time>}{labels.ended && <span>{labels.ended}</span>}</div>;
- const picture = photo && <span className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></span>;
+ const picture = photo ? <span className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={layout === 'feature' ? '(max-width: 700px) 120px, 300px' : layout === 'tile' ? '(max-width: 700px) 80px, 300px' : variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></span> : layout && !video ? <span className={styles.placeholder} aria-hidden="true"><Newspaper size={28}/><span>{labels.topic || labels.type}</span></span> : null;
  const copy = <div className={styles.copy}>
   {meta}{heading}
-  {variant !== 'brief' && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
-  <p className={styles.publisher}>{org.name}{entry.city ? ` · ${entry.city}` : ''}</p>
+  {variant !== 'brief' && (!layout || layout === 'feature') && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
+  {(!layout || layout === 'feature') && <p className={styles.publisher}>{org.name}{entry.city ? ` · ${entry.city}` : ''}</p>}
   {variant === 'lead' && <span className={styles.read}>{labels.read}<ArrowRight size={15} aria-hidden="true"/></span>}
  </div>;
  const preview = video && <NewsVideoPreview video={video} entryId={entry.id} title={entry.title} poster={photo?.url || null}>{picture}</NewsVideoPreview>;
  const linkedCopy = <Link href={href} className="min-h-11">{copy}</Link>;
- return <article data-news-observation data-editorial-story={entry.id} className={`${styles.story} ${styles[variant]} ${photo ? styles.withPhoto : ''} ${video ? styles.withVideo : ''}`}>
+ return <article data-news-observation data-editorial-story={entry.id} data-news-layout={layout} className={`${styles.story} ${styles[variant]} ${photo ? styles.withPhoto : ''} ${video ? styles.withVideo : ''} ${layout ? `${styles.directory} ${styles[layout]}` : ''}`}>
   <NewsObservation id={entry.id}/>
   {video ? <div className={styles.storyLink}>{variant === 'lead' ? <>{linkedCopy}{preview}</> : <>{preview}{linkedCopy}</>}</div> : <Link href={href} className={`${styles.storyLink} min-h-11`}>
    {variant === 'lead' ? <>{copy}{picture}</> : <>{picture}{copy}</>}

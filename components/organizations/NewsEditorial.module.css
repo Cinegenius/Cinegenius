@@ -81,6 +81,33 @@
  .organizationName { -webkit-line-clamp:1; width:100%; }
 }
 @media(max-width:359px) { .lead.withPhoto .storyLink { grid-template-columns:minmax(0,1fr) 88px; gap:10px; } .lead :is(h2,h3,h4) { font-size:22px; } .lead .image { max-height:128px; } }
+/* The full news directory has its own compact reading hierarchy. */
+.directory :is(h2,h3,h4) { font-family:inherit; font-size:17px; line-height:1.35; font-weight:650; -webkit-line-clamp:3; }
+.directory .meta { font-size:10px; gap:3px 7px; }
+.directory .storyLink { display:grid; gap:12px; align-items:start; }
+.directory.feature .storyLink { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:20px; }
+.directory.feature :is(h2,h3,h4) { font-family:var(--font-display,Georgia,serif); font-size:30px; line-height:1.18; -webkit-line-clamp:4; }
+.directory.feature .summary { font-size:13px; -webkit-line-clamp:2; }
+.directory.tile .storyLink { grid-template-columns:1fr; }
+.directory.tile .image { max-height:140px; }
+.directory.row .storyLink { grid-template-columns:72px minmax(0,1fr); gap:12px; }
+.directory.row .image { max-height:100px; }
+.placeholder { display:flex; align-items:center; justify-content:center; gap:12px; padding:16px; min-height:76px; background:linear-gradient(115deg,#34475a,#2c3949); color:#b9c4d0; border-inline-start:2px solid #b97980; }
+.placeholder > span { font-size:10px; font-weight:600; letter-spacing:.04em; }
+.row .placeholder { min-height:72px; padding:10px; }
+.row .placeholder > span { display:none; }
+.feature .placeholder { min-height:140px; flex-direction:column; }
+@media(max-width:700px) {
+ .directory :is(h2,h3,h4) { font-size:16px; }
+ .directory.feature .storyLink { grid-template-columns:minmax(0,1fr) 104px; gap:12px; }
+ .directory.feature :is(h2,h3,h4) { font-size:23px; }
+ .directory.feature .image { max-height:150px; }
+ .directory.row .storyLink,.directory.tile .storyLink { grid-template-columns:72px minmax(0,1fr); gap:12px; }
+ .directory.tile .image { max-height:100px; }
+ .directory .meta { font-size:9px; }
+ .directory .placeholder { min-height:64px; padding:10px; }
+ .directory .placeholder > span { display:none; }
+}
 /* Expanded playback uses the full story width at every breakpoint. */
 .withVideo:has([data-news-video-inline="playing"]) .storyLink { grid-template-columns:minmax(0,1fr); }
 .withVideo:has([data-news-video-inline="playing"]) [data-news-video-inline] { grid-row:2; }

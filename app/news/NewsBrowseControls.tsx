@@ -53,6 +53,8 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     ...availableCountries.map(value => ({ value, label: countryLabel(value) })),
   ];
   const topicOptions = [{ value: "", label: t("all") }, ...ORGANIZATION_TOPICS.filter(topic => topic === draft.topic || facets.some(row => row.topic === topic)).map(topic => ({ value: topic, label: t(`topic.${topic}`), disabled: !facets.some(row => row.topic === topic) }))];
+  const typeOptions = ORGANIZATION_ENTRY_TYPES.filter(type => type === draft.type || facets.some(row => row.type === type)).map(type => ({ value: type, label: t(`entryType.${type}`), disabled: !facets.some(row => row.type === type) }));
+  const applyType = (type: string) => { const next = { ...draft, type }; setDraft(next); apply(next); };
   const quickFilters = [
     <NativeBrowseQuickFilter key="country" kind="country" label={ui("NewsRegion.countryLabel")} value={draft.country} options={countryOptions} icon={<Globe size={18} />} onChange={country => { const next = { ...draft, country }; setDraft(next); apply(next); }} />,
     <NativeBrowseQuickFilter key="topic" kind="topic" label={t("topicLabel")} value={draft.topic ?? ""} options={topicOptions} icon={<Tag size={18} />} onChange={topic => { const next = { ...draft, topic }; setDraft(next); setTopicChanged(true); apply(next, true); }} />,
@@ -60,8 +62,9 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
   return <div aria-busy={pending}><MobileBrowseControls query={draft.q} onQueryChange={q => change({ q })} searchPlaceholder={t("searchLabel")}
     sortValue="newest" sortOptions={[{ value: "newest", label: ui("jobs.sortNewest") }]} onSortChange={() => {}}
     categoryLabel={t("type")} allCategoryLabel={t("all")} categoryValue={draft.type ?? ""} onCategoryChange={type => change({ type })}
-    categories={ORGANIZATION_ENTRY_TYPES.filter(type => facets.some(row => row.type === type)).map(type => ({ value: type, label: t(`entryType.${type}`) }))}
-    primaryFilters={() => <div className="grid min-w-0 grid-cols-2 items-end gap-3">
+    categories={typeOptions}
+    primaryFilters={() => <div className="grid min-w-0 grid-cols-2 items-end gap-3 sm:grid-cols-3">
+      <div className="col-span-2 min-w-0 sm:col-span-1"><MobileFilterField label={t('type')}><MobileFilterSelect label={t('type')} value={draft.type ?? ''} onChange={applyType} placeholder={t('all')} options={typeOptions} /></MobileFilterField></div>
       <MobileFilterField label={ui("NewsRegion.countryLabel")}><NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} codes={codes} disabled={pending} onChange={country => { const next={...draft,country};setDraft(next);apply(next); }}/></MobileFilterField>
       <MobileFilterField label={t('topicLabel')}><MobileFilterSelect value={draft.topic ?? ''} onChange={topic => {const next={...draft,topic};setDraft(next);setTopicChanged(true);apply(next,true);}} placeholder={t('all')} options={topicOptions.filter(option => option.value)} /></MobileFilterField>
     </div>}

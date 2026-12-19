@@ -1,3 +1,9 @@
+## Newsübersicht und Bestandsprojektphasen · 19. Dezember 2026
+
+Die von Markus bestätigten abgeschlossenen Bestandsproduktionen sind korrigiert: 102 fehlende Phasen jetzt fertiggestellt, 20 veröffentlicht unverändert; öffentlich nachgelesen. Kein neuer Standardwert für künftige Einträge. [Abschluss](test-reports/project-completion-2026-12-19.md).
+
+Die mit AGENT TECHNIK abgestimmte kompaktere Newsübersicht und direkte Beitragsart-/Land-/Themafilter sind umgesetzt und vollständig lokal gebaut, noch nicht veröffentlicht. 107 Fachfälle, 22 Designfälle, 19 Kataloge, vier Filter-Browserkonfigurationen und neun Video-/Artikel-/Zurückabläufe bestanden. Frühere Prüffehler und Bauabbruch getrennt erhalten. [Umfang und Grenzen](test-reports/news-clarity-2026-12-19.md). APP42 bleibt getrennt; ältere offene Aufträge und Veröffentlichungsstopps bleiben erhalten.
+
 ## Kompaktes News-Filmjournal · 18. Dezember 2026 · veröffentlicht
 
 Markus wählte Variante 3 mit rotem NEWS-Schriftzug und korrigierte anschließend ausdrücklich auf die bisherige blau-graue Farbe sowie Bilder ohne zusätzliche Balken/Einpassflächen. Startseite, Newsübersicht und geöffnete Artikel folgen diesem Aufbau; kleine Organisationslogos, vollständige Artikeltexte, vorhandene Filter, Quellen und Rechte bleiben erhalten. Natürlich proportionierte Fotos; Galerie-Bildzähler im jeweiligen Bild verankert und RTL-Bildauswahl korrigiert.
