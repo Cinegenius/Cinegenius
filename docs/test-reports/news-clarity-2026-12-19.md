@@ -1,6 +1,6 @@
 # Newsübersicht und direkte Filter · 19. Dezember 2026
 
-Status: umgesetzt und lokal geprüft, noch nicht veröffentlicht. Mit AGENT TECHNIK abgestimmt; WEB übernimmt die Integration auf `2966e0cf`. Der ältere, nicht isolierte Technik-Prototyp wurde nicht als Releasequelle übernommen. Die getrennte laufende APP42-Arbeit bleibt ausgeschlossen.
+Status: als Runtime `d849bf42` veröffentlicht und öffentlich nachgeprüft; Live-Abschluss unten. Mit AGENT TECHNIK abgestimmt; WEB übernimmt die Integration auf `2966e0cf`. Der ältere, nicht isolierte Technik-Prototyp wurde nicht als Releasequelle übernommen. Die getrennte laufende APP42-Arbeit bleibt ausgeschlossen.
 
 ## Verhalten
 
@@ -36,4 +36,3 @@ Belege und Screenshots: `/srv/cinegenius/handoffs/20261219-news-clarity/`. Der v
 Nach Markus’ ausdrücklichem „dann stell das auch live“ als Runtime `d849bf42` / Deployment `dpl_2Caf9NJ1cqqKjbeMfBgGt1dv3NNv` um 18:14:56.361 UTC veröffentlicht. Beitragsart, Land und Thema direkt sichtbar; hervorgehobener Beitrag und kompakte Bild-/Symbolmeldungen, bestehendes Slate/rotes NEWS, vollständige Fotos und Inlinevideo erhalten. APP42 bleibt separat.
 
 Regulärer vollständiger gehosteter Next-/TypeScript-Bau Exit0/131.222s; 4197 unveränderte Releaseeingaben und44 unveränderte Umgebungsmetadaten. Zehn öffentliche HTTP-Fälle auf beiden.co-Einstiegen, vier Live-Filterkonfigurationen bei1280/393/320px einschließlichArabisch und vier Live-Videokonfigurationen mit12Play-/Artikel-/Zurückabläufen bestanden; keine Seiten-/Konsolenfehler. Natürliche Bilder, 44px-Bedienflächen, kein horizontaler Überlauf und tatsächliche Filter-/Zurückbedienung geprüft. Kurzes Runtimefenster bis18:16:06.965UTC ohne Fehlerrecords; kein Dauerbeweis. Bestehender Homepage-Empfehlungsfallback im Bau separat protokolliert. Ein Deploy; keine Migration, Newsdatenänderung, Kundenmail oder native Installation. Echte Anmeldung, Safari/iPhone und Nativebedienung separat; .de nur Provider-Metadatum. Täglicher Prüfagent aus; bestehender Jobs-Hydrationsbefund separat offen. [Prüfstand und Grenzen](news-clarity-2026-12-19.md). Beleg:`/srv/cinegenius/handoffs/20261219-news-clarity/production/receipt.safe.json`.
-
