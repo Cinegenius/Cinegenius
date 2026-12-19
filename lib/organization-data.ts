@@ -1,7 +1,6 @@
 import { readableOrganizations, readOrganizationEntries } from '@/lib/organization-entry-browser-server';
-import { UNASSIGNED_COUNTRY } from "@/lib/places/core";
 import { newsDiscoveryIndex, regionalNews } from '@/lib/news-discovery';
-import { newsEntryCountry } from '@/lib/news-region';
+import { newsEntryCountry, newsMatchesCountry } from '@/lib/news-region';
 import { geographicPage,type BrowsePlace } from "@/lib/browse-geography";
 import { db } from "@/lib/db";
 import "server-only";
@@ -39,7 +38,7 @@ export async function approvedEntries(filters: { type?: string; topic?: string; 
       .in('moderation_status', ['approved', 'ended']).eq('organization.moderation_status', 'approved')
       .in('id', ids).order('created_at', {ascending: false}).order('id');
     if (error) throw new Error('organization_entries_read_failed', {cause: error.code});
-    const entries = (data ?? []).filter(row => (newsEntryCountry(row) || UNASSIGNED_COUNTRY) === filters.country) as unknown as OrganizationNewsEntry[];
+    const entries = (data ?? []).filter(row => newsMatchesCountry(row, filters.country)) as unknown as OrganizationNewsEntry[];
     return {entries, hasMore: matching.length > page * pageSize, page, count: matching.length};
   }
   const { data, error, count } = await geographicPage<Record<string, unknown>>((clause, range) => {

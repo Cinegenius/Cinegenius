@@ -2,8 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { db } from '@/lib/db';
 import { collectFacetRows } from '@/lib/browse-facets';
-import { newsEntryCountry } from '@/lib/news-region';
-import { UNASSIGNED_COUNTRY } from '@/lib/places/core';
+import { newsEntryCountry, newsMatchesCountry, newsCountryCodes } from '@/lib/news-region';
 import { ORGANIZATION_TOPICS, type OrganizationTopic } from '@/lib/organization-taxonomy';
 
 export type NewsIndexRow = {
@@ -26,13 +25,13 @@ export const newsDiscoveryIndex = cache(async (search = ''): Promise<NewsIndexRo
 
 export function regionalNews(rows: NewsIndexRow[], country = '', currentOnly = false, now = Date.now()) {
   return rows.filter(row => {
-    if (country && (newsEntryCountry(row) || UNASSIGNED_COUNTRY) !== country) return false;
+    if (!newsMatchesCountry(row, country)) return false;
     return !currentOnly || (row.moderation_status === 'approved' && (row.entry_type === 'news' || new Date(row.ends_at ?? row.starts_at ?? '').getTime() >= now));
   });
 }
 
 export async function newsCountries(currentOnly = false) {
-  return [...new Set(regionalNews(await newsDiscoveryIndex(), '', currentOnly).map(row => newsEntryCountry(row) || UNASSIGNED_COUNTRY))];
+  return newsCountryCodes(regionalNews(await newsDiscoveryIndex(), '', currentOnly).map(row => ({type: row.entry_type, country: newsEntryCountry(row)})));
 }
 
 /** Each choice has current public content under the other selected filter.
@@ -42,6 +41,6 @@ export async function homeNewsFacets(country = '', topic: OrganizationTopic | ''
   const regional = regionalNews(rows, country);
   return {
     topics: ORGANIZATION_TOPICS.filter(value => regional.some(row => row.topic === value)),
-    codes: [...new Set(rows.filter(row => !topic || row.topic === topic).map(row => newsEntryCountry(row) || UNASSIGNED_COUNTRY))],
+    codes: newsCountryCodes(rows.filter(row => !topic || row.topic === topic).map(row => ({type: row.entry_type, country: newsEntryCountry(row)}))),
   };
 }

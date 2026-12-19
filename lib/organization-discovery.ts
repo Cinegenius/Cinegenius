@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { newsDiscoveryIndex, regionalNews } from '@/lib/news-discovery';
-import { newsEntryCountry } from '@/lib/news-region';
+import { newsMatchesCountry } from '@/lib/news-region';
 import { UNASSIGNED_COUNTRY } from '@/lib/places/core';
 import { isOrganizationTopic, type OrganizationTopic } from '@/lib/organization-taxonomy';
 import { browseCountryChoice } from '@/lib/browse-country';
@@ -61,7 +61,7 @@ export async function latestOrganizationEntries(country = '', topic: Organizatio
   if (selectedTopic) query = query.eq('topic', selectedTopic);
   const result = await query;
   if(result.error) throw new Error('organization_entries_unavailable');
-  return (result.data??[]).filter(row => (!selectedTopic || row.topic === selectedTopic) && (!country || (newsEntryCountry(row) || UNASSIGNED_COUNTRY) === country));
+  return (result.data??[]).filter(row => (!selectedTopic || row.topic === selectedTopic) && newsMatchesCountry(row, country));
  };
  const entries: Awaited<ReturnType<typeof read>> = [];
  for (const batch of batches) {

@@ -1,4 +1,5 @@
 import { countryCode, UNASSIGNED_COUNTRY } from '@/lib/places/core';
+import { COUNTRY_CODES } from '@/lib/places/countries';
 
 export function newsCountryChoice(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
@@ -27,6 +28,25 @@ export function newsEntryCountry(entry: NewsPlace & {organization: NewsSource | 
   if (canonical) return canonical;
   const explicit = [...new Set((source.region ?? '').split(/[·,;/]/).map(part => countryCode(part.trim())).filter(Boolean))];
   return explicit.length === 1 ? explicit[0] : '';
+}
+
+/** Country-neutral news is relevant in every country. An unassigned event or
+ * workshop is still an unknown venue, not an international event. Keep source
+ * and entry geography intact rather than assigning a fictitious country. */
+export function newsMatchesCountry(entry: NewsPlace & {entry_type: string; organization: NewsSource | NewsSource[] | null}, country = '') {
+  if (!country) return true;
+  const effective = newsEntryCountry(entry);
+  if (country === UNASSIGNED_COUNTRY) return !effective;
+  return effective === country || (!effective && entry.entry_type === 'news' && Boolean(countryCode(country)));
+}
+
+/** A country with no local publisher still has results when neutral news exists. */
+export function newsCountryCodes(facets: {type: string; country: string}[]) {
+  const codes = new Set(facets.map(row => row.country || UNASSIGNED_COUNTRY));
+  if (facets.some(row => row.type === 'news' && !row.country)) {
+    for (const country of COUNTRY_CODES) codes.add(country);
+  }
+  return [...codes];
 }
 
 export type NewsRegion = {selection: string; country: string; cookieName: string};
