@@ -1,9 +1,11 @@
+import type { ProjectPhase } from "./project-phase";
 /** Explicit, admin-reviewed relationships only. Equal titles are not identities. */
 export function isSeriesProject(type: unknown): boolean {
   return typeof type === "string" && ["serie", "tv / serie", "tv / episodic", "serie / tv"].includes(type.trim().toLowerCase());
 }
 
 export type SeriesEntry = {
+  phase?: ProjectPhase | null;
   id: string; title: string; year: number | null; type: string | null;
   series_parent_id?: string | null; season_number?: number | null; episode_number?: number | null; episode_title?: string | null;
   updated_at?: string | null;

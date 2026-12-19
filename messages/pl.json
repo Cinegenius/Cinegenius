@@ -16740,5 +16740,14 @@
     "expired": "Po {date} nie jest już publiczne.",
     "legacy": "Brak daty wygaśnięcia. Dodaj ją przy następnej edycji.",
     "renew": "Przedłuż"
+  },
+  "ProjectPhase": {
+    "label": "Etap projektu",
+    "planning": "W planowaniu",
+    "unknown": "Nie podano etapu",
+    "hint": "Etap produkcji, niezależny od zatwierdzenia wpisu.",
+    "matches": "Pasujące produkcje",
+    "invalid": "Wybierz prawidłowy etap projektu.",
+    "all": "Wszystkie etapy"
   }
 }

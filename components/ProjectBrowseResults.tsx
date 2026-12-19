@@ -1,4 +1,5 @@
 "use client";
+import ProjectPhaseBadge from "@/components/ProjectPhaseBadge";
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -32,6 +33,7 @@ export default function ProjectBrowseResults({ projects, view }: {
             </span>
             <div className="min-w-0">
               <h2 className="browse-directory__title">{project.title}</h2>
+              <ProjectPhaseBadge project={project} />
               <p className="browse-directory__facts">
                 {project.year !== null && <span>{project.series_years || project.year}</span>}
                 {project.type && <span>{projectTypeLabel(project.type, ui)}</span>}

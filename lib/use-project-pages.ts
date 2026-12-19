@@ -3,12 +3,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useAuth } from "@clerk/nextjs";
 import { useProjectBrowseMemory } from "@/components/NativeProjectBrowseMemory";
 import { retainProjectPage } from "./project-browse-memory";
-import { projectPageQueryKey, projectPageScope, type ProjectPage, type ProjectPageQuery } from "./project-browse-page";
+import { projectPageQueryKey, projectPageScope, projectPageMatchesPhase, type ProjectPage, type ProjectPageQuery } from "./project-browse-page";
 
 export function useProjectPages(enabled: boolean, query: ProjectPageQuery, extent: number) {
   const memory = useProjectBrowseMemory(), { userId, sessionId, isLoaded } = useAuth();
   const scope = projectPageScope(userId, sessionId), key = projectPageQueryKey(query);
-  const [result, setResult] = useState<{ page: ProjectPage; keys: string[]; scope: string } | null>(() => enabled && memory?.page && memory.aliases.includes(key) ? { page: memory.page, keys: memory.aliases, scope } : null);
+  const [result, setResult] = useState<{ page: ProjectPage; keys: string[]; scope: string } | null>(() => enabled && memory?.page && memory.aliases.includes(key) && projectPageMatchesPhase(memory.page, query) ? { page: memory.page, keys: memory.aliases, scope } : null);
   const [unavailable, setUnavailable] = useState(false), [pending, setPending] = useState(true), [error, setError] = useState(false), [revision, setRevision] = useState(0);
   const [checked, setChecked] = useState<{ scope: string; revision: number } | null>(null);
   const active = useRef<{ scope: string; revision: number } | null>(null);
@@ -48,7 +48,8 @@ export function useProjectPages(enabled: boolean, query: ProjectPageQuery, exten
     }, 15000);
     const prior = latest.current;
     const sameLive = active.current?.scope === scope && active.current.revision === revision && prior?.scope === scope && prior.keys.includes(key);
-    const cached = sameLive ? prior!.page : memory.aliases.includes(key) ? memory.page : null;
+    const candidate = sameLive ? prior!.page : memory.aliases.includes(key) ? memory.page : null;
+    const cached = projectPageMatchesPhase(candidate, query) ? candidate : null;
     const send = async (body: object) => {
       if (!valid()) throw new DOMException("Aborted", "AbortError");
       const response = await fetch("/api/projects/browse", { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, signal: controller.signal, body: JSON.stringify({ scope, ...body }) });
@@ -75,9 +76,10 @@ export function useProjectPages(enabled: boolean, query: ProjectPageQuery, exten
       for (let restart = 0; restart < 2; restart++) {
         try {
           if (!page) page = await send({ mode: "page", query, limit: 24 }) as ProjectPage;
+          if (!projectPageMatchesPhase(page, query)) throw Error("inconsistent_phase");
           while (page.nextCursor && page.items.length < target) {
             const next = await send({ mode: "page", query: page.query, cursor: page.nextCursor, limit: target - page.items.length >= 48 ? 48 : 24 }) as ProjectPage;
-            if (next.revision !== page.revision || next.queryKey !== page.queryKey || !next.items.length || next.items.some(item => page!.items.some(old => old.id === item.id))) throw Error("inconsistent_page");
+            if (!projectPageMatchesPhase(next, query) || next.revision !== page.revision || next.queryKey !== page.queryKey || !next.items.length || next.items.some(item => page!.items.some(old => old.id === item.id))) throw Error("inconsistent_page");
             page = { ...next, items: [...page.items, ...next.items] };
           }
           break;
@@ -102,7 +104,7 @@ export function useProjectPages(enabled: boolean, query: ProjectPageQuery, exten
     // Query object is fully represented by its stable canonical key.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, memory, key, scope, isLoaded, userId, sessionId, extent, revision]);
-  const current = enabled && isLoaded && result?.scope === scope && result.keys.includes(key) ? result.page : null;
+  const current = enabled && isLoaded && result?.scope === scope && result.keys.includes(key) && projectPageMatchesPhase(result.page, query) ? result.page : null;
   const checking = !current || checked?.scope !== scope || checked.revision !== revision || error;
   return { page: current, checking, loading: pending || !current && !error, error, unavailable,
     retry: () => { invalidate(); setRevision(n => n + 1); } };

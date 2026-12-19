@@ -1,3 +1,4 @@
+import { readProjectPhase } from "./project-phase";
 import "server-only";
 import { db } from "@/lib/db";
 import { countryCode } from "@/lib/places/core";
@@ -18,7 +19,7 @@ let bootstrap: Promise<Projection> | null = null;
 async function snapshot(metadata: boolean) {
   const { data, error } = await db.rpc("project_browse_snapshot_v1", { p_metadata: metadata });
   if (error || !data || !/^\d+$/.test(data.revision)) throw new ProjectPageError("unavailable");
-  return data as { revision: string; projects: Record<string, unknown>[] | null };
+  return data as { phase_contract?: number; revision: string; projects: Record<string, unknown>[] | null };
 }
 export async function projectPagingAvailable() {
   if (!projectPagingEnabled()) return false;
@@ -28,12 +29,12 @@ async function metadataProjection(): Promise<Projection> {
   if (bootstrap) return bootstrap;
   bootstrap = (async () => {
     const data = await snapshot(true);
-    if (!Array.isArray(data.projects) || data.projects.length > 10000) throw new ProjectPageError("unavailable");
+    if (data.phase_contract !== 1 || !Array.isArray(data.projects) || data.projects.length > 10000) throw new ProjectPageError("unavailable");
     const projects = data.projects.map(raw => {
       const p = raw, details = projectRecordWithDetails(raw);
       return { id: p.id, title: p.title, year: p.year, type: p.type, director: p.director, poster_url: null,
         created_at: p.created_at, updated_at: p.updated_at, series_parent_id: p.series_parent_id,
-        season_number: p.season_number, episode_number: p.episode_number, episode_title: p.episode_title, alt_title: details.alt_title,
+        phase: readProjectPhase(details.status), season_number: p.season_number, episode_number: p.episode_number, episode_title: p.episode_title, alt_title: details.alt_title,
         place_country_code: countryCode(typeof details.country === "string" ? details.country : ""), crew_count: 0 } as BrowseProject;
     });
     const result = { revision: data.revision, projects };
@@ -79,7 +80,7 @@ export async function readProjectPage(input: ProjectPageQuery, scope: string, tr
       return { ...summary, poster_url: publicProjectMedia(row.media).poster_url, ...(matched_years?.length ? { matched_years: [Math.min(...matched_years), Math.max(...matched_years)] } : {}), crew_count: row.crew_count };
     });
     return { revision: data.revision, query, queryKey: key, items, total: groups.length,
-      facets: { countries: selected.countries, types: selected.types, years: selected.years, directors: selected.directors,
+      facets: { phases: selected.phases, countries: selected.countries, types: selected.types, years: selected.years, directors: selected.directors,
         categories: PROJECT_CATEGORIES.filter(c => projection.projects.some(p => projectCategoryForType(p.type) === c.id)).map(c => c.id) },
       nextCursor: offset + items.length < groups.length ? signProjectCursor(secret, data.revision, key, scope, offset + items.length) : null,
       ticket: signProjectCursor(secret, data.revision, key, scope, 0) };

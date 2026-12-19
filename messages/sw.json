@@ -16734,5 +16734,14 @@
     "expired": "Haitaonekana hadharani baada ya {date}.",
     "legacy": "Bado hakuna tarehe ya mwisho. Iongeze utakapohariri tena.",
     "renew": "Ongeza muda"
+  },
+  "ProjectPhase": {
+    "label": "Hatua ya mradi",
+    "planning": "Katika mipango",
+    "unknown": "Hatua haijabainishwa",
+    "hint": "Hatua ya uzalishaji, tofauti na idhini ya kuchapisha tangazo.",
+    "matches": "Uzalishaji unaolingana",
+    "invalid": "Tafadhali chagua hatua halali ya mradi.",
+    "all": "Hatua zote"
   }
 }

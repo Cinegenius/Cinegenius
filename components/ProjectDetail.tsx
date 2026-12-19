@@ -1,4 +1,7 @@
 "use client";
+import ProjectPhaseField from "@/components/ProjectPhaseField";
+import ProjectPhaseBadge from "@/components/ProjectPhaseBadge";
+import { readProjectPhase } from "@/lib/project-phase";
 import ProjectSeriesPanel, { ProjectSeriesHeading } from "@/components/ProjectSeriesPanel";
 import type { ProjectSeries } from "@/lib/project-series";
 
@@ -348,7 +351,6 @@ export default function ProjectDetail({
   const canManage = isAdmin;
   const isLoggedIn = !!liveUserId;
   const typeColor = project.type ? (TYPE_COLORS[project.type] ?? "bg-gold/10 text-gold border-gold/20") : "";
-  const statusMeta = project.status ? STATUS_META[project.status] : null;
   const wonCount = festivals.filter((f) => f.status === "gewonnen").length;
   const currentPhaseIdx = project.status ? (PHASE_INDEX[project.status] ?? -1) : -1;
   const streamingList: StreamingRelease[] = project.release_streaming ?? [];
@@ -568,12 +570,7 @@ export default function ProjectDetail({
                 <div className="flex items-center gap-2.5 flex-wrap mb-4">
                   {project.type && <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${typeColor}`}>{projectTypeLabel(project.type, uiText)}</span>}
                   {project.year && <span className="flex items-center gap-1.5 text-sm text-text-muted"><Calendar size={14} />{project.year}</span>}
-                  {statusMeta && (
-                    <span className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full border ${statusMeta.color}`}>
-                      {statusMeta.pulse && <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />}
-                      {statusMeta.label}
-                    </span>
-                  )}
+                  <ProjectPhaseBadge project={{ phase: readProjectPhase(project.status) }} />
                   {wonCount > 0 && (
                     <span className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-full border bg-gold/15 text-gold border-gold/30">{uiText.rich("Ui.text_91ee9368b5fe4d", { part1: () => (<Trophy size={11} />), value2: () => (wonCount), count3: wonCount })}</span>
                   )}
@@ -649,7 +646,7 @@ export default function ProjectDetail({
                 <div className="grid grid-cols-2 gap-3">
                   <div>{label(uiText("projects.filterYear"))}<input type="number" value={editForm.year} onChange={(e) => setEditForm((p) => ({ ...p, year: e.target.value }))} placeholder={String(new Date().getFullYear())} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>
                   <div>{label(uiText("projects.colType"))}<select value={editForm.type} onChange={(e) => setEditForm((p) => ({ ...p, type: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold"><option value="">—</option>{["Spielfilm","Kurzfilm","Serie","Dokumentation","Werbefilm","Musikvideo","Corporate",...EDUCATION_PROJECT_TYPES].map((t) => <option key={t} value={t}>{projectTypeLabel(t, uiText)}</option>)}</select></div>
-                  <div>{label(uiText("Places.status"))}<select value={editForm.status} onChange={(e) => setEditForm((p) => ({ ...p, status: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold"><option value="">—</option>{Object.entries(STATUS_META).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></div>
+                  <ProjectPhaseField value={editForm.status} onChange={status => setEditForm(previous => ({ ...previous, status }))} />
                   <div>{label(uiText("menu.crewDirection"))}<input type="text" value={editForm.director} onChange={(e) => setEditForm((p) => ({ ...p, director: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>
                   <div>{label(uiText("profile.labelProductionCompany"))}<input type="text" value={editForm.production_company} onChange={(e) => setEditForm((p) => ({ ...p, production_company: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>
                   <div>{label(uiText("Ui.text_5369a3f1e67de2"))}<input type="number" value={editForm.runtime_minutes} onChange={(e) => setEditForm((p) => ({ ...p, runtime_minutes: e.target.value }))} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>

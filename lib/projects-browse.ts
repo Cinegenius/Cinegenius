@@ -1,8 +1,12 @@
 import { projectYears } from "./project-series";
+import { PROJECT_PHASE_IDS, readProjectPhase, matchesProjectPhase, type ProjectPhase, type ProjectPhaseFilter } from "./project-phase";
+import { projectPhaseLabel } from "./project-phase-labels";
 import { browsePlaceOptions, matchesPlace } from "./places/core";
 import { normalizedCatalogueSearch, projectTypeLabel, projectTypeOptions } from "./project-type-labels";
 
 export type BrowseProject = {
+  phase?: ProjectPhase | null;
+  matched_phases?: (ProjectPhase | null)[];
   series_parent_id?: string | null;
   season_number?: number | null;
   episode_number?: number | null;
@@ -26,6 +30,7 @@ export type BrowseProject = {
 export type ProjectSort = "recent" | "year_desc" | "year_asc" | "title_asc" | "crew_desc";
 
 type ProjectBrowseFilters = {
+  phase?: ProjectPhaseFilter;
   query: string;
   country: string;
   type: string;
@@ -42,6 +47,7 @@ export function projectBrowseSelection(
   const searched = projects.filter(project => !needle || [project.title, project.episode_title ?? "", project.alt_title ?? "", byId.get(project.series_parent_id ?? "")?.title ?? "", byId.get(project.series_parent_id ?? "")?.alt_title ?? "", project.director ?? "", project.type ?? "", projectTypeLabel(project.type ?? "", translate)]
     .some(value => normalizedCatalogueSearch(value, locale).includes(needle)));
   const matches = (project: BrowseProject, selected: ProjectBrowseFilters, except?: keyof ProjectBrowseFilters) =>
+    (except === "phase" || matchesProjectPhase(project.phase, selected.phase)) &&
     (except === "country" || matchesPlace(project, "country", selected.country)) &&
     (except === "type" || !selected.type || project.type === selected.type) &&
     (except === "year" || !selected.year || String(project.year) === selected.year) &&
@@ -57,6 +63,9 @@ export function projectBrowseSelection(
   return {
     director,
     directors,
+    phases: (["planung", ...PROJECT_PHASE_IDS] as const)
+      .filter(phase => forFacet("phase").some(project => matchesProjectPhase(project.phase, phase)))
+      .map(value => ({ value, label: projectPhaseLabel(value, translate) })),
     types: projectTypeOptions(forFacet("type").flatMap(project => project.type?.trim() ? [project.type] : []), translate, locale),
     years: [...new Set(forFacet("year").flatMap(project => project.year === null ? [] : [project.year]))]
       .sort((a, b) => b - a).map(value => ({ value: String(value), label: String(value) })),
@@ -98,6 +107,7 @@ export function collapseProjectSeries(matches: readonly BrowseProject[], catalog
     const years = members.flatMap(project => project.year === null ? [] : [project.year]);
     const latest = [...members].sort((a, b) => Date.parse(b.updated_at ?? b.created_at ?? "") - Date.parse(a.updated_at ?? a.created_at ?? ""))[0];
     return { ...root, place_country_code: members[0].place_country_code,
+      matched_phases: [...new Set(members.map(project => readProjectPhase(project.phase)))],
       director: [...new Set(members.flatMap(project => project.director ? [project.director] : []))].join(" · ") || null,
       year: years.length ? Math.max(...years) : null, matched_years: years,
       series_years: projectYears(all.map(project => project.year)),

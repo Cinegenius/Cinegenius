@@ -1,4 +1,5 @@
 "use client";
+import ProjectPhaseField from "@/components/ProjectPhaseField";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
 import ProjectDuplicateCheck from "@/components/ProjectDuplicateCheck";
 import { isSeriesProject, type SeriesEntry } from "@/lib/project-series";
@@ -117,7 +118,7 @@ export default function NeuesProjektPage() {
     type: "",
     director: "",
     description: "",
-    myRole: "",
+    myRole: "", status: "",
     productionCompany: "",
     country: "",
     series_parent_id: "", season_number: "", episode_number: "", episode_title: "",
@@ -180,6 +181,7 @@ export default function NeuesProjektPage() {
           type: form.type || null,
           director: form.director.trim() || null,
           description: form.description.trim() || null,
+          status: form.status || null,
           myRole: form.myRole.trim() || null,
           productionCompany: form.productionCompany.trim() || null,
           country: form.country || null,
@@ -367,6 +369,7 @@ export default function NeuesProjektPage() {
                 setCreateError("");
               }} />
               <form onSubmit={handleSubmit} className="space-y-5 [overflow-wrap:anywhere]">
+              <ProjectPhaseField value={form.status ?? ""} onChange={status => setForm(previous => ({ ...previous, status }))} />
               <ProjectSeriesFields type={form.type} value={form} disabled={saving} onChange={patch => setForm(previous => ({ ...previous, ...patch }))} />
                 <div>
                   <label className="block text-xs font-semibold text-text-secondary uppercase tracking-widest mb-2">{uiText.rich("Ui.text_021a7d57480275", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</label>

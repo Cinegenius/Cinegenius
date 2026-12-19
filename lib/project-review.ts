@@ -1,3 +1,4 @@
+import { validProjectPhasePatch } from "./project-phase-labels";
 import { seriesFields } from "@/lib/project-series";
 export const PROJECT_REVIEW_COLUMNS = "id, user_id, source_project_id, published_project_id, draft_data, created_at, updated_at, review_status, review_feedback, submitted_at";
 export type ProjectReviewDraft = {
@@ -16,7 +17,8 @@ export function reviewProjectPatch(input: unknown): Record<string, unknown> | nu
     if (typeof value[key] !== "string" || value[key].length > (key === "description" ? 10000 : 500)) return null;
     patch[key] = value[key].trim();
   }
-  if (!patch.title || !patch.type) return null;
+  if (!patch.title || !patch.type || !validProjectPhasePatch(value)) return null;
+  if (Object.hasOwn(value, "status")) patch.status = value.status || null;
   const year = value.year === "" || value.year == null ? null : Number(value.year);
   if (year !== null && (!Number.isInteger(year) || year < 1800 || year > new Date().getFullYear() + 10)) return null;
   const series = seriesFields({ ...value, type: patch.type });

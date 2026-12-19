@@ -16740,5 +16740,14 @@
     "expired": "Po {date} již není veřejné.",
     "legacy": "Zatím bez data ukončení. Doplňte ho při příští úpravě.",
     "renew": "Prodloužit"
+  },
+  "ProjectPhase": {
+    "label": "Fáze projektu",
+    "planning": "V plánování",
+    "unknown": "Fáze neuvedena",
+    "hint": "Fáze výroby, nezávislá na schválení záznamu.",
+    "matches": "Odpovídající produkce",
+    "invalid": "Vyberte platnou fázi projektu.",
+    "all": "Všechny fáze"
   }
 }

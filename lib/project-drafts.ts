@@ -59,6 +59,8 @@ export function projectDraftMetadata(data: Record<string, unknown>, draftId: str
   }
   // A published revision needs its own administrative review. Never carry a
   // prior review into member-edited content or accept it from a legacy draft.
+  // An explicit phase (including null) replaces the legacy root fallback.
+  if (Object.hasOwn(data, "status")) delete metadata.status;
   delete metadata.verified;
   if ("verified" in projectDetails || data.verified !== undefined) projectDetails.verified = false;
   if (Object.keys(projectDetails).length > 0) metadata.project_details = projectDetails;

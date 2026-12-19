@@ -1,4 +1,5 @@
 "use client";
+import ProjectPhaseBadge from "@/components/ProjectPhaseBadge";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -24,6 +25,7 @@ export default function ProjectSeriesPanel({ series, projectId, admin }: { serie
         <Link aria-current={entry.id === projectId ? "page" : undefined} href={`/projects/${entry.id}`} className={`flex min-h-11 flex-wrap items-center gap-x-3 rounded-lg px-3 py-2 text-sm ${entry.id === projectId ? "bg-gold/10 text-gold" : "hover:bg-bg-elevated"}`}>
           {seriesEntryNumbers(entry, t) && <span className="text-xs">{seriesEntryNumbers(entry, t)}</span>}
           <span className="min-w-0 [overflow-wrap:anywhere]">{seriesEntryName(entry, series.root.title) || entry.title}</span>
+          <ProjectPhaseBadge project={entry} />
           {entry.id === projectId && <span className="text-xs">{t("current")}</span>}
         </Link>
       </li>)}</ul>

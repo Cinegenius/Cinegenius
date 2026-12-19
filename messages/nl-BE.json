@@ -16740,5 +16740,14 @@
     "expired": "Na {date} niet meer openbaar.",
     "legacy": "Nog geen einddatum. Voeg deze bij de volgende wijziging toe.",
     "renew": "Verlengen"
+  },
+  "ProjectPhase": {
+    "label": "Projectfase",
+    "planning": "In planning",
+    "unknown": "Fase niet opgegeven",
+    "hint": "Productiefase, los van de goedkeuring van de vermelding.",
+    "matches": "Overeenkomende producties",
+    "invalid": "Kies een geldige projectfase.",
+    "all": "Alle fasen"
   }
 }

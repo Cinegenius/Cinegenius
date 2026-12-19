@@ -1,4 +1,5 @@
 "use client";
+import ProjectPhaseBadge from "@/components/ProjectPhaseBadge";
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -50,6 +51,7 @@ export default function NativeProjectResults({ projects, view, suspendMedia = fa
           </span>
           <div className={styles.body}>
             <h2 className={styles.title}>{project.title}</h2>
+              <ProjectPhaseBadge project={project} />
             <div className={styles.metadata}>
             {project.type && <span className={styles.type}><Icon size={14} aria-hidden="true" /><span>{projectTypeLabel(project.type, ui)}</span></span>}
             {(project.year !== null || country) && <span className={styles.facts}>

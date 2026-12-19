@@ -1,3 +1,4 @@
+import { validProjectPhasePatch } from "./project-phase-labels";
 import {isAdminSession} from '@/lib/auth';
 import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
@@ -44,6 +45,7 @@ export async function saveProjectDraft(userId: string, input: {
   }
 
   const base = existingDraft?.draft_data ?? sourceProject ?? {};
+  if (!validProjectPhasePatch(patch, base)) return { error: translate("ProjectPhase.invalid"), status: 400 as const };
   const draftData = { ...base, ...patch };
   if ("genre" in patch) {
     const metadata = typeof draftData.metadata === "object" && draftData.metadata !== null && !Array.isArray(draftData.metadata)

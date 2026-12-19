@@ -16740,5 +16740,14 @@
     "expired": "Seit Ablauf des {date} nicht mehr öffentlich sichtbar.",
     "legacy": "Noch kein Ablaufdatum. Bitte beim nächsten Bearbeiten ergänzen.",
     "renew": "Verlängern"
+  },
+  "ProjectPhase": {
+    "label": "Projektphase",
+    "planning": "In Planung",
+    "unknown": "Phase nicht angegeben",
+    "hint": "Stand der Produktion, unabhängig von der Freigabe des Eintrags.",
+    "matches": "Passende Produktionen",
+    "invalid": "Bitte wähle eine gültige Projektphase.",
+    "all": "Alle Phasen"
   }
 }

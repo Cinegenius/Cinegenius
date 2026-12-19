@@ -16740,5 +16740,14 @@
     "expired": "Deixa de estar público após {date}.",
     "legacy": "Ainda sem data de validade. Adicione uma na próxima edição.",
     "renew": "Prorrogar"
+  },
+  "ProjectPhase": {
+    "label": "Fase do projeto",
+    "planning": "Em planeamento",
+    "unknown": "Fase não indicada",
+    "hint": "Etapa da produção, independente da aprovação da ficha.",
+    "matches": "Produções correspondentes",
+    "invalid": "Seleciona uma fase do projeto válida.",
+    "all": "Todas as fases"
   }
 }

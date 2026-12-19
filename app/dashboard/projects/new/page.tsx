@@ -1,4 +1,5 @@
 "use client";
+import ProjectPhaseField from "@/components/ProjectPhaseField";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
 import { isSeriesProject } from "@/lib/project-series";
 
@@ -244,7 +245,7 @@ export default function NewProjectPage() {
   const { isSignedIn } = useAuth();
 
   const [form, setForm] = useState({
-    title: "", type: "", year: "", director: "", myRole: "",
+    title: "", type: "", year: "", director: "", myRole: "", status: "",
     genre: "", productionCompany: "", location: "", selected_place_city_id: "", description: "",
     poster_url: "", link: "", series_parent_id: "", season_number: "", episode_number: "", episode_title: "",
   });
@@ -344,6 +345,7 @@ export default function NewProjectPage() {
           episode_title: isSeriesProject(form.type) ? form.episode_title || null : null,
           year: form.year || null,
           director: form.director || null,
+          status: form.status || null,
           myRole: form.myRole || null,
           genre: form.genre || null,
           productionCompany: form.productionCompany || null,
@@ -390,7 +392,8 @@ export default function NewProjectPage() {
         </div>
 
         <FormDraftStatus draft={projectDraft} /><form onSubmit={handleSubmit} className="space-y-5">
-          <ProjectSeriesFields type={form.type} value={form} disabled={saving} onChange={patch => setForm(previous => ({ ...previous, ...patch }))} />
+          <ProjectPhaseField value={form.status ?? ""} onChange={status => setForm(previous => ({ ...previous, status }))} />
+              <ProjectSeriesFields type={form.type} value={form} disabled={saving} onChange={patch => setForm(previous => ({ ...previous, ...patch }))} />
 
           {/* Produktionsart */}
           <div>

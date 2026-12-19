@@ -16740,5 +16740,14 @@
     "expired": "No longer public after {date}.",
     "legacy": "No expiry date yet. Please add one when you next edit.",
     "renew": "Extend"
+  },
+  "ProjectPhase": {
+    "label": "Project phase",
+    "planning": "In planning",
+    "unknown": "Phase not specified",
+    "hint": "Production stage, separate from approval of the listing.",
+    "matches": "Matching productions",
+    "invalid": "Please select a valid project phase.",
+    "all": "All phases"
   }
 }

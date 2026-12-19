@@ -16740,5 +16740,14 @@
     "expired": "Inte längre offentlig efter {date}.",
     "legacy": "Inget slutdatum ännu. Lägg till ett vid nästa ändring.",
     "renew": "Förläng"
+  },
+  "ProjectPhase": {
+    "label": "Projektfas",
+    "planning": "Under planering",
+    "unknown": "Fas ej angiven",
+    "hint": "Produktionens fas, oberoende av godkännandet av posten.",
+    "matches": "Matchande produktioner",
+    "invalid": "Välj en giltig projektfas.",
+    "all": "Alla faser"
   }
 }

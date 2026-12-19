@@ -1,4 +1,7 @@
 "use client";
+import ProjectPhaseField from "@/components/ProjectPhaseField";
+import ProjectPhaseBadge from "@/components/ProjectPhaseBadge";
+import { readProjectPhase } from "@/lib/project-phase";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
 import ProjectDuplicateCheck from "@/components/ProjectDuplicateCheck";
 import { isSeriesProject } from "@/lib/project-series";
@@ -156,11 +159,13 @@ function ProjectDraftPreview({ id }: { id: string }) {
             <div className="min-w-0 flex-1"><h1 className="break-words font-display text-2xl text-text-primary">{text("title")}</h1>
               <p className="mt-2 text-sm text-text-muted">{[projectTypeLabel(text("type"), t), text("year"), text("director")].filter(Boolean).join(" · ")}</p></div>
           </div>
+          <ProjectPhaseBadge project={{ phase: readProjectPhase(data.status) }} />
           {editing ? <fieldset disabled={busy} className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2">
             {([["title", "projects.colTitle"], ["director", "projects.filterDirector"], ["year", "projects.filterYear"], ["productionCompany", "profile.labelProductionCompany"]] as const).map(([key, label]) =>
               <label key={key} className="min-w-0 text-sm text-text-secondary">{t(label)}<input className={`${inputClass} mt-1`} value={key === "productionCompany" ? text("production_company") || text(key) : text(key)} type={key === "year" ? "number" : "text"} min={key === "year" ? 1900 : undefined} max={key === "year" ? new Date().getFullYear() + 5 : undefined} onChange={event => change(key, event.target.value)} /></label>)}
             <label className="min-w-0 text-sm text-text-secondary">{t("projects.colType")}<select value={text("type")} onChange={event => change("type", event.target.value)} className={`${inputClass} mt-1`}><option value="">—</option>{types.map(type => <option key={type} value={type}>{projectTypeLabel(type, t)}</option>)}</select></label>
             <div className="min-w-0 text-sm text-text-secondary"><p className="mb-1">{t("Ui.text_c5d70daa002cac")}</p><RoleDropdown value={text("myRole")} onChange={value => change("myRole", value)} options={ROLES} /></div>
+            <ProjectPhaseField value={text("status")} onChange={value => change("status", value)} />
             <CountrySelect emptyLabel={t("Places.chooseCountry")} value={countryCode(text("country"))} onChange={value => change("country", value)} />
             <label className="min-w-0 text-sm text-text-secondary sm:col-span-2">{t("Ui.text_76caf76da0cfb2")}<textarea rows={5} value={text("description")} onChange={event => change("description", event.target.value)} className={`${inputClass} mt-1`} /></label>
           </fieldset> : text("description") && <p className="mt-5 whitespace-pre-wrap break-words text-sm leading-relaxed text-text-secondary">{text("description")}</p>}

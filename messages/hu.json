@@ -16740,5 +16740,14 @@
     "expired": "{date} után már nem nyilvános.",
     "legacy": "Még nincs lejárati dátum. A következő szerkesztéskor add meg.",
     "renew": "Hosszabbítás"
+  },
+  "ProjectPhase": {
+    "label": "Projektfázis",
+    "planning": "Tervezés alatt",
+    "unknown": "Nincs megadott fázis",
+    "hint": "A gyártás szakasza, a bejegyzés jóváhagyásától függetlenül.",
+    "matches": "Megfelelő produkciók",
+    "invalid": "Válassz érvényes projektfázist.",
+    "all": "Minden fázis"
   }
 }

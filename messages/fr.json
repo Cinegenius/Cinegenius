@@ -16740,5 +16740,14 @@
     "expired": "L’annonce n’est plus publique après le {date}.",
     "legacy": "Aucune date d’expiration. Veuillez en ajouter une lors de la prochaine modification.",
     "renew": "Prolonger"
+  },
+  "ProjectPhase": {
+    "label": "Phase du projet",
+    "planning": "En préparation initiale",
+    "unknown": "Phase non précisée",
+    "hint": "Étape de la production, indépendante de la validation de la fiche.",
+    "matches": "Productions correspondantes",
+    "invalid": "Veuillez sélectionner une phase de projet valide.",
+    "all": "Toutes les phases"
   }
 }

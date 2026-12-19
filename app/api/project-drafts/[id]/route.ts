@@ -1,3 +1,4 @@
+import { validProjectPhasePatch } from "@/lib/project-phase-labels";
 import {isAdminSession} from '@/lib/auth';
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
@@ -45,6 +46,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     return NextResponse.json({ error: tResponse("projects.publishConflict") }, { status: 409 });
   }
   const patch = sanitizeProjectDraftData(body.draftData);
+  if (!validProjectPhasePatch(patch, existing.draft_data ?? {})) return NextResponse.json({ error: tResponse("ProjectPhase.invalid") }, { status: 400 });
   const draftData = { ...(existing.draft_data ?? {}), ...patch };
   if (typeof draftData.title !== "string" || !draftData.title.trim()) return NextResponse.json({ error: tResponse('System.m_c2018abde6e3') }, { status: 400 });
   if (JSON.stringify(draftData).length > 250_000) return NextResponse.json({ error: tResponse('System.m_cf20581bc065') }, { status: 413 });

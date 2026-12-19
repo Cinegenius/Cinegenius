@@ -1,4 +1,5 @@
 "use client";
+import ProjectPhaseField from "@/components/ProjectPhaseField";
 
 import { useViewState } from "@/lib/use-view-state";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
@@ -15,7 +16,7 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 const inputClass = "min-h-11 w-full rounded-xl border border-border bg-bg-elevated p-3 text-sm text-text-primary";
 const buttonClass = "min-h-11 rounded-xl border border-border px-4 py-2 text-sm disabled:opacity-50";
 const editable = ["title", "alt_title", "type", "year", "director", "production_company", "description"] as const;
-const textFields = (draft: ProjectReviewDraft) => Object.fromEntries([...editable, "series_parent_id", "season_number", "episode_number", "episode_title"].map(key => [key, String(draft.draft_data[key] ?? "")]));
+const textFields = (draft: ProjectReviewDraft) => Object.fromEntries([...editable, "status", "series_parent_id", "season_number", "episode_number", "episode_title"].map(key => [key, String(draft.draft_data[key] ?? "")]));
 
 export default function AdminProjectReviews({ onPublished }: { onPublished: () => void }) {
   const t = useTranslations();
@@ -87,7 +88,7 @@ function Review({ draft, onDone }: { draft: ProjectReviewDraft; onDone: () => vo
     setBusy(true); setError("");
     try {
       const response = await fetch(`/api/admin/project-reviews/${draft.id}`, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, reason, expectedUpdatedAt: draft.updated_at, draftData: fields }) });
+        body: JSON.stringify({ action, reason, expectedUpdatedAt: draft.updated_at, draftData: fields.status === textFields(draft).status ? Object.fromEntries(Object.entries(fields).filter(([key]) => key !== "status")) : fields }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
       onDone();
@@ -106,6 +107,7 @@ function Review({ draft, onDone }: { draft: ProjectReviewDraft; onDone: () => vo
         {t(`ProjectReview.fields.${key}`)}{key === "description" ? <textarea rows={4} className={inputClass} value={fields[key]} onChange={event => setFields(previous => ({ ...previous, [key]: event.target.value }))} /> :
           <input type={key === "year" ? "number" : "text"} className={inputClass} value={fields[key]} onChange={event => setFields(previous => ({ ...previous, [key]: event.target.value, ...(key === "type" && !isSeriesProject(event.target.value) ? { series_parent_id: "", season_number: "", episode_number: "", episode_title: "" } : {}) }))} />}
       </label>)}</fieldset>
+      <ProjectPhaseField value={fields.status} disabled={busy} onChange={status => setFields(previous => ({ ...previous, status }))} />
       <ProjectSeriesFields type={fields.type} value={fields} disabled={busy} onChange={patch => setFields(value => ({ ...value, ...patch }))} />
       <ProjectDuplicateCheck candidate={fields} disabled={busy} onUseSeries={project => {
         setFields(previous => ({ ...previous, title: project.title, type: "Serie", series_parent_id: project.id }));
