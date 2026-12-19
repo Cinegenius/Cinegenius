@@ -15,6 +15,7 @@ import {nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer,nat
 import {nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWorkTeamContainerSubscribe} from "@/lib/native-work-team-container";
 import { useNativeSharedGenie, useNativeSharedGenieOwner, useNativeEmbeddedGenie } from "@/lib/use-native-shared-genie";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
+import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
 import { nativeBootSession } from "@/lib/native-app-boot-readiness";
 import { appGuideCompleted, completeAppGuide, observeFirstAppGuide } from "@/lib/app-guide";
 import GenieAppGuide from "./GenieAppGuide";
@@ -61,8 +62,11 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
   const t = useTranslations("Genie");
   const tools = useTranslations("AiTools");
   const pathname = usePathname();
+  const simpleApp = useNativeSimpleApp();
   const chatOpen = useSyncExternalStore(subscribeToMessageChat, messageChatOpen, () => false);
-  const hideLauncher = pathname === "/messages" && chatOpen;
+  // Keep the chat owner mounted: only the extra floating entry is replaced by
+  // the simple app's central Smart action. Explicit tool access stays intact.
+  const hideLauncher = (pathname === "/messages" && chatOpen) || (mode === "floating" && simpleApp);
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const [hasMoved, setHasMoved] = useState(false);
