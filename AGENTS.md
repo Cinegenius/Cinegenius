@@ -1,3 +1,15 @@
+## Ausgewählter App-Look · 19. Dezember 2026 · veröffentlicht
+
+Runtime `6857bee1` / Deployment `dpl_744nH55Mr61y8x7RFJg2QEitoQ6c` seit 21:42:49,005 UTC veröffentlicht. Sieben bestätigte App-Ansichten mit matten dunklen Flächen, Arial, zentralem Smart-Kreis, zweispaltigen Shots und kompakten vollständigen News-/Produktionsfiltern ausschließlich hinter der bestehenden genauen Simple-Capability. Aktuelle WEB-Karten-/Themen-/Länderänderungen erhalten. Native42/IPA/Apple, Daten, Rechte und Einstellungen unverändert.
+
+Unabhängige Quellen-/Integrations-/Sichtabnahme und 29 Handoffbelege vor dem regulären Release nachgelesen. Vollständiger lokaler Bau Exit 0/119,755s mit 4.222 unveränderten Eingaben; regulärer vollständiger gehosteter Bau Exit 0/150,862s mit 4.223 unveränderten Releaseeingaben und 44 unveränderten Umgebungsmetadaten. Erster lokaler äußerer Abbruch 143 ohne npm-Endbeleg bleibt separat erhalten.
+
+24 Live-HTTP-Fälle auf beiden .co-Einstiegen und vier tatsächliche Chromium-Konfigurationen bestanden: Simple bei 390/320px sowie normale Website und älterer Reader. Fünf öffentliche Lookansichten mit globalem Header/Dock/Genie tatsächlich angesehen, private Shots/Favoriten nur mit korrektem Gast-Anmelderückweg geprüft. Enger überlappender 320px-Nachlauf bestätigt 24 fertig geladene Projektkarten. Keine unerwarteten Browserfehler; sechs blockierte Übersetzungs-POSTs im Viererlauf und drei im engen Nachlauf sind ausdrückliche Prüfgrenzen. Erster Favoriten-Selektor, blockierter reiner Projekt-Lese-POST, fehlende deklarierte Browser-Insetwerte und eine zu frühe Ladeaufnahme nur im Prüfer berichtigt; Originale erhalten, kein weiterer Deploy.
+
+Kurzes Runtimefenster bis 21:48:53,039 UTC ohne Fehlerrecords, kein Dauerbeweis. PostHog weiterhin ohne `error_tracking:read`; keine neue Messung, täglicher Agent aus. Echte Anmeldung, private Inhalte, Safari/WKWebView/iPhone und native Neustartpersistenz bleiben separat. .de nur Provider-Metadatum. Keine Migration, Kundenmail oder native Installation. Beleg: `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-look-r2/production/receipt.safe.json`.
+
+[Umfang, negative Vorläufe und Prüfgrenzen](docs/test-reports/native42-selected-look-2026-12-19.md).
+
 ## Ausgewählter App-Look · 19. Dezember 2026 · integriert geprüft, unveröffentlicht
 
 Markus’ Bestätigung „ja genau so soll der look werden“ bindet sieben Originalentwürfe. Matte dunkle Materialien, Arial, explizites Midnight, zentraler Smart-Kreis und bereichsspezifische Ansichten nur hinter der bestehenden exakten Simple-Capability. Kompakte News-/Produktionsfilter mit allen ursprünglichen Funktionen; drei neue kurze Beschreibungen in 19 Sprachen. Native42, Website/alte Reader, Rechte, Originale und sieben Hintergrundoptionen erhalten.

@@ -1,3 +1,15 @@
+# Design QA · Ausgewählter App-Look live · 19. Dezember 2026
+
+final result: passed
+
+Neue Live-Abnahme des ausgewählten App-Looks auf Runtime `6857bee1` / Deployment `dpl_744nH55Mr61y8x7RFJg2QEitoQ6c`, READY seit 21:42:49,005 UTC. Fünf tatsächlich anonyme öffentliche Ansichten einzeln mit der Quelle verglichen: `production/live-r2/comparison-live-{home,smart,network,news,projects}.png`; zusätzlich fertige 320px-Produktionsansicht unter `production/live-r3/` angesehen. Globaler Header/Dock/Genie einbezogen, echte Karte/Medien/Leser erhalten. Native 44/17px-Insetwerte im Browser ausdrücklich deklariert; kein nachgebautes OS und kein physisches Gerät.
+
+Matte Flächen, Arial, zentrale Smartaktion, Referenzabstände und kompakte vollständige Filter sind sichtbar. Aktuelle Portrait-News behalten ihre Originalproportionen, Projekte ohne Poster den vorhandenen Monogramm-Fallback. Canonical Labels, echte Daten-/Phasen-/Gastzustände und 70px Dock bleiben die bestätigten Unterschiede. Keine offenen P0/P1/P2 in diesem Umfang. Private Shots-/Favoriteninhalte nur vorher lokal mit Testdaten; live ausschließlich die korrekten Anmelderückwege geprüft.
+
+24 öffentliche HTTP-Fälle, vier Chromium-Konfigurationen und enger überlappender 320px-Abschluss mit 24 geladenen Projektkarten bestanden. Website und Altreader behalten ihre Darstellung. Erste Prüfannahmen (Favoritenziel, blockierter reiner Lese-POST, Insetnormierung, zu frühe Ladeaufnahme) samt Originalbildern erhalten; ausschließlich Prüfer korrigiert, kein zweiter Deploy. Keine unerwarteten Browserfehler, absichtlich blockierte Übersetzungen separat. [Vollständige Belege und Grenzen](docs/test-reports/native42-selected-look-2026-12-19.md).
+
+---
+
 # Design QA · Neuer ausgewählter App-Look · 19. Dezember 2026
 
 final result: passed
