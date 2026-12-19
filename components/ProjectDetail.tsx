@@ -550,9 +550,9 @@ export default function ProjectDetail({
 
         {/* ════════ HEADER ════════ */}
         <div className="flex gap-8 mb-10 flex-col sm:flex-row">
-          {project.poster_url && <div className="w-24 shrink-0 sm:w-40">
-            <MediaImage src={project.poster_url} alt={project.title} width={160} height={240} className="aspect-[2/3] w-full rounded-xl border border-border object-cover object-top" />
-            {project.image_credit && <p className="mt-2 break-words text-xs text-text-muted">{project.image_credit}</p>}
+          {project.poster_url && <div className="flex w-full shrink-0 items-start gap-3 sm:block sm:w-40">
+            <MediaImage src={project.poster_url} alt={project.title} width={160} height={240} className="h-auto w-24 shrink-0 rounded-xl border border-border sm:w-full" />
+            {project.image_credit && <p dir="auto" className="min-w-0 flex-1 break-words text-xs text-text-muted sm:mt-2">{project.image_credit}</p>}
           </div>}
 
           {/* Info */}

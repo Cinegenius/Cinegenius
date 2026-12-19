@@ -1,3 +1,7 @@
+## Produktionsbilder · 19. Dezember 2026 · Einzelbild ergänzt, Anzeige vorbereitet
+
+Markus erlaubt ausschließlich rechtlich nutzbare Produktionsbilder.122Projekte geprüft; ein belegtes CC-BY-SA-4.0-Setfoto von Aednikud.ee für Kalev(2022) über den vorhandenen auditierten Projektweg ergänzt. Quelle/Lizenz/Urheber öffentlich, alle121anderenProjekte und bestehenderCrew-Credit unverändert. Drei unbestätigteAltposter nicht freigeschaltet. Kleine responsive Nacharbeit für schmale Bildnachweise und natürliche Bildproportionen:11Medienfälle,22Designfälle,ESLint und drei lokaleChrome-Breiten bestanden. Veröffentlichung derDarstellungsnacharbeit separat; keine neuenRechte,Migration,Mail oderkostenpflichtigeLizenz. [Umfang und Grenzen](docs/test-reports/production-artwork-2026-12-19.md). Belege:`/srv/cinegenius/handoffs/20261218-project-artwork/`.
+
 ## Kompaktes News-Filmjournal · 18. Dezember 2026 · veröffentlicht
 
 Markus wählte Variante 3 mit rotem NEWS-Schriftzug und korrigierte anschließend ausdrücklich auf die bisherige blau-graue Farbe sowie Bilder ohne zusätzliche Balken/Einpassflächen. Startseite, Newsübersicht und geöffnete Artikel folgen diesem Aufbau; kleine Organisationslogos, vollständige Artikeltexte, vorhandene Filter, Quellen und Rechte bleiben erhalten. Natürlich proportionierte Fotos; Galerie-Bildzähler im jeweiligen Bild verankert und RTL-Bildauswahl korrigiert.
