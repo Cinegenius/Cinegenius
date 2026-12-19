@@ -14,7 +14,7 @@
     },
     {
       "path": "/api/cron/profile-art",
-      "schedule": "*/5 * * * *"
+      "schedule": "15 3 * * *"
     },
     {
       "path": "/api/cron/shots-cleanup",

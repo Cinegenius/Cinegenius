@@ -231,8 +231,16 @@ export async function prepareProfileArtImage(
     if (normalized.info.width !== target.width || normalized.info.height !== target.height || normalized.info.channels !== 3) return failure("decode_failed");
     const canonicalPixelSHA256 = pixelDigest(normalized.data, target.width, target.height);
     // Do not use withMetadata/keepExif/keepIccProfile: no original metadata is retained.
-    const output = await sharp(normalized.data, { raw: { width: target.width, height: target.height, channels: 3 } })
-      .webp({ quality: 82, effort: 4 }).timeout({ seconds: check() }).toBuffer(); check();
+    // Detailed paper textures can exceed the delivery limit. Always encode from
+    // the same RGB pixels and keep the original deadline across all attempts.
+    const encode = (quality: number) => sharp(normalized.data, { raw: { width: target.width, height: target.height, channels: 3 } })
+      .webp({ quality, effort: 4 }).timeout({ seconds: check() }).toBuffer();
+    let output = await encode(82);
+    for (const quality of [76, 70, 64, 58]) {
+      if (output.byteLength <= target.maxBytes) break;
+      output = await encode(quality);
+    }
+    check();
     if (output.byteLength > target.maxBytes) return failure("output_too_large");
     const decoded = await sharp(output, { limitInputPixels: PROFILE_ART_IMAGE_POLICY.maxInputPixels, failOn: "warning" })
       .toColourspace("srgb").removeAlpha().raw().timeout({ seconds: check() }).toBuffer({ resolveWithObject: true }); check();

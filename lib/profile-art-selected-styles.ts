@@ -1,55 +1,77 @@
 import { createHash } from "node:crypto";
 import type { ArtJob } from "./profile-art-refill-contract";
 
-/** Operator selections from the 23 November collages; repeated human #11 is one choice. */
-export const AVATAR_STYLE_VERSION = "cg-selected-avatars-20261123";
+export const AVATAR_STYLE_VERSION = "cg-drawn-20261219";
+export const COVER_STYLE_VERSION = "cg-panorama-20261219";
 export const HUMAN_AVATAR_STYLES = [
-  { number: 11, id: "duotone", title: "Duoton", direction: "Duotone print in lime and deep navy: bold irregular silhouette, expressive flat face planes and limited two-color contrast" },
-  { number: 13, id: "engraving", title: "Gravur", direction: "Hand engraving: fine etched hatching, imperfect carved contours, limited ink palette and lively illustrated facial features" },
-  { number: 15, id: "retro", title: "Retro", direction: "Warm retro poster: playful bold shapes, warm ochre and coral, visible print grain and offbeat proportions" },
-  { number: 17, id: "pop-glasses", title: "Pop mit Brille", direction: "Pop portrait with distinctive graphic glasses: lime and coral accents, playful asymmetric face shapes and confident imperfect outlines" },
-  { number: 19, id: "prism", title: "Prisma", direction: "Graphic prism: shimmering flat color facets, unexpected color transitions and broken asymmetric planes, not glossy three-dimensional material" },
-  { number: 31, id: "riso", title: "Riso", direction: "Risograph print: offset ink layers, tactile grain, slightly misregistered contours and expressive simple facial details" },
-  { number: 32, id: "woodcut", title: "Holzschnitt", direction: "Rough woodcut: bold carved cuts, uneven ink edges, strong light-dark contrast and a distinctive expressive face" },
-  { number: 36, id: "watercolor", title: "Aquarell", direction: "Loose abstract watercolor: translucent clouds of pigment, open unfinished edges, paper showing through and a few lively facial strokes" },
-  { number: 37, id: "oil-pastel", title: "Ölkreide", direction: "Oil pastel illustration: wild crayon strokes, dense rich color, visible grain and scratch marks, playful imperfect proportions" },
-  { number: 38, id: "comic-noir", title: "Comic-Noir", direction: "Comic noir: deep graphic black, halftone dots, sharp angular shadows and a restrained vivid ink accent; expressive rather than a realistic face" },
-  { number: 39, id: "doodle", title: "Doodle", direction: "Loose cheeky doodle: spontaneous wobbly lines, asymmetric eyes, scribbles and playful color patches, intentionally hand-drawn" },
+  { number: 34, id: "torn-paper", direction: "Torn colored-paper collage, few overlapping ochre, navy and vermilion scraps, torn fibres, two or three lively pen marks for features" },
+  { number: 35, id: "pen-doodle", direction: "Spontaneous fountain pen doodle, wobbly doubled lines, flyaway hair, a loose crayon blush going outside the outlines, lemon paper" },
+  { number: 36, id: "dry-gouache", direction: "French midcentury gouache poster portrait, angular shapes in four broad dry bristle strokes of vermilion, oat, ink and jade" },
+  { number: 37, id: "watercolor", direction: "Loose watercolor study on warm paper, translucent pigment blooms outside an unfinished pencil outline, sparse freckles, a candid expression" },
+  { number: 38, id: "wax-pastel", direction: "Naive blocky oil pastel study, rust, navy and ochre with real overlapping wax scribbles and scratched highlights" },
+  { number: 40, id: "pen-noir", direction: "Midcentury fashion croquis, angular black shadows, loose fine nib hatching and one rough lemon gouache shape, open edges" },
+  { number: 42, id: "woodcut", direction: "Hand-cut woodblock profile, bold irregular gouge marks, chipped blue-black ink, mustard paper, strong negative space" },
+  { number: 43, id: "night-comic", direction: "Dark 1990s hand-inked animated noir comic. Invent an original masked night guardian, visible hair, small angular eye mask, high collar, black shadow, muted petrol light and a deep burgundy sky. No emblems, capes, animal ears, weapons or franchise characters" },
+  { number: 44, id: "pencil", direction: "Picture-book colored pencil thumbnail, oversized wonky spectacles, unsteady bright contour, loose crosshatching and bare flecked paper" },
 ] as const;
 export const ANIMAL_AVATAR_STYLES = [
-  { number: 1, id: "fox-riso", title: "Fuchs · Riso", subject: "fox", direction: "Warm cheeky risograph, offset ink and grain, pointed ears and an original angular muzzle" },
-  { number: 2, id: "cat-ink", title: "Katze · Tusche", subject: "cat", direction: "Dark expressive brush ink, independent curious expression, loose whisker marks and uneven contours" },
-  { number: 4, id: "wolf-woodcut", title: "Wolf · Holzschnitt", subject: "wolf", direction: "Rough woodcut, bold carved fur shapes, strong contrast and a wild but friendly expression" },
-  { number: 5, id: "lion-screenprint", title: "Löwe · Siebdruck", subject: "lion", direction: "Warm bold screenprint, playful mane silhouette, imperfect ink coverage and strong color blocks" },
-  { number: 6, id: "tiger-retro", title: "Tiger · Retro", subject: "tiger", direction: "Warm retro print, striking irregular stripes, playful graphic proportions and grain" },
-  { number: 8, id: "panda-minimal", title: "Panda · Minimal", subject: "panda", direction: "Minimal black and cream graphic, distinctive eye patches and rounded shapes, lively asymmetry" },
-  { number: 10, id: "raccoon-sticker", title: "Waschbär · Sticker", subject: "raccoon", direction: "Cheeky high-contrast sticker illustration, bold imperfect contour and a distinctive eye mask" },
-  { number: 11, id: "owl-night", title: "Eule · Nachtlicht", subject: "owl", direction: "Graphic night light, deep blue with luminous warm accents, alert round eyes and mysterious soft shapes" },
-  { number: 14, id: "penguin-bauhaus", title: "Pinguin · Bauhaus", subject: "penguin", direction: "Clear reduced Bauhaus geometry, purposeful circles and blocks, playful asymmetry, black and cream with a primary-color accent" },
-  { number: 15, id: "flamingo-line", title: "Flamingo · Linienkunst", subject: "flamingo", direction: "Elegant loose line art, curved long neck, few expressive coral and pink patches, full beak and head inside crop" },
-  { number: 17, id: "deer-mosaic", title: "Hirsch · Mosaik", subject: "deer", direction: "Distinctive matte mosaic illustration, irregular colored tiles, branching antlers entirely inside crop and expressive eyes" },
-  { number: 19, id: "chameleon-surreal", title: "Chamäleon · Surreal", subject: "chameleon", direction: "Playful surreal graphic, unexpected colorful flat patches, lively eye and curved silhouette suggesting movement" },
-  { number: 20, id: "frog-doodle", title: "Frosch · Doodle", subject: "frog", direction: "Loose witty doodle, spontaneous wobbly lines, wide curious eyes and fresh green ink patches" },
+  { number: 33, id: "panda-pastel", subject: "panda", direction: "A shy, round panda with uneven ears and a wry little face. Soft pastel chalk on sage paper, rubbed cream and charcoal edges and a hint of peach" },
+  { number: 39, id: "ink-cat", subject: "cat", direction: "A mischievous black cat, one or two sharp lime eyes, almost solid ink with a frayed contour and very few whiskers on soft lilac paper" },
+] as const;
+export const ROBOT_AVATAR_STYLE = {
+  number: 41, id: "mecha-pencil", subject: "robot", direction: "An original angular humanoid mecha, expressive narrow visor, chipped ivory and oxide-red plates, loose graphite search lines and uneven colored pencil. No weapons, photographic lenses or existing franchise designs",
+} as const;
+
+export const COVER_STYLES = [
+  { id: "coast", direction: "Coastal travel lithograph, terracotta cliffs, apricot sunlight and distant teal sea" },
+  { id: "moonlight", direction: "Nocturnal lake in layered blue forests, mist and moonlight in a spare ink wash" },
+  { id: "alpine", direction: "Art deco alpine lithograph with an emerald valley, broad slopes and pale gold light" },
+  { id: "rooftops", direction: "Terracotta rooftops and chimney silhouettes at blue hour in soft, dry gouache" },
+  { id: "canal", direction: "A rainy midnight skyline and empty bridge reflected in a city canal, indigo charcoal with small amber reflections" },
+  { id: "town", direction: "Watercolor study of a Japanese hillside neighborhood, rhythmic tiled roofs in morning mist" },
+  { id: "arches", direction: "Sunlit courtyard arches casting indigo shadows on ochre plaster, hand-pulled screenprint" },
+  { id: "modern", direction: "Modernist architectural study, sculptural curved walls and open stairways in coral and blue paper cutouts" },
+  { id: "glasshouse", direction: "A quiet glass conservatory with delicate iron ribs in sage engraving, muted daylight" },
+  { id: "collage", direction: "Nonfigurative modernist collage of overlapping navy and ochre torn paper, a burnt orange arc, ivory space" },
+  { id: "marbling", direction: "Abstract ink marbling, broad flowing horizontal pools of cobalt and jade with delicate veins" },
+  { id: "rhythm", direction: "Lyrical abstraction in loose, broken oil pastel marks of plum, lilac and apricot on dark paper" },
 ] as const;
 
-// The random queued job ID provides variety. Domain-separated hashes keep style,
-// palette and pose independent, while retries and the reviewer get the same brief.
-export function avatarChoiceIndex(job: ArtJob, domain: string, length: number): number {
-  return createHash("sha256").update(`${AVATAR_STYLE_VERSION}:${job.id}:${domain}`).digest().readUInt32BE(0) % length;
+// Immutable job IDs give submission, recovery and independent review the same brief.
+function choose<T>(job: ArtJob, domain: string, options: readonly T[]): T {
+  const version = job.kind === "avatar" ? AVATAR_STYLE_VERSION : COVER_STYLE_VERSION;
+  const index = createHash("sha256").update(`${version}:${job.id}:${domain}`).digest().readUInt32BE(0);
+  return options[index % options.length];
 }
+
 export function selectedAvatarStyle(job: ArtJob) {
-  let choices = job.presentation === "neutral" ? [...HUMAN_AVATAR_STYLES, ...ANIMAL_AVATAR_STYLES] : HUMAN_AVATAR_STYLES;
-  if (job.seasonalEdition === "winter-2026") choices = choices.filter(style => style.id !== "deer-mosaic");
-  return choices[avatarChoiceIndex(job, "style", choices.length)];
+  // Three equally sized presentation pools. One of four neutral draws is human,
+  // two animal and one mecha, giving an expected 9:2:1 across the whole reserve.
+  if (job.presentation === "neutral") {
+    const special = choose(job, "subject", [...ANIMAL_AVATAR_STYLES, ROBOT_AVATAR_STYLE, null]);
+    if (special) return special;
+  }
+  return choose(job, "style", HUMAN_AVATAR_STYLES);
 }
+
+export function selectedCoverStyle(job: ArtJob) {
+  return choose(job, "style", COVER_STYLES);
+}
+
 export function selectedAvatarPrompt(job: ArtJob): string {
   const style = selectedAvatarStyle(job);
-  const palettes = ["petrol, cream and coral", "cobalt, ochre and cream", "deep navy with lime", "plum, apricot and turquoise", "forest green and warm pink", "burgundy, terracotta and pale blue"];
-  const pose = ["front-facing with an asymmetric expression", "a slight three-quarter turn", "a playful head tilt"];
-  let common = `Create one original CineGenius avatar. Approved style ${AVATAR_STYLE_VERSION}/${style.id}: ${style.direction}. Keep the selected craft visible: texture, hand-made marks and playful imperfections where appropriate; avoid a generic smooth vector portrait. Color suggestion: ${palettes[avatarChoiceIndex(job, "palette", palettes.length)]}; the selected style's explicit palette takes precedence. Pose: ${pose[avatarChoiceIndex(job, "pose", pose.length)]}. Vary silhouette, proportions, expression, outline and composition, not merely colors. One character on a quiet background, legible at thumbnail size. Centered square composition; keep the whole head and important ears/antlers/beak within a circular crop. Two-dimensional original illustration only: no photograph, copied character, identifiable real person, 3D, plastic, clay or glossy rendering. No text, logos, signatures, technical diagrams, violent or sexual imagery. This decorative avatar makes no claim about its owner's identity.`;
-  if (job.seasonalEdition === "winter-2026") common += " Seasonal edition winter-2026: add just one small knitted scarf or wool hat, with a few restrained frost or snow marks. Retain the approved style and recognisable subject; keep it neutral and playful. No religious symbols or figures, Santa/Nikolaus, elves, reindeer, holiday costumes or cultural caricatures. This optional seasonal decoration implies no religion or identity. Do not draw a second character.";
-  if ("subject" in style) return `${common} Subject: one illustrated ${style.subject}, head and upper body or distinctive head-and-neck silhouette. Keep the animal recognizable, with character and wit. No human portrait or human-animal hybrid. It belongs to the freely selectable neutral collection; do not assign human gender to the animal.`;
-  const hair = ["short tousled curls", "an angular bob", "cropped asymmetric hair", "loose medium-length waves", "closely cropped hair", "hair tied loosely back"];
   const presentation = job.presentation === "feminine" ? "feminine-presenting" : job.presentation === "masculine" ? "masculine-presenting" : "gender-neutral";
-  return `${common} Subject: one invented ${presentation} human head-and-shoulders portrait with ${hair[avatarChoiceIndex(job, "hair", hair.length)]} expressed in this style's marks, not realistic strands. Include distinctive abstract facial features. Glasses are required for the pop-glasses direction and optional otherwise. No camera, studio scene or mascot costume. Every presentation is freely selectable by everyone and says nothing about the member's gender or pronouns.`;
+  const subject = "subject" in style ? `one illustrated ${style.subject}, distinctly nonhuman` :
+    `one invented ${presentation} adult with ${choose(job, "hair", ["loose curls", "an angular bob", "short tousled hair", "windblown waves", "swept-back silver hair", "a messy bun", "closely cropped hair"])}`;
+  const pose = choose(job, "pose", ["a tilted head", "a three-quarter turn", "a near profile", "a glance over one shoulder", "a direct asymmetric pose"]);
+  const mood = choose(job, "mood", ["quietly amused", "cool and thoughtful", "dreamy", "gently curious", "confident", "playful"]);
+  const season = job.seasonalEdition === "winter-2026" ? " Seasonal edition winter-2026: a subtle winter scarf and sparse frost marks only. No religious symbols or figures, Santa/Nikolaus, elves, reindeer or holiday costumes." : "";
+  return `One original CineGenius avatar. Subject: ${subject}. ${style.direction}. ${mood}, ${pose}. Big readable silhouette, sparse expressive facial marks. Vary proportions, contours and features. Embrace off-center gestures, visible corrections, dry edges, real paper grain and imperfect hand work. No airbrushed skin, digital polish, 3D or photorealism. Head and shoulders centered in a full-bleed square, entire head inside the central circular safe area. Quiet background. No visible hands or held objects, cameras, filmmaking equipment, microphones, headsets, tools, logos, writing, signatures, frames, famous people, existing characters, violence or sexual content.${season}`;
+}
+
+export function selectedCoverPrompt(job: ArtJob): string {
+  const style = selectedCoverStyle(job);
+  const composition = choose(job, "layout", ["long low layers", "one strong diagonal and a calm left third", "uneven clusters and a large quiet area", "asymmetric shapes concentrated to the right"]);
+  const palette = choose(job, "accent", ["warm ivory", "ochre", "dusty rose", "slate blue", "sage", "pale apricot"]);
+  return `One original wide CineGenius cover illustration. ${style.direction}. Use ${composition} and a restrained ${palette} accent. Invent an individual composition, not a recoloring. Tactile matte graphic art, legible at small scale. Full bleed, main shapes within the middle horizontal band for a centered 5:2 crop. No film sets, stages, cameras, tripods, studio lights, microphones, production equipment or props. No text, logos, signs, signatures, borders, screens or watermarks; no animals or people, vehicles, violence, sexual imagery, photography or 3D.`;
 }

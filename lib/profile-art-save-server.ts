@@ -2,7 +2,6 @@ import "server-only";
 import { db } from "@/lib/db";
 import { validProfileArtSave } from "@/lib/profile-art-save";
 import { PROFILE_ART_RESERVATIONS_ENABLED } from "@/lib/profile-art-reservations";
-import { after } from "next/server";
 
 /** Called only after the ordinary profile route's complete validation. */
 export async function saveProfileWithArt(userId: string, payload: Record<string, unknown>, choice: unknown, create: boolean) {
@@ -13,12 +12,6 @@ export async function saveProfileWithArt(userId: string, payload: Record<string,
     p_request: choice.requestKey, p_create: create,
     ...(choice.deletions?.length ? {p_deletions: choice.deletions} : {}),
   }).abortSignal(AbortSignal.timeout(12_000));
-  if (!result.error && result.data && choice.choices.length && process.env.VERCEL_ENV === "production" && process.env.PROFILE_ART_WORKER_ENABLED === "true") {
-    // The claim has durably queued its replacement. Serving the response never
-    // waits for an image provider, and retrying Save cannot create another job.
-    after(async () => {
-      try {const {runServerProfileArtRefill} = await import("@/lib/profile-art-refill-server"); await runServerProfileArtRefill();} catch { /* scheduled worker picks up the durable queue */ }
-    });
-  }
+  // Ownership records demand in the durable queue. Only the daily worker contacts the provider.
   return {data: result.data as Record<string, unknown> | null, error: result.error};
 }

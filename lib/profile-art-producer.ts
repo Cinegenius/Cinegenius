@@ -1,30 +1,17 @@
 /** Node-only adapter. The production entrypoint is additionally server-only. */
-import { selectedAvatarPrompt } from "@/lib/profile-art-selected-styles";
+import { selectedAvatarPrompt, selectedCoverPrompt } from "@/lib/profile-art-selected-styles";
 import { Buffer } from "node:buffer";
 import { PROFILE_ART_REFILL_POLICY as POLICY, isArtUUID, isPlatformArtKind, isArtPresentation, type ArtJob } from "@/lib/profile-art-refill-contract";
 import { ArtPipelineError, readArtStream, withArtDeadline } from "@/lib/profile-art-io";
 
-const themes = ["water", "moon", "sun", "earth", "sky", "ice", "heat", "mountains", "valley", "forest", "desert", "polar landscape"];
-const palettes = ["petrol and sage", "slate blue and lavender", "terracotta and burgundy", "forest green and amber", "turquoise and warm gray", "plum and coral", "cobalt and warm ochre", "apricot and muted lime"];
-const styles = [
-  "Evening light: matte two-dimensional editorial shapes with a soft dusk gradient, a restrained face and generous negative space",
-  "Color fields: expressive broad color blocks, a distinctive graphic head outline, simplified facial planes and one confident contrasting color",
-  "Paper collage: overlapping cut-paper shapes with an original asymmetric silhouette and a few angular facial details; no paper texture simulation",
-  "Soft forms: rounded matte silhouettes, gentle flat gradients and understated friendly facial features; no cartoon grin",
-  "Facets: an original angular graphic portrait or natural landscape, a small number of large facets, clean negative space and no wireframe",
-  "Color flow: broad flowing ribbons of color contained within a distinct abstract silhouette or natural landscape; no technical pattern",
-];
 export function profileArtPrompt(job: ArtJob): string {
-  if (job.kind === "avatar") return selectedAvatarPrompt(job);
-  const index = parseInt(job.id.slice(0, 8), 16);
-  const common = `Create one original CineGenius illustration in the approved mixed ABSTRACT GRAPHIC family. Selected direction: ${styles[index % styles.length]}. Palette: ${palettes[Math.floor(index / styles.length) % palettes.length]}. Some motifs may use stronger colors, balanced by a very small optional lime accent. Keep the artwork matte, two-dimensional, friendly and legible as a small thumbnail. Absolutely no photorealism, 3D rendering, sculpted busts, clay, plastic, glossy materials, realistic hair or photographic scenery. No text, logos, signatures or technical diagrams. No real people or copied existing artwork. Vary the silhouette, pose, hairstyle, proportions and composition, not merely the colors of an existing motif.`;
-  return `${common} Theme: ${themes[Math.floor(index / 7) % themes.length]}. Peaceful natural landscape interpreted through broad graphic layers: no animals or people, no fantasy adventure painting. Natural forms may be angular mountains, curved hills, flowing water, forests, sky or dunes. No realistic foliage or detailed painted scenery. Wide panoramic composition, important forms inside the central 5:2 crop. Use an off-center focal point; avoid repeating a central triangular mountain and oversized sun.`;
+  return job.kind === "avatar" ? selectedAvatarPrompt(job) : selectedCoverPrompt(job);
 }
 
 export function profileArtGenerationRequest(job: ArtJob) {
   if (!isArtUUID(job.id) || !isPlatformArtKind(job.kind)) throw new ArtPipelineError("invalid_job");
   if (job.kind === "avatar" && !isArtPresentation(job.presentation)) throw new ArtPipelineError("invalid_presentation");
-  return { model: POLICY.model, prompt: profileArtPrompt(job), n: 1, quality: "low", size: job.kind === "avatar" ? "1024x1024" : "1536x1024", output_format: "webp", background: "opaque", moderation: "auto" };
+  return { model: POLICY.model, prompt: profileArtPrompt(job), n: 1, quality: "medium", size: job.kind === "avatar" ? "1024x1024" : "1536x1024", output_format: "webp", background: "opaque", moderation: "auto" };
 }
 
 export function decodeProfileArtImage(payload: unknown): Uint8Array {
