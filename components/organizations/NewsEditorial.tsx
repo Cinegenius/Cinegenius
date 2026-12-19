@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import Link from 'next/link';
-import {ArrowRight, Building2, Newspaper} from 'lucide-react';
+import {ArrowRight, Building2} from 'lucide-react';
 import ListingImage from '@/components/ListingImage';
 import {TranslatedText} from '@/components/ContentTranslation';
 import NewsObservation from './NewsObservation';
@@ -9,15 +9,21 @@ import {ownedNewsVideo} from '@/lib/owned-news-videos';
 import NewsVideoPreview from './NewsVideoPreview';
 import styles from './NewsEditorial.module.css';
 
-export function NewsMasthead({title, eyebrow, deck, date, id, level = 'h2', action, titleAction}: {
- title: string; eyebrow: string; deck: string; date?: string; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode; titleAction?: ReactNode;
+export function NewsMasthead({title, eyebrow, deck, subtitle, id, level = 'h2', action, titleAction}: {
+ title: string; eyebrow: string; deck: string; subtitle?: string; date?: string; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode; titleAction?: ReactNode;
 }) {
  const Heading = level;
- const word = <Heading id={id} className={styles.word}>{title}<span aria-hidden="true">.</span></Heading>;
  return <header className={styles.masthead}>
-  <p className={styles.eyebrow}><span translate="no">CineGenius</span> · {eyebrow}</p>
-  <div className={`${styles.brand} ${titleAction ? styles.withTitleAction : ''}`}>{titleAction ? <div className={styles.titleLine}>{word}{titleAction}</div> : word}<div className={styles.edition}>{date && <p>{date}</p>}{action}<p className={styles.deck}>{deck}</p></div></div>
+  <p className="sr-only"><span translate="no">CineGenius</span> · {eyebrow}</p>
+  <div className={styles.brand}>
+   <div className={styles.titleLine}><Heading id={id} className={styles.word}>{title}</Heading><div className={styles.edition}><p className={styles.subtitle}>{subtitle || deck}</p>{subtitle && <p className={styles.deck}>{deck}</p>}</div></div>
+   {(titleAction || action) && <div className={styles.actions}>{titleAction}{action}</div>}
+  </div>
  </header>;
+}
+
+export function NewsTopicLinks({label, topics}: {label: string; topics: {value: string; label: string; href: string; active: boolean}[]}) {
+ return <nav aria-label={label} className={styles.topicLinks} data-news-topics>{topics.map(topic => <Link key={topic.value} href={topic.href} aria-current={topic.active ? 'page' : undefined} className="min-h-11">{topic.label}</Link>)}</nav>;
 }
 
 export type NewsStoryEntry = {
@@ -39,11 +45,11 @@ export function NewsStory({entry, labels, variant = 'secondary', level = 'h3', l
  const Heading = level;
  const heading = <Heading><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></Heading>;
  const meta = <div className={styles.meta}><span>{labels.topic || labels.type}</span>{labels.topic && <span>{labels.type}</span>}{labels.date && <time dateTime={labels.dateTime}>{labels.date}</time>}{labels.ended && <span>{labels.ended}</span>}</div>;
- const picture = photo ? <span className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={layout === 'feature' ? '(max-width: 700px) 120px, 300px' : layout === 'tile' ? '(max-width: 700px) 80px, 300px' : variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></span> : layout && !video ? <span className={styles.placeholder} aria-hidden="true"><Newspaper size={28}/><span>{labels.topic || labels.type}</span></span> : null;
+ const picture = photo ? <span className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={layout === 'feature' ? '(max-width: 700px) 120px, 300px' : layout === 'tile' ? '(max-width: 700px) 80px, 300px' : variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></span> : null;
  const copy = <div className={styles.copy}>
   {meta}{heading}
-  {variant !== 'brief' && (!layout || layout === 'feature') && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
-  {(!layout || layout === 'feature') && <p className={styles.publisher}>{org.name}{entry.city ? ` · ${entry.city}` : ''}</p>}
+  {variant === 'lead' && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
+  {variant === 'lead' && <p className={styles.publisher}>{org.name}{entry.city ? ` · ${entry.city}` : ''}</p>}
   {variant === 'lead' && <span className={styles.read}>{labels.read}<ArrowRight size={15} aria-hidden="true"/></span>}
  </div>;
  const preview = video && <NewsVideoPreview video={video} entryId={entry.id} title={entry.title} poster={photo?.url || null}>{picture}</NewsVideoPreview>;
@@ -73,7 +79,7 @@ export function NewsOrganizations({organizations, title, allLabel, href = '/orga
  return <nav className={styles.organizations} aria-label={title} data-news-organizations>
   <div className={styles.sectionHeader}><h3>{title}</h3><Link href={href} className="min-h-11">{allLabel}<ArrowRight size={14} aria-hidden="true"/></Link></div>
   {organizations.length > 0 && <ul>{organizations.map(org => <li key={org.id}><Link href={`/organizations/${org.slug}`} title={org.name} className={`${styles.organization} min-h-11`}>
-   <span className={styles.logo}>{org.logo_url ? <ListingImage src={org.logo_url} alt="" width={58} height={30} loading="lazy" mediaSize="thumbnail" className={styles.logoImage}/> : <Building2 size={22} aria-hidden="true"/>}</span><span className={styles.organizationName}>{org.name}</span>
+   <span className={styles.logo}>{org.logo_url ? <ListingImage src={org.logo_url} alt="" width={105} height={53} loading="lazy" mediaSize="thumbnail" className={styles.logoImage}/> : <Building2 size={22} aria-hidden="true"/>}</span><span className={styles.organizationName}>{org.name}</span>
   </Link></li>)}</ul>}
  </nav>;
 }

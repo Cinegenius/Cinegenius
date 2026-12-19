@@ -16723,6 +16723,9 @@
     "results": "직종 {count}개"
   },
   "HomeNews": {
+    "filmWorld": "영화계 소식",
+    "allNews": "모든 뉴스 보기",
+    "current": "최신 소식",
     "playVideo": "동영상 재생",
     "video": "동영상",
     "publishNews": "뉴스 게시",

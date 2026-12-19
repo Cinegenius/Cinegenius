@@ -16723,6 +16723,9 @@
     "results": "職種：{count}件"
   },
   "HomeNews": {
+    "filmWorld": "映画の世界から",
+    "allNews": "すべてのニュースを見る",
+    "current": "最新ニュース",
     "playVideo": "動画を再生",
     "video": "動画",
     "publishNews": "ニュースを投稿",

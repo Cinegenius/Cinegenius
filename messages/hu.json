@@ -16723,6 +16723,9 @@
     "results": "Foglalkozások: {count}"
   },
   "HomeNews": {
+    "filmWorld": "A film világából",
+    "allNews": "Összes hír",
+    "current": "Friss hírek",
     "playVideo": "Videó lejátszása",
     "video": "Videó",
     "publishNews": "Hír közzététele",

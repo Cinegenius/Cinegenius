@@ -10,3 +10,8 @@
  :global(html:not([data-cg-native-community-appearance="app"])) .paper { width:calc(100% - 24px); margin:calc(4rem + 14px) auto calc(110px + env(safe-area-inset-bottom, 0px)); padding-top:18px; }
  :global(html:not([data-cg-native-community-appearance="app"])) .paper :global(.site-container) { padding-inline:16px; }
 }
+:global(html:not([data-cg-native-community-appearance="app"])) .paper { max-width:1300px; background:#273646; }
+:global(html:not([data-cg-native-community-appearance="app"])) .paper :global(.mobile-browse-controls) { border-top:1px solid #536272; }
+.publish { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border:1px solid #c8727d; border-radius:6px; background:#813f4b; color:#f4f1eb; font-size:13px; font-weight:650; }
+.publish:hover { background:#944957; }
+.publish:focus-visible { outline:2px solid #f08389; outline-offset:4px; }

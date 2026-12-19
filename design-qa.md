@@ -1,3 +1,30 @@
+# Design QA · Aus der Filmwelt · 19. Dezember 2026
+
+## Freigegebene Referenz
+
+Die beiden finalen Collagen `news-klar-20261219/startseite-collage-final.png` und `news-hauptseite-collage-final.png` unter `/home/cinegenius/.codex/visualizations/2026/11/13/01a1d43f-7699-7452-b2f3-3691699f6613/` sind die Vergleichsgrundlage. Slate-Blau, rotes NEWS, Aus der Filmwelt, deutlicher News-Einstieg und kompakte Logos sind umgesetzt. Frühere braune/Platzhaltervarianten sind überholt.
+
+## Tatsächlich angesehene Umsetzung
+
+Belege unter `/srv/cinegenius/handoffs/20261219-news-filmwelt/`: `paced-0-home-1440-de-content.png`, `paced-0-news-1440-de-content.png`, `paced-1-home-390-de-content.png`, `paced-1-news-390-de-content.png` und `comparison-news-desktop.png`. Chromium, Dichte1,1440/390 CSS-Pixel. Auch die beiden RTL390px-Inhaltsansichten (`paced-3-*`) sind dosiert fehlerfrei geprüft und angesehen. Zusätzlich320px Geometrie und echte Videobedienung; RTL393-Filterablauf separat bestanden. Inhaltsaufnahmen blenden feste App-Leisten nur für den visuellen Vergleich aus; Interaktion/Überlauf wird zuvor mit normaler Leiste geprüft. Ein früher Screenshot enthielt die feste Leiste über dem Inhalt; dies war ein Aufnahmebefund, keine nachgewiesene Überlagerung im Seitenfluss.
+
+Desktop und Handy zeigen die vorgesehene klare Reihenfolge: Wortmarke/Unterzeile, Aktionen, Themen, bestehende Filter, Hauptmeldung, aktuelle Kurzmeldungen, Themenvorschauen und Organisationen. Auf dem Handy drei Logo-Spalten, natürliche Bildproportionen ohne zusätzliche Balken und ein vollbreiter Alle-News-Button. Fokusmarkierungen und mindestens44px Bedienflächen für Aktionen/Filter bleiben erhalten.
+
+Die vorhandenen tatsächlichen Beiträge unterscheiden sich von den redaktionellen Beispielen der Collage. Insbesondere vorhandene Hochkantvideos behalten ihre Originalproportionen und erkennbaren Play-Buttons. Es wurden keine Beispielbilder oder erfundenen Überschriften in Kundendaten geschrieben. Die vorhandenen ausführlicheren Filter und24Seitenergebnisse erklären die größere Gesamthöhe gegenüber der Auswahlcollage; native Appnavigation bleibt separat.
+
+## Befunde und Abschluss
+
+- P2 behoben: lange einzelne Themenspalte erzeugte große leere Flächen. Themenvorschauen sind auf drei Themen mit je drei Beiträgen begrenzt; alle übrigen Ergebnisse folgen in ausgeglichenen Reihen. Ganze Seite erneut angesehen.
+- P2 behoben: fehlende Bilder erzeugten große Symbolflächen. Diese wurden entfernt; Textmeldungen bleiben kurze tatsächliche Schlagzeilen.
+- P2 behoben: Themenlink „Alle“ unterschritt44px Breite. Mindestbreite und -höhe geprüft.
+- Die engen Klassen- und Katalogänderungen wurden mit111Fachfällen, ESLint,19Katalogen und22Designfällen geprüft. Schnelle429-Vorläufe gelten nicht als fehlerfreie Abnahme; dosierte Gegenprüfungen sind gesondert dokumentiert.
+
+Keine offenen P0/P1/P2-Designbefunde im geprüften Umfang. Physische Safari/iPhone- und angemeldete/native Abnahme sind nicht behauptet. Produktionsstatus separat im Releasebeleg.
+
+---
+
+## Historische Abnahme vom18.Dezember (unverändert erhalten)
+
 # Design QA · News-Filmjournal · 18. Dezember 2026
 
 final result: passed

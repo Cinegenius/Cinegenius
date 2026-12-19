@@ -1,27 +1,35 @@
-.content { padding-top:20px; padding-bottom:18px; color:#f4f1eb; }
+.content { padding-top:24px; padding-bottom:18px; color:#f4f1eb; }
 .content :is(a,summary) { min-inline-size:44px; outline-offset:4px; }
 .content :is(a,summary):focus-visible { outline:2px solid #ff7276; }
-.front { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:24px; align-items:start; }
-.headlines { min-width:0; border-inline-start:1px solid #617085; padding-inline-start:20px; }
-.headlines > article + article { border-top:1px solid #617085; margin-top:14px; padding-top:14px; }
+.front { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:28px; align-items:start; }
+.headlines { min-width:0; border-inline-start:1px solid #536272; padding-inline-start:24px; }
+.headlines > h2 { font-size:13px; color:#f08389; font-weight:700; margin-bottom:18px; }
+.headlines > article + article { border-top:1px solid #536272; margin-top:16px; padding-top:16px; }
 .front[data-count="1"] { grid-template-columns:1fr; }
-.more { margin-top:18px; border-top:3px double #617085; padding-top:12px; }
-.more > h2 { font-size:18px; margin-bottom:10px; font-weight:650; }
-.grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:18px 22px; align-items:start; }
-.grid > article { grid-column:span 2; border-top:1px solid #617085; padding-top:12px; }
-.grid > article[data-news-layout="row"] { grid-column:span 3; padding:14px; border-top:2px solid #b97980; background:#314052; }
-.pagination { display:flex; justify-content:space-between; gap:16px; margin-top:20px; }
-.pagination a { display:inline-flex; align-items:center; font-size:12px; font-weight:600; color:#f49396; }
-.empty { padding:24px 0; color:#c5cad1; }
-.manage { margin-top:14px; border-top:1px solid #617085; padding-top:6px; font-size:11px; color:#c5cad1; }
+.more { margin-top:28px; border-top:1px solid #536272; padding-top:18px; }
+.more > h2 { font-size:20px; margin-bottom:20px; font-weight:650; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; align-items:start; }
+.topicGroup { min-width:0; }
+.topicGroup > h3 { color:#f08389; font-size:12px; font-weight:700; margin-bottom:16px; }
+.topicGroup > article + article { margin-top:18px; padding-top:18px; border-top:1px solid #536272; }
+.pagination { display:flex; justify-content:space-between; gap:16px; margin-top:24px; }
+.pagination a { display:inline-flex; align-items:center; font-size:13px; font-weight:600; color:#f49396; }
+.empty { padding:24px 0; color:#bbc4ce; }
+.manage { margin-top:14px; border-top:1px solid #536272; padding-top:6px; font-size:12px; color:#bbc4ce; }
 .manage a { display:inline-flex; align-items:center; }
+@media(max-width:1000px) { .front { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:20px; } .headlines { padding-inline-start:18px; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) {
- .content { padding-top:14px; }
+ .content { padding-top:18px; }
  .front { display:block; }
- .headlines { border-inline-start:0; padding-inline-start:0; margin-top:12px; }
- .headlines > article { border-top:1px solid #617085; padding-top:10px; }
- .headlines > article + article { margin-top:10px; padding-top:10px; }
- .grid { grid-template-columns:1fr; gap:12px; }
- .grid > article,.grid > article[data-news-layout="row"] { grid-column:auto; padding-top:10px; }
- .more > h2 { font-size:17px; }
+ .headlines { border-inline-start:0; padding-inline-start:0; margin-top:20px; border-top:1px solid #536272; padding-top:18px; }
+ .headlines > h2 { font-size:18px; color:inherit; }
+ .headlines > article + article { margin-top:14px; padding-top:14px; }
+ .grid { grid-template-columns:1fr; gap:24px; }
+ .more > h2 { font-size:18px; }
+ .topicGroup > article + article { margin-top:14px; padding-top:14px; }
 }
+/* Topic previews stay bounded; every other result follows in balanced rows. */
+.feed { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 28px; margin-top:24px; border-top:1px solid #536272; padding-top:20px; }
+.feed > article { padding-bottom:16px; border-bottom:1px solid #536272; }
+@media(max-width:1000px) { .feed { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:700px) { .feed { grid-template-columns:1fr; gap:14px; } }

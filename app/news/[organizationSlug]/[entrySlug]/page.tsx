@@ -37,7 +37,7 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
   return <main data-news-entry="v1" className={`min-h-screen bg-bg-primary ${styles.paper}`}>
     <div data-news-observation><NewsObservation id={entry.id} event="news_view" /><div className={styles.nativeHeader}><PageHeader badge={t(`entryType.${entry.entry_type}`)} title={<TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText>} description={entry.summary ? <TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText> : t("entryFallbackDescription")} /></div></div>
     <div className={styles.websiteHeader}>
-      <NewsMasthead level="p" title={discovery("title")} eyebrow={discovery("eyebrow")} deck={editorial("deck")}/>
+      <NewsMasthead level="p" title={discovery("title")} eyebrow={discovery("eyebrow")} deck={editorial("deck")} subtitle={editorial("filmWorld")}/>
       <ContextBackLink href="/news" className={styles.back}><ArrowLeft size={14} aria-hidden="true"/>{discovery("title")}</ContextBackLink>
     </div>
     <article className={`site-container max-w-4xl py-8 sm:py-12 ${styles.reading}`}>

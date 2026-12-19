@@ -11,7 +11,7 @@ import HomeNewsRegion from './HomeNewsRegion';
 import {countryCode} from '@/lib/places/core';
 import styles from './HomeOrganizations.module.css';
 
-import {NewsMasthead, NewsStory, NewsOrganizations} from './NewsEditorial';
+import {NewsMasthead, NewsStory, NewsOrganizations, NewsTopicLinks} from './NewsEditorial';
 type Entry = Awaited<ReturnType<typeof latestOrganizationEntries>>[number];
 
 export default async function HomeOrganizations() {
@@ -39,8 +39,7 @@ export default async function HomeOrganizations() {
  }
  const dates = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'Europe/Berlin'});
  const {front, briefs} = homeNewsLayout(entries, illustrated);
- const headlines = briefs.length ? briefs : front.slice(1);
- const features = briefs.length ? front.slice(1) : [];
+ const headlines = [...briefs, ...front.slice(1)].slice(0, 3);
  const sectionLabel = (section: string) => ['education', 'networking', 'technology', 'latest'].includes(section)
   ? editorialT(section) : isOrganizationTopic(section) ? entryT(`topic.${section}`) : editorialT('latest');
  const sectionHref = (section: string) => `/news?${new URLSearchParams({country: region.selection, topic: isOrganizationTopic(section) ? section : topic.selection})}`;
@@ -50,9 +49,10 @@ export default async function HomeOrganizations() {
  }
  return <section className="home-section-divider home-section-divider--wide py-5 sm:py-7" aria-labelledby="home-industry-title">
   <div className="site-container"><div className={styles.panel} data-home-news>
-   <NewsMasthead id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')}
+   <NewsMasthead id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')} subtitle={editorialT('filmWorld')}
     titleAction={<Link href="/organization-dashboard" className={`min-h-11 ${styles.publish}`}><Plus size={15} aria-hidden="true"/>{editorialT('publishNews')}</Link>}
-    action={<Link href={newsHref} className="min-h-11">{t('allEntries')}<ArrowRight size={16} aria-hidden="true"/></Link>}/>
+    action={<Link href={newsHref} className={`min-h-11 ${styles.allNews}`}>{editorialT('allNews')}<ArrowRight size={16} aria-hidden="true"/></Link>}/>
+   <NewsTopicLinks label={entryT('topics')} topics={[{value:'all',label:entryT('all'),href:`/news?${new URLSearchParams({country:region.selection,topic:'all'})}`,active:topic.selection === 'all'},...topics.map(value => ({value,label:entryT(`topic.${value}`),href:sectionHref(value),active:topic.selection === value}))]}/>
    <div className={styles.filters}><HomeNewsRegion key={region.cookieName} region={region} codes={codes} topic={topic} topics={topics} empty={!front.length} failed={failed}/></div>
    {front.length > 0 && <div className={styles.front} data-count={front.length}>
     <div className={styles.column}>
@@ -60,14 +60,10 @@ export default async function HomeOrganizations() {
      {article(front[0], 'lead')}
     </div>
     {headlines.length > 0 && <div className={styles.headlines}>
-     <h3 className={styles.rubric}><Link href={newsHref} className="min-h-11">{editorialT('latest')}<ArrowUpRight size={14} aria-hidden="true"/></Link></h3>
+     <h3 className={styles.rubric}><Link href={newsHref} className="min-h-11">{editorialT('current')}<ArrowUpRight size={14} aria-hidden="true"/></Link></h3>
      {headlines.map(entry => <div key={entry.id} className={styles.column}>{article(entry, 'brief')}</div>)}
     </div>}
    </div>}
-   {features.length > 0 && <section className={styles.briefs} aria-labelledby="home-news-briefs-title">
-    <div className={styles.briefsHeader}><h3 id="home-news-briefs-title">{[...new Set(features.map(entry => sectionLabel(homeNewsSection(entry))))].join(' · ')}</h3><Link href={newsHref} className="min-h-11">{t('allEntries')}<ArrowRight size={14} aria-hidden="true"/></Link></div>
-    <div className={styles.briefsGrid}>{features.map(entry => article(entry, 'secondary'))}</div>
-   </section>}
    {organizations.length > 0 && <NewsOrganizations organizations={organizations} title={t('organizations')} allLabel={t('allOrganizations')}/>}
 
   </div></div>

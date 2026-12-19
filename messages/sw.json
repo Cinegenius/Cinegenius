@@ -16717,6 +16717,9 @@
     "action": "Shiriki"
   },
   "HomeNews": {
+    "filmWorld": "Kutoka ulimwengu wa filamu",
+    "allNews": "Tazama habari zote",
+    "current": "Habari za hivi punde",
     "playVideo": "Cheza video",
     "video": "Video",
     "publishNews": "Chapisha habari",

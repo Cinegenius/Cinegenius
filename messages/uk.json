@@ -16723,6 +16723,9 @@
     "results": "Професії: {count}"
   },
   "HomeNews": {
+    "filmWorld": "Зі світу кіно",
+    "allNews": "Усі новини",
+    "current": "Останні новини",
     "playVideo": "Відтворити відео",
     "video": "Відео",
     "publishNews": "Опублікувати новину",

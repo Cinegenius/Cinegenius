@@ -1,3 +1,9 @@
+## News – Aus der Filmwelt · 19. Dezember 2026 · Releasevorbereitung
+
+Markus bestätigte beide Collagen und beauftragte den Livegang. Startseite mit sichtbarem Alle-News-Button, vier kompakten Vorschauen und Logos; News-Hauptseite mit Hauptmeldung, aktuellen Schlagzeilen, begrenzten Themenvorschauen und vollständiger Pagination. Slate/rotes NEWS, natürliche Bildproportionen, Quellen und Inlinevideos erhalten. Drei neue Schlüssel in allen19 Katalogen. APP42-Abschlussdokumentation e5596358 übernommen;28 APP-Code-/Testpfade bytegleich,19Kataloge bis auf genau3HomeNews-Ergänzungen semantisch erhalten.
+
+111 Fachfälle,22Designfälle,19Kataloge und ESLint bestanden. Lokaler vollständiger Nextbau bis BUILD_ID/Routenbericht,4204Eingaben unverändert; äußerer Runner verloren, lokalerExit unbekannt. Schnelle429-Browservorläufe separat erhalten, dosierte Nachprüfungen und tatsächlicher gehosteter Bau/Livestatus werden im eigenen Releasebeleg gebunden. Keine Daten-/Rechte-/Nativeänderung; täglicher Agent aus. [Umfang und Grenzen](test-reports/news-filmwelt-2026-12-19.md). Belege: `/srv/cinegenius/handoffs/20261219-news-filmwelt/`.
+
 ## Native42 · interner TestFlight-Auftrag abgeschlossen, Geräteprüfung offen · 19. Dezember 2026
 
 Genau ein Appleupload von1.0(42) bestätigt, verarbeitet und bestehendem CineGenius Intern mit ausschließlich dem anfragenden Tester zugeordnet; nach Reload „Im Test“. Webgegenstück beim Upload `43aba8ae` tatsächlich live und frisch gebunden. Keine breitere Verteilung, öffentliche Storefreigabe, physische Installation oder Zustellbehauptung. Tools, Work-Originale, Native41/Source42/Archiv/IPA und alte Fehlerbelege erhalten.

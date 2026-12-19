@@ -16723,6 +16723,9 @@
     "results": "Počet profesí: {count}"
   },
   "HomeNews": {
+    "filmWorld": "Ze světa filmu",
+    "allNews": "Všechny zprávy",
+    "current": "Aktuální zprávy",
     "playVideo": "Přehrát video",
     "video": "Video",
     "publishNews": "Zveřejnit zprávu",

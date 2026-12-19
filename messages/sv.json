@@ -16723,6 +16723,9 @@
     "results": "Yrkesroller: {count}"
   },
   "HomeNews": {
+    "filmWorld": "Från filmvärlden",
+    "allNews": "Visa alla nyheter",
+    "current": "Senaste nytt",
     "playVideo": "Spela video",
     "video": "Video",
     "publishNews": "Publicera nyheter",

@@ -16723,6 +16723,9 @@
     "results": "{count} occupations"
   },
   "HomeNews": {
+    "filmWorld": "From the film world",
+    "allNews": "View all news",
+    "current": "Latest news",
     "playVideo": "Play video",
     "video": "Video",
     "publishNews": "Publish news",

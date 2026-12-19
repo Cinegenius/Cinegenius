@@ -16723,6 +16723,9 @@
     "results": "Liczba zawodów: {count}"
   },
   "HomeNews": {
+    "filmWorld": "Ze świata filmu",
+    "allNews": "Wszystkie wiadomości",
+    "current": "Najnowsze wiadomości",
     "playVideo": "Odtwórz film",
     "video": "Film",
     "publishNews": "Opublikuj wiadomość",

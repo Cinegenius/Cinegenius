@@ -16723,6 +16723,9 @@
     "results": "Métiers : {count}"
   },
   "HomeNews": {
+    "filmWorld": "Du monde du cinéma",
+    "allNews": "Voir toutes les actualités",
+    "current": "Dernières actualités",
     "playVideo": "Lire la vidéo",
     "video": "Vidéo",
     "publishNews": "Publier une actualité",

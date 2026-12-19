@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {publicPageMetadata} from '@/lib/public-page-metadata';
 import { ContentTranslationNotice } from "@/components/ContentTranslation";
 import PageHeader from "@/components/PageHeader";
@@ -12,7 +13,7 @@ import { publicMapPoint } from "@/lib/places/public-map-point";
 import { organizationsCountryHref } from "@/lib/browse-country";
 import NativeNewsOrganizations from "@/components/app/NativeNewsOrganizations";
 import { Suspense } from "react";
-import {NewsMasthead} from "@/components/organizations/NewsEditorial";
+import {NewsMasthead, NewsTopicLinks} from "@/components/organizations/NewsEditorial";
 import NewsDirectoryContent from "@/components/organizations/NewsDirectoryContent";
 import styles from "./NewsPage.module.css";
 
@@ -65,7 +66,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   return <DirectoryPage area="news"><main className={`min-h-screen ${styles.paper}`}>
     <div className={styles.nativeHeader}><PageHeader withBackdrop={false} badge={t("eyebrow")} title={t("newsTitleLead")} titleHighlight={t("newsTitleHighlight")} description={t("newsDescription")} /></div>
     <NativeNews key={`${region.cookieName}:${filters.q}:${filters.type}:${filters.topic}:${filters.country}:${region.country}`}
-      websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} date={new Intl.DateTimeFormat(locale, {dateStyle:'full', timeZone:'Europe/Berlin'}).format(now)}/></div>}
+      websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} subtitle={editorial('filmWorld')} titleAction={<Link href="/organization-dashboard" className={styles.publish}>{editorial('publishNews')}</Link>}/><NewsTopicLinks label={t('topics')} topics={[{value:'all',label:t('all'),href:href({topic:'all',page:1}),active:!filters.topic}, ...[...new Set(facets.map(row => row.topic))].filter(isOrganizationTopic).map(value => ({value,label:t(`topic.${value}`),href:href({topic:value,page:1}),active:filters.topic === value}))]}/></div>}
       notice={<div className="site-container"><ContentTranslationNotice /></div>}
       organizationRail={<Suspense fallback={<NativeNewsOrganizationRail organizations={[]} href={organizationsCountryHref(region.country)} />}><NativeNewsOrganizations country={region.country} /></Suspense>}
       controls={{ filters, facets, count, region, topicCookieName: topic.cookieName }} entries={nativeEntries} page={page}

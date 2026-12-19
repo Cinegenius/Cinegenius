@@ -16723,6 +16723,9 @@
     "results": "{count} 个职业"
   },
   "HomeNews": {
+    "filmWorld": "来自电影世界",
+    "allNews": "查看全部新闻",
+    "current": "最新消息",
     "playVideo": "播放视频",
     "video": "视频",
     "publishNews": "发布新闻",

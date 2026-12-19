@@ -16723,6 +16723,9 @@
     "results": "Professioni: {count}"
   },
   "HomeNews": {
+    "filmWorld": "Dal mondo del cinema",
+    "allNews": "Tutte le notizie",
+    "current": "Ultime notizie",
     "playVideo": "Riproduci video",
     "video": "Video",
     "publishNews": "Pubblica notizie",
