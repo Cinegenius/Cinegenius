@@ -11,7 +11,7 @@ import HomeNewsRegion from './HomeNewsRegion';
 import {countryCode} from '@/lib/places/core';
 import styles from './HomeOrganizations.module.css';
 
-import {NewsMasthead, NewsStory, NewsOrganizations, NewsTopicLinks} from './NewsEditorial';
+import {NewsMasthead, NewsStory, NewsOrganizations} from './NewsEditorial';
 type Entry = Awaited<ReturnType<typeof latestOrganizationEntries>>[number];
 
 export default async function HomeOrganizations() {
@@ -52,8 +52,7 @@ export default async function HomeOrganizations() {
    <NewsMasthead id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')} subtitle={editorialT('filmWorld')}
     titleAction={<Link href="/organization-dashboard" className={`min-h-11 ${styles.publish}`}><Plus size={15} aria-hidden="true"/>{editorialT('publishNews')}</Link>}
     action={<Link href={newsHref} className={`min-h-11 ${styles.allNews}`}>{editorialT('allNews')}<ArrowRight size={16} aria-hidden="true"/></Link>}/>
-   <NewsTopicLinks label={entryT('topics')} topics={[{value:'all',label:entryT('all'),href:`/news?${new URLSearchParams({country:region.selection,topic:'all'})}`,active:topic.selection === 'all'},...topics.map(value => ({value,label:entryT(`topic.${value}`),href:sectionHref(value),active:topic.selection === value}))]}/>
-   <div className={styles.filters}><HomeNewsRegion key={region.cookieName} region={region} codes={codes} topic={topic} topics={topics} empty={!front.length} failed={failed}/></div>
+   <HomeNewsRegion key={region.cookieName} region={region} codes={codes} topic={topic} topics={topics} empty={!front.length} failed={failed}/>
    {front.length > 0 && <div className={styles.front} data-count={front.length}>
     <div className={styles.column}>
      <h3 className={styles.rubric}><Link href={front[0].entry_type === 'workshop' || front[0].entry_type === 'training' ? `/news?${new URLSearchParams({country:region.selection, topic:topic.selection, type:front[0].entry_type})}` : sectionHref(homeNewsSection(front[0]))} className="min-h-11">{sectionLabel(homeNewsSection(front[0]))}<ArrowUpRight size={14} aria-hidden="true"/></Link></h3>

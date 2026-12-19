@@ -5,8 +5,8 @@ import { geographicPage,type BrowsePlace } from "@/lib/browse-geography";
 import { db } from "@/lib/db";
 import "server-only";
 
-export async function newsFacetRows() {
-  const rows = await newsDiscoveryIndex();
+export async function newsFacetRows(search = '') {
+  const rows = search ? await newsDiscoveryIndex(search) : await newsDiscoveryIndex();
   return [...new Map(rows.map(row => {
     const facet = { type: row.entry_type, topic: row.topic ?? '', country: newsEntryCountry(row) };
     return [JSON.stringify(facet), facet];

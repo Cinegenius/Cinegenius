@@ -35,7 +35,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   const filters = { country: region.selection, type: isOrganizationEntryType(params.type) ? params.type : undefined,
     topic: isOrganizationTopic(topic.selection) ? topic.selection : undefined, q: params.q?.trim().slice(0, 120) || "" };
   const [{ entries: filtered, hasMore, page, count }, facets] = await Promise.all([
-    approvedEntries({ ...filters, country: region.country, page: Number(params.page) || 1 }), newsFacetRows(),
+    approvedEntries({ ...filters, country: region.country, page: Number(params.page) || 1 }), newsFacetRows(filters.q),
   ]);
   const href = (change: { type?: string; topic?: string; page?: number; country?: string; geo?: string } = {}) => {
     const values = { ...filters, ...change };

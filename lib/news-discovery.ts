@@ -31,7 +31,7 @@ export function regionalNews(rows: NewsIndexRow[], country = '', currentOnly = f
 }
 
 export async function newsCountries(currentOnly = false) {
-  return newsCountryCodes(regionalNews(await newsDiscoveryIndex(), '', currentOnly).map(row => ({type: row.entry_type, country: newsEntryCountry(row)})));
+  return newsCountryCodes(regionalNews(await newsDiscoveryIndex(), '', currentOnly).map(row => ({country: newsEntryCountry(row)})));
 }
 
 /** Each choice has current public content under the other selected filter.
@@ -41,6 +41,6 @@ export async function homeNewsFacets(country = '', topic: OrganizationTopic | ''
   const regional = regionalNews(rows, country);
   return {
     topics: ORGANIZATION_TOPICS.filter(value => regional.some(row => row.topic === value)),
-    codes: newsCountryCodes(rows.filter(row => !topic || row.topic === topic).map(row => ({type: row.entry_type, country: newsEntryCountry(row)}))),
+    codes: newsCountryCodes(rows.filter(row => !topic || row.topic === topic).map(row => ({country: newsEntryCountry(row)}))),
   };
 }

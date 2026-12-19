@@ -40,9 +40,9 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
   const reset = () => { const values = { ...draft, q: "", type: "", topic: "", country: "all" }; setDraft(values); setTopicChanged(true); apply(values, true); };
   const chips = (["type", "topic", "country"] as const).flatMap(key => draft[key] && (key !== 'country' || !['auto', 'all'].includes(draft.country)) ? [{ id: key, label: draft[key] === UNASSIGNED_COUNTRY ? ui("NewsRegion.unassignedCountry") : key === "country" ? (ui.has(`CountryNames.${draft[key]}`) ? ui(`CountryNames.${draft[key]}`) : draft[key]!) : t(`${key === "type" ? "entryType" : "topic"}.${draft[key]}`), onRemove: () => { const next = { ...draft, [key]: key === 'country' ? 'all' : '' }; setDraft(next); if (key === 'topic') setTopicChanged(true); apply(next, key === 'topic' || topicChanged); } }] : []);
   const preference = <BrowsePreferenceControl active={draft.country === 'auto'} label={ui(draft.country === 'auto' ? 'Places.allCountries' : 'NewsRegion.automatic')} onClick={() => { const next = {...draft, country: draft.country === 'auto' ? 'all' : 'auto'}; setDraft(next); apply(next); }} />;
-  // Neutral news supplies results in every country; organizations keep their
-  // separate location filter and are never reassigned by this news preference.
-  const codes = newsCountryCodes(facets);
+  const codes = newsCountryCodes(facets.filter(row =>
+    (!draft.topic || row.topic === draft.topic) && (!draft.type || row.type === draft.type)
+  ));
   const countryLabel = (code: string) => code === UNASSIGNED_COUNTRY ? ui("NewsRegion.unassignedCountry") : countryName(code, locale);
   const availableCountries = codes.filter(code => code !== UNASSIGNED_COUNTRY).sort((a, b) => countryLabel(a).localeCompare(countryLabel(b), locale));
   const countryOptions = [
