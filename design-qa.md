@@ -1,3 +1,15 @@
+## Produktionen ohne Poster · 19. Dezember 2026 · enger Folgecheck
+
+**final result: passed** — ausschließlich korrigiertes Simple-Fallbacklayout. Root fand im echten veröffentlichten Erstblick große leere Hero-Flächen bei Produktionen ohne Poster. Vorherige Gesamtbelege bleiben unverändert und sind kein Nachweis, dass dieser später erkannte Zustand bereits richtig war.
+
+Eine CSS-Datei, vorhandener `data-project-poster`-Marker: der erste Hero gilt nur für echte Poster. Ohne Poster steht das bestehende ehrliche Symbol/Monogramm auf 52×60px neben unverändert vollständigem Titel, Phase und Metadaten. Keine TSX-, Reader-, Sortier-, Inhalts-, Sprach-, Native-, Datenbank- oder Rechteänderung.
+
+Vier korrigierte Vorherkonfigurationen und fünf Nachherkonfigurationen mit ausdrücklich synthetischen Daten: Simple320/390 ohne Poster, Simple390 mit Poster, Legacy390 ohne Poster sowie zusätzlich Arabisch320 danach. Alle vier gepaarten Vorher-/Nachherbilder und Arabisch320 tatsächlich einzeln geöffnet. Drei fehlende Poster pro Konfiguration als Zeile bestätigt; erste Testkarte107,39px Gesamthöhe. Echte-Poster- und Legacy-Karten nach Text, Link und sämtlicher Geometrie exakt unverändert. Kein Überlauf oder Browserfehler. 22 Designfälle und25 bestehende NativeProjectResults-Fälle bestanden. Kein neuer Gerätetest.
+
+Erster Fixturelauf hatte durch bestehende Titelsortierung unbeabsichtigt ein echtes Poster vorn; er belegte nur Folge-Fallbacks. Korrigierte Testdaten plus eingefrorenes altes CSS reproduzieren den ersten Fallback vor Änderung (390:346×176px/320:288×146,48px, Spalte). Erster direkter Node-Testaufruf scheiterte vor Suitebeginn am ausgelassenen vorhandenen Aliasloader; korrektes Repositorykommando danach25/25. Beide Grenzen erhalten, kein Produkt-/Testquellenumbau.
+
+Belege: `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-look-r2/no-poster-followup/`. Vollständiger lokaler Next-/TypeScript-Bau auf `e6a219b7` Exit0/147,030s; alle4223 Eingaben unverändert. Bekannte fehlende lokale Supabase-Einstellungen separat im Log; kein Datenbank-/Anmeldenachweis. Tatsächliche Liveprüfung wird separat dokumentiert.
+
 # Design QA · Ausgewählter App-Look live · 19. Dezember 2026
 
 final result: passed
