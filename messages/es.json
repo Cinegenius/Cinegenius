@@ -13578,6 +13578,7 @@
     "editProfile": "Editar perfil"
   },
   "Favorites": {
+    "subtitle": "Tu lista personal de favoritos.",
     "loadError": "No se han podido cargar tus elementos guardados.",
     "removeError": "No se ha podido eliminar el elemento. Inténtalo de nuevo.",
     "filterType": "Filtrar por sección",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Momentos de tu mundo del cine.",
     "lifetime": "Visible durante 24 horas. Después, tus fotos y vídeos se conservan en privado.",
     "newShot": "Crear un Shot",
     "showShots": "Mostrar Shots",

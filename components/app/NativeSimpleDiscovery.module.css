@@ -64,3 +64,37 @@
 :global([dir="rtl"]) .networkLink > svg { transform:rotate(180deg); }
 .network .footnote { margin-top:44px; color:var(--cg-app-muted,#b8c2cd); font-size:13px; line-height:1.5; }
 @media(max-width:359px) { .networkLink { gap:12px; padding-inline:12px; } .networkCopy strong { font-size:18px; } }
+
+/* Approved 390px collage proportions; real content can wrap and grow. */
+.page { font-family:Arial,sans-serif; }
+.page h1,.page h2 { letter-spacing:0; }
+.page h1 { font-size:28px; }
+.page h2 { font-size:20px; font-weight:700; }
+.home h1 { font-size:26px; }
+.intro { font-size:13px; }
+.shortcut { background:var(--cg-simple-shortcut,var(--cg-app-surface)); border-radius:16px; }
+.shortcut strong { font-size:13px; font-weight:700; }
+.shortcut > svg { width:22px; height:22px; }
+.area { min-height:113px; padding:15px; gap:10px; }
+.area strong { font-size:17px; font-weight:700; }
+.area > span { font-size:10px; }
+.home { --cg-simple-home-map-height:176px; }
+.photo { height:49px; border-radius:13px; }
+.productionLink { background:var(--cg-simple-production,var(--cg-app-surface)); border-radius:17px; }
+.productionLink strong { font-size:16px; font-weight:700; }
+.smart > h1,.network > h1 { font-size:28px; }
+.search { border-radius:20px; background:var(--cg-simple-search,var(--cg-app-surface)); border-color:var(--cg-simple-search-border,var(--cg-app-border)); }
+.search label { font-size:11px; }
+.search textarea { font-size:17px; }
+.smart .areas { gap:15px 10px; }
+.smart .footnote { font-size:13px; }
+.networkLink { min-height:123px; border-radius:19px; }
+.networkIcon { border-radius:15px; background:var(--cg-simple-icon-well,var(--cg-app-surface)); }
+.networkCopy strong { font-size:20px; font-weight:700; }
+.networkCopy > span { font-size:11px; }
+.network .footnote { font-size:12px; }
+@media(max-width:359px) { .page h1,.smart > h1,.network > h1 { font-size:26px; } .home h1 { font-size:24px; } .area strong { font-size:16px; } .networkCopy strong { font-size:18px; } }
+
+.page h1,.page h2,.page strong { font-family:Arial,sans-serif; }
+.smart .areaLabel { margin:25px 0 27px; }
+.networkCopy { align-self:flex-start; }

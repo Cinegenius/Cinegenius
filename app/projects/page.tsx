@@ -15,8 +15,9 @@ export default async function ProjectsPage() {
   const projectsPromise = projectBrowseEntry();
   const t = await getTranslations("projects");
   const entry = await projectsPromise;
+  const nav = await getTranslations("nav");
   return <DirectoryPage area="projects">
-    <PageHeader withBackdrop={false} badge={t("badge")} title={t("titleLead")} titleHighlight={t("titleHighlight")} nativeTitle={t("title")} description={t("browseIntro")} cta={{ label: t("addProject"), href: "/projects/neu" }} />
+    <PageHeader withBackdrop={false} simpleTitle={nav("productions")} badge={t("badge")} title={t("titleLead")} titleHighlight={t("titleHighlight")} nativeTitle={t("title")} description={t("browseIntro")} cta={{ label: t("addProject"), href: "/projects/neu" }} />
     <ProjectBrowseEntry {...entry} />
   </DirectoryPage>;
 }

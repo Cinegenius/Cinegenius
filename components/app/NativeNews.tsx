@@ -8,11 +8,12 @@ import { useCallback, useMemo, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Building2, ChevronRight, RotateCw } from "lucide-react";
+import { Building2, ChevronDown, ChevronRight, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import MediaImage from "@/components/MediaImage";
 import DirectoryViewControls, { type DirectoryView } from "@/components/DirectoryViewControls";
 import NewsBrowseControls, { type NewsBrowseControlsProps } from "@/app/news/NewsBrowseControls";
+import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useViewState } from "@/lib/use-view-state";
 import { hasCoordinates } from "@/lib/location-map";
@@ -52,6 +53,8 @@ export function NativeNewsOrganizationRail({ organizations, href, unavailable = 
 /** Existing server-approved page only; presentation never creates or geocodes news. */
 export default function NativeNews({ controls, entries, page, previousHref, nextHref, children, notice, websiteHeader, organizationRail, organizations = [], organizationsHref = "/organizations" }: Props) {
   const native = useNativeAppAppearance();
+  const simple = useNativeSimpleApp();
+  const ui = useTranslations();
   const [view, setView] = useViewState<DirectoryView>("news.view", "grid");
   const t = useTranslations("Organizations"), news = useTranslations("NativeNews");
   const mapText = useTranslations("directoryMap");
@@ -84,18 +87,29 @@ export default function NativeNews({ controls, entries, page, previousHref, next
     </div>
     <ChevronRight size={17} aria-hidden="true" className={styles.chevron} />
   </Link>;
-  return <>
-    {!native && websiteHeader}
-    {!native && <div className={styles.websiteNotice} data-native-news-website-notice>{notice}</div>}
-    <NativeNewsSections section="entries" country={controls.region.country} />
-    <NewsBrowseControls {...controls} nativeViewControls={native ? <DirectoryViewControls value={view} onChange={setView} /> : undefined} />
-    {native ? <section className={`site-container ${styles.root}`} data-native-news="v1" data-view={view} aria-label={t("newsTitle")}>
-      <div className={styles.context} data-native-news-context>
+  const context = <div className={styles.context} data-native-news-context>
         <div className={styles.organizationSlot}>{organizationRail ?? <NativeNewsOrganizationRail organizations={organizations} href={organizationsHref} />}</div>
         <div className={styles.tools}>
           <ContentTranslationActions unavailable={unavailableTranslations.size > 0} className={styles.translationTools} />
         </div>
-      </div>
+      </div>;
+  const browseControls = <NewsBrowseControls {...controls} nativeViewControls={native ? <DirectoryViewControls value={view} onChange={setView} /> : undefined} />;
+  const hasActiveFilters = Boolean(controls.filters.q.trim() || controls.filters.type ||
+    controls.filters.topic && controls.filters.topic !== "all" ||
+    controls.filters.country && !["auto", "all"].includes(controls.filters.country));
+  return <>
+    {!native && websiteHeader}
+    {!native && <div className={styles.websiteNotice} data-native-news-website-notice>{notice}</div>}
+    <div className={styles.browseHeader}>
+      <NativeNewsSections section="entries" country={controls.region.country} />
+      {simple ? <details className={styles.filterDisclosure}>
+        <summary><span>{t("search")} · {ui("locations.filterBtn")}{hasActiveFilters && <small className={styles.activeFilterHint}>{ui("Ui.text_75e581194056a5")}</small>}</span><ChevronDown size={15} aria-hidden="true" /></summary>
+        <div className={styles.filterBody}>{browseControls}{context}</div>
+      </details> : browseControls}
+    </div>
+    {native ? <section className={`site-container ${styles.root}`} data-native-news="v1" data-view={view} aria-label={t("newsTitle")}>
+      {!simple && context}
+
       {view === "map" && <section className={styles.map} aria-label={t("newsTitle")}>
         <div className={styles.mapFrame}><LocationMap locations={locations} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
           appliedBounds={null} onApplyBounds={retainPage} onBoundsChange={retainPage} visibleCount={mapped}

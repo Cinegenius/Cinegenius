@@ -26,6 +26,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
   const t = await getTranslations("Organizations");
   const discoveryT = await getTranslations("OrganizationDiscovery");
+  const nav = await getTranslations("nav");
   const locale = await getLocale();
   const now = await getNow();
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Berlin" });
@@ -64,7 +65,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   });
 
   return <DirectoryPage area="news"><main className={`min-h-screen ${styles.paper}`}>
-    <div className={styles.nativeHeader}><PageHeader withBackdrop={false} badge={t("eyebrow")} title={t("newsTitleLead")} titleHighlight={t("newsTitleHighlight")} description={t("newsDescription")} /></div>
+    <div className={styles.nativeHeader}><PageHeader withBackdrop={false} simpleTitle={nav("news")} badge={t("eyebrow")} title={t("newsTitleLead")} titleHighlight={t("newsTitleHighlight")} description={t("newsDescription")} /></div>
     <NativeNews key={`${region.cookieName}:${filters.q}:${filters.type}:${filters.topic}:${filters.country}:${region.country}`}
       websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} subtitle={editorial('filmWorld')} titleAction={<Link href="/organization-dashboard" className={styles.publish}>{editorial('publishNews')}</Link>}/><NewsTopicLinks label={t('topics')} topics={[{value:'all',label:t('all'),href:href({topic:'all',page:1}),active:!filters.topic}, ...[...new Set(facets.map(row => row.topic))].filter(isOrganizationTopic).map(value => ({value,label:t(`topic.${value}`),href:href({topic:value,page:1}),active:filters.topic === value}))]}/></div>}
       notice={<div className="site-container"><ContentTranslationNotice /></div>}

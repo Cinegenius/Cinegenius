@@ -1,3 +1,4 @@
+.simpleTitle { display:none; }
 /* The exact native marker owns this presentation, including nested directory headers. */
 .nativeTitle { display:none; }
 :global(html[data-cg-native-community-appearance="app"]) .hero :global([data-page-header="native-title"]) { display:inline; }

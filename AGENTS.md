@@ -1,3 +1,9 @@
+## Ausgewählter App-Look · 19. Dezember 2026 · isoliert vorbereitet
+
+Markus’ neue Bestätigung „ja genau so soll der look werden“ bindet sieben Originalentwürfe. Matte dunkle Tokens, Arial, ruhiges explizites Midnight, ein zentraler Smart-Kreis und bereichsspezifische Darstellungen ausschließlich hinter bestehender exakter Simple-Capability. News-Suche/Filter als kompakter nativer Detailszugang mit allen Originalfunktionen; Shots/Favoriten mit zwei neuen Unterzeilen in19Sprachen. Native42, alte Reader, Website, Daten, Rechte und sieben Hintergrundoptionen erhalten.
+
+Basis6a4688fa;41Pfadfreeze,201unterschiedliche vorhandene Fälle mit dokumentiertenüberlappendenNachläufen,22Designfälle,i18n/ESLint,23Responsivekonfigurationen plus gezielteR9- undBediennachprüfung. Sieben finaleVergleichspaare. VollständigerBau/UnabhängigeAbnahme separat; keineMainintegration/Veröffentlichung/Apple-/Geräteaktion. PureinNative42nichtaktivierbarundnichtalsgetestetbehauptet;echteAnmeldung/WKWebView/iPhoneoffen. [Vertrag undPrüfgrenzen](docs/test-reports/native42-selected-look-2026-12-19.md). Belege:`/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-look-r2/`.
+
 ## Allgemeine News in allen Ländern · 19. Dezember 2026 · veröffentlicht
 
 Runtime `28ecedf6` / Deployment `dpl_Ha5mXqkMRfEotBacCem2J4YigG5p` seit20:48:56.029UTC live. Neutrale News erscheinen zusätzlich in jeder Länderansicht; regionale Meldungen und Veranstaltungen behalten ihre Zuordnung. Startseite einschließlich Bildvorschauen, Länderwahl, Themen, Zählung und Pagination verwenden dieselbe Regel. Keine gespeicherten Beiträge geändert.

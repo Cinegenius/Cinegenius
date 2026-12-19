@@ -13578,6 +13578,7 @@
     "editProfile": "Profil bearbeiten"
   },
   "Favorites": {
+    "subtitle": "Deine persönliche Merkliste.",
     "loadError": "Deine Merkliste konnte nicht geladen werden.",
     "removeError": "Der Eintrag konnte nicht entfernt werden. Bitte versuche es erneut.",
     "filterType": "Nach Bereich filtern",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Momente aus deiner Filmwelt.",
     "lifetime": "24 Stunden sichtbar. Danach bleiben deine Fotos und Videos privat gespeichert.",
     "newShot": "Neuen Shot erstellen",
     "showShots": "Shots anzeigen",

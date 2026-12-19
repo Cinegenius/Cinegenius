@@ -13578,6 +13578,7 @@
     "editProfile": "Edytuj profil"
   },
   "Favorites": {
+    "subtitle": "Twoja osobista lista ulubionych.",
     "loadError": "Nie udało się wczytać zapisanych elementów.",
     "removeError": "Nie udało się usunąć elementu. Spróbuj ponownie.",
     "filterType": "Filtruj według działu",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Chwile z Twojego filmowego świata.",
     "lifetime": "Widoczne przez 24 godziny. Później Twoje zdjęcia i filmy pozostają zapisane prywatnie.",
     "newShot": "Utwórz Shot",
     "showShots": "Pokaż Shots",

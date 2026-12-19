@@ -1,3 +1,9 @@
+## Ausgewählter App-Look · 19. Dezember 2026 · isoliert vorbereitet
+
+Nach ausdrücklicher Bestätigung der sieben Originalentwürfe: matte dunkle Materialien, klare Arial-Schrift, ruhiges Midnight, ein zentraler Smart-Kreis und bestehende Start-/Smart-/Netzwerkziele. Shots mit zwei Fotospalten und Sichtbarkeitshinweis unter dem Feed; Favoriten mit kompaktem Typfilter, natürlichen Bildplätzen und erhaltenem Entfernen; News mit aufklappbarer vollständiger Suche/Filterung. Zwei bestätigte Unterzeilen in19Sprachen. Exakte bestehende Simple-Capability, ursprüngliche Daten-/Rechte-/Editor-/Work-Verträge und alle sieben Hintergrundoptionen erhalten.
+
+Basis6a4688fa, Produktfreeze41Pfade, keine Veröffentlichung. 201 unterschiedliche vorhandene Fachfälle mit dokumentierten überlappenden Nachläufen,22Designfälle,i18n/ESLint;23Responsivekonfigurationen/52Aufnahmen und abschließend11r9Aufnahmen sowie gezielte Browserbedienung. Alle sieben finalen Vergleichspaare erhalten. Vollständiger Bau und unabhängiger Abschluss folgen separat; kein Geräte-/Anmelde-/Pure-Pass. Native42/IPA/Apple unverändert. [Umfang, Quellenpin und Prüfgrenzen](test-reports/native42-selected-look-2026-12-19.md).
+
 ## Internationale News in der App · 19. Dezember 2026 · gemeinsamer Webstand veröffentlicht
 
 Die veröffentlichte Runtime `28ecedf6` / Deployment `dpl_Ha5mXqkMRfEotBacCem2J4YigG5p` ergänzt landesneutrale News in jeder gültigen Länderansicht, einschließlich Startseitenvorschau und Trefferzahl. Gemeinsame Website-/App-Länderfilter bieten dafür alle Länder an; regionale Meldungen und Veranstaltungen mit unbekanntem Ort werden nicht automatisch international eingeordnet. Daten, Moderation, native Originale und die ausgewählten App-Ansichten einschließlich korrigiertem Genie-Einstieg bleiben erhalten.

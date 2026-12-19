@@ -47,10 +47,19 @@
 .item[data-native-nav-pressed] { background: color-mix(in srgb,var(--native-nav-ink) 5%,transparent); }
 
 /* Selected simple-app collage; routes, five equal hit areas and gesture math stay unchanged. */
-.simple { padding:5px 2px; }
+.simple { padding:5px 2px; border-radius:27px; border-color:var(--cg-simple-dock-border,var(--native-nav-border)); }
 .simple .item { position:relative; min-height:58px; justify-content:flex-end; gap:4px; padding:5px 0; }
 .simple .label { font-family:Arial,sans-serif; font-size:10px; hyphens:none; }
 .simple .smartMark { position:absolute; bottom:23px; display:flex; width:50px; height:50px; align-items:center; justify-content:center; border-radius:50%; background:var(--native-nav-accent); color:var(--cg-app-accent-ink,#17200c); }
-.simple .smartMark svg { width:32px; height:32px; }
+.simple .smartMark svg { width:28px; height:28px; }
 .simple:has(.smart[aria-current="page"]):not([data-native-nav-dragging="true"]) .indicator { opacity:0; }
+/* Keep the existing gesture target/indicator math, without a second drawn pill. */
+.simple .indicator { border-color:transparent; background:transparent; box-shadow:none; }
+.simple[data-native-nav-pressing="true"] .indicator { background:transparent; box-shadow:none; }
+.simple .item,.simple .item:hover,.simple .item[data-native-nav-pressed] { background:transparent; }
+.simple .label { font-weight:400; }
+.simple .smart .label { color:var(--native-nav-ink); font-weight:700; }
+.simple .item[aria-current="page"] .label { font-weight:700; }
 @media (min-width:380px) { .simple { left:max(10px,env(safe-area-inset-left,0px)); right:max(10px,env(safe-area-inset-right,0px)); } }
+
+.simple .item > svg { width:22px; height:22px; }

@@ -118,3 +118,17 @@
 .wordmark { display:block; width:100%; max-width:150px; height:auto; aspect-ratio:642/88; object-fit:contain; }
 
 .header[data-native-app-navbar="v2"] { --cg-app-floating-glass-highlight:none; --cg-app-floating-glass-fill:transparent; --cg-app-glass-shadow:none; --cg-app-glass-filter:none; }
+
+.header[data-native-app-navbar="v2"] .action > svg { width:23px; height:23px; }
+
+/* Keep the exact supplied wordmark readable on either system contrast canvas. */
+@media (forced-colors: active) {
+  :global(html:has([data-native-simple-look="v1"])) .homeWordmark { position:relative; }
+  :global(html:has([data-native-simple-look="v1"])) .wordmark { opacity:0; }
+  :global(html:has([data-native-simple-look="v1"])) .homeWordmark::after {
+    content:""; position:absolute; inset-inline-start:6px; top:50%; transform:translateY(-50%);
+    width:calc(100% - 12px); max-width:150px; aspect-ratio:642/88; pointer-events:none;
+    background:CanvasText; forced-color-adjust:none;
+    mask:url("/app/cinegenius-start-wordmark.png") center/contain no-repeat;
+  }
+}

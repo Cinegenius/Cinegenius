@@ -1,3 +1,17 @@
+# Design QA · Neuer ausgewählter App-Look · 19. Dezember 2026
+
+final result: pending independent review
+
+Neue ausdrückliche Lookbestätigung; frühere Abnahmen bleiben zeitlich unverändert. Die sieben originalen Screens werden bei390×844/DPR1 nach gleicher44px-OS-Beschneidung mit dem aktuellen vollständigen App-Rahmen gepaart. Alle sieben r7-Paare wurden einzeln angesehen; r9-News/Shot-Nacharbeit, Kontrastwortmarke, offene Newsfilter und arabische Favoriten zusätzlich angesehen. Sieben finale `pair-r9-*.png` und Metadaten liegen unter `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-look-r2/`.
+
+Lokale P2-Korrekturen: matte verbundene Tokens statt heller Materialfüllung; Homekarte insgesamt222px einschließlichLegende; Smartabstand; Shotszweispaltig ohneübergeordnetenPillhintergrund undmit20px AbstandnachCTA; Favoritenkopf/Typfilter/Bildplatz; News390gemeinsame44pxZeile mitklarergetrennterTrefferzahl; System-Kontrastfarben undvollständigeOriginalwortmarke. Die vermutete Serifschrift ist durch tatsächlichenCDP-Fontnachweis widerlegt (LiberationSans/Bold alsArialersatz), keineFontinstallation.
+
+Bewusste Unterschiede: echteKartografie/Legende, Originalbildproportionen, vorhandeneKanonischeZiele/Vollfilter/Projektphasen, keineerfundenenShotüberschriftenoderBeispielchips, bestehendes70pxDock. Bedientests mitvollständigemRahmen und19Sprachen/320px/RTL, siebenHintergrundknöpfe, ForcedColors sowieWebsite/Altreader-Gegenfälle dokumentiert. PureistdurchunverändertesNative42nichtalsgeprüftbehauptet. KeineechteAnmeldung/physischeiPhone-/WKWebView-Abnahme. [VollständigerBericht](docs/test-reports/native42-selected-look-2026-12-19.md).
+
+Unabhängige finale Sicht-/Quellprüfung und anschließend gebundener Vollbau stehen noch aus. Keine Veröffentlichung.
+
+---
+
 # Design QA · News-Länderwahl · 19. Dezember 2026
 
 final result: passed

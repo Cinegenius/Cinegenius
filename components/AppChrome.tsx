@@ -17,6 +17,7 @@ import NativeWorkUnavailable from "@/components/app/NativeWorkUnavailable";
 import { useNativeAppContentRegion } from "@/lib/use-native-app-content-region";
 import { useNativeAppBootReadiness } from "@/lib/use-native-app-boot-readiness";
 import styles from "@/components/app/NativeAppSurface.module.css";
+import look from "@/components/app/NativeSimpleLook.module.css";
 import {nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWorkTeamContainerSubscribe} from "@/lib/native-work-team-container";
 
 import {nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer,nativeWorkBrowserContainerSubscribe} from '@/lib/native-work-browser-container';
@@ -64,7 +65,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
     <SiteNavigationProvider>
     <NavigationRestoration />
     <Navbar initialIsSignedIn={initialIsSignedIn} initialAdminUserId={initialAdminUserId} initialWorkspaceUserId={initialWorkspaceUserId} />
-    <main ref={content} data-browser-workspace={!nativeAppearance && browserWorkspace ? "v1" : undefined} data-native-app-surface={nativeAppearance ? "v1" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""}`}>
+    <main ref={content} data-browser-workspace={!nativeAppearance && browserWorkspace ? "v1" : undefined} data-native-app-surface={nativeAppearance ? "v1" : undefined} data-native-simple-look={nativeAppearance && simpleApp === true ? "v1" : undefined} data-native-simple-area={nativeAppearance && simpleApp === true ? pathname.split("/")[1] || "home" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""} ${nativeAppearance && simpleApp === true ? look.surface : ""}`}>
       <LegalLanguageNotice />
       <NativeProjectBrowseMemory>{workWithheld ? <NativeWorkUnavailable pending={workPending} /> : children}</NativeProjectBrowseMemory>
     </main>

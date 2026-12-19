@@ -1,0 +1,92 @@
+/* AppChrome adds this class only after the existing exact SimpleApp capability
+   resolves true. It is presentation, never a new native/auth/boot contract. */
+.surface { font-family:Arial,sans-serif; }
+:global(html[data-cg-native-community-appearance="app"]):has(.surface[data-native-simple-look="v1"]) {
+  --cg-simple-selected:color-mix(in srgb,var(--cg-app-accent) 12%,var(--cg-app-surface));
+  --cg-simple-selected-border:var(--cg-app-border);
+  --cg-simple-action:var(--cg-app-surface);
+  --cg-simple-icon-well:var(--cg-app-surface-raised);
+  --cg-simple-search:var(--cg-app-surface);
+  --cg-simple-search-border:var(--cg-app-border);
+  --cg-simple-shortcut:var(--cg-app-surface);
+  --cg-simple-production:var(--cg-app-surface);
+  --cg-simple-dock-border:var(--cg-app-border);
+}
+
+/* Match the connected material tokens, not just fallback card colors. :has is
+   anchored to the class mounted by the validated capability in AppChrome. The
+   installed background/theme/persistence and older native readers stay intact. */
+:global(html[data-cg-native-community-appearance="app"]):not([data-cg-app-theme="pure"]):has(.surface[data-native-simple-look="v1"]) {
+  --cg-app-ink:#f2f4f8 !important;
+  --cg-app-muted:#b6c2d0 !important;
+  --cg-app-border:#3a4d63 !important;
+  --cg-app-material-tint:#24354a;
+  --cg-app-material-solid:#24354a;
+  --cg-app-material-raised:#2c4056;
+  --cg-app-material-fill:#24354a;
+  --cg-app-material-highlight:none;
+  --cg-app-material-shadow:none;
+  --cg-app-surface:#24354a !important;
+  --cg-app-surface-raised:#2c4056 !important;
+  --cg-app-floating-glass-fill:#233146;
+  --cg-app-floating-glass-highlight:none;
+  --cg-app-glass-fill:#24354a;
+  --cg-app-glass-highlight:none;
+  --cg-app-glass-shadow:none;
+  --cg-app-glass-filter:none;
+  --cg-simple-selected:#384b28;
+  --cg-simple-selected-border:#6b8340;
+  --cg-simple-action:#2f4024;
+  --cg-simple-icon-well:#31432a;
+  --cg-simple-search:#26384c;
+  --cg-simple-search-border:#59704b;
+  --cg-simple-shortcut:#233347;
+  --cg-simple-production:#26374b;
+  --cg-simple-dock-border:#465269;
+}
+.surface[data-native-app-surface="v1"][data-native-simple-look="v1"] {
+  --native-directory-card-title:var(--cg-app-ink);
+  --native-directory-card-muted:var(--cg-app-muted);
+}
+/* Only an explicitly selected Midnight canvas follows the approved reference.
+   Do not choose a background, rewrite storage or replace another palette. */
+:global(html[data-cg-native-community-appearance="app"][data-cg-app-background="midnight"]):not([data-cg-app-theme="pure"]):has(.surface[data-native-simple-look="v1"]) :global(:is(body,[data-cg-native-community-motion-layer])) {
+  background-image:linear-gradient(180deg,#1b2c41,#0e1925) !important;
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  :global(html[data-cg-native-community-appearance="app"][data-cg-app-background="midnight"]):not([data-cg-app-theme="pure"]):has(.surface[data-native-simple-look="v1"]) :global(:is(body,[data-cg-native-community-motion-layer])) { background-image:none !important; }
+}
+@media(forced-colors:active) {
+  :global(html[data-cg-native-community-appearance="app"]):is(:root,[data-cg-app-theme]):has(.surface[data-native-simple-look="v1"]) {
+    --cg-app-ink:CanvasText !important; --cg-app-muted:CanvasText !important;
+    --cg-app-border:ButtonText !important;
+    --cg-app-surface:Canvas !important; --cg-app-surface-raised:Canvas !important;
+    --cg-app-material-tint:Canvas; --cg-app-material-solid:Canvas; --cg-app-material-fill:Canvas; --cg-app-material-raised:Canvas;
+    --cg-app-floating-glass-fill:Canvas; --cg-app-glass-fill:Canvas;
+    --cg-simple-selected:Canvas; --cg-simple-selected-border:Highlight;
+    --cg-simple-action:Canvas; --cg-simple-icon-well:Canvas;
+    --cg-simple-search:Canvas; --cg-simple-search-border:ButtonText;
+    --cg-simple-shortcut:Canvas; --cg-simple-production:Canvas; --cg-simple-dock-border:ButtonText;
+  }
+}
+
+/* Retain the measured content region and make the existing page heading visible. */
+:global(html[data-cg-native-community-appearance="app"]) .surface:is([data-native-simple-area="news"],[data-native-simple-area="projects"]) :global(.site-page-hero) { border:0; padding-top:0 !important; }
+:global(html[data-cg-native-community-appearance="app"]) .surface:is([data-native-simple-area="news"],[data-native-simple-area="projects"]) :global(.site-page-hero > .site-container) { padding:0 22px 22px !important; }
+:global(html[data-cg-native-community-appearance="app"]) .surface:is([data-native-simple-area="news"],[data-native-simple-area="projects"]) :global(.site-page-hero [data-page-header="title"]) {
+  position:static !important; width:auto !important; height:auto !important;
+  padding:0 !important; margin:0 0 9px !important; overflow:visible !important;
+  clip-path:none !important; white-space:normal !important;
+  font:700 28px/1.2 Arial,sans-serif !important; background:transparent !important; border-radius:0 !important;
+  color:var(--cg-app-ink) !important; letter-spacing:0; overflow-wrap:anywhere;
+}
+:global(html[data-cg-native-community-appearance="app"]) .surface:is([data-native-simple-area="news"],[data-native-simple-area="projects"]) :global(.site-page-hero [data-page-header="description"]) { display:block !important; color:var(--cg-app-muted); font-size:13px; line-height:1.5; }
+:global(html[data-cg-native-community-appearance="app"]) .surface:is([data-native-simple-area="news"],[data-native-simple-area="projects"]) :global(.site-page-hero [data-page-header="badge"]) { display:none; }
+.surface[data-native-simple-look="v1"] :global(.site-container) { padding-inline:22px; }
+@media(max-width:359px) {
+  .surface[data-native-simple-look="v1"] :global(.site-container) { padding-inline:16px; }
+  :global(html[data-cg-native-community-appearance="app"]) .surface:is([data-native-simple-area="news"],[data-native-simple-area="projects"]) :global(.site-page-hero [data-page-header="title"]) { font-size:26px; }
+}
+
+:global(html[data-cg-native-community-appearance="app"]) .surface[data-native-simple-look="v1"] :global([data-page-header="title"]:has([data-page-header="simple-title"]) > [data-page-header="regular-title"]) { display:none !important; }
+:global(html[data-cg-native-community-appearance="app"]) .surface[data-native-simple-look="v1"] :global([data-page-header="simple-title"]) { display:inline !important; font:inherit !important; color:inherit !important; }

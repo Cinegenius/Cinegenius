@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { useAuth, useSession } from "@clerk/nextjs";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { Camera, Check, Globe, ImagePlus, Loader2, RefreshCw, Trash2, Users, X } from "lucide-react";
+import { Camera, Check, Globe, ImagePlus, Loader2, Plus, RefreshCw, Trash2, Users, X } from "lucide-react";
 import MediaImage from "@/components/MediaImage";
 import MessagingDialog from "@/components/messaging/MessagingDialog";
 import { confirmDialog, dismissNativeDialog } from "@/lib/native-dialog";
@@ -329,9 +329,10 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
   const expires = (value: string) => new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(value));
   const feedReady = snapshot.audience === audience && !snapshot.loading && (!!data || !!snapshot.error);
   return <section ref={root} data-shots-root="v1" data-native-shots-ready={feedReady ? "v1" : undefined} className={styles.root} aria-labelledby="real-shots-title">
-    <h1 id="real-shots-title" className={styles.srOnly}>{t("title")}</h1>
+    <h1 id="real-shots-title" className={styles.title}>{t("title")}</h1>
+    <p className={styles.subtitle}>{t("subtitle")}</p>
     <div className={styles.toolbar}><ShotsAudienceControl value={audience} onChange={setAudience} />
-      <button type="button" className={styles.camera} aria-label={t("newShot")} disabled={!!recovery || !data?.capabilities.publish || snapshot.loading} onClick={event => { returnFocus.current = event.currentTarget; setNotice(null); setMode("source"); }}><Camera aria-hidden="true" size={21} /></button></div>
+      <button type="button" className={styles.camera} aria-label={t("newShot")} disabled={!!recovery || !data?.capabilities.publish || snapshot.loading} onClick={event => { returnFocus.current = event.currentTarget; setNotice(null); setMode("source"); }}><Camera aria-hidden="true" size={21} /><span className={styles.cameraLabel}>{t("newShot")}</span><Plus className={styles.cameraPlus} aria-hidden="true" size={22} /></button></div>
     <p className={styles.note}>{t(audience === "archive" ? "archiveNote" : "lifetime")}</p>
     {recovery && !mode && <div className={styles.message} role="status"><p>{t("uncertain")}</p><div className={styles.inline}><button type="button" disabled={working} onClick={()=>void checkPublication()}>{t("checkStatus")}</button><button type="button" disabled={working} onClick={()=>void cancelPublication()}>{t("cancelPublication")}</button></div></div>}
     {notice && <p role="status" className={styles.message}>{t(notice)}</p>}

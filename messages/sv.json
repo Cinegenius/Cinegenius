@@ -13578,6 +13578,7 @@
     "editProfile": "Redigera profil"
   },
   "Favorites": {
+    "subtitle": "Din personliga favoritlista.",
     "loadError": "Dina sparade objekt kunde inte laddas.",
     "removeError": "Objektet kunde inte tas bort. Försök igen.",
     "filterType": "Filtrera efter område",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Ögonblick från din filmvärld.",
     "lifetime": "Synligt i 24 timmar. Därefter sparas dina foton och videor privat.",
     "newShot": "Skapa en Shot",
     "showShots": "Visa Shots",

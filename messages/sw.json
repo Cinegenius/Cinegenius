@@ -13577,6 +13577,7 @@
     "editProfile": "Hariri wasifu"
   },
   "Favorites": {
+    "subtitle": "Orodha yako binafsi ya vipendwa.",
     "loadError": "Vitu ulivyohifadhi haviwezi kupakiwa.",
     "removeError": "Kitu hakiwezi kuondolewa. Tafadhali jaribu tena.",
     "filterType": "Chuja kwa sehemu",
@@ -13909,6 +13910,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Matukio kutoka katika ulimwengu wako wa filamu.",
     "lifetime": "Inaonekana kwa masaa 24. Picha na video zako zinaendelea kuhifadhiwa kwa faragha.",
     "newShot": "Tengeneza Picha",
     "showShots": "Onyesha Picha",

@@ -13578,6 +13578,7 @@
     "editProfile": "Upravit profil"
   },
   "Favorites": {
+    "subtitle": "Tvůj osobní seznam oblíbených.",
     "loadError": "Uložené položky se nepodařilo načíst.",
     "removeError": "Položku se nepodařilo odebrat. Zkus to znovu.",
     "filterType": "Filtrovat podle sekce",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Okamžiky z tvého filmového světa.",
     "lifetime": "Viditelné 24 hodin. Poté zůstanou tvé fotky a videa soukromě uložené.",
     "newShot": "Vytvořit Shot",
     "showShots": "Zobrazit Shots",

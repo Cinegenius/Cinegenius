@@ -13578,6 +13578,7 @@
     "editProfile": "Profil szerkesztése"
   },
   "Favorites": {
+    "subtitle": "Saját kedvenclistád.",
     "loadError": "A mentett elemeket nem sikerült betölteni.",
     "removeError": "Az elemet nem sikerült eltávolítani. Próbáld újra.",
     "filterType": "Szűrés terület szerint",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Pillanatok a filmes világodból.",
     "lifetime": "24 órán át látható. Fotóid és videóid ezután privátként megmaradnak.",
     "newShot": "Shot készítése",
     "showShots": "Shots megjelenítése",

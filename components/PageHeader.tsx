@@ -63,6 +63,8 @@ type PageHeaderProps = {
   titleHighlight?: string;
   /** Complete native accessible title when public artwork uses translated fragments. */
   nativeTitle?: string;
+  /** Optional short section label, visible only in the validated simple app look. */
+  simpleTitle?: ReactNode;
   description: ReactNode;
   leading?: ReactNode;
   image?: string;
@@ -81,6 +83,7 @@ export default function PageHeader({
   title,
   titleHighlight,
   nativeTitle,
+  simpleTitle,
   description,
   leading,
   image = PROJECTS_BACKDROP_IMAGE,
@@ -103,7 +106,8 @@ export default function PageHeader({
               <span className="text-[11px] font-bold uppercase tracking-widest text-white/80">{badge}</span>
             </div>
             <h1 data-page-header="title" className="mb-1.5 font-display text-xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
-              {nativeTitle ? <><span className={styles.nativeTitle} data-page-header="native-title">{nativeTitle}</span><span data-page-header="visual-title">{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</span></> : <>{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</>}
+              {simpleTitle && <span className={styles.simpleTitle} data-page-header="simple-title">{simpleTitle}</span>}
+              <span data-page-header="regular-title">{nativeTitle ? <><span className={styles.nativeTitle} data-page-header="native-title">{nativeTitle}</span><span data-page-header="visual-title">{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</span></> : <>{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</>}</span>
             </h1>
             <p data-page-header="description" className="max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">{description}</p>
           </div>

@@ -13578,6 +13578,7 @@
     "editProfile": "プロフィールを編集"
   },
   "Favorites": {
+    "subtitle": "あなた専用のお気に入りリスト。",
     "loadError": "保存した項目を読み込めませんでした。",
     "removeError": "項目を削除できませんでした。もう一度お試しください。",
     "filterType": "カテゴリで絞り込む",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "あなたの映画の世界のひとコマ。",
     "lifetime": "24時間表示され、その後も写真と動画は非公開で保存されます。",
     "newShot": "Shotを作成",
     "showShots": "Shotsを表示",

@@ -13578,6 +13578,7 @@
     "editProfile": "Modifier le profil"
   },
   "Favorites": {
+    "subtitle": "Ta liste personnelle de favoris.",
     "loadError": "Impossible de charger tes favoris.",
     "removeError": "Impossible de retirer cet élément. Réessaie.",
     "filterType": "Filtrer par rubrique",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "Des moments de ton univers du cinéma.",
     "lifetime": "Visible pendant 24 heures. Tes photos et vidéos restent ensuite conservées en privé.",
     "newShot": "Créer un Shot",
     "showShots": "Afficher les Shots",

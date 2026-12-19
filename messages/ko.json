@@ -13578,6 +13578,7 @@
     "editProfile": "프로필 수정"
   },
   "Favorites": {
+    "subtitle": "나만의 즐겨찾기 목록.",
     "loadError": "저장한 항목을 불러오지 못했습니다.",
     "removeError": "항목을 삭제하지 못했습니다. 다시 시도해 주세요.",
     "filterType": "분야별 필터",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "당신의 영화 세계 속 순간들.",
     "lifetime": "24시간 공개된 후에도 사진과 동영상은 비공개로 보관됩니다.",
     "newShot": "Shot 만들기",
     "showShots": "Shots 보기",

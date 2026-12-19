@@ -13578,6 +13578,7 @@
     "editProfile": "编辑个人资料"
   },
   "Favorites": {
+    "subtitle": "你的个人收藏清单。",
     "loadError": "无法加载收藏内容。",
     "removeError": "无法移除此项，请重试。",
     "filterType": "按类别筛选",
@@ -13915,6 +13916,7 @@
     }
   },
   "AppShots": {
+    "subtitle": "记录你的电影世界。",
     "lifetime": "公开显示24小时，之后照片和视频仍保存在你的私密空间。",
     "newShot": "创建Shot",
     "showShots": "显示Shots",
