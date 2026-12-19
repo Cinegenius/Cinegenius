@@ -1,3 +1,9 @@
+## Internationale News in der App · 19. Dezember 2026 · gemeinsamer Webstand veröffentlicht
+
+Die veröffentlichte Runtime `28ecedf6` / Deployment `dpl_Ha5mXqkMRfEotBacCem2J4YigG5p` ergänzt landesneutrale News in jeder gültigen Länderansicht, einschließlich Startseitenvorschau und Trefferzahl. Gemeinsame Website-/App-Länderfilter bieten dafür alle Länder an; regionale Meldungen und Veranstaltungen mit unbekanntem Ort werden nicht automatisch international eingeordnet. Daten, Moderation, native Originale und die ausgewählten App-Ansichten einschließlich korrigiertem Genie-Einstieg bleiben erhalten.
+
+APP hat die Übergabe anhand des unveränderten Releasebelegs, aller16 gebundenen Belegdateien, der App-Quellpfade und19 Kataloge unabhängig nachgelesen. Die25 vorhandenen Filter-Komponentenfälle decken auch die native Auswahl ab und sind Teil der WEB-Prüfungen, kein neuer APP-Gerätetest. WEB belegt84 Fachfälle, vollständige lokale/gehostete Bauten, acht Live-HTTP-Fälle und einen anonymen Länderwechsel im Browser. Kein zusätzlicher nativer Build oder Installationsschritt; echte Anmeldung und iPhone-/WKWebView-Bedienung bleiben separat. [Gemeinsamer Vertrag und Prüfgrenzen](test-reports/news-all-countries-2026-12-19.md). APP-Nachlese: `/srv/cinegenius/handoffs/20261219-news-all-countries/app-readback.safe.json`.
+
 ## Native42: ausgewählte App-Ansichten · 19. Dezember 2026 · veröffentlicht
 
 Abschließende Runtime `74ba5c66` / Deployment `dpl_5U9hiafKw6sJqnBWfNkE1yFvp3GN` seit 20:43:08.172 UTC veröffentlicht. Ausgewählte Start-, Smart- und Netzwerkansichten, Originalwortmarke und zentraler Smart-Kreis hinter der bestehenden exakten App-Capability. Der zusätzliche schwebende Genie-Einstieg ist ausschließlich dort entfernt; bestehender Chat, Entwürfe, Toolzugang, Website und ältere Apps bleiben erhalten. News und Native42-/Apple-Originale unverändert.
