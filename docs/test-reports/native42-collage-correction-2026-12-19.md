@@ -1,6 +1,6 @@
 # Native42: ausgewählte Start-/Smart-/Netzwerkansichten
 
-Stand: 19. Dezember 2026. Isoliert vorbereitet auf `a8e7e1bb3b96ca2f8def205b4ef583d303b9f1ec`. Nicht veröffentlicht; keine Apple-, Installations- oder Datenbankaktion. Die unabhängige Root-Sichtabnahme von R7 ist erfolgt; der vollständige Next-/TypeScript-Bau folgt auf dem fixierten Quellenstand.
+Stand: 19. Dezember 2026. Isoliert vorbereitet auf `a8e7e1bb3b96ca2f8def205b4ef583d303b9f1ec`. Nicht veröffentlicht; keine Apple-, Installations- oder Datenbankaktion. Die unabhängige Root-Sichtabnahme von R7 ist erfolgt. Vollständiger lokaler Next-/TypeScript-Bau auf Produktcommit `0956571054de8740c7f814b920b9d3831cfb94a8` bestanden: npm Exit0,303,888Sekunden,212/212Seiten und4216unveränderte gebundene Eingaben. Die nachfolgende Abschlussänderung enthält ausschließlich Dokumentation.
 
 ## Umfang und unveränderte Verträge
 
@@ -32,4 +32,14 @@ Frühe Fixturefehler (Methodenvergleich, zu früher DOM-Zugriff, fehlender Zeich
 
 ## Veröffentlichung
 
-Keine Veröffentlichungsfreigabe aus dieser Umsetzung ableiten. Aktuell gemeinsame Website nach separatem WEB-Auftrag: Runtime4f82569a, Deploymentdpl_LaVDScKa4V4djvEbzoQEY4Mtt9YJ. Bestehende intern bereitgestellte Native1.0(42) bleibt separat. Root hat die vier sichtbaren R5-Befunde anhand der R7-Vergleiche als behoben bestätigt. Diese Quell-/Sichtabnahme erteilt keine Veröffentlichung; der vollständige lokale Bau wird separat gebunden.
+Keine Veröffentlichungsfreigabe aus dieser Umsetzung ableiten. Aktuell gemeinsame Website nach separatem WEB-Auftrag: Runtime4f82569a, Deploymentdpl_LaVDScKa4V4djvEbzoQEY4Mtt9YJ. Bestehende intern bereitgestellte Native1.0(42) bleibt separat. Root hat die vier sichtbaren R5-Befunde anhand der R7-Vergleiche als behoben bestätigt. Diese Quell-/Sichtabnahme erteilt keine Veröffentlichung; der vollständige lokale Bau ist an den oben genannten Produktcommit gebunden.
+
+## Abschließende Gegenlese und Baubeleg
+
+`full-build.safe.json`, `build-verification.safe.json` und `build-inputs.safe.json` binden den vollständig erfolgreichen npm-/Next-/TypeScript-Prozess an4216 unveränderte Dateien. Der äußere Exec-Monitor meldete anschließend143; das wird getrennt vom belegten npm-Exit0 erhalten. Keine pauschale Aussage, auch der Monitor sei mit0 beendet. Der lokale Bau ohne Supabase-Konfiguration protokolliert den bekannten HomeRecommendations-Fallback und zwei supabaseAdmin-Konfigurationsmeldungen; damit ist kein echter Daten-/Anmeldeablauf geprüft. Keine zweite Veröffentlichung oder Kosten-/Umgebungsänderung.
+
+Die Root-Nachfrage zur Network-Aktivmarkierung wurde ohne Quelländerung abgegrenzt: aktuelle URL `/app/network`, ausschließlich Network mit aria-current=page, Lime-Label und finaler Indikatorindex4. Der frühere Screenshot entstand während der bestehenden Federanimation. `network-active.safe.json`, `network-active-r8.png` und `screens-final/comparison-network-settled-r8.png` zeigen den korrekten fertigen Zustand. Smart-Kreis bleibt wie vorgesehen sichtbar.
+
+Für Smart liegen zusätzlich zwei normale unfokussierte320/390px-Aufnahmen mit DOM-Messung vor: Header visibility=visible/display=flex/opacity1/transformnone, BODY fokussiert, alle fünf Aktionen sichtbar. `smart-header-320.safe.json`, `smart-header-390.safe.json` und `screens-final/smart-unfocused-*-r9.png`. Der angenommene fehlende Kopfbereich wurde nicht bestätigt; auch die erhaltenen R7-Bilder zeigen ihn. Keine source-fremde Korrektur oder wiederholte Gesamtbaumatrix.
+
+Finale Übergabe: `receipt.safe.json`, `source-manifest.safe.json`, `source.bundle` und `source.patch` im Belegordner. Quellen bereit, Veröffentlichung nicht erfolgt. Laufender täglicher Prüfagent bleibt aus; Native42-Originale und alle negativen Vorläufe erhalten.

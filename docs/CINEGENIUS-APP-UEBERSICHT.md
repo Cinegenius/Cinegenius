@@ -2,7 +2,7 @@
 
 Die ausgewählten Start-/Smart-/Netzwerkansichten sind hinter der bestehenden exakten Simple-App-Capability umgesetzt: vier Bereichseinstiege, echte gemeinsame Karte und Community-Reader, öffentliche Produktions-/Joblinks und bestehende News; Smart-Eingabe ohne automatische Anfrage. Exakte Originalwortmarke, Stern/Sprechblase und originaler Genie-Smartkreis; fünf Aktionen, einzelne Scrollfläche, Kontotrennung, Berechtigungen und19Sprachen erhalten. Website/ältere Apps und native Originale bleiben erhalten.
 
-185 gezielte Fälle, Sprach-/Lint-/Designprüfung und kontrollierte Browserabläufe bestanden; unabhängige Root-Sichtabnahme erfolgt, voller Next-/TypeScript-Bau noch ausstehend. Browserfixtures sind keine echte Anmeldung oder iPhone-/WKWebView-Abnahme. [Umfang, Nachweise und offene Grenzen](test-reports/native42-collage-correction-2026-12-19.md).
+185 gezielte Fälle, Sprach-/Lint-/Designprüfung und kontrollierte Browserabläufe bestanden; unabhängige Root-Sichtabnahme und voller Next-/TypeScript-Bau auf09565710 bestanden: npmExit0/303,888Sekunden,4216unveränderteEingaben. Lokaler Datenfallback und nachgelagerter Monitor143 separat dokumentiert. Browserfixtures sind keine echte Anmeldung oder iPhone-/WKWebView-Abnahme. [Umfang, Nachweise und offene Grenzen](test-reports/native42-collage-correction-2026-12-19.md).
 
 ## Native42 · intern in TestFlight verfügbar · 19. Dezember 2026
 
