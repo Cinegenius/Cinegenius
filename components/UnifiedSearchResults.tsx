@@ -1,5 +1,7 @@
 "use client";
 
+import NativeSimpleSmart from "@/components/app/NativeSimpleSmart";
+import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
 import NativeSmartLanding from "@/components/app/NativeSmartLanding";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useAuth } from "@clerk/nextjs";
@@ -33,10 +35,14 @@ export default function UnifiedSearchResults() {
   const common = useTranslations("common");
   const { userId, isLoaded } = useAuth();
   const nativeAppearance = useNativeAppAppearance();
+  const simpleApp = useNativeSimpleApp();
   const entryParams = useSearchParams();
   const accountScope = userId ?? "guest";
   const [deniedScope, setDeniedScope] = useState<string | null>(null);
   const denyAccess = useCallback(() => setDeniedScope(accountScope), [accountScope]);
+  if (simpleApp && !entryParams.has("plan") && !entryParams.get("q")?.trim() && !entryParams.has("context")) {
+    return <NativeSimpleSmart key={accountScope} ready={!!isLoaded} denied={deniedScope === accountScope} onRetry={() => setDeniedScope(null)} />;
+  }
   if (nativeAppearance && userId && !entryParams.has("plan") && !entryParams.get("q")?.trim() && !entryParams.has("context")) {
     return <NativeSmartLanding key={userId ?? "guest"} accountId={userId ?? null} loaded={isLoaded}
       allowed={!!isLoaded && deniedScope !== accountScope} onUnavailable={denyAccess} />;

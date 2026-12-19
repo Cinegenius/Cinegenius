@@ -16756,5 +16756,28 @@
     "matches": "Matching productions",
     "invalid": "Please select a valid project phase.",
     "all": "All phases"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Explore areas",
+    "locationsDescription": "Discover filming locations",
+    "crewDescription": "People for your team",
+    "marketplaceDescription": "Equipment & offers",
+    "companiesDescription": "Find service providers",
+    "homeEyebrow": "Your film world",
+    "homeTitle": "What are you looking for today?",
+    "homeIntro": "People, places and possibilities.",
+    "mapTitle": "On the map",
+    "communityTitle": "From the community",
+    "productionTitle": "For your production",
+    "projectsTitle": "Discover productions",
+    "projectsDescription": "Insights and public projects",
+    "jobsTitle": "Jobs & opportunities",
+    "jobsDescription": "Find new opportunities",
+    "smartIntro": "Find what your production needs.",
+    "smartExample": "A bright apartment for filming near me",
+    "chooseArea": "Or choose an area",
+    "fourAreas": "Four areas. One search.",
+    "networkIntro": "Jobs, organizations and learning.",
+    "favoritesHint": "Find your favorites at the top."
   }
 }

@@ -16756,5 +16756,28 @@
     "matches": "Odpovídající produkce",
     "invalid": "Vyberte platnou fázi projektu.",
     "all": "Všechny fáze"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Oblasti",
+    "locationsDescription": "Objevuj místa pro natáčení",
+    "crewDescription": "Lidé pro tvůj štáb",
+    "marketplaceDescription": "Technika a nabídky",
+    "companiesDescription": "Najdi poskytovatele služeb",
+    "homeEyebrow": "Tvůj filmový svět",
+    "homeTitle": "Co dnes hledáš?",
+    "homeIntro": "Lidé, místa a možnosti.",
+    "mapTitle": "Na mapě",
+    "communityTitle": "Z komunity",
+    "productionTitle": "Pro tvou produkci",
+    "projectsTitle": "Objevuj produkce",
+    "projectsDescription": "Pohled do zákulisí a veřejné projekty",
+    "jobsTitle": "Práce a výběrová řízení",
+    "jobsDescription": "Najdi nové příležitosti",
+    "smartIntro": "Najdi vše, co tvá produkce potřebuje.",
+    "smartExample": "Světlý byt pro natáčení v mém okolí",
+    "chooseArea": "Nebo vyber oblast",
+    "fourAreas": "Čtyři oblasti. Jedno hledání.",
+    "networkIntro": "Práce, organizace a vzdělávání.",
+    "favoritesHint": "Oblíbené najdeš nahoře."
   }
 }

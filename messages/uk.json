@@ -16756,5 +16756,28 @@
     "matches": "Відповідні проєкти",
     "invalid": "Виберіть дійсний етап проєкту.",
     "all": "Усі етапи"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Розділи",
+    "locationsDescription": "Відкривай місця для зйомок",
+    "crewDescription": "Люди для твоєї команди",
+    "marketplaceDescription": "Обладнання та пропозиції",
+    "companiesDescription": "Знайди постачальників послуг",
+    "homeEyebrow": "Твій світ кіно",
+    "homeTitle": "Що ти шукаєш сьогодні?",
+    "homeIntro": "Люди, місця та можливості.",
+    "mapTitle": "На мапі",
+    "communityTitle": "Від спільноти",
+    "productionTitle": "Для твого проєкту",
+    "projectsTitle": "Відкривай кінопроєкти",
+    "projectsDescription": "Залаштунки та публічні проєкти",
+    "jobsTitle": "Робота й оголошення",
+    "jobsDescription": "Знаходь нові можливості",
+    "smartIntro": "Знайди все необхідне для зйомок.",
+    "smartExample": "Світла квартира для зйомок поруч зі мною",
+    "chooseArea": "Або вибери розділ",
+    "fourAreas": "Чотири розділи. Один пошук.",
+    "networkIntro": "Робота, організації та навчання.",
+    "favoritesHint": "Обране знаходиться вгорі."
   }
 }

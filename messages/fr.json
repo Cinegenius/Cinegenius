@@ -16756,5 +16756,28 @@
     "matches": "Productions correspondantes",
     "invalid": "Veuillez sélectionner une phase de projet valide.",
     "all": "Toutes les phases"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Rubriques",
+    "locationsDescription": "Découvrir des lieux de tournage",
+    "crewDescription": "Des personnes pour ton équipe",
+    "marketplaceDescription": "Matériel et offres",
+    "companiesDescription": "Trouver des prestataires",
+    "homeEyebrow": "Ton univers cinéma",
+    "homeTitle": "Que cherches-tu aujourd’hui ?",
+    "homeIntro": "Des personnes, des lieux et des possibilités.",
+    "mapTitle": "Sur la carte",
+    "communityTitle": "La communauté",
+    "productionTitle": "Pour ta production",
+    "projectsTitle": "Découvrir des productions",
+    "projectsDescription": "Coulisses et projets publics",
+    "jobsTitle": "Emplois et appels à candidatures",
+    "jobsDescription": "Trouver de nouvelles possibilités",
+    "smartIntro": "Trouve ce dont ta production a besoin.",
+    "smartExample": "Un appartement lumineux pour tourner près de moi",
+    "chooseArea": "Ou choisis une rubrique",
+    "fourAreas": "Quatre rubriques. Une recherche.",
+    "networkIntro": "Emplois, organisations et formation.",
+    "favoritesHint": "Retrouve tes favoris en haut."
   }
 }

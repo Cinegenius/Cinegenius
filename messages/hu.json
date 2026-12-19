@@ -16756,5 +16756,28 @@
     "matches": "Megfelelő produkciók",
     "invalid": "Válassz érvényes projektfázist.",
     "all": "Minden fázis"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Területek",
+    "locationsDescription": "Fedezz fel forgatási helyszíneket",
+    "crewDescription": "Emberek a csapatodba",
+    "marketplaceDescription": "Felszerelés és ajánlatok",
+    "companiesDescription": "Keress szolgáltatókat",
+    "homeEyebrow": "A te filmes világod",
+    "homeTitle": "Mit keresel ma?",
+    "homeIntro": "Emberek, helyek és lehetőségek.",
+    "mapTitle": "A térképen",
+    "communityTitle": "A közösségtől",
+    "productionTitle": "A produkciódhoz",
+    "projectsTitle": "Fedezz fel produkciókat",
+    "projectsDescription": "Betekintések és nyilvános projektek",
+    "jobsTitle": "Állások és felhívások",
+    "jobsDescription": "Találj új lehetőségeket",
+    "smartIntro": "Találd meg, amire a produkciódnak szüksége van.",
+    "smartExample": "Világos lakás forgatáshoz a közelemben",
+    "chooseArea": "Vagy válassz egy területet",
+    "fourAreas": "Négy terület. Egy keresés.",
+    "networkIntro": "Állások, szervezetek és továbbképzés.",
+    "favoritesHint": "A kedvenceidet fent találod."
   }
 }

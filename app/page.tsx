@@ -1,6 +1,7 @@
 import HomeCommunityNote from "@/components/HomeCommunityNote";
 import HomeApps from '@/components/apps/HomeApps';
-import HomeMap from '@/components/HomeMap';
+import NativeHomePresentation from "@/components/app/NativeHomePresentation";
+import NativeHomePhotos from "@/components/app/NativeHomePhotos";
 import HomeDiscovery from '@/components/HomeDiscovery';
 import { companyLogoBackground } from "@/lib/company-logo-background";
 import { TranslatedText } from "@/components/ContentTranslation";
@@ -47,7 +48,7 @@ import HomeCardRail from "@/components/HomeCardRail";
 import { SiteBackdrop } from "@/components/PageHeader";
 import { taxonomyLabel } from "@/lib/departments";
 import { COMPANY_CATEGORIES } from "@/lib/companyCategories";
-import { HomePhotoDiscovery, type DiscoverPhoto } from "@/components/HomePhotoDiscovery";
+import { type DiscoverPhoto } from "@/components/HomePhotoDiscovery";
 import { getCommunityMedia } from "@/lib/community-media-server";
 import { getTranslations as getMetadataTranslations } from "next-intl/server";
 
@@ -279,7 +280,7 @@ async function HomePhotoRecommendations({ viewerId }: { viewerId: string | null 
     console.error("[homepage] Photo discovery unavailable");
     return null;
   }
-  return <HomePhotoDiscovery ratedPhotos={[]} newPhotos={newPhotos} />;
+  return <NativeHomePhotos photos={newPhotos} />;
 }
 
 export default async function HomePage() {
@@ -290,11 +291,9 @@ export default async function HomePage() {
   });
   const [{ userId }, t] = await Promise.all([auth(), getTranslations("home")]);
   const isLoggedIn = !!userId;
-  return <main className="home-page relative isolate min-h-screen">
-    <SiteBackdrop className="pointer-events-none fixed inset-0 z-[-1]" />
-    <section className="relative isolate pt-16">
-      <div className="site-container grid items-start gap-5 py-6 sm:py-8 lg:gap-9">
-        <div className="min-w-0">
+  return <NativeHomePresentation
+    backdrop={<SiteBackdrop className="pointer-events-none fixed inset-0 z-[-1]" />}
+    intro={<div className="min-w-0">
           <p className="mb-2 flex w-full flex-wrap items-center justify-between gap-1 text-xs font-semibold uppercase tracking-widest text-gold">
             {t("badgeHero").split(" · ").map((topic, index) => <Fragment key={topic}>
               {index > 0 && <span aria-hidden="true">·</span>}
@@ -305,18 +304,15 @@ export default async function HomePage() {
           <p className="mb-4 mt-3 max-w-xl text-sm leading-relaxed text-text-secondary">{t("homepageDescription")}</p>
           <p data-home-app-notice className="mb-4 flex items-center gap-2 text-sm text-gold"><Smartphone size={18} className="shrink-0" aria-hidden="true" /><span>{t("appComingSoon")}</span></p>
           <HeroSearch />
-        </div>
-        <HomeDiscovery />
-        <HomeCommunityNote />
-        <HomeMap />
-      </div>
-    </section>
-    <Suspense fallback={null}><HomeOrganizations /></Suspense>
-    <Suspense fallback={<div aria-hidden="true" className="site-container py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>
-    <Suspense fallback={null}><HomeApps /></Suspense>
-    <Suspense fallback={null}><HomePhotoRecommendations viewerId={userId} /></Suspense>
-    <Suspense fallback={null}><HomePartnersAndLocations dataPromise={dataPromise} /></Suspense>
-    <HomeCommunityBoard loggedIn={isLoggedIn} />
-    <section className="site-container py-5 sm:py-7" aria-labelledby="home-projects-title"><div className="home-section-divider home-section-divider--border flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-transparent pt-4"><h2 id="home-projects-title" className="flex items-center gap-2 text-sm font-medium text-text-muted"><Film size={15} aria-hidden="true" />{t("projectsTitle")}</h2><Link href="/projects/alle" className="inline-flex min-h-11 items-center gap-1 text-sm text-text-secondary hover:text-gold">{t("findProjectsLink")} <ArrowRight size={13} /></Link></div></section>
-  </main>;
+        </div>}
+    discovery={<HomeDiscovery />}
+    note={<HomeCommunityNote />}
+    news={<Suspense fallback={null}><HomeOrganizations /></Suspense>}
+    recommendations={<Suspense fallback={<div aria-hidden="true" className="site-container py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>}
+    apps={<Suspense fallback={null}><HomeApps /></Suspense>}
+    photos={<Suspense fallback={null}><HomePhotoRecommendations viewerId={userId} /></Suspense>}
+    partners={<Suspense fallback={null}><HomePartnersAndLocations dataPromise={dataPromise} /></Suspense>}
+    board={<HomeCommunityBoard loggedIn={isLoggedIn} />}
+    projects={<section className="site-container py-5 sm:py-7" aria-labelledby="home-projects-title"><div className="home-section-divider home-section-divider--border flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-transparent pt-4"><h2 id="home-projects-title" className="flex items-center gap-2 text-sm font-medium text-text-muted"><Film size={15} aria-hidden="true" />{t("projectsTitle")}</h2><Link href="/projects/alle" className="inline-flex min-h-11 items-center gap-1 text-sm text-text-secondary hover:text-gold">{t("findProjectsLink")} <ArrowRight size={13} /></Link></div></section>}
+  />;
 }

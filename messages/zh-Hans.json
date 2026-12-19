@@ -16756,5 +16756,28 @@
     "matches": "匹配的作品",
     "invalid": "请选择有效的项目阶段。",
     "all": "所有阶段"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "分类",
+    "locationsDescription": "发现拍摄场地",
+    "crewDescription": "寻找团队成员",
+    "marketplaceDescription": "设备与供应",
+    "companiesDescription": "寻找服务商",
+    "homeEyebrow": "你的电影世界",
+    "homeTitle": "今天你想找什么？",
+    "homeIntro": "人才、地点与机会。",
+    "mapTitle": "地图探索",
+    "communityTitle": "来自社区",
+    "productionTitle": "为你的制作",
+    "projectsTitle": "发现影视制作",
+    "projectsDescription": "幕后故事与公开项目",
+    "jobsTitle": "工作与招募",
+    "jobsDescription": "寻找新机会",
+    "smartIntro": "找到你的制作所需。",
+    "smartExample": "附近适合拍摄的明亮公寓",
+    "chooseArea": "或选择一个分类",
+    "fourAreas": "四个分类，一次搜索。",
+    "networkIntro": "工作、组织与进修。",
+    "favoritesHint": "收藏夹在页面顶部。"
   }
 }

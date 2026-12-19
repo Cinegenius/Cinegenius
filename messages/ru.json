@@ -16756,5 +16756,28 @@
     "matches": "Подходящие проекты",
     "invalid": "Выберите допустимый этап проекта.",
     "all": "Все этапы"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Разделы",
+    "locationsDescription": "Открывай места для съёмок",
+    "crewDescription": "Люди для твоей команды",
+    "marketplaceDescription": "Оборудование и предложения",
+    "companiesDescription": "Найди поставщиков услуг",
+    "homeEyebrow": "Твой мир кино",
+    "homeTitle": "Что ты ищешь сегодня?",
+    "homeIntro": "Люди, места и возможности.",
+    "mapTitle": "На карте",
+    "communityTitle": "От сообщества",
+    "productionTitle": "Для твоего проекта",
+    "projectsTitle": "Открывай кинопроекты",
+    "projectsDescription": "Закулисье и открытые проекты",
+    "jobsTitle": "Работа и объявления",
+    "jobsDescription": "Находи новые возможности",
+    "smartIntro": "Найди всё необходимое для съёмок.",
+    "smartExample": "Светлая квартира для съёмок рядом со мной",
+    "chooseArea": "Или выбери раздел",
+    "fourAreas": "Четыре раздела. Один поиск.",
+    "networkIntro": "Работа, организации и обучение.",
+    "favoritesHint": "Избранное находится вверху."
   }
 }
