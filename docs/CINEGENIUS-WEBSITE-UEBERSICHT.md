@@ -1,3 +1,9 @@
+## Neue Profilbilder und tägliche Nachproduktion · 19. Dezember 2026 · veröffentlicht
+
+Runtime `5c8ed288` / Deployment `dpl_FufN8MSgRYr6KUuPaBYtXHaBBoXZ` seit 22:09:38 UTC. Zwölf gezeichnete Avatare einschließlich Nacht-Comic und zwölf Cover mit Landschaften, Städten, Architektur und abstrakter Kunst. 44 freie Altbilder einschließlich Saisonmotiven aus der Neuauswahl genommen, 61 Vergaben und 68 Auswahleinträge unverändert. Gemeinsamer Bestand für Website und App. Die automatische Nachproduktion läuft täglich um 03:15 UTC. Beim Speichern wird der Bedarf vorgemerkt. Kein Schemawechsel, keine native Installation.
+
+154 Fachfälle, 22 Designprüfungen, vollständiger lokaler und gehosteter Bau, 56 HTTP-Prüfungen und zwei isolierte Browserbreiten mit allen Livebildern bestanden. Zeitplan beim Anbieter und Bestandswechsel unabhängig geprüft. Der nächste Tageslauf, eine echte Anmeldung und physische Geräte bleiben offen. [Prüfbericht](test-reports/filmcrew-profile-art-2026-12-19.md). Beleg unter `/srv/cinegenius/handoffs/20261219-filmcrew-art/production/receipt.safe.json`.
+
 ## Mobile Startseitenkarte und Newsfilter · 19. Dezember 2026 · veröffentlicht
 
 Seit 21:25:56,703 UTC ist `fbb2b968` über `dpl_4U4fQboHLDh1UP3VCmgRNmWZyW6V` live. Die mobile Kartenvorschau ist 256 Pixel hoch. Themen filtern direkt auf der Startseite. Der Länderfilter zeigt Länder mit passenden eigenen Beiträgen. Dies ersetzt die bisherige vollständige Länderliste. Neutrale Beiträge bleiben weltweit sichtbar.
