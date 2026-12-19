@@ -1,3 +1,7 @@
+## Website-Newsfilter · 19. Dezember 2026 · Website veröffentlicht
+
+Gemeinsame Website als Runtime `d849bf42` veröffentlicht und mit zehn HTTP-Fällen sowie acht lokalen Chromium-Livekonfigurationen/zwölf Videoabläufen geprüft. Native Newsdarstellung und Schnellfilter bleiben erhalten; keine APP42-Übernahme, native Installation oder physische Geräteabnahme. Vor späterem APP42-Release muss dessen isolierter Stand auf diesem neueren Hauptstand geprüft integriert werden. [Website-Abschluss](test-reports/news-clarity-2026-12-19.md).
+
 ## Öffentliche Projektphasen und Website-News · 19. Dezember 2026
 
 Auf Markus’ Bestätigung sind 102 fehlende Phasen bestehender öffentlicher Produktionen auf fertiggestellt ergänzt; 20 bereits veröffentlichte Einträge und alle übrigen Projektfelder, Credits und Entwürfe erhalten. Gemeinsame Datenkorrektur öffentlich nachgelesen; keine Änderung privater Work-Projekte oder native Geräteabnahme. [Bestandskorrektur](test-reports/project-completion-2026-12-19.md).
