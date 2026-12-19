@@ -2,6 +2,10 @@
 
 Stand: 19. Dezember 2026. Markus beauftragt die Übernahme rechtlich nutzbarer Filmplakate bzw. Bilder für vorhandene Produktionen.
 
+## Aktuelle Korrektur
+
+Markus hat das Kalev-Setfoto als unpassendes Titelbild zurückgewiesen. Unsere Cover- und Galerieergänzung wurde am 19. Dezember 2026 um 11:08:47 UTC über denselben auditierten Projektweg zurückgenommen und der vorherige Medienfreigabestand wiederhergestellt. Alle 121 anderen Projekte sowie Filmdaten, Creator und Crew-Credit unverändert. Beide .co-Seiten liefern das Setfoto nicht mehr aus. Kein neues offizielles Filmplakat ist hinzugekommen. Die responsive Darstellung bleibt veröffentlicht. `cover-correction.safe.json` und `cover-correction-http.safe.json` im Belegordner dokumentieren die Korrektur; der folgende ursprüngliche Ablauf bleibt als Historie erhalten.
+
 ## Ergebnis
 
 122 vorhandene Produktionen inventarisiert. 119 ohne gespeichertes Poster, drei Altbilder ohne dokumentierte Medienfreigabe. Keine vorhandenen Bilder gelöscht oder öffentlich freigeschaltet. 117 unterschiedliche Titel auf Wikimedia Commons gesucht, zusätzlich 22 alternative/originale Titel und ausgewählte offizielle Pressebedingungen geprüft. Keine Behauptung einer vollständigen weltweiten Rechteklärung.

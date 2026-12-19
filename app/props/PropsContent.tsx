@@ -83,10 +83,10 @@ function PropCard({ p, list, ratingSpace, ratingData, myRating, onRate, canRate,
           : <div className="flex h-full items-center justify-center text-text-muted"><Package size={24} aria-hidden="true" /></div>}
       </div>
       <div className="directory-entry-body bg-bg-secondary">
-        <span className="line-clamp-1 text-xs font-medium text-gold">{market(p.rentalType === "kauf" ? "sale" : p.rentalType === "beides" ? "both" : p.rentalType === "dienstleistung" ? "service" : "rent")}</span>
+        <span className="text-xs font-medium text-gold">{market(p.rentalType === "kauf" ? "sale" : p.rentalType === "beides" ? "both" : p.rentalType === "dienstleistung" ? "service" : "rent")}</span>
         <h3 className="directory-entry-title" title={p.title}>{p.catalog_source === "company_catalog" ? p.title : <TranslatedText kind="listing" id={p.id} field="title">{p.title}</TranslatedText>}</h3>
         <p className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={p.location || p.vendor}>{p.location || p.vendor}</span></p>
-        {p.provider_kind === "company" && <p className="truncate text-xs text-text-muted" title={p.vendor}>{p.vendor}</p>}
+        {p.provider_kind === "company" && <p className="line-clamp-2 break-words text-xs text-text-muted" title={p.vendor}>{p.vendor}</p>}
         <p className="directory-entry-price font-bold">{listingPriceLabel(p.dailyRate, { ...p.meta, rental_type: p.rentalType }, "/Tag", locale, market)}</p>
       </div>
     </Link>

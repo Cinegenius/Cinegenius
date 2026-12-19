@@ -1446,7 +1446,13 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
   .directory-category-section .directory-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Offer tiles: one preview row, complete photos and equal information areas. */
+/* Offer tiles: proportional photos and content-sized information areas.
+   Fixed body heights let flexbox squeeze titles through the middle of a line. */
+.directory-offer-cards .directory-entry-photo { height: auto; aspect-ratio: 4 / 3; }
+.directory-offer-cards .directory-entry-body > * { flex-shrink: 0; }
+.directory-offer-cards .directory-entry-title { min-height: 0; -webkit-line-clamp: 3; }
+.directory-offer-cards .directory-entry-place { margin-top: 0; }
+.directory-offer-cards .directory-entry-price { margin-top: auto; }
 @media (min-width: 768px) and (max-width: 999px) {
   .directory-offer-sections .directory-offer-cards > :nth-child(n+4) { display: none; }
 }
@@ -1455,12 +1461,10 @@ dialog[data-messaging-dialog][data-constrained-viewport] > footer { padding:8px 
   .directory-offer-sections .directory-category-heading { margin-bottom: 8px; }
   .directory-offer-sections .directory-category-heading h2 { font-size: 22px; }
   .directory-offer-cards { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px; }
-  .directory-offer-cards .directory-entry-photo { height: 146px; aspect-ratio: auto; }
-  .directory-offer-cards .directory-entry-body { flex: none; height: 114px; padding: 10px 12px; gap: 4px; }
+  .directory-offer-cards .directory-entry-body { padding: 10px 12px; gap: 4px; }
   .directory-offer-cards .directory-entry-title { font-size: 13px; line-height: 1.35; min-height: 0; -webkit-line-clamp: 3; }
   .directory-offer-cards .directory-entry-place,
   .directory-offer-cards .directory-entry-price { font-size: 11px; line-height: 1.4; }
-  .directory-offer-cards .directory-entry-price { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .directory-offer-cards .directory-entry-ratings { display: block; flex-shrink: 0; }
   .directory-offer-cards .directory-entry-ratings-summary { height: 34px; }
   .directory-offer-cards .directory-entry-ratings-actions { height: 122px; }
