@@ -2,6 +2,14 @@
 
 final result: passed
 
+## Integrierte Live-Nachprüfung und enger Folgefix
+
+Der frühere Komponenten-PASS umfasste den globalen Genie-Owner nicht. Root fand auf der tatsächlichen Runtime84dde29f einen zusätzlichen schwebenden Genieknopf auf Home/Smart/Netzwerk: realer P2, Negativbilder und erster Release erhalten. Der enge Folgefix74ba5c66 erweitert nur die bestehende Launcherbedingung unter exakter Simple-App-Capability; Chatowner, Toolmodus und ältere Ansichten bleiben bestehen.
+
+Tatsächlicher Globalowner mit AppChrome/Header/Dock vor/nach geprüft, einschließlich erhaltenem offenen Chat/Testentwurf. Finale Live390px-Bilder auf dpl_5U9hiafKw6sJqnBWfNkE1yFvp3GN selbst geöffnet: Home mit geladener Basiskarte und echten Fotos, Smart mit leerem Eingabewert, Netzwerk mit abgeschlossenem Aktivindikator; fünf Kopfaktionen und zentraler originaler Smartknopf sichtbar, kein zusätzlicher Floatingknopf. Wortmarke, Inhalte, Schrift und Layout des freigegebenen Standes erhalten. Aktuelle Bilder/Hashes unter floating-genie-followup/production/root-live-images.safe.json im bisherigen Belegordner. Normale Website und älterer App-Reader behalten den Einstieg.
+
+Keine verbleibende Doppelbedienung in diesem geprüften Umfang. Browseremulation mit unveränderten Native42-Skripten ist keine physische iPhone-/Anmeldeabnahme. Automatische Übersetzungs-POSTs wurden im Lesetest gezielt blockiert; daraus entstehende Konsolenmeldungen sind als Prüfereffekt erhalten. Historische Vergleichsprüfungen nachfolgend unverändert.
+
 Geltungsbereich: tatsächlich gerenderte Home-/Smart-/Netzwerk-Komponenten in Chromium mit unveränderten Native42-Skripten. Keine Gesamt-App-, echte Anmelde-, Simulator- oder iPhone-Abnahme. Root hat die vier konkreten R5-P2 anhand der R7-Vergleiche zusätzlich selbst als sichtbar behoben bestätigt; der vollständige lokale Next-/TypeScript-Bau ist anschließend auf09565710 bestanden (Prüfgrenzen im Bericht).
 
 Vergleich: die exakt ausgewählten 06-start-approved,03-smart-approved,07-network-approved, jeweils780×1688, auf390×844 normiert. Referenz und aktuelle Umsetzung wurden nebeneinander geöffnet: `comparison-home-r7.png`, `comparison-smart-r7.png`, `comparison-network-r7.png` im Belegordner `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-correction-r1/`. Zusätzliche tatsächliche320px-/RTL-Geometrie geprüft; deutsche320px-Aufnahme angesehen.

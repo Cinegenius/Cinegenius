@@ -1,4 +1,14 @@
-## Native42-Kollagenkorrektur · 19. Dezember 2026 · isoliert vorbereitet, nicht veröffentlicht
+## Native42: ausgewählte App-Ansichten · 19. Dezember 2026 · veröffentlicht
+
+Abschließende Runtime `74ba5c66` / Deployment `dpl_5U9hiafKw6sJqnBWfNkE1yFvp3GN` seit 20:43:08.172 UTC veröffentlicht. Ausgewählte Start-, Smart- und Netzwerkansichten, Originalwortmarke und zentraler Smart-Kreis hinter der bestehenden exakten App-Capability. Der zusätzliche schwebende Genie-Einstieg ist ausschließlich dort entfernt; bestehender Chat, Entwürfe, Toolzugang, Website und ältere Apps bleiben erhalten. News und Native42-/Apple-Originale unverändert.
+
+Root fand im ersten echten Livebild von `84dde29f` den doppelten Genie-Knopf, den das frühere Komponentenfixture nicht enthielt. Erster Release und Negativbilder bleiben erhalten; enger Folgefix mit tatsächlichem globalem Genie, Header und Dock geprüft. 75 unterschiedliche Folgefälle, gezieltes ESLint und Browser-Gegenprobe einschließlich erhaltenem offenen Chat/Entwurf bestanden. Vollständiger lokaler Next-/TypeScript-Bau Exit0/173.499s; regulärer vollständiger gehosteter Bau Exit0/129.758s, 4217 unveränderte Eingaben und44 unveränderte Umgebungsmetadaten.
+
+16 lesende HTTP-Fälle und vier Live-Chromium-Konfigurationen (neue App390/320px, Website390px, älterer App-Reader390px) bestanden. Home/Smart/Netzwerk mit tatsächlichen öffentlichen Inhalten, geladener Karte, Kopf/Dock und ohne doppelten Einstieg angesehen. 4 automatische Übersetzungs-POSTs wurden vom Nur-Lese-Prüfer abgefangen und erzeugten entsprechend gekennzeichnete Konsolenmeldungen; keine unerwarteten Browserfehler, keine bezahlte Übersetzungsabnahme. Kurzes Runtimefenster ohne Fehler ist kein Dauerbeweis. Echte Anmeldung, WKWebView/iPhone und physischer Kontostart bleiben offen; .de nur Provider-Metadatum. Keine Datenbank-/Rechte-/Flagänderung, Kundenmail oder neue native Installation. Täglicher Prüfagent bleibt aus.
+
+[Vertrag, Vorläufe und Prüfgrenzen](test-reports/native42-collage-correction-2026-12-19.md). Beleg: `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-correction-r1/floating-genie-followup/production/receipt.safe.json`.
+
+## Historischer Vorbereitungsstand der Native42-Kollagenkorrektur · 19. Dezember 2026
 
 Die ausgewählten Start-/Smart-/Netzwerkansichten sind hinter der bestehenden exakten Simple-App-Capability umgesetzt: vier Bereichseinstiege, echte gemeinsame Karte und Community-Reader, öffentliche Produktions-/Joblinks und bestehende News; Smart-Eingabe ohne automatische Anfrage. Exakte Originalwortmarke, Stern/Sprechblase und originaler Genie-Smartkreis; fünf Aktionen, einzelne Scrollfläche, Kontotrennung, Berechtigungen und19Sprachen erhalten. Website/ältere Apps und native Originale bleiben erhalten.
 
