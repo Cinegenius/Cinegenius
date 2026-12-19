@@ -1,3 +1,9 @@
+## Allgemeine News in allen Ländern · 19. Dezember 2026 · vorbereitet
+
+Neutrale Beiträge der Art News ergänzen jetzt jeden Länderfeed, einschließlich Startseitenvorschauen, Bildern, Themen, Trefferzahl und Pagination. Regionale Beiträge und Veranstaltungen bleiben ihrem Land zugeordnet; keine gespeicherten Inhalte geändert. Die gemeinsame Website-/App-Länderwahl bietet bei neutralen News alle Länder an. Markus’ Ergänzung zum zuvor freigegebenen News-Liveauftrag.
+
+84 unterschiedliche Fachfälle und unabhängige Technik-Gegenprüfung bestanden. Vollständiger integrierter Next-/TypeScript-Bau Exit0/238,460s,4217 Eingaben unverändert; zwei tatsächliche lokale Chromium-Abläufe bei320/1280px bestanden. Bekannte lokaleClerk400 getrennt, echteAnmeldung/Safari/iPhone separat. APP74ba und docsada4 erhalten, ausschließlich10NewsSource/Testpfade abweichend. PostHog ohneerror_tracking:read,täglicherAgent aus. Noch kein Livegang dieses Pakets. [Umfang und Prüfgrenzen](test-reports/news-all-countries-2026-12-19.md).
+
 ## News – Aus der Filmwelt · 19. Dezember 2026 · veröffentlicht
 
 Nach Markus’ Collagefreigabe und direktem „stell dann auch live“ als Runtime `4f82569a` / Deployment `dpl_LaVDScKa4V4djvEbzoQEY4Mtt9YJ` seit19:56:02.309UTC veröffentlicht. Startseite und News-Hauptseite mit rotem NEWS, „Aus der Filmwelt“, deutlichem Alle-News-Button, kurzen aktuellen Meldungen, begrenzten Themenvorschauen und vorhandenen Organisationslogos. Alle24Seitenergebnisse/Filter/Pagination erhalten; keine großen Symbolplatzhalter. Natürliche Bilder und direkte Inlinevideos erhalten, Text öffnet Artikel.

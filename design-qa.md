@@ -1,3 +1,9 @@
+# Design QA · News-Länderwahl · 19. Dezember 2026
+
+final result: passed
+
+Enger Umfang: vorhandene Länderwahl mit zusätzlichen tatsächlich nutzbaren Ländern bei neutralen News. Gestaltung, Artikelkarten, Bilder, Logos und App-Präsentation unverändert. Zwei echte lokale Next-/Chromium-Abläufe bei320px Deutsch und1280px Englisch bestätigen Länderwechsel, vorhandene Technikmeldungen, Zurück, Startseitenauswahl und fehlenden horizontalen Überlauf. Mobile Aufnahme angesehen. 22 Designfälle,84Fachfälle,19Kataloge und voller Next-/TypeScript-Bau bestanden. Keine physischeGeräte-/Anmeldeabnahme; bekannte lokaleClerk400 separat. [Prüfbericht](docs/test-reports/news-all-countries-2026-12-19.md).
+
 # Design QA · Native42-Kollagenkorrektur · 19. Dezember 2026
 
 final result: passed

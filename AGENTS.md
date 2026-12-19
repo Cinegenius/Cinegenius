@@ -1,3 +1,9 @@
+## Allgemeine News in allen Ländern · 19. Dezember 2026 · vorbereitet
+
+Neutrale Beiträge der Art News ergänzen jetzt jeden Länderfeed, einschließlich Startseitenvorschauen, Bildern, Themen, Trefferzahl und Pagination. Regionale Beiträge und Veranstaltungen bleiben ihrem Land zugeordnet; keine gespeicherten Inhalte geändert. Die gemeinsame Website-/App-Länderwahl bietet bei neutralen News alle Länder an. Markus’ Ergänzung zum zuvor freigegebenen News-Liveauftrag.
+
+84 unterschiedliche Fachfälle und unabhängige Technik-Gegenprüfung bestanden. Vollständiger integrierter Next-/TypeScript-Bau Exit0/238,460s,4217 Eingaben unverändert; zwei tatsächliche lokale Chromium-Abläufe bei320/1280px bestanden. Bekannte lokaleClerk400 getrennt, echteAnmeldung/Safari/iPhone separat. APP74ba und docsada4 erhalten, ausschließlich10NewsSource/Testpfade abweichend. PostHog ohneerror_tracking:read,täglicherAgent aus. Noch kein Livegang dieses Pakets. [Umfang und Prüfgrenzen](docs/test-reports/news-all-countries-2026-12-19.md).
+
 ## Native42: ausgewählte App-Ansichten · 19. Dezember 2026 · veröffentlicht
 
 Abschließende Runtime `74ba5c66` / Deployment `dpl_5U9hiafKw6sJqnBWfNkE1yFvp3GN` seit 20:43:08.172 UTC veröffentlicht. Ausgewählte Start-, Smart- und Netzwerkansichten, Originalwortmarke und zentraler Smart-Kreis hinter der bestehenden exakten App-Capability. Der zusätzliche schwebende Genie-Einstieg ist ausschließlich dort entfernt; bestehender Chat, Entwürfe, Toolzugang, Website und ältere Apps bleiben erhalten. News und Native42-/Apple-Originale unverändert.
