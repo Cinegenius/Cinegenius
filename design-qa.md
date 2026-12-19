@@ -8,7 +8,7 @@ Vier korrigierte Vorherkonfigurationen und fünf Nachherkonfigurationen mit ausd
 
 Erster Fixturelauf hatte durch bestehende Titelsortierung unbeabsichtigt ein echtes Poster vorn; er belegte nur Folge-Fallbacks. Korrigierte Testdaten plus eingefrorenes altes CSS reproduzieren den ersten Fallback vor Änderung (390:346×176px/320:288×146,48px, Spalte). Erster direkter Node-Testaufruf scheiterte vor Suitebeginn am ausgelassenen vorhandenen Aliasloader; korrektes Repositorykommando danach25/25. Beide Grenzen erhalten, kein Produkt-/Testquellenumbau.
 
-Belege: `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-look-r2/no-poster-followup/`. Vollständiger lokaler Next-/TypeScript-Bau auf `e6a219b7` Exit0/147,030s; alle4223 Eingaben unverändert. Bekannte fehlende lokale Supabase-Einstellungen separat im Log; kein Datenbank-/Anmeldenachweis. Tatsächliche Liveprüfung wird separat dokumentiert.
+Belege: `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-look-r2/no-poster-followup/`. Vollständiger lokaler Next-/TypeScript-Bau auf `e6a219b7` Exit0/147,030s; alle4223 Eingaben unverändert. Bekannte fehlende lokale Supabase-Einstellungen separat im Log; kein Datenbank-/Anmeldenachweis. Folgerelease d3eace9b/dpl_CmpiVteMkc6PrWsjeJyg5DdiX2F3 vollständig gebaut Exit0/131,677s und live geprüft: vier echte Vorher-/Nachherkonfigurationen, alle24Projektidentitäten und Angaben erhalten, erste Karte157,39px, Website/Legacy unverändert. Alle4Livepaare tatsächlich geöffnet; keine Browserfehler. Details: `docs/test-reports/native42-no-poster-2026-12-19.md`.
 
 # Design QA · Ausgewählter App-Look live · 19. Dezember 2026
 

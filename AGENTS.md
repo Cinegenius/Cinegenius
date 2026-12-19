@@ -1,3 +1,9 @@
+## App-Produktionen ohne Poster · 19. Dezember 2026 · veröffentlicht
+
+Runtime `d3eace9b` / Deployment `dpl_CmpiVteMkc6PrWsjeJyg5DdiX2F3` seit22:02:33,151UTC. Enger CSS-Fix für den nach6857 gefundenen echten P2: fehlende Poster jetzt52×60-Symbol/Monogramm neben vollständigen Angaben, erstes Heroformat nur mit Poster. Native42, Daten, Leser, Sortierung, Sprachen, Website und Legacy unverändert.
+
+22Design-/25bestehendeFachfälle, vier synthetische Vorher-/fünf Nachherkonfigurationen inklArabisch320 sowie volle lokale/gehostete Bauten Exit0/147,030s und131,677s bestanden.4223Eingaben/44Env unverändert. Vier tatsächliche Livekonfigurationen vorher/nachher plus6HTTP-Fälle bestanden: alle24Projekte unverändert, „Die hellen Tage“ kompakt, Poster-Kontrolle ausdrücklich synthetisch. Alle4Livepaare selbstgeprüft;0Browserfehler/Schreibaufrufe. KurzesRuntimefenster0Fehler,keine Dauerbehauptung. Alte6857Belege/negativeAufnahmen und anfänglicheFixture-/Loadergrenzen erhalten. EchteAnmeldung/iPhone/WebKit separat; keineApple-/Datenbankaktion. [Umfang und Belege](docs/test-reports/native42-no-poster-2026-12-19.md).
+
 ## Ausgewählter App-Look · 19. Dezember 2026 · veröffentlicht
 
 Runtime `6857bee1` / Deployment `dpl_744nH55Mr61y8x7RFJg2QEitoQ6c` seit 21:42:49,005 UTC veröffentlicht. Sieben bestätigte App-Ansichten mit matten dunklen Flächen, Arial, zentralem Smart-Kreis, zweispaltigen Shots und kompakten vollständigen News-/Produktionsfiltern ausschließlich hinter der bestehenden genauen Simple-Capability. Aktuelle WEB-Karten-/Themen-/Länderänderungen erhalten. Native42/IPA/Apple, Daten, Rechte und Einstellungen unverändert.
