@@ -16728,5 +16728,17 @@
     "technology": "Tecnología",
     "latest": "Más noticias",
     "previewCrop": "Vista previa: imagen recortada"
+  },
+  "JobExpiry": {
+    "label": "En línea hasta",
+    "help": "Obligatorio. El anuncio se oculta al finalizar este día y permanece en tu cuenta. Puedes guardar una nueva fecha aquí; las ampliaciones se revisan de nuevo.",
+    "zone": "Zona horaria: {zone}.",
+    "required": "Selecciona una fecha de vencimiento.",
+    "invalid": "Revisa la fecha y la zona horaria.",
+    "past": "La fecha debe ser hoy o una fecha futura.",
+    "until": "En línea hasta el {date}",
+    "expired": "Ya no es público después del {date}.",
+    "legacy": "Sin fecha de vencimiento. Añade una en la próxima edición.",
+    "renew": "Ampliar"
   }
 }

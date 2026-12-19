@@ -596,7 +596,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
       </div>}
     </aside>}
     <Activity mode={noticesOnly ? "visible" : "hidden"}><InboxNotices /></Activity>
-    <Activity mode={friendsOnly && !showChat ? "visible" : "hidden"}><InboxFriends key={user?.id ?? "signed-out"} searchValue={nativeAppearance ? contactQuery : undefined} hideSearch={nativeAppearance} hideTabs={nativeAppearance} /></Activity>
+    <Activity mode={friendsOnly && !showChat ? "visible" : "hidden"}><InboxFriends key={user?.id ?? "signed-out"} searchValue={nativeAppearance ? contactQuery : undefined} hideSearch={nativeAppearance} hideTabs /></Activity>
     {!noticesOnly && (!friendsOnly || showChat) && <section aria-label={t("conversation")} className={`${showChat?"flex":"hidden sm:flex"} relative min-h-0 min-w-0 flex-1 flex-col bg-bg-primary`}>
       {showChat?<>
         <header className="flex min-w-0 shrink-0 items-center gap-2 border-b border-border px-3 py-2">

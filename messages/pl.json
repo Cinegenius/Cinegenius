@@ -16728,5 +16728,17 @@
     "technology": "Technologia",
     "latest": "Więcej wiadomości",
     "previewCrop": "Podgląd: wykadrowany obraz"
+  },
+  "JobExpiry": {
+    "label": "Widoczne do",
+    "help": "Wymagane. Ogłoszenie zostanie ukryte na koniec tego dnia i pozostanie na Twoim koncie. Tutaj możesz zapisać nową datę; przedłużenia są ponownie weryfikowane.",
+    "zone": "Strefa czasowa: {zone}.",
+    "required": "Wybierz datę wygaśnięcia.",
+    "invalid": "Sprawdź datę i strefę czasową.",
+    "past": "Data musi przypadać dziś lub w przyszłości.",
+    "until": "Widoczne do {date}",
+    "expired": "Po {date} nie jest już publiczne.",
+    "legacy": "Brak daty wygaśnięcia. Dodaj ją przy następnej edycji.",
+    "renew": "Przedłuż"
   }
 }

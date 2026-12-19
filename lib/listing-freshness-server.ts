@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { clerkClient } from "@clerk/nextjs/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/lib/db";
+import { jobExpiry } from "@/lib/job-expiry";
 import { appLocale, DEFAULT_EMAIL_LOCALE, isAppLocale, type AppLocale } from "@/lib/i18n/locales";
 import { listingDetailPath } from "@/lib/listing-routes";
 import { listingFreshnessSchedulerEnabled } from "@/lib/listing-freshness-cron-auth";
@@ -56,14 +57,15 @@ export async function getListingFreshness(id: string, userId: string) {
   const state = object(result.state);
   const published = listing.published === true;
   const approved = listing.moderation_status === "approved" || listing.moderation_status === "owner_published";
+  const expiry = listing.type === "job" ? jobExpiry(listing.job_expiry) : null;
   return {
     listing: {
-      id: listing.id, title: typeof listing.title === "string" ? listing.title : "", type: listing.type, published,
+      id: listing.id, title: typeof listing.title === "string" ? listing.title : "", type: listing.type, published, jobExpiry: expiry,
       href: listingDetailPath(listing.type, listing.id, typeof listing.company_slug === "string" ? listing.company_slug : null)
         ?? `/dashboard?tab=listings&editListing=${encodeURIComponent(listing.id)}`,
     },
     state,
-    canRenew: state !== null && result.canRenew === true && published && approved,
+    canRenew: !expiry && state !== null && result.canRenew === true && published && approved,
     canEnd: state !== null && result.canEnd === true,
   };
 }

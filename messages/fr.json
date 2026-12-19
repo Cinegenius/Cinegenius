@@ -16728,5 +16728,17 @@
     "technology": "Technologie",
     "latest": "Autres actualités",
     "previewCrop": "Aperçu : image recadrée"
+  },
+  "JobExpiry": {
+    "label": "En ligne jusqu’au",
+    "help": "Obligatoire. L’annonce est masquée à la fin de cette journée et reste dans votre compte. Vous pouvez enregistrer une nouvelle date ici ; les prolongations sont à nouveau vérifiées.",
+    "zone": "Fuseau horaire : {zone}.",
+    "required": "Veuillez choisir une date d’expiration.",
+    "invalid": "Veuillez vérifier la date et le fuseau horaire.",
+    "past": "La date d’expiration doit être aujourd’hui ou ultérieure.",
+    "until": "En ligne jusqu’au {date}",
+    "expired": "L’annonce n’est plus publique après le {date}.",
+    "legacy": "Aucune date d’expiration. Veuillez en ajouter une lors de la prochaine modification.",
+    "renew": "Prolonger"
   }
 }

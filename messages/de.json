@@ -16728,5 +16728,17 @@
     "technology": "Technik",
     "latest": "Weitere Meldungen",
     "previewCrop": "Vorschau: Bildausschnitt"
+  },
+  "JobExpiry": {
+    "label": "Online bis",
+    "help": "Pflichtfeld. Die Anzeige wird am Ende dieses Tages ausgeblendet und bleibt in deinem Konto erhalten. Ein neues Datum kannst du hier speichern; Verlängerungen werden erneut geprüft.",
+    "zone": "Zeitzone: {zone}.",
+    "required": "Bitte wähle ein Ablaufdatum.",
+    "invalid": "Bitte prüfe Datum und Zeitzone.",
+    "past": "Das Ablaufdatum muss heute oder in der Zukunft liegen.",
+    "until": "Online bis {date}",
+    "expired": "Seit Ablauf des {date} nicht mehr öffentlich sichtbar.",
+    "legacy": "Noch kein Ablaufdatum. Bitte beim nächsten Bearbeiten ergänzen.",
+    "renew": "Verlängern"
   }
 }

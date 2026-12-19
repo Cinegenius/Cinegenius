@@ -16728,5 +16728,17 @@
     "technology": "Technologie",
     "latest": "Další zprávy",
     "previewCrop": "Náhled: výřez obrázku"
+  },
+  "JobExpiry": {
+    "label": "Zveřejněno do",
+    "help": "Povinné. Inzerát se na konci tohoto dne skryje a zůstane ve vašem účtu. Zde můžete uložit nové datum; prodloužení podléhá nové kontrole.",
+    "zone": "Časové pásmo: {zone}.",
+    "required": "Vyberte datum ukončení.",
+    "invalid": "Zkontrolujte datum a časové pásmo.",
+    "past": "Datum musí být dnešní nebo budoucí.",
+    "until": "Zveřejněno do {date}",
+    "expired": "Po {date} již není veřejné.",
+    "legacy": "Zatím bez data ukončení. Doplňte ho při příští úpravě.",
+    "renew": "Prodloužit"
   }
 }

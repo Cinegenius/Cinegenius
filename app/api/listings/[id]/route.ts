@@ -3,6 +3,7 @@ import {privatePhotoSelection} from "@/lib/location-photos";
 import {LISTING_EDITOR_COLUMNS,isListingEditorRow} from '@/lib/listing-editor-fields';
 import {accountResponsiblePerson} from '@/lib/responsible-person-server';
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
+import { jobExpiryError } from "@/lib/job-expiry";
 import { jobSchedule } from "@/lib/job-metadata";
 import { cityWriteFields } from "@/lib/places/catalog";
 import { isMarketplaceService, validateMarketplaceOffer } from "@/lib/marketplace-offer";
@@ -66,6 +67,8 @@ export async function PATCH(
   if (!body) return NextResponse.json({ error: tResponse('System.m_0e4698bf4051') }, { status: 400 });
 
   const { title, description, price, city, published, image_url, extra_images, metadata, blocked_dates } = body;
+
+  if (current.type === "job" && metadata !== undefined && body.content_revision !== current.content_revision) return NextResponse.json({ error: (await getTranslations("OfferModeration"))("stale") }, { status: 409 });
 
   if (attemptedApproval(body)) return NextResponse.json({ error: (await getTranslations("OfferModeration"))("adminOnly") }, { status: 403 });
 
@@ -159,10 +162,13 @@ export async function PATCH(
       if (pricingError || Object.keys(metadata).some(key=>key!=="price_currency")) return NextResponse.json({error:pricingError ?? tResponse("System.requestFailed")},{status:400});
       updates.metadata = {...(current.metadata as Record<string,unknown> ?? {}),...metadata};
     } else if (current.type === "job" && metadata !== undefined) {
-      if (!metadata || typeof metadata !== "object" || Array.isArray(metadata) || Object.keys(metadata).some(key => !["job", "price_currency"].includes(key)) || !jobSchedule((metadata as Record<string, unknown>).job)) return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 400 });
+      if (!metadata || typeof metadata !== "object" || Array.isArray(metadata) || Object.keys(metadata).some(key => !["job", "job_expiry", "price_currency"].includes(key)) || !jobSchedule((metadata as Record<string, unknown>).job)) return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 400 });
       const pricingError = listingPriceMetadataError(metadata,tResponse);
       if (pricingError) return NextResponse.json({error: pricingError}, {status:400});
-      updates.metadata = { ...(current.metadata as Record<string, unknown> ?? {}), ...("price_currency" in metadata ? {price_currency: metadata.price_currency} : {}), job: jobSchedule((metadata as Record<string, unknown>).job) };
+      const expiry = "job_expiry" in metadata ? metadata.job_expiry : (current.metadata as Record<string, unknown> | null)?.job_expiry;
+      const expiryIssue = jobExpiryError(expiry);
+      if (expiryIssue) return NextResponse.json({ error: tResponse(`JobExpiry.${expiryIssue}`), field: "job_expiry" }, { status: 400 });
+      updates.metadata = { ...(current.metadata as Record<string, unknown> ?? {}), job_expiry: expiry, ...("price_currency" in metadata ? {price_currency: metadata.price_currency} : {}), job: jobSchedule((metadata as Record<string, unknown>).job) };
     } else if (metadata !== undefined) {
       if (!["location", "prop", "vehicle"].includes(current.type)) return NextResponse.json({ error: tResponse('System.m_16aada756674') }, { status: 400 });
       const pricingError = listingPriceMetadataError(metadata,tResponse);
@@ -230,12 +236,13 @@ export async function PATCH(
   let mutation = db.from("listings").update({ ...updates, last_editor_id: userId }).eq("id", id);
   // The private-position writer increments this same revision atomically. A
   // concurrent editor must not overwrite its fresh public area with stale metadata.
-  if (current.type === "location") mutation = mutation.eq("content_revision", current.content_revision);
+  if (current.type === "location" || current.type === "job") mutation = mutation.eq("content_revision", current.content_revision);
   const { data, error } = await mutation.select("*").single();
-  if (current.type === "location" && (error?.code === "PGRST116" || (!error && !data))) {
-    return NextResponse.json({ error: tResponse("locationPrivacy.conflict") }, { status: 409, headers: { "Cache-Control": "private, no-store" } });
+  if ((current.type === "location" || current.type === "job") && (error?.code === "PGRST116" || (!error && !data))) {
+    return NextResponse.json({ error: tResponse(current.type === "job" ? "OfferModeration.stale" : "locationPrivacy.conflict") }, { status: 409, headers: { "Cache-Control": "private, no-store" } });
   }
 
+  if (error?.message?.startsWith("job_expiry_")) return NextResponse.json({ error: tResponse(`JobExpiry.${error.message.slice(11)}`), field: "job_expiry" }, { status: 400 });
   if (error) {
     console.error("[listings PATCH]", error);
     return NextResponse.json({ error: tResponse('System.requestFailed') }, { status: 500 });

@@ -16728,5 +16728,17 @@
     "technology": "Tecnologia",
     "latest": "Altre notizie",
     "previewCrop": "Anteprima: immagine ritagliata"
+  },
+  "JobExpiry": {
+    "label": "Online fino al",
+    "help": "Obbligatorio. L’annuncio viene nascosto alla fine di questa giornata e resta nel tuo account. Puoi salvare una nuova data qui; le proroghe vengono nuovamente verificate.",
+    "zone": "Fuso orario: {zone}.",
+    "required": "Scegli una data di scadenza.",
+    "invalid": "Controlla la data e il fuso orario.",
+    "past": "La scadenza deve essere oggi o nel futuro.",
+    "until": "Online fino al {date}",
+    "expired": "Non più pubblico dopo il {date}.",
+    "legacy": "Nessuna scadenza. Aggiungila alla prossima modifica.",
+    "renew": "Proroga"
   }
 }

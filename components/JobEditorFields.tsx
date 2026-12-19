@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import JobExpiryField from "@/components/JobExpiryField";
 import RoleDropdown from "@/components/RoleDropdown";
 import { FILM_DEPARTMENTS } from "@/lib/filmRoles";
 import { canonicalJobPayType, jobPayLabel, JOB_PAY_FILTER_VALUES, type JobEmployment } from "@/lib/job-metadata";
@@ -9,6 +10,7 @@ export default function JobEditorFields({ value, onChange }: { value: JobEdit; o
   const t = useTranslations(), change = (patch: Partial<JobEdit>) => onChange({ ...value, ...patch });
   const roles = [...new Set([value.roleLabel, ...FILM_DEPARTMENTS.flatMap(dept => dept.roles.map(role => role.label))].filter(Boolean))];
   return <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+    <JobExpiryField value={value.expiry} onChange={expiry => change({ expiry })} />
     <div className="text-sm text-text-secondary"><p className="mb-1">{t("JobsRefresh.role")}</p><RoleDropdown value={value.roleLabel} onChange={roleLabel => change({ roleLabel })} options={roles} placeholder={t("JobsRefresh.role")} /></div>
     <label className="min-w-0 text-sm text-text-secondary">{t("Ui.text_d5c91f555547df")}<input maxLength={200} className={input} value={value.company} onChange={event => change({ company: event.target.value })} /></label>
     <label className="min-w-0 text-sm text-text-secondary">{t("jobs.filterProjectType")}<input maxLength={100} className={input} value={value.projectType} onChange={event => change({ projectType: event.target.value })} /></label>

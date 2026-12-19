@@ -1,3 +1,4 @@
+import { jobExpiryError } from "@/lib/job-expiry";
 import { localizedNotification } from "@/lib/i18n/notification-copy";
 import "server-only";
 import { getTranslations } from "next-intl/server";
@@ -25,6 +26,10 @@ export async function releaseReviewedListing(id: string, body: Record<string, un
     const listing = review.record;
     const warnings = [...review.dto.issues];
     if (action === "approve") {
+      if (kind === "listing" && listing.type === "job") {
+        const issue = jobExpiryError((listing.metadata as Record<string, unknown> | null)?.job_expiry);
+        if (issue) return NextResponse.json({ error: (await getTranslations("JobExpiry"))(issue) }, { status: 422, headers: REVIEW_HEADERS });
+      }
       if (!review.dto.canPublish) return fail("incomplete", 422);
       const responsibleId = (listing.responsible_person as { userId?: string } | null)?.userId;
       // Missing business details are advisory; a foreign or former contact is not.
@@ -44,6 +49,7 @@ export async function releaseReviewedListing(id: string, body: Record<string, un
       p_action: action, p_actor: review.admin.userId, p_reason: reason,
       p_notification: { ...localizedNotification({ title: { key: "offerTitle" }, body: { key: "offerBody_" + ({ approve: "approved", hide: "hidden", changes_requested: "changes_requested", reject: "rejected" }[String(action)]), values: { title: review.dto.title } } }),  href: kind === "listing" ? "/dashboard?tab=listings" : "/company-dashboard" },
     });
+    if (result.error?.message?.startsWith("job_expiry_")) return NextResponse.json({ error: (await getTranslations("JobExpiry"))(result.error.message.slice(11)) }, { status: 422, headers: REVIEW_HEADERS });
     if(result.error?.message==="catalog_publish_limit")return NextResponse.json({error:(await getTranslations("CompanyCatalog"))("catalog_publish_limit")},{status:409,headers:REVIEW_HEADERS});
     if(result.error?.message==="catalog_busy")return fail("stale",409);
     if (result.error) return fail(countryReview && result.error.code === "42501" ? "forbidden" : "saveError", countryReview && result.error.code === "42501" ? 403 : 503);

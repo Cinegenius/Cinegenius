@@ -1,8 +1,9 @@
+import { jobExpiry, type JobExpiry } from "./job-expiry";
 import { jobSchedule, parseJobDescription, type JobSchedule } from "./job-metadata";
-export type JobEdit = JobSchedule & { roleLabel: string; company: string; projectType: string; payType: string; urgent: boolean; legacyDates: string; contentWarnings: string[] };
+export type JobEdit = JobSchedule & { expiry: JobExpiry | null; roleLabel: string; company: string; projectType: string; payType: string; urgent: boolean; legacyDates: string; contentWarnings: string[] };
 export function jobEditValue(description: string, metadata?: Record<string, unknown> | null): JobEdit {
   const parsed = parseJobDescription(description), schedule = jobSchedule(metadata?.job);
-  return { roleLabel: parsed.roleLabel ?? "", company: parsed.company ?? "", projectType: parsed.projectType ?? "", payType: parsed.payType ?? "", urgent: parsed.urgent ?? false,
+  return { expiry: jobExpiry(metadata?.job_expiry), roleLabel: parsed.roleLabel ?? "", company: parsed.company ?? "", projectType: parsed.projectType ?? "", payType: parsed.payType ?? "", urgent: parsed.urgent ?? false,
     legacyDates: parsed.shootDates ?? "", contentWarnings: parsed.contentWarnings, employmentType: schedule?.employmentType ?? "", startDate: schedule?.startDate ?? "", endDate: schedule?.endDate ?? "" };
 }
 export function jobEditDescription(value: JobEdit, description: string, locale: string): string {

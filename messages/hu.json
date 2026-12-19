@@ -16728,5 +16728,17 @@
     "technology": "Technológia",
     "latest": "További hírek",
     "previewCrop": "Előnézet: képkivágás"
+  },
+  "JobExpiry": {
+    "label": "Online eddig",
+    "help": "Kötelező. A hirdetés a nap végén eltűnik a nyilvános listából, de megmarad a fiókodban. Itt új dátumot menthetsz; a hosszabbításokat újra ellenőrizzük.",
+    "zone": "Időzóna: {zone}.",
+    "required": "Válassz lejárati dátumot.",
+    "invalid": "Ellenőrizd a dátumot és az időzónát.",
+    "past": "A lejárat mai vagy jövőbeli dátum lehet.",
+    "until": "Online eddig: {date}",
+    "expired": "{date} után már nem nyilvános.",
+    "legacy": "Még nincs lejárati dátum. A következő szerkesztéskor add meg.",
+    "renew": "Hosszabbítás"
   }
 }

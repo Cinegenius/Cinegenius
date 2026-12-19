@@ -16728,5 +16728,17 @@
     "technology": "Technologie",
     "latest": "Meer nieuws",
     "previewCrop": "Voorbeeld: bijgesneden afbeelding"
+  },
+  "JobExpiry": {
+    "label": "Online tot en met",
+    "help": "Verplicht. De advertentie wordt aan het einde van deze dag verborgen en blijft in je account. Je kunt hier een nieuwe datum opslaan; verlengingen worden opnieuw beoordeeld.",
+    "zone": "Tijdzone: {zone}.",
+    "required": "Kies een einddatum.",
+    "invalid": "Controleer de datum en tijdzone.",
+    "past": "De einddatum moet vandaag of later zijn.",
+    "until": "Online tot en met {date}",
+    "expired": "Na {date} niet meer openbaar.",
+    "legacy": "Nog geen einddatum. Voeg deze bij de volgende wijziging toe.",
+    "renew": "Verlengen"
   }
 }

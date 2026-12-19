@@ -16728,5 +16728,17 @@
     "technology": "Tecnologia",
     "latest": "Mais notícias",
     "previewCrop": "Pré-visualização: imagem recortada"
+  },
+  "JobExpiry": {
+    "label": "Online até",
+    "help": "Obrigatório. O anúncio fica oculto no fim deste dia e mantém-se na sua conta. Pode guardar uma nova data aqui; as prorrogações são novamente verificadas.",
+    "zone": "Fuso horário: {zone}.",
+    "required": "Escolha uma data de validade.",
+    "invalid": "Verifique a data e o fuso horário.",
+    "past": "A data deve ser hoje ou no futuro.",
+    "until": "Online até {date}",
+    "expired": "Deixa de estar público após {date}.",
+    "legacy": "Ainda sem data de validade. Adicione uma na próxima edição.",
+    "renew": "Prorrogar"
   }
 }

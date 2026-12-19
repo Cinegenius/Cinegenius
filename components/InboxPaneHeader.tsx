@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import InboxNavigation from "@/components/InboxNavigation";
+import WebInboxContacts from "@/components/WebInboxContacts";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 
 /** One conversation inbox; secondary utilities retain a clear return route. */
@@ -31,6 +32,7 @@ export default function InboxPaneHeader({ active, action, children }: {
       <h1 className="min-w-0 break-words text-xl font-semibold text-text-primary">{title}</h1>
       {action && <div className="flex min-h-11 shrink-0 items-center justify-center">{action}</div>}
     </div>
+    <WebInboxContacts active={active} />
     {children}
   </header>;
 }

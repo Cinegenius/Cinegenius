@@ -1,3 +1,4 @@
+import { jobExpiryError } from "@/lib/job-expiry";
 import { validateResponsiblePerson } from "@/lib/responsible-person-server";
 import { getTranslations } from "next-intl/server";
 import { storeProtectedMedia, removeUnusedProtectedMedia } from "@/lib/protected-media-server";
@@ -45,6 +46,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       return NextResponse.json({ success: true, submitted: false, published: true, moderation_status: "owner_published", message: (await getTranslations("MarketplacePublishing"))("published") }, { headers: { "Cache-Control": "private, no-store" } });
     }
     if (publication.outcome !== "profile_required") return NextResponse.json({ error: publication.error }, { status: publication.outcome === "stale" ? 409 : publication.outcome === "restricted" ? 403 : 503 });
+  }
+  if (listing.type === "job") {
+    const issue = jobExpiryError(listing.metadata?.job_expiry);
+    if (issue) return NextResponse.json({ error: tResponse(`JobExpiry.${issue}`), field: "job_expiry" }, { status: 400, headers: { "Cache-Control": "private, no-store" } });
   }
   if (listing.moderation_status === "approved" || listing.moderation_status === "pending") return NextResponse.json({ success: true, submitted: listing.moderation_status === "pending", moderation_status: listing.moderation_status, published: listing.published, message: moderation(listing.moderation_status === "pending" ? "submitted" : "alreadyApproved") });
 
@@ -116,6 +121,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     p_kind: "listing", p_id: id, p_expected: current, p_provider_company: null, p_provider_profile: null,
     p_action: "submit", p_actor: userId, p_reason: null, p_notification: null,
   });
+  if (saved.error?.message?.startsWith("job_expiry_")) return NextResponse.json({ error: tResponse(`JobExpiry.${saved.error.message.slice(11)}`) }, { status: 400 });
   if (saved.error || !["saved", "unchanged"].includes(saved.data)) return NextResponse.json({ error: moderation(saved.data === "stale" ? "stale" : "saveError") }, { status: saved.data === "stale" ? 409 : 503 });
   const data = current;
 

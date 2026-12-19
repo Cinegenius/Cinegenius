@@ -16722,5 +16722,17 @@
     "technology": "Teknolojia",
     "latest": "Habari zaidi",
     "previewCrop": "Hakiki: sehemu ya picha"
+  },
+  "JobExpiry": {
+    "label": "Ionekane hadi",
+    "help": "Lazima ujaze. Tangazo litafichwa mwisho wa siku hii na litabaki kwenye akaunti yako. Unaweza kuhifadhi tarehe mpya hapa; nyongeza ya muda itakaguliwa tena.",
+    "zone": "Ukanda wa saa: {zone}.",
+    "required": "Tafadhali chagua tarehe ya mwisho.",
+    "invalid": "Tafadhali hakiki tarehe na ukanda wa saa.",
+    "past": "Tarehe ya mwisho lazima iwe leo au siku zijazo.",
+    "until": "Ionekane hadi {date}",
+    "expired": "Haitaonekana hadharani baada ya {date}.",
+    "legacy": "Bado hakuna tarehe ya mwisho. Iongeze utakapohariri tena.",
+    "renew": "Ongeza muda"
   }
 }

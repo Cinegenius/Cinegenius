@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { CheckCircle2, Clock3, Loader2, RefreshCw } from "lucide-react";
+import JobExpiryStatus from "@/components/JobExpiryStatus";
+import type { JobExpiry } from "@/lib/job-expiry";
 
 type FreshnessState = {
   version: number;
@@ -16,7 +18,7 @@ type FreshnessState = {
   confirmed_at?: string | null;
 };
 type StatusPayload = {
-  listing: { id: string; title: string; type: string; href: string | null; published: boolean };
+  listing: { id: string; title: string; type: string; href: string | null; published: boolean; jobExpiry?: JobExpiry | null };
   state: FreshnessState | null;
   canRenew: boolean;
   canEnd: boolean;
@@ -28,6 +30,7 @@ const actionClass = "inline-flex min-h-11 items-center justify-center gap-2 roun
 
 export default function ListingFreshnessStatus({ listingId, initialAction }: { listingId: string; initialAction?: Action }) {
   const t = useTranslations("ListingFreshness");
+  const expiryText = useTranslations("JobExpiry");
   const format = useFormatter();
   const locale = useLocale();
   const [payload, setPayload] = useState<StatusPayload | null>(null);
@@ -116,7 +119,7 @@ export default function ListingFreshnessStatus({ listingId, initialAction }: { l
     <section className="mx-auto max-w-2xl space-y-6 rounded-2xl border border-border bg-bg-secondary p-5 sm:p-8">
       <header className="flex items-start gap-3">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/10 text-gold"><Clock3 size={21} aria-hidden="true" /></span>
-        <div className="min-w-0"><h1 className="font-display text-2xl font-semibold text-text-primary">{t("title")}</h1><p className="mt-2 text-sm leading-6 text-text-secondary">{t("intro")}</p></div>
+        <div className="min-w-0"><h1 className="font-display text-2xl font-semibold text-text-primary">{t("title")}</h1><p className="mt-2 text-sm leading-6 text-text-secondary">{payload?.listing.jobExpiry ? expiryText("help") : t("intro")}</p></div>
       </header>
       {success && <p role="status" className="flex items-start gap-2 rounded-xl border border-success/30 bg-success/10 p-4 text-sm text-success"><CheckCircle2 size={19} className="shrink-0" aria-hidden="true" />{t(success === "renew" ? "renewSuccess" : "endSuccess")}</p>}
       {loading && <p role="status" className="flex items-center gap-2 text-sm text-text-muted"><Loader2 size={17} className="animate-spin" aria-hidden="true" />{t("loading")}</p>}
@@ -125,7 +128,12 @@ export default function ListingFreshnessStatus({ listingId, initialAction }: { l
         {problem === "unavailable" && <p className="leading-6">{t("unavailableBody")}</p>}
         {problem === "signInRequired" ? <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/listing-status/${encodeURIComponent(listingId)}${initialAction ? `?action=${initialAction}` : ""}`)}`} className={`${actionClass} border border-border text-text-primary`}>{t("signIn")}</Link> : ["loadError", "conflict"].includes(problem) && <button type="button" disabled={busy} onClick={() => { setConfirmEnd(false); setLoading(true); setProblem(null); setRefresh(value => value + 1); }} className={`${actionClass} border border-border text-text-primary`}><RefreshCw size={16} aria-hidden="true" />{t("retry")}</button>}
       </div>}
-      {payload && <>
+      {payload?.listing.jobExpiry && <div className="space-y-4 rounded-xl border border-border bg-bg-primary p-4 sm:p-5">
+        <h2 className="break-words text-lg font-semibold text-text-primary">{title}</h2>
+        <JobExpiryStatus metadata={{ job_expiry: payload.listing.jobExpiry }} />
+        <Link href={`/dashboard?tab=listings&editListing=${encodeURIComponent(listingId)}`} className={`${actionClass} bg-gold text-bg-primary`}>{expiryText("renew")}</Link>
+      </div>}
+      {payload && !payload.listing.jobExpiry && <>
         <div className="rounded-xl border border-border bg-bg-primary p-4 sm:p-5">
           <h2 className="break-words text-lg font-semibold text-text-primary [overflow-wrap:anywhere]">{title}</h2>
           <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">

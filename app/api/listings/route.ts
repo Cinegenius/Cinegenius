@@ -5,6 +5,7 @@ import { directorySections, readDirectorySections, OFFER_DIRECTORY_PREVIEW_SIZE 
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { isCurrencyCode } from "@/lib/currency";
 import { legacyPlaceQuery } from "@/lib/places/core";
+import { jobExpiryError } from "@/lib/job-expiry";
 import { jobSchedule } from "@/lib/job-metadata";
 import { geographicPage, geographicTop, prioritizeGeographically } from "@/lib/browse-geography";
 import { preferredBrowsePlace } from "@/lib/browse-preference-server";
@@ -227,6 +228,7 @@ export async function POST(req: Request) {
     }
   }
 
+  if (type === "job") { const issue = jobExpiryError(metadata?.job_expiry, draft !== true || Object.hasOwn(metadata ?? {}, "job_expiry")); if (issue) return privateNoStoreJson({ error: tResponse(`JobExpiry.${issue}`), field: "job_expiry" }, 400); }
   if (type === "job" && metadata?.job !== undefined && !jobSchedule(metadata.job)) return privateNoStoreJson({ error: tResponse("System.requestFailed") }, 400);
   // Match the later metadata merge: the top-level legacy value overrides the
   // stored legacy value; a canonical marketplace mode takes precedence over both.

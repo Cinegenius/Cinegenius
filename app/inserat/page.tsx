@@ -1,4 +1,6 @@
 "use client";
+import JobExpiryField from "@/components/JobExpiryField";
+import { jobExpiryError, type JobExpiry } from "@/lib/job-expiry";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit,validateProfileLinks,type ProfileLink} from '@/lib/profile-links';
 import ListingProductionFields from '@/components/ListingProductionFields';
@@ -588,6 +590,7 @@ export default function InseratPage() {
     shooting_hours: "",
     availability_notes: "",
     // job
+    job_expiry: null as JobExpiry | null,
     company: "",
     projectType: "",
     employment_type: "",
@@ -717,7 +720,7 @@ export default function InseratPage() {
     },
   });
 
-  const f = (field: string, value: string | boolean) =>
+  const f = (field: string, value: string | boolean | JobExpiry | null) =>
     setForm((prev) => ({ ...prev, [field]: value }));
 
   function handleSelect(item: CategoryItem) {
@@ -845,7 +848,7 @@ export default function InseratPage() {
         description: meta ? uiText("Ui.text_c53dfd5c59507b", { value1: String(meta), value2: String(form.description) }) : form.description,
         price: parseFloat(form.price) || 0,
         city: form.city,
-        metadata: { price_currency: form.currency, job: { employmentType: form.employment_type, startDate: form.shoot_start, endDate: form.shoot_end } },
+        metadata: { ...(form.job_expiry ? { job_expiry: form.job_expiry } : {}), price_currency: form.currency, job: { employmentType: form.employment_type, startDate: form.shoot_start, endDate: form.shoot_end } },
       };
     }
 
@@ -957,6 +960,10 @@ export default function InseratPage() {
       return;
     }
     if (!listingDraft.loaded) return;
+    if (selected?.type === "job" && !privateDraft) {
+      const issue = jobExpiryError(form.job_expiry);
+      if (issue) { setError(uiText(`JobExpiry.${issue}`)); return; }
+    }
     if (selectedCompanyId && (companyOptions.loading || companyOptions.error || !myCompanies.some(company => company.id === selectedCompanyId))) {
       setError(uiText(companyOptions.loading ? "CompanyOffers.loading" : companyOptions.error ? "CompanyOffers.error" : "CompanyOffers.unavailable"));
       return;
@@ -1087,7 +1094,7 @@ export default function InseratPage() {
       const base = (form.make.trim() || form.title.trim()) && hasCity && !!form.vehicle_subtype;
       return base;
     }
-    if (type === "job") return form.role_label.trim() && form.title.trim() && hasCity && form.shoot_start !== "";
+    if (type === "job") return form.role_label.trim() && form.title.trim() && hasCity && form.shoot_start !== "" && !jobExpiryError(form.job_expiry);
     if (type === "creator") return form.title.trim() && hasCity;
     if (type === "location") return form.title.trim() && hasCity;
     return form.title.trim() && hasCity;
@@ -1639,6 +1646,7 @@ export default function InseratPage() {
             {/* ── JOB FIELDS ── */}
             {isJob && (
               <div className="space-y-4">
+                <JobExpiryField value={form.job_expiry} onChange={value => f("job_expiry", value)} />
                 <div>
                   <label className="block text-xs font-semibold text-text-muted uppercase tracking-widest mb-2">{uiText("Ui.text_e37e7b1fbbd952")}</label>
                   <RoleDropdown
@@ -2068,7 +2076,7 @@ export default function InseratPage() {
               setPendingImageFile(null);
               setCreatedId(null);
               setCreatedIsDraft(false); setCreatedPublished(false);
-              setForm({ profileLinks: [], production_details: {}, title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", make: "", model: "", year: "", fuel_type: "", license_class: "", condition: "", vehicle_subtype: "", sqm: "", ceiling_height: "", max_crew: "", indoor_outdoor: "innen", power_available: false, power_details: "", parking_spots: "", natural_light: false, blackout_possible: false, loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", company: "", projectType: "", employment_type: "", shoot_start: "", shoot_end: "", pay_type: "", role_label: "", urgent: false, content_nudity: false, content_violence: false, content_stunts: false, delivery: false, rental_type: "miete", dimensions: "", safety_note: "", skills: "", experience: "", animal_training: "", animal_handler: true, animal_count: "1", animal_skills: "" });
+              setForm({ job_expiry: null, profileLinks: [], production_details: {}, title: "", description: "", price: "", currency: "EUR", city: "", selected_place_city_id: "", make: "", model: "", year: "", fuel_type: "", license_class: "", condition: "", vehicle_subtype: "", sqm: "", ceiling_height: "", max_crew: "", indoor_outdoor: "innen", power_available: false, power_details: "", parking_spots: "", natural_light: false, blackout_possible: false, loading_access: false, access_notes: "", shooting_hours: "", availability_notes: "", company: "", projectType: "", employment_type: "", shoot_start: "", shoot_end: "", pay_type: "", role_label: "", urgent: false, content_nudity: false, content_violence: false, content_stunts: false, delivery: false, rental_type: "miete", dimensions: "", safety_note: "", skills: "", experience: "", animal_training: "", animal_handler: true, animal_count: "1", animal_skills: "" });
               setLocAmenities([]); setLocBlockedDates([]); setLocExtraImages([]); setLocFloorPlanUrl(null); setLocFloorPlanPreview(null);
               setLocRooms([]); setLocPriceOnRequest(true); setPriceNegotiable(false); setSelectedCompanyId(""); setFocalPoint(null);
               setArticleImages([]); setLocationGalleryState({ uploading: false, failed: 0 }); setArticleGalleryState({ uploading: false, failed: 0 });

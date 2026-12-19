@@ -1,5 +1,6 @@
 "use client";
 
+import JobExpiryStatus from "@/components/JobExpiryStatus";
 import { TranslatedText } from "@/components/ContentTranslation";
 
 import { useLayoutEffect, useRef, useState } from "react";
@@ -73,6 +74,7 @@ export default function JobDetail({ job, preview = false }: { job: BrowseJob; pr
         <article className="min-w-0">
           <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="mb-2 text-sm text-text-muted">{[facts.company, facts.projectType && projectTypeLabel(facts.projectType, ui)].filter(Boolean).join(" · ")}</p><h1 className="break-words font-serif text-3xl leading-tight text-text-primary sm:text-4xl"><TranslatedText kind="listing" id={job.id} field="title">{job.title}</TranslatedText></h1></div>{!preview && <div className="flex shrink-0 [&_button]:min-h-11 [&_button]:min-w-11"><FavoriteButton className="min-h-11 min-w-11" listingId={job.id} listingType="job" listingTitle={job.title} listingCity={job.location} /><ReportButton listingId={job.id} /></div>}</div>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm text-text-secondary">{job.location && <span className="inline-flex items-center gap-2"><MapPin size={16} aria-hidden="true" className="shrink-0 text-text-muted" />{job.location}</span>}{dates && <span className="inline-flex items-center gap-2"><Calendar size={16} aria-hidden="true" className="shrink-0 text-text-muted" />{dates}</span>}{employment && <span className="inline-flex items-center gap-2"><Briefcase size={16} aria-hidden="true" />{employment}</span>}</div>
+          {job.expiry && <JobExpiryStatus metadata={{ job_expiry: job.expiry }} />}
           <div className="my-6 flex flex-wrap items-center justify-between gap-3 border-y border-border py-4"><div><p className="text-xs text-text-muted">{ui("jobs.filterPay")}</p><p className="mt-1 text-lg font-semibold text-gold">{jobRateLabel(job, ui, locale)}</p></div>{facts.urgent && <span className="text-sm text-text-secondary">{ui("jobs.urgentBadge")}</span>}</div>
           {!preview && !own && <a href="#job-application" className="mb-6 inline-flex min-h-11 items-center rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary xl:hidden">{t("apply")}</a>}
           {facts.contentWarnings.length > 0 && <div className="mb-6 flex items-start gap-3 rounded-xl border border-border bg-bg-secondary p-4 text-sm"><AlertTriangle size={18} aria-hidden="true" className="shrink-0 text-text-muted" /><div><p className="font-medium">{ui("Ui.text_2fe8436ee7e437")}</p><p className="mt-1 text-text-secondary">{facts.contentWarnings.map(value => taxonomyLabel(value, ui)).join(" · ")}</p></div></div>}

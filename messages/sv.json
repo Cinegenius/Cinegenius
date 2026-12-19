@@ -16728,5 +16728,17 @@
     "technology": "Teknik",
     "latest": "Fler nyheter",
     "previewCrop": "Förhandsvisning: beskuren bild"
+  },
+  "JobExpiry": {
+    "label": "Online till och med",
+    "help": "Obligatoriskt. Annonsen döljs vid slutet av denna dag och finns kvar på ditt konto. Du kan spara ett nytt datum här; förlängningar granskas igen.",
+    "zone": "Tidszon: {zone}.",
+    "required": "Välj ett slutdatum.",
+    "invalid": "Kontrollera datum och tidszon.",
+    "past": "Slutdatumet måste vara idag eller senare.",
+    "until": "Online till och med {date}",
+    "expired": "Inte längre offentlig efter {date}.",
+    "legacy": "Inget slutdatum ännu. Lägg till ett vid nästa ändring.",
+    "renew": "Förläng"
   }
 }

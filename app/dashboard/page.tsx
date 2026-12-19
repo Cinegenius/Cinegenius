@@ -9,6 +9,8 @@ import { listingCurrency, formatOfferAmount } from "@/lib/currency";
 import PersonalSettings from "@/components/PersonalSettings";
 import PersonalAreaHome from "@/components/PersonalAreaHome";
 import { dashboardLegacyDestination } from "@/lib/personal-area-navigation";
+import JobExpiryStatus from "@/components/JobExpiryStatus";
+import { jobExpiryError, jobHasExpired } from "@/lib/job-expiry";
 import JobEditorFields from "@/components/JobEditorFields";
 import { jobEditValue, jobEditDescription } from "@/lib/job-editor";
 import { parseJobDescription, jobSchedule } from "@/lib/job-metadata";
@@ -146,7 +148,7 @@ function DashboardContent() {
   const activeTab = VALID_TABS.includes(tabParam) ? tabParam : "overview";
 
   // Real listings from Supabase
-  const [myListings, setMyListings] = useState<{ id: string; type: string; category?: string; title: string; city: string; price: number; published: boolean; moderation_status?: string; moderation_reason?: string | null; freshness?: ListingFreshnessPreview | null; responsible_person?: ResponsiblePerson & { userId: string }; created_at: string; image_url: string | null; extra_images?: string[] | null; blocked_dates?: string[] | null; description: string; metadata?: Record<string, unknown> | null }[]>([]);
+  const [myListings, setMyListings] = useState<{ id: string; type: string; category?: string; title: string; city: string; price: number; published: boolean; moderation_status?: string; moderation_reason?: string | null; freshness?: ListingFreshnessPreview | null; responsible_person?: ResponsiblePerson & { userId: string }; created_at: string; image_url: string | null; extra_images?: string[] | null; blocked_dates?: string[] | null; description: string; metadata?: Record<string, unknown> | null; content_revision?: number }[]>([]);
   const [listingsLoading, setListingsLoading] = useState(false);
   const [listingsError, setListingsError] = useState("");
 
@@ -248,7 +250,7 @@ function DashboardContent() {
     restore: draft => {
       const listing = myListings.find(item => item.id === editingId);
       if (listing?.type === "job") {
-        setEditJob(draft.job ?? jobEditValue(draft.form.description, listing.metadata));
+        setEditJob({ ...jobEditValue(draft.form.description, listing.metadata), ...draft.job });
         setEditForm({ ...draft.form, description: draft.job ? draft.form.description : parseJobDescription(draft.form.description).description });
       } else setEditForm(draft.form);
       if(draft.marketplace)setEditMarketplace(draft.marketplace); setEditResponsible(draft.responsible); setEditGallery(draft.gallery); setEditBlockedDates(draft.blockedDates); setEditLocationMeta({...draft.locationMeta, private_photos:privateLocationPhotos(draft.locationMeta), production_details: productionDetailsDraft(draft.locationMeta?.production_details, "location")});
@@ -338,6 +340,7 @@ function DashboardContent() {
     const editingListing = myListings.find(item=>item.id===editingId);
     const placeEdit = listingPlaceEditFields(editingListing, editForm.city, editForm.selected_place_city_id);
     if (editingListing?.type === "job" && !jobSchedule({ employmentType: editJob.employmentType, startDate: editJob.startDate, endDate: editJob.endDate })) { setEditError(uiText("System.requestFailed")); return; }
+    if (editingListing?.type === "job") { const issue = jobExpiryError(editJob.expiry); if (issue) { setEditError(uiText(`JobExpiry.${issue}`)); return; } }
     const savedDescription = editingListing?.type === "job" ? jobEditDescription(editJob, editForm.description, uiLocale) : editForm.description;
     if(editingListing?.type === "prop" || editingListing?.type === "vehicle"){
       const issue=validateMarketplaceOffer(editMarketplace.category,editingListing.type,serializeMarketplaceDraft(editMarketplace),editingListing.published);
@@ -385,7 +388,7 @@ function DashboardContent() {
             private_photos: editLocationMeta.private_photos.filter(x=>editGallery.slice(1).includes(x)),
             rooms: editLocationMeta.rooms,
             amenities: editLocationMeta.amenities,
-          } } : editingListing?.type === "creator" ? {metadata:{price_currency:editForm.currency}} : editingListing?.type === "job" ? { metadata: { price_currency: editForm.currency, job: { employmentType: editJob.employmentType, startDate: editJob.startDate, endDate: editJob.endDate } } } : editingListing?.type === "animal" ? {metadata:editAnimalMeta} : usesGallery ? (validateMarketplaceOffer(editMarketplace.category,editingListing?.type??"",serializeMarketplaceDraft(editMarketplace),editingListing?.published) ? {} : {category:editMarketplace.category,metadata:{...marketplaceMetadataPatch(editMarketplace),profile_links:profileLinksForEdit(editForm.profileLinks)}}) : {}),
+          } } : editingListing?.type === "creator" ? {metadata:{price_currency:editForm.currency}} : editingListing?.type === "job" ? { content_revision: editingListing.content_revision, metadata: { job_expiry: editJob.expiry, price_currency: editForm.currency, job: { employmentType: editJob.employmentType, startDate: editJob.startDate, endDate: editJob.endDate } } } : editingListing?.type === "animal" ? {metadata:editAnimalMeta} : usesGallery ? (validateMarketplaceOffer(editMarketplace.category,editingListing?.type??"",serializeMarketplaceDraft(editMarketplace),editingListing?.published) ? {} : {category:editMarketplace.category,metadata:{...marketplaceMetadataPatch(editMarketplace),profile_links:profileLinksForEdit(editForm.profileLinks)}}) : {}),
         }),
       });
       const { error, publicationError, data: savedListing } = await res.json();
@@ -815,13 +818,14 @@ function DashboardContent() {
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <h3 className="font-semibold text-text-primary">{l.title}</h3>
                     </div>
-                    <OfferModerationStatus item={l} explain /><p className="text-xs text-text-muted mb-1">{typeLabel[l.type] ?? l.type} · {l.city}</p>
+                    {!(l.type === "job" && jobHasExpired(l.metadata)) && <OfferModerationStatus item={l} explain />}
+                    {l.type === "job" && <JobExpiryStatus metadata={l.metadata} />}<p className="text-xs text-text-muted mb-1">{typeLabel[l.type] ?? l.type} · {l.city}</p>
                     <p className="text-xs text-text-muted">{uiText.rich("Ui.text_35a1b4ab0d266c", { value1: () => (listingPriceLabel(l.price,l.metadata,"/Tag",marketLocale,marketText)), value2: () => (new Date(l.created_at).toLocaleDateString(uiLocale)) })}</p>
-                    <ListingFreshnessSummary listingId={l.id} state={l.freshness} onNavigate={() => router.push(`/listing-status/${encodeURIComponent(l.id)}`)} />
+                    {!(l.type === "job" && l.metadata?.job_expiry) && <ListingFreshnessSummary listingId={l.id} state={l.freshness} onNavigate={() => router.push(`/listing-status/${encodeURIComponent(l.id)}`)} />}
                   </div>
                   <div className="flex flex-col gap-2 shrink-0">
                     <Link
-                      href={typeHref(l)}
+                      href={typeHref(l) + (l.type === "job" && (!l.published || jobHasExpired(l.metadata)) ? "?preview=1" : "")}
                       className="px-3 py-1.5 text-xs font-medium border border-border text-text-secondary hover:border-gold hover:text-gold rounded-md transition-all text-center"
                     >{uiText("Ui.text_8e31363947a6c7")}</Link>
                     <button
@@ -832,7 +836,7 @@ function DashboardContent() {
                           ? "border border-gold bg-gold/10 text-gold"
                           : "border border-border text-text-secondary hover:border-gold hover:text-gold"
                       }`}
-                    >{uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={10} />) })}</button>
+                    >{l.type === "job" && jobHasExpired(l.metadata) ? uiText("JobExpiry.renew") : uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={10} />) })}</button>
                     <button
                       onClick={() => togglePublished(l.id, l.published)}
                       disabled={l.moderation_status === "pending" && l.type !== "prop" && l.type !== "vehicle"}
