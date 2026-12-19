@@ -1,3 +1,9 @@
+## Mobile Startseitenkarte und Newsfilter · 19. Dezember 2026 · veröffentlicht
+
+Seit 21:25:56,703 UTC ist `fbb2b968` über `dpl_4U4fQboHLDh1UP3VCmgRNmWZyW6V` live. Die mobile Kartenvorschau ist 256 Pixel hoch. Themen filtern direkt auf der Startseite. Der Länderfilter zeigt Länder mit passenden eigenen Beiträgen. Dies ersetzt die bisherige vollständige Länderliste. Neutrale Beiträge bleiben weltweit sichtbar.
+
+Die gemeinsame Themen- und Länderauswahl behält bestehende Einstellungen. In der nativen Auswahl bleibt ein gespeichertes Land ohne passenden Beitrag als deaktivierter Eintrag erkennbar. Die eigene Kartenhöhe der vereinfachten App bleibt erhalten. Keine Änderung an nativen Quellen, Schnittstellen oder Sprachschlüsseln. Im Web mit Chromium geprüft, keine neue App-Installation oder Geräteabnahme. [Prüfbericht](test-reports/home-map-news-filters-2026-12-19.md). Beleg unter `/srv/cinegenius/handoffs/20261219-home-topic-buttons/production/receipt.safe.json`.
+
 ## Internationale News in der App · 19. Dezember 2026 · gemeinsamer Webstand veröffentlicht
 
 Die veröffentlichte Runtime `28ecedf6` / Deployment `dpl_Ha5mXqkMRfEotBacCem2J4YigG5p` ergänzt landesneutrale News in jeder gültigen Länderansicht, einschließlich Startseitenvorschau und Trefferzahl. Gemeinsame Website-/App-Länderfilter bieten dafür alle Länder an; regionale Meldungen und Veranstaltungen mit unbekanntem Ort werden nicht automatisch international eingeordnet. Daten, Moderation, native Originale und die ausgewählten App-Ansichten einschließlich korrigiertem Genie-Einstieg bleiben erhalten.

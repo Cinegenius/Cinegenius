@@ -1,3 +1,9 @@
+## Mobile Startseitenkarte und Newsfilter · 19. Dezember 2026 · veröffentlicht
+
+Seit 21:25:56,703 UTC ist `fbb2b968` über `dpl_4U4fQboHLDh1UP3VCmgRNmWZyW6V` live. Die mobile Kartenvorschau ist 256 Pixel hoch. Themen filtern direkt auf der Startseite. Der Länderfilter zeigt Länder mit passenden eigenen Beiträgen. Dies ersetzt die bisherige vollständige Länderliste. Neutrale Beiträge bleiben weltweit sichtbar.
+
+Vollständiger lokaler und geschützter gehosteter Bau bestanden. 4.219 Eingaben und 44 Umgebungsmetadaten unverändert. Acht öffentliche HTTP-Prüfungen und drei anonyme Chromium-Läufe bei 320, 382 und 1.280 Pixeln bestanden. Zwei frühere Selektorfehler im Prüfskript sind dokumentiert. Keine Migration, Anmeldung oder physische Safari-Abnahme. Täglicher Prüfagent aus. [Prüfbericht](docs/test-reports/home-map-news-filters-2026-12-19.md). Beleg unter `/srv/cinegenius/handoffs/20261219-home-topic-buttons/production/receipt.safe.json`.
+
 ## Allgemeine News in allen Ländern · 19. Dezember 2026 · veröffentlicht
 
 Runtime `28ecedf6` / Deployment `dpl_Ha5mXqkMRfEotBacCem2J4YigG5p` seit20:48:56.029UTC live. Neutrale News erscheinen zusätzlich in jeder Länderansicht; regionale Meldungen und Veranstaltungen behalten ihre Zuordnung. Startseite einschließlich Bildvorschauen, Länderwahl, Themen, Zählung und Pagination verwenden dieselbe Regel. Keine gespeicherten Beiträge geändert.
