@@ -16750,5 +16750,28 @@
     "matches": "Uzalishaji unaolingana",
     "invalid": "Tafadhali chagua hatua halali ya mradi.",
     "all": "Hatua zote"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Sehemu",
+    "locationsDescription": "Gundua maeneo ya kurekodia",
+    "crewDescription": "Watu kwa timu yako",
+    "marketplaceDescription": "Vifaa na ofa",
+    "companiesDescription": "Tafuta watoa huduma",
+    "homeEyebrow": "Ulimwengu wako wa filamu",
+    "homeTitle": "Unatafuta nini leo?",
+    "homeIntro": "Watu, maeneo na fursa.",
+    "mapTitle": "Kwenye ramani",
+    "communityTitle": "Kutoka kwa jumuiya",
+    "productionTitle": "Kwa uzalishaji wako",
+    "projectsTitle": "Gundua uzalishaji wa filamu",
+    "projectsDescription": "Maelezo na miradi ya umma",
+    "jobsTitle": "Kazi na matangazo",
+    "jobsDescription": "Pata fursa mpya",
+    "smartIntro": "Pata mahitaji ya uzalishaji wako.",
+    "smartExample": "Fleti yenye mwanga kwa kurekodia karibu nami",
+    "chooseArea": "Au chagua sehemu",
+    "fourAreas": "Sehemu nne. Utafutaji mmoja.",
+    "networkIntro": "Kazi, mashirika na mafunzo.",
+    "favoritesHint": "Vipendwa vyako viko juu."
   }
 }

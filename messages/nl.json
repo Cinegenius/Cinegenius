@@ -16756,5 +16756,28 @@
     "matches": "Overeenkomende producties",
     "invalid": "Kies een geldige projectfase.",
     "all": "Alle fasen"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Onderdelen",
+    "locationsDescription": "Ontdek filmlocaties",
+    "crewDescription": "Mensen voor je team",
+    "marketplaceDescription": "Apparatuur en aanbod",
+    "companiesDescription": "Vind dienstverleners",
+    "homeEyebrow": "Jouw filmwereld",
+    "homeTitle": "Wat zoek je vandaag?",
+    "homeIntro": "Mensen, plekken en mogelijkheden.",
+    "mapTitle": "Op de kaart",
+    "communityTitle": "Uit de community",
+    "productionTitle": "Voor jouw productie",
+    "projectsTitle": "Ontdek producties",
+    "projectsDescription": "Een kijkje achter de schermen en openbare projecten",
+    "jobsTitle": "Vacatures en oproepen",
+    "jobsDescription": "Vind nieuwe mogelijkheden",
+    "smartIntro": "Vind wat jouw productie nodig heeft.",
+    "smartExample": "Een licht appartement als filmlocatie bij mij in de buurt",
+    "chooseArea": "Of kies een onderdeel",
+    "fourAreas": "Vier onderdelen. Eén zoekopdracht.",
+    "networkIntro": "Vacatures, organisaties en opleidingen.",
+    "favoritesHint": "Je vindt je favorieten bovenaan."
   }
 }

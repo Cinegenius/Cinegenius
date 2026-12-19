@@ -16756,5 +16756,28 @@
     "matches": "Matchande produktioner",
     "invalid": "Välj en giltig projektfas.",
     "all": "Alla faser"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Områden",
+    "locationsDescription": "Upptäck inspelningsplatser",
+    "crewDescription": "Människor till ditt team",
+    "marketplaceDescription": "Utrustning och erbjudanden",
+    "companiesDescription": "Hitta tjänsteleverantörer",
+    "homeEyebrow": "Din filmvärld",
+    "homeTitle": "Vad letar du efter idag?",
+    "homeIntro": "Människor, platser och möjligheter.",
+    "mapTitle": "På kartan",
+    "communityTitle": "Från communityn",
+    "productionTitle": "För din produktion",
+    "projectsTitle": "Upptäck produktioner",
+    "projectsDescription": "Inblickar och offentliga projekt",
+    "jobsTitle": "Jobb och uppdrag",
+    "jobsDescription": "Hitta nya möjligheter",
+    "smartIntro": "Hitta det din produktion behöver.",
+    "smartExample": "En ljus lägenhet för inspelning nära mig",
+    "chooseArea": "Eller välj ett område",
+    "fourAreas": "Fyra områden. En sökning.",
+    "networkIntro": "Jobb, organisationer och utbildning.",
+    "favoritesHint": "Dina favoriter finns högst upp."
   }
 }

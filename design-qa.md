@@ -1,3 +1,23 @@
+# Design QA · Native42-Kollagenkorrektur · 19. Dezember 2026
+
+final result: passed
+
+Geltungsbereich: tatsächlich gerenderte Home-/Smart-/Netzwerk-Komponenten in Chromium mit unveränderten Native42-Skripten. Keine Gesamt-App-, echte Anmelde-, Simulator- oder iPhone-Abnahme. Root hat die vier konkreten R5-P2 anhand der R7-Vergleiche zusätzlich selbst als sichtbar behoben bestätigt; der vollständige lokale Next-/TypeScript-Bau ist anschließend auf09565710 bestanden (Prüfgrenzen im Bericht).
+
+Vergleich: die exakt ausgewählten 06-start-approved,03-smart-approved,07-network-approved, jeweils780×1688, auf390×844 normiert. Referenz und aktuelle Umsetzung wurden nebeneinander geöffnet: `comparison-home-r7.png`, `comparison-smart-r7.png`, `comparison-network-r7.png` im Belegordner `/srv/cinegenius/handoffs/20261219-native42-news-integration/collage-correction-r1/`. Zusätzliche tatsächliche320px-/RTL-Geometrie geprüft; deutsche320px-Aufnahme angesehen.
+
+R5-P2-Befunde korrigiert: prominenter50px-Lime-Smartkreis mit bestehendem Original-GenieMark; passende Favoriten-/Kontaktsymbole im unveränderten Anker; deutsche Produktionen bei390px vollständig in einer Zeile (gemessene12px Zeilenhöhe), gleiche fünf mindestens44px Ziele; Startkarten nun bei218px, Kartenpanel407px, Communitytitel658px/Fotos693px. Keine geschrumpfte deutsche390px-Schrift: passende Arial-Familie und verfügbare Breite. Lange320px-Sprachen dürfen mehrzeilig bleiben, ohne Ellipse oder Abschneiden.
+
+Bewusste bestätigte Unterschiede: bestehende App-Themes/Materialien, tatsächliche öffentliche Kartografie und ehrlicher Titel „Auf der Karte“, echte kanonische Zielnamen. Fotobeispiele im Fixture sind als synthetische Testdaten getrennt; kein Kundenbild/-profil geändert. Die OS-Zeile, Insel und der Homeindikator der Collage werden nicht als Produkt-HTML nachgebildet. Die Fortsetzung verwendet öffentliche Produktions-/Jobziele und den unveränderten aktuellen News-Reader; dessen Funktion wird nicht aus dem News-Platzhalter des Komponentenfixtures abgeleitet.
+
+Die gezielte nachfolgende Zustandsprüfung bestätigt den aktiven Network-Anker/Indikator nach der vorhandenen Animation und den vollständig sichtbaren unfokussierten Smart-Kopf bei320/390px. Zusätzliche Belege: network-active.safe.json und smart-header-*.safe.json sowie screens-final/*r9.png; keine Quelländerung nötig.
+
+Keine verbleibenden P0/P1/P2-Sichtbefunde in diesem eng beschriebenen Vergleich. Frühere R5/R6-Bilder und negative Befunde bleiben erhalten. [Quellenvertrag, Tests und Grenzen](docs/test-reports/native42-collage-correction-2026-12-19.md).
+
+---
+
+Die vorherige WEB-Designabnahme bleibt unverändert erhalten:
+
 # Design QA · Aus der Filmwelt · 19. Dezember 2026
 
 ## Freigegebene Referenz

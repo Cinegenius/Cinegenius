@@ -16756,5 +16756,28 @@
     "matches": "해당 제작물",
     "invalid": "올바른 프로젝트 단계를 선택해 주세요.",
     "all": "모든 단계"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "분야",
+    "locationsDescription": "촬영 장소 찾기",
+    "crewDescription": "팀원 찾기",
+    "marketplaceDescription": "장비 및 매물",
+    "companiesDescription": "서비스 업체 찾기",
+    "homeEyebrow": "나의 영화 세상",
+    "homeTitle": "오늘은 무엇을 찾으세요?",
+    "homeIntro": "사람, 장소 그리고 가능성.",
+    "mapTitle": "지도에서 보기",
+    "communityTitle": "커뮤니티 소식",
+    "productionTitle": "나의 제작을 위해",
+    "projectsTitle": "제작 프로젝트 찾기",
+    "projectsDescription": "제작 이야기와 공개 프로젝트",
+    "jobsTitle": "채용 및 모집",
+    "jobsDescription": "새로운 기회 찾기",
+    "smartIntro": "제작에 필요한 것을 찾아보세요.",
+    "smartExample": "근처의 촬영용 밝은 아파트",
+    "chooseArea": "또는 분야를 선택하세요",
+    "fourAreas": "네 가지 분야, 한 번의 검색.",
+    "networkIntro": "일자리, 단체 및 교육.",
+    "favoritesHint": "즐겨찾기는 상단에 있어요."
   }
 }

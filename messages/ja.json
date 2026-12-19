@@ -16756,5 +16756,28 @@
     "matches": "該当する制作作品",
     "invalid": "有効なプロジェクトの段階を選択してください。",
     "all": "すべての段階"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "カテゴリー",
+    "locationsDescription": "撮影場所を見つける",
+    "crewDescription": "チームの仲間を探す",
+    "marketplaceDescription": "機材と出品",
+    "companiesDescription": "サービス提供者を探す",
+    "homeEyebrow": "あなたの映画の世界",
+    "homeTitle": "今日は何をお探しですか？",
+    "homeIntro": "人、場所、そして可能性。",
+    "mapTitle": "地図で探す",
+    "communityTitle": "コミュニティから",
+    "productionTitle": "あなたの制作に",
+    "projectsTitle": "制作プロジェクトを探す",
+    "projectsDescription": "舞台裏と公開プロジェクト",
+    "jobsTitle": "仕事と募集",
+    "jobsDescription": "新しいチャンスを見つける",
+    "smartIntro": "制作に必要なものを見つけよう。",
+    "smartExample": "近くにある撮影向けの明るいマンション",
+    "chooseArea": "またはカテゴリーを選択",
+    "fourAreas": "4つのカテゴリーを1つの検索で。",
+    "networkIntro": "仕事、団体、学び。",
+    "favoritesHint": "お気に入りは画面上部にあります。"
   }
 }

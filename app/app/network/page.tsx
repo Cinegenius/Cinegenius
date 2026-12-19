@@ -5,11 +5,12 @@ import DirectoryPage from "@/components/DirectoryPage";
 import NavigationIcon from "@/components/NavigationIcon";
 import PageHeader from "@/components/PageHeader";
 import { NATIVE_NETWORK_ITEMS } from "@/lib/native-app-navigation";
+import NativeNetworkPresentation from "@/components/app/NativeNetworkPresentation";
 
 /** Public directory links only; the destination keeps its own access rules. */
 export default async function NetworkPage() {
   const [nav, groups] = await Promise.all([getTranslations("nav"), getTranslations("NavigationGroups")]);
-  return <DirectoryPage area="jobs">
+  return <NativeNetworkPresentation><DirectoryPage area="jobs">
     <PageHeader badge={nav("discover")} title={nav("network")} description={null} withBackdrop={false} />
     <nav aria-label={nav("network")} className="site-container grid min-w-0 gap-3 py-6 md:grid-cols-3">
       {NATIVE_NETWORK_ITEMS.map(item => <Link key={item.id} href={item.href} prefetch={false}
@@ -19,5 +20,5 @@ export default async function NetworkPage() {
         <ChevronRight size={20} aria-hidden="true" className="shrink-0 rtl:rotate-180" />
       </Link>)}
     </nav>
-  </DirectoryPage>;
+  </DirectoryPage></NativeNetworkPresentation>;
 }

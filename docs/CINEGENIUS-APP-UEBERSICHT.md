@@ -1,3 +1,9 @@
+## Native42-Kollagenkorrektur · 19. Dezember 2026 · isoliert vorbereitet, nicht veröffentlicht
+
+Die ausgewählten Start-/Smart-/Netzwerkansichten sind hinter der bestehenden exakten Simple-App-Capability umgesetzt: vier Bereichseinstiege, echte gemeinsame Karte und Community-Reader, öffentliche Produktions-/Joblinks und bestehende News; Smart-Eingabe ohne automatische Anfrage. Exakte Originalwortmarke, Stern/Sprechblase und originaler Genie-Smartkreis; fünf Aktionen, einzelne Scrollfläche, Kontotrennung, Berechtigungen und19Sprachen erhalten. Website/ältere Apps und native Originale bleiben erhalten.
+
+185 gezielte Fälle, Sprach-/Lint-/Designprüfung und kontrollierte Browserabläufe bestanden; unabhängige Root-Sichtabnahme und voller Next-/TypeScript-Bau auf09565710 bestanden: npmExit0/303,888Sekunden,4216unveränderteEingaben. Lokaler Datenfallback und nachgelagerter Monitor143 separat dokumentiert. Browserfixtures sind keine echte Anmeldung oder iPhone-/WKWebView-Abnahme. [Umfang, Nachweise und offene Grenzen](test-reports/native42-collage-correction-2026-12-19.md).
+
 ## Native42 · intern in TestFlight verfügbar · 19. Dezember 2026
 
 Version1.0(42) ist tatsächlich von Apple verarbeitet und ausschließlich für den anfragenden Nutzer in bestehendem CineGenius Intern verfügbar: genau ein Upload, eine Zuordnung, nach Reload „Im Test“, ein Tester. Shots/News/Smart/Produktionen/Netzwerk und fünf Kopfaktionen; Work nur in der neuen App ausgeblendet, vorhandene Tools, Dateien und Teams erhalten. Web-Gegenstück beim Upload tatsächlich `43aba8ae`;19 Sprachen und ältere App-/Webdarstellung erhalten.

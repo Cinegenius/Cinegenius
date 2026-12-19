@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode, RefObject } from "react";
 import Link from "next/link";
-import { Bell, ChevronRight, Loader2, LogOut, Menu, MessageSquare, Search, User } from "lucide-react";
-import { LogoMark } from "@/components/Logo";
+import { Bell, ChevronRight, Loader2, LogOut, Menu, MessageSquare, Search, Star, User } from "lucide-react";
 import NavigationIcon from "@/components/NavigationIcon";
 import type { SiteNavigationIcon } from "@/lib/site-navigation";
 import { announceNativeHeaderAction, useNativeHeaderUtilityKind } from "@/lib/native-header-utility";
@@ -93,10 +92,12 @@ export default function NativeAppNavbar({ navigationLabel, simpleNavigation, acc
     {profilePresentation && <NativeProfileContract key={profilePresentation.scope} value={profilePresentation.value} />}
     <nav className={styles.bubble} aria-label={navigationLabel}>
       {simpleNavigation ? <>
-        <Link href="/" prefetch={false} className={styles.action} data-native-app-action="home" aria-label={simpleNavigation.homeLabel} title={simpleNavigation.homeLabel} onClick={account.onClose}><LogoMark size={24} /></Link>
+        <Link href="/" prefetch={false} className={`${styles.action} ${styles.homeWordmark}`} data-native-app-action="home" aria-label={simpleNavigation.homeLabel} title={simpleNavigation.homeLabel} onClick={account.onClose}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied wordmark; no optimizer transformation */}
+          <img src="/app/cinegenius-start-wordmark.png" width={642} height={88} alt="CineGenius" className={styles.wordmark} /></Link>
         {searchAction}
-        <Link href="/favorites" prefetch={false} className={styles.action} data-native-app-action="favorites" aria-label={simpleNavigation.favoritesLabel} title={simpleNavigation.favoritesLabel} onClick={account.onClose}><NavigationIcon name="saved" size={22} /></Link>
-        <Link href="/messages?view=friends" prefetch={false} className={styles.action} data-native-app-action="contacts" aria-label={simpleNavigation.contactsLabel} title={simpleNavigation.contactsLabel} onClick={account.onClose}><NavigationIcon name="contacts" size={22} /></Link>
+        <Link href="/favorites" prefetch={false} className={styles.action} data-native-app-action="favorites" aria-label={simpleNavigation.favoritesLabel} title={simpleNavigation.favoritesLabel} onClick={account.onClose}><Star size={22} aria-hidden="true" /></Link>
+        <Link href="/messages?view=friends" prefetch={false} className={styles.action} data-native-app-action="contacts" aria-label={simpleNavigation.contactsLabel} title={simpleNavigation.contactsLabel} onClick={account.onClose}><MessageSquare size={22} aria-hidden="true" /></Link>
         {profileAction}
       </> : <>{profileAction}
       <Link href="/messages" prefetch={false} className={styles.action} data-native-app-action="messages"

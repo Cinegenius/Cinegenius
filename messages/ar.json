@@ -16750,5 +16750,28 @@
     "matches": "الإنتاجات المطابقة",
     "invalid": "يرجى اختيار مرحلة مشروع صالحة.",
     "all": "جميع المراحل"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "الأقسام",
+    "locationsDescription": "اكتشف مواقع التصوير",
+    "crewDescription": "أشخاص لفريقك",
+    "marketplaceDescription": "معدات وعروض",
+    "companiesDescription": "ابحث عن مقدمي الخدمات",
+    "homeEyebrow": "عالمك السينمائي",
+    "homeTitle": "عمّ تبحث اليوم؟",
+    "homeIntro": "أشخاص وأماكن وفرص.",
+    "mapTitle": "على الخريطة",
+    "communityTitle": "من المجتمع",
+    "productionTitle": "لإنتاجك",
+    "projectsTitle": "اكتشف الإنتاجات",
+    "projectsDescription": "لمحات ومشاريع عامة",
+    "jobsTitle": "وظائف وفرص عمل",
+    "jobsDescription": "اعثر على فرص جديدة",
+    "smartIntro": "اعثر على ما يحتاجه إنتاجك.",
+    "smartExample": "شقة مضيئة للتصوير بالقرب مني",
+    "chooseArea": "أو اختر قسمًا",
+    "fourAreas": "أربعة أقسام. بحث واحد.",
+    "networkIntro": "وظائف ومنظمات وتعلّم.",
+    "favoritesHint": "تجد المفضلة في الأعلى."
   }
 }

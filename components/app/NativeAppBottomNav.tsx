@@ -8,6 +8,7 @@ import { Clapperboard, Images, LayoutGrid, Newspaper, Sparkles, Users } from "lu
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { NATIVE_APP_NAV_ITEMS, NATIVE_SIMPLE_NAV_ITEMS, nativeAppActiveArea, type NativeAppArea } from "@/lib/native-app-navigation";
 import styles from "./NativeAppBottomNav.module.css";
+import GenieMark from "@/components/GenieMark";
 import { installNativeCommunityNavigation, type NativeCommunityArea } from "@/lib/native-community-navigation";
 import { nativeSharedShellActive, nativeSharedShellServerSnapshot, requestNativeWorkspaceArea, subscribeNativeSharedShell } from "@/lib/native-workspace-shared-shell";
 
@@ -215,7 +216,7 @@ export default function NativeAppBottomNav({ pathname, label, labels, simple = f
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <nav ref={nav} dir={simple ? "ltr" : undefined} data-native-app-bottom-nav="v1" data-native-shared-shell-router="v1" aria-label={label} className={styles.navigation}
+  return <nav ref={nav} dir={simple ? "ltr" : undefined} data-native-app-bottom-nav="v1" data-native-shared-shell-router="v1" aria-label={label} className={`${styles.navigation} ${simple ? styles.simple : ""}`}
     data-native-nav-active={activeIndex >= 0} style={{ "--native-nav-index": base } as CSSProperties}
     onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp}
     onPointerCancel={() => { suppressClick.current = navigationTime() + 400; cancel(); }}
@@ -236,7 +237,7 @@ export default function NativeAppBottomNav({ pathname, label, labels, simple = f
           data-native-app-area={item.id} aria-current={item.id === active ? "page" : undefined}
           onKeyDown={event => { if (event.key === "Enter" && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); suppressClick.current = navigationTime() + 400; choose(index, 0, event.isTrusted); } }}
           className={`${styles.item} ${item.id === "smart" ? styles.smart : ""}`}>
-          <Icon size={21} aria-hidden="true" /><span className={styles.label} dir={simple ? "auto" : undefined}>{labels[item.id]}</span>
+          {simple && item.id === "smart" ? <span className={styles.smartMark}><GenieMark /></span> : <Icon size={21} aria-hidden="true" />}<span className={styles.label} dir={simple ? "auto" : undefined}>{labels[item.id]}</span>
         </Link>;
       })}
     </div>

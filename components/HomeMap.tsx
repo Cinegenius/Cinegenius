@@ -13,7 +13,7 @@ function LoadingMap() {
 }
 const Canvas = dynamic(() => import("./HomeMapCanvas"), { ssr: false, loading: LoadingMap });
 
-export default function HomeMap() {
+export default function HomeMap({ heading }: { heading?: string } = {}) {
   const t = useTranslations("HomeMap"), common = useTranslations("notifications"), locale = useLocale();
   const root = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -44,12 +44,12 @@ export default function HomeMap() {
   }, [visible, locale, attempt]);
   const current = state.locale === locale && state.attempt === attempt ? state : { entries: null, failed: false };
   return <section ref={root} className={styles.section} aria-label={t("label")}>
-    {current.entries ? <Canvas entries={current.entries} /> : <div className={styles.placeholder} aria-busy={!current.failed}>
+    {current.entries ? <Canvas entries={current.entries} heading={heading} /> : <>{heading && <div className={styles.heading}><h2>{heading}</h2></div>}<div className={styles.placeholder} aria-busy={!current.failed}>
       <div className={styles.status} role={current.failed ? "alert" : "status"}>
         <p>{current.failed ? t("error") : t("loading")}</p>
         {current.failed && <button type="button" onClick={() => setAttempt(value => value + 1)}>{common("retry")}</button>}
       </div>
       <HomeMapLegend />
-    </div>}
+    </div></>}
   </section>;
 }

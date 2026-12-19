@@ -8,24 +8,18 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { clearConversation, GENIE_IDLE_MS, GENIE_MEMORY_ACTIVITY, readConversationSnapshot } from "@/lib/genie-conversation";
 import GenieWelcome from "./GenieWelcome";
+import GenieMark from "./GenieMark";
 import GenieLauncher, { type GeniePosition } from "./GenieLauncher";
 import styles from "./Genie.module.css";
 import {nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer,nativeWorkBrowserContainerSubscribe} from '@/lib/native-work-browser-container';
 import {nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWorkTeamContainerSubscribe} from "@/lib/native-work-team-container";
 import { useNativeSharedGenie, useNativeSharedGenieOwner, useNativeEmbeddedGenie } from "@/lib/use-native-shared-genie";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
+import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
 import { nativeBootSession } from "@/lib/native-app-boot-readiness";
 import { appGuideCompleted, completeAppGuide, observeFirstAppGuide } from "@/lib/app-guide";
 import GenieAppGuide from "./GenieAppGuide";
 
-function GenieMark() {
-  return (
-    <svg className={styles.mark} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-      <path d="m6 8 13 8-13 8" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="m25 3 1.5 4.5L31 9l-4.5 1.5L25 15l-1.5-4.5L19 9l4.5-1.5L25 3Z" fill="currentColor" />
-    </svg>
-  );
-}
 
 function LoadingPanel() {
   const t = useTranslations("Genie");
@@ -68,8 +62,11 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
   const t = useTranslations("Genie");
   const tools = useTranslations("AiTools");
   const pathname = usePathname();
+  const simpleApp = useNativeSimpleApp();
   const chatOpen = useSyncExternalStore(subscribeToMessageChat, messageChatOpen, () => false);
-  const hideLauncher = pathname === "/messages" && chatOpen;
+  // Keep the chat owner mounted: only the extra floating entry is replaced by
+  // the simple app's central Smart action. Explicit tool access stays intact.
+  const hideLauncher = (pathname === "/messages" && chatOpen) || (mode === "floating" && simpleApp);
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const [hasMoved, setHasMoved] = useState(false);
@@ -206,7 +203,7 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
           aria-haspopup="dialog"
           onClick={openPanel}
         >
-          <GenieMark />
+          <GenieMark className={styles.mark} />
           <span className={styles.launcherCopy}>
             <span className={styles.launcherName}>{t("name")}</span>
             <span className={styles.launcherLabel}>{t("assistantLabel")}</span>
@@ -215,7 +212,7 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
       )}
       </GenieLauncher>}
       {mode === "tool" && launcherVisible && <button ref={launcher} type="button" className={styles.toolLauncher} aria-label={t("open")} aria-haspopup="dialog" aria-expanded={false} aria-controls={hasOpened ? `${id}-panel` : undefined} onClick={openPanel}>
-        <GenieMark /><span className={styles.toolCopy}><strong>{t("name")}</strong><span>{tools("genieDescription")}</span></span>
+        <GenieMark className={styles.mark} /><span className={styles.toolCopy}><strong>{t("name")}</strong><span>{tools("genieDescription")}</span></span>
       </button>}
       {hasOpened && (
         <section
@@ -231,7 +228,7 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
         >
           <header className={styles.header}>
             <div className={styles.title}>
-              <span className={styles.brandIcon}><GenieMark /></span>
+              <span className={styles.brandIcon}><GenieMark className={styles.mark} /></span>
               <h2 id={`${id}-title`}>{t("name")}</h2>
               <span className={styles.beta}>{t("beta")}</span>
             </div>
@@ -303,7 +300,7 @@ export default function Genie({ mode = "floating" }: { mode?: "floating" | "tool
   // Unmounting also aborts and clears the chat if the cookie notice returns.
   const replacedByTool = mode === "floating" && (pathname === "/tools" || pathname.startsWith("/tools/"));
   if (mode === "tool" && (!isLoaded || cookieVisible)) return <div className={styles.toolLauncher}>
-    <GenieMark />
+    <GenieMark className={styles.mark} />
     <div className={styles.toolCopy}><strong>{t("name")}</strong><span>{tools("genieDescription")}</span><span role="status">{isLoaded ? tools("noticeFirst") : t("loading")}</span></div>
   </div>;
   return !isLoaded || cookieVisible || replacedByTool || teamContainer || workContainer ? null : <AvailableGenie key={`${memoryScope ?? "guest"}:${appGuideEnabled}`} memoryScope={memoryScope} mode={mode} dismissed={dismissed} position={position} onHide={() => setDismissed(true)} onPositionChange={rememberPosition} nativeOwned={nativeOwned} nativeEmbedded={nativeEmbedded} appGuideEnabled={appGuideEnabled} />;

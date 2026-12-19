@@ -16756,5 +16756,28 @@
     "matches": "Passende Produktionen",
     "invalid": "Bitte wähle eine gültige Projektphase.",
     "all": "Alle Phasen"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Bereiche",
+    "locationsDescription": "Drehorte entdecken",
+    "crewDescription": "Menschen für dein Team",
+    "marketplaceDescription": "Equipment & Angebote",
+    "companiesDescription": "Dienstleister finden",
+    "homeEyebrow": "Deine Filmwelt",
+    "homeTitle": "Was suchst du heute?",
+    "homeIntro": "Menschen, Orte und Möglichkeiten.",
+    "mapTitle": "Auf der Karte",
+    "communityTitle": "Aus der Community",
+    "productionTitle": "Für deine Produktion",
+    "projectsTitle": "Produktionen entdecken",
+    "projectsDescription": "Einblicke und öffentliche Projekte",
+    "jobsTitle": "Jobs & Ausschreibungen",
+    "jobsDescription": "Neue Möglichkeiten finden",
+    "smartIntro": "Finde, was deine Produktion braucht.",
+    "smartExample": "Eine helle Wohnung als Drehort in meiner Nähe",
+    "chooseArea": "Oder wähle einen Bereich",
+    "fourAreas": "Vier Bereiche. Eine Suche.",
+    "networkIntro": "Jobs, Organisationen und Weiterbildung.",
+    "favoritesHint": "Deine Favoriten findest du oben."
   }
 }

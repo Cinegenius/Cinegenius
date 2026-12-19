@@ -54,13 +54,15 @@ function ExpandedMap({ entries, initialBounds, onBoundsChange, onClose }: {
   </dialog>, document.body);
 }
 
-export default function HomeMapCanvas({ entries }: { entries: HomeMapPoint[] }) {
+export default function HomeMapCanvas({ entries, heading }: { entries: HomeMapPoint[]; heading?: string }) {
+  const t = useTranslations("HomeMap");
   const [expanded, setExpanded] = useState<{ bounds: MapBounds | null } | null>(null);
   const [inlineBounds, setInlineBounds] = useState<MapBounds | null>(null);
   const bounds = useRef<MapBounds | null>(null);
   const rememberBounds = useCallback((value: MapBounds) => { bounds.current = value; }, []);
   const close = useCallback(() => { setInlineBounds(bounds.current); setExpanded(null); }, []);
   return <>
+    {heading && <div className={styles.heading}><h2>{heading}</h2><button type="button" onClick={() => setExpanded({ bounds: bounds.current })}>{t("expand")}</button></div>}
     <MapView entries={entries} expanded={false} active={!expanded} onToggle={() => setExpanded({ bounds: bounds.current })} initialBounds={inlineBounds} onBoundsChange={rememberBounds} />
     {expanded && <ExpandedMap entries={entries} initialBounds={expanded.bounds} onBoundsChange={rememberBounds} onClose={close} />}
   </>;

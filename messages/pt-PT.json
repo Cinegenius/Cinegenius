@@ -16756,5 +16756,28 @@
     "matches": "Produções correspondentes",
     "invalid": "Seleciona uma fase do projeto válida.",
     "all": "Todas as fases"
+  },
+  "NativeSimpleDiscovery": {
+    "areasLabel": "Áreas",
+    "locationsDescription": "Descobre locais de filmagem",
+    "crewDescription": "Pessoas para a tua equipa",
+    "marketplaceDescription": "Equipamento e ofertas",
+    "companiesDescription": "Encontra prestadores de serviços",
+    "homeEyebrow": "O teu mundo do cinema",
+    "homeTitle": "O que procuras hoje?",
+    "homeIntro": "Pessoas, locais e possibilidades.",
+    "mapTitle": "No mapa",
+    "communityTitle": "Da comunidade",
+    "productionTitle": "Para a tua produção",
+    "projectsTitle": "Descobre produções",
+    "projectsDescription": "Bastidores e projetos públicos",
+    "jobsTitle": "Empregos e oportunidades",
+    "jobsDescription": "Encontra novas oportunidades",
+    "smartIntro": "Encontra o que a tua produção precisa.",
+    "smartExample": "Um apartamento luminoso para filmar perto de mim",
+    "chooseArea": "Ou escolhe uma área",
+    "fourAreas": "Quatro áreas. Uma pesquisa.",
+    "networkIntro": "Empregos, organizações e formação.",
+    "favoritesHint": "Encontras os teus favoritos em cima."
   }
 }
