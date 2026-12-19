@@ -42,10 +42,14 @@
 :global(html [data-native-simple-look="v1"]) .grid .body { padding:0; gap:8px; }
 :global(html [data-native-simple-look="v1"]) .grid .title { font-size:18px; line-height:1.3; font-weight:700; }
 :global(html [data-native-simple-look="v1"]) .grid .type { color:var(--cg-app-accent); font-size:9px; text-transform:uppercase; }
-:global(html [data-native-simple-look="v1"]) .grid .item:first-child .card { flex-direction:column; align-items:stretch; gap:16px; }
-:global(html [data-native-simple-look="v1"]) .grid .item:first-child .poster { flex:auto; width:100%; height:auto; aspect-ratio:346/176; }
-:global(html [data-native-simple-look="v1"]) .grid .item:first-child .title { font-size:21px; }
+:global(html [data-native-simple-look="v1"]) .grid .item:first-child .card:has(> .poster[data-project-poster="image"]) { flex-direction:column; align-items:stretch; gap:16px; }
+:global(html [data-native-simple-look="v1"]) .grid .item:first-child .poster[data-project-poster="image"] { flex:auto; width:100%; height:auto; aspect-ratio:346/176; }
+:global(html [data-native-simple-look="v1"]) .grid .item:first-child .card:has(> .poster[data-project-poster="image"]) .title { font-size:21px; }
 @media(max-width:359px) { :global(html [data-native-simple-look="v1"]) .grid .poster { flex-basis:88px; width:88px; height:88px; } :global(html [data-native-simple-look="v1"]) .grid .card { gap:12px; } }
+
+/* Missing artwork stays an honest compact marker beside the complete metadata. */
+:global(html [data-native-simple-look="v1"]) .grid .poster[data-project-poster="fallback"] { flex:0 0 52px; width:52px; height:60px; background:hsl(var(--project-hue) var(--project-saturation) 60% / .10); }
+:global(html [data-native-simple-look="v1"]) .grid .poster[data-project-poster="fallback"] .fallback { font-size:14px; line-height:18px; }
 
 :global(html [data-native-simple-look="v1"]) .title { font-family:Arial,sans-serif; }
 
