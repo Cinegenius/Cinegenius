@@ -125,8 +125,8 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
   const localFiltered = useMemo(() => prioritizeGeographically(sortProjects(selection.projects, sort, locale), geography.preferred), [selection.projects, sort, locale, geography.preferred]);
   const filtered = paged ? remote.page?.items ?? [] : localFiltered;
   const total = paged ? remote.page?.total ?? 0 : filtered.length;
-  const countReady = !paged || Boolean(remote.page);
-  const countSummary = countReady ? t("resultsCount", { count: total }) : ui(remote.error ? "System.requestFailed" : "common.loading");
+  const countReady = phaseValid && (!paged || Boolean(remote.page));
+  const countSummary = !phaseValid ? ui("ProjectPhase.invalid") : countReady ? t("resultsCount", { count: total }) : ui(remote.error ? "System.requestFailed" : "common.loading");
   const resultKey = JSON.stringify([userId ?? null, sessionId ?? null, isLoaded, category, query, country, typeFilter, yearFilter, activeDirector, sort, locale, phase]);
   const shown = projectResultLimit(resultWindow, resultKey, total);
   const visibleProjects = filtered.slice(0, shown);
@@ -182,7 +182,7 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
         </div>
       </div> : nativeAppearance ? <NativeProjectResults projects={visibleProjects} view={view} suspendMedia={paged && (remote.checking || remote.error)} /> : <ProjectBrowseResults projects={filtered} view={view} />}
       </div>
-      {nativeAppearance && shown < total && <div className="mt-5 flex justify-center">
+      {phaseValid && nativeAppearance && shown < total && <div className="mt-5 flex justify-center">
         <button type="button" className="min-h-11 rounded-xl border border-border bg-bg-elevated px-5 py-3 text-sm font-semibold text-gold" disabled={paged && (remote.loading || remote.error)} onClick={() => setResultWindow({ key: resultKey, count: shown + PROJECT_RESULT_BATCH })}>{t("showMore")}</button>
       </div>}
     </div>
