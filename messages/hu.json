@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "A Work ebben az alkalmazásverzióban nem érhető el. A mentett projektjeid és fájljaid megmaradnak.",
     "lightMode": "Váltás világos módra",
     "darkMode": "Váltás sötét módra",
     "work": "Work",

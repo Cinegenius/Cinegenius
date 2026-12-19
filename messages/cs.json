@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "Work není v této verzi aplikace k dispozici. Vaše uložené projekty a soubory zůstávají zachovány.",
     "lightMode": "Přepnout na světlý režim",
     "darkMode": "Přepnout na tmavý režim",
     "work": "Work",

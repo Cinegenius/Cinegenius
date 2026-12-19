@@ -11,12 +11,15 @@ import { MOBILE_NAV_ITEMS, activeMobileNavigationId, hideMobileNavigation } from
 import NativeAppBottomNav from "@/components/app/NativeAppBottomNav";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 
+import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+
 export default function BottomNav() {
   const pathname = usePathname();
   const {menuOpen, closeMenu, menuBottomTarget} = useSiteNavigation();
   const t = useTranslations("nav");
   const uiText = useTranslations();
   const nativeAppearance = useNativeAppAppearance();
+  const simple = useNativeSimpleApp();
   const [chatOpen, setChatOpen] = useState(false);
 
   useEffect(() => {
@@ -32,8 +35,8 @@ export default function BottomNav() {
   }, []);
 
   if (hideMobileNavigation(pathname, chatOpen)) return null;
-  if (nativeAppearance) return <NativeAppBottomNav pathname={pathname} label={t("allAreas")} labels={{
-    shots: uiText("NativeAppChrome.shots"), workspace: uiText("NativeAppChrome.work"), smart: uiText("NativeAppChrome.smart"), news: t("news"), projects: t("projects"),
+  if (nativeAppearance) return <NativeAppBottomNav simple={simple} pathname={pathname} label={t("allAreas")} labels={{
+    shots: uiText("NativeAppChrome.shots"), workspace: uiText("NativeAppChrome.work"), smart: uiText("NativeAppChrome.smart"), news: t("news"), projects: t(simple ? "productions" : "projects"), network: t("network"),
   }} />;
   const activeId = activeMobileNavigationId(pathname);
   const docked = menuOpen && !!menuBottomTarget;

@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "このバージョンのアプリでは Work を利用できません。保存済みのプロジェクトとファイルは保持されます。",
     "lightMode": "ライトモードに切り替える",
     "darkMode": "ダークモードに切り替える",
     "work": "Work",

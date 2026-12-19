@@ -1,3 +1,9 @@
+## Vereinfachte Native42-App · 19. Dezember 2026 · Web-Gegenstück geprüft, unveröffentlicht
+
+Der bestätigte Native-APP-Auftrag bündelt fünf Ziele: Shots, News, Smart, Produktionen und Netzwerk. Work wird ausschließlich aus den neuen App-Einstiegen ausgeblendet; Quellen, Dateien, Teams und Zugriffsprüfungen bleiben bestehen. Ein separater genauer Präsentationsvertrag aktiviert die neue Kopfzeile und Navigation nur zusammen mit dem bisherigen Appmarker. Ältere Apps und normale Website behalten ihre Navigation. Netzwerk führt über den neuen öffentlichen Einstieg `/app/network` zu Jobs, Organisationen und Schulen. Navigation und Hub verwenden vorhandene Schlüssel; der zusätzliche Work-Pausenhinweis ist in allen 19 Sprachkatalogen ergänzt. Keine Änderungen an NewsDirectory, Editorial oder NewsBrowseControls.
+
+Produktcommit `56a284f6`: vollständiger lokaler Next-/TypeScript-Bau Exit 0/281,835 Sekunden mit 4.201 unveränderten Dateien bestanden. Work-Erstladung ohne vorzeitige Clientaufrufe, Shot-Editorabstand und Gastmenüzugang nach unabhängiger Gegenprüfung korrigiert; echte lokale Vorher-/Nachherprüfungen und 19-Sprachen-Menübedienung bestanden. Noch nicht veröffentlicht oder auf einem Gerät installiert. Native42-Archiv, TestFlight und physische Abnahme bleiben beim lokalen APP-Chat; Veröffentlichung erst nach gegenseitiger Nachlese und Bereitschaft. [Vertrag und Prüfstand](test-reports/native42-simple-app-2026-12-19.md).
+
 ## Kompakte Newsübersicht und direkte Filter · 19. Dezember 2026 · veröffentlicht
 
 Nach Markus’ ausdrücklichem „dann stell das auch live“ als Runtime `d849bf42` / Deployment `dpl_2Caf9NJ1cqqKjbeMfBgGt1dv3NNv` um 18:14:56.361 UTC veröffentlicht. Beitragsart, Land und Thema direkt sichtbar; hervorgehobener Beitrag und kompakte Bild-/Symbolmeldungen, bestehendes Slate/rotes NEWS, vollständige Fotos und Inlinevideo erhalten. APP42 bleibt separat.

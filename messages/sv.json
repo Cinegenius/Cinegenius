@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "Work är inte tillgängligt i den här appversionen. Dina sparade projekt och filer finns kvar.",
     "lightMode": "Byt till ljust läge",
     "darkMode": "Byt till mörkt läge",
     "work": "Work",

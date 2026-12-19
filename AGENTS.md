@@ -1,3 +1,13 @@
+## Native42 auf veröffentlichtem News-Stand · 19. Dezember 2026 · isolierte Integration
+
+Nach bestätigter Apple-Anmeldung getrennt auf aktuellem News-Main `87446e5e` integriert; veröffentlichte News-Runtime `d849bf42` bleibt vollständig erhalten. APP-Quelle `d8371957`/Produkt `56a284f6` ohne Produktkorrektur übernommen; drei ausschließlich additive Dokumentüberschneidungen zusammengeführt. Alle 14 Native-R3-Dateien frisch hashgleich, native Quellen und ursprüngliche Belege unverändert. Gemeinsame Regressionen und final gebundener Vollbau in Arbeit; kein Main/Push/Deploy, kein Archiv/Export oder Gerätetest von diesem Server. [Integrationsbeleg und Grenzen](docs/test-reports/native42-news-integration-2026-12-19.md).
+
+## Vereinfachte Native42-App · 19. Dezember 2026 · Web-Gegenstück geprüft, unveröffentlicht
+
+Isolierter Produktcommit `56a284f63af94aca6609e8d769d3b39d49228fd5` auf `codex/app-simple42-20261219`, Basis `2966e0cf`. Ausschließlich genaue Native42-Capability plus beide Präsentationsmarker schalten Shots/News/Smart/Produktionen/Netzwerk und fünf Kopfaktionen ein. Öffentlicher Hub `/app/network` führt zu Jobs/Organisationen/Schulen. Work bleibt gespeichert und wird in42 vor Client-Mount zurückgehalten; Website/Altreader behalten Work. Native Root bestätigte drei korrigierte Peerbefunde (Work-Hydrierung, Shot-Editor-v2-Abstand, öffentliches Gastmenü).
+
+Vollständiger lokaler Next-/TypeScript-Bau Exit0/281,835s,4201 unveränderte Dateien,19Kataloge14147Schlüssel. Echte SSR/Hydrierungs-Gegenproben, reale Headergeometrie,19Sprachen-Menübedienung und R2-Native/Web-Interface geprüft. Frühe Produkt-/Fixturebefunde und unveränderte Smart-Testbaseline getrennt erhalten. WebKit fehlt lokale Laufzeit; keine echte Anmeldung oder physische Geräteabnahme. NativeMotionR3 inzwischen eng gegengeprüft:14Hashes,vier echte lokale Chromium-Fälle mit getrennten Ausführungswelten,Farbauswahl/fünfDockvorschauen/Gastwechsel bestanden. SDK/signiertesArchiv/Export/TestFlight verbleiben beiRoot,keinegemeinsameReleasebereitschaft. KeinMain/Push/Deploy/DB/Installation. [Vertrag und Prüfgrenzen](docs/test-reports/native42-simple-app-2026-12-19.md); Belege `/srv/cinegenius/handoffs/20261219-native42-simple-app/`. Diese Abschlussdokumentation folgt dem unveränderten Produktbau separat.
+
 ## Kompakte Newsübersicht und direkte Filter · 19. Dezember 2026 · veröffentlicht
 
 Nach Markus’ ausdrücklichem „dann stell das auch live“ als Runtime `d849bf42` / Deployment `dpl_2Caf9NJ1cqqKjbeMfBgGt1dv3NNv` um 18:14:56.361 UTC veröffentlicht. Beitragsart, Land und Thema direkt sichtbar; hervorgehobener Beitrag und kompakte Bild-/Symbolmeldungen, bestehendes Slate/rotes NEWS, vollständige Fotos und Inlinevideo erhalten. APP42 bleibt separat.

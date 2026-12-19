@@ -1,11 +1,12 @@
 import { lockBodyScroll } from "./body-scroll-lock";
+import { nativeAppNavbarSelector } from "./native-simple-app";
 
 /** Reserve the actual app bars, including WKWebView safe areas and a reduced visual viewport. */
 export function installShotsEditorViewport(panel: HTMLElement) {
   const overlay = panel.parentElement;
   if (!overlay) return () => {};
   const release = lockBodyScroll(), viewport = window.visualViewport;
-  const topBar = document.querySelector<HTMLElement>('header[data-native-app-navbar="v1"]');
+  const topBar = document.querySelector<HTMLElement>(nativeAppNavbarSelector());
   const bottomBar = document.querySelector<HTMLElement>('nav[data-native-app-bottom-nav="v1"]');
   let frame = 0;
   const measure = () => {

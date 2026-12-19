@@ -1,4 +1,5 @@
-import { NATIVE_APP_NAV_ITEMS, type NativeAppArea } from "./native-app-navigation";
+import { nativeSimpleAppSnapshot } from "./native-simple-app";
+import { NATIVE_APP_NAV_ITEMS, NATIVE_SIMPLE_NAV_ITEMS, type NativeAppArea } from "./native-app-navigation";
 
 export const NATIVE_SHARED_SHELL_ATTRIBUTE = "data-cg-native-shared-shell";
 export const NATIVE_WORKSPACE_AREA_REQUEST = "cinegenius:native-workspace-area-request";
@@ -29,6 +30,6 @@ export function subscribeNativeSharedShell(changed: () => void): () => void {
  * the existing community intent. This helper never approves a leave or forwards URLs.
  */
 export function requestNativeWorkspaceArea(area: NativeAppArea): boolean {
-  if (!NATIVE_APP_NAV_ITEMS.some(item => item.id === area) || !nativeSharedShellActive()) return false;
+  if (!(nativeSimpleAppSnapshot() ? NATIVE_SIMPLE_NAV_ITEMS : NATIVE_APP_NAV_ITEMS).some(item => item.id === area) || !nativeSharedShellActive()) return false;
   return !window.dispatchEvent(new CustomEvent(NATIVE_WORKSPACE_AREA_REQUEST, { cancelable: true, detail: area }));
 }

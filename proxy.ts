@@ -164,6 +164,7 @@ const isAdminRoute = createRouteMatcher(["/admin(.*)", "/api/admin(.*)"]);
 
 // Public page routes — no session required.
 const isPublicRoute = createRouteMatcher([
+  "/app/network",
   "/apps",
   /^\/apps\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
   "/",

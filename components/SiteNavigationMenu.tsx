@@ -16,6 +16,8 @@ import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { NATIVE_APP_MENU_ITEMS } from "@/lib/native-app-navigation";
 import nativeStyles from "@/components/app/NativeAppBottomNav.module.css";
 
+import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+
 function MenuContent() {
   const t = useTranslations("nav");
   const uiText = useTranslations();
@@ -23,7 +25,8 @@ function MenuContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const nativeAppearance = useNativeAppAppearance();
-  const { isSignedIn, userId } = useAuth();
+  const simpleApp = useNativeSimpleApp();
+  const { isSignedIn, isLoaded, userId } = useAuth();
   const { menuOpen, closeMenu, setMenuBottomTarget } = useSiteNavigation();
   const [openGroup, setOpenGroup] = useState<string | null>(() => NAVIGATION_GROUPS.find(group => group.items.some(item => routeMatches(pathname, item.href)))?.id ?? "production");
   const [query, setQuery] = useState("");
@@ -61,15 +64,15 @@ function MenuContent() {
   }, [menuOpen, nativeAppearance, closeNative, dismiss]);
 
   const routeKey = `${pathname}?${searchParams.toString()}`;
-  const previousScreen = useRef({ routeKey, userId, nativeAppearance });
+  const previousScreen = useRef({ routeKey, userId, nativeAppearance, simpleApp });
   useEffect(() => {
     const previous = previousScreen.current;
-    previousScreen.current = { routeKey, userId, nativeAppearance };
-    if (previous.routeKey !== routeKey || previous.userId !== userId || previous.nativeAppearance !== nativeAppearance) {
+    previousScreen.current = { routeKey, userId, nativeAppearance, simpleApp };
+    if (previous.routeKey !== routeKey || previous.userId !== userId || previous.nativeAppearance !== nativeAppearance || previous.simpleApp !== simpleApp) {
       dismiss(); setQuery("");
       setOpenGroup(NAVIGATION_GROUPS.find(group => group.items.some(item => routeMatches(pathname, item.href)))?.id ?? "production");
     }
-  }, [routeKey, pathname, userId, nativeAppearance, dismiss]);
+  }, [routeKey, pathname, userId, nativeAppearance, simpleApp, dismiss]);
 
   const crew = BROWSE_NAV_ITEMS.find(item => item.id === "crew")!;
   const showCrew = navigationSearchMatches(query, t(crew.key));
@@ -91,8 +94,11 @@ function MenuContent() {
           <button data-close-navigation type="button" onClick={dismiss} aria-label={t("closeMenu")} className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-text-muted hover:bg-bg-elevated hover:text-text-primary focus-visible:outline-2 focus-visible:outline-gold"><X size={22} aria-hidden="true" /></button>
         </div>
         <div data-native-app-menu-content={nativeAppearance ? "v1" : undefined} className="site-navigation-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain lg:max-h-[calc(min(88dvh,44rem)-4.5rem)] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] pt-4">
-          {nativeAppearance ? <><nav aria-label={t("more")} className="flex flex-col gap-1">
-            {NATIVE_APP_MENU_ITEMS.map(item => <Link key={item.id} href={item.href} prefetch={false} onClick={dismiss}
+          {nativeAppearance ? <>{simpleApp && (!isLoaded || !isSignedIn) && <div data-native-public-auth className="mb-3 grid grid-cols-2 gap-2">
+            <Link href="/sign-in" prefetch={false} onClick={dismiss} className={`${linkClass} justify-center border border-border`}>{t("signIn")}</Link>
+            <Link href="/sign-up" prefetch={false} onClick={dismiss} className={`${linkClass} justify-center bg-gold font-semibold text-bg-primary hover:bg-gold/90 hover:text-bg-primary`}>{t("signUp")}</Link>
+          </div>}<nav aria-label={t("more")} className="flex flex-col gap-1">
+            {NATIVE_APP_MENU_ITEMS.filter(item => !simpleApp || item.id !== "jobs").map(item => <Link key={item.id} href={item.href} prefetch={false} onClick={dismiss}
               aria-current={routeMatches(pathname, item.href) ? "page" : undefined}
               className={`${linkClass} ${routeMatches(pathname, item.href) ? "bg-gold/10 text-gold" : ""}`}>
               <NavigationIcon name={item.icon} className="shrink-0 text-gold" /><span className="min-w-0 break-words">{uiText(item.labelKey)}</span>

@@ -1,3 +1,4 @@
+import { nativeAppNavbarSelector } from "./native-simple-app";
 import { lockBodyScroll } from "./body-scroll-lock";
 
 export type NativeContentViewport = { top: number; height: number };
@@ -119,7 +120,7 @@ export function installNativeAppContentRegion(content: HTMLElement): () => void 
     frame = 0;
     if (closed || !content.isConnected) return;
     syncModalLock();
-    const nextHeader = document.querySelector<HTMLElement>('header[data-native-app-navbar="v1"]');
+    const nextHeader = document.querySelector<HTMLElement>(nativeAppNavbarSelector());
     if (nextHeader !== header) {
       if (header) resize.unobserve(header);
       header = nextHeader;
@@ -151,11 +152,11 @@ export function installNativeAppContentRegion(content: HTMLElement): () => void 
   const resize = new ResizeObserver(schedule);
   resize.observe(content);
   const rootChanges = new MutationObserver(schedule);
-  rootChanges.observe(html, { attributes: true, attributeFilter: ["style"] });
+  rootChanges.observe(html, { attributes: true, attributeFilter: ["style", "data-cg-native-community-appearance", "data-cg-native-simple-app"] });
   const bodyChanges = new MutationObserver(schedule);
   bodyChanges.observe(document.body, { attributes: true, attributeFilter: ["style"] });
   const children = new MutationObserver(schedule);
-  children.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "aria-modal"] });
+  children.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open", "aria-modal", "data-native-app-navbar"] });
   window.addEventListener("resize", focusOrViewport);
   window.addEventListener("orientationchange", focusOrViewport);
   window.visualViewport?.addEventListener("resize", focusOrViewport);

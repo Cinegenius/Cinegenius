@@ -13883,6 +13883,7 @@
     "wpToolsOnDevice": "Kwenye kifaa hiki"
   },
   "NativeAppChrome": {
+    "workPaused": "Work haipatikani katika toleo hili la programu. Miradi na faili zako zilizohifadhiwa zinabaki salama.",
     "lightMode": "Badilisha hadi hali ya mwanga",
     "darkMode": "Badilisha hadi hali ya giza",
     "work": "Kazi",

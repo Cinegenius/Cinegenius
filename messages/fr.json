@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "Work n’est pas disponible dans cette version de l’application. Vos projets et fichiers enregistrés sont conservés.",
     "lightMode": "Passer en mode clair",
     "darkMode": "Passer en mode sombre",
     "work": "Work",

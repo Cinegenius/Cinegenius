@@ -1,3 +1,4 @@
+import { nativeSimpleAppSnapshot } from "./native-simple-app";
 import type { NativeAppArea } from "./native-app-navigation";
 
 export const NATIVE_COMMUNITY_NAVIGATION_EVENT = "cinegenius:native-area-navigation";
@@ -5,13 +6,14 @@ export const NATIVE_COMMUNITY_ROUTER_READY = "data-native-app-area-router";
 export type NativeCommunityArea = Exclude<NativeAppArea, "workspace">;
 const areas: readonly string[] = ["shots", "news", "smart", "projects"];
 
-/** Presentation only: four public tabs, no URLs, account values or permission. */
+/** Presentation only: versioned public tabs, no URLs, account values or permission. */
 export function installNativeCommunityNavigation(nav: HTMLElement, choose: (area: NativeCommunityArea) => void): () => void {
   const previous = nav.getAttribute(NATIVE_COMMUNITY_ROUTER_READY);
   const event = (value: Event) => {
     const host = window as Window & { webkit?: { messageHandlers?: { cinegeniusWorkplace?: { postMessage?: unknown } } } };
     if (!(value instanceof CustomEvent) || !value.cancelable || value.target !== window || typeof value.detail !== "string"
-      || !areas.includes(value.detail) || window.top !== window.self || location.protocol !== "https:"
+      || !(areas.includes(value.detail) || value.detail === "network" && nativeSimpleAppSnapshot()
+        && !!nav.querySelector('[data-native-app-area="network"]')) || window.top !== window.self || location.protocol !== "https:"
       || typeof host.webkit?.messageHandlers?.cinegeniusWorkplace?.postMessage !== "function"
       || document.documentElement.getAttribute("data-cg-native-community-appearance") !== "app"
       || !nav.isConnected || nav.getAttribute(NATIVE_COMMUNITY_ROUTER_READY) !== "v1"

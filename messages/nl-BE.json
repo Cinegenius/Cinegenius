@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "Work is niet beschikbaar in deze appversie. Je opgeslagen projecten en bestanden blijven bewaard.",
     "lightMode": "Lichte modus inschakelen",
     "darkMode": "Donkere modus inschakelen",
     "work": "Work",

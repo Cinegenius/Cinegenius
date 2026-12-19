@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "此版本的应用暂不提供 Work。已保存的项目和文件会保留。",
     "lightMode": "切换为浅色模式",
     "darkMode": "切换为深色模式",
     "work": "Work",

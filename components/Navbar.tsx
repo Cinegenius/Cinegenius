@@ -27,6 +27,8 @@ import { BEFORE_FORM_NAVIGATION_EVENT } from "@/lib/form-navigation-events";
 import NativeAppNavbar from "@/components/app/NativeAppNavbar";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 
+import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+
 export default function Navbar({ initialIsSignedIn = false, initialAdminUserId = null, initialWorkspaceUserId = null }: { initialIsSignedIn?: boolean; initialAdminUserId?: string | null; initialWorkspaceUserId?: string | null }) {
   const uiText = useTranslations();
   const locale = useLocale();
@@ -46,6 +48,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
   const inbox = useAuthenticatedInbox();
   const pathname = usePathname();
   const nativeAppearance = useNativeAppAppearance();
+  const simpleApp = useNativeSimpleApp();
   const authRoute = pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up");
   const { isSignedIn, isLoaded, userId: authenticatedUserId, sessionId: authenticatedSessionId } = useAuth();
   const { user } = useUser();
@@ -96,7 +99,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
     // eslint-disable-next-line react-hooks/set-state-in-effect
     closeAll();
     if (nativeAppearance) dismissNativeHeaderUtility();
-  }, [pathname, authenticatedUserId, authenticatedSessionId, activeUserId, hasSignedInSession, nativeAppearance]);
+  }, [pathname, authenticatedUserId, authenticatedSessionId, activeUserId, hasSignedInSession, nativeAppearance, simpleApp]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -266,6 +269,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
     const profileHref = ACCOUNT_NAV_ITEMS.find(item => item.id === "public-profile")!.href;
     const settingsHref = ACCOUNT_NAV_ITEMS.find(item => item.id === "settings")!.href;
     return <NativeAppNavbar
+      simpleNavigation={simpleApp ? { homeLabel: t("home"), favoritesLabel: t("savedItems"), contactsLabel: t("contacts") } : undefined}
       navigationLabel={uiText("NativeAppChrome.navigation")}
       appearance={{ lightLabel:uiText("NativeAppChrome.lightMode"), darkLabel:uiText("NativeAppChrome.darkMode") }}
       accountButtonRef={accountButton} accountMenuRef={accountMenuRef}
@@ -279,9 +283,10 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
         onClose: () => setUserMenuOpen(false), onSignOut: () => requestSignOut.current(), signingOut,
         signOutLabel: signingOut ? t("signingOut") : t("signOut"),
         links: [
+          ...(simpleApp ? [{ id: "home", href: "/", label: t("home"), icon: "home" as const }, { id: "messages", href: "/messages", label: `${messageLabel}; ${noticeLabel}`, icon: "messages" as const }] : []),
           { id: "profile", href: profileHref, label: t("myProfile"), icon: "profile" },
-          { id: "saved", href: "/favorites", label: t("savedItems"), icon: "saved" },
-          { id: "colleagues", href: "/messages?view=friends", label: uiText("NativeAppChrome.colleagues"), icon: "contacts" },
+          ...(!simpleApp ? [{ id: "saved", href: "/favorites", label: t("savedItems"), icon: "saved" as const },
+          { id: "colleagues", href: "/messages?view=friends", label: uiText("NativeAppChrome.colleagues"), icon: "contacts" as const }] : []),
           { id: "homies", href: "/messages?view=friends&homies=1", label: uiText("Contacts.homies"), icon: "contacts" },
           { id: "settings", href: settingsHref, label: uiText("PersonalArea.settings"), icon: "settings" },
         ],

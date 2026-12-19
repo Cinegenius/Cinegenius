@@ -12,6 +12,8 @@ import { ServerAdminContext } from "@/lib/server-admin-context";
 import { SiteNavigationProvider } from "@/contexts/SiteNavigationContext";
 import SiteNavigationMenu from "@/components/SiteNavigationMenu";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
+import { useNativeSimpleAppDecision } from "@/lib/use-native-simple-app";
+import NativeWorkUnavailable from "@/components/app/NativeWorkUnavailable";
 import { useNativeAppContentRegion } from "@/lib/use-native-app-content-region";
 import { useNativeAppBootReadiness } from "@/lib/use-native-app-boot-readiness";
 import styles from "@/components/app/NativeAppSurface.module.css";
@@ -22,11 +24,16 @@ import {nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer,nat
 export default function AppChrome({ children, initialIsSignedIn, initialAdminUserId = null, initialWorkspaceUserId = null }: { children: ReactNode; initialIsSignedIn: boolean; initialAdminUserId?: string | null; initialWorkspaceUserId?: string | null }) {
   const pathname = usePathname();
   const nativeAppearance = useNativeAppAppearance();
+  const simpleApp = useNativeSimpleAppDecision();
+  const workRoute = pathname === "/work" || pathname.startsWith("/work/") || pathname === "/app/workspace" || pathname.startsWith("/app/workspace/");
+  const workPending = workRoute && simpleApp === null;
+  const workPaused = workRoute && simpleApp === true;
+  const workWithheld = workPending || workPaused;
   const adminArea = pathname === "/admin" || pathname.startsWith("/admin/") || pathname === "/services" || pathname.startsWith("/services/");
   const guidedSetup = pathname.startsWith("/profile-setup");
   const browserWorkspace = pathname === '/work' || pathname.startsWith('/work/') || pathname === '/app/workspace';
-  const teamContainer=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer)&&pathname==="/work/teams";
-  const workContainer=useSyncExternalStore(nativeWorkBrowserContainerSubscribe,nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer)&&pathname==='/work';
+  const teamContainer=useSyncExternalStore(nativeWorkTeamContainerSubscribe,nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer)&&pathname==="/work/teams"&&!workWithheld;
+  const workContainer=useSyncExternalStore(nativeWorkBrowserContainerSubscribe,nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer)&&pathname==='/work'&&!workWithheld;
   useLayoutEffect(()=>{
     if(!workContainer)return;
     const root=document.documentElement,previous=root.getAttribute('data-cg-native-work-browser-container');
@@ -59,7 +66,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
     <Navbar initialIsSignedIn={initialIsSignedIn} initialAdminUserId={initialAdminUserId} initialWorkspaceUserId={initialWorkspaceUserId} />
     <main ref={content} data-browser-workspace={!nativeAppearance && browserWorkspace ? "v1" : undefined} data-native-app-surface={nativeAppearance ? "v1" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""}`}>
       <LegalLanguageNotice />
-      <NativeProjectBrowseMemory>{children}</NativeProjectBrowseMemory>
+      <NativeProjectBrowseMemory>{workWithheld ? <NativeWorkUnavailable pending={workPending} /> : children}</NativeProjectBrowseMemory>
     </main>
     {!nativeAppearance && !adminArea && !browserWorkspace && pathname !== "/messages" && <Footer />}
     <BottomNav />

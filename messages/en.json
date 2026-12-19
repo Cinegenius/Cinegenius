@@ -13889,6 +13889,7 @@
   },
   "ProfileLayout": {},
   "NativeAppChrome": {
+    "workPaused": "Work is unavailable in this app version. Your saved projects and files are retained.",
     "lightMode": "Switch to light mode",
     "darkMode": "Switch to dark mode",
     "work": "Work",

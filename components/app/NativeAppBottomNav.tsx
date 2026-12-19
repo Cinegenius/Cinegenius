@@ -4,14 +4,14 @@ import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type CSSPrope
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { Clapperboard, Images, LayoutGrid, Newspaper, Sparkles } from "lucide-react";
+import { Clapperboard, Images, LayoutGrid, Newspaper, Sparkles, Users } from "lucide-react";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
-import { NATIVE_APP_NAV_ITEMS, nativeAppActiveArea, type NativeAppArea } from "@/lib/native-app-navigation";
+import { NATIVE_APP_NAV_ITEMS, NATIVE_SIMPLE_NAV_ITEMS, nativeAppActiveArea, type NativeAppArea } from "@/lib/native-app-navigation";
 import styles from "./NativeAppBottomNav.module.css";
 import { installNativeCommunityNavigation, type NativeCommunityArea } from "@/lib/native-community-navigation";
 import { nativeSharedShellActive, nativeSharedShellServerSnapshot, requestNativeWorkspaceArea, subscribeNativeSharedShell } from "@/lib/native-workspace-shared-shell";
 
-const icons = { shots: Images, workspace: LayoutGrid, smart: Sparkles, news: Newspaper, projects: Clapperboard };
+const icons = { shots: Images, workspace: LayoutGrid, smart: Sparkles, news: Newspaper, projects: Clapperboard, network: Users };
 const PREVIEW_EVENT = "cinegenius:native-navigation-preview";
 // Event/lifecycle clock only; no time-dependent value is read during render.
 const navigationTime = () => performance.now();
@@ -26,14 +26,16 @@ export function nativeNavigationIntent(dx: number, dy: number): "pending" | "ver
 type Gesture = { id: number; x: number; y: number; index: number; path: string; dragging: boolean; lastX: number; lastTime: number; velocity: number };
 type Motion = { frame: number; position: number; target: number; velocity: number; rollback: ReturnType<typeof setTimeout> | undefined };
 
-export default function NativeAppBottomNav({ pathname, label, labels }: {
+export default function NativeAppBottomNav({ pathname, label, labels, simple = false }: {
   pathname: string;
   label: string;
-  labels: Record<NativeAppArea, string>;
+  labels: Record<Exclude<NativeAppArea, "network">, string> & { network?: string };
+  simple?: boolean;
 }) {
   const sharedShell = useSyncExternalStore(subscribeNativeSharedShell, nativeSharedShellActive, nativeSharedShellServerSnapshot);
-  const active = sharedShell ? "workspace" : nativeAppActiveArea(pathname);
-  const activeIndex = NATIVE_APP_NAV_ITEMS.findIndex(item => item.id === active);
+  const items = simple ? NATIVE_SIMPLE_NAV_ITEMS : NATIVE_APP_NAV_ITEMS;
+  const active = !simple && sharedShell ? "workspace" : nativeAppActiveArea(pathname, simple);
+  const activeIndex = items.findIndex(item => item.id === active);
   const base = activeIndex < 0 ? 2 : activeIndex;
   const nav = useRef<HTMLElement>(null), track = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
@@ -93,7 +95,7 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
       && !Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]')).some(node => node.getClientRects().length > 0);
   }
   function choose(index: number, velocity: number, trusted: boolean) {
-    const item = NATIVE_APP_NAV_ITEMS[index];
+    const item = items[index];
     if (!item || !trusted || !eligible()) { settle(baseRef.current); return; }
     if (requestNativeWorkspaceArea(item.id)) { settle(baseRef.current); return; }
     const from = location.pathname + location.search;
@@ -130,7 +132,7 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
   }
   const nativeChoose = useRef<(area: NativeCommunityArea) => void>(() => {});
   useLayoutEffect(() => {
-    nativeChoose.current = area => choose(NATIVE_APP_NAV_ITEMS.findIndex(item => item.id === area), 0, true);
+    nativeChoose.current = area => choose(items.findIndex(item => item.id === area), 0, true);
   });
   useEffect(() => {
     if (!nav.current) return;
@@ -141,7 +143,7 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
     if (!event.isPrimary) { cancel(); return; }
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !eligible()) return;
     const cell = (event.target as Element).closest<HTMLElement>("[data-native-app-area]");
-    const index = NATIVE_APP_NAV_ITEMS.findIndex(item => item.id === cell?.dataset.nativeAppArea);
+    const index = items.findIndex(item => item.id === cell?.dataset.nativeAppArea);
     if (index < 0) return;
     clearGesture(); stop();
     gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, index, path: location.pathname + location.search, dragging: false, lastX: event.clientX, lastTime: navigationTime(), velocity: 0 };
@@ -190,7 +192,7 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
     else { stop(); paint(base); preview(null); }
     // Route changes are commits, not another gesture or a private history record.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, base]);
+  }, [pathname, base, simple]);
   useEffect(() => {
     const element = nav.current;
     element?.setAttribute("data-native-app-gesture-ready", "v1");
@@ -213,7 +215,7 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <nav ref={nav} data-native-app-bottom-nav="v1" data-native-shared-shell-router="v1" aria-label={label} className={styles.navigation}
+  return <nav ref={nav} dir={simple ? "ltr" : undefined} data-native-app-bottom-nav="v1" data-native-shared-shell-router="v1" aria-label={label} className={styles.navigation}
     data-native-nav-active={activeIndex >= 0} style={{ "--native-nav-index": base } as CSSProperties}
     onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp}
     onPointerCancel={() => { suppressClick.current = navigationTime() + 400; cancel(); }}
@@ -223,18 +225,18 @@ export default function NativeAppBottomNav({ pathname, label, labels }: {
       event.preventDefault(); event.stopPropagation();
       if (navigationTime() < suppressClick.current) return;
       const id = (event.target as Element).closest<HTMLElement>("[data-native-app-area]")?.dataset.nativeAppArea;
-      const index = NATIVE_APP_NAV_ITEMS.findIndex(item => item.id === id);
+      const index = items.findIndex(item => item.id === id);
       choose(index, 0, event.isTrusted);
     }}>
     <div ref={track} className={styles.track}>
       <span aria-hidden="true" className={styles.indicator} />
-      {NATIVE_APP_NAV_ITEMS.map((item, index) => {
+      {items.map((item, index) => {
         const Icon = icons[item.id];
         return <Link key={item.id} href={item.href} prefetch={false} draggable={false}
           data-native-app-area={item.id} aria-current={item.id === active ? "page" : undefined}
           onKeyDown={event => { if (event.key === "Enter" && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); suppressClick.current = navigationTime() + 400; choose(index, 0, event.isTrusted); } }}
           className={`${styles.item} ${item.id === "smart" ? styles.smart : ""}`}>
-          <Icon size={21} aria-hidden="true" /><span className={styles.label}>{labels[item.id]}</span>
+          <Icon size={21} aria-hidden="true" /><span className={styles.label} dir={simple ? "auto" : undefined}>{labels[item.id]}</span>
         </Link>;
       })}
     </div>

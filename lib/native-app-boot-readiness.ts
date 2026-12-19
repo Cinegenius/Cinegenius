@@ -1,3 +1,4 @@
+import { nativeAppNavbarSelector } from "./native-simple-app";
 import { AUTH_TASK_URLS, isAuthSessionTaskKey } from "./auth-session-tasks";
 
 export const NATIVE_APP_BOOT_READY = "data-native-app-boot-ready";
@@ -62,7 +63,7 @@ export function installNativeAppBootReadiness({ pathname, session, task }: Optio
       nodes.push(setup);
     } else {
       if (session === "pending" || root.getAttribute("data-cg-native-community-appearance") !== "app") return null;
-      const header = document.querySelector<HTMLElement>('header[data-native-app-navbar="v1"]');
+      const header = document.querySelector<HTMLElement>(nativeAppNavbarSelector());
       const content = document.querySelector<HTMLElement>('main[data-native-app-surface="v1"]');
       const dock = document.querySelector<HTMLElement>('nav[data-native-app-bottom-nav="v1"][data-native-app-gesture-ready="v1"]');
       for (const node of [header, content, dock]) if (node) watch(node);
@@ -126,7 +127,7 @@ export function installNativeAppBootReadiness({ pathname, session, task }: Optio
       || record.target === root || measured.has(record.target as Element))) schedule();
   });
   changes.observe(root, { childList: true, subtree: true, attributes: true,
-    attributeFilter: ["class", "style", "hidden", "disabled", "aria-busy", "data-cg-native-community-appearance", "data-native-app-navbar", "data-native-app-surface", "data-native-app-bottom-nav", "data-native-app-gesture-ready", "data-native-auth-ready", "data-native-route-ready", "data-native-route-error", "data-native-shots-ready"] });
+    attributeFilter: ["class", "style", "hidden", "disabled", "aria-busy", "data-cg-native-community-appearance", "data-native-app-navbar", "data-cg-native-simple-app", "data-native-app-surface", "data-native-app-bottom-nav", "data-native-app-gesture-ready", "data-native-auth-ready", "data-native-route-ready", "data-native-route-error", "data-native-shots-ready"] });
   const resize = new ResizeObserver(schedule); resize.observe(document.body);
   window.addEventListener("resize", schedule); window.visualViewport?.addEventListener("resize", schedule);
   window.addEventListener("blur", suspend); window.addEventListener("pagehide", suspend); window.addEventListener("cinegenius:native-workspace-presented", suspend);

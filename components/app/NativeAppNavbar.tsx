@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { MouseEvent, ReactNode, RefObject } from "react";
 import Link from "next/link";
 import { Bell, ChevronRight, Loader2, LogOut, Menu, MessageSquare, Search, User } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import NavigationIcon from "@/components/NavigationIcon";
 import type { SiteNavigationIcon } from "@/lib/site-navigation";
 import { announceNativeHeaderAction, useNativeHeaderUtilityKind } from "@/lib/native-header-utility";
@@ -17,6 +18,7 @@ type ProfileLink = { id: string; href: string; label: string; icon: SiteNavigati
 
 export type NativeAppNavbarProps = {
   navigationLabel: string;
+  simpleNavigation?: { homeLabel: string; favoritesLabel: string; contactsLabel: string };
   accountButtonRef: RefObject<HTMLButtonElement | null>;
   accountMenuRef: RefObject<HTMLDivElement | null>;
   account: {
@@ -46,7 +48,7 @@ export type NativeAppNavbarProps = {
 };
 
 /** App presentation of the existing Navbar controller; no identity, request or preference store. */
-export default function NativeAppNavbar({ navigationLabel, accountButtonRef, accountMenuRef, account, messages, search, menu, signInLabel }: NativeAppNavbarProps) {
+export default function NativeAppNavbar({ navigationLabel, simpleNavigation, accountButtonRef, accountMenuRef, account, messages, search, menu, signInLabel }: NativeAppNavbarProps) {
   const { open, ready } = account;
   const profilePresentation = nativeProfilePresentation(account);
   const utility = useNativeHeaderUtilityKind();
@@ -72,10 +74,11 @@ export default function NativeAppNavbar({ navigationLabel, accountButtonRef, acc
     return () => window.cancelAnimationFrame(frame);
   }, [open, ready, accountMenuRef]);
 
-  return <header ref={header} data-native-app-navbar="v1" className={styles.header}>
-    {profilePresentation && <NativeProfileContract key={profilePresentation.scope} value={profilePresentation.value} />}
-    <nav className={styles.bubble} aria-label={navigationLabel}>
-      {account.signedIn ? <button
+  const publicProfileMenu = !!simpleNavigation && (!account.signedIn || !account.ready);
+  const profileAction = (publicProfileMenu ? <button ref={accountButtonRef} type="button" className={styles.action}
+        data-native-app-action="profile" aria-label={menu.label} title={menu.label}
+        aria-expanded={menu.open} aria-controls={menu.controls} aria-haspopup="dialog" onClick={menu.onClick}
+      ><User size={22} aria-hidden="true" /></button> : account.signedIn ? <button
         ref={accountButtonRef} type="button" className={styles.action}
         data-native-app-action="profile" aria-label={account.ready ? account.label : account.loadingLabel}
         title={account.ready ? account.label : account.loadingLabel}
@@ -83,7 +86,19 @@ export default function NativeAppNavbar({ navigationLabel, accountButtonRef, acc
         disabled={!account.ready} aria-busy={!account.ready || account.signingOut}
         onClick={account.onToggle}
       ><span className={styles.avatar}>{account.avatar}</span>{account.supportBadge && <span className={styles.support}>{account.supportBadge}</span>}</button>
-        : <Link href="/sign-in" prefetch={false} className={styles.action} data-native-app-action="profile" aria-label={signInLabel} title={signInLabel}><User size={22} aria-hidden="true" /></Link>}
+        : <Link href="/sign-in" prefetch={false} className={styles.action} data-native-app-action="profile" aria-label={signInLabel} title={signInLabel}><User size={22} aria-hidden="true" /></Link>);
+  const searchAction = (<button type="button" className={styles.action} data-native-app-action="search" aria-label={search.label} title={search.label} aria-expanded={utility === "search"} aria-haspopup="dialog" onClick={search.onClick}><Search size={22} aria-hidden="true" /></button>);
+
+  return <header ref={header} data-native-app-navbar={simpleNavigation ? "v2" : "v1"} className={styles.header}>
+    {profilePresentation && <NativeProfileContract key={profilePresentation.scope} value={profilePresentation.value} />}
+    <nav className={styles.bubble} aria-label={navigationLabel}>
+      {simpleNavigation ? <>
+        <Link href="/" prefetch={false} className={styles.action} data-native-app-action="home" aria-label={simpleNavigation.homeLabel} title={simpleNavigation.homeLabel} onClick={account.onClose}><LogoMark size={24} /></Link>
+        {searchAction}
+        <Link href="/favorites" prefetch={false} className={styles.action} data-native-app-action="favorites" aria-label={simpleNavigation.favoritesLabel} title={simpleNavigation.favoritesLabel} onClick={account.onClose}><NavigationIcon name="saved" size={22} /></Link>
+        <Link href="/messages?view=friends" prefetch={false} className={styles.action} data-native-app-action="contacts" aria-label={simpleNavigation.contactsLabel} title={simpleNavigation.contactsLabel} onClick={account.onClose}><NavigationIcon name="contacts" size={22} /></Link>
+        {profileAction}
+      </> : <>{profileAction}
       <Link href="/messages" prefetch={false} className={styles.action} data-native-app-action="messages"
         data-native-app-unread-count={account.signedIn && account.ready ? Math.min(9999, Math.max(0, Math.floor(messages.count))) : 0}
         aria-label={messages.label} title={messages.label} aria-current={messages.active ? "page" : undefined} aria-expanded={account.signedIn && account.ready ? messagesOpen : undefined} aria-haspopup={account.signedIn && account.ready ? "dialog" : undefined} aria-controls={messagesOpen ? "native-inbox-panel" : undefined}
@@ -99,12 +114,12 @@ export default function NativeAppNavbar({ navigationLabel, accountButtonRef, acc
         {messages.count > 0 && <span aria-hidden="true" data-native-unread="messages" className={styles.messageBadge}>{messages.count > 9 ? "9+" : messages.count}</span>}
         {messages.noticeCount > 0 && <span aria-hidden="true" data-native-unread="notices" className={styles.noticeBadge}><Bell size={8} />{messages.noticeCount > 9 ? "9+" : messages.noticeCount}</span>}
       </Link>
-      <button type="button" className={styles.action} data-native-app-action="search" aria-label={search.label} title={search.label} aria-expanded={utility === "search"} aria-haspopup="dialog" onClick={search.onClick}><Search size={22} aria-hidden="true" /></button>
+      {searchAction}
       <button type="button" className={styles.action} data-native-app-action="menu" aria-label={menu.label} title={menu.label}
-        aria-expanded={menu.open} aria-controls={menu.controls} aria-haspopup="dialog" onClick={menu.onClick}><Menu size={22} aria-hidden="true" /></button>
+        aria-expanded={menu.open} aria-controls={menu.controls} aria-haspopup="dialog" onClick={menu.onClick}><Menu size={22} aria-hidden="true" /></button></>}
     </nav>
     {messagesOpen && <NativeInboxPanel onClose={closeMessages} />}
-    {account.ready && account.open && <div ref={accountMenuRef} id="header-account-menu" className={styles.profileMenu}
+    {account.signedIn && account.ready && account.open && <div ref={accountMenuRef} id="header-account-menu" className={styles.profileMenu}
       role="dialog" aria-labelledby="native-profile-menu-title"
       onBlur={event => {
         const next = event.relatedTarget;
@@ -119,7 +134,7 @@ export default function NativeAppNavbar({ navigationLabel, accountButtonRef, acc
       <div className={styles.links}>{account.links.map(link => <Link key={link.id} href={link.href} prefetch={false}
         data-native-profile-link={link.id} className={styles.profileLink} onClick={account.onClose}>
         <NavigationIcon name={link.icon} size={18} /><span>{link.label}</span><ChevronRight size={15} aria-hidden="true" />
-      </Link>)}</div>
+      </Link>)}{simpleNavigation && <button type="button" data-native-profile-action="menu" className={styles.profileLink} aria-haspopup="dialog" aria-controls={menu.controls} onClick={menu.onClick}><Menu size={18} aria-hidden="true" /><span>{menu.label}</span><ChevronRight size={15} aria-hidden="true" /></button>}</div>
       <NativeAppBackgroundPicker />
       <div className={styles.signOut}><button type="button" data-native-profile-action="signOut" className={styles.profileLink} onClick={account.onSignOut} disabled={account.signingOut} aria-busy={account.signingOut}>
         {account.signingOut ? <Loader2 size={18} className={styles.spinner} aria-hidden="true" /> : <LogOut size={18} aria-hidden="true" />}<span>{account.signOutLabel}</span>
