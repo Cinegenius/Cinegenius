@@ -1,5 +1,9 @@
 # Öffentliche Produktionsphasen und Planungsfilter · 19. Dezember 2026
 
+Aktueller Status: gemeinsam als `5c08b196` / `dpl_F5gMyqLXU9qBa86NADzD72sW1ZPM` am 19. Dezember 2026 um 12:48:16.789 UTC veröffentlicht. Beide Datenbankmigrationen vorher atomar angewendet und unabhängig nachgelesen. [Gemeinsamer Veröffentlichungsbericht mit Routerkorrektur und offenem Jobs-Browserbefund](jobs-contacts-projects-release-2026-12-19.md). Die folgende Darstellung dokumentiert den ursprünglichen Vorbereitungsstand; ihre damaligen Nicht-Live-Angaben sind historisch.
+
+## Historische Vorbereitung
+
 Status: lokal vorbereitet, nicht veröffentlicht. Isoliertes Delta ab `618880535c79007a1d3153fdfa107cf2fc67f323`; erster eingefrorener Produktstand `c4c710246c3c14d0b179a93ffe2b41cdc020ec3e`, gezielter SQL-Nachfolger `4b625f44de62e05c1a2fdf70b51d375c1641b66d` und enger Clientabschluss `7f8d6d659602eb00eb76c4624d423ecec1e3e438`. Der Ausgangsstand enthält das separat vorbereitete Job-Ablaufdatum und die Postfachkontakte. Keine gehostete Migration, echte Kundenänderung, Nachricht, native Installation oder Veröffentlichung.
 
 ## Verhalten und Vertrag

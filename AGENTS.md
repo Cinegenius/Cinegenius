@@ -1,4 +1,12 @@
-## Öffentliche Produktionsphasen und Planung · 19. Dezember 2026 · vorbereitet, nicht veröffentlicht
+## Jobs, Postfachkontakte und Produktionsphasen · 19. Dezember 2026 · veröffentlicht
+
+Nach ausdrücklichem Liveauftrag als abschließende Runtime `5c08b196` / Deployment `dpl_F5gMyqLXU9qBa86NADzD72sW1ZPM` am 19. Dezember um 12:48:16.789 UTC veröffentlicht. Job-Pflichtdatum und Verlängerung mit bestehender Moderation, sichtbare „Homies“/„Kollegen“ im Website-Postfach und öffentliche Produktionsphasen einschließlich „In Planung“. Vorhandene undatierte Altjobs, 122 Produktionen, Credits, private Work-Daten und Rechte erhalten. Zwei Migrationen einmalig atomar angewendet, vollständig nachgelesen und bestehende Wiederherstellungspins gebunden; keine Wiederherstellung, Kundenmail oder native Installation.
+
+Die erste Liveprüfung auf `35b211b9` fand einen echten URL-/Router-Resetfehler. Enge, unabhängig geprüfte Folgekorrektur verwendet den bestehenden Next-Router. Vollständiger finaler lokaler Next-/TypeScriptbau Exit0/134,750s, 4184 unveränderte Eingaben. Regulärer geschützter Produktionsaufruf lokal143 nach Baustart, Ursache unbelegt; derselbe vollständige Anbieterbau anschließend unabhängig READY bestätigt, kein Retry-Deploy. 44 Umgebungsmetadaten unverändert. Drei vollständige lokale Next-Browserkonfigurationen, 20 Live-HTTP-Fälle und alle funktionalen Assertions in acht Livekonfigurationen bestanden. Drei React-418-Meldungen machen den Gesamtbrowserlauf dennoch nicht fehlerfrei: Zusatzdiagnose verortet einen reproduzierbaren Befund auf `/jobs`, mit belegtem Datums-Leerzeichenunterschied vor/nach Hydration; kausale Gegenprobe und Korrektur offen. Kein realer geplanter Serienbestand für einen Live-Serienfall, keine angemeldete oder physische Geräteabnahme. Kurzes serverseitiges Fehlerfenster ohne Ereignis ist kein Dauerbeweis. PostHog ohne Fehlerleserecht, täglicher Agent aus.
+
+[Veröffentlichung, Datenbankbelege und offene Prüfgrenzen](docs/test-reports/jobs-contacts-projects-release-2026-12-19.md). Abschlussbeleg: `/srv/cinegenius/handoffs/20261219-project-planning/receipt.safe.json`. Die folgenden beiden Vorbereitungsabschnitte bleiben als historischer Prüfstand erhalten.
+
+## Öffentliche Produktionsphasen und Planung · 19. Dezember 2026 · historische Vorbereitung vor Veröffentlichung
 
 Bestehender öffentlicher Produktionsbereich mit sieben vorhandenen Phasen in Erfassung, Entwurf, Adminprüfung, Detail und beiden Ergebnisansichten. „In Planung“ bündelt Entwicklung/Finanzierung; Filter vor Seriengruppierung, passende Teile ausdrücklich gekennzeichnet und erreichbar. Unbekannter Altbestand bleibt unbekannt, keine Jahresableitung oder Umklassifizierung. Phasenwahl ist keine Moderationsfreigabe oder Credit-Bestätigung. Private Notizen, echte bisherige Beteiligungen, Medienrechte und private Work-Daten behalten ihre Verträge. Fehlende/falsche/verspätete Seitenantworten erhalten keine gültige Phasenbindung.
 
@@ -6,7 +14,7 @@ Gemeinsame Fach-, Paging-, Datenschutz- und Ergebnisprüfungen bestanden, mit Ü
 
 Neue SQL-Migration nur lokal geprüft, keine gehostete Anwendung, Veröffentlichung, echte Kundenänderung, Mail oder native Installation. Job-Ablaufdatum/Postfachkontakte bleiben separat vorbereitet. PostHog ohne `error_tracking:read`; täglicher Prüfagent aus. [Vertrag und Prüfgrenzen](docs/test-reports/project-planning-phases-2026-12-19.md). Belege: `/srv/cinegenius/handoffs/20261219-project-planning/web/`; unabhängiger APP-Review daneben unter `app-compat-v1/independent-review.md`.
 
-## Job-Ablaufdatum und sichtbare Postfachkontakte · 19. Dezember 2026 · vorbereitet, nicht veröffentlicht
+## Job-Ablaufdatum und sichtbare Postfachkontakte · 19. Dezember 2026 · historische Vorbereitung vor Veröffentlichung
 
 Jobs erhalten ein Pflichtdatum „Anzeige sichtbar bis“ mit gespeicherter Zeitzone. Nach dem inklusiven Tagesende aus öffentlicher Ansicht/Bewerbung ausgeblendet, im eigenen Bereich mit „Verlängern“ erhalten. Verlängerung bleibt materialisierte Änderung mit erneuter bestehender Moderation und Prüfung der aktuellen Inhaltsrevision. Private unvollständige Entwürfe und unveränderte undatierte Altjobs bleiben erhalten. Datierten Jobs gilt ihr Datum statt des alten 90-Tage-Bestätigungszyklus; Versand-/Zustellregeln anderer Angebote bleiben erhalten. Zwei sichtbare Website-Schaltflächen „Homies“/„Kollegen“ im Nachrichtenkopf führen zur vorhandenen privaten Kontaktliste, einschließlich Suche, Entwurfsschutz und tatsächlichem Zurück. Native Kopfleiste unverändert.
 

@@ -1,5 +1,9 @@
 # Job-Ablaufdatum und Kontakte im Website-Postfach · 19. Dezember 2026
 
+Aktueller Status: gemeinsam als `5c08b196` / `dpl_F5gMyqLXU9qBa86NADzD72sW1ZPM` am 19. Dezember 2026 um 12:48:16.789 UTC veröffentlicht. Beide Datenbankmigrationen vorher atomar angewendet und unabhängig nachgelesen. [Gemeinsamer Veröffentlichungsbericht mit Routerkorrektur und offenem Jobs-Browserbefund](jobs-contacts-projects-release-2026-12-19.md). Die folgende Darstellung dokumentiert den ursprünglichen Vorbereitungsstand; ihre damaligen Nicht-Live-Angaben sind historisch.
+
+## Historische Vorbereitung
+
 Status: lokal vorbereitet, nicht veröffentlicht. Ausgangsstand `7d3d805f12aa2eea79e3c15ef8079675364576cc`. Keine gehostete Migration, reale Anmeldung, Kundenmail oder Änderung von Kundeninhalten.
 
 ## Verhalten
