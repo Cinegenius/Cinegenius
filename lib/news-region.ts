@@ -1,5 +1,4 @@
 import { countryCode, UNASSIGNED_COUNTRY } from '@/lib/places/core';
-import { COUNTRY_CODES } from '@/lib/places/countries';
 
 export function newsCountryChoice(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined;
@@ -40,13 +39,10 @@ export function newsMatchesCountry(entry: NewsPlace & {entry_type: string; organ
   return effective === country || (!effective && entry.entry_type === 'news' && Boolean(countryCode(country)));
 }
 
-/** A country with no local publisher still has results when neutral news exists. */
-export function newsCountryCodes(facets: {type: string; country: string}[]) {
-  const codes = new Set(facets.map(row => row.country || UNASSIGNED_COUNTRY));
-  if (facets.some(row => row.type === 'news' && !row.country)) {
-    for (const country of COUNTRY_CODES) codes.add(country);
-  }
-  return [...codes];
+/** International news belongs in every feed, but only its actual geography
+ * contributes a choice to the country picker. */
+export function newsCountryCodes(facets: {country: string}[]) {
+  return [...new Set(facets.map(row => row.country || UNASSIGNED_COUNTRY))];
 }
 
 export type NewsRegion = {selection: string; country: string; cookieName: string};

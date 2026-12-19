@@ -31,7 +31,11 @@
   .legendToggle { display: flex; align-items: center; gap: .65rem; width: 100%; min-height: 44px; padding: .5rem .75rem; color: var(--color-text-secondary); font-size: .75rem; text-align: left; cursor: pointer; }
   .legendToggle svg, .legendSwatches { flex-shrink: 0; }
   .legendWrap[data-expanded="false"] .legend { display: none; }
-  .legend { justify-content: flex-start; gap: .45rem .9rem; padding: .75rem; } .map, .status { height: var(--cg-simple-home-map-height, 22rem); min-height: var(--cg-simple-home-map-height, 22rem); } .expanded .map { min-height: 0; height: auto; } }
+  .legend { justify-content: flex-start; gap: .45rem .9rem; padding: .75rem; }
+  /* Leaflet's whole world is 256 CSS pixels high at zoom 0. */
+  .map, .status { height: var(--cg-simple-home-map-height, 256px); min-height: var(--cg-simple-home-map-height, 256px); }
+  .expanded .map { min-height: 0; height: auto; }
+}
 
 /* Only supplied by the capability-gated simple app Home. */
 .heading { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; margin-bottom:8px; }
