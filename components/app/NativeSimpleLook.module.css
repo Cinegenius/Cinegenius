@@ -90,3 +90,5 @@
 
 :global(html[data-cg-native-community-appearance="app"]) .surface[data-native-simple-look="v1"] :global([data-page-header="title"]:has([data-page-header="simple-title"]) > [data-page-header="regular-title"]) { display:none !important; }
 :global(html[data-cg-native-community-appearance="app"]) .surface[data-native-simple-look="v1"] :global([data-page-header="simple-title"]) { display:inline !important; font:inherit !important; color:inherit !important; }
+:global(html[data-cg-native-community-appearance="app"]) .surface[data-native-simple-look="v1"] :global([data-page-header="regular-description"]) { display:none; }
+:global(html[data-cg-native-community-appearance="app"]) .surface[data-native-simple-look="v1"] :global([data-page-header="simple-description"]) { display:inline; }

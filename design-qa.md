@@ -8,7 +8,7 @@ Lokale P2-Korrekturen: matte verbundene Tokens statt heller Materialfüllung; Ho
 
 Bewusste Unterschiede: echteKartografie/Legende, Originalbildproportionen, vorhandeneKanonischeZiele/Vollfilter/Projektphasen, keineerfundenenShotüberschriftenoderBeispielchips, bestehendes70pxDock. Bedientests mitvollständigemRahmen und19Sprachen/320px/RTL, siebenHintergrundknöpfe, ForcedColors sowieWebsite/Altreader-Gegenfälle dokumentiert. PureistdurchunverändertesNative42nichtalsgeprüftbehauptet. KeineechteAnmeldung/physischeiPhone-/WKWebView-Abnahme. [VollständigerBericht](docs/test-reports/native42-selected-look-2026-12-19.md).
 
-Unabhängige finale Sicht-/Quellprüfung und anschließend gebundener Vollbau stehen noch aus. Keine Veröffentlichung.
+Root hat R9/R10-Quellen und sechs der sieben Ansichten einschließlich Kontrastwortmarke ohne offenen P0/P1/P2 bestätigt. Ausschließlich die eng verdichtete Produktionsansicht wartet noch auf die neue tatsächliche Aufnahme nach Rückgabe des WEB-Prüfslots. Danach folgt der gebundene Vollbau. Keine Veröffentlichung.
 
 ---
 

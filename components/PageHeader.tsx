@@ -65,6 +65,7 @@ type PageHeaderProps = {
   nativeTitle?: string;
   /** Optional short section label, visible only in the validated simple app look. */
   simpleTitle?: ReactNode;
+  simpleDescription?: ReactNode;
   description: ReactNode;
   leading?: ReactNode;
   image?: string;
@@ -84,6 +85,7 @@ export default function PageHeader({
   titleHighlight,
   nativeTitle,
   simpleTitle,
+  simpleDescription,
   description,
   leading,
   image = PROJECTS_BACKDROP_IMAGE,
@@ -109,7 +111,7 @@ export default function PageHeader({
               {simpleTitle && <span className={styles.simpleTitle} data-page-header="simple-title">{simpleTitle}</span>}
               <span data-page-header="regular-title">{nativeTitle ? <><span className={styles.nativeTitle} data-page-header="native-title">{nativeTitle}</span><span data-page-header="visual-title">{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</span></> : <>{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</>}</span>
             </h1>
-            <p data-page-header="description" className="max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">{description}</p>
+            <p data-page-header="description" className="max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">{simpleDescription ? <><span className={styles.simpleTitle} data-page-header="simple-description">{simpleDescription}</span><span data-page-header="regular-description">{description}</span></> : description}</p>
           </div>
 
           {(cta || ctaSecondary) && (
