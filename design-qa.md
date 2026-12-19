@@ -19,7 +19,7 @@ Die vorhandenen tatsächlichen Beiträge unterscheiden sich von den redaktionell
 - P2 behoben: Themenlink „Alle“ unterschritt44px Breite. Mindestbreite und -höhe geprüft.
 - Die engen Klassen- und Katalogänderungen wurden mit111Fachfällen, ESLint,19Katalogen und22Designfällen geprüft. Schnelle429-Vorläufe gelten nicht als fehlerfreie Abnahme; dosierte Gegenprüfungen sind gesondert dokumentiert.
 
-Keine offenen P0/P1/P2-Designbefunde im geprüften Umfang. Physische Safari/iPhone- und angemeldete/native Abnahme sind nicht behauptet. Produktionsstatus separat im Releasebeleg.
+Keine offenen P0/P1/P2-Designbefunde im geprüften Umfang. Physische Safari/iPhone- und angemeldete/native Abnahme sind nicht behauptet. Produktion 4f82569a am19.Dezember um19:56:02.309UTC veröffentlicht: mobile Startseiten-/Newsansicht erneut angesehen, zwei Live-Layoutkonfigurationen, Desktopfilter und drei direkte Videoflows ohne Seiten-/Konsolenfehler. Produktionsquittung separat im Releasebeleg.
 
 ---
 

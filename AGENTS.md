@@ -1,3 +1,11 @@
+## News – Aus der Filmwelt · 19. Dezember 2026 · veröffentlicht
+
+Nach Markus’ Collagefreigabe und direktem „stell dann auch live“ als Runtime `4f82569a` / Deployment `dpl_LaVDScKa4V4djvEbzoQEY4Mtt9YJ` seit19:56:02.309UTC veröffentlicht. Startseite und News-Hauptseite mit rotem NEWS, „Aus der Filmwelt“, deutlichem Alle-News-Button, kurzen aktuellen Meldungen, begrenzten Themenvorschauen und vorhandenen Organisationslogos. Alle24Seitenergebnisse/Filter/Pagination erhalten; keine großen Symbolplatzhalter. Natürliche Bilder und direkte Inlinevideos erhalten, Text öffnet Artikel.
+
+Normaler geschützter vollständiger gehosteter Next-/TypeScript-Bau Exit0/146.449s;4206Releaseeingaben und44Umgebungsmetadaten unverändert. ZehnHTTP-Fälle auf beiden.co-Einstiegen, zweiLive-Layoutkonfigurationen aufHandybreite, einDesktop-Filterablauf und drei echteLive-Video-/Artikel-/Zurückabläufe bestanden, keineSeiten-/Konsolenfehler. Runtimefehlerfenster bis2026-12-19T19:57:13.224Z ohneTreffer; keinDauerbeweis. 111Fachfälle,19Kataloge,22Designfälle und sechs dosierte lokaleLayoutkonfigurationen gebunden; schnelle429-Vorläufe, lokaleUNKNOWN-DB-Warnungen und verlorenerlokalerBauExit separat erhalten.
+
+APP42:28Code/Testdateien byte-/modusgleich,19Kataloge abzüglichgenau3HomeNews-Ergänzungen semantischunverändert; unabhängigvonAPPgegengelesen. e559-Abschlussdokumentation erhalten. KeineMigration/Newsdatenänderung/Kundenmail/Nativeinstallation. PhysischeiPhone-/Safari-/Anmeldeabnahme separat; PostHogweiterhin ohneerror_tracking:read,täglicherPrüfagent aus. [Vertrag und Prüfgrenzen](docs/test-reports/news-filmwelt-2026-12-19.md). Beleg:`/srv/cinegenius/handoffs/20261219-news-filmwelt/production/receipt.safe.json`.
+
 ## News – Aus der Filmwelt · 19. Dezember 2026 · Releasevorbereitung
 
 Markus bestätigte beide Collagen und beauftragte den Livegang. Startseite mit sichtbarem Alle-News-Button, vier kompakten Vorschauen und Logos; News-Hauptseite mit Hauptmeldung, aktuellen Schlagzeilen, begrenzten Themenvorschauen und vollständiger Pagination. Slate/rotes NEWS, natürliche Bildproportionen, Quellen und Inlinevideos erhalten. Drei neue Schlüssel in allen19 Katalogen. APP42-Abschlussdokumentation e5596358 übernommen;28 APP-Code-/Testpfade bytegleich,19Kataloge bis auf genau3HomeNews-Ergänzungen semantisch erhalten.
