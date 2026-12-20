@@ -185,7 +185,8 @@ function ProfileSetupContent() {
   const [saving, setSaving] = useState(false);
   const finishInFlight = useRef(false);
   const [uploading, setUploading] = useState(false);
-  const [{ message: error, field: errorField }, setIssue] = useState<{ message: string; field?: string }>({ message: "" });
+  const [issue, setIssue] = useState<{ message: string; field?: string }>({ message: "" });
+  const { message: error, field: errorField } = issue;
   const setError = useCallback((message: string, field?: string) => setIssue({ message, field }), []);
   const captureSetup = useSetupAnalytics({flow: "profile_setup", area: setupAnalyticsArea(draft.intents),
     step: !ready || loadError ? "loading" : draft.welcomeAcknowledged === false ? "welcome" : draft.step,
@@ -411,6 +412,13 @@ function ProfileSetupContent() {
     });
   }
 
+  // A response can arrive one frame before the destination step renders.
+  // Schedule focus only once its controls are mounted, including repeated errors.
+  useEffect(() => {
+    if (issue.field === "company-responsible") focusResponsiblePerson();
+    else if (issue.field) focusValidation(issue.field);
+  }, [issue]);
+
   async function transition(step: QuickStartScreen, intent = activeIntent) {
     if (saving) return;
     if (step === "review") {
@@ -418,7 +426,6 @@ function ProfileSetupContent() {
       if (validation) {
         setError(validation.message, validation.field);
         setDraft(current => ({ ...current, step: screenForField(validation.field), activeIntent: intentForField(validation.field) ?? intent }));
-        focusValidation(validation.field);
         return;
       }
     }
@@ -449,8 +456,7 @@ function ProfileSetupContent() {
     captureSetup("setup_submitted");
     setError("");
     if (draft.step === "goals" && draft.intents.length !== 1) {
-      setError(uiText("setup.goalRequired"));
-      focusValidation("goals");
+      setError(uiText("setup.goalRequired"), "goals");
       return;
     }
     if (draft.step === "details" && activeIntent === "company") {
@@ -464,7 +470,6 @@ function ProfileSetupContent() {
       setError(validation.message, validation.field);
       const matchingIntent = intentForField(validation.field) ?? activeIntent;
       if (matchingIntent !== activeIntent) setDraft((current) => ({ ...current, activeIntent: matchingIntent }));
-      focusValidation(validation.field);
       return;
     }
 
@@ -574,7 +579,6 @@ function ProfileSetupContent() {
       const matchingIntent = intentForField(validation.field) ?? activeIntent;
       const corrected = { ...draft, step: firstBadScreen, activeIntent: matchingIntent };
       setDraft(corrected);
-      focusValidation(validation.field);
       return;
     }
     if (timer.current) clearTimeout(timer.current);
@@ -605,8 +609,9 @@ function ProfileSetupContent() {
         if (!profileSaved) {
           const firstField = Object.keys(result.fieldErrors ?? {})[0];
           const field = firstField === "display_name" ? "name" : firstField === "location" ? "personCity" : firstField === "activity" ? "crew-roles" : null;
-          if (field) { setDraft({ ...progress, step: screenForField(field), activeIntent: intentForField(field) ?? activeIntent }); focusValidation(field); }
-          throw new Error(result.fieldErrors?.[firstField] ?? result.error ?? uiText("Ui.text_92added47b1ce3"));
+          if (field) setDraft({ ...progress, step: screenForField(field), activeIntent: intentForField(field) ?? activeIntent });
+          setError(uiErrorMessage(new Error(result.fieldErrors?.[firstField] ?? result.error ?? uiText("Ui.text_92added47b1ce3")), uiText("setup.requestError")), field ?? undefined);
+          return;
         }
         setSavedProfile(current => ({ ...current, ...profilePayload, updated_at: result.profile?.updated_at ?? result.updated_at ?? null }));
         avatarArt.saved(); coverArt.saved();
@@ -679,8 +684,6 @@ function ProfileSetupContent() {
             : result.field === "responsible_person" ? "company-responsible" : null;
           if (field) {
             setDraft({ ...progress, step: screenForField(field), activeIntent: "company" });
-            if (field === "company-responsible") focusResponsiblePerson();
-            else focusValidation(field);
             setError(uiErrorMessage(new Error(result.error ?? ""), uiText("Ui.text_18bcc117d9aba1")), field);
             return;
           }
