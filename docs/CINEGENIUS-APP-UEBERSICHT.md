@@ -1,8 +1,10 @@
-## Fresh Frames, Locations und Marktplatz · 20. Dezember 2026 · lokal geprüft
+## Fresh Frames, Locations und Marktplatz · 20. Dezember 2026 · veröffentlicht
 
-Web-Startseite mit „Fresh Frames“, „Locations“ und Suchreiter „Marktplatz“. Der gemeinsame Startseitenabruf für Web und App berücksichtigt zusätzliche Personenfotos und bisher zugelassene Firmenbilder einschließlich Logos und Cover. Persönliche Profilbilder und Cover bleiben aus der Startseitenauswahl heraus. Galerie und App-Überschrift unverändert. Stand `46558e72`, ohne Veröffentlichung, Datenänderung oder native Installation.
+Web-Startseite mit „Fresh Frames“, „Locations“ und Suchreiter „Marktplatz“. Der gemeinsame Startseitenabruf für Web und App berücksichtigt zusätzliche Personenfotos und bisher zugelassene Firmenbilder einschließlich Logos und Cover. Persönliche Profilbilder und Cover bleiben aus der Startseitenauswahl heraus. Galerie und App-Überschrift unverändert. Produktstand `46558e72`. Keine Datenänderung oder native Installation.
 
 Vollständiger lokaler Bau, 22 Designprüfungen, 20 Komponentenansichten in 19 Sprachen und zwei deutsche Browserabläufe mit Suche und Zurück bestanden. 92 von 128 Fachtests erfolgreich, 36 identische Testimportfehler bereits auf dem Ausgangsstand. Lokale Clerk-Meldungen, echte Anmeldung und physische Geräte separat. [Prüfbericht](test-reports/fresh-frames-2026-12-20.md).
+
+Auf Markus’ Liveauftrag seit 10:31:28 UTC als `1737fe8d` über `dpl_HckKBvMzBsgn7Lo4Nkp3udsGkjCc` veröffentlicht. Geschützter Produktionsaufruf in 164,054 Sekunden, 4.226 unveränderte Eingaben und 44 unveränderte Umgebungsmetadaten. Acht öffentliche HTTP-Fälle und drei Live-Chromium-Konfigurationen über beide .co-Einstiege bestanden. Bei 320, 390 und 1280 Pixeln alle 24 Bildverweise mit der zulässigen Auswahl abgeglichen und Marktplatzsuche samt Rückweg geprüft. Beleg unter `/srv/cinegenius/handoffs/20261220-fresh-frames/production/receipt.safe.json`.
 
 ## Neue Profilbilder und tägliche Nachproduktion · 19. Dezember 2026 · veröffentlicht
 
