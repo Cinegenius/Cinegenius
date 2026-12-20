@@ -43,7 +43,7 @@ export async function getListingProvider(
     return {
       kind: "company",
       name: company.name,
-      href: `/companies/${company.slug}`,
+      href: `/companies/${encodeURIComponent(company.slug)}`,
       imageUrl: company.logo_url ?? null,
       logoBackground: companyLogoBackground(company.logo_background),
       contactUserId: company.owner_user_id,

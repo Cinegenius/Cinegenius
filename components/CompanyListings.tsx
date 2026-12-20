@@ -51,7 +51,7 @@ export default function CompanyListings({ listings, companySlug }: {
     <div id={`${id}-results`} className="space-y-4">
       {groups.filter(group => active === "all" || group.key === active).map(group => {
         const Icon = icons[group.key], open = expanded.has(group.key);
-        const items = open ? group.items : group.items.slice(0, PREVIEW_COUNT);
+
         return <section key={group.key} aria-labelledby={`${id}-${group.key}-title`} className="min-w-0 overflow-hidden rounded-xl border border-border bg-bg-secondary">
           <div className="flex min-h-11 items-center gap-2 border-b border-border px-3 py-2">
             <Icon size={16} aria-hidden="true" className="shrink-0 text-gold" />
@@ -59,8 +59,15 @@ export default function CompanyListings({ listings, companySlug }: {
             <span className="shrink-0 text-xs tabular-nums text-text-muted">{number.format(group.items.length)}</span>
           </div>
           <ul id={`${id}-${group.key}-items`} className="divide-y divide-border">
-            {items.map(listing => <li key={listing.id}>
-              <Link href={listingDetailPath(listing.type, listing.id, companySlug) ?? `/companies/${encodeURIComponent(companySlug)}`}
+            {group.items.map((listing, index) => {
+              const href = listingDetailPath(listing.type, listing.id, companySlug);
+              // Keep expandable destinations in the document without requesting
+              // thumbnails or translations for cards that are still collapsed.
+              if (!open && index >= PREVIEW_COUNT) return href
+                ? <li key={listing.id} hidden><a href={href}>{listing.title}</a></li>
+                : null;
+              return <li key={listing.id}>
+              <Link prefetch={false} href={href ?? `/companies/${encodeURIComponent(companySlug)}`}
                 className="group flex min-h-11 items-center gap-3 px-3 py-3 transition-colors hover:bg-bg-elevated focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-gold">
                 {listing.image_url
                   ? <ListingImage mediaSize="thumbnail" loading="lazy" src={listing.image_url} width={48} height={48} alt={listing.title} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
@@ -74,7 +81,8 @@ export default function CompanyListings({ listings, companySlug }: {
                 </div>
                 <ChevronRight size={14} aria-hidden="true" className="shrink-0 text-text-muted group-hover:text-gold" />
               </Link>
-            </li>)}
+            </li>;
+            })}
           </ul>
           {group.items.length > PREVIEW_COUNT && <button type="button" aria-expanded={open} aria-controls={`${id}-${group.key}-items`}
             onClick={() => setExpanded(current => { const next = new Set(current); if (next.has(group.key)) next.delete(group.key); else next.add(group.key); return next; })}

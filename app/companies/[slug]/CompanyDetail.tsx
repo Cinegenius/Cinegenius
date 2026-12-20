@@ -1,6 +1,7 @@
 "use client";
 import ProfileLinks from '@/components/ProfileLinks';
-import CompanyCatalog from "@/components/companies/CompanyCatalog";
+import CompanyProfileLink from "@/components/companies/CompanyProfileLink";
+import CompanyCatalog, { type CatalogPreview } from "@/components/companies/CompanyCatalog";
 import CompanyDescription from "@/components/companies/CompanyDescription";
 import ProfileLocations from "@/components/ProfileLocations";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
@@ -101,8 +102,9 @@ type Company = {
 };
 
 export default function CompanyDetail({
-  appsSection, organizationSection, company, listings, members, services, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
+  initialCatalog, appsSection, organizationSection, company, listings, members, services, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
 }: {
+  initialCatalog: CatalogPreview | null;
   appsSection?: React.ReactNode;
   organizationSection?: React.ReactNode;
   company: Company;
@@ -391,6 +393,7 @@ export default function CompanyDetail({
               </a>
             )}
             <ProfileLinks value={company.profile_links} website={company.website}/>
+            {companyPublished && company.published === true && <CompanyProfileLink key={company.slug} slug={company.slug} name={company.name} />}
             {company.contact_requires_sign_in && !currentUserId && (
               <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/companies/${company.slug}`)}`}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-4 py-2 text-xs text-text-secondary hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_d58af908bdd601", { part1: () => (<Mail size={13} />) })}</Link>
@@ -545,7 +548,7 @@ export default function CompanyDetail({
               </section>
             )}
 
-            <CompanyCatalog key={company.id} slug={company.slug} />
+            <CompanyCatalog key={company.id} slug={company.slug} initial={initialCatalog} />
             <ProfileLocations row={company} />
             <CompanyListings key={company.id} listings={listings} companySlug={company.slug} />
 
@@ -681,7 +684,7 @@ export default function CompanyDetail({
                         key={key}
                         href={company.social_links![key]}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="noopener noreferrer nofollow ugc"
                         className="flex items-center gap-2 w-full px-3 py-2 bg-bg-secondary border border-border rounded-lg text-xs text-text-secondary hover:border-gold/40 hover:text-gold transition-colors group"
                       >
                         <span className="font-medium flex-1">{label}</span>

@@ -120,7 +120,9 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const categories = locationLandingCategoryOptions(allLocations, categoryLabel, locale, filters.type);
   const sectionLabel = (id: string) => id === "Studio" ? sectionText("studios") : id === "__other" ? sectionText("other") : categoryLabel(id);
   const geography = useBrowseGeography(filters.sort === "featured" && !filters.country && !filters.region && !filters.city && !filters.cityText && !nearby.coordinates);
-  const awaitingGeography = geography.eligible && geography.enabled && !geography.ready;
+  // The web preview already contains only public listings. Geography changes
+  // their order after hydration. Keep the app's initial sorting transition.
+  const awaitingGeography = nativeAppearance && geography.eligible && geography.enabled && !geography.ready;
   const matching = useMemo(() => prioritizeGeographically(filterLandingLocations(allLocations, filters, value => locationCategoryLabel(value, categoryText), placeRadius,{requireFacts:nativeAppearance}), geography.preferred), [allLocations, filters, categoryText, geography.preferred, placeRadius,nativeAppearance]);
   const mapLocations = useMemo(() => matching.filter(row => !nearby.coordinates || (hasCoordinates(row) && locationDistanceKm(nearby.coordinates, [row.lat, row.lng]) <= radiusKm)), [matching, nearby.coordinates, radiusKm]);
   const selection = useNativeDirectorySelection("locations", mapLocations, mapBounds);

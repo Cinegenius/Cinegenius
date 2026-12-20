@@ -1,4 +1,5 @@
 "use client";
+import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import NativeDirectoryMapEntry, { useNativeDirectorySelection } from "@/components/app/NativeDirectorySelection";
 import { directoryLocationItems } from "@/lib/directory-location-items";
@@ -65,6 +66,7 @@ function cateringSearchText(company: Company): string {
 // ─── Main ─────────────────────────────────────────────────────────
 export default function CompaniesContent({ initialCompanies }: { initialCompanies: Company[] }) {
   const filmjournal = useNativeFilmjournal();
+  const nativeAppearance = useNativeAppAppearance();
   const uiText = useTranslations();
 
   const locale = useLocale();
@@ -141,7 +143,8 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
 
   const paginated = map.rows.slice(0, page * PAGE_SIZE);
   const hasMore = paginated.length < map.rows.length;
-  const awaitingGeography = geography.eligible && geography.enabled && !geography.ready;
+  // Public cards are usable before the optional regional ordering arrives.
+  const awaitingGeography = nativeAppearance && geography.eligible && geography.enabled && !geography.ready;
   const canShowOverview = !filmjournal && viewMode === "grid" && !selectedCategory && !search.trim() && sortKey === "newest";
   const overview = canShowOverview && overviewMode === "categories";
   const sections = useMemo(() => companyDirectorySections(filtered), [filtered]);

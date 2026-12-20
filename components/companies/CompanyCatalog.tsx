@@ -9,12 +9,14 @@ import {marketplaceCategoryLabel} from '@/lib/marketplace-offer';
 import {listingPriceLabel} from '@/lib/listing-price';
 import {catalogItemHref,catalogPriceMetadata,type CatalogEquipment} from '@/lib/company-catalog';
 
-export default function CompanyCatalog({slug}:{slug:string}){
+export type CatalogPreview = {data: CatalogEquipment[]; count: number; categories: string[]; total: number};
+
+export default function CompanyCatalog({slug,initial}:{slug:string;initial:CatalogPreview|null}){
  const t=useTranslations('CompanyCatalog'),ui=useTranslations(),market=useTranslations('MarketplaceOffer'),categories=useTranslations('MarketplaceCatalog'),locale=useLocale();
  const [q,setQ]=useState(''),[category,setCategory]=useState(''),[mode,setMode]=useState(''),[sort,setSort]=useState('name'),[currency,setCurrency]=useState('EUR'),[page,setPage]=useState(0),[retry,setRetry]=useState(0);
  const params=new URLSearchParams({slug,q,category,mode,sort,page:String(page),currency});
  const key=params.toString();
- const [result,setResult]=useState<{key:string;data:CatalogEquipment[];count:number;categories:string[];total:number}|null>(null),[error,setError]=useState('');
+ const [result,setResult]=useState<(CatalogPreview & {key:string})|null>(()=>initial ? {...initial,key} : null),[error,setError]=useState('');
  useEffect(()=>{const controller=new AbortController();const timer=setTimeout(()=>{
   fetch(`/api/company-catalog?${key}`,{signal:controller.signal,cache:'no-store'}).then(async r=>{const body=await r.json();if(!r.ok)throw new Error();return body;}).then(body=>{if(!controller.signal.aborted){setResult({key,data:body.data,count:body.count,categories:body.summary.categories,total:body.summary.total});setError('');}}).catch(()=>{if(!controller.signal.aborted)setError(key);});
  },180);return()=>{clearTimeout(timer);controller.abort();};},[key,retry]);
