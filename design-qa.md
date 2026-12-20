@@ -1,3 +1,11 @@
+# Native43 — veröffentlichte Ansichten und erhaltender WEB-Nachfolger
+
+Der integrierte Stand 4759 ist seit 20.12.2026 um 21:54:22.350 UTC veröffentlicht. Tatsächliche öffentliche Liveansichten unter emulierter Native43-/42-Bridge und normaler Website wurden geprüft: kompakter Kopf, fünf Dockziele, Petrol/Sans, Originalbilder, öffentliche Artikel und Schulprofile mit echtem Rückweg. Crew-Nachlauf wartet auf geladene Ergebnisse; Locations zusätzlich bei 320px. Drei tatsächlich sichtbare Native42-Startfotos geladen. Eigene Liveaufnahmen von 43-Home, 42-Home und Website-APEX geöffnet.
+
+Der erste abgebrochene Browserlauf ist kein Gesamtpass. Neun gespeicherte Schritte und 25 beziehungsweise 13 Schritte der zwei erfolgreichen Nachläufe überlappen; der falsche Schul-Link und die zunächst nur vertikale Bildsichtbarkeitsmessung wurden ausschließlich im Prüfer berichtigt. Bewusst blockierte Übersetzungs-POSTs bleiben eine Grenze. Keine neue Gestaltung, kein physischer iPhone-/WKWebView-/VoiceOver- oder Anmeldenachweis. Vollständige Vorläufe und Belege: `/srv/cinegenius/handoffs/20261220-compact-app/production-r1/REPORT.md`.
+
+Der gesonderte Firmenrelease 8d0 erhält alle 109 App-Pfade und 19 Kataloge gegenüber 4759 bytegleich; unabhängig am 20.12.2026 um 22:18:05 UTC geprüft. Dieser Dokumentationsnachtrag ändert keine Gestaltung oder Produktquelle. Veröffentlichung und Apple-Upload sind im [Prüfbericht](docs/test-reports/native43-filmjournal-2026-12-20.md) getrennt von der noch offenen Geräteabnahme festgehalten.
+
 # Native43 auf aktuellem WEB a5408572 — Integrationsprüfung bestanden
 
 Bestehende bestätigte App-Gestaltung bleibt erhalten. Tatsächliche neue43-Ansichten bei390×844,Locations zusätzlich320×844 und42-/Website-Gegenproben geprüft:vier Konfigurationen,22 zusammengesetzte Schritte,16 Aufnahmen,keine Browserfehler. Aktuelle Bilder und kombinierte Referenz-/Vorher-/Nachhervergleiche tatsächlich geöffnet. Kompakte Navigation,Petrol/Sans,Original-Inhaltsbilder und Verzeichnisgeometrie erhalten. Global entfernte Dekorfotos kehren nicht zurück; der übrige SiteBackdrop bleibt auf42/Website begrenzt. Schulprofile übernehmen bewusst WEBs helle Darstellung,mit geprüftem Kontrast,Kurstab und Galerie. Keine zusätzliche Gestaltung.

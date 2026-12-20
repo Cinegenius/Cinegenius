@@ -1,3 +1,15 @@
+## Native43 · Web-Gegenstück veröffentlicht, Apple-Upload bestätigt · 20. Dezember 2026
+
+Der integrierte App-Stand `4759b3ee` wurde um 21:54:22.350 UTC über `dpl_E56V6N8P5MwjUucbfyYX5RbtUmMY` veröffentlicht. Kompakter Kopf, fünf Dockziele, Petrol/Sans, persönliche Kontoprüfungen und Originalmedien bleiben hinter der genauen Native43-Fähigkeit. Aktuelle Schulprofile und WEBs Entfernung dekorativer Fotos sind enthalten. Geschützter Produktionsaufruf Exit 0/204,354 Sekunden; 4.260 Eingaben und 44 Umgebungsmetadaten unverändert.
+
+18 öffentliche HTTP-Prüfungen auf beiden .co-Einstiegen sowie abgeschlossene Chromium-Nachläufe mit echten öffentlichen Daten bestanden. Native43/42/Website, öffentliche Artikel und Schulen samt Rückweg, geladene Crew-Ergebnisse und Locations bei 320px geprüft. Die neun gespeicherten Schritte des abgebrochenen Vorlaufs und die 25 beziehungsweise 13 Schritte der Nachläufe überlappen; kein Gesamtpass des Vorlaufs oder addierte Fallzahl. Drei tatsächlich sichtbare Native42-Startfotos geladen; frühere Bildzählung im Prüfer korrigiert. Übersetzungs-POSTs bewusst blockiert. Kurzes Runtimefenster ohne Fehler, kein Dauerbeweis. Echte Anmeldung, private Abläufe, iPhone/WKWebView und VoiceOver bleiben offen.
+
+Nach abgeschlossenem Apple-Vorabgleich gab Root den Nachfolgeslot ausdrücklich frei. Aktuelle Runtime ist die gesondert veröffentlichte Firmenkorrektur `8d0fea8e` / `dpl_5wUnNnEjBu7ZeCGgreDpEoSMgSjh`; deren Dokumentationsnachfolger ist `dd3bbbfc`. APP bestätigte um 22:18:05 UTC unabhängig alle 109 App-Pfade und 19 Kataloge gegenüber 4759 bytegleich, vier READY-Domainzuordnungen und keinen aktiven Produktionsbau. .de bleibt ausschließlich als Anbieter-Metadatum geprüft. Die ursprüngliche 4759-Uploadbindung bleibt unverändert.
+
+Root APP meldete den einzigen Upload von Build 43 um 22:16:05.144506 UTC mit tatsächlichem Exit 0 und Apple-Bestätigung; 1.858 native Quellen unverändert. Verarbeitung und interne TestFlight-Zuweisung sind beim Stand dieses Nachtrags unbestätigt. Keine Verfügbarkeits-, Installations- oder Geräteabnahme daraus ableiten. Dieser Nachtrag ändert ausschließlich Dokumentation.
+
+Belege: `/srv/cinegenius/handoffs/20261220-compact-app/production-r1/receipt.safe.json` und `web-successor-r1/verified.safe.json`; ausführliche Prüfgrenzen im Native43-Prüfbericht. Die nachfolgenden Vorbereitungsabschnitte bleiben als historische Zwischenstände erhalten.
+
 ## Native43 mit aktuellem Web-Stand · 20. Dezember 2026 · integriert geprüft, nicht veröffentlicht
 
 Der isolierte App-Kandidat verbindet `32e911c5` mit dem veröffentlichten Webprodukt `1316d888` einschließlich Abschlussdokumentation `a5408572`. Schulprofile, Kurse, Medien und die globale Entfernung dekorativer Fotos bleiben erhalten. Nur der verbleibende fotofreie SiteBackdrop wird unter der genauen Native43-Fähigkeit ausgeblendet. Kompakter App-Kopf, persönliche Kontoprüfungen und Originalmedien bleiben erhalten; keine zusätzliche Gestaltung.
