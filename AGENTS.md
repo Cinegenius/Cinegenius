@@ -1,3 +1,9 @@
+## Schulprofile, Workshops und Medien · 2026-12-20 · veröffentlicht
+
+Seit der Veröffentlichung von `1316d888` über `dpl_FJ7mimvJUqevGhBHD21usg1ypMAD` sind das Schulverzeichnis und die Schulprofile hell gestaltet. Echte Kursangebote, Filme mit sichtbaren Mitwirkenden und freigegebene Foto- und Videogalerien. Die Anmeldung erfolgt bei der Schule. „Folgen“ speichert einen Link auf diesem Gerät. Keine Bewerbungsfunktion. Dekorative Fotos aus den gemeinsamen Seitentiteln, BTS und Social Media entfernt.
+
+98 Fachtests, 22 Designprüfungen, 19 Sprachkataloge, vollständige lokale und gehostete Bauten, 14 HTTP-Prüfungen und drei Live-Browserabläufe bestanden. Privater Speicher für MP4-Clips mit synthetischer Datei geprüft. Bekannter Testimport zur Kontolöschung und lokale Anmeldehinweise separat belegt. Kein neuer App-Build. [Prüfbericht](docs/test-reports/school-profiles-2026-12-20.md).
+
 ## Filmwelt auf den Artikelseiten · 20. Dezember 2026 · veröffentlicht
 
 Seit 12:18:19 UTC verwenden auch einzelne Webbeiträge den hellen Filmwelt-Zeitungskopf und die gemeinsame lokale Merkliste. Veröffentlichung von `b854a061` über `dpl_JBTD2Nd7oRc3oxrqQCLG9NAk8KjQ`. Die Website verwendet weiter die bestehende Freigabeprüfung, Originalmedien und Quellen. In der App bleiben der eigene Kopf und die bisherige Artikeldarstellung erhalten.

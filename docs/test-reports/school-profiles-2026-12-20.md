@@ -1,0 +1,30 @@
+# Schulen, Workshops und Medienverwaltung
+
+## Umfang
+
+Das Schulverzeichnis und die einzelnen Profile verwenden die bestätigte helle Darstellung mit salbeigrünem Kopf und klaren Karten. Die gemeinsame Kopfkomponente, BTS und Social Media laden keine dekorativen Titelbilder mehr. Das Startseitenmotiv, angelegte Logos und redaktionelle Medien bleiben erhalten. Die Schulverwaltung nutzt den bestehenden geschützten Zugang und den Freigabeablauf der Organisation. Nachträgliche Änderungen an veröffentlichten Schuldaten gehen erneut in die Prüfung.
+
+Schulen können je Kurs Beginn, Ende, Ort, Gebühr, Plätze, Vorkenntnisse, Technik, Kursleitung und Beschreibung ergänzen. Es gibt keine interne Anmeldung oder Bewerbung. Der externe Kurslink hat Vorrang vor dem allgemeinen Webauftritt. Undatierte Bestandsangebote bleiben auffindbar. Bis zu zwölf CineGenius-Produktionen lassen sich per URL zuordnen. Die öffentliche Darstellung prüft die Rechte am Poster, aktuelle Profilsichtbarkeit und Sperren vor der Ausgabe. Leere Abschnitte entfallen. Die Schaltfläche „Folgen“ speichert einen Link im Browser, getrennt nach Konto und Gast. Die Liste ist im Schulverzeichnis sichtbar. Keine Benachrichtigungen und keine serverseitigen Abonnements.
+
+## Speicherung und Grenzen
+
+Die bisherigen Felder in school_details und die bestehende Begrenzung auf acht Galerieeinträge einschließlich Titelbild bleiben erhalten. Jeder Clip nutzt einen dieser Plätze. Das Vorschaubild durchläuft die geschützte Medienablage. Der private Speicherbereich school-clips-v1 ist auf MP4 und 3 MiB pro Datei begrenzt. Das Hochladen prüft auch den Gesamtumfang mit Vorschaubild, H.264, optional AAC, eine längste Kante von 1.600 Pixeln und maximal 60 Sekunden. Für längere Filme gibt es den Showreel-Link. Der Medienabruf prüft die aktuelle Zuordnung und Freigabe vor und nach dem Laden und unterstützt Teilabrufe ohne gemeinsamen Zwischenspeicher. Entfernen aus der Galerie entzieht den Zugriff über das öffentliche Profil. Es erfolgt keine automatische Löschung privater Originale aus dem Speicher. Keine SQL-Migration oder Umschreibung bestehender Schulen und Kurse.
+
+## Prüfung
+
+- 98 Fachtests in der abschließenden Auswahl und 22 Designprüfungen bestanden. 19 Sprachkataloge mit 14.217 Schlüsseln geprüft. ESLint ohne Fehler, bekannte Warnung zur Abhängigkeit nearby in LocationsLanding.
+- Im breiteren ersten Lauf bestanden 110 von 111 Fällen. Der Test zur Kontolöschung in project-credit-privacy-routes.test.mjs scheitert beim Laden von account-erasure-server. Identischer Fehler auf dem unveränderten Ausgangsstand 863cf0c4, dort 12 von 13 Fällen bestanden. Die Fachtestzahlen überlappen.
+- Browserprüfung der Profilkomponenten mit fiktiver Schule und lokalen Adaptern in 19 Sprachen bei 320 Pixeln, zusätzlich Deutsch bei 390 und 1.280 Pixeln. Kursauswahl, Jahresfilter, Filme, Crew und Galerie geprüft. Deutscher Test mit synthetischer MP4, lokal abgefangenem Upload, Sortieren und Entfernen. Die Demodaten sind kein Bestandteil der Website.
+- Separater Test des neuen privaten Speicherbereichs mit einer synthetischen Datei. Hochladen, bytegleicher Abruf, Ablehnung für Gäste und Entfernung der eigenen Testdatei geprüft. Keine echten Schüler- oder Schulmedien geschrieben. Gesonderte Tests mit kontrollierten Berechtigungen für fremde Entwürfe, Freigabeentzug, nicht freigegebene Poster und ausgeblendete Personen.
+- Erster separater Typcheck am standardmäßigen Speicherlimit abgebrochen. Mit erweitertem Speicher war die entfallene Bildeinstellung bei Locations noch referenziert. Diese Referenz wurde entfernt. Der vollständige Bau prüft den korrigierten Stand.
+- Die erste Wiederholung der lokalen Suchprüfung fand beim Seitenwechsel zusätzlich eine ausgeblendete Kopie der Leermeldung. Die Prüfung verwendet jetzt den sichtbaren Hinweis. Der erste Nachweisvergleich erwartete eine separate Hashliste, während das Veröffentlichungsskript nur Abweichungen protokolliert. Die Eingaben wurden nach dem Livegang am unveränderten Produktstand noch einmal einzeln gelesen und mit den Eingaben vor der Veröffentlichung verglichen. Keine erneute Veröffentlichung.
+- Die erste Browserprüfung ergab einen zu schwachen Kontrast der Navigation. Nach der Korrektur wurden 14 überlappende Fachfälle, die Designprüfungen und der vollständige lokale Bau erneut erfolgreich durchlaufen. Die Browserprüfung verifiziert nun auch den undurchsichtigen Menühintergrund und die Position der geöffneten Kurszeile.
+- Der Browsertest verwendet das veröffentlichte Profil APEX Riggingschule in Würzburg mit sechs undatierten Angeboten. Es wurden keine neuen Inhalte für APEX angelegt.
+
+## Veröffentlichung
+
+Produktstand `1316d888363cd5f44be77956fc9bed4f3cee172e`, Deployment `dpl_FJ7mimvJUqevGhBHD21usg1ypMAD`. Die Überprüfung wurde um 2026-12-20T21:33:28.595853+00:00 abgeschlossen. Der abschließende lokale Bau dauerte 124.619 Sekunden, die geschützte Veröffentlichung 210.494 Sekunden. Alle 4240 Eingaben waren in beiden Bauten unverändert. Die Metadaten von 44 Umgebungseinträgen blieben gleich. Die Freigabe erfolgte auf sauberem main mit origin/main und der bestehenden Projektbindung.
+
+14 lesende HTTP-Prüfungen über beide .co-Einstiege. Drei Chromium-Abläufe vor und nach der Veröffentlichung mit 1.360 und 390 Pixeln auf Deutsch sowie 320 Pixeln auf Arabisch. Verzeichnissuche mit Zurück auf Deutsch. Profil, Text aufklappen, Folgen, Kursdetails, externes Linkziel, Zurück, Merkliste und Entfernen in allen drei Breiten. Lokale Clerk-400-Antworten separat protokolliert. Bei 320 Pixeln im arabischen Layout brechen lange deutschsprachige Abschlussbezeichnungen innerhalb eines Wortes um. Keine echte Anmeldung als Schule, keine reale Einreichung zur Moderation und kein Test mit physischem iPhone oder Safari. Die Erfassung von Seitenaufrufen schließt Schulen weiterhin aus. PostHog ohne Leserecht für Error Tracking. Keine Änderung an Einwilligung oder Zeitplänen.
+
+Beleg auf dem Server unter `/srv/cinegenius/handoffs/20261220-school-profile-live/production/receipt.safe.json`.

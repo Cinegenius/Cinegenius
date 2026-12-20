@@ -1,3 +1,9 @@
+## Schulprofile, Workshops und Medien · 2026-12-20 · veröffentlicht
+
+Seit der Veröffentlichung von `1316d888` über `dpl_FJ7mimvJUqevGhBHD21usg1ypMAD` sind das Schulverzeichnis und die Schulprofile hell gestaltet. Echte Kursangebote, Filme mit sichtbaren Mitwirkenden und freigegebene Foto- und Videogalerien. Die Anmeldung erfolgt bei der Schule. „Folgen“ speichert einen Link auf diesem Gerät. Keine Bewerbungsfunktion. Dekorative Fotos aus den gemeinsamen Seitentiteln, BTS und Social Media entfernt.
+
+98 Fachtests, 22 Designprüfungen, 19 Sprachkataloge, vollständige lokale und gehostete Bauten, 14 HTTP-Prüfungen und drei Live-Browserabläufe bestanden. Privater Speicher für MP4-Clips mit synthetischer Datei geprüft. Bekannter Testimport zur Kontolöschung und lokale Anmeldehinweise separat belegt. Kein neuer App-Build. [Prüfbericht](test-reports/school-profiles-2026-12-20.md).
+
 ## Allgemeine News in allen Ländern · 19. Dezember 2026 · veröffentlicht
 
 Runtime `28ecedf6` / Deployment `dpl_Ha5mXqkMRfEotBacCem2J4YigG5p` seit20:48:56.029UTC live. Neutrale News erscheinen zusätzlich in jeder Länderansicht; regionale Meldungen und Veranstaltungen behalten ihre Zuordnung. Startseite einschließlich Bildvorschauen, Länderwahl, Themen, Zählung und Pagination verwenden dieselbe Regel. Keine gespeicherten Beiträge geändert.
