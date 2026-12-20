@@ -204,7 +204,6 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
     <DirectoryPage area="locations">
       <PageHeader
         withBackdrop={false}
-        optimizeImage
         badge={t("landingBadge")}
         title={t("heroTitle")}
         titleHighlight={t("heroTitleHighlight")}

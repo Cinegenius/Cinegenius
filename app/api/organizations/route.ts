@@ -1,3 +1,4 @@
+import {schoolEdit} from '@/lib/schools';
 import { validateProfileLinks, PROFILE_LINK_ERROR } from '@/lib/profile-links';
 import { cityWriteFields } from "@/lib/places/catalog";
 import { NextRequest, NextResponse } from "next/server";
@@ -74,11 +75,7 @@ export async function PATCH(request: NextRequest) {
   if (readError) return NextResponse.json({ error: "load" }, { status: 503 });
   if (!existing) return NextResponse.json({ error: "not_found" }, { status: 404 });
   if (typeof body?.expectedUpdatedAt !== "string" || body.expectedUpdatedAt !== existing.updated_at) return NextResponse.json({ error: "conflict" }, { status: 409 });
-  // Older clients still send school details, but do not know the new facets.
-  const incomingSchool = body?.schoolDetails;
-  const schoolInput = incomingSchool && typeof incomingSchool === 'object' && !Array.isArray(incomingSchool)
-    && !Object.hasOwn(incomingSchool, 'subjectIds') && existing.school_details?.subjectIds
-    ? {...incomingSchool, subjectIds: existing.school_details.subjectIds} : incomingSchool;
+  const schoolInput = schoolEdit(body?.schoolDetails, existing.school_details);
   const school = body && Object.hasOwn(body, 'schoolDetails') ? await validateSchool(schoolInput, session.userId, id) : undefined;
   if (school?.error) return NextResponse.json({error: school.error}, {status: 400});
   const name = text(body?.name, 140);

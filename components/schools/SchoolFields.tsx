@@ -3,7 +3,10 @@ import {useRef, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import CompanyLogoBackgroundField from '@/components/CompanyLogoBackgroundField';
 import MediaImage from '@/components/MediaImage';
-import {SCHOOL_KINDS, COURSE_KINDS, schoolImages, type SchoolDetails, type SchoolCourse} from '@/lib/schools';
+import {ArrowUp,ArrowDown,ImagePlus,Video,Trash2} from 'lucide-react';
+import {importShotClip} from '@/lib/shots-video-client';
+import s from './School.module.css';
+import {SCHOOL_KINDS, COURSE_KINDS, courseFields, schoolGallery, schoolVideoUrl, type SchoolMedium, type SchoolDetails, type SchoolCourse} from '@/lib/schools';
 
 import {SCHOOL_SUBJECTS, schoolSubjectIds, schoolMatchesSearch} from '@/lib/school-subjects';
 
@@ -13,22 +16,50 @@ export default function SchoolFields({value, onChange, disabled, onBusy, onError
   const pending = useRef(false);
   const [subjectQuery, setSubjectQuery] = useState('');
   const selected = schoolSubjectIds(value.subjectIds);
-  const images = schoolImages(value);
+  const media = schoolGallery(value);
+  const [videoError,setVideoError] = useState(false);
+  const [project,setProject] = useState('');
+  const [badProject,setBadProject] = useState(false);
+  function addProject() {
+    const match = /^https:\/\/(?:www\.)?cinegenius\.co\/projects\/([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})\/?(?:[?#].*)?$/i.exec(project.trim());
+    setBadProject(!match);
+    if (!match) return;
+    onChange({...value,projectIds:[...new Set([...(value.projectIds??[]),match[1].toLowerCase()])]});
+    setProject('');
+  }
+  function gallery(next:SchoolMedium[]) {
+    onChange({...value,cover:next[0]?.url ?? '',images:next.map(m=>m.url),media:next});
+  }
+  function move(index:number, by:number) {
+    const next = [...media];
+    const [item] = next.splice(index,1);
+    next.splice(index+by,0,item);
+    gallery(next);
+  }
   const course = (id: string, patch: Partial<SchoolCourse>) => onChange({...value, courses: value.courses.map(c => c.id === id ? {...c, ...patch} : c)});
   async function upload(files: FileList | null) {
     if (!files?.length || disabled || pending.current) return;
     pending.current = true; onBusy(true);
-    let next = value;
+    setVideoError(false);
+    const next = [...media];
+    let video = false;
     try {
-      for (const file of [...files].slice(0, 8 - images.length)) {
-        const data = new FormData(); data.append('file', file);
-        const response = await fetch('/api/upload', {method: 'POST', body: data, signal: AbortSignal.timeout(30_000)});
+      for (const file of [...files].slice(0, 8 - media.length)) {
+        const data = new FormData();
+        video = file.type.startsWith('video/');
+        if (video) {
+          const poster = await importShotClip(file,AbortSignal.timeout(20000));
+          data.append('video',file);
+          data.append('poster',poster.blob,'poster.jpg');
+        } else data.append('file',file);
+        const response = await fetch(video?'/api/media/school-video':'/api/upload', {method:'POST',body:data,signal:AbortSignal.timeout(30000)});
         const result = await response.json();
         if (!response.ok || typeof result.url !== 'string') throw new Error('upload');
-        next = {...next, cover: next.cover || result.url, images: [...next.images, result.url]};
-        onChange(next);
+        next.push({url:result.url,video,title:''});
+        gallery([...next]);
       }
-    } catch { onError(); } finally { pending.current = false; onBusy(false); }
+    } catch { if (video) setVideoError(true); else onError(); }
+    finally { pending.current = false; onBusy(false); }
   }
   return <div className="min-w-0 space-y-5">
     <CompanyLogoBackgroundField value={value.logoBackground ?? "none"} onChange={logoBackground => onChange({...value, logoBackground})}/>
@@ -44,16 +75,41 @@ export default function SchoolFields({value, onChange, disabled, onBusy, onError
         <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-gold" checked={selected.includes(id)} onChange={e => onChange({...value, subjectIds: e.target.checked ? [...selected, id] : selected.filter(item => item !== id)})}/>{t(`disciplines.${id}`)}
       </label>)}</div>
     </fieldset>
-    <fieldset className="min-w-0 rounded-xl border border-border p-4"><legend className="px-1 text-sm">{t('images')}</legend>
-      <p className="mb-3 text-xs text-text-muted">{t('imageHelp')}</p>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{images.map(url => <div key={url} className="min-w-0">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-bg-primary"><MediaImage src={url} alt="" fill sizes="160px" className="object-contain"/></div>
-        <button type="button" disabled={url === value.cover} className="min-h-11 text-xs text-gold disabled:text-text-muted" onClick={() => onChange({...value, cover: url})}>{url === value.cover ? t('cover') : t('makeCover')}</button>
-        <button type="button" className="block min-h-11 text-xs text-text-secondary" onClick={() => onChange({...value, cover: value.cover === url ? images.find(image => image !== url) ?? '' : value.cover, images: images.filter(image => image !== url)})}>{org('removeImage')}</button>
-      </div>)}</div>
-      {images.length < 8 && <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-border px-4 text-sm">{org('uploadImage')}<input className="sr-only" type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={disabled} onChange={e => {void upload(e.target.files); e.currentTarget.value = '';}}/></label>}
+    <fieldset className={'min-w-0 '+s.editor} disabled={disabled}>
+      <h3 className="mb-3 text-lg font-bold">{t('images')} · {media.length}/8</h3>
+      {media.length < 8 && <div className={s.mediaButtons} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();void upload(event.dataTransfer.files);}}>
+        <label><ImagePlus size={17}/>{org('uploadImage')}<input className="sr-only" type="file" multiple accept="image/jpeg,image/png,image/webp" onChange={e=>{void upload(e.target.files);e.currentTarget.value='';}}/></label>
+        <label><Video size={17}/>{t('video')}<input className="sr-only" type="file" multiple accept="video/mp4" onChange={e=>{void upload(e.target.files);e.currentTarget.value='';}}/></label>
+        <p className="w-full text-xs">{t('imageHelp')}</p>
+      </div>}
+      {videoError && <p role="alert" className="text-sm text-red-800">{org('saveError')} {t('imageHelp')}</p>}
+      {media.map((m,i)=><div className={s.editRow} key={m.url}>
+        <div className="relative aspect-video overflow-hidden rounded-lg">{m.video ?
+          <video className="h-full w-full" controls playsInline preload="none" src={schoolVideoUrl(m.url)} poster={m.url} aria-label={m.title || t('video')}/> :
+          <MediaImage src={m.url} alt={m.title} fill sizes="100px" className="object-contain"/>}</div>
+        <label className="min-w-0 text-xs">{m.video?t('video'):t('photo')} {i+1}{i===0?' · '+t('cover'):''}
+          <input aria-label={org('title')+' '+(i+1)} placeholder={org('title')} maxLength={160} value={m.title} onChange={e=>gallery(media.map(item=>item===m?{...m,title:e.target.value}:item))}/></label>
+        <div className="flex">
+          <button type="button" aria-label={t('previous')+' '+(i+1)} disabled={!i} onClick={()=>move(i,-1)}><ArrowUp size={17}/></button>
+          <button type="button" aria-label={t('next')+' '+(i+1)} disabled={i===media.length-1} onClick={()=>move(i,1)}><ArrowDown size={17}/></button>
+          <button type="button" aria-label={t('remove')+' '+(i+1)} onClick={()=>gallery(media.filter(item=>item!==m))}><Trash2 size={17}/></button>
+        </div>
+      </div>)}
+      <label className="mt-3 block text-sm">{t('showreel')}<input type="url" maxLength={2048} value={value.showreel} onChange={e=>onChange({...value,showreel:e.target.value})}/></label>
     </fieldset>
-    <label className="block text-sm">{t('showreel')}<input type="url" className={field} maxLength={2048} value={value.showreel} onChange={e => onChange({...value, showreel: e.target.value})}/></label>
+    <fieldset disabled={disabled} className="min-w-0 space-y-2">
+      <legend className="text-lg font-semibold">{t('films')}</legend>
+      {(value.projectIds ?? []).map(id=><div className="flex items-center justify-between gap-2" key={id}>
+        <a className="min-h-11 break-all text-sm text-gold" href={'/projects/'+id} target="_blank" rel="noopener noreferrer">/projects/{id}</a>
+        <button type="button" className="min-h-11 min-w-11" aria-label={t('remove')+' '+id} onClick={()=>onChange({...value,projectIds:value.projectIds?.filter(p=>p!==id)})}><Trash2 size={18}/></button>
+      </div>)}
+      {(value.projectIds?.length ?? 0)<12 && <div className="flex flex-wrap items-end gap-2">
+        <label className="min-w-0 flex-1 basis-48 text-sm">{t('production')} · CineGenius
+          <input type="url" className={field} value={project} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addProject();}}} onChange={e=>{setProject(e.target.value);setBadProject(false);}} placeholder={t("projectExample")}/></label>
+        <button className="min-h-11 text-sm text-gold" type="button" disabled={!project} onClick={addProject}>{t('addProject')}</button>
+      </div>}
+      {badProject && <p role="alert">{t('invalid')}</p>}
+    </fieldset>
     <fieldset className="min-w-0 space-y-4"><legend className="mb-2 text-lg font-semibold">{t('courses')}</legend>
       {value.courses.map((c, index) => <fieldset key={c.id} className="min-w-0 rounded-xl border border-border p-4"><legend className="max-w-full break-words px-2 text-sm">{c.title || t('courseNumber', {number: index + 1})}</legend>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -61,6 +117,11 @@ export default function SchoolFields({value, onChange, disabled, onBusy, onError
           <label className="text-sm">{t('courseKind')}<select className={field} value={c.kind} onChange={e => course(c.id, {kind: e.target.value as SchoolCourse['kind']})}>{COURSE_KINDS.map(k => <option key={k} value={k}>{t(`courseKinds.${k}`)}</option>)}</select></label>
           {(['duration', 'languages', 'qualification'] as const).map(key => <label key={key} className="text-sm">{t(key)}<input className={field} maxLength={key === 'duration' ? 120 : key === 'languages' ? 160 : 180} value={c[key]} onChange={e => course(c.id, {[key]: e.target.value})}/></label>)}
           <label className="text-sm">{org('formatLabel')}<select className={field} value={c.format} onChange={e => course(c.id, {format: e.target.value as SchoolCourse['format']})}>{(['onsite', 'online', 'hybrid'] as const).map(f => <option key={f} value={f}>{org(`format.${f}`)}</option>)}</select></label>
+          {(Object.keys(courseFields) as (keyof typeof courseFields)[]).map(key=><label className={key==='description'?'text-sm sm:col-span-2':'text-sm'} key={key}>
+            {t(key==='description'?'courseDescription':key)}
+            {key==='description' ? <textarea className={field} rows={4} maxLength={courseFields[key]} value={c[key]??''} onChange={e=>course(c.id,{[key]:e.target.value})}/> :
+              <input className={field} type={key==='start'||key==='end'?'date':'text'} min={key==='end'?c.start:undefined} required={key==='start' && !!c.end} maxLength={courseFields[key]} value={c[key]??''} onChange={e=>course(c.id,{[key]:e.target.value})}/>}
+          </label>)}
           <label className="text-sm sm:col-span-2">{t('applicationUrl')}<input type="url" className={field} maxLength={2048} value={c.applicationUrl} onChange={e => course(c.id, {applicationUrl: e.target.value})}/></label>
         </div>
         <button type="button" className="mt-2 min-h-11 text-sm text-text-secondary" onClick={() => onChange({...value, courses: value.courses.filter(item => item.id !== c.id)})}>{t('removeCourse')}</button>

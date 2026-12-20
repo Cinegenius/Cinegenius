@@ -2,7 +2,10 @@
 import ProfileLinks from '@/components/ProfileLinks';
 import {useId, useState} from 'react';
 import {useTranslations} from 'next-intl';
-import {ExternalLink, GraduationCap} from 'lucide-react';
+import SchoolCourses from './SchoolCourses';
+import SchoolGallery from './SchoolGallery';
+import styles from './School.module.css';
+import {GraduationCap} from 'lucide-react';
 import AppDescription from '@/components/apps/AppDescription';
 import {schoolSubjectIds} from '@/lib/school-subjects';
 import CompanyLogo from '@/components/CompanyLogo';
@@ -11,7 +14,7 @@ import Lightbox from '@/components/Lightbox';
 import {schoolImages, schoolExternalUrl, type SchoolDetails} from '@/lib/schools';
 
 export default function SchoolPresentation({school, name, logo, city, description, website, profileLinks, review = false, preview = false}: {school: SchoolDetails; name: string; logo?: string | null; city?: string; description: string; website?: string | null; profileLinks?: unknown; review?: boolean; preview?: boolean}) {
-  const t = useTranslations('Schools'), org = useTranslations('Organizations');
+  const t = useTranslations('Schools');
   const [active, setActive] = useState<number | null>(null);
   const unique = useId();
   const sectionId = (name: string) => `school-${name}-${unique}`;
@@ -36,19 +39,12 @@ export default function SchoolPresentation({school, name, logo, city, descriptio
     <nav aria-label={t('overview')} className="my-5 flex gap-5 overflow-x-auto border-b border-border text-sm text-text-secondary">
       <a href={`#${sectionId("overview")}`} className="flex min-h-11 shrink-0 items-center text-gold">{t('overview')}</a>
       {!!school.courses.length && <a href={`#${sectionId("courses")}`} className="flex min-h-11 shrink-0 items-center">{t('courses')}</a>}
-      {(images.length > 1 || showreelLink) && <a href={`#${sectionId("films")}`} className="flex min-h-11 shrink-0 items-center">{t('films')}</a>}
+      {(images.length > 0 || showreelLink) && <a href={`#${sectionId("films")}`} className="flex min-h-11 shrink-0 items-center">{t('images')}</a>}
       {!review && !preview && <a href="#school-exchange" className="flex min-h-11 shrink-0 items-center">{t('exchange')}</a>}
     </nav>
-    {!!school.courses.length && <section id={sectionId("courses")} className="scroll-mt-28 py-4"><h2 className="mb-4 font-display text-2xl text-text-primary">{t('courses')}</h2>
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{school.courses.map(c => <article key={c.id} className="flex min-w-0 flex-col rounded-xl border border-sky-400/25 bg-sky-950/40 p-5">
-        <p className="text-xs text-gold">{t(`courseKinds.${c.kind}`)}</p><h3 className="mb-4 mt-2 break-words text-lg font-semibold text-text-primary">{c.title}</h3>
-        <dl className="space-y-2 text-sm text-text-secondary">{(['duration','languages','qualification'] as const).filter(key => c[key]).map(key => <div key={key}><dt className="text-xs text-text-muted">{t(key)}</dt><dd className="break-words">{c[key]}</dd></div>)}<div><dt className="text-xs text-text-muted">{org('formatLabel')}</dt><dd>{org(`format.${c.format}`)}</dd></div></dl>
-        {schoolExternalUrl(c.applicationUrl) && <a href={schoolExternalUrl(c.applicationUrl)!} target="_blank" rel="noopener noreferrer" className="mt-auto flex min-h-11 items-center gap-2 pt-4 text-sm text-gold">{t('applicationUrl')}<ExternalLink size={15}/></a>}
-      </article>)}</div>
-    </section>}
-    {(images.length > 1 || showreelLink) && <section id={sectionId("films")} className="scroll-mt-28 py-5"><div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="font-display text-2xl text-text-primary">{t('films')}</h2>{showreelLink && <a href={showreelLink} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 text-sm text-gold">{t('showreel')}<ExternalLink size={15}/></a>}</div>
-      <div className="flex snap-x gap-3 overflow-x-auto pb-2">{images.map((url, index) => <button key={url} type="button" className="relative aspect-[4/3] w-64 shrink-0 snap-start overflow-hidden rounded-xl border border-border bg-bg-secondary focus-visible:outline-2 focus-visible:outline-gold" aria-label={t('imageNumber', {number: index + 1})} onClick={() => setActive(index)}><ListingImage ambient src={source(url)} alt="" fill sizes="256px" className="object-contain"/></button>)}</div>
-    </section>}
+    {!!school.courses.length && <div className={styles.editor} id={sectionId('courses')}><SchoolCourses items={school.courses} city={city} website={websiteLink}/></div>}
+    {(images.length>0 || showreelLink) && <div className={styles.editor} id={sectionId('films')}><SchoolGallery school={school} review={review}/></div>}
+    {school.projectIds?.map(id=><a className="flex min-h-11 break-all text-sm text-gold" key={id} target="_blank" rel="noopener noreferrer" href={'/projects/'+id}>/projects/{id}</a>)}
     {active !== null && <Lightbox images={gallery} activeIndex={active} alt={name} manageFocus onClose={() => setActive(null)} onPrev={() => setActive((active + gallery.length - 1) % gallery.length)} onNext={() => setActive((active + 1) % gallery.length)}/>}
   </div>;
 }

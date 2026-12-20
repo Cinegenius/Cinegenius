@@ -1,0 +1,43 @@
+.directory{background:#f5f7f6;min-height:100svh;color:#19332c;color-scheme:light;overflow-wrap:anywhere;padding-bottom:calc(8rem + env(safe-area-inset-bottom))}
+.directory :global(.site-page-hero){background:#e4efe9;border-color:#d4e2da}
+.directory [data-page-header=badge]{display:none}
+.directory [data-page-header=title],.group h2{font-family:inherit;font-weight:700;color:#172e29;letter-spacing:-.035em}
+.directory [data-page-header=description]{color:#465e54;max-width:45rem}
+.directory [data-page-header=actions] a,.filters button{background:#c0ed3f;color:#132709;font-weight:650;border-radius:10px;min-height:46px;white-space:normal}
+.filters,.school,.student a,.open,.pages,.location,.subjects,.reset,.all,.filters label{display:flex;align-items:center;gap:10px}
+.filters{padding:22px 0;flex-wrap:wrap}
+.filters label,.filters button,.school,.empty{background:white;border:1px solid #d7e1db;border-radius:10px}
+.filters label{position:relative;flex:1 1 160px;min-width:0;overflow:hidden}
+.filters .query{flex:1.6 1 195px}
+.filters svg{position:absolute;inset-inline-end:12px;pointer-events:none}
+.filters input,.filters select{appearance:none;min-height:46px;width:100%;min-width:0;padding:10px 13px;padding-inline-end:36px;font-size:1rem;text-overflow:ellipsis;color:#244339}
+.filters button{background:#224d40;color:white;padding:9px 22px}
+.group{margin-top:14px}
+.group h2{font-size:1.4rem;margin-bottom:12px}
+.results{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.school,.empty{padding:24px;gap:22px;border-radius:16px}
+.school:hover{border-color:#799f8c}
+.logo{width:130px;height:90px;flex:none;display:grid;place-items:center;border:1px solid #e2ebe5;border-radius:12px;overflow:hidden}
+.logo>div{max-height:90px}
+.copy{flex:1;min-width:0}
+.copy :is(h2,h3){font-size:1.35rem;font-weight:700;margin-block:4px;line-height:1.25;letter-spacing:-.03em}
+.kind,.location{font-size:.9rem;color:#50665e}
+.subjects{gap:6px;flex-wrap:wrap;margin-top:10px}
+.subjects li{font-size:.8rem;padding:4px 8px;border-radius:7px;background:#edf4ee}
+.open,.reset,.all,.student a,.pages a{color:#245841;font-weight:600;font-size:.93rem;min-height:44px}
+.pages a{display:inline-flex;align-items:center}
+.open{max-width:25%}
+.student{margin-top:30px;border-top:1px solid #d7e1db;padding-top:15px}
+.student a{width:fit-content}
+.student svg,.school svg{flex:none}
+@media(max-width:700px){
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:15px 0}
+  .query,.filters button,.filters label:nth-last-child(2):nth-child(even){grid-column:1/-1}
+  .filters input,.filters select{padding-inline-start:9px;padding-inline-end:30px}
+  .school{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:15px}
+  .logo{width:80px;height:74px}
+  .logo>div{max-height:74px}
+  .copy :is(h2,h3){font-size:1.13rem}
+  .kind,.location{font-size:.8rem}
+  .open{grid-column:1/-1;max-width:none;justify-content:space-between;border-top:1px solid #e1ebe4;padding-top:7px}
+}

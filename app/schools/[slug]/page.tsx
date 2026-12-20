@@ -5,7 +5,10 @@ import {getTranslations} from 'next-intl/server';
 import Link from 'next/link';
 import {approvedOrganizationBySlug} from '@/lib/organization-data';
 import {parseSchool, schoolExternalUrl} from '@/lib/schools';
-import SchoolPresentation from '@/components/schools/SchoolPresentation';
+import SchoolProfile from '@/components/schools/SchoolProfile';
+import {schoolFilms} from '@/lib/school-films';
+import {PUBLIC_ENTRY_FILTER_KEYS} from '@/lib/public-organization-entries';
+import styles from '@/components/schools/School.module.css';
 import {publicOrganizationEntries} from '@/lib/public-organization-entries-server';
 import {parsePublicEntryFilters} from '@/lib/public-organization-entries';
 import PublicOrganizationEntries from '@/components/organizations/PublicOrganizationEntries';
@@ -27,13 +30,17 @@ export default async function SchoolPage({params, searchParams}: {params: Promis
   for (const [key, value] of Object.entries(await searchParams)) if (typeof value === 'string') query.set(key, value);
   if (result.organization.slug !== slug) permanentRedirect(`/schools/${encodeURIComponent(result.organization.slug)}${query.size ? `?${query}` : ""}`);
   const filters = parsePublicEntryFilters(query);
-  const [entries, t] = await Promise.all([publicOrganizationEntries(result.organization.id, filters), getTranslations('Schools')]);
   const org = result.organization;
-  return <main className="min-h-screen"><div className="site-container py-6 pb-28"><Link href="/schools" className="mb-4 inline-flex min-h-11 items-center text-sm text-gold">{t('directory')}</Link>
-    <SchoolPresentation school={school} name={org.name} logo={org.logo_url} city={org.city} description={org.description} profileLinks={org.profile_links} website={schoolExternalUrl(org.website_url)}/>
+  const [entries,t,films] = await Promise.all([publicOrganizationEntries(org.id, filters),getTranslations('Schools'),schoolFilms(school.projectIds)]);
+  const top = entries.entries[0];
+  const filtered = PUBLIC_ENTRY_FILTER_KEYS.some(key=>query.has(key));
+  return <SchoolProfile school={school} name={org.name} slug={org.slug} logo={org.logo_url} city={org.city} description={org.description}
+    profileLinks={org.profile_links} website={schoolExternalUrl(org.website_url)} films={films}
+    notice={top && !filtered ? <Link className={styles.notice} href={`/news/${encodeURIComponent(org.slug)}/${encodeURIComponent(top.slug)}`}>
+      <small>{t('exchange')}</small><strong>{top.title}</strong>{top.summary && <p className="line-clamp-2">{top.summary}</p>}</Link> : null}>
     <WebsitePublic organizationId={org.id}/>
-    <section id="school-exchange" className="scroll-mt-28 py-5"><h2 className="mb-4 font-display text-2xl text-text-primary">{t('exchange')}</h2>
-      <PublicOrganizationEntries filters={{...filters, page: entries.page}} result={entries}><OrganizationNewsCards slug={org.slug} entries={entries.entries}/></PublicOrganizationEntries>
-    </section>
-  </div></main>;
+    {(!!top || filtered) && <section id="school-exchange" className="scroll-mt-28 py-5"><h2 className="mb-4 text-2xl font-semibold">{t('exchange')}</h2>
+      <PublicOrganizationEntries filters={{...filters,page:entries.page}} result={entries}><OrganizationNewsCards slug={org.slug} entries={entries.entries}/></PublicOrganizationEntries>
+    </section>}
+  </SchoolProfile>;
 }
