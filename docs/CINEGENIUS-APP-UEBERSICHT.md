@@ -1,3 +1,7 @@
+## Gemeinsame Firmenprofile und Verzeichnisse · 20. Dezember 2026
+
+Webstand `b3780ba2` ist veröffentlicht. Die gemeinsame Profilansicht enthält Kopieren, Teilen und öffentliche Firmenangebote. Die App wartet bei aktiver regionaler Sortierung weiterhin auf die Präferenz. Bei simulierter Native43-Darstellung zeigten beide Verzeichnisse danach je 24 Karten. Kein neuer nativer Build und keine Geräte- oder Anmeldeabnahme. [Prüfbericht](test-reports/company-directory-links-2026-12-20.md) und [Websiteübersicht](CINEGENIUS-WEBSITE-UEBERSICHT.md).
+
 ## Native43 · für Markus in TestFlight verfügbar · 20. Dezember 2026
 
 Apple hat Build **1.0 (43)** verarbeitet. Die tatsächlichen Mac-Ansichten bestätigen ausschließlich die bestehende Gruppe **CineGenius Intern** mit genau **Markus als einem Tester**, keine einzelnen Tester und keine externen Gruppen. Der Builds-Tab zeigt für 43 ausdrücklich **„Im Test“**; Abschlussbeleg vom 20.12.2026 um 22:24:45 UTC. Keine öffentliche App-Store-Veröffentlichung oder zusätzlichen Tester.

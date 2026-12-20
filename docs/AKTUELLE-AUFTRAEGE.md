@@ -1,3 +1,11 @@
+## Öffentliche Firmenverweise und erste Verzeichnisansicht · 20. Dezember 2026 · veröffentlicht
+
+Webstand `b3780ba2` über `dpl_BiWx4P1h6NvEhPdQqKfUwuWinCbR`. Die Website liefert öffentliche Firmen- und Locationkarten direkt aus und ergänzt die regionale Sortierung. Veröffentlichten Firmenprofilen stehen Kopieren und Teilen zur Verfügung. Die Angebotsgruppen bleiben aufklappbar, der erste öffentliche Katalogabschnitt enthält direkte Links. Keine Zuordnung über Namen, keine Änderung einzelner Datensätze oder Rechtstexte.
+
+190 Fachfälle, 22 Designprüfungen, 19 Sprachen, vollständiger lokaler und gehosteter Bau. 92 Links bei sieben Firmen, vier Rückwege als Stichprobe, 18 öffentliche HTTP-Fälle und neun Browserkonfigurationen geprüft. Simulierte App- und Gerätefunktionen, bestehende Prüfgrenzen und Vorläufe im [Bericht](test-reports/company-directory-links-2026-12-20.md).
+
+Die freigegebenen Websiteänderungen sind abgeschlossen. Für Projektverweise fehlt eine bestätigte Beziehung zwischen Firma und Produktion. Die eigenständige Marktplatzsuche, eine kleinere Übertragung von Übersetzungen und eine Auswertung der Search Console bleiben mögliche Anschlussarbeiten. Keine automatische Kontaktaufnahme oder neue tägliche Prüfung.
+
 ## Native43 · für Markus in TestFlight verfügbar · 20. Dezember 2026
 
 Apple hat Build **1.0 (43)** verarbeitet. Die tatsächlichen Mac-Ansichten bestätigen ausschließlich die bestehende Gruppe **CineGenius Intern** mit genau **Markus als einem Tester**, keine einzelnen Tester und keine externen Gruppen. Der Builds-Tab zeigt für 43 ausdrücklich **„Im Test“**; Abschlussbeleg vom 20.12.2026 um 22:24:45 UTC. Keine öffentliche App-Store-Veröffentlichung oder zusätzlichen Tester.

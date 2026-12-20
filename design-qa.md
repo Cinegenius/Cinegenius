@@ -1,3 +1,7 @@
+# Firmen und Locations · Webprüfung vom 20. Dezember 2026
+
+Erste öffentliche Verweise im bestehenden Raster. Kopieren und Teilen ergänzen die Kontaktzeile veröffentlichter Firmen. Auf schmalen Bildschirmen dürfen die Aktionen umbrechen. Tests mit 320, 390 und 1280 CSS-Pixeln, darunter ein arabisches Profil. Die zusätzliche manuell auswählbare Adresse erscheint nur bei nicht verfügbarem Kopieren oder Teilen. [Bericht](docs/test-reports/company-directory-links-2026-12-20.md).
+
 # Native43 — veröffentlichte Ansichten und erhaltender WEB-Nachfolger
 
 Der integrierte Stand 4759 ist seit 20.12.2026 um 21:54:22.350 UTC veröffentlicht. Tatsächliche öffentliche Liveansichten unter emulierter Native43-/42-Bridge und normaler Website wurden geprüft: kompakter Kopf, fünf Dockziele, Petrol/Sans, Originalbilder, öffentliche Artikel und Schulprofile mit echtem Rückweg. Crew-Nachlauf wartet auf geladene Ergebnisse; Locations zusätzlich bei 320px. Drei tatsächlich sichtbare Native42-Startfotos geladen. Eigene Liveaufnahmen von 43-Home, 42-Home und Website-APEX geöffnet.
