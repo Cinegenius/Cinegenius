@@ -59,7 +59,7 @@ export default async function SchoolsPage({searchParams}: {searchParams: Promise
     </div>;
   }
 
-  return <div className={styles.directory}>
+  return <div data-school-surface="" className={styles.directory}>
     <PageHeader badge={ui('nav.jobsEducation')} title={t('directory')} description={t('description')}
       cta={{label:t('create'), href:'/schools/manage'}}/>
     <div className="site-container">

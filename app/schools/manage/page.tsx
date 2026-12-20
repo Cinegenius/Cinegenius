@@ -9,5 +9,5 @@ export default async function SchoolManagement() {
   const {userId} = await auth();
   if (!userId) redirect('/sign-in?redirect_url=%2Fschools%2Fmanage');
   const [workspace, responsiblePerson] = await Promise.all([organizationWorkspace(userId, false), accountResponsiblePerson(userId)]);
-  return <div className={styles.manage}><OrganizationDashboardClient key={userId} schoolsOnly accountId={userId} initialWorkspace={{...workspace, organizations: workspace.organizations.filter(item => item.school_details)}} responsiblePerson={responsiblePerson}/></div>;
+  return <div data-school-surface="" className={styles.manage}><OrganizationDashboardClient key={userId} schoolsOnly accountId={userId} initialWorkspace={{...workspace, organizations: workspace.organizations.filter(item => item.school_details)}} responsiblePerson={responsiblePerson}/></div>;
 }

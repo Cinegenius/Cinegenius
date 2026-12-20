@@ -145,7 +145,7 @@
 .school .actions>button[aria-pressed=false]{color:#142409}
 .school .link[aria-expanded]{color:var(--green)}
 .school .navigation a,.school .tools a{min-width:44px}
-.school .navigation{scroll-margin-top:4rem}
+.school .navigation,.school .list article{scroll-margin-top:var(--site-header-height,4rem)}
 .editor .split{grid-template-columns:minmax(0,1fr)}
 .editor .desktopFacts{display:none}
 .editor .mobileFacts{display:block}

@@ -55,7 +55,10 @@ export default function SchoolProfile({school,slug,name,city,description,logo,we
   useEffect(()=>{
     const bar = navigation.current;
     if (!bar || !hash || hash==='school-exchange') return;
-    if (bar.getBoundingClientRect().top < 64) bar.scrollIntoView({block:'start'});
+    const header = document.querySelector('.site-header-row');
+    if (bar.getBoundingClientRect().top < (header?.getBoundingClientRect().bottom ?? 64)) {
+      bar.scrollIntoView({block:'start',behavior:'instant'});
+    }
     bar.querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   },[hash,selected]);
   const courseProps={items:school.courses,city,website};
@@ -67,7 +70,7 @@ export default function SchoolProfile({school,slug,name,city,description,logo,we
       else { await navigator.clipboard.writeText(url); setShareMessage(t('copied')); }
     } catch(error) { if (!(error instanceof Error && error.name==='AbortError')) setShareMessage(url); }
   }
-  return <div className={s.school}>
+  return <div data-school-surface="" className={s.school}>
     <div className={s.banner}><div className="site-container">
       <div className={s.tools}>
         <Link href="/schools"><ArrowLeft size={17}/>{t('directory')}</Link>

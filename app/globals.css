@@ -531,6 +531,11 @@ body {
 /* ═══════════════════════════════════════════════════════════════════════════
    NAVBAR — Backdrop
    ═══════════════════════════════════════════════════════════════════════════ */
+/* Keep the shared menu legible over the light school surfaces, including
+   the second row used by guests on narrow phones. */
+body:has([data-school-surface]) header:has(> .site-header-container) {
+  background-color: var(--color-bg-primary);
+}
 .backdrop-blur-nav {
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);

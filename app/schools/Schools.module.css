@@ -11,6 +11,7 @@
 .filters .query{flex:1.6 1 195px}
 .filters svg{position:absolute;inset-inline-end:12px;pointer-events:none}
 .filters input,.filters select{appearance:none;min-height:46px;width:100%;min-width:0;padding:10px 13px;padding-inline-end:36px;font-size:1rem;text-overflow:ellipsis;color:#244339}
+.filters input::placeholder{color:#53685e}
 .filters button{background:#224d40;color:white;padding:9px 22px}
 .group{margin-top:14px}
 .group h2{font-size:1.4rem;margin-bottom:12px}
