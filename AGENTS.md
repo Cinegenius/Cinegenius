@@ -1,3 +1,9 @@
+## Filmwelt auf den Artikelseiten · 20. Dezember 2026 · veröffentlicht
+
+Seit 12:18:19 UTC verwenden auch einzelne Webbeiträge den hellen Filmwelt-Zeitungskopf und die gemeinsame lokale Merkliste. Veröffentlichung von `b854a061` über `dpl_JBTD2Nd7oRc3oxrqQCLG9NAk8KjQ`. Die Website verwendet weiter die bestehende Freigabeprüfung, Originalmedien und Quellen. In der App bleiben der eigene Kopf und die bisherige Artikeldarstellung erhalten.
+
+189 Fachtests, 22 Designprüfungen, vollständiger lokaler und gehosteter Bau, zwölf öffentliche HTTP-Prüfungen und vier Live-Browserfälle bestanden. Die App-Darstellung wurde lokal mit dem vorhandenen Darstellungsmerkmal im Browser simuliert. Kein Test auf einem physischen Gerät. [Prüfbericht](docs/test-reports/filmwelt-article-2026-12-20.md).
+
 ## Filmwelt und Feedback auf der Website · 20. Dezember 2026 · veröffentlicht
 
 Das CineGenius Journal erscheint auf der Startseite und unter `/news` als „Filmwelt.“. Themen aktualisieren die Startseitenvorschau direkt. „Gemerkt“ speichert öffentliche Beitragslinks im jeweiligen Browser, getrennt nach Konto und Gast. Die Dankesnachricht mit „Feedback geben“ steht vor der Fußzeile. Kein neues App-Paket und keine Änderung von Beiträgen oder Datenbankschema.
