@@ -1,3 +1,9 @@
+## Fresh Frames, Locations und Marktplatz · 20. Dezember 2026 · lokal geprüft
+
+Web-Startseite mit „Fresh Frames“, „Locations“ und Suchreiter „Marktplatz“. Der gemeinsame Startseitenabruf für Web und App berücksichtigt zusätzliche Personenfotos und bisher zugelassene Firmenbilder einschließlich Logos und Cover. Persönliche Profilbilder und Cover bleiben aus der Startseitenauswahl heraus. Galerie und App-Überschrift unverändert. Stand `46558e72`, ohne Veröffentlichung, Datenänderung oder native Installation.
+
+Vollständiger lokaler Bau, 22 Designprüfungen, 20 Komponentenansichten in 19 Sprachen und zwei deutsche Browserabläufe mit Suche und Zurück bestanden. 92 von 128 Fachtests erfolgreich, 36 identische Testimportfehler bereits auf dem Ausgangsstand. Lokale Clerk-Meldungen, echte Anmeldung und physische Geräte separat. [Prüfbericht](test-reports/fresh-frames-2026-12-20.md).
+
 ## Neue Profilbilder und tägliche Nachproduktion · 19. Dezember 2026 · veröffentlicht
 
 Runtime `5c8ed288` / Deployment `dpl_FufN8MSgRYr6KUuPaBYtXHaBBoXZ` seit 22:09:38 UTC. Zwölf gezeichnete Avatare einschließlich Nacht-Comic und zwölf Cover mit Landschaften, Städten, Architektur und abstrakter Kunst. 44 freie Altbilder einschließlich Saisonmotiven aus der Neuauswahl genommen, 61 Vergaben und 68 Auswahleinträge unverändert. Gemeinsamer Bestand für Website und App. Die automatische Nachproduktion läuft täglich um 03:15 UTC. Beim Speichern wird der Bedarf vorgemerkt. Kein Schemawechsel, keine native Installation.
