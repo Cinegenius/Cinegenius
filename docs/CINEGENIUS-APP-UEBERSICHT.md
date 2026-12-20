@@ -1,3 +1,9 @@
+## Filmwelt und Feedback auf der Website · 20. Dezember 2026 · veröffentlicht
+
+Das CineGenius Journal erscheint auf der Startseite und unter `/news` als „Filmwelt.“. Themen aktualisieren die Startseitenvorschau direkt. „Gemerkt“ speichert öffentliche Beitragslinks im jeweiligen Browser, getrennt nach Konto und Gast. Die Dankesnachricht mit „Feedback geben“ steht vor der Fußzeile. Kein neues App-Paket und keine Änderung von Beiträgen oder Datenbankschema.
+
+Seit 11:45:52 UTC ist `47247625` über `dpl_F66qrz5L9f6b7UQi5Jyxpg8YrjHK` live. 189 Fachtests, 22 Designprüfungen, 19 Kataloge, beide vollständigen Bauten, zwölf öffentliche HTTP-Prüfungen und zwei Live-Browserabläufe bestanden. Echte Anmeldung, Safari und physische Geräte bleiben separat. [Prüfbericht](test-reports/filmwelt-journal-2026-12-20.md).
+
 ## Fresh Frames, Locations und Marktplatz · 20. Dezember 2026 · veröffentlicht
 
 Web-Startseite mit „Fresh Frames“, „Locations“ und Suchreiter „Marktplatz“. Der gemeinsame Startseitenabruf für Web und App berücksichtigt zusätzliche Personenfotos und bisher zugelassene Firmenbilder einschließlich Logos und Cover. Persönliche Profilbilder und Cover bleiben aus der Startseitenauswahl heraus. Galerie und App-Überschrift unverändert. Produktstand `46558e72`. Keine Datenänderung oder native Installation.
