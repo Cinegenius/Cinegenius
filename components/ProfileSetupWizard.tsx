@@ -407,7 +407,11 @@ function ProfileSetupContent() {
       const invalidInput = container?.querySelector<HTMLElement>("input[aria-invalid='true'], textarea[aria-invalid='true'], select[aria-invalid='true']");
       const target = invalidInput ?? container;
       const scrollTarget = invalidInput?.closest("label") ?? target;
-      scrollTarget?.scrollIntoView({ behavior: "smooth", block: invalidInput || field === "company-photo" || field === "company-locations" ? "start" : "center" });
+      // Focusing a select can interrupt a smooth scroll behind the mobile action bar.
+      scrollTarget?.scrollIntoView({
+        behavior: field.startsWith("company-") ? "instant" : "smooth",
+        block: invalidInput || field === "company-photo" || field === "company-locations" ? "start" : "center",
+      });
       target?.focus({ preventScroll: true });
     });
   }
