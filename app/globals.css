@@ -703,36 +703,8 @@ button[aria-pressed="false"] {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   HERO — Theme-aware image & text
+   HERO — Theme-aware text
    ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Dark mode hero */
-.hero-bg {
-  background-image: url('/hero-bg-v2.jpg');
-  background-position: center 40%;
-  background-size: cover;
-}
-/* Light mode: same image, lighter overlay handles the rest */
-[data-theme="light"] .hero-bg {
-  background-image: url('/hero-bg-v2.jpg');
-  background-position: center 40%;
-  background-size: cover;
-}
-/* Mobile: push image to bottom so faces don't sit behind content */
-@media (max-width: 640px) {
-  .hero-bg {
-    background-position: 65% 100%;
-  }
-  [data-theme="light"] .hero-bg {
-    background-position: 65% 100%;
-  }
-}
-
-/* Overlays */
-.hero-overlay-dark  { display: block; }
-.hero-overlay-light { display: none; }
-[data-theme="light"] .hero-overlay-dark  { display: none; }
-[data-theme="light"] .hero-overlay-light { display: block; }
 
 /* Text colors inside the hero */
 .hero-title    { color: #FFFFFF; }

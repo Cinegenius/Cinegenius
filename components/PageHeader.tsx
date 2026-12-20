@@ -1,47 +1,7 @@
-import Image from "@/components/MediaImage";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import styles from "./PageHeader.module.css";
-
-export const PROJECTS_BACKDROP_IMAGE =
-  "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1740&auto=format&fit=crop";
-
-type PageBackdropProps = {
-  image?: string;
-  imagePosition?: string;
-  imageOpacity?: number;
-  /** Opt in for public backdrops that can use responsive image derivatives. */
-  optimizeImage?: boolean;
-  overlayClassName?: string;
-  className?: string;
-};
-
-/** Shared cinematic backdrop treatment used by the Projects reference and page heroes. */
-export function PageBackdrop({
-  image = PROJECTS_BACKDROP_IMAGE,
-  imagePosition = "center 42%",
-  imageOpacity = 20,
-  optimizeImage = false,
-  overlayClassName = "absolute inset-0 bg-gradient-to-b from-bg-primary/60 via-bg-primary/40 to-bg-primary/80",
-  className = "absolute inset-0 z-0",
-}: PageBackdropProps) {
-  return (
-    <div aria-hidden="true" className={`pointer-events-none overflow-hidden ${className}`}>
-      <Image
-        src={image}
-        alt=""
-        fill
-        unoptimized={!optimizeImage}
-        sizes={optimizeImage ? "100vw" : undefined}
-        priority
-        className="object-cover"
-        style={{ objectPosition: imagePosition, opacity: imageOpacity / 100 }}
-      />
-      <div className={overlayClassName} />
-    </div>
-  );
-}
 
 /** Photo-free mauve/anthracite backdrop with quiet, static light arcs. */
 export function SiteBackdrop({ className = "absolute inset-0 z-0" }: { className?: string }) {
@@ -68,11 +28,7 @@ type PageHeaderProps = {
   simpleDescription?: ReactNode;
   description: ReactNode;
   leading?: ReactNode;
-  image?: string;
-  imagePosition?: string;
-  /** Opt in only for public header artwork; protected media remains guarded. */
-  optimizeImage?: boolean;
-  /** Turn off when a parent page already extends PageBackdrop behind its full content. */
+  /** Standalone headers use a solid surface. Directory pages supply their own. */
   withBackdrop?: boolean;
   cta?: { label: string; href: string };
   ctaSecondary?: { label: string; href: string };
@@ -88,30 +44,25 @@ export default function PageHeader({
   simpleDescription,
   description,
   leading,
-  image = PROJECTS_BACKDROP_IMAGE,
-  imagePosition = "center 42%",
   withBackdrop = true,
-  optimizeImage = false,
   cta,
   ctaSecondary,
   children,
 }: PageHeaderProps) {
   return (
-    <section className={`site-page-hero ${styles.hero} relative isolate overflow-hidden border-b border-border/40 pt-16`}>
-      {withBackdrop && <PageBackdrop image={image} imagePosition={imagePosition} optimizeImage={optimizeImage} />}
-
+    <section className={`site-page-hero ${styles.hero} ${withBackdrop ? "bg-bg-primary" : ""} relative isolate overflow-hidden border-b border-border/40 pt-16`}>
       <div className="site-container relative z-10 py-4 sm:py-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             {leading}
-            <div data-page-header="badge" className="mb-1.5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-sm">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-white/80">{badge}</span>
+            <div data-page-header="badge" className="mb-1.5 inline-flex items-center gap-2 rounded-full border border-border bg-bg-secondary px-3 py-1">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-text-secondary">{badge}</span>
             </div>
-            <h1 data-page-header="title" className="mb-1.5 font-display text-xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
+            <h1 data-page-header="title" className="mb-1.5 font-display text-xl font-bold leading-tight text-text-primary sm:text-3xl lg:text-4xl">
               {simpleTitle && <span className={styles.simpleTitle} data-page-header="simple-title">{simpleTitle}</span>}
               <span data-page-header="regular-title">{nativeTitle ? <><span className={styles.nativeTitle} data-page-header="native-title">{nativeTitle}</span><span data-page-header="visual-title">{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</span></> : <>{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</>}</span>
             </h1>
-            <p data-page-header="description" className="max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">{simpleDescription ? <><span className={styles.simpleTitle} data-page-header="simple-description">{simpleDescription}</span><span data-page-header="regular-description">{description}</span></> : description}</p>
+            <p data-page-header="description" className="max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">{simpleDescription ? <><span className={styles.simpleTitle} data-page-header="simple-description">{simpleDescription}</span><span data-page-header="regular-description">{description}</span></> : description}</p>
           </div>
 
           {(cta || ctaSecondary) && (
