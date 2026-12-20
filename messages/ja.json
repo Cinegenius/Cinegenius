@@ -16711,7 +16711,8 @@
     "story": "私たちは限られた予算で活動するスタートアップとして、ウェブサイトやコンテンツの制作にAIも活用しています。皆さんと一緒にCineGeniusとSNSでの発信をより良くしていきたいと考えています。",
     "invitation": "アイデアやご意見、ご自身で撮影した写真や動画をぜひお寄せください。掲載について事前にご相談のうえ、お名前とともにご紹介します。",
     "signature": "CineGenius",
-    "action": "一緒につくる"
+    "action": "意見を送る",
+    "question": "ウェブサイトの改善点を教えてください。"
   },
   "CrewRolePicker": {
     "search": "職種を検索",
@@ -16737,7 +16738,16 @@
     "networking": "コミュニティ",
     "technology": "技術",
     "latest": "その他のニュース",
-    "previewCrop": "プレビュー：画像の一部を表示"
+    "previewCrop": "プレビュー：画像の一部を表示",
+    "nameplate": "映画の世界",
+    "journal": "CineGenius ジャーナル",
+    "now": "最新",
+    "saved": "保存済み",
+    "saveHere": "このブラウザに保存",
+    "emptySaved": "保存した記事はまだありません。",
+    "savedUnavailable": "このブラウザでは記事の保存機能を利用できません。",
+    "close": "閉じる",
+    "remove": "削除"
   },
   "JobExpiry": {
     "label": "掲載終了日",

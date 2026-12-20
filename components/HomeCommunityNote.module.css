@@ -4,9 +4,9 @@
   align-items: center;
   gap: 35px;
   min-width: 0;
-  padding: 25px 30px;
-  border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
-  border-inline-start: 3px solid #b6da40;
+  padding: 36px 40px;
+
+  border-inline-start: 4px solid var(--color-gold);
   border-radius: 12px;
   background: linear-gradient(110deg, #283025, #1c2324);
   color: #f0f3e9;
@@ -14,11 +14,10 @@
 }
 .copy { min-width: 0; overflow-wrap: anywhere; }
 .eyebrow { margin: 0 0 8px; color: #c4e780; font-size: 10px; font-weight: 650; letter-spacing: 1.8px; }
-.title { margin: 0 0 12px; color: #f3f5ee; font-family: var(--font-display), Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -.4px; }
-.paragraph { max-width: 780px; margin: 0 0 9px; color: #d0d6c8; font-size: 14px; line-height: 1.6; }
-.lead { color: #f0f2f5; font-weight: 600; }
-.invitation { color: #f0f2f5; font-weight: 500; }
-.signature { margin: 12px 0 0; color: #e2e8d9; font-size: 12px; }
+.title { margin: 0 0 12px; color: #f3f5ee; font-family: var(--font-display), Georgia, serif; font-size: 36px; font-weight: 700; line-height: 1.15; letter-spacing: -.4px; }
+.paragraph { max-width: 780px; margin: 0 0 9px; color: #d0d6c8; font-size: 16px; line-height: 1.5; }
+.paragraph strong { color: #f7f8f8; }
+.signature { margin: 12px 0 0; color: #e2e8d9; font-size: 14px; font-weight: 600; }
 .action {
   display: flex;
   align-items: center;
@@ -29,24 +28,18 @@
   padding: 14px 17px;
   border: 1px solid #a6c34d77;
   border-radius: 8px;
-  background: #b7db3e12;
-  color: #d1ee86;
+  background: var(--color-gold);
+  color: #101418;
   font-size: 14px;
   font-weight: 650;
   overflow-wrap: anywhere;
 }
 .action svg { flex-shrink: 0; }
-.action:hover { background: #b7db3e26; border-color: #b6da40; }
+.action:hover { filter: brightness(1.08); }
 .action:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
 @media (max-width: 767px) {
-  .note { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; padding: 15px; }
-  .copy { display: contents; }
-  .copy > :not(.signature) { grid-column: 1 / -1; }
-  .title { margin-bottom: 8px; font-size: 21px; font-weight: 600; line-height: 1.2; }
-  .paragraph { margin-bottom: 7px; font-size: 13px; line-height: 1.5; }
-  .signature { align-self: center; margin: 0; font-size: 11px; }
-  .action { justify-self: end; min-height: 44px; padding: 6px 0; gap: 6px; border: 0; border-radius: 3px; background: transparent; font-size: 13px; font-weight: 500; }
-  .action:hover { background: transparent; text-decoration: underline; text-underline-offset: 3px; }
-  .action svg { width: 16px; height: 16px; }
-  .eyebrow { margin-bottom: 6px; font-size: 9px; }
+  .note { grid-template-columns: minmax(0, 1fr); gap: 17px; padding: 22px 17px; }
+  .title { font-size: 25px; }
+  .paragraph { font-size: 14px; }
+  .action { justify-self: start; max-width: 100%; padding: 11px 15px; }
 }

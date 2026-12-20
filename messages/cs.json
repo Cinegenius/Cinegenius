@@ -16711,7 +16711,8 @@
     "story": "Jako mladý startup s malým rozpočtem využíváme pro náš web a obsah také AI. Společně s vámi chceme dále rozvíjet CineGenius i naši prezentaci na sociálních sítích.",
     "invitation": "Pošlete nám své nápady, zpětnou vazbu nebo vlastní fotografie a videa. Vaše příspěvky zveřejníme po dohodě s vámi a s uvedením vašeho jména.",
     "signature": "CineGenius",
-    "action": "Zapojit se"
+    "action": "Poslat zpětnou vazbu",
+    "question": "Jak můžeme web vylepšit?"
   },
   "CrewRolePicker": {
     "search": "Hledat profesi",
@@ -16737,7 +16738,16 @@
     "networking": "Komunita",
     "technology": "Technologie",
     "latest": "Další zprávy",
-    "previewCrop": "Náhled: výřez obrázku"
+    "previewCrop": "Náhled: výřez obrázku",
+    "nameplate": "Svět filmu",
+    "journal": "Magazín CineGenius",
+    "now": "Aktuálně",
+    "saved": "Uložené",
+    "saveHere": "Uložit v tomto prohlížeči",
+    "emptySaved": "Zatím nemáte uložené žádné články.",
+    "savedUnavailable": "Uložené články nejsou v tomto prohlížeči dostupné.",
+    "close": "Zavřít",
+    "remove": "Odstranit"
   },
   "JobExpiry": {
     "label": "Zveřejněno do",

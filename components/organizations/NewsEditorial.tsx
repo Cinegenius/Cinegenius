@@ -7,17 +7,24 @@ import NewsObservation from './NewsObservation';
 import {newsPreviewImage} from '@/lib/news-gallery';
 import {ownedNewsVideo} from '@/lib/owned-news-videos';
 import NewsVideoPreview from './NewsVideoPreview';
+import NewsBookmarks from './NewsBookmarks';
 import styles from './NewsEditorial.module.css';
 
-export function NewsMasthead({title, eyebrow, deck, subtitle, id, level = 'h2', action, titleAction}: {
- title: string; eyebrow: string; deck: string; subtitle?: string; date?: string; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode; titleAction?: ReactNode;
+export const journalClass = styles.journal;
+
+export function NewsMasthead({title, eyebrow, deck, subtitle, journal, id, level = 'h2', action, titleAction}: {
+ title: string; eyebrow: string; deck: string; subtitle?: string; journal?: {name: string; label: string; date: string; scope: string}; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode; titleAction?: ReactNode;
 }) {
  const Heading = level;
  return <header className={styles.masthead}>
   <p className="sr-only"><span translate="no">CineGenius</span> · {eyebrow}</p>
+  {journal && <div className={styles.dateline}><span>{journal.label}</span><span>{journal.date}</span></div>}
   <div className={styles.brand}>
-   <div className={styles.titleLine}><Heading id={id} className={styles.word}>{title}</Heading><div className={styles.edition}><p className={styles.subtitle}>{subtitle || deck}</p>{subtitle && <p className={styles.deck}>{deck}</p>}</div></div>
-   {(titleAction || action) && <div className={styles.actions}>{titleAction}{action}</div>}
+   <div className={styles.titleLine}><Heading id={id} className={styles.word}>
+    <span className={styles.legacy}>{title}</span>
+    {journal && <span className={styles.nameplate}>{journal.name}<span aria-hidden="true">.</span></span>}
+   </Heading><div className={styles.edition}><p className={styles.subtitle}>{subtitle || deck}</p>{subtitle && <p className={styles.deck}>{deck}</p>}</div></div>
+   {(titleAction || action) && <div className={styles.actions}>{journal && <NewsBookmarks scope={journal.scope}/>}{titleAction}{action}</div>}
   </div>
  </header>;
 }
@@ -33,19 +40,19 @@ export type NewsStoryEntry = {
 type StoryLabels = {type: string; topic?: string; date?: string; dateTime?: string; read: string; ended?: string; creator: string; source: string; changes: string};
 
 /** Public, approved entries only. Image rights and original composition stay intact. */
-export function NewsStory({entry, labels, variant = 'secondary', level = 'h3', layout}: {
- entry: NewsStoryEntry; labels: StoryLabels; variant?: 'lead' | 'secondary' | 'compact' | 'brief'; level?: 'h2' | 'h3' | 'h4';
+export function NewsStory({entry, labels, scope, variant = 'secondary', level = 'h3', layout}: {
+ entry: NewsStoryEntry; scope?: string; labels: StoryLabels; variant?: 'lead' | 'secondary' | 'compact' | 'brief'; level?: 'h2' | 'h3' | 'h4';
  layout?: 'feature' | 'tile' | 'row';
 }) {
  const org = Array.isArray(entry.organization) ? entry.organization[0] : entry.organization;
  if (!org?.slug) return null;
  const video = ownedNewsVideo(org.id || '', entry.id);
- const photo = variant === 'brief' && !video && !layout ? null : newsPreviewImage(entry.image_url, entry.image_gallery);
+ const photo = newsPreviewImage(entry.image_url, entry.image_gallery);
  const href = `/news/${org.slug}/${entry.slug}`;
  const Heading = level;
  const heading = <Heading><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></Heading>;
  const meta = <div className={styles.meta}><span>{labels.topic || labels.type}</span>{labels.topic && <span>{labels.type}</span>}{labels.date && <time dateTime={labels.dateTime}>{labels.date}</time>}{labels.ended && <span>{labels.ended}</span>}</div>;
- const picture = photo ? <span className={styles.photo}><ListingImage src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={layout === 'feature' ? '(max-width: 700px) 120px, 300px' : layout === 'tile' ? '(max-width: 700px) 80px, 300px' : variant === 'lead' ? '(max-width: 700px) 108px, 280px' : '(max-width: 700px) 70px, 100px'} className={styles.image}/></span> : null;
+ const picture = photo ? <span className={styles.photo}><ListingImage ambient={variant === 'lead'} src={photo.url} alt={photo.altText || ''} width={1280} height={960} loading="lazy" mediaSize="thumbnail" sizes={layout === 'feature' ? '(max-width: 700px) 100vw, 740px' : variant === 'lead' || layout === 'tile' ? '(max-width: 700px) 100vw, 360px' : '100px'} className={styles.image}/></span> : null;
  const copy = <div className={styles.copy}>
   {meta}{heading}
   {variant === 'lead' && entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
@@ -56,6 +63,7 @@ export function NewsStory({entry, labels, variant = 'secondary', level = 'h3', l
  const linkedCopy = <Link href={href} className="min-h-11">{copy}</Link>;
  return <article data-news-observation data-editorial-story={entry.id} data-news-layout={layout} className={`${styles.story} ${styles[variant]} ${photo ? styles.withPhoto : ''} ${video ? styles.withVideo : ''} ${layout ? `${styles.directory} ${styles[layout]}` : ''}`}>
   <NewsObservation id={entry.id}/>
+  {scope && <NewsBookmarks scope={scope} article={{href, title:entry.title}}/>}
   {video ? <div className={styles.storyLink}>{variant === 'lead' ? <>{linkedCopy}{preview}</> : <>{preview}{linkedCopy}</>}</div> : <Link href={href} className={`${styles.storyLink} min-h-11`}>
    {variant === 'lead' ? <>{copy}{picture}</> : <>{picture}{copy}</>}
   </Link>}

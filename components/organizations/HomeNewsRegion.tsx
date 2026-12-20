@@ -15,7 +15,7 @@ import editorial from './NewsEditorial.module.css';
 export default function HomeNewsRegion({region, codes, topic, topics, empty = false, failed = false}: {
   region: NewsRegion; codes: string[]; topic: HomeNewsTopic; topics: OrganizationTopic[]; empty?: boolean; failed?: boolean;
 }) {
-  const t = useTranslations('NewsRegion'), geo = useTranslations('Places'), organizations = useTranslations('Organizations');
+  const t = useTranslations('NewsRegion'), news = useTranslations('HomeNews'), geo = useTranslations('Places'), organizations = useTranslations('Organizations');
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState(false);
   const router = useRouter();
@@ -25,12 +25,12 @@ export default function HomeNewsRegion({region, codes, topic, topics, empty = fa
     setError(false);
     startTransition(() => router.refresh());
   };
-  return <>
+  return <div className={styles.selection}>
     <div role="group" aria-label={organizations('topics')} aria-busy={pending} className={editorial.topicLinks} data-news-topics>
       {(['all', ...topics] as const).map(value => (
         <button key={value} type="button" aria-pressed={topic.selection === value} disabled={pending}
           onClick={() => choose('topic', value)}>
-          {value === 'all' ? organizations('all') : organizations(`topic.${value}`)}
+          {value === 'all' ? news('now') : organizations(`topic.${value}`)}
         </button>
       ))}
     </div>
@@ -49,5 +49,5 @@ export default function HomeNewsRegion({region, codes, topic, topics, empty = fa
           : empty && <div role="status" className="mt-2 text-sm text-text-secondary">{t('empty')} {region.country && <button type="button" onClick={() => choose('country', 'all')} disabled={pending} className="inline-flex min-h-11 items-center px-2 text-gold">{geo('allCountries')}</button>}{topic.selection !== 'all' && <button type="button" onClick={() => choose('topic', 'all')} disabled={pending} className="inline-flex min-h-11 items-center px-2 text-gold">{t('allTopics')}</button>}</div>}
       </div>
     </div>
-  </>;
+  </div>;
 }

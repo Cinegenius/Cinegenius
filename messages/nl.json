@@ -16711,7 +16711,8 @@
     "story": "Als jonge startup met een klein budget gebruiken we ook AI voor onze website en inhoud. Samen met jullie willen we CineGenius en onze aanwezigheid op sociale media verder ontwikkelen.",
     "invitation": "Stuur ons jullie ideeën, feedback of eigen foto’s en video’s. We delen jullie bijdragen in overleg en met naamsvermelding.",
     "signature": "CineGenius",
-    "action": "Denk mee"
+    "action": "Feedback geven",
+    "question": "Hoe kunnen we de website verbeteren?"
   },
   "CrewRolePicker": {
     "search": "Functies zoeken",
@@ -16737,7 +16738,16 @@
     "networking": "Community",
     "technology": "Technologie",
     "latest": "Meer nieuws",
-    "previewCrop": "Voorbeeld: bijgesneden afbeelding"
+    "previewCrop": "Voorbeeld: bijgesneden afbeelding",
+    "nameplate": "Filmwereld",
+    "journal": "CineGenius Magazine",
+    "now": "Actueel",
+    "saved": "Bewaard",
+    "saveHere": "Bewaren in deze browser",
+    "emptySaved": "Nog geen artikelen bewaard.",
+    "savedUnavailable": "Bewaarde artikelen zijn niet beschikbaar in deze browser.",
+    "close": "Sluiten",
+    "remove": "Verwijderen"
   },
   "JobExpiry": {
     "label": "Online tot en met",

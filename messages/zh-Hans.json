@@ -16711,7 +16711,8 @@
     "story": "作为一家预算有限的初创公司，我们也使用 AI 制作网站和内容。我们希望与你们一起完善 CineGenius，以及我们在社交媒体上的呈现。",
     "invitation": "欢迎分享你们的想法、反馈或自己拍摄的照片和视频。我们会事先与你们商定展示方式，并注明你们的姓名。",
     "signature": "CineGenius",
-    "action": "参与共创"
+    "action": "提供反馈",
+    "question": "我们如何改进网站？"
   },
   "CrewRolePicker": {
     "search": "搜索职业",
@@ -16737,7 +16738,16 @@
     "networking": "社区",
     "technology": "技术",
     "latest": "更多资讯",
-    "previewCrop": "预览：裁切图像"
+    "previewCrop": "预览：裁切图像",
+    "nameplate": "电影世界",
+    "journal": "CineGenius 期刊",
+    "now": "最新",
+    "saved": "已收藏",
+    "saveHere": "在此浏览器中收藏",
+    "emptySaved": "尚未收藏任何文章。",
+    "savedUnavailable": "此浏览器无法使用收藏功能。",
+    "close": "关闭",
+    "remove": "移除"
   },
   "JobExpiry": {
     "label": "发布截止日期",

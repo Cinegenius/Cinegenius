@@ -59,14 +59,14 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     <NativeBrowseQuickFilter key="country" kind="country" label={ui("NewsRegion.countryLabel")} value={draft.country} options={countryOptions} icon={<Globe size={18} />} onChange={country => { const next = { ...draft, country }; setDraft(next); apply(next); }} />,
     <NativeBrowseQuickFilter key="topic" kind="topic" label={t("topicLabel")} value={draft.topic ?? ""} options={topicOptions} icon={<Tag size={18} />} onChange={topic => { const next = { ...draft, topic }; setDraft(next); setTopicChanged(true); apply(next, true); }} />,
   ];
-  return <div aria-busy={pending}><MobileBrowseControls query={draft.q} onQueryChange={q => change({ q })} searchPlaceholder={t("searchLabel")}
+  return <div aria-busy={pending}><MobileBrowseControls query={draft.q} onQueryChange={q => change({ q })} searchPlaceholder={t("search")}
     sortValue="newest" sortOptions={[{ value: "newest", label: ui("jobs.sortNewest") }]} onSortChange={() => {}}
     categoryLabel={t("type")} allCategoryLabel={t("all")} categoryValue={draft.type ?? ""} onCategoryChange={type => change({ type })}
     categories={typeOptions}
-    primaryFilters={() => <div className="grid min-w-0 grid-cols-2 items-end gap-3 sm:grid-cols-3">
-      <div className="col-span-2 min-w-0 sm:col-span-1"><MobileFilterField label={t('type')}><MobileFilterSelect label={t('type')} value={draft.type ?? ''} onChange={applyType} placeholder={t('all')} options={typeOptions} /></MobileFilterField></div>
+    primaryFilters={() => <div className="grid min-w-0 grid-cols-3 items-end gap-3">
+      <MobileFilterField label={t('type')}><MobileFilterSelect label={t('type')} value={draft.type ?? ''} onChange={applyType} placeholder={t('type')} options={typeOptions} /></MobileFilterField>
       <MobileFilterField label={ui("NewsRegion.countryLabel")}><NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} codes={codes} disabled={pending} onChange={country => { const next={...draft,country};setDraft(next);apply(next); }}/></MobileFilterField>
-      <MobileFilterField label={t('topicLabel')}><MobileFilterSelect value={draft.topic ?? ''} onChange={topic => {const next={...draft,topic};setDraft(next);setTopicChanged(true);apply(next,true);}} placeholder={t('all')} options={topicOptions.filter(option => option.value)} /></MobileFilterField>
+      <MobileFilterField label={t('topicLabel')}><MobileFilterSelect value={draft.topic ?? ''} onChange={topic => {const next={...draft,topic};setDraft(next);setTopicChanged(true);apply(next,true);}} placeholder={t('topicLabel')} options={topicOptions.filter(option => option.value)} /></MobileFilterField>
     </div>}
     nativeQuickFilters={quickFilters} nativeViewControls={nativeViewControls}
     resultCount={pending ? null : count} resultSummary={pending ? ui("MarketplaceNavigation.loading") : ui("BrowseFilters.results", { count })}

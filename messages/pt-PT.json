@@ -16711,7 +16711,8 @@
     "story": "Como startup jovem com um orçamento reduzido, também usamos IA no nosso site e nos nossos conteúdos. Juntamente convosco, queremos continuar a desenvolver o CineGenius e a nossa presença nas redes sociais.",
     "invitation": "Enviem-nos ideias, opiniões ou fotografias e vídeos vossos. Partilharemos os vossos contributos mediante acordo e com indicação do vosso nome.",
     "signature": "CineGenius",
-    "action": "Participar"
+    "action": "Enviar opinião",
+    "question": "Como podemos melhorar o site?"
   },
   "CrewRolePicker": {
     "search": "Pesquisar profissão",
@@ -16737,7 +16738,16 @@
     "networking": "Comunidade",
     "technology": "Tecnologia",
     "latest": "Mais notícias",
-    "previewCrop": "Pré-visualização: imagem recortada"
+    "previewCrop": "Pré-visualização: imagem recortada",
+    "nameplate": "Mundo do cinema",
+    "journal": "Revista CineGenius",
+    "now": "Atualidade",
+    "saved": "Guardados",
+    "saveHere": "Guardar neste navegador",
+    "emptySaved": "Ainda não há artigos guardados.",
+    "savedUnavailable": "Os artigos guardados não estão disponíveis neste navegador.",
+    "close": "Fechar",
+    "remove": "Remover"
   },
   "JobExpiry": {
     "label": "Online até",

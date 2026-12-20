@@ -7,8 +7,8 @@ import {NewsOrganizations, NewsStory} from './NewsEditorial';
 import styles from './NewsDirectoryContent.module.css';
 
 /** Rearrange only the current approved page; retain every result and its paging. */
-export default async function NewsDirectoryContent({entries, now, previousHref, nextHref}: {
- entries: OrganizationNewsEntry[]; now: Date; previousHref: string | null; nextHref: string | null;
+export default async function NewsDirectoryContent({entries, scope, now, previousHref, nextHref}: {
+ scope: string; entries: OrganizationNewsEntry[]; now: Date; previousHref: string | null; nextHref: string | null;
 }) {
  const [t, discovery, gallery, editorial, locale] = await Promise.all([getTranslations('Organizations'), getTranslations('OrganizationDiscovery'), getTranslations('NewsGallery'), getTranslations('HomeNews'), getLocale()]);
  const dates = new Intl.DateTimeFormat(locale, {dateStyle:'medium', timeZone:'Europe/Berlin'});
@@ -29,7 +29,7 @@ export default async function NewsDirectoryContent({entries, now, previousHref, 
  })).values()];
  function story(entry: OrganizationNewsEntry, variant: 'lead' | 'secondary' | 'brief', layout?: 'feature' | 'tile' | 'row') {
   const date = entry.entry_type === 'news' ? entry.created_at : entry.starts_at;
-  return <NewsStory key={entry.id} entry={entry} variant={variant} layout={layout} level={variant === 'lead' ? 'h2' : 'h3'} labels={{
+  return <NewsStory key={entry.id} scope={scope} entry={entry} variant={variant} layout={layout} level={variant === 'lead' ? 'h2' : 'h3'} labels={{
    type:t(`entryType.${entry.entry_type}`), topic:isOrganizationTopic(entry.topic) ? t(`topic.${entry.topic}`) : undefined,
    date:date && Number.isFinite(Date.parse(date)) ? (entry.entry_type === 'news' ? dates : eventDates).format(new Date(date)) : undefined,
    dateTime:date || undefined, ended:entry.moderation_status === 'ended' || !!(entry.ends_at && new Date(entry.ends_at).getTime() < now.getTime()) ? t('status.ended') : undefined,

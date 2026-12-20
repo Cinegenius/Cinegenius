@@ -16707,11 +16707,12 @@
   "HomeCommunityNote": {
     "eyebrow": "VON UNS. MIT EUCH.",
     "title": "Danke, dass ihr dabei seid.",
-    "thanks": "Vielen Dank für eure zahlreichen Anmeldungen und eure Unterstützung!",
-    "story": "Als junges Startup mit kleinem Budget nutzen wir auch KI für unsere Website und Inhalte. Gemeinsam mit euch möchten wir CineGenius und unseren Social-Media-Auftritt weiterentwickeln.",
-    "invitation": "Schickt uns eure Ideen, euer Feedback oder eigene Fotos und Videos. Eure Beiträge zeigen wir nach Absprache und mit eurem Namen.",
-    "signature": "CineGenius",
-    "action": "Mitgestalten"
+    "thanks": "Danke für eure Anmeldungen, eure Ideen und eure Unterstützung!",
+    "story": "Als kleines Team nutzen wir auch KI für die Website und unsere Inhalte.",
+    "invitation": "Wo hakt es, was fehlt euch? Schickt uns eure Vorschläge, Fotos oder Videos. Eure Beiträge zeigen wir nach Absprache und mit eurem Namen.",
+    "signature": "Euer CineGenius-Team",
+    "action": "Feedback geben",
+    "question": "Was können wir an der Website verbessern?"
   },
   "CrewRolePicker": {
     "search": "Tätigkeit suchen",
@@ -16737,7 +16738,16 @@
     "networking": "Community",
     "technology": "Technik",
     "latest": "Weitere Meldungen",
-    "previewCrop": "Vorschau: Bildausschnitt"
+    "previewCrop": "Vorschau: Bildausschnitt",
+    "nameplate": "Filmwelt",
+    "journal": "CineGenius Journal",
+    "now": "Aktuell",
+    "saved": "Gemerkt",
+    "saveHere": "In diesem Browser merken",
+    "emptySaved": "Noch keine Beiträge gemerkt.",
+    "savedUnavailable": "Die Merkliste ist in diesem Browser nicht verfügbar.",
+    "close": "Schließen",
+    "remove": "Entfernen"
   },
   "JobExpiry": {
     "label": "Online bis",

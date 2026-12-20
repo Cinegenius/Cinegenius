@@ -16711,7 +16711,8 @@
     "story": "Som ett ungt startupföretag med liten budget använder vi även AI för vår webbplats och vårt innehåll. Tillsammans med er vill vi vidareutveckla CineGenius och vår närvaro i sociala medier.",
     "invitation": "Skicka era idéer, synpunkter eller egna foton och videor. Vi delar era bidrag efter överenskommelse och med ert namn.",
     "signature": "CineGenius",
-    "action": "Var med och skapa"
+    "action": "Ge feedback",
+    "question": "Hur kan vi förbättra webbplatsen?"
   },
   "CrewRolePicker": {
     "search": "Sök yrkesroll",
@@ -16737,7 +16738,16 @@
     "networking": "Gemenskap",
     "technology": "Teknik",
     "latest": "Fler nyheter",
-    "previewCrop": "Förhandsvisning: beskuren bild"
+    "previewCrop": "Förhandsvisning: beskuren bild",
+    "nameplate": "Filmvärlden",
+    "journal": "CineGenius magasin",
+    "now": "Aktuellt",
+    "saved": "Sparat",
+    "saveHere": "Spara i den här webbläsaren",
+    "emptySaved": "Inga sparade artiklar ännu.",
+    "savedUnavailable": "Sparade artiklar är inte tillgängliga i den här webbläsaren.",
+    "close": "Stäng",
+    "remove": "Ta bort"
   },
   "JobExpiry": {
     "label": "Online till och med",

@@ -45,3 +45,43 @@
 .headlines { padding-inline-start:24px; }
 .headlines .column + .column { margin-top:16px; padding-top:16px; }
 @media(max-width:700px) { .panel { padding:20px 16px; } .front { display:block; } .headlines { padding-inline-start:0; margin-top:20px; } .allNews { width:100%; } }
+:global(html:not([data-cg-native-community-appearance="app"])) .panel {
+ padding:25px 30px 16px; border-radius:4px;
+ & .front { grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
+ & .front[data-count="1"] { grid-template-columns:minmax(0,1fr); }
+ & .column > .rubric { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ & .column > .rubric:focus-within { position:static; width:auto; height:auto; clip-path:none; }
+ & .headlines { border-color:var(--rule); }
+ & .headlines .rubric { color:var(--ink); font:700 20px/1.2 var(--font-sans); letter-spacing:-.035em; border-bottom:2px solid; margin-bottom:15px; }
+ & .headlines .column { border-color:var(--rule); }
+ & .selection { display:grid; grid-template-columns:minmax(0,1fr) auto; margin-bottom:23px; }
+ & .filters { --color-text-secondary:#191a1b; --color-text-muted:#54514c; margin:0; padding:0; border-top:3px solid var(--ink); border-bottom:1px solid var(--rule); max-width:240px; align-content:center; }
+ & .filters > div > div { display:flex; }
+ & .filters > div > div > div+div { display:none; }
+ & .filters button[aria-haspopup] { border:0; color:var(--ink); font-size:14px; font-weight:550; padding-block:0; }
+ & .filters button:not([aria-haspopup]) { color:var(--accent); }
+ & .filters:has([role=status], [role=alert]) { max-width:none; border-top:0; padding-block:8px; grid-column:1/-1; }
+ & .filters:has([role=status]) > div > div > div+div { display:block; }
+}
+@media(max-width:1000px) {
+ :global(html:not([data-cg-native-community-appearance="app"])) .panel {
+  padding:16px;
+  & .selection { grid-template-columns:minmax(0,1fr); margin-bottom:14px; }
+  & .filters { border-top:0; max-width:none; }
+  & .filters button[aria-haspopup] { padding-inline:0; }
+  & .filters > div > div { display:flex; }
+  & .filters > div > div > div+div { display:none; }
+  & .front { gap:18px; }
+  & .headlines { padding-inline-start:15px; }
+ }
+}
+@media(max-width:700px) {
+ :global(html:not([data-cg-native-community-appearance="app"])) .panel {
+  padding:16px 14px;
+  & .front { display:block; }
+  & .headlines { padding:0; margin-top:12px; }
+  & .headlines .rubric { font-size:18px; margin-bottom:0; }
+  & .headlines .column { padding-top:12px; }
+  & .headlines .column + .column { margin-top:12px; }
+ }
+}

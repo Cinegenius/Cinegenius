@@ -16711,7 +16711,8 @@
     "story": "Kis költségvetésű, fiatal startupként a weboldalunkhoz és tartalmainkhoz mesterséges intelligenciát is használunk. Veletek együtt szeretnénk továbbfejleszteni a CineGeniust és közösségimédia-jelenlétünket.",
     "invitation": "Küldjétek el ötleteiteket, visszajelzéseiteket vagy saját fotóitokat és videóitokat. Hozzájárulásotokat előzetes egyeztetés után, nevetek feltüntetésével mutatjuk be.",
     "signature": "CineGenius",
-    "action": "Csatlakozom"
+    "action": "Visszajelzés küldése",
+    "question": "Hogyan javíthatnánk a weboldalt?"
   },
   "CrewRolePicker": {
     "search": "Foglalkozás keresése",
@@ -16737,7 +16738,16 @@
     "networking": "Közösség",
     "technology": "Technológia",
     "latest": "További hírek",
-    "previewCrop": "Előnézet: képkivágás"
+    "previewCrop": "Előnézet: képkivágás",
+    "nameplate": "Filmvilág",
+    "journal": "CineGenius magazin",
+    "now": "Friss",
+    "saved": "Mentett cikkek",
+    "saveHere": "Mentés ebben a böngészőben",
+    "emptySaved": "Még nincs mentett cikk.",
+    "savedUnavailable": "A mentett cikkek nem érhetők el ebben a böngészőben.",
+    "close": "Bezárás",
+    "remove": "Eltávolítás"
   },
   "JobExpiry": {
     "label": "Online eddig",

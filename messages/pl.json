@@ -16711,7 +16711,8 @@
     "story": "Jako młody startup z niewielkim budżetem korzystamy również z AI przy tworzeniu naszej strony i treści. Wspólnie z Wami chcemy rozwijać CineGenius i naszą obecność w mediach społecznościowych.",
     "invitation": "Przesyłajcie pomysły, opinie lub własne zdjęcia i filmy. Wasze materiały udostępnimy po uzgodnieniu z Wami i z podaniem Waszego imienia i nazwiska.",
     "signature": "CineGenius",
-    "action": "Współtwórz z nami"
+    "action": "Prześlij opinię",
+    "question": "Jak możemy ulepszyć stronę?"
   },
   "CrewRolePicker": {
     "search": "Szukaj zawodu",
@@ -16737,7 +16738,16 @@
     "networking": "Społeczność",
     "technology": "Technologia",
     "latest": "Więcej wiadomości",
-    "previewCrop": "Podgląd: wykadrowany obraz"
+    "previewCrop": "Podgląd: wykadrowany obraz",
+    "nameplate": "Świat filmu",
+    "journal": "Magazyn CineGenius",
+    "now": "Aktualności",
+    "saved": "Zapisane",
+    "saveHere": "Zapisz w tej przeglądarce",
+    "emptySaved": "Nie ma jeszcze zapisanych artykułów.",
+    "savedUnavailable": "Zapisane artykuły są niedostępne w tej przeglądarce.",
+    "close": "Zamknij",
+    "remove": "Usuń"
   },
   "JobExpiry": {
     "label": "Widoczne do",

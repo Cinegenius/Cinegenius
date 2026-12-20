@@ -26,7 +26,6 @@ export default function NativeHomePresentation(slots: Props) {
           <NativeSimpleAreas variant="home" />
         </div> : slots.intro}
         {!simple && slots.discovery}
-        {!simple && slots.note}
         <HomeMap heading={simple ? t("mapTitle") : undefined} />
       </div>
     </section>
@@ -44,6 +43,7 @@ export default function NativeHomePresentation(slots: Props) {
       <div className={styles.news}>{slots.news}</div>
     </> : <>
       {slots.news}{slots.recommendations}{slots.apps}{slots.photos}{slots.partners}{slots.board}{slots.projects}
+      <div className="site-container py-8">{slots.note}</div>
     </>}
   </main>;
 }

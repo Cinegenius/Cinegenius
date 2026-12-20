@@ -16711,7 +16711,8 @@
     "story": "As a young startup with a small budget, we also use AI for our website and content. Together with you, we want to keep improving CineGenius and our social media presence.",
     "invitation": "Send us your ideas, feedback, or your own photos and videos. We’ll share your contributions with your agreement and credit you by name.",
     "signature": "CineGenius",
-    "action": "Get involved"
+    "action": "Give feedback",
+    "question": "How can we improve the website?"
   },
   "CrewRolePicker": {
     "search": "Search occupations",
@@ -16737,7 +16738,16 @@
     "networking": "Community",
     "technology": "Technology",
     "latest": "More stories",
-    "previewCrop": "Preview: cropped image"
+    "previewCrop": "Preview: cropped image",
+    "nameplate": "Film World",
+    "journal": "CineGenius Journal",
+    "now": "Latest",
+    "saved": "Saved",
+    "saveHere": "Save in this browser",
+    "emptySaved": "No saved articles yet.",
+    "savedUnavailable": "Saved articles are unavailable in this browser.",
+    "close": "Close",
+    "remove": "Remove"
   },
   "JobExpiry": {
     "label": "Online until",

@@ -16711,7 +16711,8 @@
     "story": "저희는 작은 예산으로 운영하는 신생 스타트업으로, 웹사이트와 콘텐츠 제작에 AI도 활용합니다. 여러분과 함께 CineGenius와 소셜 미디어 활동을 더욱 발전시키고 싶습니다.",
     "invitation": "아이디어, 의견 또는 직접 촬영한 사진과 영상을 보내 주세요. 보내 주신 콘텐츠는 사전 협의 후 이름과 함께 소개하겠습니다.",
     "signature": "CineGenius",
-    "action": "함께 만들기"
+    "action": "의견 보내기",
+    "question": "웹사이트에서 어떤 점을 개선하면 좋을까요?"
   },
   "CrewRolePicker": {
     "search": "직종 검색",
@@ -16737,7 +16738,16 @@
     "networking": "커뮤니티",
     "technology": "기술",
     "latest": "더 많은 소식",
-    "previewCrop": "미리보기: 잘린 이미지"
+    "previewCrop": "미리보기: 잘린 이미지",
+    "nameplate": "영화 세계",
+    "journal": "CineGenius 저널",
+    "now": "최신",
+    "saved": "저장한 글",
+    "saveHere": "이 브라우저에 저장",
+    "emptySaved": "아직 저장한 글이 없습니다.",
+    "savedUnavailable": "이 브라우저에서는 저장한 글을 이용할 수 없습니다.",
+    "close": "닫기",
+    "remove": "제거"
   },
   "JobExpiry": {
     "label": "게시 종료일",

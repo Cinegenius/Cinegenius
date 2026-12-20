@@ -13,3 +13,6 @@
 .player figcaption a { display:inline-flex; align-items:center; min-height:44px; min-width:44px; text-decoration:underline; text-underline-offset:3px; }
 .player :is(a,video):focus-visible { outline:2px solid #ff7276; outline-offset:3px; }
 @media(max-width:700px) { .play { width:36px; height:36px; } .play svg { width:20px; height:20px; } }
+:global(html:not([data-cg-native-community-appearance="app"]) [data-film-journal]) .trigger { width:100%; }
+:global(html:not([data-cg-native-community-appearance="app"]) [data-film-journal]) .duration,
+:global(html:not([data-cg-native-community-appearance="app"]) [data-film-journal]) .player figcaption { color:var(--muted); }
