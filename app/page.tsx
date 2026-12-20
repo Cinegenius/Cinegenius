@@ -274,7 +274,7 @@ async function HomePhotoRecommendations({ viewerId }: { viewerId: string | null 
   if (process.env.NODE_ENV === "development" && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY)) return null;
   let newPhotos: DiscoverPhoto[];
   try {
-    const { photos } = await getCommunityMedia({ limit: 24, viewerId, diverse: true, includeTotal: false, signal: AbortSignal.timeout(4000) });
+    const { photos } = await getCommunityMedia({ homeSelection: true, limit: 24, viewerId, diverse: true, includeTotal: false, signal: AbortSignal.timeout(4000) });
     newPhotos = photos.slice(0, 24);
   } catch {
     console.error("[homepage] Photo discovery unavailable");
