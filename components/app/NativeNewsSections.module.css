@@ -2,6 +2,13 @@
 .sections a { display:flex; align-items:center; justify-content:center; flex:1; min-width:44px; min-height:44px; padding:8px; border:1px solid var(--cg-app-border,#3d4963); border-radius:16px; background:var(--cg-app-surface,#1b1d23); color:var(--cg-app-muted,#b8b9be); font-size:13px; text-align:center; overflow-wrap:anywhere; }
 .sections a[aria-current="page"] { color:var(--cg-app-accent,#c2f135); border-color:currentColor; }
 .sections a:focus-visible { outline:2px solid var(--cg-app-accent,#c2f135); outline-offset:2px; }
+.sections:global([data-filmjournal="v1"]) { padding-block:0; gap:6px; }
+.sections:global([data-filmjournal="v1"]) a { flex:1; border:1px solid transparent; border-radius:12px; font-size:12px; padding:8px; background:transparent; }
+.sections:global([data-filmjournal="v1"]) a[aria-current="page"] { background:var(--cg-app-surface); border-color:var(--cg-app-border); }
 :global(html [data-native-simple-look="v1"]) .sections { gap:7px; padding-block:0 14px; }
 :global(html [data-native-simple-look="v1"]) .sections a { flex:0 1 auto; padding:8px 14px; border-color:transparent; border-radius:22px; font-size:12px; font-weight:700; }
 :global(html [data-native-simple-look="v1"]) .sections a[aria-current="page"] { background:var(--cg-simple-selected); border-color:var(--cg-simple-selected-border); }
+
+:global(html [data-native-filmjournal-look="v1"]) .sections { padding:0; gap:6px; }
+:global(html [data-native-filmjournal-look="v1"]) .sections a { flex:1; border-radius:12px; background:transparent; padding:8px; }
+:global(html [data-native-filmjournal-look="v1"]) .sections a[aria-current="page"] { background:var(--cg-app-surface); border-color:var(--cg-app-border); }

@@ -16825,5 +16825,13 @@
     "fourAreas": "Čtyři oblasti. Jedno hledání.",
     "networkIntro": "Práce, organizace a vzdělávání.",
     "favoritesHint": "Oblíbené najdeš nahoře."
+  },
+  "Filmjournal": {
+    "home": "Domů",
+    "account": "Účet",
+    "favorites": "Oblíbené",
+    "smartTitle": "Co potřebuješ?",
+    "smartExample": "Kamera a zvuk v Berlíně",
+    "manageContent": "Spravovat obsah"
   }
 }

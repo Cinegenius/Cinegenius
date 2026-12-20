@@ -21,3 +21,9 @@
 .choices button[aria-pressed=true] .check { background:var(--color-gold); color:var(--color-bg-primary); border-color:var(--color-gold); }
 .choices button:disabled { opacity:.45; }
 .dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+
+/* Portal panel inherits the hook-mounted Filmjournal toolbar's exact gate. */
+:global(html:has([data-filmjournal-browse])) .panel { color:#edf4f1; background:#213e48 !important; border-color:#34505a !important; border-radius:14px; font-family:Arial,sans-serif; }
+:global(html:has([data-filmjournal-browse])) .heading { min-height:48px; }
+:global(html:has([data-filmjournal-browse])) .content :is(input:not([type=checkbox]),select,summary,button) { min-height:44px; }
+:global(html:has([data-filmjournal-browse])) .content :is(input,select) { font-size:16px; }

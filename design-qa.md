@@ -1,3 +1,46 @@
+# Native43 auf aktuellem WEB a5408572 — Integrationsprüfung bestanden
+
+Bestehende bestätigte App-Gestaltung bleibt erhalten. Tatsächliche neue43-Ansichten bei390×844,Locations zusätzlich320×844 und42-/Website-Gegenproben geprüft:vier Konfigurationen,22 zusammengesetzte Schritte,16 Aufnahmen,keine Browserfehler. Aktuelle Bilder und kombinierte Referenz-/Vorher-/Nachhervergleiche tatsächlich geöffnet. Kompakte Navigation,Petrol/Sans,Original-Inhaltsbilder und Verzeichnisgeometrie erhalten. Global entfernte Dekorfotos kehren nicht zurück; der übrige SiteBackdrop bleibt auf42/Website begrenzt. Schulprofile übernehmen bewusst WEBs helle Darstellung,mit geprüftem Kontrast,Kurstab und Galerie. Keine zusätzliche Gestaltung.
+
+**Ergebnis:passed für die enge Integration.** Vorherige390×780-Ansichten und neue390×844-Ansichten werden nicht als pixelgleich bezeichnet; andere synthetische Caption/Newsmedien sind Fixtureunterschiede. Website-/42-Artikel verlieren den Hintergrund entsprechend der neuen WEB-Vorgabe. Alle259 gebundenen Browser-Eingaben unverändert. Parent hat Home,Locations,Schule sowie kombinierte Home-/Crew-/Artikelvergleiche zusätzlich selbst geöffnet. Browser-/Testdaten sind keine echte Geräte-/Anmeldeabnahme. Vollständige Einzelbefunde,49 überprüfte Belegdateien und fünf Bildvergleiche: `/srv/cinegenius/handoffs/20261220-compact-app/web-integration-r1/browser/REPORT.md`. Frühere Designabnahmen bleiben unten unverändert erhalten.
+
+# Native43 Filmjournal — Designprüfung
+
+Source visual truth: `/srv/cinegenius/handoffs/20261220-compact-app/design-r1/images/01-start.jpg` bis `12-homies.jpg`, ergänzende Directory-Referenzen und `IMPLEMENTATION.md`; aktueller persönlicher Vertrag in `personal-contract.md`.
+
+Referenz je780×1560 Pixel normalisiert auf390×780 CSS-Pixel (S=2); Implementierung390×780 CSS-Pixel/DPR1, SafeInsets0/0. Keine nachgebaute Geräteleiste. Die tatsächlichen React-Komponenten laufen mit Original-Native43-JavaScript und synthetischen Sitzungen/Daten. Kein iPhone-/WKWebView-Nachweis.
+
+## Verglichene Flächen
+
+- Typografie: Arial/Sans, gemeinsame28px Titel/25px Seitentitel, kompakte lesbare Namen/Nebeninfos; keine Serifenschrift in den geprüften Menüs.
+- Abstände: vier44px Headeraktionen, nicht interaktiver Seitentitel, Dock370×70 bei390px. Konto80px Identität/48px Aktionen, Kontakte/Favoriten flache Zeilen. Größere Schrift und320px geprüft.
+- Farben: Petrol#0D2530, Text#EDF4F1, Sekundär#B1C6C7, Flächen#213E48, Kanten#34505A und Lime#C2F135. Gemessener Dockblur24px/saturate1.3, Radius35px, tatsächliches Smart-SVG23×23. ForcedColors/ReducedTransparency: tatsächlich Filter none und deckende System-/Petrolfläche.
+- Bilder: vorhandene Inhaltsmedien und Originalreader bleiben; Testportraits/Nullbilder sind ausdrücklich Testdaten. Keine Collagenpersonen oder erfundenen Bildunterschriften in Produktquellen. Keine dekorative Hintergrundebene in den geprüften43 Ansichten. Historische Detail-SSR-Preloads sind nicht als vollständig beseitigt behauptet.
+- Inhalte: Originaldaten/Video-/Publisher-/Datumsangaben statt Collagenbeispielen; zentrale Gewerke Art Department/Postproduktion statt freier Aliasnamen Ausstattung/Schnitt. Notwendige Kontofunktionen/Signout erhalten.
+
+## Vergleichsverlauf
+
+1. Alte Glassfüllung im Header, zusätzliche Startfotos, doppelte Mapsteuerung und unwirksamer News-Listenmodus korrigiert; candidate390 und directory flows danach geöffnet.
+2. Konto-P2: alter Menüblock ersetzt durch direkte flache Profil-/Inhalte-/Sprach-/Hilfeaktionen; finale Vergleichsbilder neben Referenz10 geöffnet.
+3. Gewerk-P2: Berufsüberschriften auf kanonische Abteilungen umgestellt; `compare-final-colleagues.png`/Original nach Änderung geöffnet, Root bestätigte ebenfalls.
+4. Dock-P2: erste echte Messung `none` widersprach der zu früh verschickten Soll-Aussage. Rücknahme erhalten; lokaler Filtertoken korrigiert und erst anschließend blur24/saturate1.3 nachgelesen. ReducedTransparency/ForcedColors bleiben deckend.
+5.320px/150%-Text: sechsPixel fremder Seiteninhalt neben Kontomenü entdeckt; eigene flache Abdeckung ergänzt. `matrix-final-cover-bound-account.png` nach Korrektur geöffnet. Keine Form-/Datenlöschung.
+6. Echte Client-Sitzungsinkonsistenz im persönlichen Gegenlauf erkannt und gezielt über bestehenden Sitzungsabgleich korrigiert;220 abschließende Fachfälle und vier echte Komponenten-/Native43-Browsergegenläufe bestanden. Kontakt-Suchlink nach Scrollen vollständig innerhalb aller Clips und oberhalb Dock gemessen, finales Bild geöffnet.
+7. Echtes ProfileView-Portal und CreatorDetail-Coveraktionen hatten alte schwarze/gläserne Flächen. Gezielte Marker ergänzt, Nachbilder43-390-profile-menu.png und43-390-creator-detail.png geöffnet: gemeinsameTokenflächen/Arial/44px,Originalbilder erhalten. Tatsächlicher NewsArticle mit Sans/Petrol und intakterGalerie geöffnet. Finale16 Detail-/Artikelprüfungen unter43/42 bestanden.
+
+Full-view comparisons: `/srv/cinegenius/handoffs/20261220-compact-app/web-implementation/browser-r2/compare-final-*.png`; ergänzend Rootöffnungen und ursprüngliche candidate-Vergleichspaare. Gemessene Header/Dock/Menu-Geometrien in den zugehörigen `matrix-*.safe.json`; diese dienen als fokussierter Gegenvergleich, keine bloße Behauptung anhand von CSS.
+
+## Grenzen
+
+Keine echte Anmeldung, physische Touchbedienung, VoiceOver oder WKWebView-Abnahme. Die frühen privaten Detailziele waren eng gekennzeichnete Routerstubs. Der anschließende separate Detailnachlauf rendert tatsächliche NewsArticle-/ProfileView-/CreatorDetail-Komponenten unter echtemAppChrome/Native43-JS mit synthetischen Props und Readern; das ersetzt keine produktive Berechtigungs-/SSR-/Hydrationsprüfung. Die öffentlichen Artikelquellen des aktuellen WEB-Releases sind unverändert. Sprachprüfung57 Ansichten/19Sprachen, spätere rein lokale Kontoabdeckung gezielt nachgeprüft. Die Darstellung der eigenen Sprachwahl und zusätzliche notwendige Kontoaktionen sind bewusste Produktabweichungen von der Referenz.
+
+final result: passed
+
+Finaler vollständiger Bau Exit0/140,692s,4.248 unveränderte Eingaben. Im geprüften visuellen Umfang keine verbleibende bestätigte P0/P1/P2-Differenz. Echte Anmeldung/WKWebView und physische Bedienung bleiben gesondert. Bewusste Abweichungen von den Collagen: kanonische Gewerknamen, bestehende Sprachwahl und notwendige Kontofunktionen. Keine zusätzliche P3-Schleife erforderlich.
+
+
+---
+
 ## Produktionen ohne Poster · 19. Dezember 2026 · enger Folgecheck
 
 **final result: passed** — ausschließlich korrigiertes Simple-Fallbacklayout. Root fand im echten veröffentlichten Erstblick große leere Hero-Flächen bei Produktionen ohne Poster. Vorherige Gesamtbelege bleiben unverändert und sind kein Nachweis, dass dieser später erkannte Zustand bereits richtig war.

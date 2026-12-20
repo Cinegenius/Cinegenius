@@ -16825,5 +16825,13 @@
     "fourAreas": "Négy terület. Egy keresés.",
     "networkIntro": "Állások, szervezetek és továbbképzés.",
     "favoritesHint": "A kedvenceidet fent találod."
+  },
+  "Filmjournal": {
+    "home": "Kezdőlap",
+    "account": "Fiók",
+    "favorites": "Kedvencek",
+    "smartTitle": "Mire van szükséged?",
+    "smartExample": "Kamera és hang Berlinben",
+    "manageContent": "Tartalmak kezelése"
   }
 }

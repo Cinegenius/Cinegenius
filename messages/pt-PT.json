@@ -16825,5 +16825,13 @@
     "fourAreas": "Quatro áreas. Uma pesquisa.",
     "networkIntro": "Empregos, organizações e formação.",
     "favoritesHint": "Encontras os teus favoritos em cima."
+  },
+  "Filmjournal": {
+    "home": "Início",
+    "account": "Conta",
+    "favorites": "Favoritos",
+    "smartTitle": "De que precisas?",
+    "smartExample": "Câmara e som em Berlim",
+    "manageContent": "Gerir conteúdos"
   }
 }

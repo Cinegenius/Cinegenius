@@ -1,3 +1,9 @@
+## Native43 mit aktuellem Web-Stand · 20. Dezember 2026 · integriert geprüft, nicht veröffentlicht
+
+Der isolierte App-Kandidat verbindet `32e911c5` mit dem veröffentlichten Webprodukt `1316d888` einschließlich Abschlussdokumentation `a5408572`. Schulprofile, Kurse, Medien und die globale Entfernung dekorativer Fotos bleiben erhalten. Nur der verbleibende fotofreie SiteBackdrop wird unter der genauen Native43-Fähigkeit ausgeblendet. Kompakter App-Kopf, persönliche Kontoprüfungen und Originalmedien bleiben erhalten; keine zusätzliche Gestaltung.
+
+210 gezielte Fachfälle, 22 gemeinsame Designfälle, 19 Kataloge mit 14.223 Schlüsseln sowie vier tatsächliche Chromium-Konfigurationen mit 22 Prüfschritten bestanden. Neuer vollständiger Next-/TypeScript-Bau Exit 0 in 321,563 Sekunden, alle 4260 Eingaben unverändert; anschließend nur sechs Dokumentationspfade ergänzt. Unabhängiger Vergleich bestätigt unveränderte persönliche/Auth-/Profilquellen und die vollständige Sprachunion. Keine neue API-/Datenbank-/Native-Quelländerung durch die Integration. Main, Push, Veröffentlichung, Apple-Upload und Geräteabnahme bleiben getrennt beim bestätigten Root-Ablauf. Belege: `/srv/cinegenius/handoffs/20261220-compact-app/web-integration-r1/`.
+
 ## Schulprofile, Workshops und Medien · 2026-12-20 · veröffentlicht
 
 Seit der Veröffentlichung von `1316d888` über `dpl_FJ7mimvJUqevGhBHD21usg1ypMAD` sind das Schulverzeichnis und die Schulprofile hell gestaltet. Echte Kursangebote, Filme mit sichtbaren Mitwirkenden und freigegebene Foto- und Videogalerien. Die Anmeldung erfolgt bei der Schule. „Folgen“ speichert einen Link auf diesem Gerät. Keine Bewerbungsfunktion. Dekorative Fotos aus den gemeinsamen Seitentiteln, BTS und Social Media entfernt.

@@ -1,3 +1,21 @@
+## Native43 mit aktuellem Web-Stand · 20. Dezember 2026 · integriert geprüft, nicht veröffentlicht
+
+Der isolierte App-Kandidat verbindet `32e911c5` mit dem veröffentlichten Webprodukt `1316d888` einschließlich Abschlussdokumentation `a5408572`. Schulprofile, Kurse, Medien und die globale Entfernung dekorativer Fotos bleiben erhalten. Nur der verbleibende fotofreie SiteBackdrop wird unter der genauen Native43-Fähigkeit ausgeblendet. Kompakter App-Kopf, persönliche Kontoprüfungen und Originalmedien bleiben erhalten; keine zusätzliche Gestaltung.
+
+210 gezielte Fachfälle, 22 gemeinsame Designfälle, 19 Kataloge mit 14.223 Schlüsseln sowie vier tatsächliche Chromium-Konfigurationen mit 22 Prüfschritten bestanden. Neuer vollständiger Next-/TypeScript-Bau Exit 0 in 321,563 Sekunden, alle 4260 Eingaben unverändert; anschließend nur sechs Dokumentationspfade ergänzt. Unabhängiger Vergleich bestätigt unveränderte persönliche/Auth-/Profilquellen und die vollständige Sprachunion. Keine neue API-/Datenbank-/Native-Quelländerung durch die Integration. Main, Push, Veröffentlichung, Apple-Upload und Geräteabnahme bleiben getrennt beim bestätigten Root-Ablauf. Belege: `/srv/cinegenius/handoffs/20261220-compact-app/web-integration-r1/`.
+
+## Native43 Filmjournal · 20. Dezember 2026 · geprüft vorbereitet, nicht veröffentlicht
+
+Der bestätigte kompakte App-Look liegt isoliert auf `codex/app-filmjournal-20261220`, ausgehend von `863cf0c4`. Vier Kopfaktionen, fünf gleichwertige Dockziele, Petrol/Sans, flache persönliche Listen, vollständige Verzeichnis-/Produktionsfilter und echte Newsmedien hinter der genauen zusätzlichen Native43-Fähigkeit. Website und Native42 behalten ihre Darstellungszweige; die veröffentlichten Filmwelt-Artikelquellen bleiben unverändert. Keine Migration, Kundenmail, Main-Veröffentlichung oder Installation.
+
+Bestätigte Client-Sitzungsinkonsistenz gezielt behoben: Kontakte, Favoriten und Nachrichten werden nur mit übereinstimmender aktueller Identität sichtbar; ältere Antworten auch nach Wiederkehr derselben Sitzung verworfen. Bestehende Serverrechte, Formulare und Entwürfe bleiben erhalten. Tatsächlicher Kontakt-Suchlink vollständig oberhalb Dock gemessen. Profilportal und Crew-Coveraktionen verwenden nur für Native43 die gemeinsamen Materialtoken. Kein behaupteter serverseitiger Rechtebruch.
+
+Finaler vollständiger Next-/TypeScript-Bau Exit 0 in 140,692 Sekunden mit 4.248 unveränderten Eingaben. 19 Kataloge/14.190 Schlüssel, 22 Designfälle; 220 finale persönliche Fachfälle, vier tatsächliche Sitzungs-/Scrollgegenläufe und 16 tatsächliche Detail-/Artikelprüfungen unter 43/42 bestanden. Weitere überlappende Fach-/Browsernachläufe im Prüfbericht, nicht als Gesamtzahl addiert. Bestehende zwei ESLintfehler/sechs Warnungen unverändert, sechs abschließende Auth-/Detailpfade ohne Befunde. Vorläufe mit verlorenem/abgebrochenem Monitor bleiben separat erhalten.
+
+Native43 bleibt ein separates Paket mit 1.858 Dateien. Root APP bestätigt Simulatorbau mit 0 Fehlern/13 Warnungen in unveränderten Work-Quellen; übertragene Belege und Ressourcen unabhängig geprüft. Kein neuer Apple-Upload oder Gerätepass. Browserdaten/Clerk waren synthetisch; echte Anmeldung, WKWebView/iPhone und physische Bedienung bleiben offen. Native-Manifest-SHA256: `d5d536acad91db8bf554e2ba03a938772eeb269318371110e2ba440c29e6caf7`.
+
+[Umfang, Belege und Prüfgrenzen](test-reports/native43-filmjournal-2026-12-20.md). Belege: `/srv/cinegenius/handoffs/20261220-compact-app/`.
+
 ## Filmwelt auf den Artikelseiten · 20. Dezember 2026 · veröffentlicht
 
 Seit 12:18:19 UTC verwenden auch einzelne Webbeiträge den hellen Filmwelt-Zeitungskopf und die gemeinsame lokale Merkliste. Veröffentlichung von `b854a061` über `dpl_JBTD2Nd7oRc3oxrqQCLG9NAk8KjQ`. Die Website verwendet weiter die bestehende Freigabeprüfung, Originalmedien und Quellen. In der App bleiben der eigene Kopf und die bisherige Artikeldarstellung erhalten.

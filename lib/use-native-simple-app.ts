@@ -1,10 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { nativeSimpleAppSnapshot, nativeSimpleAppServerSnapshot, subscribeNativeSimpleApp } from "./native-simple-app";
+import { nativeSimpleAppSnapshot, nativeSimpleAppServerSnapshot, subscribeNativeSimpleApp, nativeFilmjournalSnapshot, subscribeNativeFilmjournal } from "./native-simple-app";
 
 export function useNativeSimpleApp(): boolean {
   return useSyncExternalStore(subscribeNativeSimpleApp, nativeSimpleAppSnapshot, nativeSimpleAppServerSnapshot);
+}
+
+export function useNativeFilmjournal(): boolean {
+  return useSyncExternalStore(subscribeNativeFilmjournal, nativeFilmjournalSnapshot, nativeSimpleAppServerSnapshot);
 }
 
 const undecidedServerSnapshot = (): null => null;

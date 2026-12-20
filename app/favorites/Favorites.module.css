@@ -28,3 +28,27 @@
 :global(html [data-native-simple-look="v1"]) .header > span { order:1; }
 :global(html [data-native-simple-look="v1"]) .filter { width:fit-content; max-width:100%; }
 :global(html [data-native-simple-look="v1"]) .filter button { border-radius:22px; padding-inline:14px; min-width:100px; font-size:12px; font-weight:700; }
+
+/* Exact Native43 hook adds this class; the Native42 selectors above stay intact. */
+:global(html) .filmjournal.page { min-height:0; padding-top:0; }
+:global(html) .filmjournal .inner { max-width:760px; padding:0 22px 24px; }
+:global(html) .filmjournal .header { margin:0; }
+:global(html) .filmjournal .header h1,
+:global(html) .filmjournal .header > span { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+:global(html) .filmjournal .header > a { margin-inline-start:auto; }
+:global(html) .filmjournal .filter { width:100%; max-width:none; margin-block:4px 12px; }
+:global(html) .filmjournal .filter button { width:100%; min-height:44px; border-radius:10px; padding-inline:12px; font-size:14px; line-height:1.4; background:var(--cg-app-surface); border-color:var(--cg-app-border); }
+:global(html) .filmjournal .results { display:block; }
+:global(html) .filmjournal .results > .item { display:grid; align-items:center; min-width:0; grid-template-columns:44px minmax(0,1fr) 44px; min-height:72px; gap:14px; margin:0; padding:10px 0; border:0; border-bottom:1px solid var(--cg-app-border); border-radius:0; background:transparent; box-shadow:none; }
+:global(html) .filmjournal .item h2 { font-size:15px; line-height:1.4; font-weight:600; }
+:global(html) .filmjournal .item p { font-size:12px; line-height:1.4; }
+:global(html) .filmjournal .image { width:44px; height:44px; border:0; border-radius:8px; background:transparent; }
+:global(html) .filmjournal .item[data-favorite-type="creator"] .image { border-radius:50%; }
+:global(html) .filmjournal .image img { width:44px; height:44px; }
+:global(html) .filmjournal .image > svg { width:23px; height:23px; }
+:global(html) .filmjournal .remove { color:var(--cg-app-accent); }
+.filmjournal :is(a,button):focus-visible { outline:2px solid var(--cg-app-accent); outline-offset:-2px; }
+@media(max-width:359px) {
+  :global(html) .filmjournal .inner { padding-inline:16px; }
+  :global(html) .filmjournal .results > .item { gap:10px; }
+}

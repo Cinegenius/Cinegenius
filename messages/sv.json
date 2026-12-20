@@ -16825,5 +16825,13 @@
     "fourAreas": "Fyra områden. En sökning.",
     "networkIntro": "Jobb, organisationer och utbildning.",
     "favoritesHint": "Dina favoriter finns högst upp."
+  },
+  "Filmjournal": {
+    "home": "Start",
+    "account": "Konto",
+    "favorites": "Favoriter",
+    "smartTitle": "Vad behöver du?",
+    "smartExample": "Kamera och ljud i Berlin",
+    "manageContent": "Hantera innehåll"
   }
 }

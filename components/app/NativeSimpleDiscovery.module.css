@@ -98,3 +98,42 @@
 .page h1,.page h2,.page strong { font-family:Arial,sans-serif; }
 .smart .areaLabel { margin:25px 0 27px; }
 .networkCopy { align-self:flex-start; }
+
+/* Native43 selected Filmjournal; Native42 keeps its previous presentation. */
+.filmjournal { padding-top:0; }
+.filmjournal .areas { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.filmjournal .areas :is(.shortcut,.area) { flex-direction:column; align-items:center; justify-content:flex-start; gap:10px; padding:12px 0; min-height:74px; border:0; border-radius:0; background:transparent; text-align:center; }
+.filmjournal .areas strong { font-size:12px; line-height:1.35; }
+.filmjournal .areas svg { width:26px; height:26px; }
+.filmjournal .homeIntro .areas { margin-top:20px; }
+.filmjournal .community { margin-top:18px; }
+.filmjournal .sectionTitle h2 { font-size:18px; }
+.filmjournal .photoRail { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:visible; gap:10px; }
+.filmjournal .photo { width:100%; min-width:0; height:auto; aspect-ratio:4/3; border-radius:12px; }
+.filmjournal .photo:first-child { grid-column:1/-1; aspect-ratio:16/9; }
+.filmjournal .news { margin-top:30px; }
+.filmjournal.network > h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.filmjournal.network .networkLinks { margin-top:22px; gap:0; }
+.filmjournal.network .networkLink { min-height:120px; padding:22px 0; border:0; border-bottom:1px solid var(--cg-app-border); border-radius:0; background:transparent; gap:16px; }
+.filmjournal.network .networkIcon { flex-basis:38px; width:38px; height:44px; border:0; border-radius:0; background:transparent; }
+.filmjournal.network .networkCopy { align-self:center; }
+.filmjournal.network .networkCopy strong { font-size:19px; }
+.filmjournal.network .networkCopy > span { font-size:13px; margin-top:10px; }
+.filmjournal.network .footnote { display:none; }
+.filmjournal.smart .search { grid-template-columns:minmax(0,1fr); padding:0; gap:0; margin-top:26px; background:transparent; border:0; }
+.filmjournal.smart .search label { padding:14px 16px 7px; border:1px solid var(--cg-app-border); border-bottom:0; border-radius:12px 12px 0 0; background:var(--cg-app-surface); font-size:12px; }
+.filmjournal.smart .search textarea { grid-column:1; min-height:92px; height:auto; max-height:35dvh; padding:8px 16px 16px; border:1px solid var(--cg-app-border); border-top:0; border-radius:0 0 12px 12px; background:var(--cg-app-surface); font-size:18px; }
+.filmjournal.smart .search button { grid-column:1; grid-row:3; width:100%; margin-top:16px; padding:10px 14px; height:auto; min-height:44px; justify-content:flex-start; gap:10px; border-radius:12px; font-weight:700; }
+.filmjournal.smart .search:focus-within { outline:0; }
+.filmjournal.smart .search :is(button,textarea):focus-visible { outline:2px solid var(--cg-app-accent); outline-offset:3px; }
+.filmjournal.smart .areaLabel { margin:30px 0 18px; font-size:16px; color:var(--cg-app-ink); text-transform:none; }
+.filmjournal.smart .footnote { margin-top:28px; }
+
+.filmjournal .communityFeature { display:grid; gap:12px; }
+.filmjournal .communityFeature .photo { display:block; aspect-ratio:346/181; }
+.filmjournal .communityFeature .photoImage { height:100%; }
+.filmjournal .communityFeature figcaption { display:grid; gap:10px; }
+.filmjournal .communityFeature figcaption > p { color:var(--cg-app-accent); font-size:12px; font-weight:700; }
+.filmjournal .communityFeature h2 { font-size:24px; line-height:1.2; }
+.filmjournal .communityFeature figcaption > span { font-size:13px; color:var(--cg-app-muted); }
+.filmjournal .communityFeature .openPhoto { display:flex; min-height:44px; align-items:center; padding:10px 14px; margin-top:16px; border:1px solid var(--cg-app-border); border-radius:12px; background:var(--cg-app-surface); font-size:14px; font-weight:700; }

@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode, RefObject } from "react";
 import Link from "next/link";
-import { Bell, ChevronRight, Loader2, LogOut, Menu, MessageSquare, Search, Star, User } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
+import { Bell, House, ChevronRight, Loader2, LogOut, Menu, MessageSquare, Search, Star, User } from "lucide-react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NavigationIcon from "@/components/NavigationIcon";
 import type { SiteNavigationIcon } from "@/lib/site-navigation";
 import { announceNativeHeaderAction, useNativeHeaderUtilityKind } from "@/lib/native-header-utility";
@@ -49,6 +53,18 @@ export type NativeAppNavbarProps = {
 /** App presentation of the existing Navbar controller; no identity, request or preference store. */
 export default function NativeAppNavbar({ navigationLabel, simpleNavigation, accountButtonRef, accountMenuRef, account, messages, search, menu, signInLabel }: NativeAppNavbarProps) {
   const { open, ready } = account;
+  const filmjournal = useNativeFilmjournal() && !!simpleNavigation;
+  const pathname = usePathname();
+  const t = useTranslations();
+  const titleKey = account.open || menu.open ? "Filmjournal.account" :
+    pathname === "/" ? "Filmjournal.home" : pathname.startsWith("/app/shots") ? "NativeAppChrome.shots" :
+    pathname.startsWith("/app/network") ? "nav.network" : pathname.startsWith("/messages") ? "nav.contacts" :
+    pathname.startsWith("/favorites") ? "Filmjournal.favorites" : pathname.startsWith("/search") ? "UnifiedSearch.tab" :
+    pathname.startsWith("/projects") ? "nav.productions" : pathname.startsWith("/creators") ? "nav.crew" :
+    pathname.startsWith("/locations") ? "nav.locations" : /\/(props|marketplace|vehicles|tiere)(\/|$)/.test(pathname) ? "nav.marketplace" :
+    pathname.startsWith("/companies") ? "nav.companies" : pathname.startsWith("/news") ? "nav.news" :
+    pathname.startsWith("/organizations") ? "nav.organizations" : pathname.startsWith("/schools") ? "nav.schools" :
+    pathname.startsWith("/jobs") ? "nav.jobs" : "Filmjournal.account";
   const profilePresentation = nativeProfilePresentation(account);
   const utility = useNativeHeaderUtilityKind();
   const header = useRef<HTMLElement>(null);
@@ -84,14 +100,19 @@ export default function NativeAppNavbar({ navigationLabel, simpleNavigation, acc
         aria-expanded={account.ready && account.open} aria-controls="header-account-menu" aria-haspopup="dialog"
         disabled={!account.ready} aria-busy={!account.ready || account.signingOut}
         onClick={account.onToggle}
-      ><span className={styles.avatar}>{account.avatar}</span>{account.supportBadge && <span className={styles.support}>{account.supportBadge}</span>}</button>
+      >{filmjournal ? <User size={23} aria-hidden="true" /> : <span className={styles.avatar}>{account.avatar}</span>}{account.supportBadge && <span className={styles.support}>{account.supportBadge}</span>}</button>
         : <Link href="/sign-in" prefetch={false} className={styles.action} data-native-app-action="profile" aria-label={signInLabel} title={signInLabel}><User size={22} aria-hidden="true" /></Link>);
   const searchAction = (<button type="button" className={styles.action} data-native-app-action="search" aria-label={search.label} title={search.label} aria-expanded={utility === "search"} aria-haspopup="dialog" onClick={search.onClick}><Search size={22} aria-hidden="true" /></button>);
 
-  return <header ref={header} data-native-app-navbar={simpleNavigation ? "v2" : "v1"} className={styles.header}>
+  return <header ref={header} data-native-app-navbar={filmjournal ? "v3" : simpleNavigation ? "v2" : "v1"} className={styles.header}>
     {profilePresentation && <NativeProfileContract key={profilePresentation.scope} value={profilePresentation.value} />}
     <nav className={styles.bubble} aria-label={navigationLabel}>
-      {simpleNavigation ? <>
+      {filmjournal && simpleNavigation ? <>
+        <Link href="/" prefetch={false} className={styles.action} data-native-app-action="home" aria-label={simpleNavigation.homeLabel} title={simpleNavigation.homeLabel} aria-current={pathname === "/" ? "page" : undefined} onClick={account.onClose}><House size={23} aria-hidden="true" /></Link>
+        <Link href="/favorites" prefetch={false} className={styles.action} data-native-app-action="favorites" aria-label={simpleNavigation.favoritesLabel} title={simpleNavigation.favoritesLabel} aria-current={pathname.startsWith("/favorites") ? "page" : undefined} onClick={account.onClose}><Star size={23} aria-hidden="true" /></Link>
+        <Link href="/messages" prefetch={false} className={styles.action} data-native-app-action="contacts" aria-label={simpleNavigation.contactsLabel} title={simpleNavigation.contactsLabel} aria-current={pathname.startsWith("/messages") ? "page" : undefined} onClick={account.onClose}><MessageSquare size={23} aria-hidden="true" /></Link>
+        {profileAction}
+      </> : simpleNavigation ? <>
         <Link href="/" prefetch={false} className={`${styles.action} ${styles.homeWordmark}`} data-native-app-action="home" aria-label={simpleNavigation.homeLabel} title={simpleNavigation.homeLabel} onClick={account.onClose}>
           {/* eslint-disable-next-line @next/next/no-img-element -- exact supplied wordmark; no optimizer transformation */}
           <img src="/app/cinegenius-start-wordmark.png" width={642} height={88} alt="CineGenius" className={styles.wordmark} /></Link>
@@ -119,6 +140,7 @@ export default function NativeAppNavbar({ navigationLabel, simpleNavigation, acc
       <button type="button" className={styles.action} data-native-app-action="menu" aria-label={menu.label} title={menu.label}
         aria-expanded={menu.open} aria-controls={menu.controls} aria-haspopup="dialog" onClick={menu.onClick}><Menu size={22} aria-hidden="true" /></button></>}
     </nav>
+    {filmjournal && <span data-native-app-page-title="v1" className={styles.pageTitle}>{t(titleKey)}</span>}
     {messagesOpen && <NativeInboxPanel onClose={closeMessages} />}
     {account.signedIn && account.ready && account.open && <div ref={accountMenuRef} id="header-account-menu" className={styles.profileMenu}
       role="dialog" aria-labelledby="native-profile-menu-title"
@@ -127,6 +149,23 @@ export default function NativeAppNavbar({ navigationLabel, simpleNavigation, acc
         if (next instanceof Node && !event.currentTarget.contains(next) && !accountButtonRef.current?.contains(next)) account.onClose();
       }}>
       <h2 id="native-profile-menu-title" className={styles.srOnly}>{account.title}</h2>
+      {filmjournal ? <>
+        <div className={styles.journalIdentity}>
+          <Link href={account.identity ? `/profile/${encodeURIComponent(account.identity.accountId)}` : "/profile"} prefetch={false} data-native-profile-link="identity" className={styles.identity} onClick={account.onClose}>
+            <span className={styles.identityAvatar}>{account.avatar}</span>
+            <span className={styles.identityCopy}><strong>{account.displayName}</strong><span>{t("PersonalArea.profileView")}</span></span>
+          </Link>
+          <Link href="/profile" prefetch={false} className={styles.editProfile} onClick={account.onClose} aria-label={t("PersonalArea.editProfile")}>{t("Apps.edit")}</Link>
+        </div>
+        <h3 className={styles.journalGroup}>{t("PersonalArea.content")}</h3>
+        <Link href="/dashboard" prefetch={false} data-native-profile-link="content" className={styles.profileLink} onClick={account.onClose}><span>{t("Filmjournal.manageContent")}</span><ChevronRight size={15} aria-hidden="true" /></Link>
+        <h3 className={styles.journalGroup}>{t("nav.helpAndInfo")}</h3>
+        <Link href={account.links.find(link => link.id === "settings")?.href ?? "/dashboard?tab=settings"} prefetch={false} data-native-profile-link="settings" className={styles.profileLink} onClick={account.onClose}><span>{t("PersonalArea.settings")}</span><ChevronRight size={15} aria-hidden="true" /></Link>
+        <div className={styles.journalLanguage}><LanguageSwitcher inline /></div>
+        <Link href="/help" prefetch={false} data-native-profile-link="help" className={styles.profileLink} onClick={account.onClose}><span>{t("Genie.destinations.help")}</span><ChevronRight size={15} aria-hidden="true" /></Link>
+        {account.links.filter(link => !["home", "messages", "profile", "saved", "colleagues", "homies", "settings"].includes(link.id)).map(link => <Link key={link.id} href={link.href} prefetch={false} data-native-profile-link={link.id} className={styles.profileLink} onClick={account.onClose}><span>{link.label}</span><ChevronRight size={15} aria-hidden="true" /></Link>)}
+        <button type="button" data-native-profile-action="menu" className={styles.profileLink} aria-haspopup="dialog" aria-controls={menu.controls} onClick={menu.onClick}><span>{menu.label}</span><ChevronRight size={15} aria-hidden="true" /></button>
+      </> : <>
       <Link href="/dashboard" prefetch={false} data-native-profile-link="identity" className={styles.identity} onClick={account.onClose}>
         <span className={styles.identityAvatar}>{account.avatar}</span>
         <span className={styles.identityCopy}><strong>{account.displayName}</strong><span>{account.email}</span></span>
@@ -136,7 +175,8 @@ export default function NativeAppNavbar({ navigationLabel, simpleNavigation, acc
         data-native-profile-link={link.id} className={styles.profileLink} onClick={account.onClose}>
         <NavigationIcon name={link.icon} size={18} /><span>{link.label}</span><ChevronRight size={15} aria-hidden="true" />
       </Link>)}{simpleNavigation && <button type="button" data-native-profile-action="menu" className={styles.profileLink} aria-haspopup="dialog" aria-controls={menu.controls} onClick={menu.onClick}><Menu size={18} aria-hidden="true" /><span>{menu.label}</span><ChevronRight size={15} aria-hidden="true" /></button>}</div>
-      <NativeAppBackgroundPicker />
+      </>}
+      {!filmjournal && <NativeAppBackgroundPicker />}
       <div className={styles.signOut}><button type="button" data-native-profile-action="signOut" className={styles.profileLink} onClick={account.onSignOut} disabled={account.signingOut} aria-busy={account.signingOut}>
         {account.signingOut ? <Loader2 size={18} className={styles.spinner} aria-hidden="true" /> : <LogOut size={18} aria-hidden="true" />}<span>{account.signOutLabel}</span>
       </button></div>

@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useAuth } from "@clerk/nextjs";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useFilmjournalAccount } from "@/lib/use-filmjournal-account";
 import Link from "next/link";
 import { Heart, Star, ArrowLeft, MapPin, Car, Package, Briefcase, Users, Trash2, PawPrint, Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import ListingImage from "@/components/ListingImage";
 import BrowseSelect from "@/components/BrowseSelect";
-import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+import { useNativeFilmjournal, useNativeSimpleApp } from "@/lib/use-native-simple-app";
 import styles from "./Favorites.module.css";
 import { listingDetailPath } from "@/lib/listing-routes";
 
@@ -20,17 +20,20 @@ const TYPE_ICONS = { location: MapPin, vehicle: Car, prop: Package, job: Briefca
 
 export default function FavoritesPage() {
   const simpleApp = useNativeSimpleApp();
+  const filmjournal = useNativeFilmjournal();
   const ui = useTranslations();
   const t = useTranslations("Favorites");
   const locale = useLocale();
-  const { userId, sessionId, isLoaded } = useAuth();
-  const scope = JSON.stringify([userId, sessionId]);
+  const { userId, sessionId, isLoaded } = useFilmjournalAccount();
+  const scopeId = JSON.stringify([userId, sessionId]);
+  // A restored Native43 account starts a fresh reader lifetime, even with the same IDs.
+  const scope = useMemo(() => filmjournal ? Symbol(scopeId) : scopeId, [filmjournal, scopeId]);
   const currentScope = useRef(scope), generation = useRef(0), operations = useRef(new Set<string>());
-  const [snapshot, setSnapshot] = useState<{ scope: string; favorites: Favorite[] }>({ scope: "", favorites: [] });
+  const [snapshot, setSnapshot] = useState<{ scope: string | symbol; favorites: Favorite[] }>({ scope: "", favorites: [] });
   const [loading, setLoading] = useState(true);
-  const [failure, setFailure] = useState<{ scope: string; kind: "load" | "remove" } | null>(null);
+  const [failure, setFailure] = useState<{ scope: string | symbol; kind: "load" | "remove" } | null>(null);
   const [pending, setPending] = useState(new Set<string>());
-  const [filter, setFilter] = useState({ scope: "", value: "all" });
+  const [filter, setFilter] = useState<{ scope: string | symbol; value: string }>({ scope: "", value: "all" });
   const favorites = snapshot.scope === scope ? snapshot.favorites : [];
   const ready = snapshot.scope === scope;
   const activeFilter = filter.scope === scope ? filter.value : "all";
@@ -42,7 +45,7 @@ export default function FavoritesPage() {
   }, [scope]);
 
   const load = useCallback(async () => {
-    if (!userId) return;
+    if (!userId || currentScope.current !== scope) return;
     const version = ++generation.current;
     const isCurrent = () => currentScope.current === scope && version === generation.current;
     setLoading(true);
@@ -69,8 +72,8 @@ export default function FavoritesPage() {
   }, [load, isLoaded]);
 
   async function remove(favorite: Favorite) {
-    const operation = `${scope}:${favorite.listing_id}`;
-    if (!userId || operations.current.has(operation)) return;
+    const operation = `${scopeId}:${favorite.listing_id}`;
+    if (!userId || currentScope.current !== scope || operations.current.has(operation)) return;
     operations.current.add(operation);
     setPending(previous => new Set(previous).add(operation));
     try {
@@ -100,14 +103,14 @@ export default function FavoritesPage() {
   const visible = favorites.filter(favorite => selectedType === "all" || favorite.listing_type === selectedType);
   const options = [{ value: "all", label: ui("common.all") }, ...types.map(type => ({ value: type, label: label(type) }))];
 
-  return <div className={`min-h-screen pt-16 ${styles.page}`}>
+  return <div className={`min-h-screen pt-16 ${styles.page} ${filmjournal ? styles.filmjournal : ""}`} data-native-filmjournal-favorites={filmjournal ? "v1" : undefined}>
     <div className={`mx-auto max-w-4xl px-4 py-6 pb-[calc(var(--mobile-nav-clearance)+2rem)] sm:px-6 sm:py-8 ${styles.inner}`}>
       <header className={`mb-6 flex min-w-0 items-center gap-3 ${styles.header}`}>
-        <Link href="/dashboard" aria-label={ui("nav.personalArea")} className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border text-text-secondary hover:bg-bg-elevated"><ArrowLeft size={19} /></Link>
-        <h1 className="flex min-w-0 items-center gap-2 text-2xl font-semibold text-text-primary"><Heart size={22} aria-hidden="true" className="shrink-0 text-text-muted" /><span className="break-words">{simpleApp ? ui("Metadata.m_b4f83e2e6b86") : ui("nav.savedItems")}</span></h1>
+        {!filmjournal && <Link href="/dashboard" aria-label={ui("nav.personalArea")} className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-border text-text-secondary hover:bg-bg-elevated"><ArrowLeft size={19} /></Link>}
+        <h1 className="flex min-w-0 items-center gap-2 text-2xl font-semibold text-text-primary"><Heart size={22} aria-hidden="true" className="shrink-0 text-text-muted" /><span className="break-words">{filmjournal ? ui("Filmjournal.favorites") : simpleApp ? ui("Metadata.m_b4f83e2e6b86") : ui("nav.savedItems")}</span></h1>
         {ready && favorites.length > 0 && <span className="ml-auto shrink-0 rounded-full border border-border bg-bg-secondary px-3 py-1 text-sm text-text-muted">{favorites.length}</span>}
       </header>
-      {simpleApp && <p className={styles.subtitle}>{t("subtitle")}</p>}
+      {simpleApp && !filmjournal && <p className={styles.subtitle}>{t("subtitle")}</p>}
       {!isLoaded || !!userId && loading && !ready ? <div role="status" className="space-y-3"><p className="text-sm text-text-muted">{ui("common.loading")}</p>{[1, 2, 3].map(index => <div key={index} aria-hidden="true" className="h-24 animate-pulse rounded-xl border border-border bg-bg-secondary" />)}</div> : !userId ? <div className="space-y-4 rounded-2xl border border-border bg-bg-secondary p-6 text-center"><p className="text-sm text-text-secondary">{t("signInHint")}</p><Link href="/sign-in?redirect_url=%2Ffavorites" className="inline-flex min-h-11 items-center rounded-xl bg-gold px-4 font-semibold text-bg-primary">{ui("nav.signIn")}</Link></div> : <>
         {error && <div role="alert" className="mb-4 rounded-xl border border-border bg-bg-secondary p-4 text-sm text-text-secondary"><p>{error}</p>{failure?.kind === "load" && <button type="button" disabled={loading} onClick={() => void load()} className="mt-2 min-h-11 font-medium text-gold disabled:opacity-40">{ui("Contacts.retry")}</button>}</div>}
         {ready && favorites.length > 0 && <div className={`mb-4 sm:max-w-xs ${styles.filter}`}><BrowseSelect label={t("filterType")} value={selectedType} options={options} onChange={value => setFilter({ scope, value })} /></div>}
@@ -118,12 +121,12 @@ export default function FavoritesPage() {
           const Icon = TYPE_ICONS[favorite.listing_type as keyof typeof TYPE_ICONS] ?? Package;
           const href = favorite.href ?? (favorite.listing_type === "creator" ? `/profile/${encodeURIComponent(favorite.listing_id)}` : listingDetailPath(favorite.listing_type, favorite.listing_id));
           const title = favorite.listing_title || label(favorite.listing_type);
-          const busy = pending.has(`${scope}:${favorite.listing_id}`);
+          const busy = pending.has(`${scopeId}:${favorite.listing_id}`);
           const details = <><h2 className="break-words text-sm font-semibold text-text-primary [overflow-wrap:anywhere]">{title}</h2><p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text-muted"><span>{label(favorite.listing_type)}</span>{favorite.listing_city && <span>{favorite.listing_city}</span>}</p>{favorite.priceLabel && <p className="mt-1 break-words text-sm font-medium text-text-secondary">{favorite.priceLabel}</p>}</>;
-          return <li key={`${scope}:${favorite.id}`} className={`${styles.item} grid grid-cols-[3.5rem_minmax(0,1fr)_2.75rem] items-center gap-3 rounded-xl border border-border bg-bg-secondary p-3 sm:p-4 ${busy ? "opacity-60" : ""}`}>
+          return <li key={`${scopeId}:${favorite.id}`} data-favorite-type={filmjournal ? favorite.listing_type : undefined} className={`${styles.item} ${filmjournal ? "" : "grid grid-cols-[3.5rem_minmax(0,1fr)_2.75rem] items-center gap-3 rounded-xl border border-border bg-bg-secondary p-3 sm:p-4"} ${busy ? "opacity-60" : ""}`}>
             <span aria-hidden="true" className={`flex size-14 items-center justify-center overflow-hidden rounded-lg border border-border bg-bg-elevated ${styles.image}`}>{favorite.listing_image ? <ListingImage width={56} height={56} mediaSize="thumbnail" src={favorite.listing_image} alt="" className={`size-14 ${favorite.listing_type === "creator" ? "object-cover" : "object-contain"}`} /> : <Icon size={23} className="text-text-muted" />}</span>
             {href ? <Link href={href} className="flex min-h-11 min-w-0 flex-col justify-center rounded-lg hover:opacity-80">{details}</Link> : <div className="min-w-0">{details}</div>}
-            <button type="button" onClick={() => void remove(favorite)} disabled={busy} aria-label={t("removeItem", { name: title })} title={ui("Ui.text_53968e5832d074")} className={`flex size-11 items-center justify-center rounded-xl text-text-muted hover:bg-bg-elevated hover:text-text-primary disabled:opacity-40 ${styles.remove}`}>{busy ? <Loader2 size={18} aria-hidden="true" className="animate-spin" /> : simpleApp ? <Star size={23} fill="currentColor" aria-hidden="true" /> : <Trash2 size={18} aria-hidden="true" />}</button>
+            <button type="button" onClick={() => void remove(favorite)} disabled={busy} aria-label={t("removeItem", { name: title })} aria-pressed={filmjournal ? true : undefined} title={ui("Ui.text_53968e5832d074")} className={`flex size-11 items-center justify-center text-text-muted hover:text-text-primary disabled:opacity-40 ${filmjournal ? "" : "rounded-xl hover:bg-bg-elevated"} ${styles.remove}`}>{busy ? <Loader2 size={18} aria-hidden="true" className="animate-spin" /> : simpleApp ? <Star size={23} fill="currentColor" aria-hidden="true" /> : <Trash2 size={18} aria-hidden="true" />}</button>
           </li>;
         })}</ul>
       </>}

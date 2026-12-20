@@ -24,3 +24,6 @@
 
 .groups>button>span.unread{flex:0 0 auto;display:inline-flex;min-width:20px;align-items:center;justify-content:center;padding:2px 5px;border-radius:99px;background:var(--cg-app-accent,#c2f135);color:var(--cg-app-accent-ink,#111);font-size:11px}
 .thread{flex:1 1 auto}
+
+.filmjournal .search{border-radius:10px;background:var(--cg-app-surface);border-color:var(--cg-app-border)}
+.filmjournal .content :global([data-native-inbox-contacts]){overflow-y:auto;overscroll-behavior:contain}

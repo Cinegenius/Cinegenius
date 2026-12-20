@@ -1,0 +1,9 @@
+/* The class is supplied only by useNativeFilmjournal. */
+.page { min-width:0; color:#edf4f1; }
+.page :global(.smart-search-input) { min-height:44px; margin-top:8px; border:1px solid #34505a; border-radius:12px; background:#213e48; }
+.page :global(.smart-area-heading) { gap:8px; margin-block:18px 8px; font-size:18px; line-height:1.35; color:#edf4f1 !important; font-family:Arial,sans-serif; }
+.page :global(.smart-area-heading) > span { overflow-wrap:anywhere; }
+.page :global(.smart-result-area) { padding:0; margin-block:12px; }
+.page :global(.smart-result-area) > div:has(> :global([data-result-layout="grid"])) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 10px; }
+.page :global(.smart-map-frame) { min-height:240px; height:min(48dvh,390px); border-radius:14px; }
+.page :global(.smart-filter-row) { color:#edf4f1; background:#213e48; }

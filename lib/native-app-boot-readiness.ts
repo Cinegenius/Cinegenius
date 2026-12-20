@@ -127,7 +127,7 @@ export function installNativeAppBootReadiness({ pathname, session, task }: Optio
       || record.target === root || measured.has(record.target as Element))) schedule();
   });
   changes.observe(root, { childList: true, subtree: true, attributes: true,
-    attributeFilter: ["class", "style", "hidden", "disabled", "aria-busy", "data-cg-native-community-appearance", "data-native-app-navbar", "data-cg-native-simple-app", "data-native-app-surface", "data-native-app-bottom-nav", "data-native-app-gesture-ready", "data-native-auth-ready", "data-native-route-ready", "data-native-route-error", "data-native-shots-ready"] });
+    attributeFilter: ["class", "style", "hidden", "disabled", "aria-busy", "data-cg-native-community-appearance", "data-native-app-navbar", "data-cg-native-simple-app", "data-cg-native-filmjournal", "data-native-app-surface", "data-native-app-bottom-nav", "data-native-app-gesture-ready", "data-native-auth-ready", "data-native-route-ready", "data-native-route-error", "data-native-shots-ready"] });
   const resize = new ResizeObserver(schedule); resize.observe(document.body);
   window.addEventListener("resize", schedule); window.visualViewport?.addEventListener("resize", schedule);
   window.addEventListener("blur", suspend); window.addEventListener("pagehide", suspend); window.addEventListener("cinegenius:native-workspace-presented", suspend);

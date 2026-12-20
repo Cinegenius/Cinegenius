@@ -13,6 +13,7 @@ import { createShotsClient, mergeShotsPage, ShotsClientError, type ClientShot, t
 import { cropShotPhoto, importShotPhoto, renderShotPhoto, SHOT_LOOKS, type ShotFormat, type ShotLook, type ShotPhoto } from "@/lib/shots-photo";
 import { readShotReceipt, saveShotReceipt, clearShotReceipt } from "@/lib/shots-recovery";
 import { importShotClip } from "@/lib/shots-video-client";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import styles from "./ShotsExperience.module.css";
 import ShotsAudienceControl from "./ShotsAudienceControl";
 import ShotPhotoCrop from "./ShotPhotoCrop";
@@ -85,10 +86,12 @@ export default function ShotsExperience() {
 }
 
 function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: string }) {
+  const journal = useNativeFilmjournal();
   const t = useTranslations("AppShots"), common = useTranslations("Messaging"), locale = useLocale();
   const { register, notify, leave } = useFormNavigation();
   const client = useMemo(() => createShotsClient(accountId), [accountId]);
-  const [audience, setAudience] = useState<ShotFeedScope>("community"), [reload, setReload] = useState(0);
+  const [selectedAudience, setAudience] = useState<ShotFeedScope>("community"), [reload, setReload] = useState(0);
+  const audience = journal && selectedAudience === "archive" ? "community" : selectedAudience;
   const [snapshot, setSnapshot] = useState<Snapshot>({ audience: "community", data: null, loading: true, error: null });
   const [mode, setMode] = useState<"source" | "edit" | null>(null), [draft, setDraft] = useState<Draft | null>(null);
   const [importing, setImporting] = useState(false), [rendering, setRendering] = useState(false), [working, setWorking] = useState(false);
@@ -328,12 +331,12 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
 
   const expires = (value: string) => new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(value));
   const feedReady = snapshot.audience === audience && !snapshot.loading && (!!data || !!snapshot.error);
-  return <section ref={root} data-shots-root="v1" data-native-shots-ready={feedReady ? "v1" : undefined} className={styles.root} aria-labelledby="real-shots-title">
+  return <section ref={root} data-shots-root="v1" data-native-shots-ready={feedReady ? "v1" : undefined} className={`${styles.root} ${journal ? styles.filmjournal : ""}`} aria-labelledby="real-shots-title">
     <h1 id="real-shots-title" className={styles.title}>{t("title")}</h1>
     <p className={styles.subtitle}>{t("subtitle")}</p>
-    <div className={styles.toolbar}><ShotsAudienceControl value={audience} onChange={setAudience} />
-      <button type="button" className={styles.camera} aria-label={t("newShot")} disabled={!!recovery || !data?.capabilities.publish || snapshot.loading} onClick={event => { returnFocus.current = event.currentTarget; setNotice(null); setMode("source"); }}><Camera aria-hidden="true" size={21} /><span className={styles.cameraLabel}>{t("newShot")}</span><Plus className={styles.cameraPlus} aria-hidden="true" size={22} /></button></div>
-    <p className={styles.note}>{t(audience === "archive" ? "archiveNote" : "lifetime")}</p>
+    <div className={styles.toolbar}><ShotsAudienceControl value={audience} onChange={setAudience} hideArchive={journal} />
+      {!journal && <button type="button" className={styles.camera} aria-label={t("newShot")} disabled={!!recovery || !data?.capabilities.publish || snapshot.loading} onClick={event => { returnFocus.current = event.currentTarget; setNotice(null); setMode("source"); }}><Camera aria-hidden="true" size={21} /><span className={styles.cameraLabel}>{t("newShot")}</span><Plus className={styles.cameraPlus} aria-hidden="true" size={22} /></button>}</div>
+    {!journal && <p className={styles.note}>{t(audience === "archive" ? "archiveNote" : "lifetime")}</p>}
     {recovery && !mode && <div className={styles.message} role="status"><p>{t("uncertain")}</p><div className={styles.inline}><button type="button" disabled={working} onClick={()=>void checkPublication()}>{t("checkStatus")}</button><button type="button" disabled={working} onClick={()=>void cancelPublication()}>{t("cancelPublication")}</button></div></div>}
     {notice && <p role="status" className={styles.message}>{t(notice)}</p>}
     {snapshot.loading && <p role="status" className={styles.status}><Loader2 size={18} aria-hidden="true" />{common("loading")}</p>}
@@ -345,6 +348,7 @@ function AccountShots({ accountId, sessionId }: { accountId: string; sessionId: 
       <MediaImage src={item.media.thumbnail} alt="" width={item.width} height={item.height} unoptimized loading="lazy" decoding="async" onError={() => setFailedImages(value => [...value, item.id])} />
       <span className={styles.tileNote}>{item.audience === "homies" ? <Users size={11} aria-hidden="true" /> : <Globe size={11} aria-hidden="true" />}{item.isMine ? t("yours") : t(item.audience === "homies" ? "homies" : "community")}</span>
     </button>)}</div>
+    {journal && <p className={styles.note}>{t("lifetime")}</p>}
     {data?.nextCursor && !snapshot.loading && <button type="button" className={styles.loadMore} onClick={() => void load(true)}>{t("loadMore")}</button>}
     {data && <button type="button" className={styles.refresh} disabled={snapshot.loading} onClick={() => setReload(value => value + 1)}><RefreshCw size={16} aria-hidden="true" />{t("refresh")}</button>}
 

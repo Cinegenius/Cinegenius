@@ -16825,5 +16825,13 @@
     "fourAreas": "네 가지 분야, 한 번의 검색.",
     "networkIntro": "일자리, 단체 및 교육.",
     "favoritesHint": "즐겨찾기는 상단에 있어요."
+  },
+  "Filmjournal": {
+    "home": "홈",
+    "account": "계정",
+    "favorites": "즐겨찾기",
+    "smartTitle": "무엇이 필요하세요?",
+    "smartExample": "베를린의 촬영 및 음향 스태프",
+    "manageContent": "콘텐츠 관리"
   }
 }

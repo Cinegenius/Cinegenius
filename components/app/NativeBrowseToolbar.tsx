@@ -5,10 +5,12 @@ import { ArrowUpDown, CalendarRange, Clapperboard, Euro, Globe, MapPin, Tag, Use
 import BrowseResultCount from "@/components/BrowseResultCount";
 import BrowseSelect, { type BrowseSelectOption } from "@/components/BrowseSelect";
 import styles from "./NativeBrowseToolbar.module.css";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 
 /** One layout for native directory controls; callers retain their real filters and views. */
-export default function NativeBrowseToolbar({ count, countLabel, filters = [], moreAction, viewControls, resultActions, keepTwoFilters = false }: {
+export default function NativeBrowseToolbar({ count, countLabel, filters = [], moreAction, viewControls, resultActions, keepTwoFilters = false, search }: {
+  search?: ReactNode;
   count: number | null;
   countLabel: ReactNode;
   filters?: ReactNode[];
@@ -19,6 +21,7 @@ export default function NativeBrowseToolbar({ count, countLabel, filters = [], m
   keepTwoFilters?: boolean;
 }) {
   const native = useNativeAppAppearance();
+  const filmjournal = useNativeFilmjournal() && search !== undefined;
   const anchor = useRef<HTMLDivElement>(null), rail = useRef<HTMLDivElement>(null), clearance = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     if (!native) return;
@@ -51,13 +54,19 @@ export default function NativeBrowseToolbar({ count, countLabel, filters = [], m
       window.visualViewport?.removeEventListener("resize", schedule); window.visualViewport?.removeEventListener("scroll", schedule);
     };
   }, [native]);
-  return <div ref={anchor} className={styles.anchor} data-native-browse-anchor><span ref={clearance} className={styles.clearance} aria-hidden="true" /><div ref={rail} className={styles.container} data-native-browse-toolbar="v1" data-keep-two-filters={keepTwoFilters || undefined}>
+  return <div ref={anchor} className={styles.anchor} data-native-browse-anchor><span ref={clearance} className={styles.clearance} aria-hidden="true" /><div ref={rail} className={styles.container} data-native-browse-toolbar="v1" data-keep-two-filters={keepTwoFilters || undefined} data-filmjournal-browse={filmjournal || undefined}>
+    {filmjournal ? <>
+      <div className={styles.searchRow}><div className={styles.search}>{search}</div><div className={styles.more}>{moreAction}</div></div>
+      <div className={styles.placeRow}><div className={styles.place}>{filters[0]}</div><div className={styles.views}>{viewControls}</div></div>
+      <div className="sr-only"><BrowseResultCount count={count} label={countLabel} /></div>
+    </> : <>
     <div className={styles.rail}>
       <div className={styles.count}><BrowseResultCount count={count} label={countLabel} /></div>
       <div className={styles.filters}>{filters.map((filter, index) => <div className={styles.filter} key={index} data-quick-filter={index}>{filter}</div>)}</div>
       {moreAction && <div className={styles.more}>{moreAction}</div>}
       {viewControls && <div className={styles.views}>{viewControls}</div>}
     </div>
+    </>}
     {resultActions && <div className={styles.actions}>{resultActions}</div>}
   </div></div>;
 }

@@ -16,8 +16,9 @@ import MobileBrowseControls,{ MobileFilterField,MobileFilterSelect,type BrowseCh
 import ProjectBrowseResults from "@/components/ProjectBrowseResults";
 import NativeProjectResults from "./NativeProjectResults";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
-import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+import { useNativeSimpleApp, useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import styles from "./NativeProjectResults.module.css";
+import BrowseSelect from "@/components/BrowseSelect";
 import DirectoryViewControls from "@/components/DirectoryViewControls";
 import { UNASSIGNED_COUNTRY } from "@/lib/places/core";
 import { PROJECT_CATEGORIES,projectCategoryForType,type ProjectCategoryId } from "@/lib/project-category-filter";
@@ -46,6 +47,7 @@ export default function ProjectsContent(props: ProjectsContentProps) {
 
 export function ProjectsBrowser({ projects, category = null, paged = false }: ProjectsContentProps) {
   const simpleApp = useNativeSimpleApp();
+  const journal = useNativeFilmjournal();
   const nativeAppearance = useNativeAppAppearance();
   const t = useTranslations("projects");
   const ui = useTranslations();
@@ -151,13 +153,13 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
   const phaseOptions = phase && !phases.some(option => option.value === phase) ? [{ value: phase, label: projectPhaseLabel(phase, ui) }, ...phases] : phases;
   const fields = [{ label: ui("ProjectPhase.label"), value: phase ?? "", options: phaseOptions, onChange: setPhase }, { label: t("filterType"), value: typeFilter, options: types, onChange: setTypeFilter }, { label: t("filterYear"), value: yearFilter, options: years, onChange: setYearFilter }, { label: t("filterDirector"), value: activeDirector, options: directors, onChange: setDirectorFilter }];
 
-  const browseControls = <MobileBrowseControls nativeMoreCategory nativeFilterArea="projects" placeFilters={<CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} />} nativePlaceFilters={<><p className="mb-3 text-sm text-text-muted">{ui("BrowseFilters.projectPlaceUnavailable")}</p><CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} /></>} nativeCategory={{label:t("filterType"),value:typeFilter,options:types,onChange:setTypeFilter}} nativeCategoryKind="projectType" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")}
+  const browseControls = <MobileBrowseControls nativePrimaryControl={journal ? <BrowseSelect label={ui("ProjectPhase.label")} value={phase ?? ""} options={[{value:"",label:ui("ProjectPhase.all")}, ...phaseOptions.filter(option => option.value !== "")]} onChange={setPhase} /> : undefined} nativeMoreCategory nativeFilterArea="projects" placeFilters={<CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} />} nativePlaceFilters={<><p className="mb-3 text-sm text-text-muted">{ui("BrowseFilters.projectPlaceUnavailable")}</p><CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} /></>} nativeCategory={{label:t("filterType"),value:typeFilter,options:types,onChange:setTypeFilter}} nativeCategoryKind="projectType" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")}
       sortValue={sort} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as ProjectSort); }}
       categoryLabel={ui("props.categoryBtn")} allCategoryLabel={ui("common.allProjects")} categories={categories} categoryValue={category ?? ""} onCategoryChange={changeCategory}
-      nativeViewControls={<DirectoryViewControls value={view} onChange={value => { if (value !== "map") setView(value); }} unavailable={{map:ui("NativeBrowse.projectMapUnavailable")}} />}
+      nativeViewControls={<DirectoryViewControls views={journal ? ["grid", "list"] : undefined} value={view} onChange={value => { if (value !== "map") setView(value); }} unavailable={{map:ui("NativeBrowse.projectMapUnavailable")}} />}
       resultCount={countReady ? total : null} resultSummary={countSummary} viewControls={views} filterCount={chips.length} chips={chips} onReset={reset} resetLabel={t("resetFilters")} showResultsLabel={countReady ? ui("Ui.text_52ca04e867ebdc", { value1: String(total) }) : countSummary}>
 
-      {fields.map(field => <MobileFilterField key={field.label} label={field.label}><MobileFilterSelect value={field.value} onChange={field.onChange} options={field.options} placeholder={ui("common.all")} label={field.label} /></MobileFilterField>)}
+      {fields.filter((_field,index) => !journal || index > 1).map(field => <MobileFilterField key={field.label} label={field.label}><MobileFilterSelect value={field.value} onChange={field.onChange} options={field.options} placeholder={ui("common.all")} label={field.label} /></MobileFilterField>)}
     </MobileBrowseControls>;
   const phaseControls = <div className={`mb-4 flex flex-wrap gap-2 ${styles.phaseControls}`} role="group" aria-label={ui("ProjectPhase.label")}>
         {(["", "planung"] as const).map(value => <button key={value} type="button" aria-pressed={phaseValid && (phase ?? "") === value}
@@ -167,7 +169,7 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
       </div>;
 
   return <div className="mobile-bottom-nav-clear">
-    {simpleApp ? <div className={`site-container ${styles.browseHeader}`}>
+    {journal ? browseControls : simpleApp ? <div className={`site-container ${styles.browseHeader}`}>
       {phaseControls}
       <details className={styles.filterDisclosure}>
         <summary><span>{ui("Organizations.search")} · {ui("locations.filterBtn")}{hasFilters && <small>{ui("Ui.text_75e581194056a5")}</small>}</span><ChevronDown size={15} aria-hidden="true" /></summary>

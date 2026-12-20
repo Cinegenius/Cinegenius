@@ -47,6 +47,8 @@ type Props = {
   visibleCount?: number;
   countPending?: boolean;
   locations: Location[];
+  /** An opt-in directory owns the pin and list selection together. */
+  selectionControlled?: boolean;
   activeId: string | null;
   onHover: (id: string | null) => void;
   userLocation: [number, number] | null;
@@ -59,7 +61,7 @@ function viewportReady(active: boolean | undefined, container: HTMLDivElement | 
   return active === undefined || !!active && !!container && container.clientWidth > 0 && container.clientHeight > 0;
 }
 
-export default function LocationMap({ presentation = "directory", pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview }: Props) {
+export default function LocationMap({ presentation = "directory", pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview }: Props) {
   const managesViewport = viewportActive !== undefined;
   const clusterLabel = labels?.cluster;
   const t = useTranslations("locationMap");
@@ -116,6 +118,9 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
   const [selection, setSelection] = useState<{ scope: string; id: string | null; cluster: string[] }>({ scope: selectionKey, id: null, cluster: [] });
   if (selection.scope !== selectionKey) setSelection({ scope: selectionKey, id: null, cluster: [] });
   const hoverRef = useRef(onHover);
+  const controlledActive = useRef(activeId);
+  const markerMembers = useRef(new WeakMap<Leaflet.Marker, string[]>());
+  useEffect(() => { controlledActive.current = activeId; }, [activeId]);
   const boundsChangeRef = useRef(onBoundsChange);
   const locationsRef = useRef(locations);
   const automaticBounds = Boolean(onBoundsChange);
@@ -132,7 +137,8 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
     }
   }, [map, mapUi]);
   useEffect(() => { hoverRef.current = onHover; }, [onHover]);
-  const selected = selection.scope === selectionKey ? locations.find(location => location.id === selection.id) : undefined;
+  const selected = selectionControlled ? locations.find(location => location.id === activeId && hasCoordinates(location))
+    : selection.scope === selectionKey ? locations.find(location => location.id === selection.id) : undefined;
   const clusterLocations = selection.scope === selectionKey ? locations.filter(location => selection.cluster.includes(location.id)) : [];
   const select = (id: string | null, cluster: string[] = []) => {
     setSelection({ scope: selectionKey, id, cluster });
@@ -161,7 +167,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
         if (point && hasCoordinates(point) && inMapBounds(point, next)) return current;
         return {...current, id: null, cluster: []};
       });
-      hoverRef.current(null);
+      if (!selectionControlled) hoverRef.current(null);
     };
     map.on("moveend", updateBounds);
     if (automaticBounds) {
@@ -170,7 +176,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
       updateBounds();
     }
     return () => { map.off("moveend", updateBounds); map.off("zoomend", updateBounds); map.off("resize", updateBounds); };
-  }, [map, automaticBounds, hasMapPoints, viewportActive]);
+  }, [map, automaticBounds, hasMapPoints, viewportActive, selectionControlled]);
 
   useEffect(() => {
     let cancelled = false;
@@ -266,6 +272,8 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
             icon: L.divIcon({ className: "location-map-marker", iconSize: [44, 44], iconAnchor: [22, 22],
               html: `<span class="location-map-marker__dot${clustered ? " location-map-marker__cluster" : ""}"${markerStyle ? ` style="${markerStyle}"` : ""}>${clustered ? total : ""}</span>` }),
           }).addTo(group!);
+          markerMembers.current.set(marker, members.map(member => member.id));
+          if (selectionControlled) marker.getElement()?.classList.toggle("location-map-marker--active", members.some(member => member.id === controlledActive.current));
           marker.on("click", () => {
             if (presentation === "home") {
               // Homepage overview is anonymous. No identity, preview or navigation on click.
@@ -276,6 +284,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
             if (clustered) {
               if (map!.getZoom() >= 18) {
                 setSelection({ scope: locations.map(location => location.id).join(","), id: null, cluster: members.map(member => member.id) });
+                if (selectionControlled) hoverRef.current(null);
               } else {
                 map!.fitBounds(L.latLngBounds(members.map(member => [member.lat, member.lng])), { padding: [50, 50], maxZoom: Math.min(18, map!.getZoom() + 3) });
               }
@@ -283,8 +292,8 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
               setSelection({ scope: locations.map(location => location.id).join(","), id: location.id, cluster: [] }); hoverRef.current(location.id);
             }
           });
-          marker.on("mouseover", () => { if (!clustered) hoverRef.current(location.id); });
-          marker.on("mouseout", () => hoverRef.current(null));
+          marker.on("mouseover", () => { if (!selectionControlled && !clustered) hoverRef.current(location.id); });
+          marker.on("mouseout", () => { if (!selectionControlled) hoverRef.current(null); });
         }
       };
       render(); map!.on("zoomend", render);
@@ -294,7 +303,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
     let cleanupRender = () => {};
     void initializeMarkers();
     return () => { cancelled = true; cleanupRender(); group?.remove(); };
-  }, [map, locations, t, readOnly, automaticBounds, clusterLabel, presentation]);
+  }, [map, locations, t, readOnly, automaticBounds, clusterLabel, presentation, selectionControlled]);
 
   useEffect(() => {
     if (!map || mapRef.current !== map) return;
@@ -303,10 +312,12 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
       if (!("getElement" in layer)) return;
       const marker = layer as Leaflet.Marker;
       const location = locations.find(item => item.id === (selected?.id ?? activeId));
-      const highlighted = location && hasCoordinates(location) && marker.getLatLng?.().equals([location.lat, location.lng]);
+      const highlighted = selectionControlled
+        ? Boolean(location && markerMembers.current.get(marker)?.includes(location.id))
+        : location && hasCoordinates(location) && marker.getLatLng?.().equals([location.lat, location.lng]);
       marker.getElement()?.classList.toggle("location-map-marker--active", Boolean(highlighted));
     });
-  }, [map, activeId, selected, locations]);
+  }, [map, activeId, selected, locations, selectionControlled]);
 
   useEffect(() => {
     const reset = previousAppliedBounds.current !== null && appliedBounds === null;

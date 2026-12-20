@@ -13,7 +13,7 @@ import { useTranslations } from "next-intl";
 import MediaImage from "@/components/MediaImage";
 import DirectoryViewControls, { type DirectoryView } from "@/components/DirectoryViewControls";
 import NewsBrowseControls, { type NewsBrowseControlsProps } from "@/app/news/NewsBrowseControls";
-import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+import { useNativeSimpleApp, useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useViewState } from "@/lib/use-view-state";
 import { hasCoordinates } from "@/lib/location-map";
@@ -54,6 +54,7 @@ export function NativeNewsOrganizationRail({ organizations, href, unavailable = 
 export default function NativeNews({ controls, entries, page, previousHref, nextHref, children, notice, websiteHeader, organizationRail, organizations = [], organizationsHref = "/organizations" }: Props) {
   const native = useNativeAppAppearance();
   const simple = useNativeSimpleApp();
+  const journal = useNativeFilmjournal();
   const ui = useTranslations();
   const [view, setView] = useViewState<DirectoryView>("news.view", "grid");
   const t = useTranslations("Organizations"), news = useTranslations("NativeNews");
@@ -100,14 +101,14 @@ export default function NativeNews({ controls, entries, page, previousHref, next
   return <>
     {!native && websiteHeader}
     {!native && <div className={styles.websiteNotice} data-native-news-website-notice>{notice}</div>}
-    <div className={styles.browseHeader}>
+    <div className={`${styles.browseHeader} ${journal ? styles.filmjournalHeader : ""}`}>
       <NativeNewsSections section="entries" country={controls.region.country} />
       {simple ? <details className={styles.filterDisclosure}>
-        <summary><span>{t("search")} · {ui("locations.filterBtn")}{hasActiveFilters && <small className={styles.activeFilterHint}>{ui("Ui.text_75e581194056a5")}</small>}</span><ChevronDown size={15} aria-hidden="true" /></summary>
+        <summary><span>{journal ? ui("locations.filterBtn") : `${t("search")} · ${ui("locations.filterBtn")}`}{hasActiveFilters && <small className={styles.activeFilterHint}>{ui("Ui.text_75e581194056a5")}</small>}</span><ChevronDown size={15} aria-hidden="true" /></summary>
         <div className={styles.filterBody}>{browseControls}{context}</div>
       </details> : browseControls}
     </div>
-    {native ? <section className={`site-container ${styles.root}`} data-native-news="v1" data-view={view} aria-label={t("newsTitle")}>
+    {native ? <section className={`site-container ${styles.root} ${journal ? styles.filmjournal : ""}`} data-native-news="v1" data-view={view} aria-label={t("newsTitle")}>
       {!simple && context}
 
       {view === "map" && <section className={styles.map} aria-label={t("newsTitle")}>
@@ -119,6 +120,7 @@ export default function NativeNews({ controls, entries, page, previousHref, next
           <p>{mapText("cityNotice")}</p><p>{mapText.rich("source", { provider: text => <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">{text}</a>, license: text => <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">{text}</a> })}</p>
         </details></div>
       </section>}
+      {journal ? children : <>
       {entries.length ? <div className={styles.results} data-news-results>{entries.map(entry => <article key={entry.id}>{row(entry)}</article>)}</div> : <p className={styles.empty}>{t("empty")}</p>}
       <p className={styles.scope}>{news("pageScope", { page, loaded: entries.length, total: controls.count })}</p>
       <nav className={styles.pagination} aria-label={t("newsTitle")}>
@@ -126,6 +128,7 @@ export default function NativeNews({ controls, entries, page, previousHref, next
         {nextHref && <Link href={nextHref}>{t("next")} →</Link>}
       </nav>
       <div className={styles.links}><Link href="/organization-dashboard">{t("manageOrganization")} →</Link></div>
+      </>}
     </section> : children}
   </>;
 }

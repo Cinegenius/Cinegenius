@@ -1,5 +1,7 @@
 "use client";
 
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
+
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useAuth, useSession } from "@clerk/nextjs";
@@ -254,6 +256,7 @@ export default function Genie({ mode = "floating" }: { mode?: "floating" | "tool
   const { isLoaded, session } = useSession();
   const auth = useAuth();
   const nativeAppearance = useNativeAppAppearance();
+  const filmjournal = useNativeFilmjournal();
   const appGuideEnabled = mode === "floating" && nativeAppearance && nativeBootSession({ authLoaded: auth.isLoaded,
     sessionLoaded: isLoaded, signedIn: auth.isSignedIn, userId: auth.userId, sessionId: auth.sessionId, session }) === "member";
   const memoryScope = session?.id ?? null;
@@ -303,5 +306,5 @@ export default function Genie({ mode = "floating" }: { mode?: "floating" | "tool
     <GenieMark className={styles.mark} />
     <div className={styles.toolCopy}><strong>{t("name")}</strong><span>{tools("genieDescription")}</span><span role="status">{isLoaded ? tools("noticeFirst") : t("loading")}</span></div>
   </div>;
-  return !isLoaded || cookieVisible || replacedByTool || teamContainer || workContainer ? null : <AvailableGenie key={`${memoryScope ?? "guest"}:${appGuideEnabled}`} memoryScope={memoryScope} mode={mode} dismissed={dismissed} position={position} onHide={() => setDismissed(true)} onPositionChange={rememberPosition} nativeOwned={nativeOwned} nativeEmbedded={nativeEmbedded} appGuideEnabled={appGuideEnabled} />;
+  return !isLoaded || cookieVisible || replacedByTool || teamContainer || workContainer || (mode === "floating" && filmjournal) ? null : <AvailableGenie key={`${memoryScope ?? "guest"}:${appGuideEnabled}`} memoryScope={memoryScope} mode={mode} dismissed={dismissed} position={position} onHide={() => setDismissed(true)} onPositionChange={rememberPosition} nativeOwned={nativeOwned} nativeEmbedded={nativeEmbedded} appGuideEnabled={appGuideEnabled} />;
 }

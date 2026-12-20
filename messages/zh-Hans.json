@@ -16825,5 +16825,13 @@
     "fourAreas": "四个分类，一次搜索。",
     "networkIntro": "工作、组织与进修。",
     "favoritesHint": "收藏夹在页面顶部。"
+  },
+  "Filmjournal": {
+    "home": "首页",
+    "account": "账户",
+    "favorites": "收藏",
+    "smartTitle": "你需要什么？",
+    "smartExample": "柏林的摄影和录音人员",
+    "manageContent": "管理内容"
   }
 }

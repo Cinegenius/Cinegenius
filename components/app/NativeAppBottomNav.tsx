@@ -8,6 +8,7 @@ import { Clapperboard, Images, LayoutGrid, Newspaper, Sparkles, Users } from "lu
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { NATIVE_APP_NAV_ITEMS, NATIVE_SIMPLE_NAV_ITEMS, nativeAppActiveArea, type NativeAppArea } from "@/lib/native-app-navigation";
 import styles from "./NativeAppBottomNav.module.css";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import GenieMark from "@/components/GenieMark";
 import { installNativeCommunityNavigation, type NativeCommunityArea } from "@/lib/native-community-navigation";
 import { nativeSharedShellActive, nativeSharedShellServerSnapshot, requestNativeWorkspaceArea, subscribeNativeSharedShell } from "@/lib/native-workspace-shared-shell";
@@ -33,6 +34,7 @@ export default function NativeAppBottomNav({ pathname, label, labels, simple = f
   labels: Record<Exclude<NativeAppArea, "network">, string> & { network?: string };
   simple?: boolean;
 }) {
+  const filmjournal = useNativeFilmjournal();
   const sharedShell = useSyncExternalStore(subscribeNativeSharedShell, nativeSharedShellActive, nativeSharedShellServerSnapshot);
   const items = simple ? NATIVE_SIMPLE_NAV_ITEMS : NATIVE_APP_NAV_ITEMS;
   const active = !simple && sharedShell ? "workspace" : nativeAppActiveArea(pathname, simple);
@@ -216,7 +218,7 @@ export default function NativeAppBottomNav({ pathname, label, labels, simple = f
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <nav ref={nav} dir={simple ? "ltr" : undefined} data-native-app-bottom-nav="v1" data-native-shared-shell-router="v1" aria-label={label} className={`${styles.navigation} ${simple ? styles.simple : ""}`}
+  return <nav ref={nav} dir={simple ? "ltr" : undefined} data-native-app-bottom-nav="v1" data-native-shared-shell-router="v1" aria-label={label} className={`${styles.navigation} ${simple ? styles.simple : ""} ${filmjournal ? styles.filmjournal : ""}`}
     data-native-nav-active={activeIndex >= 0} style={{ "--native-nav-index": base } as CSSProperties}
     onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp}
     onPointerCancel={() => { suppressClick.current = navigationTime() + 400; cancel(); }}

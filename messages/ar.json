@@ -16819,5 +16819,13 @@
     "fourAreas": "أربعة أقسام. بحث واحد.",
     "networkIntro": "وظائف ومنظمات وتعلّم.",
     "favoritesHint": "تجد المفضلة في الأعلى."
+  },
+  "Filmjournal": {
+    "home": "الرئيسية",
+    "account": "الحساب",
+    "favorites": "المفضلة",
+    "smartTitle": "ما الذي تحتاجه؟",
+    "smartExample": "التصوير والصوت في برلين",
+    "manageContent": "إدارة المحتوى"
   }
 }

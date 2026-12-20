@@ -5,7 +5,7 @@ import { useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { selectHomeDiscoveryPhotos } from "@/lib/home-discovery";
 import { useViewState } from "@/lib/use-view-state";
-import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+import { useNativeSimpleApp, useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import { HomePhotoDiscovery, type DiscoverPhoto } from "@/components/HomePhotoDiscovery";
 import ResilientPublicImage from "@/components/ResilientPublicImage";
 import { communityPreviewUrl } from "@/lib/community-preview";
@@ -19,6 +19,7 @@ export default function NativeHomePhotos({ photos }: { photos: DiscoverPhoto[] }
 }
 
 function Community({ photos }: { photos: DiscoverPhoto[] }) {
+  const journal = useNativeFilmjournal();
   const t = useTranslations("NativeSimpleDiscovery"), gallery = useTranslations("MediaGallery"), ui = useTranslations();
   const rail = useRef<HTMLDivElement>(null);
   // Existing history/account boundary stores only a coordinate, never media.
@@ -30,6 +31,18 @@ function Community({ photos }: { photos: DiscoverPhoto[] }) {
     markPhotoNavigation();
     setOffset(rail.current?.scrollLeft ?? 0);
   }
+  const featured = photos[0];
+  if (journal && featured) return <section className={styles.community} aria-label={t("communityTitle")}>
+    <figure className={styles.communityFeature}>
+      <Link href={photoHref(featured.profileId, featured.imageUrl)} prefetch={false} onClick={remember} className={styles.photo}>
+        <ResilientPublicImage src={communityPreviewUrl(featured.imageUrl)} alt={featured.caption || ui("Ui.text_504589ed9cc129", { value1: featured.author })}
+          imageClassName={featured.fit === "contain" ? styles.containImage : styles.photoImage} />
+      </Link>
+      <figcaption><p>{t("communityTitle")}</p>{featured.caption && <h2>{featured.caption}</h2>}<span>{featured.author}</span>
+        <Link href={photoHref(featured.profileId, featured.imageUrl)} prefetch={false} onClick={remember} className={styles.openPhoto}>{gallery("enlargeOne")}</Link>
+      </figcaption>
+    </figure>
+  </section>;
   return <section className={styles.community} aria-labelledby="native-home-community-title">
     <div className={styles.sectionTitle}><h2 id="native-home-community-title">{t("communityTitle")}</h2><Link href="/photo" prefetch={false} onClick={remember}>{gallery("gallery")}</Link></div>
     {photos.length ? <div ref={rail} className={styles.photoRail} role="region" aria-label={t("communityTitle")} tabIndex={0}>

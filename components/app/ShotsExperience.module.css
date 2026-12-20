@@ -1,5 +1,16 @@
 .root { --shot-bg:var(--cg-app-bg,#101115); --shot-surface:var(--cg-app-surface,#1b1d23); --shot-raised:var(--cg-app-surface-raised,#24262d); --shot-ink:var(--cg-app-ink,#f4f4f6); --shot-muted:var(--cg-app-muted,#b8b9be); --shot-accent:var(--cg-app-accent,#c2f135); --shot-accent-ink:var(--cg-app-accent-ink,#12160a); --shot-border:var(--cg-app-border,#ffffff21); min-width:0; max-width:680px; margin:0 auto; padding:12px 18px 20px; color:var(--shot-ink); }
 .root * { box-sizing:border-box; }
+.root.filmjournal { padding:10px 22px 24px; --shot-bg:#0d2530; }
+.filmjournal .title,.filmjournal .subtitle { position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip-path:inset(50%); }
+.filmjournal .toolbar { margin-bottom:18px; }
+.filmjournal .audiences { flex:1; max-width:100%; border:0; border-radius:0; padding:0; gap:10px; background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; }
+.filmjournal .audiences button { flex:1; min-height:44px; border-radius:12px; font-size:13px; font-weight:700; }
+.filmjournal .audiences button[aria-pressed=true] { background:var(--shot-surface) !important; border:1px solid var(--shot-border); }
+.filmjournal .audienceGlass { display:none !important; }
+.filmjournal .grid { column-gap:10px; }
+.filmjournal .tile { border-radius:12px; margin-bottom:10px; }
+.filmjournal .note { font-size:12px; margin-block:18px; }
+@media(max-width:359px) { .root.filmjournal { padding-inline:16px; } }
 .root button,.root input { font:inherit; }
 .root button,.root a { touch-action:manipulation; }
 .root button { min-height:44px; min-width:44px; color:inherit; cursor:pointer; }
@@ -112,3 +123,8 @@
 
 :global(html [data-native-simple-look="v1"]) .root { display:flex; flex-direction:column; }
 :global(html [data-native-simple-look="v1"]) .root > .note { order:1; }
+
+:global(html [data-native-filmjournal-look="v1"]) .filmjournal .audiences button { background:transparent !important; border:1px solid transparent; }
+:global(html [data-native-filmjournal-look="v1"]) .filmjournal .audiences button[aria-pressed=true] { background:var(--shot-surface) !important; border-color:var(--shot-border); }
+:global(html [data-native-filmjournal-look="v1"]) .filmjournal .toolbar { margin-bottom:18px; }
+:global(html [data-native-filmjournal-look="v1"]) .filmjournal .grid { margin-top:0; }

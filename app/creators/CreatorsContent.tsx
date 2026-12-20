@@ -1,4 +1,6 @@
 "use client";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
+import NativeDirectoryMapEntry, { useNativeDirectorySelection } from "@/components/app/NativeDirectorySelection";
 import { directoryLocationItems } from "@/lib/directory-location-items";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
@@ -11,6 +13,7 @@ import { type CrewNear } from "@/lib/genie-search";
 import { useCreatorMixEpoch } from "@/lib/use-creator-mix-epoch";
 
 
+import directoryStyles from "@/components/DirectoryResults.module.css";
 import DirectoryMap from "@/components/DirectoryMap";
 import DirectoryViewControls,{ type DirectoryView } from "@/components/DirectoryViewControls";
 import FloatingMapToggle from "@/components/FloatingMapToggle";
@@ -133,6 +136,7 @@ function CreatorsInner({
   initialFilters: CrewInitialFilters;
 }) {
   const nativeAppearance = useNativeAppAppearance();
+  const filmjournal = useNativeFilmjournal();
   const mixEpoch = useCreatorMixEpoch(initialMixEpoch);
   const taxonomyText = useTranslations("Taxonomy");
 
@@ -430,6 +434,7 @@ function CreatorsInner({
     href: creator.id.startsWith("listing_") ? `/creators/${encodeURIComponent(creator.id.slice(8))}` : `/profile/${encodeURIComponent(creator.id)}`,
     image: creator.image, verified: creator.verified, focalPoint: creator.focal_point, lat: creator.lat, lng: creator.lng,
   }, creator, locale, acceptsMapPlace)), [matching, uiText, locale, acceptsMapPlace]);
+  const selection = useNativeDirectorySelection("crew", mapItems, map.bounds);
   const resultKey = JSON.stringify([filterKey, viewMode === "map" ? map.bounds : null]);
   const visibleCount = pagination.filterKey === resultKey ? pagination.visibleCount : PAGE_SIZE;
   const setVisibleCount = (next: number | ((value: number) => number)) =>
@@ -512,11 +517,11 @@ function CreatorsInner({
   ];
 
   return (
-    <div className="min-h-screen mobile-bottom-nav-clear">
+    <div className={`min-h-screen mobile-bottom-nav-clear${filmjournal ? ` ${directoryStyles.filmjournal}` : ""}`} data-filmjournal-directory={filmjournal || undefined}>
       {near && <p className="site-container text-xs text-text-muted py-2">{uiText("Genie.radiusHint")}</p>}
-      <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setViewMode(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
+      {!filmjournal && <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setViewMode(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />}
 
-      <MobileBrowseControls primaryFilters={category => <CityPlaceFilter surface="directory" areas={["crew"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} label={cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "")} onChange={value => {changePlaceFilters(value);setCityText("");setNear(null);}} radiusKm={near?.radius ?? null} onRadiusChange={(km,city) => {setNear(km && city?.center ? {id:city.id,name:city.name,...city.center,radius:km} : null);if(city)setCityFilter(km ? "" : city.id);}}>{category}</CityPlaceFilter>}
+      <MobileBrowseControls nativePlaceLabel={[cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "") || countryFilter, near ? uiText("locations.inRadius", {radius:near.radius}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["crew"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} label={cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "")} onChange={value => {changePlaceFilters(value);setCityText("");setNear(null);}} radiusKm={near?.radius ?? null} onRadiusChange={(km,city) => {setNear(km && city?.center ? {id:city.id,name:city.name,...city.center,radius:km} : null);if(city)setCityFilter(km ? "" : city.id);}}>{category}</CityPlaceFilter>}
         nativeCategory={{label:uiText("BrowseFilters.crew"),value:isProviderFilter(sidebarDept)?"":sidebarDept??"",options:activeDepts.map(dept => ({value:dept.id,label:getDeptLabel(dept,locale,animals,taxonomyText)})),onChange:value => {setSelectedRoles(new Set());chooseSidebarDept(value||null);}}} nativePlaceFilters={<NativeBrowsePlaceFilters area="crew" rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} onChange={value => {changePlaceFilters(value);setNear(null);}} radius={near ? {...near,city:near.id,km:near.radius} : null} onRadiusChange={value => {setNear(value ? {id:value.city,name:cityLabel(value.city),lat:value.lat,lng:value.lng,radius:value.km} : null); if(value)setCityFilter("");else if(near?.id)setCityFilter(near.id);}} />} nativeFilterArea="crew" placeFilters={<PlaceFilters rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={changePlaceFilters} />} nativeCategoryKind="departments"
         query={query}
         onQueryChange={setQuery}
@@ -625,7 +630,7 @@ function CreatorsInner({
             {/* Count */}
 
 
-            {!directoryPending && viewMode === "map" && <DirectoryMap kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={directoryPending ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
+            {!directoryPending && viewMode === "map" && <DirectoryMap selection={filmjournal ? {...selection, select: id => {selection.select(id); const entity = mapItems.find(item => item.id === id)?.entityId; const index = filtered.findIndex(item => item.id === entity); if (index >= visibleCount) setVisibleCount(index + 1);}} : undefined} kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={directoryPending ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
 
             {/* Empty */}
             {!directoryPending && filteredCrew.length === 0 && (
@@ -645,12 +650,12 @@ function CreatorsInner({
               <>
               {/* List: compact directory table */}
               {(viewMode === "list" || viewMode === "map") && (
-                <div className="border border-border rounded-xl overflow-hidden bg-bg-secondary divide-y divide-border/50">
+                <div className={`border border-border rounded-xl overflow-hidden bg-bg-secondary divide-y divide-border/50${filmjournal ? " filmjournal-crew-list" : ""}`}>
                   {crewVisible.map((c) => {
                     const displayPositions = getDisplayPositions(c).map(label => taxonomyLabel(label, uiText, c.occupationForm));
                     const href = c.id.startsWith("listing_") ? `/creators/${c.id.replace("listing_", "")}` : `/profile/${c.id}`;
                     return (
-                      <Link key={c.id} href={href} suppressHydrationWarning
+                      <NativeDirectoryMapEntry key={c.id} id={c.id} title={c.name} selection={selection} map={viewMode === "map"}><Link href={href} suppressHydrationWarning
                         data-native-crew-directory-card={nativeAppearance ? "row" : undefined}
                         style={nativeAppearance ? nativeCrewPhotoVariables(c.focal_point) : undefined}
                         className="group flex items-center gap-3 px-4 py-2.5 hover:bg-bg-elevated transition-colors">
@@ -664,9 +669,10 @@ function CreatorsInner({
                             {c.available && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={tc("available")} />}
                           </div>
                           <p data-native-crew-directory-role={nativeAppearance || undefined} className="text-[11px] text-text-muted truncate">{[displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · "), c.careerStage && c.careerStage !== "none" ? uiText(`CareerStage.${c.careerStage}`) : ""].filter(Boolean).join(" · ")}</p>
+                          {filmjournal && c.location && <p className="filmjournal-crew-city">{c.location.split(",")[0]}</p>}
                         </div>
                         {/* City */}
-                        {c.location && (
+                        {!filmjournal && c.location && (
                           <p data-native-crew-directory-place={nativeAppearance || undefined} className="hidden sm:flex items-center gap-1 text-xs text-text-muted shrink-0 w-32 truncate">
                             <MapPin size={10} className="shrink-0" />{c.location.split(",")[0]}
                           </p>
@@ -678,7 +684,7 @@ function CreatorsInner({
                             : <span className="text-text-muted/30">–</span>
                           }
                         </p>
-                      </Link>
+                      </Link></NativeDirectoryMapEntry>
                     );
                   })}
                 </div>

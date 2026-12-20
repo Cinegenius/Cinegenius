@@ -1,7 +1,9 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import styles from "./UnifiedSearchResults.module.css";
 import NativeSimpleSmart from "@/components/app/NativeSimpleSmart";
-import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+import { useNativeSimpleApp, useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import NativeSmartLanding from "@/components/app/NativeSmartLanding";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useAuth } from "@clerk/nextjs";
@@ -21,13 +23,20 @@ import SmartSearchClarification from "@/components/SmartSearchClarification";
 import SmartSearchWishes from "@/components/SmartSearchWishes";
 import { searchQueryTitle } from "@/lib/unified-search-areas";
 
+function FilmjournalSearchLoading() {
+  const common = useTranslations("common");
+  return <p role="status" className="site-container py-4">{common("loading")}</p>;
+}
+const NativeFilmjournalAreaChoice = dynamic(() => import("@/components/app/NativeFilmjournalAreaChoice"), { loading: FilmjournalSearchLoading });
+
 const SEARCH_ERROR = { invalid: "invalid", unavailable: "unavailable", unauthorized: "unauthorized" } as const;
 type Clarification = { question: string; scope: string; retry: number } | null;
 
 /** Only native result views retain controls on the existing account-owned entry. */
 function NativeControlledSearchExplorer(props: { plan: SearchPlan; initialGroups: SearchGroup[]; initialMapGroups?: SearchGroup[]; onUnavailable: () => void }) {
   const [controls, setControls] = useViewState<SmartSearchControls>("smart.controls", { scope: "", filters: emptyDiscoveryFilters(), mapOpen: true, limits: {} });
-  return <SmartSearchExplorer {...props} stored={controls} setStored={setControls} />;
+  const filmjournal = useNativeFilmjournal();
+  return <SmartSearchExplorer {...props} filmjournal={filmjournal} stored={controls} setStored={setControls} />;
 }
 
 export default function UnifiedSearchResults() {
@@ -36,6 +45,7 @@ export default function UnifiedSearchResults() {
   const { userId, isLoaded } = useAuth();
   const nativeAppearance = useNativeAppAppearance();
   const simpleApp = useNativeSimpleApp();
+  const filmjournal = useNativeFilmjournal();
   const entryParams = useSearchParams();
   const accountScope = userId ?? "guest";
   const [deniedScope, setDeniedScope] = useState<string | null>(null);
@@ -54,10 +64,16 @@ export default function UnifiedSearchResults() {
       {isLoaded && <button type="button" className="min-h-11 text-gold" onClick={() => setDeniedScope(null)}>{t("retry")}</button>}
     </div></main>;
   }
+  if (filmjournal && !entryParams.has("plan") && !entryParams.has("context") && entryParams.get("q")?.trim()) {
+    return <NativeFilmjournalAreaChoice key={`${accountScope}:${entryParams.get("q")}`} requestText={entryParams.get("q")!}>
+      <AccessibleUnifiedSearchResults key={accountScope} onUnavailable={denyAccess} />
+    </NativeFilmjournalAreaChoice>;
+  }
   return <AccessibleUnifiedSearchResults key={accountScope} onUnavailable={denyAccess} />;
 }
 
 function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () => void }) {
+  const filmjournal = useNativeFilmjournal();
   const nativeAppearance = useNativeAppAppearance();
   const t = useTranslations("UnifiedSearch");
   const genie = useTranslations("Genie");
@@ -155,7 +171,7 @@ function AccessibleUnifiedSearchResults({ onUnavailable }: { onUnavailable: () =
 
   const errorText = error === "unauthorized" ? t("signInRequired") : error === "rate_limited" ? genie("errorRateLimited") : error === "invalid" || error === "search_unresolved" ? genie("errorSearch") : t("error");
   const returnTo = `/search?${new URLSearchParams(plan && encodedPlan ? { plan: encodedPlan } : { smart: "1", q: input })}`;
-  return <DirectoryPage area="crew"><main className="smart-search-page min-h-screen pt-16 pb-28 xl:pb-12">
+  return <DirectoryPage area="crew"><main className={`smart-search-page min-h-screen pt-16 pb-28 xl:pb-12${filmjournal ? ` ${styles.page}` : ""}`} data-filmjournal-search={filmjournal || undefined}>
     <div>
       <div className="site-container py-4 sm:py-5">
         <div className="flex items-center justify-between gap-3"><h1 className="font-serif text-3xl text-text-primary sm:text-4xl">{t("tab")}</h1>

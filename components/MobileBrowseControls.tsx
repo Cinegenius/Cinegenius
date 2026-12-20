@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowUpDown,Briefcase,Building2,Clapperboard,Home,MapPin,Search,SlidersHorizontal,Tag,UsersRound,X } from "lucide-react";
+import { ArrowUpDown,ChevronDown,Briefcase,Building2,Clapperboard,Home,MapPin,Search,SlidersHorizontal,Tag,UsersRound,X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Fragment,cloneElement,isValidElement,useEffect,useRef,useState,type ReactNode } from "react";
 import BrowseSelect from "@/components/BrowseSelect";
 import BrowseResultCount from "@/components/BrowseResultCount";
 import NativeBrowseToolbar, { NativeBrowseQuickFilter, type NativeBrowseQuickFilterKind } from "@/components/app/NativeBrowseToolbar";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useSwipeDismiss } from "@/lib/use-swipe-dismiss";
 import { normalizeOccupation } from "@/lib/gripTaxonomy";
@@ -38,6 +39,9 @@ type MobileBrowseControlsProps = {
   /** Same real place fields in a separate dropdown in native appearance. */
   placeFilters?: ReactNode;
   nativePlaceFilters?: ReactNode;
+  nativePlaceLabel?: string;
+  /** Optional existing primary control, e.g. production phase, in Native43. */
+  nativePrimaryControl?: ReactNode;
   /** Visible place/category controls on the website; native keeps its existing toolbar. */
   primaryFilters?: (category: ReactNode) => ReactNode;
   nativeAdditionalFilters?: ReactNode;
@@ -59,10 +63,11 @@ type MobileBrowseControlsProps = {
 export default function MobileBrowseControls({
   query, onQueryChange, searchPlaceholder, sortValue, sortOptions, onSortChange,
   categoryLabel, allCategoryLabel, categories, categoryValue, onCategoryChange, categoryPlacement = "filters",
-  resultSummary, resultCount, resultActions, viewControls, nativeViewControls, nativeQuickFilters, nativeCategoryKind = "category", placeFilters, nativePlaceFilters, primaryFilters, nativeAdditionalFilters, nativeFilterArea, nativeCategory, nativeCategoryPanel, nativeMoreCategory, filterCount, chips = [], onReset, resetLabel, showResultsLabel, preference, onSearch, children,
+  resultSummary, resultCount, resultActions, viewControls, nativeViewControls, nativeQuickFilters, nativeCategoryKind = "category", placeFilters, nativePlaceFilters, nativePlaceLabel, nativePrimaryControl, primaryFilters, nativeAdditionalFilters, nativeFilterArea, nativeCategory, nativeCategoryPanel, nativeMoreCategory, filterCount, chips = [], onReset, resetLabel, showResultsLabel, preference, onSearch, children,
 }: MobileBrowseControlsProps) {
   const uiText = useTranslations();
   const nativeAppearance = useNativeAppAppearance();
+  const filmjournal = useNativeFilmjournal() && !!nativeFilterArea && ["crew", "locations", "marketplace", "companies", "projects"].includes(nativeFilterArea);
 
   const [open, setOpen] = useState(false);
   const [placeResetEpoch,setPlaceResetEpoch]=useState(0);
@@ -129,8 +134,18 @@ export default function MobileBrowseControls({
     };
   }, [open, nativeAppearance]);
 
+  const searchField = (
+    <label className={`mobile-browse-search${nativeAppearance ? " native-browse-search" : ""}`}>
+          <Search size={18} aria-hidden="true" />
+          <span className="sr-only">{searchPlaceholder}</span>
+          <input type="search" value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder={nativeAppearance && !filmjournal ? uiText("UnifiedSearch.placeholder") : searchPlaceholder} onKeyDown={event => { if (event.key === "Enter" && onSearch) { event.preventDefault(); onSearch(); } }} />
+          {onSearch && <button data-search-submit type="button" aria-label={uiText("Organizations.search")} onClick={onSearch}><Search size={18} /></button>}
+          {query && <button type="button" aria-label={uiText("locations.landingClear")} onClick={() => onQueryChange("")}><X size={17} /></button>}
+        </label>
+  );
+
   return (
-    <section className={`mobile-browse-controls${primaryFilters && !nativeAppearance ? " mobile-browse-controls--primary" : ""}`} aria-label={uiText("Ui.text_18e437adcea246")}>
+    <section data-filmjournal-controls={filmjournal || undefined} className={`mobile-browse-controls${primaryFilters && !nativeAppearance ? " mobile-browse-controls--primary" : ""}`} aria-label={uiText("Ui.text_18e437adcea246")}>
       <div className="site-container mobile-browse-controls__inner">
         {!nativeAppearance && primaryFilters && <div className="mobile-browse-primary">
           <Fragment key={placeResetEpoch}>{primaryFilters(<MobileFilterField label={categoryLabel}>
@@ -138,13 +153,7 @@ export default function MobileBrowseControls({
           </MobileFilterField>)}</Fragment>
         </div>}
 
-        <label className={`mobile-browse-search${nativeAppearance ? " native-browse-search" : ""}`}>
-          <Search size={18} aria-hidden="true" />
-          <span className="sr-only">{searchPlaceholder}</span>
-          <input type="search" value={query} onChange={(event) => onQueryChange(event.target.value)} placeholder={nativeAppearance ? uiText("UnifiedSearch.placeholder") : searchPlaceholder} onKeyDown={event => { if (event.key === "Enter" && onSearch) { event.preventDefault(); onSearch(); } }} />
-          {onSearch && <button data-search-submit type="button" aria-label={uiText("Organizations.search")} onClick={onSearch}><Search size={18} /></button>}
-          {query && <button type="button" aria-label={uiText("locations.landingClear")} onClick={() => onQueryChange("")}><X size={17} /></button>}
-        </label>
+        {!filmjournal && searchField}
 
 
         {!nativeAppearance && <div className="mobile-browse-controls__row">
@@ -160,16 +169,16 @@ export default function MobileBrowseControls({
         </label>}
 
         <div className="mobile-browse-summary">
-          {nativeAppearance ? <NativeBrowseToolbar count={resultCount} countLabel={resultSummary} viewControls={nativeViewControls ?? viewControls}
+          {nativeAppearance ? <NativeBrowseToolbar search={filmjournal ? searchField : undefined} count={resultCount} countLabel={resultSummary} viewControls={nativeViewControls ?? viewControls}
             keepTwoFilters={!!nativeFilterArea}
             filters={nativeFilterArea ? [
-              <NativeFilterTrigger key="place" triggerRef={placeTrigger} label={uiText("BrowseFilters.place")} icon={<MapPin aria-hidden="true" />} open={nativePanel === "place"} onClick={() => setNativePanel("place")} />,
+              filmjournal ? nativePrimaryControl ?? <button key="place" ref={placeTrigger} type="button" className="filmjournal-place-trigger" aria-label={[uiText("BrowseFilters.place"), nativePlaceLabel].filter(Boolean).join(": ")} aria-haspopup="dialog" aria-expanded={nativePanel === "place"} onClick={() => setNativePanel("place")}><MapPin size={18} aria-hidden="true" /><span>{nativePlaceLabel || uiText("BrowseFilters.place")}</span><ChevronDown size={14} aria-hidden="true" /></button> : <NativeFilterTrigger key="place" triggerRef={placeTrigger} label={uiText("BrowseFilters.place")} icon={<MapPin aria-hidden="true" />} open={nativePanel === "place"} onClick={() => setNativePanel("place")} />,
               <NativeFilterTrigger key="category" triggerRef={categoryTrigger} label={nativeTitle} icon={<CategoryIcon aria-hidden="true" />} active={!!nativeCategoryValue} open={nativePanel === "category"} onClick={() => setNativePanel("category")} />,
             ] : nativeQuickFilters ?? [
               ...(categories.length || categoryValue ? [<NativeBrowseQuickFilter key="category" kind={nativeCategoryKind} label={categoryLabel} value={categoryValue} onChange={onCategoryChange} options={[{value:"",label:allCategoryLabel},...categories]} />] : []),
               <NativeBrowseQuickFilter key="sort" kind="sort" label={uiText("creators.sort")} value={sortValue} options={sortOptions} onChange={onSortChange} icon={<ArrowUpDown size={18} />} />,
             ]}
-            moreAction={<button ref={filterTrigger} type="button" onClick={() => nativeFilterArea ? setNativePanel("more") : setOpen(true)} aria-label={uiText("locations.filterBtn")} aria-haspopup="dialog" aria-expanded={nativePanel === "more" || open}><SlidersHorizontal size={17} aria-hidden="true" />{filterCount > 0 && <span className="native-browse-filter-dot" aria-hidden="true" />}</button>} />
+            moreAction={<button ref={filterTrigger} type="button" onClick={() => nativeFilterArea ? setNativePanel("more") : setOpen(true)} aria-label={uiText("locations.filterBtn")} aria-haspopup="dialog" aria-expanded={nativePanel === "more" || open}><SlidersHorizontal size={17} aria-hidden="true" />{filmjournal && <span>{uiText("locations.filterBtn")}</span>}{filterCount > 0 && <span className="native-browse-filter-dot" aria-hidden="true" />}</button>} />
             : viewControls ? <div className="mobile-browse-summary-row">{resultActions ? <div className="mobile-browse-summary-with-actions"><BrowseResultCount count={resultCount} label={resultSummary} /><div className="mobile-browse-result-actions">{resultActions}</div></div> : <BrowseResultCount count={resultCount} label={resultSummary} />}{viewControls}</div> : <BrowseResultCount count={resultCount} label={resultSummary} />}
           {chips.length > 0 && (
             <div className="mobile-browse-chips" aria-label={uiText("Ui.text_75e581194056a5")}>
@@ -205,6 +214,8 @@ export default function MobileBrowseControls({
         {nativePanel === "place" ? <Fragment key={placeResetEpoch}>{nativePlaceFilters ?? placeFilters}</Fragment> : nativePanel === "category" ? nativeCategoryPanel ?? <NativeFilterChoices label={nativeTitle}
           selected={[nativeCategoryValue]} options={[{ value: "", label: allCategoryLabel }, ...nativeCategoryOptions]}
           onChange={value => nativeCategoryChange(value === nativeCategoryValue ? "" : value)} /> : <div className="space-y-3">
+          {filmjournal && nativePrimaryControl && <Fragment key={placeResetEpoch}>{nativePlaceFilters ?? placeFilters}</Fragment>}
+          {filmjournal && <div><h3 className="mb-2 text-sm font-semibold">{nativeTitle}</h3>{nativeCategoryPanel ?? <NativeFilterChoices label={nativeTitle} selected={[nativeCategoryValue]} options={[{value:"",label:allCategoryLabel},...nativeCategoryOptions]} onChange={value => nativeCategoryChange(value === nativeCategoryValue ? "" : value)} />}</div>}
           {sortOptions.length > 1 && <MobileFilterField label={uiText("creators.sort")}><MobileFilterSelect label={uiText("creators.sort")} value={sortValue} options={sortOptions} onChange={onSortChange} placeholder={uiText("creators.sort")} /></MobileFilterField>}
           {nativeMoreCategory && <MobileFilterField label={categoryLabel}><MobileFilterSelect label={categoryLabel} value={categoryValue} options={categories} onChange={onCategoryChange} placeholder={allCategoryLabel} /></MobileFilterField>}
           {preference}{resultActions}{nativeAdditionalFilters ?? children}

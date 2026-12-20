@@ -16825,5 +16825,13 @@
     "fourAreas": "4つのカテゴリーを1つの検索で。",
     "networkIntro": "仕事、団体、学び。",
     "favoritesHint": "お気に入りは画面上部にあります。"
+  },
+  "Filmjournal": {
+    "home": "ホーム",
+    "account": "アカウント",
+    "favorites": "お気に入り",
+    "smartTitle": "何をお探しですか？",
+    "smartExample": "ベルリンでカメラと録音スタッフ",
+    "manageContent": "コンテンツを管理"
   }
 }

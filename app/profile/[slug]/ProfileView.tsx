@@ -270,7 +270,7 @@ function BlockReportBar({ targetId, initialYouBlocked }: { targetId: string; ini
       </button>
 
       {reportOpen && (
-        <FloatingPanel anchorRef={menuTriggerRef} onClose={() => setReportOpen(false)} className="bg-[#1e2028] border border-white/10 rounded-xl shadow-2xl py-1">
+        <FloatingPanel anchorRef={menuTriggerRef} onClose={() => setReportOpen(false)} className="filmjournal-profile-menu bg-[#1e2028] border border-white/10 rounded-xl shadow-2xl py-1">
           <button
             onClick={() => { toggleBlock(); setReportOpen(false); }}
             disabled={blockLoading || !user?.id}

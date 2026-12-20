@@ -85,3 +85,10 @@
   & .headlines .column + .column { margin-top:12px; }
  }
 }
+
+:global(html [data-native-filmjournal-look="v1"]) .panel { padding:0; background:transparent; color:var(--cg-app-ink); }
+:global(html [data-native-filmjournal-look="v1"]) :is(.allNews,.publish) { border-radius:12px; color:var(--cg-app-ink); border-color:var(--cg-app-border); background:var(--cg-app-surface); }
+:global(html [data-native-filmjournal-look="v1"]) .filters { border-color:var(--cg-app-border); margin-bottom:16px; }
+:global(html [data-native-filmjournal-look="v1"]) .front { display:block; }
+:global(html [data-native-filmjournal-look="v1"]) .headlines { border:0; padding:0; margin-top:20px; }
+:global(html [data-native-filmjournal-look="v1"]) .rubric { color:var(--cg-app-accent); font-size:12px; }

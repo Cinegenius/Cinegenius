@@ -16825,5 +16825,13 @@
     "fourAreas": "Vier onderdelen. Eén zoekopdracht.",
     "networkIntro": "Vacatures, organisaties en opleidingen.",
     "favoritesHint": "Je vindt je favorieten bovenaan."
+  },
+  "Filmjournal": {
+    "home": "Start",
+    "account": "Account",
+    "favorites": "Favorieten",
+    "smartTitle": "Wat heb je nodig?",
+    "smartExample": "Camera en geluid in Berlijn",
+    "manageContent": "Inhoud beheren"
   }
 }

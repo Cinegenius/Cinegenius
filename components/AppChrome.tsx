@@ -12,11 +12,12 @@ import { ServerAdminContext } from "@/lib/server-admin-context";
 import { SiteNavigationProvider } from "@/contexts/SiteNavigationContext";
 import SiteNavigationMenu from "@/components/SiteNavigationMenu";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
-import { useNativeSimpleAppDecision } from "@/lib/use-native-simple-app";
+import { useNativeSimpleAppDecision, useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import NativeWorkUnavailable from "@/components/app/NativeWorkUnavailable";
 import { useNativeAppContentRegion } from "@/lib/use-native-app-content-region";
 import { useNativeAppBootReadiness } from "@/lib/use-native-app-boot-readiness";
 import styles from "@/components/app/NativeAppSurface.module.css";
+import filmjournal from "@/components/app/NativeFilmjournal.module.css";
 import look from "@/components/app/NativeSimpleLook.module.css";
 import {nativeWorkTeamContainerAvailable,nativeWorkTeamContainerServer,nativeWorkTeamContainerSubscribe} from "@/lib/native-work-team-container";
 
@@ -26,6 +27,7 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
   const pathname = usePathname();
   const nativeAppearance = useNativeAppAppearance();
   const simpleApp = useNativeSimpleAppDecision();
+  const journal = useNativeFilmjournal();
   const workRoute = pathname === "/work" || pathname.startsWith("/work/") || pathname === "/app/workspace" || pathname.startsWith("/app/workspace/");
   const workPending = workRoute && simpleApp === null;
   const workPaused = workRoute && simpleApp === true;
@@ -58,14 +60,14 @@ export default function AppChrome({ children, initialIsSignedIn, initialAdminUse
   if(teamContainer)return <ServerAdminContext.Provider value={initialAdminUserId}><SiteNavigationProvider><NavigationRestoration/><main data-native-work-team-container="v1" className="flex h-dvh max-h-dvh min-h-0 min-w-0 flex-col overflow-hidden bg-transparent text-text-primary">{children}</main></SiteNavigationProvider></ServerAdminContext.Provider>;
 
   if (guidedSetup) {
-    return <main data-native-onboarding-surface="v1" className="flex-1">{children}</main>;
+    return <main data-native-onboarding-surface="v1" className={`flex-1 ${journal ? filmjournal.surface : ""}`}>{children}</main>;
   }
 
   return <ServerAdminContext.Provider value={initialAdminUserId}>
     <SiteNavigationProvider>
     <NavigationRestoration />
     <Navbar initialIsSignedIn={initialIsSignedIn} initialAdminUserId={initialAdminUserId} initialWorkspaceUserId={initialWorkspaceUserId} />
-    <main ref={content} data-browser-workspace={!nativeAppearance && browserWorkspace ? "v1" : undefined} data-native-app-surface={nativeAppearance ? "v1" : undefined} data-native-simple-look={nativeAppearance && simpleApp === true ? "v1" : undefined} data-native-simple-area={nativeAppearance && simpleApp === true ? pathname.split("/")[1] || "home" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""} ${nativeAppearance && simpleApp === true ? look.surface : ""}`}>
+    <main ref={content} data-browser-workspace={!nativeAppearance && browserWorkspace ? "v1" : undefined} data-native-app-surface={nativeAppearance ? "v1" : undefined} data-native-filmjournal-look={journal ? "v1" : undefined} data-native-simple-look={nativeAppearance && simpleApp === true ? "v1" : undefined} data-native-simple-area={nativeAppearance && simpleApp === true ? pathname.split("/")[1] || "home" : undefined} className={`site-main flex-1 pb-[var(--mobile-nav-clearance)] lg:pb-0 ${nativeAppearance ? styles.surface : ""} ${journal ? filmjournal.surface : nativeAppearance && simpleApp === true ? look.surface : ""}`}>
       <LegalLanguageNotice />
       <NativeProjectBrowseMemory>{workWithheld ? <NativeWorkUnavailable pending={workPending} /> : children}</NativeProjectBrowseMemory>
     </main>

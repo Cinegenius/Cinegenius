@@ -11,7 +11,9 @@ import { FormDraftSurface, useFormNavigation } from "@/contexts/FormDraftContext
 import { dismissNativeHeaderUtility, nativeHeaderBlocked, useNativeHeaderUtility } from "@/lib/native-header-utility";
 import type { InboxView } from "@/lib/message-navigation";
 import { validConversationId, type MessageDestination } from "@/lib/messaging-ui";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import NativeInboxConversations from "./NativeInboxConversations";
+import InboxFriends from "@/components/messaging/InboxFriends";
 import InboxNotices from "@/components/messaging/InboxNotices";
 import MessagesContent from "@/components/messaging/MessagesContent";
 import { NativeInboxSurfaceContext } from "@/components/messaging/NativeInboxSurfaceContext";
@@ -27,11 +29,12 @@ export default function NativeInboxPanel({ onClose }: { onClose: () => void }) {
 }
 function NativeInboxPanelSurface({ onClose }: { onClose: () => void }) {
   const { userId, sessionId, isSignedIn } = useAuth();
+  const filmjournal = useNativeFilmjournal();
   const { leave } = useFormNavigation();
   const pathname = usePathname(), params = useSearchParams();
   const route = `${pathname}?${params.toString()}`;
   const initialRoute = useRef(route);
-  const t = useTranslations("nav"), messaging = useTranslations("Messaging");
+  const t = useTranslations("nav"), messaging = useTranslations("Messaging"), contacts = useTranslations("Contacts");
   const ref = useRef<HTMLDialogElement>(null);
   const scope = JSON.stringify([userId, sessionId]);
   const currentScope = useRef(scope);
@@ -48,20 +51,26 @@ function NativeInboxPanelSurface({ onClose }: { onClose: () => void }) {
   const choose = (view: InboxView, homies: boolean) => local(() => { setDestination(null); setCompose(null); setSelected({ view, homies }); });
   const startCompose = () => local(() => { setCompose(selected.view === "groups" ? "group" : "direct"); setDestination({}); });
   const chooseConversation = (id: string) => { if (validConversationId(id)) local(() => { setDestination({ conversationId: id }); }); };
-  const searchLabel = selected.view === "notices" ? t("notifications") : messaging("searchChats");
   const authorized = !!isSignedIn && !!userId && !!sessionId;
-  return createPortal(<dialog ref={ref} id="native-inbox-panel" className={styles.panel} aria-labelledby="native-inbox-panel-title" data-native-inbox-panel="v1">
+  const openContact = (recipientId: string) => {
+    if (authorized) local(() => { setCompose(null); setDestination({ recipientId }); });
+  };
+  const searchLabel = selected.view === "notices" ? t("notifications") : filmjournal && selected.view === "friends" ? contacts("search") : messaging("searchChats");
+  const shortcuts = <NativeInboxShortcuts active={selected.view} selectedHomies={selected.homies} onSelect={choose} />;
+  return createPortal(<dialog ref={ref} id="native-inbox-panel" className={`${styles.panel}${filmjournal ? ` ${styles.filmjournal}` : ""}`} aria-labelledby="native-inbox-panel-title" data-native-inbox-panel="v1">
     <h2 id="native-inbox-panel-title" className={styles.srOnly}>{t("messages")}</h2>
+    {filmjournal && shortcuts}
     {!destination && <div className={styles.top}>
       <label className={styles.search}><Search size={18} aria-hidden="true" /><input type="search" maxLength={120} value={search} onChange={event => setSearch(event.target.value)} placeholder={searchLabel} aria-label={searchLabel} /></label>
       {isSignedIn && <button type="button" onClick={startCompose} aria-label={messaging(selected.view === "groups" ? "createGroup" : "newMessage")} title={messaging(selected.view === "groups" ? "createGroup" : "newMessage")}><SquarePen size={20} aria-hidden="true" /></button>}
       <button type="button" onClick={dismissNativeHeaderUtility} aria-label={t("closeMenu")} title={t("closeMenu")}><X size={20} aria-hidden="true" /></button>
     </div>}
-    <NativeInboxShortcuts active={selected.view} selectedHomies={selected.homies} onSelect={choose} />
+    {!filmjournal && shortcuts}
     <div className={`${styles.content} ${destination ? styles.thread : ""}`} key={JSON.stringify([scope, selected.view, selected.homies])}>
       {!authorized ? <Link href="/sign-in" prefetch={false} onClick={onClose}>{t("signIn")}</Link>
         : destination ? <MessagesContent embedded={{ destination, initialCompose: compose, onDestination: value => { setCompose(null); setDestination(value); }, onBack: () => { setCompose(null); setDestination(null); }, onClose: dismissNativeHeaderUtility }} />
           : selected.view === "notices" ? <InboxNotices searchValue={search} onOpenMessage={value => local(() => { setDestination(value); })} />
+            : filmjournal && selected.view === "friends" ? <InboxFriends homiesOnly={selected.homies} searchValue={search} hideSearch hideTabs onOpenMessage={openContact} />
             : <NativeInboxConversations category={selected.view === "groups" ? "groups" : selected.homies ? "homies" : "colleagues"} query={search} onOpen={chooseConversation} />}
     </div>
   </dialog>, document.body);

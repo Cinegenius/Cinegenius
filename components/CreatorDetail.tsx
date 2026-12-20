@@ -232,11 +232,11 @@ export default function CreatorDetail({
 
         {/* Back link */}
         <div className="absolute top-4 left-4">
-          <ContextBackLink href="/creators" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-full text-white/80 hover:text-white text-xs font-medium transition-colors">{uiText.rich("Ui.text_71de535944f89f", { part1: () => (<ArrowLeft size={13} />) })}</ContextBackLink>
+          <ContextBackLink href="/creators" className="filmjournal-profile-cover-action inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-full text-white/80 hover:text-white text-xs font-medium transition-colors">{uiText.rich("Ui.text_71de535944f89f", { part1: () => (<ArrowLeft size={13} />) })}</ContextBackLink>
         </div>
 
         {isOwnProfile && (
-          <div className="absolute top-4 right-4">{uiText.rich("Ui.text_d27b2c548b981f", { part2: () => (<Pencil size={13} />), part1: chunks => (<Link href="/profile" className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-full text-white/80 hover:text-gold text-xs font-medium transition-colors">{chunks}</Link>) })}</div>
+          <div className="absolute top-4 right-4">{uiText.rich("Ui.text_d27b2c548b981f", { part2: () => (<Pencil size={13} />), part1: chunks => (<Link href="/profile" className="filmjournal-profile-cover-action inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/40 backdrop-blur-sm rounded-full text-white/80 hover:text-gold text-xs font-medium transition-colors">{chunks}</Link>) })}</div>
         )}
       </div>
 

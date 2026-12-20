@@ -8,9 +8,11 @@ import { dismissNativeDialog } from "@/lib/native-dialog";
 
 import UnoptimizedImage from "@/components/UnoptimizedImage";
 
-import { useEffect, useLayoutEffect, useRef, useState, useCallback, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useCallback, type CSSProperties } from "react";
 import { useSearchParams } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
+import { useFilmjournalAccount } from "@/lib/use-filmjournal-account";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import Link from "next/link";
 import InboxPaneHeader from "@/components/InboxPaneHeader";
 import InboxFriends from "@/components/messaging/InboxFriends";
@@ -106,13 +108,18 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
   const messageNavigationText = useTranslations("messagesNavigation");
   const companyText = useTranslations("companyMessages");
   const { user } = useUser();
+  const account = useFilmjournalAccount();
+  const filmjournal = useNativeFilmjournal();
+  const readerUserId = filmjournal ? (account.isLoaded && account.userId === user?.id ? account.userId : undefined) : user?.id;
+  const readerScopeId = filmjournal ? JSON.stringify([readerUserId, account.sessionId]) : user?.id;
+  const readerScope = useMemo(() => filmjournal ? Symbol(readerScopeId) : readerScopeId, [filmjournal, readerScopeId]);
   const searchParams = useSearchParams();
   const toParam = embedded ? embedded.destination.recipientId ?? null : searchParams.get("to");
   const convParam = embedded ? embedded.destination.conversationId ?? null : searchParams.get("conv");
   const nativeAppearance = useNativeAppAppearance();
   const utility = useNativeHeaderUtilityKind();
   const webVisible = useNativeMessageVisibility(nativeAppearance);
-  const readerEnabled = webVisible && (!nativeAppearance || !!embedded || utility !== "messages");
+  const readerEnabled = (!filmjournal || !!readerUserId) && webVisible && (!nativeAppearance || !!embedded || utility !== "messages");
   const readerEnabledRef = useRef(readerEnabled);
   useLayoutEffect(() => { readerEnabledRef.current=readerEnabled; return () => { readerEnabledRef.current=false; }; }, [readerEnabled]);
   const nativeReaderRef=useRef(nativeAppearance);
@@ -139,7 +146,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
       .then(({ company }) => { if (!controller.signal.aborted) setCompanyContact(company ? { ...company, recipient: toParam,ownerId:user.id } : null); })
       .catch(() => { if (!controller.signal.aborted) setCompanyContact(null); });
     return () => controller.abort();
-  }, [toParam, requestedCompanySlug, requestedEquipmentId, user?.id,readerEnabled]);
+  }, [toParam, requestedCompanySlug, requestedEquipmentId, user?.id,readerEnabled,readerScope]);
 
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -185,8 +192,9 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
   const messageRequestSequence = useRef(0);
   const conversationRequestSequence = useRef(0);
   const contactRequestSequence = useRef(0);
-  const currentUserRef = useRef(user?.id);
-  const [renderOwner,setRenderOwner] = useState(user?.id);
+  const currentUserRef = useRef(readerUserId);
+  const currentReaderScope = useRef(readerScope);
+  const [renderOwner,setRenderOwner] = useState(readerScope);
   const readEpoch = useRef(0);
   const reads = useRef(new Map<string,AbortController>());
   const beginRead = useCallback((key:string) => {
@@ -203,11 +211,12 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
     reads.current.clear();
   }, []);
   useLayoutEffect(() => {
-    currentUserRef.current = user?.id;
-    return () => { currentUserRef.current = undefined; activeIdRef.current = null; messageRequestSequence.current += 1; conversationRequestSequence.current += 1; contactRequestSequence.current += 1; stopReads(); };
-  }, [user?.id,stopReads]);
+    currentUserRef.current = readerUserId;
+    currentReaderScope.current = readerScope;
+    return () => { currentReaderScope.current = undefined; currentUserRef.current = undefined; activeIdRef.current = null; messageRequestSequence.current += 1; conversationRequestSequence.current += 1; contactRequestSequence.current += 1; stopReads(); };
+  }, [readerUserId,readerScope,stopReads]);
   useLayoutEffect(() => {
-    if (readerEnabled) return;
+    if (readerEnabled && renderOwner === readerScope) return;
     stopReads();messageRequestSequence.current += 1;conversationRequestSequence.current += 1;contactRequestSequence.current += 1;
     // Keep the mounted composer, selected IDs and account-bound draft; discard
     // only server rows before a hidden surface can be shown again.
@@ -216,7 +225,8 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
     setConversations([]);setConversationCursor(null);setContacts([]);setMessages([]);messagesRef.current=[];
     setHasOlderMessages(false);setMoreConversationsLoading(false);setNewMessagesAvailable(false);
     setSelectedMessage(null);setLoading(true);setLoadingMessages(Boolean(activeIdRef.current));setOlderLoading(false);
-  }, [readerEnabled,stopReads]);
+    setRenderOwner(readerScope);
+  }, [readerEnabled,readerScope,renderOwner,stopReads]);
 
   // Restore only after React has committed the prepended history to the viewport.
   useLayoutEffect(() => {
@@ -332,14 +342,13 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
     setConversationLoadFailed(false); setMessageLoadFailure(null); setLoadingMessages(false); setOlderLoading(false);
     setLoading(true); setContactsError(false);
     contactRequestSequence.current += 1;
-    setRenderOwner(user?.id);
   }, [user?.id]);
 
   useEffect(() => {
     // The enabled edge subscribes to current server state; beginRead coalesces overlapping focus.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (readerEnabled && user?.id) void loadConversations();
-  }, [readerEnabled,user?.id,loadConversations]);
+  }, [readerEnabled,readerScope,user?.id,loadConversations]);
 
   // The URL is the selection, including browser Back/Forward and native swipe.
   // Changing a chat must not clear the account's contacts or unsent text drafts.
@@ -370,7 +379,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
       })
       .catch(() => { if (!controller.signal.aborted) setLoadingRecipient(false); });
     return () => controller.abort();
-  }, [toParam, user?.id, companyLabel, t,readerEnabled]);
+  }, [toParam, user?.id, companyLabel, t,readerEnabled,readerScope]);
 
 
   const loadMessages = useCallback(async (
@@ -459,6 +468,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
   // Supabase realtime subscriptions. Focus and user actions refresh immediately.
   useEffect(() => {
     if (!activeId || !readerEnabled) return;
+    activeIdRef.current = activeId;
     void loadMessages(activeId, { scroll: messagesRef.current.length === 0 });
     const activeReads = reads.current;
     const interval = window.setInterval(() => {
@@ -470,7 +480,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
       window.clearInterval(interval);window.removeEventListener("focus",onFocus);
       for (const [key,controller] of activeReads) if (key.startsWith("history:"+activeId+":")) {controller.abort();activeReads.delete(key);}
     };
-  }, [activeId, loadMessages, readerEnabled]);
+  }, [activeId, loadMessages, readerEnabled, readerScope]);
 
   // Refresh beim Window-Focus (Tab-Wechsel)
   useEffect(() => {
@@ -483,7 +493,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
     let active = true;
     if (readerEnabled && (newMessageOpen || groupInfoOpen)) queueMicrotask(() => { if (active) void loadContacts(); });
     return () => { active = false; };
-  }, [newMessageOpen, groupInfoOpen, loadContacts, readerEnabled]);
+  }, [newMessageOpen, groupInfoOpen, loadContacts, readerEnabled, readerScope]);
 
   function openConversation(conv: Conversation) {
     if (user?.id) leave(() => { if (embedded) embedded.onDestination({conversationId:conv.id}); else navigateMessageView(window, user.id, {conversationId:conv.id}); });
@@ -509,7 +519,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
     }, { onStay: () => { if (account && currentUserRef.current === account) setNewMessageOpen(true); } }), 0);
   }
   function messageSent(message: ChatMessage, conversationId: string) {
-    if (!user?.id || currentUserRef.current !== user.id) return;
+    if (!user?.id || currentUserRef.current !== user.id || filmjournal && currentReaderScope.current !== readerScope) return;
     if (newConvRecipient) {
       const target={conversationId, recipientId:requestedCompanySlug ? newConvRecipient : null, companySlug:requestedCompanySlug,equipmentId:requestedEquipmentId};
       if (embedded) embedded.onDestination(target); else navigateMessageView(window, user.id, target, true);
@@ -522,7 +532,7 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
   }
 
   async function hideOwnMessage(message: Message) {
-    if (!activeId || message.sender_id !== user?.id || deletePendingRef.current) return;
+    if (!activeId || message.sender_id !== user?.id || deletePendingRef.current || filmjournal && currentReaderScope.current !== readerScope) return;
     deletePendingRef.current = true;
     const conversationId = activeId;
     const owner = user.id;
@@ -531,14 +541,14 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
       const response = await fetch(`/api/conversations/${conversationId}?message_id=${encodeURIComponent(message.id)}`, { method: "DELETE" });
       const result = await response.json();
       if (!response.ok || result.hiddenMessageId !== message.id) throw new Error(result.error ?? uiText("Ui.text_ce810a95feef7e"));
-      if (currentUserRef.current !== owner) return;
+      if (currentUserRef.current !== owner || filmjournal && currentReaderScope.current !== readerScope) return;
       hiddenMessageIds.current.add(message.id); setSelectedMessage(null);
       messageRequestSequence.current += 1;
       setMessages(current => current.filter(m => m.id !== message.id));
       setConversations(current => current.map(c => c.id !== conversationId ? c : { ...c, messages: c.messages.filter(m => m.id !== message.id) }));
       if (activeIdRef.current === conversationId) setMessageNotice(uiText("Ui.text_86507fb7342498"));
       await loadConversations();
-    } catch (error) { if (currentUserRef.current === owner && activeIdRef.current === conversationId) setSendError(uiErrorMessage(error, uiText("Ui.text_116897e6048096"))); }
+    } catch (error) { if (currentUserRef.current === owner && activeIdRef.current === conversationId && (!filmjournal || currentReaderScope.current === readerScope)) setSendError(uiErrorMessage(error, uiText("Ui.text_116897e6048096"))); }
     finally { deletePendingRef.current = false; setDeletingMessage(null); }
   }
 
@@ -574,8 +584,8 @@ export default function MessagesContent({ embedded }: { embedded?: EmbeddedInbox
   const filteredConversations = conversations.filter(conversation => (view !== "groups" || conversation.kind === "group") && `${conversation.otherName ?? ""} ${conversation.group_name ?? ""}`.toLocaleLowerCase(uiLocale).includes(search.trim().toLocaleLowerCase(uiLocale)));
 
   return <div data-native-inbox-thread={embedded ? "v1" : undefined} className={`${embedded ? nativeInboxStyles.embedded : "inbox-shell"} ${nativeAppearance ? nativeInboxStyles.shell : ""} ${utilityView ? "flex-col" : "flex-col sm:flex-row"} ${showChat ? "bottom-0" : "bottom-[var(--mobile-nav-clearance)]"} lg:bottom-0`}
-    aria-hidden={!readerEnabled || renderOwner !== user?.id || undefined}
-    style={{...(embedded ? {} : {"--messages-viewport-offset":`${visualViewportTop}px`,...(keyboardInset>0?{bottom:`${keyboardInset}px`}:{})}),...(!readerEnabled || renderOwner !== user?.id ? {display:"none"} : {})} as CSSProperties}>
+    aria-hidden={!readerEnabled || renderOwner !== readerScope || undefined}
+    style={{...(embedded ? {} : {"--messages-viewport-offset":`${visualViewportTop}px`,...(keyboardInset>0?{bottom:`${keyboardInset}px`}:{})}),...(!readerEnabled || renderOwner !== readerScope ? {display:"none"} : {})} as CSSProperties}>
     {!embedded && <aside className={`${showChat?"hidden sm:flex":"flex"} min-h-0 min-w-0 w-full flex-col border-border bg-bg-primary ${utilityView ? "shrink-0" : "border-r sm:w-80 flex-1 sm:flex-none"}`}>
       <InboxPaneHeader active={view} action={<button type="button" onClick={()=>setNewMessageOpen(true)} aria-label={t("newMessage")} title={t("newMessage")} className="flex size-11 shrink-0 items-center justify-center rounded-xl text-gold hover:bg-bg-elevated"><Plus size={22}/></button>}>
         {!friendsOnly && !noticesOnly && <label className="mt-2 flex min-h-11 items-center gap-2 rounded-xl border border-border bg-bg-secondary px-3"><Search size={17} className="shrink-0 text-text-muted"/><input type="search" value={search} onChange={event=>setSearch(event.target.value)} placeholder={t("searchChats")} aria-label={t("searchChats")} className="min-h-11 min-w-0 flex-1 bg-transparent text-base text-text-primary outline-none"/></label>}

@@ -16819,5 +16819,13 @@
     "fourAreas": "Sehemu nne. Utafutaji mmoja.",
     "networkIntro": "Kazi, mashirika na mafunzo.",
     "favoritesHint": "Vipendwa vyako viko juu."
+  },
+  "Filmjournal": {
+    "home": "Mwanzo",
+    "account": "Akaunti",
+    "favorites": "Vipendwa",
+    "smartTitle": "Unahitaji nini?",
+    "smartExample": "Kamera na sauti mjini Berlin",
+    "manageContent": "Dhibiti maudhui"
   }
 }

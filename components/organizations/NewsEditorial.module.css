@@ -232,3 +232,34 @@
 
 :global(html[data-cg-native-community-appearance="app"]) .brief:not(.withVideo) .photo { display:none; }
 :global(html[data-cg-native-community-appearance="app"]) .photo canvas { display:none; }
+
+/* Existing approved article/video slots, styled only within Native43. */
+:global(html [data-native-filmjournal-look="v1"]) .story { color:var(--cg-app-ink); }
+:global(html [data-native-filmjournal-look="v1"]) .story :is(h2,h3,h4) { font-size:17px; font-weight:700; line-height:1.3; letter-spacing:0; }
+:global(html [data-native-filmjournal-look="v1"]) .lead :is(h2,h3,h4) { font-size:25px; }
+:global(html [data-native-filmjournal-look="v1"]) .lead .storyLink { display:flex; flex-direction:column; gap:16px; }
+:global(html [data-native-filmjournal-look="v1"]) .lead .photo,
+:global(html [data-native-filmjournal-look="v1"]) .lead :global([data-news-video-inline]) { order:-1; width:100%; }
+:global(html [data-native-filmjournal-look="v1"]) .lead .image { width:100%; height:auto; aspect-ratio:16/9; max-height:260px; object-fit:cover; border-radius:12px; }
+:global(html [data-native-filmjournal-look="v1"]) .photo { border-radius:12px; overflow:hidden; }
+:global(html [data-native-filmjournal-look="v1"]) .brief:not(.withVideo) .photo { display:flex; }
+:global(html [data-native-filmjournal-look="v1"]) .brief.withPhoto .storyLink { display:grid; grid-template-columns:80px minmax(0,1fr); gap:14px; }
+:global(html [data-native-filmjournal-look="v1"]) :is(.meta,.publisher,.summary,.credits) { color:var(--cg-app-muted); }
+:global(html [data-native-filmjournal-look="v1"]) .meta > span:first-child { color:var(--cg-app-accent); }
+:global(html [data-native-filmjournal-look="v1"]) .summary { font-size:14px; margin-top:12px; }
+:global(html [data-native-filmjournal-look="v1"]) .masthead { padding-bottom:12px; }
+:global(html [data-native-filmjournal-look="v1"]) .word { font:700 22px/1.3 Arial,sans-serif; color:var(--cg-app-ink); text-transform:none; letter-spacing:0; }
+:global(html [data-native-filmjournal-look="v1"]) :is(.edition,.dateline) { display:none; }
+:global(html [data-native-filmjournal-look="v1"]) .actions { gap:8px; }
+:global(html [data-native-filmjournal-look="v1"]) .organizations { color:var(--cg-app-ink); border-color:var(--cg-app-border); }
+
+/* The same approved article/video nodes respond to Native43 list and map views. */
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story { padding-block:14px; border-bottom:1px solid var(--cg-app-border); }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story .storyLink { display:grid; grid-template-columns:80px minmax(0,1fr); gap:14px; align-items:start; }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story:not(.withPhoto):not(.withVideo) .storyLink { grid-template-columns:minmax(0,1fr); }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story :is(.photo,[data-news-video-inline]) { grid-column:1; grid-row:1; width:80px; }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story .image { max-height:80px; }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story :is(h2,h3,h4) { font-size:17px; }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story :is(.summary,.publisher,.read) { display:none; }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story:has([data-news-video-inline="playing"]) .storyLink { display:flex; flex-direction:column; }
+:global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story [data-news-video-inline="playing"] { width:100%; }

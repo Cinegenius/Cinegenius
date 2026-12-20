@@ -1,4 +1,6 @@
 "use client";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
+import NativeDirectoryMapEntry, { useNativeDirectorySelection } from "@/components/app/NativeDirectorySelection";
 import { directoryLocationItems } from "@/lib/directory-location-items";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
@@ -62,6 +64,7 @@ function cateringSearchText(company: Company): string {
 
 // ─── Main ─────────────────────────────────────────────────────────
 export default function CompaniesContent({ initialCompanies }: { initialCompanies: Company[] }) {
+  const filmjournal = useNativeFilmjournal();
   const uiText = useTranslations();
 
   const locale = useLocale();
@@ -129,6 +132,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
     subtitle: company.categories.map(id => taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText)).join(" · "),
     href: `/companies/${company.slug}`, image: company.logo_url ?? "", logoBackground: company.logo_background, lat: company.lat, lng: company.lng,
   }, company, locale, acceptsMapPlace)), [filtered, locale, companyCategoryLabel, uiText, acceptsMapPlace]);
+  const selection = useNativeDirectorySelection("companies", mapItems, map.bounds);
   const resultKey = JSON.stringify([filterKey, viewMode === "map" ? map.bounds : null]);
   const page = pageState.filterKey === resultKey ? pageState.page : 1;
   const resetPage = () => setPageState({ filterKey: resultKey, page: 1 });
@@ -138,7 +142,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   const paginated = map.rows.slice(0, page * PAGE_SIZE);
   const hasMore = paginated.length < map.rows.length;
   const awaitingGeography = geography.eligible && geography.enabled && !geography.ready;
-  const canShowOverview = viewMode === "grid" && !selectedCategory && !search.trim() && sortKey === "newest";
+  const canShowOverview = !filmjournal && viewMode === "grid" && !selectedCategory && !search.trim() && sortKey === "newest";
   const overview = canShowOverview && overviewMode === "categories";
   const sections = useMemo(() => companyDirectorySections(filtered), [filtered]);
   const categoryLabel = (id: string) => taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText);
@@ -163,11 +167,11 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   return (
     <div className="min-h-screen mobile-bottom-nav-clear">
 
-      <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => {
+      {!filmjournal && <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => {
         setViewMode(viewMode === "map" ? "list" : "map");
         requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
-      }} />
-      <MobileBrowseControls primaryFilters={category => <CityPlaceFilter surface="directory" areas={["companies"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter}} label={cityFilter ? cityLabel(cityFilter) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
+      }} />}
+      <MobileBrowseControls nativePlaceLabel={[cityFilter ? cityLabel(cityFilter) : countryFilter, radius ? uiText("locations.inRadius",{radius:radius.km}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["companies"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter}} label={cityFilter ? cityLabel(cityFilter) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
         nativePlaceFilters={<NativeBrowsePlaceFilters area="companies" rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="companies" placeFilters={<PlaceFilters rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} />} preference={<BrowseGeography geography={geography} />}
         query={search}
         onQueryChange={setSearch}
@@ -207,7 +211,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
             </div>}
             {selectedCategory && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {setSelectedCategory(null); setSearch(""); setSortKey("newest"); setViewMode("grid"); setOverviewMode("categories"); resetPage();}}>{sectionText("back")}</button>}
             {awaitingGeography ? <div role="status" className="py-16 text-center text-sm text-text-muted">{uiText("Ui.text_8cd626fb7674ab")}</div> :
-            <DirectoryResults view={viewMode} map={<DirectoryMap compact kind="companies" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}>
+            <DirectoryResults filmjournal={filmjournal} view={viewMode} map={<DirectoryMap selection={filmjournal ? {...selection, select: id => {selection.select(id); const entity = mapItems.find(item => item.id === id)?.entityId; const index = map.rows.findIndex(item => item.id === entity); if (index >= paginated.length) changePage(Math.ceil((index+1)/PAGE_SIZE));}} : undefined} compact kind="companies" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}>
             {paginated.length === 0 ? (
               <div className="py-16 text-center">
                 <div className="w-16 h-16 rounded-2xl bg-bg-secondary border border-border flex items-center justify-center mx-auto mb-5">
@@ -236,7 +240,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
               </div>
             ) : (
               <div className="directory-list">
-                  {paginated.map((company) => <CompanyListRow key={company.id} company={company} />)}
+                  {paginated.map((company) => <NativeDirectoryMapEntry key={company.id} id={company.id} title={company.name} selection={selection} map={viewMode === "map"}><CompanyListRow company={company} /></NativeDirectoryMapEntry>)}
               </div>
             )}
 

@@ -16825,5 +16825,13 @@
     "fourAreas": "Cuatro áreas. Una búsqueda.",
     "networkIntro": "Empleos, organizaciones y formación.",
     "favoritesHint": "Encontrarás tus favoritos arriba."
+  },
+  "Filmjournal": {
+    "home": "Inicio",
+    "account": "Cuenta",
+    "favorites": "Favoritos",
+    "smartTitle": "¿Qué necesitas?",
+    "smartExample": "Cámara y sonido en Berlín",
+    "manageContent": "Gestionar contenido"
   }
 }

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { BookOpenText, BriefcaseBusiness, ChevronRight, Network } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useNativeSimpleApp } from "@/lib/use-native-simple-app";
+import { useNativeSimpleApp, useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import { NATIVE_NETWORK_ITEMS } from "@/lib/native-app-navigation";
 import styles from "./NativeSimpleDiscovery.module.css";
 
@@ -12,9 +12,10 @@ const icons = { jobs: BriefcaseBusiness, organizations: Network, schools: BookOp
 
 export default function NativeNetworkPresentation({ children }: { children: ReactNode }) {
   const simple = useNativeSimpleApp();
+  const journal = useNativeFilmjournal();
   const nav = useTranslations("nav"), groups = useTranslations("NavigationGroups"), t = useTranslations("NativeSimpleDiscovery");
   if (!simple) return children;
-  return <section className={`${styles.page} ${styles.network}`} data-native-simple-network="v1" aria-labelledby="native-simple-network-title">
+  return <section className={`${styles.page} ${styles.network} ${journal ? styles.filmjournal : ""}`} data-native-simple-network="v1" aria-labelledby="native-simple-network-title">
     <h1 id="native-simple-network-title">{nav("network")}</h1>
     <p className={styles.intro}>{t("networkIntro")}</p>
     <nav aria-label={nav("network")} className={styles.networkLinks}>

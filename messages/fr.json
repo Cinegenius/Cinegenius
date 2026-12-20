@@ -16825,5 +16825,13 @@
     "fourAreas": "Quatre rubriques. Une recherche.",
     "networkIntro": "Emplois, organisations et formation.",
     "favoritesHint": "Retrouve tes favoris en haut."
+  },
+  "Filmjournal": {
+    "home": "Accueil",
+    "account": "Compte",
+    "favorites": "Favoris",
+    "smartTitle": "De quoi as-tu besoin ?",
+    "smartExample": "Caméra et son à Berlin",
+    "manageContent": "Gérer les contenus"
   }
 }

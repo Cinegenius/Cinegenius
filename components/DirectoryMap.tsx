@@ -31,9 +31,10 @@ export type DirectoryMapItem = {
   lat?: number | null; lng?: number | null;
 };
 
-export default function DirectoryMap({ items, kind, bounds, onBoundsChange, compact = false, onShowAll, countNotice }: {
+export default function DirectoryMap({ items, kind, bounds, onBoundsChange, compact = false, onShowAll, countNotice, selection }: {
   items: DirectoryMapItem[]; kind: "crew" | "marketplace" | "companies" | "jobs";
   bounds: MapBounds | null; onBoundsChange: (bounds: MapBounds | null) => void;
+  selection?: { activeId: string | null; select: (id: string | null) => void };
   compact?: boolean; onShowAll?: () => void; countNotice?: string;
 }) {
   const common = useTranslations("common");
@@ -50,7 +51,7 @@ export default function DirectoryMap({ items, kind, bounds, onBoundsChange, comp
       {bounds && <button type="button" onClick={() => onBoundsChange(null)} className="min-h-11 rounded-lg border border-border px-3 text-sm text-gold">{mapText("resetArea")}</button>}
     </div>}
     <div className="directory-map-frame">
-      <LocationMap locations={locations} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50} appliedBounds={bounds} onApplyBounds={onBoundsChange} onBoundsChange={onBoundsChange}
+      <LocationMap locations={locations} activeId={selection ? selection.activeId : activeId} onHover={selection ? selection.select : setActiveId} selectionControlled={!!selection} userLocation={null} radiusKm={50} appliedBounds={bounds} onApplyBounds={onBoundsChange} onBoundsChange={onBoundsChange}
         countPending={Boolean(countNotice)} visibleCount={counts.visible} labels={{ label: (kind === "jobs" ? ui("BrowseFilters.jobsMap") : t(kind)), results: countNotice ?? t("mapped", { count: counts.visible }), empty: t("empty"), unknownCoordinates: "", cluster: clusterLabel, error: t("error") }}
         renderPreview={selected => {
           const item = items.find(row => row.id === selected.id);

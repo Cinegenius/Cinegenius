@@ -1,3 +1,4 @@
+import NativeDecorativeBackdrop from "@/components/app/NativeDecorativeBackdrop";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
@@ -6,14 +7,14 @@ import styles from "./PageHeader.module.css";
 /** Photo-free mauve/anthracite backdrop with quiet, static light arcs. */
 export function SiteBackdrop({ className = "absolute inset-0 z-0" }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={`pointer-events-none overflow-hidden ${styles.brandBackdrop} ${className}`}>
+    <NativeDecorativeBackdrop><div data-page-backdrop="v1" aria-hidden="true" className={`pointer-events-none overflow-hidden ${styles.brandBackdrop} ${className}`}>
       <svg className={styles.backdropArcs} viewBox="0 0 1440 1010" preserveAspectRatio="xMidYMid slice" fill="none" focusable="false">
         <path className={styles.backdropArcGlow} d="M830 1010C630 730 1460 440 1250 85" />
         <path d="M830 1010C630 730 1460 440 1250 85" />
         <path className={styles.backdropArcSecondary} d="M875 1010C675 730 1505 440 1295 85" />
         <path className={styles.backdropArcSecondary} d="M-140 730C210 560 350 805 875 1010" />
       </svg>
-    </div>
+    </div></NativeDecorativeBackdrop>
   );
 }
 

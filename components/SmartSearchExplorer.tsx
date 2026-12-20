@@ -37,8 +37,8 @@ export type SmartSearchControls = { scope: string; filters: DiscoveryFilters; ma
 
 const areaIcons = { crew:Users, marketplace:ShoppingBag, locations:MapPin, companies:Building2, jobs:Briefcase, projects:Film, animals:PawPrint, news:Newspaper, organizations:Building2 };
 
-function ResultArea({ area, groups, pending, errors, more, grid = false, limit: controlledLimit, setLimit: changeLimit, colors, native = false, autoLoad = false }: {
-  area: SearchGroup["area"]; groups: SearchGroup[]; pending: string[]; errors: string[]; more: (group: SearchGroup) => void;
+function ResultArea({ title, area, groups, pending, errors, more, grid = false, limit: controlledLimit, setLimit: changeLimit, colors, native = false, autoLoad = false }: {
+  title?: string; area: SearchGroup["area"]; groups: SearchGroup[]; pending: string[]; errors: string[]; more: (group: SearchGroup) => void;
   grid?: boolean; limit?: number; setLimit?: (limit: number) => void;
   colors: typeof SMART_MAP_COLORS;
   native?: boolean; autoLoad?: boolean;
@@ -75,11 +75,11 @@ function ResultArea({ area, groups, pending, errors, more, grid = false, limit: 
     return () => observer.disconnect();
   }, [automatic, canLoad, busy, failed, pageToken, loadMore]);
   if (!results.length) return null;
-  return <section className={`smart-result-area${native ? ` ${resultStyles.block}` : ""}`} aria-label={t(`areas.${area}`)}
+  return <section className={`smart-result-area${native ? ` ${resultStyles.block}` : ""}`} aria-label={title ?? t(`areas.${area}`)}
     data-native-smart-result-area={native ? area : undefined} style={native ? nativeSmartColorStyle(area) as CSSProperties : undefined}>
     <h2 className={`smart-area-heading${native ? ` ${resultStyles.heading}` : ""}`}>
       {native ? <AreaIcon size={16} aria-hidden="true" /> : <span className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: colors[area] }} aria-hidden="true" />}
-      <span className="min-w-0 flex-1">{t(`areas.${area}`)}</span><BrowseResultCount count={results.length} label={t("discovery.loaded", { count: results.length })} />
+      <span className="min-w-0 flex-1">{title ?? t(`areas.${area}`)}</span><BrowseResultCount count={results.length} label={t("discovery.loaded", { count: results.length })} />
     </h2>
     {grid ? <div className={nativeStyles.grid}>{results.slice(0, limit).map(result => <ResultCard key={`${result.type}:${result.id}`} result={result} />)}</div>
       : results.slice(0, limit).map(result => <ResultCard key={`${result.type}:${result.id}`} result={result} compact row />)}
@@ -92,8 +92,9 @@ function ResultArea({ area, groups, pending, errors, more, grid = false, limit: 
 
 /** Account/plan-scoped by the parent key; ephemeral filters never enter history
  * or storage. Combined responses serve both surfaces without duplicate reads. */
-export default function SmartSearchExplorer({ plan, initialGroups, initialMapGroups, onUnavailable, stored, setStored, discoverySeed,initialBrowseKey, translationInHeader = false }: {
+export default function SmartSearchExplorer({ plan, initialGroups, initialMapGroups, onUnavailable, stored, setStored, discoverySeed,initialBrowseKey, translationInHeader = false, filmjournal = false }: {
   plan: SearchPlan; initialGroups: SearchGroup[]; initialMapGroups?: SearchGroup[]; onUnavailable: () => void;
+  filmjournal?: boolean;
   discoverySeed?: string; initialBrowseKey?: string; translationInHeader?: boolean;
   stored?: SmartSearchControls; setStored?: Dispatch<SetStateAction<SmartSearchControls>>;
 }) {
@@ -324,12 +325,30 @@ export default function SmartSearchExplorer({ plan, initialGroups, initialMapGro
     {!noNativeSources && pending.includes("initial") && <p role="status" className="text-sm text-text-muted">{t("loading")}</p>}
     {noNativeSources && <p role="status" className={resultStyles.emptySelection}>{t("discovery.chooseSources")}</p>}
     {!noNativeSources && !count && loadedBrowseKey === browseKey && !pending.includes("initial") && <div role="status" className="rounded-xl border border-border bg-bg-secondary p-4 text-sm text-text-secondary"><p>{t(filtered ? "discovery.emptyFilters" : "emptyGroup")}</p>{filtered && <button type="button" className="min-h-11 min-w-11 text-gold" onClick={reset}>{t("discovery.reset")}</button>}</div>}
-    {(nativeAppearance ? nativeSmartResultAreas(discoveryAreas(visible)) : discoveryAreas(visible)).map(area => <ResultArea key={area} area={area} colors={colors} native={nativeAppearance} autoLoad={nativeAppearance && discoveryAreas(mapPool).length === 1} groups={visible.filter(group => group.area === area)} pending={pending} errors={errors}
+    {nativeAppearance && filmjournal ? plan.searches.flatMap((_, wishIndex) => {
+      const wishGroups = visible.filter(group => group.wishIndex === wishIndex);
+      return nativeSmartResultAreas(discoveryAreas(wishGroups)).map(area => {
+        const key = `wish:${wishIndex}:${area}`;
+        return <ResultArea key={key} title={`${labelWish(wishIndex)} · ${t(`areas.${area}`)}`} area={area} colors={colors} native
+          groups={wishGroups.filter(group => group.area === area)} pending={pending} errors={errors} grid={view === "grid"}
+          limit={controls.limits[key] ?? (view === "grid" ? 6 : 3)} setLimit={limit => setLimit(key, limit)}
+          more={group => void read(groups.find(item => searchGroupKey(item) === searchGroupKey(group))!)} />;
+      });
+    }) : (nativeAppearance ? nativeSmartResultAreas(discoveryAreas(visible)) : discoveryAreas(visible)).map(area => <ResultArea key={area} area={area} colors={colors} native={nativeAppearance} autoLoad={nativeAppearance && discoveryAreas(mapPool).length === 1} groups={visible.filter(group => group.area === area)} pending={pending} errors={errors}
       {...(nativeAppearance ? { grid: view === "grid", limit: controls.limits[area] ?? (view === "grid" ? 6 : 3), setLimit: (limit: number) => setLimit(area, limit) } : {})}
       more={group => void read(groups.find(item => searchGroupKey(item) === searchGroupKey(group))!)} />)}
     {viewport && unmappedCount > 0 && <details className="smart-unmapped-results">
       <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-text-muted"><ChevronDown size={16} aria-hidden="true" />{t("discovery.unmapped", { count: unmappedCount })}</summary>
-      {nativeSmartResultAreas(discoveryAreas(viewport.unmapped)).map(area => <ResultArea key={`unmapped:${area}`} area={area} colors={colors} native groups={viewport.unmapped.filter(group => group.area === area)} pending={pending} errors={errors}
+      {filmjournal ? plan.searches.flatMap((_, wishIndex) => {
+        const wishGroups = viewport.unmapped.filter(group => group.wishIndex === wishIndex);
+        return nativeSmartResultAreas(discoveryAreas(wishGroups)).map(area => {
+          const key = `unmapped:wish:${wishIndex}:${area}`;
+          return <ResultArea key={key} title={`${labelWish(wishIndex)} · ${t(`areas.${area}`)}`} area={area} colors={colors} native
+            groups={wishGroups.filter(group => group.area === area)} pending={pending} errors={errors}
+            limit={controls.limits[key] ?? 3} setLimit={limit => setLimit(key, limit)}
+            more={group => void read(groups.find(item => searchGroupKey(item) === searchGroupKey(group))!)} />;
+        });
+      }) : nativeSmartResultAreas(discoveryAreas(viewport.unmapped)).map(area => <ResultArea key={`unmapped:${area}`} area={area} colors={colors} native groups={viewport.unmapped.filter(group => group.area === area)} pending={pending} errors={errors}
         limit={controls.limits[`unmapped:${area}`] ?? 3} setLimit={(limit: number) => setLimit(`unmapped:${area}`, limit)}
         more={group => void read(groups.find(item => searchGroupKey(item) === searchGroupKey(group))!)} />)}
     </details>}

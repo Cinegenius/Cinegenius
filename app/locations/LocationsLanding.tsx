@@ -1,4 +1,6 @@
 "use client";
+import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
+import NativeDirectoryMapEntry, { useNativeDirectorySelection } from "@/components/app/NativeDirectorySelection";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import NativeLocationDetailFilters from "@/components/app/NativeLocationDetailFilters";
 import CityPlaceFilter from "@/components/CityPlaceFilter";
@@ -64,6 +66,7 @@ function MapLoading() {
 const LocationMap = dynamic(() => import("@/components/LocationMap"), { ssr: false, loading: MapLoading });
 export default function LocationsLanding({ allLocations, totalCount, initialFilters = DEFAULT_LOCATION_LANDING_FILTERS }: { allLocations: LocationCard[]; totalCount: number; initialFilters?: LocationLandingFilters }) {
   const nativeAppearance = useNativeAppAppearance();
+  const filmjournal = useNativeFilmjournal();
   const uiText = useTranslations();
 
   const sectionText = useTranslations("DirectorySections");
@@ -120,6 +123,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const awaitingGeography = geography.eligible && geography.enabled && !geography.ready;
   const matching = useMemo(() => prioritizeGeographically(filterLandingLocations(allLocations, filters, value => locationCategoryLabel(value, categoryText), placeRadius,{requireFacts:nativeAppearance}), geography.preferred), [allLocations, filters, categoryText, geography.preferred, placeRadius,nativeAppearance]);
   const mapLocations = useMemo(() => matching.filter(row => !nearby.coordinates || (hasCoordinates(row) && locationDistanceKm(nearby.coordinates, [row.lat, row.lng]) <= radiusKm)), [matching, nearby.coordinates, radiusKm]);
+  const selection = useNativeDirectorySelection("locations", mapLocations, mapBounds);
   const mapCounts = useMemo(() => mapResultCounts(mapLocations, mapBounds), [mapLocations, mapBounds]);
   const filtered = useMemo(() => effectiveView === "map" && mapBounds ? mapLocations.filter(row => inMapBounds(row, mapBounds)) : mapLocations, [effectiveView, mapLocations, mapBounds]);
   const updateMapBounds = (next: MapBounds) => {
@@ -131,7 +135,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const urlParams = params.toString();
   const filterKey = JSON.stringify([urlParams, effectiveView === "map" ? nearby.coordinates ? nearbyViewportRevision : mapBounds : null, nearby.coordinates ? nearby.session : null, radiusKm, geography.key, placeRadius]);
   const visibleCount = pagination.filterKey === filterKey ? pagination.visibleCount : 24;
-  const overview = effectiveView === "grid" && !filters.type && !filters.section && !filters.q.trim();
+  const overview = !filmjournal && effectiveView === "grid" && !filters.type && !filters.section && !filters.q.trim();
   const sections = directorySections(filtered, row => locationSectionKey(row.type), LOCATION_SECTION_ORDER, OFFER_DIRECTORY_PREVIEW_SIZE);
   const locations = filtered.slice(0, visibleCount);
   useViewUrl(urlParams ? `/locations?${urlParams}` : "/locations");
@@ -178,12 +182,12 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   </>;
 
   const mapPanel = <div className="min-w-0 space-y-3"><aside aria-label={t("viewMap")} className="locations-discovery-map directory-map-frame">
-          <LocationMap locations={mapLocations} visibleCount={mapCounts.visible} labels={{label: uiText("locationMap.label"), results: uiText("directoryMap.mapped", {count: mapCounts.visible}), empty: uiText("directoryMap.empty"), unknownCoordinates: ""}} onBoundsChange={updateMapBounds} activeId={activeId} onHover={setActiveId} userLocation={nearby.coordinates} radiusKm={radiusKm} appliedBounds={mapBounds} onApplyBounds={setMapBounds} />
+          <LocationMap locations={mapLocations} visibleCount={mapCounts.visible} labels={{label: uiText("locationMap.label"), results: uiText("directoryMap.mapped", {count: mapCounts.visible}), empty: uiText("directoryMap.empty"), unknownCoordinates: ""}} onBoundsChange={updateMapBounds} selectionControlled={filmjournal} activeId={filmjournal ? selection.activeId : activeId} onHover={filmjournal ? id => {selection.select(id); const index = filtered.findIndex(row => row.id === id); if (index >= visibleCount) setPagination({filterKey,visibleCount:index+1});} : setActiveId} userLocation={nearby.coordinates} radiusKm={radiusKm} appliedBounds={mapBounds} onApplyBounds={setMapBounds} />
         </aside><MapResultSummary counts={mapCounts} onShowAll={() => { setMapBounds(null); setViewMode("list"); }} /></div>;
 
   const renderLocation = (location: LocationCard) => (
-    <article key={location.id} data-id={location.id} className={`directory-entry ${effectiveView === "grid" ? "browse-card" : ""}`}>
-                  <Link href={`/locations/${location.id}`} onMouseEnter={() => setActiveId(location.id)} onMouseLeave={() => setActiveId(null)} onFocus={() => setActiveId(location.id)} onBlur={() => setActiveId(null)} className={`directory-entry-link ${activeId === location.id ? "ring-1 ring-gold" : ""}`}>
+    <NativeDirectoryMapEntry key={location.id} id={location.id} title={location.title} selection={selection} map={effectiveView === "map"}><article data-id={location.id} className={`directory-entry ${effectiveView === "grid" ? "browse-card" : ""}`}>
+                  <Link href={`/locations/${location.id}`} onMouseEnter={() => {if (!filmjournal) setActiveId(location.id);}} onMouseLeave={() => {if (!filmjournal) setActiveId(null);}} onFocus={() => {if (!filmjournal) setActiveId(location.id);}} onBlur={() => {if (!filmjournal) setActiveId(null);}} className={`directory-entry-link ${activeId === location.id ? "ring-1 ring-gold" : ""}`}>
                     <div className="directory-entry-photo">
                       {location.image ? <ListingImage src={location.image} alt="" fill mediaSize="thumbnail" loading="lazy" ambient={effectiveView === "grid"}
                         sizes={effectiveView === "grid" ? "(min-width: 1200px) 17vw, (min-width: 1000px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
@@ -197,7 +201,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
                     </div>
                   </Link>
                   <FavoriteButton listingId={location.id} listingType="location" listingTitle={location.title} listingCity={location.city} listingPrice={location.price} listingImage={location.image} className="directory-entry-favorite" />
-                </article>
+                </article></NativeDirectoryMapEntry>
   );
 
   return (
@@ -213,7 +217,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
 
       </PageHeader>
 
-      <MobileBrowseControls primaryFilters={category => <CityPlaceFilter surface="directory" areas={["locations"]} layout="toolbar" value={filters} label={filters.city ? placeLabels("city",filters.city,filters.city) : ""} onChange={value => {geography.setEnabled(false);clearLocation();setPlaceRadius(null);updateFilters({...value,cityText:""});}} radiusKm={placeRadius?.km ?? null} onRadiusChange={(km,city) => {clearLocation();setPlaceRadius(km && city?.center ? {...city.center,city:city.id,km} : null);}}>{category}</CityPlaceFilter>}
+      <MobileBrowseControls nativePlaceLabel={[filters.city ? placeLabels("city",filters.city,filters.city) : filters.country, placeRadius ? t("inRadius",{radius:placeRadius.km}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["locations"]} layout="toolbar" value={filters} label={filters.city ? placeLabels("city",filters.city,filters.city) : ""} onChange={value => {geography.setEnabled(false);clearLocation();setPlaceRadius(null);updateFilters({...value,cityText:""});}} radiusKm={placeRadius?.km ?? null} onRadiusChange={(km,city) => {clearLocation();setPlaceRadius(km && city?.center ? {...city.center,city:city.id,km} : null);}}>{category}</CityPlaceFilter>}
         nativePlaceFilters={<><NativeBrowsePlaceFilters area="locations" rows={allLocations} value={filters} onChange={value => {geography.setEnabled(false);clearLocation();changePlaces(value);}} radius={placeRadius} onRadiusChange={value => {if(value)clearLocation();setPlaceRadius(value);}} /><div className="flex flex-wrap gap-2"><button type="button" className="min-h-11 rounded-xl border border-border px-3 text-sm" disabled={nearby.locating} onClick={nearby.coordinates ? clearLocation : () => {setPlaceRadius(null);changePlaces(EMPTY_PLACE_FILTERS);locateMe();}}>{t(nearby.locating?"locating":nearby.coordinates?"locateActive":"locateMe")}</button><button type="button" onClick={shareSearch} className="min-h-11 rounded-xl border border-border px-3 text-sm">{t(copied?"copied":"shareBtn")}</button></div>{nearby.coordinates && <BrowseSelect label={t("radiusLabel")} value={String(radiusKm)} onChange={value => setRadiusKm(Number(value))} triggerClassName="browse-filter-select" options={[10,25,50,100,200,500].map(km => ({value:String(km),label:t("inRadius",{radius:km})}))} />}{nearby.error && <p role="alert" className="text-sm text-text-secondary">{t(nearby.error)}</p>}</>} nativeAdditionalFilters={<><MobileFilterField label={uiText("Regional.currency")}><MobileFilterSelect value={activeCurrency} onChange={currency => updateFilters(currency ? {currency} : {currency:"",min:"",max:"",sort:"featured"})} placeholder={uiText("Regional.allCurrencies")} options={currencyOptions(locale)} /></MobileFilterField><div className="grid grid-cols-2 gap-3">{(["min","max"] as const).map(key => <MobileFilterField key={key} label={uiText(key === "min" ? "Ui.text_84381d6fa4d29d" : "Ui.text_f7abc502297a74")}><input type="number" inputMode="decimal" min="0" value={filters[key]} onChange={event => updateFilters({[key]:event.target.value})} /></MobileFilterField>)}</div><MobileFilterField label={uiText("Ui.text_295029201d603e")}><MobileFilterSelect value={filters.lage} onChange={lage => updateFilters({lage})} placeholder={t("filterAll")} options={[{value:"Innen",label:t("filterInnen")},{value:"Außen",label:t("filterAussen")},{value:"Innen & Außen",label:t("filterInnenAussen")}]} /></MobileFilterField>{([['instant','filterInstant'],['verified','filterVerified']] as const).map(([key,label]) => <label key={key} className="flex min-h-11 items-center gap-3 text-sm text-text-secondary"><input type="checkbox" checked={filters[key] === "1"} onChange={event => updateFilters({[key]:event.target.checked?"1":""})} />{t(label)}</label>)}<NativeLocationDetailFilters value={filters} onChange={updateFilters} power={filters.power === "1"} onPowerChange={power => updateFilters({power:power?"1":""})} /></>} nativeFilterArea="locations" nativeCategoryKind="place" preference={<BrowseGeography geography={geography} />}
         query={filters.q} onQueryChange={value => updateFilters({ q: value })} searchPlaceholder={t("searchPlaceholder")}
         sortValue={filters.sort} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); updateFilters({ sort: value }); }}
@@ -235,7 +239,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
 
       <div id="locations-discover" ref={resultsRef} className="site-container mobile-bottom-nav-clear scroll-mt-24 space-y-10 py-6 sm:space-y-10">
 
-        {awaitingGeography ? <div role="status" className="min-h-96 py-6 text-sm text-text-muted">{uiText("common.loading")}</div> : <DirectoryResults view={effectiveView} map={mapPanel}>
+        {awaitingGeography ? <div role="status" className="min-h-96 py-6 text-sm text-text-muted">{uiText("common.loading")}</div> : <DirectoryResults filmjournal={filmjournal} view={effectiveView} map={mapPanel}>
         {(allLocations.length === 0 ? (
           <div className="px-4 py-16 text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-bg-elevated"><MapPin size={24} aria-hidden="true" className="text-text-muted" /></div>
@@ -263,7 +267,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
           </div>
         )}
       </div>
-      <FloatingMapToggle mapActive={effectiveView === "map"} onToggle={() => { chooseView(effectiveView === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />
+      {!filmjournal && <FloatingMapToggle mapActive={effectiveView === "map"} onToggle={() => { chooseView(effectiveView === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />}
     </DirectoryPage>
   );
 }
