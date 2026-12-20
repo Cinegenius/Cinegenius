@@ -1,3 +1,9 @@
+## Firmeneinrichtung und Korrektur abgelehnter Angaben · 20. Dezember 2026 · veröffentlicht
+
+Seit dem Livegang von `8d0fea8e` über `dpl_5wUnNnEjBu7ZeCGgreDpEoSMgSjh` blockieren frühere Crew-Tätigkeiten den Firmenabschluss nach einem Bereichswechsel nicht mehr. Weitere Standorte werden früher geprüft. Bei zuordenbaren Ablehnungen öffnet der Assistent den bearbeitbaren Abschnitt und behält den Entwurf und den Anfrageschlüssel. App-Stand `4759b3ee` vollständig erhalten. Kein neuer nativer Build durch diese Änderung.
+
+232 Fachtests, 22 Designprüfungen, 19 Sprachen, beide vollständigen Bauten, 14 öffentliche HTTP-Fälle und vier Live-Gastabläufe bestanden. Angemeldete Speicherung mit Testdaten geprüft. Keine Zuordnung einzelner historischer Fehlermeldungen zu bestimmten Ursachen. [Prüfbericht](docs/test-reports/company-setup-recovery-2026-12-20.md).
+
 ## Native43 mit aktuellem Web-Stand · 20. Dezember 2026 · integriert geprüft, nicht veröffentlicht
 
 Der isolierte App-Kandidat verbindet `32e911c5` mit dem veröffentlichten Webprodukt `1316d888` einschließlich Abschlussdokumentation `a5408572`. Schulprofile, Kurse, Medien und die globale Entfernung dekorativer Fotos bleiben erhalten. Nur der verbleibende fotofreie SiteBackdrop wird unter der genauen Native43-Fähigkeit ausgeblendet. Kompakter App-Kopf, persönliche Kontoprüfungen und Originalmedien bleiben erhalten; keine zusätzliche Gestaltung.
