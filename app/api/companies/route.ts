@@ -150,7 +150,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
   const suppliedLinks = body.profile_links === undefined ? undefined : validateProfileLinks(body.profile_links);
-  if (suppliedLinks && !suppliedLinks.valid) return NextResponse.json({error:tResponse("ProfileLinks.invalid")},{status:400});
+  if (suppliedLinks && !suppliedLinks.valid) return NextResponse.json({ error: tResponse("ProfileLinks.invalid"), field: "profile_links" }, { status: 400 });
   const {
     id, name, logo_url, logo_background, cover_url, description, city, website, email, phone,
     categories, services, portfolio_images, owner_title, owner_titles,
@@ -165,8 +165,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: tResponse("CompanyLogoBackground.invalid"), field: "logo_background" }, { status: 400 });
   }
 
-  if (!name?.trim() || (typeof city !== "string" || !cityWriteFields(city, body.selected_place_city_id).city.trim())) {
-    return NextResponse.json({ error: tResponse('System.m_ad57e76d7073') }, { status: 400 });
+  const invalidName = typeof name !== "string" || !name.trim();
+  if (invalidName || typeof city !== "string" || !cityWriteFields(city, body.selected_place_city_id).city.trim()) {
+    return NextResponse.json({ error: tResponse('System.m_ad57e76d7073'), field: invalidName ? "name" : "city" }, { status: 400 });
   }
   if (onboarding_request_key !== undefined && (typeof onboarding_request_key !== "string" || !/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(onboarding_request_key))) {
     return NextResponse.json({ error: tResponse('System.m_e4eb55646155') }, { status: 400 });
@@ -180,13 +181,14 @@ export async function POST(req: NextRequest) {
   if (!id) {
     const storageUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
     const allowedSingleImage = (candidate: unknown) => candidate == null || candidate === "" || (typeof candidate === "string" && candidate.length <= 2048 && isCompanyImageUrlOwnedByUser(candidate, userId, storageUrl));
-    if (!allowedSingleImage(logo_url) || !allowedSingleImage(cover_url) || !canPersistCompanyImages(portfolio_images ?? [], [], userId, storageUrl)) {
-      return NextResponse.json({ error: tResponse('System.m_10cf186e7bfb') }, { status: 400 });
-    }
+    const invalidImage = !allowedSingleImage(logo_url) ? "logo_url"
+      : !allowedSingleImage(cover_url) ? "cover_url"
+      : !canPersistCompanyImages(portfolio_images ?? [], [], userId, storageUrl) ? "portfolio_images" : null;
+    if (invalidImage) return NextResponse.json({ error: tResponse('System.m_10cf186e7bfb'), field: invalidImage }, { status: 400 });
   }
 
   const locations = body.location_settings === undefined ? undefined : normalizeLocationSettings(body.location_settings, true);
-  if (locations === null) return NextResponse.json({ error: tResponse("ProfileLocations.invalid") }, { status: 400 });
+  if (locations === null) return NextResponse.json({ error: tResponse("ProfileLocations.invalid"), field: "location_settings" }, { status: 400 });
 
   // Update existing
   if (id) {

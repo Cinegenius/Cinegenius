@@ -8,7 +8,7 @@ import { isOccupationForm, normalizeOccupationForm, type OccupationForm } from "
 
 import { additionalCrewOccupation, profileOccupationFocusError, selectedCrewOccupations } from "./crew-occupations";
 import { selectedPlaceId } from "./selected-place-id";
-import { hasPlaceCity } from "@/lib/places/core";
+import { countryCode, hasPlaceCity, placeKey } from "@/lib/places/core";
 import { DEPARTMENTS, deptValues } from "@/lib/marketplaceCategories";
 import { ANIMAL_DEPARTMENT_ID, ANIMAL_LEGACY_REFERENCES, normalizeAnimalCompanyDetails, type AnimalCompanyDetails } from "@/lib/animal-taxonomy";
 import { responsiblePersonDraft, NEW_RESPONSIBLE_PERSON, type ResponsiblePerson } from "./responsible-person";
@@ -305,8 +305,10 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
     ...(isOccupationForm(input.occupationForm) ? { occupationForm: input.occupationForm } : {}),
     talentIntro: typeof input.talentIntro === "string" ? input.talentIntro.slice(0, 1200) : "",
     sections,
-    primaryOccupation: occupationReference(primaryOccupationForPositions(input.primaryOccupation, [...(sections.crew?.roles ?? []), ...(sections.talent?.roles ?? [])].map(item=>item.role))),
-    additionalOccupation: additionalCrewOccupation({positions: [...(sections.crew?.roles ?? []), ...(sections.talent?.roles ?? [])].map(item => item.role), crew: {primaryOccupation: input.primaryOccupation, additionalOccupation: input.additionalOccupation, occupations: [...(sections.crew?.roles ?? []), ...(sections.talent?.roles ?? [])].map(item => ({departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}`}))}}),
+    ...occupationFocus(input, activeQuickStartRoles({
+      intents: intents.some(intent => intent === "crew" || intent === "talent") ? intents : ["crew", "talent"],
+      sections,
+    })),
     completed: {
       profile: completedInput.profile === true,
       listings: {
@@ -390,6 +392,39 @@ export function getQuickStartProfileTypesForRoles(roles: readonly QuickStartRole
   return [...types];
 }
 
+/** Inactive sections are kept for switching back, never for validation or publication. */
+export function activeQuickStartRoles({intents, sections}: Pick<QuickStartDraft, "intents" | "sections">) {
+  return [
+    ...(intents.includes("crew") ? sections.crew?.roles ?? [] : []),
+    ...(intents.includes("talent") ? sections.talent?.roles ?? [] : []),
+  ].filter((role, index, list) => list.findIndex(other => other.departmentId === role.departmentId && other.role === role.role) === index);
+}
+
+function occupationFocus(input: Pick<QuickStartDraft, "primaryOccupation" | "additionalOccupation">, roles: QuickStartRoleSelection[]) {
+  const positions = roles.map(item => item.role);
+  const occupations = roles.map(item => ({ departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}` }));
+  return {
+    primaryOccupation: occupationReference(primaryOccupationForPositions(input.primaryOccupation, positions)),
+    additionalOccupation: additionalCrewOccupation({ positions, crew: { primaryOccupation: input.primaryOccupation, additionalOccupation: input.additionalOccupation, occupations } }),
+  };
+}
+
+function invalidCompanyLocation(settings?: LocationSettings) {
+  const seen = new Set<string>();
+  for (const [index, item] of (settings?.additional ?? []).entries()) {
+    const parts = item.location.split(",").map(part => part.trim());
+    const country = countryCode(parts.at(-1) ?? "");
+    const field = `company-locations-${index}`;
+    if (!country || parts.length < 2) return field + "-country";
+    if (!hasPlaceCity(item.location)) return field;
+    // Leave alias resolution and ambiguous towns to the server catalogue.
+    const key = JSON.stringify([country, item.selectedCityId || parts.slice(0, -1).map(placeKey).filter(Boolean), item.kind, placeKey(item.label)]);
+    if (seen.has(key)) return field;
+    seen.add(key);
+  }
+  return null;
+}
+
 export type QuickStartValidation = { field: string; message: string };
 export type ValidationTranslator = (key: string, values?: Record<string, string | number>) => string;
 
@@ -413,6 +448,8 @@ export function validateQuickStartIntentDetails(draft: QuickStartDraft, intent: 
   if (intent === "company") {
     if (!section?.title.trim()) return { field: "company-title", message: (translate ? translate("setup.companyNameRequired") : "Bitte gib den Namen deiner Firma ein.") };
     if (!hasPlaceCity(section.city)) return { field: "company-city", message: (translate ? translate("setup.companyPlaceRequired") : "Bitte gib den Firmenstandort an.") };
+    const invalidLocation = invalidCompanyLocation(section.locationSettings);
+    if (invalidLocation) return { field: invalidLocation, message: translate ? translate("ProfileLocations.invalid") : "Bitte prüfe die zusätzlichen Orte." };
     if (!section.categoryIds.length) return { field: "company-categories", message: (translate ? translate("setup.companyCategoryRequired") : "Wähle mindestens eine passende Firmenkategorie aus.") };
   }
   return null;
@@ -460,7 +497,7 @@ export function validateQuickStartDraft(draft: QuickStartDraft, { requirePrimary
     const details = validateQuickStartIntentDetails(draft, intent, translate);
     if (details) return details;
   }
-  const personalRoles = [...(draft.sections.crew?.roles ?? []), ...(draft.sections.talent?.roles ?? [])];
+  const personalRoles = activeQuickStartRoles(draft);
   if (requirePrimary && personalRoles.length && !primaryOccupationForPositions(draft.primaryOccupation, personalRoles.map(item=>item.role))) return {field: "primaryOccupation", message: (translate ? translate("setup.mainRequired") : "Bitte wähle deine Haupttätigkeit aus.")};
   if (requirePrimary && personalRoles.length) {
     const positions = personalRoles.map(item => item.role);
@@ -477,6 +514,7 @@ export function validateQuickStartDraft(draft: QuickStartDraft, { requirePrimary
 export function selectQuickStartIntent(draft: QuickStartDraft, intent: QuickStartIntent): QuickStartDraft {
   if (draft.intents.length === 1 && draft.intents[0] === intent) return draft;
   return { ...draft, intents: [intent], activeIntent: intent,
+    ...((intent === "crew" || intent === "talent") && occupationFocus(draft, draft.sections[intent]?.roles ?? [])),
     completed: { ...draft.completed, profile: false },
     sections: draft.sections[intent] ? draft.sections : { ...draft.sections,
       [intent]: { ...createQuickStartIntentData(), ...((intent === "location" || intent === "equipment") ? { offerLater: true } : {}) },

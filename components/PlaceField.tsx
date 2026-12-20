@@ -17,6 +17,7 @@ type PlaceFieldProps = {
   lockedCountry?: string;
   selectedCityId?: string;
   personal?: boolean;
+  issue?: { country: boolean; message: string };
   onSelection?: (cityId: string) => void;
   /** Read-only filtering can consume resolved catalogue identities directly.
    * Manual labels never become verified region/city IDs. Existing writers keep onChange. */
@@ -25,8 +26,9 @@ type PlaceFieldProps = {
 
 /** The legacy text is a compatibility field. Selection IDs are explicit and
  * remain server-validated; typing a place never silently creates an identity. */
-export default function PlaceField({ value, onChange, id, required = false, selectedCityId, onSelection, onFilterChange, lockedCountry, personal = false }: PlaceFieldProps) {
+export default function PlaceField({ issue, value, onChange, id, required = false, selectedCityId, onSelection, onFilterChange, lockedCountry, personal = false }: PlaceFieldProps) {
   const generated = useId(), base = id ?? generated;
+  const warning = issue && <p id={`${base}-issue`} role="alert" className="mb-2 text-sm leading-5 text-red-300">{issue.message}</p>;
   const t = useTranslations('Places'), locale = useLocale(), countryText = useTranslations('CountryNames');
   const parts = value.split(',').map(part => part.trim()), code = lockedCountry ?? countryCode(parts.at(-1) ?? '');
   const city = code && parts.length === 1 ? '' : parts[0] ?? '';
@@ -159,8 +161,9 @@ export default function PlaceField({ value, onChange, id, required = false, sele
   }}>
     <legend className="mb-2 text-sm font-medium text-text-primary">{t('location')}</legend>
     {personal && <p className="text-sm leading-5 text-text-muted">{t('personalCityOnly')}</p>}
+    {issue?.country && warning}
     <div><label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-country`}>{t('country')}</label><div className="relative">
-      <select id={`${base}-country`} autoComplete="country" required={required} value={code} disabled={!!lockedCountry} onChange={event => { setOpen(false); emit(event.target.value, '', code ? '' : city); }} className={`${input} appearance-none pr-9`}>
+      <select id={`${base}-country`} aria-invalid={issue?.country || undefined} aria-describedby={issue?.country ? `${base}-issue` : undefined} autoComplete="country" required={required} value={code} disabled={!!lockedCountry} onChange={event => { setOpen(false); emit(event.target.value, '', code ? '' : city); }} className={`${input} appearance-none pr-9`}>
         <option value="">{t('chooseCountry')}</option>{countries.map(country => <option key={country.value} value={country.value}>{country.label}</option>)}
       </select><ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted" />
     </div></div>
@@ -172,12 +175,13 @@ export default function PlaceField({ value, onChange, id, required = false, sele
         <p className="mt-1 text-xs text-text-muted">{t('regionOptional')}</p>
       </div>}
       <div>
+        {!issue?.country && warning}
         <label className="mb-1 block text-sm text-text-secondary" htmlFor={base}>{t('city')}</label>
-        <input ref={cityInput} id={base} role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded={showSuggestions} aria-controls={showSuggestions ? listId : undefined} aria-activedescendant={active >= 0 ? optionId(active) : undefined} aria-busy={loading} aria-invalid={regionOnly ? true : undefined}
+        <input ref={cityInput} id={base} role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded={showSuggestions} aria-controls={showSuggestions ? listId : undefined} aria-activedescendant={active >= 0 ? optionId(active) : undefined} aria-busy={loading} aria-invalid={regionOnly || (issue && !issue.country) ? true : undefined}
           autoComplete="address-level2" required={required} maxLength={100} placeholder={t('cityPlaceholder')} value={selectedCity?.name ?? city}
           onFocus={() => { if (!selectionId && city.trim().length >= 2) setOpen(true); }}
           onChange={event => { setOpen(true); emit(code, region, event.target.value); }} onKeyDown={handleCityKey}
-          aria-describedby={[`${base}-help`, regionOnly ? `${base}-region-warning` : '', selectionId && city && !regionOnly ? `${base}-selected` : ''].filter(Boolean).join(' ')} className={input} />
+          aria-describedby={[issue && !issue.country ? `${base}-issue` : "", `${base}-help`, regionOnly ? `${base}-region-warning` : '', selectionId && city && !regionOnly ? `${base}-selected` : ''].filter(Boolean).join(' ')} className={input} />
       </div>
       {regionOnly && <div id={`${base}-region-warning`} role="alert" className="text-sm text-text-secondary">
         <p>{t('regionInCity', { region: regionOnly.name })}</p>

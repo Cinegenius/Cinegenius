@@ -7,11 +7,12 @@ import PlaceField from "./PlaceField";
 import { MAX_EXTRA_LOCATIONS, swapPrimaryLocation, type LocationSettings } from "@/lib/profile-locations";
 
 /** Part of the parent's protected draft; never saves or publishes independently. */
-export default function ProfileLocationsEditor({ value, onChange, primary, onPrimaryChange, company = false }: {
+export default function ProfileLocationsEditor({ id, issue, value, onChange, primary, onPrimaryChange, company = false }: {
   value: LocationSettings; onChange: (value: LocationSettings) => void;
   primary: { location: string; selectedCityId: string };
   onPrimaryChange: (value: { location: string; selectedCityId: string }) => void;
-  company?: boolean;
+  company?: boolean; id?: string;
+  issue?: { index: number; country: boolean; message: string };
 }) {
   const t = useTranslations("ProfileLocations"), base = useId(), addButton = useRef<HTMLButtonElement>(null);
   const update = (index: number, patch: Partial<LocationSettings["additional"][number]>) => onChange({ ...value, additional: value.additional.map((item, i) => i === index ? { ...item, ...patch } : item) });
@@ -33,7 +34,7 @@ export default function ProfileLocationsEditor({ value, onChange, primary, onPri
       {company && <label className="block text-sm text-text-secondary">{t("label")}
         <input value={item.label} maxLength={100} onChange={event => update(index, { label: event.target.value })} className="mt-1 min-h-11 w-full rounded-lg border border-border bg-bg-primary px-3 text-text-primary" />
       </label>}
-      <PlaceField id={`${base}-${item.id}-place`} personal value={item.location} selectedCityId={item.selectedCityId} onChange={(location, selectedCityId) => update(index, { location, selectedCityId: selectedCityId ?? "" })} required />
+      <PlaceField issue={issue?.index === index ? issue : undefined} id={id ? `${id}-${index}` : `${base}-${item.id}-place`} personal value={item.location} selectedCityId={item.selectedCityId} onChange={(location, selectedCityId) => update(index, { location, selectedCityId: selectedCityId ?? "" })} required />
       {item.kind === "work_area" ? <p className="text-sm text-text-muted">{t("areaHint")}</p> : company && <>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-primary"><input type="checkbox" checked={item.mapVisible} onChange={event => update(index, { mapVisible: event.target.checked })} className="size-5 shrink-0 accent-gold" />{t("showMap")}</label>
         {item.mapVisible && !item.selectedCityId && <p role="status" className="text-sm text-text-muted">{t("confirmPlace")}</p>}

@@ -7,7 +7,7 @@ type Area = typeof areas[number];
 const validationMessages = [
   "setup.nameRequired", "setup.goalRequired", "setup.cityRequired", "setup.countryRequired",
   "setup.departmentRequired", "setup.roleRequired", "setup.mainRequired",
-  "setup.companyNameRequired", "setup.companyPlaceRequired", "setup.companyCategoryRequired",
+  "setup.companyNameRequired", "setup.companyPlaceRequired", "setup.companyCategoryRequired", "ProfileLocations.invalid",
   "setup.locationKindRequired", "setup.listingKindRequired", "setup.listingNameRequired", "setup.listingPlaceRequired",
   "occupation.limit", "occupation.mainRequired", "occupation.invalidAdditional", "occupation.invalidSelection",
 ] as const;
