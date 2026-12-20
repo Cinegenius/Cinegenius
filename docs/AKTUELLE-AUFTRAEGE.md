@@ -1,3 +1,13 @@
+## Native43 · für Markus in TestFlight verfügbar · 20. Dezember 2026
+
+Apple hat Build **1.0 (43)** verarbeitet. Die tatsächlichen Mac-Ansichten bestätigen ausschließlich die bestehende Gruppe **CineGenius Intern** mit genau **Markus als einem Tester**, keine einzelnen Tester und keine externen Gruppen. Der Builds-Tab zeigt für 43 ausdrücklich **„Im Test“**; Abschlussbeleg vom 20.12.2026 um 22:24:45 UTC. Keine öffentliche App-Store-Veröffentlichung oder zusätzlichen Tester.
+
+APP hat das übertragene Paket unabhängig gelesen: 23 Belegdateien plus Manifest vollständig über Hashes geprüft, fünf Phasen mit gespeicherten tatsächlichen Exit-0-Ergebnissen und genau einem Upload sowie fünf originale Apple-Ansichten abgeglichen. Die vorhandenen Archiv-/IPA-Hashes sind gebunden; diese Binärdateien wurden auf dem Server nicht erneut gehasht. Die ursprüngliche Uploadpaarung mit Web4759 bleibt erhalten; der getrennte erhaltende Firmenstand 8d0 bleibt aktuell.
+
+Als zuletzt installiert wurde weiterhin **1.0 (42)** angezeigt. Installation von 43, Mailzustellung, echte Anmeldung und physische Funktionsprüfung bleiben unbestätigt. Nächster Nutzerschritt: TestFlight öffnen, CineGenius wählen und auf 1.0 (43) aktualisieren. Kein weiterer Bau, Deploy oder Appleaufruf durch diesen Dokumentationsnachtrag.
+
+Belege: `/srv/cinegenius/handoffs/20261220-compact-app/testflight43-completion/receipt.safe.json` und `independent-package-read.safe.json`. Die folgenden Abschnitte mit noch offener Verarbeitung beschreiben den früheren Zwischenstand.
+
 ## Native43 · Web-Gegenstück veröffentlicht, Apple-Upload bestätigt · 20. Dezember 2026
 
 Der integrierte App-Stand `4759b3ee` wurde um 21:54:22.350 UTC über `dpl_E56V6N8P5MwjUucbfyYX5RbtUmMY` veröffentlicht. Kompakter Kopf, fünf Dockziele, Petrol/Sans, persönliche Kontoprüfungen und Originalmedien bleiben hinter der genauen Native43-Fähigkeit. Aktuelle Schulprofile und WEBs Entfernung dekorativer Fotos sind enthalten. Geschützter Produktionsaufruf Exit 0/204,354 Sekunden; 4.260 Eingaben und 44 Umgebungsmetadaten unverändert.

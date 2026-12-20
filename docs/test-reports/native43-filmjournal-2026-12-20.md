@@ -1,5 +1,21 @@
 # Native43 Filmjournal · 20. Dezember 2026
 
+## TestFlight-Abschluss — ausschließlich Markus
+
+Am 20.12.2026 um 22:24:13.989 UTC zeigte die tatsächliche Mac-Apple-Ansicht den Build **1.0 (43)** in der bestehenden Gruppe **CineGenius Intern** ausdrücklich **„Im Test“**. Apple-Build-ID: `428f8dcd-40e0-4fa1-8a65-dd0ee71a7412`. Der Abschlussbeleg wurde um 22:24:45.664495 UTC geschrieben. Verarbeitung und interne Verfügbarkeit sind damit bestätigt; frühere Abschnitte mit noch offenen Apple-Schritten bleiben als Historie erhalten.
+
+Die fünf gespeicherten originalen Werkzeugausgaben zeigen die verarbeitete Version, die ausschließliche interne Auswahl (alle vier externen Gruppen unmarkiert), den Build mit genau einer internen Gruppe/einem Tester und null einzelnen Testern, danach Markus als einzigen Gruppentester und schließlich 43 mit „Im Test“ in der Buildliste. Keine zusätzlichen Tester, externe Review oder öffentliche Storefreigabe. Der zuletzt installierte Stand in der Testeransicht ist weiterhin **1.0 (42)**. Keine Behauptung einer Installation von 43, Zustellbestätigung oder physischen Bedienungsabnahme.
+
+Unabhängiger Server-Paketread am 20.12.2026 um 22:26:11.998390 UTC: sämtliche 23 Belegdateien mit Größe und Hash gegen das Payloadmanifest geprüft; 24 Archivmitglieder einschließlich Manifest, keine fehlenden oder zusätzlichen Dateien. Abschlussreceipt im Archiv und daneben bytegleich. Alle fünf Phasenreceipts mit PASS, identischer App/Version/Build, unveränderten Quellen, gespeichertem tatsächlichen Exit 0 und insgesamt genau einem Upload. Archiv-/Export-/Uploadbelegkette und beide unabhängigen Mac-Nachlesen abgeglichen. Alle fünf UI-Records außerdem an Originalhash, Aufrufkennung und Aufzeichnungszeit gebunden; Tester-/Gruppenumfang und der Status wurden aus diesen Originalausgaben gelesen.
+
+Belegordner: `/srv/cinegenius/handoffs/20261220-compact-app/testflight43-completion/`.
+
+- `receipt.safe.json`: SHA256 `d509a5d6a1d521627d0d553f6b08ac0056efa67a089a0c1086ded160ad870b99`.
+- `testflight43-completion-evidence.tar.gz`: SHA256 `147dc2e402f20a24d363ffc21f7db7ca46fbb3e023ca35c98b404f53847f918c`.
+- `independent-package-read.safe.json`: SHA256 `a001962c245f7715077d47eb6df6091c8c9ce954f6cc6be2a0d20718beceb46b`.
+
+Dieser unabhängige Read führt keinen neuen Appleaufruf, Testlauf oder Xcode-Bau aus. Originalarchiv, IPA und native Quelldateien sind nicht Teil des Belegpakets und wurden hier nicht erneut gehasht; die gespeicherten Hashbindungen bleiben geprüft erhalten. Die ursprüngliche 4759-Uploadpaarung wird nicht auf den späteren Firmenrelease 8d0 umgeschrieben. Ältere 32-/42-/R1-Belege und unveränderliche Releasebelege bleiben erhalten. Der Nachtrag auf `8cca5021` betrifft ausschließlich AGENTS, beide Inventare, Aufträge und diesen Bericht; keine Produktänderung oder Veröffentlichung. Offen bleiben Installation/Anmeldung und tatsächliche Funktionsprüfung auf dem iPhone.
+
 ## Veröffentlichung und nachfolgender Firmenstand
 
 Der integrierte Commit `4759b3eef7aa269c374e3a5941eb5fa1c4840183` ging am 20.12.2026 um 21:54:22.350 UTC als `dpl_E56V6N8P5MwjUucbfyYX5RbtUmMY` live. Regulärer geschützter Produktionsaufruf: tatsächlicher Exit 0 in 204,354 Sekunden, 4.260 unveränderte Eingaben und 44 unveränderte Umgebungsmetadaten. Vollständiger gehosteter Next-/TypeScript-Bau bestanden. Die abgefangene Homepage-Empfehlungswarnung bleibt im Baubeleg; tatsächliche öffentliche Startseite anschließend geprüft. Keine neue Migration, Rechte-, Flag- oder native Quelländerung durch diese Veröffentlichung.
