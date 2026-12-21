@@ -8,6 +8,12 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Gewerke in der Crew-Karte und Liste · 21. Dezember 2026 · lokal geprüft
+
+Stand `baaa5740`. Die Liste unter der Karte gruppiert die Treffer im sichtbaren Ausschnitt. Die reine Liste enthält zusätzlich Personen ohne Kartenposition. Jede Person erscheint einmal. Eine ausdrücklich gefilterte Tätigkeit hat bei der Gruppierung Vorrang vor dem Hauptgewerk. Die Zähler zeigen bei Bedarf den sichtbaren Anteil der Treffer. Die weltweite Mischung, die Auswahl der ersten 24 Profile, Kacheln und Kartenauswahl bleiben erhalten.
+
+Lokaler Produktionsbau, 22 Designprüfungen und 57 Ansichten in 19 Sprachen bestanden. Fünf Gastabläufe in Chromium einschließlich 320 Pixeln, arabischer Leserichtung und simulierter App-Ansicht. Im tschechischen Beispiel elf Kartentreffer in sieben Gruppen, zwölf in der Liste. 204 von 254 Fachtests bestanden, darunter alle fünf neuen Fälle. Die 50 Fehler in zwei älteren Testdateien sowie zwei statische Fehler und drei Warnungen sind am unveränderten Ausgangsstand reproduziert. Keine Veröffentlichung, keine Geräteabnahme und keine Änderungen an Profilen oder Messung. Prüfbelege unter `/srv/cinegenius/handoffs/20261221-crew-map-sections/`.
+
 ## Optionale Passkey-Anmeldung · 21. Dezember 2026 · veröffentlicht
 
 In der Webanmeldung steht „Mit Passkey anmelden“ unter „Weitere Anmeldemöglichkeiten“. Das Öffnen allein startet keine Passkey-Anfrage. Google und die Anmeldung mit E-Mail und Passwort bleiben direkt erreichbar. Vorgeschriebene zweite Prüfungen und die eingebettete App-Ansicht bleiben unverändert.
