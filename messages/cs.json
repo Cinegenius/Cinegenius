@@ -15161,6 +15161,18 @@
     "completeSupport": "Uzavřít konverzaci"
   },
   "AccountErasure": {
+    "otherMembers": "Další členové",
+    "include": "Trvale smazat i veškerý zde uvedený obsah",
+    "unchecked": "Bez zaškrtnutí tento obsah prověříme samostatně. Smazání účtu se může zpozdit.",
+    "shared": "Sdílený nebo chráněný obsah není zahrnut a prověříme ho samostatně.",
+    "previewUnavailable": "Další obsah se nepodařilo načíst. O smazání účtu můžeš přesto požádat.",
+    "changed": "Výběr se nepodařilo potvrdit. Aktualizuj stav a zkontroluj jej znovu.",
+    "check": "Nutná kontrola",
+    "closure": "Čeká na uzavření",
+    "case": "Případ {id}",
+    "included": "Požadováno také smazání",
+    "handoff": "Ověř vlastníka a členy firmy. Pokud jsou ve firmě další členové, nejdřív vyřeš převod.",
+    "reviewHint": "Otevři kontrolu dat. Opakuj ji až po vyřešení problému.",
     "title": "Smazat účet",
     "intro": "Žádost o smazání se zaznamená. Osobní profil se skryje. Jednoznačně přiřazené údaje se smažou podle ověřených pravidel; sdílený obsah a odůvodněné výjimky se posoudí zvlášť.",
     "confirm": "Požádat o smazání účtu? Následné smazání nelze vrátit zpět.",

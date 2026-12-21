@@ -8,6 +8,12 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Freiwillige Mitlöschung und Admin-Übersicht · 21. Dezember 2026 · vorbereitet
+
+Die gemeinsame Kontoseite nutzt die bestehende Anmeldung. Die persönliche Löschanfrage bietet eine anfangs leere Auswahl für geeignete eigene Firmen, zugehörige Angebote, eigene Inserate und Beiträge. Die Vorschau nennt die Firmen und zählt auch Katalogartikel, Dienste und Dateien. Keine Erweiterung bestehender Anfragen. Die Admin-Übersicht priorisiert Prüffälle und zeigt den Umfang, offene Firmenbindungen, den aktiven Löschstand und die gesonderte Abschlussprüfung.
+
+80 gezielte Tests, die gemeinsame Designprüfung, 19 Sprachkataloge und 38 Browserkonfigurationen mit Testdaten bestanden. Kein Eingriff in den App-Start, keine Geräteabnahme. Die beiden neuen Datenbankfunktionen sind lokal getestet. Keine produktive Einrichtung, Kundenmail oder native Veröffentlichung. [Prüfbericht](test-reports/account-owned-content-2026-12-21.md).
+
 ## Gemeinsame Firmenprofile und Verzeichnisse · 20. Dezember 2026
 
 Webstand `b3780ba2` ist veröffentlicht. Die gemeinsame Profilansicht enthält Kopieren, Teilen und öffentliche Firmenangebote. Die App wartet bei aktiver regionaler Sortierung weiterhin auf die Präferenz. Bei simulierter Native43-Darstellung zeigten beide Verzeichnisse danach je 24 Karten. Kein neuer nativer Build und keine Geräte- oder Anmeldeabnahme. [Prüfbericht](test-reports/company-directory-links-2026-12-20.md) und [Websiteübersicht](CINEGENIUS-WEBSITE-UEBERSICHT.md).

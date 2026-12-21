@@ -15161,6 +15161,18 @@
     "completeSupport": "Avsluta konversation"
   },
   "AccountErasure": {
+    "otherMembers": "Övriga medlemmar",
+    "include": "Radera även allt innehåll som listas här permanent",
+    "unchecked": "Om du inte markerar rutan granskar vi innehållet separat. Det kan fördröja raderingen av kontot.",
+    "shared": "Delat eller skyddat innehåll ingår inte och granskas separat.",
+    "previewUnavailable": "Det gick inte att läsa in övrigt innehåll. Du kan ändå begära att kontot raderas.",
+    "changed": "Valet kunde inte bekräftas. Uppdatera statusen och kontrollera igen.",
+    "check": "Granskning krävs",
+    "closure": "Inväntar avslut",
+    "case": "Ärende {id}",
+    "included": "Begäran omfattar även",
+    "handoff": "Kontrollera företagets ägare och medlemmar. Om det finns andra medlemmar behöver överlämningen ordnas först.",
+    "reviewHint": "Öppna datagranskningen. Försök igen först när problemet är löst.",
     "title": "Radera konto",
     "intro": "Din begäran registreras. Din personliga profil döljs. Tydligt kopplade uppgifter raderas enligt granskade regler; delat innehåll och motiverade undantag granskas separat.",
     "confirm": "Begära kontoradering? Den efterföljande raderingen kan inte ångras.",

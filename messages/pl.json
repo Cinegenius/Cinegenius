@@ -15161,6 +15161,18 @@
     "completeSupport": "Zamknij rozmowę"
   },
   "AccountErasure": {
+    "otherMembers": "Pozostali członkowie",
+    "include": "Usuń też trwale wszystkie wymienione tu treści",
+    "unchecked": "Bez zaznaczenia tej opcji sprawdzimy te treści osobno. Może to opóźnić usunięcie konta.",
+    "shared": "Treści udostępnione lub chronione są wyłączone z wyboru i sprawdzane osobno.",
+    "previewUnavailable": "Nie udało się wczytać innych treści. Nadal możesz poprosić o usunięcie konta.",
+    "changed": "Nie udało się potwierdzić wyboru. Odśwież status i sprawdź ponownie.",
+    "check": "Do sprawdzenia",
+    "closure": "Czeka na zamknięcie",
+    "case": "Sprawa {id}",
+    "included": "Wniosek obejmuje też usunięcie",
+    "handoff": "Sprawdź właściciela i członków firmy. Jeśli są inni członkowie, najpierw uzgodnij przekazanie firmy.",
+    "reviewHint": "Otwórz weryfikację danych. Ponów dopiero po rozwiązaniu problemu.",
     "title": "Usuń konto",
     "intro": "Wniosek o usunięcie zostaje zapisany. Profil osobisty jest ukrywany. Jednoznacznie przypisane dane są usuwane według sprawdzonych zasad; treści wspólne i uzasadnione wyjątki są analizowane oddzielnie.",
     "confirm": "Wysłać wniosek o usunięcie konta? Późniejszego usunięcia nie można cofnąć.",

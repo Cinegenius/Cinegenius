@@ -6,7 +6,7 @@ import {revalidateRestoreSession} from './work-team-restore-server';
 import {eraseCountryAdminAccount} from './country-admin-erasure';
 import {db} from '@/lib/db';
 import {clerkClient} from '@clerk/nextjs/server';
-import {erasureId,erasureSummary} from './account-erasure';
+import {erasureId,erasureSummary,ownedPreview} from './account-erasure';
 import {accountErasureFiles} from './account-erasure-files';
 import {appLocale,DEFAULT_EMAIL_LOCALE} from './i18n/locales';
 import {isConfiguredAdmin} from './admin-policy';
@@ -25,7 +25,35 @@ async function clearSetupReminders(accountId: string) {
   const result=await db.from('setup_reminder_members').delete().eq('user_id',accountId);
   if(result.error)throw new ErasureError();
 }
-export async function requestErasure(accountId: string, source: 'member' | 'deleted_webhook'='member') {
+export async function previewOwnedContent(accountId: string) {
+  if (isConfiguredAdmin(accountId,process.env.ADMIN_USER_IDS)) return null;
+  const {data,error}=await db.rpc('account_owned_content',{p_actor:accountId,p_confirm:null});
+  if (error || !ownedPreview(data)) throw new ErasureError();
+  return data;
+}
+
+export async function reviewQueue(filter:string,after:string|null) {
+  const {data,error}=await db.rpc('account_review_queue',{p_filter:filter,p_after:after});
+  if (error || !Array.isArray(data?.requests) || !data.counts) throw new ErasureError();
+  const rows = data.requests.slice(0,50) as {id:string;owner_id:string;active_removed_at:string|null}[];
+  const ids = rows.filter(row=>!row.active_removed_at).map(row=>row.owner_id);
+  // Never persist or recreate identity details for erased users.
+  const labels = new Map<string,string>();
+  if (ids.length) {
+    try {
+      const users = await (await clerkClient()).users.getUserList({userId:ids,limit:50});
+      for (const user of users.data) {
+        const email=user.emailAddresses.find(e=>e.id===user.primaryEmailAddressId && e.verification?.status==='verified');
+        const label=[user.firstName,user.lastName].filter(Boolean).join(' ') || email?.emailAddress;
+        if (label) labels.set(user.id,label);
+      }
+    } catch { /* The queue remains usable when identity lookup is unavailable. */ }
+  }
+  return {counts:data.counts,nextCursor:data.requests.length>50?rows[49].id:null,
+    requests:rows.map(({owner_id,...row})=>({...row,label:row.active_removed_at?null:labels.get(owner_id)??null}))};
+}
+
+export async function requestErasure(accountId: string, source: 'member' | 'deleted_webhook'='member', ownedVersion?: string) {
   if(!['member','deleted_webhook'].includes(source)||typeof accountId!=='string'||!/^[A-Za-z0-9_-]{3,128}$/.test(accountId))throw new ErasureError(400);
   let sessionHash:string|null=null;
   if(source==='member'){
@@ -35,13 +63,26 @@ export async function requestErasure(accountId: string, source: 'member' | 'dele
   // Existing positive requests need no new outside write; a signed provider
   // deletion still records its identity transition through the original RPC.
   const prior=await erasureRPC(accountId,'read_own');
+  if (ownedVersion !== undefined) {
+    if (source!=='member' || !/^[0-9a-f]{64}$/.test(ownedVersion)) throw new ErasureError(400);
+    if (prior!==null) throw new ErasureError(409);
+    const preview=await previewOwnedContent(accountId);
+    if (!preview || preview.version!==ownedVersion || !(preview.companies+preview.listings+preview.posts)) throw new ErasureError(409);
+  }
   if(!erasureSummary(prior)){
     const proof=await appRestoreLedger().recordIntent({kind:'account',id:accountId});
     if(sessionHash){try{await revalidateRestoreSession({userId:accountId,sessionHash});}catch{throw new ErasureError(403);}}
     const ack=await db.rpc('workspace_team_file_restore_account_ack',{p_actor:accountId,p_subject_hash:proof.subjectHash});
     if(ack.error||ack.data?.acknowledged!==true)throw new ErasureError();
   }
-  const value=await erasureRPC(accountId,source==='deleted_webhook'?'external_deleted':'request');
+  let value;
+  if (ownedVersion !== undefined) {
+    const {data,error}=await db.rpc('account_owned_content',{p_actor:accountId,p_confirm:ownedVersion});
+    if (error) throw new ErasureError(error.code==='PT409'?409:503);
+    value=data;
+  } else {
+    value=await erasureRPC(accountId,source==='deleted_webhook'?'external_deleted':'request');
+  }
   if(!erasureSummary(value)) throw new ErasureError();
   // Preserve the live reminder cleanup after durable acceptance. A failed
   // acknowledgement is retried by the member and independently by the worker.

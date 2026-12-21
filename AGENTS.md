@@ -8,6 +8,12 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Freiwillige Mitlöschung und Admin-Übersicht · 21. Dezember 2026 · vorbereitet
+
+Die persönliche Löschanfrage bietet eine anfangs leere Auswahl für geeignete eigene Firmen, zugehörige Angebote, eigene Inserate und Beiträge. Die Vorschau nennt die Firmen und zählt auch Katalogartikel, Dienste und Dateien. Keine Erweiterung bestehender Anfragen. Die Admin-Übersicht priorisiert Prüffälle und zeigt den Umfang, offene Firmenbindungen, den aktiven Löschstand und die gesonderte Abschlussprüfung.
+
+80 gezielte Tests, die gemeinsame Designprüfung, 19 Sprachkataloge und 38 Browserkonfigurationen mit Testdaten bestanden. Die beiden neuen Datenbankfunktionen sind lokal getestet. Keine produktive Einrichtung, Kundenmail oder native Veröffentlichung. [Prüfbericht](docs/test-reports/account-owned-content-2026-12-21.md).
+
 ## Öffentliche Firmenverweise und erste Verzeichnisansicht · 20. Dezember 2026 · veröffentlicht
 
 Webstand `b3780ba2` über `dpl_BiWx4P1h6NvEhPdQqKfUwuWinCbR`. Die Website liefert öffentliche Firmen- und Locationkarten direkt aus und ergänzt die regionale Sortierung. Veröffentlichten Firmenprofilen stehen Kopieren und Teilen zur Verfügung. Die Angebotsgruppen bleiben aufklappbar, der erste öffentliche Katalogabschnitt enthält direkte Links. Keine Zuordnung über Namen, keine Änderung einzelner Datensätze oder Rechtstexte.

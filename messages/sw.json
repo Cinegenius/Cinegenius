@@ -15155,6 +15155,18 @@
     "completeSupport": "Maliza mazungumzo"
   },
   "AccountErasure": {
+    "otherMembers": "Wanachama wengine",
+    "include": "Futa pia kabisa maudhui yote yaliyoorodheshwa hapa",
+    "unchecked": "Usipoweka alama, tutakagua maudhui haya kando. Hii inaweza kuchelewesha ufutaji wa akaunti.",
+    "shared": "Maudhui ya pamoja au yaliyolindwa hayajajumuishwa na yatakaguliwa kando.",
+    "previewUnavailable": "Maudhui mengine hayakupakiwa. Bado unaweza kuomba akaunti ifutwe.",
+    "changed": "Chaguo halikuweza kuthibitishwa. Onyesha hali upya na ukague tena.",
+    "check": "Inahitaji ukaguzi",
+    "closure": "Inasubiri kufungwa",
+    "case": "Ombi {id}",
+    "included": "Ufutaji umeombwa pia kwa",
+    "handoff": "Kagua mmiliki na wanachama wa kampuni. Ikiwa kuna wanachama wengine, panga uhamisho kwanza.",
+    "reviewHint": "Fungua ukaguzi wa data. Jaribu tena baada ya kutatua tatizo.",
     "title": "Futa akaunti",
     "intro": "Ombi lako la kufuta limehifadhiwa. Profaili yako binafsi imefichwa. Data zilizo wazi zimefutwa chini ya sheria zilizopitiwa; maudhui yaliyoshirikiwa na visingizio vilivyo halali hupitiwa kando.",
     "confirm": "Unataka kuomba kufuta akaunti? Kufutwa kufuatayo hakutaweza kubadilishwa.",

@@ -15161,6 +15161,18 @@
     "completeSupport": "Gespräch abschließen"
   },
   "AccountErasure": {
+    "otherMembers": "Weitere Mitglieder",
+    "include": "Auch alle hier aufgeführten Inhalte endgültig löschen",
+    "unchecked": "Ohne Häkchen prüfen wir diese Inhalte separat. Das kann die Kontolöschung verzögern.",
+    "shared": "Gemeinsame oder geschützte Inhalte prüfen wir gesondert. Sie werden hier nicht mitgelöscht.",
+    "previewUnavailable": "Weitere Inhalte konnten nicht geladen werden. Du kannst die Kontolöschung trotzdem anfordern.",
+    "changed": "Die Auswahl konnte nicht bestätigt werden. Aktualisiere den Status und prüfe sie erneut.",
+    "check": "Prüfung nötig",
+    "closure": "Abschluss offen",
+    "case": "Vorgang {id}",
+    "included": "Mitlöschung beauftragt",
+    "handoff": "Firmenbesitz und Mitglieder prüfen. Bei weiteren Mitgliedern zuerst die Übergabe klären.",
+    "reviewHint": "Öffne die Datenprüfung. Starte die Prüfung erst erneut, wenn die Ursache geklärt ist.",
     "title": "Konto löschen",
     "intro": "Die Löschung wird als Auftrag gespeichert. Dein persönliches Profil wird verborgen. Eindeutig zugeordnete Daten werden nach geprüften Regeln gelöscht; gemeinsame Inhalte und begründete Ausnahmen werden gesondert geprüft.",
     "confirm": "Kontolöschung verbindlich anfordern? Die anschließende Löschung kann nicht rückgängig gemacht werden.",

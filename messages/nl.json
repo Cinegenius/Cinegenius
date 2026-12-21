@@ -15161,6 +15161,18 @@
     "completeSupport": "Gesprek afsluiten"
   },
   "AccountErasure": {
+    "otherMembers": "Andere leden",
+    "include": "Alle hier vermelde inhoud ook definitief verwijderen",
+    "unchecked": "Zonder vinkje beoordelen we deze inhoud apart. Hierdoor kan het verwijderen van je account langer duren.",
+    "shared": "Gedeelde of beschermde inhoud valt buiten deze keuze en wordt apart beoordeeld.",
+    "previewUnavailable": "Andere inhoud kon niet worden geladen. Je kunt nog steeds vragen om je account te verwijderen.",
+    "changed": "De keuze kon niet worden bevestigd. Vernieuw de status en controleer opnieuw.",
+    "check": "Controle nodig",
+    "closure": "Afronding wacht",
+    "case": "Zaak {id}",
+    "included": "Ook aangevraagd voor verwijdering",
+    "handoff": "Controleer de eigenaar en leden van het bedrijf. Regel bij andere leden eerst de overdracht.",
+    "reviewHint": "Open de gegevenscontrole. Probeer het pas opnieuw als het probleem is opgelost.",
     "title": "Account verwijderen",
     "intro": "Je verwijderingsverzoek wordt vastgelegd. Je persoonlijke profiel wordt verborgen. Duidelijk gekoppelde gegevens worden volgens gecontroleerde regels verwijderd; gedeelde inhoud en gemotiveerde uitzonderingen worden apart beoordeeld.",
     "confirm": "Accountverwijdering aanvragen? De daaropvolgende verwijdering is onomkeerbaar.",

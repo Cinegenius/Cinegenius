@@ -15161,6 +15161,18 @@
     "completeSupport": "Resolve conversation"
   },
   "AccountErasure": {
+    "otherMembers": "Other members",
+    "include": "Permanently delete all content listed here too",
+    "unchecked": "If unchecked, we review these items separately. This may delay account deletion.",
+    "shared": "Shared or protected content is reviewed separately and excluded from this selection.",
+    "previewUnavailable": "Other content could not be loaded. You can still request account deletion.",
+    "changed": "We could not confirm this selection. Refresh the status and check it again.",
+    "check": "Needs review",
+    "closure": "Closure pending",
+    "case": "Case {id}",
+    "included": "Also requested for deletion",
+    "handoff": "Check company ownership and members. If others are involved, arrange a handover first.",
+    "reviewHint": "Open the data review. Retry only after resolving the issue.",
     "title": "Delete account",
     "intro": "Your deletion request is recorded. Your personal profile is hidden. Clearly assigned data is deleted under reviewed rules; shared content and justified exceptions are reviewed separately.",
     "confirm": "Request account deletion? The subsequent deletion cannot be undone.",

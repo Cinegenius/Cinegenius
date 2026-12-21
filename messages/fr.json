@@ -15161,6 +15161,18 @@
     "completeSupport": "Clore la conversation"
   },
   "AccountErasure": {
+    "otherMembers": "Autres membres",
+    "include": "Supprimer aussi définitivement tous les contenus indiqués ici",
+    "unchecked": "Sans cette option, nous examinerons ces contenus séparément. La suppression du compte peut prendre plus de temps.",
+    "shared": "Les contenus partagés ou protégés sont exclus et seront examinés séparément.",
+    "previewUnavailable": "Impossible de charger les autres contenus. Tu peux toujours demander la suppression du compte.",
+    "changed": "Sélection non confirmée. Actualise le statut et vérifie à nouveau.",
+    "check": "À vérifier",
+    "closure": "Clôture en attente",
+    "case": "Dossier {id}",
+    "included": "Suppression également demandée",
+    "handoff": "Vérifie le propriétaire et les membres de la société. En présence d’autres membres, organise d’abord le transfert.",
+    "reviewHint": "Ouvre la vérification des données. Ne réessaie qu’une fois le problème résolu.",
     "title": "Supprimer le compte",
     "intro": "Votre demande est enregistrée. Votre profil personnel est masqué. Les données clairement attribuées sont supprimées selon des règles vérifiées ; les contenus partagés et exceptions justifiées sont examinés séparément.",
     "confirm": "Demander la suppression du compte ? La suppression qui suivra sera irréversible.",

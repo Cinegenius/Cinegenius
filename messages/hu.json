@@ -15161,6 +15161,18 @@
     "completeSupport": "Beszélgetés lezárása"
   },
   "AccountErasure": {
+    "otherMembers": "További tagok",
+    "include": "Az itt felsorolt összes tartalom végleges törlése is",
+    "unchecked": "Ha nem jelölöd be, külön ellenőrizzük ezeket a tartalmakat. Ez késleltetheti a fiók törlését.",
+    "shared": "A megosztott vagy védett tartalmak nem részei a kijelölésnek, külön ellenőrizzük őket.",
+    "previewUnavailable": "A többi tartalmat nem sikerült betölteni. A fiók törlését így is kérheted.",
+    "changed": "A kijelölést nem sikerült megerősíteni. Frissítsd az állapotot és ellenőrizd újra.",
+    "check": "Ellenőrzés szükséges",
+    "closure": "Lezárásra vár",
+    "case": "Ügy {id}",
+    "included": "További törlési kérelem",
+    "handoff": "Ellenőrizd a cég tulajdonosát és tagjait. Ha vannak más tagok, először egyeztess az átadásról.",
+    "reviewHint": "Nyisd meg az adatellenőrzést. Csak a probléma megoldása után próbáld újra.",
     "title": "Fiók törlése",
     "intro": "A törlési kérelmet rögzítjük. Személyes profilod rejtett lesz. Az egyértelműen hozzárendelt adatokat ellenőrzött szabályok szerint töröljük; a közös tartalmakat és indokolt kivételeket külön vizsgáljuk.",
     "confirm": "Kéred a fiók törlését? Az ezt követő törlés nem vonható vissza.",

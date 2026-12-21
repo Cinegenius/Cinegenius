@@ -15161,6 +15161,18 @@
     "completeSupport": "Chiudi conversazione"
   },
   "AccountErasure": {
+    "otherMembers": "Altri membri",
+    "include": "Elimina definitivamente anche tutti i contenuti elencati qui",
+    "unchecked": "Se non selezioni questa opzione, controlleremo i contenuti separatamente. La cancellazione potrebbe richiedere più tempo.",
+    "shared": "I contenuti condivisi o protetti sono esclusi e vengono verificati separatamente.",
+    "previewUnavailable": "Impossibile caricare altri contenuti. Puoi comunque richiedere la cancellazione dell’account.",
+    "changed": "Selezione non confermata. Aggiorna lo stato e controlla di nuovo.",
+    "check": "Da verificare",
+    "closure": "Chiusura in sospeso",
+    "case": "Pratica {id}",
+    "included": "Richiesta anche la cancellazione di",
+    "handoff": "Verifica la proprietà e i membri dell’azienda. Se ci sono altri membri, concorda prima il trasferimento.",
+    "reviewHint": "Apri la verifica dei dati. Riprova solo dopo aver risolto il problema.",
     "title": "Elimina account",
     "intro": "La richiesta viene registrata. Il profilo personale viene nascosto. I dati chiaramente associati vengono eliminati secondo regole verificate; contenuti condivisi ed eccezioni motivate vengono esaminati separatamente.",
     "confirm": "Richiedere l’eliminazione dell’account? La successiva eliminazione è irreversibile.",

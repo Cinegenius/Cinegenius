@@ -15161,6 +15161,18 @@
     "completeSupport": "Concluir conversa"
   },
   "AccountErasure": {
+    "otherMembers": "Outros membros",
+    "include": "Eliminar também definitivamente todos os conteúdos aqui indicados",
+    "unchecked": "Se não selecionares esta opção, analisamos os conteúdos separadamente. A eliminação da conta pode demorar mais.",
+    "shared": "Os conteúdos partilhados ou protegidos ficam excluídos e são analisados separadamente.",
+    "previewUnavailable": "Não foi possível carregar os outros conteúdos. Ainda podes pedir a eliminação da conta.",
+    "changed": "Não foi possível confirmar a seleção. Atualiza o estado e verifica de novo.",
+    "check": "Requer análise",
+    "closure": "Conclusão pendente",
+    "case": "Processo {id}",
+    "included": "Eliminação também pedida",
+    "handoff": "Verifica a titularidade e os membros da empresa. Se houver outros membros, trata primeiro da transferência.",
+    "reviewHint": "Abre a análise de dados. Só deves tentar de novo depois de resolver o problema.",
     "title": "Eliminar conta",
     "intro": "O pedido de eliminação fica registado. O teu perfil pessoal é ocultado. Os dados claramente associados são eliminados segundo regras verificadas; conteúdos partilhados e exceções justificadas são analisados separadamente.",
     "confirm": "Pedir a eliminação da conta? A eliminação posterior é irreversível.",

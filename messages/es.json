@@ -15161,6 +15161,18 @@
     "completeSupport": "Cerrar conversación"
   },
   "AccountErasure": {
+    "otherMembers": "Otros miembros",
+    "include": "Eliminar también de forma permanente todo el contenido indicado aquí",
+    "unchecked": "Si no marcas la casilla, revisaremos estos contenidos por separado. Esto puede retrasar la eliminación de la cuenta.",
+    "shared": "El contenido compartido o protegido queda excluido y se revisa por separado.",
+    "previewUnavailable": "No se pudo cargar el resto del contenido. Aún puedes solicitar la eliminación de la cuenta.",
+    "changed": "No se pudo confirmar la selección. Actualiza el estado y vuelve a revisarla.",
+    "check": "Requiere revisión",
+    "closure": "Cierre pendiente",
+    "case": "Caso {id}",
+    "included": "También se solicitó eliminar",
+    "handoff": "Comprueba la titularidad y los miembros de la empresa. Si hay otros miembros, organiza primero el traspaso.",
+    "reviewHint": "Abre la revisión de datos. Vuelve a intentarlo solo cuando se haya resuelto el problema.",
     "title": "Eliminar cuenta",
     "intro": "Se registra tu solicitud de eliminación. Tu perfil personal se oculta. Los datos claramente asociados se eliminan según reglas revisadas; el contenido compartido y las excepciones justificadas se revisan por separado.",
     "confirm": "¿Solicitar la eliminación de la cuenta? La eliminación posterior no se puede deshacer.",
