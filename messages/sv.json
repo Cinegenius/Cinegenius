@@ -1012,6 +1012,18 @@
     "unknownError": "Okänt fel"
   },
   "auth": {
+    "continueWith": "Fortsätt med {provider}",
+    "usePasskey": "Logga in med en nyckel",
+    "addPasskey": "Lägg till en inloggningsnyckel",
+    "passkeySaved": "Inloggningsnyckeln har sparats.",
+    "passkeyFailed": "Inloggningsnyckeln fungerade inte. Försök igen eller välj ett annat sätt.",
+    "orEmail": "Eller med e-post",
+    "spamHint": "Kontrollera även skräpposten. Använd den senaste koden.",
+    "smsCode": "Sms-kod",
+    "unfinished": "Inte klar med registreringen?",
+    "resume": "Fortsätt registreringen",
+    "providerFailed": "Det gick inte att logga in. Försök igen eller använd din e-postadress.",
+    "newProviderAccount": "Om du fortsätter med {provider} skapas ett nytt konto. Har du redan ett konto? Logga in som vanligt.",
     "accountExists": "Det finns redan ett konto med den här e-postadressen. Logga in.",
     "credentialsError": "E-postadressen eller lösenordet är fel.",
     "finishError": "Det gick inte att slutföra inloggningen. Försök igen.",

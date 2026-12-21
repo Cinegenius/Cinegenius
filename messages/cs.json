@@ -1012,6 +1012,18 @@
     "unknownError": "Neznámá chyba"
   },
   "auth": {
+    "continueWith": "Pokračovat přes {provider}",
+    "usePasskey": "Přihlásit se přístupovým klíčem",
+    "addPasskey": "Přidat přístupový klíč",
+    "passkeySaved": "Přístupový klíč byl uložen.",
+    "passkeyFailed": "Přístupový klíč se nepodařilo použít. Zkuste to znovu nebo zvolte jiný způsob.",
+    "orEmail": "Nebo e-mailem",
+    "spamHint": "Zkontrolujte také spam. Použijte nejnovější kód.",
+    "smsCode": "Kód SMS",
+    "unfinished": "Nedokončená registrace?",
+    "resume": "Pokračovat v registraci",
+    "providerFailed": "Přihlášení se nezdařilo. Zkuste to znovu nebo použijte e-mail.",
+    "newProviderAccount": "Pokračováním přes {provider} vytvoříte nový účet. Už máte účet? Přihlaste se jako obvykle.",
     "accountExists": "Účet s tímto e-mailem již existuje. Přihlaste se.",
     "credentialsError": "E-mail nebo heslo není správné.",
     "finishError": "Přihlášení se nepodařilo dokončit. Zkuste to znovu.",

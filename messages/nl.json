@@ -1012,6 +1012,18 @@
     "unknownError": "Onbekende fout"
   },
   "auth": {
+    "continueWith": "Doorgaan met {provider}",
+    "usePasskey": "Inloggen met een passkey",
+    "addPasskey": "Passkey toevoegen",
+    "passkeySaved": "Passkey opgeslagen.",
+    "passkeyFailed": "De passkey werkte niet. Probeer het opnieuw of kies een andere methode.",
+    "orEmail": "Of via e-mail",
+    "spamHint": "Kijk ook bij je spam. Gebruik de nieuwste code.",
+    "smsCode": "Sms-code",
+    "unfinished": "Registratie niet afgerond?",
+    "resume": "Registratie hervatten",
+    "providerFailed": "Inloggen is niet gelukt. Probeer het opnieuw of gebruik je e-mailadres.",
+    "newProviderAccount": "Als je doorgaat met {provider}, maak je een nieuw account aan. Heb je al een account? Log in op de gebruikelijke manier.",
     "accountExists": "Er bestaat al een account voor dit e-mailadres. Log in.",
     "credentialsError": "Het e-mailadres of wachtwoord klopt niet.",
     "finishError": "Inloggen kon niet worden voltooid. Probeer het opnieuw.",

@@ -30,6 +30,7 @@ export default async function SignUpPage({ searchParams }: { searchParams: Searc
         <AuthSessionTaskGate>
         <AuthForm
           mode="sign-up"
+          providerDestination={destination}
           destination={afterSignUp}
           signInDestination={getAuthSwitchDestination("sign-in", destination)}
         />

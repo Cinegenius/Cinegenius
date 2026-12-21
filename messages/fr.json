@@ -1034,6 +1034,18 @@
     "photosSaved": "{count} {count, plural, one {photo} other {photos}} enregistrée{count, plural, one {} other {s}}"
   },
   "auth": {
+    "continueWith": "Continuer avec {provider}",
+    "usePasskey": "Utiliser une clé d’accès",
+    "addPasskey": "Ajouter une clé d’accès",
+    "passkeySaved": "Clé d’accès enregistrée.",
+    "passkeyFailed": "La clé d’accès n’a pas fonctionné. Réessayez ou choisissez une autre méthode.",
+    "orEmail": "Ou par e-mail",
+    "spamHint": "Vérifiez aussi vos courriers indésirables. Utilisez le dernier code reçu.",
+    "smsCode": "Code SMS",
+    "unfinished": "Inscription inachevée ?",
+    "resume": "Reprendre l’inscription",
+    "providerFailed": "Connexion impossible. Réessayez ou utilisez votre adresse e-mail.",
+    "newProviderAccount": "Continuer avec {provider} créera un nouveau compte. Vous avez déjà un compte ? Utilisez votre méthode de connexion habituelle.",
     "accountExists": "Un compte existe déjà pour cet e-mail. Veuillez vous connecter.",
     "credentialsError": "Adresse e-mail ou mot de passe incorrect.",
     "finishError": "Connexion impossible. Veuillez réessayer.",

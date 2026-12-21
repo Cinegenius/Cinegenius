@@ -1034,6 +1034,18 @@
     "unknownError": "알 수 없는 오류"
   },
   "auth": {
+    "continueWith": "{provider} 계정으로 계속",
+    "usePasskey": "패스키로 로그인",
+    "addPasskey": "패스키 추가",
+    "passkeySaved": "패스키를 저장했습니다.",
+    "passkeyFailed": "패스키를 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하세요.",
+    "orEmail": "또는 이메일로 계속",
+    "spamHint": "스팸 폴더도 확인하세요. 가장 최근 코드를 입력하세요.",
+    "smsCode": "문자 인증 코드",
+    "unfinished": "가입을 완료하지 못하셨나요?",
+    "resume": "가입 계속하기",
+    "providerFailed": "로그인할 수 없습니다. 다시 시도하거나 이메일을 사용하세요.",
+    "newProviderAccount": "{provider} 계정으로 계속하면 새 계정이 만들어집니다. 이미 계정이 있다면 기존 방법으로 로그인하세요.",
     "accountExists": "이 이메일로 이미 계정이 존재합니다. 로그인하세요.",
     "credentialsError": "이메일 주소 또는 비밀번호가 올바르지 않습니다.",
     "finishError": "로그인을 완료할 수 없습니다. 다시 시도하세요.",

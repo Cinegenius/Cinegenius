@@ -1012,6 +1012,18 @@
     "unknownError": "Unknown error"
   },
   "auth": {
+    "continueWith": "Continue with {provider}",
+    "usePasskey": "Sign in with a passkey",
+    "addPasskey": "Add a passkey",
+    "passkeySaved": "Passkey saved.",
+    "passkeyFailed": "The passkey didn’t work. Try again or choose another method.",
+    "orEmail": "Or use email",
+    "spamHint": "Check your spam folder too. Use the latest code.",
+    "smsCode": "SMS code",
+    "unfinished": "Didn’t finish signing up?",
+    "resume": "Continue registration",
+    "providerFailed": "We couldn’t complete sign-in. Try again or use your email address.",
+    "newProviderAccount": "Continuing with {provider} will create a new account. Already have one? Sign in with your usual method.",
     "accountExists": "An account already exists for this email. Please sign in.",
     "credentialsError": "Email address or password is incorrect.",
     "finishError": "Sign-in could not be completed. Please try again.",

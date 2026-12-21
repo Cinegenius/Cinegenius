@@ -1034,6 +1034,18 @@
     "unknownError": "Nieznany błąd"
   },
   "auth": {
+    "continueWith": "Kontynuuj z {provider}",
+    "usePasskey": "Zaloguj się kluczem dostępu",
+    "addPasskey": "Dodaj klucz dostępu",
+    "passkeySaved": "Klucz dostępu zapisany.",
+    "passkeyFailed": "Nie udało się użyć klucza dostępu. Spróbuj ponownie lub wybierz inną metodę.",
+    "orEmail": "Lub przez e-mail",
+    "spamHint": "Sprawdź też folder spam. Użyj najnowszego kodu.",
+    "smsCode": "Kod SMS",
+    "unfinished": "Rejestracja nieukończona?",
+    "resume": "Dokończ rejestrację",
+    "providerFailed": "Nie udało się zalogować. Spróbuj ponownie lub użyj adresu e-mail.",
+    "newProviderAccount": "Kontynuowanie z {provider} utworzy nowe konto. Masz już konto? Zaloguj się dotychczasową metodą.",
     "accountExists": "Konto z tym adresem e-mail już istnieje. Zaloguj się.",
     "credentialsError": "Nieprawidłowy adres e-mail lub hasło.",
     "finishError": "Nie udało się zakończyć logowania. Spróbuj ponownie.",

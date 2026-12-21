@@ -1,5 +1,6 @@
 "use client";
 
+import { PasskeySettings } from "@/components/AuthOptions";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useAuth, useClerk, useUser } from "@clerk/nextjs";
 import { useSearchParams } from "next/navigation";
@@ -56,6 +57,7 @@ export default function PersonalSettings({ accountId, verification, dangerZone }
     <div className="overflow-hidden rounded-2xl border border-border bg-bg-secondary">
       {group("security", t("nav.securityAndSignIn"), ShieldCheck, <div className="space-y-4">
         <div><p className="text-xs text-text-muted">{t("profile.fieldEmail")}</p><p className="mt-1 break-words text-sm text-text-primary [overflow-wrap:anywhere]">{user?.primaryEmailAddress?.emailAddress ?? "—"}</p></div>
+        <PasskeySettings key={activeAccount} accountId={activeAccount} />
         <button type="button" onClick={() => openUserProfile()} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-bg-primary px-4 py-2 text-sm font-medium text-text-primary hover:bg-bg-hover">{t("nav.accountSettings")}<ChevronRight size={16} aria-hidden="true" /></button>
       </div>)}
       {group("privacy", t("PrivacySettings.title"), ShieldCheck, <PrivacySettings accountId={activeAccount} showEmailPreference={false} embedded />)}

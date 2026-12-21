@@ -1034,6 +1034,18 @@
     "unknownError": "Hitilafu isiyojulikana"
   },
   "auth": {
+    "continueWith": "Endelea na {provider}",
+    "usePasskey": "Ingia kwa ufunguo wa siri",
+    "addPasskey": "Ongeza ufunguo wa siri",
+    "passkeySaved": "Ufunguo wa siri umehifadhiwa.",
+    "passkeyFailed": "Ufunguo wa siri haukufanya kazi. Jaribu tena au uchague njia nyingine.",
+    "orEmail": "Au kwa barua pepe",
+    "spamHint": "Angalia pia folda ya barua taka. Tumia msimbo wa hivi karibuni.",
+    "smsCode": "Msimbo wa SMS",
+    "unfinished": "Hujamaliza kujisajili?",
+    "resume": "Endelea kujisajili",
+    "providerFailed": "Imeshindikana kuingia. Jaribu tena au tumia barua pepe yako.",
+    "newProviderAccount": "Ukiendelea na {provider}, utafungua akaunti mpya. Tayari una akaunti? Ingia kwa njia yako ya kawaida.",
     "accountExists": "Akaunti tayari ipo kwa barua pepe hii. Tafadhali ingia.",
     "credentialsError": "Anwani ya barua pepe au nenosiri si sahihi.",
     "finishError": "Haikuwezekana kumaliza kuingia. Tafadhali jaribu tena.",

@@ -1,9 +1,11 @@
 "use client";
 
 import { useAuth, useClerk, useSignIn, useSignUp } from "@clerk/nextjs";
+import { AuthOptions } from "@/components/AuthOptions";
+import { canResumeRegistration, providerRedirect, type SocialStrategy } from "@/lib/auth-options";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations , useLocale } from "next-intl";
 import { localizeAuthMessage } from "@/lib/i18n/auth-messages";
 import { Eye, EyeOff } from "lucide-react";
@@ -13,12 +15,23 @@ import { readableAuthError, type AuthErrorContext } from "@/lib/auth-error-messa
 import { useSetupAnalytics } from "@/lib/use-setup-analytics";
 import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_METADATA_KEY } from "@/lib/registration-terms";
 
+// Clerk can finish loading before React hydrates. Keep the server and first
+// client render identical, then enable the currently available methods.
+const subscribeHydration = () => () => {};
+function useReadyAuth() {
+  const hydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
+  const { isLoaded, isSignedIn } = useAuth();
+  return { isLoaded: hydrated && isLoaded, isSignedIn: hydrated && isSignedIn };
+}
+
 type AuthMode = "sign-in" | "sign-up";
 type SignInStep = "credentials" | "email-code" | "mfa" | "reset-code" | "new-password";
 
 type AuthFormProps = {
   mode: AuthMode;
   recovery?: boolean;
+  providerDestination?: string;
+  resumeChallenge?: boolean;
   destination: string;
   signUpDestination?: string;
   signInDestination?: string;
@@ -44,19 +57,19 @@ function finishNavigation(url: string, fallback: string, navigate: (url: string)
   return navigate(target);
 }
 
-export default function AuthForm({ mode, destination, signUpDestination, signInDestination, recovery = false }: AuthFormProps) {
+export default function AuthForm({ mode, destination, signUpDestination, signInDestination, providerDestination = "/dashboard", resumeChallenge = false, recovery = false }: AuthFormProps) {
   return mode === "sign-in"
-    ? <SignInForm recovery={recovery} destination={destination} signUpDestination={signUpDestination ?? "/sign-up"} />
-    : <SignUpForm destination={destination} signInDestination={signInDestination ?? "/sign-in"} />;
+    ? <SignInForm resumeChallenge={resumeChallenge} recovery={recovery} destination={destination} signUpDestination={signUpDestination ?? "/sign-up"} />
+    : <SignUpForm providerDestination={providerDestination} destination={destination} signInDestination={signInDestination ?? "/sign-in"} />;
 }
 
-function SignInForm({ destination, signUpDestination, recovery }: { destination: string; signUpDestination: string; recovery: boolean }) {
+function SignInForm({ destination, signUpDestination, recovery, resumeChallenge }: { resumeChallenge?: boolean; destination: string; signUpDestination: string; recovery: boolean }) {
   const uiText = useTranslations();
 
   const t = useTranslations("auth");
   const { signIn, errors, fetchStatus } = useSignIn();
   const clerk = useClerk();
-  const { isLoaded, isSignedIn } = useAuth();
+  const { isLoaded, isSignedIn } = useReadyAuth();
   const [recoveringPassword, setRecoveringPassword] = useState(recovery);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -71,7 +84,7 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [resetCooldownSeconds, setResetCooldownSeconds] = useState(0);
   const [resetRequestInProgress, setResetRequestInProgress] = useState(false);
-  const [storedStep, setStep] = useState<SignInStep>("credentials");
+  const [storedStep, setStep] = useState<SignInStep>(resumeChallenge ? "mfa" : "credentials");
   const [factor, setFactor] = useState<"email_code" | "phone_code" | "totp" | "backup_code" | null>(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -146,9 +159,15 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
     }
   };
 
-  const prepareSecondFactor = async () => {
+  const prepareSecondFactor = async (choice?: string) => {
     const supported = signIn.supportedSecondFactors.map((entry) => entry.strategy);
-    const selected = selectSecondFactor(supported);
+    const selected = selectSecondFactor(choice ? supported.filter(s => s === choice) : supported);
+    if (!selected && supported.includes("passkey")) {
+      setStep("mfa");
+      setFactor(null);
+      setCode("");
+      return;
+    }
     if (!selected) {
       setError(uiText("auth.unsupportedChallenge"));
       return;
@@ -194,6 +213,48 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
     } finally {
       finishSubmission();
     }
+  };
+
+  const chooseFactor = async (choice: string) => {
+    if (!beginSubmission()) return;
+    setError("");
+    setMessage("");
+    try { await prepareSecondFactor(choice); }
+    finally { finishSubmission(); }
+  };
+
+  const alternative = async (provider?: SocialStrategy) => {
+    if (!beginSubmission()) return;
+    signInAttemptStarted.current = true;
+    setError("");
+    setMessage("");
+    try {
+      const result = provider
+        ? await signIn.sso(providerRedirect(provider, destination))
+        : await signIn.passkey({ flow: "discoverable" });
+      if (result.error) throw result.error;
+      if (signIn.status === "complete") await completeSignIn();
+      else if (getPasswordSignInAction(signIn.status) === "mfa") await prepareSecondFactor();
+      else if (signIn.status === "needs_new_password") setStep("new-password");
+      else if (!provider) setError(t("passkeyFailed"));
+    } catch (error) {
+      signInAttemptStarted.current = false;
+      setError(readableAuthError(uiText, error, provider ? t("providerFailed") : t("passkeyFailed")));
+    } finally { finishSubmission(); }
+  };
+
+  const verifySecondPasskey = async () => {
+    if (!signIn.supportedSecondFactors.some(entry => entry.strategy === "passkey") || !beginSubmission()) return;
+    setMessage("");
+    setError("");
+    try {
+      const result = await signIn.mfa.passkey();
+      if (result.error) throw result.error;
+      if (signIn.status === "complete") await completeSignIn();
+      else if (signIn.status === "needs_new_password") setStep("new-password");
+      else setError(t("unsupportedChallenge"));
+    } catch { setError(t("passkeyFailed")); }
+    finally { finishSubmission(); }
   };
 
   const submitPassword = async (event: FormEvent<HTMLFormElement>) => {
@@ -258,7 +319,7 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
 
   const submitCode = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!beginSubmission()) return;
+    if ((step === "mfa" && !factor) || !beginSubmission()) return;
     setError("");
     setMessage("");
     try {
@@ -493,6 +554,7 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
         return;
       }
       setStep("credentials");
+      setFactor(null);
       setCode("");
       setNewPassword("");
       setConfirmNewPassword("");
@@ -509,6 +571,8 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
 
   return (
     <div className="w-full" data-native-auth-ready={isLoaded && !isSignedIn && !!signIn && !busy ? "v1" : undefined}>
+      {step === "credentials" && !recoveringPassword && isLoaded && !isSignedIn &&
+        <AuthOptions busy={busy} onProvider={alternative} onPasskey={() => void alternative()} />}
       {step === "credentials" && (
         <form onSubmit={recoveringPassword ? (event) => {event.preventDefault(); void startPasswordReset();} : submitPassword} className="space-y-5" noValidate>
           {recoveringPassword && <p className="text-sm text-text-secondary">{uiText("AdminAccess.resetIntro")}</p>}
@@ -526,7 +590,10 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
           </button>
           {recoveringPassword && <button type="button" onClick={() => setRecoveringPassword(false)} className="min-h-11 text-sm text-gold">{t("backSignIn")}</button>}
           {!recoveringPassword && <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-            <button type="button" disabled={!isLoaded || !signIn || busy || !email.trim() || resetCooldownSeconds > 0} onClick={() => void startPasswordReset()} className="min-h-11 text-text-muted underline-offset-4 hover:text-gold hover:underline disabled:opacity-50">
+            <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => {
+              if (email.trim()) void startPasswordReset();
+              else { setError(""); setResetEmailError(""); setRecoveringPassword(true); }
+            }} className="min-h-11 text-text-muted underline-offset-4 hover:text-gold hover:underline disabled:opacity-50">
               {resetRequestInProgress ? t("recovering") : resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : t("forgotPassword")}
             </button>
             <button type="button" disabled={!isLoaded || !signIn || busy || !email.trim()} onClick={() => void sendEmailCode()} className="min-h-11 text-gold underline-offset-4 hover:underline disabled:opacity-50">
@@ -537,14 +604,26 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
 
       {(step === "email-code" || step === "mfa") && (
         <form onSubmit={submitCode} className="space-y-5">
+          {step === "mfa" && <div className="flex flex-wrap gap-2">
+            {signIn.supportedSecondFactors.some(entry => entry.strategy === "passkey") &&
+              <button type="button" className={secondaryButtonClass} disabled={busy} onClick={verifySecondPasskey}>{t("usePasskey")}</button>}
+            {(["totp", "backup_code", "email_code", "phone_code"] as const).map(method =>
+              method !== factor && signIn.supportedSecondFactors.some(entry => entry.strategy === method) &&
+              <button key={method} type="button" className={secondaryButtonClass} disabled={busy} onClick={() => void chooseFactor(method)}>
+                {t(method === "totp" ? "authenticatorCode" : method === "backup_code" ? "recoveryCode" : method === "phone_code" ? "smsCode" : "emailCode")}
+              </button>)}
+          </div>}
+          {(step === "email-code" || factor === "email_code") && <p className="text-sm text-text-secondary"><bdi className="break-all">{email.trim()}</bdi> {t("spamHint")}</p>}
+          {(step !== "mfa" || factor) && <>
           <label className="block text-sm font-medium text-text-primary">
-            {step === "mfa" && factor === "totp" ? t("authenticatorCode") : step === "mfa" && factor === "backup_code" ? t("recoveryCode") : t("emailCode")}
-            <input autoComplete="one-time-code" inputMode="numeric" required value={code} onChange={(event) => setCode(event.target.value)} className={inputClass} placeholder={t("verificationCode")} />
+            {step === "mfa" && factor === "totp" ? t("authenticatorCode") : step === "mfa" && factor === "backup_code" ? t("recoveryCode") : factor === "phone_code" ? t("smsCode") : t("emailCode")}
+            <input autoComplete="one-time-code" inputMode={factor === "backup_code" ? "text" : "numeric"} required value={code} onChange={(event) => setCode(event.target.value)} className={inputClass} placeholder={t("verificationCode")} />
             {errors.fields.code && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.code, t("codeError"))}</span>}
           </label>
           <button type="submit" disabled={!isLoaded || !signIn || busy} className={buttonClass}>{busy ? t("checkingCode") : t("verifyCode")}</button>
           {step === "email-code" && <button type="button" disabled={!isLoaded || !signIn || busy} onClick={() => void sendEmailCode()} className={`${secondaryButtonClass} w-full`}>{t("sendNewCode")}</button>}
           {step === "mfa" && getMfaResendChannel(factor) && <button type="button" disabled={!isLoaded || !signIn || busy} onClick={() => void resendSecondFactorCode()} className={`${secondaryButtonClass} w-full`}>{t("sendNewCode")}</button>}
+          </>}
           <button type="button" disabled={busy} onClick={() => void resetFlow()} className="min-h-11 w-full text-sm text-text-muted hover:text-text-primary">{t("backSignIn")}</button>
         </form>
       )}
@@ -595,29 +674,39 @@ function SignInForm({ destination, signUpDestination, recovery }: { destination:
         </form>
       )}
 
-      {(message || (step === "new-password" && !error)) && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{message ? localizeAuthMessage(message, t) : t("passwordChangeRequired")}</p>}
+      {!error && (message || step === "new-password") && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{message ? localizeAuthMessage(message, t) : t("passwordChangeRequired")}</p>}
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
       <p className="mt-6 text-center text-sm text-text-muted">
-        {t("noAccount")}{" "}
-        <Link prefetch href={signUpDestination} className="font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">{t("registerNow")}</Link>
+        {error && step === "credentials" ? t("unfinished") : t("noAccount")}{" "}
+        <Link prefetch href={signUpDestination} className="font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">{error && step === "credentials" ? t("resume") : t("registerNow")}</Link>
       </p>
     </div>
   );
 }
 
-function SignUpForm({ destination, signInDestination }: { destination: string; signInDestination: string }) {
+function SignUpForm({ destination, signInDestination, providerDestination }: { providerDestination: string; destination: string; signInDestination: string }) {
   const activeLocale = useLocale();
   const uiText = useTranslations();
 
   const t = useTranslations("auth");
   const { signUp, errors, fetchStatus } = useSignUp();
+  const { signIn } = useSignIn();
   const clerk = useClerk();
-  const { isLoaded, isSignedIn } = useAuth();
+  const { isLoaded, isSignedIn } = useReadyAuth();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
-  const [step, setStep] = useState<"credentials" | "verify">("credentials");
+  const [selectedStep, setStep] = useState<"credentials" | "verify" | null>(null);
+  // Read only Clerk's current attempt. No password, address or code in browser storage.
+  const resumable = isLoaded && !isSignedIn && canResumeRegistration(signUp);
+  const step = selectedStep ?? (resumable ? "verify" : "credentials");
+  const [cooldown, setCooldown] = useState(0);
+  useEffect(() => {
+    if (!cooldown) return;
+    const timer = window.setTimeout(() => setCooldown(seconds => Math.max(0, seconds - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [cooldown]);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [requiredFields, setRequiredFields] = useState<string[]>([]);
@@ -668,6 +757,18 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
       signUpAttemptStarted.current = false;
       if (result?.error) setError(readableAuthError(uiText, result.error, uiText("Ui.text_dadb5ea5e4bbac")));
     }
+  };
+
+  const startProvider = async (provider: SocialStrategy) => {
+    if (!beginSubmission()) return;
+    setMessage("");
+    setError("");
+    try {
+      // Ask Clerk for an existing identity first, even from the registration page.
+      const result = await signIn.sso(providerRedirect(provider, providerDestination));
+      if (result.error) throw result.error;
+    } catch (error) { setError(readableAuthError(uiText, error, t("providerFailed"))); }
+    finally { finishSubmission(); }
   };
 
   const submitSignUp = async (event: FormEvent<HTMLFormElement>) => {
@@ -725,13 +826,15 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
         setError(uiText("auth.requiredFields"));
         return;
       }
+      setStep("verify");
+      setPassword("");
       const verification = await runAuthAction(uiText, () => signUp.verifications.sendEmailCode(), setError, uiText("auth.codeSendError"));
       if (!verification || verification.error) {
         if (!verification) return;
         setError(readableAuthError(uiText, verification.error, uiText("auth.codeSendError")));
         return;
       }
-      setStep("verify");
+      setCooldown(30);
       setMessage(uiText("auth.accountCreated"));
     } finally {
       finishSubmission();
@@ -763,13 +866,18 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
   };
 
   const resendCode = async () => {
-    if (!beginSubmission()) return;
+    if (cooldown > 0 || !beginSubmission()) return;
+    setMessage("");
     try {
       setError("");
       const result = await runAuthAction(uiText, () => signUp.verifications.sendEmailCode(), setError, uiText("auth.codeSendError"));
       if (!result) return;
       if (result.error) setError(readableAuthError(uiText, result.error, uiText("auth.codeSendError")));
-      else setMessage(uiText("Ui.text_2e266434078269"));
+      else {
+        setCode("");
+        setCooldown(30);
+        setMessage(uiText("Ui.text_2e266434078269"));
+      }
     } finally {
       finishSubmission();
     }
@@ -778,12 +886,15 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
   const resetSignUp = async () => {
     if (!beginSubmission()) return;
     try {
+      const previousEmail = signUp.emailAddress;
       const result = await runAuthAction(uiText, () => signUp.reset(), setError, uiText("Ui.text_7a0b0cb6f5506e"));
       if (!result || result.error) {
         if (result?.error) setError(readableAuthError(uiText, result.error, uiText("Ui.text_7a0b0cb6f5506e")));
         return;
       }
       setStep("credentials");
+      setCooldown(0);
+      if (previousEmail) setEmail(previousEmail);
       setCode("");
       setPassword("");
       setRequiredFields([]);
@@ -797,6 +908,7 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
 
   return (
     <div className="w-full" data-native-auth-ready={isLoaded && !isSignedIn && !!signUp && !busy ? "v1" : undefined}>
+      {step === "credentials" && isLoaded && !isSignedIn && <AuthOptions busy={busy} onProvider={startProvider} />}
       {step === "credentials" ? (
         <form onSubmit={submitSignUp} className="space-y-5" noValidate>
           <label className="block text-sm font-medium text-text-primary">{t("email")}<input autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email} onChange={(event) => setEmail(event.target.value)} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} />
@@ -823,15 +935,16 @@ function SignUpForm({ destination, signInDestination }: { destination: string; s
         </form>
       ) : (
         <form onSubmit={verifySignUp} className="space-y-5">
+          <p className="text-sm text-text-secondary"><bdi className="break-all font-semibold text-text-primary">{signUp.emailAddress || email.trim()}</bdi> {t("spamHint")}</p>
           <label className="block text-sm font-medium text-text-primary">{t("verificationCode")}<input autoComplete="one-time-code" inputMode="numeric" required value={code} onChange={(event) => setCode(event.target.value)} className={inputClass} placeholder={t("codeFromEmail")} />
             {errors.fields.code && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.code, t("codeError"))}</span>}
           </label>
           <button type="submit" disabled={!isLoaded || !signUp || busy} className={buttonClass}>{busy ? t("verifying") : t("verifyEmail")}</button>
-          <button type="button" disabled={!isLoaded || !signUp || busy} onClick={() => void resendCode()} className={`${secondaryButtonClass} w-full`}>{t("resendCode")}</button>
+          <button type="button" disabled={!isLoaded || !signUp || busy || cooldown > 0} onClick={() => void resendCode()} className={`${secondaryButtonClass} w-full`}>{cooldown ? t("retrySeconds", {seconds: cooldown}) : t("resendCode")}</button>
           <button type="button" disabled={busy} onClick={() => void resetSignUp()} className="min-h-11 w-full text-sm text-text-muted hover:text-text-primary">{t("changeEmail")}</button>
         </form>
       )}
-      {message && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{localizeAuthMessage(message, t)}</p>}
+      {message && !error && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{localizeAuthMessage(message, t)}</p>}
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
       <p className="mt-6 text-center text-sm text-text-muted">
         {t("existingAccount")}{" "}

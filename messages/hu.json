@@ -1012,6 +1012,18 @@
     "unknownError": "Ismeretlen hiba"
   },
   "auth": {
+    "continueWith": "Folytatás ezzel: {provider}",
+    "usePasskey": "Belépés hozzáférési kulccsal",
+    "addPasskey": "Hozzáférési kulcs hozzáadása",
+    "passkeySaved": "Hozzáférési kulcs mentve.",
+    "passkeyFailed": "A hozzáférési kulcs nem működött. Próbáld újra, vagy válassz másik módszert.",
+    "orEmail": "Vagy e-mailben",
+    "spamHint": "Nézd meg a levélszemét mappát is. A legújabb kódot használd.",
+    "smsCode": "SMS-kód",
+    "unfinished": "Félbemaradt a regisztráció?",
+    "resume": "Regisztráció folytatása",
+    "providerFailed": "Nem sikerült bejelentkezni. Próbáld újra, vagy használd az e-mail-címedet.",
+    "newProviderAccount": "A(z) {provider} használatával új fiókot hozol létre. Már van fiókod? Jelentkezz be a megszokott módon.",
     "accountExists": "Ezzel az e-mail-címmel már létezik fiók. Jelentkezz be.",
     "credentialsError": "Az e-mail-cím vagy a jelszó hibás.",
     "finishError": "A bejelentkezés nem fejeződött be. Próbáld újra.",

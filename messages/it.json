@@ -1012,6 +1012,18 @@
     "unknownError": "Errore sconosciuto"
   },
   "auth": {
+    "continueWith": "Continua con {provider}",
+    "usePasskey": "Accedi con una passkey",
+    "addPasskey": "Aggiungi una passkey",
+    "passkeySaved": "Passkey salvata.",
+    "passkeyFailed": "Non è stato possibile usare la passkey. Riprova o scegli un altro metodo.",
+    "orEmail": "Oppure via e-mail",
+    "spamHint": "Controlla anche lo spam. Usa il codice più recente.",
+    "smsCode": "Codice SMS",
+    "unfinished": "Registrazione incompleta?",
+    "resume": "Riprendi la registrazione",
+    "providerFailed": "Accesso non riuscito. Riprova o usa la tua e-mail.",
+    "newProviderAccount": "Continuando con {provider} creerai un nuovo account. Ne hai già uno? Accedi con il metodo abituale.",
     "accountExists": "Esiste già un account con questa email. Accedi.",
     "credentialsError": "Email o password non corretta.",
     "finishError": "Accesso non completato. Riprova.",

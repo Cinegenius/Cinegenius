@@ -1012,6 +1012,18 @@
     "unknownError": "Error desconocido"
   },
   "auth": {
+    "continueWith": "Continuar con {provider}",
+    "usePasskey": "Acceder con clave de acceso",
+    "addPasskey": "Añadir clave de acceso",
+    "passkeySaved": "Clave de acceso guardada.",
+    "passkeyFailed": "No se pudo usar la clave de acceso. Inténtalo de nuevo o elige otro método.",
+    "orEmail": "O por correo electrónico",
+    "spamHint": "Revisa también el correo no deseado. Usa el código más reciente.",
+    "smsCode": "Código SMS",
+    "unfinished": "¿No terminaste el registro?",
+    "resume": "Continuar el registro",
+    "providerFailed": "No se pudo iniciar sesión. Inténtalo de nuevo o usa tu correo electrónico.",
+    "newProviderAccount": "Si continúas con {provider}, se creará una cuenta nueva. ¿Ya tienes una? Inicia sesión como de costumbre.",
     "accountExists": "Ya existe una cuenta con este correo. Inicia sesión.",
     "credentialsError": "El correo o la contraseña no son correctos.",
     "finishError": "No se pudo completar el acceso. Inténtalo de nuevo.",

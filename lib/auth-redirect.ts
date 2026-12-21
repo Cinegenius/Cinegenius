@@ -15,7 +15,7 @@ export function safeAuthRedirect(
 
   try {
     const target = new URL(candidate, "https://cinegenius.co");
-    if (target.origin !== "https://cinegenius.co") return fallback;
+    if (target.origin !== "https://cinegenius.co" || target.pathname.startsWith("//")) return fallback;
     if (blockedPaths.some((path) => target.pathname === path || target.pathname.startsWith(`${path}/`))) return fallback;
     return `${target.pathname}${target.search}${target.hash}`;
   } catch {

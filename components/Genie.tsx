@@ -68,7 +68,9 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
   const chatOpen = useSyncExternalStore(subscribeToMessageChat, messageChatOpen, () => false);
   // Keep the chat owner mounted: only the extra floating entry is replaced by
   // the simple app's central Smart action. Explicit tool access stays intact.
-  const hideLauncher = (pathname === "/messages" && chatOpen) || (mode === "floating" && simpleApp);
+  // Keep code entry, alternative sign-in and account recovery unobstructed.
+  const authEntry = /^\/sign-(?:in|up)(?:\/|$)/.test(pathname);
+  const hideLauncher = (pathname === "/messages" && chatOpen) || (mode === "floating" && (simpleApp || authEntry));
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const [hasMoved, setHasMoved] = useState(false);

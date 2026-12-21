@@ -1012,6 +1012,18 @@
     "unknownError": "Unbekannter Fehler"
   },
   "auth": {
+    "continueWith": "Mit {provider} fortfahren",
+    "usePasskey": "Mit Passkey anmelden",
+    "addPasskey": "Passkey hinzufügen",
+    "passkeySaved": "Passkey gespeichert.",
+    "passkeyFailed": "Das hat mit dem Passkey nicht geklappt. Versuch es erneut oder wähle eine andere Methode.",
+    "orEmail": "Oder mit E-Mail",
+    "spamHint": "Prüfe auch den Spam-Ordner. Verwende den neuesten Code.",
+    "smsCode": "SMS-Code",
+    "unfinished": "Registrierung noch nicht abgeschlossen?",
+    "resume": "Registrierung fortsetzen",
+    "providerFailed": "Die Anmeldung konnte nicht abgeschlossen werden. Versuch es erneut oder nutze deine E-Mail-Adresse.",
+    "newProviderAccount": "Mit {provider} würdest du ein neues Konto erstellen. Hast du schon ein Konto? Melde dich mit deiner bisherigen Methode an.",
     "accountExists": "Für diese E-Mail-Adresse besteht bereits ein Konto. Melde dich bitte an.",
     "credentialsError": "E-Mail-Adresse oder Passwort stimmt nicht.",
     "finishError": "Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",

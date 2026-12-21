@@ -1,7 +1,7 @@
 import { trustedMutationOrigin } from "@/lib/request-origin";
 import { isAppLocale } from "@/lib/i18n/locales";
 import { REGISTRATION_TERMS_VERSION } from "@/lib/registration-terms";
-import { createRegistrationTermsReceipt, validRegistrationEmail } from "@/lib/registration-terms-server";
+import { createProviderTermsReceipt, createRegistrationTermsReceipt, validRegistrationEmail } from "@/lib/registration-terms-server";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store, max-age=0", "CDN-Cache-Control": "no-store", "Vercel-CDN-Cache-Control": "no-store" };
@@ -22,8 +22,13 @@ export async function POST(request: Request) {
       if (size > 2048) { await reader.cancel(); return json({ code: "input" }, 413); } chunks.push(value); }
     data = JSON.parse(Buffer.concat(chunks).toString("utf8"));
   } catch { return json({ code: "input" }, 400); }
-  if (!data || data.accepted !== true || data.version !== REGISTRATION_TERMS_VERSION || !isAppLocale(data.locale)
-    || !validRegistrationEmail(data.email)) return json({ code: "input" }, 400);
-  try { return json({ receipt: createRegistrationTermsReceipt(data.email, data.locale) }); }
+  if (!data || data.accepted !== true || data.version !== REGISTRATION_TERMS_VERSION || !isAppLocale(data.locale)) return json({ code: "input" }, 400);
+  try {
+    if ((data.provider === "oauth_google" || data.provider === "oauth_apple") && data.email === undefined) {
+      return json({ receipt: createProviderTermsReceipt(data.provider, data.locale) });
+    }
+    if (data.provider !== undefined || !validRegistrationEmail(data.email)) return json({ code: "input" }, 400);
+    return json({ receipt: createRegistrationTermsReceipt(data.email, data.locale) });
+  }
   catch { return json({ code: "unavailable" }, 503); }
 }
