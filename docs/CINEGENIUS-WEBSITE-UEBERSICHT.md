@@ -8,6 +8,12 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Profileinrichtung, Instagram und Anmeldeübersicht · 21. Dezember 2026 · veröffentlicht
+
+Private Pause und Rückkehr zum letzten Schritt, Hinweise an den betroffenen Feldern und eine Abkürzung zur Übersicht für Crew, Talent und Firmen. Instagram zeigt eine Browseranleitung mit kopierbarem Einstiegslink. Unter „Mitglieder & Anbieter“ sind offene Einrichtungen mit dem gespeicherten Schritt und eine getrennte 24-Stunden-Prüfung der Anmeldung verfügbar. Die freiwillige Analyse übernimmt nur vorgegebene Feldkategorien ohne Eingaben.
+
+Webstand `d700c993` über `dpl_ETLmg3zDtpF1KZZv4cbagxTAB2vp`. 1.678 Fachtests, 22 Designprüfungen, 19 Sprachen und beide vollständigen Bauten bestanden. 20 öffentliche HTTP-Prüfungen und zehn Live-Browserfälle. Private Abläufe mit Testdaten, Instagram simuliert. Keine native Veröffentlichung oder Änderung der Anmeldeanbieter. Der Startfehler von Build 43 bleibt offen. [Prüfbericht](test-reports/setup-ease-2026-12-21.md).
+
 ## Rückkehr zur Anmeldung in der App · 21. Dezember 2026 · veröffentlicht
 
 Webstand `59a74913` über `dpl_BmED5PdDcs2MSn8XkuskPb89QPpL`. Nach einem abgebrochenen Anmeldeversuch meldet die Seite der App, sobald der Rückweg bedienbar ist. In der eingebetteten Ansicht bleibt die Passkey-Schaltfläche auch bei der zweiten Sicherheitsprüfung ausgeblendet. Die Freischaltung von Apple und Passkeys bei Clerk steht aus. Fünf Live-Gastfälle mit den Originalskripten der App in Chromium geprüft. Keine physische iPhone-Abnahme und keine geklärte Ursache für den Startfehler von Build 43. [Prüfbericht](test-reports/auth-options-2026-12-21.md).
