@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Všechny nedokončené účty ({count})",
+    "check": "Zkontrolovat přihlášení a registrace",
+    "unconfirmed": "Čeká na ověření e-mailu",
+    "input": "Chyby při zadávání",
+    "technical": "Technické chyby",
+    "other": "Ostatní zamítnutí",
+    "unavailable": "Kontrola není dostupná. Zkus to později.",
+    "scope": "Clerk · Posledních 24 hodin do {time}. Počítají se nevyřízená potvrzení po odeslání kódu a neúspěšné pokusy o přihlášení a registraci. Jedna osoba může mít více pokusů.",
+    "saved": "Poslední uložený krok · {step, select, name {Jméno} goals {Výběr oblasti} location {Místo} details {Podrobnosti} intro {Představení} review {Shrnutí} other {Nastavení}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Podle kategorií",
     "allCompanies": "Všechny firmy",
@@ -1012,6 +1023,9 @@
     "unknownError": "Neznámá chyba"
   },
   "auth": {
+    "instagramLoginHint": "Pokud chceš použít Google nebo přístupový klíč, klepni na Instagramu na ⋯ a vyber externí prohlížeč. E-mail a heslo můžeš použít tady.",
+    "instagramOpen": "Otevřít v prohlížeči {browser}",
+    "instagramHint": "Pokud chceš použít Google, klepni v Instagramu na ⋯ a vyber externí prohlížeč. E-mail a heslo můžeš použít tady.",
     "continueWith": "Pokračovat přes {provider}",
     "usePasskey": "Přihlásit se přístupovým klíčem",
     "addPasskey": "Přidat přístupový klíč",
@@ -1130,6 +1144,8 @@
     "inProgress": "Částečně přeloženo"
   },
   "setup": {
+    "toReview": "Přejít rovnou na přehled",
+    "finishLater": "Dokončit později",
     "copy0": "Odstranit fotografii",
     "copy1": "JPG, PNG, WEBP nebo HEIC · nepovinné",
     "copy2": "Nahrávání…",

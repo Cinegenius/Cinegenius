@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "كل الحسابات التي لم يكتمل إعدادها ({count})",
+    "check": "مراجعة تسجيل الدخول وإنشاء الحسابات",
+    "unconfirmed": "بانتظار تأكيد البريد الإلكتروني",
+    "input": "أخطاء في الإدخال",
+    "technical": "أخطاء تقنية",
+    "other": "حالات رفض أخرى",
+    "unavailable": "تعذر إجراء المراجعة. حاول لاحقًا.",
+    "scope": "Clerk · آخر 24 ساعة حتى {time}. يشمل العدد التأكيدات المعلقة بعد إرسال الرمز ومحاولات تسجيل الدخول وإنشاء الحسابات الفاشلة. قد يحاول الشخص أكثر من مرة.",
+    "saved": "آخر خطوة محفوظة · {step, select, name {الاسم} goals {اختيار المجال} location {الموقع} details {التفاصيل} intro {التعريف بالنفس} review {المراجعة} other {الإعداد}}"
+  },
   "LegalAuditOriginal": {
     "scope": "Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für die Nutzung der Online-Plattform CineGenius unter der Domain cinegenius.co, betrieben von Markus Müller & Mathias Schmidt, Plinganserstr. 19, 81369 München (nachfolgend „Betreiber“). Vor dem Erstellen deines Kontos kannst du diese AGB über den Hinweis im Registrierungsformular aufrufen. Mit dem Erstellen des Kontos stimmst du den dort verlinkten AGB zu. Der bloße Besuch der Website gilt nicht als Zustimmung. Abweichende Bedingungen der Nutzer gelten nicht, es sei denn, der Betreiber stimmt ihrer Geltung ausdrücklich schriftlich zu.",
     "termsDate": "Stand: 25. November 2026",
@@ -1034,6 +1045,9 @@
     "unknownError": "خطأ غير معروف"
   },
   "auth": {
+    "instagramLoginHint": "لاستخدام Google أو مفتاح مرور، اضغط على ⋯ في إنستغرام واختر المتصفح الخارجي. يمكنك استخدام البريد الإلكتروني وكلمة المرور هنا.",
+    "instagramOpen": "فتح في {browser}",
+    "instagramHint": "لاستخدام Google، اضغط على ⋯ في إنستغرام واختر المتصفح الخارجي. يمكنك استخدام البريد الإلكتروني وكلمة المرور هنا.",
     "continueWith": "المتابعة باستخدام {provider}",
     "usePasskey": "تسجيل الدخول بمفتاح مرور",
     "addPasskey": "إضافة مفتاح مرور",
@@ -1152,6 +1166,8 @@
     "inProgress": "مترجم جزئيًا"
   },
   "setup": {
+    "toReview": "المتابعة مباشرة إلى المراجعة",
+    "finishLater": "الإكمال لاحقًا",
     "copy0": "إزالة الصورة",
     "copy1": "JPG أو PNG أو WEBP أو HEIC · اختياري",
     "copy2": "جارٍ الرفع…",

@@ -26,10 +26,16 @@ export function needsPublicSetupProfile(intents: readonly string[]) {
   return intents.some(intent => ["crew", "talent", "location", "equipment"].includes(intent));
 }
 
+/** Keep the review and the eventual profile submission on the same set of links. */
+export function setupProfileLinkSection(draft: QuickStartDraft) {
+  return draft.intents.filter(intent => intent !== "search" && intent !== "company")
+    .map(intent => draft.sections[intent]).find(section => section?.profileLinks !== undefined);
+}
+
 /** Build only the fields explicitly changed in this setup. Provider-only setup
  * preserves existing occupations, media, privacy and company memberships. */
 export function setupProfilePayload(draft: QuickStartDraft, existing: SetupProfileIdentity | null, roles: QuickStartRoleSelection[]) {
-  const linkSection = draft.intents.filter(intent=>intent!=='search'&&intent!=='company').map(intent=>draft.sections[intent]).find(section=>section?.profileLinks!==undefined);
+  const linkSection = setupProfileLinkSection(draft);
   const personal = draft.intents.includes("crew") || draft.intents.includes("talent");
   const types = [...new Set([
     ...normalizeProfileTypes(existing?.profile_types, existing?.profile_type),

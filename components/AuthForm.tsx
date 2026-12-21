@@ -11,7 +11,7 @@ import { localizeAuthMessage } from "@/lib/i18n/auth-messages";
 import { Eye, EyeOff } from "lucide-react";
 import { finalizeThenNavigate, getMfaResendChannel, getPasswordSignInAction, resolveAuthNavigationUrl, selectSecondFactor, shouldRedirectForActiveSession } from "@/lib/sign-in-flow";
 import { classifyPasswordResetError, getPasswordResetRequestErrorMessage, PASSWORD_RESET_NEUTRAL_MESSAGE, PASSWORD_RESET_RESEND_COOLDOWN_SECONDS, validateNewPassword } from "@/lib/password-reset-flow";
-import { readableAuthError, type AuthErrorContext } from "@/lib/auth-error-message";
+import { authErrorMessageKey, readableAuthError, type AuthErrorContext } from "@/lib/auth-error-message";
 import { useSetupAnalytics } from "@/lib/use-setup-analytics";
 import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_METADATA_KEY } from "@/lib/registration-terms";
 
@@ -689,6 +689,21 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   );
 }
 
+type RegistrationField = "email" | "password" | "firstName" | "lastName" | "terms" | "verification_code";
+
+function registrationErrorField(step: "credentials" | "verify", key: string | null): RegistrationField | undefined {
+  if (step === "verify") {
+    if (key === "auth.codeIncorrect" || key === "auth.codeExpired") return "verification_code";
+  } else if (key === "auth.accountExists") return "email";
+  else if (key === "auth.passwordCompromisedSignup" || key === "auth.passwordRequirements" || key === "auth.passwordLength") return "password";
+}
+
+function missingRegistrationField(fields: readonly string[]): RegistrationField | undefined {
+  if (fields.includes("first_name")) return "firstName";
+  if (fields.includes("last_name")) return "lastName";
+  if (fields.includes("legal_accepted")) return "terms";
+}
+
 function SignUpForm({ destination, signInDestination, providerDestination }: { providerDestination: string; destination: string; signInDestination: string }) {
   const activeLocale = useLocale();
   const uiText = useTranslations();
@@ -713,18 +728,73 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     return () => window.clearTimeout(timer);
   }, [cooldown]);
   const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const [issue, setIssue] = useState<{ message: string; field?: RegistrationField } | null>(null);
+  const setError = (message: string, field?: RegistrationField) => setIssue(message ? { message, field } : null);
   const [requiredFields, setRequiredFields] = useState<string[]>([]);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [legalAccepted, setLegalAccepted] = useState(false);
   const legalInput = useRef<HTMLInputElement>(null);
   const signUpAttemptStarted = useRef(false);
-  const captureSetup = useSetupAnalytics({flow: "registration", step, area: "unselected", ready: isLoaded && !isSignedIn,
-    errorCode: error || errors.global ? "validation_or_request" : null});
   const [submitting, setSubmitting] = useState(false);
   const submissionInFlight = useRef(false);
   const busy = fetchStatus === "fetching" || submitting;
+  const required = useMemo(() => new Set([...(signUp?.requiredFields ?? []), ...requiredFields]), [requiredFields, signUp]);
+
+  // Clerk can also supply a field error separately from the action result.
+  function sdkIssue(field: RegistrationField, cause: { code: string } | null) {
+    if (!cause) return null;
+    const key = authErrorMessageKey(cause, "sign-up");
+    if (cause.code === "form_param_format_invalid" || cause.code === "form_param_nil") {
+      const fallback = field === "email" ? "invalidEmail" : field === "verification_code" ? "codeIncorrect" : "requiredFields";
+      return { field, message: t(fallback) };
+    }
+    return {
+      field: registrationErrorField(step, key) === field ? field : undefined,
+      message: key ? uiText(key) : step === "verify" ? t("codeError") : t("registrationError"),
+    };
+  }
+
+  const visibleIssue = issue ?? (!isLoaded || busy || message ? null : step === "verify"
+    ? sdkIssue("verification_code", errors.fields.code)
+    : sdkIssue("email", errors.fields.emailAddress) ?? sdkIssue("password", errors.fields.password)
+      ?? (required.has("first_name") ? sdkIssue("firstName", errors.fields.firstName) : null)
+      ?? (required.has("last_name") ? sdkIssue("lastName", errors.fields.lastName) : null)
+      ?? sdkIssue("terms", errors.fields.legalAccepted));
+  const error = visibleIssue?.message;
+  const errorField = visibleIssue?.field && (step === "verify") === (visibleIssue.field === "verification_code") ? visibleIssue.field : undefined;
+  const captureSetup = useSetupAnalytics({flow: "registration", step, area: "unselected", ready: isLoaded && !isSignedIn && !busy,
+    errorCode: errorField ? "invalid_field" : error || errors.global ? "validation_or_request" : null, errorField});
+
+  function fieldProps(field: RegistrationField) {
+    return errorField === field ? {"aria-invalid": true, "aria-describedby": "registration-field-error"} : {};
+  }
+
+  function fieldHint(field: RegistrationField) {
+    return error && errorField === field && <span id="registration-field-error" role="alert"
+      className="mt-1 block text-sm text-red-400">{localizeAuthMessage(error, t)}</span>;
+  }
+
+  function clearField(field: RegistrationField) {
+    // Suppress Clerk's previous field error while the user corrects the value.
+    if (errorField === field) setIssue({ message: "" });
+  }
+
+  // Only attribute explicit validation failures from the active action. Sending,
+  // throttling, connectivity and finalization errors never implicate a code.
+  async function submitFields(action: () => Promise<{ error: unknown }>) {
+    let failure: unknown;
+    try {
+      const result = await action();
+      if (!result.error) return true;
+      failure = result.error;
+    } catch (cause) {
+      failure = cause;
+    }
+    const key = authErrorMessageKey(failure, "sign-up");
+    setError(key ? uiText(key) : step === "verify" ? t("codeError") : t("registrationError"), registrationErrorField(step, key));
+    return false;
+  }
 
   const beginSubmission = () => {
     if (!isLoaded || !signUp || busy || submissionInFlight.current) return false;
@@ -737,8 +807,6 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     submissionInFlight.current = false;
     setSubmitting(false);
   };
-
-  const required = useMemo(() => new Set([...(signUp?.requiredFields ?? []), ...requiredFields]), [requiredFields, signUp]);
 
   useEffect(() => {
     if (isLoaded && isSignedIn && !signUpAttemptStarted.current) router.replace(destination);
@@ -784,15 +852,23 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       setError("");
       setMessage("");
       if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-        setError(uiText("auth.invalidEmail"));
+        setError(uiText("auth.invalidEmail"), "email");
         return;
       }
       if (password.length < 8) {
-        setError(uiText("auth.passwordLength"));
+        setError(uiText("auth.passwordLength"), "password");
+        return;
+      }
+      if (required.has("first_name") && !firstName.trim()) {
+        setError(t("requiredFields"), "firstName");
+        return;
+      }
+      if (required.has("last_name") && !lastName.trim()) {
+        setError(t("requiredFields"), "lastName");
         return;
       }
       if (!legalAccepted) {
-        setError(uiText("auth.requiredFields"));
+        setError(uiText("auth.requiredFields"), "terms");
         legalInput.current?.focus();
         return;
       }
@@ -814,12 +890,10 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
         legalAccepted: true,
         unsafeMetadata: { ...signUp.unsafeMetadata, [REGISTRATION_TERMS_METADATA_KEY]: receipt },
       };
-      const result = await runAuthAction(uiText, () => signUp.password({ emailAddress: email.trim(), password, ...additionalFields , locale: activeLocale }), setError, uiText("auth.registrationError"), "sign-up");
-      if (!result || result.error) {
+      const submitted = await submitFields(() => signUp.password({ emailAddress: email.trim(), password, ...additionalFields, locale: activeLocale }));
+      if (!submitted) {
         signUpAttemptStarted.current = false;
-        if (!result) return;
         setRequiredFields(signUp.missingFields);
-        setError(readableAuthError(uiText, result.error, uiText("auth.registrationError"), "sign-up"));
         return;
       }
       if (signUp.status === "complete") {
@@ -827,8 +901,9 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
         return;
       }
       setRequiredFields(signUp.missingFields);
-      if (signUp.missingFields.length > 0 && (signUp.missingFields.includes("first_name") || signUp.missingFields.includes("last_name") || signUp.missingFields.includes("legal_accepted"))) {
-        setError(uiText("auth.requiredFields"));
+      const missing = missingRegistrationField(signUp.missingFields);
+      if (missing) {
+        setError(uiText("auth.requiredFields"), missing);
         return;
       }
       setStep("verify");
@@ -853,17 +928,16 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     try {
       setError("");
       setMessage("");
-      const result = await runAuthAction(uiText, () => signUp.verifications.verifyEmailCode({ code: code.trim() }), setError, uiText("Ui.text_47b6b76cb146a0"));
-      if (!result || result.error) {
-        if (!result) return;
-        setError(readableAuthError(uiText, result.error, uiText("Ui.text_db77886f4bf574")));
+      if (!code.trim()) {
+        setError(t("codeFromEmail"), "verification_code");
         return;
       }
+      if (!await submitFields(() => signUp.verifications.verifyEmailCode({ code: code.trim() }))) return;
       if (signUp.status === "complete") await finalizeSignUp();
       else if (signUp.missingFields.length > 0) {
         setRequiredFields(signUp.missingFields);
         setStep("credentials");
-        setError(uiText("Ui.text_b4abaca3b3197e"));
+        setError(uiText("Ui.text_b4abaca3b3197e"), missingRegistrationField(signUp.missingFields));
       } else setError(uiText("Ui.text_2b7bd895a01ba7"));
     } finally {
       finishSubmission();
@@ -916,23 +990,23 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       {step === "credentials" && isLoaded && !isSignedIn && <AuthOptions busy={busy} onProvider={startProvider} />}
       {step === "credentials" ? (
         <form onSubmit={submitSignUp} className="space-y-5" noValidate>
-          <label className="block text-sm font-medium text-text-primary">{t("email")}<input autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email} onChange={(event) => setEmail(event.target.value)} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} />
-            {errors.fields.emailAddress && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.emailAddress, t("invalidEmail"))}</span>}
+          <label className="block text-sm font-medium text-text-primary">{t("email")}<input autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email} {...fieldProps("email")} onChange={(event) => { setEmail(event.target.value); clearField("email"); }} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} />
+            {fieldHint("email")}
           </label>
-          <label className="block text-sm font-medium text-text-primary">{t("password")}<input autoComplete="new-password" type="password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} className={inputClass} placeholder={t("minimumPassword")} />
-            {errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("passwordRules"), "sign-up")}</span>}
+          <label className="block text-sm font-medium text-text-primary">{t("password")}<input autoComplete="new-password" type="password" minLength={8} required value={password} {...fieldProps("password")} onChange={(event) => { setPassword(event.target.value); clearField("password"); }} className={inputClass} placeholder={t("minimumPassword")} />
+            {fieldHint("password")}
           </label>
-          {required.has("first_name") && <label className="block text-sm font-medium text-text-primary">{t("firstName")}<input autoComplete="given-name" required value={firstName} onChange={(event) => setFirstName(event.target.value)} className={inputClass} />
-            {errors.fields.firstName && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.firstName, t("requiredFields"))}</span>}
+          {required.has("first_name") && <label className="block text-sm font-medium text-text-primary">{t("firstName")}<input autoComplete="given-name" required value={firstName} {...fieldProps("firstName")} onChange={(event) => { setFirstName(event.target.value); clearField("firstName"); }} className={inputClass} />
+            {fieldHint("firstName")}
           </label>}
-          {required.has("last_name") && <label className="block text-sm font-medium text-text-primary">{t("lastName")}<input autoComplete="family-name" required value={lastName} onChange={(event) => setLastName(event.target.value)} className={inputClass} />
-            {errors.fields.lastName && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.lastName, t("requiredFields"))}</span>}
+          {required.has("last_name") && <label className="block text-sm font-medium text-text-primary">{t("lastName")}<input autoComplete="family-name" required value={lastName} {...fieldProps("lastName")} onChange={(event) => { setLastName(event.target.value); clearField("lastName"); }} className={inputClass} />
+            {fieldHint("lastName")}
           </label>}
           <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary">
-            <input ref={legalInput} id="registration-terms" name="legalAccepted" type="checkbox" required disabled={busy} checked={legalAccepted} onChange={(event) => setLegalAccepted(event.target.checked)} className="h-5 w-5 accent-[var(--color-gold)]" />
+            <input ref={legalInput} id="registration-terms" name="legalAccepted" type="checkbox" required disabled={busy} checked={legalAccepted} {...fieldProps("terms")} onChange={(event) => { setLegalAccepted(event.target.checked); clearField("terms"); }} className="h-5 w-5 accent-[var(--color-gold)]" />
             <span>{t.rich("acceptTerms", {terms: chunks => <Link href="/agb" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>})}</span>
-            {errors.fields.legalAccepted && <span className="text-sm text-red-400">{readableAuthError(uiText, errors.fields.legalAccepted, t("requiredFields"))}</span>}
           </label>
+          {fieldHint("terms")}
           <p className="text-xs leading-5 text-text-muted">{t.rich("registrationPrivacyNotice", {terms: chunks => <Link href="/agb" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>, privacy: chunks => <Link href="/datenschutz" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">{chunks}</Link>})}</p>
           <button type="submit" disabled={!isLoaded || !signUp || busy || !legalAccepted} className={buttonClass}>{!isLoaded ? t("loadingService") : busy ? t("creatingAccount") : t("createAccount")}</button>
           <p className="text-center text-xs leading-5 text-text-muted">{t("accountOnly")}</p>
@@ -941,8 +1015,8 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       ) : (
         <form onSubmit={verifySignUp} className="space-y-5">
           <p className="text-sm text-text-secondary"><bdi className="break-all font-semibold text-text-primary">{signUp.emailAddress || email.trim()}</bdi> {t("spamHint")}</p>
-          <label className="block text-sm font-medium text-text-primary">{t("verificationCode")}<input autoComplete="one-time-code" inputMode="numeric" required value={code} onChange={(event) => setCode(event.target.value)} className={inputClass} placeholder={t("codeFromEmail")} />
-            {errors.fields.code && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.code, t("codeError"))}</span>}
+          <label className="block text-sm font-medium text-text-primary">{t("verificationCode")}<input autoComplete="one-time-code" inputMode="numeric" required value={code} {...fieldProps("verification_code")} onChange={(event) => { setCode(event.target.value); clearField("verification_code"); }} className={inputClass} placeholder={t("codeFromEmail")} />
+            {fieldHint("verification_code")}
           </label>
           <button type="submit" disabled={!isLoaded || !signUp || busy} className={buttonClass}>{busy ? t("verifying") : t("verifyEmail")}</button>
           <button type="button" disabled={!isLoaded || !signUp || busy || cooldown > 0} onClick={() => void resendCode()} className={`${secondaryButtonClass} w-full`}>{cooldown ? t("retrySeconds", {seconds: cooldown}) : t("resendCode")}</button>
@@ -950,7 +1024,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
         </form>
       )}
       {message && !error && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{localizeAuthMessage(message, t)}</p>}
-      {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
+      {error && !errorField && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
       <p className="mt-6 text-center text-sm text-text-muted">
         {t("existingAccount")}{" "}
         <Link prefetch href={signInDestination} className="font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">{t("signIn")}</Link>

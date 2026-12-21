@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "所有尚未完成设置的账户（{count}）",
+    "check": "检查登录和注册情况",
+    "unconfirmed": "等待邮箱验证",
+    "input": "输入错误",
+    "technical": "技术错误",
+    "other": "其他拒绝原因",
+    "unavailable": "暂时无法检查。请稍后重试。",
+    "scope": "Clerk · 截至 {time} 的过去 24 小时。统计发送验证码后仍待确认的次数以及登录和注册失败的次数。同一人可能尝试多次。",
+    "saved": "上次保存的步骤 · {step, select, name {姓名} goals {选择领域} location {地点} details {详细信息} intro {介绍} review {最终确认} other {设置}}"
+  },
   "CompanyDirectory": {
     "byCategory": "按类别",
     "allCompanies": "所有公司",
@@ -1034,6 +1045,9 @@
     "unknownError": "未知错误"
   },
   "auth": {
+    "instagramLoginHint": "如需使用 Google 或通行密钥，请在 Instagram 中点按 ⋯，然后选择外部浏览器。使用电子邮箱和密码可以在此继续。",
+    "instagramOpen": "在 {browser} 中打开",
+    "instagramHint": "如需使用 Google，请在 Instagram 中点按 ⋯，然后选择外部浏览器。使用电子邮箱和密码可以在此继续。",
     "continueWith": "使用 {provider} 继续",
     "usePasskey": "使用通行密钥登录",
     "addPasskey": "添加通行密钥",
@@ -1152,6 +1166,8 @@
     "inProgress": "部分翻译"
   },
   "setup": {
+    "toReview": "直接查看概览",
+    "finishLater": "稍后完成",
     "copy0": "移除照片",
     "copy1": "JPG、PNG、WEBP 或 HEIC · 可选",
     "copy2": "上传中…",

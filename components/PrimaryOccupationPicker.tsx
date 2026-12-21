@@ -5,7 +5,7 @@ import { departments, getDeptLabel, getDepartmentRoleLabel } from "@/lib/departm
 import { occupationChoices, primaryOccupationForPositions, occupationReference, type PrimaryOccupation } from '@/lib/primary-occupation';
 import { MAX_PROFILE_OCCUPATIONS, profileOccupationCount, selectedCrewOccupations } from '@/lib/crew-occupations';
 
-export default function PrimaryOccupationPicker({positions,value,onChange,additionalValue=null,onAdditionalChange,selections,showExplanation=true,id='primary-occupation',occupationForm="standard"}:{positions:readonly string[];value:PrimaryOccupation|null;onChange:(value:PrimaryOccupation|null)=>void;additionalValue?:PrimaryOccupation|null;onAdditionalChange?:(value:PrimaryOccupation|null)=>void;selections?:unknown;showExplanation?:boolean;id?:string;occupationForm?:OccupationForm}) {
+export default function PrimaryOccupationPicker({invalidDescription,positions,value,onChange,additionalValue=null,onAdditionalChange,selections,showExplanation=true,id='primary-occupation',occupationForm="standard"}:{invalidDescription?:string;positions:readonly string[];value:PrimaryOccupation|null;onChange:(value:PrimaryOccupation|null)=>void;additionalValue?:PrimaryOccupation|null;onAdditionalChange?:(value:PrimaryOccupation|null)=>void;selections?:unknown;showExplanation?:boolean;id?:string;occupationForm?:OccupationForm}) {
   const taxonomyText = useTranslations("Taxonomy");
 
   const t = useTranslations("occupation");
@@ -22,7 +22,7 @@ export default function PrimaryOccupationPicker({positions,value,onChange,additi
   return <div className="mt-5 space-y-2">
     <p className={showExplanation ? "text-sm leading-6 text-text-secondary" : "sr-only"} id={`${id}-explanation`}>{t("focusExplanation")}</p>
     <label htmlFor={id} className="block text-sm font-semibold text-text-primary">{t("main")}</label>
-    <select id={id} aria-describedby={`${id}-explanation`} value={selected?.roleId ?? ''} onChange={event=>{ const next = occupationReference(options.find(option=>option.roleId===event.target.value)??null); if (next?.roleId === additionalValue?.roleId) onAdditionalChange?.(null); onChange(next); }} className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-primary px-3 py-3 text-base text-text-primary">
+    <select id={id} aria-invalid={invalidDescription ? true : undefined} aria-describedby={[`${id}-explanation`,invalidDescription].filter(Boolean).join(" ")} value={selected?.roleId ?? ''} onChange={event=>{ const next = occupationReference(options.find(option=>option.roleId===event.target.value)??null); if (next?.roleId === additionalValue?.roleId) onAdditionalChange?.(null); onChange(next); }} className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-primary px-3 py-3 text-base text-text-primary">
       <option value="">{t("choose")}</option>
       {options.map(option=><option key={option.roleId} value={option.roleId}>{getDeptLabel(departments.find(department=>department.id===option.departmentId)!, locale, animals, taxonomyText)} → {getDepartmentRoleLabel(option.departmentId, option.label, locale, animals, taxonomyText, occupationForm)}</option>)}
     </select>

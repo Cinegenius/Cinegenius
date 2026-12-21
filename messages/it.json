@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Tutti gli account da configurare ({count})",
+    "check": "Verifica accessi e registrazioni",
+    "unconfirmed": "E-mail da confermare",
+    "input": "Errori di inserimento",
+    "technical": "Errori tecnici",
+    "other": "Altri rifiuti",
+    "unavailable": "Verifica non disponibile. Riprova più tardi.",
+    "scope": "Clerk · Ultime 24 ore fino a {time}. Si contano le conferme in sospeso dopo l’invio del codice e i tentativi di accesso e registrazione non riusciti. Una persona può fare più tentativi.",
+    "saved": "Ultimo passaggio salvato · {step, select, name {Nome} goals {Scelta del settore} location {Località} details {Dettagli} intro {Presentazione} review {Riepilogo} other {Configurazione}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Per categoria",
     "allCompanies": "Tutte le aziende",
@@ -1012,6 +1023,9 @@
     "unknownError": "Errore sconosciuto"
   },
   "auth": {
+    "instagramLoginHint": "Per usare Google o una passkey, tocca ⋯ in Instagram e scegli il browser esterno. Qui puoi usare email e password.",
+    "instagramOpen": "Apri in {browser}",
+    "instagramHint": "Per usare Google, tocca ⋯ in Instagram e scegli il browser esterno. Qui puoi usare email e password.",
     "continueWith": "Continua con {provider}",
     "usePasskey": "Accedi con una passkey",
     "addPasskey": "Aggiungi una passkey",
@@ -1130,6 +1144,8 @@
     "inProgress": "Traduzione parziale"
   },
   "setup": {
+    "toReview": "Vai direttamente al riepilogo",
+    "finishLater": "Completa più tardi",
     "copy0": "Rimuovi foto",
     "copy1": "JPG, PNG, WEBP o HEIC · facoltativo",
     "copy2": "Caricamento…",

@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Wszystkie konta w trakcie konfiguracji ({count})",
+    "check": "Sprawdź logowania i rejestracje",
+    "unconfirmed": "E-mail czeka na potwierdzenie",
+    "input": "Błędy wprowadzania danych",
+    "technical": "Błędy techniczne",
+    "other": "Inne odrzucenia",
+    "unavailable": "Sprawdzenie jest niedostępne. Spróbuj ponownie później.",
+    "scope": "Clerk · Ostatnie 24 godziny do {time}. Liczone są oczekujące potwierdzenia po wysłaniu kodu oraz nieudane próby logowania i rejestracji. Jedna osoba może podjąć kilka prób.",
+    "saved": "Ostatni zapisany krok · {step, select, name {Imię i nazwisko} goals {Wybór obszaru} location {Lokalizacja} details {Szczegóły} intro {Prezentacja} review {Podsumowanie} other {Konfiguracja}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Według kategorii",
     "allCompanies": "Wszystkie firmy",
@@ -1034,6 +1045,9 @@
     "unknownError": "Nieznany błąd"
   },
   "auth": {
+    "instagramLoginHint": "Aby użyć Google lub klucza dostępu, dotknij ⋯ na Instagramie i wybierz zewnętrzną przeglądarkę. Tutaj możesz użyć adresu e-mail i hasła.",
+    "instagramOpen": "Otwórz w przeglądarce {browser}",
+    "instagramHint": "Aby użyć Google, dotknij ⋯ na Instagramie i wybierz zewnętrzną przeglądarkę. Tutaj możesz użyć adresu e-mail i hasła.",
     "continueWith": "Kontynuuj z {provider}",
     "usePasskey": "Zaloguj się kluczem dostępu",
     "addPasskey": "Dodaj klucz dostępu",
@@ -1152,6 +1166,8 @@
     "inProgress": "Tłumaczenie częściowe"
   },
   "setup": {
+    "toReview": "Przejdź od razu do podsumowania",
+    "finishLater": "Dokończ później",
     "copy0": "Usuń zdjęcie",
     "copy1": "JPG, PNG, WEBP lub HEIC · opcjonalne",
     "copy2": "Przesyłanie…",

@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Alle accounts die nog ingesteld moeten worden ({count})",
+    "check": "Aanmeldingen en registraties controleren",
+    "unconfirmed": "E-mailbevestiging in afwachting",
+    "input": "Invoerfouten",
+    "technical": "Technische fouten",
+    "other": "Overige afwijzingen",
+    "unavailable": "Controle niet beschikbaar. Probeer het later opnieuw.",
+    "scope": "Clerk · Laatste 24 uur tot {time}. De telling omvat openstaande bevestigingen na het verzenden van een code en mislukte aanmeld- en registratiepogingen. Eén persoon kan meerdere pogingen doen.",
+    "saved": "Laatst opgeslagen stap · {step, select, name {Naam} goals {Keuze van onderdeel} location {Plaats} details {Details} intro {Voorstelling} review {Overzicht} other {Instellingen}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Per categorie",
     "allCompanies": "Alle bedrijven",
@@ -1012,6 +1023,9 @@
     "unknownError": "Onbekende fout"
   },
   "auth": {
+    "instagramLoginHint": "Tik in Instagram op ⋯ en kies de externe browser om Google of een passkey te gebruiken. Met je e-mailadres en wachtwoord kun je hier verder.",
+    "instagramOpen": "Openen in {browser}",
+    "instagramHint": "Tik in Instagram op ⋯ en kies de externe browser om Google te gebruiken. Met je e-mailadres en wachtwoord kun je hier verder.",
     "continueWith": "Doorgaan met {provider}",
     "usePasskey": "Inloggen met een passkey",
     "addPasskey": "Passkey toevoegen",
@@ -1130,6 +1144,8 @@
     "inProgress": "Gedeeltelijk vertaald"
   },
   "setup": {
+    "toReview": "Direct naar het overzicht",
+    "finishLater": "Later afronden",
     "copy0": "Foto verwijderen",
     "copy1": "JPG, PNG, WEBP of HEIC · optioneel",
     "copy2": "Uploaden …",

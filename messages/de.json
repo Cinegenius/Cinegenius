@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Alle offenen Einrichtungen ({count})",
+    "check": "Anmeldung und Registrierung prüfen",
+    "unconfirmed": "E-Mail-Bestätigung offen",
+    "input": "Eingabefehler",
+    "technical": "Technische Fehler",
+    "other": "Sonstige Ablehnungen",
+    "unavailable": "Prüfung nicht verfügbar. Bitte später erneut versuchen.",
+    "scope": "Clerk · Letzte 24 Stunden bis {time}. Gezählt werden offene Bestätigungen nach Codeversand und fehlgeschlagene Anmelde- und Registrierungsversuche. Mehrere Versuche pro Person sind möglich.",
+    "saved": "Zuletzt gespeichert · {step, select, name {Name} goals {Bereichsauswahl} location {Ort} details {Details} intro {Vorstellung} review {Abschlussübersicht} other {Einrichtung}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Nach Bereichen",
     "allCompanies": "Alle Firmen",
@@ -1012,6 +1023,9 @@
     "unknownError": "Unbekannter Fehler"
   },
   "auth": {
+    "instagramLoginHint": "Für Google oder Passkey tippe in Instagram auf ⋯ und wähle den externen Browser. Mit E-Mail und Passwort kannst du hier bleiben.",
+    "instagramOpen": "In {browser} öffnen",
+    "instagramHint": "Für Google tippe in Instagram auf ⋯ und wähle den externen Browser. Mit E-Mail und Passwort kannst du hier bleiben.",
     "continueWith": "Mit {provider} fortfahren",
     "usePasskey": "Mit Passkey anmelden",
     "addPasskey": "Passkey hinzufügen",
@@ -1130,6 +1144,8 @@
     "inProgress": "Teilweise übersetzt"
   },
   "setup": {
+    "toReview": "Direkt zur Übersicht",
+    "finishLater": "Später vervollständigen",
     "copy0": "Foto entfernen",
     "copy1": "JPG, PNG, WEBP oder HEIC · freiwillig",
     "copy2": "Upload läuft …",

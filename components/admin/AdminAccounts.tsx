@@ -6,6 +6,7 @@ import { BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, Loader2, RefreshCw,
 import Image from "@/components/MediaImage";
 import { SupportMessageAction } from "./SupportMessageAction";
 import AdminReviewLink from "./AdminReviewLink";
+import RegistrationStatusPanel from "./RegistrationStatusPanel";
 import type { adminAccountRow } from "@/lib/admin-account-status";
 import { ACCOUNT_AREAS, readAccountDirectory, selectDirectoryAccounts, type DirectoryAccount } from "@/lib/admin-account-directory";
 import { useViewState } from "@/lib/use-view-state";
@@ -68,6 +69,7 @@ const PAGE_SIZE = 25;
 export function AdminAccounts() {
   const t = useTranslations("AdminAccounts");
   const layout = useTranslations("AdminClarity");
+  const registration = useTranslations("AdminRegistration");
   const format = useFormatter();
   const locale = useLocale();
   const [search, setSearch] = useViewState("admin.accountsSearch", "");
@@ -98,12 +100,15 @@ export function AdminAccounts() {
     return () => { active = false; controller.abort(); };
   }, [refresh, t]);
   const accounts = useMemo(() => selectDirectoryAccounts(result?.accounts ?? [], { search, area, setup, sort, locale }), [result, search, area, setup, sort, locale]);
+  const setupCount = useMemo(() => result?.accounts.filter(account => account.needsSetup).length ?? 0, [result]);
   const pages = Math.max(1, Math.ceil(accounts.length / PAGE_SIZE));
   const currentPage = Math.min(Math.max(1, page), pages);
   const change = (set: (value: string) => void, value: string) => { set(value); setPage(1); setExpanded(null); };
   const inputClass = "min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-3 py-2 text-sm text-text-primary";
   return <div className="space-y-4">
     <p className="text-sm leading-6 text-text-secondary">{layout("accountIntro")}</p>
+    {!loading && !error && <RegistrationStatusPanel key={refresh} setupCount={setupCount}
+      showOpen={() => { setArea("all"); setSearch(""); change(setSetup, "open"); }} />}
     <div className="flex flex-wrap gap-2" role="group" aria-label={layout("area")}>
       {["all", ...ACCOUNT_AREAS].map(value => <button type="button" key={value} aria-pressed={area === value} onClick={() => change(setArea, value)} className={`min-h-11 rounded-xl border px-3 py-2 text-sm ${area === value ? "border-gold bg-gold/10 text-gold" : "border-border bg-bg-secondary text-text-secondary hover:text-text-primary"}`}>{layout("areas." + value)}</button>)}
     </div>
@@ -120,6 +125,7 @@ export function AdminAccounts() {
         <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
           <span className="flex flex-wrap items-center gap-2 text-sm font-medium text-text-primary">{account.name || t("unnamed")}{account.profileVerified && <BadgeCheck size={16} className="text-gold" aria-label={layout("verified")} />}</span>
           <span className="mt-1 block text-xs text-text-muted">{account.email || t("noEmail")}</span>
+          {account.setupStep && <span className="mt-1 block text-xs text-text-secondary">{registration("saved", { step: account.setupStep })}</span>}
           <span className="mt-2 flex flex-wrap gap-2 text-xs"><span className="text-text-secondary">{account.areas.map(value => layout("areas." + value)).join(" · ")}</span><span className={account.needsSetup || account.profileStatus === "incomplete" ? "text-gold" : "text-success"}>{layout(account.needsSetup ? "statuses.open" : account.profileStatus === "incomplete" ? "profileIncomplete" : "statuses.complete")}</span>{account.needsSetup && account.profileStatus === "missing" && <span className="text-text-muted">{layout("profileNotSaved")}</span>}{account.needsSetup && account.profileStatus === "incomplete" && <span className="text-text-muted">{layout("profileIncomplete")}</span>}</span>
         </span>
         <span className="hidden text-xs text-text-muted sm:block">{t("registered", { date: format.dateTime(account.createdAt, { dateStyle: "medium" }) })}</span>

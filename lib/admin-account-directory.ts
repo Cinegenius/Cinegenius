@@ -1,5 +1,6 @@
 import { adminAccountRow, type AdminAccountProfile, type AdminAccountUser } from './admin-account-status';
 import { filterProviderProfiles, CREW_PROVIDER_FILTER, LOCATION_PROVIDER_FILTER, MARKETPLACE_PROVIDER_FILTER } from './profile-provider-filters';
+import { QUICK_START_SCREENS } from './quick-start-flow';
 
 export const ACCOUNT_AREAS = ['crew', 'marketplace', 'locations', 'companies', 'search', 'unassigned'] as const;
 export type AccountArea = typeof ACCOUNT_AREAS[number];
@@ -16,7 +17,12 @@ export function accountDirectoryRow(user: AdminAccountUser, profile: (AdminAccou
   if (ownsCompany || account.purposes.includes('company')) areas.add('companies');
   if (account.purposes.includes('search')) areas.add('search');
   if (!areas.size) areas.add('unassigned');
-  return { ...account, areas: ACCOUNT_AREAS.filter(area => areas.has(area)), profileVerified: profile?.verified === true };
+  // Only the saved screen label belongs in this index. Never return draft fields.
+  const progress = user.privateMetadata.cinegeniusOnboarding;
+  const draft = progress && typeof progress === 'object' && 'quickStart' in progress ? progress.quickStart : null;
+  const setupStep = account.needsSetup && draft && typeof draft === 'object' && 'step' in draft
+    ? QUICK_START_SCREENS.find(screen => screen === draft.step) ?? null : null;
+  return { ...account, areas: ACCOUNT_AREAS.filter(area => areas.has(area)), profileVerified: profile?.verified === true, setupStep };
 }
 export type DirectoryAccount = ReturnType<typeof accountDirectoryRow>;
 

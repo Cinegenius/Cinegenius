@@ -1,26 +1,31 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Plus, Trash2 } from "lucide-react";
 import PlaceField from "./PlaceField";
 import { MAX_EXTRA_LOCATIONS, swapPrimaryLocation, type LocationSettings } from "@/lib/profile-locations";
 
 /** Part of the parent's protected draft; never saves or publishes independently. */
-export default function ProfileLocationsEditor({ id, issue, value, onChange, primary, onPrimaryChange, company = false }: {
+export default function ProfileLocationsEditor({ id, issue, compactPrimaryLabel = false, value, onChange, primary, onPrimaryChange, company = false }: {
   value: LocationSettings; onChange: (value: LocationSettings) => void;
   primary: { location: string; selectedCityId: string };
   onPrimaryChange: (value: { location: string; selectedCityId: string }) => void;
-  company?: boolean; id?: string;
+  company?: boolean; id?: string; compactPrimaryLabel?: boolean;
   issue?: { index: number; country: boolean; message: string };
 }) {
   const t = useTranslations("ProfileLocations"), base = useId(), addButton = useRef<HTMLButtonElement>(null);
   const update = (index: number, patch: Partial<LocationSettings["additional"][number]>) => onChange({ ...value, additional: value.additional.map((item, i) => i === index ? { ...item, ...patch } : item) });
+  const [showPrimaryLabel, setShowPrimaryLabel] = useState(() => !!value.primary.label);
+  const primaryLabel = <label className="block text-sm text-text-secondary"><span className={compactPrimaryLabel ? "sr-only" : undefined}>{t("primaryLabel")}</span>
+      <input value={value.primary.label} maxLength={100} onChange={event => onChange({ ...value, primary: { ...value.primary, label: event.target.value } })} className="mt-1 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-3 text-text-primary" />
+    </label>;
   return <section className="min-w-0 space-y-4" aria-label={t("title")}>
     <p className="text-sm text-text-muted">{t(company ? "companyHint" : "personHint")}</p>
-    {company && <label className="block text-sm text-text-secondary">{t("primaryLabel")}
-      <input value={value.primary.label} maxLength={100} onChange={event => onChange({ ...value, primary: { ...value.primary, label: event.target.value } })} className="mt-1 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-3 text-text-primary" />
-    </label>}
+    {company && (compactPrimaryLabel ? <details open={showPrimaryLabel} onToggle={event => setShowPrimaryLabel(event.currentTarget.open)}>
+      <summary className="min-h-11 cursor-pointer py-3 text-sm text-text-secondary">{t("primaryLabel")}</summary>
+      {primaryLabel}
+    </details> : primaryLabel)}
     <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-primary">
       <input type="checkbox" checked={value.primary.mapVisible} onChange={event => onChange({ ...value, primary: { ...value.primary, mapVisible: event.target.checked } })} className="size-5 shrink-0 accent-gold" />{t("primaryMap")}
     </label>

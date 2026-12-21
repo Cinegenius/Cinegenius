@@ -6,11 +6,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { getTranslations as getResponseTranslations } from "next-intl/server";
 
 // GET /api/user-settings
-export async function GET() {
+export async function GET(request: NextRequest) {
   const tResponse = await getResponseTranslations();
   const authResult = await requireAuth();
   if (authResult instanceof NextResponse) return authResult;
   const { userId } = authResult;
+  const expectedAccount = request?.headers.get("X-Profile-Account");
+  if (expectedAccount && expectedAccount !== userId) {
+    return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 409, headers: { "Cache-Control": "private, no-store" } });
+  }
 
   const { data, error } = await db
     .from("user_settings")

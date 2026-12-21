@@ -2,11 +2,41 @@
 
 import { useClerk, useUser, useReverification } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
-import { KeyRound } from "lucide-react";
+import { Check, Copy, KeyRound } from "lucide-react";
 import { useRef, useState } from "react";
 import { browserAuthOptions, type SocialStrategy } from "@/lib/auth-options";
 
 const optionClass = "inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-bg-secondary px-4 py-2 text-sm font-semibold text-text-primary transition-colors hover:border-gold disabled:opacity-60";
+
+function InstagramBrowserHint({ entry, busy }: { entry: "/sign-in" | "/sign-up"; busy: boolean }) {
+  const t = useTranslations();
+  const [result, setResult] = useState<"copied" | "manual" | null>(null);
+  const browser = /Android/i.test(navigator.userAgent) ? "Chrome" : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "Safari" : null;
+  // Do not carry query parameters, provider state or a fragment into the clipboard.
+  const url = window.location.origin + entry;
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setResult("copied");
+    } catch {
+      setResult("manual");
+    }
+  }
+
+  return <aside className="mb-5 rounded-xl border border-border bg-bg-secondary px-4 pt-3 pb-1 text-sm">
+    <p className="font-semibold text-text-primary">{browser ? t("auth.instagramOpen", { browser }) : t("BrowserWorkspace.openInBrowser")}</p>
+    <p className="mt-1 text-text-secondary">{t(entry === "/sign-in" ? "auth.instagramLoginHint" : "auth.instagramHint")}</p>
+    <button type="button" disabled={busy} onClick={copy}
+      className="inline-flex min-h-11 min-w-11 items-center gap-2 text-gold hover:underline disabled:opacity-60">
+      {result === "copied" ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
+      <span aria-live="polite">{t(result === "copied" ? "Feedback.copied" : "Feedback.copy")}</span>
+    </button>
+    {result === "manual" && <textarea readOnly rows={2} dir="ltr" aria-label={t("Feedback.copy")} value={url}
+      onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()}
+      className="mb-2 w-full min-w-0 resize-none rounded-xl border border-border bg-bg-primary px-3 py-2 text-base break-all text-text-primary" />}
+  </aside>;
+}
 
 export function AuthOptions({ busy, onProvider, onPasskey }: {
   busy: boolean;
@@ -16,7 +46,13 @@ export function AuthOptions({ busy, onProvider, onPasskey }: {
   const clerk = useClerk();
   const t = useTranslations("auth");
   const { providers, passkey } = browserAuthOptions(clerk);
-  if (!providers.length && !(passkey && onPasskey)) return null;
+  if (!providers.length && !(passkey && onPasskey)) {
+    if (typeof window !== "undefined" && /\bInstagram\b/i.test(navigator.userAgent)) {
+      const entry = window.location.pathname.replace(/\/$/, "");
+      if (entry === "/sign-in" || entry === "/sign-up") return <InstagramBrowserHint key={entry} entry={entry} busy={busy} />;
+    }
+    return null;
+  }
   return <div className="mb-5 space-y-3">
     {providers.map(strategy => {
       const google = strategy === "oauth_google";

@@ -61,7 +61,7 @@ async function getClient(purpose: "page" | "news" | "setup" = "page") {
 }
 
 /** Only closed setup events; capture failures never affect registration/saving. */
-export async function captureSetup(event: SetupAnalyticsEvent, values: SetupAnalyticsContext & {error_code?: SetupAnalyticsError}, stillCurrent: () => boolean = () => true) {
+export async function captureSetup(event: SetupAnalyticsEvent, values: SetupAnalyticsContext & {error_code?: SetupAnalyticsError; error_field?: string}, stillCurrent: () => boolean = () => true) {
   try {
     if (typeof window === "undefined" || !token || readAnalyticsConsent() !== "accepted") return false;
     const path = window.location.pathname;

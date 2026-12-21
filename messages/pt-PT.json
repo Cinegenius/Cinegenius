@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Todas as contas por configurar ({count})",
+    "check": "Verificar inícios de sessão e registos",
+    "unconfirmed": "E-mail por confirmar",
+    "input": "Erros de preenchimento",
+    "technical": "Erros técnicos",
+    "other": "Outras recusas",
+    "unavailable": "Verificação indisponível. Tenta mais tarde.",
+    "scope": "Clerk · Últimas 24 horas até {time}. Contam-se as confirmações pendentes após o envio do código e as tentativas falhadas de início de sessão e registo. Uma pessoa pode fazer várias tentativas.",
+    "saved": "Último passo guardado · {step, select, name {Nome} goals {Escolha da área} location {Localização} details {Detalhes} intro {Apresentação} review {Resumo} other {Configuração}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Por categoria",
     "allCompanies": "Todas as empresas",
@@ -1034,6 +1045,9 @@
     "unknownError": "Erro desconhecido"
   },
   "auth": {
+    "instagramLoginHint": "Para usares o Google ou uma chave de acesso, toca em ⋯ no Instagram e escolhe o navegador externo. Podes continuar aqui com o teu e-mail e palavra-passe.",
+    "instagramOpen": "Abrir no {browser}",
+    "instagramHint": "Para usares o Google, toca em ⋯ no Instagram e escolhe o navegador externo. Podes continuar aqui com o teu e-mail e palavra-passe.",
     "continueWith": "Continuar com {provider}",
     "usePasskey": "Entrar com uma chave de acesso",
     "addPasskey": "Adicionar chave de acesso",
@@ -1152,6 +1166,8 @@
     "inProgress": "Parcialmente traduzido"
   },
   "setup": {
+    "toReview": "Ir diretamente para o resumo",
+    "finishLater": "Concluir mais tarde",
     "copy0": "Remover foto",
     "copy1": "JPG, PNG, WEBP ou HEIC · opcional",
     "copy2": "A carregar…",

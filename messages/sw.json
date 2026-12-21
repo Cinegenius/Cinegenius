@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Akaunti zote ambazo hazijakamilisha usanidi ({count})",
+    "check": "Kagua kuingia na kujisajili",
+    "unconfirmed": "Barua pepe inasubiri uthibitisho",
+    "input": "Makosa ya kuingiza data",
+    "technical": "Hitilafu za kiufundi",
+    "other": "Sababu nyingine za kukataliwa",
+    "unavailable": "Ukaguzi haupatikani. Jaribu tena baadaye.",
+    "scope": "Clerk · Saa 24 zilizopita hadi {time}. Idadi inajumuisha uthibitisho unaosubiri baada ya msimbo kutumwa na majaribio yaliyoshindwa ya kuingia na kujisajili. Mtu mmoja anaweza kujaribu mara kadhaa.",
+    "saved": "Hatua iliyohifadhiwa mwisho · {step, select, name {Jina} goals {Uchaguzi wa eneo} location {Mahali} details {Maelezo} intro {Utangulizi} review {Muhtasari} other {Usanidi}}"
+  },
   "LegalAuditOriginal": {
     "scope": "Diese Allgemeinen Geschäftsbedingungen (nachfolgend „AGB“) gelten für die Nutzung der Online-Plattform CineGenius unter der Domain cinegenius.co, betrieben von Markus Müller & Mathias Schmidt, Plinganserstr. 19, 81369 München (nachfolgend „Betreiber“). Vor dem Erstellen deines Kontos kannst du diese AGB über den Hinweis im Registrierungsformular aufrufen. Mit dem Erstellen des Kontos stimmst du den dort verlinkten AGB zu. Der bloße Besuch der Website gilt nicht als Zustimmung. Abweichende Bedingungen der Nutzer gelten nicht, es sei denn, der Betreiber stimmt ihrer Geltung ausdrücklich schriftlich zu.",
     "termsDate": "Stand: 25. November 2026",
@@ -1034,6 +1045,9 @@
     "unknownError": "Hitilafu isiyojulikana"
   },
   "auth": {
+    "instagramLoginHint": "Ili kutumia Google au ufunguo wa siri, gusa ⋯ kwenye Instagram kisha uchague kivinjari cha nje. Unaweza kutumia barua pepe na nenosiri hapa.",
+    "instagramOpen": "Fungua katika {browser}",
+    "instagramHint": "Ili kutumia Google, gusa ⋯ kwenye Instagram kisha uchague kivinjari cha nje. Unaweza kutumia barua pepe na nenosiri hapa.",
     "continueWith": "Endelea na {provider}",
     "usePasskey": "Ingia kwa ufunguo wa siri",
     "addPasskey": "Ongeza ufunguo wa siri",
@@ -1152,6 +1166,8 @@
     "inProgress": "Imetafsiriwa sehemu"
   },
   "setup": {
+    "toReview": "Nenda moja kwa moja kwenye muhtasari",
+    "finishLater": "Kamilisha baadaye",
     "copy0": "Ondoa picha",
     "copy1": "JPG, PNG, WEBP au HEIC · hiari",
     "copy2": "Inapakia…",

@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Összes befejezetlen fiókbeállítás ({count})",
+    "check": "Bejelentkezések és regisztrációk ellenőrzése",
+    "unconfirmed": "Függőben lévő e-mail-megerősítés",
+    "input": "Adatbeviteli hibák",
+    "technical": "Technikai hibák",
+    "other": "Egyéb elutasítások",
+    "unavailable": "Az ellenőrzés nem érhető el. Próbáld újra később.",
+    "scope": "Clerk · A(z) {time} időpontot megelőző 24 óra. A kódküldés után függőben lévő megerősítéseket és a sikertelen bejelentkezési és regisztrációs próbálkozásokat számoljuk. Egy személy többször is próbálkozhat.",
+    "saved": "Utoljára mentett lépés · {step, select, name {Név} goals {Terület kiválasztása} location {Hely} details {Adatok} intro {Bemutatkozás} review {Összegzés} other {Beállítás}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Kategóriák szerint",
     "allCompanies": "Összes cég",
@@ -1012,6 +1023,9 @@
     "unknownError": "Ismeretlen hiba"
   },
   "auth": {
+    "instagramLoginHint": "A Google vagy egy hozzáférési kulcs használatához koppints az Instagramon a ⋯ ikonra, és válaszd a külső böngészőt. E-mail-címmel és jelszóval itt is folytathatod.",
+    "instagramOpen": "Megnyitás a {browser} böngészőben",
+    "instagramHint": "A Google használatához koppints az Instagramon a ⋯ ikonra, és válaszd a külső böngészőt. E-mail-címmel és jelszóval itt is folytathatod.",
     "continueWith": "Folytatás ezzel: {provider}",
     "usePasskey": "Belépés hozzáférési kulccsal",
     "addPasskey": "Hozzáférési kulcs hozzáadása",
@@ -1130,6 +1144,8 @@
     "inProgress": "Részben lefordítva"
   },
   "setup": {
+    "toReview": "Ugrás az összegzéshez",
+    "finishLater": "Befejezés később",
     "copy0": "Fotó eltávolítása",
     "copy1": "JPG, PNG, WEBP vagy HEIC · nem kötelező",
     "copy2": "Feltöltés…",

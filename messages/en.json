@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "All accounts awaiting setup ({count})",
+    "check": "Check sign-ins and registrations",
+    "unconfirmed": "Email verification pending",
+    "input": "Input errors",
+    "technical": "Technical errors",
+    "other": "Other rejections",
+    "unavailable": "Check unavailable. Please try again later.",
+    "scope": "Clerk · Last 24 hours ending {time}. Counts include pending email verifications after a code was sent and failed sign-in and sign-up attempts. One person may try several times.",
+    "saved": "Last saved step · {step, select, name {Name} goals {Area selection} location {Location} details {Details} intro {Introduction} review {Review} other {Setup}}"
+  },
   "CompanyDirectory": {
     "byCategory": "By category",
     "allCompanies": "All companies",
@@ -1012,6 +1023,9 @@
     "unknownError": "Unknown error"
   },
   "auth": {
+    "instagramLoginHint": "To use Google or a passkey, tap ⋯ in Instagram and choose the external browser. You can use email and password here.",
+    "instagramOpen": "Open in {browser}",
+    "instagramHint": "To use Google, tap ⋯ in Instagram and choose the external browser. You can use email and password here.",
     "continueWith": "Continue with {provider}",
     "usePasskey": "Sign in with a passkey",
     "addPasskey": "Add a passkey",
@@ -1130,6 +1144,8 @@
     "inProgress": "Partially translated"
   },
   "setup": {
+    "toReview": "Go straight to review",
+    "finishLater": "Finish later",
     "copy0": "Remove photo",
     "copy1": "JPG, PNG, WEBP or HEIC · optional",
     "copy2": "Uploading…",

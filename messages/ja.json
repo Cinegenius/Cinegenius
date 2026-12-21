@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "設定が完了していないすべてのアカウント（{count}）",
+    "check": "ログインと新規登録を確認",
+    "unconfirmed": "メール認証待ち",
+    "input": "入力エラー",
+    "technical": "システムエラー",
+    "other": "その他の拒否",
+    "unavailable": "現在確認できません。後でもう一度お試しください。",
+    "scope": "Clerk · {time} までの24時間。コード送信後のメール認証待ちと、ログインおよび新規登録の失敗を集計しています。同じ人が複数回試す場合があります。",
+    "saved": "最後に保存したステップ · {step, select, name {名前} goals {分野の選択} location {所在地} details {詳細} intro {自己紹介} review {最終確認} other {設定}}"
+  },
   "CompanyDirectory": {
     "byCategory": "カテゴリー別",
     "allCompanies": "すべての会社",
@@ -1034,6 +1045,9 @@
     "unknownError": "不明なエラー"
   },
   "auth": {
+    "instagramLoginHint": "Google またはパスキーを使うには、Instagram で ⋯ をタップし、外部ブラウザを選択してください。メールアドレスとパスワードならこのまま進めます。",
+    "instagramOpen": "{browser} で開く",
+    "instagramHint": "Google を使うには、Instagram で ⋯ をタップし、外部ブラウザを選択してください。メールアドレスとパスワードならこのまま進めます。",
     "continueWith": "{provider} で続ける",
     "usePasskey": "パスキーでログイン",
     "addPasskey": "パスキーを追加",
@@ -1152,6 +1166,8 @@
     "inProgress": "部分的に翻訳済み"
   },
   "setup": {
+    "toReview": "確認画面へ進む",
+    "finishLater": "後で完了する",
     "copy0": "写真を削除",
     "copy1": "JPG、PNG、WEBP、HEIC · 任意",
     "copy2": "アップロード中…",

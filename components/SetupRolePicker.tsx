@@ -9,7 +9,8 @@ import { findQuickStartRoles, getQuickStartDepartments, type QuickStartRoleSelec
 const crewDepartments = getQuickStartDepartments();
 const pageSize = 12;
 
-export default function SetupRolePicker({ intent, value, onToggle, roleLabel, departmentLabel, searchLabels, learningDepartmentIds, onLearningDepartmentToggle }: {
+export default function SetupRolePicker({ invalidDescription, intent, value, onToggle, roleLabel, departmentLabel, searchLabels, learningDepartmentIds, onLearningDepartmentToggle }: {
+  invalidDescription?: string;
   intent: "crew" | "talent";
   value: readonly QuickStartRoleSelection[];
   onToggle: (role: QuickStartRoleSelection) => void;
@@ -40,7 +41,7 @@ export default function SetupRolePicker({ intent, value, onToggle, roleLabel, de
       <label htmlFor={`quick-start-${intent}-role-search`} className="mb-2 block text-sm font-semibold">{t("search")}</label>
       <div className="flex items-center gap-2 rounded-xl border border-border bg-bg-primary px-3 focus-within:border-gold">
         <Search size={18} aria-hidden="true" className="shrink-0 text-text-muted" />
-        <input type="search" id={`quick-start-${intent}-role-search`} autoComplete="off" value={query} onChange={event => { setQuery(event.target.value); setVisibleCount(pageSize); }} placeholder={intent === "talent" ? ui("Ui.text_9d08ff6f542a8c") : t("placeholder")} className="min-h-11 w-full min-w-0 bg-transparent py-2 text-base outline-none" />
+        <input type="search" aria-invalid={invalidDescription ? true : undefined} aria-describedby={invalidDescription} id={`quick-start-${intent}-role-search`} autoComplete="off" value={query} onChange={event => { setQuery(event.target.value); setVisibleCount(pageSize); }} placeholder={intent === "talent" ? ui("Ui.text_9d08ff6f542a8c") : t("placeholder")} className="min-h-11 w-full min-w-0 bg-transparent py-2 text-base outline-none" />
       </div>
     </div>
     {intent === "crew" && <div>

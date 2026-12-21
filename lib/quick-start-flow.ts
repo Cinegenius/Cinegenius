@@ -428,31 +428,36 @@ function invalidCompanyLocation(settings?: LocationSettings) {
 export type QuickStartValidation = { field: string; message: string };
 export type ValidationTranslator = (key: string, values?: Record<string, string | number>) => string;
 
-export function validateQuickStartIntentDetails(draft: QuickStartDraft, intent: QuickStartIntent, translate?: ValidationTranslator): QuickStartValidation | null {
-  if (intent === "search") return null;
+export function quickStartDetailIssues(draft: QuickStartDraft, intent: QuickStartIntent, translate?: ValidationTranslator): QuickStartValidation[] {
+  const issues: QuickStartValidation[] = [];
+  if (intent === "search") return issues;
   const section = draft.sections[intent];
   if (intent === "crew") {
-    if (!section?.departmentIds.length && isLearningStage(draft.careerStage)) return { field: "crew-departments", message: (translate ? translate("setup.departmentRequired") : "Wähle mindestens ein Gewerk aus.") };
-    if (!section?.roles.length && !isLearningStage(draft.careerStage)) return { field: "crew-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
+    if (!section?.departmentIds.length && isLearningStage(draft.careerStage)) issues.push({ field: "crew-departments", message: (translate ? translate("setup.departmentRequired") : "Wähle mindestens ein Gewerk aus.") });
+    if (!section?.roles.length && !isLearningStage(draft.careerStage)) issues.push({ field: "crew-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") });
   }
-  if (intent === "talent" && !section?.roles.length) return { field: "talent-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") };
+  if (intent === "talent" && !section?.roles.length) issues.push({ field: "talent-roles", message: (translate ? translate("setup.roleRequired") : "Wähle mindestens eine passende Tätigkeit aus.") });
   if (intent === "location" || intent === "equipment") {
-    if (section?.offerLater === true) return null;
+    if (section?.offerLater === true) return issues;
     const choices = QUICK_START_CATEGORIES[intent];
     if (!choices.some((item) => item.value === section?.category)) {
-      return { field: `${intent}-category`, message: intent === "location" ? (translate ? translate("setup.locationKindRequired") : "Wähle eine passende Art der Location aus.") : (translate ? translate("setup.listingKindRequired") : "Wähle eine passende Angebotskategorie aus.") };
+      issues.push({ field: `${intent}-category`, message: intent === "location" ? (translate ? translate("setup.locationKindRequired") : "Wähle eine passende Art der Location aus.") : (translate ? translate("setup.listingKindRequired") : "Wähle eine passende Angebotskategorie aus.") });
     }
-    if (!section?.title.trim()) return { field: `${intent}-title`, message: (translate ? translate("setup.listingNameRequired") : "Bitte gib deinem Angebot einen kurzen Namen.") };
-    if (!hasPlaceCity(section.city)) return { field: `${intent}-city`, message: (translate ? translate("setup.listingPlaceRequired") : "Bitte gib den Standort des Angebots an.") };
+    if (!section?.title.trim()) issues.push({ field: `${intent}-title`, message: (translate ? translate("setup.listingNameRequired") : "Bitte gib deinem Angebot einen kurzen Namen.") });
+    if (!hasPlaceCity(section?.city ?? "")) issues.push({ field: `${intent}-city`, message: (translate ? translate("setup.listingPlaceRequired") : "Bitte gib den Standort des Angebots an.") });
   }
   if (intent === "company") {
-    if (!section?.title.trim()) return { field: "company-title", message: (translate ? translate("setup.companyNameRequired") : "Bitte gib den Namen deiner Firma ein.") };
-    if (!hasPlaceCity(section.city)) return { field: "company-city", message: (translate ? translate("setup.companyPlaceRequired") : "Bitte gib den Firmenstandort an.") };
-    const invalidLocation = invalidCompanyLocation(section.locationSettings);
-    if (invalidLocation) return { field: invalidLocation, message: translate ? translate("ProfileLocations.invalid") : "Bitte prüfe die zusätzlichen Orte." };
-    if (!section.categoryIds.length) return { field: "company-categories", message: (translate ? translate("setup.companyCategoryRequired") : "Wähle mindestens eine passende Firmenkategorie aus.") };
+    if (!section?.title.trim()) issues.push({ field: "company-title", message: (translate ? translate("setup.companyNameRequired") : "Bitte gib den Namen deiner Firma ein.") });
+    if (!hasPlaceCity(section?.city ?? "")) issues.push({ field: "company-city", message: (translate ? translate("setup.companyPlaceRequired") : "Bitte gib den Firmenstandort an.") });
+    const invalidLocation = invalidCompanyLocation(section?.locationSettings);
+    if (invalidLocation) issues.push({ field: invalidLocation, message: translate ? translate("ProfileLocations.invalid") : "Bitte prüfe die zusätzlichen Orte." });
+    if (!section?.categoryIds.length) issues.push({ field: "company-categories", message: (translate ? translate("setup.companyCategoryRequired") : "Wähle mindestens eine passende Firmenkategorie aus.") });
   }
-  return null;
+  return issues;
+}
+
+export function validateQuickStartIntentDetails(draft: QuickStartDraft, intent: QuickStartIntent, translate?: ValidationTranslator): QuickStartValidation | null {
+  return quickStartDetailIssues(draft, intent, translate)[0] ?? null;
 }
 
 export function validateQuickStartScreen(draft: QuickStartDraft, screen: QuickStartScreen, activeIntent?: QuickStartIntent | null, translate?: ValidationTranslator): QuickStartValidation | null {

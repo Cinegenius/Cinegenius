@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Alla konton med pågående konfiguration ({count})",
+    "check": "Kontrollera inloggningar och registreringar",
+    "unconfirmed": "Väntar på e-postbekräftelse",
+    "input": "Inmatningsfel",
+    "technical": "Tekniska fel",
+    "other": "Övriga avslag",
+    "unavailable": "Kontrollen är inte tillgänglig. Försök igen senare.",
+    "scope": "Clerk · Senaste 24 timmarna fram till {time}. Här räknas väntande bekräftelser efter att en kod skickats och misslyckade inloggnings- och registreringsförsök. En person kan göra flera försök.",
+    "saved": "Senast sparade steg · {step, select, name {Namn} goals {Val av område} location {Plats} details {Detaljer} intro {Presentation} review {Översikt} other {Inställningar}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Efter kategori",
     "allCompanies": "Alla företag",
@@ -1012,6 +1023,9 @@
     "unknownError": "Okänt fel"
   },
   "auth": {
+    "instagramLoginHint": "För att använda Google eller en nyckel trycker du på ⋯ i Instagram och väljer en extern webbläsare. Du kan fortsätta här med e-post och lösenord.",
+    "instagramOpen": "Öppna i {browser}",
+    "instagramHint": "För att använda Google trycker du på ⋯ i Instagram och väljer en extern webbläsare. Du kan fortsätta här med e-post och lösenord.",
     "continueWith": "Fortsätt med {provider}",
     "usePasskey": "Logga in med en nyckel",
     "addPasskey": "Lägg till en inloggningsnyckel",
@@ -1130,6 +1144,8 @@
     "inProgress": "Delvis översatt"
   },
   "setup": {
+    "toReview": "Gå direkt till översikten",
+    "finishLater": "Slutför senare",
     "copy0": "Ta bort foto",
     "copy1": "JPG, PNG, WEBP eller HEIC · valfritt",
     "copy2": "Laddar upp …",

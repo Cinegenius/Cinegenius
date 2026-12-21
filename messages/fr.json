@@ -1,4 +1,15 @@
 {
+  "AdminRegistration": {
+    "open": "Tous les comptes à configurer ({count})",
+    "check": "Vérifier les connexions et inscriptions",
+    "unconfirmed": "E-mail à confirmer",
+    "input": "Erreurs de saisie",
+    "technical": "Erreurs techniques",
+    "other": "Autres refus",
+    "unavailable": "Vérification indisponible. Réessaie plus tard.",
+    "scope": "Clerk · Dernières 24 heures jusqu’au {time}. Le décompte inclut les confirmations en attente après envoi du code et les échecs de connexion et d’inscription. Une personne peut faire plusieurs tentatives.",
+    "saved": "Dernière étape enregistrée · {step, select, name {Nom} goals {Choix du domaine} location {Lieu} details {Détails} intro {Présentation} review {Récapitulatif} other {Configuration}}"
+  },
   "CompanyDirectory": {
     "byCategory": "Par catégorie",
     "allCompanies": "Toutes les entreprises",
@@ -1034,6 +1045,9 @@
     "photosSaved": "{count} {count, plural, one {photo} other {photos}} enregistrée{count, plural, one {} other {s}}"
   },
   "auth": {
+    "instagramLoginHint": "Pour utiliser Google ou une clé d’accès, touche ⋯ dans Instagram et choisis le navigateur externe. Tu peux utiliser ton adresse e-mail et ton mot de passe ici.",
+    "instagramOpen": "Ouvrir dans {browser}",
+    "instagramHint": "Pour utiliser Google, touche ⋯ dans Instagram et choisis le navigateur externe. Tu peux utiliser ton adresse e-mail et ton mot de passe ici.",
     "continueWith": "Continuer avec {provider}",
     "usePasskey": "Utiliser une clé d’accès",
     "addPasskey": "Ajouter une clé d’accès",
@@ -1152,6 +1166,8 @@
     "inProgress": "Partiellement traduit"
   },
   "setup": {
+    "toReview": "Aller directement au récapitulatif",
+    "finishLater": "Terminer plus tard",
     "copy0": "Supprimer la photo",
     "copy1": "JPG, PNG, WEBP ou HEIC · optionnel",
     "copy2": "Téléversement…",
