@@ -1,6 +1,6 @@
 # Kontolöschung und Admin-Übersicht · 21. Dezember 2026
 
-Vorbereitete Websiteänderung auf Basis von `9254f654`. Keine Veröffentlichung, Änderung der Betriebsregeln oder nachträgliche Erweiterung vorhandener Löschanfragen. Die gemeinsam verwendete Kontoseite und der Admin-Bereich benötigen keinen neuen nativen Einstieg.
+Veröffentlichte Websiteänderung auf Basis von `9254f654` mit Dokumentationsstand `07552f85`. Keine Änderung der Betriebsregeln oder nachträgliche Erweiterung vorhandener Löschanfragen. Die gemeinsam verwendete Kontoseite und der Admin-Bereich benötigen keinen neuen nativen Einstieg.
 
 ## Auswahl im Konto
 
@@ -18,7 +18,7 @@ Unter `/admin/privacy-requests` stehen Prüffälle zuerst. Die Filter zählen al
 
 ## Betrieb und Prüfgrenzen
 
-Vor einem separaten Liveauftrag zuerst die beiden neuen, nur für die Serverrolle ausführbaren Datenbankfunktionen prüfen. Bei Freigabe die Migrationen `20261221080000_account_owned_content.sql` und `20261221080100_account_review_queue.sql` vor der Website anwenden. Die bisherigen Funktionskörper, Prüfwerte, Fristen und Zeitpläne bleiben unverändert. Bei einer Rücknahme zuerst die frühere Website herstellen. Bereits ausgeführte Löschungen sind endgültig.
+Auf ausdrücklichen Liveauftrag wurden die Migrationen `20261221080000_account_owned_content.sql` und `20261221080100_account_review_queue.sql` vor der Website angewendet. Die bisherigen Funktionskörper, Prüfwerte, Fristen und Zeitpläne bleiben unverändert. Bei einer Rücknahme zuerst die frühere Website herstellen. Bereits ausgeführte Löschungen sind endgültig.
 
 Die Datenbanktests verwenden isolierte PGlite-Daten mit den bestehenden Löschfunktionen und synthetischen Ergänzungen. Im ersten Medientest fehlte die Spalte für die bewertende Person in der Testtabelle. Nach Anpassung der Testdaten liefen die Dateientfernung und die aktive Benachrichtigung durch. Der erste Gesamtlauf enthielt drei fehlende Dateiverweise für den Test der Dienstleistungsdaten. Der Nachlauf mit den vorgesehenen Pfaden für `CG_WORKING_SQL` und `CG_ACTIVE_SQL` ist getrennt belegt.
 
@@ -27,3 +27,12 @@ Browserprüfung mit Playwright und Chromium, da das Browser-Plugin nicht verfüg
 ## Ergebnis
 
 Die parallele Dokumentation zum App-Start aus `07552f85` ist erhalten. 80 gezielte Tests im letzten Durchlauf bestanden, einschließlich der drei Dienstleistungsfälle. Der breitere Vorlauf mit 228 von 231 erfolgreichen Tests überschneidet sich damit. ESLint für die geänderten Produktquellen, gemeinsame Designprüfung und 19 Sprachkataloge mit 14.235 Schlüsseln bestanden. Lokaler vollständiger Next-Build mit TypeScript und 213 erzeugten statischen Seiten beendet mit Exit 0. Beim Vorberechnen von Startseite und Projektübersicht fehlten lokale Datenbankvariablen. Die geschützten Löschseiten und Schnittstellen sind dynamisch. Der Build ist keine Bestätigung einer echten angemeldeten Sitzung.
+
+
+## Liveprüfung
+
+Der freigegebene Produktstand `4054381e` ist über `dpl_BKg71x81RygDnDsVaDo2fb236ztb` veröffentlicht. Die beiden Funktionen wurden in der verknüpften Datenbank zunächst in einer zurückgerollten Transaktion geprüft, anschließend gemeinsam eingerichtet und unabhängig nachgelesen. Die Funktionskörper entsprechen den geprüften Dateien. Direkte Aufrufe durch Gäste und angemeldete Standardrollen sind gesperrt. Der bestehende Prüfwert für die Kontolöschung blieb unverändert. Die Vorschau für eine zufällige synthetische Kennung und die zusammengefasste Admin-Abfrage wurden ohne neue Löschanfrage geprüft.
+
+Nach Erneuerung der bestehenden CLI-Sitzung war der erste abgelehnte Anbieterabruf behoben. Der geschützte Produktionsbefehl lief in 157,368 Sekunden mit Exit 0. Der Anbieter bestätigte denselben Commit für alle vier Domainzuordnungen. Alle 4.268 Eingaben und die Metadaten der 44 Umgebungsvariablen blieben unverändert. Der Releaseprozess hat den Vergleich direkt durchgeführt. Den nachträglich für den Abschlussbericht benötigten zweiten Dateiabzug haben wir separat erstellt und erneut abgeglichen.
+
+Zwölf lesende HTTP-Prüfungen auf beiden .co-Einstiegen und vier Chromium-Gastabläufe bei 390 und 1280 Pixeln bestanden. Die geschützten Bereiche führten zur sichtbaren Anmeldung mit korrektem Rückweg. Kontodaten und Admin-Übersicht blieben Gästen verwehrt. Die neuen deutschen Texte für Konto und Admin wurden in den ausgelieferten Sprachdaten nachgewiesen. Die lokal erzeugten Dateinamen zweier JavaScript-Pakete waren online nicht gültig. Daraus ergibt sich kein Vergleich der kompilierten Pakete. Die .de-Domains wurden nur anhand der Anbieterzuordnung geprüft. Die angemeldeten Dialoge wurden mit synthetischen Daten lokal geprüft. Keine reale Löschanfrage, kein Mailversand im Test und keine Geräteabnahme. Beleg unter `/srv/cinegenius/handoffs/20261221-account-owned-content/production/receipt.safe.json`.
