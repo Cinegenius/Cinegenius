@@ -111,10 +111,12 @@ export async function runAccountErasure(id?: string) {
     if(claim.state==='waiting') {
       const notice=await rpc('notice',{activeNoticeVersion:2});
       if(notice?.review)return review(notice.review);
-      if(notice?.ready!==true)throw new ErasureError();
-      await sendErasureNotice(claim.id,notice);
+      if(notice?.ready!==true || (notice.kind!=='active' && notice.kind!=='complete'))throw new ErasureError();
+      if(notice.kind==='active')await sendErasureNotice(claim.id,notice);
+      // The existing RPC also owns the retention-gated transition to completed.
+      // For 'complete' it records only completion and clears the recipient.
       const result=await rpc('notice_sent',{kind:notice.kind,activeNoticeVersion:2});
-      if(!['waiting','completed'].includes(result?.state))throw new ErasureError();
+      if(result?.state!==(notice.kind==='active'?'waiting':'completed'))throw new ErasureError();
       return {status:result.state};
     }
     // The durable request atomically hides/binds Shots. Their existing worker

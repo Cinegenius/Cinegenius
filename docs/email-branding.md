@@ -73,3 +73,11 @@ Offizielle Referenzen: [Clerk E-Mail-Vorlagen](https://clerk.com/docs/guides/cus
 und [Clerk OpenAPI 2026-08-20](https://github.com/clerk/openapi-specs/blob/main/bapi/2026-08-20.yml).
 Die vorhandenen Template-Endpunkte sind dort als veraltet gekennzeichnet, aber noch
 dokumentiert; bei zukünftigen Änderungen deren Verfügbarkeit erneut prüfen.
+
+## Kontolöschung
+
+Stand 21. Dezember 2026, lokal vorbereitet. Der Server sendet nach der aktiven Löschung eine Bestätigung von hello@cinegenius.co an die vor der Löschung verifizierte Adresse. Die HTML- und Textfassung enthalten dieselbe freiwillige Feedbackfrage und Vorgangsnummer. Die im Vorgang gespeicherte Sprache hat Vorrang. Bei fehlender oder unbekannter Sprache greift Englisch. Interne Hinweise bei Prüffällen bleiben separat.
+
+Nur die Stufe `active` ruft den Mailversand auf. Wiederholungen nutzen den bisherigen Versandschlüssel. Die vorhandene Datenbankaktion `notice_sent` mit `kind: complete` schließt nach den weiterhin erforderlichen Prüfungen und Fristen den Vorgang ab, löscht die Empfängeradresse und protokolliert `completed`. Sie protokolliert keinen zweiten Versand. Das gilt auch für bereits bestätigte Anfragen. Die bisherigen Mailtexte kündigten eine zweite Nachricht an. Eine Freigabe von Fristen oder eine Änderung an offenen Fällen erfolgt mit dieser Änderung nicht.
+
+102 automatisierte Fälle und 22 Designprüfungen bestanden. Die 19 Kataloge enthalten je 14.239 Schlüssel. Die tatsächlich erzeugten HTML-Mails wurden mit einer Beispielnummer in Chromium bei 320, 390 und 650 Pixeln auf Überbreite und Sprachrichtung geprüft. Deutsches und englisches Beispiel zusätzlich angesehen. Der erste Wiederholungstest zählte einen simulierten Versandfehler als zweite Zustellung. Der korrigierte Test prüft, dass der interne Abschluss keinen zusätzlichen Versandversuch auslöst. Keine echte Mail, kein Test in externen Mail-Apps und keine Liveänderung.
