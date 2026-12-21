@@ -8,9 +8,9 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
-## Eine Bestätigung pro Kontolöschung · 21. Dezember 2026 · lokal vorbereitet
+## Eine Bestätigung pro Kontolöschung · 21. Dezember 2026 · veröffentlicht
 
-Nach der aktiven Löschung geht eine Bestätigung im CineGenius-Design an die verifizierte Adresse. Sie enthält eine freiwillige Feedbackfrage und die Vorgangsnummer. Der spätere Abschluss bleibt intern. Im Adminbereich heißt der Abschnitt „Fristen und interne Abschlussprüfung“. Die Mail verwendet die gespeicherte Sprache oder Englisch. [Ablauf und Prüfstand](email-branding.md#kontolöschung). Kein Livegang und kein Versand an Mitglieder.
+Nach der aktiven Löschung geht eine Bestätigung im CineGenius-Design an die verifizierte Adresse. Sie enthält eine freiwillige Feedbackfrage und die Vorgangsnummer. Der spätere Abschluss bleibt intern. Im Adminbereich heißt der Abschnitt „Fristen und interne Abschlussprüfung“. Die Mail verwendet die gespeicherte Sprache oder Englisch. Webstand `35986f86` veröffentlicht. [Ablauf und Liveprüfung](email-branding.md#kontolöschung). Kein Versand an Mitglieder im Test.
 
 ## Freiwillige Mitlöschung und Admin-Übersicht · 21. Dezember 2026 · veröffentlicht
 

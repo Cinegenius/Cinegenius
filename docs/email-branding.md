@@ -76,8 +76,17 @@ dokumentiert; bei zukünftigen Änderungen deren Verfügbarkeit erneut prüfen.
 
 ## Kontolöschung
 
-Stand 21. Dezember 2026, lokal vorbereitet. Der Server sendet nach der aktiven Löschung eine Bestätigung von hello@cinegenius.co an die vor der Löschung verifizierte Adresse. Die HTML- und Textfassung enthalten dieselbe freiwillige Feedbackfrage und Vorgangsnummer. Die im Vorgang gespeicherte Sprache hat Vorrang. Bei fehlender oder unbekannter Sprache greift Englisch. Interne Hinweise bei Prüffällen bleiben separat.
+Stand 21. Dezember 2026, veröffentlicht. Der Server sendet nach der aktiven Löschung eine Bestätigung von hello@cinegenius.co an die vor der Löschung verifizierte Adresse. Die HTML- und Textfassung enthalten dieselbe freiwillige Feedbackfrage und Vorgangsnummer. Die im Vorgang gespeicherte Sprache hat Vorrang. Bei fehlender oder unbekannter Sprache greift Englisch. Interne Hinweise bei Prüffällen bleiben separat.
 
 Nur die Stufe `active` ruft den Mailversand auf. Wiederholungen nutzen den bisherigen Versandschlüssel. Die vorhandene Datenbankaktion `notice_sent` mit `kind: complete` schließt nach den weiterhin erforderlichen Prüfungen und Fristen den Vorgang ab, löscht die Empfängeradresse und protokolliert `completed`. Sie protokolliert keinen zweiten Versand. Das gilt auch für bereits bestätigte Anfragen. Die bisherigen Mailtexte kündigten eine zweite Nachricht an. Eine Freigabe von Fristen oder eine Änderung an offenen Fällen erfolgt mit dieser Änderung nicht.
 
-102 automatisierte Fälle und 22 Designprüfungen bestanden. Die 19 Kataloge enthalten je 14.239 Schlüssel. Die tatsächlich erzeugten HTML-Mails wurden mit einer Beispielnummer in Chromium bei 320, 390 und 650 Pixeln auf Überbreite und Sprachrichtung geprüft. Deutsches und englisches Beispiel zusätzlich angesehen. Der erste Wiederholungstest zählte einen simulierten Versandfehler als zweite Zustellung. Der korrigierte Test prüft, dass der interne Abschluss keinen zusätzlichen Versandversuch auslöst. Keine echte Mail, kein Test in externen Mail-Apps und keine Liveänderung.
+102 automatisierte Fälle und 22 Designprüfungen bestanden. Die 19 Kataloge enthalten je 14.239 Schlüssel. Die tatsächlich erzeugten HTML-Mails wurden mit einer Beispielnummer in Chromium bei 320, 390 und 650 Pixeln auf Überbreite und Sprachrichtung geprüft. Deutsches und englisches Beispiel zusätzlich angesehen. Der erste Wiederholungstest zählte einen simulierten Versandfehler als zweite Zustellung. Der korrigierte Test prüft, dass der interne Abschluss keinen zusätzlichen Versandversuch auslöst. Keine echte Testmail und kein Test in externen Mail-Apps.
+
+
+### Liveprüfung am 21. Dezember 2026
+
+Der Auftrag von Markus wurde mit `35986f86` über `dpl_2xmSF7KabKGH5RKrXHd4QnqMudzo` veröffentlicht. Regulärer Produktionsaufruf erfolgreich in 146,539 Sekunden. Alle 4.268 Dateien und die Metadaten der 44 Umgebungseinträge blieben unverändert. Vier Domainzuordnungen geprüft, die .de-Domains ausschließlich beim Anbieter. Keine Migration und keine Änderung der Abschlussregeln.
+
+Zwölf HTTP-Fälle und vier Chromium-Gastabläufe für geschützte Seiten und Anmelderückwege bestanden. Neue Betreffe, Feedbackfragen und interne Überschriften in den ausgelieferten Katalogen de, en, ar, sw und nl-BE nachgewiesen. Keine echte Löschung oder manuell gestartete Verarbeitung. Das Versandverhalten wurde mit Testdaten geprüft.
+
+Der vollständige lokale Bau war erfolgreich mit Hinweisen zum fehlenden lokalen Datenbankzugang. Der erfolgreiche Anbieterbau enthielt den aus der Vorversion bekannten Hinweis zu fehlenden Empfehlungen beim Vorberechnen. Bei 390 Pixeln zeigten Startseite und Projektübersicht vor und nach der Veröffentlichung jeweils 33 bzw. 122 passende sichtbare Links ohne Seitenfehler oder horizontales Überlaufen. Beleg unter `/srv/cinegenius/handoffs/20261221-single-erasure-mail/production/receipt.safe.json`.

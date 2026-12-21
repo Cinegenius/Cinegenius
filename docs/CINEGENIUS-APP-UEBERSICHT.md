@@ -8,9 +8,9 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
-## Eine Bestätigung pro Kontolöschung · 21. Dezember 2026 · lokal vorbereitet
+## Eine Bestätigung pro Kontolöschung · 21. Dezember 2026 · veröffentlicht
 
-Der gemeinsame Server verschickt für Löschungen aus der App und der Website dieselbe einmalige Bestätigung. Keine native Änderung. Die interne Abschlussprüfung bleibt bestehen. Die Mail verwendet die gespeicherte Sprache oder Englisch. [Ablauf und Prüfstand](email-branding.md#kontolöschung). Kein Livegang und kein Versand an Mitglieder.
+Der gemeinsame Server verschickt für Löschungen aus der App und der Website dieselbe einmalige Bestätigung. Keine native Änderung. Die interne Abschlussprüfung bleibt bestehen. Die Mail verwendet die gespeicherte Sprache oder Englisch. Webstand `35986f86` veröffentlicht. [Ablauf und Liveprüfung](email-branding.md#kontolöschung). Kein Versand an Mitglieder im Test.
 
 ## Freiwillige Mitlöschung und Admin-Übersicht · 21. Dezember 2026 · veröffentlicht
 

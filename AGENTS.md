@@ -8,6 +8,10 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Eine Bestätigung pro Kontolöschung · 21. Dezember 2026 · veröffentlicht
+
+Der gemeinsame Server von Website und App verschickt nach der aktiven Löschung eine Bestätigung in der gespeicherten Sprache oder Englisch. Die freiwillige Feedbackfrage bleibt in der Mail. Der spätere Abschluss erfolgt nach den bestehenden Prüfungen intern und löst auch bei schon bestätigten Anfragen keine weitere Mail aus. Hinweise an die Administration bleiben erhalten. Webstand `35986f86` veröffentlicht, keine Datenbank- oder native Änderung. [Prüfungen und Grenzen](docs/email-branding.md#kontolöschung).
+
 ## Freiwillige Mitlöschung und Admin-Übersicht · 21. Dezember 2026 · veröffentlicht
 
 Die persönliche Löschanfrage bietet eine anfangs leere Auswahl für geeignete eigene Firmen, zugehörige Angebote, eigene Inserate und Beiträge. Die Vorschau nennt die Firmen und zählt auch Katalogartikel, Dienste und Dateien. Keine Erweiterung bestehender Anfragen. Die Admin-Übersicht priorisiert Prüffälle und zeigt den Umfang, offene Firmenbindungen, den aktiven Löschstand und die gesonderte Abschlussprüfung.
