@@ -1023,6 +1023,7 @@
     "unknownError": "Ismeretlen hiba"
   },
   "auth": {
+    "moreSignInOptions": "További bejelentkezési lehetőségek",
     "instagramLoginHint": "A Google vagy egy hozzáférési kulcs használatához koppints az Instagramon a ⋯ ikonra, és válaszd a külső böngészőt. E-mail-címmel és jelszóval itt is folytathatod.",
     "instagramOpen": "Megnyitás a {browser} böngészőben",
     "instagramHint": "A Google használatához koppints az Instagramon a ⋯ ikonra, és válaszd a külső böngészőt. E-mail-címmel és jelszóval itt is folytathatod.",

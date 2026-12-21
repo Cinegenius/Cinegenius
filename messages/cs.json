@@ -1023,6 +1023,7 @@
     "unknownError": "Neznámá chyba"
   },
   "auth": {
+    "moreSignInOptions": "Další možnosti přihlášení",
     "instagramLoginHint": "Pokud chceš použít Google nebo přístupový klíč, klepni na Instagramu na ⋯ a vyber externí prohlížeč. E-mail a heslo můžeš použít tady.",
     "instagramOpen": "Otevřít v prohlížeči {browser}",
     "instagramHint": "Pokud chceš použít Google, klepni v Instagramu na ⋯ a vyber externí prohlížeč. E-mail a heslo můžeš použít tady.",

@@ -1023,6 +1023,7 @@
     "unknownError": "Okänt fel"
   },
   "auth": {
+    "moreSignInOptions": "Fler sätt att logga in",
     "instagramLoginHint": "För att använda Google eller en nyckel trycker du på ⋯ i Instagram och väljer en extern webbläsare. Du kan fortsätta här med e-post och lösenord.",
     "instagramOpen": "Öppna i {browser}",
     "instagramHint": "För att använda Google trycker du på ⋯ i Instagram och väljer en extern webbläsare. Du kan fortsätta här med e-post och lösenord.",

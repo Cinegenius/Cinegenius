@@ -1045,6 +1045,7 @@
     "unknownError": "Hitilafu isiyojulikana"
   },
   "auth": {
+    "moreSignInOptions": "Njia nyingine za kuingia",
     "instagramLoginHint": "Ili kutumia Google au ufunguo wa siri, gusa ⋯ kwenye Instagram kisha uchague kivinjari cha nje. Unaweza kutumia barua pepe na nenosiri hapa.",
     "instagramOpen": "Fungua katika {browser}",
     "instagramHint": "Ili kutumia Google, gusa ⋯ kwenye Instagram kisha uchague kivinjari cha nje. Unaweza kutumia barua pepe na nenosiri hapa.",

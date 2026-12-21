@@ -1023,6 +1023,7 @@
     "unknownError": "Errore sconosciuto"
   },
   "auth": {
+    "moreSignInOptions": "Altre opzioni di accesso",
     "instagramLoginHint": "Per usare Google o una passkey, tocca ⋯ in Instagram e scegli il browser esterno. Qui puoi usare email e password.",
     "instagramOpen": "Apri in {browser}",
     "instagramHint": "Per usare Google, tocca ⋯ in Instagram e scegli il browser esterno. Qui puoi usare email e password.",

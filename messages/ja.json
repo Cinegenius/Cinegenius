@@ -1045,6 +1045,7 @@
     "unknownError": "不明なエラー"
   },
   "auth": {
+    "moreSignInOptions": "その他のログイン方法",
     "instagramLoginHint": "Google またはパスキーを使うには、Instagram で ⋯ をタップし、外部ブラウザを選択してください。メールアドレスとパスワードならこのまま進めます。",
     "instagramOpen": "{browser} で開く",
     "instagramHint": "Google を使うには、Instagram で ⋯ をタップし、外部ブラウザを選択してください。メールアドレスとパスワードならこのまま進めます。",

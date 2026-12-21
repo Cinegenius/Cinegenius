@@ -1045,6 +1045,7 @@
     "unknownError": "Nieznany błąd"
   },
   "auth": {
+    "moreSignInOptions": "Więcej opcji logowania",
     "instagramLoginHint": "Aby użyć Google lub klucza dostępu, dotknij ⋯ na Instagramie i wybierz zewnętrzną przeglądarkę. Tutaj możesz użyć adresu e-mail i hasła.",
     "instagramOpen": "Otwórz w przeglądarce {browser}",
     "instagramHint": "Aby użyć Google, dotknij ⋯ na Instagramie i wybierz zewnętrzną przeglądarkę. Tutaj możesz użyć adresu e-mail i hasła.",

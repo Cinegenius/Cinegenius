@@ -1045,6 +1045,7 @@
     "photosSaved": "{count} {count, plural, one {photo} other {photos}} enregistrée{count, plural, one {} other {s}}"
   },
   "auth": {
+    "moreSignInOptions": "Autres options de connexion",
     "instagramLoginHint": "Pour utiliser Google ou une clé d’accès, touche ⋯ dans Instagram et choisis le navigateur externe. Tu peux utiliser ton adresse e-mail et ton mot de passe ici.",
     "instagramOpen": "Ouvrir dans {browser}",
     "instagramHint": "Pour utiliser Google, touche ⋯ dans Instagram et choisis le navigateur externe. Tu peux utiliser ton adresse e-mail et ton mot de passe ici.",

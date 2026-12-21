@@ -2,7 +2,7 @@
 
 import { useClerk, useUser, useReverification } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
-import { Check, Copy, KeyRound } from "lucide-react";
+import { Check, ChevronDown, Copy, KeyRound } from "lucide-react";
 import { useRef, useState } from "react";
 import { browserAuthOptions, type SocialStrategy } from "@/lib/auth-options";
 
@@ -64,7 +64,17 @@ export function AuthOptions({ busy, onProvider, onPasskey }: {
         {t("continueWith", {provider: google ? "Google" : "Apple"})}
       </button>;
     })}
-    {passkey && onPasskey && <button type="button" className={optionClass} disabled={busy} onClick={onPasskey}><KeyRound size={18} aria-hidden />{t("usePasskey")}</button>}
+    {passkey && onPasskey && (
+      <details className="group/passkey">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-lg px-2 text-center text-sm font-medium text-text-secondary hover:text-gold focus-visible:outline-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 [overflow-wrap:anywhere]">{t("moreSignInOptions")}</span>
+          <ChevronDown size={16} aria-hidden className="shrink-0 group-open/passkey:rotate-180" />
+        </summary>
+        <button type="button" className={optionClass} disabled={busy} onClick={onPasskey}>
+          <KeyRound size={18} aria-hidden />{t("usePasskey")}
+        </button>
+      </details>
+    )}
     <div className="flex items-center gap-3 pt-1 text-xs text-text-muted"><span className="flex-1 border-t border-border"/>{t("orEmail")}<span className="flex-1 border-t border-border"/></div>
   </div>;
 }

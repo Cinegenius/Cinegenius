@@ -1023,6 +1023,7 @@
     "unknownError": "Onbekende fout"
   },
   "auth": {
+    "moreSignInOptions": "Andere aanmeldopties",
     "instagramLoginHint": "Tik in Instagram op ⋯ en kies de externe browser om Google of een passkey te gebruiken. Met je e-mailadres en wachtwoord kun je hier verder.",
     "instagramOpen": "Openen in {browser}",
     "instagramHint": "Tik in Instagram op ⋯ en kies de externe browser om Google te gebruiken. Met je e-mailadres en wachtwoord kun je hier verder.",

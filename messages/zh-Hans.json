@@ -1045,6 +1045,7 @@
     "unknownError": "未知错误"
   },
   "auth": {
+    "moreSignInOptions": "更多登录方式",
     "instagramLoginHint": "如需使用 Google 或通行密钥，请在 Instagram 中点按 ⋯，然后选择外部浏览器。使用电子邮箱和密码可以在此继续。",
     "instagramOpen": "在 {browser} 中打开",
     "instagramHint": "如需使用 Google，请在 Instagram 中点按 ⋯，然后选择外部浏览器。使用电子邮箱和密码可以在此继续。",

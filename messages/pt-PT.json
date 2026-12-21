@@ -1045,6 +1045,7 @@
     "unknownError": "Erro desconhecido"
   },
   "auth": {
+    "moreSignInOptions": "Outras opções de início de sessão",
     "instagramLoginHint": "Para usares o Google ou uma chave de acesso, toca em ⋯ no Instagram e escolhe o navegador externo. Podes continuar aqui com o teu e-mail e palavra-passe.",
     "instagramOpen": "Abrir no {browser}",
     "instagramHint": "Para usares o Google, toca em ⋯ no Instagram e escolhe o navegador externo. Podes continuar aqui com o teu e-mail e palavra-passe.",
