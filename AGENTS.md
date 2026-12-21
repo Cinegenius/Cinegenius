@@ -8,6 +8,10 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Rückkehr zur Anmeldung in der App · 21. Dezember 2026 · veröffentlicht
+
+Webstand `59a74913` über `dpl_BmED5PdDcs2MSn8XkuskPb89QPpL`. Nach einem abgebrochenen Anmeldeversuch meldet die Seite der App, sobald der Rückweg bedienbar ist. In der eingebetteten Ansicht bleibt die Passkey-Schaltfläche auch bei der zweiten Sicherheitsprüfung ausgeblendet. Die Freischaltung von Apple und Passkeys bei Clerk steht aus. Fünf Live-Gastfälle mit den Originalskripten der App in Chromium geprüft. Keine physische iPhone-Abnahme und keine geklärte Ursache für den Startfehler von Build 43. [Prüfbericht](docs/test-reports/auth-options-2026-12-21.md).
+
 ## Google-Anmeldung und E-Mail-Bestätigung · 21. Dezember 2026 · veröffentlicht
 
 Webstand `5b99d7a0` über `dpl_EXgULupUQr3H6KP7iCJhFvdEcJah`. Google auf der Website bis zur Google-Anmeldeseite geprüft. Fortsetzung ausstehender E-Mail-Bestätigungen, erneuter Versand und Auswahl weiterer Sicherheitsverfahren. Apple und Passkeys bleiben bis zur Freischaltung bei Clerk ausgeblendet. Keine native Veröffentlichung. Das Startproblem von Build 43 bleibt offen. [Prüfbericht](docs/test-reports/auth-options-2026-12-21.md).
