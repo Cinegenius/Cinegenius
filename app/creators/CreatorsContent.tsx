@@ -29,6 +29,7 @@ import { useViewState } from "@/lib/use-view-state";
 import { useViewUrl } from "@/lib/use-view-url";
 
 import { filterCrewOccupations } from "@/lib/crew-occupations";
+import { groupCrewByDepartment } from "@/lib/crew-directory-groups";
 import { filterProviderProfiles,isProviderFilter,CREW_PROVIDER_FILTER,LOCATION_PROVIDER_FILTER,MARKETPLACE_PROVIDER_FILTER } from "@/lib/profile-provider-filters";
 
 import EmptyState from "@/components/EmptyState";
@@ -437,6 +438,10 @@ function CreatorsInner({
   const selection = useNativeDirectorySelection("crew", mapItems, map.bounds);
   const resultKey = JSON.stringify([filterKey, viewMode === "map" ? map.bounds : null]);
   const visibleCount = pagination.filterKey === resultKey ? pagination.visibleCount : PAGE_SIZE;
+  const crewGroups = useMemo(() => viewMode === "grid" || directoryPending
+    ? []
+    : groupCrewByDepartment(filtered, visibleCount, sidebarDept, selectedRoles),
+  [viewMode, directoryPending, filtered, visibleCount, sidebarDept, selectedRoles]);
   const setVisibleCount = (next: number | ((value: number) => number)) =>
     setPagination({ filterKey: resultKey, visibleCount: typeof next === "function" ? next(visibleCount) : next });
 
@@ -608,7 +613,7 @@ function CreatorsInner({
       {/* ── Results ─────────────────────────────────────────────────────────── */}
       {(() => {
         const filteredCrew = filtered;
-        const crewVisible  = filteredCrew.slice(0, visibleCount);
+        const crewVisible = viewMode === "grid" ? filteredCrew.slice(0, visibleCount) : [];
 
         return (
           <div ref={resultsRef} aria-busy={directoryPending && !loadError} style={{ minHeight: directoryPending ? pendingHeight ?? 384 : undefined }} className="site-container scroll-mt-24 py-3 pb-24 sm:py-6 lg:pb-8">
@@ -648,45 +653,66 @@ function CreatorsInner({
             {/* ── Crew grid ── */}
             {!directoryPending && filteredCrew.length > 0 && (
               <>
-              {/* List: compact directory table */}
+              {/* Both lists share the map's filtered rows and the grid's page window. */}
               {(viewMode === "list" || viewMode === "map") && (
-                <div className={`border border-border rounded-xl overflow-hidden bg-bg-secondary divide-y divide-border/50${filmjournal ? " filmjournal-crew-list" : ""}`}>
-                  {crewVisible.map((c) => {
-                    const displayPositions = getDisplayPositions(c).map(label => taxonomyLabel(label, uiText, c.occupationForm));
-                    const href = c.id.startsWith("listing_") ? `/creators/${c.id.replace("listing_", "")}` : `/profile/${c.id}`;
-                    return (
-                      <NativeDirectoryMapEntry key={c.id} id={c.id} title={c.name} selection={selection} map={viewMode === "map"}><Link href={href} suppressHydrationWarning
-                        data-native-crew-directory-card={nativeAppearance ? "row" : undefined}
-                        style={nativeAppearance ? nativeCrewPhotoVariables(c.focal_point) : undefined}
-                        className="group flex items-center gap-3 px-4 py-2.5 hover:bg-bg-elevated transition-colors">
-                        {/* Avatar */}
-                        <ProfileCardPhoto src={c.avatar} name={c.name} focalPoint={c.focal_point} className="h-9 w-9 rounded-full border border-border/60" sizes="36px" />
-                        {/* Name + role */}
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-semibold text-text-primary group-hover:text-gold transition-colors truncate">{c.name}</span>
-                            <VerifiedBadge verified={c.verified} label={uiText("common.verified")} />
-                            {c.available && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={tc("available")} />}
-                          </div>
-                          <p data-native-crew-directory-role={nativeAppearance || undefined} className="text-[11px] text-text-muted truncate">{[displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · "), c.careerStage && c.careerStage !== "none" ? uiText(`CareerStage.${c.careerStage}`) : ""].filter(Boolean).join(" · ")}</p>
-                          {filmjournal && c.location && <p className="filmjournal-crew-city">{c.location.split(",")[0]}</p>}
-                        </div>
-                        {/* City */}
-                        {!filmjournal && c.location && (
-                          <p data-native-crew-directory-place={nativeAppearance || undefined} className="hidden sm:flex items-center gap-1 text-xs text-text-muted shrink-0 w-32 truncate">
-                            <MapPin size={10} className="shrink-0" />{c.location.split(",")[0]}
-                          </p>
-                        )}
-                        {/* Rate */}
-                        <p className="hidden md:block text-xs shrink-0 w-28 text-right">
-                          {c.dayRate && !c.dayRateOnRequest
-                            ? <span className="text-text-secondary">{c.dayRate}</span>
-                            : <span className="text-text-muted/30">–</span>
-                          }
-                        </p>
-                      </Link></NativeDirectoryMapEntry>
-                    );
-                  })}
+                <div className="space-y-4">
+                  {crewGroups.map(({ id, department, members, total }) => (
+                    <section key={id} data-crew-department={id}
+                      className={`overflow-hidden rounded-xl border border-border bg-bg-secondary${filmjournal ? " filmjournal-crew-list" : ""}`}>
+                      <h2 className="flex min-h-11 items-center gap-3 border-b border-border bg-bg-elevated px-4 py-2 text-sm font-semibold text-text-primary">
+                        <span aria-hidden="true" className="h-4 w-1 shrink-0 rounded-full bg-gold/70" />
+                        <span className="min-w-0 flex-1 break-words">
+                          {department ? getDeptLabel(department, locale, animals, taxonomyText)
+                            : id === "__equipment" ? uiText("props.vendorSection")
+                            : id === "__vehicle" ? uiText("footer.links_vehicles")
+                            : id === "__props" ? uiText("search.typeProps")
+                            : id === "__locations" ? uiText("nav.locations")
+                            : uiText("projects.unassignedCredits")}
+                        </span>
+                        <span data-crew-count={total} dir="ltr" className="shrink-0 text-xs tabular-nums text-text-secondary">
+                          {members.length < total && `${members.length.toLocaleString(locale)} / `}{total.toLocaleString(locale)}
+                        </span>
+                      </h2>
+                      <div className="divide-y divide-border/50">
+                        {members.map((c) => {
+                          const displayPositions = getDisplayPositions(c).map(label => taxonomyLabel(label, uiText, c.occupationForm));
+                          const href = c.id.startsWith("listing_") ? `/creators/${c.id.replace("listing_", "")}` : `/profile/${c.id}`;
+                          return (
+                            <NativeDirectoryMapEntry key={c.id} id={c.id} title={c.name} selection={selection} map={viewMode === "map"}><Link href={href} suppressHydrationWarning
+                              data-native-crew-directory-card={nativeAppearance ? "row" : undefined}
+                              style={nativeAppearance ? nativeCrewPhotoVariables(c.focal_point) : undefined}
+                              className="group flex items-center gap-3 px-4 py-2.5 hover:bg-bg-elevated transition-colors">
+                              {/* Avatar */}
+                              <ProfileCardPhoto src={c.avatar} name={c.name} focalPoint={c.focal_point} className="h-9 w-9 rounded-full border border-border/60" sizes="36px" />
+                              {/* Name + role */}
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="text-sm font-semibold text-text-primary group-hover:text-gold transition-colors truncate">{c.name}</span>
+                                  <VerifiedBadge verified={c.verified} label={uiText("common.verified")} />
+                                  {c.available && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title={tc("available")} />}
+                                </div>
+                                <p data-native-crew-directory-role={nativeAppearance || undefined} className="text-[11px] text-text-muted truncate">{[displayPositions.slice(0, nativeAppearance ? 1 : 2).join(" · "), c.careerStage && c.careerStage !== "none" ? uiText(`CareerStage.${c.careerStage}`) : ""].filter(Boolean).join(" · ")}</p>
+                                {filmjournal && c.location && <p className="filmjournal-crew-city">{c.location.split(",")[0]}</p>}
+                              </div>
+                              {/* City */}
+                              {!filmjournal && c.location && (
+                                <p data-native-crew-directory-place={nativeAppearance || undefined} className="hidden sm:flex items-center gap-1 text-xs text-text-muted shrink-0 w-32 truncate">
+                                  <MapPin size={10} className="shrink-0" />{c.location.split(",")[0]}
+                                </p>
+                              )}
+                              {/* Rate */}
+                              <p className="hidden md:block text-xs shrink-0 w-28 text-right">
+                                {c.dayRate && !c.dayRateOnRequest
+                                  ? <span className="text-text-secondary">{c.dayRate}</span>
+                                  : <span className="text-text-muted/30">–</span>
+                                }
+                              </p>
+                            </Link></NativeDirectoryMapEntry>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
                 </div>
               )}
 
