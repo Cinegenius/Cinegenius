@@ -1,3 +1,13 @@
+## Aktiver vorrangiger Funktionsfehler: App bleibt beim Logo · 21. Dezember 2026
+
+Markus meldet nach dem TestFlight-43-Update: Die App bleibt beim CineGenius-Logo stehen, der Einstieg ist nicht möglich und es erscheint keine Wiederholen-Aktion. **Nutzerbeleg vorhanden; lokal nicht reproduziert, Ursache offen, kein Fix.** Dieser Startfehler hat Vorrang vor weiteren Funktionsausbauten. Die bestätigte Apple-Verarbeitung und Verfügbarkeit von 1.0 (43) ausschließlich für Markus in CineGenius Intern bleiben gültig; sie belegen keine erfolgreiche Gerätebedienung.
+
+Die zwölf untersuchten Web-Start-/Auth-/Layout-/Session-Pfade sind zwischen 4759, 8d0 und dem aktuellen Quellstand 9254 bytegleich. Eng begrenzte echte Gast-Browserprüfungen liefern Startsignale, auch mit originalem Native43-Anmeldedesign und ausgeführtem Swift-Viewport-JavaScript. CSS-Sicherheitsabstände sind emuliert; keine angemeldete Sitzung, native Startanzeige oder physische iPhone-Abnahme daraus ableiten. Root erreichte mit dem stark belasteten Mac-Simulator bereits den Apple-OS-Start nicht; kein tatsächlicher 43-App-Start aus diesem Versuch. Der bestehende 12-Sekunden-Wiederholungsweg ist laut Root gegenüber 42 unverändert, die gelesenen Paketkonfigurationen belegen bisher keinen Verpackungsfehler.
+
+Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöffnen und die tatsächliche Startphase des betroffenen, entsperrten iPhones per Kabel. Die Nutzerantworten stehen beim Zwischenstand aus. Keine Schutzprüfung oder Startbedingung umgehen. Dieser Nachtrag ändert ausschließlich Dokumentation; keine Produkt-, Daten-, Native-, Apple- oder Veröffentlichungsaktion. Historische 43-Verteilungsbelege sowie ältere Quellen und Prüfläufe bleiben erhalten.
+
+Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
+
 ## Öffentliche Firmenverweise und erste Verzeichnisansicht · 20. Dezember 2026 · veröffentlicht
 
 Webstand `b3780ba2` über `dpl_BiWx4P1h6NvEhPdQqKfUwuWinCbR`. Die Website liefert öffentliche Firmen- und Locationkarten direkt aus und ergänzt die regionale Sortierung. Veröffentlichten Firmenprofilen stehen Kopieren und Teilen zur Verfügung. Die Angebotsgruppen bleiben aufklappbar, der erste öffentliche Katalogabschnitt enthält direkte Links. Keine Zuordnung über Namen, keine Änderung einzelner Datensätze oder Rechtstexte.
