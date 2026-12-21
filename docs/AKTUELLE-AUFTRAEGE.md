@@ -8,6 +8,12 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Optionale Passkey-Anmeldung · 21. Dezember 2026 · veröffentlicht
+
+In der Webanmeldung steht „Mit Passkey anmelden“ unter „Weitere Anmeldemöglichkeiten“. Das Öffnen allein startet keine Passkey-Anfrage. Google und die Anmeldung mit E-Mail und Passwort bleiben direkt erreichbar. Vorgeschriebene zweite Prüfungen und die eingebettete App-Ansicht bleiben unverändert.
+
+Webstand `2c5af48f` über `dpl_r1cAnHJjbTSZRYCpWg5ZEE49ivov`. 20 HTTP-Prüfungen und 16 Live-Browserfälle als Gast bestanden. Keine echte Kontoanmeldung oder Geräteabnahme. Der Startfehler von Build 43 bleibt offen. [Prüfbericht](test-reports/passkey-disclosure-2026-12-21.md).
+
 ## Profileinrichtung, Instagram und Anmeldeübersicht · 21. Dezember 2026 · veröffentlicht
 
 Private Pause und Rückkehr zum letzten Schritt, Hinweise an den betroffenen Feldern und eine Abkürzung zur Übersicht für Crew, Talent und Firmen. Instagram zeigt eine Browseranleitung mit kopierbarem Einstiegslink. Unter „Mitglieder & Anbieter“ sind offene Einrichtungen mit dem gespeicherten Schritt und eine getrennte 24-Stunden-Prüfung der Anmeldung verfügbar. Die freiwillige Analyse übernimmt nur vorgegebene Feldkategorien ohne Eingaben.
