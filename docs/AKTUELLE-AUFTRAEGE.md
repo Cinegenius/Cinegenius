@@ -8,6 +8,10 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Google-Anmeldung und E-Mail-Bestätigung · 21. Dezember 2026 · veröffentlicht
+
+Webstand `5b99d7a0` über `dpl_EXgULupUQr3H6KP7iCJhFvdEcJah`. Google auf der Website bis zur Google-Anmeldeseite geprüft. Fortsetzung ausstehender E-Mail-Bestätigungen, erneuter Versand und Auswahl weiterer Sicherheitsverfahren. Apple und Passkeys bleiben bis zur Freischaltung bei Clerk ausgeblendet. Keine native Veröffentlichung. Das Startproblem von Build 43 bleibt offen. [Prüfbericht](test-reports/auth-options-2026-12-21.md).
+
 ## Eine Bestätigung pro Kontolöschung · 21. Dezember 2026 · veröffentlicht
 
 Die neue Bestätigung ersetzt beide bisherigen Mitgliedervorlagen. Bereits benachrichtigte Mitglieder erhalten keine weitere automatische Mail, auch wenn der frühere Text noch eine Folgemeldung angekündigt hat. Interne Prüffälle und fehlende Fristnachweise bleiben offen. Die Mail verwendet die gespeicherte Sprache oder Englisch. Webstand `35986f86` veröffentlicht. [Ablauf und Liveprüfung](email-branding.md#kontolöschung). Kein Versand an Mitglieder im Test.

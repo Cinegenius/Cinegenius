@@ -1,0 +1,27 @@
+# Anmeldung und Registrierung am 21. Dezember 2026
+
+## Was sich ändert
+
+- Auf der Website beginnt die Anmeldung mit Google oder Apple immer mit der Suche nach dem bestehenden Zugang bei Clerk. Erst wenn Clerk eine neue Registrierung anbietet, erscheinen eine Erklärung und die Zustimmung zu den Nutzungsbedingungen. Die Website legt keine eigenen Verknüpfungen anhand von Namen oder E-Mail-Adressen an. Eine abweichende Adresse, etwa eine Apple-Relay-Adresse, kann zu einem eigenen Konto führen. Der Hinweis empfiehlt in diesem Fall die bisherige Anmeldemethode.
+- Neue Konten gelangen nach der Registrierung zur Profileinrichtung. Für bestehende Konten bleibt das ursprüngliche Ziel erhalten. Die Übernahme eines begonnenen Vorgangs prüft die aktuelle Anmeldekennung und den Anbieter vor dem Anlegen. Der Einwilligungsnachweis für externe Konten erfordert zusätzlich zum signierten Beleg die von Clerk erfasste Zustimmung und eine zur bestätigten Hauptadresse passende, verifizierte externe Identität. Der bisherige Beleg für die E-Mail-Registrierung bleibt adressgebunden.
+- Bei aktiviertem Passkey-Zugang und Unterstützung im Browser lässt sich unter „Sicherheit und Anmeldung“ ein Passkey hinzufügen. Das Einrichten prüft die aktuelle Kontoidentität auch bei einer erneuten Bestätigung. Bestehende E-Mail-Zugänge und zusätzliche Sicherheitsabfragen bleiben erhalten. Für die zweite Prüfung sind nur von Clerk angebotene Verfahren wählbar.
+- Das Formular übernimmt eine noch gültige Passwortregistrierung mit ausstehender E-Mail-Bestätigung aus Clerk. Es speichert weder Passwörter noch Codes im Browser. Nach einem Versandfehler lässt sich direkt erneut senden. Ein erfolgreicher Versand leert das bisherige Eingabefeld und startet bei der Registrierung eine Wartezeit von 30 Sekunden. Adresse, Hinweis zum Spamordner und Adresskorrektur stehen bei der Bestätigung zur Verfügung. Der schwebende Assistent verdeckt auf diesen Seiten keine Anmeldeaktionen mehr.
+- Die verfügbaren Methoden kommen aus der aktuell geladenen Clerk-Konfiguration. Bei fehlender Unterstützung bleiben die E-Mail-Formulare verfügbar. Google und Apple werden in der eingebetteten App nicht angeboten. Für die App ist ein eigener Systembrowser-Rückweg nötig. Kein neuer nativer Build und keine Aussage zur Lösung des gemeldeten Startproblems mit Build 43.
+
+## Prüfungen und Grenzen
+
+Zwei lokale vollständige Bauten. Im ersten Browserdurchlauf fiel eine abweichende erste Darstellung zwischen Server und Browser auf, außerdem überdeckte Genie einen Teil der alternativen Anmeldung. Die endgültige Fassung aktiviert die verfügbaren Methoden erst nach dem ersten gemeinsamen Rendern und blendet die schwebende Einstiegsschaltfläche im Anmeldebereich aus. Ein zu früh ausgelöster Wechsel der Sicherheitsmethode im Test sowie eine fehlende Rückmeldung bei einem zwischenzeitlichen Kontowechsel wurden korrigiert.
+
+Die lokalen Browserprüfungen verwenden den lokal gebauten Webstand unter der im isolierten Browser abgebildeten Website-Adresse und die echte Clerk-Gastumgebung. Geprüft wurden Google bis zur Anmeldeseite bei Google, Abbruch und Rückkehr ohne gültigen Vorgang, Passwort vergessen über den direkten Einstieg und das leere Anmeldeformular, Einwilligung, Wechsel zwischen den Formularen, Rückweg zur Schulverwaltung und die Anzeige bei simulierter App-Kennung. Chromium und Firefox, 320 bis 1280 Pixel, Deutsch, Englisch und Arabisch. Zusätzlich wurden die Texte der neuen Bedienelemente mit simulierten Anbieteroptionen für 19 Sprachen bei 320 Pixeln geprüft.
+
+Konten, neue Registrierungen, Sicherheitsabfragen und Passkeys wurden mit simulierten Antworten getestet. Keine Anmeldung mit persönlichen Zugangsdaten, kein echter Kontoabschluss, keine Code-Mail und kein physisches iPhone. Die Prüfung der Google-Anmeldung endet vor der Eingabe von Zugangsdaten. Die Meldung zur Nichtverfügbarkeit von Empfehlungen auf der Startseite beim lokalen und gehosteten Bau ist getrennt von der Anmeldung.
+
+Prüfbelege liegen unter `/srv/cinegenius/handoffs/20261221-auth-options/`.
+
+## Veröffentlichung und Liveprüfung
+
+Am 21. Dezember 2026 wurde `5b99d7a0` über `dpl_EXgULupUQr3H6KP7iCJhFvdEcJah` veröffentlicht. Der geschützte Produktionslauf dauerte 209,727 Sekunden. 4.273 Eingabedateien und 44 Einträge der Umgebungskonfiguration blieben unverändert. Die Anbieterprüfung zeigte vier bereitgestellte Domainzuordnungen. Öffentliche Prüfungen erfolgten auf den beiden .co-Einstiegen. Keine Datenbankmigration oder Änderung von Bestandskonten.
+
+Der abschließende Testlauf bestand mit 1.237 Fällen, dazu zwölf Tests der Registrierungshinweise und 22 Designprüfungen. Ein vorangegangener Lauf wurde mit Status 143 unterbrochen und vollständig wiederholt. Sprachprüfung mit 19 Katalogen und 14.251 Schlüsseln bestanden. Zwölf öffentliche HTTP-Prüfungen, vier Gastprüfungen für geschützte Seiten und acht Browserabläufe auf der veröffentlichten Version bestanden. Bei vier weiteren Gastaufrufen in der simulierten Build-43-Umgebung wurden die Bereitschaftssignale für Startseite, Anmeldung, Registrierung und Wiederherstellung beobachtet. Die Prüfserien überschneiden sich.
+
+Bei der Liveprüfung war Google als einziger externer Anmeldeanbieter aktiviert. Apple und Passkeys sind eingebaut und bis zur Aktivierung bei Clerk ausgeblendet. Die Mac-Dashboards waren nach der Anmeldung erreichbar. Die Bestätigung für Änderungen in diesen Dashboards steht im lokalen Mac-Chat aus. Auch nach Aktivierung bleiben echte Anmeldungen mit den jeweiligen Konten und Geräten gesondert zu prüfen.
