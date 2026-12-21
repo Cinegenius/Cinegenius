@@ -1016,6 +1016,7 @@
     "usePasskey": "Acceder con clave de acceso",
     "addPasskey": "Añadir clave de acceso",
     "passkeySaved": "Clave de acceso guardada.",
+    "passkeyBrowser": "Necesitas una clave de acceso para iniciar sesión. Abre cinegenius.co en un navegador compatible con claves de acceso.",
     "passkeyFailed": "No se pudo usar la clave de acceso. Inténtalo de nuevo o elige otro método.",
     "orEmail": "O por correo electrónico",
     "spamHint": "Revisa también el correo no deseado. Usa el código más reciente.",

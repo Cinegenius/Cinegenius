@@ -1038,6 +1038,7 @@
     "usePasskey": "Zaloguj się kluczem dostępu",
     "addPasskey": "Dodaj klucz dostępu",
     "passkeySaved": "Klucz dostępu zapisany.",
+    "passkeyBrowser": "Do tego logowania potrzebujesz klucza dostępu. Otwórz cinegenius.co w przeglądarce obsługującej klucze dostępu.",
     "passkeyFailed": "Nie udało się użyć klucza dostępu. Spróbuj ponownie lub wybierz inną metodę.",
     "orEmail": "Lub przez e-mail",
     "spamHint": "Sprawdź też folder spam. Użyj najnowszego kodu.",

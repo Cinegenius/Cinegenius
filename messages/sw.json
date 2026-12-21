@@ -1038,6 +1038,7 @@
     "usePasskey": "Ingia kwa ufunguo wa siri",
     "addPasskey": "Ongeza ufunguo wa siri",
     "passkeySaved": "Ufunguo wa siri umehifadhiwa.",
+    "passkeyBrowser": "Unahitaji ufunguo wa siri ili kuingia. Fungua cinegenius.co kwenye kivinjari kinachotumia funguo za siri.",
     "passkeyFailed": "Ufunguo wa siri haukufanya kazi. Jaribu tena au uchague njia nyingine.",
     "orEmail": "Au kwa barua pepe",
     "spamHint": "Angalia pia folda ya barua taka. Tumia msimbo wa hivi karibuni.",

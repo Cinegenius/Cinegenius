@@ -1038,6 +1038,7 @@
     "usePasskey": "패스키로 로그인",
     "addPasskey": "패스키 추가",
     "passkeySaved": "패스키를 저장했습니다.",
+    "passkeyBrowser": "로그인하려면 패스키가 필요합니다. 패스키를 지원하는 브라우저에서 cinegenius.co를 열어 주세요.",
     "passkeyFailed": "패스키를 사용할 수 없습니다. 다시 시도하거나 다른 방법을 선택하세요.",
     "orEmail": "또는 이메일로 계속",
     "spamHint": "스팸 폴더도 확인하세요. 가장 최근 코드를 입력하세요.",

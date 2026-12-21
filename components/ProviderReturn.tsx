@@ -84,7 +84,10 @@ export default function ProviderReturn({ provider, destination }: { provider: So
 
   if (state === "challenge") return <AuthForm mode="sign-in" resumeChallenge destination={destination}
     signUpDestination={getAuthSwitchDestination("sign-up", destination)} />;
-  return <div className="space-y-5" aria-busy={busy}>
+  const ready = isLoaded && !isSignedIn && !busy && (state === "consent" || state === "failed");
+  return <div className="space-y-5" aria-busy={busy}
+    data-native-auth-ready={ready ? "v1" : undefined}
+    data-native-auth-recovery={ready && state === "failed" ? "v1" : undefined}>
     {state === "waiting" && <p role="status">{t("signingIn")}</p>}
     {state === "consent" && <>
       <h1 className="font-display text-3xl font-bold text-text-primary">{t("createAccount")}</h1>

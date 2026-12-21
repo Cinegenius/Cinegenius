@@ -1016,6 +1016,7 @@
     "usePasskey": "Inloggen met een passkey",
     "addPasskey": "Passkey toevoegen",
     "passkeySaved": "Passkey opgeslagen.",
+    "passkeyBrowser": "Voor deze aanmelding heb je een passkey nodig. Open cinegenius.co in een browser die passkeys ondersteunt.",
     "passkeyFailed": "De passkey werkte niet. Probeer het opnieuw of kies een andere methode.",
     "orEmail": "Of via e-mail",
     "spamHint": "Kijk ook bij je spam. Gebruik de nieuwste code.",

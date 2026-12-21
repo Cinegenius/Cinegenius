@@ -1016,6 +1016,7 @@
     "usePasskey": "Accedi con una passkey",
     "addPasskey": "Aggiungi una passkey",
     "passkeySaved": "Passkey salvata.",
+    "passkeyBrowser": "Per questo accesso serve una passkey. Apri cinegenius.co in un browser che supporta le passkey.",
     "passkeyFailed": "Non è stato possibile usare la passkey. Riprova o scegli un altro metodo.",
     "orEmail": "Oppure via e-mail",
     "spamHint": "Controlla anche lo spam. Usa il codice più recente.",

@@ -2,7 +2,7 @@
 
 import { useAuth, useClerk, useSignIn, useSignUp } from "@clerk/nextjs";
 import { AuthOptions } from "@/components/AuthOptions";
-import { canResumeRegistration, providerRedirect, type SocialStrategy } from "@/lib/auth-options";
+import { browserAuthCapabilities, canResumeRegistration, providerRedirect, type SocialStrategy } from "@/lib/auth-options";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -243,8 +243,11 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
     } finally { finishSubmission(); }
   };
 
+  const secondFactors = step === "mfa" && isLoaded ? signIn.supportedSecondFactors.map(entry => entry.strategy) : [];
+  const offersPasskey = secondFactors.includes("passkey");
+  const canUseSecondPasskey = offersPasskey && browserAuthCapabilities().passkey;
   const verifySecondPasskey = async () => {
-    if (!signIn.supportedSecondFactors.some(entry => entry.strategy === "passkey") || !beginSubmission()) return;
+    if (!browserAuthCapabilities().passkey || !signIn.supportedSecondFactors.some(entry => entry.strategy === "passkey") || !beginSubmission()) return;
     setMessage("");
     setError("");
     try {
@@ -605,10 +608,12 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       {(step === "email-code" || step === "mfa") && (
         <form onSubmit={submitCode} className="space-y-5">
           {step === "mfa" && <div className="flex flex-wrap gap-2">
-            {signIn.supportedSecondFactors.some(entry => entry.strategy === "passkey") &&
+            {isLoaded && !factor && !canUseSecondPasskey && !selectSecondFactor(secondFactors) &&
+              <p role="alert" className="text-sm text-text-secondary">{t(offersPasskey ? "passkeyBrowser" : "unsupportedChallenge")}</p>}
+            {canUseSecondPasskey &&
               <button type="button" className={secondaryButtonClass} disabled={busy} onClick={verifySecondPasskey}>{t("usePasskey")}</button>}
             {(["totp", "backup_code", "email_code", "phone_code"] as const).map(method =>
-              method !== factor && signIn.supportedSecondFactors.some(entry => entry.strategy === method) &&
+              method !== factor && secondFactors.includes(method) &&
               <button key={method} type="button" className={secondaryButtonClass} disabled={busy} onClick={() => void chooseFactor(method)}>
                 {t(method === "totp" ? "authenticatorCode" : method === "backup_code" ? "recoveryCode" : method === "phone_code" ? "smsCode" : "emailCode")}
               </button>)}

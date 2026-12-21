@@ -1016,6 +1016,7 @@
     "usePasskey": "Přihlásit se přístupovým klíčem",
     "addPasskey": "Přidat přístupový klíč",
     "passkeySaved": "Přístupový klíč byl uložen.",
+    "passkeyBrowser": "K tomuto přihlášení potřebuješ přístupový klíč. Otevři cinegenius.co v prohlížeči, který přístupové klíče podporuje.",
     "passkeyFailed": "Přístupový klíč se nepodařilo použít. Zkuste to znovu nebo zvolte jiný způsob.",
     "orEmail": "Nebo e-mailem",
     "spamHint": "Zkontrolujte také spam. Použijte nejnovější kód.",

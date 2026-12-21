@@ -1016,6 +1016,7 @@
     "usePasskey": "Logga in med en nyckel",
     "addPasskey": "Lägg till en inloggningsnyckel",
     "passkeySaved": "Inloggningsnyckeln har sparats.",
+    "passkeyBrowser": "Du behöver en nyckel för att logga in. Öppna cinegenius.co i en webbläsare som stöder nycklar (passkeys).",
     "passkeyFailed": "Inloggningsnyckeln fungerade inte. Försök igen eller välj ett annat sätt.",
     "orEmail": "Eller med e-post",
     "spamHint": "Kontrollera även skräpposten. Använd den senaste koden.",

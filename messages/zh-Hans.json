@@ -1038,6 +1038,7 @@
     "usePasskey": "使用通行密钥登录",
     "addPasskey": "添加通行密钥",
     "passkeySaved": "通行密钥已保存。",
+    "passkeyBrowser": "本次登录需要通行密钥。请在支持通行密钥的浏览器中打开 cinegenius.co。",
     "passkeyFailed": "无法使用通行密钥。请重试或选择其他方式。",
     "orEmail": "或使用电子邮箱",
     "spamHint": "请同时检查垃圾邮件文件夹，并使用最新的验证码。",

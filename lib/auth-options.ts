@@ -22,14 +22,22 @@ export function availableAuthOptions(settings: Settings | undefined, embedded: b
   return { providers, passkey: !embedded && webAuthn && !!key?.enabled && !!key.used_for_first_factor };
 }
 
+export function browserAuthCapabilities() {
+  if (typeof window === "undefined" || typeof document === "undefined") return { embedded: true, passkey: false };
+  // The app removes the appearance marker on auth routes but keeps its app marker.
+  const embedded = document.documentElement.hasAttribute("data-cg-native-community-appearance")
+    || document.documentElement.getAttribute("data-cg-native-simple-app") === "v1"
+    || !!(window as Window & {Capacitor?: {isNativePlatform?: () => boolean}}).Capacitor?.isNativePlatform?.()
+    || /FBAN|FBAV|Instagram|Line\/|; wv\)|(?:iPhone|iPad|iPod).*AppleWebKit(?!.*Safari)/i.test(navigator.userAgent);
+  const passkey = !embedded && window.isSecureContext && !!window.PublicKeyCredential && typeof navigator.credentials?.get === "function";
+  return { embedded, passkey };
+}
+
 export function browserAuthOptions(clerk: unknown) {
   // The loaded SDK already has the instance settings. Fail closed if the SDK changes shape.
   const settings = (clerk as { __internal_environment?: {userSettings?: Settings} })?.__internal_environment?.userSettings;
-  if (typeof window === "undefined" || typeof document === "undefined") return availableAuthOptions(undefined, true, false);
-  const embedded = document.documentElement.hasAttribute("data-cg-native-community-appearance")
-    || !!(window as Window & {Capacitor?: {isNativePlatform?: () => boolean}}).Capacitor?.isNativePlatform?.()
-    || /FBAN|FBAV|Instagram|Line\/|; wv\)|(?:iPhone|iPad|iPod).*AppleWebKit(?!.*Safari)/i.test(navigator.userAgent);
-  return availableAuthOptions(settings, embedded, window.isSecureContext && !!window.PublicKeyCredential && !!navigator.credentials);
+  const { embedded, passkey } = browserAuthCapabilities();
+  return availableAuthOptions(settings, embedded, passkey);
 }
 
 export function canResumeRegistration(attempt: {

@@ -1016,6 +1016,7 @@
     "usePasskey": "Belépés hozzáférési kulccsal",
     "addPasskey": "Hozzáférési kulcs hozzáadása",
     "passkeySaved": "Hozzáférési kulcs mentve.",
+    "passkeyBrowser": "Ehhez a bejelentkezéshez hozzáférési kulcs szükséges. Nyisd meg a cinegenius.co oldalt olyan böngészőben, amely támogatja a hozzáférési kulcsokat.",
     "passkeyFailed": "A hozzáférési kulcs nem működött. Próbáld újra, vagy válassz másik módszert.",
     "orEmail": "Vagy e-mailben",
     "spamHint": "Nézd meg a levélszemét mappát is. A legújabb kódot használd.",
