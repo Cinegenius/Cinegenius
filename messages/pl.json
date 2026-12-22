@@ -481,7 +481,7 @@
   "creators": {
     "heroTitle": "Filmowcy, Twórcy",
     "heroTitleHighlight": "& Fotografowie",
-    "heroDesc": "Operatorzy kamer, reżyserzy, aktorzy, charakteryzatorzy, twórcy treści — bezpośrednio do rezerwacji.",
+    "heroDesc": "Znajdź specjalistów od filmu, fotografii, mediów społecznościowych, wydarzeń na żywo i teatru.",
     "heroCta": "Utwórz profil",
     "defaultRole": "Specjalista filmowy",
     "availableImmediately": "Dostępny od zaraz",
@@ -1079,6 +1079,7 @@
     "signingIn": "Logowanie…",
     "recovering": "Trwa odzyskiwanie…",
     "forgotPassword": "Nie pamiętasz hasła?",
+    "resetPassword": "Zresetuj hasło",
     "emailSignIn": "Zaloguj się kodem e-mail",
     "authenticatorCode": "Kod z aplikacji uwierzytelniającej",
     "verificationCode": "Kod weryfikacyjny",
@@ -1265,7 +1266,7 @@
     "introDescription": "Te dane są opcjonalne. Możesz je dodać później w dowolnym momencie.",
     "reviewTitle": "Przejrzyj i zakończ",
     "reviewDescription": "Sprawdź, co zostanie utworzone. Użyj „Edytuj”, aby przejść do sekcji.",
-    "crewDetail": "Kamera, oświetlenie, dźwięk, reżyseria i wiele innych działów",
+    "crewDetail": "Kamera, oświetlenie, dźwięk, reżyseria, technika estradowa i teatr",
     "talentDetail": "Aktorstwo, modeling lub praca statystyczna",
     "locationDetail": "Na przykład mieszkanie, dom, kawiarnia lub studio",
     "equipmentDetail": "Sprzęt, pojazdy lub rekwizyty",
@@ -4470,7 +4471,7 @@
     "text_95a93d113efe6a": "Sekcje profilu",
     "text_fa2917535712c2": "Twoja oferta <part1>· Wymagane</part1>",
     "text_3796aa867f444c": "Wybierz obszary talentu lub dostawcy. Zawody ekipy filmowej w następnym kroku.",
-    "text_bb610c8cae7830": "Zawody ekipy filmowej i kreatywne <part1>· Pozostałe zawody opcjonalne</part1>",
+    "text_bb610c8cae7830": "Zawody techniczne i kreatywne <part1>· Pozostałe zawody opcjonalne</part1>",
     "text_c1a4c7a3ba9110": "Kilka zdań o Tobie i Twojej pracy …",
     "text_59c8b25c60ab9c": "Zapisywanie zdjęcia …",
     "text_ba50e1615dcc7e": "JPG, PNG, WEBP · Kilka plików naraz",
@@ -6103,7 +6104,9 @@
       "public-relations": "Public Relations",
       "sicherheit-sanitaetsdienst": "Zespół medyczny i bezpieczeństwo na planie",
       "catering-setverpflegung": "Catering / Catering na planie",
-      "filmtiere-tiertraining": "Zwierzęta filmowe i tresura zwierząt"
+      "filmtiere-tiertraining": "Zwierzęta filmowe i tresura zwierząt",
+      "veranstaltungstechnik": "Technika estradowa",
+      "theater": "Teatr"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "Tapicer planu",
         "r_a279ae7e16ec": "Główny tapicer planu",
         "r_0f2d76b6cc82": "Główny stolarz (plan)",
-        "r_08876b0452b5": "Stażyta działu artystycznego"
+        "r_08876b0452b5": "Stażyta działu artystycznego",
+        "r_71dd7169670e": "Asystent przy dekorowaniu planu"
       },
       "kostuem": {
         "r_cfc0491e1daf": "Projektant kostiumów",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "Stringer / Fixer",
         "r_dfa579f14095": "Logger / Rejestrator Materiałów",
         "r_57c0fec76f7d": "Transkrybent",
-        "r_cabe547e084e": "Badacz Obrazów"
+        "r_cabe547e084e": "Badacz Obrazów",
+        "r_e3ba5bbea69c": "Dokumentalista archiwalny"
       },
       "social": {
         "r_e8a967aad9b7": "Twórca Treści",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "Marketing i PR",
         "r_201f2da74897": "Menadżer mediów społecznościowych (Film)",
-        "r_041271a6a3ee": "Koordynator promocji"
+        "r_041271a6a3ee": "Koordynator promocji",
+        "r_15f75e0d74b3": "Rzecznik prasowy ekipy filmowej"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "Ratownik planu filmowego",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "Asystent/ka / Asystent/ka koordynacji koni",
         "r_8e8f21cf0303": "Treser/ka koni filmowych",
         "r_35f9ffa503c4": "Opiekun/ka koni / Opiekun/ka koni (Horse Wrangler)"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "Wykwalifikowany technik estradowy",
+        "r_90c51d411892": "Realizator dźwięku FOH",
+        "r_af74952e9379": "Realizator odsłuchów scenicznych",
+        "r_bc30a768e84e": "Technik bezprzewodowych systemów audio (RF)",
+        "r_addd57c34bf4": "Technik systemów nagłośnieniowych (PA)",
+        "r_fad14826852d": "Projektant oświetlenia koncertów i wydarzeń",
+        "r_c7bc1e1faade": "Operator serwera multimedialnego (wydarzenia na żywo)",
+        "r_6aa7d86f1d5d": "Pracownik techniczny sceny",
+        "r_386242088a6a": "Technik backline’u",
+        "r_6c3f672edcc0": "Koordynator realizacji wydarzenia (Show Caller)"
+      },
+      "theater": {
+        "r_93dcdf290112": "Inspicjent",
+        "r_8bf4db41adb2": "Sufler",
+        "r_35a81f5e7964": "Dramaturg teatralny",
+        "r_49c775a9b5fc": "Pedagog teatru",
+        "r_40482471774d": "Reżyser teatralny",
+        "r_2f607559212d": "Asystent reżysera teatralnego",
+        "r_a7580dc18716": "Scenograf teatralny",
+        "r_7508d8eed7ef": "Operator mechaniki scenicznej",
+        "r_8ba25c2c3464": "Garderobiany",
+        "r_7796aeccea01": "Korepetytor operowy (fortepian)"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "Stażysta działu artystycznego",
           "feminine": "Stażystka działu artystycznego",
           "neutral": "Stażysta/stażystka działu artystycznego"
+        },
+        "r_71dd7169670e": {
+          "masculine": "Asystent przy dekorowaniu planu",
+          "feminine": "Asystentka przy dekorowaniu planu",
+          "neutral": "Asystent/ka przy dekorowaniu planu"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "Badacz Obrazów",
           "feminine": "Badaczka Obrazów",
           "neutral": "Badacz/ka Obrazów"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "Dokumentalista archiwalny",
+          "feminine": "Dokumentalistka archiwalna",
+          "neutral": "Kwerendy archiwalne"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "Koordynator promocji",
           "feminine": "Koordynatorka promocji",
           "neutral": "Koordynator/ka promocji"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "Rzecznik prasowy ekipy filmowej",
+          "feminine": "Rzeczniczka prasowa ekipy filmowej",
+          "neutral": "Obsługa prasowa ekipy filmowej"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "Opiekun koni / Opiekun koni (Horse Wrangler)",
           "feminine": "Opiekunka koni / Opiekunka koni (Horse Wrangler)",
           "neutral": "Opiekun/ka koni / Opiekun/ka koni (Horse Wrangler)"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "Wykwalifikowany technik estradowy",
+          "feminine": "Wykwalifikowana techniczka estradowa",
+          "neutral": "Wykwalifikowany technik / wykwalifikowana techniczka estradowa"
+        },
+        "r_90c51d411892": {
+          "masculine": "Realizator dźwięku FOH",
+          "feminine": "Realizatorka dźwięku FOH",
+          "neutral": "Realizator/ka dźwięku FOH"
+        },
+        "r_af74952e9379": {
+          "masculine": "Realizator odsłuchów scenicznych",
+          "feminine": "Realizatorka odsłuchów scenicznych",
+          "neutral": "Realizator/ka odsłuchów scenicznych"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "Technik bezprzewodowych systemów audio (RF)",
+          "feminine": "Techniczka bezprzewodowych systemów audio (RF)",
+          "neutral": "Technik/techniczka bezprzewodowych systemów audio (RF)"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "Technik systemów nagłośnieniowych (PA)",
+          "feminine": "Techniczka systemów nagłośnieniowych (PA)",
+          "neutral": "Technik/techniczka systemów nagłośnieniowych (PA)"
+        },
+        "r_fad14826852d": {
+          "masculine": "Projektant oświetlenia koncertów i wydarzeń",
+          "feminine": "Projektantka oświetlenia koncertów i wydarzeń",
+          "neutral": "Projektant/ka oświetlenia koncertów i wydarzeń"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "Operator serwera multimedialnego (wydarzenia na żywo)",
+          "feminine": "Operatorka serwera multimedialnego (wydarzenia na żywo)",
+          "neutral": "Operator/ka serwera multimedialnego (wydarzenia na żywo)"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "Pracownik techniczny sceny",
+          "feminine": "Pracownica techniczna sceny",
+          "neutral": "Obsługa techniczna sceny"
+        },
+        "r_386242088a6a": {
+          "masculine": "Technik backline’u",
+          "feminine": "Techniczka backline’u",
+          "neutral": "Technik/techniczka backline’u"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "Koordynator realizacji wydarzenia (Show Caller)",
+          "feminine": "Koordynatorka realizacji wydarzenia (Show Caller)",
+          "neutral": "Koordynator/ka realizacji wydarzenia (Show Caller)"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "Inspicjent",
+          "feminine": "Inspicjentka",
+          "neutral": "Inspicjent/ka"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "Sufler",
+          "feminine": "Suflerka",
+          "neutral": "Sufler/ka"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "Dramaturg teatralny",
+          "feminine": "Dramaturżka teatralna",
+          "neutral": "Dramaturgia teatralna"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "Pedagog teatru",
+          "feminine": "Pedagożka teatru",
+          "neutral": "Pedagogika teatru"
+        },
+        "r_40482471774d": {
+          "masculine": "Reżyser teatralny",
+          "feminine": "Reżyserka teatralna",
+          "neutral": "Reżyseria teatralna"
+        },
+        "r_2f607559212d": {
+          "masculine": "Asystent reżysera teatralnego",
+          "feminine": "Asystentka reżysera teatralnego",
+          "neutral": "Asystent/ka reżysera teatralnego"
+        },
+        "r_a7580dc18716": {
+          "masculine": "Scenograf teatralny",
+          "feminine": "Scenografka teatralna",
+          "neutral": "Scenografia teatralna"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "Operator mechaniki scenicznej",
+          "feminine": "Operatorka mechaniki scenicznej",
+          "neutral": "Operator/ka mechaniki scenicznej"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "Garderobiany",
+          "feminine": "Garderobiana",
+          "neutral": "Garderobiany/a"
+        },
+        "r_7796aeccea01": {
+          "masculine": "Korepetytor operowy (fortepian)",
+          "feminine": "Korepetytorka operowa (fortepian)",
+          "neutral": "Korepetycje operowe (fortepian)"
         }
       }
     }

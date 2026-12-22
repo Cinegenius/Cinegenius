@@ -357,19 +357,32 @@ function termsFor(item: QuickStartRole, displayLabel?: (departmentId: string, ro
   return item.departmentId === "grip" ? [...new Set([...terms, ...gripSearchTerms(item.role)])] : terms;
 }
 
-export function findQuickStartRoles(query: string, limit = 18, departmentIds?: readonly string[], displayLabel?: (departmentId: string, role: string) => string | readonly string[]): QuickStartRole[] {
+export function findQuickStartRoles(
+  query: string, limit = 18, departmentIds?: readonly string[],
+  displayLabel?: (departmentId: string, role: string) => string | readonly string[],
+  departmentLabel?: (departmentId: string) => string,
+): QuickStartRole[] {
   const needle = normalizeOccupation(query.trim());
   if (!needle) return [];
-  const cateringDepartmentSearch = ["catering", "setverpflegung"].includes(needle);
   const allowed = departmentIds ? new Set(departmentIds) : null;
+  // A department name opens its roles, without making it an alias of each job.
+  const matchedDepartments = new Set<string>();
+  for (const dept of departments) {
+    if (allowed && !allowed.has(dept.id)) continue;
+    const labels = [dept.label, ...Object.values(dept.labels), departmentLabel?.(dept.id)];
+    if (labels.some(label => label && normalizeOccupation(label) === needle)) matchedDepartments.add(dept.id);
+  }
+  if (["catering", "setverpflegung"].includes(needle)) matchedDepartments.add(CATERING_COMPANY_CATEGORY.id);
+  const compactNeedle = needle.replaceAll(" ", "");
   return roleRecords
     .filter((item) => !allowed || allowed.has(item.departmentId))
     .map((item) => {
       const terms = termsFor(item, displayLabel).map(normalizeOccupation).filter(Boolean);
       const exact = terms.some((term) => term === needle);
       const starts = terms.some((term) => term.startsWith(needle));
-      const matches = (cateringDepartmentSearch && item.departmentId === CATERING_COMPANY_CATEGORY.id)
-        || exact || starts || terms.some((term) => term.includes(needle) || (needle.length >= 4 && needle.includes(term)));
+      const matches = matchedDepartments.has(item.departmentId) || exact || starts
+        || terms.some((term) => term.includes(needle) || (needle.length >= 4 && needle.includes(term))
+          || (compactNeedle.length >= 3 && term.replaceAll(" ", "").includes(compactNeedle)));
       return { item, matches, rank: exact ? 0 : starts ? 1 : 2 };
     })
     .filter((result) => result.matches)

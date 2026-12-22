@@ -9,6 +9,7 @@ export const PROFILE_ABOUT_HUES: Readonly<Record<string, number>> = Object.freez
   virtual: 252, redaktion: 132, social: 305, foto: 219, ki: 274,
   drehbuch: 103, "public-relations": 356, "sicherheit-sanitaetsdienst": 3,
   "catering-setverpflegung": 65, "filmtiere-tiertraining": 146,
+  veranstaltungstechnik: 192, theater: 348,
   "vor-der-kamera": 17, szenenbild: 29, vfx: 243, "animation-3d": 259,
   besetzung: 331, filmgeschaeftsfuehrung: 162, producer: 168,
   "sende-veranstaltung": 205, spezialeffekte: 39, stunts: 7, "ton-post": 180,

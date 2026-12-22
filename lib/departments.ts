@@ -543,6 +543,8 @@ export const FILM_TO_PROFILE_DEPARTMENT: Record<string, string> = {
   musik: "musik",
   producer: "produktion",
   "sende-veranstaltung": "broadcast",
+  veranstaltungstechnik: "veranstaltungstechnik",
+  theater: "theater",
   spezialeffekte: "sfx",
   stunts: "cast",
   "ton-post": "ton",
@@ -581,6 +583,16 @@ const ADDITIONAL_DEPARTMENTS: Department[] = [
     label: CATERING_DEPARTMENT_LABEL,
     labels: { de: CATERING_DEPARTMENT_LABEL, en: "Catering / Set Catering", es: "Catering de rodaje", it: "Catering sul set", cs: "Catering na place", hu: "Forgatási catering" },
     emoji: "🍽️", color: "orange", roles: [],
+  },
+  {
+    id: "veranstaltungstechnik", label: "Veranstaltungstechnik",
+    labels: { de: "Veranstaltungstechnik", en: "Live Event Technology" },
+    emoji: "🎛️", color: "cyan", roles: [],
+  },
+  {
+    id: "theater", label: "Theater",
+    labels: { de: "Theater", en: "Theatre" },
+    emoji: "🎭", color: "rose", roles: [],
   },
 ];
 
@@ -677,6 +689,7 @@ export const DEPARTMENT_TO_PROFILE_TYPES: Record<string, ProfileType[]> = {
   [ANIMAL_DEPARTMENT_ID]: ["production"],
   kostuem: ["costume"], maske: ["makeup"], post: ["postproduction"],
   sfx: ["sfx"], broadcast: ["broadcast"], virtual: ["vfx"],
+  veranstaltungstechnik: ["production"], theater: ["production"],
   "set-logistik": ["production"], redaktion: ["filmmaker"], social: ["creator"],
   foto: ["photographer"], ki: ["filmmaker"], drehbuch: ["writer"],
   "public-relations": ["creator"], musik: ["filmmaker"],

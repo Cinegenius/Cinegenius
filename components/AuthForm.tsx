@@ -40,6 +40,24 @@ type AuthFormProps = {
 const inputClass = "mt-2 min-h-12 w-full rounded-xl border border-border bg-bg-secondary px-4 text-base text-text-primary outline-none transition-colors placeholder:text-text-muted focus:border-gold focus:ring-2 focus:ring-gold/20";
 const buttonClass = "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gold px-5 text-base font-bold text-bg-primary transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60";
 const secondaryButtonClass = "inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-4 text-sm font-semibold text-text-secondary transition-colors hover:border-gold hover:text-gold disabled:opacity-60";
+const credentialActionClass = "inline-flex min-h-11 min-w-0 flex-1 basis-44 items-center justify-center rounded-xl border border-gold/60 bg-gold/5 px-3 py-2 text-center text-sm font-semibold text-gold [overflow-wrap:anywhere] hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-60";
+
+function revealCredentialHelp(panel: HTMLDivElement | null) {
+  panel?.scrollIntoView({ block: "nearest" });
+}
+
+// Link.onNavigate runs only for a same-tab client transition. Discard the
+// address on arrival, or shortly after an interrupted navigation.
+let registrationPrefill: { email: string; destination: string; timer: number } | undefined;
+function clearRegistrationPrefill() {
+  if (registrationPrefill) window.clearTimeout(registrationPrefill.timer);
+  registrationPrefill = undefined;
+}
+
+function prepareRegistration(email: string, destination: string) {
+  clearRegistrationPrefill();
+  registrationPrefill = { email: email.trim(), destination, timer: window.setTimeout(clearRegistrationPrefill, 15000) };
+}
 
 async function runAuthAction<T>(translate: (key: string, values?: Record<string, string | number>) => string, action: () => Promise<T>, setError: (message: string) => void, fallback: string, context: AuthErrorContext = "sign-in"): Promise<T | undefined> {
   try {
@@ -87,7 +105,11 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   const [storedStep, setStep] = useState<SignInStep>(resumeChallenge ? "mfa" : "credentials");
   const [factor, setFactor] = useState<"email_code" | "phone_code" | "totp" | "backup_code" | null>(null);
   const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
+  const [issue, setError] = useState<string | { credentials: "invalid" | "edited" }>("");
+  // Keep a rejected password attempt neutral even if Clerk associates the
+  // same failure with a specific field until the next request.
+  const credentialIssue = typeof issue !== "string";
+  const error = !credentialIssue ? issue : issue.credentials === "invalid" ? t("credentialsError") : "";
   const [submitting, setSubmitting] = useState(false);
   const submissionInFlight = useRef(false);
   const signInAttemptStarted = useRef(false);
@@ -96,6 +118,7 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   // A restored Clerk attempt can already require a new password before this
   // component's local step has changed. Do not replace or reset that attempt.
   const step = isLoaded && signIn.status === "needs_new_password" ? "new-password" : storedStep;
+  const showCredentialHelp = step === "credentials" && !recoveringPassword && credentialIssue && !!error;
 
   useEffect(() => {
     if (resetCooldownSeconds <= 0) return;
@@ -272,10 +295,13 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
         setError(uiText("auth.invalidEmail"));
         return;
       }
-      const result = await runAuthAction(uiText, () => signIn.password({ emailAddress: email.trim(), password }), setError, uiText("auth.loginError"));
-      if (!result || result.error) {
+      try {
+        const result = await signIn.password({ emailAddress: email.trim(), password });
+        if (result.error) throw result.error;
+      } catch (cause) {
         signInAttemptStarted.current = false;
-        if (result?.error) setError(readableAuthError(uiText, result.error, uiText("auth.loginError")));
+        const key = authErrorMessageKey(cause);
+        setError(key === "auth.credentialsError" ? { credentials: "invalid" } : uiText(key ?? "auth.loginError"));
         return;
       }
       const nextAction = getPasswordSignInAction(signIn.status);
@@ -580,25 +606,39 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
         <form onSubmit={recoveringPassword ? (event) => {event.preventDefault(); void startPasswordReset();} : submitPassword} className="space-y-5" noValidate>
           {recoveringPassword && <p className="text-sm text-text-secondary">{uiText("AdminAccess.resetIntro")}</p>}
           <label className="block text-sm font-medium text-text-primary">
-            {t("email")}<input id="sign-in-email" autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email} onChange={(event) => { setEmail(event.target.value); setResetEmailError(""); }} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} aria-invalid={!!resetEmailError} aria-describedby={resetEmailError ? "reset-email-error" : undefined} />
-            {errors.fields.identifier && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.identifier, t("invalidEmail"))}</span>}
+            {t("email")}<input id="sign-in-email" autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email}
+              onChange={(event) => { setEmail(event.target.value); setResetEmailError(""); if (showCredentialHelp) setError({ credentials: "edited" }); }}
+              className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} aria-invalid={!!resetEmailError || showCredentialHelp}
+              aria-describedby={resetEmailError ? "reset-email-error" : showCredentialHelp ? "sign-in-credentials-error" : undefined} />
+            {!credentialIssue && errors.fields.identifier && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.identifier, t("invalidEmail"))}</span>}
             {resetEmailError && <span id="reset-email-error" className="mt-1 block text-sm text-red-400">{localizeAuthMessage(resetEmailError, t)}</span>}
           </label>
           {!recoveringPassword && <label className="block text-sm font-medium text-text-primary">
-            {t("password")}<input autoComplete="current-password" type="password" required value={password} onChange={(event) => setPassword(event.target.value)} className={inputClass} placeholder={t("yourPassword")} />
-            {errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("credentialsError"))}</span>}
+            {t("password")}<input autoComplete="current-password" type="password" required value={password}
+              onChange={(event) => { setPassword(event.target.value); if (showCredentialHelp) setError({ credentials: "edited" }); }}
+              className={inputClass} placeholder={t("yourPassword")} aria-invalid={showCredentialHelp} aria-describedby={showCredentialHelp ? "sign-in-credentials-error" : undefined} />
+            {!credentialIssue && errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("credentialsError"))}</span>}
           </label>}
           <button type="submit" disabled={!isLoaded || !signIn || busy} className={buttonClass}>
             {!isLoaded ? t("loadingService") : busy ? t("signingIn") : recoveringPassword ? t("forgotPassword") : t("signIn")}
           </button>
+          {showCredentialHelp && <div ref={revealCredentialHelp} className="space-y-3 scroll-mb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <p role="alert" id="sign-in-credentials-error" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>
+            <div className="flex flex-wrap gap-2">
+              <Link prefetch href={signUpDestination} onNavigate={() => prepareRegistration(email, destination)} className={credentialActionClass}>{t("createAccount")}</Link>
+              <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => void startPasswordReset()} className={credentialActionClass}>
+                {resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : t("resetPassword")}
+              </button>
+            </div>
+          </div>}
           {recoveringPassword && <button type="button" onClick={() => setRecoveringPassword(false)} className="min-h-11 text-sm text-gold">{t("backSignIn")}</button>}
-          {!recoveringPassword && <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-            <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => {
+          {!recoveringPassword && <div className={showCredentialHelp ? "flex justify-center text-sm" : "flex flex-wrap items-center justify-between gap-3 text-sm"}>
+            {!showCredentialHelp && <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => {
               if (email.trim()) void startPasswordReset();
               else { setError(""); setResetEmailError(""); setRecoveringPassword(true); }
             }} className="min-h-11 text-text-muted underline-offset-4 hover:text-gold hover:underline disabled:opacity-50">
               {resetRequestInProgress ? t("recovering") : resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : t("forgotPassword")}
-            </button>
+            </button>}
             <button type="button" disabled={!isLoaded || !signIn || busy || !email.trim()} onClick={() => void sendEmailCode()} className="min-h-11 text-gold underline-offset-4 hover:underline disabled:opacity-50">
               {t("emailSignIn")}</button>
           </div>}
@@ -680,7 +720,7 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       )}
 
       {!error && (message || step === "new-password") && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{message ? localizeAuthMessage(message, t) : t("passwordChangeRequired")}</p>}
-      {error && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
+      {error && !showCredentialHelp && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
       <p className="mt-6 text-center text-sm text-text-muted">
         {error && step === "credentials" ? t("unfinished") : t("noAccount")}{" "}
         <Link prefetch href={signUpDestination} className="font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">{error && step === "credentials" ? t("resume") : t("registerNow")}</Link>
@@ -714,7 +754,8 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
   const clerk = useClerk();
   const { isLoaded, isSignedIn } = useReadyAuth();
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(() => registrationPrefill && registrationPrefill.destination === providerDestination ? registrationPrefill.email : "");
+  useEffect(clearRegistrationPrefill, []);
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [selectedStep, setStep] = useState<"credentials" | "verify" | null>(null);

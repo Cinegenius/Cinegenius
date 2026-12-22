@@ -481,7 +481,7 @@
   "creators": {
     "heroTitle": "영화 제작자, 크리에이터",
     "heroTitleHighlight": "& 사진작가",
-    "heroDesc": "카메라 오퍼레이터, 감독, 배우, 메이크업 아티스트, 콘텐츠 크리에이터 — 직접 예약 가능.",
+    "heroDesc": "영화, 사진, 소셜 미디어, 라이브 행사, 연극 분야의 전문가를 찾아보세요.",
     "heroCta": "프로필 만들기",
     "defaultRole": "영화 전문가",
     "availableImmediately": "즉시 가능",
@@ -1079,6 +1079,7 @@
     "signingIn": "로그인 중…",
     "recovering": "복구 요청 중…",
     "forgotPassword": "비밀번호를 잊으셨나요?",
+    "resetPassword": "비밀번호 재설정",
     "emailSignIn": "이메일 코드로 로그인",
     "authenticatorCode": "인증 앱 코드",
     "verificationCode": "인증 코드",
@@ -1265,7 +1266,7 @@
     "introDescription": "이 세부사항은 선택 사항입니다. 언제든지 나중에 추가할 수 있습니다.",
     "reviewTitle": "검토 및 완료",
     "reviewDescription": "생성될 내용을 검토하세요. “편집”을 사용해 섹션으로 이동할 수 있습니다.",
-    "crewDetail": "카메라, 조명, 음향, 연출 및 기타 여러 부서",
+    "crewDetail": "촬영, 조명, 음향, 연출, 공연·행사 기술, 연극 등",
     "talentDetail": "연기, 모델링 또는 엑스트라 작업",
     "locationDetail": "예: 아파트, 주택, 카페 또는 스튜디오",
     "equipmentDetail": "장비, 차량 또는 소품",
@@ -4470,7 +4471,7 @@
     "text_95a93d113efe6a": "프로필 섹션",
     "text_fa2917535712c2": "귀하의 제안 <part1>· 필수</part1>",
     "text_3796aa867f444c": "재능 또는 제공자 영역을 선택하세요. 크루 직업은 다음 단계에서 선택합니다.",
-    "text_bb610c8cae7830": "영화 크루 및 창작 직업 <part1>· 기타 직업은 선택 사항</part1>",
+    "text_bb610c8cae7830": "기술 및 창작 직종 <part1>· 기타 직업은 선택 사항</part1>",
     "text_c1a4c7a3ba9110": "귀하와 작업에 관한 간단한 소개 문장…",
     "text_59c8b25c60ab9c": "사진 저장 중…",
     "text_50631b89c1473b": "JPG, PNG, WEBP · 권장 크기 1500×500 px",
@@ -6103,7 +6104,9 @@
       "public-relations": "홍보",
       "sicherheit-sanitaetsdienst": "의료팀 및 촬영장 안전",
       "catering-setverpflegung": "케이터링 / 세트 케이터링",
-      "filmtiere-tiertraining": "영화 동물 및 동물 훈련"
+      "filmtiere-tiertraining": "영화 동물 및 동물 훈련",
+      "veranstaltungstechnik": "공연·행사 기술",
+      "theater": "연극"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "세트 장식가",
         "r_a279ae7e16ec": "수석 세트 장식가",
         "r_0f2d76b6cc82": "수석 목수 (세트)",
-        "r_08876b0452b5": "미술부 인턴"
+        "r_08876b0452b5": "미술부 인턴",
+        "r_71dd7169670e": "세트 드레서 보조"
       },
       "kostuem": {
         "r_cfc0491e1daf": "의상 디자이너",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "스트링거 / 픽서",
         "r_dfa579f14095": "로거 / 영상 로거",
         "r_57c0fec76f7d": "전사자",
-        "r_cabe547e084e": "영상 조사자"
+        "r_cabe547e084e": "영상 조사자",
+        "r_e3ba5bbea69c": "아카이브 자료 조사원"
       },
       "social": {
         "r_e8a967aad9b7": "콘텐츠 크리에이터",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "마케팅 및 PR",
         "r_201f2da74897": "소셜 미디어 매니저 (영화)",
-        "r_041271a6a3ee": "프로모션 코디네이터"
+        "r_041271a6a3ee": "프로모션 코디네이터",
+        "r_15f75e0d74b3": "영화 촬영 현장 홍보 담당자"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "세트 메딕",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "말 총괄 보조",
         "r_8e8f21cf0303": "영화 촬영용 말 훈련사",
         "r_35f9ffa503c4": "말 핸들러 (Horse Wrangler)"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "공연·행사 기술자(자격 보유)",
+        "r_90c51d411892": "FOH 음향 엔지니어",
+        "r_af74952e9379": "무대 모니터 음향 엔지니어",
+        "r_bc30a768e84e": "무선 음향 기술자(RF)",
+        "r_addd57c34bf4": "PA 음향 시스템 기술자",
+        "r_fad14826852d": "라이브 공연 조명 디자이너",
+        "r_c7bc1e1faade": "공연 영상 미디어 서버 오퍼레이터",
+        "r_6aa7d86f1d5d": "무대 작업 스태프",
+        "r_386242088a6a": "백라인 테크니션",
+        "r_6c3f672edcc0": "쇼 콜러(공연 큐 진행)"
+      },
+      "theater": {
+        "r_93dcdf290112": "무대감독",
+        "r_8bf4db41adb2": "연극 프롬프터(대사 보조)",
+        "r_35a81f5e7964": "연극 드라마투르그",
+        "r_49c775a9b5fc": "연극 교육가",
+        "r_40482471774d": "연극 연출가",
+        "r_2f607559212d": "연극 조연출",
+        "r_a7580dc18716": "무대 디자이너",
+        "r_7508d8eed7ef": "무대기계 조작원",
+        "r_8ba25c2c3464": "무대 의상 착용 보조원",
+        "r_7796aeccea01": "오페라 연습 반주자(코레페티토어)"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "미술부 인턴",
           "feminine": "미술부 인턴",
           "neutral": "미술부 인턴"
+        },
+        "r_71dd7169670e": {
+          "masculine": "세트 드레서 보조",
+          "feminine": "세트 드레서 보조",
+          "neutral": "세트 드레서 보조"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "영상 조사자",
           "feminine": "영상 조사자",
           "neutral": "영상 조사자"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "아카이브 자료 조사원",
+          "feminine": "아카이브 자료 조사원",
+          "neutral": "아카이브 자료 조사원"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "프로모션 코디네이터",
           "feminine": "프로모션 코디네이터",
           "neutral": "프로모션 코디네이터"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "영화 촬영 현장 홍보 담당자",
+          "feminine": "영화 촬영 현장 홍보 담당자",
+          "neutral": "영화 촬영 현장 홍보 담당자"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "말 핸들러 (Horse Wrangler)",
           "feminine": "말 핸들러 (Horse Wrangler)",
           "neutral": "말 핸들러 (Horse Wrangler)"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "공연·행사 기술자(자격 보유)",
+          "feminine": "공연·행사 기술자(자격 보유)",
+          "neutral": "공연·행사 기술자(자격 보유)"
+        },
+        "r_90c51d411892": {
+          "masculine": "FOH 음향 엔지니어",
+          "feminine": "FOH 음향 엔지니어",
+          "neutral": "FOH 음향 엔지니어"
+        },
+        "r_af74952e9379": {
+          "masculine": "무대 모니터 음향 엔지니어",
+          "feminine": "무대 모니터 음향 엔지니어",
+          "neutral": "무대 모니터 음향 엔지니어"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "무선 음향 기술자(RF)",
+          "feminine": "무선 음향 기술자(RF)",
+          "neutral": "무선 음향 기술자(RF)"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "PA 음향 시스템 기술자",
+          "feminine": "PA 음향 시스템 기술자",
+          "neutral": "PA 음향 시스템 기술자"
+        },
+        "r_fad14826852d": {
+          "masculine": "라이브 공연 조명 디자이너",
+          "feminine": "라이브 공연 조명 디자이너",
+          "neutral": "라이브 공연 조명 디자이너"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "공연 영상 미디어 서버 오퍼레이터",
+          "feminine": "공연 영상 미디어 서버 오퍼레이터",
+          "neutral": "공연 영상 미디어 서버 오퍼레이터"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "무대 작업 스태프",
+          "feminine": "무대 작업 스태프",
+          "neutral": "무대 작업 스태프"
+        },
+        "r_386242088a6a": {
+          "masculine": "백라인 테크니션",
+          "feminine": "백라인 테크니션",
+          "neutral": "백라인 테크니션"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "쇼 콜러(공연 큐 진행)",
+          "feminine": "쇼 콜러(공연 큐 진행)",
+          "neutral": "쇼 콜러(공연 큐 진행)"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "무대감독",
+          "feminine": "무대감독",
+          "neutral": "무대감독"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "연극 프롬프터(대사 보조)",
+          "feminine": "연극 프롬프터(대사 보조)",
+          "neutral": "연극 프롬프터(대사 보조)"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "연극 드라마투르그",
+          "feminine": "연극 드라마투르그",
+          "neutral": "연극 드라마투르그"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "연극 교육가",
+          "feminine": "연극 교육가",
+          "neutral": "연극 교육가"
+        },
+        "r_40482471774d": {
+          "masculine": "연극 연출가",
+          "feminine": "연극 연출가",
+          "neutral": "연극 연출가"
+        },
+        "r_2f607559212d": {
+          "masculine": "연극 조연출",
+          "feminine": "연극 조연출",
+          "neutral": "연극 조연출"
+        },
+        "r_a7580dc18716": {
+          "masculine": "무대 디자이너",
+          "feminine": "무대 디자이너",
+          "neutral": "무대 디자이너"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "무대기계 조작원",
+          "feminine": "무대기계 조작원",
+          "neutral": "무대기계 조작원"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "무대 의상 착용 보조원",
+          "feminine": "무대 의상 착용 보조원",
+          "neutral": "무대 의상 착용 보조원"
+        },
+        "r_7796aeccea01": {
+          "masculine": "오페라 연습 반주자(코레페티토어)",
+          "feminine": "오페라 연습 반주자(코레페티토어)",
+          "neutral": "오페라 연습 반주자(코레페티토어)"
         }
       }
     }

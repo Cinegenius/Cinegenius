@@ -459,7 +459,7 @@
   "creators": {
     "heroTitle": "Filmmakers, Creators",
     "heroTitleHighlight": "& Photographers",
-    "heroDesc": "Camera operators, directors, actors, makeup artists, content creators — directly bookable.",
+    "heroDesc": "Find professionals for film, photography, social media, live events and theatre.",
     "heroCta": "Create profile",
     "defaultRole": "Film professional",
     "availableImmediately": "Available immediately",
@@ -1057,6 +1057,7 @@
     "signingIn": "Signing in…",
     "recovering": "Requesting recovery…",
     "forgotPassword": "Forgot password?",
+    "resetPassword": "Reset your password",
     "emailSignIn": "Sign in with an email code",
     "authenticatorCode": "Authenticator app code",
     "verificationCode": "Verification code",
@@ -1243,7 +1244,7 @@
     "introDescription": "These details are optional. You can add them later at any time.",
     "reviewTitle": "Review and finish",
     "reviewDescription": "Review what will be created. Use “Edit” to jump to a section.",
-    "crewDetail": "Camera, lighting, sound, directing and many other departments",
+    "crewDetail": "Camera, lighting, sound, directing, live events and theatre",
     "talentDetail": "Acting, modelling or background work",
     "locationDetail": "For example a flat, house, café or studio",
     "equipmentDetail": "Equipment, vehicles or props",
@@ -4470,7 +4471,7 @@
     "text_95a93d113efe6a": "Profile sections",
     "text_fa2917535712c2": "Your offer <part1>· Required</part1>",
     "text_3796aa867f444c": "Select talent or provider areas. Crew occupations are in the next step.",
-    "text_bb610c8cae7830": "Film crew and creative occupations <part1>· Other occupations optional</part1>",
+    "text_bb610c8cae7830": "Crew and creative roles <part1>· Other occupations optional</part1>",
     "text_c1a4c7a3ba9110": "A few sentences about you and your work …",
     "text_59c8b25c60ab9c": "Saving photo …",
     "text_ba50e1615dcc7e": "JPG, PNG, WEBP · Multiple files at once",
@@ -6103,7 +6104,9 @@
       "public-relations": "Public Relations",
       "sicherheit-sanitaetsdienst": "Medical Team & Set Safety",
       "catering-setverpflegung": "Catering / Set Catering",
-      "filmtiere-tiertraining": "Film Animals & Animal Training"
+      "filmtiere-tiertraining": "Film Animals & Animal Training",
+      "veranstaltungstechnik": "Live Event Technology",
+      "theater": "Theatre"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "Set Upholsterer",
         "r_a279ae7e16ec": "Head Set Upholsterer",
         "r_0f2d76b6cc82": "Head Carpenter (Set)",
-        "r_08876b0452b5": "Art Department Intern"
+        "r_08876b0452b5": "Art Department Intern",
+        "r_71dd7169670e": "Set Dressing Assistant"
       },
       "kostuem": {
         "r_cfc0491e1daf": "Costume Designer",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "Stringer / Fixer",
         "r_dfa579f14095": "Logger / Footage Logger",
         "r_57c0fec76f7d": "Transcriptionist",
-        "r_cabe547e084e": "Picture Researcher"
+        "r_cabe547e084e": "Picture Researcher",
+        "r_e3ba5bbea69c": "Archive Researcher"
       },
       "social": {
         "r_e8a967aad9b7": "Content Creator",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "Marketing & PR",
         "r_201f2da74897": "Social Media Manager (Film)",
-        "r_041271a6a3ee": "Promotions Coordinator"
+        "r_041271a6a3ee": "Promotions Coordinator",
+        "r_15f75e0d74b3": "Unit Publicist"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "Set Medic",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "Assistant Horse Master",
         "r_8e8f21cf0303": "Film horse trainer",
         "r_35f9ffa503c4": "Horse Wrangler"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "Qualified Event Technician",
+        "r_90c51d411892": "FOH Sound Engineer",
+        "r_af74952e9379": "Monitor Sound Engineer",
+        "r_bc30a768e84e": "RF Technician",
+        "r_addd57c34bf4": "PA System Technician",
+        "r_fad14826852d": "Live Lighting Designer",
+        "r_c7bc1e1faade": "Live Media Server Operator",
+        "r_6aa7d86f1d5d": "Stagehand",
+        "r_386242088a6a": "Backline Technician",
+        "r_6c3f672edcc0": "Show Caller"
+      },
+      "theater": {
+        "r_93dcdf290112": "Stage Manager",
+        "r_8bf4db41adb2": "Theatre Prompter",
+        "r_35a81f5e7964": "Theatre Dramaturg",
+        "r_49c775a9b5fc": "Theatre Educator",
+        "r_40482471774d": "Theatre Director",
+        "r_2f607559212d": "Assistant Theatre Director",
+        "r_a7580dc18716": "Stage Designer",
+        "r_7508d8eed7ef": "Stage Machinery Operator",
+        "r_8ba25c2c3464": "Theatre Dresser",
+        "r_7796aeccea01": "Répétiteur"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "Art Department Intern",
           "feminine": "Art Department Intern",
           "neutral": "Art Department Intern"
+        },
+        "r_71dd7169670e": {
+          "masculine": "Set Dressing Assistant",
+          "feminine": "Set Dressing Assistant",
+          "neutral": "Set Dressing Assistant"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "Picture Researcher",
           "feminine": "Picture Researcher",
           "neutral": "Picture Researcher"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "Archive Researcher",
+          "feminine": "Archive Researcher",
+          "neutral": "Archive Researcher"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "Promotions Coordinator",
           "feminine": "Promotions Coordinator",
           "neutral": "Promotions Coordinator"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "Unit Publicist",
+          "feminine": "Unit Publicist",
+          "neutral": "Unit Publicist"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "Horse Wrangler",
           "feminine": "Horse Wrangler",
           "neutral": "Horse Wrangler"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "Qualified Event Technician",
+          "feminine": "Qualified Event Technician",
+          "neutral": "Qualified Event Technician"
+        },
+        "r_90c51d411892": {
+          "masculine": "FOH Sound Engineer",
+          "feminine": "FOH Sound Engineer",
+          "neutral": "FOH Sound Engineer"
+        },
+        "r_af74952e9379": {
+          "masculine": "Monitor Sound Engineer",
+          "feminine": "Monitor Sound Engineer",
+          "neutral": "Monitor Sound Engineer"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "RF Technician",
+          "feminine": "RF Technician",
+          "neutral": "RF Technician"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "PA System Technician",
+          "feminine": "PA System Technician",
+          "neutral": "PA System Technician"
+        },
+        "r_fad14826852d": {
+          "masculine": "Live Lighting Designer",
+          "feminine": "Live Lighting Designer",
+          "neutral": "Live Lighting Designer"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "Live Media Server Operator",
+          "feminine": "Live Media Server Operator",
+          "neutral": "Live Media Server Operator"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "Stagehand",
+          "feminine": "Stagehand",
+          "neutral": "Stagehand"
+        },
+        "r_386242088a6a": {
+          "masculine": "Backline Technician",
+          "feminine": "Backline Technician",
+          "neutral": "Backline Technician"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "Show Caller",
+          "feminine": "Show Caller",
+          "neutral": "Show Caller"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "Stage Manager",
+          "feminine": "Stage Manager",
+          "neutral": "Stage Manager"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "Theatre Prompter",
+          "feminine": "Theatre Prompter",
+          "neutral": "Theatre Prompter"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "Theatre Dramaturg",
+          "feminine": "Theatre Dramaturg",
+          "neutral": "Theatre Dramaturg"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "Theatre Educator",
+          "feminine": "Theatre Educator",
+          "neutral": "Theatre Educator"
+        },
+        "r_40482471774d": {
+          "masculine": "Theatre Director",
+          "feminine": "Theatre Director",
+          "neutral": "Theatre Director"
+        },
+        "r_2f607559212d": {
+          "masculine": "Assistant Theatre Director",
+          "feminine": "Assistant Theatre Director",
+          "neutral": "Assistant Theatre Director"
+        },
+        "r_a7580dc18716": {
+          "masculine": "Stage Designer",
+          "feminine": "Stage Designer",
+          "neutral": "Stage Designer"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "Stage Machinery Operator",
+          "feminine": "Stage Machinery Operator",
+          "neutral": "Stage Machinery Operator"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "Theatre Dresser",
+          "feminine": "Theatre Dresser",
+          "neutral": "Theatre Dresser"
+        },
+        "r_7796aeccea01": {
+          "masculine": "Répétiteur",
+          "feminine": "Répétiteur",
+          "neutral": "Répétiteur"
         }
       }
     }

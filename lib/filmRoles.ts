@@ -1,7 +1,7 @@
 /**
  * CineGenius – Berufe-Struktur
  * Single source of truth für alle Departments und Rollen.
- * Umfasst Film, Social Media und Fotografie.
+ * Umfasst Film, Live-Veranstaltungen, Theater, Social Media und Fotografie.
  */
 
 import { ANIMAL_DEPARTMENT_ID, ANIMAL_DEPARTMENT_LABEL, ANIMAL_OCCUPATIONS, animalSearchTerms } from "@/lib/animal-taxonomy";
@@ -9,7 +9,7 @@ import { GRIP_DEPARTMENT_LABEL, GRIP_OCCUPATIONS } from "@/lib/gripTaxonomy";
 import { CATERING_DEPARTMENT_ID, CATERING_DEPARTMENT_LABEL, CATERING_OCCUPATIONS } from "@/lib/catering-taxonomy";
 import { SAFETY_MEDICAL_DEPARTMENT_ID, SAFETY_MEDICAL_DEPARTMENT_LABEL, SAFETY_MEDICAL_OCCUPATIONS } from "@/lib/safety-medical-taxonomy";
 
-export type Platform = "film" | "social" | "photo";
+export type Platform = "film" | "live" | "social" | "photo";
 
 export type FilmRole = {
   id: string;
@@ -25,7 +25,7 @@ export type FilmDepartment = {
   label: string;               // Gewerkname
   color: string;               // Tailwind text-color
   bg: string;                  // Tailwind bg/border (für Badges)
-  platform: Platform;          // Film | Social Media | Fotografie
+  platform: Platform;
   roles: FilmRole[];
 };
 
@@ -382,6 +382,7 @@ export const FILM_DEPARTMENTS: FilmDepartment[] = [
       { id: "cheftischler",                 label: "Cheftischler*in",                      labelEn: "Head Carpenter (Set)" },
       { id: "drechsler",                    label: "Drechsler*in",                         labelEn: "Turner / Woodworker (Set)" },
       { id: "ausstattungspraktikant",       label: "Ausstattungspraktikant*in",            labelEn: "Art Department Intern" },
+      { id: "set-dressing-assistenz",       label: "Set-Dressing-Assistenz",              labelEn: "Set Dressing Assistant" },
     ],
   },
   {
@@ -775,6 +776,44 @@ export const FILM_DEPARTMENTS: FilmDepartment[] = [
     ],
   },
   {
+    id: "veranstaltungstechnik",
+    label: "Veranstaltungstechnik",
+    color: "text-cyan-400",
+    bg: "bg-cyan-500/10 border-cyan-500/20",
+    platform: "live",
+    roles: [
+      { id: "fachkraft-veranstaltungstechnik", label: "Fachkraft für Veranstaltungstechnik", labelEn: "Qualified Event Technician" },
+      { id: "foh-ton", label: "FOH-Tontechniker*in", labelEn: "FOH Sound Engineer" },
+      { id: "monitor-ton", label: "Monitortontechniker*in", labelEn: "Monitor Sound Engineer" },
+      { id: "rf-technik", label: "Funktechniker*in (HF)", labelEn: "RF Technician" },
+      { id: "pa-systemtechnik", label: "Systemtechniker*in (PA)", labelEn: "PA System Technician" },
+      { id: "live-lichtdesign", label: "Lichtdesigner*in (Live)", labelEn: "Live Lighting Designer" },
+      { id: "live-medienserver", label: "Medienserver-Operator*in (Live)", labelEn: "Live Media Server Operator" },
+      { id: "stagehand", label: "Stagehand", labelEn: "Stagehand" },
+      { id: "backline-technik", label: "Backliner*in", labelEn: "Backline Technician" },
+      { id: "show-caller", label: "Showcaller*in", labelEn: "Show Caller" },
+    ],
+  },
+  {
+    id: "theater",
+    label: "Theater",
+    color: "text-rose-400",
+    bg: "bg-rose-500/10 border-rose-500/20",
+    platform: "live",
+    roles: [
+      { id: "inspizienz", label: "Inspizient*in", labelEn: "Stage Manager" },
+      { id: "soufflage", label: "Souffleur / Souffleuse", labelEn: "Theatre Prompter" },
+      { id: "theaterdramaturgie", label: "Theaterdramaturg*in", labelEn: "Theatre Dramaturg" },
+      { id: "theaterpaedagogik", label: "Theaterpädagog*in", labelEn: "Theatre Educator" },
+      { id: "theaterregie", label: "Theaterregisseur*in", labelEn: "Theatre Director" },
+      { id: "theater-regieassistenz", label: "Regieassistenz (Theater)", labelEn: "Assistant Theatre Director" },
+      { id: "buehnenbild-theater", label: "Bühnenbildner*in (Theater)", labelEn: "Stage Designer" },
+      { id: "buehnenmaschinerie", label: "Bühnenmaschinist*in", labelEn: "Stage Machinery Operator" },
+      { id: "ankleide", label: "Ankleider*in (Theater)", labelEn: "Theatre Dresser" },
+      { id: "korrepetition", label: "Korrepetitor*in", labelEn: "Répétiteur" },
+    ],
+  },
+  {
     id: "spezialeffekte",
     label: "Spezialeffekte (SFX)",
     color: "text-red-300",
@@ -895,6 +934,7 @@ export const FILM_DEPARTMENTS: FilmDepartment[] = [
       { id: "transkriptor",                 label: "Transkriptor*in",                            labelEn: "Transcriptionist" },
       { id: "bildrecherche",                label: "Bildrecherche",                              labelEn: "Picture Researcher" },
       { id: "redaktionspraktikant",         label: "Redaktionspraktikant*in",                    labelEn: "Editorial Intern" },
+      { id: "archivrecherche",              label: "Archivrecherche",                            labelEn: "Archive Researcher" },
     ],
   },
   {
@@ -928,6 +968,7 @@ export const FILM_DEPARTMENTS: FilmDepartment[] = [
       { id: "marketing-pr",                 label: "Marketing, PR",                              labelEn: "Marketing & PR" },
       { id: "social-media-manager-film",    label: "Social Media Manager (Film/Production)",     labelEn: "Social Media Manager (Film)" },
       { id: "promotionkoordinator",         label: "Promotionkoordinator*in",                    labelEn: "Promotions Coordinator" },
+      { id: "set-presse",                  label: "Set-Presse",                                  labelEn: "Unit Publicist" },
     ],
   },
   {
@@ -1166,6 +1207,7 @@ export const DEPT_KEYWORDS: Record<string, string[]> = {
     "grip", "key grip", "dolly", "dollyfahrer", "kamerabühne", "kamerabuhne", "kran", "crane", "jib", "rigging",
   ],
   szenenbild: [
+    "set-dressing-assistenz", "set dressing assistant",
     "szenenbild", "production designer", "art director", "set decorator",
     "requisiteur", "props", "art department", "bühnenbau", "buhnenbau",
     "szenenbildner", "supervising art director", "ausstatter", "set dresser",
@@ -1224,6 +1266,14 @@ export const DEPT_KEYWORDS: Record<string, string[]> = {
     "beschallungstechniker", "sng operator", "vidiwall", "teleprompter",
     "kabelhilfe",
   ],
+  veranstaltungstechnik: [
+    "veranstaltungstechnik", "live events", "foh", "monitor engineer", "funktechnik",
+    "pa system", "lichtdesign", "medienserver", "stagehand", "backline", "showcaller",
+  ],
+  theater: [
+    "theater", "theatre", "inspizienz", "stage manager", "soufflage", "theaterdramaturgie",
+    "theaterpädagogik", "theaterregie", "bühnenbild", "bühnenmaschinist", "ankleide", "korrepetition",
+  ],
   spezialeffekte: [
     "spezialeffekte", "special effects", "sfx", "pyrotechnik", "pyrotechniker",
     "creature designer", "animatronics engineer", "puppenbauer", "waffentechniker",
@@ -1245,6 +1295,7 @@ export const DEPT_KEYWORDS: Record<string, string[]> = {
     "sound design assistent", "schnittassistent ton",
   ],
   "tv-web-content": [
+    "archivrecherche", "archive researcher",
     "redaktion", "redakteur", "chefredakteur", "redaktionsleiter",
     "tv autor", "ablaufkoordinator", "herstellungsleiter sender",
     "chef vom dienst", "bildredakteur", "schnittredakteur",
@@ -1259,6 +1310,7 @@ export const DEPT_KEYWORDS: Record<string, string[]> = {
     "media server", "led wall", "vp tracking", "vp led",
   ],
   "public-relation": [
+    "set-presse", "unit publicist",
     "marketing", "pr", "public relation", "promotionkoordinator",
     "social media manager film",
   ],
@@ -1353,12 +1405,14 @@ export const DEPT_KEYWORDS: Record<string, string[]> = {
 /** Departments grouped by platform — für UI-Tabs */
 export const DEPARTMENTS_BY_PLATFORM: Record<Platform, FilmDepartment[]> = {
   film: FILM_DEPARTMENTS.filter((d) => d.platform === "film"),
+  live: FILM_DEPARTMENTS.filter((d) => d.platform === "live"),
   social: FILM_DEPARTMENTS.filter((d) => d.platform === "social"),
   photo: FILM_DEPARTMENTS.filter((d) => d.platform === "photo"),
 };
 
 export const PLATFORM_LABELS: Record<Platform, string> = {
   film: "Film",
+  live: "Live",
   social: "Social Media",
   photo: "Fotografie",
 };

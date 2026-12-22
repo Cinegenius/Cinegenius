@@ -27,7 +27,7 @@ export default function SetupRolePicker({ invalidDescription, intent, value, onT
   const allowed = intent === "talent" ? ["cast"] : departmentId ? [departmentId] : crewDepartments.map(item => item.id);
   const browsing = intent === "talent" || !!departmentId;
   const matches = query.trim()
-    ? findQuickStartRoles(query, Number.MAX_SAFE_INTEGER, allowed, searchLabels)
+    ? findQuickStartRoles(query, Number.MAX_SAFE_INTEGER, allowed, searchLabels, departmentLabel)
     : browsing ? departments.filter(item => allowed.includes(item.id)).flatMap(item => [...new Set(item.roles)].map(role => ({ departmentId: item.id, role }))) : [];
   const searching = !!query.trim() || browsing;
   return <div className="min-w-0 space-y-4" data-setup-role-picker={intent}>

@@ -481,7 +481,7 @@
   "creators": {
     "heroTitle": "Watengenezaji wa Filamu, Waumbaji",
     "heroTitleHighlight": "& Wapiga Picha",
-    "heroDesc": "Waendeshaji kamera, wakurugenzi, waigizaji, wasanii wa makeup, waumbaji wa maudhui — waweza kuhifadhi moja kwa moja.",
+    "heroDesc": "Tafuta wataalamu wa filamu, upigaji picha, mitandao ya kijamii, matukio ya moja kwa moja na maigizo ya jukwaani.",
     "heroCta": "Tengeneza wasifu",
     "defaultRole": "Mtaalamu wa filamu",
     "availableImmediately": "Anapatikana mara moja",
@@ -1079,6 +1079,7 @@
     "signingIn": "Kuingia…",
     "recovering": "Kuomba kurejesha akaunti…",
     "forgotPassword": "Umesahau nenosiri?",
+    "resetPassword": "Weka upya nenosiri lako",
     "emailSignIn": "Ingia kwa msimbo wa barua pepe",
     "authenticatorCode": "Msimbo wa programu ya uthibitishaji",
     "verificationCode": "Msimbo wa uthibitishaji",
@@ -1265,7 +1266,7 @@
     "introDescription": "Maelezo haya ni hiari. Unaweza kuyaongeza baadaye wakati wowote.",
     "reviewTitle": "Kagua na maliza",
     "reviewDescription": "Kagua kile kitakachoundwa. Tumia “Hariri” kuruka sehemu.",
-    "crewDetail": "Kamera, taa, sauti, uongozaji na idara nyingine nyingi",
+    "crewDetail": "Kamera, taa, sauti, uongozaji, teknolojia ya matukio ya moja kwa moja na maigizo ya jukwaani",
     "talentDetail": "Kuigiza, uigizaji wa mfano au kazi ya nyuma",
     "locationDetail": "Kwa mfano ghorofa, nyumba, kafé au studio",
     "equipmentDetail": "Vifaa, magari au vifaa vya seti",
@@ -4470,7 +4471,7 @@
     "text_95a93d113efe6a": "Sehemu za wasifu",
     "text_fa2917535712c2": "Ombi lako <part1>· Lazima</part1>",
     "text_3796aa867f444c": "Chagua maeneo ya vipaji au watoa huduma. Kazi za kikosi ziko katika hatua inayofuata.",
-    "text_bb610c8cae7830": "Kazi za kikosi cha filamu na ubunifu <part1>· Kazi nyingine ni hiari</part1>",
+    "text_bb610c8cae7830": "Kazi za kiufundi na ubunifu <part1>· Kazi nyingine ni hiari</part1>",
     "text_c1a4c7a3ba9110": "Sentensi chache kuhusu wewe na kazi yako …",
     "text_59c8b25c60ab9c": "Inahifadhi picha …",
     "text_50631b89c1473b": "JPG, PNG, WEBP · Kiwango bora 1500×500 px",
@@ -6103,7 +6104,9 @@
       "public-relations": "Mahusiano ya Umma",
       "sicherheit-sanitaetsdienst": "Timu ya Matibabu & Usalama wa Seti",
       "catering-setverpflegung": "Huduma ya Chakula / Seti",
-      "filmtiere-tiertraining": "Wanyama wa Filamu & Mafunzo ya Wanyama"
+      "filmtiere-tiertraining": "Wanyama wa Filamu & Mafunzo ya Wanyama",
+      "veranstaltungstechnik": "Teknolojia ya Matukio ya Moja kwa Moja",
+      "theater": "Tamthilia za Jukwaani"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "Mshonaji wa Seti",
         "r_a279ae7e16ec": "Mshonaji Mkuu wa Seti",
         "r_0f2d76b6cc82": "Mkuu wa Ujenzi wa Mbao (Seti)",
-        "r_08876b0452b5": "Mwanafunzi wa Idara ya Sanaa"
+        "r_08876b0452b5": "Mwanafunzi wa Idara ya Sanaa",
+        "r_71dd7169670e": "Msaidizi wa Upambaji wa Seti"
       },
       "kostuem": {
         "r_cfc0491e1daf": "Mbunifu wa Mavazi",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "Mwandishi wa Habari / Mratibu",
         "r_dfa579f14095": "Mwandishi wa Rekodi / Mwandishi wa Video",
         "r_57c0fec76f7d": "Mwandishi wa Manukuu",
-        "r_cabe547e084e": "Mtafiti wa Picha"
+        "r_cabe547e084e": "Mtafiti wa Picha",
+        "r_e3ba5bbea69c": "Mtafiti wa Nyaraka za Kumbukumbu"
       },
       "social": {
         "r_e8a967aad9b7": "Muumba wa Maudhui",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "Masoko na Mahusiano ya Umma",
         "r_201f2da74897": "Msimamizi wa Mitandao ya Kijamii (Filamu)",
-        "r_041271a6a3ee": "Mrathibu wa Matangazo"
+        "r_041271a6a3ee": "Mrathibu wa Matangazo",
+        "r_15f75e0d74b3": "Afisa Habari wa Timu ya Uandaaji wa Filamu"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "Daktari wa Seti",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "Msaidizi wa Mwalimu wa Farasi",
         "r_8e8f21cf0303": "Mfundishaji wa Farasi wa Filamu",
         "r_35f9ffa503c4": "Mshughulikiaji wa Farasi"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "Fundi Aliyehitimu wa Mitambo ya Matukio",
+        "r_90c51d411892": "Mhandisi wa Sauti kwa Hadhira (FOH)",
+        "r_af74952e9379": "Mhandisi wa Sauti kwa Wasanii Jukwaani",
+        "r_bc30a768e84e": "Fundi wa Mifumo ya Sauti Isiyotumia Waya (RF)",
+        "r_addd57c34bf4": "Fundi wa Mfumo wa Kukuza Sauti (PA)",
+        "r_fad14826852d": "Mbunifu wa Taa za Maonesho ya Moja kwa Moja",
+        "r_c7bc1e1faade": "Mwendeshaji wa Seva ya Video za Maonesho ya Moja kwa Moja",
+        "r_6aa7d86f1d5d": "Msaidizi wa Ufundi Jukwaani",
+        "r_386242088a6a": "Fundi wa Vifaa vya Bendi (Backline)",
+        "r_6c3f672edcc0": "Mtoa Ishara za Kuendesha Onyesho (Show Caller)"
+      },
+      "theater": {
+        "r_93dcdf290112": "Msimamizi wa Jukwaa la Tamthilia",
+        "r_8bf4db41adb2": "Mkumbushaji wa Maneno ya Waigizaji",
+        "r_35a81f5e7964": "Mtaalamu wa Muundo wa Tamthilia",
+        "r_49c775a9b5fc": "Mwalimu wa Sanaa za Maigizo",
+        "r_40482471774d": "Mwongozaji wa Tamthilia Jukwaani",
+        "r_2f607559212d": "Msaidizi wa Mwongozaji wa Tamthilia Jukwaani",
+        "r_a7580dc18716": "Mbunifu wa Mandhari ya Jukwaa",
+        "r_7508d8eed7ef": "Mwendeshaji wa Mitambo ya Jukwaa",
+        "r_8ba25c2c3464": "Mvalishaji wa Waigizaji Jukwaani",
+        "r_7796aeccea01": "Mpiga Piano wa Mazoezi ya Opera"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "Mwanafunzi wa Idara ya Sanaa",
           "feminine": "Mwanafunzi wa Idara ya Sanaa",
           "neutral": "Mwanafunzi wa Idara ya Sanaa"
+        },
+        "r_71dd7169670e": {
+          "masculine": "Msaidizi wa Upambaji wa Seti",
+          "feminine": "Msaidizi wa Upambaji wa Seti",
+          "neutral": "Msaidizi wa Upambaji wa Seti"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "Mtafiti wa Picha",
           "feminine": "Mtafiti wa Picha",
           "neutral": "Mtafiti wa Picha"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "Mtafiti wa Nyaraka za Kumbukumbu",
+          "feminine": "Mtafiti wa Nyaraka za Kumbukumbu",
+          "neutral": "Mtafiti wa Nyaraka za Kumbukumbu"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "Mratibu wa Matangazo",
           "feminine": "Mratibu wa Matangazo",
           "neutral": "Mratibu wa Matangazo"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "Afisa Habari wa Timu ya Uandaaji wa Filamu",
+          "feminine": "Afisa Habari wa Timu ya Uandaaji wa Filamu",
+          "neutral": "Afisa Habari wa Timu ya Uandaaji wa Filamu"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "Mshughulikia Farasi",
           "feminine": "Mshughulikia Farasi",
           "neutral": "Mshughulikia Farasi"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "Fundi Aliyehitimu wa Mitambo ya Matukio",
+          "feminine": "Fundi Aliyehitimu wa Mitambo ya Matukio",
+          "neutral": "Fundi Aliyehitimu wa Mitambo ya Matukio"
+        },
+        "r_90c51d411892": {
+          "masculine": "Mhandisi wa Sauti kwa Hadhira (FOH)",
+          "feminine": "Mhandisi wa Sauti kwa Hadhira (FOH)",
+          "neutral": "Mhandisi wa Sauti kwa Hadhira (FOH)"
+        },
+        "r_af74952e9379": {
+          "masculine": "Mhandisi wa Sauti kwa Wasanii Jukwaani",
+          "feminine": "Mhandisi wa Sauti kwa Wasanii Jukwaani",
+          "neutral": "Mhandisi wa Sauti kwa Wasanii Jukwaani"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "Fundi wa Mifumo ya Sauti Isiyotumia Waya (RF)",
+          "feminine": "Fundi wa Mifumo ya Sauti Isiyotumia Waya (RF)",
+          "neutral": "Fundi wa Mifumo ya Sauti Isiyotumia Waya (RF)"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "Fundi wa Mfumo wa Kukuza Sauti (PA)",
+          "feminine": "Fundi wa Mfumo wa Kukuza Sauti (PA)",
+          "neutral": "Fundi wa Mfumo wa Kukuza Sauti (PA)"
+        },
+        "r_fad14826852d": {
+          "masculine": "Mbunifu wa Taa za Maonesho ya Moja kwa Moja",
+          "feminine": "Mbunifu wa Taa za Maonesho ya Moja kwa Moja",
+          "neutral": "Mbunifu wa Taa za Maonesho ya Moja kwa Moja"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "Mwendeshaji wa Seva ya Video za Maonesho ya Moja kwa Moja",
+          "feminine": "Mwendeshaji wa Seva ya Video za Maonesho ya Moja kwa Moja",
+          "neutral": "Mwendeshaji wa Seva ya Video za Maonesho ya Moja kwa Moja"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "Msaidizi wa Ufundi Jukwaani",
+          "feminine": "Msaidizi wa Ufundi Jukwaani",
+          "neutral": "Msaidizi wa Ufundi Jukwaani"
+        },
+        "r_386242088a6a": {
+          "masculine": "Fundi wa Vifaa vya Bendi (Backline)",
+          "feminine": "Fundi wa Vifaa vya Bendi (Backline)",
+          "neutral": "Fundi wa Vifaa vya Bendi (Backline)"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "Mtoa Ishara za Kuendesha Onyesho (Show Caller)",
+          "feminine": "Mtoa Ishara za Kuendesha Onyesho (Show Caller)",
+          "neutral": "Mtoa Ishara za Kuendesha Onyesho (Show Caller)"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "Msimamizi wa Jukwaa la Tamthilia",
+          "feminine": "Msimamizi wa Jukwaa la Tamthilia",
+          "neutral": "Msimamizi wa Jukwaa la Tamthilia"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "Mkumbushaji wa Maneno ya Waigizaji",
+          "feminine": "Mkumbushaji wa Maneno ya Waigizaji",
+          "neutral": "Mkumbushaji wa Maneno ya Waigizaji"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "Mtaalamu wa Muundo wa Tamthilia",
+          "feminine": "Mtaalamu wa Muundo wa Tamthilia",
+          "neutral": "Mtaalamu wa Muundo wa Tamthilia"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "Mwalimu wa Sanaa za Maigizo",
+          "feminine": "Mwalimu wa Sanaa za Maigizo",
+          "neutral": "Mwalimu wa Sanaa za Maigizo"
+        },
+        "r_40482471774d": {
+          "masculine": "Mwongozaji wa Tamthilia Jukwaani",
+          "feminine": "Mwongozaji wa Tamthilia Jukwaani",
+          "neutral": "Mwongozaji wa Tamthilia Jukwaani"
+        },
+        "r_2f607559212d": {
+          "masculine": "Msaidizi wa Mwongozaji wa Tamthilia Jukwaani",
+          "feminine": "Msaidizi wa Mwongozaji wa Tamthilia Jukwaani",
+          "neutral": "Msaidizi wa Mwongozaji wa Tamthilia Jukwaani"
+        },
+        "r_a7580dc18716": {
+          "masculine": "Mbunifu wa Mandhari ya Jukwaa",
+          "feminine": "Mbunifu wa Mandhari ya Jukwaa",
+          "neutral": "Mbunifu wa Mandhari ya Jukwaa"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "Mwendeshaji wa Mitambo ya Jukwaa",
+          "feminine": "Mwendeshaji wa Mitambo ya Jukwaa",
+          "neutral": "Mwendeshaji wa Mitambo ya Jukwaa"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "Mvalishaji wa Waigizaji Jukwaani",
+          "feminine": "Mvalishaji wa Waigizaji Jukwaani",
+          "neutral": "Mvalishaji wa Waigizaji Jukwaani"
+        },
+        "r_7796aeccea01": {
+          "masculine": "Mpiga Piano wa Mazoezi ya Opera",
+          "feminine": "Mpiga Piano wa Mazoezi ya Opera",
+          "neutral": "Mpiga Piano wa Mazoezi ya Opera"
         }
       }
     }

@@ -481,7 +481,7 @@
   "creators": {
     "heroTitle": "电影制作人，创作者",
     "heroTitleHighlight": "及摄影师",
-    "heroDesc": "摄影师、导演、演员、化妆师、内容创作者——直接预订。",
+    "heroDesc": "查找电影、摄影、社交媒体、现场活动和戏剧领域的专业人士。",
     "heroCta": "创建档案",
     "defaultRole": "影视专业人士",
     "availableImmediately": "立即可用",
@@ -1079,6 +1079,7 @@
     "signingIn": "登录中…",
     "recovering": "请求恢复中…",
     "forgotPassword": "忘记密码？",
+    "resetPassword": "重置密码",
     "emailSignIn": "通过邮箱验证码登录",
     "authenticatorCode": "身份验证器验证码",
     "verificationCode": "验证码",
@@ -1265,7 +1266,7 @@
     "introDescription": "这些信息为可选，您可随时添加。",
     "reviewTitle": "审核并完成",
     "reviewDescription": "审核将创建的内容。使用“编辑”跳转到相应部分。",
-    "crewDetail": "摄影、灯光、音响、导演及其他多个部门",
+    "crewDetail": "摄影、灯光、音响、导演、现场活动技术和戏剧",
     "talentDetail": "表演、模特或群众演员",
     "locationDetail": "例如公寓、住宅、咖啡馆或摄影棚",
     "equipmentDetail": "设备、车辆或道具",
@@ -4469,7 +4470,7 @@
     "text_95a93d113efe6a": "资料部分",
     "text_fa2917535712c2": "您的服务 <part1>· 必填</part1>",
     "text_3796aa867f444c": "选择人才或供应商领域。剧组职位在下一步选择。",
-    "text_bb610c8cae7830": "电影剧组及创意职位 <part1>· 其他职位为可选</part1>",
+    "text_bb610c8cae7830": "技术与创意岗位 <part1>· 其他职位为可选</part1>",
     "text_c1a4c7a3ba9110": "关于您和您的工作的简短介绍…",
     "text_59c8b25c60ab9c": "正在保存照片…",
     "text_ba50e1615dcc7e": "JPG、PNG、WEBP · 支持多文件同时上传",
@@ -6103,7 +6104,9 @@
       "public-relations": "公共关系",
       "sicherheit-sanitaetsdienst": "医疗团队与片场安全",
       "catering-setverpflegung": "餐饮 / 片场餐饮",
-      "filmtiere-tiertraining": "影视动物与动物训练"
+      "filmtiere-tiertraining": "影视动物与动物训练",
+      "veranstaltungstechnik": "现场活动技术",
+      "theater": "戏剧"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "布景软垫师",
         "r_a279ae7e16ec": "首席布景软垫师",
         "r_0f2d76b6cc82": "首席木工（布景）",
-        "r_08876b0452b5": "美术部门实习生"
+        "r_08876b0452b5": "美术部门实习生",
+        "r_71dd7169670e": "片场布景陈设助理"
       },
       "kostuem": {
         "r_cfc0491e1daf": "服装设计师",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "自由撰稿人/联络员",
         "r_dfa579f14095": "日志员/素材日志员",
         "r_57c0fec76f7d": "转录员",
-        "r_cabe547e084e": "图片研究员"
+        "r_cabe547e084e": "图片研究员",
+        "r_e3ba5bbea69c": "档案资料研究员"
       },
       "social": {
         "r_e8a967aad9b7": "内容创作者",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "市场与公关",
         "r_201f2da74897": "社交媒体经理（影视）",
-        "r_041271a6a3ee": "推广协调员"
+        "r_041271a6a3ee": "推广协调员",
+        "r_15f75e0d74b3": "电影剧组宣传专员"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "片场医护员",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "马匹主管助理",
         "r_8e8f21cf0303": "影视马匹训练师",
         "r_35f9ffa503c4": "马匹管理员 (Horse Wrangler)"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "专业活动技术员（具备资质）",
+        "r_90c51d411892": "主扩调音师（FOH）",
+        "r_af74952e9379": "舞台返听调音师",
+        "r_bc30a768e84e": "无线音频技术员（RF）",
+        "r_addd57c34bf4": "扩声系统技术员（PA）",
+        "r_fad14826852d": "现场演出灯光设计师",
+        "r_c7bc1e1faade": "现场演出媒体服务器操作员",
+        "r_6aa7d86f1d5d": "舞台装台工",
+        "r_386242088a6a": "乐队设备技师（Backline）",
+        "r_6c3f672edcc0": "演出指令调度员（Show Caller）"
+      },
+      "theater": {
+        "r_93dcdf290112": "舞台监督",
+        "r_8bf4db41adb2": "戏剧提词员",
+        "r_35a81f5e7964": "戏剧构作",
+        "r_49c775a9b5fc": "戏剧教育工作者",
+        "r_40482471774d": "舞台剧导演",
+        "r_2f607559212d": "舞台剧导演助理",
+        "r_a7580dc18716": "舞台美术设计师",
+        "r_7508d8eed7ef": "舞台机械操作员",
+        "r_8ba25c2c3464": "剧场服装穿戴助理",
+        "r_7796aeccea01": "歌剧排练钢琴伴奏"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "美术部门实习生",
           "feminine": "美术部门实习生",
           "neutral": "美术部门实习生"
+        },
+        "r_71dd7169670e": {
+          "masculine": "片场布景陈设助理",
+          "feminine": "片场布景陈设助理",
+          "neutral": "片场布景陈设助理"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "图片研究员",
           "feminine": "图片研究员",
           "neutral": "图片研究员"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "档案资料研究员",
+          "feminine": "档案资料研究员",
+          "neutral": "档案资料研究员"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "推广协调员",
           "feminine": "推广协调员",
           "neutral": "推广协调员"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "电影剧组宣传专员",
+          "feminine": "电影剧组宣传专员",
+          "neutral": "电影剧组宣传专员"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "马匹管理员 (Horse Wrangler)",
           "feminine": "马匹管理员 (Horse Wrangler)",
           "neutral": "马匹管理员 (Horse Wrangler)"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "专业活动技术员（具备资质）",
+          "feminine": "专业活动技术员（具备资质）",
+          "neutral": "专业活动技术员（具备资质）"
+        },
+        "r_90c51d411892": {
+          "masculine": "主扩调音师（FOH）",
+          "feminine": "主扩调音师（FOH）",
+          "neutral": "主扩调音师（FOH）"
+        },
+        "r_af74952e9379": {
+          "masculine": "舞台返听调音师",
+          "feminine": "舞台返听调音师",
+          "neutral": "舞台返听调音师"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "无线音频技术员（RF）",
+          "feminine": "无线音频技术员（RF）",
+          "neutral": "无线音频技术员（RF）"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "扩声系统技术员（PA）",
+          "feminine": "扩声系统技术员（PA）",
+          "neutral": "扩声系统技术员（PA）"
+        },
+        "r_fad14826852d": {
+          "masculine": "现场演出灯光设计师",
+          "feminine": "现场演出灯光设计师",
+          "neutral": "现场演出灯光设计师"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "现场演出媒体服务器操作员",
+          "feminine": "现场演出媒体服务器操作员",
+          "neutral": "现场演出媒体服务器操作员"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "舞台装台工",
+          "feminine": "舞台装台工",
+          "neutral": "舞台装台工"
+        },
+        "r_386242088a6a": {
+          "masculine": "乐队设备技师（Backline）",
+          "feminine": "乐队设备技师（Backline）",
+          "neutral": "乐队设备技师（Backline）"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "演出指令调度员（Show Caller）",
+          "feminine": "演出指令调度员（Show Caller）",
+          "neutral": "演出指令调度员（Show Caller）"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "舞台监督",
+          "feminine": "舞台监督",
+          "neutral": "舞台监督"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "戏剧提词员",
+          "feminine": "戏剧提词员",
+          "neutral": "戏剧提词员"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "戏剧构作",
+          "feminine": "戏剧构作",
+          "neutral": "戏剧构作"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "戏剧教育工作者",
+          "feminine": "戏剧教育工作者",
+          "neutral": "戏剧教育工作者"
+        },
+        "r_40482471774d": {
+          "masculine": "舞台剧导演",
+          "feminine": "舞台剧导演",
+          "neutral": "舞台剧导演"
+        },
+        "r_2f607559212d": {
+          "masculine": "舞台剧导演助理",
+          "feminine": "舞台剧导演助理",
+          "neutral": "舞台剧导演助理"
+        },
+        "r_a7580dc18716": {
+          "masculine": "舞台美术设计师",
+          "feminine": "舞台美术设计师",
+          "neutral": "舞台美术设计师"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "舞台机械操作员",
+          "feminine": "舞台机械操作员",
+          "neutral": "舞台机械操作员"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "剧场服装穿戴助理",
+          "feminine": "剧场服装穿戴助理",
+          "neutral": "剧场服装穿戴助理"
+        },
+        "r_7796aeccea01": {
+          "masculine": "歌剧排练钢琴伴奏",
+          "feminine": "歌剧排练钢琴伴奏",
+          "neutral": "歌剧排练钢琴伴奏"
         }
       }
     }

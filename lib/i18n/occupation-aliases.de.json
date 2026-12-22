@@ -509,8 +509,14 @@
     ],
     "Script Trainee": [],
     "Regieassistenz (Set-Runner)": [],
-    "1. Regieassistenz": [],
-    "2. Regieassistenz": [],
+    "1. Regieassistenz": [
+      "First Assistant Director",
+      "Erste Regieassistenz"
+    ],
+    "2. Regieassistenz": [
+      "Second Assistant Director",
+      "Zweite Regieassistenz"
+    ],
     "Skripts": [],
     "2nd Unit Regisseur*in": [
       "2nd Unit Regie",
@@ -572,7 +578,13 @@
       "3rd Unit Kameramann",
       "3rd Unit Kamerafrau"
     ],
-    "1st AC (Focus Puller)": [],
+    "1st AC (Focus Puller)": [
+      "Schärfezieher",
+      "Schärfezieherin",
+      "Schärfeassistenz",
+      "Focus Puller",
+      "First Assistant Camera"
+    ],
     "2nd AC (Clapper / Loader)": [],
     "Clapper-Loader": [],
     "3. Kameraassistent*in": [
@@ -851,7 +863,10 @@
       "Beleuchter / Beleuchterin (Electrician)",
       "Beleuchterin (Electrician)",
       "Beleuchter",
-      "Beleuchterin"
+      "Beleuchterin",
+      "Filmbeleuchter",
+      "Filmbeleuchterin",
+      "Filmbeleuchtung"
     ],
     "Beleuchtungsmeister*in": [
       "Beleuchtung (Meisterqualifikation)",
@@ -990,7 +1005,14 @@
       "Filmtonmeister",
       "Filmtonmeisterin"
     ],
-    "Boom Operator": [],
+    "Boom Operator": [
+      "Tonangler",
+      "Tonanglerin",
+      "Tonangel",
+      "Originaltonassistenz",
+      "Originaltonassistent",
+      "Originaltonassistentin"
+    ],
     "Tonassistenz": [],
     "1st Sound Assistant": [],
     "1. Filmtonassistent*in": [
@@ -1510,7 +1532,10 @@
       "Bühnentechnikfachkraft",
       "Bühnentechniker / Bühnentechnikerin",
       "Bühnentechniker",
-      "Bühnentechnikerin"
+      "Bühnentechnikerin",
+      "Theatertechnik",
+      "Theatertechniker",
+      "Theatertechnikerin"
     ],
     "Konstruktionszeichner*in": [
       "Konstruktionszeichnung",
@@ -1579,7 +1604,10 @@
     ],
     "Art Department Coordinator": [
       "Art-Department-Koordinator",
-      "Art-Department-Koordinatorin"
+      "Art-Department-Koordinatorin",
+      "Szenenbildkoordination",
+      "Szenenbildkoordinator",
+      "Szenenbildkoordinatorin"
     ],
     "Assistant Art Dept. Coordinator": [
       "Art-Department-Koordinationsassistent",
@@ -1665,6 +1693,12 @@
       "Ausstattungspraktikant / Ausstattungspraktikantin",
       "Ausstattungspraktikant",
       "Ausstattungspraktikantin"
+    ],
+    "Set-Dressing-Assistenz": [
+      "Set Dressing Assistenz",
+      "Setdressing-Assistenz",
+      "Assistant Set Dresser",
+      "Set Dresser Assistant"
     ]
   },
   "kostuem": {
@@ -3080,7 +3114,9 @@
       "Studio-/Veranstaltungsmeister",
       "Studio-/Veranstaltungsmeisterin",
       "Studiomeister · Veranstaltungsmeister",
-      "Studiomeisterin · Veranstaltungsmeisterin"
+      "Studiomeisterin · Veranstaltungsmeisterin",
+      "Meister für Veranstaltungstechnik",
+      "Meisterin für Veranstaltungstechnik"
     ],
     "Veranstaltungsmanager*in": [
       "Veranstaltungsmanagement",
@@ -3106,7 +3142,13 @@
     "EVS Operator": [],
     "LSM Operator (Slomo)": [],
     "Streaming Technician": [],
-    "Rigger (Broadcast/Event)": [],
+    "Rigger (Broadcast/Event)": [
+      "Event Rigger",
+      "Veranstaltungsrigging",
+      "Veranstaltungsrigger",
+      "Veranstaltungsriggerin",
+      "Rigging Veranstaltungstechnik"
+    ],
     "Rigging Assistent*in": [
       "Rigging Assistenz",
       "Rigging-Assistenz",
@@ -3365,7 +3407,15 @@
       "Transkriptor",
       "Transkriptorin"
     ],
-    "Bildrecherche": []
+    "Bildrecherche": [],
+    "Archivrecherche": [
+      "Archivrechercheur",
+      "Archivrechercheurin",
+      "Archiv-Recherche",
+      "Footage Researcher",
+      "Archival Research",
+      "Archival Footage Research"
+    ]
   },
   "social": {
     "Content Creator": [],
@@ -3677,6 +3727,14 @@
       "Promotionkoordinator / Promotionkoordinatorin",
       "Promotionkoordinator",
       "Promotionkoordinatorin"
+    ],
+    "Set-Presse": [
+      "Setpresse",
+      "Set Press",
+      "Set-Publicist",
+      "Set Publicist",
+      "Set-PR",
+      "Unit Publicity"
     ]
   },
   "sicherheit-sanitaetsdienst": {
@@ -3752,6 +3810,212 @@
       "Fahrer / Fahrerin für Catering und Küchenmobil",
       "Fahrer für Catering und Küchenmobil",
       "Fahrerin für Catering und Küchenmobil"
+    ]
+  },
+  "veranstaltungstechnik": {
+    "Fachkraft für Veranstaltungstechnik": [
+      "Fachkraft Veranstaltungstechnik",
+      "Fachkraft fuer Veranstaltungstechnik",
+      "Event Technology Specialist",
+      "Live Event Technician"
+    ],
+    "FOH-Tontechniker*in": [
+      "FOH",
+      "FOH Engineer",
+      "Front of House Engineer",
+      "Front of House",
+      "FOH Mischer",
+      "FOH Mischerin",
+      "FOH Ton",
+      "Live Sound Engineer",
+      "Liveton",
+      "FOH-Tontechniker",
+      "FOH-Tontechnikerin",
+      "FOH-Tontechnik"
+    ],
+    "Monitortontechniker*in": [
+      "Monitor Engineer",
+      "Monitor Mixer",
+      "Monitor Mixing",
+      "Monitormischer",
+      "Monitormischerin",
+      "Monitor-Tontechnik",
+      "Monitor Sound",
+      "Monitortontechniker",
+      "Monitortontechnikerin",
+      "Monitortontechnik"
+    ],
+    "Funktechniker*in (HF)": [
+      "HF-Technik",
+      "HF-Techniker",
+      "HF-Technikerin",
+      "Funktechnik",
+      "RF Tech",
+      "RF Engineer",
+      "Frequenzkoordination",
+      "Wireless Audio Technician",
+      "Funktechniker (HF)",
+      "Funktechnikerin (HF)",
+      "Funktechnik (HF)"
+    ],
+    "Systemtechniker*in (PA)": [
+      "Systemtechniker",
+      "Systemtechnikerin",
+      "Systemtechnik Beschallung",
+      "PA-Techniker",
+      "PA-Technikerin",
+      "PA System Engineer",
+      "Audio Systems Engineer",
+      "System Engineer Audio",
+      "Systemtechniker (PA)",
+      "Systemtechnikerin (PA)",
+      "PA-Systemtechnik"
+    ],
+    "Lichtdesigner*in (Live)": [
+      "Lichtdesign",
+      "Lichtdesigner",
+      "Lichtdesignerin",
+      "Showlicht",
+      "Showlichtdesign",
+      "Lighting Designer",
+      "Concert Lighting Designer",
+      "Lichtdesigner (Live)",
+      "Lichtdesignerin (Live)",
+      "Live-Lichtdesign"
+    ],
+    "Medienserver-Operator*in (Live)": [
+      "Medienserver",
+      "Medienserver Operator",
+      "Media Server Operator Live",
+      "Mediaserver Operator",
+      "Live Video Server Operator",
+      "Medienserver-Operator (Live)",
+      "Medienserver-Operatorin (Live)",
+      "Medienserver-Bedienung (Live)"
+    ],
+    "Stagehand": [
+      "Stage Hand",
+      "Bühnenhelfer",
+      "Bühnenhelferin",
+      "Aufbauhelfer",
+      "Aufbauhelferin",
+      "Eventhelfer",
+      "Eventhelferin",
+      "Bühnenhilfe"
+    ],
+    "Backliner*in": [
+      "Backline Tech",
+      "Backline-Techniker",
+      "Backline-Technikerin",
+      "Backline",
+      "Backliner",
+      "Backlinerin",
+      "Backline-Technik"
+    ],
+    "Showcaller*in": [
+      "Show Calling",
+      "Showcalling",
+      "Show Caller",
+      "Showcaller",
+      "Cue Caller",
+      "Ablaufregie Live",
+      "Showcallerin"
+    ]
+  },
+  "theater": {
+    "Inspizient*in": [
+      "Inspizienz",
+      "Abendspielleitung Inspizienz",
+      "Stage Management",
+      "Theatre Stage Manager",
+      "Theater Stage Manager",
+      "Bühneninspizienz",
+      "Inspizient",
+      "Inspizientin"
+    ],
+    "Souffleur / Souffleuse": [
+      "Souffleuse",
+      "Souffleur",
+      "Soufflage",
+      "Prompter",
+      "Theater Prompter"
+    ],
+    "Theaterdramaturg*in": [
+      "Dramaturgie Theater",
+      "Theater Dramaturg",
+      "Dramaturge",
+      "Theaterdramaturg",
+      "Theaterdramaturgin",
+      "Theaterdramaturgie"
+    ],
+    "Theaterpädagog*in": [
+      "Theaterpädagogik",
+      "Theaterpädagoge",
+      "Theaterpädagogin",
+      "Theaterpaedagogik",
+      "Theater Educator",
+      "Drama Educator"
+    ],
+    "Theaterregisseur*in": [
+      "Theaterregie",
+      "Bühnenregie",
+      "Stage Director",
+      "Theater Director",
+      "Theaterregisseur",
+      "Theaterregisseurin"
+    ],
+    "Regieassistenz (Theater)": [
+      "Theaterregieassistenz",
+      "Regieassistent Theater",
+      "Regieassistentin Theater",
+      "Assistant Stage Director",
+      "Assistant Theater Director",
+      "Theatre Assistant Director"
+    ],
+    "Bühnenbildner*in (Theater)": [
+      "Bühnenbild",
+      "Bühnenbildner",
+      "Bühnenbildnerin",
+      "Buehnenbild",
+      "Buehnenbildner",
+      "Buehnenbildnerin",
+      "Theatre Set Designer",
+      "Theater Set Designer",
+      "Scenic Designer",
+      "Bühnenbildner (Theater)",
+      "Bühnenbildnerin (Theater)",
+      "Bühnenbild (Theater)"
+    ],
+    "Bühnenmaschinist*in": [
+      "Bühnenmaschinerie",
+      "Maschinist Bühne",
+      "Bühnenautomation",
+      "Stage Automation Operator",
+      "Fly Operator",
+      "Buehnenmaschinist",
+      "Buehnenmaschinistin",
+      "Bühnenmaschinist",
+      "Bühnenmaschinistin"
+    ],
+    "Ankleider*in (Theater)": [
+      "Ankleider",
+      "Ankleiderin",
+      "Ankleide",
+      "Dresser",
+      "Theater Dresser",
+      "Wardrobe Dresser",
+      "Ankleider (Theater)",
+      "Ankleiderin (Theater)",
+      "Ankleide (Theater)"
+    ],
+    "Korrepetitor*in": [
+      "Korrepetition",
+      "Opernkorrepetition",
+      "Repetiteur",
+      "Opera Rehearsal Pianist",
+      "Rehearsal Pianist",
+      "Korrepetitor",
+      "Korrepetitorin"
     ]
   },
   "filmtiere-tiertraining": {

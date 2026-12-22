@@ -320,9 +320,15 @@ function TypeChipPicker({
           return (
             <section key={dept.id} className="overflow-hidden rounded-xl border border-border bg-bg-primary/50">
               <button type="button" data-no-draft aria-expanded={expanded} onClick={() => setExpandedDepartments((current) => ({ ...current, [dept.id]: !expanded }))}
-                className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-bg-elevated/60">
-                <span className="min-w-0"><span className={`text-xs font-semibold uppercase tracking-wider ${colors.text}`}>{dept.emoji} {getDeptLabel(dept, locale, animals, taxonomyText)}</span><span className="ml-2 text-xs text-text-muted">{roles.length} {roles.length === 1 ? uiText("AdminReview.fields.role") : uiText("setup.occupations")}</span></span>
-                <span className="flex shrink-0 items-center gap-2">{selectedCount > 0 && <span className={`rounded-full border px-2 py-1 text-[10px] ${colors.bg} ${colors.border} ${colors.text}`}>{uiText.rich("Ui.text_2936558f2682cd", { value1: () => (selectedCount) })}</span>}<ChevronDown size={15} className={`text-text-muted transition-transform ${expanded ? "rotate-180" : ""}`} /></span>
+                className="flex min-h-12 w-full items-center gap-2 px-4 py-3 text-start hover:bg-bg-elevated/60">
+                <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <span className="min-w-0 break-words">
+                    <span className={`text-xs font-semibold uppercase sm:tracking-wider ${colors.text}`}>{dept.emoji} {getDeptLabel(dept, locale, animals, taxonomyText)}</span>
+                    <span className="ms-2 text-xs text-text-muted">{roles.length} {roles.length === 1 ? uiText("AdminReview.fields.role") : uiText("setup.occupations")}</span>
+                  </span>
+                  {selectedCount > 0 && <span className={`max-w-full break-words rounded-full border px-2 py-1 text-[10px] ${colors.bg} ${colors.border} ${colors.text}`}>{uiText.rich("Ui.text_2936558f2682cd", { value1: () => (selectedCount) })}</span>}
+                </span>
+                <ChevronDown size={15} className={`shrink-0 text-text-muted transition-transform ${expanded ? "rotate-180" : ""}`} />
               </button>
               {expanded && <div className="flex flex-wrap gap-2 border-t border-border px-4 py-3">
                 {dept.id === "grip" && <p className="mb-1 w-full text-xs leading-5 text-text-muted">{uiText("Ui.text_2cdb8c47738297")}</p>}
@@ -331,7 +337,7 @@ function TypeChipPicker({
                   const explanation = GRIP_OCCUPATIONS.find((occupation) => occupation.label === role)?.description;
                   return <button key={role} type="button" aria-pressed={active} disabled={occupationLimitReached && !active}
                     title={occupationLimitReached && !active ? uiText("occupation.limit") : explanation} onClick={() => togglePosition(role, dept.id)}
-                    className={`min-h-10 rounded-full border px-3 py-2 text-xs font-medium transition-colors disabled:cursor-not-allowed ${active ? `${colors.bg} ${colors.border} ${colors.text}` : "border-border text-text-muted enabled:hover:border-border-light enabled:hover:text-text-secondary"}`}>{getDepartmentRoleLabel(dept.id, role, locale, animals, taxonomyText, occupationForm)}</button>;
+                    className={`min-h-11 min-w-0 max-w-full break-words rounded-full border px-3 py-2 text-xs font-medium transition-colors disabled:cursor-not-allowed ${active ? `${colors.bg} ${colors.border} ${colors.text}` : "border-border text-text-muted enabled:hover:border-border-light enabled:hover:text-text-secondary"}`}>{getDepartmentRoleLabel(dept.id, role, locale, animals, taxonomyText, occupationForm)}</button>;
                 })}
               </div>}
             </section>

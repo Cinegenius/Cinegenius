@@ -459,7 +459,7 @@
   "creators": {
     "heroTitle": "Filmschaffende, Creator",
     "heroTitleHighlight": "& Fotoprofis",
-    "heroDesc": "Profis für Kamera, Regie, Schauspiel, Maske und Content — direkt buchbar.",
+    "heroDesc": "Finde Profis für Film, Fotografie, Social Media, Live-Events und Theater.",
     "heroCta": "Profil anlegen",
     "defaultRole": "Filmschaffend",
     "availableImmediately": "Sofort verfügbar",
@@ -1057,6 +1057,7 @@
     "signingIn": "Anmeldung läuft …",
     "recovering": "Wiederherstellung läuft …",
     "forgotPassword": "Passwort vergessen?",
+    "resetPassword": "Passwort zurücksetzen",
     "emailSignIn": "Mit E-Mail-Code anmelden",
     "authenticatorCode": "Code aus der Authenticator-App",
     "verificationCode": "Bestätigungscode",
@@ -1243,7 +1244,7 @@
     "introDescription": "Diese Ergänzungen sind freiwillig. Du kannst sie jederzeit später hinzufügen.",
     "reviewTitle": "Prüfen und abschließen",
     "reviewDescription": "Sieh dir an, was angelegt wird. Über „Ändern“ springst du direkt zum passenden Abschnitt.",
-    "crewDetail": "Für Kamera, Licht, Ton, Regie und viele weitere Gewerke",
+    "crewDetail": "Kamera, Licht, Ton, Regie, Veranstaltungstechnik und Theater",
     "talentDetail": "Schauspiel, Model oder Komparserie",
     "locationDetail": "Zum Beispiel Wohnung, Haus, Café oder Studio",
     "equipmentDetail": "Technik, Fahrzeuge oder Requisiten",
@@ -4470,7 +4471,7 @@
     "text_95a93d113efe6a": "Profilabschnitte",
     "text_fa2917535712c2": "Dein Angebot <part1>· Pflichtangabe</part1>",
     "text_3796aa867f444c": "Wähle Talent- oder Anbieterbereiche. Crew-Berufe findest du im nächsten Schritt.",
-    "text_bb610c8cae7830": "Filmcrew und Kreativberufe <part1>· Weitere Tätigkeiten optional</part1>",
+    "text_bb610c8cae7830": "Crew und Kreativberufe <part1>· Weitere Tätigkeiten optional</part1>",
     "text_c1a4c7a3ba9110": "Ein paar Sätze zu dir und deiner Arbeit …",
     "text_59c8b25c60ab9c": "Foto wird gespeichert …",
     "text_ba50e1615dcc7e": "JPG, PNG, WEBP · mehrere gleichzeitig möglich",
@@ -6103,7 +6104,9 @@
       "public-relations": "Public Relations",
       "sicherheit-sanitaetsdienst": "Medical Team & Set-Sicherheit",
       "catering-setverpflegung": "Catering / Setverpflegung",
-      "filmtiere-tiertraining": "Filmtiere & Tiertraining"
+      "filmtiere-tiertraining": "Filmtiere & Tiertraining",
+      "veranstaltungstechnik": "Veranstaltungstechnik",
+      "theater": "Theater"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "Tapezierer*in (Stoff)",
         "r_a279ae7e16ec": "Cheftapezierer*in (Stoff)",
         "r_0f2d76b6cc82": "Cheftischler*in",
-        "r_08876b0452b5": "Ausstattungspraktikant*in"
+        "r_08876b0452b5": "Ausstattungspraktikant*in",
+        "r_71dd7169670e": "Set-Dressing-Assistenz"
       },
       "kostuem": {
         "r_cfc0491e1daf": "Costume Designer",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "Stringer, Fixer",
         "r_dfa579f14095": "Logger",
         "r_57c0fec76f7d": "Transkriptor*in",
-        "r_cabe547e084e": "Bildrecherche"
+        "r_cabe547e084e": "Bildrecherche",
+        "r_e3ba5bbea69c": "Archivrecherche"
       },
       "social": {
         "r_e8a967aad9b7": "Content Creator",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "Marketing, PR",
         "r_201f2da74897": "Social Media Manager (Film/Production)",
-        "r_041271a6a3ee": "Promotionkoordinator*in"
+        "r_041271a6a3ee": "Promotionkoordinator*in",
+        "r_15f75e0d74b3": "Set-Presse"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "Set-Sanitäter*in / Set Medic",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "Assistent*in des Horse Masters",
         "r_8e8f21cf0303": "Filmpferdetrainer*in · Horse Trainer",
         "r_35f9ffa503c4": "Horse Wrangler"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "Fachkraft für Veranstaltungstechnik",
+        "r_90c51d411892": "FOH-Tontechniker*in",
+        "r_af74952e9379": "Monitortontechniker*in",
+        "r_bc30a768e84e": "Funktechniker*in (HF)",
+        "r_addd57c34bf4": "Systemtechniker*in (PA)",
+        "r_fad14826852d": "Lichtdesigner*in (Live)",
+        "r_c7bc1e1faade": "Medienserver-Operator*in (Live)",
+        "r_6aa7d86f1d5d": "Stagehand",
+        "r_386242088a6a": "Backliner*in",
+        "r_6c3f672edcc0": "Showcaller*in"
+      },
+      "theater": {
+        "r_93dcdf290112": "Inspizient*in",
+        "r_8bf4db41adb2": "Souffleur / Souffleuse",
+        "r_35a81f5e7964": "Theaterdramaturg*in",
+        "r_49c775a9b5fc": "Theaterpädagog*in",
+        "r_40482471774d": "Theaterregisseur*in",
+        "r_2f607559212d": "Regieassistenz (Theater)",
+        "r_a7580dc18716": "Bühnenbildner*in (Theater)",
+        "r_7508d8eed7ef": "Bühnenmaschinist*in",
+        "r_8ba25c2c3464": "Ankleider*in (Theater)",
+        "r_7796aeccea01": "Korrepetitor*in"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "Ausstattungspraktikant",
           "feminine": "Ausstattungspraktikantin",
           "neutral": "Ausstattungspraktikum"
+        },
+        "r_71dd7169670e": {
+          "masculine": "Set-Dressing-Assistenz",
+          "feminine": "Set-Dressing-Assistenz",
+          "neutral": "Set-Dressing-Assistenz"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "Bildrecherche",
           "feminine": "Bildrecherche",
           "neutral": "Bildrecherche"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "Archivrecherche",
+          "feminine": "Archivrecherche",
+          "neutral": "Archivrecherche"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "Promotionkoordinator",
           "feminine": "Promotionkoordinatorin",
           "neutral": "Promotionkoordination"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "Set-Presse",
+          "feminine": "Set-Presse",
+          "neutral": "Set-Presse"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "Horse Wrangler (Pferdebetreuung)",
           "feminine": "Horse Wrangler (Pferdebetreuung)",
           "neutral": "Horse Wrangler"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "Fachkraft für Veranstaltungstechnik",
+          "feminine": "Fachkraft für Veranstaltungstechnik",
+          "neutral": "Fachkraft für Veranstaltungstechnik"
+        },
+        "r_90c51d411892": {
+          "masculine": "FOH-Tontechniker",
+          "feminine": "FOH-Tontechnikerin",
+          "neutral": "FOH-Tontechnik"
+        },
+        "r_af74952e9379": {
+          "masculine": "Monitortontechniker",
+          "feminine": "Monitortontechnikerin",
+          "neutral": "Monitortontechnik"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "Funktechniker (HF)",
+          "feminine": "Funktechnikerin (HF)",
+          "neutral": "Funktechnik (HF)"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "Systemtechniker (PA)",
+          "feminine": "Systemtechnikerin (PA)",
+          "neutral": "PA-Systemtechnik"
+        },
+        "r_fad14826852d": {
+          "masculine": "Lichtdesigner (Live)",
+          "feminine": "Lichtdesignerin (Live)",
+          "neutral": "Live-Lichtdesign"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "Medienserver-Operator (Live)",
+          "feminine": "Medienserver-Operatorin (Live)",
+          "neutral": "Medienserver-Bedienung (Live)"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "Stagehand",
+          "feminine": "Stagehand",
+          "neutral": "Stagehand"
+        },
+        "r_386242088a6a": {
+          "masculine": "Backliner",
+          "feminine": "Backlinerin",
+          "neutral": "Backline-Technik"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "Showcaller",
+          "feminine": "Showcallerin",
+          "neutral": "Show Calling"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "Inspizient",
+          "feminine": "Inspizientin",
+          "neutral": "Inspizienz"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "Souffleur",
+          "feminine": "Souffleuse",
+          "neutral": "Soufflage"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "Theaterdramaturg",
+          "feminine": "Theaterdramaturgin",
+          "neutral": "Theaterdramaturgie"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "Theaterpädagoge",
+          "feminine": "Theaterpädagogin",
+          "neutral": "Theaterpädagogik"
+        },
+        "r_40482471774d": {
+          "masculine": "Theaterregisseur",
+          "feminine": "Theaterregisseurin",
+          "neutral": "Theaterregie"
+        },
+        "r_2f607559212d": {
+          "masculine": "Regieassistenz (Theater)",
+          "feminine": "Regieassistenz (Theater)",
+          "neutral": "Regieassistenz (Theater)"
+        },
+        "r_a7580dc18716": {
+          "masculine": "Bühnenbildner (Theater)",
+          "feminine": "Bühnenbildnerin (Theater)",
+          "neutral": "Bühnenbild (Theater)"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "Bühnenmaschinist",
+          "feminine": "Bühnenmaschinistin",
+          "neutral": "Bühnenmaschinerie"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "Ankleider (Theater)",
+          "feminine": "Ankleiderin (Theater)",
+          "neutral": "Ankleide (Theater)"
+        },
+        "r_7796aeccea01": {
+          "masculine": "Korrepetitor",
+          "feminine": "Korrepetitorin",
+          "neutral": "Korrepetition"
         }
       }
     }

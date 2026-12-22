@@ -455,7 +455,8 @@
       "Tapezierer*in (Stoff)": "roles.art.r_24a7497a9f06",
       "Cheftapezierer*in (Stoff)": "roles.art.r_a279ae7e16ec",
       "Cheftischler*in": "roles.art.r_0f2d76b6cc82",
-      "Ausstattungspraktikant*in": "roles.art.r_08876b0452b5"
+      "Ausstattungspraktikant*in": "roles.art.r_08876b0452b5",
+      "Set-Dressing-Assistenz": "roles.art.r_71dd7169670e"
     }
   },
   "kostuem": {
@@ -947,7 +948,8 @@
       "Stringer, Fixer": "roles.redaktion.r_6227b3014b7a",
       "Logger": "roles.redaktion.r_dfa579f14095",
       "Transkriptor*in": "roles.redaktion.r_57c0fec76f7d",
-      "Bildrecherche": "roles.redaktion.r_cabe547e084e"
+      "Bildrecherche": "roles.redaktion.r_cabe547e084e",
+      "Archivrecherche": "roles.redaktion.r_e3ba5bbea69c"
     }
   },
   "social": {
@@ -1047,7 +1049,8 @@
     "roles": {
       "Marketing, PR": "roles.public-relations.r_1860a572354e",
       "Social Media Manager (Film/Production)": "roles.public-relations.r_201f2da74897",
-      "Promotionkoordinator*in": "roles.public-relations.r_041271a6a3ee"
+      "Promotionkoordinator*in": "roles.public-relations.r_041271a6a3ee",
+      "Set-Presse": "roles.public-relations.r_15f75e0d74b3"
     }
   },
   "sicherheit-sanitaetsdienst": {
@@ -1072,6 +1075,36 @@
       "Craft Service": "roles.catering-setverpflegung.r_e114754d9175",
       "Setbetreuung / Essensausgabe": "roles.catering-setverpflegung.r_cb6d56c18bf6",
       "Fahrer/in für Catering und Küchenmobil": "roles.catering-setverpflegung.r_532adc563b66"
+    }
+  },
+  "veranstaltungstechnik": {
+    "label": "departments.veranstaltungstechnik",
+    "roles": {
+      "Fachkraft für Veranstaltungstechnik": "roles.veranstaltungstechnik.r_c8b468622313",
+      "FOH-Tontechniker*in": "roles.veranstaltungstechnik.r_90c51d411892",
+      "Monitortontechniker*in": "roles.veranstaltungstechnik.r_af74952e9379",
+      "Funktechniker*in (HF)": "roles.veranstaltungstechnik.r_bc30a768e84e",
+      "Systemtechniker*in (PA)": "roles.veranstaltungstechnik.r_addd57c34bf4",
+      "Lichtdesigner*in (Live)": "roles.veranstaltungstechnik.r_fad14826852d",
+      "Medienserver-Operator*in (Live)": "roles.veranstaltungstechnik.r_c7bc1e1faade",
+      "Stagehand": "roles.veranstaltungstechnik.r_6aa7d86f1d5d",
+      "Backliner*in": "roles.veranstaltungstechnik.r_386242088a6a",
+      "Showcaller*in": "roles.veranstaltungstechnik.r_6c3f672edcc0"
+    }
+  },
+  "theater": {
+    "label": "departments.theater",
+    "roles": {
+      "Inspizient*in": "roles.theater.r_93dcdf290112",
+      "Souffleur / Souffleuse": "roles.theater.r_8bf4db41adb2",
+      "Theaterdramaturg*in": "roles.theater.r_35a81f5e7964",
+      "Theaterpädagog*in": "roles.theater.r_49c775a9b5fc",
+      "Theaterregisseur*in": "roles.theater.r_40482471774d",
+      "Regieassistenz (Theater)": "roles.theater.r_2f607559212d",
+      "Bühnenbildner*in (Theater)": "roles.theater.r_a7580dc18716",
+      "Bühnenmaschinist*in": "roles.theater.r_7508d8eed7ef",
+      "Ankleider*in (Theater)": "roles.theater.r_8ba25c2c3464",
+      "Korrepetitor*in": "roles.theater.r_7796aeccea01"
     }
   },
   "filmtiere-tiertraining": {

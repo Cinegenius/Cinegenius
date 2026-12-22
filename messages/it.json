@@ -459,7 +459,7 @@
   "creators": {
     "heroTitle": "Cineasti, Creator",
     "heroTitleHighlight": "& Fotografi",
-    "heroDesc": "Cameraman, registi, attori, truccatori, content creator — prenotazione diretta.",
+    "heroDesc": "Trova professionisti del cinema, della fotografia, dei social media, degli eventi dal vivo e del teatro.",
     "heroCta": "Crea profilo",
     "defaultRole": "Professionista del cinema",
     "availableImmediately": "Disponibile immediatamente",
@@ -1057,6 +1057,7 @@
     "signingIn": "Accesso in corso…",
     "recovering": "Recupero in corso…",
     "forgotPassword": "Password dimenticata?",
+    "resetPassword": "Reimposta la password",
     "emailSignIn": "Accedi con un codice via email",
     "authenticatorCode": "Codice dell’app di autenticazione",
     "verificationCode": "Codice di verifica",
@@ -1243,7 +1244,7 @@
     "introDescription": "Questi dati sono facoltativi. Puoi aggiungerli in seguito.",
     "reviewTitle": "Controlla e completa",
     "reviewDescription": "Controlla cosa verrà creato. Usa “Modifica” per andare alla sezione.",
-    "crewDetail": "Camera, luci, suono, regia e molti altri reparti",
+    "crewDetail": "Ripresa, luci, suono, regia, tecnica per eventi e teatro",
     "talentDetail": "Recitazione, moda o comparse",
     "locationDetail": "Ad esempio appartamento, casa, bar o studio",
     "equipmentDetail": "Attrezzature, veicoli o oggetti di scena",
@@ -4470,7 +4471,7 @@
     "text_95a93d113efe6a": "Sezioni del profilo",
     "text_fa2917535712c2": "La tua offerta <part1>· Obbligatorio</part1>",
     "text_3796aa867f444c": "Seleziona le aree per talenti o fornitori. Troverai le professioni della troupe nel prossimo passaggio.",
-    "text_bb610c8cae7830": "Troupe e professioni creative <part1>· Altre attività facoltative</part1>",
+    "text_bb610c8cae7830": "Ruoli tecnici e creativi <part1>· Altre attività facoltative</part1>",
     "text_c1a4c7a3ba9110": "Qualche frase su di te e sul tuo lavoro…",
     "text_59c8b25c60ab9c": "Salvataggio della foto…",
     "text_ba50e1615dcc7e": "JPG, PNG, WEBP · anche più file insieme",
@@ -6103,7 +6104,9 @@
       "public-relations": "Relazioni pubbliche",
       "sicherheit-sanitaetsdienst": "Team medico e sicurezza sul set",
       "catering-setverpflegung": "Catering sul set",
-      "filmtiere-tiertraining": "Animali per il cinema e addestramento"
+      "filmtiere-tiertraining": "Animali per il cinema e addestramento",
+      "veranstaltungstechnik": "Tecnica per eventi dal vivo",
+      "theater": "Teatro"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "Tappezziere/a per tessuti",
         "r_a279ae7e16ec": "Capo tappezziere/a per tessuti",
         "r_0f2d76b6cc82": "Capo falegname",
-        "r_08876b0452b5": "Tirocinante dell’allestimento"
+        "r_08876b0452b5": "Tirocinante dell’allestimento",
+        "r_71dd7169670e": "Assistente all’allestimento degli arredi di scena"
       },
       "kostuem": {
         "r_cfc0491e1daf": "Costumista",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "Collaboratore/collaboratrice locale e fixer",
         "r_dfa579f14095": "Addetto/a alla catalogazione del girato",
         "r_57c0fec76f7d": "Trascrittore/trascrittrice",
-        "r_cabe547e084e": "Ricerca iconografica"
+        "r_cabe547e084e": "Ricerca iconografica",
+        "r_e3ba5bbea69c": "Ricercatore/ricercatrice d’archivio"
       },
       "social": {
         "r_e8a967aad9b7": "Creatore/creatrice di contenuti",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "Marketing e pubbliche relazioni",
         "r_201f2da74897": "Responsabile dei social media per cinema e produzione",
-        "r_041271a6a3ee": "Coordinatore/coordinatrice della promozione"
+        "r_041271a6a3ee": "Coordinatore/coordinatrice della promozione",
+        "r_15f75e0d74b3": "Addetto/a stampa sul set"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "Sanitario/a di set / Set Medic",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "Assistente al coordinamento cavalli",
         "r_8e8f21cf0303": "Addestratore/addestratrice di cavalli per il cinema",
         "r_35f9ffa503c4": "Responsabile della gestione dei cavalli (Horse Wrangler)"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "Tecnico/a qualificato/a per eventi dal vivo",
+        "r_90c51d411892": "Fonico/a di sala (FOH)",
+        "r_af74952e9379": "Fonico/a di palco (monitor)",
+        "r_bc30a768e84e": "Tecnico/a RF per sistemi audio senza fili",
+        "r_addd57c34bf4": "Tecnico/a di sistemi di diffusione sonora (PA)",
+        "r_fad14826852d": "Light designer per spettacoli dal vivo",
+        "r_c7bc1e1faade": "Operatore/operatrice di media server video",
+        "r_6aa7d86f1d5d": "Facchino/a di palco",
+        "r_386242088a6a": "Tecnico/a di backline",
+        "r_6c3f672edcc0": "Show caller (regia eventi)"
+      },
+      "theater": {
+        "r_93dcdf290112": "Direttore/direttrice di scena",
+        "r_8bf4db41adb2": "Suggeritore/suggeritrice teatrale",
+        "r_35a81f5e7964": "Drammaturgo/a teatrale",
+        "r_49c775a9b5fc": "Educatore/educatrice teatrale",
+        "r_40482471774d": "Regista teatrale",
+        "r_2f607559212d": "Assistente alla regia teatrale",
+        "r_a7580dc18716": "Scenografo/a teatrale",
+        "r_7508d8eed7ef": "Macchinista teatrale",
+        "r_8ba25c2c3464": "Vestiarista teatrale",
+        "r_7796aeccea01": "Maestro/a collaboratore/trice al pianoforte (opera)"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "Tirocinante dell’allestimento",
           "feminine": "Tirocinante dell’allestimento",
           "neutral": "Tirocinante dell’allestimento"
+        },
+        "r_71dd7169670e": {
+          "masculine": "Assistente all’allestimento degli arredi di scena",
+          "feminine": "Assistente all’allestimento degli arredi di scena",
+          "neutral": "Assistente all’allestimento degli arredi di scena"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "Ricerca iconografica",
           "feminine": "Ricerca iconografica",
           "neutral": "Ricerca iconografica"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "Ricercatore d’archivio",
+          "feminine": "Ricercatrice d’archivio",
+          "neutral": "Ricercatore/ricercatrice d’archivio"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "Coordinatore della promozione",
           "feminine": "Coordinatrice della promozione",
           "neutral": "Coordinatore/coordinatrice della promozione"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "Addetto stampa sul set",
+          "feminine": "Addetta stampa sul set",
+          "neutral": "Addetto/a stampa sul set"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "Responsabile della gestione dei cavalli (Horse Wrangler)",
           "feminine": "Responsabile della gestione dei cavalli (Horse Wrangler)",
           "neutral": "Responsabile della gestione dei cavalli (Horse Wrangler)"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "Tecnico qualificato per eventi dal vivo",
+          "feminine": "Tecnica qualificata per eventi dal vivo",
+          "neutral": "Tecnico/a qualificato/a per eventi dal vivo"
+        },
+        "r_90c51d411892": {
+          "masculine": "Fonico di sala (FOH)",
+          "feminine": "Fonica di sala (FOH)",
+          "neutral": "Fonico/a di sala (FOH)"
+        },
+        "r_af74952e9379": {
+          "masculine": "Fonico di palco (monitor)",
+          "feminine": "Fonica di palco (monitor)",
+          "neutral": "Fonico/a di palco (monitor)"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "Tecnico RF per sistemi audio senza fili",
+          "feminine": "Tecnica RF per sistemi audio senza fili",
+          "neutral": "Tecnico/a RF per sistemi audio senza fili"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "Tecnico di sistemi di diffusione sonora (PA)",
+          "feminine": "Tecnica di sistemi di diffusione sonora (PA)",
+          "neutral": "Tecnico/a di sistemi di diffusione sonora (PA)"
+        },
+        "r_fad14826852d": {
+          "masculine": "Light designer per spettacoli dal vivo",
+          "feminine": "Light designer per spettacoli dal vivo",
+          "neutral": "Light designer per spettacoli dal vivo"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "Operatore di media server video",
+          "feminine": "Operatrice di media server video",
+          "neutral": "Operatore/operatrice di media server video"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "Facchino di palco",
+          "feminine": "Facchina di palco",
+          "neutral": "Facchino/a di palco"
+        },
+        "r_386242088a6a": {
+          "masculine": "Tecnico di backline",
+          "feminine": "Tecnica di backline",
+          "neutral": "Tecnico/a di backline"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "Show caller (regia eventi)",
+          "feminine": "Show caller (regia eventi)",
+          "neutral": "Show caller (regia eventi)"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "Direttore di scena",
+          "feminine": "Direttrice di scena",
+          "neutral": "Direttore/direttrice di scena"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "Suggeritore teatrale",
+          "feminine": "Suggeritrice teatrale",
+          "neutral": "Suggeritore/suggeritrice teatrale"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "Drammaturgo teatrale",
+          "feminine": "Drammaturga teatrale",
+          "neutral": "Drammaturgo/a teatrale"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "Educatore teatrale",
+          "feminine": "Educatrice teatrale",
+          "neutral": "Educatore/educatrice teatrale"
+        },
+        "r_40482471774d": {
+          "masculine": "Regista teatrale",
+          "feminine": "Regista teatrale",
+          "neutral": "Regista teatrale"
+        },
+        "r_2f607559212d": {
+          "masculine": "Assistente alla regia teatrale",
+          "feminine": "Assistente alla regia teatrale",
+          "neutral": "Assistente alla regia teatrale"
+        },
+        "r_a7580dc18716": {
+          "masculine": "Scenografo teatrale",
+          "feminine": "Scenografa teatrale",
+          "neutral": "Scenografo/a teatrale"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "Macchinista teatrale",
+          "feminine": "Macchinista teatrale",
+          "neutral": "Macchinista teatrale"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "Vestiarista teatrale",
+          "feminine": "Vestiarista teatrale",
+          "neutral": "Vestiarista teatrale"
+        },
+        "r_7796aeccea01": {
+          "masculine": "Maestro collaboratore al pianoforte (opera)",
+          "feminine": "Maestra collaboratrice al pianoforte (opera)",
+          "neutral": "Maestro/a collaboratore/trice al pianoforte (opera)"
         }
       }
     }

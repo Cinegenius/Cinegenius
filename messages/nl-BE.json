@@ -459,7 +459,7 @@
   "creators": {
     "heroTitle": "Filmmakers, creators",
     "heroTitleHighlight": "en fotografen",
-    "heroDesc": "Cameraprofessionals, regisseurs, acteurs, grimeurs, contentcreators — direct te boeken.",
+    "heroDesc": "Vind professionals voor film, fotografie, sociale media, live-evenementen en theater.",
     "heroCta": "Profiel aanmaken",
     "defaultRole": "Filmmaker",
     "availableImmediately": "Direct beschikbaar",
@@ -1057,6 +1057,7 @@
     "signingIn": "Bezig met inloggen …",
     "recovering": "Bezig met herstellen …",
     "forgotPassword": "Wachtwoord vergeten?",
+    "resetPassword": "Wachtwoord resetten",
     "emailSignIn": "Inloggen met e-mailcode",
     "authenticatorCode": "Code uit de authenticator-app",
     "verificationCode": "Bevestigingscode",
@@ -1243,7 +1244,7 @@
     "introDescription": "Deze aanvullingen zijn optioneel. Je kunt ze altijd later toevoegen.",
     "reviewTitle": "Controleren en afronden",
     "reviewDescription": "Bekijk wat er wordt aangemaakt. Via ‘Wijzigen’ ga je direct naar het juiste onderdeel.",
-    "crewDetail": "Voor camera, licht, geluid, regie en veel andere afdelingen",
+    "crewDetail": "Camera, licht, geluid, regie, evenemententechniek en theater",
     "talentDetail": "Acteren, modellenwerk of figuratie",
     "locationDetail": "Bijvoorbeeld appartement, huis, café of studio",
     "equipmentDetail": "Techniek, voertuigen of rekwisieten",
@@ -4470,7 +4471,7 @@
     "text_95a93d113efe6a": "Profielonderdelen",
     "text_fa2917535712c2": "Je aanbod <part1>· Verplicht</part1>",
     "text_3796aa867f444c": "Kies talent- of aanbiedersgebieden. Crewberoepen vind je in de volgende stap.",
-    "text_bb610c8cae7830": "Filmcrew en creatieve beroepen <part1>· Andere werkzaamheden optioneel</part1>",
+    "text_bb610c8cae7830": "Crew en creatieve beroepen <part1>· Andere werkzaamheden optioneel</part1>",
     "text_c1a4c7a3ba9110": "Een paar zinnen over jezelf en je werk …",
     "text_59c8b25c60ab9c": "Foto wordt opgeslagen …",
     "text_ba50e1615dcc7e": "JPG, PNG, WEBP · Meerdere tegelijk mogelijk",
@@ -6103,7 +6104,9 @@
       "public-relations": "Public relations",
       "sicherheit-sanitaetsdienst": "Medisch team en veiligheid op de set",
       "catering-setverpflegung": "Catering en setverzorging",
-      "filmtiere-tiertraining": "Filmdieren en dierentraining"
+      "filmtiere-tiertraining": "Filmdieren en dierentraining",
+      "veranstaltungstechnik": "Evenemententechniek",
+      "theater": "Theater"
     },
     "roles": {
       "produktion": {
@@ -6542,7 +6545,8 @@
         "r_24a7497a9f06": "Stoffeerder",
         "r_a279ae7e16ec": "Hoofd stoffering",
         "r_0f2d76b6cc82": "Hoofd timmerwerk",
-        "r_08876b0452b5": "Stagiair aankleding"
+        "r_08876b0452b5": "Stagiair aankleding",
+        "r_71dd7169670e": "Assistent setaankleding"
       },
       "kostuem": {
         "r_cfc0491e1daf": "Kostuumontwerper",
@@ -7004,7 +7008,8 @@
         "r_6227b3014b7a": "Lokale verslaggever / fixer",
         "r_dfa579f14095": "Logger",
         "r_57c0fec76f7d": "Transcribent",
-        "r_cabe547e084e": "Beeldonderzoek"
+        "r_cabe547e084e": "Beeldonderzoek",
+        "r_e3ba5bbea69c": "Archiefonderzoeker"
       },
       "social": {
         "r_e8a967aad9b7": "Contentcreator",
@@ -7089,7 +7094,8 @@
       "public-relations": {
         "r_1860a572354e": "Marketing, PR",
         "r_201f2da74897": "Socialmediamanager (film / productie)",
-        "r_041271a6a3ee": "Promotiecoördinator"
+        "r_041271a6a3ee": "Promotiecoördinator",
+        "r_15f75e0d74b3": "Persverantwoordelijke op de filmset"
       },
       "sicherheit-sanitaetsdienst": {
         "r_972d7ff7233a": "Set medic / medische hulpverlener",
@@ -7119,6 +7125,30 @@
         "r_7c4f137defec": "Assistent van de Horse Master",
         "r_8e8f21cf0303": "Paardentrainer voor film",
         "r_35f9ffa503c4": "Paardenbegeleider (Horse Wrangler)"
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": "Gekwalificeerd evenemententechnicus",
+        "r_90c51d411892": "FOH-geluidstechnicus",
+        "r_af74952e9379": "Monitortechnicus",
+        "r_bc30a768e84e": "RF-technicus (draadloze audio)",
+        "r_addd57c34bf4": "PA-systeemtechnicus",
+        "r_fad14826852d": "Lichtontwerper voor liveshows",
+        "r_c7bc1e1faade": "Mediaserveroperator (livevideo)",
+        "r_6aa7d86f1d5d": "Podiummedewerker (stagehand)",
+        "r_386242088a6a": "Backlinetechnicus",
+        "r_6c3f672edcc0": "Showcaller"
+      },
+      "theater": {
+        "r_93dcdf290112": "Inspiciënt (theater)",
+        "r_8bf4db41adb2": "Souffleur",
+        "r_35a81f5e7964": "Theaterdramaturg",
+        "r_49c775a9b5fc": "Theaterdocent",
+        "r_40482471774d": "Theaterregisseur",
+        "r_2f607559212d": "Regieassistent theater",
+        "r_a7580dc18716": "Decorontwerper voor theater",
+        "r_7508d8eed7ef": "Operator toneelmachinerie",
+        "r_8ba25c2c3464": "Kleder in het theater",
+        "r_7796aeccea01": "Repetitor voor opera (piano)"
       }
     },
     "extra": {
@@ -9340,6 +9370,11 @@
           "masculine": "Stagiair aankleding",
           "feminine": "Stagiaire aankleding",
           "neutral": "Stagiair aankleding"
+        },
+        "r_71dd7169670e": {
+          "masculine": "Assistent setaankleding",
+          "feminine": "Assistente setaankleding",
+          "neutral": "Assistent setaankleding"
         }
       },
       "kostuem": {
@@ -11570,6 +11605,11 @@
           "masculine": "Beeldonderzoek",
           "feminine": "Beeldonderzoek",
           "neutral": "Beeldonderzoek"
+        },
+        "r_e3ba5bbea69c": {
+          "masculine": "Archiefonderzoeker",
+          "feminine": "Archiefonderzoekster",
+          "neutral": "Archiefonderzoeker"
         }
       },
       "social": {
@@ -11955,6 +11995,11 @@
           "masculine": "Promotiecoördinator",
           "feminine": "Promotiecoördinatrice",
           "neutral": "Promotiecoördinator"
+        },
+        "r_15f75e0d74b3": {
+          "masculine": "Persverantwoordelijke op de filmset",
+          "feminine": "Persverantwoordelijke op de filmset",
+          "neutral": "Persverantwoordelijke op de filmset"
         }
       },
       "sicherheit-sanitaetsdienst": {
@@ -12076,6 +12121,110 @@
           "masculine": "Paardenbegeleider (Horse Wrangler)",
           "feminine": "Paardenbegeleidster (Horse Wrangler)",
           "neutral": "Paardenbegeleider (Horse Wrangler)"
+        }
+      },
+      "veranstaltungstechnik": {
+        "r_c8b468622313": {
+          "masculine": "Gekwalificeerd evenemententechnicus",
+          "feminine": "Gekwalificeerde evenemententechnica",
+          "neutral": "Gekwalificeerd evenemententechnicus"
+        },
+        "r_90c51d411892": {
+          "masculine": "FOH-geluidstechnicus",
+          "feminine": "FOH-geluidstechnica",
+          "neutral": "FOH-geluidstechnicus"
+        },
+        "r_af74952e9379": {
+          "masculine": "Monitortechnicus",
+          "feminine": "Monitortechnica",
+          "neutral": "Monitortechnicus"
+        },
+        "r_bc30a768e84e": {
+          "masculine": "RF-technicus (draadloze audio)",
+          "feminine": "RF-technica (draadloze audio)",
+          "neutral": "RF-technicus (draadloze audio)"
+        },
+        "r_addd57c34bf4": {
+          "masculine": "PA-systeemtechnicus",
+          "feminine": "PA-systeemtechnica",
+          "neutral": "PA-systeemtechnicus"
+        },
+        "r_fad14826852d": {
+          "masculine": "Lichtontwerper voor liveshows",
+          "feminine": "Lichtontwerpster voor liveshows",
+          "neutral": "Lichtontwerper voor liveshows"
+        },
+        "r_c7bc1e1faade": {
+          "masculine": "Mediaserveroperator (livevideo)",
+          "feminine": "Mediaserveroperator (livevideo)",
+          "neutral": "Mediaserveroperator (livevideo)"
+        },
+        "r_6aa7d86f1d5d": {
+          "masculine": "Podiummedewerker (stagehand)",
+          "feminine": "Podiummedewerkster (stagehand)",
+          "neutral": "Podiummedewerker (stagehand)"
+        },
+        "r_386242088a6a": {
+          "masculine": "Backlinetechnicus",
+          "feminine": "Backlinetechnica",
+          "neutral": "Backlinetechnicus"
+        },
+        "r_6c3f672edcc0": {
+          "masculine": "Showcaller",
+          "feminine": "Showcaller",
+          "neutral": "Showcaller"
+        }
+      },
+      "theater": {
+        "r_93dcdf290112": {
+          "masculine": "Inspiciënt (theater)",
+          "feminine": "Inspiciënte (theater)",
+          "neutral": "Inspiciënt (theater)"
+        },
+        "r_8bf4db41adb2": {
+          "masculine": "Souffleur",
+          "feminine": "Souffleuse",
+          "neutral": "Souffleur"
+        },
+        "r_35a81f5e7964": {
+          "masculine": "Theaterdramaturg",
+          "feminine": "Theaterdramaturg",
+          "neutral": "Theaterdramaturg"
+        },
+        "r_49c775a9b5fc": {
+          "masculine": "Theaterdocent",
+          "feminine": "Theaterdocente",
+          "neutral": "Theaterdocent"
+        },
+        "r_40482471774d": {
+          "masculine": "Theaterregisseur",
+          "feminine": "Theaterregisseuse",
+          "neutral": "Theaterregisseur"
+        },
+        "r_2f607559212d": {
+          "masculine": "Regieassistent theater",
+          "feminine": "Regieassistente theater",
+          "neutral": "Regieassistent theater"
+        },
+        "r_a7580dc18716": {
+          "masculine": "Decorontwerper voor theater",
+          "feminine": "Decorontwerpster voor theater",
+          "neutral": "Decorontwerper voor theater"
+        },
+        "r_7508d8eed7ef": {
+          "masculine": "Operator toneelmachinerie",
+          "feminine": "Operator toneelmachinerie",
+          "neutral": "Operator toneelmachinerie"
+        },
+        "r_8ba25c2c3464": {
+          "masculine": "Kleder in het theater",
+          "feminine": "Kleedster in het theater",
+          "neutral": "Kleder in het theater"
+        },
+        "r_7796aeccea01": {
+          "masculine": "Repetitor voor opera (piano)",
+          "feminine": "Repetitor voor opera (piano)",
+          "neutral": "Repetitor voor opera (piano)"
         }
       }
     }
