@@ -2,7 +2,11 @@
 
 Unter `/about` stellen sich Markus Müller, Mathias Schmidt und Molo Alcocer mit Schwarz-Weiß-Fotos vor. Der Web-Dankesbereich verlinkt die Seite zusätzlich zur Fußzeile. Beim Zurückgehen bleibt das bereits geöffnete Community-Board in diesem Verlaufseintrag sichtbar. Die bestehende Community-Zusage und ihr Direktlink bleiben erhalten.
 
-Webstand `057af13d` mit den Änderungen aus `6b0c13cc` über `dpl_73oNvDp4KGnnAdw1qMVcLZ7qy2gK` veröffentlicht. Geprüft wurden 24 lokale Ansichten in 19 Sprachen sowie fünf Live-Ansichten und vier Navigationsabläufe im Browser. Die vereinfachte App-Startseite wurde simuliert. Kontobilder und Originaldateien bleiben unverändert. [Prüfbericht und Prüfgrenzen](test-reports/about-2026-12-22.md).
+Die drei Porträts auf `/about` sind unter 560 Pixeln Bildschirmbreite 88 Pixel breit, ab 560 Pixeln 112 Pixel und ab 1.024 Pixeln 144 Pixel. Unter 768 Pixeln stehen Name und Rolle neben dem Bild, die Biografie darunter über die ganze Breite. Auf breiteren Bildschirmen bleiben die drei Spalten erhalten. Die Bildauswahl im Browser folgt den neuen Größen. Die Texte, die Schwarz-Weiß-Dateien und die persönlichen Profilbilder bleiben unverändert.
+
+Webstand `b84a0040` über `dpl_DgdyikkqAy4aS7eTnhNzw9q8HU28` veröffentlicht. 29 lokale Browseransichten in 19 Sprachen, 17 öffentliche HTTP-Prüfungen, sieben Live-Ansichten, drei zusätzliche mobile Leseprüfungen und vier Navigationsabläufe bestanden. Die App-Ansicht wurde im Browser simuliert. Keine native Veröffentlichung. [Prüfbericht](test-reports/about-2026-12-22.md).
+
+Die erste Fassung `057af13d` mit den Änderungen aus `6b0c13cc` erschien über `dpl_73oNvDp4KGnnAdw1qMVcLZ7qy2gK`. Geprüft wurden 24 lokale Ansichten in 19 Sprachen sowie fünf Live-Ansichten und vier Navigationsabläufe im Browser. Die vereinfachte App-Startseite wurde simuliert. Kontobilder und Originaldateien bleiben unverändert. [Prüfbericht und Prüfgrenzen](test-reports/about-2026-12-22.md).
 
 ## App-Start: Öffnen von Markus bestätigt · 22. Dezember 2026
 

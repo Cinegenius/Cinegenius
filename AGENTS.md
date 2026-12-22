@@ -1,3 +1,9 @@
+## Kleinere Teamfotos auf „Über uns“ · 22. Dezember 2026 · veröffentlicht
+
+Die drei Porträts auf `/about` sind unter 560 Pixeln Bildschirmbreite 88 Pixel breit, ab 560 Pixeln 112 Pixel und ab 1.024 Pixeln 144 Pixel. Unter 768 Pixeln stehen Name und Rolle neben dem Bild, die Biografie darunter über die ganze Breite. Auf breiteren Bildschirmen bleiben die drei Spalten erhalten. Die Bildauswahl im Browser folgt den neuen Größen. Die Texte, die Schwarz-Weiß-Dateien und die persönlichen Profilbilder bleiben unverändert.
+
+Webstand `b84a0040` über `dpl_DgdyikkqAy4aS7eTnhNzw9q8HU28` veröffentlicht. 29 lokale Browseransichten in 19 Sprachen, 17 öffentliche HTTP-Prüfungen, sieben Live-Ansichten, drei zusätzliche mobile Leseprüfungen und vier Navigationsabläufe bestanden. Die App-Ansicht wurde im Browser simuliert. Keine native Veröffentlichung. [Prüfbericht](docs/test-reports/about-2026-12-22.md).
+
 ## Über uns · 22. Dezember 2026 · veröffentlicht
 
 Die Website zeigt unter `/about` die drei Teamvorstellungen mit den ausgewählten Schwarz-Weiß-Porträts. Links in der Dankesnachricht und der Fußzeile führen dorthin. Beim Zurückgehen bleibt ein bereits geladenes Community-Board sichtbar.
