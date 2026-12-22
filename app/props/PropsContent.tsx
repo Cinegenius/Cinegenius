@@ -302,6 +302,15 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     priceLabel: listingPriceLabel(row.dailyRate, { ...row.meta, rental_type: row.rentalType }, "/Tag", locale, key => uiText(`MarketplaceOffer.${key}`)),
   })), [resultRows, catalog, locale, uiText]);
   const selection = useNativeDirectorySelection("marketplace", mapItems, map.bounds);
+  // Only an explicit list tap should move the viewport. Restoring a saved
+  // selection on Back must leave the visitor at their previous scroll position.
+  const listSelection = { ...selection, select(id: string | null) {
+    selection.select(id);
+    if (!id || !mapItems.some(item => item.id === id && "catalogCompany" in item)) return;
+    requestAnimationFrame(() => {
+      resultsRef.current?.querySelector("[data-company-preview]")?.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  } };
   const visibleIds = visibleRows.filter(row => row.catalog_source !== "company_catalog").map(row => row.id).sort().join(",");
   const [ratingState, setRatingState] = useState<RatingState>({ owner, ratings: {}, mine: {}, eligible: new Set() });
   const [favoriteState, setFavoriteState] = useState<{ owner: string; ids: Set<string> }>({ owner, ids: new Set() });
@@ -414,7 +423,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const offerField = <MobileFilterField label={navigation("offerType")}><MobileFilterSelect value={rentalTypeFilter === "alle" ? "" : rentalTypeFilter} onChange={value => setOffer(value === "miete" || value === "kauf" || value === "dienstleistung" ? value : "alle")} placeholder={uiText("common.all")} options={[{ value: "miete", label: navigation("rent") }, { value: "kauf", label: navigation("buy") }, { value: "dienstleistung", label: navigation("service") }].filter(option => facetRows.some(row => row.rentalType === option.value || (row.rentalType === "beides" && option.value !== "dienstleistung")))} /></MobileFilterField>;
   const viewControls = <DirectoryViewControls value={viewMode} onChange={setView} />;
   const ratingSpace = map.rows.some(row => !!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)) ? "actions" : map.rows.some(row => (liveRatings[row.id]?.count ?? 0) > 0) ? "summary" : undefined;
-  const renderProp = (row: Prop) => <NativeDirectoryMapEntry key={row.id} id={row.id} title={row.title} selection={selection} map={viewMode === "map"}><PropCard p={row} ratingSpace={ratingSpace} list={viewMode !== "grid"} ratingData={liveRatings[row.id]} myRating={myRatings[row.id]} canRate={row.catalog_source !== "company_catalog" && !!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)} onRate={star => handleRate(row.id, row.ownerId, star)} isFavorited={favorites.has(row.id)} onFavorite={isSignedIn && row.catalog_source !== "company_catalog" ? event => { void handleFavorite(event, row.id); } : undefined} /></NativeDirectoryMapEntry>;
+  const renderProp = (row: Prop) => <NativeDirectoryMapEntry key={row.id} id={row.id} title={row.title} selection={listSelection} map={viewMode === "map"}><PropCard p={row} ratingSpace={ratingSpace} list={viewMode !== "grid"} ratingData={liveRatings[row.id]} myRating={myRatings[row.id]} canRate={row.catalog_source !== "company_catalog" && !!isSignedIn && !!user && user.id !== row.ownerId && eligible.has(row.id)} onRate={star => handleRate(row.id, row.ownerId, star)} isFavorited={favorites.has(row.id)} onFavorite={isSignedIn && row.catalog_source !== "company_catalog" ? event => { void handleFavorite(event, row.id); } : undefined} /></NativeDirectoryMapEntry>;
   return <div className="min-h-screen mobile-bottom-nav-clear">
     {!filmjournal && <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setView(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />}
       <MobileBrowseControls nativePlaceLabel={[placeFilters.city ? placeLabels("city",placeFilters.city,placeFilters.city) : cityText || placeFilters.country, radius ? uiText("locations.inRadius",{radius:radius.km}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["marketplace"]} layout="toolbar" value={placeFilters} label={placeFilters.city ? placeLabels("city",placeFilters.city,placeFilters.city) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCityText("");updatePlaceFilters(value);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
