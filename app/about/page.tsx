@@ -49,13 +49,11 @@ export default async function AboutPage() {
                 src={portrait}
                 alt=""
                 className={styles.portrait}
-                sizes="(min-width: 1280px) 384px, (min-width: 768px) 31vw, (min-width: 560px) 34vw, calc(100vw - 32px)"
+                sizes="(min-width: 1024px) 144px, (min-width: 560px) 112px, 88px"
               />
-              <div>
-                <h2>{name}</h2>
-                <p className={styles.role}>{role}</p>
-                <p className={styles.bio}>{bio}</p>
-              </div>
+              <h2>{name}</h2>
+              <p className={styles.role}>{role}</p>
+              <p className={styles.bio}>{bio}</p>
             </article>
           ))}
         </div>
