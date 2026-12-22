@@ -27,8 +27,16 @@ Der ursprüngliche Entry-Nonce-/Sessionreader ist als separater Nachprüfaufbau 
 
 ## Veröffentlichungsstand und Grenzen
 
-Zum Abschluss dieses Vorbereitungsberichts unveröffentlicht. Der reguläre geschützte Livegang erfolgt erst auf dem geprüften sauberen Main im freien Slot; anschließend wird derselbe echte Gastweg am gelieferten Stand nachgelesen. Root hat den engen Release nach vollständigem Bau und frischen Guards freigegeben. Native44-Quellen, signiertes Archiv und IPA bleiben unverändert. Echte Anmeldung und physisches Neuöffnen durch Markus bleiben gesondert erforderlich.
+Runtime `547e2405e6b918cfba230ec34f3a3aaf9b9ed86a` / Deployment `dpl_CcQQsjDuX9Sgag8WEMggSvbsyYRV` ist seit der Anbieter-Nachlese am 22. Dezember um 12:10:25 UTC auf beiden .co-Einstiegen READY. Root gab den engen Release nach vollständigem Bau und frischen Guards frei. Regulärer geschützter Veröffentlichungsaufruf mit vollständigem gehosteten Next-/TypeScript-Bau: tatsächlicher Exit 0 / 176.994 Sekunden; 4.300 Releaseeingaben und 44 Umgebungsmetadaten unverändert. Keine parallele Veröffentlichung und kein zweiter Deploy.
+
+Derselbe echte Gast-Browseraufbau ohne Workplace/Community-Appearance besteht am gelieferten Stand: Erstes positives Sample bei 3.864 ms, weiterhin bereit bei 7.874 und 15.887 ms; Formular, Boot-ready und Auth-Kontext vorhanden. Das erste Sample bei 2.353 ms lag noch vor der Formularbereitschaft. Keine Seiten-/Konsolenfehler, E-Mail-Fokus erhalten. Native Originalskripte und Safe-Area-Emulation wie im Vorherbeleg; auch hier kein Entry-Reader und keine UIKit-Abnahme.
+
+Zehn unterschiedliche lesende HTTP-Fälle auf beiden .co-Einstiegen bestanden: Startseite, Anmelden, Registrieren, geschützter Dashboard-Rückweg und abgewiesene native Gast-Sitzungsabfrage. Vier Fehler im Prüfaufbau sind separat erhalten und ausschließlich dort korrigiert: eine nicht existierende Signup-E-Mail-ID, der bestehende Proxy-401-Body statt des nachgelagerten Routebodys, die bestehende Apex-zu-www-Kanonisierung und die Auflösung relativer Weiterleitungen gegen den tatsächlichen Antwort-URL. Status-, Herkunfts- und No-Store-Prüfungen bleiben erhalten; bereits erfolgreiche Fälle zuletzt nicht erneut wiederholt.
+
+Native44-Quellen, signiertes Archiv und IPA bleiben unverändert. Echte Anmeldung und physisches Neuöffnen durch Markus sind nach der Live-Prüfung angefragt und weiterhin unbestätigt. **Der Web-Startkontextfehler ist reproduziert und die Korrektur live mit bestandenem Gast-Nachherbeleg; ein vollständiger physischer iPhone-Start wird daraus nicht behauptet.**
 
 PostHog wurde lesend einbezogen; der Connector hat weiterhin kein `error_tracking:read`. Keine neue Messung und kein Wirksamkeitsbeweis aus fehlenden Ereignissen. Täglicher Prüfagent bleibt aus. Keine Migration, Rechte-/Konten-/Umgebungsänderung, Kundenmail oder zusätzliche TestFlight-Verteilung.
 
 Private Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/physical44-auth-r11/` (`source-read.safe.json`, `hook-before-r1.safe.json`, `unit-after-r1.safe.json`, `browser-before/probe.safe.json`, `build-r1.safe.json`).
+
+Finaler Veröffentlichungs-/Nachprüfbeleg: `/srv/cinegenius/handoffs/20261220-native43-start-block/physical44-auth-r11/production/final-receipt.safe.json`. Der frühere `receipt.safe.json` mit noch ausstehender Live-Prüfung bleibt unverändert als historischer Zwischenstand erhalten.
