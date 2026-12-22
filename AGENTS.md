@@ -1,3 +1,9 @@
+## Schnellprüfung für Firmenequipment und Inserate · 22. Dezember 2026 · veröffentlicht
+
+Im Adminbereich unter „Prüfungen“ → „Inhalte prüfen“ stehen bei wartenden Angeboten die Liste, Fotos, Anbieter, Preise, Bestand und Hinweise zusammen. Die Suche erkennt Firmen, Titel und bei Firmenequipment Artikelnummern. Ein Klick auf den Firmennamen grenzt die Liste auf diese Firma ein. Nach einer bestätigten Einzelentscheidung folgt das nächste Angebot. Überspringen lässt den Eintrag offen. Die vollständige Einzelansicht und alle bisherigen Schutzprüfungen bleiben erhalten.
+
+Webstand `870ac81d` über `dpl_HdkYkYFh3A4Ta3DeeSTrLriogCPx`. 48 Fachtests, 22 Designprüfungen, 19 Sprachen, 22 Bedienabläufe und 57 Ansichten mit Testdaten sowie beide vollständigen Bauten bestanden. Zwölf Liveabfragen, zwei Gastabläufe und der Vergleich des ausgelieferten Prüfbereichs auf beiden .co-Einstiegen bestanden. Keine echte Moderation als Test, kein Datenbankumbau und keine native Veröffentlichung. Beleg unter `/srv/cinegenius/handoffs/20261222-admin-offer-queue/receipt.safe.json`.
+
 ## Berufssuche beim Bearbeiten des Profils · 22. Dezember 2026 · veröffentlicht
 
 Webstand `9c783445` über `dpl_9YjQ2hjEiJdPcahJSH23CGHUgxwW`. Unter „Profiltyp“ führt „Beruf oder Spezialisierung suchen“ direkt zum Suchfeld. Die Übersicht nennt den Bereich „Berufe und Spezialisierungen“. Die Suche erkennt getrennte Schreibweisen und das Gewerk vor oder hinter dem Beruf. Bei vier Tätigkeiten bleiben Treffer sichtbar. Das Entfernen einer Auswahl gibt den Platz frei. Bei fehlender Haupttätigkeit führt der Speicherhinweis zur Auswahl.
