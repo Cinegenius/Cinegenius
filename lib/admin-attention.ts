@@ -3,8 +3,8 @@ export type AdminAttentionShortcut = { id: string; label: string; detail?: strin
 export const ADMIN_ATTENTION_SHORTCUTS: AdminAttentionShortcut[] = [
   { id: "pendingApps", label: "Apps.title", detail: "Apps.status.pending", href: "/services/apps" },
   { id: 'pendingProjects', label: 'nav.projects', detail: 'ProjectReview.pending', tab: 'projects', fields: { projectReviewStatus: 'pending', projectReviewPage: 1, projectReviewSearch: '' } },
-  { id: 'pendingOffers', label: 'profile.tabListings', detail: 'OfferModeration.statuses.pending', tab: 'reviews', query: { queue: 'listing' }, fields: { reviewKind: 'listing', reviewStatus: 'pending', reviewPage: 1, reviewSearch: '', reviewCompany: '', reviewFocus: '' } },
   { id: 'pendingEquipment', label: 'AdminReview.types.company_equipment', detail: 'OfferModeration.statuses.pending', tab: 'reviews', query: { queue: 'company_equipment' }, fields: { reviewKind: 'company_equipment', reviewStatus: 'pending', reviewPage: 1, reviewSearch: '', reviewCompany: '', reviewFocus: '' } },
+  { id: 'pendingOffers', label: 'profile.tabListings', detail: 'OfferModeration.statuses.pending', tab: 'reviews', query: { queue: 'listing' }, fields: { reviewKind: 'listing', reviewStatus: 'pending', reviewPage: 1, reviewSearch: '', reviewCompany: '', reviewFocus: '' } },
   { id: 'pendingVerifications', label: 'Ui.text_b39c94aea8390f', tab: 'verifications', fields: { 'admin.verificationsStatus': 'pending', 'admin.verificationsPage': 1 } },
   { id: 'pendingReports', label: 'Ui.text_8c5b9a37f10f1e', tab: 'reports', fields: { 'admin.reportsStatus': 'pending', 'admin.reportsPage': 1 } },
   { id: 'companyClarifications', label: 'Ui.text_11fb4985b1dbca', tab: 'companies' },
