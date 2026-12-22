@@ -8,6 +8,12 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## CSV-Vorschau und Bestätigung im Firmenkatalog · 22. Dezember 2026 · lokal geprüft
+
+Im Firmenbereich der Website öffnet sich nach der Dateiauswahl die Vorschau automatisch. Erst die sichtbare Bestätigung speichert Änderungen. Nicht übernommene Spalten brauchen weiter eine eigene Freigabe. Korrigierte Dateien können unter demselben Namen erneut gewählt werden.
+
+48 Katalogtests, 22 Designprüfungen, alle 19 Sprachen und vollständiger lokaler Produktionsbau bestanden. Ein lokaler Test mit 208 Artikeln lief von der Dateiauswahl über die Importfunktion bis zur Datenbank und zur Wiederholung ohne Duplikate. Testkonto simuliert, keine Kundenänderung und kein nativer Build. [Prüfbericht](test-reports/catalog-preview-2026-12-22.md).
+
 ## Texte für Drehorte, Filmfirmen und Startseitenlinks · 22. Dezember 2026 · veröffentlicht
 
 Die Website verwendet unter `a143f3c2` genauere Texte an den Eingängen zu Locations und Firmen sowie drei Startseitenlinks. Die Übersetzungen sind Teil der gemeinsamen Kataloge. Die eigenen Darstellungsregeln der App, Navigation, Filter und Startbedingungen bleiben unverändert. Lokale Webprüfung einschließlich 320 Pixeln und arabischer Leserichtung. Webstand `9bfcd8b4` veröffentlicht und als Gast geprüft. Kein neuer nativer Build oder Gerätetest. Der App-Startfehler bleibt offen. [Prüfstand der Website](CINEGENIUS-WEBSITE-UEBERSICHT.md).
