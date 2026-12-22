@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Céges katalógus",
+    "showAll": "Összes termék megjelenítése",
+    "showLess": "Kevesebb megjelenítése",
+    "searchLabel": "Keresés a katalógusban",
     "publicCatalog": "Nyilvános katalógus megnyitása",
     "importTitle": "CSV-katalógus importálása",
     "csvFileHelp": "Válassz egy legfeljebb 3 MB méretű, nem üres CSV-fájlt. Az Excel-táblázatot előbb mentsd CSV UTF-8 formátumban.",

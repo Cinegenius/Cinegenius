@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Firemní katalog",
+    "showAll": "Zobrazit všechny položky",
+    "showLess": "Zobrazit méně",
+    "searchLabel": "Hledat v katalogu",
     "publicCatalog": "Otevřít veřejný katalog",
     "importTitle": "Importovat katalog CSV",
     "csvFileHelp": "Vyberte neprázdný soubor CSV o velikosti nejvýše 3 MB. Tabulku v Excelu nejprve uložte ve formátu CSV UTF-8.",

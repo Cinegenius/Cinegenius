@@ -16757,6 +16757,9 @@
   },
   "CompanyCatalog": {
     "title": "كتالوج الشركة",
+    "showAll": "عرض جميع العناصر",
+    "showLess": "عرض أقل",
+    "searchLabel": "البحث في الكتالوج",
     "publicCatalog": "فتح الكتالوج العام",
     "importTitle": "استيراد الكتالوج من CSV",
     "csvFileHelp": "اختر ملف CSV غير فارغ لا يتجاوز حجمه 3 ميغابايت. في Excel، احفظ الجدول أولًا بتنسيق CSV UTF-8.",

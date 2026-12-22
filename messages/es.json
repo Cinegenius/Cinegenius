@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Catálogo de empresa",
+    "showAll": "Ver todos los artículos",
+    "showLess": "Ver menos",
+    "searchLabel": "Buscar en el catálogo",
     "publicCatalog": "Abrir catálogo público",
     "importTitle": "Importar catálogo CSV",
     "csvFileHelp": "Elige un archivo CSV que no esté vacío y no supere los 3 MB. En Excel, guarda primero la hoja de cálculo como CSV UTF-8.",

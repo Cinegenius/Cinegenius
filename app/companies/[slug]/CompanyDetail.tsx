@@ -19,7 +19,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { useGallerySelection } from "@/lib/use-gallery-selection";
 import {
-  MapPin, Mail, Phone, CheckCircle,
+  MapPin, Mail, Phone, CheckCircle, ChevronDown,
   X,
   Pencil, Users, UserPlus, Clock, Check,
   ExternalLink, MoreHorizontal,
@@ -128,6 +128,7 @@ export default function CompanyDetail({
   const currentUserId = isLoaded ? user?.id ?? null : initialUserId;
   const searchParams = useSearchParams();
   const isWelcome = searchParams.get("welcome") === "1";
+  const [linksOpen, setLinksOpen] = useState(false);
   const [welcomeDismissed, setWelcomeDismissed] = useState(false);
   const [companyPublished, setCompanyPublished] = useState(company.published !== false);
   const [publishingCompany, setPublishingCompany] = useState(false);
@@ -289,6 +290,16 @@ export default function CompanyDetail({
     }
   }
 
+  const hasCatalog = (initialCatalog?.total ?? 0) > 0;
+  const categoryBadges = cats.length > 0 && (
+    <div className={`flex flex-wrap gap-1 ${hasCatalog ? "" : "mb-1.5"}`}>
+      {cats.map((cat) => (
+        <span key={cat.id} className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-full border border-border bg-bg-elevated text-text-secondary`}>
+          {categoryLabel(cat.id, cat.label)}
+        </span>
+      ))}
+    </div>
+  );
   return (
     <div className="pt-16 min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
 
@@ -317,24 +328,16 @@ export default function CompanyDetail({
           <div className="absolute inset-0 bg-gradient-to-b from-bg-primary/60 via-bg-primary/75 to-bg-primary" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full min-w-0 max-w-4xl px-4 sm:px-6 pt-10 pb-8 sm:pb-10">
+        <div className={`relative z-10 min-w-0 ${hasCatalog ? "site-container py-6 sm:py-8" : "mx-auto w-full max-w-4xl px-4 sm:px-6 pt-10 pb-8 sm:pb-10"}`}>
 
           {/* Logo + Name */}
-          <div className="flex min-w-0 max-w-full flex-col items-start gap-5 sm:flex-row sm:gap-6 mb-6">
+          <div className={`flex min-w-0 max-w-full items-start sm:gap-6 ${hasCatalog ? "gap-3 mb-4" : "flex-col gap-5 sm:flex-row mb-6"}`}>
             <CompanyLogo src={company.logo_url} name={company.name} background={company.logo_background}
-              className="h-36 w-full sm:h-40 sm:w-64 sm:shrink-0" />
+              className={hasCatalog ? "h-20 w-20 shrink-0 sm:h-28 sm:w-44" : "h-36 w-full sm:h-40 sm:w-64 sm:shrink-0"} />
 
             {/* Name + tagline */}
             <div className="flex-1 min-w-0 pt-0.5">
-              {cats.length > 0 && (
-                <div className="flex flex-wrap gap-1 mb-1.5">
-                  {cats.map((cat) => (
-                    <span key={cat.id} className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-full border border-border bg-bg-elevated text-text-secondary`}>
-                      {categoryLabel(cat.id, cat.label)}
-                    </span>
-                  ))}
-                </div>
-              )}
+              {!hasCatalog && categoryBadges}
 
               <div className="flex min-w-0 max-w-full items-center gap-2 flex-wrap">
                 <h1 className="min-w-0 max-w-full break-words font-display text-2xl sm:text-3xl font-bold text-text-primary leading-tight [overflow-wrap:anywhere]">
@@ -345,6 +348,12 @@ export default function CompanyDetail({
                 )}
               </div>
 
+              {hasCatalog && <div className="mt-2 hidden sm:block">{categoryBadges}</div>}
+              {hasCatalog && cats.length > 0 && (
+                <p className="mt-1 text-xs leading-5 text-text-secondary sm:hidden">
+                  {cats.slice(0, 2).map(cat => categoryLabel(cat.id, cat.label)).join(" · ")}
+                </p>
+              )}
               {company.tagline && (
                 <p className="min-w-0 max-w-full break-words text-text-muted text-sm mt-1 leading-snug [overflow-wrap:anywhere]"><TranslatedText kind="company" id={company.id} field="tagline">{company.tagline}</TranslatedText></p>
               )}
@@ -380,67 +389,77 @@ export default function CompanyDetail({
           <div className="flex min-w-0 max-w-full flex-wrap gap-2">
             {company.email && (
               <a href={`mailto:${company.email}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gold text-bg-primary font-semibold rounded-lg hover:bg-gold-light transition-colors text-xs">{uiText.rich("Ui.text_a745e79a497b9e", { part1: () => (<Mail size={13} />) })}</a>
+                className="inline-flex min-h-11 items-center gap-1.5 px-3 py-2 bg-gold text-bg-primary font-semibold rounded-lg hover:bg-gold-light transition-colors text-xs">{uiText.rich("Ui.text_a745e79a497b9e", { part1: () => (<Mail size={13} />) })}</a>
             )}
-            {!isOwner && <Link href={`/companies/${encodeURIComponent(company.slug)}/message`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-4 py-2 text-xs text-text-secondary transition-colors hover:border-gold/40 hover:text-gold">
-              <MessageSquare size={14} /> {currentUserId ? messageText("send") : messageText("signIn")}
-            </Link>}
-            {company.phone && (
-              <a href={`tel:${company.phone}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 border border-border bg-bg-elevated rounded-lg text-xs text-text-secondary hover:border-gold/40 hover:text-gold transition-colors">
-                <Phone size={13} /> {company.phone}
-              </a>
+            {hasCatalog && (
+              <button type="button" aria-controls="company-links" aria-expanded={linksOpen}
+                onClick={() => { setLinksOpen(!linksOpen); setActionMenuOpen(false); }}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-3 py-2 text-xs font-medium text-text-primary sm:hidden">
+                {uiText("Ui.text_2c02f24bb5b437")}
+                <ChevronDown aria-hidden="true" size={14} className={linksOpen ? "rotate-180" : ""} />
+              </button>
             )}
-            <ProfileLinks value={company.profile_links} website={company.website}/>
-            {companyPublished && company.published === true && <CompanyProfileLink key={company.slug} slug={company.slug} name={company.name} />}
-            {company.contact_requires_sign_in && !currentUserId && (
-              <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/companies/${company.slug}`)}`}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-4 py-2 text-xs text-text-secondary hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_d58af908bdd601", { part1: () => (<Mail size={13} />) })}</Link>
-            )}
-            {!isOwner && (
-              <div className="relative">
-                <button ref={actionMenuTriggerRef} type="button" aria-expanded={actionMenuOpen} aria-controls="company-membership-actions-menu"
-                  onClick={() => setActionMenuOpen((open) => !open)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-bg-elevated px-3 py-2 text-xs text-text-secondary transition-colors hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_884bc9a6617e37", { part1: () => (<MoreHorizontal size={14} />) })}</button>
-                {actionMenuOpen && (
-                  <FloatingPanel anchorRef={actionMenuTriggerRef} onClose={() => setActionMenuOpen(false)} width={288} id="company-membership-actions-menu" label={uiText("Ui.text_4218d84acb0e7c")} className="rounded-xl border border-border bg-bg-secondary p-2 shadow-2xl">
-                    {!currentUserId ? (
-                      <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/companies/${company.slug}`)}`}
-                        className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-elevated">{uiText("Ui.text_2063bdc17825d5")}</Link>
-                    ) : !localMembership ? (
-                      <button type="button" onClick={() => openJoinForm("join")}
-                        className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-elevated">{uiText("Ui.text_b5afc393a9c48a")}</button>
-                    ) : localMembership.status === "pending" ? (
-                      <div className="space-y-1">
-                        <p className="px-3 py-2 text-xs leading-relaxed text-text-muted">{uiText("Ui.text_9ad1fd84fa41f8")}</p>
-                        <button type="button" onClick={() => void handleLeave()} disabled={withdrawing}
-                          className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-secondary hover:bg-bg-elevated disabled:opacity-50">
-                          {withdrawing ? uiText("Ui.text_03b83846d1d0fd") : uiText("Ui.text_ee241cef795ce5")}
-                        </button>
-                      </div>
-                    ) : titleChangeRequest?.status === "pending" ? (
-                      <div className="space-y-1">
-                        <p className="px-3 py-2 text-xs leading-relaxed text-text-muted">{uiText("Ui.text_31bce102266fc9")}</p>
-                        <button type="button" onClick={() => void withdrawTitleChangeRequest()} disabled={withdrawing}
-                          className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-secondary hover:bg-bg-elevated disabled:opacity-50">
-                          {withdrawing ? uiText("Ui.text_03b83846d1d0fd") : uiText("Ui.text_ee241cef795ce5")}
-                        </button>
-                      </div>
-                    ) : (
-                      <>
-                        <button type="button" onClick={() => openJoinForm("title_change")}
-                          className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-elevated">{uiText("Ui.text_59d2fef9a29700")}</button>
-                        <button type="button" onClick={() => void handleLeave()} disabled={withdrawing}
-                          className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-secondary hover:bg-bg-elevated disabled:opacity-50">
-                          {withdrawing ? uiText("Ui.text_c8b041480a7563") : uiText("Ui.text_eb9b558151c7ce")}
-                        </button>
-                      </>
-                    )}
-                  </FloatingPanel>
-                )}
-              </div>
-            )}
+            <div id="company-links" className={hasCatalog && !linksOpen ? "hidden sm:contents" : "contents"}>
+              {!isOwner && <Link href={`/companies/${encodeURIComponent(company.slug)}/message`}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-4 py-2 text-xs text-text-secondary transition-colors hover:border-gold/40 hover:text-gold">
+                <MessageSquare size={14} /> {currentUserId ? messageText("send") : messageText("signIn")}
+              </Link>}
+              {company.phone && (
+                <a href={`tel:${company.phone}`}
+                  className="inline-flex min-h-11 items-center gap-1.5 px-4 py-2 border border-border bg-bg-elevated rounded-lg text-xs text-text-secondary hover:border-gold/40 hover:text-gold transition-colors">
+                  <Phone size={13} /> {company.phone}
+                </a>
+              )}
+              <ProfileLinks value={company.profile_links} website={company.website}/>
+              {companyPublished && company.published === true && <CompanyProfileLink key={company.slug} slug={company.slug} name={company.name} />}
+              {company.contact_requires_sign_in && !currentUserId && (
+                <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/companies/${company.slug}`)}`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-4 py-2 text-xs text-text-secondary hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_d58af908bdd601", { part1: () => (<Mail size={13} />) })}</Link>
+              )}
+              {!isOwner && (
+                <div className="relative">
+                  <button ref={actionMenuTriggerRef} type="button" aria-expanded={actionMenuOpen} aria-controls="company-membership-actions-menu"
+                    onClick={() => setActionMenuOpen((open) => !open)}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-bg-elevated px-3 py-2 text-xs text-text-secondary transition-colors hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_884bc9a6617e37", { part1: () => (<MoreHorizontal size={14} />) })}</button>
+                  {actionMenuOpen && (
+                    <FloatingPanel anchorRef={actionMenuTriggerRef} onClose={() => setActionMenuOpen(false)} width={288} id="company-membership-actions-menu" label={uiText("Ui.text_4218d84acb0e7c")} className="rounded-xl border border-border bg-bg-secondary p-2 shadow-2xl">
+                      {!currentUserId ? (
+                        <Link href={`/sign-in?redirect_url=${encodeURIComponent(`/companies/${company.slug}`)}`}
+                          className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-elevated">{uiText("Ui.text_2063bdc17825d5")}</Link>
+                      ) : !localMembership ? (
+                        <button type="button" onClick={() => openJoinForm("join")}
+                          className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-elevated">{uiText("Ui.text_b5afc393a9c48a")}</button>
+                      ) : localMembership.status === "pending" ? (
+                        <div className="space-y-1">
+                          <p className="px-3 py-2 text-xs leading-relaxed text-text-muted">{uiText("Ui.text_9ad1fd84fa41f8")}</p>
+                          <button type="button" onClick={() => void handleLeave()} disabled={withdrawing}
+                            className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-secondary hover:bg-bg-elevated disabled:opacity-50">
+                            {withdrawing ? uiText("Ui.text_03b83846d1d0fd") : uiText("Ui.text_ee241cef795ce5")}
+                          </button>
+                        </div>
+                      ) : titleChangeRequest?.status === "pending" ? (
+                        <div className="space-y-1">
+                          <p className="px-3 py-2 text-xs leading-relaxed text-text-muted">{uiText("Ui.text_31bce102266fc9")}</p>
+                          <button type="button" onClick={() => void withdrawTitleChangeRequest()} disabled={withdrawing}
+                            className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-secondary hover:bg-bg-elevated disabled:opacity-50">
+                            {withdrawing ? uiText("Ui.text_03b83846d1d0fd") : uiText("Ui.text_ee241cef795ce5")}
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          <button type="button" onClick={() => openJoinForm("title_change")}
+                            className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-primary hover:bg-bg-elevated">{uiText("Ui.text_59d2fef9a29700")}</button>
+                          <button type="button" onClick={() => void handleLeave()} disabled={withdrawing}
+                            className="flex min-h-11 w-full items-center rounded-lg px-3 py-2.5 text-left text-sm text-text-secondary hover:bg-bg-elevated disabled:opacity-50">
+                            {withdrawing ? uiText("Ui.text_c8b041480a7563") : uiText("Ui.text_eb9b558151c7ce")}
+                          </button>
+                        </>
+                      )}
+                    </FloatingPanel>
+                  )}
+                </div>
+              )}
+            </div>
             {currentUserId && !isOwner && localMembership?.status === "pending" && (
               <p role="status" className="w-full text-xs text-amber-400">{uiText.rich("Ui.text_b4abd16a2b78d1", { part1: () => (<Clock size={11} className="mr-1 inline" />) })}</p>
             )}
@@ -516,11 +535,15 @@ export default function CompanyDetail({
       </section>
 
       {/* ── BODY ─────────────────────────────────────────────────────────── */}
-      <div className="mx-auto w-full min-w-0 max-w-4xl px-4 py-10">
+      <CompanyCatalog key={company.id} slug={company.slug} initial={initialCatalog} />
+
+      <div className={`min-w-0 py-10 ${hasCatalog ? "site-container" : "mx-auto w-full max-w-4xl px-4"}`}>
         <div className="grid min-w-0 max-w-full grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-10">
 
           {/* ── LEFT ──────────────────────────────────────────────────── */}
           <div className="space-y-10 min-w-0">
+
+            {hasCatalog && cats.length > 2 && <div className="sm:hidden">{categoryBadges}</div>}
 
             {/* About */}
             <ResponsiblePersonCard person={company.responsible} />
@@ -548,7 +571,6 @@ export default function CompanyDetail({
               </section>
             )}
 
-            <CompanyCatalog key={company.id} slug={company.slug} initial={initialCatalog} />
             <ProfileLocations row={company} />
             <CompanyListings key={company.id} listings={listings} companySlug={company.slug} />
 

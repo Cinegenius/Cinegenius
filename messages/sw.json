@@ -16667,6 +16667,9 @@
   },
   "CompanyCatalog": {
     "title": "Katalogi ya kampuni",
+    "showAll": "Onyesha vipengee vyote",
+    "showLess": "Onyesha vichache",
+    "searchLabel": "Tafuta kwenye katalogi",
     "publicCatalog": "Fungua katalogi ya umma",
     "importTitle": "Ingiza katalogi kutoka CSV",
     "csvFileHelp": "Chagua faili la CSV lenye data lisilozidi MB 3. Katika Excel, hifadhi kwanza jedwali katika umbizo la CSV UTF-8.",

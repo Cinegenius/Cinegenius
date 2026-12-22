@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Catalogue entreprise",
+    "showAll": "Afficher tous les articles",
+    "showLess": "Afficher moins",
+    "searchLabel": "Rechercher dans le catalogue",
     "publicCatalog": "Ouvrir le catalogue public",
     "importTitle": "Importer un catalogue CSV",
     "csvFileHelp": "Choisissez un fichier CSV non vide de 3 Mo maximum. Dans Excel, enregistrez d’abord le tableau au format CSV UTF-8.",

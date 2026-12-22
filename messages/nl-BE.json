@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Bedrijfscatalogus",
+    "showAll": "Alle artikelen tonen",
+    "showLess": "Minder tonen",
+    "searchLabel": "Catalogus doorzoeken",
     "publicCatalog": "Open openbare catalogus",
     "importTitle": "Catalogus uit CSV importeren",
     "csvFileHelp": "Kies een CSV-bestand met inhoud van maximaal 3 MB. Sla je werkblad in Excel eerst op als CSV UTF-8.",

@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Företagskatalog",
+    "showAll": "Visa alla artiklar",
+    "showLess": "Visa färre",
+    "searchLabel": "Sök i katalogen",
     "publicCatalog": "Öppna offentlig katalog",
     "importTitle": "Importera CSV-katalog",
     "csvFileHelp": "Välj en CSV-fil med innehåll på högst 3 MB. Spara först kalkylbladet i Excel som CSV UTF-8.",

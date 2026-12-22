@@ -52,7 +52,7 @@ async function getCompany(slug: string) {
 async function publicCatalogPreview(companyId: string) {
   const [rows, summary] = await Promise.all([
     db.from("company_equipment")
-      .select("id,name,category,images,currency,price_day,price_on_request,catalog_mode,catalog_sale_price,catalog_rent_unit,quantity")
+      .select("id,name,category,images,currency,price_day,price_on_request,catalog_mode,catalog_sale_price,catalog_rent_unit,quantity,available")
       .eq("company_id", companyId).eq("published", true)
       .order("name").order("id").range(0, 23),
     db.rpc("company_catalog_summary", { p_company: companyId, p_private: false }),

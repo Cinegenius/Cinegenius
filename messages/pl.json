@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Katalog firmy",
+    "showAll": "Pokaż wszystkie artykuły",
+    "showLess": "Pokaż mniej",
+    "searchLabel": "Szukaj w katalogu",
     "publicCatalog": "Otwórz publiczny katalog",
     "importTitle": "Importuj katalog CSV",
     "csvFileHelp": "Wybierz niepusty plik CSV o rozmiarze do 3 MB. Arkusz w programie Excel zapisz najpierw w formacie CSV UTF-8.",

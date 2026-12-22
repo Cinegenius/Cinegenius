@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Firmenkatalog",
+    "showAll": "Alle Artikel anzeigen",
+    "showLess": "Weniger anzeigen",
+    "searchLabel": "Katalog durchsuchen",
     "publicCatalog": "Öffentlichen Katalog öffnen",
     "importTitle": "Katalog per CSV übernehmen",
     "csvFileHelp": "Wähle eine nicht leere CSV-Datei mit höchstens 3 MB. Speichere Excel-Tabellen zuerst als CSV UTF-8.",

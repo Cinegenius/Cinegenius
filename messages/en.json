@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Company catalogue",
+    "showAll": "Show all items",
+    "showLess": "Show less",
+    "searchLabel": "Search catalogue",
     "publicCatalog": "Open public catalogue",
     "importTitle": "Import catalogue from CSV",
     "csvFileHelp": "Choose a non-empty CSV file up to 3 MB. In Excel, save your spreadsheet as CSV UTF-8 first.",

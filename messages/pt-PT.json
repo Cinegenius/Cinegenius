@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "Catálogo da empresa",
+    "showAll": "Ver todos os artigos",
+    "showLess": "Ver menos",
+    "searchLabel": "Pesquisar no catálogo",
     "publicCatalog": "Abrir catálogo público",
     "importTitle": "Importar catálogo CSV",
     "csvFileHelp": "Escolhe um ficheiro CSV com dados e até 3 MB. No Excel, guarda primeiro a folha de cálculo no formato CSV UTF-8.",

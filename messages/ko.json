@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "회사 카탈로그",
+    "showAll": "모든 상품 보기",
+    "showLess": "간략히 보기",
+    "searchLabel": "카탈로그 검색",
     "publicCatalog": "공개 카탈로그 열기",
     "importTitle": "CSV 카탈로그 가져오기",
     "csvFileHelp": "데이터가 들어 있는 3MB 이하의 CSV 파일을 선택하세요. Excel에서는 먼저 스프레드시트를 CSV UTF-8 형식으로 저장하세요.",

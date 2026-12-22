@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "企业目录",
+    "showAll": "显示全部商品",
+    "showLess": "收起",
+    "searchLabel": "搜索目录",
     "publicCatalog": "打开公开目录",
     "importTitle": "导入 CSV 目录",
     "csvFileHelp": "请选择不超过 3 MB 的非空 CSV 文件。使用 Excel 时，请先将表格另存为 CSV UTF-8 格式。",

@@ -16673,6 +16673,9 @@
   },
   "CompanyCatalog": {
     "title": "企業カタログ",
+    "showAll": "すべての商品を表示",
+    "showLess": "表示を減らす",
+    "searchLabel": "カタログを検索",
     "publicCatalog": "公開カタログを開く",
     "importTitle": "CSVカタログを取り込む",
     "csvFileHelp": "データが入った3 MB以下のCSVファイルを選択してください。Excelの表は、あらかじめCSV UTF-8形式で保存してください。",
