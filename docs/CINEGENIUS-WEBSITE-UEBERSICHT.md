@@ -1,6 +1,6 @@
-## App-News-Kopfbereich · 22. Dezember 2026 · vorbereitet
+## App-News-Kopfbereich · 22. Dezember 2026 · veröffentlicht
 
-Zwei CSS-Module grenzen den R8-Newsleser unterhalb der gemessenen App-Kopfzone ab und entfernen den umlaufenden Rahmen von „Weitere Meldungen“. Die obere OS-Safe-Area bleibt für die weißen Native44-Statussymbole dunkel. Ausschließlich gültige Native43/44-Filmjournal-Präsentation; Website und Native42 sind ausgeschlossen. Kein API-/Datenbank-/Rechtevertrag verändert. Noch nicht veröffentlicht oder auf einem physischen Gerät abgenommen. [App-Prüfbericht](test-reports/app-news-header-2026-12-22.md).
+Zwei CSS-Module grenzen den R8-Newsleser unterhalb der gemessenen App-Kopfzone ab und entfernen den umlaufenden Rahmen von „Weitere Meldungen“. Die obere OS-Safe-Area bleibt für die weißen Native44-Statussymbole dunkel. Ausschließlich gültige Native43/44-Filmjournal-Präsentation; Website und Native42 sind ausgeschlossen. Kein API-/Datenbank-/Rechtevertrag verändert. Runtime `f43b8f8f` / Deployment `dpl_3hnVbih8EYzoTaZiBD9E11M5L3La` am22. Dezember um16:11:57UTC auf beiden .co-Einstiegen veröffentlicht. Vollständiger gehosteter Bau und enge Liveprüfung bestanden; Website669 und Native42/390 bleiben unverändert. Keine physische Geräteabnahme. [App-Prüfbericht](test-reports/app-news-header-2026-12-22.md).
 
 ## App-News R8 · 22. Dezember 2026 · veröffentlicht, Websiteansicht erhalten
 

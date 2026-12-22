@@ -1,6 +1,6 @@
 # App-News-Kopfzone und Meldungsrahmen · 22. Dezember 2026
 
-Status: vorbereitet, nicht veröffentlicht. Basis `7248b6eae1b4ac8f8c0a06e3fb3b2c79f067ddf1`, bisher veröffentlichter Produktstand `0abc625d`. Keine neue native Binärdatei oder Installation.
+Status: veröffentlicht als Runtime `f43b8f8ff00def04034699900f33abf02fd56d68` / Deployment `dpl_3hnVbih8EYzoTaZiBD9E11M5L3La` am22.12.2026 um16:11:57UTC. Basis `7248b6eae1b4ac8f8c0a06e3fb3b2c79f067ddf1`, vorheriger Runtime `0abc625d`. Keine neue native Binärdatei oder Installation.
 
 ## Auftrag und belegte Ursachen
 
@@ -28,7 +28,7 @@ Separater Bestandsbefund: Der gemeinsame portierte Filterpopup setzt bei390×500
 
 Alle Netzwerkschreibmethoden, KI und Telemetrie sind vor Transport blockiert. Erwartete Konsolenmeldungen dieser blockierten Aufrufe werden separat gezählt; daraus keine Übersetzungs-/KI-Abnahme ableiten. Keine echte Kontoanmeldung, Kundenänderung, Berechtigungs-/Umgebungs-/DB-Änderung oder neue native Installation. Chromium mit Originalskripten und emulierten59/34px-Rändern ist keine WKWebView-/physische iPhone-Abnahme. Native1.0(44) und der funktionierende547-Startpfad bleiben erhalten.
 
-Belegordner: `/srv/cinegenius/handoffs/20261222-app-news-r8/news-header-followup/`. Zwei Produktquellen und zehn unveränderte geschützte Dateien stehen abschließend in `source-review-selector/manifest.safe.json`. Die finalen CSS-Prototypbilder und Messungen stehen in `prototype-r4/`, die gesonderte Popup-Gegenprobe in `popup.safe.json`. Der abschließende vollständige Bau und die Prüfung des tatsächlich gebauten Bundles sind unten dokumentiert; Veröffentlichung steht noch aus.
+Belegordner: `/srv/cinegenius/handoffs/20261222-app-news-r8/news-header-followup/`. Zwei Produktquellen und zehn unveränderte geschützte Dateien stehen abschließend in `source-review-selector/manifest.safe.json`. Die finalen CSS-Prototypbilder und Messungen stehen in `prototype-r4/`, die gesonderte Popup-Gegenprobe in `popup.safe.json`. Der abschließende vollständige Bau und die Prüfung des tatsächlich gebauten Bundles sind unten dokumentiert; Veröffentlichung und enge Live-Nachprüfung sind abgeschlossen.
 
 
 ## Statussymbol-Kontrast vor dem Ersatzbau
@@ -49,3 +49,14 @@ Das tatsächlich gebaute Bundle ohne CSS-Injektion bestand bei390×844 und669×9
 Keine Seiten- oder Konsolenfehler in diesen vier Abschlusskonfigurationen. Fünf laufende Bildabrufe wurden beim Schließen des lokalen Prüfkontexts mit `Request context disposed` abgebrochen, getrennt von Produktfehlern erhalten. Alle fünf betroffenen öffentlichen Medienendpunkte wurden anschließend über denselben lokalen gebauten Server lesend geprüft: HTTP200, Bildtyp, nichtleerer Inhalt. Keine pauschale Behauptung null fehlgeschlagener Transporte. Belege: `build-selector/receipt.safe.json`, `built/`, `counter-built/` und `built-summary.safe.json`. Die anschließende Dokumentationsnacharbeit verändert keine geprüften Produktquellen.
 
 PostHog-Leseversuch vor Veröffentlichung bleibt durch fehlendes `error_tracking:read` blockiert; projektbezogene Skills zusätzlich ohne `llm_skill:read`. Keine Auswertung ausgeführt und keine Erfassung oder Einstellung geändert. Kein Wirksamkeitsbeweis aus fehlenden Ereignissen. Täglicher Website-Prüfagent bleibt aus.
+
+
+## Reguläre Veröffentlichung und tatsächliche Live-Nachprüfung
+
+Als Runtime `f43b8f8f` / Deployment `dpl_3hnVbih8EYzoTaZiBD9E11M5L3La` am22. Dezember um16:11:57UTC auf beiden .co-Einstiegen veröffentlicht. Regulärer vollständiger gehosteter Bau Exit0/124,777 Sekunden;4.309 Eingaben und44 Umgebungsmetadaten unverändert. Zwei tatsächliche Live-News-Konfigurationen bei390/669px, Native42/Website-Gegenproben, ursprünglicher Gast-Anmeldestart ohne Work und vier lesende HTTP-Fälle bestanden. News-Clip139px, Papierkopf, dunkler59px-Statusuntergrund und More-Ränder1/0/0/0 bestätigt; Livebilder tatsächlich geöffnet. Zehn bewusst blockierte Übersetzungs-POSTs/Konsolenmeldungen separat erhalten, keine Seiten- oder unerklärten Transportfehler. Kurzes Runtimefenster bis16:12:50UTC ohne error/fatal; kein dauerhafter Erfolgsbeweis. PostHog vor/nach ohne `error_tracking:read`; täglicher Agent aus. Keine native Installation, echte Anmeldung oder physische iPhone-Abnahme. Beleg: `/srv/cinegenius/handoffs/20261222-app-news-r8/news-header-followup/production/final-live.safe.json`.
+
+Der Gast-Anmeldestart meldete echte Boot-/Auth-Kontextbereitschaft von der ersten positiven Stichprobe bei4.073ms bis16.086ms; ursprüngliche Skripte, kein Work-Marker, keine eingesetzte Sitzung oder Anmelde-Schreibanfrage. Die zwei News-Konfigurationen erzeugten acht erwartete blockierte Übersetzungsaufrufe, die beiden Gegenproben zwei weitere. Alle zehn Konsolenmeldungen entsprechen exakt diesen vor Transport blockierten POSTs; Gaststart ohne Seiten-/Konsolenfehler. Die vollständigen oberen59Pixelzeilen der fünf Livebilder beiScroll0/412/More sind petrol; darunter Papier. Dies bleibt eine Prüfung des gerenderten Untergrunds bei emulierter Safe-Area, keine native OS-Abnahme.
+
+Eine anfängliche unabhängige visuelle Annahme eines hellen Statusbandes im gebauten More-Bild wurde gegen identische Bildbytes und die vollständige Pixelprüfung widerlegt. SHA`7c37b08f2fa8fe80cd7b99a996dd3aaaf0c21e2d9feb3dbe7e121ae6592d7326` und alle23.010 Pixel der oberen59Zeilen bestätigen petrol. Die Ursache der visuellen Fehlannahme ist nicht belegt; kein Cachefehler behauptet und keine zusätzliche Produktänderung. `built-top-band.safe.json` erhält diesen Abgleich. Der kurze Popup im tatsächlichen Resizeablauf lag beiTop12/Bottom242; die frühere eigenständige390×500-Vorher/Nachherprobe beiTop12/Bottom198. Unterschiedliche Abläufe bleiben getrennt, keine allgemeine Safe-Area-Korrektur daraus ableiten.
+
+Freigegebene Quelle und Bau wurden vor dem Livegang auf sauberes `main` gleich `origin/main`/Remote übernommen, Projektidentität/44 unveränderte Umgebungsmetadaten und fehlende parallele Veröffentlichungen frisch geprüft. Genau ein regulärer `npm run deploy:production`, kein Prebuilt-/Direktupload oder ausgelassener Prüfschritt. Diese abschließende Dokumentationsnacharbeit erhält alle Produktdateien des Runtimecommits und löst keinen zweiten Livegang aus.
