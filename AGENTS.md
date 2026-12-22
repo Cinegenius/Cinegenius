@@ -1,3 +1,9 @@
+## Gezeichnete Avatare und Cover · 22. Dezember 2026 · veröffentlicht
+
+Webstand `3190f91e` über `dpl_mgMTnRninRTicfLmWvybv62rL9Qs`. Die gemeinsame Auswahl in Website und App zeigt zwölf neue Avatare mit angedeuteter Mimik und zwölf Cover mit Landschaften, Stadtansichten, Architektur und abstrakten Motiven. 32 freie alte Bilder aus der Neuauswahl genommen. Alle 65 Vergaben, 74 Auswahleinträge und vier offenen Aufträge blieben erhalten. Zwei bereits versandte Aufträge können noch im früheren Stil nachrücken.
+
+Der tägliche Lauf um 03:15 UTC füllt bei Bedarf mit den neuen Vorgaben auf. 151 Fachfälle, 22 Designprüfungen und 19 Sprachkataloge bestanden. Alle 24 Bilder auf beiden .co-Einstiegen abgerufen und in der isolierten Auswahl bei 360 und 1.280 Pixeln geprüft. Keine native Veröffentlichung. [Prüfbericht](docs/test-reports/sketch-profile-art-2026-12-22.md).
+
 ## App-News: helle Kopfzone und ruhige Meldungstrennung · 22. Dezember 2026 · veröffentlicht
 
 Enger Nachtrag zu R8 ausschließlich in zwei CSS-Modulen für gültige Native43/44-Newsleser. Kopfaktionen und separate Überschrift verwenden Papier/lesbare dunkle Symbole; Profil-/Kontomenüs behalten ihre bisherigen Farben. Nur die echte obere OS-Safe-Area bleibt unter den weißen Native44-Statussymbolen dunkel; darunter Papier. Der vorhandene Vollviewport-Scroller wird an der tatsächlich gemessenen oberen Kontrollgrenze beschnitten. Seine Box, Scrollposition, Fokus-/Safe-Area-Berechnung und Startsignale bleiben unverändert. „Weitere Meldungen“ erhält ausschließlich eine obere Trennlinie. Website, Native42, andere Bereiche, Auth, native Quellen und Datenzugriff bleiben erhalten.

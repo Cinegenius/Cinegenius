@@ -1,3 +1,9 @@
+## Gezeichnete Avatare und Cover · 22. Dezember 2026 · veröffentlicht
+
+Webstand `3190f91e` über `dpl_mgMTnRninRTicfLmWvybv62rL9Qs`. Die gemeinsame Auswahl in Website und App zeigt zwölf neue Avatare mit angedeuteter Mimik und zwölf Cover mit Landschaften, Stadtansichten, Architektur und abstrakten Motiven. 32 freie alte Bilder aus der Neuauswahl genommen. Alle 65 Vergaben, 74 Auswahleinträge und vier offenen Aufträge blieben erhalten. Zwei bereits versandte Aufträge können noch im früheren Stil nachrücken.
+
+Der tägliche Lauf um 03:15 UTC füllt bei Bedarf mit den neuen Vorgaben auf. 151 Fachfälle, 22 Designprüfungen und 19 Sprachkataloge bestanden. Alle 24 Bilder auf beiden .co-Einstiegen abgerufen und in der isolierten Auswahl bei 360 und 1.280 Pixeln geprüft. Keine native Veröffentlichung. [Prüfbericht](test-reports/sketch-profile-art-2026-12-22.md).
+
 ## App-News-Kopfbereich · 22. Dezember 2026 · veröffentlicht
 
 Zwei CSS-Module grenzen den R8-Newsleser unterhalb der gemessenen App-Kopfzone ab und entfernen den umlaufenden Rahmen von „Weitere Meldungen“. Die obere OS-Safe-Area bleibt für die weißen Native44-Statussymbole dunkel. Ausschließlich gültige Native43/44-Filmjournal-Präsentation; Website und Native42 sind ausgeschlossen. Kein API-/Datenbank-/Rechtevertrag verändert. Runtime `f43b8f8f` / Deployment `dpl_3hnVbih8EYzoTaZiBD9E11M5L3La` am22. Dezember um16:11:57UTC auf beiden .co-Einstiegen veröffentlicht. Vollständiger gehosteter Bau und enge Liveprüfung bestanden; Website669 und Native42/390 bleiben unverändert. Keine physische Geräteabnahme. [App-Prüfbericht](test-reports/app-news-header-2026-12-22.md).
