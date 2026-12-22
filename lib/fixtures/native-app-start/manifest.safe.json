@@ -1,0 +1,8 @@
+{
+  "source": "Native43 original; Root confirms identical Simple script in Native44",
+  "source43ManifestSHA256": "d5d536acad91db8bf554e2ba03a938772eeb269318371110e2ba440c29e6caf7",
+  "files": {
+    "native-simple-app.js": "601f0131da73f729571d2cc667a596dcf57a6560a893de306ca867f920c8857d"
+  },
+  "purpose": "Test data: original presentation script; no Workplace script/handler and no account data."
+}

@@ -1,3 +1,9 @@
+## Native43/44: Startkontext der Anmeldung · 22. Dezember 2026 · geprüft, Veröffentlichung folgt
+
+Der gemeldete Startfehler ist im tatsächlichen Gast-Browserweg reproduziert: Die vereinfachte Edition installiert Work nicht; auf Authrouten fehlt zugleich die Community-Appearance. Der bisherige Web-Hook aktivierte dadurch weder Bereitschaftsprüfung noch Auth-Kontext. Ein enger zusätzlicher Leser der exakten unveränderlichen Simple-/Filmjournal-Fähigkeiten korrigiert die Erkennung. Bestehende UI-, Clerk-, Session-, Nonce-, Geometrie-, Fokus- und Serverrechte bleiben unverändert; Native44 bleibt dieselbe Binärdatei.
+
+Zwei neue Gegenfälle scheitern vorher, alle 55 gezielten Fälle bestehen nachher. 22 Designfälle, ESLint, 19 Kataloge und vollständiger lokaler Next-/TypeScript-Bau (Exit 0/330,058 Sekunden, 4299 unveränderte Eingaben) bestanden. Root und unabhängige Prüfer bestätigen die zwei Produktdateien. Die früheren Gastprobes injizierten irrtümlich Workplace und sind daher kein Gegenbeleg für diese Edition. Ihre Belege bleiben erhalten. Veröffentlichung und echte iPhone-Abnahme zum Stand dieses Nachtrags noch offen; kein pauschaler Geräteerfolg. [Quellen, Belege und Prüfgrenzen](docs/test-reports/native-auth-start-2026-12-22.md).
+
 ## Aktiver vorrangiger Funktionsfehler: App bleibt beim Logo · 21. Dezember 2026
 
 Markus meldet nach dem TestFlight-43-Update: Die App bleibt beim CineGenius-Logo stehen, der Einstieg ist nicht möglich und es erscheint keine Wiederholen-Aktion. **Nutzerbeleg vorhanden; lokal nicht reproduziert, Ursache offen, kein Fix.** Dieser Startfehler hat Vorrang vor weiteren Funktionsausbauten. Die bestätigte Apple-Verarbeitung und Verfügbarkeit von 1.0 (43) ausschließlich für Markus in CineGenius Intern bleiben gültig; sie belegen keine erfolgreiche Gerätebedienung.
