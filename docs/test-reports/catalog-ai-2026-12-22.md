@@ -21,3 +21,9 @@ Antworten dürfen nur bekannte Zielkennungen und gültige Positionen enthalten. 
 - Keine Übermittlung der Testdateien an OpenAI. Keine echte Anmeldung, kostenpflichtige Modellabfrage oder physische Geräteabnahme. Keine Datenbankmigration.
 
 Interne Belege unter `/srv/cinegenius/handoffs/20261222-catalog-ai/`.
+
+## Liveprüfung
+
+Die Website verwendet seit 11:28:05 UTC den geprüften Stand `4525337c` über `dpl_E6HEG7S1uQ4ZhE96zUcLuTMYh9XL`. Zehn öffentliche HTTP-Prüfungen, zwei abgewiesene Gastanfragen an die Zuordnungshilfe und zwei Browserabläufe mit Anmelderückweg bestanden. Vier Domainzuordnungen beim Anbieter geprüft. Der private Import und echte KI-Antworten wurden auf der Live-Website nicht ausgeführt.
+
+Geschützter Produktionsbau in 222.858 Sekunden. 4295 Eingaben und 44 Umgebungsmetadaten unverändert. Die beiden .co-Einstiege wurden mit öffentlichen Anfragen geprüft. Die .de-Domains wurden beim Anbieter abgeglichen. Der Beleg liegt unter `production/receipt.safe.json` im genannten Verzeichnis.

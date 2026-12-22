@@ -8,11 +8,13 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
-## Freiwillige Zuordnungshilfe im Firmenkatalog · 22. Dezember 2026 · lokal geprüft
+## Freiwillige Zuordnungshilfe im Firmenkatalog · 22. Dezember 2026 · veröffentlicht
 
 Bei unbekannten Spalten oder Kategorien kann die Firma selbst zuordnen oder einzelne Bezeichnungen für einen Vorschlag von OpenAI auswählen. Eine Zuordnung führt erneut zur Prüfung. Erst die getrennte Importbestätigung speichert Änderungen. Die Zuordnungshilfe ist auf 20 Anfragen je Konto und 400 insgesamt pro 24 Stunden begrenzt.
 
 Produktstand `475e6308`. 69 Katalogtests, 22 Designprüfungen, 19 Sprachen und der vollständige lokale Produktionsbau bestanden. Lokale Browserprüfung mit simulierten KI-Antworten und getrennte Importprüfung mit 208 Artikeln ohne KI. Keine Änderung an Kundenkonten, kein neuer nativer Build. [Prüfbericht](test-reports/catalog-ai-2026-12-22.md).
+
+Die Website verwendet seit 11:28:05 UTC den geprüften Stand `4525337c` über `dpl_E6HEG7S1uQ4ZhE96zUcLuTMYh9XL`. Zehn öffentliche HTTP-Prüfungen, zwei abgewiesene Gastanfragen an die Zuordnungshilfe und zwei Browserabläufe mit Anmelderückweg bestanden. Vier Domainzuordnungen beim Anbieter geprüft. Der private Import und echte KI-Antworten wurden auf der Live-Website nicht ausgeführt.
 
 ## CSV-Vorschau und Bestätigung im Firmenkatalog · 22. Dezember 2026 · veröffentlicht
 
