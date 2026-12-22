@@ -50,8 +50,6 @@
 .surface :global(h1) { font-size:28px; line-height:1.2; }
 .surface :global(h2) { font-size:22px; line-height:1.3; }
 .surface :global(:is(input,select,textarea)) { font-size:max(1rem,16px); }
-/* Public reader markers, not a /news prefix: publisher forms never match. */
-:global(html[data-cg-native-community-appearance="app"]) .surface:has(:global(main[data-film-journal="directory"],main[data-film-journal="article"])) { background:#f3efe6 !important; }
 .surface :global(.directory-page > .site-page-hero) { padding:0 !important; border:0; }
 .surface :global(.directory-page > .site-page-hero > .site-container) { padding-block:0 !important; }
 .surface :global(.directory-page > .site-page-hero [data-page-header="description"]) { display:none !important; }
@@ -79,45 +77,30 @@
   :global(html[data-cg-native-community-appearance="app"]):has(.surface) :global(body) { background:Canvas !important; color:CanvasText; }
 }
 
-/* Public News readers use one paper canvas and the existing measured header
-   boundary. Keep the same scroller, scroll offsets, focus clearance and dock;
-   only painting is clipped at the measured upper control boundary. */
+/* News is a paper reader inside the unchanged CineGenius app frame.
+   Keep the measured clip and the original full-viewport single scroller. */
 :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))),
 :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global(body) {
-  background:#f3efe6 !important;
-  /* Native44 retains white OS status symbols. Only their real safe area stays dark. */
-  background-image:linear-gradient(to bottom,#0d2530 0 var(--cg-app-safe-top,env(safe-area-inset-top,0px)),#f3efe6 var(--cg-app-safe-top,env(safe-area-inset-top,0px)) 100%) !important;
-  background-size:100% 100dvh;
-  background-position:0 0;
-  background-repeat:no-repeat;
-  background-attachment:fixed;
+  background:#0d2530 !important;
+  background-image:none !important;
 }
 :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]) main.surface:global(.site-main[data-native-app-surface="v1"][data-native-filmjournal-look="v1"]):has(:global(main:is([data-film-journal="directory"],[data-film-journal="article"]))) {
   clip-path:inset(max(0px,calc(var(--native-controls-top) - var(--native-content-top))) 0 0);
 }
-/* Header menus remain on their existing dark surface. Theme only the direct
-   navigation and its separate title, never the shared header's variables. */
-:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > nav) {
-  --native-ink:#191a1b;
-  --native-muted:#575551;
-  --native-accent:#ad2d23;
-  --native-raised:#eae6dc;
-  --color-text-muted:#575551;
-  --color-text-primary:#191a1b;
+:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]) .surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"])) {
+  box-sizing:border-box;
+  width:calc(100% - 24px);
+  max-width:760px;
+  margin:0 auto;
   background:#f3efe6 !important;
-  border-bottom:1px solid #c9c3b7;
+  border:1px solid #d4cec3;
+  border-radius:2px;
 }
-:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > nav > [data-native-app-action]) { color:var(--native-ink); }
-:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > [data-native-app-page-title="v1"]) {
-  color:#191a1b;
+@media(max-width:359px) {
+  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]) .surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"])) { width:calc(100% - 16px); }
 }
 @media(forced-colors:active) {
   :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))),
   :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global(body) { background:Canvas !important; }
-  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > nav) {
-    --native-ink:CanvasText; --native-muted:CanvasText; --native-accent:Highlight;
-    --native-raised:Canvas; --color-text-muted:CanvasText; --color-text-primary:CanvasText;
-    background:Canvas !important; border-color:CanvasText;
-  }
-  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > [data-native-app-page-title="v1"]) { color:CanvasText; }
+  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]) .surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"])) { background:Canvas !important; border-color:CanvasText; box-shadow:none; }
 }

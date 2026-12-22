@@ -1,3 +1,9 @@
+## News als Zeitung innerhalb der App · 22. Dezember 2026 · vorbereitet
+
+News behält den petrolfarbenen CineGenius-Rahmen mit den vorhandenen Kopfaktionen und der unteren Leiste. Verzeichnis und Artikel liegen in einem zusammenhängenden hellen Papierblatt mit 12px Rand, bei320px mit8px. Eine Produkt-CSS-Datei; ursprüngliche Clipregel, Vollviewport-Scroller, Boot-/Auth-Signale und16 geschützte Quellen erhalten. Website, Native42, Schulen und native Funktionen unverändert.
+
+79 Fachfälle,22 Designfälle,19 Sprachkataloge und vollständiger lokaler Next-/TypeScript-Bau Exit0/241,331 Sekunden bestanden;4.316 Eingaben unverändert. Tatsächliche gebaute Ansichten bei390/669/320px, Filter/Liste/Karte, Originalartikel mit echtem Zurück, Wechsel Produktionen→News→Zurück, Native42-/Website-Gegenproben und ein laufendes Inlinevideo innerhalb der Papierbreite geprüft. Frühere Dev-, Bau- und Harnessfehler separat erhalten. Helle Quellen-/KI-Hinweise sind ein unveränderter Bestandsbefund. Root-Sichtprüfung und Veröffentlichungsentscheidung noch offen; keine neue native Installation oder physische Geräteabnahme. [Umfang und Prüfgrenzen](test-reports/app-news-embedded-2026-12-22.md).
+
 ## Firmenkatalog direkt im Firmenprofil · 22. Dezember 2026 · veröffentlicht
 
 Im öffentlichen Firmenprofil steht die Artikelvorschau direkt unter dem Firmenkopf. Auf dem Handy sind bis zu zwei Produkte sichtbar, auf großen Bildschirmen bis zu sechs. „Alle Artikel anzeigen“ und die bestehenden Links mit `#catalog` öffnen den vollständigen Katalog mit Suche, Filtern und Sortierung. Beim Zurückgehen aus einem Artikel bleiben die Filter im Verlauf erhalten. Auf dem Handy bündelt „Links & Kontakt“ weitere Kontaktmöglichkeiten. Firmen ohne öffentliche Artikel behalten ihre direkten Kontaktmöglichkeiten.
