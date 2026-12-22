@@ -8,6 +8,10 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Firmenkatalog direkt im Firmenprofil · 22. Dezember 2026 · veröffentlicht
+
+Die Katalogvorschau steht im öffentlichen Firmenprofil oberhalb der Beschreibung. Direkteinstieg, Filter und Rückweg sind mit dem Webstand `202fcbbe` veröffentlicht und als Gast geprüft. [Umfang und Prüfgrenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#firmenkatalog-direkt-im-firmenprofil--22-dezember-2026--veröffentlicht). Der getrennte App-Startfehler bleibt offen.
+
 ## Texte für Drehorte, Filmfirmen und Startseitenlinks · 22. Dezember 2026 · veröffentlicht
 
 Die Website nennt bei [Locations](https://www.cinegenius.co/locations) und [Firmen](https://www.cinegenius.co/companies) die konkreten Angebote und Suchmöglichkeiten. Auf der Startseite beschreiben drei Links ihre Ziele für Filmjobs, Firmen und Studios sowie Equipment und Requisiten. Keine Änderungen an Profilen, Filtern, Zielen oder Veröffentlichungsrechten.
