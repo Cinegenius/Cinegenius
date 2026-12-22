@@ -25,3 +25,7 @@ Fehler verweisen auf den Zeilenanfang des jeweiligen Datensatzes, auch nach Leer
 Die unveränderte Katalogänderung wurde auf den neueren Hauptstand mit der separat entwickelten Kontolöschkorrektur übertragen. Die beiden Programmdifferenzen für den Katalog sind bytegleich. Die Tests für Katalog, Löschdateien und Schulvideos sowie der vollständige lokale Produktionsbau liefen am integrierten Stand. Die vorinstallierten lokalen Pakete stammten aus dem bestehenden Serverarbeitsplatz. Für den Serverbau beim Anbieter gilt die eingecheckte Paketbindung.
 
 Ein vorangegangener Lauf wurde während der Typprüfung bei paralleler Serverlast abgebrochen. Ein Browserdurchgang endete im Zeitlimit und eine lokale Prüfung der konvertierten Datei wurde unterbrochen. Die abgeschlossenen Wiederholungen sind getrennt protokolliert. Die Telefonansichten wurden im Browser simuliert.
+
+## Veröffentlichung
+
+Die Website verwendet seit dem geprüften Livegang `989b9b1a` über `dpl_9XkYermx3hVX3Gz9ycp1hmGitHh1`. Zehn HTTP-Prüfungen auf beiden .co-Adressen und zwei Browserabläufe als Gast mit Rückweg bestanden. Die Anmeldung und der private Import wurden auf der Live-Website nicht mit einem Kundenkonto ausgeführt. Die vier Domainzuordnungen wurden beim Anbieter bestätigt. Geprüft wurden unter anderem die Anmeldung mit Rückkehr zum Firmenkatalog, die geschützte CSV-Vorlage und der öffentliche Katalog. Private Entwürfe und Artikelnummern blieben in den öffentlichen Antworten verborgen.

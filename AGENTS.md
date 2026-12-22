@@ -8,11 +8,13 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
-## CSV-Vorschau und Bestätigung im Firmenkatalog · 22. Dezember 2026 · lokal geprüft
+## CSV-Vorschau und Bestätigung im Firmenkatalog · 22. Dezember 2026 · veröffentlicht
 
 Im Firmenbereich der Website öffnet sich nach der Dateiauswahl die Vorschau automatisch. Erst die sichtbare Bestätigung speichert Änderungen. Nicht übernommene Spalten brauchen weiter eine eigene Freigabe. Korrigierte Dateien können unter demselben Namen erneut gewählt werden.
 
 48 Katalogtests, 22 Designprüfungen, alle 19 Sprachen und vollständiger lokaler Produktionsbau bestanden. Ein lokaler Test mit 208 Artikeln lief von der Dateiauswahl über die Importfunktion bis zur Datenbank und zur Wiederholung ohne Duplikate. Testkonto simuliert, keine Kundenänderung und kein nativer Build. [Prüfbericht](docs/test-reports/catalog-preview-2026-12-22.md).
+
+Die Website verwendet seit dem geprüften Livegang `989b9b1a` über `dpl_9XkYermx3hVX3Gz9ycp1hmGitHh1`. Zehn HTTP-Prüfungen auf beiden .co-Adressen und zwei Browserabläufe als Gast mit Rückweg bestanden. Die Anmeldung und der private Import wurden auf der Live-Website nicht mit einem Kundenkonto ausgeführt.
 
 ## Texte für Drehorte, Filmfirmen und Startseitenlinks · 22. Dezember 2026 · veröffentlicht
 
