@@ -66,7 +66,7 @@ export default function DirectoryMap({ items, kind, bounds, onBoundsChange, comp
       <p className="directory-map-notice min-w-0 text-sm text-text-secondary">{t("cityNotice")}</p>
       {bounds && <button type="button" onClick={() => onBoundsChange(null)} className="min-h-11 rounded-lg border border-border px-3 text-sm text-gold">{mapText("resetArea")}</button>}
     </div>}
-    <div className="directory-map-frame" data-company-map={pins.some(pin => pin.offers) || undefined}>
+    <div className="directory-map-frame">
       <LocationMap locations={locations} activeId={pinId} onHover={selection ? selection.select : setActiveId} selectionControlled={!!selection} userLocation={null} radiusKm={50} appliedBounds={bounds} onApplyBounds={onBoundsChange} onBoundsChange={onBoundsChange}
         countPending={Boolean(countNotice)} visibleCount={counts.visible} labels={{ label: (kind === "jobs" ? ui("BrowseFilters.jobsMap") : t(kind)), results: countNotice ?? t("mapped", { count: counts.visible }), empty: t("empty"), unknownCoordinates: "", cluster: clusterLabel, error: t("error") }}
         renderCompanyPanel={panelHost ? ({ selected, choices, choose, close }) => {
@@ -97,7 +97,7 @@ export default function DirectoryMap({ items, kind, bounds, onBoundsChange, comp
           </Link>;
         }} />
     </div>
-    {kind === "marketplace" && <div ref={setPanelHost} className="min-w-0 empty:hidden" />}
+    {kind === "marketplace" && <div ref={setPanelHost} className="directory-map-companies min-w-0 empty:hidden" />}
     <MapResultSummary counts={counts} onShowAll={onShowAll} notice={countNotice} />
     {compact ? <div className="directory-map-meta">
       {bounds && <button type="button" onClick={() => onBoundsChange(null)} aria-label={mapText("resetArea")} title={mapText("resetArea")} className="inline-flex min-h-11 min-w-11 items-center justify-center text-text-muted hover:text-gold"><RotateCcw size={16} aria-hidden="true" /></button>}

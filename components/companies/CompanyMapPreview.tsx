@@ -76,21 +76,21 @@ export default function CompanyMapPreview({ slug, offers, selectedId, back, clos
   }, [slug]);
 
   return <section ref={container} data-company-preview className={panel}>
-    <div className="flex items-center gap-1 px-1 py-2">
+    <div className="directory-map-company-heading flex items-center gap-1 px-1 py-2">
       {back && <button type="button" data-company-back className={control} onClick={back} aria-label={t("backToSelection")}><ArrowLeft size={18} className="rtl:rotate-180" /></button>}
       <div className={`min-w-0 flex-1 ${back ? "" : "ps-3"}`}>
-        <div className="flex flex-wrap items-baseline gap-x-2">
-          <h3 className="text-base font-bold [overflow-wrap:anywhere]"><bdi>{offers[0].catalogCompany?.name}</bdi></h3>
+        <div className="directory-map-company-name flex flex-wrap items-baseline gap-x-2">
+          <h3 className="text-base font-bold [overflow-wrap:anywhere]" title={offers[0].catalogCompany?.name}><bdi>{offers[0].catalogCompany?.name}</bdi></h3>
           <span className="truncate text-xs text-text-secondary">{offers[0].city}</span>
         </div>
         <p className="text-xs font-semibold text-gold">{t("companyOffers", { count: offers.length })}</p>
       </div>
       <Close close={close} />
     </div>
-    <div className={`grid gap-3 px-3 pb-3 ${size === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+    <div className={`directory-map-offers grid gap-3 px-3 pb-3 ${size === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
       {offers.slice(start, end).map(offer => <Link href={offer.href} key={offer.id} prefetch={false}
-        className="group flex min-w-0 flex-col rounded-lg focus-visible:outline-2 focus-visible:outline-gold">
-        <div className="relative mb-1.5 flex h-24 items-center justify-center overflow-hidden rounded-lg bg-white text-gray-500">
+        className="directory-map-offer group flex min-w-0 flex-col rounded-lg focus-visible:outline-2 focus-visible:outline-gold">
+        <div className="directory-map-offer-photo relative mb-1.5 flex h-24 items-center justify-center overflow-hidden rounded-lg bg-white text-gray-500">
           {offer.image ? <ListingImage src={offer.image} alt="" fill mediaSize="thumbnail" sizes="200px" className="object-contain" /> : <Package size={26} />}
         </div>
         <span className="line-clamp-2 text-xs font-semibold group-hover:text-gold [overflow-wrap:anywhere]" title={offer.title}>{offer.title}</span>
