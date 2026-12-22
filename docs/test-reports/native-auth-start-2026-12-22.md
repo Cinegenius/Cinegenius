@@ -40,3 +40,9 @@ PostHog wurde lesend einbezogen; der Connector hat weiterhin kein `error_trackin
 Private Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/physical44-auth-r11/` (`source-read.safe.json`, `hook-before-r1.safe.json`, `unit-after-r1.safe.json`, `browser-before/probe.safe.json`, `build-r1.safe.json`).
 
 Finaler Veröffentlichungs-/Nachprüfbeleg: `/srv/cinegenius/handoffs/20261220-native43-start-block/physical44-auth-r11/production/final-receipt.safe.json`. Der frühere `receipt.safe.json` mit noch ausstehender Live-Prüfung bleibt unverändert als historischer Zwischenstand erhalten.
+
+## Nachtrag: tatsächlicher Nutzerbericht zum Öffnen
+
+Markus meldet nach der Live-Korrektur im Mac-APP-Chat wörtlich **„jetzt kann ich es öffnen“**. Root APP hat diese Antwort an den Server-APP-Chat weitergegeben. Der zuvor gemeldete Öffnungsblock ist damit in diesem engen Umfang durch den Nutzer bestätigt behoben. Dies ersetzt die oben dokumentierte frühere noch ausstehende Rückmeldung, aber keine instrumentierte Geräteprüfung, erfolgreiche Kontoanmeldung oder Gesamtprüfung der App.
+
+Die unveränderte native Version 1.0 (44) verwendet den nachfolgenden Webstand547. Kein neuer Build, Deploy oder Appleaufruf für diesen Dokumentationsabschluss. Die bisherigen `receipt.safe.json` und `final-receipt.safe.json` bleiben mit ihrem damaligen ausstehenden Retest unverändert erhalten. Neuer separater Beleg: `/srv/cinegenius/handoffs/20261220-native43-start-block/physical44-auth-r11/user-reported-opening.safe.json`.

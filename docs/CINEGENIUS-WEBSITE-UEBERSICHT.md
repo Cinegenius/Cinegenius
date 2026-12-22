@@ -1,4 +1,10 @@
-## Aktiver vorrangiger Funktionsfehler: App bleibt beim Logo · 21. Dezember 2026
+## App-Start: Öffnen von Markus bestätigt · 22. Dezember 2026
+
+Nach Webkorrektur `547e2405` meldet Markus im Mac-APP-Chat wörtlich: **„jetzt kann ich es öffnen“**. Der gemeldete Öffnungsblock ist damit im Umfang dieses Nutzerberichts geschlossen. Dies ist ein weitergeleiteter Nutzerbericht vom physischen iPhone, keine instrumentierte Geräteprüfung und kein Nachweis erfolgreicher Kontoanmeldung oder aller App-Funktionen. Native 1.0 (44), Archiv, IPA und TestFlight-Zuordnung bleiben unverändert; dieser Nachtrag veröffentlicht nichts.
+
+Webkorrektur und Gast-Nachprüfung: 55 gezielte Fälle, vollständiger lokaler/gehosteter Bau, sichtbares Anmeldeformular mit Boot-/Auth-Signalen ohne Work-Anbindung, zehn unterschiedliche lesende HTTP-Fälle. Die ursprünglichen noch offenen Belege bleiben als historische Zwischenstände erhalten. Die neue News-/Bediengestaltung wird zuerst als Collage vorgestellt; keine Umsetzung aus diesem Abschluss ableiten. [Prüfbericht](test-reports/native-auth-start-2026-12-22.md).
+
+## Historischer Funktionsfehler: App bleibt beim Logo · 21. Dezember 2026
 
 Markus meldet nach dem TestFlight-43-Update: Die App bleibt beim CineGenius-Logo stehen, der Einstieg ist nicht möglich und es erscheint keine Wiederholen-Aktion. **Nutzerbeleg vorhanden; lokal nicht reproduziert, Ursache offen, kein Fix.** Dieser Startfehler hat Vorrang vor weiteren Funktionsausbauten. Die bestätigte Apple-Verarbeitung und Verfügbarkeit von 1.0 (43) ausschließlich für Markus in CineGenius Intern bleiben gültig; sie belegen keine erfolgreiche Gerätebedienung.
 
