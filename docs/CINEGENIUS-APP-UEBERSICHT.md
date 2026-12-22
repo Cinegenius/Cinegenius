@@ -1,3 +1,9 @@
+## Berufssuche beim Bearbeiten des Profils · 22. Dezember 2026 · veröffentlicht
+
+Webstand `9c783445` über `dpl_9YjQ2hjEiJdPcahJSH23CGHUgxwW`. Unter „Profiltyp“ führt „Beruf oder Spezialisierung suchen“ direkt zum Suchfeld. Die Übersicht nennt den Bereich „Berufe und Spezialisierungen“. Die Suche erkennt getrennte Schreibweisen und das Gewerk vor oder hinter dem Beruf. Bei vier Tätigkeiten bleiben Treffer sichtbar. Das Entfernen einer Auswahl gibt den Platz frei. Bei fehlender Haupttätigkeit führt der Speicherhinweis zur Auswahl.
+
+318 Fachtests, 22 Designprüfungen, 19 Sprachen und beide vollständigen Bauten bestanden. Browserprüfung des Editors mit Testdaten bei 320, 390 und 1440 Pixeln, zusätzlich die Suche in 19 Sprachen bei 320 Pixeln. Zehn öffentliche Liveabfragen und zwei Gastaufrufe mit Rückweg zum Profil geprüft. Zwei ältere Fehler und zwei Warnungen der statischen Prüfung sind am Ausgangsstand unverändert reproduzierbar. Keine Änderung an Konten, Schnittstellen, Datenbank oder nativer App. Ein zusätzlicher Abruf mit dem lokalen Dateinamen des Profilskripts ergab 404. Der Live-Dateiname war als Gast nicht feststellbar. Echte Anmeldung und Geräteprüfung bleiben offen. Interner Beleg unter `/srv/cinegenius/handoffs/20261222-profile-profession/receipt.safe.json`.
+
 ## Gezeichnete Avatare und Cover · 22. Dezember 2026 · veröffentlicht
 
 Webstand `3190f91e` über `dpl_mgMTnRninRTicfLmWvybv62rL9Qs`. Die gemeinsame Auswahl in Website und App zeigt zwölf neue Avatare mit angedeuteter Mimik und zwölf Cover mit Landschaften, Stadtansichten, Architektur und abstrakten Motiven. 32 freie alte Bilder aus der Neuauswahl genommen. Alle 65 Vergaben, 74 Auswahleinträge und vier offenen Aufträge blieben erhalten. Zwei bereits versandte Aufträge können noch im früheren Stil nachrücken.
