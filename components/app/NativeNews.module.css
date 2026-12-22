@@ -95,3 +95,13 @@
 :global(html [data-native-simple-look="v1"]) .browseHeader.filmjournalHeader > nav { width:100%; }
 :global(html [data-native-simple-look="v1"]) .browseHeader.filmjournalHeader .filterDisclosure { border-radius:12px; }
 :global(html [data-native-simple-look="v1"]) .browseHeader.filmjournalHeader .filterDisclosure > summary { font-size:13px; border-radius:12px; }
+
+/* R8: News controls remain visible; the shared native header and dock are unchanged. */
+.journalHeading { max-width:760px; margin:auto; padding:14px 22px 10px; }
+:global(html [data-native-filmjournal-look="v1"]) .browseHeader.filmjournalHeader { display:block; padding:0 22px; margin-bottom:14px; }
+.journalServices { padding:20px 22px 0; border-top:1px solid var(--rule); }
+.journalServices > :global(.site-container) { padding-inline:0; }
+.journalActions { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.journalActions :is(a,button) { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:var(--ink); font-size:13px; }
+.journalServices .context { margin-top:12px; }
+@media(max-width:359px) { .journalHeading,.journalServices { padding-inline:16px; } :global(html [data-native-filmjournal-look="v1"]) .browseHeader.filmjournalHeader { padding-inline:16px; } }

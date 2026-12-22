@@ -1,3 +1,9 @@
+## App-News im freigegebenen R8-Zeitungslook · 22. Dezember 2026 · vorbereitet
+
+Nur die gültige Native43/44-Filmjournal-Präsentation der öffentlichen Newsübersicht und des Artikellesers erhält Papier, Playfair/DM Sans und rote Akzente. Direkte Themenleiste und Filter verwenden vorhandene Daten und Aktionen. Liste/Karte bleiben bei Filterwechseln erhalten; veraltete Kartenauswahl und Übersetzungszustände werden für neue Filter zurückgesetzt. Originalartikel, Videos, Merkliste, Bildnachweise und Redaktionszugänge bleiben erhalten. Der Bildplatz steht schon vor dem Nachladen fest. Startkorrektur547, Kopf-/Fußleiste, Website, Native42, native Originale und Berechtigungen bleiben erhalten.
+
+136 Fachfälle, 32 überlappende gezielte NativeNews-Fälle, 53 unveränderte Bootfälle, 22 Designfälle und 19 Sprachkataloge geprüft. Vollständiger finaler Next-/TypeScript-Bau Exit 0/122,124 Sekunden mit 4.307 unveränderten Eingaben. Sechs Chromium-Konfigurationen, echter Filter-/Ansichts-/Artikel-Zurück/Vorwärts-Ablauf und Merkliste bestanden. Verzögertes Foto: 0 statt 180 px Sprung; echtes Inlinevideo in der Liste mit voller Breite und Vorspulen geprüft. Drei geladene R8-Zustände tatsächlich angesehen. Frühere Produkt-, Typ- und Harnessfehler getrennt erhalten. Noch keine Veröffentlichung, echte Anmeldung, native Installation oder physische iPhone-Abnahme. [Umfang, Nachweise und Grenzen](docs/test-reports/app-news-r8-2026-12-22.md).
+
 ## Kleinere Teamfotos auf „Über uns“ · 22. Dezember 2026 · veröffentlicht
 
 Die drei Porträts auf `/about` sind unter 560 Pixeln Bildschirmbreite 88 Pixel breit, ab 560 Pixeln 112 Pixel und ab 1.024 Pixeln 144 Pixel. Unter 768 Pixeln stehen Name und Rolle neben dem Bild, die Biografie darunter über die ganze Breite. Auf breiteren Bildschirmen bleiben die drei Spalten erhalten. Die Bildauswahl im Browser folgt den neuen Größen. Die Texte, die Schwarz-Weiß-Dateien und die persönlichen Profilbilder bleiben unverändert.

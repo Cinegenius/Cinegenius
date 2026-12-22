@@ -15,6 +15,7 @@ import NativeNewsOrganizations from "@/components/app/NativeNewsOrganizations";
 import { Suspense } from "react";
 import {journalClass, NewsMasthead, NewsTopicLinks} from "@/components/organizations/NewsEditorial";
 import NewsDirectoryContent from "@/components/organizations/NewsDirectoryContent";
+import NewsBookmarks from "@/components/organizations/NewsBookmarks";
 import styles from "./NewsPage.module.css";
 
 export const dynamic = "force-dynamic";
@@ -66,7 +67,10 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
   return <DirectoryPage area="news"><main className={`min-h-screen ${styles.paper} ${journalClass}`} data-film-journal="directory">
     <div className={styles.nativeHeader}><PageHeader withBackdrop={false} simpleTitle={nav("news")} badge={t("eyebrow")} title={t("newsTitleLead")} titleHighlight={t("newsTitleHighlight")} description={t("newsDescription")} /></div>
-    <NativeNews key={`${region.cookieName}:${filters.q}:${filters.type}:${filters.topic}:${filters.country}:${region.country}`}
+    <NativeNews key={region.cookieName}
+      journalHeader={<NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:'', scope:region.cookieName}}
+        level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')}/>}
+      journalActions={<><NewsBookmarks scope={region.cookieName}/><Link href="/organization-dashboard" className={styles.publish}>{editorial('publishNews')}</Link></>}
       websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', year:'numeric', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} subtitle={editorial('filmWorld')} titleAction={<Link href="/organization-dashboard" className={styles.publish}>{editorial('publishNews')}</Link>}/><NewsTopicLinks label={t('topics')} topics={[{value:'all',label:editorial('now'),href:href({topic:'all',page:1}),active:!filters.topic}, ...[...new Set(facets.map(row => row.topic))].filter(isOrganizationTopic).map(value => ({value,label:t(`topic.${value}`),href:href({topic:value,page:1}),active:filters.topic === value}))]}/></div>}
       notice={<div className="site-container"><ContentTranslationNotice /></div>}
       organizationRail={<Suspense fallback={<NativeNewsOrganizationRail organizations={[]} href={organizationsCountryHref(region.country)} />}><NativeNewsOrganizations country={region.country} /></Suspense>}

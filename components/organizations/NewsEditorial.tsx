@@ -29,9 +29,7 @@ export function NewsMasthead({title, eyebrow, deck, subtitle, journal, id, level
  </header>;
 }
 
-export function NewsTopicLinks({label, topics}: {label: string; topics: {value: string; label: string; href: string; active: boolean}[]}) {
- return <nav aria-label={label} className={styles.topicLinks} data-news-topics>{topics.map(topic => <Link key={topic.value} href={topic.href} aria-current={topic.active ? 'page' : undefined} className="min-h-11">{topic.label}</Link>)}</nav>;
-}
+export {default as NewsTopicLinks} from './NewsTopicLinks';
 
 export type NewsStoryEntry = {
  id: string; slug: string; title: string; summary: string | null; image_url: string | null; image_gallery?: unknown; city?: string | null;

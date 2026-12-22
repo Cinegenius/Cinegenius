@@ -7,7 +7,8 @@
 :global(html[data-cg-native-community-appearance="app"]) :is(.websiteHeader,.articleHeader) { display:none; }
 
 /* The journal supplies the paper, ink, masthead and saved-article controls. */
-:global(html:not([data-cg-native-community-appearance="app"])) .paper {
+:global(html:not([data-cg-native-community-appearance="app"])) .paper,
+:global(html [data-native-filmjournal-look="v1"]) .paper:global([data-film-journal="article"]) {
  --color-text-primary:var(--ink);
  --color-text-secondary:#383631;
  --color-text-muted:var(--muted);
@@ -41,8 +42,20 @@
  & .actions a { max-width:100%; min-height:44px; border:1px solid var(--muted); border-radius:4px; font-size:14px; color:var(--ink); font-weight:600; }
  & .actions a:global(.bg-gold), & .actions a:hover { background:var(--ink); color:var(--paper); border-color:var(--ink); }
 }
+
+:global(html [data-native-filmjournal-look="v1"]) .paper:global([data-film-journal="article"]) {
+ margin:0; padding:16px 22px calc(110px + env(safe-area-inset-bottom,0px));
+ background:var(--paper) !important;
+ & .nativeHeader { display:none; }
+ & .websiteHeader, & .articleHeader { display:block; }
+ & .websiteHeader { margin-bottom:18px; }
+ & .reading { padding-inline:0; }
+ & .articleHeader h1 { font-size:32px; }
+}
+@media(max-width:359px) { :global(html [data-native-filmjournal-look="v1"]) .paper:global([data-film-journal="article"]) { padding-inline:16px; } }
 @media(max-width:700px) {
- :global(html:not([data-cg-native-community-appearance="app"])) .paper {
+ :global(html:not([data-cg-native-community-appearance="app"])) .paper,
+:global(html [data-native-filmjournal-look="v1"]) .paper:global([data-film-journal="article"]) {
   padding-top:16px;
   & .websiteHeader { margin-bottom:10px; }
   & .byline { font-size:12px; margin-block:12px 16px; padding-block:3px 6px; }

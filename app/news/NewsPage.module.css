@@ -30,6 +30,8 @@
 }
 .heading { min-width:0; }
 .publish { display:inline-flex; align-items:center; }
+:global(html [data-native-filmjournal-look="v1"]) .paper { margin:0; padding:0; }
+:global(html [data-native-filmjournal-look="v1"]) .nativeHeader { display:none; }
 @media(max-width:700px) {
  :global(html:not([data-cg-native-community-appearance="app"])) .paper { padding-top:16px; }
 }

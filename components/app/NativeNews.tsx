@@ -31,7 +31,7 @@ export type NativeNewsEntry = {
 type Props = {
   controls: NewsBrowseControlsProps; entries: NativeNewsEntry[]; page: number;
   previousHref: string | null; nextHref: string | null; children: ReactNode;
-  notice?: ReactNode; websiteHeader?: ReactNode; organizationRail?: ReactNode; organizations?: PublicOrganization[]; organizationsHref?: string;
+  notice?: ReactNode; websiteHeader?: ReactNode; journalHeader?: ReactNode; journalActions?: ReactNode; organizationRail?: ReactNode; organizations?: PublicOrganization[]; organizationsHref?: string;
 };
 function LoadingMap() {
   const t = useTranslations();
@@ -51,12 +51,25 @@ export function NativeNewsOrganizationRail({ organizations, href, unavailable = 
 }
 
 /** Existing server-approved page only; presentation never creates or geocodes news. */
-export default function NativeNews({ controls, entries, page, previousHref, nextHref, children, notice, websiteHeader, organizationRail, organizations = [], organizationsHref = "/organizations" }: Props) {
+export default function NativeNews(props: Props) {
+  const journal = useNativeFilmjournal();
+  const { filters, region } = props.controls;
+  const filterKey = JSON.stringify([filters.q, filters.type, filters.topic, filters.country, region.country]);
+  // Keep Filmjournal view state across filter pushes; legacy readers retain their old remount behavior.
+  return <NativeNewsView key={journal ? region.cookieName : `${region.cookieName}:${filterKey}`} {...props} filterKey={filterKey} />;
+}
+
+function NativeNewsView(props: Props & {filterKey: string}) {
+  const [view, setView] = useViewState<DirectoryView>("news.view", "grid");
+  // Only the view survives a filter push. Map selection and translation status belong to its result page.
+  return <NativeNewsPresentation key={props.filterKey} {...props} view={view} setView={setView} />;
+}
+
+function NativeNewsPresentation({ controls, entries, page, previousHref, nextHref, children, notice, websiteHeader, journalHeader, journalActions, organizationRail, organizations = [], organizationsHref = "/organizations", filterKey, view, setView }: Props & {filterKey: string; view: DirectoryView; setView: (view: DirectoryView) => void}) {
   const native = useNativeAppAppearance();
   const simple = useNativeSimpleApp();
   const journal = useNativeFilmjournal();
   const ui = useTranslations();
-  const [view, setView] = useViewState<DirectoryView>("news.view", "grid");
   const t = useTranslations("Organizations"), news = useTranslations("NativeNews");
   const mapText = useTranslations("directoryMap");
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -94,16 +107,17 @@ export default function NativeNews({ controls, entries, page, previousHref, next
           <ContentTranslationActions unavailable={unavailableTranslations.size > 0} className={styles.translationTools} />
         </div>
       </div>;
-  const browseControls = <NewsBrowseControls {...controls} nativeViewControls={native ? <DirectoryViewControls value={view} onChange={setView} /> : undefined} />;
+  const browseControls = <NewsBrowseControls key={filterKey} {...controls} nativeJournal={journal} nativeViewControls={native ? <DirectoryViewControls value={view} onChange={setView} /> : undefined} />;
   const hasActiveFilters = Boolean(controls.filters.q.trim() || controls.filters.type ||
     controls.filters.topic && controls.filters.topic !== "all" ||
     controls.filters.country && !["auto", "all"].includes(controls.filters.country));
   return <>
     {!native && websiteHeader}
+    {journal && <div className={styles.journalHeading} data-news-journal-heading={view}>{journalHeader}</div>}
     {!native && <div className={styles.websiteNotice} data-native-news-website-notice>{notice}</div>}
     <div className={`${styles.browseHeader} ${journal ? styles.filmjournalHeader : ""}`}>
-      <NativeNewsSections section="entries" country={controls.region.country} />
-      {simple ? <details className={styles.filterDisclosure}>
+      {!journal && <NativeNewsSections section="entries" country={controls.region.country} />}
+      {simple && !journal ? <details className={styles.filterDisclosure}>
         <summary><span>{journal ? ui("locations.filterBtn") : `${t("search")} · ${ui("locations.filterBtn")}`}{hasActiveFilters && <small className={styles.activeFilterHint}>{ui("Ui.text_75e581194056a5")}</small>}</span><ChevronDown size={15} aria-hidden="true" /></summary>
         <div className={styles.filterBody}>{browseControls}{context}</div>
       </details> : browseControls}
@@ -129,6 +143,11 @@ export default function NativeNews({ controls, entries, page, previousHref, next
       </nav>
       <div className={styles.links}><Link href="/organization-dashboard">{t("manageOrganization")} →</Link></div>
       </>}
+      {journal && <div className={styles.journalServices}>
+        <div className={styles.journalActions}>{journalActions}</div>
+        {notice}{context}
+        <NativeNewsSections section="entries" country={controls.region.country} />
+      </div>}
     </section> : children}
   </>;
 }

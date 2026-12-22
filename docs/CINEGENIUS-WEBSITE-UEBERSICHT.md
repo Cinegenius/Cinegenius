@@ -1,3 +1,7 @@
+## App-News R8 · 22. Dezember 2026 · vorbereitet, Websiteansicht erhalten
+
+Die gemeinsame Newsbasis unterstützt den freigegebenen Zeitungslook ausschließlich bei gültiger Native43/44-Filmjournal-Präsentation. Website, Native42 und Veröffentlichungsformulare behalten ihre Darstellung. Datenabfragen, Freigaben, Medien und Sprachen werden weiterverwendet; keine API-/Datenbank-/Rechteänderung. Website-Gegenproben bei 390/1280 px bestanden. Vollständiger Bau und App-Browserprüfungen abgeschlossen, Veröffentlichung und physische Abnahme ausstehend. [App-Prüfbericht](test-reports/app-news-r8-2026-12-22.md).
+
 ## Über uns · 22. Dezember 2026 · veröffentlicht
 
 Unter `/about` stellen sich Markus Müller, Mathias Schmidt und Molo Alcocer mit Schwarz-Weiß-Fotos vor. Der Web-Dankesbereich verlinkt die Seite zusätzlich zur Fußzeile. Beim Zurückgehen bleibt das bereits geöffnete Community-Board in diesem Verlaufseintrag sichtbar. Die bestehende Community-Zusage und ihr Direktlink bleiben erhalten.

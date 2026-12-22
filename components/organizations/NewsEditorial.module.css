@@ -96,7 +96,8 @@
 
 /* The article reader and native app retain the existing heading and palette. */
 .dateline, .nameplate, .mark, .saved { display:none; }
-:global(html:not([data-cg-native-community-appearance="app"])) .journal {
+:global(html:not([data-cg-native-community-appearance="app"])) .journal,
+:global(html [data-native-filmjournal-look="v1"]) .journal:global(:is([data-film-journal="directory"],[data-film-journal="article"])) {
  --ink:#191a1b;
  --muted:#54514c;
  --rule:#aaa69e;
@@ -170,7 +171,8 @@
  & .storyLink > a { display:block; min-height:44px; }
 }
 @media(min-width:1001px) {
- :global(html:not([data-cg-native-community-appearance="app"])) .journal {
+ :global(html:not([data-cg-native-community-appearance="app"])) .journal,
+:global(html [data-native-filmjournal-look="v1"]) .journal:global(:is([data-film-journal="directory"],[data-film-journal="article"])) {
   &[data-film-journal="directory"] .brand { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr); }
   &[data-film-journal="directory"] .word { font-size:clamp(84px,8vw,112px); padding-block:6px 19px; text-align:center; }
   &[data-film-journal="directory"] .titleLine { display:contents; }
@@ -188,7 +190,8 @@
  }
 }
 @media(max-width:1000px) {
- :global(html:not([data-cg-native-community-appearance="app"])) .journal {
+ :global(html:not([data-cg-native-community-appearance="app"])) .journal,
+:global(html [data-native-filmjournal-look="v1"]) .journal:global(:is([data-film-journal="directory"],[data-film-journal="article"])) {
   & .titleLine { flex:1 1 auto; }
   & .brand { justify-content:center; }
   & .actions { margin:0 0 8px; }
@@ -199,7 +202,8 @@
  }
 }
 @media(max-width:700px) {
- :global(html:not([data-cg-native-community-appearance="app"])) .journal {
+ :global(html:not([data-cg-native-community-appearance="app"])) .journal,
+:global(html [data-native-filmjournal-look="v1"]) .journal:global(:is([data-film-journal="directory"],[data-film-journal="article"])) {
   &[data-film-journal="home"] { display:flex; flex-direction:column; }
   &[data-film-journal="home"] .masthead, &[data-film-journal="home"] .brand { display:contents; }
   &[data-film-journal="home"] .titleLine { flex:none; }
@@ -263,3 +267,69 @@
 :global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story :is(.summary,.publisher,.read) { display:none; }
 :global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story:has([data-news-video-inline="playing"]) .storyLink { display:flex; flex-direction:column; }
 :global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]:is([data-view="list"],[data-view="map"])) .story [data-news-video-inline="playing"] { width:100%; }
+
+/* Approved R8 paper is restricted to the public News readers inside Native43/44. */
+:global(html [data-native-filmjournal-look="v1"]) .journal:global(:is([data-film-journal="directory"],[data-film-journal="article"])) {
+ --font-display:var(--font-playfair),Georgia,serif;
+ --cg-app-bg:var(--paper); --cg-app-ink:var(--ink); --cg-app-muted:var(--muted);
+ --cg-app-accent:var(--accent); --cg-app-accent-ink:var(--paper); --cg-app-border:var(--rule);
+ --cg-app-surface:#eae6dc; --cg-app-surface-raised:#faf8f2;
+ --color-bg-primary:var(--paper); --color-bg-secondary:var(--paper); --color-bg-elevated:#eae6dc;
+ --color-text-primary:var(--ink); --color-text-secondary:#383631; --color-text-muted:var(--muted);
+ --color-gold:var(--accent); --color-border:var(--rule);
+ font-family:var(--font-dm-sans),Arial,sans-serif;
+ & .masthead { padding:0; }
+ & .dateline { display:flex; justify-content:center; padding:0; border:0; color:var(--muted); font:600 10px/1.4 var(--font-dm-sans),Arial,sans-serif; letter-spacing:0; }
+ & .dateline span:empty { display:none; }
+ & .brand { display:block; }
+ & .titleLine { display:block; }
+ & .word { font:800 clamp(40px,12.6vw,53px)/1.15 var(--font-display); text-align:center; letter-spacing:-.055em; padding:9px 0 6px; color:var(--ink); }
+ & .nameplate { display:block; }
+ & .legacy { display:none; }
+ & .edition { display:block; text-align:center; }
+ & .subtitle { color:var(--muted); font-size:13px; font-weight:400; line-height:1.5; }
+ & .story { color:var(--ink); }
+ & .story :is(h2,h3,h4) { font-family:var(--font-display); letter-spacing:-.025em; line-height:1.2; }
+ & .lead :is(h2,h3,h4) { font-size:30px; }
+ & :is(.summary,.credits,.publisher) { color:var(--muted); }
+ & .meta { color:var(--muted); }
+ & .meta > span:first-child { color:var(--accent); }
+ & .photo { border-radius:0; background:transparent; }
+ & .image { border-radius:0; object-fit:contain; aspect-ratio:auto; }
+ & .lead .image { width:100%; height:auto; max-height:180px; aspect-ratio:auto; object-fit:contain; border-radius:0; }
+ & .brief:not(.withVideo) .photo { display:flex; }
+ & .summary { font-size:15px; }
+ & .organizations { color:var(--ink); border-color:var(--rule); }
+ & :is(.sectionHeader h3,.readingList strong) { font-family:var(--font-display); }
+ & :global([data-native-news="v1"][data-view="grid"]) .lead .storyLink { gap:16px; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .lead :is(h2,h3,h4) { font-size:20px; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .lead .image { max-height:80px; }
+}
+
+:global(html [data-native-filmjournal-look="v1"]) .journal:global([data-film-journal="directory"]) {
+ & :global([data-news-journal-heading]:not([data-news-journal-heading="grid"])) :is(.dateline,.edition) { display:none; }
+ & :global([data-news-journal-heading]:not([data-news-journal-heading="grid"])) .word { font-size:41px; text-align:start; padding:4px 0; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story .storyLink { display:grid; grid-template-columns:80px minmax(0,1fr); gap:14px; align-items:start; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story :is(.copy,.storyLink > a) { grid-column:2; grid-row:1; order:0; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story :is(.photo,[data-news-video-inline]) { grid-column:1; grid-row:1; order:0; width:80px; margin:0; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story:not(.withPhoto):not(.withVideo) .storyLink { grid-template-columns:minmax(0,1fr); }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story:not(.withPhoto):not(.withVideo) .copy { grid-column:1; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story :is(.summary,.publisher,.read) { display:none; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story .image { max-height:80px; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story :is(h2,h3,h4) { font-size:20px; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story .mark { top:14px; inset-inline-end:0; inset-inline-start:auto; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story .mark button { background:transparent; box-shadow:none; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story:has([data-news-video-inline="playing"]) .storyLink { display:flex; flex-direction:column; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story [data-news-video-inline="playing"] { width:100%; }
+}
+
+/* Reserve existing photo slots before lazy loading; video players keep their own sizing. */
+:global(html [data-native-filmjournal-look="v1"]) .journal:global([data-film-journal="directory"]) {
+ & .story:not(.withVideo) { --news-photo-height:135px; }
+ & .story.lead:not(.withVideo) { --news-photo-height:180px; }
+ & .story.brief:not(.withVideo) { --news-photo-height:98px; }
+ & .story.tile:not(.withVideo) { --news-photo-height:205px; }
+ & :global([data-native-news="v1"]):is([data-view="list"],[data-view="map"]) .story:not(.withVideo) { --news-photo-height:80px; }
+ & .story:not(.withVideo) .photo { height:var(--news-photo-height); }
+ & .story:not(.withVideo) .image { height:100%; max-height:100%; object-fit:contain; }
+}

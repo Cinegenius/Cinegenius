@@ -1,3 +1,9 @@
+## App-News im freigegebenen R8-Zeitungslook · 22. Dezember 2026 · vorbereitet
+
+Nur die gültige Native43/44-Filmjournal-Präsentation der öffentlichen Newsübersicht und des Artikellesers erhält Papier, Playfair/DM Sans und rote Akzente. Direkte Themenleiste und Filter verwenden vorhandene Daten und Aktionen. Liste/Karte bleiben bei Filterwechseln erhalten; veraltete Kartenauswahl und Übersetzungszustände werden für neue Filter zurückgesetzt. Originalartikel, Videos, Merkliste, Bildnachweise und Redaktionszugänge bleiben erhalten. Der Bildplatz steht schon vor dem Nachladen fest. Startkorrektur547, Kopf-/Fußleiste, Website, Native42, native Originale und Berechtigungen bleiben erhalten.
+
+136 Fachfälle, 32 überlappende gezielte NativeNews-Fälle, 53 unveränderte Bootfälle, 22 Designfälle und 19 Sprachkataloge geprüft. Vollständiger finaler Next-/TypeScript-Bau Exit 0/122,124 Sekunden mit 4.307 unveränderten Eingaben. Sechs Chromium-Konfigurationen, echter Filter-/Ansichts-/Artikel-Zurück/Vorwärts-Ablauf und Merkliste bestanden. Verzögertes Foto: 0 statt 180 px Sprung; echtes Inlinevideo in der Liste mit voller Breite und Vorspulen geprüft. Drei geladene R8-Zustände tatsächlich angesehen. Frühere Produkt-, Typ- und Harnessfehler getrennt erhalten. Noch keine Veröffentlichung, echte Anmeldung, native Installation oder physische iPhone-Abnahme. [Umfang, Nachweise und Grenzen](test-reports/app-news-r8-2026-12-22.md).
+
 ## App-Start: Öffnen von Markus bestätigt · 22. Dezember 2026
 
 Nach Webkorrektur `547e2405` meldet Markus im Mac-APP-Chat wörtlich: **„jetzt kann ich es öffnen“**. Der gemeldete Öffnungsblock ist damit im Umfang dieses Nutzerberichts geschlossen. Dies ist ein weitergeleiteter Nutzerbericht vom physischen iPhone, keine instrumentierte Geräteprüfung und kein Nachweis erfolgreicher Kontoanmeldung oder aller App-Funktionen. Native 1.0 (44), Archiv, IPA und TestFlight-Zuordnung bleiben unverändert; dieser Nachtrag veröffentlicht nichts.
