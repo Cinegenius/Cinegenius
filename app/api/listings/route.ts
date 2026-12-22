@@ -4,7 +4,8 @@ import {LISTING_EDITOR_COLUMNS} from '@/lib/listing-editor-fields';
 import { directorySections, readDirectorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
 import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { isCurrencyCode } from "@/lib/currency";
-import { legacyPlaceQuery } from "@/lib/places/core";
+import { publicCompanyOfferPoints } from "@/lib/marketplace-company-locations";
+import { PLACE_COLUMNS, legacyPlaceQuery } from "@/lib/places/core";
 import { jobExpiryError } from "@/lib/job-expiry";
 import { jobSchedule } from "@/lib/job-metadata";
 import { geographicPage, geographicTop, prioritizeGeographically } from "@/lib/browse-geography";
@@ -169,7 +170,21 @@ export async function GET(req: NextRequest) {
   const {data,error,count} = await geographicPage<Record<string, unknown>>((clause, range) => read(clause, range), from, to, preferred);
   if(error){console.error("[listings GET]",error);return NextResponse.json({error:(await getTranslations("OfferModeration"))("saveError")},{status:503});}
   const priceText=await getTranslations("MarketplaceOffer"),locale=await getLocale();
-  return NextResponse.json({data:(data??[]).map((listing:Record<string,unknown>)=>({...listing,...placeReadFields(String(listing.city??""),listing,locale),...publicMapPoint(listing),priceLabel:listingPriceLabel(Number(listing.price),listing,'/Tag',locale,priceText)})),page,limit,count:count??0},{headers:{"Cache-Control":"private, no-store, max-age=0"}});
+  const listings = (data??[]).map((listing:Record<string,unknown>)=>({...listing,...placeReadFields(String(listing.city??""),listing,locale),...publicMapPoint(listing),priceLabel:listingPriceLabel(Number(listing.price),listing,'/Tag',locale,priceText)}));
+  if (marketplaceOnly && req.nextUrl.searchParams.get("map") === "1") {
+    try {
+      const points = await publicCompanyOfferPoints(listings, async slugs => {
+        const result = await db.from("companies").select(`${PLACE_COLUMNS},slug,city,location_settings`)
+          .eq("published", true).in("slug", slugs);
+        if (result.error) throw new Error("company_locations_unavailable");
+        return result.data ?? [];
+      });
+      return privateNoStoreJson({data:points, page, limit, count:count??0});
+    } catch {
+      return privateNoStoreJson({error:(await getTranslations("OfferModeration"))("saveError")},503);
+    }
+  }
+  return privateNoStoreJson({data:listings, page, limit, count:count??0});
 
 }
 

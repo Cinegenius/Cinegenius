@@ -1,7 +1,7 @@
 import type { DirectoryMapItem } from "../components/DirectoryMap";
 import { hasCoordinates } from "./location-map";
 
-export type CatalogCompany = { slug: string; name: string };
+export type CatalogCompany = { slug: string; name: string; standalone?: boolean };
 export type DirectoryPin = DirectoryMapItem & { offers?: DirectoryMapItem[] };
 
 /** Only accept the public city point supplied by the listings endpoint. Never
@@ -11,13 +11,15 @@ export function marketplacePinFields(row: Record<string, unknown>) {
     lat: typeof row.lat === "number" ? row.lat : null,
     lng: typeof row.lng === "number" ? row.lng : null,
   };
-  if (row.catalog_source !== "company_catalog") return point;
+  const standalone = row.catalog_source === "listing" && row.provider_kind === "company";
+  if (!standalone && row.catalog_source !== "company_catalog") return point;
+  const visible = standalone ? row.company_map_visible : row.catalog_map_visible;
   const slug = typeof row.company_slug === "string" ? row.company_slug.trim() : "";
-  if (row.catalog_map_visible !== true || !slug || !hasCoordinates(point)) {
+  if (visible !== true || !slug || !hasCoordinates(point)) {
     return { lat: null, lng: null };
   }
   const name = typeof row.vendor_name === "string" ? row.vendor_name.trim() : "";
-  return { ...point, catalogCompany: { slug, name: name || slug } };
+  return { ...point, catalogCompany: { slug, name: name || slug, standalone } };
 }
 
 /** Group the already filtered offers, leaving the result list, map totals and

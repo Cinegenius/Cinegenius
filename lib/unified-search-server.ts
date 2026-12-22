@@ -47,7 +47,7 @@ export async function searchWishLabel(wish: SearchWish, locale: string) {
   return [title, places.join(" / ")].filter(Boolean).join(" · ");
 }
 
-function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categories: string[], map = false, browse = false) {
+function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categories: string[], map = false, browse = false, homeMap = false) {
   const evidence = !!(wish.requirements?.length || wish.exclude?.length);
   const patterns = (columns: string[]) => terms.flatMap(term => columns.map(column => `${column}.ilike.${containsLiteral(term)}`));
   const kinds = LISTING_AREAS[area];
@@ -58,8 +58,12 @@ function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categorie
       ? ["metadata->>vehicle_subtype", "metadata->>make", "metadata->>model", "metadata->marketplace->>brand", "metadata->marketplace->>model"] : area === "animals" ? ["metadata->>special_skills"] : [])]);
     if (area === "marketplace" && categories.length) filters.push(`category.in.(${categories.map(filterLiteral).join(",")})`);
     const details = browse && area === "locations" ? ",indoor_outdoor:metadata->>indoor_outdoor,power_available:metadata->power_available,natural_light:metadata->natural_light,blackout_possible:metadata->blackout_possible,loading_access:metadata->loading_access,sqm:metadata->sqm,ceiling_height_m:metadata->ceiling_height_m,parking_spots:metadata->parking_spots" : "";
-    return filtered(db.from("privacy_visible_listings").select(`${PLACE_COLUMNS},id,user_id,title,city,type,category,price,image_url,price_currency:metadata->>price_currency, price_negotiable:metadata->price_negotiable,price_on_request:metadata->price_on_request,rental_type:metadata->>rental_type,marketplace:metadata->marketplace${evidence || browse && area === "locations" ? `,description${facts}` : ""}${(map || browse) && area === "locations" ? ",location_area:metadata->location_area" : ""}${details}${browse && area === "jobs" ? ",job:metadata->job" : ""}`)
-      .eq("published", true).in("type", kinds), filters).order("id");
+    const listings = filtered(db.from("privacy_visible_listings").select(`${PLACE_COLUMNS},id,user_id,title,city,type,category,price,image_url,price_currency:metadata->>price_currency, price_negotiable:metadata->price_negotiable,price_on_request:metadata->price_on_request,rental_type:metadata->>rental_type,marketplace:metadata->marketplace${evidence || browse && area === "locations" ? `,description${facts}` : ""}${(map || browse) && area === "locations" ? ",location_area:metadata->location_area" : ""}${details}${browse && area === "jobs" ? ",job:metadata->job" : ""}`)
+      .eq("published", true).in("type", kinds), filters);
+    // The anonymous home map already represents each visible company through
+    // its city points. Keep personal offers and paginated public search intact.
+    if (homeMap && area === "marketplace") listings.is("company_id", null);
+    return listings.order("id");
   }
   if (area === "crew") {
     const filters = isOccupationWish(wish, terms)
@@ -200,7 +204,7 @@ async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, 
   for (let pass = 0; ; pass++) {
     signal.throwIfAborted();
     const shared = productionCrew && readProfilePage ? await readProfilePage(offset) : null;
-    const { data, error } = shared ?? await queryFor(area, wish, productionCrew ? [] : terms, categories, view !== "list", browseFilters !== undefined).range(offset, offset + PAGE - 1).abortSignal(signal);
+    const { data, error } = shared ?? await queryFor(area, wish, productionCrew ? [] : terms, categories, view !== "list", browseFilters !== undefined, mapProjection === "city").range(offset, offset + PAGE - 1).abortSignal(signal);
     if (error) throw new Error("search_unavailable");
     const rows = (data ?? []) as unknown as Row[];
     const privacy = area === "crew" ? shared?.privacy ?? await (shuffled && readDiscoveryAccess

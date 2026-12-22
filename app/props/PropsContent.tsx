@@ -159,7 +159,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const sortOptions = [{ value: "featured", label: geography.preferred ? uiText("BrowseGeography.recommended") : uiText("CompanyCatalog.balanced") }, { value: "price-asc", label: t("sortPriceAsc") }, { value: "price-desc", label: t("sortPriceDesc") }];
   const filterKey = JSON.stringify([placeFilters.country, placeFilters.region, placeFilters.city, cityText.trim(), selectedDept, selectedSub, query.trim(), rentalTypeFilter, sortKey, activeCurrency, geography.key, radius, provider]);
   const overview = !filmjournal && viewMode === "grid" && !selectedDept && !selectedSub && !query.trim();
-  const requestKey = JSON.stringify([filterKey, locale, overview]);
+  const requestKey = JSON.stringify([filterKey, locale, overview, viewMode === "map"]);
   const visibleCount = pagination.filterKey === filterKey ? pagination.visibleCount : MARKETPLACE_PAGE_SIZE;
   const currentPage = Math.max(1, Math.ceil(visibleCount / MARKETPLACE_PAGE_SIZE));
   const parameters = new URLSearchParams();
@@ -222,6 +222,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
       if (viewMode === "map" || radius) {
         if (previous?.key === requestKey && previous.complete) return;
         base.set("limit", "100");
+        if (viewMode === "map") base.set("map", "1");
         const fullPoolSignal = AbortSignal.any([controller.signal,AbortSignal.timeout(35_000)]);
         void (async () => {
           const rows: Prop[] = [];

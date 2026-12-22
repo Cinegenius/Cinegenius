@@ -54,6 +54,7 @@ export default function CompanyMapPreview({ slug, offers, selectedId, back, clos
   const [total, setTotal] = useState<number | null>(null);
   const start = Math.floor(Math.min(index, offers.length - 1) / size) * size;
   const end = Math.min(start + size, offers.length);
+  const hasCatalog = total === null ? offers.some(offer => !offer.catalogCompany?.standalone) : total > 0;
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize(entry.contentRect.width >= 500 ? 3 : 2));
@@ -97,8 +98,8 @@ export default function CompanyMapPreview({ slug, offers, selectedId, back, clos
       </Link>)}
     </div>
     <div className="flex flex-wrap items-center justify-between gap-x-1 border-t border-border ps-3">
-      <Link href={`/companies/${encodeURIComponent(slug)}#catalog`} prefetch={false} className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-gold hover:underline">
-        {t("catalogLink")}{total !== null && total >= offers.length && ` · ${format.number(total)}`}<ArrowUpRight size={15} className="shrink-0 rtl:-rotate-90" />
+      <Link href={`/companies/${encodeURIComponent(slug)}${hasCatalog ? "#catalog" : ""}`} prefetch={false} className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-gold hover:underline">
+        {t(hasCatalog ? "catalogLink" : "company")}{total !== null && total > 0 && ` · ${format.number(total)}`}<ArrowUpRight size={15} className="shrink-0 rtl:-rotate-90" />
       </Link>
       {offers.length > size && <div className="ms-auto flex items-center">
         <button type="button" data-company-prev className={control} disabled={!start} aria-label={catalog("previous")} onClick={() => setIndex(start - size)}><ChevronLeft size={16} className="rtl:rotate-180" /></button>
