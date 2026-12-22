@@ -8,6 +8,10 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Texte für Drehorte, Filmfirmen und Startseitenlinks · 22. Dezember 2026 · lokal geprüft
+
+Die Website verwendet unter `a143f3c2` genauere Texte an den Eingängen zu Locations und Firmen sowie drei Startseitenlinks. Die Übersetzungen sind Teil der gemeinsamen Kataloge. Die eigenen Darstellungsregeln der App, Navigation, Filter und Startbedingungen bleiben unverändert. Lokale Webprüfung einschließlich 320 Pixeln und arabischer Leserichtung. Keine native Änderung, Veröffentlichung oder Geräteprüfung. Der App-Startfehler bleibt offen. [Prüfstand der Website](CINEGENIUS-WEBSITE-UEBERSICHT.md).
+
 ## Gewerke in der Crew-Karte und Liste · 21. Dezember 2026 · veröffentlicht
 
 Produktänderung `baaa5740`. Die Liste unter der Karte gruppiert die Treffer im sichtbaren Ausschnitt. Die reine Liste enthält zusätzlich Personen ohne Kartenposition. Jede Person erscheint einmal. Eine ausdrücklich gefilterte Tätigkeit hat bei der Gruppierung Vorrang vor dem Hauptgewerk. Die Zähler zeigen bei Bedarf den sichtbaren Anteil der Treffer. Die weltweite Mischung, die Auswahl der ersten 24 Profile, Kacheln und Kartenauswahl bleiben erhalten.
