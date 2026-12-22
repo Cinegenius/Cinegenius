@@ -1,3 +1,9 @@
+## Über uns · 22. Dezember 2026 · lokale Vorschau
+
+Unter `/about` stellen sich Markus Müller, Mathias Schmidt und Molo Alcocer mit Schwarz-Weiß-Fotos vor. Der Web-Dankesbereich verlinkt die Seite zusätzlich zur Fußzeile. Beim Zurückgehen bleibt das bereits geöffnete Community-Board in diesem Verlaufseintrag sichtbar. Die bestehende Community-Zusage und ihr Direktlink bleiben erhalten.
+
+Stand `6b0c13cc` wurde lokal gebaut und in 24 Browseransichten mit allen 19 Sprachen sowie drei Web-Navigationsabläufen geprüft. Die vereinfachte App-Startseite wurde im Browser simuliert. Keine Veröffentlichung, keine Änderungen an Kontobildern. [Prüfbericht und offene Punkte](test-reports/about-2026-12-22.md).
+
 ## App-Start: Öffnen von Markus bestätigt · 22. Dezember 2026
 
 Nach Webkorrektur `547e2405` meldet Markus im Mac-APP-Chat wörtlich: **„jetzt kann ich es öffnen“**. Der gemeldete Öffnungsblock ist damit im Umfang dieses Nutzerberichts geschlossen. Dies ist ein weitergeleiteter Nutzerbericht vom physischen iPhone, keine instrumentierte Geräteprüfung und kein Nachweis erfolgreicher Kontoanmeldung oder aller App-Funktionen. Native 1.0 (44), Archiv, IPA und TestFlight-Zuordnung bleiben unverändert; dieser Nachtrag veröffentlicht nichts.
