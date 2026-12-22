@@ -37,7 +37,11 @@ export default function CompanyCatalog({slug,initial}:{slug:string;initial:Catal
    <p className="text-sm text-text-muted" role="status">{ui('props.results',{count:result?.count??0})}</p>
    <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,160px),1fr))] gap-3">
     {items.map(item=><Link key={item.id} href={catalogItemHref(slug,item.id)} className="browse-card min-w-0 overflow-hidden rounded-xl border border-border bg-bg-secondary">
-     <div className="relative aspect-[4/3] bg-bg-elevated">{item.images?.[0]?<ListingImage src={item.images[0]} alt="" fill ambient loading="lazy" mediaSize="thumbnail" sizes="(max-width:640px) 45vw,240px"/>:<Package aria-hidden="true" size={30} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-text-muted"/>}</div>
+     <div className="relative aspect-[4/3] overflow-hidden bg-bg-elevated">
+      {item.images?.[0]
+       ? <ListingImage src={item.images[0]} alt="" fill className="bg-white object-contain" loading="lazy" mediaSize="thumbnail" sizes="(max-width:640px) 45vw,240px"/>
+       : <Package aria-hidden="true" size={30} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-text-muted"/>}
+     </div>
      <div className="space-y-2 p-3"><span className="text-xs font-medium text-gold">{market(item.catalog_mode==='sale'?'sale':item.catalog_mode==='both'?'both':'rent')}</span><h3 className="line-clamp-2 min-h-10 text-sm font-semibold">{item.name}</h3><p className="text-xs text-text-secondary">{listingPriceLabel(item.price_day??0,catalogPriceMetadata(item),'',locale,market)}</p>{typeof item.available==='boolean'&&<p className={item.available?'text-xs text-emerald-400':'text-xs text-text-muted'}>{ui(item.available?'common.available':'common.unavailable')}</p>}</div>
     </Link>)}
    </div>

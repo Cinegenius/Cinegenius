@@ -15,7 +15,7 @@ export default async function CatalogItem({params}:{params:Promise<{slug:string;
  if(itemResult.error)throw new Error('catalog_unavailable');if(!itemResult.data)notFound();const item=itemResult.data;
  return <main className="site-container mobile-bottom-nav-clear space-y-6 pb-12 pt-24">
   <Link href={`/companies/${encodeURIComponent(slug)}#catalog`} className="inline-flex min-h-11 items-center text-gold">← {company.name} · {t('title')}</Link>
-  <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,1fr)]">
+  <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(300px,1fr)]">
    <ListingPhotoGallery images={Array.isArray(item.images)?item.images:[]} title={item.name}/>
    <section className="min-w-0 space-y-5 rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
     <p className="text-sm font-semibold text-gold">{market(item.catalog_mode)}</p><h1 className="break-words font-display text-3xl text-text-primary">{item.name}</h1>
