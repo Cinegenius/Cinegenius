@@ -1,7 +1,7 @@
 /** Independent fixed-policy visual check of platform decoration, never member media. */
 import { Buffer } from "node:buffer";
 import { ArtPipelineError, readArtStream, withArtDeadline } from "@/lib/profile-art-io";
-import { profileArtPrompt } from "@/lib/profile-art-producer";
+import { profileArtBatchPayload } from "@/lib/profile-art-producer";
 import { AVATAR_STYLE_VERSION, COVER_STYLE_VERSION, selectedAvatarStyle, selectedCoverStyle } from "@/lib/profile-art-selected-styles";
 import type { ArtJob } from "@/lib/profile-art-refill-contract";
 
@@ -10,6 +10,7 @@ export function createProfileArtReviewer({apiKey, fetcher = fetch}: {apiKey?: st
   return async (job: ArtJob, bytes: Uint8Array, parent?: AbortSignal): Promise<ProfileArtReview> => {
     if (!apiKey?.trim()) throw new ArtPipelineError("review_unavailable");
     return withArtDeadline(async signal => {
+      const {prompt, styleVersion} = profileArtBatchPayload(job);
       const response = await fetcher("https://api.openai.com/v1/responses", {
         method: "POST", signal, cache: "no-store", redirect: "error",
         headers: {Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json"},
@@ -19,9 +20,16 @@ export function createProfileArtReviewer({apiKey, fetcher = fetch}: {apiKey?: st
             job.kind === "avatar"
               ? "One expressive character with a clear round head-and-shoulders crop. Human and animal avatars and original mecha are allowed only as requested in the brief. Reject extra faces, accidental limbs, visible hands, held objects, cameras, microphones, headsets, tools or filmmaking gear. A masked comic character or robot is allowed. Do not infer anything about the owner."
               : "Accept the specified landscape, cityscape, architecture or nonfigurative art. Check the whole wide image including the background. Reject any film set, camera, tripod, production gear, studio lights, microphones, props, people, animals, signs or vehicles.",
+            ...(job.kind === "avatar" && styleVersion === AVATAR_STYLE_VERSION ? [
+              "Require visibly rough handmade marks such as broken strokes, torn edges, dry pigment or uneven ink. Reject polished, smoothly rendered portraits.",
+              "Allow front-facing, tilted, three-quarter and profile poses. Reject rear views. Human faces should show a hint of expression in a few loose marks. Reject completely blank faces and detailed portraits. Animal faces and mecha visors should use simple expressive shapes. The silhouette should still suggest the requested subject.",
+            ] : []),
+            ...(job.kind === "cover" && styleVersion === COVER_STYLE_VERSION ? [
+              "Require visibly rough handmade marks in the main shapes, such as dry brush streaks, torn edges, uneven ink or paper showing through. Reject smooth digital rendering with only a grain overlay. The composition must remain readable in a centered 5:2 crop.",
+            ] : []),
             "Describe actual shapes, composition and distinctive details in English (12–400 characters). Give a concrete reason on rejection. If safety or a core requirement is uncertain, return accepted=false.",
           ].join(" "),
-          input: [{role: "user", content: [{type: "input_text", text: profileArtPrompt(job)}, {type: "input_image", image_url: `data:image/webp;base64,${Buffer.from(bytes).toString("base64")}`, detail: "low"}]}],
+          input: [{role: "user", content: [{type: "input_text", text: prompt}, {type: "input_image", image_url: `data:image/webp;base64,${Buffer.from(bytes).toString("base64")}`, detail: "low"}]}],
           text: {format: {type: "json_schema", name: "profile_art_review", strict: true, schema: {type: "object", additionalProperties: false, required: ["accepted", "description"], properties: {accepted: {type: "boolean"}, description: {type: "string"}}}}},
         }),
       });
@@ -35,7 +43,7 @@ export function createProfileArtReviewer({apiKey, fetcher = fetch}: {apiKey?: st
       let review: {accepted?: unknown; description?: unknown};
       try {review = JSON.parse(texts[0].text);} catch {throw new ArtPipelineError("review_invalid");}
       if (typeof review.accepted !== "boolean" || typeof review.description !== "string" || review.description.trim().length < 12 || review.description.length > 400) throw new ArtPipelineError("review_invalid");
-      return {policy: "cg-silhouette-nature-v1", model: "gpt-5.4-mini", accepted: review.accepted, description: review.description.trim(), styleVersion: job.kind === "avatar" ? AVATAR_STYLE_VERSION : COVER_STYLE_VERSION, styleId: job.kind === "avatar" ? selectedAvatarStyle(job).id : selectedCoverStyle(job).id};
+      return {policy: "cg-silhouette-nature-v1", model: "gpt-5.4-mini", accepted: review.accepted, description: review.description.trim(), styleVersion, styleId: job.kind === "avatar" ? selectedAvatarStyle(job).id : selectedCoverStyle(job).id};
     }, parent, 25_000);
   };
 }

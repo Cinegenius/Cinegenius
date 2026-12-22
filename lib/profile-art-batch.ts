@@ -1,8 +1,7 @@
 /** Node-only durable Batch adapter; never accepts member photos or prompts. */
-import { createHash } from 'node:crypto';
 import { PROFILE_ART_REFILL_POLICY as POLICY, isArtSHA, isArtUUID, type ArtJob } from '@/lib/profile-art-refill-contract';
 import { ArtPipelineError, readArtStream, withArtDeadline } from '@/lib/profile-art-io';
-import { decodeProfileArtImage, profileArtGenerationRequest } from '@/lib/profile-art-producer';
+import { decodeProfileArtImage, profileArtBatchPayload } from '@/lib/profile-art-producer';
 
 const origin = 'https://api.openai.com/v1';
 const fileID = (v: unknown): v is string => typeof v === 'string' && /^file[-_][A-Za-z0-9_-]{1,120}$/.test(v);
@@ -39,8 +38,8 @@ export function createProfileArtBatch({apiKey, fetcher = fetch}: {apiKey?: strin
   async function submit(rpc: ArtBatchRPC, job: BatchJob, signal: AbortSignal) {
     // A unique durable job is reserved BEFORE either POST. Lost outcomes stay
     // pending/unknown and are reconciled by metadata; no automatic paid retry.
-    const line = JSON.stringify({custom_id: job.id, method: 'POST', url: '/v1/images/generations', body: profileArtGenerationRequest(job)}) + '\n';
-    const sha = createHash('sha256').update(line).digest('hex');
+    if (job.payloadSHA != null || job.generationSHA != null || job.outputFileId != null) throw new ArtPipelineError('batch_invalid_receipt');
+    const {line, sha} = profileArtBatchPayload(job);
     const form = new FormData(); form.set('purpose', 'batch');
     form.set('file', new Blob([line], {type: 'application/jsonl'}), `cg-art-${job.id}.jsonl`);
     // Bound unclaimed input-file retention if interrupted before its receipt.
@@ -88,8 +87,7 @@ export function createProfileArtBatch({apiKey, fetcher = fetch}: {apiKey?: strin
   }
   async function produce(job: ArtJob, signal: AbortSignal): Promise<Uint8Array> {
     if (!isArtUUID(job.id) || !fileID(job.outputFileId)) throw new ArtPipelineError('batch_invalid');
-    const expected = JSON.stringify({custom_id: job.id, method: 'POST', url: '/v1/images/generations', body: profileArtGenerationRequest(job)}) + '\n';
-    if (job.generationSHA !== createHash('sha256').update(expected).digest('hex')) throw new ArtPipelineError('batch_prompt_changed');
+    profileArtBatchPayload(job); // Validate the stored generationSHA before downloading a result.
     const bytes = await request(`/files/${job.outputFileId}/content`, {}, signal, POLICY.maxResponseBytes);
     const lines = new TextDecoder().decode(bytes).trim().split('\n');
     // Single-image batches avoid repeatedly downloading a large shared file.

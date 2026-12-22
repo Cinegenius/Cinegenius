@@ -236,7 +236,9 @@ export async function prepareProfileArtImage(
     const encode = (quality: number) => sharp(normalized.data, { raw: { width: target.width, height: target.height, channels: 3 } })
       .webp({ quality, effort: 4 }).timeout({ seconds: check() }).toBuffer();
     let output = await encode(82);
-    for (const quality of [76, 70, 64, 58]) {
+    // Coarse woodcuts and charcoal panoramas can still exceed 180 KB at 58.
+    const fallback = input.kind === "cover" ? [76, 70, 64, 58, 52, 46] : [76, 70, 64, 58];
+    for (const quality of fallback) {
       if (output.byteLength <= target.maxBytes) break;
       output = await encode(quality);
     }
