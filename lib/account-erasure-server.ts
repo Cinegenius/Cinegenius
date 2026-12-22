@@ -7,7 +7,7 @@ import {eraseCountryAdminAccount} from './country-admin-erasure';
 import {db} from '@/lib/db';
 import {clerkClient} from '@clerk/nextjs/server';
 import {erasureId,erasureSummary,ownedPreview} from './account-erasure';
-import {accountErasureFiles} from './account-erasure-files';
+import {ACCOUNT_ERASURE_BUCKETS, accountErasureFiles} from './account-erasure-files';
 import {appLocale,DEFAULT_EMAIL_LOCALE} from './i18n/locales';
 import {isConfiguredAdmin} from './admin-policy';
 import {sendErasureNotice,sendErasureAlert} from './account-erasure-email';
@@ -138,7 +138,7 @@ export async function runAccountErasure(id?: string) {
     if(prepared?.review)return review(prepared.review);
     // Validate the database manifest again before any irreversible provider call.
     const files=accountErasureFiles(prepared?.files,claim.ownerId);
-    for(const bucket of ['protected-media','message-documents'] as const){
+    for(const bucket of ACCOUNT_ERASURE_BUCKETS){
       const batch=files.filter(file=>file.bucket===bucket);
       if(!batch.length)continue;
       const removed=await db.storage.from(bucket).remove(batch.map(file=>file.path));
