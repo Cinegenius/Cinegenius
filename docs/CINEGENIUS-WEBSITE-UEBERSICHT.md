@@ -1,8 +1,8 @@
-## Über uns · 22. Dezember 2026 · lokale Vorschau
+## Über uns · 22. Dezember 2026 · veröffentlicht
 
 Unter `/about` stellen sich Markus Müller, Mathias Schmidt und Molo Alcocer mit Schwarz-Weiß-Fotos vor. Der Web-Dankesbereich verlinkt die Seite zusätzlich zur Fußzeile. Beim Zurückgehen bleibt das bereits geöffnete Community-Board in diesem Verlaufseintrag sichtbar. Die bestehende Community-Zusage und ihr Direktlink bleiben erhalten.
 
-Stand `6b0c13cc` wurde lokal gebaut und in 24 Browseransichten mit allen 19 Sprachen sowie drei Web-Navigationsabläufen geprüft. Die vereinfachte App-Startseite wurde im Browser simuliert. Keine Veröffentlichung, keine Änderungen an Kontobildern. [Prüfbericht und offene Punkte](test-reports/about-2026-12-22.md).
+Webstand `057af13d` mit den Änderungen aus `6b0c13cc` über `dpl_73oNvDp4KGnnAdw1qMVcLZ7qy2gK` veröffentlicht. Geprüft wurden 24 lokale Ansichten in 19 Sprachen sowie fünf Live-Ansichten und vier Navigationsabläufe im Browser. Die vereinfachte App-Startseite wurde simuliert. Kontobilder und Originaldateien bleiben unverändert. [Prüfbericht und Prüfgrenzen](test-reports/about-2026-12-22.md).
 
 ## App-Start: Öffnen von Markus bestätigt · 22. Dezember 2026
 

@@ -1,3 +1,9 @@
+## Über uns · 22. Dezember 2026 · veröffentlicht
+
+Die Website zeigt unter `/about` die drei Teamvorstellungen mit den ausgewählten Schwarz-Weiß-Porträts. Links in der Dankesnachricht und der Fußzeile führen dorthin. Beim Zurückgehen bleibt ein bereits geladenes Community-Board sichtbar.
+
+Webstand `057af13d` mit den Änderungen aus `6b0c13cc` über `dpl_73oNvDp4KGnnAdw1qMVcLZ7qy2gK` veröffentlicht. 17 öffentliche HTTP-Prüfungen einschließlich drei bytegenau geprüfter Porträts, fünf Seitenansichten und vier Navigationsabläufe im Browser bestanden. Die App-Ansicht war simuliert. Kein nativer Release und keine Änderungen an Kontobildern. [Prüfbericht und bestehende Testgrenzen](docs/test-reports/about-2026-12-22.md).
+
 ## Native43/44: Startkontext der Anmeldung · 22. Dezember 2026 · Webkorrektur veröffentlicht
 
 Der gemeldete Startfehler ist im tatsächlichen Gast-Browserweg reproduziert: Die vereinfachte Edition installiert Work nicht; auf Authrouten fehlt zugleich die Community-Appearance. Der bisherige Web-Hook aktivierte dadurch weder Bereitschaftsprüfung noch Auth-Kontext. Ein enger zusätzlicher Leser der exakten unveränderlichen Simple-/Filmjournal-Fähigkeiten korrigiert die Erkennung. Bestehende UI-, Clerk-, Session-, Nonce-, Geometrie-, Fokus- und Serverrechte bleiben unverändert; Native44 bleibt dieselbe Binärdatei.
