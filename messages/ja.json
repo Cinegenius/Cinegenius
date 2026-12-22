@@ -1471,6 +1471,24 @@
     "retry": "再試行",
     "providerContact": "責任者は上記のプロバイダーアカウントに紐付けられています。別途保存された連絡先情報は非公開のままです。"
   },
+  "AdminWorkspace": {
+    "search": "メニュー内を検索",
+    "noResults": "メニュー項目が見つかりません。",
+    "queueTitle": "クイック審査",
+    "equipment": "企業の機材を確認",
+    "listings": "掲載情報を確認",
+    "people": "個人と企業",
+    "accounts": "ユーザーアカウント",
+    "profiles": "個人プロフィール",
+    "open": "未処理のタスク",
+    "more": "その他の審査項目",
+    "clear": "他に未処理のタスクはありません。",
+    "metrics": "統計と最新の掲載情報",
+    "companyEquipment": "機材を確認",
+    "companyChecks": "企業との紐付けを確認",
+    "allSources": "すべての審査項目",
+    "quickAccess": "クイックアクセス"
+  },
   "AdminReview": {
     "quick": {
       "search": "タイトル、企業名、商品番号で検索",

@@ -1449,6 +1449,24 @@
     "retry": "Zkusit znovu",
     "providerContact": "Odpovědná osoba je propojena s výše uvedeným účtem poskytovatele. Samostatně uložené údaje kontaktní osoby zůstávají soukromé."
   },
+  "AdminWorkspace": {
+    "search": "Prohledat nabídku",
+    "noResults": "Nenalezena žádná položka nabídky.",
+    "queueTitle": "Rychlá kontrola",
+    "equipment": "Zkontrolovat firemní vybavení",
+    "listings": "Zkontrolovat inzeráty",
+    "people": "Lidé a firmy",
+    "accounts": "Uživatelské účty",
+    "profiles": "Osobní profily",
+    "open": "Otevřené úkoly",
+    "more": "Další oblasti kontroly",
+    "clear": "Žádné další otevřené úkoly.",
+    "metrics": "Statistiky a nejnovější inzeráty",
+    "companyEquipment": "Zkontrolovat vybavení",
+    "companyChecks": "Zkontrolovat přiřazení k firmám",
+    "allSources": "Všechny oblasti kontroly",
+    "quickAccess": "Rychlý přístup"
+  },
   "AdminReview": {
     "quick": {
       "search": "Hledat podle názvu, firmy nebo kódu položky",

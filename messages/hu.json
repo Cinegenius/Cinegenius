@@ -1449,6 +1449,24 @@
     "retry": "Újrapróbálkozás",
     "providerContact": "A felelős személy a fent hivatkozott ajánlattevői fiókhoz tartozik. A külön mentett kapcsolattartói adatok privátak maradnak."
   },
+  "AdminWorkspace": {
+    "search": "Keresés a menüben",
+    "noResults": "Nem található menüpont.",
+    "queueTitle": "Gyors ellenőrzés",
+    "equipment": "Céges felszerelések ellenőrzése",
+    "listings": "Hirdetések ellenőrzése",
+    "people": "Személyek és cégek",
+    "accounts": "Felhasználói fiókok",
+    "profiles": "Személyes profilok",
+    "open": "Nyitott feladatok",
+    "more": "További ellenőrzési területek",
+    "clear": "Nincs több nyitott feladat.",
+    "metrics": "Statisztikák és legújabb hirdetések",
+    "companyEquipment": "Felszerelések ellenőrzése",
+    "companyChecks": "Céges hozzárendelések ellenőrzése",
+    "allSources": "Összes ellenőrzési terület",
+    "quickAccess": "Gyors elérés"
+  },
   "AdminReview": {
     "quick": {
       "search": "Keresés cím, cég vagy cikkszám alapján",

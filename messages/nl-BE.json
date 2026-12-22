@@ -1449,6 +1449,24 @@
     "retry": "Opnieuw proberen",
     "providerContact": "De verantwoordelijke persoon is gekoppeld aan het hierboven verbonden aanbiedersaccount. Afzonderlijk opgeslagen contactpersoonsgegevens blijven privé."
   },
+  "AdminWorkspace": {
+    "search": "Menu doorzoeken",
+    "noResults": "Geen menuoptie gevonden.",
+    "queueTitle": "Snelle controle",
+    "equipment": "Bedrijfsapparatuur controleren",
+    "listings": "Advertenties controleren",
+    "people": "Personen en bedrijven",
+    "accounts": "Gebruikersaccounts",
+    "profiles": "Persoonlijke profielen",
+    "open": "Openstaande taken",
+    "more": "Andere controleonderdelen",
+    "clear": "Geen andere openstaande taken.",
+    "metrics": "Cijfers en nieuwste advertenties",
+    "companyEquipment": "Apparatuur controleren",
+    "companyChecks": "Bedrijfskoppelingen controleren",
+    "allSources": "Alle controleonderdelen",
+    "quickAccess": "Snelle toegang"
+  },
   "AdminReview": {
     "quick": {
       "search": "Zoeken op titel, bedrijf of artikelnummer",

@@ -1449,6 +1449,24 @@
     "retry": "Try again",
     "providerContact": "The responsible person is linked to the provider account above. Separately saved contact person details remain private."
   },
+  "AdminWorkspace": {
+    "search": "Search menu",
+    "noResults": "No menu items found.",
+    "queueTitle": "Quick review",
+    "equipment": "Review company equipment",
+    "listings": "Review listings",
+    "people": "People & companies",
+    "accounts": "User accounts",
+    "profiles": "Personal profiles",
+    "open": "Open tasks",
+    "more": "More review areas",
+    "clear": "No other open tasks.",
+    "metrics": "Stats & latest listings",
+    "companyEquipment": "Review equipment",
+    "companyChecks": "Review company associations",
+    "allSources": "All review areas",
+    "quickAccess": "Quick access"
+  },
   "AdminReview": {
     "quick": {
       "search": "Search by title, company or item reference",

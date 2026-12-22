@@ -1432,6 +1432,24 @@
     "retry": "Tentar novamente",
     "providerContact": "A pessoa responsável está ligada à conta do fornecedor acima. Detalhes da pessoa de contacto guardados separadamente permanecem privados."
   },
+  "AdminWorkspace": {
+    "search": "Pesquisar no menu",
+    "noResults": "Nenhuma opção de menu encontrada.",
+    "queueTitle": "Revisão rápida",
+    "equipment": "Rever equipamento das empresas",
+    "listings": "Rever listagens",
+    "people": "Pessoas e empresas",
+    "accounts": "Contas de utilizador",
+    "profiles": "Perfis pessoais",
+    "open": "Tarefas pendentes",
+    "more": "Outras áreas de revisão",
+    "clear": "Não há mais tarefas pendentes.",
+    "metrics": "Estatísticas e últimas listagens",
+    "companyEquipment": "Rever equipamento",
+    "companyChecks": "Rever associações a empresas",
+    "allSources": "Todas as áreas de revisão",
+    "quickAccess": "Acesso rápido"
+  },
   "AdminReview": {
     "quick": {
       "search": "Pesquisar por título, empresa ou referência do artigo",

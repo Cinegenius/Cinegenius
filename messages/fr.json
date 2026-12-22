@@ -1471,6 +1471,24 @@
     "retry": "Réessayer",
     "providerContact": "La personne responsable est liée au compte fournisseur ci-dessus. Les coordonnées de contact enregistrées séparément restent privées."
   },
+  "AdminWorkspace": {
+    "search": "Rechercher dans le menu",
+    "noResults": "Aucun élément de menu trouvé.",
+    "queueTitle": "Vérification rapide",
+    "equipment": "Vérifier le matériel des entreprises",
+    "listings": "Vérifier les annonces",
+    "people": "Personnes et entreprises",
+    "accounts": "Comptes utilisateurs",
+    "profiles": "Profils personnels",
+    "open": "Tâches en attente",
+    "more": "Autres sections à vérifier",
+    "clear": "Aucune autre tâche en attente.",
+    "metrics": "Chiffres et dernières annonces",
+    "companyEquipment": "Vérifier le matériel",
+    "companyChecks": "Vérifier les rattachements aux entreprises",
+    "allSources": "Toutes les sections à vérifier",
+    "quickAccess": "Accès rapide"
+  },
   "AdminReview": {
     "quick": {
       "search": "Rechercher par titre, entreprise ou référence article",

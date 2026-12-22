@@ -2,16 +2,17 @@ import { Activity, Building2, CalendarDays, ClipboardList, Clapperboard, CreditC
 import type { AdminNavLink } from './AdminNavigation';
 export type TabId = "reviews" | "overview" | "reports" | "verifications" | "users" | "accounts" | "started-offers" | "companies" | "organizations" | "listings" | "projects" | "bookings" | "media" | "support" | "newsletter" | "audit";
 
-export function getLocalizedNavItems(translate: (key: string) => string): { icon: typeof LayoutDashboard; label: string; id: TabId }[] {
+export function getLocalizedNavItems(translate: (key: string) => string): { icon: typeof LayoutDashboard; label: string; id: TabId; keywords?: string[] }[] {
   return ([
   { icon: LayoutDashboard, label: translate("nav.accountOverview"), id: "overview" },
-  { icon: Eye, label: translate("AdminReview.queueTitle"), id: "reviews" },
+  { icon: Eye, label: translate("AdminWorkspace.allSources"), id: "reviews", keywords: [translate("AdminReview.queueTitle")] },
   { icon: ClipboardList, label: translate("Ui.text_e6a6654d1758fd"), id: "reports" },
   { icon: ShieldCheck, label: translate("Ui.text_cf2a3edd7e38e8"), id: "verifications" },
-  { icon: Users, label: translate("AdminClarity.profilesTitle"), id: "users" },
-  { icon: Users, label: translate("AdminClarity.accountsTitle"), id: "accounts" },
+  { icon: Users, label: translate("AdminWorkspace.profiles"), id: "users", keywords: [translate("AdminClarity.profilesTitle")] },
+  { icon: Users, label: translate("AdminWorkspace.accounts"), id: "accounts",
+    keywords: [translate("AdminAccounts.search"), translate("AdminRegistration.check"), translate("nav.signIn"), translate("AdminClarity.accountsTitle"), translate("AdminClarity.setup")] },
   { icon: List, label: translate("AdminStartedOffers.title"), id: "started-offers" },
-  { icon: Building2, label: translate("nav.companies"), id: "companies" },
+  { icon: Building2, label: translate("nav.companies"), id: "companies", keywords: [translate("AdminWorkspace.companyChecks"), translate("Ui.text_11fb4985b1dbca")] },
   { icon: CalendarDays, label: translate("AdminOrganizations.title"), id: "organizations" },
   { icon: List, label: translate("profile.tabListings"), id: "listings" },
   { icon: Clapperboard, label: translate("nav.projects"), id: "projects" },
@@ -33,7 +34,7 @@ export function getAdminNavLinks(t: (key: string) => string): AdminNavLink[] {
     { href: '/services/offers', label: t('ManagedServices.offersWorkspace'), group: 'content' },
     { href: '/services', label: t('ManagedServices.title'), group: 'system' },
     { href: '/admin/setup-reminders', label: t('SetupReminders.title'), group: 'support' },
-    { href: '/admin/privacy-requests', label: t('AccountErasure.adminTitle'), group: 'support' },
+    { href: '/admin/privacy-requests', label: t('AccountErasure.adminTitle'), group: 'support', keywords: [t('AccountErasure.title'), t('AccountErasure.delete')] },
     { href: '/admin/places', label: t('Places.reviewTitle'), group: 'review' },
     { href: '/admin/listing-freshness', label: t('AdminListingFreshness.title'), group: 'content' },
     { href: '/mitgestalten/koordination', label: t('AdminClarity.countryFeedback'), group: 'support' },

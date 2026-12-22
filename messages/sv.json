@@ -1449,6 +1449,24 @@
     "retry": "Försök igen",
     "providerContact": "Den ansvariga personen är kopplad till leverantörskontot ovan. Separat sparade kontaktpersonsuppgifter förblir privata."
   },
+  "AdminWorkspace": {
+    "search": "Sök i menyn",
+    "noResults": "Inga menyalternativ hittades.",
+    "queueTitle": "Snabbgranskning",
+    "equipment": "Granska företagsutrustning",
+    "listings": "Granska annonser",
+    "people": "Personer och företag",
+    "accounts": "Användarkonton",
+    "profiles": "Personprofiler",
+    "open": "Öppna uppgifter",
+    "more": "Fler granskningsområden",
+    "clear": "Inga fler öppna uppgifter.",
+    "metrics": "Statistik och senaste annonser",
+    "companyEquipment": "Granska utrustning",
+    "companyChecks": "Granska företagskopplingar",
+    "allSources": "Alla granskningsområden",
+    "quickAccess": "Snabbåtkomst"
+  },
   "AdminReview": {
     "quick": {
       "search": "Sök efter titel, företag eller artikelnummer",

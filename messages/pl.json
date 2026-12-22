@@ -1471,6 +1471,24 @@
     "retry": "Spróbuj ponownie",
     "providerContact": "Osoba odpowiedzialna jest powiązana z powyższym kontem dostawcy. Osobne dane kontaktowe pozostają prywatne."
   },
+  "AdminWorkspace": {
+    "search": "Przeszukaj menu",
+    "noResults": "Nie znaleziono żadnej pozycji w menu.",
+    "queueTitle": "Szybka weryfikacja",
+    "equipment": "Sprawdź sprzęt firmowy",
+    "listings": "Sprawdź ogłoszenia",
+    "people": "Osoby i firmy",
+    "accounts": "Konta użytkowników",
+    "profiles": "Profile osobiste",
+    "open": "Otwarte zadania",
+    "more": "Inne obszary weryfikacji",
+    "clear": "Brak innych otwartych zadań.",
+    "metrics": "Statystyki i najnowsze ogłoszenia",
+    "companyEquipment": "Sprawdź sprzęt",
+    "companyChecks": "Sprawdź powiązania z firmami",
+    "allSources": "Wszystkie obszary weryfikacji",
+    "quickAccess": "Szybki dostęp"
+  },
   "AdminReview": {
     "quick": {
       "search": "Szukaj według tytułu, firmy lub numeru artykułu",

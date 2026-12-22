@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, Loader2, RefreshCw, X } from "lucide-react";
 import { useViewState } from "@/lib/use-view-state";
 import { REVIEW_SOURCES, type ReviewKind } from "@/lib/admin-review";
-import { pendingRow, type QueueRow } from "@/lib/admin-queue-decision";
+import { pendingRow, type QueueKind, type QueueRow } from "@/lib/admin-queue-decision";
 import OfferModerationStatus from "@/components/OfferModerationStatus";
 import { OFFER_STATUSES } from "@/lib/offer-moderation";
 import AdminReviewLink from "./AdminReviewLink";
@@ -17,12 +17,18 @@ type Snapshot = { key: string; data?: Result; error?: string; filling?: boolean 
 const control = "mt-1.5 min-h-11 w-full min-w-0 rounded-lg border border-border bg-bg-secondary px-3 text-sm text-text-primary disabled:opacity-60";
 const iconButton = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border hover:border-gold disabled:opacity-40";
 
-export default function AdminReviewQueue() {
+type Props = { queue?: QueueKind | null; onShowAll?: () => void };
+
+export default function AdminReviewQueue({ queue, onShowAll }: Props) {
+  const workspace = useTranslations("AdminWorkspace");
   const t = useTranslations("AdminReview");
   const m = useTranslations("OfferModeration");
   const project = useTranslations("ProjectReview");
-  const [status, setStatus] = useViewState("reviewStatus", "pending");
-  const [kind, setKind] = useViewState<ReviewKind>("reviewKind", "listing");
+  const [selectedStatus, setStatus] = useViewState("reviewStatus", "pending");
+  const [selectedKind, setKind] = useViewState<ReviewKind>("reviewKind", "listing");
+  // A direct queue always means pending offers, even when the broader review last showed another status.
+  const kind = queue ?? selectedKind;
+  const status = queue ? "pending" : selectedStatus;
   const [page, setPage] = useViewState("reviewPage", 1);
   const [search, setSearch] = useViewState("reviewSearch", "");
   const [company, setCompany] = useViewState("reviewCompany", "");
@@ -122,21 +128,25 @@ export default function AdminReviewQueue() {
   const searchLabel = quick ? t(kind === "company_equipment" ? "quick.search" : "quick.listingSearch") : t("search");
   return <section className="min-w-0 space-y-4">
     {!quick && <p className="text-sm leading-6 text-text-secondary">{t(kind === "project_draft" ? "draftHistoryNotice" : "queueNotice")}</p>}
-    <fieldset disabled={locked} className={`grid min-w-0 gap-3 text-sm text-text-secondary ${offer ? "sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.55fr]" : "sm:grid-cols-2"}`}>
-      <label className="min-w-0">{t("source")}
+    <fieldset disabled={locked} className={`grid min-w-0 gap-3 text-sm text-text-secondary ${queue ? "items-end sm:grid-cols-[minmax(0,1fr)_auto]" : offer ? "sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1.55fr]" : "sm:grid-cols-2"}`}>
+      {!queue && <label className="min-w-0">{t("source")}
         <select value={kind} onChange={event => { setKind(event.target.value as ReviewKind); setCompany(""); navigate(); }} className={control}>
           {Object.keys(REVIEW_SOURCES).map(source => <option key={source} value={source}>{t("types." + source)}</option>)}
         </select>
-      </label>
-      {offer && <label className="min-w-0">{m("statusLabel")}
+      </label>}
+      {!queue && offer && <label className="min-w-0">{m("statusLabel")}
         <select value={status} onChange={event => { setStatus(event.target.value); setCompany(""); navigate(); }} className={control}>
           <option value="all">{m("allStatuses")}</option>
           {OFFER_STATUSES.map(value => <option key={value} value={value}>{m("statuses." + value)}</option>)}
         </select>
       </label>}
-      <label className={offer ? "min-w-0 sm:col-span-2 lg:col-span-1" : "min-w-0"}>{searchLabel}
+      <label className={!queue && offer ? "min-w-0 sm:col-span-2 lg:col-span-1" : "min-w-0"}>{searchLabel}
         <input type="search" maxLength={80} value={search} onChange={event => { setSearch(event.target.value); navigate(); }} className={control} />
       </label>
+      {queue && <button type="button" data-admin-show-all disabled={locked || !onShowAll} onClick={onShowAll}
+        className={iconButton + " min-w-0 gap-2 px-3 py-2 text-start [overflow-wrap:anywhere] sm:max-w-64"}>
+        <ChevronLeft size={16} className="shrink-0 rtl:rotate-180" aria-hidden />{workspace("allSources")}
+      </button>}
     </fieldset>
     {filter && <button type="button" onClick={() => filterCompany("")} disabled={locked} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-gold/30 px-3 text-sm text-gold">
       <span className="truncate">{result?.companyName || t("quick.allCompanies")}</span><X size={16} className="shrink-0" aria-hidden />

@@ -1449,6 +1449,24 @@
     "retry": "Riprova",
     "providerContact": "La persona responsabile è collegata all’account del fornitore indicato sopra. I dati del referente salvati separatamente restano privati."
   },
+  "AdminWorkspace": {
+    "search": "Cerca nel menu",
+    "noResults": "Nessuna voce di menu trovata.",
+    "queueTitle": "Verifica rapida",
+    "equipment": "Verifica le attrezzature aziendali",
+    "listings": "Verifica gli annunci",
+    "people": "Persone e aziende",
+    "accounts": "Account utente",
+    "profiles": "Profili personali",
+    "open": "Attività in sospeso",
+    "more": "Altre aree di verifica",
+    "clear": "Non ci sono altre attività in sospeso.",
+    "metrics": "Statistiche e ultimi annunci",
+    "companyEquipment": "Verifica le attrezzature",
+    "companyChecks": "Verifica le associazioni alle aziende",
+    "allSources": "Tutte le aree di verifica",
+    "quickAccess": "Accesso rapido"
+  },
   "AdminReview": {
     "quick": {
       "search": "Cerca per titolo, azienda o codice articolo",

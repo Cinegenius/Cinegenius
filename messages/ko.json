@@ -1471,6 +1471,24 @@
     "retry": "다시 시도",
     "providerContact": "담당자는 위 제공자 계정과 연결되어 있습니다. 별도로 저장된 연락처 정보는 비공개로 유지됩니다."
   },
+  "AdminWorkspace": {
+    "search": "메뉴 검색",
+    "noResults": "메뉴 항목을 찾을 수 없습니다.",
+    "queueTitle": "빠른 검토",
+    "equipment": "회사 장비 검토",
+    "listings": "등록 게시물 검토",
+    "people": "개인 및 회사",
+    "accounts": "사용자 계정",
+    "profiles": "개인 프로필",
+    "open": "대기 중인 작업",
+    "more": "기타 검토 영역",
+    "clear": "대기 중인 다른 작업이 없습니다.",
+    "metrics": "통계 및 최근 게시물",
+    "companyEquipment": "장비 검토",
+    "companyChecks": "회사 연결 내역 검토",
+    "allSources": "모든 검토 영역",
+    "quickAccess": "바로가기"
+  },
   "AdminReview": {
     "quick": {
       "search": "제목, 회사명 또는 상품 번호로 검색",

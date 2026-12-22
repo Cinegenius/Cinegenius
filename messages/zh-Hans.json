@@ -1471,6 +1471,24 @@
     "retry": "重试",
     "providerContact": "负责人已关联上述供应商账户。单独保存的联系人信息保持私密。"
   },
+  "AdminWorkspace": {
+    "search": "搜索菜单",
+    "noResults": "未找到菜单项。",
+    "queueTitle": "快速审核",
+    "equipment": "审核公司设备",
+    "listings": "审核发布信息",
+    "people": "个人与公司",
+    "accounts": "用户账户",
+    "profiles": "个人资料",
+    "open": "待办任务",
+    "more": "其他审核类别",
+    "clear": "没有其他待办任务。",
+    "metrics": "统计数据与最新发布信息",
+    "companyEquipment": "审核设备",
+    "companyChecks": "审核公司关联关系",
+    "allSources": "全部审核类别",
+    "quickAccess": "快捷入口"
+  },
   "AdminReview": {
     "quick": {
       "search": "按标题、公司或商品编号搜索",

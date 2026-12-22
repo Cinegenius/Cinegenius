@@ -1449,6 +1449,24 @@
     "retry": "Erneut versuchen",
     "providerContact": "Die verantwortliche Person ist dem oben verknüpften Anbieterkonto zugeordnet. Separat gespeicherte Ansprechpersonendaten bleiben privat."
   },
+  "AdminWorkspace": {
+    "search": "Menü durchsuchen",
+    "noResults": "Kein Menüpunkt gefunden.",
+    "queueTitle": "Schnellprüfung",
+    "equipment": "Firmenequipment prüfen",
+    "listings": "Inserate prüfen",
+    "people": "Personen & Firmen",
+    "accounts": "Benutzerkonten",
+    "profiles": "Personenprofile",
+    "open": "Offene Aufgaben",
+    "more": "Weitere Prüfbereiche",
+    "clear": "Keine weiteren offenen Aufgaben.",
+    "metrics": "Zahlen & letzte Inserate",
+    "companyEquipment": "Equipment prüfen",
+    "companyChecks": "Firmenzuordnungen prüfen",
+    "allSources": "Alle Prüfbereiche",
+    "quickAccess": "Schnellzugriff"
+  },
   "AdminReview": {
     "quick": {
       "search": "Titel, Firma oder Artikelnummer suchen",
