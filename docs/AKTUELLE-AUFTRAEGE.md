@@ -8,6 +8,10 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Größere Karten auf dem Laptop · 22. Dezember 2026 · veröffentlicht
+
+Webstand `c7748051` mit größerer Karte in vier Verzeichnissen und stabiler Firmenvorschau auf dem Laptop. [Prüfbericht](test-reports/laptop-directory-maps-2026-12-22.md). Der offene App-Startfehler bleibt getrennt.
+
 ## Firmenpins auf der Marktplatzkarte · 22. Dezember 2026 · veröffentlicht
 
 Katalog und Einzelangebote am freigegebenen Firmenstandort zusammengefasst. Webstand `0cfa93ae` mit öffentlichen und lokal simulierten Angeboten geprüft. Die Änderung setzt keine Firmenfreigabe. Einzelheiten im Website-Überblick. Der offene App-Startfehler bleibt getrennt.
