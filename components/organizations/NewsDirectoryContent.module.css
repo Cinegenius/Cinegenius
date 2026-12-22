@@ -39,7 +39,7 @@
 :global(html [data-native-filmjournal-look="v1"]) .headlines { border:0; border-top:1px solid var(--rule); padding:16px 0 0; margin-top:16px; }
 :global(html [data-native-filmjournal-look="v1"]) :is(.more,.headlines) > h2 { font-size:18px; border:0; letter-spacing:0; }
 :global(html [data-native-filmjournal-look="v1"]) .grid,:global(html [data-native-filmjournal-look="v1"]) .feed { grid-template-columns:minmax(0,1fr); }
-:global(html [data-native-filmjournal-look="v1"]) .more { border-width:1px; }
+:global(html [data-native-filmjournal-look="v1"] [data-film-journal="directory"]) .more { border:0; border-top:1px solid var(--rule); }
 
 /* Compact lists retain every original approved story without editorial group spacing. */
 :global(html [data-native-filmjournal-look="v1"] [data-native-news="v1"]):is(:global([data-view="list"]),:global([data-view="map"])) .content {

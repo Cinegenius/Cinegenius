@@ -78,3 +78,46 @@
   :global(html[data-cg-native-community-appearance="app"]):has(.surface),
   :global(html[data-cg-native-community-appearance="app"]):has(.surface) :global(body) { background:Canvas !important; color:CanvasText; }
 }
+
+/* Public News readers use one paper canvas and the existing measured header
+   boundary. Keep the same scroller, scroll offsets, focus clearance and dock;
+   only painting is clipped at the measured upper control boundary. */
+:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))),
+:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global(body) {
+  background:#f3efe6 !important;
+  /* Native44 retains white OS status symbols. Only their real safe area stays dark. */
+  background-image:linear-gradient(to bottom,#0d2530 0 var(--cg-app-safe-top,env(safe-area-inset-top,0px)),#f3efe6 var(--cg-app-safe-top,env(safe-area-inset-top,0px)) 100%) !important;
+  background-size:100% 100dvh;
+  background-position:0 0;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]) main.surface:global(.site-main[data-native-app-surface="v1"][data-native-filmjournal-look="v1"]):has(:global(main:is([data-film-journal="directory"],[data-film-journal="article"]))) {
+  clip-path:inset(max(0px,calc(var(--native-controls-top) - var(--native-content-top))) 0 0);
+}
+/* Header menus remain on their existing dark surface. Theme only the direct
+   navigation and its separate title, never the shared header's variables. */
+:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > nav) {
+  --native-ink:#191a1b;
+  --native-muted:#575551;
+  --native-accent:#ad2d23;
+  --native-raised:#eae6dc;
+  --color-text-muted:#575551;
+  --color-text-primary:#191a1b;
+  background:#f3efe6 !important;
+  border-bottom:1px solid #c9c3b7;
+}
+:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > nav > [data-native-app-action]) { color:var(--native-ink); }
+:global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > [data-native-app-page-title="v1"]) {
+  color:#191a1b;
+}
+@media(forced-colors:active) {
+  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))),
+  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global(body) { background:Canvas !important; }
+  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > nav) {
+    --native-ink:CanvasText; --native-muted:CanvasText; --native-accent:Highlight;
+    --native-raised:Canvas; --color-text-muted:CanvasText; --color-text-primary:CanvasText;
+    background:Canvas !important; border-color:CanvasText;
+  }
+  :global(html[data-cg-native-community-appearance="app"][data-cg-native-simple-app="v1"][data-cg-native-filmjournal="v1"]):has(.surface:global([data-native-filmjournal-look="v1"] main:is([data-film-journal="directory"],[data-film-journal="article"]))) :global([data-native-app-navbar="v3"] > [data-native-app-page-title="v1"]) { color:CanvasText; }
+}

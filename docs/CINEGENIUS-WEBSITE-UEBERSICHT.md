@@ -1,3 +1,7 @@
+## App-News-Kopfbereich · 22. Dezember 2026 · vorbereitet
+
+Zwei CSS-Module grenzen den R8-Newsleser unterhalb der gemessenen App-Kopfzone ab und entfernen den umlaufenden Rahmen von „Weitere Meldungen“. Die obere OS-Safe-Area bleibt für die weißen Native44-Statussymbole dunkel. Ausschließlich gültige Native43/44-Filmjournal-Präsentation; Website und Native42 sind ausgeschlossen. Kein API-/Datenbank-/Rechtevertrag verändert. Noch nicht veröffentlicht oder auf einem physischen Gerät abgenommen. [App-Prüfbericht](test-reports/app-news-header-2026-12-22.md).
+
 ## App-News R8 · 22. Dezember 2026 · veröffentlicht, Websiteansicht erhalten
 
 Die gemeinsame Newsbasis unterstützt den freigegebenen Zeitungslook ausschließlich bei gültiger Native43/44-Filmjournal-Präsentation. Website, Native42 und Veröffentlichungsformulare behalten ihre Darstellung. Datenabfragen, Freigaben, Medien und Sprachen werden weiterverwendet; keine API-/Datenbank-/Rechteänderung. Website-Gegenproben bei 390/1280 px bestanden. Runtime `0abc625d` / Deployment `dpl_9tk3HBcVB4GRW8hqz2eXNpnRvrjT` am 22. Dezember um 13:46:08 UTC auf beiden .co-Einstiegen veröffentlicht. Vollständiger gehosteter Bau und gezielte Live-News-/Medien-/Gast-Auth-Prüfungen bestanden; Website390 und Native42 bleiben unverändert. Zehn lesende HTTP-Fälle bestanden. 19 erwartete Konsolenmeldungen durch bewusst blockierte Übersetzungs-POSTs separat dokumentiert; keine Übersetzungs-/KI-Abnahme. Keine native Installation oder physische Geräteabnahme. [App-Prüfbericht](test-reports/app-news-r8-2026-12-22.md).
