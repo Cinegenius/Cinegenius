@@ -8,11 +8,13 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
-## Texte für Drehorte, Filmfirmen und Startseitenlinks · 22. Dezember 2026 · lokal geprüft
+## Texte für Drehorte, Filmfirmen und Startseitenlinks · 22. Dezember 2026 · veröffentlicht
 
 Stand `a143f3c2` präzisiert die sichtbaren Titel und Beschreibungen von Locations und Firmen. Die Startseite benennt die Links zu Filmjobs, Firmen und Studios sowie Equipment und Requisiten. Ziele, Trefferzahlen, Filter, Eintragsaufruf, Anbieterprofile und allgemeines „Alle anzeigen“ bleiben erhalten. Kein Eingriff in Daten oder Rechte.
 
-19 Sprachkataloge, 22 Designprüfungen, 92 gezielte Fachfälle und vollständiger lokaler Produktionsbau bestanden. Im breiteren Lauf bestanden 95 von 248 Fällen. Alle 153 Fehler in drei älteren Testdateien und eine Codewarnung sind auf dem unveränderten Stand reproduziert. Sechs lokale HTTP-Prüfungen und neun Gastansichten aus mehreren Chromium-Läufen. Umbruch mit allen Katalogen geprüft. Vorläufe mit zu frühem Überschriftenvergleich, Ladehinweisen, Zeitüberschreitung und gedrosselten Bildabrufen sind dokumentiert. In drei Nachprüfungen der Texte und Navigation wurden externe Bilder durch Platzhalter ersetzt. Keine Veröffentlichung oder Geräteabnahme. Beleg unter `/srv/cinegenius/handoffs/20261222-directory-home-copy/receipt.safe.json`.
+19 Sprachkataloge, 22 Designprüfungen, 92 gezielte Fachfälle und vollständiger lokaler Produktionsbau bestanden. Im breiteren Lauf bestanden 95 von 248 Fällen. Alle 153 Fehler in drei älteren Testdateien und eine Codewarnung sind auf dem unveränderten Stand reproduziert. Sechs lokale HTTP-Prüfungen und neun Gastansichten aus mehreren Chromium-Läufen. Umbruch mit allen Katalogen geprüft. Vorläufe mit zu frühem Überschriftenvergleich, Ladehinweisen, Zeitüberschreitung und gedrosselten Bildabrufen sind dokumentiert. In drei Nachprüfungen der Texte und Navigation wurden externe Bilder durch Platzhalter ersetzt. Lokaler Beleg unter `/srv/cinegenius/handoffs/20261222-directory-home-copy/receipt.safe.json`.
+
+Webstand `9bfcd8b4` über `dpl_CJjVqmMcenHVfP6ypUw3CgFWg9si` veröffentlicht. Alle 19 Sprachkataloge, 22 Designprüfungen und 92 gezielte Tests bestanden. Im breiteren Lauf dieselben 153 Testfehler wie auf dem Ausgangsstand. Zwölf öffentliche Seitenabrufe auf Deutsch und Englisch über beide .co-Adressen und fünf Chromium-Gastprüfungen bei 320 und 1366 Pixeln bestanden. Beide Suchen und alle drei Startseitenlinks geprüft. Keine native Veröffentlichung oder physische Geräteprüfung. Interner Beleg unter `/srv/cinegenius/handoffs/20261222-directory-home-copy/production/receipt.safe.json`.
 
 ## Gewerke in der Crew-Karte und Liste · 21. Dezember 2026 · veröffentlicht
 

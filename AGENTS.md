@@ -8,6 +8,12 @@ Nächster Nachweis beim Mac-App-Chat: Ergebnis von vollständigem Beenden/Neuöf
 
 Prüfbelege: `/srv/cinegenius/handoffs/20261220-native43-start-block/receipt.safe.json`, `source-read.safe.json` und `auth-appearance-r2/receipt.safe.json`. Die nachfolgenden abgeschlossenen Veröffentlichungen und offenen früheren Aufträge bleiben unverändert.
 
+## Texte für Drehorte, Filmfirmen und Startseitenlinks · 22. Dezember 2026 · veröffentlicht
+
+Die Website nennt bei [Locations](https://www.cinegenius.co/locations) und [Firmen](https://www.cinegenius.co/companies) die konkreten Angebote und Suchmöglichkeiten. Auf der Startseite beschreiben drei Links ihre Ziele für Filmjobs, Firmen und Studios sowie Equipment und Requisiten. Keine Änderungen an Profilen, Filtern, Zielen oder Veröffentlichungsrechten.
+
+Webstand `9bfcd8b4` über `dpl_CJjVqmMcenHVfP6ypUw3CgFWg9si` veröffentlicht. Alle 19 Sprachkataloge, 22 Designprüfungen und 92 gezielte Tests bestanden. Im breiteren Lauf dieselben 153 Testfehler wie auf dem Ausgangsstand. Zwölf öffentliche Seitenabrufe auf Deutsch und Englisch über beide .co-Adressen und fünf Chromium-Gastprüfungen bei 320 und 1366 Pixeln bestanden. Beide Suchen und alle drei Startseitenlinks geprüft. Keine native Veröffentlichung oder physische Geräteprüfung. Interner Beleg unter `/srv/cinegenius/handoffs/20261222-directory-home-copy/production/receipt.safe.json`.
+
 ## Gewerke in der Crew-Karte und Liste · 21. Dezember 2026 · veröffentlicht
 
 Produktänderung `baaa5740`. Die Liste unter der Karte gruppiert die Treffer im sichtbaren Ausschnitt. Die reine Liste enthält zusätzlich Personen ohne Kartenposition. Jede Person erscheint einmal. Eine ausdrücklich gefilterte Tätigkeit hat bei der Gruppierung Vorrang vor dem Hauptgewerk. Die Zähler zeigen bei Bedarf den sichtbaren Anteil der Treffer. Die weltweite Mischung, die Auswahl der ersten 24 Profile, Kacheln und Kartenauswahl bleiben erhalten.
