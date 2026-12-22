@@ -124,11 +124,9 @@ const ANBIETER_CHIPS: [string, string][] = [
   ["props",     "Requisiten"],
 ];
 
-const TALENT_TYPE_IDS  = new Set(TALENT_CHIPS.map(([id]) => id));
-const ANBIETER_TYPE_IDS = new Set(ANBIETER_CHIPS.map(([id]) => id));
-
 function TypeChipPicker({
   mode,
+  onFindRole,
   selectedTypes,
   onTypesChange,
   positions,
@@ -137,7 +135,6 @@ function TypeChipPicker({
   onOccupationsChange,
   occupationForm = "standard",
 }: {
-  mode: "types" | "roles";
   selectedTypes: string[];
   onTypesChange: (types: string[]) => void;
   positions: string[];
@@ -145,7 +142,7 @@ function TypeChipPicker({
   occupationSelections?: PrimaryOccupation[];
   onOccupationsChange?: (value: PrimaryOccupation[]) => void;
   occupationForm?: OccupationForm;
-}) {
+} & ({ mode: "types"; onFindRole: () => void } | { mode: "roles"; onFindRole?: never })) {
   const taxonomyText = useTranslations("Taxonomy");
 
   const uiText = useTranslations();
@@ -193,11 +190,10 @@ function TypeChipPicker({
     if (nextTypes.join("|") !== selectedTypes.join("|")) onTypesChange(nextTypes);
   }
 
-  const [occupationLimitReached, setOccupationLimitReached] = useState(false);
+  const occupationLimitReached = profileOccupationCount({positions, crew: {occupations: occupationSelections}}) >= MAX_PROFILE_OCCUPATIONS;
   function togglePosition(job: string, deptId: string) {
     const selected = selectedCrewOccupations(positions, occupationSelections);
-    if (!selected.some(item => item.roleId === occupationId(deptId, job)) && profileOccupationCount({positions, crew: {occupations: occupationSelections}}) >= MAX_PROFILE_OCCUPATIONS) { setOccupationLimitReached(true); return; }
-    setOccupationLimitReached(false);
+    if (occupationLimitReached && !selected.some(item => item.roleId === occupationId(deptId, job))) return;
     applyOccupationEdit(toggleProfileOccupation(positions, occupationSelections, {departmentId: deptId, roleId: occupationId(deptId, job)}));
     setChosenDepartments(current => current.includes(deptId) ? current : [...current, deptId]);
   }
@@ -208,7 +204,7 @@ function TypeChipPicker({
       : [...selectedTypes, type]);
   }
 
-  const normalizedQuery = roleSearch.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("de");
+  const normalizedQuery = normalizeOccupation(roleSearch);
   const selectedOccupations = occupationSelections ?? selectedCrewOccupations(positions);
   const selectedRoleDepartments = [...new Set(selectedOccupations.map(option => option.departmentId))];
   const activeDepartmentIds = new Set([...chosenDepartments, ...selectedRoleDepartments]);
@@ -218,22 +214,47 @@ function TypeChipPicker({
     return option ? getDepartmentRoleLabel(option.departmentId, option.label, locale, animals, taxonomyText, occupationForm) : position;
   }
   const visibleDepartments = departments
-    .map((dept) => ({
-      dept,
-      roles: dept.roles.filter((role) =>
-        !normalizedQuery || [getDeptLabel(dept, locale, animals, taxonomyText), dept.label, ...Object.values(dept.labels)].some((label) => normalizeOccupation(label).includes(normalizeOccupation(normalizedQuery)))
-        || getDepartmentRoleSearchTerms(dept, role, getDepartmentRoleLabel(dept.id, role, locale, animals, taxonomyText, occupationForm), localizedRoleForms.get(`${dept.id}:${role}`)).some((term) => normalizeOccupation(term).includes(normalizeOccupation(normalizedQuery)))
-        || (dept.id === "grip" && gripSearchTerms(role).some((term) => normalizeOccupation(term).includes(normalizeOccupation(normalizedQuery)))),
-      ),
-    }))
-    .filter(({ dept, roles }) => normalizedQuery ? roles.length > 0 : activeDepartmentIds.has(dept.id));
+    .filter((dept) => normalizedQuery || activeDepartmentIds.has(dept.id))
+    .map((dept) => {
+      if (!normalizedQuery) return { dept, roles: dept.roles };
+      const labels = [getDeptLabel(dept, locale, animals, taxonomyText), dept.label, ...Object.values(dept.labels)].map(normalizeOccupation);
+      if (labels.some(label => label.includes(normalizedQuery))) return { dept, roles: dept.roles };
+      // Accept a department before or after a job and common spacing variants without changing saved titles.
+      const queries = [normalizedQuery];
+      for (const label of labels) {
+        if (normalizedQuery.startsWith(label + " ")) queries.push(normalizedQuery.slice(label.length + 1));
+        if (normalizedQuery.endsWith(" " + label)) queries.push(normalizedQuery.slice(0, -label.length - 1));
+      }
+      const compactQueries = queries.map(query => query.replaceAll(" ", ""));
+      const roles = dept.roles.filter(role => {
+        const display = getDepartmentRoleLabel(dept.id, role, locale, animals, taxonomyText, occupationForm);
+        const terms = getDepartmentRoleSearchTerms(dept, role, display, localizedRoleForms.get(`${dept.id}:${role}`));
+        if (dept.id === "grip") terms.push(...gripSearchTerms(role));
+        return terms.some(term => {
+          const compactTerm = normalizeOccupation(term).replaceAll(" ", "");
+          return compactQueries.some(query => compactTerm.includes(query));
+        });
+      });
+      return { dept, roles };
+    })
+    .filter(({ roles }) => roles.length > 0);
 
   if (mode === "types") {
     return (
-      <div className="space-y-6">
+      <div className="mt-4 space-y-6">
+        <div className="space-y-2 border-b border-border pb-5">
+          <p className="text-sm font-semibold text-text-primary">{uiText("Ui.text_2799d3de20eb93")}</p>
+          {positions.length > 0 && (
+            <p className="break-words text-sm leading-6 text-text-secondary">{positions.map(positionLabel).join(" · ")}</p>
+          )}
+          <button type="button" data-no-draft onClick={onFindRole}
+            className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border border-gold/40 bg-gold/10 px-4 py-2 text-start text-sm font-semibold text-gold hover:bg-gold/15">
+            <Search size={16} aria-hidden="true" className="shrink-0" />
+            {uiText("Ui.text_b4f0607a19859b")}
+          </button>
+        </div>
         <div>
-          <p className="mb-2.5 text-xs font-semibold text-text-primary">{uiText("Ui.text_eab9be960c0a8d")}</p>
-          <p className="mb-3 text-xs leading-5 text-text-muted">{uiText("Ui.text_f023829e6f0b53")}</p>
+          <p className="mb-3 text-sm font-semibold text-text-primary">{uiText("Ui.text_eab9be960c0a8d")}</p>
           <div className="flex flex-wrap gap-2">
             {[...TALENT_CHIPS, ...ANBIETER_CHIPS].map(([id, label]) => {
               const active = selectedTypes.includes(id);
@@ -246,9 +267,6 @@ function TypeChipPicker({
             })}
           </div>
         </div>
-        {(selectedTypes.some((type) => !TALENT_TYPE_IDS.has(type) && !ANBIETER_TYPE_IDS.has(type)) || positions.length > 0) && (
-          <p className="rounded-lg border border-border bg-bg-primary/50 p-3 text-sm text-text-secondary">{uiText.rich("Ui.text_82162b4552dab6", { value1: () => (positions.length), value2: () => (positions.length === 1 ? uiText("Ui.text_0038a9cf86613c") : uiText("Ui.text_74fa1b2d740dc4")) })}</p>
-        )}
       </div>
     );
   }
@@ -256,14 +274,13 @@ function TypeChipPicker({
   return (
     <div className="space-y-5">
       <p className="text-sm leading-6 text-text-secondary">{uiText("occupation.focusExplanation")}</p>
-      {occupationLimitReached && <p role="status" className="text-sm text-gold">{uiText("occupation.limit")}</p>}
       {positions.length > 0 && (
         <div>
           <p className="mb-2 text-xs font-semibold text-text-primary">{uiText("Ui.text_c8e0c70f21214e")}</p>
           <div className="flex flex-wrap gap-2">
             {positions.map((position) => (
-              <span key={position} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 text-sm text-gold">
-                {positionLabel(position)}
+              <span key={position} className="inline-flex min-h-10 max-w-full items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 text-sm text-gold">
+                <span className="min-w-0 break-words">{positionLabel(position)}</span>
                 <button type="button" onClick={() => {
                   applyOccupationEdit(removeProfilePosition(positions, occupationSelections, position));
                 }} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-red-500/10" aria-label={uiText("Ui.text_f10fe7a27ce274", { value1: String(position) })}><X size={14} /></button>
@@ -272,13 +289,16 @@ function TypeChipPicker({
           </div>
         </div>
       )}
-      <label className="relative block">
+      {occupationLimitReached && <p id="profile-occupation-limit" role="status" className="text-sm text-gold">{uiText("occupation.limit")}</p>}
+      <label data-no-draft className="relative block">
         <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" />
-        <input type="search" value={roleSearch} onChange={(event) => setRoleSearch(event.target.value)}
+        <input id="profile-occupation-search" type="search" value={roleSearch}
+          aria-describedby={occupationLimitReached ? "profile-occupation-limit" : undefined}
+          onChange={(event) => { setRoleSearch(event.target.value); setExpandedDepartments({}); }}
           placeholder={uiText("Ui.text_fea778811305f9")} aria-label={uiText("Ui.text_b4f0607a19859b")}
           className="w-full rounded-xl border border-border bg-bg-primary py-3 pl-10 pr-4 text-base text-text-primary placeholder:text-text-muted focus:border-gold focus:outline-none" />
       </label>
-      <label className="block">
+      <label data-no-draft className="block">
         <span className="mb-1.5 block text-xs font-semibold text-text-secondary">{uiText("Ui.text_00ecd863c9281f")}</span>
         <select value="" onChange={(event) => {
           const id = event.target.value;
@@ -296,10 +316,10 @@ function TypeChipPicker({
         {visibleDepartments.map(({ dept, roles }) => {
           const colors = deptColors(dept.color);
           const selectedCount = selectedOccupations.filter(option => option.departmentId === dept.id).length;
-          const expanded = normalizedQuery ? expandedDepartments[dept.id] !== false : Boolean(expandedDepartments[dept.id] || selectedCount > 0);
+          const expanded = expandedDepartments[dept.id] ?? (Boolean(normalizedQuery) || selectedCount > 0);
           return (
             <section key={dept.id} className="overflow-hidden rounded-xl border border-border bg-bg-primary/50">
-              <button type="button" aria-expanded={expanded} onClick={() => setExpandedDepartments((current) => ({ ...current, [dept.id]: !expanded }))}
+              <button type="button" data-no-draft aria-expanded={expanded} onClick={() => setExpandedDepartments((current) => ({ ...current, [dept.id]: !expanded }))}
                 className="flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-bg-elevated/60">
                 <span className="min-w-0"><span className={`text-xs font-semibold uppercase tracking-wider ${colors.text}`}>{dept.emoji} {getDeptLabel(dept, locale, animals, taxonomyText)}</span><span className="ml-2 text-xs text-text-muted">{roles.length} {roles.length === 1 ? uiText("AdminReview.fields.role") : uiText("setup.occupations")}</span></span>
                 <span className="flex shrink-0 items-center gap-2">{selectedCount > 0 && <span className={`rounded-full border px-2 py-1 text-[10px] ${colors.bg} ${colors.border} ${colors.text}`}>{uiText.rich("Ui.text_2936558f2682cd", { value1: () => (selectedCount) })}</span>}<ChevronDown size={15} className={`text-text-muted transition-transform ${expanded ? "rotate-180" : ""}`} /></span>
@@ -309,8 +329,9 @@ function TypeChipPicker({
                 {roles.map((role) => {
                   const active = selectedOccupations.some(option => option.roleId === occupationId(dept.id, role));
                   const explanation = GRIP_OCCUPATIONS.find((occupation) => occupation.label === role)?.description;
-                  return <button key={role} type="button" aria-pressed={active} title={explanation} onClick={() => togglePosition(role, dept.id)}
-                    className={`min-h-10 rounded-full border px-3 py-2 text-xs font-medium transition-colors ${active ? `${colors.bg} ${colors.border} ${colors.text}` : "border-border text-text-muted hover:border-border-light hover:text-text-secondary"}`}>{getDepartmentRoleLabel(dept.id, role, locale, animals, taxonomyText, occupationForm)}</button>;
+                  return <button key={role} type="button" aria-pressed={active} disabled={occupationLimitReached && !active}
+                    title={occupationLimitReached && !active ? uiText("occupation.limit") : explanation} onClick={() => togglePosition(role, dept.id)}
+                    className={`min-h-10 rounded-full border px-3 py-2 text-xs font-medium transition-colors disabled:cursor-not-allowed ${active ? `${colors.bg} ${colors.border} ${colors.text}` : "border-border text-text-muted enabled:hover:border-border-light enabled:hover:text-text-secondary"}`}>{getDepartmentRoleLabel(dept.id, role, locale, animals, taxonomyText, occupationForm)}</button>;
                 })}
               </div>}
             </section>
@@ -982,9 +1003,11 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     if (focusError) validationErrors.activity = uiText(`occupation.${focusError}`);
     setFieldErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
-      const destination = profileEditorStepForErrors(Object.keys(validationErrors) as ("activity" | "name" | "city")[]);
+      const destination = profileEditorStepForErrors(Object.keys(validationErrors) as ("activity" | "name" | "city")[], Boolean(focusError));
       setEditorStep(profileEditorResumeStep(profileExists, destination));
-      focusEditorField(validationErrors.activity ? "activity" : validationErrors.name ? "name" : "city");
+      if (focusError === "mainRequired") focusEditorField("primary");
+      else if (focusError === "invalidAdditional") focusEditorField("additional");
+      else focusEditorField(validationErrors.activity ? "activity" : validationErrors.name ? "name" : "city");
       return;
     }
     draftPausedRef.current = true;
@@ -1094,9 +1117,9 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
             city: serverFieldErrors.location,
             activity: serverFieldErrors.activity,
           });
-          const destination = profileEditorStepForErrors(Object.keys(serverFieldErrors).flatMap((key) => key === "display_name" ? ["name" as const] : key === "location" ? ["city" as const] : key === "activity" ? ["activity" as const] : []));
+          const destination = profileEditorStepForErrors(Object.keys(serverFieldErrors).flatMap((key) => key === "display_name" ? ["name" as const] : key === "location" ? ["city" as const] : key === "activity" ? ["activity" as const] : []), positions.length > 0);
           setEditorStep(profileEditorResumeStep(profileExists, destination));
-          focusEditorField(destination === 1 ? "activity" : serverFieldErrors.display_name ? "name" : "city");
+          focusEditorField(serverFieldErrors.activity ? "activity" : serverFieldErrors.display_name ? "name" : "city");
         }
         const msg = baseResult.error ?? `HTTP ${res.status}`;
         addToast(uiText("Ui.text_630b2e84aede8c", { value1: String(msg) }), "error");
@@ -1245,8 +1268,11 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
   const completionMissing = completion.missing.slice(0, 3).map((key) => completionHints[key] ?? key);
   const displayAvatarName = form.name || clerkEmail.split("@")[0] || "?";
 
-  function markEditorChanged() {
+  function trackEditorChange(event: { target: EventTarget }) {
+    if (event.target instanceof Element && !event.target.closest("[data-no-draft]")) markEditorChanged();
+  }
 
+  function markEditorChanged() {
     setEditorRevision((revision) => revision + 1);
   }
 
@@ -1378,19 +1404,32 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     return () => { cancelled = true; controller.abort(); };
   }, [profileLoading, profileLoadError, profileExists, profileUpdatedAt, restoreEditorDraft, isCurrentEditor, accountId]); // profile is loaded once; the private editor draft is then applied over it
 
-  function focusEditorField(field: "activity" | "name" | "city") {
+  type EditorFocus = "activity" | "profession" | "primary" | "additional" | "name" | "city";
+  function focusEditorField(field: EditorFocus) {
     window.setTimeout(() => {
-      const target = field === "activity" ? activityPickerRef.current : field === "name" ? nameInputRef.current : document.getElementById("profile-city");
+      const target = {
+        activity: activityPickerRef.current,
+        profession: document.getElementById("profile-occupation-search"),
+        primary: document.getElementById("primary-occupation"),
+        additional: document.getElementById("primary-occupation-additional"),
+        name: nameInputRef.current,
+        city: document.getElementById("profile-city"),
+      }[field] ?? activityPickerRef.current;
+      target?.focus({ preventScroll: true });
       target?.scrollIntoView({ behavior: "smooth", block: "center" });
-      target?.focus();
     }, 80);
   }
 
-  function goToEditorStep(step: ProfileEditorStep, focus?: "activity" | "name" | "city") {
+  function goToEditorStep(step: ProfileEditorStep, focus?: EditorFocus) {
     if (step > 0) { draftPausedRef.current = false; profileDraft.resume(); }
     setEditorStep(profileEditorResumeStep(profileExists, step));
     if (focus) focusEditorField(focus);
     else window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goToEditorError(field: string) {
+    const target = field === "activity" ? "activity" : field === "name" ? "name" : "city";
+    goToEditorStep(profileEditorStepForErrors([target], positions.length > 0), target);
   }
 
   function validateEditorStep(step: ProfileEditorStep) {
@@ -1420,7 +1459,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
   const profileEditorSections = [
     { step: 3 as ProfileEditorStep, title: uiText("Ui.text_69545035d1a655"), summary: [form.name, form.city, form.country].filter(Boolean).join(" · ") || uiText("Ui.text_07bf85dcf0efa5") },
     { step: 1 as ProfileEditorStep, title: uiText("creators.filterProfileType"), summary: currentProfileTypes.map((type) => PROFILE_TYPE_LABELS[type as ProfileType] ?? type).join(", ") || uiText("Ui.text_d390a2e6c24904") },
-    { step: 2 as ProfileEditorStep, title: uiText("setup.occupations"), summary: positions.slice(0, 3).join(", ") || uiText("Ui.text_2799d3de20eb93") },
+    { step: 2 as ProfileEditorStep, title: uiText("Ui.text_2799d3de20eb93"), summary: positions.join(", ") || uiText("Ui.text_b4f0607a19859b") },
     { step: 4 as ProfileEditorStep, title: uiText("Ui.text_6ab49b7e8b018e"), summary: uiText("Ui.text_23365f0ff644c2", { value1: String(profileImages.length + (avatarUrl ? 1 : 0)), value2: String(form.bio.trim() ? uiText("Ui.text_55dbf55b89328c") : uiText("Ui.text_82301961452f5b")) }) },
     { step: 5 as ProfileEditorStep, title: uiText("Ui.text_66fb159b3a4da4"), summary: uiText("Ui.text_da1228a8159999") },
   ];
@@ -1495,9 +1534,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
 
             {/* ── PROFIL ── */}
             {activeTab === "profile" && !profileLoading && (
-              <div className="space-y-6" onChangeCapture={markEditorChanged} onClickCapture={(event) => {
-                if (!(event.target as HTMLElement).closest("[data-no-draft]")) markEditorChanged();
-              }}>
+              <div className="space-y-6" onChangeCapture={trackEditorChange} onClickCapture={trackEditorChange}>
 
                 {profileLoadError && (
                   <div role="alert" className="flex items-start gap-3 rounded-xl border border-error/30 bg-error/10 p-4 text-sm text-text-primary">
@@ -1561,10 +1598,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                   <div role="alert" className="rounded-lg border border-error/30 bg-error/10 p-4">
                     <p className="mb-2 text-sm font-semibold text-error">{uiText("Ui.text_631c98f7bc044e")}</p>
                     <ul className="space-y-1 text-sm text-text-primary">{Object.entries(visibleFieldErrors).map(([field, message]) => (
-                      <li key={field}><button type="button" className="min-h-8 text-left underline underline-offset-2" onClick={() => {
-                        const target = field === "activity" ? 1 : 3;
-                        goToEditorStep(target, field === "activity" ? "activity" : field === "name" ? "name" : "city");
-                      }}>{message}</button></li>
+                      <li key={field}><button type="button" className="min-h-8 text-left underline underline-offset-2" data-no-draft onClick={() => goToEditorError(field)}>{message}</button></li>
                     ))}</ul>
                   </div>
                 )}
@@ -1599,8 +1633,9 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                 {editorStep === 1 && !draftLoading && !draftLoadError && (
                   <div ref={activityPickerRef} tabIndex={-1} className="scroll-mt-28 rounded-xl border border-border bg-bg-secondary p-4 sm:p-6 outline-none focus-visible:ring-2 focus-visible:ring-gold">
                     <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">{uiText.rich("Ui.text_fa2917535712c2", { part1: chunks => (<span className="text-gold">{chunks}</span>) })}</p>
-                    <p className="mb-4 text-sm text-text-muted">{uiText("Ui.text_3796aa867f444c")}</p>
-                    <TypeChipPicker mode="types" selectedTypes={currentProfileTypes} onTypesChange={(next) => {
+                    <TypeChipPicker mode="types" onFindRole={() => goToEditorStep(2, "profession")}
+                      occupationForm={occupationForm} occupationSelections={occupationSelections}
+                      selectedTypes={currentProfileTypes} onTypesChange={(next) => {
                       setCurrentProfileTypes(next);
                       if (next.length > 0 || positions.length > 0) setFieldErrors((previous) => ({ ...previous, activity: undefined }));
                     }} positions={positions} onPositionsChange={setPositions} />
@@ -1619,7 +1654,16 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                       setPrimaryOccupation(current => occupationReference(primaryOccupationForPositions(current, next)));
                       if (next.length > 0 || currentProfileTypes.length > 0) setFieldErrors((previous) => ({ ...previous, activity: undefined }));
                     }} />
-                    <PrimaryOccupationPicker occupationForm={occupationForm} showExplanation={false} positions={positions} selections={occupationSelections} additionalValue={additionalOccupation} onAdditionalChange={setAdditionalOccupation} value={primaryOccupation} onChange={value => { setPrimaryOccupation(value); if (value) setOccupationSelections(current => selectedCrewOccupations(positions, [...current, value])); }} />
+                    <PrimaryOccupationPicker occupationForm={occupationForm} showExplanation={false} positions={positions} selections={occupationSelections} additionalValue={additionalOccupation} onAdditionalChange={value => {
+                      setAdditionalOccupation(value);
+                      setFieldErrors(previous => ({ ...previous, activity: undefined }));
+                    }} value={primaryOccupation} onChange={value => {
+                      setPrimaryOccupation(value);
+                      if (value) {
+                        setOccupationSelections(current => selectedCrewOccupations(positions, [...current, value]));
+                        setFieldErrors(previous => ({ ...previous, activity: undefined }));
+                      }
+                    }} />
                     {fieldErrors.activity && <p role="alert" className="mt-3 rounded-lg border border-error/30 bg-error/10 p-3 text-sm text-error">{fieldErrors.activity}</p>}
                   </div>
                 )}
@@ -2633,10 +2677,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                     <div><h2 className="font-semibold text-text-primary">{uiText("Ui.text_ee338d4efbad49")}</h2><p className="mt-1 text-sm text-text-muted">{uiText("Ui.text_c5e8ec1a211bb7")}</p></div>
                     {Object.keys(visibleFieldErrors).length > 0 && <div role="alert" className="rounded-lg border border-error/30 bg-error/10 p-4">
                       <p className="mb-2 text-sm font-semibold text-error">{uiText("Ui.text_3fe31495a2c318")}</p>
-                      <ul className="space-y-1 text-sm text-text-primary">{Object.entries(visibleFieldErrors).map(([field, message]) => <li key={field}><button type="button" className="underline underline-offset-2" onClick={() => {
-                        const target = field === "activity" ? 1 : 3;
-                        goToEditorStep(target, field === "activity" ? "activity" : field === "name" ? "name" : "city");
-                      }}>{message}</button></li>)}</ul>
+                      <ul className="space-y-1 text-sm text-text-primary">{Object.entries(visibleFieldErrors).map(([field, message]) => <li key={field}><button type="button" className="underline underline-offset-2" data-no-draft onClick={() => goToEditorError(field)}>{message}</button></li>)}</ul>
                     </div>}
                     <dl className="grid gap-3 sm:grid-cols-2">
                       <div className="rounded-lg border border-border bg-bg-primary p-3"><dt className="text-xs text-text-muted">{uiText("Ui.text_62049891f11b03")}</dt><dd className="mt-1 break-words text-sm text-text-primary">{[...currentProfileTypes.map((type) => PROFILE_TYPE_LABELS[type as ProfileType] ?? type), ...positions].join(", ") || uiText("Ui.text_d58bd3ad5bd550")}</dd></div>

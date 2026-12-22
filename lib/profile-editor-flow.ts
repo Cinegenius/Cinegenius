@@ -54,8 +54,8 @@ export function profileEditorAvailabilityConfig(previous: Record<string, unknown
   };
 }
 
-export function profileEditorStepForErrors(fields: readonly ProfileEditorErrorField[]): ProfileEditorStep {
-  if (fields.includes("activity")) return 1;
+export function profileEditorStepForErrors(fields: readonly ProfileEditorErrorField[], occupationError = false): ProfileEditorStep {
+  if (fields.includes("activity")) return occupationError ? 2 : 1;
   if (fields.includes("name") || fields.includes("city")) return 3;
   return 6;
 }
