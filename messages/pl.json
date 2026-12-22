@@ -1472,6 +1472,28 @@
     "providerContact": "Osoba odpowiedzialna jest powiązana z powyższym kontem dostawcy. Osobne dane kontaktowe pozostają prywatne."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Szukaj według tytułu, firmy lub numeru artykułu",
+      "listingSearch": "Szukaj według tytułu lub firmy",
+      "approveNext": "Zatwierdź i przejdź dalej",
+      "publishHint": "Po zatwierdzeniu zostanie opublikowany tylko ten wpis. Następnie otworzy się kolejny.",
+      "skip": "Pomiń",
+      "filterCompany": "Pokaż tylko firmę {company}",
+      "allCompanies": "Wszystkie firmy",
+      "openQueue": "Do listy",
+      "finished": "Brak wpisów oczekujących na sprawdzenie dla tego wyboru.",
+      "position": "{current} z {total}",
+      "saved": "Zapisano decyzję dotyczącą wpisu „{title}”.",
+      "details": "Sprawdź wpis",
+      "nextPhoto": "Następne zdjęcie",
+      "previousPhoto": "Poprzednie zdjęcie",
+      "photo": "Zdjęcie {current} z {total}",
+      "quantity": "Stan magazynowy",
+      "cancel": "Anuluj",
+      "send": "Zapisz decyzję",
+      "confirmation": "Wpis sprawdzony",
+      "loadingNext": "Wczytywanie kolejnego wpisu…"
+    },
     "open": "Wyświetl w pełni / Przejrzyj",
     "back": "Powrót do administracji",
     "reload": "Załaduj aktualną wersję",

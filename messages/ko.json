@@ -1472,6 +1472,28 @@
     "providerContact": "담당자는 위 제공자 계정과 연결되어 있습니다. 별도로 저장된 연락처 정보는 비공개로 유지됩니다."
   },
   "AdminReview": {
+    "quick": {
+      "search": "제목, 회사명 또는 상품 번호로 검색",
+      "listingSearch": "제목 또는 회사명으로 검색",
+      "approveNext": "승인하고 계속",
+      "publishHint": "승인하면 이 항목만 공개됩니다. 이어서 다음 항목이 열립니다.",
+      "skip": "건너뛰기",
+      "filterCompany": "{company}만 표시",
+      "allCompanies": "모든 회사",
+      "openQueue": "목록으로",
+      "finished": "선택한 조건에 검토 대기 중인 항목이 없습니다.",
+      "position": "전체 {total}건 중 {current}번째",
+      "saved": "‘{title}’에 대한 검토 결과를 저장했습니다.",
+      "details": "항목 검토",
+      "nextPhoto": "다음 사진",
+      "previousPhoto": "이전 사진",
+      "photo": "사진 {total}장 중 {current}번째",
+      "quantity": "재고",
+      "cancel": "취소",
+      "send": "검토 결과 저장",
+      "confirmation": "항목 검토 완료",
+      "loadingNext": "다음 항목을 불러오는 중…"
+    },
     "open": "전체 보기 / 검토",
     "back": "관리로 돌아가기",
     "reload": "현재 버전 불러오기",

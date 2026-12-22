@@ -1472,6 +1472,28 @@
     "providerContact": "責任者は上記のプロバイダーアカウントに紐付けられています。別途保存された連絡先情報は非公開のままです。"
   },
   "AdminReview": {
+    "quick": {
+      "search": "タイトル、企業名、商品番号で検索",
+      "listingSearch": "タイトルまたは企業名で検索",
+      "approveNext": "承認して次へ",
+      "publishHint": "承認するとこの記録だけが公開されます。その後、次の記録が開きます。",
+      "skip": "スキップ",
+      "filterCompany": "{company}のみ表示",
+      "allCompanies": "すべての企業",
+      "openQueue": "一覧へ",
+      "finished": "この条件で審査待ちの記録はありません。",
+      "position": "全{total}件中{current}件目",
+      "saved": "「{title}」の審査結果を保存しました。",
+      "details": "記録を確認",
+      "nextPhoto": "次の写真",
+      "previousPhoto": "前の写真",
+      "photo": "写真 全{total}枚中{current}枚目",
+      "quantity": "在庫数",
+      "cancel": "キャンセル",
+      "send": "審査結果を保存",
+      "confirmation": "記録を確認済み",
+      "loadingNext": "次の記録を読み込んでいます…"
+    },
     "open": "完全表示 / レビュー",
     "back": "管理画面に戻る",
     "reload": "最新版を読み込む",

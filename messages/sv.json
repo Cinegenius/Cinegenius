@@ -1450,6 +1450,28 @@
     "providerContact": "Den ansvariga personen är kopplad till leverantörskontot ovan. Separat sparade kontaktpersonsuppgifter förblir privata."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Sök efter titel, företag eller artikelnummer",
+      "listingSearch": "Sök efter titel eller företag",
+      "approveNext": "Godkänn och gå vidare",
+      "publishHint": "När du godkänner publiceras bara den här posten. Sedan öppnas nästa.",
+      "skip": "Hoppa över",
+      "filterCompany": "Visa bara {company}",
+      "allCompanies": "Alla företag",
+      "openQueue": "Till listan",
+      "finished": "Inga poster väntar på granskning i det här urvalet.",
+      "position": "{current} av {total}",
+      "saved": "Beslutet för ”{title}” har sparats.",
+      "details": "Granska post",
+      "nextPhoto": "Nästa foto",
+      "previousPhoto": "Föregående foto",
+      "photo": "Foto {current} av {total}",
+      "quantity": "Lagersaldo",
+      "cancel": "Avbryt",
+      "send": "Spara beslut",
+      "confirmation": "Posten har granskats",
+      "loadingNext": "Läser in nästa post…"
+    },
     "open": "Visa allt och granska",
     "back": "Tillbaka till administrationen",
     "reload": "Läs in aktuell version",

@@ -1450,6 +1450,28 @@
     "providerContact": "Odpovědná osoba je propojena s výše uvedeným účtem poskytovatele. Samostatně uložené údaje kontaktní osoby zůstávají soukromé."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Hledat podle názvu, firmy nebo kódu položky",
+      "listingSearch": "Hledat podle názvu nebo firmy",
+      "approveNext": "Schválit a pokračovat",
+      "publishHint": "Schválením se zveřejní pouze tento záznam. Poté se otevře další.",
+      "skip": "Přeskočit",
+      "filterCompany": "Zobrazit pouze firmu {company}",
+      "allCompanies": "Všechny firmy",
+      "openQueue": "Na seznam",
+      "finished": "Pro tento výběr nečekají na kontrolu žádné záznamy.",
+      "position": "{current} z {total}",
+      "saved": "Rozhodnutí pro „{title}“ bylo uloženo.",
+      "details": "Zkontrolovat záznam",
+      "nextPhoto": "Další fotografie",
+      "previousPhoto": "Předchozí fotografie",
+      "photo": "Fotografie {current} z {total}",
+      "quantity": "Stav zásob",
+      "cancel": "Zrušit",
+      "send": "Uložit rozhodnutí",
+      "confirmation": "Záznam zkontrolován",
+      "loadingNext": "Načítá se další záznam…"
+    },
     "open": "Zobrazit vše / Zkontrolovat",
     "back": "Zpět do správy",
     "reload": "Načíst aktuální verzi",

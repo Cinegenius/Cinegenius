@@ -1472,6 +1472,28 @@
     "providerContact": "La personne responsable est liée au compte fournisseur ci-dessus. Les coordonnées de contact enregistrées séparément restent privées."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Rechercher par titre, entreprise ou référence article",
+      "listingSearch": "Rechercher par titre ou entreprise",
+      "approveNext": "Approuver et continuer",
+      "publishHint": "L’approbation publie uniquement cette fiche. La suivante s’ouvre ensuite.",
+      "skip": "Passer",
+      "filterCompany": "Afficher uniquement {company}",
+      "allCompanies": "Toutes les entreprises",
+      "openQueue": "Voir la liste",
+      "finished": "Aucune fiche en attente pour cette sélection.",
+      "position": "{current} sur {total}",
+      "saved": "Décision enregistrée pour « {title} ».",
+      "details": "Examiner la fiche",
+      "nextPhoto": "Photo suivante",
+      "previousPhoto": "Photo précédente",
+      "photo": "Photo {current} sur {total}",
+      "quantity": "Stock",
+      "cancel": "Annuler",
+      "send": "Enregistrer la décision",
+      "confirmation": "Fiche examinée",
+      "loadingNext": "Chargement de la fiche suivante…"
+    },
     "open": "Voir en détail / Examiner",
     "back": "Retour à l’administration",
     "reload": "Charger la version actuelle",

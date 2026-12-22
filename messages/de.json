@@ -1450,6 +1450,28 @@
     "providerContact": "Die verantwortliche Person ist dem oben verknüpften Anbieterkonto zugeordnet. Separat gespeicherte Ansprechpersonendaten bleiben privat."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Titel, Firma oder Artikelnummer suchen",
+      "listingSearch": "Titel oder Firma suchen",
+      "approveNext": "Freigeben & weiter",
+      "publishHint": "Die Freigabe veröffentlicht nur diesen Eintrag. Danach öffnet sich der nächste.",
+      "skip": "Überspringen",
+      "filterCompany": "Nur {company} anzeigen",
+      "allCompanies": "Alle Firmen",
+      "openQueue": "Zur Liste",
+      "finished": "Keine offenen Einträge für diese Auswahl.",
+      "position": "{current} von {total}",
+      "saved": "Entscheidung für „{title}“ gespeichert.",
+      "details": "Eintrag prüfen",
+      "nextPhoto": "Nächstes Foto",
+      "previousPhoto": "Vorheriges Foto",
+      "photo": "Foto {current} von {total}",
+      "quantity": "Bestand",
+      "cancel": "Abbrechen",
+      "send": "Entscheidung speichern",
+      "confirmation": "Eintrag geprüft",
+      "loadingNext": "Nächster Eintrag wird geladen…"
+    },
     "open": "Vollständig ansehen / Prüfen",
     "back": "Zurück zur Verwaltung",
     "reload": "Aktuellen Stand laden",

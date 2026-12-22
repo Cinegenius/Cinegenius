@@ -1450,6 +1450,28 @@
     "providerContact": "A felelős személy a fent hivatkozott ajánlattevői fiókhoz tartozik. A külön mentett kapcsolattartói adatok privátak maradnak."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Keresés cím, cég vagy cikkszám alapján",
+      "listingSearch": "Keresés cím vagy cég alapján",
+      "approveNext": "Jóváhagyás és továbblépés",
+      "publishHint": "A jóváhagyással csak ez a bejegyzés válik nyilvánossá. Ezután megnyílik a következő.",
+      "skip": "Kihagyás",
+      "filterCompany": "Csak a(z) {company} bejegyzései",
+      "allCompanies": "Összes cég",
+      "openQueue": "A listához",
+      "finished": "Nincs ellenőrzésre váró bejegyzés a kiválasztott körben.",
+      "position": "{current} / {total}",
+      "saved": "A(z) „{title}” bejegyzéshez tartozó döntés mentve.",
+      "details": "Bejegyzés ellenőrzése",
+      "nextPhoto": "Következő fénykép",
+      "previousPhoto": "Előző fénykép",
+      "photo": "{current}. fénykép a(z) {total} közül",
+      "quantity": "Készlet",
+      "cancel": "Mégse",
+      "send": "Döntés mentése",
+      "confirmation": "Bejegyzés ellenőrizve",
+      "loadingNext": "Következő bejegyzés betöltése…"
+    },
     "open": "Teljes nézet / Ellenőrzés",
     "back": "Vissza az adminisztrációhoz",
     "reload": "Aktuális verzió betöltése",

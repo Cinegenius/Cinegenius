@@ -1472,6 +1472,28 @@
     "providerContact": "负责人已关联上述供应商账户。单独保存的联系人信息保持私密。"
   },
   "AdminReview": {
+    "quick": {
+      "search": "按标题、公司或商品编号搜索",
+      "listingSearch": "按标题或公司搜索",
+      "approveNext": "批准并继续",
+      "publishHint": "批准后仅发布此条记录。随后将打开下一条记录。",
+      "skip": "跳过",
+      "filterCompany": "仅显示{company}",
+      "allCompanies": "所有公司",
+      "openQueue": "前往列表",
+      "finished": "当前筛选条件下没有待审核的记录。",
+      "position": "第 {current} 条，共 {total} 条",
+      "saved": "已保存对“{title}”的审核决定。",
+      "details": "审核记录",
+      "nextPhoto": "下一张照片",
+      "previousPhoto": "上一张照片",
+      "photo": "第 {current} 张照片，共 {total} 张",
+      "quantity": "库存",
+      "cancel": "取消",
+      "send": "保存审核决定",
+      "confirmation": "已审核此条记录",
+      "loadingNext": "正在加载下一条记录…"
+    },
     "open": "查看完整 / 审核",
     "back": "返回管理",
     "reload": "加载当前版本",

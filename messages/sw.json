@@ -1472,6 +1472,28 @@
     "providerContact": "Mtu anayehusika ameunganishwa na akaunti ya mtoa huduma hapo juu. Maelezo ya mtu wa mawasiliano yaliyohifadhiwa kando yanabaki kuwa faragha."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Tafuta kwa kichwa, kampuni au rejeleo la kipengee",
+      "listingSearch": "Tafuta kwa kichwa au kampuni",
+      "approveNext": "Idhinisha na uendelee",
+      "publishHint": "Ukiidhinisha, rekodi hii pekee itachapishwa. Kisha rekodi inayofuata itafunguka.",
+      "skip": "Ruka",
+      "filterCompany": "Onyesha {company} pekee",
+      "allCompanies": "Kampuni zote",
+      "openQueue": "Nenda kwenye orodha",
+      "finished": "Hakuna rekodi zinazosubiri ukaguzi kwa chaguo hili.",
+      "position": "{current} kati ya {total}",
+      "saved": "Uamuzi kuhusu “{title}” umehifadhiwa.",
+      "details": "Kagua rekodi",
+      "nextPhoto": "Picha inayofuata",
+      "previousPhoto": "Picha iliyotangulia",
+      "photo": "Picha ya {current} kati ya {total}",
+      "quantity": "Kiasi kilichopo",
+      "cancel": "Ghairi",
+      "send": "Hifadhi uamuzi",
+      "confirmation": "Rekodi imekaguliwa",
+      "loadingNext": "Inapakia rekodi inayofuata…"
+    },
     "open": "Tazama kikamilifu / Pitia",
     "back": "Rudi kwenye usimamizi",
     "reload": "Pakia toleo la sasa",

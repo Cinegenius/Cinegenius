@@ -1450,6 +1450,28 @@
     "providerContact": "De verantwoordelijke persoon is gekoppeld aan het hierboven verbonden aanbiedersaccount. Afzonderlijk opgeslagen contactpersoonsgegevens blijven privé."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Zoeken op titel, bedrijf of artikelnummer",
+      "listingSearch": "Zoeken op titel of bedrijf",
+      "approveNext": "Goedkeuren en doorgaan",
+      "publishHint": "Bij goedkeuring wordt alleen deze vermelding gepubliceerd. Daarna opent de volgende.",
+      "skip": "Overslaan",
+      "filterCompany": "Alleen {company} tonen",
+      "allCompanies": "Alle bedrijven",
+      "openQueue": "Naar de lijst",
+      "finished": "Er staan geen vermeldingen meer open voor deze selectie.",
+      "position": "{current} van {total}",
+      "saved": "Beslissing voor ‘{title}’ opgeslagen.",
+      "details": "Vermelding controleren",
+      "nextPhoto": "Volgende foto",
+      "previousPhoto": "Vorige foto",
+      "photo": "Foto {current} van {total}",
+      "quantity": "Voorraad",
+      "cancel": "Annuleren",
+      "send": "Beslissing opslaan",
+      "confirmation": "Vermelding gecontroleerd",
+      "loadingNext": "Volgende vermelding wordt geladen…"
+    },
     "open": "Volledig bekijken / controleren",
     "back": "Terug naar beheer",
     "reload": "Actuele versie laden",

@@ -45,14 +45,40 @@ export async function loadReviewSource(rawKind: string, id: string, countryRevie
   if (!record) throw new ReviewError("notFound", 404);
   return { admin, kind, id: String(record[source.key]), record, images: reviewImages(kind, record), countryReview, countryRequest, canDecide };
 }
+export function reviewProviderId(kind: AdminReview["kind"], record: ReviewRecord, providerCompany: ReviewRecord | null) {
+  const companyId = text(record.company_id);
+  return providerCompany ? text(providerCompany.owner_user_id)
+    : companyId ? null : text(kind === "profile" ? record.user_id : kind === "company" ? record.owner_user_id : kind === "project" ? record.created_by : kind === "community_post" ? record.author_id : record.user_id);
+}
 export async function loadAdminReview(rawKind: string, rawId: string, countryReview = false) {
   const { admin, kind, id, record, images, countryRequest, canDecide } = await loadReviewSource(rawKind, rawId, countryReview);
   const serviceRoute=kind==='listing'?(await servicePublicRoutes([id]))[0]:undefined;
   const companyId = text(record.company_id);
   const providerCompany = companyId ? await recordFrom("companies", "id", companyId) : kind === "company" ? record : null;
-  const userId = providerCompany ? text(providerCompany.owner_user_id)
-    : companyId ? null : text(kind === "profile" ? record.user_id : kind === "company" ? record.owner_user_id : kind === "project" ? record.created_by : kind === "community_post" ? record.author_id : record.user_id);
+  const userId = reviewProviderId(kind, record, providerCompany);
   const providerProfile = userId ? await recordFrom("profiles", "user_id", userId) : null;
+  const offer = kind === "listing" || kind === "company_equipment";
+  const history = offer ? await db.from("offer_moderation_events").select("event,actor_user_id,to_status,content_revision,reason,created_at").eq("offer_kind", kind).eq("offer_id", id).order("created_at", { ascending: false }).limit(30) : { data: [] };
+  if ("error" in history && history.error) throw new ReviewError("loadError", 503);
+  const dto = presentAdminReview({
+    kind, id, rawId, record, images, providerCompany, providerProfile, serviceRoute, countryReview, countryRequest,
+    events: (history.data ?? []).map(row => ({ event: String(row.event), actor: row.actor_user_id as string | null, status: String(row.to_status), revision: Number(row.content_revision), reason: row.reason as string | null, at: String(row.created_at) })),
+  });
+  return { admin, kind, id, record, providerCompany, providerProfile, dto, images, countryReview, countryRequest, canDecide };
+}
+
+/** The detail and queue must use the same provider, approval checks, protected media and revision. */
+export function presentAdminReview({
+  kind, id, rawId = id, record, images, providerCompany, providerProfile, serviceRoute, countryReview = false, countryRequest = null, events = [],
+}: {
+  kind: AdminReview["kind"]; id: string; rawId?: string; record: ReviewRecord; images: string[];
+  providerCompany: ReviewRecord | null; providerProfile: ReviewRecord | null;
+  serviceRoute?: Awaited<ReturnType<typeof servicePublicRoutes>>[number];
+  countryReview?: boolean; countryRequest?: ReviewRecord | null;
+  events?: NonNullable<AdminReview["moderation"]>["events"];
+}) {
+  const companyId = text(record.company_id);
+  const userId = reviewProviderId(kind, record, providerCompany);
   const item = kind === "project_draft" ? reviewObject(record.draft_data) : record;
   const snapshot = responsiblePersonDraft(record.responsible_person);
   const storedResponsible = reviewObject(record.responsible_person);
@@ -93,8 +119,6 @@ export async function loadAdminReview(rawKind: string, rawId: string, countryRev
     if (!userId) blockingIssues.push("provider");
   }
   const offer = kind === "listing" || kind === "company_equipment";
-  const history = offer ? await db.from("offer_moderation_events").select("event,actor_user_id,to_status,content_revision,reason,created_at").eq("offer_kind", kind).eq("offer_id", id).order("created_at", { ascending: false }).limit(30) : { data: [] };
-  if ("error" in history && history.error) throw new ReviewError("loadError", 503);
   const revision = reviewRevision({ record, providerCompany, providerProfile, ...(serviceRoute?{serviceRoute}:{}), ...(countryReview?{countryRequest}:{}) });
   const base = countryReview ? `/api/managed-services/reviews/${kind}/${encodeURIComponent(rawId)}/media` : `/api/admin/reviews/${kind}/${encodeURIComponent(id)}/media`;
   const dto: AdminReview = {
@@ -108,9 +132,9 @@ export async function loadAdminReview(rawKind: string, rawId: string, countryRev
       companyHref: !countryReview && providerCompany ? reviewPath("company", String(providerCompany.id)) : null },
     technicalCreator: text(record.user_id) || text(record.created_by) || text(record.author_id) || text(record.owner_user_id),
     publicHref: kind === "company_equipment" && companySlug ? `/companies/${encodeURIComponent(companySlug)}/catalog/${encodeURIComponent(id)}` : publicHref,
-    ...(offer ? { moderation: { status: String(record.moderation_status || (published ? "legacy_review_required" : "draft")), reason: text(record.moderation_reason), submittedAt: text(record.submitted_at), reviewedAt: text(record.reviewed_at), contentRevision: Number(record.content_revision || 1), events: (history.data ?? []).map(row => ({ event: String(row.event), actor: row.actor_user_id as string | null, status: String(row.to_status), revision: Number(row.content_revision), reason: row.reason as string | null, at: String(row.created_at) })) } } : {}),
+    ...(offer ? { moderation: { status: String(record.moderation_status || (published ? "legacy_review_required" : "draft")), reason: text(record.moderation_reason), submittedAt: text(record.submitted_at), reviewedAt: text(record.reviewed_at), contentRevision: Number(record.content_revision || 1), events } } : {}),
     issues, blockingIssues, canPublish: (offer || kind === "company") && blockingIssues.length === 0,
     support: !countryReview && (kind === "listing" || kind === "company" || kind === "profile") ? { type: kind, id } : null,
   };
-  return { admin, kind, id, record, providerCompany, providerProfile, dto, images, countryReview, countryRequest, canDecide };
+  return dto;
 }

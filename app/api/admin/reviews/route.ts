@@ -13,15 +13,28 @@ export async function GET(request: NextRequest) {
   const kind = reviewKind(params.get("kind") || "listing");
   if (!kind) return NextResponse.json({ error: t("notFound") }, { status: 400, headers: REVIEW_HEADERS });
   const page = Math.max(1, Math.min(100000, Number.parseInt(params.get("page") || "1", 10) || 1));
+  const status = params.get("status") || "pending";
+  const offer = kind === "listing" || kind === "company_equipment";
+  if (offer && status === "pending") {
+    const company = params.get("company")?.toLowerCase() ?? null;
+    if (company !== null && (params.getAll("company").length !== 1 || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(company))) {
+      return NextResponse.json({ error: t("notFound") }, { status: 400, headers: REVIEW_HEADERS });
+    }
+    try {
+      const { loadPendingOffers } = await import("@/lib/admin-offer-queue-server");
+      const result = await loadPendingOffers(kind, page, company, params.get("q") ?? "");
+      return NextResponse.json(result, { headers: REVIEW_HEADERS });
+    } catch {
+      return NextResponse.json({ error: t("loadError") }, { status: 503, headers: REVIEW_HEADERS });
+    }
+  }
   const pageSize = 30;
   const source = REVIEW_SOURCES[kind];
   const title = kind === "profile" ? "display_name" : kind === "company" || kind === "company_equipment" ? "name" : "title";
-  const offer = kind === "listing" || kind === "company_equipment";
   const columns = kind === "project_draft" ? "id,draft_data,created_at,source_project_id,published_project_id,review_status" : `${source.key},${title},created_at${["company", "listing", "company_equipment"].includes(kind) ? ",published" : ""}${offer ? ",moderation_status,submitted_at" : ""}`;
   let query = db.from(source.table).select(columns, { count: "exact" }).order("created_at", { ascending: false }).order(source.key, { ascending: false }).range((page - 1) * pageSize, page * pageSize - 1);
   const search = (params.get("q") || "").trim().slice(0, 80).replace(/[%,()]/g, " ").trim();
   if (search) query = query.ilike(kind === "project_draft" ? "draft_data->>title" : title, `%${search}%`);
-  const status = params.get("status") || "pending";
   if (offer && ["draft", "pending", "approved", "changes_requested", "rejected", "hidden", "legacy_review_required"].includes(status)) query = query.eq("moderation_status", status);
   const result = await query;
   if (result.error) return NextResponse.json({ error: t("loadError") }, { status: 503, headers: REVIEW_HEADERS });

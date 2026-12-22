@@ -1433,6 +1433,28 @@
     "providerContact": "A pessoa responsável está ligada à conta do fornecedor acima. Detalhes da pessoa de contacto guardados separadamente permanecem privados."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Pesquisar por título, empresa ou referência do artigo",
+      "listingSearch": "Pesquisar por título ou empresa",
+      "approveNext": "Aprovar e avançar",
+      "publishHint": "A aprovação publica apenas este registo. De seguida, abre-se o próximo.",
+      "skip": "Saltar",
+      "filterCompany": "Mostrar apenas {company}",
+      "allCompanies": "Todas as empresas",
+      "openQueue": "Ir para a lista",
+      "finished": "Não há registos pendentes para esta seleção.",
+      "position": "{current} de {total}",
+      "saved": "Decisão guardada para «{title}».",
+      "details": "Rever registo",
+      "nextPhoto": "Foto seguinte",
+      "previousPhoto": "Foto anterior",
+      "photo": "Foto {current} de {total}",
+      "quantity": "Stock",
+      "cancel": "Cancelar",
+      "send": "Guardar decisão",
+      "confirmation": "Registo revisto",
+      "loadingNext": "A carregar o registo seguinte…"
+    },
     "open": "Ver completo / Rever",
     "back": "Voltar à administração",
     "reload": "Carregar versão atual",

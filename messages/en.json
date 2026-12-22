@@ -1450,6 +1450,28 @@
     "providerContact": "The responsible person is linked to the provider account above. Separately saved contact person details remain private."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Search by title, company or item reference",
+      "listingSearch": "Search by title or company",
+      "approveNext": "Approve & continue",
+      "publishHint": "Approval publishes only this record. The next one then opens.",
+      "skip": "Skip",
+      "filterCompany": "Show only {company}",
+      "allCompanies": "All companies",
+      "openQueue": "Go to list",
+      "finished": "No pending records for this selection.",
+      "position": "{current} of {total}",
+      "saved": "Decision saved for “{title}”.",
+      "details": "Review record",
+      "nextPhoto": "Next photo",
+      "previousPhoto": "Previous photo",
+      "photo": "Photo {current} of {total}",
+      "quantity": "Stock",
+      "cancel": "Cancel",
+      "send": "Save decision",
+      "confirmation": "Record reviewed",
+      "loadingNext": "Loading next record…"
+    },
     "open": "View fully / Review",
     "back": "Back to administration",
     "reload": "Load current version",

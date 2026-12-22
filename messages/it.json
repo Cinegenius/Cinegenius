@@ -1450,6 +1450,28 @@
     "providerContact": "La persona responsabile è collegata all’account del fornitore indicato sopra. I dati del referente salvati separatamente restano privati."
   },
   "AdminReview": {
+    "quick": {
+      "search": "Cerca per titolo, azienda o codice articolo",
+      "listingSearch": "Cerca per titolo o azienda",
+      "approveNext": "Approva e continua",
+      "publishHint": "L’approvazione pubblica solo questa voce. Poi si apre la successiva.",
+      "skip": "Salta",
+      "filterCompany": "Mostra solo {company}",
+      "allCompanies": "Tutte le aziende",
+      "openQueue": "Vai all’elenco",
+      "finished": "Nessuna voce in attesa per questa selezione.",
+      "position": "{current} di {total}",
+      "saved": "Decisione salvata per «{title}».",
+      "details": "Esamina voce",
+      "nextPhoto": "Foto successiva",
+      "previousPhoto": "Foto precedente",
+      "photo": "Foto {current} di {total}",
+      "quantity": "Giacenza",
+      "cancel": "Annulla",
+      "send": "Salva decisione",
+      "confirmation": "Voce esaminata",
+      "loadingNext": "Caricamento della voce successiva…"
+    },
     "open": "Visualizza tutto / Esamina",
     "back": "Torna all’amministrazione",
     "reload": "Carica versione attuale",

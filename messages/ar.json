@@ -1472,6 +1472,28 @@
     "providerContact": "الشخص المسؤول مرتبط بحساب المزود أعلاه. تظل تفاصيل جهة الاتصال المحفوظة بشكل منفصل خاصة."
   },
   "AdminReview": {
+    "quick": {
+      "search": "البحث بالعنوان أو الشركة أو مرجع العنصر",
+      "listingSearch": "البحث بالعنوان أو الشركة",
+      "approveNext": "الموافقة والمتابعة",
+      "publishHint": "تؤدي الموافقة إلى نشر هذا السجل فقط. بعد ذلك يُفتح السجل التالي.",
+      "skip": "تخطي",
+      "filterCompany": "عرض {company} فقط",
+      "allCompanies": "كل الشركات",
+      "openQueue": "الانتقال إلى القائمة",
+      "finished": "لا توجد سجلات بانتظار المراجعة ضمن هذا الاختيار.",
+      "position": "{current} من {total}",
+      "saved": "تم حفظ القرار بشأن «{title}».",
+      "details": "مراجعة السجل",
+      "nextPhoto": "الصورة التالية",
+      "previousPhoto": "الصورة السابقة",
+      "photo": "الصورة {current} من {total}",
+      "quantity": "المخزون",
+      "cancel": "إلغاء",
+      "send": "حفظ القرار",
+      "confirmation": "تمت مراجعة السجل",
+      "loadingNext": "جارٍ تحميل السجل التالي…"
+    },
     "types": {
       "project": "مشروع",
       "project_draft": "مسودة مشروع",
