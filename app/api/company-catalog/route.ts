@@ -86,6 +86,12 @@ export async function POST(req:NextRequest){
   if(body.action==='import'&&(typeof body.revision!=='string'||!/^[0-9a-f]{32}$/.test(body.revision)))return response({error:t('previewFirst')},409);
   result=await db.rpc('company_catalog_import',{p_company:body.company_id,p_actor:auth.userId,p_rows:parsed.rows,p_expected:body.revision??null,p_apply:body.action==='import'});
   if(!result.error){
+   const receipt=result.data;
+   const counts=[receipt?.created,receipt?.updated,receipt?.unchanged];
+   if(receipt?.applied!==(body.action==='import')||typeof receipt.revision!=='string'||!/^[0-9a-f]{32}$/.test(receipt.revision)
+    ||!counts.every(n=>Number.isSafeInteger(n)&&n>=0)||counts.reduce((sum,n)=>sum+n,0)!==parsed.rows.length){
+    return response({error:t('unavailable')},503);
+   }
    if(body.action==='import')invalidateCatalog();
    return response({...result.data,ignored:parsed.ignored,sample:parsed.rows.slice(0,5)});
   }

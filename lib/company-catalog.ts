@@ -17,49 +17,95 @@ export type CatalogIssue = {row:number;field:string;code:'required'|'invalid'|'d
 const categories = new Set(DEPARTMENTS.filter(d => d.id !== 'dienstleistungen').flatMap(d=>d.groups.map(g=>g.id)));
 const normalize = (value:string) => value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[\s_-]+/g,'');
 const aliases:Record<string,CatalogColumn> = Object.create(null);
-for (const [key, values] of Object.entries({reference:['reference','ref','sku','ugs','article_number','artikelnummer','reference_produit'],name:['name','title','titel','nom','nom_produit','titre du produit'],category:['category','kategorie','categorie'],mode:['mode','offer_type','angebotsart','type_offre'],currency:['currency','waehrung','devise'],rent_price:['rent_price','price_day','mietpreis','prix_location'],sale_price:['sale_price','kaufpreis','prix_vente'],unit:['unit','zeiteinheit','unite'],quantity:['quantity','qty','stueckzahl','quantite'],brand:['brand','marke','marque'],model:['model','modell','modele'],description:['description','beschreibung']})) for(const value of values) aliases[normalize(value)] = key as CatalogColumn;
+for (const [key, values] of Object.entries({reference:['reference','ref','sku','ugs','article_number','artikelnummer','reference_produit'],name:['name','title','titel','nom','nom_produit','titre du produit'],category:['category','kategorie','categorie','categories'],mode:['mode','offer_type','angebotsart','type_offre'],currency:['currency','waehrung','devise'],rent_price:['rent_price','price_day','mietpreis','prix_location'],sale_price:['sale_price','kaufpreis','prix_vente'],unit:['unit','zeiteinheit','unite'],quantity:['quantity','qty','stueckzahl','quantite'],brand:['brand','marke','marque'],model:['model','modell','modele'],description:['description','beschreibung']})) for(const value of values) aliases[normalize(value)] = key as CatalogColumn;
+const requiredHeaders=['reference','name','category'] as const;
 
-/** Bounded RFC4180 reader; quoted separators/newlines and UTF-8 BOM are retained. */
-function readCsv(input:string):string[][] {
-  const text=input.replace(/^\uFEFF/,'');
-  const first=text.split(/\r?\n/,1)[0];
-  const delimiter=[';',',','\t'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
-  const rows:string[][]=[];let row:string[]=[],field='',quoted=false,closed=false;
-  const cell=()=>{row.push(field);field='';closed=false;if(row.length>40)throw new Error('format');};
-  const line=()=>{cell();if(row.some(s=>s.trim()))rows.push(row);row=[];if(rows.length>COMPANY_CATALOG_STORAGE_LIMIT+1)throw new Error('tooLarge');};
+function headerDelimiter(text:string):string {
+  const counts:Record<string,number>={';':0,',':0,'\t':0};
+  let quoted=false;
+  for(const ch of text){
+    if(ch==='"')quoted=!quoted;
+    else if(!quoted){
+      if(ch==='\r'||ch==='\n')break;
+      if(ch in counts)counts[ch]++;
+    }
+  }
+  return Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+}
+
+type CsvRecord={line:number;values:string[]};
+class CsvReadError extends Error {
+  line:number;
+  constructor(line:number,code:'format'|'tooLarge'){super(code);this.line=line;}
+}
+
+/** Bounded CSV reader. An Excel delimiter directive is valid only before the header. */
+function readCsv(input:string,headerOnly=false) {
+  const source=input.replace(/^\uFEFF/,'').replace(/^(?:[ \t]*(?:\r\n?|\n))+/,'');
+  const directive=/^sep=([;,\t])[ \t]*(?:\r\n?|\n)/i.exec(source);
+  const text=directive?source.slice(directive[0].length):source;
+  const delimiter=directive?.[1]??headerDelimiter(text);
+  // Keep the physical start line of each record, including skipped lines and embedded line breaks.
+  let physicalLine=1;
+  for(let i=0;i<input.length-text.length;i++)if(input[i]==='\n'||input[i]==='\r'&&input[i+1]!=='\n')physicalLine++;
+  let recordLine=physicalLine;
+  const records:CsvRecord[]=[];let row:string[]=[],field='',quoted=false,closed=false;
+  const cell=()=>{row.push(field);field='';closed=false;if(row.length>40)throw new CsvReadError(recordLine,'format');};
+  const line=()=>{
+    cell();
+    if(row.some(s=>s.trim()))records.push({line:recordLine,values:row});
+    if(records.length>COMPANY_CATALOG_STORAGE_LIMIT+1)throw new CsvReadError(recordLine,'tooLarge');
+    row=[];
+    recordLine=++physicalLine;
+  };
   for(let i=0;i<text.length;i++) {
     const ch=text[i];
-    if(ch==='\0')throw new Error('format');
-    if(quoted){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=ch;}
+    if(ch==='\0')throw new CsvReadError(recordLine,'format');
+    if(quoted){
+      if(ch==='\n'||ch==='\r'&&text[i+1]!=='\n')physicalLine++;
+      if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=ch;
+    }
     else if(ch===delimiter)cell();
-    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;line();}
-    else if(ch==='"'){if(field.length||closed)throw new Error('format');quoted=true;}
-    else if(closed){if(ch!==' '&&ch!=='\t')throw new Error('format');}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;line();if(headerOnly&&records.length)break;}
+    else if(ch==='"'){if(field.length||closed)throw new CsvReadError(recordLine,'format');quoted=true;}
+    else if(closed){if(ch!==' '&&ch!=='\t')throw new CsvReadError(recordLine,'format');}
     else field+=ch;
-    if(field.length>12000)throw new Error('tooLarge');
+    if(field.length>12000)throw new CsvReadError(recordLine,'tooLarge');
   }
-  if(quoted)throw new Error('format');
+  if(quoted)throw new CsvReadError(recordLine,'format');
   if(field.length||row.length||closed)line();
-  return rows;
+  return {records,nextLine:recordLine};
+}
+
+/** Only allow a legacy encoding fallback when the file is recognisably a catalog. */
+export function hasCatalogHeaders(text:string):boolean {
+  const headers=readCsv(text,true).records[0]?.values??[];
+  const mapped=headers.map(h=>aliases[normalize(h)]);
+  return requiredHeaders.every(key=>mapped.includes(key));
 }
 
 export function parseCatalogCsv(text:unknown, legacyCategory?:string, defaults: {mode?:unknown;currency?:unknown} = {}):{rows:CatalogRow[];issues:CatalogIssue[];ignored:string[]} {
   const rows:CatalogRow[]=[],issues:CatalogIssue[]=[];
   const fail=(row:number,field:string,code:CatalogIssue['code'])=>{if(issues.length<50)issues.push({row,field,code});};
   if(typeof text!=='string'||new TextEncoder().encode(text).length>COMPANY_CATALOG_FILE_BYTES)return {rows,issues:[{row:0,field:'',code:'tooLarge'}],ignored:[]};
-  let cells:string[][];
-  try{cells=readCsv(text);}catch(e){return {rows,issues:[{row:0,field:'',code:e instanceof Error&&e.message==='tooLarge'?'tooLarge':'format'}],ignored:[]};}
-  const headers=cells.shift()??[];
+  let csv;
+  try{csv=readCsv(text);}catch(e){return {rows,issues:[{row:e instanceof CsvReadError?e.line:0,field:'',code:e instanceof Error&&e.message==='tooLarge'?'tooLarge':'format'}],ignored:[]};}
+  const cells=csv.records;
+  const header=cells.shift();
+  const headers=header?.values??[],headerLine=header?.line??csv.nextLine;
   const mapped=headers.map(h=>aliases[normalize(h)]);
-  const ignored=headers.filter((_,i)=>!mapped[i]).map(h=>h.slice(0,100));
+  const ignored=headers.flatMap((h,i)=>{
+    if(mapped[i])return [];
+    if(h.trim())return [h.slice(0,100)];
+    return cells.some(row=>row.values[i]?.trim())?['#'+(i+1)]:[];
+  });
   const used=new Set<string>();
-  mapped.forEach(key=>{if(key&&used.has(key))fail(1,key,'duplicate');if(key)used.add(key);});
-  for(const key of ['reference','name','category'])if(!used.has(key))fail(1,key,'required');
-  for(const key of ['mode','currency'] as const)if(!used.has(key)&&typeof defaults[key]!=='string')fail(1,key,'required');
-  if(!cells.length)fail(2,'name','required');
+  mapped.forEach(key=>{if(key&&used.has(key))fail(headerLine,key,'duplicate');if(key)used.add(key);});
+  for(const key of requiredHeaders)if(!used.has(key))fail(headerLine,key,'required');
+  for(const key of ['mode','currency'] as const)if(!used.has(key)&&typeof defaults[key]!=='string')fail(headerLine,key,'required');
+  if(!cells.length)fail(header?csv.nextLine:headerLine+1,'name','required');
   const references=new Set<string>();
-  cells.forEach((values,index)=>{
-    const n=index+2;
+  cells.forEach(({values,line:n})=>{
     if(values.length!==headers.length){fail(n,'','format');return;}
     const value=Object.fromEntries(mapped.flatMap((key,i)=>key?[[key,values[i].trim()]]:[])) as Record<CatalogColumn,string>;
     const before=issues.length;

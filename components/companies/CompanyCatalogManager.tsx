@@ -6,12 +6,22 @@ import {useTranslations} from 'next-intl';
 import Link from 'next/link';
 import CurrencySelect from '@/components/CurrencySelect';
 import OfferModerationStatus from '@/components/OfferModerationStatus';
-import {COMPANY_CATALOG_FILE_BYTES,type CatalogEquipment,type CatalogIssue} from '@/lib/company-catalog';
+import {decodeCatalogFile} from '@/lib/company-catalog-file';
+import {COMPANY_CATALOG_FILE_BYTES,parseCatalogCsv,type CatalogEquipment,type CatalogIssue} from '@/lib/company-catalog';
 import {DEPARTMENTS} from '@/lib/marketplaceCategories';
 import {marketplaceCategoryLabel} from '@/lib/marketplace-offer';
 
 type Summary={limits:{catalog:number;marketplace:number;storage:number;plan:string};published:number;total:number;selected:string[];categories:string[]};
 type Preview={revision:string;created:number;updated:number;unchanged:number;ignored:string[];sample:Array<{name:string;catalog_reference:string;category:string;catalog_mode:string}>};
+class CatalogRequestError extends Error {
+ readonly status:number;
+ readonly issues:CatalogIssue[];
+ constructor(status:number,message:string,issues:CatalogIssue[]=[]){
+  super(message);
+  this.status=status;
+  this.issues=issues;
+ }
+}
 export default function CompanyCatalogManager({companyId,slug,canEdit}:{companyId:string;slug:string;canEdit:boolean}){
  const {userId}=useAuth();return userId?<Manager key={`${userId}:${companyId}`} companyId={companyId} slug={slug} canEdit={canEdit} account={userId}/>:null;
 }
@@ -22,7 +32,15 @@ function Manager({companyId,slug,canEdit,account}:{companyId:string;slug:string;
  const [defaultMode,setDefaultMode]=useState('rent'),[defaultCurrency,setDefaultCurrency]=useState('EUR');
  const defaults={mode:defaultMode,currency:defaultCurrency};
  const [csv,setCsv]=useState(''),[filename,setFilename]=useState(''),[preview,setPreview]=useState<Preview|null>(null),[issues,setIssues]=useState<CatalogIssue[]>([]),[acceptIgnored,setAcceptIgnored]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const [csvError,setCsvError]=useState(''),[previewLoading,setPreviewLoading]=useState(false);
  const fileInput=useRef<HTMLInputElement>(null);
+ const feedback=useRef<HTMLDivElement>(null),saved=useRef<HTMLParagraphElement>(null);
+ useEffect(()=>{
+  if(!importOpen||(!preview&&!csvError))return;
+  const target=feedback.current;
+  target?.focus({preventScroll:true});
+  target?.scrollIntoView({block:'start'});
+ },[preview,csvError,importOpen]);
  const fileGeneration=useRef(0),alive=useRef(true);useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
  const key=new URLSearchParams({scope:'manage',company:companyId,q,status,page:String(page)}).toString();
  useEffect(()=>{const controller=new AbortController();const timer=setTimeout(()=>{
@@ -30,15 +48,80 @@ function Manager({companyId,slug,canEdit,account}:{companyId:string;slug:string;
  },180);return()=>{clearTimeout(timer);controller.abort();};},[key,refresh,t]);
  async function post(payload:Record<string,unknown>){
   const r=await fetch('/api/company-catalog',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company_id:companyId,account,...payload}),signal:AbortSignal.timeout(60_000)});
-  const b=await r.json();if(!r.ok){if(alive.current)setIssues(b.issues??[]);throw new Error(b.error??t('unavailable'));}return b;
+  const b=await r.json().catch(()=>null);
+  if(!r.ok||!b)throw new CatalogRequestError(r.status,b?.error??t('unavailable'),b?.issues);
+  return b;
  }
  async function action(work:()=>Promise<void>){setBusy(true);setError('');setNotice('');try{await work();}catch(e){if(alive.current)setError(e instanceof Error?e.message:t('unavailable'));}finally{if(alive.current)setBusy(false);}}
- async function chooseFile(file:File|undefined){const generation=++fileGeneration.current;setPreview(null);setCsv('');setIssues([]);setAcceptIgnored(false);setError('');setNotice('');setFilename(file?.name??'');if(!file)return;
-  if(file.size===0||file.size>COMPANY_CATALOG_FILE_BYTES){setError(t('invalid'));return;}
-  try{const text=await file.text();if(alive.current&&generation===fileGeneration.current){if(text.trim())setCsv(text);else setError(t('invalid'));}}catch{if(alive.current&&generation===fileGeneration.current)setError(t('unavailable'));}
+ function resetPreview(){
+  setPreview(null);setIssues([]);setCsvError('');setAcceptIgnored(false);
+ }
+ async function previewCsv(file?:File){
+  const generation=++fileGeneration.current;
+  const current=()=>alive.current&&generation===fileGeneration.current;
+  resetPreview();setNotice('');setPreviewLoading(true);setBusy(true);
+  let text=csv;
+  try{
+   if(file){
+    setCsv('');setFilename('');text='';
+    if(!/\.(csv|tsv|txt)$/i.test(file.name)||!file.size||file.size>COMPANY_CATALOG_FILE_BYTES){
+     setCsvError(t('csvFileHelp'));return;
+    }
+    const bytes=await file.arrayBuffer();
+    if(!current())return;
+    try{text=decodeCatalogFile(new Uint8Array(bytes));}
+    catch{setCsvError(t('csvFileHelp'));return;}
+    setFilename(file.name);setCsv(text);
+   }
+   // Revalidate locally after a change of defaults, before sending catalog data.
+   const parsed=parseCatalogCsv(text,undefined,defaults);
+   if(parsed.issues.length){
+    if(fileInput.current)fileInput.current.value='';
+    setIssues(parsed.issues);setCsvError(t('csvFixRows'));return;
+   }
+   const result=await post({action:'preview',csv:text,defaults});
+   if(current())setPreview(result);
+  }catch(e){
+   if(current())showCsvError(e);
+  }finally{
+   if(current()){
+    if(!text&&fileInput.current)fileInput.current.value='';
+    setPreviewLoading(false);setBusy(false);
+   }
+  }
+ }
+ function showCsvError(e:unknown){
+  if(e instanceof CatalogRequestError){
+   if(e.status===409||e.status===422)resetPreview();
+   if(e.status===422&&fileInput.current)fileInput.current.value='';
+   if(e.issues.length){setIssues(e.issues);setCsvError(t('csvFixRows'));return;}
+   if(e.status===409){setCsvError(e.message);return;}
+   if(e.status===413){setCsvError(t('csvFileHelp'));return;}
+  }
+  setCsvError(t('unavailable'));
+ }
+ async function confirmImport(){
+  if(busy||!preview||(preview.ignored.length&&!acceptIgnored))return;
+  setBusy(true);setCsvError('');setNotice('');
+  try{
+   const result=await post({action:'import',csv,defaults,revision:preview.revision,acceptIgnored});
+   if(!alive.current)return;
+   resetPreview();setCsv('');setFilename('');
+   if(fileInput.current)fileInput.current.value='';
+   setQ('');setStatus('');setPage(0);
+   const counts=t('previewCounts',{created:result.created,updated:result.updated,unchanged:result.unchanged});
+   setNotice(result.created||result.updated?`${t('saved')} · ${counts}`:counts);
+   setRefresh(n=>n+1);
+   window.requestAnimationFrame(()=>saved.current?.scrollIntoView({block:'center'}));
+  }catch(e){
+   if(alive.current)showCsvError(e);
+  }finally{
+   if(alive.current)setBusy(false);
+  }
  }
  const control='min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-primary px-3 text-sm text-text-primary';
- const button='inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-4 py-2 text-sm font-medium text-gold disabled:opacity-40';
+ const buttonBase='inline-flex min-h-11 max-w-full items-center justify-center rounded-xl border border-border px-4 py-2 text-center text-sm font-medium whitespace-normal [overflow-wrap:anywhere] disabled:opacity-50';
+ const button=`${buttonBase} text-gold`;
  return <section className="min-w-0 space-y-6">
   <header className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-semibold">{t('title')}</h2><Link className={button} href={`/companies/${encodeURIComponent(slug)}#catalog`}>{t('publicCatalog')} ↗</Link></header>
   {summary&&<div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('published')}</p><p className="text-xl font-semibold">{summary.published} / {summary.limits.catalog}</p></div><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('marketplace')}</p><p className="text-xl font-semibold">{summary.selected.length} / {summary.limits.marketplace}</p></div></div>}
@@ -49,24 +132,36 @@ function Manager({companyId,slug,canEdit,account}:{companyId:string;slug:string;
    <div className="space-y-4 pt-3"><p className="max-w-3xl text-sm leading-6 text-text-secondary">{t('importHelp')}</p>
     <a className={button} href={`/api/company-catalog?${new URLSearchParams({scope:'manage',company:companyId,template:'1'})}`} download>{t('template')}</a>
     <details><summary className="min-h-11 cursor-pointer text-sm text-gold">{t('categoryCodes')}</summary><ul className="max-h-60 overflow-y-auto space-y-2 text-xs text-text-secondary">{DEPARTMENTS.filter(d=>d.id!=='dienstleistungen').flatMap(d=>d.groups).map(g=><li key={g.id}>{marketplaceCategoryLabel(g.id,taxonomy)}: <code>{g.id}</code></li>)}</ul></details>
-    <label className="block space-y-2 text-sm"><span>{t('file')}</span><input ref={fileInput} type="file" accept=".csv,text/csv,text/plain" disabled={busy} onChange={e=>void chooseFile(e.target.files?.[0])} className="block min-h-11 max-w-full file:mr-3 file:rounded-xl file:border file:border-border file:bg-bg-primary file:px-4 file:py-3 file:text-text-primary"/></label>
+    <label className="block space-y-2 text-sm"><span>{t('file')}</span><input ref={fileInput} type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" disabled={busy} onChange={e=>{
+     const file=e.currentTarget.files?.[0];
+     if(file)void previewCsv(file);
+    }} className="block min-h-11 max-w-full file:mr-3 file:rounded-xl file:border file:border-border file:bg-bg-primary file:px-4 file:py-3 file:text-text-primary"/></label>
     {filename&&<p className="break-all text-xs text-text-muted">{filename}</p>}
     <div className="space-y-2"><p className="text-sm text-text-muted">{t('importDefaults')}</p><div className="grid gap-3 sm:grid-cols-2">
-     <label className="min-w-0 text-sm">{ui('MarketplaceOffer.mode')}<select className={control} disabled={busy} value={defaultMode} onChange={e=>{setDefaultMode(e.target.value);setPreview(null);}}><option value="rent">{ui('MarketplaceOffer.rent')}</option><option value="sale">{ui('MarketplaceOffer.sale')}</option><option value="both">{ui('MarketplaceOffer.both')}</option></select></label>
-     <fieldset disabled={busy}><CurrencySelect value={defaultCurrency} onChange={value=>{setDefaultCurrency(value);setPreview(null);}}/></fieldset>
+     <label className="min-w-0 text-sm">{ui('MarketplaceOffer.mode')}<select className={control} disabled={busy} value={defaultMode} onChange={e=>{setDefaultMode(e.target.value);if(csv)resetPreview();}}><option value="rent">{ui('MarketplaceOffer.rent')}</option><option value="sale">{ui('MarketplaceOffer.sale')}</option><option value="both">{ui('MarketplaceOffer.both')}</option></select></label>
+     <fieldset className="min-w-0" disabled={busy}><CurrencySelect value={defaultCurrency} onChange={value=>{setDefaultCurrency(value);if(csv)resetPreview();}}/></fieldset>
     </div></div>
-    <button type="button" disabled={!csv||busy} className={button} onClick={()=>void action(async()=>{const b=await post({action:'preview',csv,defaults});if(alive.current){setPreview(b);setIssues([]);setAcceptIgnored(false);}})}>{t('preview')}</button>
-    {issues.length>0&&<ul role="alert" className="space-y-2 text-sm text-red-400">{issues.map((issue,i)=><li key={i}>{t('rowIssue',{row:issue.row,field:issue.field||'CSV'})} · {t(`issues.${issue.code}`)}</li>)}</ul>}
-    {preview&&<div className="space-y-4 rounded-xl border border-gold/30 bg-gold/5 p-4">
-     <p className="text-sm">{t('previewCounts',{created:preview.created,updated:preview.updated,unchanged:preview.unchanged})}</p>
-     <ul className="space-y-1 text-sm text-text-secondary">{preview.sample.map(row=><li className="break-words" key={row.catalog_reference}>{row.catalog_reference} · {row.name}<span className="block text-xs text-text-muted">{marketplaceCategoryLabel(row.category,taxonomy)} · {row.catalog_mode==='sale'?ui('MarketplaceOffer.sale'):row.catalog_mode==='both'?ui('MarketplaceOffer.both'):ui('MarketplaceOffer.rent')}</span></li>)}</ul>
-     <p className="text-sm text-text-muted">{t('reviewHelp')}</p>
-     {preview.ignored.length>0&&<label className="flex min-h-11 items-start gap-3 text-sm"><input className="mt-1 h-5 w-5 shrink-0 accent-gold" type="checkbox" checked={acceptIgnored} onChange={e=>setAcceptIgnored(e.target.checked)}/><span>{t('ignoredConfirm')} <span className="break-words">{preview.ignored.join(', ')}</span></span></label>}
-     <button disabled={busy||(preview.ignored.length>0&&!acceptIgnored)} className={`${button} bg-gold text-bg-primary`} onClick={()=>void action(async()=>{const result=await post({action:'import',csv,defaults,revision:preview.revision,acceptIgnored});if(alive.current){setPreview(null);setCsv('');setFilename('');if(fileInput.current)fileInput.current.value='';setQ('');setStatus('');setPage(0);setNotice(`${t('saved')} · ${t('previewCounts',{created:result.created,updated:result.updated,unchanged:result.unchanged})}`);setRefresh(n=>n+1);}})}>{t('importSave')}</button>
-    </div>}
+    {previewLoading&&<p role="status" className="text-sm">{t('csvPreviewLoading')}</p>}
+    <div ref={feedback} tabIndex={-1} className="scroll-mt-24 space-y-3 [overflow-wrap:anywhere]">
+     {csvError&&<div role="alert" className="space-y-2 text-sm">
+      <p className="font-semibold">{csvError}</p>
+      {issues.length>0&&<ul className="max-h-48 space-y-2 overflow-y-auto">{issues.map((issue,i)=><li key={i}>{t('rowIssue',{row:issue.row,field:issue.field||'CSV'})} · {t(`issues.${issue.code}`)}</li>)}</ul>}
+     </div>}
+     {csv&&!preview&&!previewLoading&&!issues.length&&<button type="button" disabled={busy} className={button} onClick={()=>void previewCsv()}>{t('preview')}</button>}
+     {preview&&<div className="space-y-3 rounded-xl border border-gold/30 bg-gold/5 p-3 sm:p-4">
+      <h3 className="font-semibold">{t('preview')}</h3>
+      <p className="text-sm">{t('previewCounts',{created:preview.created,updated:preview.updated,unchanged:preview.unchanged})}</p>
+      <ul tabIndex={0} aria-label={t('preview')} className="max-h-36 space-y-2 overflow-y-auto text-sm text-text-secondary">{preview.sample.map(row=><li key={row.catalog_reference}>{row.catalog_reference} · {row.name}<span className="block text-xs text-text-muted">{marketplaceCategoryLabel(row.category,taxonomy)} · {row.catalog_mode==='sale'?ui('MarketplaceOffer.sale'):row.catalog_mode==='both'?ui('MarketplaceOffer.both'):ui('MarketplaceOffer.rent')}</span></li>)}</ul>
+      {preview.updated>0&&<p className="text-sm font-semibold">{t('csvUpdateWarning')}</p>}
+      {preview.created+preview.updated>0&&<p className="text-sm">{t('csvPreviewHelp')}</p>}
+      {preview.ignored.length>0&&<label className="flex min-h-11 items-start gap-3 text-sm"><input className="mt-1 h-5 w-5 shrink-0 accent-gold" type="checkbox" disabled={busy} checked={acceptIgnored} onChange={e=>setAcceptIgnored(e.target.checked)}/><span>{t('ignoredConfirm')} {preview.ignored.join(', ')}</span></label>}
+      <button type="button" disabled={busy||(preview.ignored.length>0&&!acceptIgnored)} className={`${buttonBase} w-full bg-gold text-bg-secondary sm:w-auto`} onClick={()=>void confirmImport()}>{t('importSave')}</button>
+      {preview.created+preview.updated>0&&<p className="text-sm text-text-secondary">{t('reviewHelp')}</p>}
+     </div>}
+    </div>
    </div>
   </details>}
-  {error&&<div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-red-400"><p>{error}</p><button className={button} onClick={()=>{setError('');setRefresh(n=>n+1);}}>{t('retry')}</button></div>}{notice&&<p role="status" className="text-sm text-gold">{notice}</p>}
+  {error&&<div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-red-400"><p>{error}</p><button className={button} onClick={()=>{setError('');setRefresh(n=>n+1);}}>{t('retry')}</button></div>}{notice&&<p ref={saved} role="status" className="text-sm text-gold">{notice}</p>}
   <div className="grid gap-3 sm:grid-cols-2"><label className="min-w-0 text-sm text-text-secondary">{ui('props.searchPlaceholder')}<input type="search" className={control} value={q} onChange={e=>{setQ(e.target.value);setPage(0);}}/></label><label className="min-w-0 text-sm text-text-secondary">{t('status')}<select className={control} value={status} onChange={e=>{setStatus(e.target.value);setPage(0);}}><option value="">{ui('common.all')}</option><option value="published">{t('published')}</option><option value="draft">{t('unpublished')}</option></select></label></div>
   {loadedKey!==key?<p role="status">{ui('MarketplaceNavigation.loading')}</p>:<><p className="text-sm text-text-muted">{ui('props.results',{count})}</p><div className="space-y-3">
    {data.map(item=><article key={item.id} className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-bg-secondary p-4"><div className="min-w-0 flex-1 basis-48"><h3 className="break-words font-semibold">{item.name}</h3><p className="mt-1 text-xs text-text-muted">{item.catalog_reference} · {marketplaceCategoryLabel(item.category,taxonomy)}</p><OfferModerationStatus item={item}/></div>
