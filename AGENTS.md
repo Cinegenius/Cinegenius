@@ -1,3 +1,15 @@
+## Vereinfachte Adminübersicht · 22. Dezember 2026 · veröffentlicht
+
+Direkt zu [Firmenequipment prüfen](/admin?tab=reviews&queue=company_equipment) und [Inserate prüfen](/admin?tab=reviews&queue=listing). Die Übersicht zeigt offene Aufgaben, bündelt leere Bereiche und klappt die Kennzahlen auf Wunsch auf. Das Menü ist durchsuchbar. Unter „Firmen“ öffnet „Equipment prüfen“ die Warteschlange der jeweiligen Firma. „Alle Prüfbereiche“ öffnet die vollständige Filterauswahl. Rechte, Speicherschutz und Einzelentscheidungen bleiben erhalten.
+
+Webstand `49e0f8fd` über `dpl_AJaBhrVePgcarrPZ56xZ2Kxhwct9`. 106 Fachtests, 22 Designfälle, beide vollständigen Bauten und 84 eindeutige lokale Browserfälle in 19 Sprachen mit Testdaten bestanden. 40 Fälle vor und 44 nach einem unterbrochenen Prüflauf mit unveränderten Eingaben. Sechs ältere Testfehler bei Modulimporten auch auf dem Ausgangsstand reproduziert, in der isolierten Gegenprobe mit ergänzten Testdaten erfolgreich. Zwei bestehende statische Fehler und zwölf Warnungen unverändert. 16 Liveabfragen, zwei Gastabläufe mit Anmelderückweg und der ausgelieferte Prüfbereich auf beiden .co-Einstiegen geprüft. Beim Vergleich der ausgelieferten Dateien wurden die abweichenden Modulnummern berücksichtigt. Beide Bauten meldeten beim Erstellen der Startseite zeitweise fehlende Empfehlungen. Beide .co-Einstiege lieferten live jeweils zehn Locationlinks. Keine angemeldete Liveentscheidung als Test und keine neue Datenerfassung. Beleg unter `/srv/cinegenius/handoffs/20261222-admin-simpler/receipt.safe.json`.
+
+## Bildproportionen im Firmenkatalog · 22. Dezember 2026 · veröffentlicht
+
+Produktbilder passen vollständig in den Vorschaurahmen. Auch bei breiter Miniaturleiste bleibt das Hauptbild innerhalb der mobilen Produktansicht. Originalbilder, Kataloggrenzen und Veröffentlichungslogik bleiben erhalten.
+
+Webstand `9660ae23` über `dpl_H6H2pZ9jXu2ms1JKmivei38YCimp`. 60 Fachtests, 22 Designfälle, 19 Sprachen und beide vollständigen Bauten bestanden. Katalog, Einzelansicht und Vergrößerung lokal und live in Chromium bei 390 und 1440 Pixeln geprüft. Mobiler Bildwechsel geprüft. Schreibanfragen für automatische Übersetzungen im Gasttest blockiert. Keine physische Safari-Abnahme oder native Veröffentlichung. Beleg unter `/srv/cinegenius/handoffs/20261222-pixloc-proportions/receipt.safe.json`.
+
 ## Schnellprüfung für Firmenequipment und Inserate · 22. Dezember 2026 · veröffentlicht
 
 Im Adminbereich unter „Prüfungen“ → „Inhalte prüfen“ stehen bei wartenden Angeboten die Liste, Fotos, Anbieter, Preise, Bestand und Hinweise zusammen. Die Suche erkennt Firmen, Titel und bei Firmenequipment Artikelnummern. Ein Klick auf den Firmennamen grenzt die Liste auf diese Firma ein. Nach einer bestätigten Einzelentscheidung folgt das nächste Angebot. Überspringen lässt den Eintrag offen. Die vollständige Einzelansicht und alle bisherigen Schutzprüfungen bleiben erhalten.
