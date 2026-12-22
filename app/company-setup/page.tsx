@@ -347,6 +347,15 @@ export default function CompanySetupPage() {
     return () => { active = false; };
   }, [companyDraft.loaded, existingId, creationKey]);
 
+  useEffect(() => {
+    if (!isLoaded || !existingId || !companyDraft.loaded || loading || loadError) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("focus") !== "map" || params.get("company_id") !== existingId) return;
+    const target = document.getElementById("company-primary-map");
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "center" });
+  }, [isLoaded, existingId, companyDraft.loaded, loading, loadError]);
+
   function validateCompanyBasics() {
     const field = !name.trim() ? "company-name" : !city.trim() ? "company-city" : null;
     if (!field) return true;
@@ -739,10 +748,10 @@ export default function CompanySetupPage() {
                 <div className="flex items-center gap-2 bg-bg-secondary border border-border rounded-xl px-3.5 focus-within:border-gold transition-colors">
                   <MapPin size={15} className="text-text-muted shrink-0" />
                   <PlaceField id="company-city" value={city} selectedCityId={selectedPlaceCityId} onChange={(value, cityId) => { setCity(value); setSelectedPlaceCityId(cityId || ""); }} required />
-                  <ProfileLocationsEditor company value={locationSettings} onChange={setLocationSettings} primary={{ location: city, selectedCityId: selectedPlaceCityId }} onPrimaryChange={primary => { setCity(primary.location); setSelectedPlaceCityId(primary.selectedCityId); }} />
                   {city && <CheckCircle size={15} className="text-success shrink-0" />}
                 </div>
               </Field>
+              <ProfileLocationsEditor company primaryMapId="company-primary-map" value={locationSettings} onChange={setLocationSettings} primary={{ location: city, selectedCityId: selectedPlaceCityId }} onPrimaryChange={primary => { setCity(primary.location); setSelectedPlaceCityId(primary.selectedCityId); }} />
             </div>
 
             {/* Categories */}

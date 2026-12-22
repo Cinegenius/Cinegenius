@@ -29,6 +29,7 @@ type Location = {
   metadata?: Record<string, unknown>;
   focalPoint?: { x: number; y: number } | null;
   markerColor?: string;
+  companyMarker?: string;
   /** Anonymous homepage totals; ordinary directory locations always count as one. */
   count?: number;
   titleContent?: ReactNode;
@@ -42,6 +43,9 @@ type Props = {
   viewportActive?: boolean;
   labels?: { label: string; results: string; empty: string; unknownCoordinates: string; cluster?: (count: number) => string; error?: string; applyArea?: string; nativeApplyArea?: string };
   renderPreview?: (location: Location) => ReactNode;
+  renderCompanyPanel?: (options: {
+    selected?: Location; choices: Location[]; choose: (id: string | null) => void; close: () => void;
+  }) => ReactNode;
   readOnly?: boolean;
   onBoundsChange?: (bounds: MapBounds) => void;
   visibleCount?: number;
@@ -61,7 +65,7 @@ function viewportReady(active: boolean | undefined, container: HTMLDivElement | 
   return active === undefined || !!active && !!container && container.clientWidth > 0 && container.clientHeight > 0;
 }
 
-export default function LocationMap({ presentation = "directory", pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview }: Props) {
+export default function LocationMap({ presentation = "directory", pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview, renderCompanyPanel }: Props) {
   const managesViewport = viewportActive !== undefined;
   const clusterLabel = labels?.cluster;
   const t = useTranslations("locationMap");
@@ -142,8 +146,12 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
   const clusterLocations = selection.scope === selectionKey ? locations.filter(location => selection.cluster.includes(location.id)) : [];
   const select = (id: string | null, cluster: string[] = []) => {
     setSelection({ scope: selectionKey, id, cluster });
-    hoverRef.current(id);
+    onHover(id);
   };
+
+  const companyPanel = presentation !== "home" && (selected?.companyMarker || (!selected && clusterLocations.some(row => row.companyMarker)))
+    ? renderCompanyPanel?.({ selected, choices: clusterLocations, choose: id => select(id, selection.cluster), close: () => select(null) })
+    : null;
 
   useEffect(() => {
     if (!map) return;
@@ -263,15 +271,34 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
           members.forEach(member => used.add(member.id));
           const total = presentation === "home" ? members.reduce((sum, member) => sum + (member.count ?? 1), 0) : members.length;
           const clustered = total > 1;
+          const company = !clustered && location.companyMarker;
+          const showChoices = clustered && members.some(row => row.companyMarker)
+            && members.every(row => row.lat === location.lat && row.lng === location.lng);
           const markerStyle = mapMarkerStyle(members.map(member => member.markerColor), clustered);
           const marker = L.marker([
             presentation === "home" ? location.lat : members.reduce((sum, member) => sum + member.lat, 0) / members.length,
             presentation === "home" ? location.lng : members.reduce((sum, member) => sum + member.lng, 0) / members.length,
           ], {
-            title: clustered ? (clusterLabel?.(total) ?? t("cluster", { count: total })) : location.title,
+            title: showChoices ? mapUi("showAll", { count: total })
+              : clustered ? (clusterLabel?.(total) ?? t("cluster", { count: total })) : company || location.title,
             icon: L.divIcon({ className: "location-map-marker", iconSize: [44, 44], iconAnchor: [22, 22],
-              html: `<span class="location-map-marker__dot${clustered ? " location-map-marker__cluster" : ""}"${markerStyle ? ` style="${markerStyle}"` : ""}>${clustered ? total : ""}</span>` }),
+              html: company
+                ? '<span class="location-map-marker__store"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11v10h16V11M3 3h18l2 6a3 3 0 0 1-5.5 1.5 3.2 3.2 0 0 1-5.5 0 3.2 3.2 0 0 1-5.5 0A3 3 0 0 1 1 9zM10 21v-6h4v6"/></svg></span>'
+                : `<span class="location-map-marker__dot${clustered ? " location-map-marker__cluster" : ""}"${markerStyle ? ` style="${markerStyle}"` : ""}>${clustered ? total : ""}</span>` }),
           }).addTo(group!);
+          if (company) {
+            const element = marker.getElement();
+            element?.setAttribute("data-company-pin", "");
+            element?.setAttribute("aria-label", company);
+            // Keep the compact store icon near other markers and at map edges.
+            const screen = map!.latLngToContainerPoint([location.lat, location.lng]);
+            if (screen.x >= 75 && screen.x <= map!.getSize().x - 75
+              && !pending.some(row => row !== location && point.distanceTo(projected.get(row.id)!) < 148)) {
+              const label = document.createElement("bdi");
+              label.textContent = location.title;
+              element?.querySelector(".location-map-marker__store")?.append(label);
+            }
+          }
           markerMembers.current.set(marker, members.map(member => member.id));
           if (selectionControlled) marker.getElement()?.classList.toggle("location-map-marker--active", members.some(member => member.id === controlledActive.current));
           marker.on("click", () => {
@@ -282,7 +309,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
             }
             if (readOnly) return;
             if (clustered) {
-              if (map!.getZoom() >= 18) {
+              if (showChoices || map!.getZoom() >= 18) {
                 setSelection({ scope: locations.map(location => location.id).join(","), id: null, cluster: members.map(member => member.id) });
                 if (selectionControlled) hoverRef.current(null);
               } else {
@@ -303,7 +330,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
     let cleanupRender = () => {};
     void initializeMarkers();
     return () => { cancelled = true; cleanupRender(); group?.remove(); };
-  }, [map, locations, t, readOnly, automaticBounds, clusterLabel, presentation, selectionControlled]);
+  }, [map, locations, t, readOnly, automaticBounds, clusterLabel, presentation, selectionControlled, mapUi]);
 
   useEffect(() => {
     if (!map || mapRef.current !== map) return;
@@ -369,7 +396,8 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
       {(labels?.unknownCoordinates ?? true) && locations.some(location => !hasCoordinates(location)) && <p className="absolute bottom-8 left-3 z-[400] rounded bg-bg-primary px-2 py-1 text-xs text-text-muted">{labels?.unknownCoordinates ?? t("unknownCoordinates")}</p>}
       {failed && <div role="alert" className={`${styles.errorState} absolute inset-x-3 top-16 z-[600] flex flex-wrap items-center gap-2 rounded-xl border border-border bg-bg-secondary p-3 text-sm text-text-secondary`}><p className="min-w-0 flex-1">{labels?.error ?? t("error")}</p><button type="button" onClick={() => { setFailed(false); setBasemapReady(false); setMap(null); setAttempt(value => value + 1); }} className="min-h-11 rounded-lg border border-border px-3 text-gold">{commonUi("retry")}</button></div>}
       {basemapReady && !failed && !countPending && (visibleCount ?? locations.length) === 0 && <p role="status" className={`${styles.emptyState} absolute inset-x-3 top-3 z-[500] rounded-lg border border-border bg-bg-primary p-4 text-sm text-text-secondary`}>{labels?.empty ?? t("empty")}</p>}
-      {presentation !== "home" && (selected || clusterLocations.length > 0) && (
+      {companyPanel}
+      {!companyPanel && presentation !== "home" && (selected || clusterLocations.length > 0) && (
         <div className="location-map-preview absolute inset-x-3 bottom-16 z-[1100] mx-auto max-h-[calc(100%-9rem)] max-w-sm overflow-y-auto rounded-xl border border-border bg-bg-secondary shadow-xl">
           <button type="button" aria-label={t("closePreview")} onClick={() => { select(null); }} className="absolute right-0 top-0 z-10 flex size-11 items-center justify-center rounded-full bg-bg-primary/90 text-text-primary"><X size={18} /></button>
           {selected ? (renderPreview ? renderPreview(selected) : (

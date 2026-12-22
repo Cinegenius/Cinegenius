@@ -7,11 +7,11 @@ import PlaceField from "./PlaceField";
 import { MAX_EXTRA_LOCATIONS, swapPrimaryLocation, type LocationSettings } from "@/lib/profile-locations";
 
 /** Part of the parent's protected draft; never saves or publishes independently. */
-export default function ProfileLocationsEditor({ id, issue, compactPrimaryLabel = false, value, onChange, primary, onPrimaryChange, company = false }: {
+export default function ProfileLocationsEditor({ id, issue, primaryMapId, compactPrimaryLabel = false, value, onChange, primary, onPrimaryChange, company = false }: {
   value: LocationSettings; onChange: (value: LocationSettings) => void;
   primary: { location: string; selectedCityId: string };
   onPrimaryChange: (value: { location: string; selectedCityId: string }) => void;
-  company?: boolean; id?: string; compactPrimaryLabel?: boolean;
+  company?: boolean; id?: string; primaryMapId?: string; compactPrimaryLabel?: boolean;
   issue?: { index: number; country: boolean; message: string };
 }) {
   const t = useTranslations("ProfileLocations"), base = useId(), addButton = useRef<HTMLButtonElement>(null);
@@ -27,7 +27,7 @@ export default function ProfileLocationsEditor({ id, issue, compactPrimaryLabel 
       {primaryLabel}
     </details> : primaryLabel)}
     <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-primary">
-      <input type="checkbox" checked={value.primary.mapVisible} onChange={event => onChange({ ...value, primary: { ...value.primary, mapVisible: event.target.checked } })} className="size-5 shrink-0 accent-gold" />{t("primaryMap")}
+      <input id={primaryMapId} type="checkbox" checked={value.primary.mapVisible} onChange={event => onChange({ ...value, primary: { ...value.primary, mapVisible: event.target.checked } })} className="size-5 shrink-0 accent-gold focus:outline-2 focus:outline-offset-4 focus:outline-gold" />{t("primaryMap")}
     </label>
     {value.additional.map((item, index) => <fieldset key={item.id} className="min-w-0 space-y-3 rounded-xl border border-border bg-bg-secondary p-3 sm:p-4">
       <legend className="px-1 text-sm font-semibold text-text-primary">{t("number", { number: index + 1 })}</legend>

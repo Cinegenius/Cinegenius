@@ -18,6 +18,7 @@ import { useBrowseGeography } from "@/lib/use-browse-geography";
 
 
 import DirectoryMap from "@/components/DirectoryMap";
+import { marketplacePinFields } from "@/lib/marketplace-company-pins";
 import DirectoryCategorySections from "@/components/DirectoryCategorySections";
 import { directorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
 import DirectoryResults from "@/components/DirectoryResults";
@@ -296,7 +297,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const mapItems = useMemo(() => resultRows.map(row => ({
     id: row.id, title: row.title, city: row.location, subtitle: marketplaceCategoryLabel(row.category, catalog),
     href: typeof row.href === "string" ? row.href : row.type === "vehicle" ? `/vehicles/${encodeURIComponent(row.id)}` : `/props/${encodeURIComponent(row.id)}`,
-    image: row.image, focalPoint: row.focalPoint, lat: row.lat, lng: row.lng,
+    image: row.image, focalPoint: row.focalPoint, ...marketplacePinFields(row),
     priceLabel: listingPriceLabel(row.dailyRate, { ...row.meta, rental_type: row.rentalType }, "/Tag", locale, key => uiText(`MarketplaceOffer.${key}`)),
   })), [resultRows, catalog, locale, uiText]);
   const selection = useNativeDirectorySelection("marketplace", mapItems, map.bounds);

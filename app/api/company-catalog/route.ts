@@ -26,7 +26,14 @@ export async function GET(req:NextRequest){
   const slug=p.get('slug')??'';if(!slug||slug.length>200)return response({error:t('unavailable')},400);
   const company=await db.from('companies').select('id').eq('slug',slug).eq('published',true).maybeSingle();
   if(company.error)return response({error:t('unavailable')},503);
-  if(!company.data)return response({error:t('unavailable')},404);companyId=company.data.id;
+  if(!company.data)return response({error:t('unavailable')},404);
+  companyId=company.data.id;
+  if(p.get('summary')==='1'){
+   const {data,error}=await db.rpc('company_catalog_summary',{p_company:companyId,p_private:false});
+   const total=data?.total;
+   if(error||!Number.isSafeInteger(total)||total<0)return response({error:t('unavailable')},503);
+   return response({summary:{total}});
+  }
  }
  const rawPage=Number(p.get('page')??0),page=Number.isSafeInteger(rawPage)&&rawPage>=0?Math.min(rawPage,208):0;
  let query=db.from('company_equipment').select(manage?'*':publicColumns,{count:'exact'}).eq('company_id',companyId);

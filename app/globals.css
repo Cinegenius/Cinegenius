@@ -1015,6 +1015,16 @@ input:-webkit-autofill:active {
 .location-map-count .browse-result-count { inline-size: 6ch; min-block-size: 32px; }
 .location-map .location-map-marker { display: flex; align-items: center; justify-content: center; background: transparent; border: 0; }
 .location-map-marker__dot { display: flex; align-items: center; justify-content: center; width: 14px; height: 14px; border: 2px solid var(--color-bg-primary); border-radius: 50%; background: var(--map-marker-color, var(--color-gold)); box-shadow: 0 2px 8px #0006; }
+.location-map-marker__store {
+  display: flex; flex: none; align-items: center; justify-content: center; gap: 6px;
+  min-width: 40px; max-width: 140px; height: 40px; padding: 0 10px;
+  border-radius: 12px; border: 2px solid #11161e; background: var(--color-gold);
+  color: #11161e; font-size: 12px; font-weight: 750; box-shadow: 0 2px 7px #0005;
+}
+.location-map-marker__store svg { flex: none; }
+.location-map-marker__store bdi { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.location-map-marker--active .location-map-marker__store,
+.location-map-marker:focus-visible .location-map-marker__store { box-shadow: 0 0 0 3px white, 0 3px 9px #0007; }
 .location-map-marker__cluster { width: 36px; height: 36px; border: 1px solid var(--map-marker-color, var(--color-gold)); background: var(--color-bg-secondary); color: var(--map-marker-color, var(--color-gold)); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .location-map-marker--active .location-map-marker__dot, .location-map-marker:focus-visible .location-map-marker__dot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-gold) 25%, transparent); }
 .location-map .leaflet-control-zoom.leaflet-bar { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
@@ -1128,6 +1138,8 @@ input:-webkit-autofill:active {
   .directory-results[data-view="map"] .directory-results-content { grid-column: 1; grid-row: 1; }
   .directory-results-map { grid-column: 2; grid-row: 1; position: sticky; top: 88px; }
   .directory-results-map .directory-map-frame { height: clamp(320px, 64svh, 680px); }
+  /* Reserve room for browsing offers without changing map bounds on pin clicks. */
+  .directory-results-map .directory-map-frame[data-company-map] { height: clamp(240px, 100svh - 495px, 560px); }
 }
 
 /* One brand treatment for all mobile directory map actions, alongside Genie. */

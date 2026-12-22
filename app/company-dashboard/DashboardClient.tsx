@@ -4,6 +4,7 @@ import CompanyCatalogManager from "@/components/companies/CompanyCatalogManager"
 import CompanyWebsiteConnection from "@/components/companies/CompanyWebsiteConnection";
 import CompanyLogo from "@/components/CompanyLogo";
 import { companyNewsHref } from "@/lib/company-news";
+import { readLocationSettings } from "@/lib/profile-locations";
 import CompanyOfferEntry from "@/components/CompanyOfferEntry";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import CurrencySelect from "@/components/CurrencySelect";
@@ -34,6 +35,7 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 type Company = {
   id: string; slug: string; name: string; logo_url: string | null; logo_background?: CompanyLogoBackground;
   website?: string | null; city: string; categories: string[]; published: boolean;
+  location_settings?: unknown;
   tagline: string | null; description: string | null;
   social_links: Record<string, string> | null;
 };
@@ -164,7 +166,8 @@ export default function DashboardClient({ accountId, company, permissionRole, co
 
         <div className="p-6 lg:p-8 max-w-3xl">
           {tab === "website" && canManageTeam && accountId && <CompanyWebsiteConnection accountId={accountId} companyId={company.id} website={company.website??""} published={company.published}/>}
-          {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany} />}
+          {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany}
+            showMapInvite={!readLocationSettings(company.location_settings).primary.mapVisible} />}
           {tab === "overview"  && <OverviewTab company={company} setTab={setTab} canDelete={isOwner} canEdit={canEditCompany} />}
           {tab === "services"  && <ServicesTab companyId={company.id} canEdit={canEditCompany} />}
           {tab === "team"      && <TeamTab companyId={company.id} permissionRole={permissionRole} canManageTeam={canManageTeam} />}
