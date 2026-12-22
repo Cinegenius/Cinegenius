@@ -342,6 +342,9 @@
     "projectsTitle": "Aktuális Filmprojektek",
     "jobsLabel": "Most keresett",
     "jobsTitle": "Aktuális Állások",
+    "viewAllFilmJobs": "Az összes filmes állás",
+    "discoverCompanies": "Cégek és stúdiók felfedezése",
+    "findEquipmentAndProps": "Technika és kellékek keresése",
     "reviewsEmpty": "Még nincsenek értékelések",
     "boardError": "Nem sikerült. Kérjük, próbáld újra.",
     "boardDeleteConfirm": "Biztosan törlöd ezt a bejegyzést?",
@@ -397,8 +400,9 @@
     "appComingSoon": "A CineGenius hamarosan alkalmazásként is elérhető."
   },
   "locations": {
-    "heroTitle": "A tökéletes helyszín",
+    "heroTitle": "Találj forgatási és fotózási helyszíneket",
     "heroTitleHighlight": "a projektedhez",
+    "directoryDescription": "Fedezz fel lakásokat, villákat, stúdiókat, ipari csarnokokat és szabadtéri helyszíneket forgatáshoz és fotózáshoz. Keress település és helyszíntípus szerint.",
     "heroDesc": "Lakások, villák, stúdiók, ipari terek és kültéri helyszínek a forgatásodhoz.",
     "heroCta": "Helyszín hozzáadása",
     "searchPlaceholder": "Város, helyszín neve vagy típusa...",
@@ -751,9 +755,9 @@
   },
   "companies": {
     "badge": "Cégek & Szolgáltatók",
-    "title": "Stúdiók, Kölcsönzők",
-    "titleHighlight": "& Ügynökségek",
-    "description": "Kamerakölcsönzés, hangstúdiók, utómunka és casting – találj szolgáltatókat a produkciódhoz.",
+    "title": "Találj filmes cégeket és szolgáltatókat",
+    "titleHighlight": "a produkciódhoz",
+    "description": "Keress kamera- és lámpakölcsönzőket, stúdiókat, étkeztetést kínáló cégeket és más szolgáltatókat. Válogass a cégek között hely és szolgáltatás szerint.",
     "allBrowse": "Összes böngészése",
     "addCompany": "+ Cég hozzáadása",
     "searchPlaceholder": "Cég, szolgáltatás, kulcsszó...",

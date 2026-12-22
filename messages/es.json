@@ -342,6 +342,9 @@
     "projectsTitle": "Proyectos de Cine Actuales",
     "jobsLabel": "Se busca ahora",
     "jobsTitle": "Empleos Actuales",
+    "viewAllFilmJobs": "Ver todos los empleos en cine",
+    "discoverCompanies": "Descubrir empresas y estudios",
+    "findEquipmentAndProps": "Buscar equipos y utilería",
     "reviewsEmpty": "Aún no hay reseñas",
     "boardError": "No se ha podido completar. Inténtalo de nuevo.",
     "boardDeleteConfirm": "¿Quieres eliminar esta publicación?",
@@ -397,8 +400,9 @@
     "appComingSoon": "CineGenius, pronto también como aplicación."
   },
   "locations": {
-    "heroTitle": "La locación perfecta",
+    "heroTitle": "Encuentra locaciones de cine y fotografía",
     "heroTitleHighlight": "para tu proyecto",
+    "directoryDescription": "Descubre apartamentos, villas, estudios, naves industriales y espacios al aire libre para rodajes y sesiones de fotos. Busca por lugar y tipo de locación.",
     "heroDesc": "Departamentos, villas, estudios, naves industriales y exteriores para tu rodaje.",
     "heroCta": "Publicar locación",
     "searchPlaceholder": "Ciudad, nombre de locación o tipo...",
@@ -751,9 +755,9 @@
   },
   "companies": {
     "badge": "Empresas & Proveedores",
-    "title": "Estudios, Alquiler",
-    "titleHighlight": "& Agencias",
-    "description": "Renta de cámaras, estudios de sonido, posproducción y casting: encuentra servicios para tu producción.",
+    "title": "Encuentra empresas de cine y proveedores",
+    "titleHighlight": "para tu producción",
+    "description": "Encuentra servicios de alquiler de cámaras e iluminación, estudios, catering y otros proveedores. Busca empresas por ubicación y tipo de servicio.",
     "allBrowse": "Ver todos",
     "addCompany": "+ Agregar empresa",
     "searchPlaceholder": "Empresa, servicio, palabra clave...",

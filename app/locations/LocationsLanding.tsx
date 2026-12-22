@@ -213,7 +213,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
         badge={t("landingBadge")}
         title={t("heroTitle")}
         titleHighlight={t("heroTitleHighlight")}
-        description={totalCount > 0 ? uiText("Ui.text_7c639bc99b8569", { value1: String(t("results", { count: totalCount })), value2: String(t("heroDesc")) }) : t("heroDesc")}
+        description={totalCount > 0 ? uiText("Ui.text_7c639bc99b8569", { value1: String(t("results", { count: totalCount })), value2: String(t("directoryDescription")) }) : t("directoryDescription")}
         cta={{ label: t("heroCta"), href: "/inserat?group=drehorte" }}
       >
 

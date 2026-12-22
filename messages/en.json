@@ -342,6 +342,9 @@
     "projectsTitle": "Current Film Projects",
     "jobsLabel": "Now hiring",
     "jobsTitle": "Current Jobs",
+    "viewAllFilmJobs": "View all film jobs",
+    "discoverCompanies": "Explore companies and studios",
+    "findEquipmentAndProps": "Find equipment and props",
     "reviewsEmpty": "No reviews yet",
     "boardError": "That didn’t work. Please try again.",
     "boardDeleteConfirm": "Delete this post?",
@@ -397,8 +400,9 @@
     "appComingSoon": "The CineGenius app is coming soon."
   },
   "locations": {
-    "heroTitle": "The perfect location",
+    "heroTitle": "Find filming and photography locations",
     "heroTitleHighlight": "for your project",
+    "directoryDescription": "Explore apartments, villas, studios, industrial halls and outdoor spaces for filming and photo shoots. Search by area and location type.",
     "heroDesc": "Apartments, villas, studios, industrial spaces and outdoor locations for your shoot.",
     "heroCta": "List a location",
     "searchPlaceholder": "City, location name or type...",
@@ -751,9 +755,9 @@
   },
   "companies": {
     "badge": "Companies & Service Providers",
-    "title": "Studios, Rental Houses",
-    "titleHighlight": "& Agencies",
-    "description": "Camera rental, recording studios, post-production and casting – find the services your production needs.",
+    "title": "Find film companies and service providers",
+    "titleHighlight": "for your production",
+    "description": "Find camera and lighting rentals, studios, caterers and other service providers. Browse companies by location and the services they offer.",
     "allBrowse": "Browse all",
     "addCompany": "+ Add company",
     "searchPlaceholder": "Company, service, keyword...",

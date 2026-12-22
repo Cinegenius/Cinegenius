@@ -342,6 +342,9 @@
     "projectsTitle": "Actuele filmprojecten",
     "jobsLabel": "Nu gezocht",
     "jobsTitle": "Actuele vacatures",
+    "viewAllFilmJobs": "Bekijk alle filmvacatures",
+    "discoverCompanies": "Ontdek bedrijven en studio’s",
+    "findEquipmentAndProps": "Vind apparatuur en rekwisieten",
     "reviewsEmpty": "Nog geen beoordelingen",
     "boardError": "Dat is niet gelukt. Probeer het opnieuw.",
     "boardDeleteConfirm": "Dit prikbordbericht echt verwijderen?",
@@ -397,8 +400,9 @@
     "appComingSoon": "CineGenius binnenkort ook als app."
   },
   "locations": {
-    "heroTitle": "De perfecte locatie",
+    "heroTitle": "Vind film- en fotolocaties",
     "heroTitleHighlight": "voor je project",
+    "directoryDescription": "Ontdek appartementen, villa’s, studio’s, industriehallen en buitenlocaties voor filmopnames en fotoshoots. Zoek op plaats en type locatie.",
     "heroDesc": "Appartementen, villa’s, studio’s, industriële ruimtes en buitenlocaties voor je opnames.",
     "heroCta": "Locatie toevoegen",
     "searchPlaceholder": "Plaats, locatienaam of type...",
@@ -751,9 +755,9 @@
   },
   "companies": {
     "badge": "Bedrijven en dienstverleners",
-    "title": "Studio's, verhuurders",
-    "titleHighlight": "en bureaus",
-    "description": "Cameraverhuur, geluidsstudio’s, postproductie en casting – vind diensten voor je productie.",
+    "title": "Vind filmbedrijven en dienstverleners",
+    "titleHighlight": "voor je productie",
+    "description": "Vind verhuurders van camera’s en verlichting, studio’s, cateraars en andere dienstverleners. Zoek bedrijven op vestigingsplaats en type dienst.",
     "allBrowse": "Alles doorzoeken",
     "addCompany": "+ Bedrijf toevoegen",
     "searchPlaceholder": "Bedrijf, dienst, zoekwoord...",

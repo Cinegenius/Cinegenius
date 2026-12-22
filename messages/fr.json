@@ -364,6 +364,9 @@
     "projectsTitle": "Projets cinématographiques en cours",
     "jobsLabel": "Recrutement en cours",
     "jobsTitle": "Offres d’emploi actuelles",
+    "viewAllFilmJobs": "Voir tous les emplois dans le cinéma",
+    "discoverCompanies": "Découvrir les entreprises et les studios",
+    "findEquipmentAndProps": "Trouver du matériel et des accessoires",
     "reviewsEmpty": "Pas encore d’avis",
     "boardError": "Échec. Veuillez réessayer.",
     "boardDeleteConfirm": "Supprimer cette publication ?",
@@ -419,8 +422,9 @@
     "appComingSoon": "L’application CineGenius arrive bientôt."
   },
   "locations": {
-    "heroTitle": "Le lieu idéal",
+    "heroTitle": "Trouvez des lieux de tournage et de shooting photo",
     "heroTitleHighlight": "pour votre projet",
+    "directoryDescription": "Découvrez des appartements, des villas, des studios, des halls industriels et des espaces extérieurs pour vos tournages et séances photo. Recherchez par zone géographique et par type de lieu.",
     "heroDesc": "Appartements, villas, studios, espaces industriels et extérieurs pour votre tournage.",
     "heroCta": "Proposer un lieu",
     "searchPlaceholder": "Ville, nom ou type de lieu…",
@@ -773,9 +777,9 @@
   },
   "companies": {
     "badge": "Entreprises & Prestataires",
-    "title": "Studios, Loueurs",
-    "titleHighlight": "& Agences",
-    "description": "Location de caméras, studios son, postproduction et casting : trouvez les services pour votre production.",
+    "title": "Trouvez des sociétés de cinéma et des prestataires",
+    "titleHighlight": "pour votre production",
+    "description": "Trouvez des loueurs de caméras et de matériel d’éclairage, des studios, des traiteurs et d’autres prestataires. Explorez les entreprises par zone géographique et par type de service.",
     "allBrowse": "Voir tout",
     "addCompany": "+ Ajouter une entreprise",
     "searchPlaceholder": "Entreprise, service, mot-clé...",

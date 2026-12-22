@@ -342,6 +342,9 @@
     "projectsTitle": "Progetti Cinematografici Attuali",
     "jobsLabel": "Cercasi ora",
     "jobsTitle": "Lavori Attuali",
+    "viewAllFilmJobs": "Vedi tutte le offerte di lavoro nel cinema",
+    "discoverCompanies": "Scopri aziende e studi",
+    "findEquipmentAndProps": "Trova attrezzature e oggetti di scena",
     "reviewsEmpty": "Ancora nessuna recensione",
     "boardError": "Non è andata a buon fine. Riprova.",
     "boardDeleteConfirm": "Vuoi eliminare questo post?",
@@ -397,8 +400,9 @@
     "appComingSoon": "CineGenius, presto anche come app."
   },
   "locations": {
-    "heroTitle": "La location perfetta",
+    "heroTitle": "Trova location cinematografiche e fotografiche",
     "heroTitleHighlight": "per il tuo progetto",
+    "directoryDescription": "Scopri appartamenti, ville, studi, capannoni industriali e spazi all’aperto per riprese e servizi fotografici. Cerca per zona e tipo di location.",
     "heroDesc": "Appartamenti, ville, studi, spazi industriali ed esterni per le tue riprese.",
     "heroCta": "Inserisci location",
     "searchPlaceholder": "Città, nome location o tipo...",
@@ -751,9 +755,9 @@
   },
   "companies": {
     "badge": "Aziende & Fornitori",
-    "title": "Studi, Noleggi",
-    "titleHighlight": "& Agenzie",
-    "description": "Noleggio camere, studi audio, postproduzione e casting: trova i servizi per la tua produzione.",
+    "title": "Trova aziende cinematografiche e fornitori di servizi",
+    "titleHighlight": "per la tua produzione",
+    "description": "Trova servizi di noleggio di cineprese e luci, studi, catering e altri fornitori. Cerca le aziende per zona e tipo di servizio.",
     "allBrowse": "Sfoglia tutto",
     "addCompany": "+ Aggiungi azienda",
     "searchPlaceholder": "Azienda, servizio, parola chiave...",

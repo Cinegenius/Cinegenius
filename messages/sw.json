@@ -364,6 +364,9 @@
     "projectsTitle": "Miradi ya Filamu ya Sasa",
     "jobsLabel": "Kuna ajira sasa",
     "jobsTitle": "Ajira za Sasa",
+    "viewAllFilmJobs": "Tazama kazi zote za filamu",
+    "discoverCompanies": "Gundua kampuni na studio",
+    "findEquipmentAndProps": "Tafuta vifaa na zana za kuigizia",
     "reviewsEmpty": "Hakuna maoni bado",
     "boardError": "Hilo halikufanikiwa. Tafadhali jaribu tena.",
     "boardDeleteConfirm": "Futa chapisho hili?",
@@ -419,8 +422,9 @@
     "appComingSoon": "Programu ya CineGenius inakuja hivi karibuni."
   },
   "locations": {
-    "heroTitle": "Eneo bora kabisa",
+    "heroTitle": "Tafuta maeneo ya kurekodi filamu na kupiga picha",
     "heroTitleHighlight": "kwa mradi wako",
+    "directoryDescription": "Gundua fleti, vila, studio, kumbi za viwandani na maeneo ya nje ya kurekodi filamu na kupiga picha. Tafuta kulingana na mahali na aina ya eneo.",
     "heroDesc": "Vyumba, majumba, studio, maeneo ya viwanda na maeneo ya nje kwa ajili ya upigaji picha wako.",
     "heroCta": "Orodhesha eneo",
     "searchPlaceholder": "Jiji, jina la eneo au aina...",
@@ -773,9 +777,9 @@
   },
   "companies": {
     "badge": "Makampuni & Watoa Huduma",
-    "title": "Studio, Nyumba za Kukodisha",
-    "titleHighlight": "& Wakala",
-    "description": "Kodi kamera, studio za kurekodi, uzalishaji wa baada ya kurekodi na uteuzi – pata huduma zinazohitajika kwa uzalishaji wako.",
+    "title": "Tafuta kampuni za filamu na watoa huduma",
+    "titleHighlight": "kwa utayarishaji wa filamu yako",
+    "description": "Tafuta huduma za kukodisha kamera na taa, studio, huduma za chakula na nyinginezo. Chagua kampuni kulingana na mahali zilipo na huduma zinazotoa.",
     "allBrowse": "Vinakili vyote",
     "addCompany": "+ Ongeza kampuni",
     "searchPlaceholder": "Kampuni, huduma, neno kuu...",

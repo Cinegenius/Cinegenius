@@ -188,7 +188,7 @@ async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromi
   }
   return <div className="site-container grid items-start gap-7 py-7 sm:gap-8 sm:py-9">
     {liveProps.length > 0 && <section className="home-section-divider min-w-0" aria-labelledby="home-marketplace-title">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><h2 id="home-marketplace-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("findEquipmentTitle")}</h2><Link href="/marketplace" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{tc("viewAll")} <ArrowRight size={13} /></Link></div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><h2 id="home-marketplace-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("findEquipmentTitle")}</h2><Link href="/marketplace" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{t("findEquipmentAndProps")} <ArrowRight size={13} /></Link></div>
       <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
         {liveProps.map((prop) => (
                 <Link
@@ -234,7 +234,7 @@ async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromi
     </section>}
     {liveJobs.length > 0 && <section className="home-section-divider home-section-divider--border min-w-0 border-t border-transparent pt-4" aria-labelledby="home-jobs-title">
       <div className="relative isolate overflow-hidden rounded-3xl border border-gold/40 bg-bg-primary bg-gradient-to-br from-gold/[0.12] via-bg-secondary/95 to-cyan-400/[0.08] p-4 shadow-[0_22px_60px_rgba(0,0,0,0.3)] sm:p-6 lg:p-7 before:pointer-events-none before:absolute before:-right-12 before:-top-24 before:h-72 before:w-72 before:rounded-full before:bg-gold/[0.14] before:blur-3xl">
-        <div className="relative mb-4 flex flex-wrap items-center justify-between gap-3 sm:mb-5"><h2 id="home-jobs-title" className="font-display text-2xl font-bold text-text-primary sm:text-3xl">{t("jobsTitle")}</h2><Link href="/jobs" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gold px-3 text-xs font-bold text-bg-primary transition-colors hover:bg-gold-light sm:text-sm">{tc("viewAll")} <ArrowRight size={14} aria-hidden="true" /></Link></div>
+        <div className="relative mb-4 flex flex-wrap items-center justify-between gap-3 sm:mb-5"><h2 id="home-jobs-title" className="font-display text-2xl font-bold text-text-primary sm:text-3xl">{t("jobsTitle")}</h2><Link href="/jobs" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gold px-3 text-xs font-bold text-bg-primary transition-colors hover:bg-gold-light sm:text-sm">{t("viewAllFilmJobs")} <ArrowRight size={14} aria-hidden="true" /></Link></div>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
           {liveJobs.map(job => <Link key={job.id} href={`/jobs/${job.id}`} className="group relative flex min-h-11 min-w-0 items-start gap-3 overflow-hidden rounded-2xl border border-gold/25 bg-bg-secondary p-4 shadow-[0_12px_30px_rgba(0,0,0,0.26)] transition-colors hover:border-gold/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
             <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-gold via-gold/80 to-cyan-400/70" />
@@ -255,12 +255,12 @@ async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromi
 }
 
 async function HomePartnersAndLocations({ dataPromise }: { dataPromise: HomeDataPromise }) {
-  const [data, uiText, t, tc] = await Promise.all([dataPromise, getTranslations(), getTranslations("home"), getTranslations("common")]);
+  const [data, uiText, t] = await Promise.all([dataPromise, getTranslations(), getTranslations("home")]);
   if (!data || (!data.companies.length && !data.liveLocations.length)) return null;
   const { companies } = data;
   return <div className="site-container grid items-start gap-7 py-7 sm:gap-8 sm:py-9">
     {companies.length > 0 && <section className="home-section-divider min-w-0" aria-labelledby="home-companies-title">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><div><p className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold">{t("companiesLabel")}</p><h2 id="home-companies-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("companiesTitle")}</h2></div><Link href="/companies" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{tc("viewAll")} <ArrowRight size={13} /></Link></div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><div><p className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold">{t("companiesLabel")}</p><h2 id="home-companies-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("companiesTitle")}</h2></div><Link href="/companies" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{t("discoverCompanies")} <ArrowRight size={13} /></Link></div>
       <HomeCompanyPartners companies={companies.map(c => ({
         id: c.id, href: `/companies/${c.slug ?? c.id}`, name: c.name, logo: c.logo, logoBackground: c.logoBackground, city: c.city,
         category: taxonomyLabel(COMPANY_CATEGORIES.find(category => category.id === c.category)?.label ?? "", uiText) || undefined,

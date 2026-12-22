@@ -342,6 +342,9 @@
     "projectsTitle": "Aktuella filmprojekt",
     "jobsLabel": "Sökes just nu",
     "jobsTitle": "Aktuella jobb",
+    "viewAllFilmJobs": "Visa alla filmjobb",
+    "discoverCompanies": "Upptäck företag och studior",
+    "findEquipmentAndProps": "Hitta utrustning och rekvisita",
     "reviewsEmpty": "Inga omdömen ännu",
     "boardError": "Det gick tyvärr inte. Försök igen.",
     "boardDeleteConfirm": "Vill du verkligen ta bort det här anslaget?",
@@ -397,8 +400,9 @@
     "appComingSoon": "CineGenius kommer snart som app."
   },
   "locations": {
-    "heroTitle": "Den perfekta inspelningsplatsen",
+    "heroTitle": "Hitta film- och fotoplatser",
     "heroTitleHighlight": "för ditt projekt",
+    "directoryDescription": "Upptäck lägenheter, villor, studior, industrihallar och utomhusmiljöer för filminspelningar och fotograferingar. Sök efter ort och typ av plats.",
     "heroDesc": "Lägenheter, villor, studior, industrilokaler och utomhusmiljöer för din inspelning.",
     "heroCta": "Lägg till inspelningsplats",
     "searchPlaceholder": "Ort, namn på inspelningsplats eller typ …",
@@ -751,9 +755,9 @@
   },
   "companies": {
     "badge": "Företag och tjänsteleverantörer",
-    "title": "Studior, uthyrare",
-    "titleHighlight": "och byråer",
-    "description": "Kamerauthyrning, ljudstudior, efterbearbetning och casting – hitta tjänster för din produktion.",
+    "title": "Hitta filmbolag och tjänsteleverantörer",
+    "titleHighlight": "för din produktion",
+    "description": "Hitta uthyrare av kameror och ljusutrustning, studior, cateringföretag och andra leverantörer. Sök efter företag utifrån ort och typ av tjänst.",
     "allBrowse": "Bläddra bland alla",
     "addCompany": "+ Lägg till företag",
     "searchPlaceholder": "Företag, tjänst, sökord …",
