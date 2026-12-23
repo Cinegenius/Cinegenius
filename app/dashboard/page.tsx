@@ -51,7 +51,7 @@ import Link from "next/link";
 import {
   Calendar, MessageSquare, BarChart2, Plus, Briefcase, CheckCircle, ChevronRight,
   ExternalLink, Pencil, Save, Loader2, Upload, Check, X, Clock, ShieldCheck,
-  Building2, FileText, ArrowLeft,
+  Building2, FileText, ArrowLeft, Package,
 } from "lucide-react";
 import { useUser } from "@clerk/nextjs";
 import { compressImage, MAX_FUNCTION_UPLOAD_BYTES } from "@/lib/compressImage";
@@ -644,6 +644,10 @@ function DashboardContent() {
           <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-3 sm:px-6">
             <button onClick={() => navigateDashboardTab("listings")} className={`min-h-11 rounded-lg border px-3 text-sm font-medium transition-colors ${activeTab === "listings" ? "border-gold/40 bg-gold/10 text-gold" : "border-border text-text-secondary hover:text-text-primary"}`}>{uiText("profile.tabListings")}</button>
             <button onClick={() => navigateDashboardTab("jobs")} className={`min-h-11 rounded-lg border px-3 text-sm font-medium transition-colors ${activeTab === "jobs" ? "border-gold/40 bg-gold/10 text-gold" : "border-border text-text-secondary hover:text-text-primary"}`}>{uiText("Ui.text_4012fde18eb1f5")}</button>
+            <Link href="/dashboard/fundus" prefetch={false} className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium text-gold hover:border-gold">
+              <Package size={16} aria-hidden="true" className="shrink-0" />
+              <span className="min-w-0 break-words">{uiText("FundusEntry.name")}</span>
+            </Link>
             <Link href="/dashboard?tab=analytics" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm text-text-secondary hover:bg-bg-elevated"><BarChart2 size={16} aria-hidden="true" />{uiText("nav.analytics")}</Link>
             <Link href="/company-dashboard" className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm text-text-secondary transition-colors hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_70ede6b97ecfb0", { part1: () => (<Building2 size={15} />) })}</Link>
           </div>
@@ -664,6 +668,14 @@ function DashboardContent() {
               {(inbox.status === "error" || inbox.status === "expired") && <Link href="/messages" className="flex min-h-11 flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text-secondary"><span>{uiText("nav.messages")}</span><span>{uiText("common.unavailable")}</span></Link>}
               {incomingError && <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm text-text-secondary"><span>{uiText("nav.bookings")}: {uiText("common.unavailable")}</span><button type="button" onClick={() => setIncomingReload(value => value + 1)} className="min-h-11 rounded-lg border border-border px-3 text-text-primary">{uiText("PrivacySettings.retry")}</button></div>}
               <SetupStatusNotice />
+              <Link href="/dashboard/fundus" prefetch={false} className="flex min-h-14 items-center gap-3 rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm transition-colors hover:bg-bg-elevated">
+                <Package size={20} aria-hidden="true" className="shrink-0 text-gold" />
+                <span className="min-w-0 flex-1 break-words">
+                  <span className="block font-semibold text-text-primary">{uiText("FundusEntry.name")}</span>
+                  <span className="mt-1 block text-xs leading-5 text-text-secondary">{uiText("FundusEntry.hint")}</span>
+                </span>
+                <ChevronRight size={17} aria-hidden="true" className="shrink-0 text-text-muted" />
+              </Link>
               <ServiceWorkspaceEntry />
               <PersonalAreaHome />
             </div>

@@ -32,6 +32,7 @@ import type { ListingProvider } from "@/lib/listing-provider";
 
 type Prop = {
   id: string;
+  isFundus?: boolean;
   title: string;
   category: string;
   vendor: string;
@@ -156,7 +157,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
             <div data-offer-actions className="mb-5 min-w-0 space-y-3">
               <div className="flex flex-wrap items-center gap-2 [&_button]:min-h-11 [&_button]:min-w-11">
                 {isOwner && (
-                  <Link href={`/dashboard?tab=listings`}
+                  <Link href={prop.isFundus ? `/dashboard/fundus?item=${encodeURIComponent(prop.id)}` : "/dashboard?tab=listings"}
                     className="flex items-center gap-1.5 px-3 py-1.5 border border-gold/40 text-gold text-xs font-medium rounded-lg hover:bg-gold/10 transition-colors">{uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={12} />) })}</Link>
                 )}
                 <FavoriteButton

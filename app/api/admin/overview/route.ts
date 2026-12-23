@@ -7,7 +7,8 @@ import { getTranslations as getResponseTranslations } from "next-intl/server";
 type CountFilter = { op: "eq" | "in" | "gt"; column: string; value: string | boolean | string[] };
 
 async function countRows(table: string, filter?: CountFilter) {
-  const query = db.from(table).select("*", { count: "exact", head: true });
+  let query = db.from(table).select("*", { count: "exact", head: true });
+  if (table === "listings") query = query.or("metadata->>fundus_item.is.null,moderation_status.neq.draft,published.eq.true");
   const result = !filter
     ? await query
     : filter.op === "eq"
@@ -59,6 +60,7 @@ export async function GET(request: Request) {
     }
     const recentListingsPromise = db.from("listings")
       .select("id, company_id, type, title, city, price, published, moderation_status, created_at")
+      .or("metadata->>fundus_item.is.null,moderation_status.neq.draft,published.eq.true")
       .order("created_at", { ascending: false }).limit(6)
       .then(({ data, error }) => {
         if (error) throw new Error(`Admin overview recent listings: ${error.message}`);

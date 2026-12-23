@@ -63,6 +63,10 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
         if (!response.ok) throw new Error();
         const body = await response.json();
         if (controller.signal.aborted) return;
+        // A previous history entry may refer to a category whose last public item was withdrawn.
+        if (category && !body.summary.categories.includes(category)) {
+          setFilters(previous => ({...previous, category: '', page: 0}));
+        }
         setResult({key, data: body.data, count: body.count, categories: body.summary.categories, total: body.summary.total});
         setError('');
       } catch {
@@ -70,7 +74,7 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
       }
     }, 180);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [key, retry]);
+  }, [key, retry, category, setFilters]);
 
   const busy = result?.key !== key, errorHere = error === key;
   const items = busy ? [] : result.data;
@@ -110,7 +114,7 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
         <label className={label}>{t('searchLabel')}
           <span className="relative min-w-0">
             <Search aria-hidden="true" size={17} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-text-muted"/>
-            <input className={`${control} ps-10 max-sm:text-base`} type="search" placeholder={ui('props.searchPlaceholder')} value={q} onChange={e => updateFilters({q: e.target.value})}/>
+            <input className={`${control} ps-10 max-sm:text-base`} type="search" value={q} onChange={e => updateFilters({q: e.target.value})}/>
           </span>
         </label>
         <label className={label}>{ui('MarketplaceNavigation.category')}
@@ -141,7 +145,7 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
           <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 ${expanded ? '' : 'max-sm:[&>:nth-child(n+3)]:hidden sm:max-md:[&>:nth-child(n+4)]:hidden md:max-lg:[&>:nth-child(n+5)]:hidden lg:max-xl:[&>:nth-child(n+6)]:hidden xl:[&>:nth-child(n+7)]:hidden'}`}>
             {(expanded ? items : previewOrder(items)).map(item => <Link key={item.id} href={catalogItemHref(slug,item.id)}
               className="browse-card flex min-w-0 flex-col transition-colors hover:border-gold/60">
-              <div className="relative aspect-[4/3] overflow-hidden bg-bg-elevated">
+              <div className={`relative overflow-hidden bg-bg-elevated ${item.category === 'kostuem-kleidung' ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}>
                 {item.images?.[0]
                   ? <ListingImage src={item.images[0]} alt="" fill className="bg-white object-contain p-2" loading="lazy" mediaSize="thumbnail" sizes="(max-width:640px) 45vw,220px"/>
                   : <Package aria-hidden="true" size={30} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-text-muted"/>}

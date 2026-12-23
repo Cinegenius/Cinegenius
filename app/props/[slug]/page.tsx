@@ -43,6 +43,7 @@ async function getProp(slug: string, mode: ListingPresentationMode) {
 
     return {
       id: data.id,
+      isFundus: !data.company_id && rawMetadata.fundus_item === true,
       title: data.title ?? modelText("Ui.text_27c673e10176f0"),
       category: data.category ?? "Requisiten",
       vendor: provider.name,
@@ -126,7 +127,7 @@ export default async function PropDetailPage({
 
   return (
     <>
-      {mode.preview?<ListingPreviewNotice id={prop.id}/>:<JsonLd data={jsonLd} />}
+      {mode.preview?<ListingPreviewNotice id={prop.id} isFundus={prop.isFundus}/>:<JsonLd data={jsonLd} />}
       <PropDetail prop={displayProp} />
     </>
   );

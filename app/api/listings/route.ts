@@ -69,7 +69,7 @@ export async function GET(req: NextRequest) {
     try {
       const companyIds = await editableCompanyIdsForUser(userId);
       const [ownResult, companyResult] = await Promise.all([
-        db.from("listings").select(LISTING_COLS).eq("user_id", userId).order("created_at", { ascending: false }).limit(200),
+        db.from("listings").select(LISTING_COLS).eq("user_id", userId).is("metadata->>fundus_item",null).order("created_at", { ascending: false }).limit(200),
         companyIds.length
           ? db.from("listings").select(LISTING_COLS).in("company_id", companyIds).order("created_at", { ascending: false }).limit(200)
           : Promise.resolve({ data: [], error: null }),
@@ -201,6 +201,8 @@ export async function POST(req: Request) {
   if (attemptedApproval(body)) return privateNoStoreJson({ error: (await getTranslations("OfferModeration"))("adminOnly") }, 403);
   const { type, title, description, price, city, category, image_url, company_id,
           metadata, blocked_dates, floor_plan_url, extra_images, rental_type, draft, onboarding_request_key } = body;
+  // Only the inventory transaction can attach this marker and its ownership row.
+  if (Object.hasOwn(metadata ?? {}, "fundus_item")) return privateNoStoreJson({error: tResponse("System.requestFailed")}, 400);
 
   let storedImageUrl = image_url ?? null;
   let storedExtraImages = extra_images;
@@ -363,12 +365,15 @@ export async function DELETE(req: NextRequest) {
   if (!id) return NextResponse.json({ error: tResponse('System.m_bf75e9a69ba7') }, { status: 400 });
 
   // A technical creator must lose company access when their membership ends.
-  const current = await db.from("listings").select("id,user_id,company_id").eq("id", id).maybeSingle();
+  const current = await db.from("listings").select("id,user_id,company_id,metadata").eq("id", id).maybeSingle();
   if (current.error) return privateNoStoreJson({ error: tResponse('System.requestFailed') }, 503);
   try {
     if (!current.data || !await canEditListing(userId, current.data)) return privateNoStoreJson({ error: tResponse('System.m_6031a8e7b450') }, 404);
   } catch {
     return privateNoStoreJson({ error: tResponse('System.requestFailed') }, 503);
+  }
+  if ((current.data.metadata as Record<string, unknown> | null)?.fundus_item === true) {
+    return privateNoStoreJson({error: tResponse("FundusEntry.open"), code: "fundus_editor_required"}, 409);
   }
   let removal = db
     .from("listings")

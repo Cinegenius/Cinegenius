@@ -38,6 +38,12 @@ export async function GET(req:NextRequest){
  const rawPage=Number(p.get('page')??0),page=Number.isSafeInteger(rawPage)&&rawPage>=0?Math.min(rawPage,208):0;
  let query=db.from('company_equipment').select(manage?'*':publicColumns,{count:'exact'}).eq('company_id',companyId);
  if(!manage)query=query.eq('published',true);
+ // Recover an ambiguous create response by immutable id, within this editor's company only.
+ if(manage&&p.has('item')){
+  const id=p.get('item');
+  if(!uuid(id))return response({error:t('invalid')},400);
+  query=query.eq('id',id);
+ }
  const q=(p.get('q')??'').slice(0,100).replace(/[(),%*\\]/g,' ').trim();
  if(q)query=query.or(`name.ilike.%${q}%,brand.ilike.%${q}%,model.ilike.%${q}%`);
  const category=p.get('category');if(category&&category.length<=120)query=query.eq('category',category);

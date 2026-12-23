@@ -39,6 +39,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   } catch {
     return NextResponse.json({ error: tResponse('System.m_1178621fba1b') }, { status: 500 });
   }
+  if (listing.metadata?.fundus_item === true) {
+    return NextResponse.json({error: tResponse("FundusEntry.open"), code: "fundus_editor_required"}, {status: 409});
+  }
   if (listing.type === "prop" || listing.type === "vehicle") {
     const publication = await (await import("@/lib/marketplace-publication-server")).publishMarketplaceOffer(listing, userId);
     if (publication.outcome === "published") {

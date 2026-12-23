@@ -10,7 +10,12 @@ export async function readableProtectedMedia(reference: string, viewerId: string
   if (!key) return null;
   const { data, error } = await db.rpc("readable_media_asset", { p_key: key, p_viewer: viewerId });
   if (error) throw new Error("Media permission lookup failed");
-  const asset = Array.isArray(data) ? data[0] : data;
+  let asset = Array.isArray(data) ? data[0] : data;
+  if (!asset && key.split("/").length === 2) {
+    const fundus = await db.rpc("readable_fundus_photo", { p_key: key, p_viewer: viewerId });
+    if (fundus.error) return null;
+    asset = Array.isArray(fundus.data) ? fundus.data[0] : fundus.data;
+  }
   return asset && asset.storage_path === key ? asset as { storage_path: string; mime_type: string } : null;
 }
 

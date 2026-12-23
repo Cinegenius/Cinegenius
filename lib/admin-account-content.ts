@@ -15,7 +15,9 @@ export type AccountContent = {
 async function contentRows<T>(table: string, columns: string, ownerKey: string, ids: string[]): Promise<T[]> {
   const rows: T[] = [];
   for (let page = 0; page < 10; page++) {
-    const { data, error } = await db.from(table).select(columns).in(ownerKey, ids)
+    let query = db.from(table).select(columns).in(ownerKey, ids);
+    if (table === "listings") query = query.or("metadata->>fundus_item.is.null,moderation_status.neq.draft,published.eq.true");
+    const { data, error } = await query
       .order("id", { ascending: true }).range(page * 1000, (page + 1) * 1000 - 1);
     if (error) throw new Error("account_content_read_failed");
     rows.push(...(data ?? []) as T[]);

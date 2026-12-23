@@ -27,7 +27,7 @@ import { useAuth, useUser } from "@clerk/nextjs";
 import { useLocale, useTranslations } from "next-intl";
 import { compressImage, compressAvatar, MAX_FUNCTION_UPLOAD_BYTES, safeObjectURL } from "@/lib/compressImage";
 import {
-  Camera, CheckCircle, User, Lock, Bell, Film,
+  Camera, CheckCircle, User, Lock, Bell, Film, Package,
   Plus, X, Save, Upload, ShieldCheck, AlertCircle, Loader2,
   Globe, Plane, Video, Banknote, Clapperboard, Link2, AtSign, PlayCircle, ExternalLink,
   Users2, Eye, EyeOff, Pencil, Check, Search, ChevronDown, ChevronLeft,
@@ -1521,6 +1521,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
               {[
                 { href: "/profile", label: uiText("Ui.text_4f2308fdddb262"), icon: User, active: activeTab === "profile" },
                 { href: "/dashboard?tab=listings", label: uiText("nav.myOffers"), icon: Film, active: false },
+                { href: "/dashboard/fundus", label: uiText("FundusEntry.name"), icon: Package, active: false },
                 { href: "/messages?view=friends", label: uiText("nav.contacts"), icon: Users2, active: false },
                 { href: "/dashboard?tab=settings", label: uiText("nav.accountSettings"), icon: ShieldCheck, active: false },
               ].map(({ href, label, icon: Icon, active }) => <Link key={href} href={href} aria-current={active ? "page" : undefined}

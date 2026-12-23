@@ -1,3 +1,9 @@
+## Fundus für Privatpersonen und Firmen · 23. Dezember 2026 · lokal geprüft
+
+Neue Erweiterung nach dem veröffentlichten Berufs- und Anmeldeauftrag. Kostüm, Requisiten und Equipment mit eigenen Angaben, Fotos, freiwilligem Einstieg, Profilgalerie und getrenntem Marktplatzweg. Eine Kostümauswahl lässt unpassende Technik aus dem Profil heraus. Die Erweiterung ändert die Priorität bestehender Datenschutz- und Funktionsaufträge nicht.
+
+Lokaler Bau und Funktionsprüfungen abgeschlossen. Offen sind ein Veröffentlichungsauftrag, die Prüfung der Datenbankänderung einschließlich Kontolöschung und Wiederherstellung sowie die anschließende Liveprüfung. [Prüfbericht](test-reports/personal-fundus-2026-12-23.md).
+
 ## Aktiver vorrangiger Funktionsfehler: App bleibt beim Logo · 21. Dezember 2026
 
 Markus meldet nach dem TestFlight-43-Update: Die App bleibt beim CineGenius-Logo stehen, der Einstieg ist nicht möglich und es erscheint keine Wiederholen-Aktion. **Nutzerbeleg vorhanden; lokal nicht reproduziert, Ursache offen, kein Fix.** Dieser Startfehler hat Vorrang vor weiteren Funktionsausbauten. Die bestätigte Apple-Verarbeitung und Verfügbarkeit von 1.0 (43) ausschließlich für Markus in CineGenius Intern bleiben gültig; sie belegen keine erfolgreiche Gerätebedienung.

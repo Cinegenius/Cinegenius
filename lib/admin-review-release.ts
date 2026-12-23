@@ -24,6 +24,10 @@ export async function releaseReviewedListing(id: string, body: Record<string, un
     if (typeof body.revision !== "string" || !/^[a-f0-9]{64}$/.test(body.revision) || !["approve", "hide", "changes_requested", "reject"].includes(String(action)) || !reason) return fail("reviewRequired", 400);
     if (review.dto.revision !== body.revision) return fail("stale", 409);
     const listing = review.record;
+    const isFundus = kind === "listing" && listing.type === "prop" && !listing.company_id
+      && (listing.metadata as Record<string, unknown> | null)?.fundus_item === true;
+    const notificationHref = kind === "company_equipment" ? "/company-dashboard"
+      : isFundus ? `/dashboard/fundus?item=${encodeURIComponent(id)}` : "/dashboard?tab=listings";
     const warnings = [...review.dto.issues];
     if (action === "approve") {
       if (kind === "listing" && listing.type === "job") {
@@ -47,7 +51,7 @@ export async function releaseReviewedListing(id: string, body: Record<string, un
       ...(countryReview ? {p_admin:isConfiguredAdmin(review.admin.userId,process.env.ADMIN_USER_IDS)} : {}),
       p_kind: kind, p_id: id, p_expected: listing, p_provider_company: review.providerCompany, p_provider_profile: review.providerProfile,
       p_action: action, p_actor: review.admin.userId, p_reason: reason,
-      p_notification: { ...localizedNotification({ title: { key: "offerTitle" }, body: { key: "offerBody_" + ({ approve: "approved", hide: "hidden", changes_requested: "changes_requested", reject: "rejected" }[String(action)]), values: { title: review.dto.title } } }),  href: kind === "listing" ? "/dashboard?tab=listings" : "/company-dashboard" },
+      p_notification: { ...localizedNotification({ title: { key: "offerTitle" }, body: { key: "offerBody_" + ({ approve: "approved", hide: "hidden", changes_requested: "changes_requested", reject: "rejected" }[String(action)]), values: { title: review.dto.title } } }), href: notificationHref },
     });
     if (result.error?.message?.startsWith("job_expiry_")) return NextResponse.json({ error: (await getTranslations("JobExpiry"))(result.error.message.slice(11)) }, { status: 422, headers: REVIEW_HEADERS });
     if(result.error?.message==="catalog_publish_limit")return NextResponse.json({error:(await getTranslations("CompanyCatalog"))("catalog_publish_limit")},{status:409,headers:REVIEW_HEADERS});

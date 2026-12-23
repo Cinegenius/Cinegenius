@@ -37,6 +37,7 @@ export async function GET(req:NextRequest,{params}:{params:Promise<{id:string}>}
     if(row!==null&&!isListingEditorRow(row,id))throw new Error('listing_editor_invalid_record');
     const data:unknown=row;
     if(!isListingEditorRow(data,id)||!await canEditListing(auth.userId,data))return reply({error:t('System.m_6031a8e7b450')},404);
+    if ((data.metadata as Record<string, unknown> | null)?.fundus_item === true) return reply({error:t("FundusEntry.open"),code:"fundus_editor_required"},409);
     const account=!data.responsible_person&&!data.company_id&&data.user_id===auth.userId?await accountResponsiblePerson(auth.userId):null;
     return reply({accountId:auth.userId,data:{...data,responsible_person:data.responsible_person||(!data.company_id&&data.user_id===auth.userId?bindResponsiblePerson(account,auth.userId):null)}});
   }catch{return reply({error:t('System.requestFailed')},503);}
@@ -63,10 +64,12 @@ export async function PATCH(
   } catch {
     return NextResponse.json({ error: tResponse('System.m_1178621fba1b') }, { status: 500 });
   }
+  if ((current.metadata as Record<string, unknown> | null)?.fundus_item === true) return NextResponse.json({error: tResponse("FundusEntry.open"), code: "fundus_editor_required"}, {status: 409});
   const body = await req.json().catch(() => null);
   if (!body) return NextResponse.json({ error: tResponse('System.m_0e4698bf4051') }, { status: 400 });
 
   const { title, description, price, city, published, image_url, extra_images, metadata, blocked_dates } = body;
+  if (Object.hasOwn(metadata ?? {}, "fundus_item")) return NextResponse.json({error: tResponse("System.requestFailed")}, {status: 400});
 
   if (current.type === "job" && metadata !== undefined && body.content_revision !== current.content_revision) return NextResponse.json({ error: (await getTranslations("OfferModeration"))("stale") }, { status: 409 });
 
@@ -280,7 +283,7 @@ export async function DELETE(
 
   const { data: listing } = await db
     .from("listings")
-    .select("id, type, user_id, company_id")
+    .select("id, type, user_id, company_id, metadata")
     .eq("id", id).maybeSingle();
 
   if (!listing) return NextResponse.json({ error: tResponse('System.m_6031a8e7b450') }, { status: 404 });
@@ -290,6 +293,7 @@ export async function DELETE(
     return NextResponse.json({ error: tResponse('System.m_1178621fba1b') }, { status: 500 });
   }
 
+  if ((listing.metadata as Record<string, unknown> | null)?.fundus_item === true) return NextResponse.json({error: tResponse("FundusEntry.open"), code: "fundus_editor_required"}, {status: 409});
   const { error } = await db
     .from("listings")
     .delete()

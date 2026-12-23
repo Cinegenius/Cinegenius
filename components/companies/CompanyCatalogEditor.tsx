@@ -6,14 +6,13 @@ import {useAuth} from '@clerk/nextjs';
 import {useTranslations} from 'next-intl';
 import FormDraftStatus from '@/components/FormDraftStatus';
 import {useFormDraft} from '@/lib/use-form-draft';
-import {DEPARTMENTS} from '@/lib/marketplaceCategories';
-import {marketplaceCategoryLabel} from '@/lib/marketplace-offer';
+import CompanyCatalogCategory from './CompanyCatalogCategory';
 import CurrencySelect from '@/components/CurrencySelect';
 import MediaImage from '@/components/MediaImage';
 import type {CatalogEquipment} from '@/lib/company-catalog';
 
-export default function CompanyCatalogEditor({companyId,account,item,onSaved,onClose}:{companyId:string;account:string;item:CatalogEquipment;onSaved:()=>void;onClose:()=>void}){
- const t=useTranslations('CompanyCatalog'),market=useTranslations('MarketplaceOffer'),taxonomy=useTranslations('MarketplaceCatalog'),ui=useTranslations();
+export default function CompanyCatalogEditor({companyId,account,item,categories,onSaved,onClose}:{companyId:string;categories?:string[];account:string;item:CatalogEquipment;onSaved:()=>void;onClose:()=>void}){
+ const t=useTranslations('CompanyCatalog'),market=useTranslations('MarketplaceOffer'),ui=useTranslations();
  const {userId}=useAuth(),owner=useRef(userId);useLayoutEffect(()=>{owner.current=userId;return()=>{owner.current=undefined;};},[userId]);
  const [value,setValue]=useState({profileLinks:profileLinksForEdit(item.profile_links),id:item.id,reference:item.catalog_reference??(item.content_revision?item.id:''),name:item.name,category:item.category,mode:item.catalog_mode??'rent',currency:item.currency??'EUR',rent_price:item.price_on_request?'':String(item.price_day??''),sale_price:String(item.catalog_sale_price??''),unit:item.catalog_rent_unit??'day',quantity:String(item.quantity??1),brand:item.brand??'',model:item.model??'',description:item.description??'',images:item.images??[] as string[],revision:item.content_revision??null});
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),pending=useRef(false);
@@ -36,7 +35,7 @@ export default function CompanyCatalogEditor({companyId,account,item,onSaved,onC
   <fieldset disabled={busy||!same||!draft.loaded} className="grid min-w-0 gap-4 sm:grid-cols-2">
    <label className="min-w-0 text-sm text-text-secondary">{t('reference')}<input className={control} value={value.reference} readOnly={value.revision!==null} maxLength={120} onChange={e=>set('reference',e.target.value)}/></label>
    {fields.map(([key,label])=><label key={key} className="min-w-0 text-sm text-text-secondary">{label}<input className={control} value={value[key as keyof typeof value] as string} inputMode={key==='quantity'?'numeric':undefined} maxLength={key==='name'?200:120} onChange={e=>set(key,e.target.value)}/></label>)}
-   <label className="min-w-0 text-sm text-text-secondary">{ui('MarketplaceNavigation.category')}<select className={control} value={value.category} onChange={e=>set('category',e.target.value)}><option value="">{market('choose')}</option>{value.category&&!DEPARTMENTS.some(d=>d.groups.some(g=>g.id===value.category))&&<option value={value.category}>{marketplaceCategoryLabel(value.category,taxonomy)}</option>}{DEPARTMENTS.filter(d=>d.id!=='dienstleistungen').map(d=><optgroup key={d.id} label={taxonomy(`categories.${d.id}`)}>{d.groups.map(g=><option key={g.id} value={g.id}>{marketplaceCategoryLabel(g.id,taxonomy)}</option>)}</optgroup>)}</select></label>
+   <CompanyCatalogCategory value={value.category} categories={categories} change={next=>set('category',next)}/>
    <label className="min-w-0 text-sm text-text-secondary">{market('mode')}<select className={control} value={value.mode} onChange={e=>{draft.resume();setValue(v=>({...v,mode:e.target.value,...(e.target.value==='sale'?{rent_price:''}:e.target.value==='rent'?{sale_price:''}:{})}));}}>{['rent','sale','both'].map(mode=><option key={mode} value={mode}>{market(mode)}</option>)}</select></label>
    <CurrencySelect value={value.currency} onChange={v=>set('currency',v)}/>
    {value.mode!=='sale'&&<><label className="text-sm text-text-secondary">{market('rentPrice')}<input className={control} inputMode="decimal" value={value.rent_price} placeholder={market('request')} onChange={e=>set('rent_price',e.target.value)}/></label><label className="text-sm text-text-secondary">{market('unit')}<select className={control} value={value.unit} onChange={e=>set('unit',e.target.value)}>{['hour','day','week','month','project'].map(unit=><option value={unit} key={unit}>{market(unit)}</option>)}</select></label></>}

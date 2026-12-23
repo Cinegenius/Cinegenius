@@ -1,3 +1,6 @@
+import PersonalCatalog from "@/components/fundus/PersonalCatalog";
+import { fundusKind } from "@/lib/fundus";
+import { publicFundus } from "@/lib/fundus-server";
 import { publicLocationFields } from "@/lib/profile-locations-server";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import { withProjectSeries } from "@/lib/project-series-server";
@@ -334,7 +337,7 @@ export default async function ProfilePage(
     ...contactFields,
     visibility: { ...profile.visibility, ...contactVisibility },
   };
-  const [projectCredits, companyMembership, externalProfiles, listings, blockStatus, collaborations, imageLikesData, similarProfiles, organizationSection, appsSection] = await Promise.all([
+  const [projectCredits, companyMembership, externalProfiles, listings, blockStatus, collaborations, imageLikesData, similarProfiles, organizationSection, appsSection, fundus] = await Promise.all([
     getProjectCredits(profile.user_id),
     getCompanyMembership(profile.user_id),
     getExternalProfiles(profile.user_id),
@@ -386,8 +389,30 @@ export default async function ProfilePage(
     // An element wrapping an async component is truthy even when it renders null.
     PublicOrganizationLinks({ userId: visibleProfile.user_id }),
     PublicProfileApps({ userId: visibleProfile.user_id, viewerId: userId }),
+    // Never put viewer-specific inventory in the cached profile or listing lookup.
+    publicFundus(profile.user_id, userId).catch(() => null),
   ]);
 
+  const linkedOffers = new Set(fundus?.map(item => item.listingId).filter(Boolean));
+  const visibleAreas = new Set(fundus?.map(item => item.kind).filter(Boolean));
+  // A separate marketplace listing must not reintroduce an unselected area
+  // below the public collection. Other types (jobs, locations, etc.) stay put.
+  const profileListings = listings.filter(listing => {
+    if (linkedOffers.has(listing.id)) return false;
+    const area = listing.type === "prop" && listing.category ? fundusKind(listing.category) : null;
+    return !area || !visibleAreas.size || visibleAreas.has(area);
+  });
+  const blocked = blockStatus?.youBlocked || blockStatus?.theyBlocked;
+  const showFundus = !blocked && (isOwner || !!fundus?.length);
+  let canInquire = !userId;
+  if (showFundus && userId && !isOwner && fundus?.some(item => item.mode !== "display")) {
+    try {
+      const allowed = await db.rpc("messaging_available_recipients", { p_sender: userId, p_recipients: [profile.user_id] });
+      canInquire = !allowed.error && Array.isArray(allowed.data) && allowed.data.some(row => row.user_id === profile.user_id);
+    } catch {
+      canInquire = false;
+    }
+  }
 
   const roleText = await getPageTranslations();
   const mainOccupation = profileOccupationPreview(profile)[0];
@@ -407,11 +432,19 @@ export default async function ProfilePage(
       <JsonLd data={jsonLd} />
       <ProfileView privacyViewerId={userId} organizationSection={organizationSection} appsSection={appsSection}
         profile={visibleProfile}
+        fundusSection={showFundus ? <PersonalCatalog
+          key={profile.user_id}
+          items={fundus}
+          ownerId={profile.user_id}
+          slug={profile.slug || profile.user_id}
+          viewerId={userId}
+          canInquire={canInquire}
+        /> : null}
         isOwner={isOwner}
         projectCredits={projectCredits}
         companyMembership={companyMembership}
         externalProfiles={externalProfiles}
-        listings={listings.map(l=>({...l,city:placeDisplay(placeReadFields(l.city,l,locale),l.city,locale)}))}
+        listings={profileListings.map(l=>({...l,city:placeDisplay(placeReadFields(l.city,l,locale),l.city,locale)}))}
         blockStatus={blockStatus}
         collaborations={collaborations.map(collaboration => ({ ...collaboration, label: collaboration.label || (messages("Ui.text_feff0dfb77ca7d")) }))}
         imageLikes={imageLikesData.likes}

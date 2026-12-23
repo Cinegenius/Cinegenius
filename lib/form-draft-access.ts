@@ -8,11 +8,18 @@ import {validFormDraftKey} from './form-draft';
 
 /** Recheck current edit rights before exposing a recovery copy of existing content. */
 export async function canUseFormDraft(userId: string, key: string) {
+  if(key.startsWith('fundus:')){
+    if(!validFormDraftKey(key))return false;
+    if(key.startsWith('fundus:new-'))return true;
+    const current=await db.from('personal_fundus').select('owner_id').eq('listing_id',key.split(':')[1]).maybeSingle();
+    if(current.error)throw new Error('draft_access_unavailable');
+    return current.data?.owner_id===userId;
+  }
   if(key.startsWith('company-catalog:')){
     if(!validFormDraftKey(key))return false;
     const [,company,id]=key.split(':');
     if(!await hasCompanyCapability(company,userId,'edit_offers'))return false;
-    if(id==='new')return true;
+    if(id==='new'||id==='photos')return true;
     const result=await db.from('company_equipment').select('company_id').eq('id',id).maybeSingle();
     if(result.error)throw new Error('draft_access_unavailable');
     return !result.data||result.data.company_id===company;

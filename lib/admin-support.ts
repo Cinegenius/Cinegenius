@@ -126,7 +126,7 @@ export async function resolveAdminSupportTarget(
   }
 
   const { data: listing, error: listingError } = await db.from("listings")
-    .select("id, user_id, company_id, type, title, city, published")
+    .select("id, user_id, company_id, type, title, city, published, fundus_item:metadata->>fundus_item")
     .eq("id", id).maybeSingle();
   if (listingError) throw new SupportTargetError((await getTranslations())("ServerCopy.s_84971c3f00af"), 500);
   if (!listing) throw new SupportTargetError((await getTranslations())("ServerCopy.s_8f7a319d27b8"));
@@ -135,9 +135,10 @@ export async function resolveAdminSupportTarget(
   listingTitle = listing.title?.trim() || supportText("untitled");
   targetLabel = listingTitle + " · " + supportKind("kinds." + targetType);
   isDraft = listing.published !== true;
-  editUrl = "/dashboard?tab=listings&editListing=" + encodeURIComponent(listing.id);
+  const isFundus = !listing.company_id && listing.type === "prop" && listing.fundus_item === "true";
+  editUrl = isFundus ? `/dashboard/fundus?item=${encodeURIComponent(listing.id)}` : "/dashboard?tab=listings&editListing=" + encodeURIComponent(listing.id);
   if (!listing.title?.trim()) missingFields.push(supportText("fields.title"));
-  if (!listing.city?.trim()) missingFields.push(supportText("fields.location"));
+  if (!listing.city?.trim() && !isFundus) missingFields.push(supportText("fields.location"));
 
   if (listing.company_id) {
     const { data: company, error } = await db.from("companies")

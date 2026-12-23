@@ -1,3 +1,9 @@
+## Persönlicher Fundus und Firmenkatalog · 23. Dezember 2026 · lokal umgesetzt
+
+Nach der Anmeldung führt die freiwillige Auswahl zu Kostüm, Requisiten oder Equipment. Unter „Mein Fundus“ können Privatpersonen eigene Fotos und Angaben verwalten. Freigegebene Stücke erscheinen im persönlichen Profil mit Vorschau, Suchfunktion, bereichsspezifischen Filtern und teilbaren Links. Der Lagerort bleibt privat. Firmen erhalten einen Fotoeinstieg für Einzelartikel und Serien im bestehenden Katalog. Die öffentliche Kategorieauswahl umfasst nur Bereiche mit sichtbaren Artikeln.
+
+Lokaler Webbau, 46 Fundusfälle, 22 Designfälle und 19 Sprachkataloge bestanden. Datenbankänderung und Livegang stehen aus. [Prüfbericht](test-reports/personal-fundus-2026-12-23.md).
+
 ## Größere Karten auf dem Laptop · 22. Dezember 2026 · veröffentlicht
 
 Marktplatz, Firmen, Locations und Crew verwenden im Web ab 1024 Pixeln Breite eine gemeinsame Kartenhöhe. Im Fenster mit 1400 × 675 Pixeln sind es 475 Pixel. Zuvor waren es 240 auf dem Marktplatz, 320 bei der Crew und 432 bei Firmen und Locations. Die Firmenvorschau erscheint im unteren Kartenbereich über den Quellenangaben. Der Kartenausschnitt bleibt beim Blättern erhalten. Auf kleineren Bildschirmen steht die Vorschau weiter unter der Karte. Startseite und Smart-Suche behalten ihre eigenen Kartengrößen.

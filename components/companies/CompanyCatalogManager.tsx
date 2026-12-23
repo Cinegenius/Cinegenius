@@ -1,5 +1,7 @@
 'use client';
 import CompanyCatalogEditor from './CompanyCatalogEditor';
+import CompanyCatalogPhotos from './CompanyCatalogPhotos';
+import MediaImage from '@/components/MediaImage';
 import CompanyCatalogMapping, { catalogCategoryTitle } from './CompanyCatalogMapping';
 import {inspectCatalogMapping} from '@/lib/company-catalog-mapping';
 import {useEffect,useRef,useState} from 'react';
@@ -32,6 +34,7 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
  const t=useTranslations('CompanyCatalog'),ui=useTranslations(),taxonomy=useTranslations('MarketplaceCatalog');
  const [data,setData]=useState<CatalogEquipment[]>([]),[summary,setSummary]=useState<Summary|null>(null),[count,setCount]=useState(0),[q,setQ]=useState(''),[status,setStatus]=useState(''),[page,setPage]=useState(0),[refresh,setRefresh]=useState(0),[loadedKey,setLoadedKey]=useState('');
  const [editing,setEditing]=useState<CatalogEquipment|null>(null),[importOpen,setImportOpen]=useState(false);
+ const [addingPhotos,setAddingPhotos]=useState(false);
  const [defaultMode,setDefaultMode]=useState('rent'),[defaultCurrency,setDefaultCurrency]=useState('EUR');
  const defaults={mode:defaultMode,currency:defaultCurrency};
  const [csv,setCsv]=useState(''),[filename,setFilename]=useState(''),[preview,setPreview]=useState<Preview|null>(null),[issues,setIssues]=useState<CatalogIssue[]>([]),[acceptIgnored,setAcceptIgnored]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
@@ -140,8 +143,16 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
  return <section className="min-w-0 space-y-6">
   <header className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-semibold">{t('title')}</h2><Link className={button} href={`/companies/${encodeURIComponent(slug)}#catalog`}>{t('publicCatalog')} ↗</Link></header>
   {summary&&<div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('published')}</p><p className="text-xl font-semibold">{summary.published} / {summary.limits.catalog}</p></div><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('marketplace')}</p><p className="text-xl font-semibold">{summary.selected.length} / {summary.limits.marketplace}</p></div></div>}
-  {canEdit&&!editing&&<button className={button} onClick={()=>setEditing({id:crypto.randomUUID(),name:'',category:''})}>{t('newItem')}</button>}
-  {canEdit&&editing&&<CompanyCatalogEditor key={editing.id} companyId={companyId} account={account} item={editing} onSaved={()=>{
+  {canEdit&&!editing&&!addingPhotos&&<div className="flex flex-wrap gap-3">
+   <button type="button" disabled={busy} className={`${buttonBase} bg-gold text-bg-primary max-sm:w-full`} onClick={()=>{setNotice('');setAddingPhotos(true);}}>{ui('FundusCompany.start')}</button>
+   <button type="button" disabled={busy} className={`${button} max-sm:w-full`} onClick={()=>setEditing({id:crypto.randomUUID(),name:'',category:''})}>{t('newItem')}</button>
+  </div>}
+  {canEdit&&addingPhotos&&<CompanyCatalogPhotos categories={summary?.categories} companyId={companyId} account={account}
+   onClose={()=>setAddingPhotos(false)} onSaved={complete=>{
+    setQ('');setStatus('draft');setPage(0);setLoadedKey('');setRefresh(n=>n+1);
+    if(complete){setAddingPhotos(false);setNotice(ui('FundusCompany.saved'));window.requestAnimationFrame(()=>saved.current?.scrollIntoView({block:'center'}));}
+   }}/>}
+  {canEdit&&editing&&<CompanyCatalogEditor categories={summary?.categories} key={editing.id} companyId={companyId} account={account} item={editing} onSaved={()=>{
    setEditing(null);setRefresh(n=>n+1);setNotice(t('saved'));
    if(showMapInvite&&!csv&&summary?.total===0)window.requestAnimationFrame(()=>saved.current?.scrollIntoView({block:'center'}));
   }} onClose={()=>setEditing(null)}/>}
@@ -193,17 +204,19 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
    </div>
   </details>}
   {error&&<div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-red-400"><p>{error}</p><button className={button} onClick={()=>{setError('');setRefresh(n=>n+1);}}>{t('retry')}</button></div>}{notice&&<p ref={saved} role="status" className="text-sm text-gold">{notice}</p>}
-  {canEdit&&showMapInvite&&!editing&&!busy&&!csv&&<aside className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-bg-secondary p-4 [overflow-wrap:anywhere]">
+  {canEdit&&showMapInvite&&!editing&&!addingPhotos&&!busy&&!csv&&<aside className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-bg-secondary p-4 [overflow-wrap:anywhere]">
    <div className="min-w-0 flex-1 basis-72">
     <h3 className="flex items-center gap-2 text-sm font-semibold text-text-primary"><MapPin aria-hidden="true" className="shrink-0 text-gold" size={17}/>{t('mapInvite')}</h3>
     <p className="mt-1 text-sm leading-6 text-text-secondary">{t('mapInviteHint')}</p>
    </div>
    <Link className={button} href={`/company-setup?company_id=${encodeURIComponent(companyId)}&focus=map`}>{t('mapSettings')}</Link>
   </aside>}
-  <div className="grid gap-3 sm:grid-cols-2"><label className="min-w-0 text-sm text-text-secondary">{ui('props.searchPlaceholder')}<input type="search" className={control} value={q} onChange={e=>{setQ(e.target.value);setPage(0);}}/></label><label className="min-w-0 text-sm text-text-secondary">{t('status')}<select className={control} value={status} onChange={e=>{setStatus(e.target.value);setPage(0);}}><option value="">{ui('common.all')}</option><option value="published">{t('published')}</option><option value="draft">{t('unpublished')}</option></select></label></div>
+  <div className="grid gap-3 sm:grid-cols-2"><label className="min-w-0 text-sm text-text-secondary">{t('searchLabel')}<input type="search" className={control} value={q} onChange={e=>{setQ(e.target.value);setPage(0);}}/></label><label className="min-w-0 text-sm text-text-secondary">{t('status')}<select className={control} value={status} onChange={e=>{setStatus(e.target.value);setPage(0);}}><option value="">{ui('common.all')}</option><option value="published">{t('published')}</option><option value="draft">{t('unpublished')}</option></select></label></div>
   {loadedKey!==key?<p role="status">{ui('MarketplaceNavigation.loading')}</p>:<><p className="text-sm text-text-muted">{ui('props.results',{count})}</p><div className="space-y-3">
-   {data.map(item=><article key={item.id} className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-bg-secondary p-4"><div className="min-w-0 flex-1 basis-48"><h3 className="break-words font-semibold">{item.name}</h3><p className="mt-1 text-xs text-text-muted">{item.catalog_reference} · {catalogCategoryTitle(item.category,taxonomy)}</p><OfferModerationStatus item={item}/></div>
-    {canEdit&&<div className="flex flex-wrap items-center gap-3"><button className={button} disabled={busy||!!editing} onClick={()=>{setEditing(item);window.requestAnimationFrame(()=>document.querySelector('[data-catalog-editor]')?.scrollIntoView({block:'start',behavior:'smooth'}));}}>{t('editItem')}</button><label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5 accent-gold" disabled={busy} checked={summary?.selected.includes(item.id)??false} onChange={e=>{const selected=e.target.checked;void action(async()=>{await post({action:'select',id:item.id,selected});if(alive.current)setRefresh(n=>n+1);});}}/>{t('marketplace')}</label>
+   {data.map(item=><article key={item.id} className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-bg-secondary p-4">
+    {item.images?.[0]&&<MediaImage src={item.images[0]} alt="" width={68} height={80} className="h-20 w-[68px] rounded-lg bg-bg-primary object-contain" loading="lazy"/>}
+    <div className="min-w-0 flex-1 basis-40 [overflow-wrap:anywhere]"><h3 className="break-words font-semibold">{item.name}</h3><p className="mt-1 text-xs text-text-muted">{item.catalog_reference&&item.catalog_reference!==item.id&&item.catalog_reference+' · '}{catalogCategoryTitle(item.category,taxonomy)}</p><OfferModerationStatus item={item}/></div>
+    {canEdit&&<div className="flex flex-wrap items-center gap-3"><button className={button} disabled={busy||!!editing||addingPhotos} onClick={()=>{setEditing(item);window.requestAnimationFrame(()=>document.querySelector('[data-catalog-editor]')?.scrollIntoView({block:'start',behavior:'smooth'}));}}>{t('editItem')}</button><label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5 accent-gold" disabled={busy} checked={summary?.selected.includes(item.id)??false} onChange={e=>{const selected=e.target.checked;void action(async()=>{await post({action:'select',id:item.id,selected});if(alive.current)setRefresh(n=>n+1);});}}/>{t('marketplace')}</label>
      {item.published&&<button className={button} disabled={busy} onClick={()=>void action(async()=>{await post({action:'hide',id:item.id,revision:item.content_revision});if(alive.current)setRefresh(n=>n+1);})}>{ui('OfferModeration.hide')}</button>}
      {!item.published&&item.moderation_status!=='pending'&&<button className={button} disabled={busy} onClick={()=>void action(async()=>{const r=await fetch(`/api/company-equipment/${encodeURIComponent(item.id)}/submit`,{method:'POST'});const b=await r.json();if(!r.ok)throw new Error(b.error??t('unavailable'));if(alive.current)setRefresh(n=>n+1);})}>{t('submit')}</button>}
     </div>}

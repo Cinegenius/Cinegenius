@@ -33,6 +33,7 @@ export async function GET(request: NextRequest) {
   const title = kind === "profile" ? "display_name" : kind === "company" || kind === "company_equipment" ? "name" : "title";
   const columns = kind === "project_draft" ? "id,draft_data,created_at,source_project_id,published_project_id,review_status" : `${source.key},${title},created_at${["company", "listing", "company_equipment"].includes(kind) ? ",published" : ""}${offer ? ",moderation_status,submitted_at" : ""}`;
   let query = db.from(source.table).select(columns, { count: "exact" }).order("created_at", { ascending: false }).order(source.key, { ascending: false }).range((page - 1) * pageSize, page * pageSize - 1);
+  if (kind === "listing") query = query.or("metadata->>fundus_item.is.null,moderation_status.neq.draft,published.eq.true");
   const search = (params.get("q") || "").trim().slice(0, 80).replace(/[%,()]/g, " ").trim();
   if (search) query = query.ilike(kind === "project_draft" ? "draft_data->>title" : title, `%${search}%`);
   if (offer && ["draft", "pending", "approved", "changes_requested", "rejected", "hidden", "legacy_review_required"].includes(status)) query = query.eq("moderation_status", status);
