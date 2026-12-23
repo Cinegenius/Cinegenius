@@ -28,7 +28,7 @@ import {
   Calendar, Scale, Globe2, Quote, MessageSquare,
 } from "lucide-react";
 import { taxonomyLabel } from "@/lib/departments";
-import { COMPANY_CATEGORY_BY_ID } from "@/lib/companyCategories";
+import { COMPANY_CATEGORIES, COMPANY_CATEGORY_BY_ID } from "@/lib/companyCategories";
 import { AnimalCompanySummary } from "@/components/AnimalCompanyFields";
 import { normalizeAnimalCompanyDetails, isAnimalCompany, animalCategoryLabel } from "@/lib/animal-taxonomy";
 import { safetyMedicalCompanyCategoryLabel, safetyMedicalCompanyServiceLabel } from "@/lib/safety-medical-taxonomy";
@@ -104,6 +104,8 @@ type Company = {
   created_at: string;
 };
 
+const COMPANY_CATEGORY_ORDER = new Map(COMPANY_CATEGORIES.map((category, index) => [category.id, index]));
+
 export default function CompanyDetail({
   initialCatalog, appsSection, organizationSection, company, listings, members, services, myMembership, myTitleChangeRequest, currentUserId: initialUserId, initialIsOwner,
 }: {
@@ -139,7 +141,10 @@ export default function CompanyDetail({
   const [lightboxIdx, setLightboxIdx] = useGallerySelection(company.portfolio_images);
 
   const isOwner = initialIsOwner && !!initialUserId && currentUserId === initialUserId;
-  const cats = company.categories.map((id) => COMPANY_CATEGORY_BY_ID[id]).filter(Boolean);
+  const cats = company.categories
+    .map((id) => COMPANY_CATEGORY_BY_ID[id])
+    .filter(Boolean)
+    .sort((a, b) => (COMPANY_CATEGORY_ORDER.get(a.id) ?? 999) - (COMPANY_CATEGORY_ORDER.get(b.id) ?? 999));
   const cateringDetails = normalizeCateringCompanyDetails(company.catering_details);
   const offersCatering = company.categories.includes(CATERING_COMPANY_CATEGORY.id);
 
@@ -294,13 +299,21 @@ export default function CompanyDetail({
   }
 
   const hasCatalog = (initialCatalog?.total ?? 0) > 0;
+  const visibleCategoryBadges = cats.slice(0, 4);
+  const hiddenCategoryCount = Math.max(0, cats.length - visibleCategoryBadges.length);
+  const categoryTitle = cats.map((cat) => categoryLabel(cat.id, cat.label)).join(" · ");
   const categoryBadges = cats.length > 0 && (
-    <div className={`flex flex-wrap gap-1 ${hasCatalog ? "" : "mb-1.5"}`}>
-      {cats.map((cat) => (
-        <span key={cat.id} className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide rounded-full border border-border bg-bg-elevated text-text-secondary`}>
+    <div className={`flex max-w-3xl flex-wrap gap-1.5 ${hasCatalog ? "" : "mb-1.5"}`} title={categoryTitle}>
+      {visibleCategoryBadges.map((cat) => (
+        <span key={cat.id} className="inline-flex max-w-full items-center rounded-md border border-border bg-bg-elevated/80 px-2.5 py-1 text-[11px] font-medium leading-snug text-text-secondary">
           {categoryLabel(cat.id, cat.label)}
         </span>
       ))}
+      {hiddenCategoryCount > 0 && (
+        <span className="inline-flex items-center rounded-md border border-border bg-bg-elevated/60 px-2.5 py-1 text-[11px] font-medium leading-snug text-text-muted">
+          +{hiddenCategoryCount}
+        </span>
+      )}
     </div>
   );
   return (
