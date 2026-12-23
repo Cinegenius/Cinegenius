@@ -539,6 +539,11 @@ export default function CompanyDetail({
 
       {/* ── BODY ─────────────────────────────────────────────────────────── */}
       <CompanyCatalog key={company.id} slug={company.slug} initial={initialCatalog} />
+      {!!company.portfolio_videos?.length && (
+        <div className={hasCatalog ? "site-container" : "mx-auto w-full max-w-4xl px-4"}>
+          <CompanyVideoPortfolio key={company.id} videos={company.portfolio_videos} />
+        </div>
+      )}
 
       <div className={`min-w-0 py-10 ${hasCatalog ? "site-container" : "mx-auto w-full max-w-4xl px-4"}`}>
         <div className="grid min-w-0 max-w-full grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-10">
@@ -547,10 +552,6 @@ export default function CompanyDetail({
           <div className="space-y-10 min-w-0">
 
             {hasCatalog && cats.length > 2 && <div className="sm:hidden">{categoryBadges}</div>}
-
-            {!!company.portfolio_videos?.length && (
-              <CompanyVideoPortfolio key={company.id} videos={company.portfolio_videos} />
-            )}
 
             {/* About */}
             <ResponsiblePersonCard person={company.responsible} />

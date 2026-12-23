@@ -547,6 +547,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
   const [portfolioVideos, setPortfolioVideos] = useState<CompanyVideo[] | null>(null);
   const savedPortfolioVideosRef = useRef<CompanyVideo[] | null>(null);
   const [videoUploading, setVideoUploading] = useState(false);
+  const [videoInvalid, setVideoInvalid] = useState(false);
   const [newVideoLink, setNewVideoLink] = useState("");
   const [crewCertificates, setCrewCertificates] = useState<string[]>([]);
 
@@ -1003,7 +1004,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
       return;
     }
     const videos = parseCompanyVideos(portfolioVideos);
-    if (portfolioVideos && !videos) {
+    if (videoInvalid || (portfolioVideos && !videos)) {
       addToast(uiText("CompanyVideos.saveError"), "error");
       return;
     }
@@ -1459,6 +1460,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
       addToast(uiText("CompanyVideos.uploading"), "error");
       return;
     }
+    if (videoInvalid) { addToast(uiText("CompanyVideos.saveError"), "error"); return; }
     if (step > 0) { draftPausedRef.current = false; profileDraft.resume(); }
     setEditorStep(profileEditorResumeStep(profileExists, step));
     if (focus) focusEditorField(focus);
@@ -1503,7 +1505,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     { step: 5 as ProfileEditorStep, title: uiText("Ui.text_66fb159b3a4da4"), summary: uiText("Ui.text_da1228a8159999") },
   ];
   const profileSaveButton = (
-    <button type="button" data-no-draft onClick={handleSave} disabled={!profileDraft.loaded || saving || profileLoading || profileLoadError || !draftLoaded || avatarUploading || coverUploading || profileUploading || videoUploading} className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-2 text-sm font-semibold text-bg-primary hover:bg-gold-light disabled:opacity-60">
+    <button type="button" data-no-draft onClick={handleSave} disabled={!profileDraft.loaded || saving || profileLoading || profileLoadError || !draftLoaded || avatarUploading || coverUploading || profileUploading || videoUploading || videoInvalid} className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-lg bg-gold px-5 py-2 text-sm font-semibold text-bg-primary hover:bg-gold-light disabled:opacity-60">
       {saving ? <Loader2 size={15} className="shrink-0 animate-spin" /> : <Save size={15} className="shrink-0" />}<span>{saving ? uiText("setup.copy103") : profileExists ? t("saveChanges") : uiText("setup.publishProfile")}</span>
     </button>
   );
@@ -1645,7 +1647,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
 
                 {profileExists && editorStep > 0 && !draftLoading && !draftLoadError && (
                   <section className="rounded-xl border border-border bg-bg-secondary p-4 sm:p-6">
-                    <button type="button" data-no-draft disabled={videoUploading} onClick={() => goToEditorStep(0)} className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-text-secondary hover:bg-bg-hover">
+                    <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep(0)} className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-text-secondary hover:bg-bg-hover">
                       <ChevronLeft size={16} />{uiText("Ui.text_f07c0fcf26dc03")}
                     </button>
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1664,7 +1666,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                     </div>
                     <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-bg-elevated"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${(editorStep / PROFILE_EDITOR_STEPS.length) * 100}%` }} /></div>
                     <nav aria-label={uiText("Ui.text_95a93d113efe6a")} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {PROFILE_EDITOR_STEPS.map((step) => <button key={step.id} type="button" disabled={videoUploading} aria-current={editorStep === step.id ? "step" : undefined} onClick={() => goToEditorStep(step.id)}
+                      {PROFILE_EDITOR_STEPS.map((step) => <button key={step.id} type="button" disabled={videoInvalid || videoUploading} aria-current={editorStep === step.id ? "step" : undefined} onClick={() => goToEditorStep(step.id)}
                         className={`min-h-11 rounded-lg border px-3 py-2 text-left text-xs transition-colors ${editorStep === step.id ? "border-gold/50 bg-gold/10 text-gold" : "border-border text-text-muted hover:border-border-light hover:text-text-primary"}`}><span className="mr-1 font-semibold">{step.id}.</span>{step.id === 4 ? mediaStepTitle : step.title}</button>)}
                     </nav>
                   </section>
@@ -1868,6 +1870,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                     markEditorChanged();
                   }}
                   onBusyChange={setVideoUploading}
+                  onInvalidChange={setVideoInvalid}
                   disabled={saving || !profileDraft.loaded || profileLoadError}
                 />}
 
@@ -2745,14 +2748,14 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                 {editorStep > 0 && !draftLoading && !draftLoadError && (
                   <footer className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-wrap gap-2">
-                      {profileExists && <button type="button" data-no-draft disabled={videoUploading} onClick={() => goToEditorStep(0)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40">{uiText("nav.accountOverview")}</button>}
-                      {!profileExists && <button type="button" data-no-draft disabled={videoUploading || profileDraft.status === "saving" || !profileDraft.loaded} onClick={() => void persistEditorDraft().catch(() => {})} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40 disabled:opacity-50">{tDraft("manualSave")}</button>}
+                      {profileExists && <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep(0)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40">{uiText("nav.accountOverview")}</button>}
+                      {!profileExists && <button type="button" data-no-draft disabled={videoInvalid || videoUploading || profileDraft.status === "saving" || !profileDraft.loaded} onClick={() => void persistEditorDraft().catch(() => {})} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40 disabled:opacity-50">{tDraft("manualSave")}</button>}
                     </div>
                     <div className="flex flex-wrap justify-end gap-2">
-                      {!profileExists && editorStep > 1 && <button type="button" data-no-draft disabled={videoUploading} onClick={() => goToEditorStep((editorStep - 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-5 text-sm text-text-secondary hover:border-gold/40">{uiText("setup.copy99")}</button>}
+                      {!profileExists && editorStep > 1 && <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep((editorStep - 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-5 text-sm text-text-secondary hover:border-gold/40">{uiText("setup.copy99")}</button>}
                       {!profileExists && editorStep < 6 ? <>
-                        {(editorStep === 4 || editorStep === 5) && <button type="button" data-no-draft disabled={videoUploading} onClick={() => goToEditorStep((editorStep + 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-muted hover:text-text-primary">{uiText("Ui.text_8e463fdd540e0b")}</button>}
-                        <button type="button" data-no-draft disabled={videoUploading} onClick={() => { if (validateEditorStep(editorStep)) goToEditorStep((editorStep + 1) as ProfileEditorStep); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold px-5 text-sm font-semibold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_9b3df3ffb77b5d", { part1: chunks => (<span>{chunks}</span>), part2: chunks => (<span aria-hidden="true">{chunks}</span>) })}</button>
+                        {(editorStep === 4 || editorStep === 5) && <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep((editorStep + 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-muted hover:text-text-primary">{uiText("Ui.text_8e463fdd540e0b")}</button>}
+                        <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => { if (validateEditorStep(editorStep)) goToEditorStep((editorStep + 1) as ProfileEditorStep); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold px-5 text-sm font-semibold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_9b3df3ffb77b5d", { part1: chunks => (<span>{chunks}</span>), part2: chunks => (<span aria-hidden="true">{chunks}</span>) })}</button>
                       </> : profileSaveButton}
                     </div>
                   </footer>

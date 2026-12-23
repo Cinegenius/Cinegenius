@@ -1,11 +1,12 @@
+import { createStillSource, releaseStillSource } from './video-still';
 import { inspectShotVideo, SHOT_VIDEO_MAX_BYTES, SHOT_VIDEO_MAX_SIDE } from './shots-video';
 import type { ShotPhoto } from './shots-photo';
 /** Decode the actual local clip and create its poster; no third-party upload or transcoding. */
 export async function importShotClip(file: File, signal: AbortSignal, maxSide = SHOT_VIDEO_MAX_SIDE): Promise<ShotPhoto> {
   if (file.type !== 'video/mp4' || !file.size || file.size > SHOT_VIDEO_MAX_BYTES || signal.aborted) throw new Error('invalid_video');
   inspectShotVideo(new Uint8Array(await file.arrayBuffer()), maxSide);
-  const video = document.createElement('video'), url = URL.createObjectURL(file);
-  video.muted = true; video.playsInline = true; video.preload = 'auto';
+  const url = URL.createObjectURL(file), video = createStillSource();
+  video.preload = 'auto';
   try {
     await new Promise<void>((resolve, reject) => {
       const cleanup = () => { clearTimeout(timer); signal.removeEventListener('abort', fail); video.onloadeddata = null; video.onerror = null; };
@@ -20,9 +21,16 @@ export async function importShotClip(file: File, signal: AbortSignal, maxSide = 
     const canvas = document.createElement('canvas'), factor = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
     canvas.width = Math.round(video.videoWidth * factor); canvas.height = Math.round(video.videoHeight * factor);
     const context = canvas.getContext('2d'); if (!context) throw new Error('invalid_video');
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('invalid_video')), 'image/jpeg', 0.75));
+    // H.264 frames are opaque, including a genuine black opening frame.
+    // Some decoders fire loadeddata before their first frame can be copied.
+    for (let attempt = 0; ; attempt++) {
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      if (context.getImageData(0, 0, 1, 1).data[3]) break;
+      if (attempt === 2 || signal.aborted) throw new Error('invalid_video');
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value?.size ? resolve(value) : reject(new Error('invalid_video')), 'image/jpeg', 0.75));
     if(signal.aborted || blob.size + file.size > SHOT_VIDEO_MAX_BYTES)throw new Error('invalid_video');
     return { blob, width: canvas.width, height: canvas.height };
-  } finally { video.pause(); video.removeAttribute('src'); video.load(); URL.revokeObjectURL(url); }
+  } finally { releaseStillSource(video); URL.revokeObjectURL(url); }
 }

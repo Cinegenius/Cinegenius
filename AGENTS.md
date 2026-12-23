@@ -1,3 +1,9 @@
+## Showreel für persönliche Profile und Firmen · 23. Dezember 2026 · lokal geprüft
+
+„Showreel abspielen“ zeigt die fertigen Fassungen von bis zu sechs Arbeitsproben in der gewählten Reihenfolge. Jede Szene kann einen eigenen Titel, ein Titelbild aus dem Clip, Projekt, Jahr, Tätigkeit, Beschreibung und bis zu acht Mitwirkende mit optionalen CineGenius-Links haben. Vorher-Clip und Vergleichsregler bleiben in der Einzelansicht. Bestehende Clips, Bilder und externe Showreel-Links bleiben erhalten. Die Wiedergabe erzeugt keine neue Videodatei.
+
+632 Fachfälle, 22 Designprüfungen, 19 Sprachkataloge und vollständiger lokaler Produktionsbau bestanden. Editor und Wiedergabe mit Beispieldaten in Chromium und WebKit geprüft. Die Veröffentlichung ist beauftragt. Vor dem Livegang wird die ergänzte Prüfung der Videodaten in der Datenbank benötigt. [Prüfbericht](docs/test-reports/showreel-2026-12-23.md).
+
 ## Video-Arbeitsproben und Color Grading · 23. Dezember 2026 · veröffentlicht
 
 Persönliche Profile und Firmen können bis zu sechs Arbeitsproben zeigen. Unter „Video-Arbeitsproben“ zuerst die fertige Fassung hochladen. „Vorher-Clip hinzufügen“ ergänzt die ursprüngliche Szene für den synchronen Vergleich. Pro Clip gelten 60 Sekunden, 3 MB inklusive Vorschau und 1.920 Pixel an der längsten Seite. Bestehende Bilder und Showreel-Links bleiben erhalten. In der Firmensuche steht „Color Grading & Finishing“ unter Postproduktion.

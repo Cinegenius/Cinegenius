@@ -160,6 +160,7 @@ export default function CompanySetupPage() {
   const [portfolioVideos, setPortfolioVideos] = useState<CompanyVideo[]>([]);
   const savedPortfolioVideos = useRef<CompanyVideo[]>([]);
   const [uploadingVideo, setUploadingVideo] = useState(false);
+  const [videoInvalid, setVideoInvalid] = useState(false);
 
   // Portfolio images
   const [portfolioImages, setPortfolioImages] = useState<string[]>([]);
@@ -513,7 +514,7 @@ export default function CompanySetupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (uploadingVideo || operationInFlight.current || !companyDraft.loaded || loadError || (!existingId && !creationKey)) return;
+    if (videoInvalid || uploadingVideo || operationInFlight.current || !companyDraft.loaded || loadError || (!existingId && !creationKey)) return;
     setError("");
     const personErrors = responsiblePersonErrors(responsible, true);
     setResponsibleErrors(personErrors);
@@ -574,7 +575,7 @@ export default function CompanySetupPage() {
   };
 
   const videoEditor = <CompanyVideoEditor scope="company" accountId={user?.id ?? ""} value={portfolioVideos}
-    onChange={setPortfolioVideos} onBusyChange={setUploadingVideo} disabled={saving || preparing} />;
+    onChange={setPortfolioVideos} onBusyChange={setUploadingVideo} onInvalidChange={setVideoInvalid} disabled={saving || preparing} />;
 
   const logoEditor = <>
 {/* Logo */}
@@ -711,11 +712,11 @@ export default function CompanySetupPage() {
 
                 {error && <div role="alert" className="rounded-xl border border-crimson/20 bg-crimson/10 p-3 text-sm text-crimson-light">{error}</div>}
                 <div className="flex gap-3 pt-2">
-                  {companyStep > 1 && <button disabled={uploadingVideo} type="button" onClick={() => { setError(""); setCompanyStep((step) => step - 1); }} className="min-h-12 flex-1 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary hover:text-text-primary">{uiText("setup.copy99")}</button>}
+                  {companyStep > 1 && <button disabled={videoInvalid || uploadingVideo} type="button" onClick={() => { setError(""); setCompanyStep((step) => step - 1); }} className="min-h-12 flex-1 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary hover:text-text-primary">{uiText("setup.copy99")}</button>}
                   {companyStep < 3 ? (
-                    <button key="continue" disabled={uploadingVideo} type="button" onClick={(event) => { event.preventDefault(); if (companyStep === 1) { const errors = responsiblePersonErrors(responsible, true); setResponsibleErrors(errors); if (Object.keys(errors).length) { focusResponsiblePerson(); return; } } if (companyStep === 1 && !validateCompanyBasics()) return; setError(""); setCompanyStep((step) => step + 1); }} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_71f09a8b7c811b", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</button>
+                    <button key="continue" disabled={videoInvalid || uploadingVideo} type="button" onClick={(event) => { event.preventDefault(); if (companyStep === 1) { const errors = responsiblePersonErrors(responsible, true); setResponsibleErrors(errors); if (Object.keys(errors).length) { focusResponsiblePerson(); return; } } if (companyStep === 1 && !validateCompanyBasics()) return; setError(""); setCompanyStep((step) => step + 1); }} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_71f09a8b7c811b", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</button>
                   ) : (
-                    <button key="save" type="submit" disabled={saving || preparing || uploadingVideo} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light disabled:opacity-50">{saving ? <>{uiText.rich("Ui.text_1dbff9d2077d74", { part1: () => (<Loader2 size={15} className="mr-2 inline animate-spin" />) })}</> : <>{uiText.rich("Ui.text_1367de07b6634d", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</>}</button>
+                    <button key="save" type="submit" disabled={saving || preparing || uploadingVideo || videoInvalid} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light disabled:opacity-50">{saving ? <>{uiText.rich("Ui.text_1dbff9d2077d74", { part1: () => (<Loader2 size={15} className="mr-2 inline animate-spin" />) })}</> : <>{uiText.rich("Ui.text_1367de07b6634d", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</>}</button>
                   )}
                 </div>
                 <FormDraftStatus draft={companyDraft} />
@@ -1174,7 +1175,7 @@ export default function CompanySetupPage() {
 
             <button
               type="submit"
-              disabled={saving || preparing || uploadingLogo || uploadingCover || uploadingPortfolio || uploadingVideo}
+              disabled={saving || preparing || uploadingLogo || uploadingCover || uploadingPortfolio || uploadingVideo || videoInvalid}
               className="w-full py-4 bg-gold text-bg-primary font-bold rounded-xl hover:bg-gold-light transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {saving ? (
