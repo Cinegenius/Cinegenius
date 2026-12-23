@@ -1,6 +1,8 @@
 "use client";
 import {publicProfileLinks} from '@/lib/profile-links';
 import ProfileLocations from "@/components/ProfileLocations";
+import CompanyVideoPortfolio from "@/components/companies/CompanyVideoPortfolio";
+import { parseCompanyVideos } from "@/lib/company-video";
 import { profileLocationRows } from "@/lib/profile-location-display";
 import {CareerStageBadge} from "@/components/CareerStageField";
 import ProjectCreditRows from "@/components/ProjectCreditRows";
@@ -738,6 +740,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {fundusSection}
+        {profile.portfolio_videos?.length ? <CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /> : null}
         {/* ── VIDEOS ────────────────────────────────────────────────────── */}
         {videoEmbeds.length > 0 && (
           <>
@@ -1078,6 +1081,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {fundusSection}
+        {profile.portfolio_videos?.length ? <CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /> : null}
         {/* ── PORTFOLIO GRID ────────────────────────────────────────────── */}
         {galleryPhotos.length > 0 && (
           <>
@@ -1287,7 +1291,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
     || publicProfileLinks(profile.profile_links,profile.website_url).length > 0
     || [profile.instagram_url, profile.youtube_url, profile.linkedin_url, profile.website_url, contactDetails.tiktok_url, contactDetails.vimeo_url].some(safeLink)
     || contactDetails.phone?.trim() || contactDetails.contact_email?.trim());
-  const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || reelEmbed || filmRows.length || awards.length || collaborations.length || listings.length || appsSection);
+  const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || profile.portfolio_videos?.length || reelEmbed || filmRows.length || awards.length || collaborations.length || listings.length || appsSection);
 
   return (
     <div className="pt-16 min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
@@ -1359,6 +1363,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
       <div className={`mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 lg:px-8 pb-10 ${hasProfileDetails || hasPortfolioSections ? "pt-6 sm:pt-8" : "pt-2 sm:pt-3"}`}>
 
         {fundusSection}
+        {profile.portfolio_videos?.length ? <CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /> : null}
         {/* Only affiliations occupy the sidebar; the portrait appears once in the header. */}
         {hasProfileDetails && <div className="grid min-w-0 max-w-full grid-cols-1 md:has-[>aside:not(:empty)]:grid-cols-[200px_minmax(0,1fr)] lg:has-[>aside:not(:empty)]:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-8 lg:gap-10 mb-6 sm:mb-10">
           <aside className="min-w-0 max-w-full space-y-6 sm:space-y-8 empty:hidden">
@@ -1945,6 +1950,7 @@ export default function ProfileView({
   const canSeeEmail = emailVisibility === "public" || (emailVisibility === "members" && !!activeViewerId) || (emailVisibility === "friends" && !!activeViewerId && activeViewerId === privacyViewerId) || effectiveOwner;
   const visibleProfile: UserProfile = {
     ...profile,
+    portfolio_videos: parseCompanyVideos(profile.portfolio_videos),
     phone: canSeePhone ? profile.phone ?? null : null,
     contact_email: canSeeEmail ? profile.contact_email ?? null : null,
     contact_requires_sign_in: Boolean(!activeViewerId && (

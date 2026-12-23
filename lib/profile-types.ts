@@ -1,4 +1,5 @@
 import type { ProfilePresentation } from "./profile-presentation";
+import type { CompanyVideo } from "./company-video";
 import type { OccupationForm } from "./occupation-form";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -487,6 +488,7 @@ export interface UserProfile {
   showreel_url: string | null;
   reel_url?: string | null;
   video_links?: string[] | null;
+  portfolio_videos?: CompanyVideo[] | null;
   downloads?: ProfileDownload[] | null;
 
   // Credits

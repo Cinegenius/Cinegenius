@@ -1,4 +1,6 @@
 "use client";
+import CompanyVideoEditor from "@/components/companies/CompanyVideoEditor";
+import { parseCompanyVideos, type CompanyVideo } from "@/lib/company-video";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit, type ProfileLink} from '@/lib/profile-links';
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
@@ -155,6 +157,10 @@ export default function CompanySetupPage() {
   const [coverProgress, setCoverProgress] = useState(0);
   const coverRef = useRef<HTMLInputElement>(null);
 
+  const [portfolioVideos, setPortfolioVideos] = useState<CompanyVideo[]>([]);
+  const savedPortfolioVideos = useRef<CompanyVideo[]>([]);
+  const [uploadingVideo, setUploadingVideo] = useState(false);
+
   // Portfolio images
   const [portfolioImages, setPortfolioImages] = useState<string[]>([]);
   const [uploadingPortfolio, setUploadingPortfolio] = useState(false);
@@ -249,6 +255,8 @@ export default function CompanySetupPage() {
         setAnimalDetails(normalizeAnimalCompanyDetails(c.animal_details));
           setServices(c.services ?? []);
           setPortfolioImages(c.portfolio_images ?? []);
+          savedPortfolioVideos.current = parseCompanyVideos(c.portfolio_videos) ?? [];
+          setPortfolioVideos(savedPortfolioVideos.current);
           setTagline(c.tagline ?? "");
           setBioShort(c.bio_short ?? "");
           setUsp(c.usp ?? "");
@@ -298,6 +306,8 @@ export default function CompanySetupPage() {
         setLogoBackground(companyLogoBackground(draft.logoBackground));
         setLogoUrl(draft.logoUrl ?? ""); setLogoPreview(draft.logoUrl ?? "");
         setCoverUrl(draft.coverUrl ?? ""); setCoverPreview(draft.coverUrl ?? "");
+        const videos = parseCompanyVideos(draft.portfolioVideos);
+        if (videos) setPortfolioVideos(videos);
         setPortfolioImages(draft.portfolioImages ?? []); setSelectedCategories(draft.selectedCategories ?? []);
         setCateringDetails(normalizeCateringCompanyDetails(draft.cateringDetails));
         setAnimalDetails(normalizeAnimalCompanyDetails(draft.animalDetails));
@@ -316,9 +326,9 @@ export default function CompanySetupPage() {
 
   const companyDraft = useFormDraft({
     formKey: `company:${existingId ?? "new"}`,
-    value: { creationKey, responsible, name, city, selectedPlaceCityId, locationSettings, description, website, profileLinks, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, logoBackground, coverUrl, portfolioImages, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
+    value: { creationKey, responsible, name, city, selectedPlaceCityId, locationSettings, description, website, profileLinks, email, phone, emailPublic, phonePublic, hqAddressPublic, logoUrl, logoBackground, coverUrl, portfolioImages, portfolioVideos, selectedCategories, services, cateringDetails, animalDetails, tagline, bioShort, usp, foundedYear, legalForm, hqAddress, countries, industryFocus, socialLinks, ownerTitle, step: companyStep },
     ready: !loading && !loadError && (!guidedSetup || !!existingId || companyDraftLoaded),
-    busy: uploadingLogo || uploadingCover || uploadingPortfolio || portfolioUploads.some(entry => entry.status === "failed") || saving,
+    busy: uploadingVideo || uploadingLogo || uploadingCover || uploadingPortfolio || portfolioUploads.some(entry => entry.status === "failed") || saving,
     restore: (draft) => {
         setCreationKey(typeof draft.creationKey === "string" ? draft.creationKey : "");
         setResponsible(responsiblePersonDraft(draft.responsible));
@@ -328,6 +338,8 @@ export default function CompanySetupPage() {
         setLogoBackground(companyLogoBackground(draft.logoBackground));
         setLogoUrl(draft.logoUrl ?? ""); setLogoPreview(draft.logoUrl ?? "");
         setCoverUrl(draft.coverUrl ?? ""); setCoverPreview(draft.coverUrl ?? "");
+        const videos = parseCompanyVideos(draft.portfolioVideos);
+        if (videos) setPortfolioVideos(videos);
         setPortfolioImages(draft.portfolioImages ?? []); setSelectedCategories(draft.selectedCategories ?? []);
         setCateringDetails(normalizeCateringCompanyDetails(draft.cateringDetails));
         setAnimalDetails(normalizeAnimalCompanyDetails(draft.animalDetails));
@@ -501,7 +513,7 @@ export default function CompanySetupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (operationInFlight.current || !companyDraft.loaded || loadError || (!existingId && !creationKey)) return;
+    if (uploadingVideo || operationInFlight.current || !companyDraft.loaded || loadError || (!existingId && !creationKey)) return;
     setError("");
     const personErrors = responsiblePersonErrors(responsible, true);
     setResponsibleErrors(personErrors);
@@ -531,6 +543,7 @@ export default function CompanySetupPage() {
           animal_details: animalDetails,
           catering_details: selectedCategories.includes(CATERING_COMPANY_CATEGORY.id) ? cateringDetails : EMPTY_CATERING_COMPANY_DETAILS,
           portfolio_images: portfolioImages,
+          ...(JSON.stringify(portfolioVideos) !== JSON.stringify(savedPortfolioVideos.current) && { portfolio_videos: portfolioVideos }),
           owner_title: ownerTitle.trim() || null,
           owner_titles: normalizeCompanyPublicTitles(ownerTitle),
           cover_url: coverUrl || null,
@@ -559,6 +572,9 @@ export default function CompanySetupPage() {
       operationInFlight.current = false; setPreparing(false); setSaving(false);
     }
   };
+
+  const videoEditor = <CompanyVideoEditor scope="company" accountId={user?.id ?? ""} value={portfolioVideos}
+    onChange={setPortfolioVideos} onBusyChange={setUploadingVideo} disabled={saving || preparing} />;
 
   const logoEditor = <>
 {/* Logo */}
@@ -675,6 +691,7 @@ export default function CompanySetupPage() {
                       <textarea rows={5} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1500} placeholder={uiText("Ui.text_d03e19686b22c0")} className="w-full resize-y rounded-xl border border-border bg-bg-secondary px-4 py-3 text-sm focus:border-gold focus:outline-none" />
                       <GenieWritingAssistant area="company" value={description} onApply={setDescription} maxLength={1500} contextKey={`company:${existingId ?? "new"}:guided-description`} disabled={saving || uploadingLogo || uploadingCover || uploadingPortfolio} />
                     </Field>
+                    {videoEditor}
                   </section>
                 )}
 
@@ -694,11 +711,11 @@ export default function CompanySetupPage() {
 
                 {error && <div role="alert" className="rounded-xl border border-crimson/20 bg-crimson/10 p-3 text-sm text-crimson-light">{error}</div>}
                 <div className="flex gap-3 pt-2">
-                  {companyStep > 1 && <button type="button" onClick={() => { setError(""); setCompanyStep((step) => step - 1); }} className="min-h-12 flex-1 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary hover:text-text-primary">{uiText("setup.copy99")}</button>}
+                  {companyStep > 1 && <button disabled={uploadingVideo} type="button" onClick={() => { setError(""); setCompanyStep((step) => step - 1); }} className="min-h-12 flex-1 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary hover:text-text-primary">{uiText("setup.copy99")}</button>}
                   {companyStep < 3 ? (
-                    <button key="continue" type="button" onClick={(event) => { event.preventDefault(); if (companyStep === 1) { const errors = responsiblePersonErrors(responsible, true); setResponsibleErrors(errors); if (Object.keys(errors).length) { focusResponsiblePerson(); return; } } if (companyStep === 1 && !validateCompanyBasics()) return; setError(""); setCompanyStep((step) => step + 1); }} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_71f09a8b7c811b", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</button>
+                    <button key="continue" disabled={uploadingVideo} type="button" onClick={(event) => { event.preventDefault(); if (companyStep === 1) { const errors = responsiblePersonErrors(responsible, true); setResponsibleErrors(errors); if (Object.keys(errors).length) { focusResponsiblePerson(); return; } } if (companyStep === 1 && !validateCompanyBasics()) return; setError(""); setCompanyStep((step) => step + 1); }} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_71f09a8b7c811b", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</button>
                   ) : (
-                    <button key="save" type="submit" disabled={saving || preparing} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light disabled:opacity-50">{saving ? <>{uiText.rich("Ui.text_1dbff9d2077d74", { part1: () => (<Loader2 size={15} className="mr-2 inline animate-spin" />) })}</> : <>{uiText.rich("Ui.text_1367de07b6634d", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</>}</button>
+                    <button key="save" type="submit" disabled={saving || preparing || uploadingVideo} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light disabled:opacity-50">{saving ? <>{uiText.rich("Ui.text_1dbff9d2077d74", { part1: () => (<Loader2 size={15} className="mr-2 inline animate-spin" />) })}</> : <>{uiText.rich("Ui.text_1367de07b6634d", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</>}</button>
                   )}
                 </div>
                 <FormDraftStatus draft={companyDraft} />
@@ -1111,6 +1128,8 @@ export default function CompanySetupPage() {
               </div>
             </div>
 
+            {videoEditor}
+
             {/* Company gallery */}
             <div className="space-y-3">
               <SectionDivider label={optionalMedia("companyGallery")} />
@@ -1155,7 +1174,7 @@ export default function CompanySetupPage() {
 
             <button
               type="submit"
-              disabled={saving || preparing || uploadingLogo || uploadingCover || uploadingPortfolio}
+              disabled={saving || preparing || uploadingLogo || uploadingCover || uploadingPortfolio || uploadingVideo}
               className="w-full py-4 bg-gold text-bg-primary font-bold rounded-xl hover:bg-gold-light transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {saving ? (

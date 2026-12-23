@@ -1,3 +1,4 @@
+import { parseCompanyVideos } from "@/lib/company-video";
 import PersonalCatalog from "@/components/fundus/PersonalCatalog";
 import { fundusKind } from "@/lib/fundus";
 import { publicFundus } from "@/lib/fundus-server";
@@ -298,8 +299,9 @@ export default async function ProfilePage(
   if (!privacy?.profile) notFound();
   // Display consent is request-scoped: hiding pronouns must take effect even
   // while ordinary profile content still has a cached version.
-  const identity = await db.from("profiles").select("pronouns, show_pronouns").eq("user_id", rawProfile.user_id).maybeSingle();
+  const identity = await db.from("profiles").select("pronouns, show_pronouns, portfolio_videos").eq("user_id", rawProfile.user_id).maybeSingle();
   const profile = projectProfilePrivacy({ ...rawProfile,
+    portfolio_videos: identity.error ? [] : parseCompanyVideos(identity.data?.portfolio_videos) ?? [],
     pronouns: identity.error ? null : identity.data?.pronouns ?? null,
     show_pronouns: !identity.error && identity.data?.show_pronouns === true,
   },privacy);

@@ -1,8 +1,10 @@
 /** Bounded, self-contained MP4 inspection. Never fetch external tracks or transcode on the server. */
 export const SHOT_VIDEO_MAX_BYTES = 3 * 1024 * 1024;
 export const SHOT_VIDEO_MAX_SECONDS = 60;
+export const SHOT_VIDEO_MAX_SIDE = 1600;
 type Box = { type: string; start: number; end: number; body: number };
-export function inspectShotVideo(bytes: Uint8Array): { width: number; height: number; seconds: number } {
+export function inspectShotVideo(bytes: Uint8Array, maxSide = SHOT_VIDEO_MAX_SIDE): { width: number; height: number; seconds: number } {
+  if (!Number.isSafeInteger(maxSide) || maxSide < 1 || maxSide > 1920) throw new Error('invalid_video');
   if (bytes.byteLength < 128 || bytes.byteLength > SHOT_VIDEO_MAX_BYTES) throw new Error('invalid_video');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const text = (offset: number, length: number) => String.fromCharCode(...bytes.subarray(offset, offset + length));
@@ -57,7 +59,7 @@ export function inspectShotVideo(bytes: Uint8Array): { width: number; height: nu
     if (type === 'soun') { if (entry.type !== 'mp4a') throw new Error('invalid_video'); continue; }
     if (dimensions || entry.type !== 'avc1') throw new Error('invalid_video');
     const width = view.getUint16(entry.body + 24), height = view.getUint16(entry.body + 26);
-    if (!width || !height || Math.max(width, height) > 1600) throw new Error('invalid_video');
+    if (!width || !height || Math.max(width, height) > maxSide) throw new Error('invalid_video');
     const config = one(boxes(entry.body + 78, entry.end), 'avcC'); requireBytes(config, 7);
     if (view.getUint8(config.body) !== 1) throw new Error('invalid_video');
     dimensions = { width, height };
@@ -67,8 +69,8 @@ export function inspectShotVideo(bytes: Uint8Array): { width: number; height: nu
 }
 
 /** Remove user metadata in place without changing media offsets or decoding/re-encoding the clip. */
-export function normalizeShotVideo(input: Uint8Array): Uint8Array {
-  inspectShotVideo(input);
+export function normalizeShotVideo(input: Uint8Array, maxSide = SHOT_VIDEO_MAX_SIDE): Uint8Array {
+  inspectShotVideo(input, maxSide);
   const bytes = Uint8Array.from(input), view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const containers = new Set(['moov', 'trak', 'mdia', 'minf', 'stbl', 'dinf', 'edts']);
   function scrub(start: number, end: number) {
@@ -89,6 +91,6 @@ export function normalizeShotVideo(input: Uint8Array): Uint8Array {
     }
   }
   scrub(0, bytes.length);
-  inspectShotVideo(bytes);
+  inspectShotVideo(bytes, maxSide);
   return bytes;
 }

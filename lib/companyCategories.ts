@@ -49,12 +49,20 @@ export const COMPANY_CATEGORY_BY_ID = Object.fromEntries(
   COMPANY_CATEGORIES.map((c) => [c.id, c])
 );
 
+// Older firms may have saved the exact catalogue label as a service.
+export const GRADING_COMPANY_VALUES = ["color-grading", "Color Grading", COMPANY_CATEGORY_BY_ID["color-grading"].label];
+
 /** Für Navbar-Dropdown & Suche */
 export const COMPANY_CATEGORY_LABELS = COMPANY_CATEGORIES.map((c) => c.label);
 
 function normalizeCompanyQuery(value: string): string {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .replace(/ß/g, "ss").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    .replace(/ß/g, "ss").replace(/\bd\.\s*i\b\.?/g, "di").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+/** DI is a production term. A substring search would also match every studio. */
+export function isDigitalIntermediateQuery(query: string): boolean {
+  return normalizeCompanyQuery(query) === "di";
 }
 
 /** One insertion, deletion, substitution or adjacent transposition, only for longer words. */
@@ -79,7 +87,9 @@ export function companyCategorySearchText(id: string, displayLabel = ""): string
 }
 export function companyCategoryMatchesQuery(id: string, query: string, displayLabel = ""): boolean {
   const words = normalizeCompanyQuery(query).split(/\s+/);
+  if (words.length === 1 && words[0] === "di") return id === "color-grading";
   const haystack = companyCategorySearchText(id, displayLabel);
   const candidates = haystack.split(/\s+/);
-  return words.every(word => haystack.includes(word) || candidates.some(candidate => isMinorTypo(word, candidate)));
+  return words.every(word => word === "di" ? candidates.includes(word)
+    : haystack.includes(word) || candidates.some(candidate => isMinorTypo(word, candidate)));
 }

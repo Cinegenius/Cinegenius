@@ -1,3 +1,4 @@
+import { parseCompanyVideos } from "@/lib/company-video";
 import { publicLocationFields } from "@/lib/profile-locations-server";
 import { publicResponsiblePerson, responsibleForCompany } from "@/lib/responsible-person-server";
 import { db } from "@/lib/db";
@@ -23,7 +24,7 @@ export async function GET(
     previewUserId = authResult.userId;
   }
 
-  const safeFields = "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, owner_user_id, responsible_person, slug, name, logo_url, logo_background, cover_url, description, city, website, profile_links, email_public, phone_public, hq_address_public, categories, services, portfolio_images, tagline, bio_short, usp, founded_year, legal_form, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at";
+  const safeFields = "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, owner_user_id, responsible_person, slug, name, logo_url, logo_background, cover_url, description, city, website, profile_links, email_public, phone_public, hq_address_public, categories, services, portfolio_images, portfolio_videos, tagline, bio_short, usp, founded_year, legal_form, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at";
   let query = db.from("companies")
     .select(safeFields)
     .eq("slug", slug);
@@ -41,7 +42,7 @@ export async function GET(
     if (ownershipError) return ownershipError;
   }
 
-  const safeCompany = { ...company };
+  const safeCompany = { ...company, portfolio_videos: parseCompanyVideos(company.portfolio_videos) ?? [] };
   delete safeCompany.owner_user_id;
   delete safeCompany.responsible_person;
   const responsible = await publicResponsiblePerson(await responsibleForCompany(company.responsible_person, company.id, company.owner_user_id), previewUserId);

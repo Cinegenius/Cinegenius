@@ -33,7 +33,7 @@ import { companyCardDescription } from "@/lib/company-card-description";
 import CompanyLogo from "@/components/CompanyLogo";
 import MobileBrowseControls,{ type BrowseChip } from "@/components/MobileBrowseControls";
 import { CATERING_COMPANY_CATEGORY,getCateringCompanySearchTerms,normalizeCateringCompanyDetails } from "@/lib/catering-taxonomy";
-import { COMPANY_CATEGORIES,COMPANY_CATEGORY_BY_ID,companyCategoryMatchesQuery } from "@/lib/companyCategories";
+import { COMPANY_CATEGORIES,COMPANY_CATEGORY_BY_ID,companyCategoryMatchesQuery,isDigitalIntermediateQuery } from "@/lib/companyCategories";
 import { taxonomyLabel } from "@/lib/departments";
 import { safetyMedicalCompanyCategoryLabel } from "@/lib/safety-medical-taxonomy";
 import {
@@ -43,6 +43,7 @@ MapPin
 } from "lucide-react";
 import { useLocale,useTranslations } from "next-intl";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback,useEffect,useMemo,useRef } from "react";
 
 
@@ -78,7 +79,16 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   const companyCategoryLabel = useCallback((id: string, fallback: string) => safetyMedicalCompanyCategoryLabel(id, animalCategoryLabel(id, fallback, animals), safetyMedical), [animals, safetyMedical]);
 
   const [search, setSearch] = useViewState("companies.search", "");
-  const [selectedCategory, setSelectedCategory] = useViewState<string | null>("companies.selectedCategory", null);
+  const router = useRouter(), pathname = usePathname(), params = useSearchParams();
+  const category = params.get("category");
+  const selectedCategory = category && Object.hasOwn(COMPANY_CATEGORY_BY_ID, category) ? category : null;
+  const setSelectedCategory = (id: string | null) => {
+    if (id === category || (id && !Object.hasOwn(COMPANY_CATEGORY_BY_ID, id))) return;
+    const next = new URLSearchParams(params);
+    if (id) next.set("category", id);
+    else next.delete("category");
+    router.replace(pathname + (next.size ? `?${next}` : "") + window.location.hash, { scroll: false });
+  };
   const [cityFilter, setCityFilter] = useViewState("companies.cityFilter", "");
   const [countryFilter, setCountryFilter] = useViewState("companies.countryFilter", "");
   const [regionFilter, setRegionFilter] = useViewState("companies.regionFilter", "");
@@ -107,15 +117,18 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   const filtered = useMemo(() => {
     let result = initialCompanies;
     if (search.trim()) {
-      const q = search.toLowerCase();
-      result = result.filter((c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.description.toLowerCase().includes(q) ||
-        (c.city.toLowerCase().includes(q) || placeSearchMatches(c,q)) ||
-        c.services.some((s) => s.toLowerCase().includes(q)) ||
-        [...new Set([...c.categories, ...canonicalCompanyServiceIds(c)])].some((id) => companyCategoryMatchesQuery(id, q, taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText))) ||
-        cateringSearchText(c).includes(q) || (isAnimalCompany(c.categories) && animalCompanySearchText(c.animal_details, c.categories).toLowerCase().includes(q))
-      );
+      const q = search.trim().toLowerCase();
+      const di = isDigitalIntermediateQuery(q);
+      result = result.filter((c) => {
+        const textMatch = di
+          ? [c.name, c.description, ...c.services].some(text => /\b(?:d\.?\s?i|digital intermediate)\b/i.test(text))
+          : c.name.toLowerCase().includes(q) || c.description.toLowerCase().includes(q) ||
+            c.city.toLowerCase().includes(q) || placeSearchMatches(c,q) ||
+            c.services.some((s) => s.toLowerCase().includes(q)) ||
+            cateringSearchText(c).includes(q) || (isAnimalCompany(c.categories) && animalCompanySearchText(c.animal_details, c.categories).toLowerCase().includes(q));
+        return textMatch || [...new Set([...c.categories, ...canonicalCompanyServiceIds(c)])].some(id =>
+          companyCategoryMatchesQuery(id, q, taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText)));
+      });
     }
     if (selectedCategory) result = result.filter((c) => companyDirectoryMatchesCategory(c,selectedCategory));
     result = result.filter(c => matchesBrowsePlace(c,{country:countryFilter,region:regionFilter,city:cityFilter},radius));
@@ -184,7 +197,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         onSortChange={value => { geography.setEnabled(false); setSortKey(value); }}
         categoryLabel={t("filterCategory")}
         allCategoryLabel={uiText("Ui.text_aecf68fa0908cc")}
-        categories={COMPANY_CATEGORIES.filter(category => initialCompanies.some(company => companyDirectoryMatchesCategory(company,category.id))).map((category) => ({ value: category.id, label: taxonomyLabel(companyCategoryLabel(category.id, category.label), uiText) }))}
+        categories={COMPANY_CATEGORIES.filter(category => category.id === selectedCategory || initialCompanies.some(company => companyDirectoryMatchesCategory(company,category.id))).map((category) => ({ value: category.id, label: taxonomyLabel(companyCategoryLabel(category.id, category.label), uiText) }))}
         categoryValue={selectedCategory ?? ""}
         onCategoryChange={(value) => setSelectedCategory(value || null)}
         resultCount={filtered.length} resultSummary={`${filtered.length} ${t("resultsCount")}`}

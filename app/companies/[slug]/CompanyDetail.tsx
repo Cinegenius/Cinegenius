@@ -1,6 +1,8 @@
 "use client";
 import ProfileLinks from '@/components/ProfileLinks';
 import CompanyProfileLink from "@/components/companies/CompanyProfileLink";
+import CompanyVideoPortfolio from "@/components/companies/CompanyVideoPortfolio";
+import type { CompanyVideo } from "@/lib/company-video";
 import CompanyCatalog, { type CatalogPreview } from "@/components/companies/CompanyCatalog";
 import CompanyDescription from "@/components/companies/CompanyDescription";
 import ProfileLocations from "@/components/ProfileLocations";
@@ -95,6 +97,7 @@ type Company = {
   catering_details?: unknown;
   animal_details?: unknown;
   portfolio_images: string[];
+  portfolio_videos?: CompanyVideo[];
   social_links: Record<string, string> | null;
   verified: boolean;
   published?: boolean;
@@ -544,6 +547,10 @@ export default function CompanyDetail({
           <div className="space-y-10 min-w-0">
 
             {hasCatalog && cats.length > 2 && <div className="sm:hidden">{categoryBadges}</div>}
+
+            {!!company.portfolio_videos?.length && (
+              <CompanyVideoPortfolio key={company.id} videos={company.portfolio_videos} />
+            )}
 
             {/* About */}
             <ResponsiblePersonCard person={company.responsible} />

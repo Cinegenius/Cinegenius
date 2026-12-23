@@ -1,3 +1,9 @@
+## Video-Arbeitsproben und Color Grading · 23. Dezember 2026 · lokal geprüft
+
+Persönliche Profile und Firmen können bis zu sechs Arbeitsproben zeigen. Unter „Video-Arbeitsproben“ zuerst die fertige Fassung hochladen. „Vorher-Clip hinzufügen“ ergänzt die ursprüngliche Szene für den synchronen Vergleich. Pro Clip gelten 60 Sekunden, 3 MB inklusive Vorschau und 1.920 Pixel an der längsten Seite. Bestehende Bilder und Showreel-Links bleiben erhalten. In der Firmensuche steht „Color Grading & Finishing“ unter Postproduktion.
+
+622 Fachfälle, 22 Designprüfungen, 19 Sprachen und vollständiger lokaler Bau bestanden. Upload und Speicherabläufe mit Testdaten. Vor der Webfreigabe die Migration und die Leserechte prüfen. [Prüfbericht](test-reports/picture-pod-portfolio-2026-12-23.md).
+
 ## Jahrescheck für Firmen und persönlichen Fundus · 23. Dezember 2026 · veröffentlicht
 
 Die Glocke und die Mitteilungen erinnern einmal jährlich an die Prüfung. Firmeninhaber prüfen Profil und Angebote gemeinsam. Beim persönlichen Fundus bleiben die bereits geteilten Bereiche maßgeblich. Alles lässt sich auf einmal bestätigen. Markierte Stücke werden erst nach Rückfrage ausgeblendet. Fotos und Einträge bleiben erhalten. Eine ausbleibende Bestätigung hat im Jahrescheck keine Folgen für die Veröffentlichung.

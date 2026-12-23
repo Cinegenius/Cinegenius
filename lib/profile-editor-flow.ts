@@ -63,7 +63,7 @@ export function profileEditorStepForErrors(fields: readonly ProfileEditorErrorFi
 export function profileEditorStepForHint(key: string): ProfileEditorStep {
   if (key === "type" || key === "role") return key === "type" ? 1 : 2;
   if (key === "name" || key === "city") return 3;
-  if (key === "avatar" || key === "photos" || key === "bio") return 4;
+  if (key === "avatar" || key === "photos" || key === "video" || key === "bio") return 4;
   return 5;
 }
 

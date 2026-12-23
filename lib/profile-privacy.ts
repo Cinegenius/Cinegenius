@@ -57,6 +57,7 @@ export function projectProfilePrivacy<T extends object>(row: T, access: ProfileA
     }
     result.crew = { ...result.crew, location_settings: settings };
   }
+  if (!access.profile && "portfolio_videos" in result) delete result.portfolio_videos;
   if ("pronouns" in result && (!access.profile || result.show_pronouns !== true)) result.pronouns = null;
   if (!access.location) {
     result.additional_locations = []; result.location_settings = null;

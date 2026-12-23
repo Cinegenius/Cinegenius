@@ -19,7 +19,7 @@ import { hasSearchBrowseFilters, matchesBrowseFilters, publicBrowseFacets, readS
 import { countryCode, PLACE_COLUMNS, placeDisplay } from "@/lib/places/core";
 import { publicProjectMedia } from "@/lib/project-media-rights";
 import { listingPriceLabel } from "@/lib/listing-price";
-import { COMPANY_CATEGORIES } from "@/lib/companyCategories";
+import { COMPANY_CATEGORIES, GRADING_COMPANY_VALUES, companyCategoryMatchesQuery, isDigitalIntermediateQuery } from "@/lib/companyCategories";
 import { containsLiteral, exactLiteral, filterLiteral, isOccupationWish, matchesWishPlaces, searchKey, wishMarketplaceCategories, wishSearchTerms } from "@/lib/unified-search-matching";
 import { compareNearby, nearbyDistance, nearbyOrigins } from "@/lib/unified-search-nearby";
 import { isDepartmentHeadsQuery, matchingDepartmentHead, departmentHeadTerms, isProductionCrewQuery, matchingProductionRole, productionCrewTerms, crewSearchSegments } from "@/lib/unified-search-production";
@@ -74,9 +74,14 @@ function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categorie
       .not("display_name", "is", null).neq("display_name", ""), filters).order("user_id");
   }
   if (area === "companies") {
-    const filters = patterns(["name", "description"]);
-    if (categories.length) filters.push(`categories.ov.{${categories.map(filterLiteral).join(",")}}`);
-    if (terms.length) filters.push(`services.ov.{${terms.map(filterLiteral).join(",")}}`);
+    const filters = isDigitalIntermediateQuery(wish.query)
+      ? [`name.ilike.${exactLiteral(wish.query)}`, ...["name", "description"].map(column => `${column}.ilike.${containsLiteral("Digital Intermediate")}`)]
+      : patterns(["name", "description"]);
+    const grading = categories.includes("color-grading") ? GRADING_COMPANY_VALUES : [];
+    const categoryValues = [...new Set([...categories, ...grading])];
+    const serviceValues = [...new Set([...terms, ...grading])];
+    if (categoryValues.length) filters.push(`categories.ov.{${categoryValues.map(filterLiteral).join(",")}}`);
+    if (serviceValues.length) filters.push(`services.ov.{${serviceValues.map(filterLiteral).join(",")}}`);
     return filtered(db.from("companies").select(`${PLACE_COLUMNS},location_settings,id,slug,name,city,logo_url,logo_background${evidence || cateringSearch(wish.query) || browse ? ",description,categories,services" : ""}${cateringSearch(wish.query) ? ",catering_details" : ""}`)
       .eq("published", true), filters).order("id");
   }
@@ -114,7 +119,12 @@ async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, 
   const market = await getTranslations({ locale, namespace: "MarketplaceOffer" });
   const ui = await getTranslations({ locale });
   const categories = area === "marketplace" ? wishMarketplaceCategories(wish.query, catalog) : area === "companies"
-    ? COMPANY_CATEGORIES.filter(category => [category.id, category.label, taxonomyLabel(category.label, ui)].some(label => terms.some(term => searchKey(label).includes(searchKey(term))))).map(category => category.id) : [];
+    ? COMPANY_CATEGORIES.filter(category => {
+      const display = taxonomyLabel(category.label, ui);
+      return terms.some(term => category.id === "color-grading" || isDigitalIntermediateQuery(term)
+        ? companyCategoryMatchesQuery(category.id, term, display)
+        : [category.id, category.label, display].some(label => searchKey(label).includes(searchKey(term))));
+    }).map(category => category.id) : [];
   const group: ResultPage = { area, wishIndex, label: await searchWishLabel(wish, locale), results: [], nextOffset: null };
   const browseActive = hasSearchBrowseFilters(browseFilters, area);
   if (hasSearchBrowseFilters(browseFilters)) group.browseKey = browseFiltersKey(browseFilters!);

@@ -1,3 +1,5 @@
+import { canPersistCompanyVideos } from "@/lib/company-video-server";
+import { parseCompanyVideos } from "@/lib/company-video";
 import { COMPANY_CATEGORY_BY_ID, companyCategoryMatchesQuery } from "@/lib/companyCategories";
 import { taxonomyLabel } from "@/lib/departments";
 import { validateProfileLinks } from '@/lib/profile-links';
@@ -43,7 +45,7 @@ function generateSlug(name: string): string {
 // Full company data — needed for the company editor/dashboard.
 const COMPANY_COLS_FULL =
   "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, profile_links, email, phone, " +
-  "categories, services, portfolio_images, tagline, bio_short, usp, founded_year, " +
+  "categories, services, portfolio_images, portfolio_videos, tagline, bio_short, usp, founded_year, " +
   "legal_form, hq_address, countries, industry_focus, social_links, catering_details, animal_details, published, " +
   "email_public, phone_public, hq_address_public, created_at, updated_at";
 
@@ -149,6 +151,9 @@ export async function POST(req: NextRequest) {
   const { userId } = authResult;
 
   const body = await req.json();
+  const videos = body.portfolio_videos === undefined ? undefined : parseCompanyVideos(body.portfolio_videos);
+  const invalidVideos = () => NextResponse.json({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, { status: 400 });
+  if (videos === null) return invalidVideos();
   const suppliedLinks = body.profile_links === undefined ? undefined : validateProfileLinks(body.profile_links);
   if (suppliedLinks && !suppliedLinks.valid) return NextResponse.json({ error: tResponse("ProfileLinks.invalid"), field: "profile_links" }, { status: 400 });
   const {
@@ -194,7 +199,7 @@ export async function POST(req: NextRequest) {
   if (id) {
     const { data: existing } = await db
       .from("companies")
-      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, logo_url, cover_url, portfolio_images, email_public, phone_public, hq_address_public")
+      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, logo_url, cover_url, portfolio_images, portfolio_videos, email_public, phone_public, hq_address_public")
       .eq("id", id)
       .single();
 
@@ -215,6 +220,10 @@ export async function POST(req: NextRequest) {
     const storageUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
     const nextLogo = logo_url === undefined ? existing.logo_url : logo_url;
     const nextCover = cover_url === undefined ? existing.cover_url : cover_url;
+    if (videos !== undefined) {
+      const previous = parseCompanyVideos(existing.portfolio_videos ?? []);
+      if (!previous || !await canPersistCompanyVideos(videos, previous, userId, id)) return invalidVideos();
+    }
     const nextPortfolio = portfolio_images === undefined ? existing.portfolio_images : portfolio_images;
     const allowedSingleImage = (candidate: unknown, previous: string | null) => candidate == null || candidate === "" || (typeof candidate === "string" && candidate.length <= 2048 && (candidate === previous || isCompanyImageUrlOwnedByUser(candidate, userId, storageUrl)));
     if (!allowedSingleImage(nextLogo, existing.logo_url) || !allowedSingleImage(nextCover, existing.cover_url)) {
@@ -245,6 +254,7 @@ export async function POST(req: NextRequest) {
         categories: categories ?? [],
         services: services ?? [],
         portfolio_images: nextPortfolio,
+        ...(videos !== undefined && { portfolio_videos: videos }),
         tagline: tagline?.trim() || null,
         bio_short: bio_short?.trim() || null,
         usp: usp?.trim() || null,
@@ -321,6 +331,8 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  if (videos !== undefined && !await canPersistCompanyVideos(videos, [], userId)) return invalidVideos();
+
   const { data, error } = await db
     .from("companies")
     .insert({
@@ -344,6 +356,7 @@ export async function POST(req: NextRequest) {
       categories: categories ?? [],
       services: services ?? [],
       portfolio_images: portfolio_images ?? [],
+      portfolio_videos: videos ?? [],
       tagline: tagline?.trim() || null,
       bio_short: bio_short?.trim() || null,
       usp: usp?.trim() || null,

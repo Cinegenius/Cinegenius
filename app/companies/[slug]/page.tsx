@@ -1,3 +1,4 @@
+import { parseCompanyVideos } from "@/lib/company-video";
 import { servicePublicRoutes } from "@/lib/managed-services-server";
 import { profileLinkUrl } from "@/lib/profile-links";
 import { publicLocationFields } from "@/lib/profile-locations-server";
@@ -19,7 +20,7 @@ import { isPublicCompanyMembership } from "@/lib/company-membership-requests";
 
 async function getCompany(slug: string) {
   const read = (column: "slug" | "id") => db.from("companies")
-    .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, profile_links, email_public, phone_public, categories, services, portfolio_images, tagline, bio_short, usp, founded_year, legal_form, hq_address_public, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at")
+    .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, profile_links, email_public, phone_public, categories, services, portfolio_images, portfolio_videos, tagline, bio_short, usp, founded_year, legal_form, hq_address_public, countries, industry_focus, social_links, catering_details, animal_details, published, verified, created_at")
     .eq(column, slug).maybeSingle();
   const bySlug = await read("slug");
   if (bySlug.error) throw new Error("company_read_failed");
@@ -202,6 +203,7 @@ export default async function CompanyPage({
     contact_requires_sign_in: Boolean(!userId && (
       company.email_public !== true || company.phone_public !== true || company.hq_address_public !== true
     )),
+    portfolio_videos: parseCompanyVideos(company.portfolio_videos) ?? [],
     portfolio_images: Array.isArray(company.portfolio_images) ? company.portfolio_images as string[] : [],
     categories:       Array.isArray(company.categories)       ? company.categories       as string[] : [],
     services:         Array.isArray(company.services)         ? company.services         as string[] : [],

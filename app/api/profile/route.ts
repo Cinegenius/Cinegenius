@@ -1,3 +1,5 @@
+import { parseCompanyVideos } from "@/lib/company-video";
+import { canPersistProfileVideos } from "@/lib/company-video-server";
 import { validateProfileLinks } from '@/lib/profile-links';
 import { normalizeLocationSettings } from "@/lib/profile-locations-server";
 import {hasInvalidCareerStage, preserveCareerStage} from "@/lib/career-stage";
@@ -44,9 +46,9 @@ const PROFILE_COLS = [
 // not-yet-applied database migration cannot disable the entire profile editor.
 const PROFILE_OPTIONAL_COLS = [
   "profile_types", "physical", "performance", "model_measurements", "casting",
-  "contact_email", "imdb_url", "pronouns", "show_pronouns",
+  "contact_email", "imdb_url", "pronouns", "show_pronouns", "portfolio_videos",
 ] as const;
-const PROFILE_OPTIONAL_COLUMN_SET = new Set<string>(PROFILE_OPTIONAL_COLS.filter(key => key !== "pronouns" && key !== "show_pronouns"));
+const PROFILE_OPTIONAL_COLUMN_SET = new Set<string>(PROFILE_OPTIONAL_COLS.filter(key => key !== "pronouns" && key !== "show_pronouns" && key !== "portfolio_videos"));
 
 const PROFILE_TYPE_VALUES = new Set(Object.keys(PROFILE_TYPE_LABELS));
 function privateNoStoreJson(body: unknown, status = 200) {
@@ -124,6 +126,17 @@ export async function GET(req: NextRequest) {
   }
 
   return privateNoStoreJson({ profile: null, exists: false, unavailableFields: [] });
+}
+
+// Both the full editor and the section editor accept only clips belonging to
+// the signed-in profile. Never drop a submitted portfolio on a schema retry.
+async function profileVideosForSave(value: unknown, userId: string) {
+  const next = parseCompanyVideos(value);
+  if (!next) return null;
+  const current = await db.from("profiles").select("portfolio_videos").eq("user_id", userId).maybeSingle();
+  if (current.error) return null;
+  const previous = parseCompanyVideos(current.data?.portfolio_videos ?? []);
+  return previous && await canPersistProfileVideos(next, previous, userId) ? next : null;
 }
 
 export async function POST(req: NextRequest) {
@@ -208,6 +221,8 @@ export async function POST(req: NextRequest) {
     if (conflict) return NextResponse.json({ error: tResponse('System.m_edf88737f30c') }, { status: 409 });
   }
 
+  const videos = body.portfolio_videos === undefined ? undefined : await profileVideosForSave(body.portfolio_videos, userId);
+  if (videos === null) return privateNoStoreJson({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, 400);
   const payload: Record<string, unknown> = {
     user_id: userId,
     display_name: display_name.trim(),
@@ -223,6 +238,7 @@ export async function POST(req: NextRequest) {
     positions: positions ?? [],
     languages: languages ?? [],
     portfolio_images: portfolio_images ?? [],
+    ...(videos !== undefined && { portfolio_videos: videos }),
     profile_images: profile_images ?? [],
     experience: experience?.trim() ?? "",
     account_type: "person",
@@ -313,7 +329,7 @@ const ALLOWED_PATCH_KEYS = new Set([
   "display_name", "display_name_alias", "slug", "phone", "contact_email", "location", "bio", "pronouns", "show_pronouns",
   "available", "available_from", "travel_ready",
   "avatar_url", "cover_image_url", "portfolio_url", "website_url", "profile_links",
-  "skills", "memberships", "positions", "languages", "portfolio_images", "profile_images", "experience",
+  "skills", "memberships", "positions", "languages", "portfolio_images", "portfolio_videos", "profile_images", "experience",
   "reel_url", "imdb_url",
   "instagram_url", "tiktok_url", "youtube_url", "vimeo_url", "linkedin_url",
   "day_rate", "filmography", "video_links",
@@ -339,6 +355,11 @@ export async function PATCH(req: NextRequest) {
     const safe = Object.fromEntries(
       Object.entries(body).filter(([k]) => ALLOWED_PATCH_KEYS.has(k))
     );
+    if (safe.portfolio_videos !== undefined) {
+      const videos = await profileVideosForSave(safe.portfolio_videos, userId);
+      if (!videos) return privateNoStoreJson({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, 400);
+      safe.portfolio_videos = videos;
+    }
     if (safe.profile_links !== undefined) {
       const parsed = validateProfileLinks(safe.profile_links);
       if (!parsed.valid) return privateNoStoreJson({error:tResponse("ProfileLinks.invalid")},400);
