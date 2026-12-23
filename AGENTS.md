@@ -1,8 +1,8 @@
-## Persönlicher Fundus und Fotos im Firmenkatalog · 23. Dezember 2026 · lokal geprüft
+## Persönlicher Fundus und Fotos im Firmenkatalog · 23. Dezember 2026 · veröffentlicht
 
 Eigene Stücke lassen sich ohne Firma aufnehmen und privat halten, im Profil zeigen oder gezielt auf dem Marktplatz anbieten. Die freiwillige Profileinrichtung führt in Kostüm, Requisiten oder Equipment. Ein reiner Kostümfundus zeigt passende Felder und Bilder. Ein separat inseriertes Lichtangebot bleibt auf dem Marktplatz. Firmen erhalten eine Fotoerfassung im vorhandenen Katalog und Filter für ihre veröffentlichten Kategorien.
 
-46 Fundusfälle, 22 Designfälle, 19 Sprachkataloge und vollständiger lokaler Webbau bestanden. Keine Veröffentlichung. Vor dem Livegang die Datenbankänderung und die zugehörigen Freigaben für Kontolöschung und Wiederherstellung prüfen. [Prüfbericht und Grenzen](docs/test-reports/personal-fundus-2026-12-23.md).
+Webstand `ddef553b` über `dpl_HqT2pE38nLSeY5x43c2sCtyrkQ5B` veröffentlicht. 322 Fachfälle, 22 Designfälle, 19 Sprachkataloge und beide vollständigen Bauten bestanden. Datenbankänderung mit Lösch- und Wiederherstellungsprüfung bestätigt. Auf beiden .co-Einstiegen 14 HTTP-Prüfungen und zusätzlich zwei Gastabläufe bei 320 und 1440 Pixeln bestanden. Ein Stück wurde ausschließlich in einer zurückgerollten Datenbankprobe getestet. Keine Kundenänderung oder physische Geräteabnahme. [Prüfbericht und Grenzen](docs/test-reports/personal-fundus-2026-12-23.md).
 
 ## Veranstaltungstechnik, Theater und Anmeldehilfe · 22. Dezember 2026 · veröffentlicht
 

@@ -1,8 +1,8 @@
-## Fundus für Privatpersonen und Firmen · 23. Dezember 2026 · lokal geprüft
+## Fundus für Privatpersonen und Firmen · 23. Dezember 2026 · veröffentlicht
 
 Neue Erweiterung nach dem veröffentlichten Berufs- und Anmeldeauftrag. Kostüm, Requisiten und Equipment mit eigenen Angaben, Fotos, freiwilligem Einstieg, Profilgalerie und getrenntem Marktplatzweg. Eine Kostümauswahl lässt unpassende Technik aus dem Profil heraus. Die Erweiterung ändert die Priorität bestehender Datenschutz- und Funktionsaufträge nicht.
 
-Lokaler Bau und Funktionsprüfungen abgeschlossen. Offen sind ein Veröffentlichungsauftrag, die Prüfung der Datenbankänderung einschließlich Kontolöschung und Wiederherstellung sowie die anschließende Liveprüfung. [Prüfbericht](test-reports/personal-fundus-2026-12-23.md).
+Webstand `ddef553b` über `dpl_HqT2pE38nLSeY5x43c2sCtyrkQ5B` veröffentlicht. Datenbank, Kontolöschsperre und Wiederherstellungsvorgaben geprüft. Öffentliche Gastprüfung bestanden. Kein vollständiger Liveablauf mit angemeldetem Kundenkonto. [Prüfbericht](test-reports/personal-fundus-2026-12-23.md).
 
 ## Aktiver vorrangiger Funktionsfehler: App bleibt beim Logo · 21. Dezember 2026
 

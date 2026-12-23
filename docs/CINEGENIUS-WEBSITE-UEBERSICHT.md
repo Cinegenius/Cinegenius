@@ -1,8 +1,8 @@
-## Persönlicher Fundus und Firmenkatalog · 23. Dezember 2026 · lokal umgesetzt
+## Persönlicher Fundus und Firmenkatalog · 23. Dezember 2026 · veröffentlicht
 
 Nach der Anmeldung führt die freiwillige Auswahl zu Kostüm, Requisiten oder Equipment. Unter „Mein Fundus“ können Privatpersonen eigene Fotos und Angaben verwalten. Freigegebene Stücke erscheinen im persönlichen Profil mit Vorschau, Suchfunktion, bereichsspezifischen Filtern und teilbaren Links. Der Lagerort bleibt privat. Firmen erhalten einen Fotoeinstieg für Einzelartikel und Serien im bestehenden Katalog. Die öffentliche Kategorieauswahl umfasst nur Bereiche mit sichtbaren Artikeln.
 
-Lokaler Webbau, 46 Fundusfälle, 22 Designfälle und 19 Sprachkataloge bestanden. Datenbankänderung und Livegang stehen aus. [Prüfbericht](test-reports/personal-fundus-2026-12-23.md).
+Webstand `ddef553b` über `dpl_HqT2pE38nLSeY5x43c2sCtyrkQ5B` veröffentlicht. 322 Fachfälle, 22 Designfälle, 19 Sprachkataloge und beide vollständigen Bauten bestanden. Datenbankänderung mit Lösch- und Wiederherstellungsprüfung bestätigt. Auf beiden .co-Einstiegen 14 HTTP-Prüfungen und zusätzlich zwei Gastabläufe bei 320 und 1440 Pixeln bestanden. Die Website ist live. Es wurde kein nativer Build verteilt. [Prüfbericht](test-reports/personal-fundus-2026-12-23.md).
 
 ## Größere Karten auf dem Laptop · 22. Dezember 2026 · veröffentlicht
 
