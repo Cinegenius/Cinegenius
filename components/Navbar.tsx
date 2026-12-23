@@ -18,6 +18,7 @@ import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { useLocale, useTranslations } from "next-intl";
 import { useToast } from "@/contexts/ToastContext";
 import { useAuthenticatedInbox } from "@/lib/use-authenticated-inbox";
+import { useInventoryReminder } from "@/lib/use-inventory-reminder";
 import { subscribeToProfileUpdated } from "@/lib/profile-update-events";
 import { ACCOUNT_NAV_ITEMS, activeNavigationId, routeMatches, SITE_NAV_MENU_ID, SITE_NAV_SIGN_OUT_EVENT } from "@/lib/site-navigation";
 import { useSiteNavigation } from "@/contexts/SiteNavigationContext";
@@ -66,16 +67,20 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
   const supportUnreadCount = supportUnread.count ?? 0;
   const supportUnreadLabel = uiText("SupportContact.unreadLabel", { count: supportUnreadCount });
   const hasSignedInSession = inbox.status === "expired" ? false : isLoaded ? !!isSignedIn : initialIsSignedIn;
+  const reviewLink = useInventoryReminder();
+  const reviewDue = hasSignedInSession && !!activeUserId && !!reviewLink;
   const profileDisplayName = profileData?.userId === activeUserId ? profileData?.displayName ?? "" : "";
   const unreadMessages = inbox.status === "ready" ? inbox.count ?? 0 : 0;
   const unreadNotices = inbox.status === "ready" ? inbox.notifications.filter(notice => !notice.read && notice.type !== "new_message").length : 0;
 
   const inboxFailed = inbox.status === "error";
   const messageLabel = inboxFailed ? `${t("messages")}: ${uiText("notifications.loadError")}` : unreadMessages > 0 ? uiText(unreadMessages === 1 ? "notifications.newMessage" : "notifications.newMessages", { count: unreadMessages }) : t("messages");
-  const noticeLabel = inboxFailed ? `${t("notifications")}: ${uiText("notifications.loadError")}` : unreadNotices > 0 ? `${t("notifications")} (${unreadNotices})` : t("notifications");
+  const unreadLabel = inboxFailed ? `${t("notifications")}: ${uiText("notifications.loadError")}` : unreadNotices > 0 ? `${t("notifications")} (${unreadNotices})` : t("notifications");
+  const noticeLabel = reviewDue ? `${unreadLabel} · ${uiText("InventoryReview.reminderAccessible")}` : unreadLabel;
   const noticeAction = hasSignedInSession ? <Link href="/notifications" prefetch={false} aria-label={noticeLabel} title={noticeLabel}
     className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-bg-elevated hover:text-gold">
     <Bell size={19} aria-hidden="true" />
+    {reviewDue && <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 size-2 rounded-full bg-gold" />}
     {unreadNotices > 0 && <span aria-hidden="true" className="absolute right-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[9px] font-bold text-bg-primary">{unreadNotices > 9 ? "9+" : unreadNotices}</span>}
   </Link> : null;
   const supportBadge = supportUnreadCount > 0 ? <span title={supportUnreadLabel} aria-label={supportUnreadLabel} className="ml-auto inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-gold px-1 text-[10px] font-bold text-bg-primary">{supportUnreadCount > 99 ? "99+" : supportUnreadCount}</span> : null;

@@ -3,6 +3,7 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { notifyMessagesRead } from "@/lib/message-read-sync";
+import { useInventoryReminder } from "@/lib/use-inventory-reminder";
 import { useAuth } from "@clerk/nextjs";
 import {
   Bell, CheckCheck, BookOpen, MessageSquare, Star,
@@ -159,6 +160,7 @@ export default function InboxNotices({ searchValue = "", onOpenMessage }: { sear
 
   const locale = useLocale();
   const { isSignedIn, isLoaded, userId, sessionId } = useAuth();
+  const reviewLink = useInventoryReminder();
   const requestScope = JSON.stringify([userId, sessionId, locale]);
   const contactScope = JSON.stringify([userId, sessionId]);
   const currentScope = useRef(requestScope);
@@ -312,6 +314,7 @@ export default function InboxNotices({ searchValue = "", onOpenMessage }: { sear
   const markAllRead = () => acknowledge();
 
   const query = searchValue.trim().toLocaleLowerCase(locale);
+  const reviewHref = !query && (activeFilter === "all" || activeFilter === "system") ? reviewLink : null;
   const visibleRequests = friendRequests.filter(request => request.display_name.toLocaleLowerCase(locale).includes(query));
   const showRequests = (activeFilter === "all" || activeFilter === "social") && visibleRequests.length > 0;
   const filtered = notifications.filter((n) => matchesFilter(n.type, activeFilter)
@@ -372,6 +375,15 @@ export default function InboxNotices({ searchValue = "", onOpenMessage }: { sear
           })}
         </div>
 
+        {reviewHref && <Link href={reviewHref} prefetch={false}
+          className="mb-4 flex min-h-11 items-center gap-3 rounded-xl border border-gold/30 bg-gold/5 p-4 text-start hover:border-gold">
+          <CheckCheck aria-hidden="true" size={20} className="shrink-0 text-gold" />
+          <span className="min-w-0 text-sm leading-5 [overflow-wrap:anywhere]">
+            <span className="block font-semibold text-text-primary">{uiText("InventoryReview.reminder")}</span>
+            <span className="mt-1 block text-text-secondary">{uiText("InventoryReview.reminderHint")}</span>
+            <span className="mt-2 block font-semibold text-gold">{uiText("InventoryReview.checkNow")}</span>
+          </span>
+        </Link>}
         {showRequests && <section aria-label={uiText("Messaging.requests", { count: visibleRequests.length })} className="mb-4 space-y-3">
           <h2 className="text-sm font-semibold text-text-primary">{uiText("Messaging.requests", { count: visibleRequests.length })}</h2>
           {visibleRequests.map(request => <article key={request.friendship_id} className="rounded-xl border border-border bg-bg-secondary p-4">
@@ -387,7 +399,7 @@ export default function InboxNotices({ searchValue = "", onOpenMessage }: { sear
         </div>}
         {noticeError?.scope === requestScope && noticeError.kind === "read" && <p role="alert" className="mb-3 text-sm text-text-muted">{uiText("InboxNavigation.readError")}</p>}
         {/* ── List ── */}
-        {(loading || noticeError || filtered.length > 0 || !showRequests) && <div className={`bg-bg-secondary border border-border rounded-2xl overflow-hidden ${styles.list}`}>
+        {(loading || noticeError || filtered.length > 0 || (!showRequests && !reviewHref)) && <div className={`bg-bg-secondary border border-border rounded-2xl overflow-hidden ${styles.list}`}>
           {loading ? (
             <div className={`py-16 flex items-center justify-center ${styles.state}`}>
               <div className="flex flex-col items-center gap-3">

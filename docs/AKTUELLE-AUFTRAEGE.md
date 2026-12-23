@@ -1,3 +1,9 @@
+## Jahrescheck für Firmen und persönlichen Fundus · 23. Dezember 2026 · lokal geprüft
+
+Die Glocke und die Mitteilungen erinnern einmal jährlich an die Prüfung. Firmeninhaber prüfen Profil und Angebote gemeinsam. Beim persönlichen Fundus bleiben die bereits geteilten Bereiche maßgeblich. Alles lässt sich auf einmal bestätigen. Markierte Stücke werden erst nach Rückfrage ausgeblendet. Fotos und Einträge bleiben erhalten. Eine ausbleibende Bestätigung hat im Jahrescheck keine Folgen für die Veröffentlichung.
+
+461 Fachfälle, 22 Designprüfungen, 19 Sprachkataloge, 22 lokale Browserabläufe und 21 Prüfungen der Mitteilungen mit Testdaten bestanden. Der vollständige lokale Produktionsbau bestand im zweiten Anlauf. Datenbankfreigabe, Veröffentlichung und Liveprüfung stehen aus. Keine native Änderung. [Prüfbericht](test-reports/annual-inventory-review-2026-12-23.md).
+
 ## Fundus für Privatpersonen und Firmen · 23. Dezember 2026 · veröffentlicht
 
 Neue Erweiterung nach dem veröffentlichten Berufs- und Anmeldeauftrag. Kostüm, Requisiten und Equipment mit eigenen Angaben, Fotos, freiwilligem Einstieg, Profilgalerie und getrenntem Marktplatzweg. Eine Kostümauswahl lässt unpassende Technik aus dem Profil heraus. Die Erweiterung ändert die Priorität bestehender Datenschutz- und Funktionsaufträge nicht.

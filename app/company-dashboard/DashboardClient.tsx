@@ -1,5 +1,6 @@
 "use client";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
+import { useAuth } from "@clerk/nextjs";
 import CompanyCatalogManager from "@/components/companies/CompanyCatalogManager";
 import CompanyWebsiteConnection from "@/components/companies/CompanyWebsiteConnection";
 import CompanyLogo from "@/components/CompanyLogo";
@@ -82,6 +83,7 @@ export default function DashboardClient({ accountId, company, permissionRole, co
   const uiText = useTranslations();
 
   const searchParams = useSearchParams();
+  const { userId } = useAuth();
   const { leave } = useFormNavigation();
   const [tab, setActiveTab] = useState<Tab>(() => searchParams.get("tab") === "website" && (permissionRole === "owner" || permissionRole === "admin") ? "website" : searchParams.get("tab") === "catalog" ? "catalog" : searchParams.get("tab") === "team" ? "team" : "overview");
   const isOwner = permissionRole === "owner";
@@ -165,6 +167,12 @@ export default function DashboardClient({ accountId, company, permissionRole, co
         </div>
 
         <div className="p-6 lg:p-8 max-w-3xl">
+          {isOwner && userId && userId === accountId && company.published && (tab === "overview" || tab === "catalog") && (
+            <Link href={`/dashboard/inventory-review?company=${encodeURIComponent(company.id)}`} prefetch={false}
+              className="mb-3 inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-gold hover:underline [overflow-wrap:anywhere]">
+              <CheckCircle size={16} aria-hidden="true" className="shrink-0" />{uiText("InventoryReview.checkNow")}
+            </Link>
+          )}
           {tab === "website" && canManageTeam && accountId && <CompanyWebsiteConnection accountId={accountId} companyId={company.id} website={company.website??""} published={company.published}/>}
           {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany}
             showMapInvite={!readLocationSettings(company.location_settings).primary.mapVisible} />}

@@ -92,9 +92,15 @@ function InventoryManager({account}: {account: string}) {
       <Link href="/dashboard" className={link}><ArrowLeft size={16} className="rtl:rotate-180"/>{ui("nav.personalArea")}</Link>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <h1 className="font-display text-3xl font-bold sm:text-4xl">{ui("FundusEntry.name")}</h1>
-        {preview && <Link href={"/profile/"+encodeURIComponent(inventory.profile!.slug)+anchor} className={link}>
-          {t("preview")} <ArrowUpRight size={17}/>
-        </Link>}
+        <div className="flex flex-wrap items-center gap-x-5">
+          {items.some(item => item.visibility==="profile" || item.published) &&
+            <Link href="/dashboard/inventory-review?personal=1" prefetch={false} className={link}>
+              <Check size={17} aria-hidden="true"/>{ui("InventoryReview.checkNow")}
+            </Link>}
+          {preview && <Link href={"/profile/"+encodeURIComponent(inventory.profile!.slug)+anchor} className={link}>
+            {t("preview")} <ArrowUpRight size={17}/>
+          </Link>}
+        </div>
       </div>
       <p className="mt-2 text-sm leading-6 text-text-secondary sm:text-base">{t("intro")}</p>
     </header>
