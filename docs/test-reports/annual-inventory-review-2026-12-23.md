@@ -28,4 +28,18 @@ Die Ausblendung entfernt beim Firmenkatalog die betreffende Marktplatzauswahl un
 - Der erste vollständige lokale Bau wurde während der Typprüfung mit Status 137 beendet. Der getrennte Lauf mit 4 GB Node-Speicherlimit bestand in 227,972 Sekunden. Die 4.353 Eingaben blieben unverändert. Beim Erstellen der Startseite erschien die bekannte Meldung zu fehlenden Empfehlungen. Bei der anschließenden Leseprüfung beider öffentlichen .co-Einstiege enthielten die Antworten jeweils zehn unterschiedliche Locationlinks.
 - Die vorhandene Ereignismessung lieferte beim Vorabvergleich keine passenden Ereignisnamen für den Fundus oder den Katalog. Daraus lässt sich keine Aussage zur tatsächlichen Nutzung ableiten. Keine neue Messung und keine Aktivierung des täglichen Prüfagenten.
 
-Die Umsetzung ist lokal. Vor dem Livegang stehen der kontrollierte Datenbankabgleich einschließlich Lösch- und Wiederherstellungsprüfung, die gesonderte Veröffentlichung und die Liveprüfung aus. Keine produktiven Bestandsänderungen, keine native Veröffentlichung und keine Abnahme auf physischen Geräten.
+## Veröffentlichung und Nachprüfung
+
+Webstand `217ba7cc` über `dpl_E46ofP1bv9Zk28UVftK5em1U1YZr` veröffentlicht. Der saubere Hauptzweig stimmte beim Start und nach dem geschützten Webbau mit dem Hauptzweig auf GitHub überein. Nach dem lokalen Bau kamen ausschließlich vier Dokumentationsänderungen hinzu. Alle 4.354 geprüften Dateien blieben während der Veröffentlichung unverändert. Der Anbieter bestätigte die vier Domainzuordnungen und die unveränderten Metadaten der 44 Umgebungseinträge.
+
+Nach dem Probelauf wurde die Änderung zurückgenommen und der ursprüngliche Zustand durch eine unabhängige Abfrage bestätigt. Danach wurde die geprüfte Änderung einmal angewandt. Hinzu kamen die Bestätigungstabelle mit zwei Löschbezügen, zwei Datenbankfunktionen und eine Schreibsperre für laufende Kontolöschungen. Die Wiederherstellungsvorgaben enthalten die neue Migration. Die bisherigen Löschfunktionen blieben aktiv. Keine Wiederherstellung ausgeführt und keine Bestandsdaten geändert.
+
+Der Datenbankdienst erhielt für eine zufällige, nicht vorhandene Kennung die erwarteten leeren Antworten. Die entsprechenden drei Gastabrufe wurden mit HTTP 401 abgewiesen. Die Datenbankprüfung bestätigte die Zugriffssperren für beide Browserrollen und wies Prüfversuche für unbekannte Einträge zurück.
+
+20 HTTP-Prüfungen auf beiden .co-Einstiegen und zwei Chromium-Gastabläufe bei 320 Pixeln auf Deutsch und 1.440 Pixeln auf Englisch bestanden. Auch beim gehosteten Bau erschien der bekannte Hinweis zu fehlenden Empfehlungen. Bei der Liveprüfung enthielten beide Startseiten jeweils zehn unterschiedliche Locationlinks. Geprüft wurden die neue Versionskennung, der tatsächlich ausgelieferte Erinnerungscode, die Anmeldung mit Rückweg, der Weg zur Registrierung, die geschützten Datenabrufe, der Marktplatz und die Profilansicht. Der öffentliche PIXLOC-Katalog lieferte an beiden Einstiegen 208 Artikel.
+
+Der Vergleich der letzten sieben Tage ergab vor und nach dem Livegang keine passenden Ereignisnamen in der bestehenden Messung. Daraus lässt sich die Nutzung nicht ableiten.
+
+Das Bestätigen und das Ausblenden wurden ausschließlich mit lokalen Testdaten durchgespielt. Live wurde kein Kundenkonto verwendet, kein Artikel umgestellt und keine zusätzliche E-Mail versandt. Keine native Veröffentlichung und keine Abnahme auf physischen Geräten.
+
+Interner Nachweis unter `/srv/cinegenius/handoffs/20261223-annual-review/receipt.safe.json`.
