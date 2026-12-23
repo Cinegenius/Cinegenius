@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { publicProjectMedia } from "@/lib/project-media-rights";
-import { projectYears } from "@/lib/project-series";
+import { projectYears, sortSeriesEntries } from "@/lib/project-series";
+import type { BrowseProject } from "@/lib/projects-browse";
 
 /** Page before deduplication so eight matching parts do not crowd out other series. */
 export async function searchGroupedProjects(search: string, limit: number) {
@@ -23,15 +24,18 @@ export async function searchGroupedProjects(search: string, limit: number) {
   const roots = await db.from("projects").select(columns).in("id", ids);
   if (roots.error) throw Error("Unable to load series titles");
   for (const root of roots.data ?? []) groups.set(root.id, publicProjectMedia(root));
-  const years = new Map<string, (number | null)[]>();
-  for (const root of roots.data ?? []) years.set(root.id, [root.year]);
+  const entries = new Map<string, Record<string, unknown>[]>();
+  for (const root of roots.data ?? []) entries.set(root.id, [publicProjectMedia(root)]);
   for (let offset = 0; ; offset += 250) {
-    const children = await db.from("projects").select("id,series_parent_id,year").in("series_parent_id", ids).order("id").range(offset, offset + 249);
+    const children = await db.from("projects").select(columns).in("series_parent_id", ids).order("id").range(offset, offset + 249);
     if (children.error) throw Error("Unable to load series years");
-    for (const entry of children.data ?? []) years.get(entry.series_parent_id)?.push(entry.year);
+    for (const entry of children.data ?? []) entries.get(entry.series_parent_id)?.push(publicProjectMedia(entry));
     if ((children.data?.length ?? 0) < 250) break;
   }
   // If a parent was deleted between reads, omit it and let a fresh search expose
   // the safely detached productions; never pair a child ID with another title.
-  return ids.filter(id => years.has(id)).map(id => ({ ...groups.get(id), series_years: projectYears(years.get(id)!) }));
+  return ids.filter(id => entries.has(id)).map(id => {
+    const all = entries.get(id)!;
+    return { ...groups.get(id), series_years: projectYears(all.map(entry => typeof entry.year === "number" ? entry.year : null)), series_entries: sortSeriesEntries(all as BrowseProject[]) };
+  });
 }

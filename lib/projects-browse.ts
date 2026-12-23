@@ -13,6 +13,7 @@ export type BrowseProject = {
   episode_title?: string | null;
   alt_title?: string | null;
   series_years?: string;
+  series_entries?: BrowseProject[];
   matched_years?: number[];
   series_crew_count?: number;
   place_country_code?: string | null;
@@ -111,6 +112,7 @@ export function collapseProjectSeries(matches: readonly BrowseProject[], catalog
       director: [...new Set(members.flatMap(project => project.director ? [project.director] : []))].join(" · ") || null,
       year: years.length ? Math.max(...years) : null, matched_years: years,
       series_years: projectYears(all.map(project => project.year)),
+      series_entries: all,
       updated_at: latest.updated_at, crew_count: root.series_crew_count ?? root.crew_count };
   });
 }
