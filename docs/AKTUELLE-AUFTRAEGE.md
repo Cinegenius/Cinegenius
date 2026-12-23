@@ -1,8 +1,8 @@
-## Showreel für persönliche Profile und Firmen · 23. Dezember 2026 · lokal geprüft
+## Showreel für persönliche Profile und Firmen · 23. Dezember 2026 · veröffentlicht
 
 „Showreel abspielen“ zeigt die fertigen Fassungen von bis zu sechs Arbeitsproben in der gewählten Reihenfolge. Jede Szene kann einen eigenen Titel, ein Titelbild aus dem Clip, Projekt, Jahr, Tätigkeit, Beschreibung und bis zu acht Mitwirkende mit optionalen CineGenius-Links haben. Vorher-Clip und Vergleichsregler bleiben in der Einzelansicht. Bestehende Clips, Bilder und externe Showreel-Links bleiben erhalten. Die Wiedergabe erzeugt keine neue Videodatei.
 
-632 Fachfälle, 22 Designprüfungen, 19 Sprachkataloge und vollständiger lokaler Produktionsbau bestanden. Editor und Wiedergabe mit Beispieldaten in Chromium und WebKit geprüft. Die Veröffentlichung ist beauftragt. Vor dem Livegang wird die ergänzte Prüfung der Videodaten in der Datenbank benötigt. [Prüfbericht](docs/test-reports/showreel-2026-12-23.md).
+Webstand `9585a2f8` über `dpl_6as38aVBEshtFFZ5JFq8qeXaPgN2` veröffentlicht. 632 Fachfälle, 22 Designprüfungen, 19 Sprachkataloge, beide Produktionsbauten und acht Datenbank-Zugriffsprüfungen bestanden. Die Datenbank prüft die zusätzlichen Projektangaben. Auf beiden .co-Einstiegen 27 Prüfungen der Antworten und ausgelieferten Komponenten sowie zwölf Gastprüfungen bei 320 und 1.440 Pixeln bestanden. Upload, Wiedergabe und Speichern in lokalen Browsern mit Beispieldaten geprüft. Keine Änderungen an echten Profilen und keine native Veröffentlichung. [Prüfbericht](docs/test-reports/showreel-2026-12-23.md).
 
 ## Video-Arbeitsproben und Color Grading · 23. Dezember 2026 · veröffentlicht
 
