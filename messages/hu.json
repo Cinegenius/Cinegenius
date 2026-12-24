@@ -16802,6 +16802,15 @@
     "path": "Bejelentkezés után itt kezdheted: „Munka és képzés” → „Iskolák és akadémiák” → „Iskola bemutatása”."
   },
   "PublisherNews": {
+    "editions": "Nyelvi változatok",
+    "editionsHelp": "A fenti szöveg az eredeti. Minden további nyelven írj címet, összefoglalót és teljes cikket.",
+    "originalLanguage": "Eredeti nyelv",
+    "unspecifiedLanguage": "Nincs megadva",
+    "editionLanguage": "További nyelv",
+    "addEdition": "Változat hozzáadása",
+    "removeEdition": "Változat eltávolítása ({language})",
+    "removeEditionConfirm": "Eltávolítod ezt a nyelvi változatot ({language}) a teljes szövegével együtt?",
+    "incompleteEdition": "Adj meg egy legalább két karakterből álló címet, egy összefoglalót és a teljes cikket.",
     "adminTitle": "CineGenius-hírek",
     "adminDescription": "Írj híreket a CineGenius nevében. Először mentsd piszkozatként, vagy küldd be jóváhagyásra.",
     "publisher": "Kiadó",

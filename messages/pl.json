@@ -16802,6 +16802,15 @@
     "path": "Po zalogowaniu przejdź do „Praca i edukacja” → „Szkoły i akademie” → „Przedstaw szkołę”."
   },
   "PublisherNews": {
+    "editions": "Wersje językowe",
+    "editionsHelp": "Powyższy tekst jest oryginałem. W każdym dodatkowym języku napisz tytuł, streszczenie i pełną treść artykułu.",
+    "originalLanguage": "Język oryginału",
+    "unspecifiedLanguage": "Nie podano",
+    "editionLanguage": "Dodatkowy język",
+    "addEdition": "Dodaj wersję",
+    "removeEdition": "Usuń wersję ({language})",
+    "removeEditionConfirm": "Czy usunąć tę wersję językową ({language}) wraz z całą treścią?",
+    "incompleteEdition": "Wpisz tytuł składający się z co najmniej dwóch znaków, streszczenie i pełną treść artykułu.",
     "adminTitle": "Aktualności CineGenius",
     "adminDescription": "Pisz aktualności w imieniu CineGenius. Najpierw zapisz szkic lub prześlij go do zatwierdzenia.",
     "publisher": "Wydawca",

@@ -16802,6 +16802,15 @@
     "path": "När du har loggat in går du till ”Jobb & utbildning” → ”Skolor och akademier” → ”Presentera en skola”."
   },
   "PublisherNews": {
+    "editions": "Språkversioner",
+    "editionsHelp": "Texten ovan är originalet. Skriv en rubrik, en sammanfattning och hela artikeln för varje ytterligare språk.",
+    "originalLanguage": "Originalspråk",
+    "unspecifiedLanguage": "Ej angivet",
+    "editionLanguage": "Ytterligare språk",
+    "addEdition": "Lägg till version",
+    "removeEdition": "Ta bort versionen på {language}",
+    "removeEditionConfirm": "Vill du ta bort versionen på {language} och all tillhörande text?",
+    "incompleteEdition": "Ange en rubrik med minst två tecken, en sammanfattning och hela artikeln.",
     "adminTitle": "CineGenius-nyheter",
     "adminDescription": "Skriv nyheter för CineGenius. Spara först ett utkast eller skicka in det för godkännande.",
     "publisher": "Utgivare",

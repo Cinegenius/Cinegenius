@@ -16802,6 +16802,15 @@
     "path": "登录后，请前往“工作与教育” → “学校与学院” → “介绍学校”。"
   },
   "PublisherNews": {
+    "editions": "多语言版本",
+    "editionsHelp": "上方的文字为原文。请为每种新增语言分别撰写标题、摘要和完整正文。",
+    "originalLanguage": "原文语言",
+    "unspecifiedLanguage": "未指定",
+    "editionLanguage": "其他语言",
+    "addEdition": "添加版本",
+    "removeEdition": "移除版本（{language}）",
+    "removeEditionConfirm": "要移除此语言版本（{language}）及其全部内容吗？",
+    "incompleteEdition": "请输入至少两个字符的标题、摘要和完整正文。",
     "adminTitle": "CineGenius 新闻",
     "adminDescription": "以 CineGenius 的名义撰写新闻。请先保存草稿，或提交审批。",
     "publisher": "发布方",

@@ -16796,6 +16796,15 @@
     "path": "بعد تسجيل الدخول، اذهب إلى “الوظائف والتعليم” → “المدارس والأكاديميات” → “قدّم مدرسة”."
   },
   "PublisherNews": {
+    "editions": "النسخ اللغوية",
+    "editionsHelp": "النص أعلاه هو الأصل. اكتب عنوانًا وملخصًا ونص المقال كاملًا بكل لغة إضافية.",
+    "originalLanguage": "لغة النص الأصلي",
+    "unspecifiedLanguage": "غير محددة",
+    "editionLanguage": "لغة إضافية",
+    "addEdition": "إضافة نسخة",
+    "removeEdition": "إزالة النسخة ({language})",
+    "removeEditionConfirm": "هل تريد إزالة هذه النسخة ({language}) وجميع نصوصها؟",
+    "incompleteEdition": "أدخل عنوانًا من حرفين على الأقل وملخصًا ونص المقال كاملًا.",
     "adminTitle": "أخبار CineGenius",
     "adminDescription": "اكتب أخبارًا نيابة عن CineGenius. احفظ مسودة أولاً أو قدّمها للموافقة.",
     "publisher": "الناشر",

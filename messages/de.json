@@ -16802,6 +16802,15 @@
     "path": "Nach der Anmeldung findest du den Einstieg unter „Jobs & Bildung“ → „Schulen & Akademien“ → „Schule vorstellen“."
   },
   "PublisherNews": {
+    "editions": "Sprachfassungen",
+    "editionsHelp": "Der Text oben ist das Original. Schreib für jede weitere Sprache einen eigenen Titel, eine Kurzbeschreibung und den vollständigen Beitrag.",
+    "originalLanguage": "Originalsprache",
+    "unspecifiedLanguage": "Nicht angegeben",
+    "editionLanguage": "Weitere Sprache",
+    "addEdition": "Fassung hinzufügen",
+    "removeEdition": "Fassung auf {language} entfernen",
+    "removeEditionConfirm": "Die Fassung auf {language} mit allen zugehörigen Texten entfernen?",
+    "incompleteEdition": "Gib einen Titel mit mindestens zwei Zeichen, eine Kurzbeschreibung und den vollständigen Beitrag ein.",
     "adminTitle": "CineGenius-News",
     "adminDescription": "Schreibe Neuigkeiten im Namen von CineGenius. Speichere zuerst einen Entwurf oder reiche ihn zur Freigabe ein.",
     "publisher": "Herausgeber",

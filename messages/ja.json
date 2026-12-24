@@ -16802,6 +16802,15 @@
     "path": "ログイン後、「仕事と学び」→「学校・アカデミー」→「学校を紹介」から始められます。"
   },
   "PublisherNews": {
+    "editions": "言語別の記事",
+    "editionsHelp": "上のテキストが原文です。追加する言語ごとにタイトル、要約、記事の全文を入力してください。",
+    "originalLanguage": "原文の言語",
+    "unspecifiedLanguage": "未指定",
+    "editionLanguage": "追加する言語",
+    "addEdition": "言語版を追加",
+    "removeEdition": "{language}版を削除",
+    "removeEditionConfirm": "{language}版の内容をすべて削除しますか？",
+    "incompleteEdition": "2文字以上のタイトル、要約、記事の全文を入力してください。",
     "adminTitle": "CineGenius ニュース",
     "adminDescription": "CineGenius 名義でニュースを作成します。まずドラフトを保存するか、承認のために提出してください。",
     "publisher": "発信元",

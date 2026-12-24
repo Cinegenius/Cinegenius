@@ -16796,6 +16796,15 @@
     "path": "Baada ya kuingia, nenda “Kazi & elimu” → “Shule & vyuo” → “Anzisha shule”."
   },
   "PublisherNews": {
+    "editions": "Matoleo ya lugha",
+    "editionsHelp": "Maandishi yaliyo hapo juu ndiyo ya asili. Andika kichwa, muhtasari na makala kamili kwa kila lugha ya ziada.",
+    "originalLanguage": "Lugha ya asili",
+    "unspecifiedLanguage": "Haijabainishwa",
+    "editionLanguage": "Lugha ya ziada",
+    "addEdition": "Ongeza toleo",
+    "removeEdition": "Ondoa toleo ({language})",
+    "removeEditionConfirm": "Ungependa kuondoa toleo hili ({language}) pamoja na maandishi yake yote?",
+    "incompleteEdition": "Weka kichwa chenye angalau herufi mbili, muhtasari na makala kamili.",
     "adminTitle": "Habari za CineGenius",
     "adminDescription": "Andika habari kwa niaba ya CineGenius. Hifadhi rasimu kwanza au itume kwa idhini.",
     "publisher": "Mchapishaji",

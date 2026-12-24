@@ -16802,6 +16802,15 @@
     "path": "로그인한 다음 ‘일자리·교육’ → ‘학교와 아카데미’ → ‘학교 소개하기’에서 시작하세요."
   },
   "PublisherNews": {
+    "editions": "언어별 버전",
+    "editionsHelp": "위에 입력한 글이 원문입니다. 언어를 추가할 때마다 제목, 요약 및 기사 전문을 작성하세요.",
+    "originalLanguage": "원문 언어",
+    "unspecifiedLanguage": "지정하지 않음",
+    "editionLanguage": "추가 언어",
+    "addEdition": "버전 추가",
+    "removeEdition": "{language} 버전 삭제",
+    "removeEditionConfirm": "{language} 버전과 해당 내용을 모두 삭제할까요?",
+    "incompleteEdition": "두 글자 이상의 제목, 요약 및 기사 전문을 입력하세요.",
     "adminTitle": "CineGenius 뉴스",
     "adminDescription": "CineGenius의 이름으로 소식을 작성하세요. 먼저 초안으로 저장하거나 승인을 위해 제출하세요.",
     "publisher": "발행 주체",

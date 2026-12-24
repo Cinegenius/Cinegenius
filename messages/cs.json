@@ -16802,6 +16802,15 @@
     "path": "Po přihlášení přejděte na „Práce a vzdělávání“ → „Školy a akademie“ → „Představit školu“."
   },
   "PublisherNews": {
+    "editions": "Jazykové verze",
+    "editionsHelp": "Text výše je původní verze. Pro každý další jazyk napiš nadpis, shrnutí a celý článek.",
+    "originalLanguage": "Původní jazyk",
+    "unspecifiedLanguage": "Neuvedeno",
+    "editionLanguage": "Další jazyk",
+    "addEdition": "Přidat verzi",
+    "removeEdition": "Odebrat verzi ({language})",
+    "removeEditionConfirm": "Odebrat tuto jazykovou verzi ({language}) včetně celého textu?",
+    "incompleteEdition": "Zadej nadpis o délce alespoň dvou znaků, shrnutí a celý článek.",
     "adminTitle": "Novinky CineGenius",
     "adminDescription": "Pište novinky jménem CineGenius. Nejprve uložte koncept nebo ho odešlete ke schválení.",
     "publisher": "Vydavatel",

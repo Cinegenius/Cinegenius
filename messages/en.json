@@ -16802,6 +16802,15 @@
     "path": "After signing in, go to “Jobs & education” → “Schools & academies” → “Introduce a school”."
   },
   "PublisherNews": {
+    "editions": "Language versions",
+    "editionsHelp": "The text above is the original. Write a title, summary and full article for each additional language.",
+    "originalLanguage": "Original language",
+    "unspecifiedLanguage": "Not specified",
+    "editionLanguage": "Additional language",
+    "addEdition": "Add version",
+    "removeEdition": "Remove version in {language}",
+    "removeEditionConfirm": "Remove the version in {language} and all its text?",
+    "incompleteEdition": "Enter a title of at least two characters, a summary and the full article.",
     "adminTitle": "CineGenius news",
     "adminDescription": "Write news on behalf of CineGenius. Save a draft first or submit it for approval.",
     "publisher": "Publisher",

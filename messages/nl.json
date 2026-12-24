@@ -16802,6 +16802,15 @@
     "path": "Na het inloggen ga je naar ‘Werk & opleiding’ → ‘Scholen en academies’ → ‘School voorstellen’."
   },
   "PublisherNews": {
+    "editions": "Taalversies",
+    "editionsHelp": "De tekst hierboven is het origineel. Schrijf voor elke extra taal een titel, een samenvatting en het volledige artikel.",
+    "originalLanguage": "Oorspronkelijke taal",
+    "unspecifiedLanguage": "Niet opgegeven",
+    "editionLanguage": "Extra taal",
+    "addEdition": "Versie toevoegen",
+    "removeEdition": "Versie verwijderen ({language})",
+    "removeEditionConfirm": "Wil je deze taalversie ({language}) met alle bijbehorende tekst verwijderen?",
+    "incompleteEdition": "Vul een titel van minstens twee tekens, een samenvatting en het volledige artikel in.",
     "adminTitle": "CineGenius-nieuws",
     "adminDescription": "Schrijf nieuws namens CineGenius. Sla eerst een concept op of dien het in voor goedkeuring.",
     "publisher": "Uitgever",

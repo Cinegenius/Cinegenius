@@ -16802,6 +16802,15 @@
     "path": "Après connexion, suivez « Emploi et formation » → « Écoles et académies » → « Présenter une école »."
   },
   "PublisherNews": {
+    "editions": "Versions linguistiques",
+    "editionsHelp": "Le texte ci-dessus est l’original. Rédigez un titre, un résumé et l’article complet dans chaque langue supplémentaire.",
+    "originalLanguage": "Langue d’origine",
+    "unspecifiedLanguage": "Non précisée",
+    "editionLanguage": "Autre langue",
+    "addEdition": "Ajouter une version",
+    "removeEdition": "Supprimer la version en {language}",
+    "removeEditionConfirm": "Supprimer la version en {language} et tout son contenu ?",
+    "incompleteEdition": "Saisissez un titre d’au moins deux caractères, un résumé et l’article complet.",
     "adminTitle": "Actualités CineGenius",
     "adminDescription": "Rédigez des actualités au nom de CineGenius. Enregistrez d’abord un brouillon ou soumettez-le pour validation.",
     "publisher": "Éditeur",
