@@ -6,11 +6,12 @@ import { browserAuthCapabilities, canResumeRegistration, providerRedirect, type 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { useTranslations , useLocale } from "next-intl";
-import { localizeAuthMessage } from "@/lib/i18n/auth-messages";
+import { useTranslations, useLocale } from "next-intl";
+import { isValidAuthEmail } from "@/lib/auth-email";
+import { AuthServiceNotice } from "@/components/AuthServiceNotice";
 import { Eye, EyeOff } from "lucide-react";
 import { finalizeThenNavigate, getMfaResendChannel, getPasswordSignInAction, resolveAuthNavigationUrl, selectSecondFactor, shouldRedirectForActiveSession } from "@/lib/sign-in-flow";
-import { classifyPasswordResetError, getPasswordResetRequestErrorMessage, PASSWORD_RESET_NEUTRAL_MESSAGE, PASSWORD_RESET_RESEND_COOLDOWN_SECONDS, validateNewPassword } from "@/lib/password-reset-flow";
+import { classifyPasswordResetError, PASSWORD_RESET_RESEND_COOLDOWN_SECONDS, validateNewPassword } from "@/lib/password-reset-flow";
 import { authErrorMessageKey, readableAuthError, type AuthErrorContext } from "@/lib/auth-error-message";
 import { useSetupAnalytics } from "@/lib/use-setup-analytics";
 import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_METADATA_KEY } from "@/lib/registration-terms";
@@ -18,10 +19,10 @@ import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_METADATA_KEY } from "@/l
 // Clerk can finish loading before React hydrates. Keep the server and first
 // client render identical, then enable the currently available methods.
 const subscribeHydration = () => () => {};
-function useReadyAuth() {
+function useReadyAuth(serviceLoaded: boolean) {
   const hydrated = useSyncExternalStore(subscribeHydration, () => true, () => false);
   const { isLoaded, isSignedIn } = useAuth();
-  return { isLoaded: hydrated && isLoaded, isSignedIn: hydrated && isSignedIn };
+  return { isLoaded: hydrated && serviceLoaded && isLoaded, isSignedIn: hydrated && isSignedIn };
 }
 
 type AuthMode = "sign-in" | "sign-up";
@@ -59,11 +60,16 @@ function prepareRegistration(email: string, destination: string) {
   registrationPrefill = { email: email.trim(), destination, timer: window.setTimeout(clearRegistrationPrefill, 15000) };
 }
 
-async function runAuthAction<T>(translate: (key: string, values?: Record<string, string | number>) => string, action: () => Promise<T>, setError: (message: string) => void, fallback: string, context: AuthErrorContext = "sign-in"): Promise<T | undefined> {
+// Store only message keys, including when a request finishes after a language switch.
+function failureKey(error: unknown, fallback: string, context: AuthErrorContext = "sign-in") {
+  return authErrorMessageKey(error, context) ?? fallback;
+}
+
+async function runAuthAction<T>(action: () => Promise<T>, setErrorKey: (key: string) => void, fallback: string): Promise<T | undefined> {
   try {
     return await action();
   } catch (error) {
-    setError(readableAuthError(translate, error, fallback, context));
+    setErrorKey(failureKey(error, fallback));
     return undefined;
   }
 }
@@ -86,10 +92,12 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
 
   const t = useTranslations("auth");
   const { signIn, errors, fetchStatus } = useSignIn();
+  const { signUp } = useSignUp();
   const clerk = useClerk();
-  const { isLoaded, isSignedIn } = useReadyAuth();
+  const { isLoaded, isSignedIn } = useReadyAuth(clerk.loaded !== false);
   const [recoveringPassword, setRecoveringPassword] = useState(recovery);
   const [email, setEmail] = useState("");
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -105,11 +113,11 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   const [storedStep, setStep] = useState<SignInStep>(resumeChallenge ? "mfa" : "credentials");
   const [factor, setFactor] = useState<"email_code" | "phone_code" | "totp" | "backup_code" | null>(null);
   const [message, setMessage] = useState("");
-  const [issue, setError] = useState<string | { credentials: "invalid" | "edited" }>("");
+  const [issue, setErrorKey] = useState<string | { credentials: "invalid" | "edited" }>("");
   // Keep a rejected password attempt neutral even if Clerk associates the
   // same failure with a specific field until the next request.
   const credentialIssue = typeof issue !== "string";
-  const error = !credentialIssue ? issue : issue.credentials === "invalid" ? t("credentialsError") : "";
+  const error = !credentialIssue ? issue : issue.credentials === "invalid" ? "auth.credentialsError" : "";
   const [submitting, setSubmitting] = useState(false);
   const submissionInFlight = useRef(false);
   const signInAttemptStarted = useRef(false);
@@ -119,6 +127,8 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   // component's local step has changed. Do not replace or reset that attempt.
   const step = isLoaded && signIn.status === "needs_new_password" ? "new-password" : storedStep;
   const showCredentialHelp = step === "credentials" && !recoveringPassword && credentialIssue && !!error;
+  const pendingRegistration = isLoaded && !isSignedIn && !!signUp && canResumeRegistration(signUp);
+  const offerResume = step === "credentials" && !recoveringPassword && (pendingRegistration || showCredentialHelp);
 
   useEffect(() => {
     if (resetCooldownSeconds <= 0) return;
@@ -157,26 +167,26 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
     // If Clerk has activated a session but a later finalize step reports an
     // error, let the active session win and recover to the destination.
     if (shouldRedirectForActiveSession(isLoaded, !!isSignedIn, signInAttemptStarted.current && !error)) {
-      void navigateOnce(destination).catch((error) => setError(readableAuthError(uiText, error, t("finishError"))));
+      void navigateOnce(destination).catch((error) => setErrorKey(failureKey(error, "auth.finishError")));
     }
-  }, [destination, error, isLoaded, isSignedIn, navigateOnce, t, uiText]);
+  }, [destination, error, isLoaded, isSignedIn, navigateOnce]);
 
   const completeSignIn = async () => {
-    const result = await runAuthAction(uiText,
+    const result = await runAuthAction(
       () => finalizeThenNavigate(
         (params) => signIn.finalize(params),
         destination,
         navigateOnce,
       ),
-      setError,
-      uiText("auth.finishError"),
+      setErrorKey,
+      "auth.finishError",
     );
     if (!result) {
       signInAttemptStarted.current = false;
       return;
     }
     if (result.error) {
-      setError(readableAuthError(uiText, result.error, uiText("auth.finishError")));
+      setErrorKey(failureKey(result.error, "auth.finishError"));
       signInAttemptStarted.current = false;
       return;
     }
@@ -192,47 +202,47 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       return;
     }
     if (!selected) {
-      setError(uiText("auth.unsupportedChallenge"));
+      setErrorKey("auth.unsupportedChallenge");
       return;
     }
     setFactor(selected);
     setStep("mfa");
     setCode("");
     if (selected === "email_code") {
-      const result = await runAuthAction(uiText, () => signIn.mfa.sendEmailCode(), setError, uiText("auth.codeSendError"));
+      const result = await runAuthAction(() => signIn.mfa.sendEmailCode(), setErrorKey, "auth.codeSendError");
       if (!result) return;
-      if (result.error) setError(readableAuthError(uiText, result.error, uiText("auth.codeSendError")));
-      else setMessage(uiText("auth.sentEmail"));
+      if (result.error) setErrorKey(failureKey(result.error, "auth.codeSendError"));
+      else setMessage("auth.sentEmail");
     } else if (selected === "phone_code") {
-      const result = await runAuthAction(uiText, () => signIn.mfa.sendPhoneCode(), setError, uiText("auth.codeSendError"));
+      const result = await runAuthAction(() => signIn.mfa.sendPhoneCode(), setErrorKey, "auth.codeSendError");
       if (!result) return;
-      if (result.error) setError(readableAuthError(uiText, result.error, uiText("auth.codeSendError")));
-      else setMessage(uiText("auth.sentPhone"));
+      if (result.error) setErrorKey(failureKey(result.error, "auth.codeSendError"));
+      else setMessage("auth.sentPhone");
     } else {
-      setMessage(selected === "totp" ? uiText("auth.authenticatorInstruction") : uiText("auth.backupInstruction"));
+      setMessage(selected === "totp" ? "auth.authenticatorInstruction" : "auth.backupInstruction");
     }
   };
 
   const resendSecondFactorCode = async () => {
     const channel = getMfaResendChannel(factor);
     if (!channel || !beginSubmission()) return;
-    setError("");
+    setErrorKey("");
     setMessage("");
     try {
-      const fallback = uiText("Ui.text_62939a0448e348");
-      const result = await runAuthAction(uiText,
+      const fallback = "Ui.text_62939a0448e348";
+      const result = await runAuthAction(
         () => channel === "email" ? signIn.mfa.sendEmailCode() : signIn.mfa.sendPhoneCode(),
-        setError,
+        setErrorKey,
         fallback,
       );
       if (!result || result.error) {
-        if (result?.error) setError(readableAuthError(uiText, result.error, fallback));
+        if (result?.error) setErrorKey(failureKey(result.error, fallback));
         return;
       }
       setCode("");
       setMessage(channel === "email"
-        ? uiText("Ui.text_a61a03e5cd6b6a")
-        : uiText("Ui.text_463bc84306a541"));
+        ? "Ui.text_a61a03e5cd6b6a"
+        : "Ui.text_463bc84306a541");
     } finally {
       finishSubmission();
     }
@@ -240,7 +250,7 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
 
   const chooseFactor = async (choice: string) => {
     if (!beginSubmission()) return;
-    setError("");
+    setErrorKey("");
     setMessage("");
     try { await prepareSecondFactor(choice); }
     finally { finishSubmission(); }
@@ -249,7 +259,8 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   const alternative = async (provider?: SocialStrategy) => {
     if (!beginSubmission()) return;
     signInAttemptStarted.current = true;
-    setError("");
+    setSubmittedEmail("");
+    setErrorKey("");
     setMessage("");
     try {
       const result = provider
@@ -259,27 +270,33 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       if (signIn.status === "complete") await completeSignIn();
       else if (getPasswordSignInAction(signIn.status) === "mfa") await prepareSecondFactor();
       else if (signIn.status === "needs_new_password") setStep("new-password");
-      else if (!provider) setError(t("passkeyFailed"));
+      else if (!provider) setErrorKey("auth.passkeyFailed");
     } catch (error) {
       signInAttemptStarted.current = false;
-      setError(readableAuthError(uiText, error, provider ? t("providerFailed") : t("passkeyFailed")));
+      setErrorKey(failureKey(error, provider ? "auth.providerFailed" : "auth.passkeyFailed"));
     } finally { finishSubmission(); }
   };
 
-  const secondFactors = step === "mfa" && isLoaded ? signIn.supportedSecondFactors.map(entry => entry.strategy) : [];
+  const availableFactors = step === "mfa" && isLoaded ? signIn.supportedSecondFactors : [];
+  const secondFactors = availableFactors.map(entry => entry.strategy);
+  // A passkey or provider may belong to someone other than the typed address.
+  // Only show a unique, masked factor or the address sent for this attempt.
+  const emailFactors = availableFactors.filter(entry => entry.strategy === "email_code");
+  const codeAddress = emailFactors.length === 1 && emailFactors[0].safeIdentifier
+    ? emailFactors[0].safeIdentifier : submittedEmail;
   const offersPasskey = secondFactors.includes("passkey");
   const canUseSecondPasskey = offersPasskey && browserAuthCapabilities().passkey;
   const verifySecondPasskey = async () => {
     if (!browserAuthCapabilities().passkey || !signIn.supportedSecondFactors.some(entry => entry.strategy === "passkey") || !beginSubmission()) return;
     setMessage("");
-    setError("");
+    setErrorKey("");
     try {
       const result = await signIn.mfa.passkey();
       if (result.error) throw result.error;
       if (signIn.status === "complete") await completeSignIn();
       else if (signIn.status === "needs_new_password") setStep("new-password");
-      else setError(t("unsupportedChallenge"));
-    } catch { setError(t("passkeyFailed")); }
+      else setErrorKey("auth.unsupportedChallenge");
+    } catch { setErrorKey("auth.passkeyFailed"); }
     finally { finishSubmission(); }
   };
 
@@ -287,21 +304,24 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
     event.preventDefault();
     if (!beginSubmission()) return;
     signInAttemptStarted.current = true;
-    setError("");
+    setErrorKey("");
     setMessage("");
     try {
-      if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setResetEmailError("");
+      const validEmail = isValidAuthEmail(email);
+      if (!validEmail || !password) {
         signInAttemptStarted.current = false;
-        setError(uiText("auth.invalidEmail"));
+        setErrorKey(validEmail ? "auth.enterPassword" : "auth.invalidEmail");
         return;
       }
+      setSubmittedEmail(email.trim());
       try {
         const result = await signIn.password({ emailAddress: email.trim(), password });
         if (result.error) throw result.error;
       } catch (cause) {
         signInAttemptStarted.current = false;
         const key = authErrorMessageKey(cause);
-        setError(key === "auth.credentialsError" ? { credentials: "invalid" } : uiText(key ?? "auth.loginError"));
+        setErrorKey(key === "auth.credentialsError" ? { credentials: "invalid" } : key ?? "auth.loginError");
         return;
       }
       const nextAction = getPasswordSignInAction(signIn.status);
@@ -309,10 +329,10 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       else if (nextAction === "mfa") await prepareSecondFactor();
       else if (nextAction === "new-password") {
         setStep("new-password");
-        setMessage(uiText("auth.passwordChangeRequired"));
+        setMessage("auth.passwordChangeRequired");
       } else {
         signInAttemptStarted.current = false;
-        setError(uiText("Ui.text_fe3e3d3d3203bd"));
+        setErrorKey("Ui.text_fe3e3d3d3203bd");
       }
     } finally {
       finishSubmission();
@@ -320,26 +340,29 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   };
 
   const sendEmailCode = async () => {
-    if (!email.trim() || !beginSubmission()) return;
+    if (!beginSubmission()) return;
+    setResetEmailError("");
     signInAttemptStarted.current = true;
-    setError("");
+    setErrorKey("");
     setMessage("");
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+    if (!isValidAuthEmail(email)) {
       signInAttemptStarted.current = false;
-      setError(uiText("auth.invalidEmail"));
+      setErrorKey("auth.invalidEmail");
       finishSubmission();
       return;
     }
     try {
-      const result = await runAuthAction(uiText, () => signIn.emailCode.sendCode({ emailAddress: email.trim() }), setError, uiText("Ui.text_1ff24e3645f178"));
+      const address = step === "email-code" ? submittedEmail : email.trim();
+      const result = await runAuthAction(() => signIn.emailCode.sendCode({ emailAddress: address }), setErrorKey, "Ui.text_1ff24e3645f178");
       if (!result || result.error) {
         signInAttemptStarted.current = false;
-        if (result?.error) setError(readableAuthError(uiText, result.error, uiText("Ui.text_1ff24e3645f178")));
+        if (result?.error) setErrorKey(failureKey(result.error, "Ui.text_1ff24e3645f178"));
       }
       else {
+        setSubmittedEmail(address);
         setStep("email-code");
         setCode("");
-        setMessage(uiText("Ui.text_84e09ad283b71c"));
+        setMessage("Ui.text_84e09ad283b71c");
       }
     } finally {
       finishSubmission();
@@ -349,160 +372,96 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   const submitCode = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if ((step === "mfa" && !factor) || !beginSubmission()) return;
-    setError("");
+    setErrorKey("");
     setMessage("");
     try {
-      const result = await runAuthAction(uiText, async () => step === "mfa"
+      if (!code.trim()) {
+        setErrorKey("auth.codeIncorrect");
+        return;
+      }
+      const result = await runAuthAction(async () => step === "mfa"
         ? factor === "email_code" ? await signIn.mfa.verifyEmailCode({ code: code.trim() })
           : factor === "phone_code" ? await signIn.mfa.verifyPhoneCode({ code: code.trim() })
             : factor === "totp" ? await signIn.mfa.verifyTOTP({ code: code.trim() })
               : await signIn.mfa.verifyBackupCode({ code: code.trim() })
-        : await signIn.emailCode.verifyCode({ code: code.trim() }), setError, uiText("auth.codeError"));
+        : await signIn.emailCode.verifyCode({ code: code.trim() }), setErrorKey, "auth.codeError");
       if (!result || result.error) {
-        if (result?.error) setError(readableAuthError(uiText, result.error, uiText("Ui.text_db77886f4bf574")));
+        if (result?.error) setErrorKey(failureKey(result.error, "Ui.text_db77886f4bf574"));
         return;
       }
       if (signIn.status === "complete") await completeSignIn();
       else if (signIn.status === "needs_second_factor" || signIn.status === "needs_client_trust") await prepareSecondFactor();
       else if (signIn.status === "needs_new_password") {
         setStep("new-password");
-        setMessage(uiText("auth.passwordChangeRequired"));
-      } else setError(uiText("Ui.text_61796f18c9376c"));
+        setMessage("auth.passwordChangeRequired");
+      } else setErrorKey("Ui.text_61796f18c9376c");
     } finally {
       finishSubmission();
     }
   };
 
+  // Initial delivery and resend must give the same feedback, even when
+  // the provider cannot issue a recovery code for this address.
   const startPasswordReset = async () => {
-    if (!isLoaded || !signIn || busy) return;
-    if (resetCooldownSeconds > 0) {
-      setResetEmailError(uiText("Ui.text_2bfda3734735f4", { value1: String(resetCooldownSeconds) }));
-      return;
-    }
-    if (!email.trim()) {
-      setResetEmailError(uiText("auth.emailFirst"));
-      return;
-    }
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setResetEmailError(uiText("auth.invalidEmail"));
+    if (!isLoaded || !signIn || busy || resetCooldownSeconds > 0) return;
+    const address = email.trim();
+    if (!isValidAuthEmail(address)) {
+      setErrorKey("");
+      setResetEmailError(email.trim() ? "auth.invalidEmail" : "auth.emailFirst");
       return;
     }
     if (!beginSubmission()) return;
     setResetRequestInProgress(true);
     signInAttemptStarted.current = false;
-    setError("");
+    setErrorKey("");
     setMessage("");
     setResetEmailError("");
     setResetCodeError("");
     try {
       const resetResult = await signIn.reset();
       if (resetResult.error) {
-        setError(uiText("auth.recoveryError"));
+        setErrorKey("auth.recoveryError");
         return;
       }
-
-      const startResult = await signIn.create({ identifier: email.trim() });
-      if (startResult.error) {
-        const kind = classifyPasswordResetError(startResult.error);
-        if (kind === "account-unavailable") {
-          setStep("reset-code");
-          setCode("");
-          setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-          setMessage(PASSWORD_RESET_NEUTRAL_MESSAGE);
-        } else {
-          setError(getPasswordResetRequestErrorMessage(kind));
-          if (kind === "rate-limited") setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-        }
+      const attempt = await signIn.create({ identifier: address });
+      const result = attempt.error ? attempt : await signIn.resetPasswordEmailCode.sendCode();
+      if (result.error) throw result.error;
+    } catch (error) {
+      const kind = classifyPasswordResetError(error);
+      if (kind !== "account-unavailable") {
+        setErrorKey(kind === "rate-limited" ? "auth.rateLimited" : "auth.connectionError");
+        if (kind === "rate-limited") setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
         return;
       }
-
-      const codeResult = await signIn.resetPasswordEmailCode.sendCode();
-      if (codeResult.error) {
-        const kind = classifyPasswordResetError(codeResult.error);
-        if (kind === "account-unavailable") {
-          setStep("reset-code");
-          setCode("");
-          setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-          setMessage(PASSWORD_RESET_NEUTRAL_MESSAGE);
-        } else {
-          setError(getPasswordResetRequestErrorMessage(kind));
-          if (kind === "rate-limited") setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-        }
-        return;
-      }
-
-      setStep("reset-code");
-      setCode("");
-      setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-      setMessage(PASSWORD_RESET_NEUTRAL_MESSAGE);
-    } catch {
-      setError(getPasswordResetRequestErrorMessage("temporary"));
     } finally {
       setResetRequestInProgress(false);
       finishSubmission();
     }
+    setSubmittedEmail(address);
+    setStep("reset-code");
+    setCode("");
+    setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
+    setMessage("auth.neutralReset");
   };
 
   const submitResetCode = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!signIn || !beginSubmission()) return;
-    setError("");
+    setErrorKey("");
     setMessage("");
     setResetCodeError("");
     if (!code.trim()) {
-      setResetCodeError(uiText("auth.enterEmailCode"));
+      setResetCodeError("auth.enterEmailCode");
       finishSubmission();
       return;
     }
     try {
       const result = await signIn.resetPasswordEmailCode.verifyCode({ code: code.trim() });
-      if (result.error) setResetCodeError(readableAuthError(uiText, result.error, uiText("Ui.text_7a8518e113003d")));
+      if (result.error) setResetCodeError(failureKey(result.error, "Ui.text_7a8518e113003d"));
       else if (signIn.status === "needs_new_password") setStep("new-password");
-      else setResetCodeError(uiText("Ui.text_e142fb710b14e3"));
+      else setResetCodeError("Ui.text_e142fb710b14e3");
     } catch {
-      setResetCodeError(uiText("Ui.text_7454aaf04edc68"));
-    } finally {
-      finishSubmission();
-    }
-  };
-
-  const resendPasswordResetCode = async () => {
-    if (!isLoaded || !signIn || busy) return;
-    if (resetCooldownSeconds > 0) {
-      setError(uiText("Ui.text_e03259f7102497", { value1: String(resetCooldownSeconds) }));
-      return;
-    }
-    if (!beginSubmission()) return;
-    setError("");
-    setMessage("");
-    setResetCodeError("");
-    try {
-      const resetResult = await signIn.reset();
-      if (resetResult.error) {
-        setError(uiText("auth.recoveryError"));
-        return;
-      }
-      const startResult = await signIn.create({ identifier: email.trim() });
-      if (startResult.error) {
-        const kind = classifyPasswordResetError(startResult.error);
-        if (kind === "account-unavailable") setMessage(PASSWORD_RESET_NEUTRAL_MESSAGE);
-        else setError(getPasswordResetRequestErrorMessage(kind));
-        if (kind === "rate-limited") setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-        return;
-      }
-      const result = await signIn.resetPasswordEmailCode.sendCode();
-      if (result.error) {
-        const kind = classifyPasswordResetError(result.error);
-        if (kind === "account-unavailable") setMessage(PASSWORD_RESET_NEUTRAL_MESSAGE);
-        else setError(getPasswordResetRequestErrorMessage(kind));
-        if (kind === "rate-limited") setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-        return;
-      }
-      setCode("");
-      setResetCooldownSeconds(PASSWORD_RESET_RESEND_COOLDOWN_SECONDS);
-      setMessage(PASSWORD_RESET_NEUTRAL_MESSAGE);
-    } catch {
-      setError(getPasswordResetRequestErrorMessage("temporary"));
+      setResetCodeError("Ui.text_7454aaf04edc68");
     } finally {
       finishSubmission();
     }
@@ -510,24 +469,25 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
 
   const startEmailCodeSignIn = async () => {
     if (!signIn || !beginSubmission()) return;
-    setError("");
+    setErrorKey("");
     setMessage("");
+    setResetCodeError("");
     try {
       const resetResult = await signIn.reset();
       if (resetResult.error) {
-        setError(uiText("Ui.text_de55d536eaca2a"));
+        setErrorKey("Ui.text_de55d536eaca2a");
         return;
       }
-      const result = await signIn.emailCode.sendCode({ emailAddress: email.trim() });
+      const result = await signIn.emailCode.sendCode({ emailAddress: submittedEmail });
       if (result.error) {
-        setError(readableAuthError(uiText, result.error, uiText("Ui.text_1ff24e3645f178")));
+        setErrorKey(failureKey(result.error, "Ui.text_1ff24e3645f178"));
         return;
       }
       setStep("email-code");
       setCode("");
-      setMessage(uiText("Ui.text_b6dbc6d6e4cf17"));
+      setMessage("Ui.text_b6dbc6d6e4cf17");
     } catch {
-      setError(uiText("Ui.text_638260a6b0785b"));
+      setErrorKey("Ui.text_638260a6b0785b");
     } finally {
       finishSubmission();
     }
@@ -536,14 +496,14 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   const submitNewPassword = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!signIn || !beginSubmission()) return;
-    setError("");
+    setErrorKey("");
     setMessage("");
     setNewPasswordError("");
     setConfirmPasswordError("");
     const validation = validateNewPassword(newPassword, confirmNewPassword);
     if (validation.passwordError || validation.confirmationError) {
-      setNewPasswordError(validation.passwordError);
-      setConfirmPasswordError(validation.confirmationError);
+      setNewPasswordError(validation.passwordError ? "auth.passwordLength" : "");
+      setConfirmPasswordError(validation.confirmationError ? "auth.mismatch" : "");
       finishSubmission();
       return;
     }
@@ -552,23 +512,23 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       const result = await signIn.resetPasswordEmailCode.submitPassword({ password: newPassword });
       if (result.error) {
         signInAttemptStarted.current = false;
-        setNewPasswordError(readableAuthError(uiText, result.error, uiText("auth.passwordSaveError"), "new-password"));
+        setNewPasswordError(failureKey(result.error, "auth.passwordSaveError", "new-password"));
         return;
       }
       const nextAction = getPasswordSignInAction(signIn.status);
       if (nextAction === "complete") {
-        setMessage(uiText("auth.passwordSuccess"));
+        setMessage("auth.passwordSuccess");
         await completeSignIn();
       } else if (nextAction === "mfa") {
-        setMessage(uiText("auth.passwordSecurity"));
+        setMessage("auth.passwordSecurity");
         await prepareSecondFactor();
       } else {
         signInAttemptStarted.current = false;
-        setError(uiText("auth.passwordUnconfirmed"));
+        setErrorKey("auth.passwordUnconfirmed");
       }
     } catch (error) {
       signInAttemptStarted.current = false;
-      setError(readableAuthError(uiText, error, uiText("Ui.text_a1d773d89cdd06"), "new-password"));
+      setErrorKey(failureKey(error, "Ui.text_a1d773d89cdd06", "new-password"));
     } finally {
       finishSubmission();
     }
@@ -579,10 +539,17 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
     try {
       const result = await signIn.reset();
       if (result.error) {
-        setError(uiText("auth.restartError"));
+        setErrorKey("auth.restartError");
         return;
       }
       setStep("credentials");
+      setRecoveringPassword(false);
+      setSubmittedEmail("");
+      setResetEmailError("");
+      setShowNewPassword(false);
+      setShowConfirmNewPassword(false);
+      signInAttemptStarted.current = false;
+      setPassword("");
       setFactor(null);
       setCode("");
       setNewPassword("");
@@ -590,9 +557,10 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       setResetCodeError("");
       setNewPasswordError("");
       setConfirmPasswordError("");
-      setResetCooldownSeconds(0);
       setMessage("");
-      setError("");
+      setErrorKey("");
+    } catch {
+      setErrorKey("auth.restartError");
     } finally {
       finishSubmission();
     }
@@ -600,30 +568,31 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
 
   return (
     <div className="w-full" data-native-auth-ready={isLoaded && !isSignedIn && !!signIn && !busy ? "v1" : undefined}>
+      <AuthServiceNotice waiting={!isLoaded || busy} />
       {step === "credentials" && !recoveringPassword && isLoaded && !isSignedIn &&
         <AuthOptions busy={busy} onProvider={alternative} onPasskey={() => void alternative()} />}
       {step === "credentials" && (
         <form onSubmit={recoveringPassword ? (event) => {event.preventDefault(); void startPasswordReset();} : submitPassword} className="space-y-5" noValidate>
           {recoveringPassword && <p className="text-sm text-text-secondary">{uiText("AdminAccess.resetIntro")}</p>}
           <label className="block text-sm font-medium text-text-primary">
-            {t("email")}<input id="sign-in-email" autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email}
-              onChange={(event) => { setEmail(event.target.value); setResetEmailError(""); if (showCredentialHelp) setError({ credentials: "edited" }); }}
-              className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} aria-invalid={!!resetEmailError || showCredentialHelp}
-              aria-describedby={resetEmailError ? "reset-email-error" : showCredentialHelp ? "sign-in-credentials-error" : undefined} />
-            {!credentialIssue && errors.fields.identifier && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.identifier, t("invalidEmail"))}</span>}
-            {resetEmailError && <span id="reset-email-error" className="mt-1 block text-sm text-red-400">{localizeAuthMessage(resetEmailError, t)}</span>}
+            {t("email")}<input id="sign-in-email" autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required readOnly={busy} value={email}
+              onChange={(event) => { if (submissionInFlight.current) return; setEmail(event.target.value); setResetEmailError(""); if (showCredentialHelp) setErrorKey({ credentials: "edited" }); else if (error === "auth.invalidEmail") setErrorKey(""); }}
+              className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} aria-invalid={!!resetEmailError || showCredentialHelp || error === "auth.invalidEmail"}
+              aria-describedby={resetEmailError ? "reset-email-error" : showCredentialHelp ? "sign-in-credentials-error" : error === "auth.invalidEmail" ? "sign-in-error" : undefined} />
+            {!credentialIssue && !error && !resetEmailError && errors.fields.identifier && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.identifier, t("invalidEmail"))}</span>}
+            {resetEmailError && <span id="reset-email-error" role="alert" className="mt-1 block text-sm text-red-400">{uiText(resetEmailError)}</span>}
           </label>
           {!recoveringPassword && <label className="block text-sm font-medium text-text-primary">
-            {t("password")}<input autoComplete="current-password" type="password" required value={password}
-              onChange={(event) => { setPassword(event.target.value); if (showCredentialHelp) setError({ credentials: "edited" }); }}
-              className={inputClass} placeholder={t("yourPassword")} aria-invalid={showCredentialHelp} aria-describedby={showCredentialHelp ? "sign-in-credentials-error" : undefined} />
-            {!credentialIssue && errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("credentialsError"))}</span>}
+            {t("password")}<input autoComplete="current-password" type="password" required readOnly={busy} value={password}
+              onChange={(event) => { setPassword(event.target.value); if (showCredentialHelp) setErrorKey({ credentials: "edited" }); else if (error === "auth.enterPassword") setErrorKey(""); }}
+              className={inputClass} placeholder={t("yourPassword")} aria-invalid={showCredentialHelp || error === "auth.enterPassword"} aria-describedby={showCredentialHelp ? "sign-in-credentials-error" : error === "auth.enterPassword" ? "sign-in-error" : undefined} />
+            {!credentialIssue && !error && !resetEmailError && errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("credentialsError"))}</span>}
           </label>}
-          <button type="submit" disabled={!isLoaded || !signIn || busy} className={buttonClass}>
-            {!isLoaded ? t("loadingService") : busy ? t("signingIn") : recoveringPassword ? t("forgotPassword") : t("signIn")}
+          <button type="submit" disabled={!isLoaded || !signIn || busy || (recoveringPassword && resetCooldownSeconds > 0)} className={buttonClass}>
+            {!isLoaded ? t("loadingService") : recoveringPassword && resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : recoveringPassword && busy ? t("recovering") : busy ? t("signingIn") : recoveringPassword ? t("forgotPassword") : t("signIn")}
           </button>
           {showCredentialHelp && <div ref={revealCredentialHelp} className="space-y-3 scroll-mb-[calc(1rem+env(safe-area-inset-bottom))]">
-            <p role="alert" id="sign-in-credentials-error" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>
+            <p role="alert" id="sign-in-credentials-error" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{uiText(error)}</p>
             <div className="flex flex-wrap gap-2">
               <Link prefetch href={signUpDestination} onNavigate={() => prepareRegistration(email, destination)} className={credentialActionClass}>{t("createAccount")}</Link>
               <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => void startPasswordReset()} className={credentialActionClass}>
@@ -631,11 +600,11 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
               </button>
             </div>
           </div>}
-          {recoveringPassword && <button type="button" onClick={() => setRecoveringPassword(false)} className="min-h-11 text-sm text-gold">{t("backSignIn")}</button>}
+          {recoveringPassword && <button type="button" disabled={busy} onClick={() => { if (!submissionInFlight.current) { setRecoveringPassword(false); setResetEmailError(""); setErrorKey(""); } }} className="min-h-11 text-sm text-gold">{t("backSignIn")}</button>}
           {!recoveringPassword && <div className={showCredentialHelp ? "flex justify-center text-sm" : "flex flex-wrap items-center justify-between gap-3 text-sm"}>
             {!showCredentialHelp && <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => {
               if (email.trim()) void startPasswordReset();
-              else { setError(""); setResetEmailError(""); setRecoveringPassword(true); }
+              else { setErrorKey(""); setResetEmailError(""); setRecoveringPassword(true); }
             }} className="min-h-11 text-text-muted underline-offset-4 hover:text-gold hover:underline disabled:opacity-50">
               {resetRequestInProgress ? t("recovering") : resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : t("forgotPassword")}
             </button>}
@@ -658,12 +627,12 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
                 {t(method === "totp" ? "authenticatorCode" : method === "backup_code" ? "recoveryCode" : method === "phone_code" ? "smsCode" : "emailCode")}
               </button>)}
           </div>}
-          {(step === "email-code" || factor === "email_code") && <p className="text-sm text-text-secondary"><bdi className="break-all">{email.trim()}</bdi> {t("spamHint")}</p>}
+          {(step === "email-code" || factor === "email_code") && <p className="text-sm text-text-secondary">{codeAddress && <bdi className="break-all">{codeAddress}</bdi>} {t("spamHint")}</p>}
           {(step !== "mfa" || factor) && <>
           <label className="block text-sm font-medium text-text-primary">
             {step === "mfa" && factor === "totp" ? t("authenticatorCode") : step === "mfa" && factor === "backup_code" ? t("recoveryCode") : factor === "phone_code" ? t("smsCode") : t("emailCode")}
-            <input autoComplete="one-time-code" inputMode={factor === "backup_code" ? "text" : "numeric"} required value={code} onChange={(event) => setCode(event.target.value)} className={inputClass} placeholder={t("verificationCode")} />
-            {errors.fields.code && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.code, t("codeError"))}</span>}
+            <input autoComplete="one-time-code" inputMode={factor === "backup_code" ? "text" : "numeric"} required readOnly={busy} value={code} onChange={(event) => setCode(event.target.value)} className={inputClass} placeholder={t("verificationCode")} />
+            {!error && !resetCodeError && errors.fields.code && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.code, t("codeError"))}</span>}
           </label>
           <button type="submit" disabled={!isLoaded || !signIn || busy} className={buttonClass}>{busy ? t("checkingCode") : t("verifyCode")}</button>
           {step === "email-code" && <button type="button" disabled={!isLoaded || !signIn || busy} onClick={() => void sendEmailCode()} className={`${secondaryButtonClass} w-full`}>{t("sendNewCode")}</button>}
@@ -676,12 +645,12 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
       {step === "reset-code" && (
         <form onSubmit={submitResetCode} className="space-y-5" noValidate>
           <p className="text-sm leading-relaxed text-text-muted">{t("recoveryInstructions")}</p>
-          <label className="block text-sm font-medium text-text-primary">{t("recoveryCode")}<input autoComplete="one-time-code" inputMode="numeric" required value={code} onChange={(event) => { setCode(event.target.value); setResetCodeError(""); }} className={inputClass} placeholder={t("codeFromEmail")} aria-invalid={!!resetCodeError} />
-            {errors.fields.code && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.code, t("codeError"))}</span>}
-            {resetCodeError && <span className="mt-1 block text-sm text-red-400">{localizeAuthMessage(resetCodeError, t)}</span>}
+          <label className="block text-sm font-medium text-text-primary">{t("recoveryCode")}<input autoComplete="one-time-code" inputMode="numeric" required readOnly={busy} value={code} onChange={(event) => { setCode(event.target.value); setResetCodeError(""); }} className={inputClass} placeholder={t("codeFromEmail")} aria-invalid={!!resetCodeError} />
+            {!error && !resetCodeError && errors.fields.code && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.code, t("codeError"))}</span>}
+            {resetCodeError && <span className="mt-1 block text-sm text-red-400">{uiText(resetCodeError)}</span>}
           </label>
           <button type="submit" disabled={!isLoaded || !signIn || busy} className={buttonClass}>{busy ? t("checkingCode") : t("verifyCode")}</button>
-          <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => void resendPasswordResetCode()} className={`${secondaryButtonClass} w-full`}>
+          <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => void startPasswordReset()} className={`${secondaryButtonClass} w-full`}>
             {busy ? t("sendingCode") : resetCooldownSeconds > 0 ? t("requestSeconds", {seconds: resetCooldownSeconds}) : t("requestCode")}
           </button>
           <button type="button" disabled={!isLoaded || !signIn || busy} onClick={() => void startEmailCodeSignIn()} className="min-h-11 w-full text-sm font-semibold text-gold hover:underline">
@@ -695,35 +664,35 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
           <div>
             <label htmlFor="reset-new-password" className="block text-sm font-medium text-text-primary">{t("newPassword")}</label>
             <div className="relative">
-              <input id="reset-new-password" autoComplete="new-password" type={showNewPassword ? "text" : "password"} minLength={8} required value={newPassword} onChange={(event) => { setNewPassword(event.target.value); setNewPasswordError(""); setError(""); }} className={`${inputClass} pe-12`} placeholder={t("minimumPassword")} aria-invalid={!!newPasswordError} aria-describedby="reset-password-requirement reset-password-error" />
-              <button type="button" onClick={() => setShowNewPassword((visible) => !visible)} aria-label={showNewPassword ? t("hidePassword") : t("showPassword")} aria-pressed={showNewPassword} className="absolute end-3 top-1/2 -translate-y-1/2 rounded-md p-2 text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+              <input id="reset-new-password" autoComplete="new-password" type={showNewPassword ? "text" : "password"} minLength={8} required readOnly={busy} value={newPassword} onChange={(event) => { setNewPassword(event.target.value); setNewPasswordError(""); setErrorKey(""); }} className={`${inputClass} pe-12`} placeholder={t("minimumPassword")} aria-invalid={!!newPasswordError} aria-describedby="reset-password-requirement reset-password-error" />
+              <button type="button" onClick={() => setShowNewPassword((visible) => !visible)} aria-label={showNewPassword ? t("hidePassword") : t("showPassword")} aria-pressed={showNewPassword} className="absolute end-1 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md p-2 text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                 {showNewPassword ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
               </button>
             </div>
             <span id="reset-password-requirement" className="mt-1 block text-xs text-text-muted">{t("passwordRules")}</span>
-            {errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("passwordSaveError"), "new-password")}</span>}
-            {newPasswordError && <span id="reset-password-error" className="mt-1 block text-sm text-red-400">{localizeAuthMessage(newPasswordError, t)}</span>}
+            {!newPasswordError && errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("passwordSaveError"), "new-password")}</span>}
+            {newPasswordError && <span id="reset-password-error" className="mt-1 block text-sm text-red-400">{uiText(newPasswordError)}</span>}
           </div>
           <div>
             <label htmlFor="reset-confirm-password" className="block text-sm font-medium text-text-primary">{t("confirmPassword")}</label>
             <div className="relative">
-              <input id="reset-confirm-password" autoComplete="new-password" type={showConfirmNewPassword ? "text" : "password"} required value={confirmNewPassword} onChange={(event) => { setConfirmNewPassword(event.target.value); setConfirmPasswordError(""); setError(""); }} className={`${inputClass} pe-12`} placeholder={t("repeatNewPassword")} aria-invalid={!!confirmPasswordError} aria-describedby="reset-confirm-password-error" />
-              <button type="button" onClick={() => setShowConfirmNewPassword((visible) => !visible)} aria-label={showConfirmNewPassword ? t("hidePassword") : t("showPassword")} aria-pressed={showConfirmNewPassword} className="absolute end-3 top-1/2 -translate-y-1/2 rounded-md p-2 text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+              <input id="reset-confirm-password" autoComplete="new-password" type={showConfirmNewPassword ? "text" : "password"} required readOnly={busy} value={confirmNewPassword} onChange={(event) => { setConfirmNewPassword(event.target.value); setConfirmPasswordError(""); setErrorKey(""); }} className={`${inputClass} pe-12`} placeholder={t("repeatNewPassword")} aria-invalid={!!confirmPasswordError} aria-describedby="reset-confirm-password-error" />
+              <button type="button" onClick={() => setShowConfirmNewPassword((visible) => !visible)} aria-label={showConfirmNewPassword ? t("hidePassword") : t("showPassword")} aria-pressed={showConfirmNewPassword} className="absolute end-1 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-md p-2 text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
                 {showConfirmNewPassword ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
               </button>
             </div>
-            {confirmPasswordError && <span id="reset-confirm-password-error" className="mt-1 block text-sm text-red-400">{localizeAuthMessage(confirmPasswordError, t)}</span>}
+            {confirmPasswordError && <span id="reset-confirm-password-error" className="mt-1 block text-sm text-red-400">{uiText(confirmPasswordError)}</span>}
           </div>
           <button type="submit" disabled={!isLoaded || !signIn || busy} className={buttonClass}>{busy ? t("savingPassword") : t("savePassword")}</button>
           <button type="button" disabled={busy} onClick={() => void resetFlow()} className="min-h-11 w-full text-sm text-text-muted hover:text-text-primary">{t("cancelSignIn")}</button>
         </form>
       )}
 
-      {!error && (message || step === "new-password") && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{message ? localizeAuthMessage(message, t) : t("passwordChangeRequired")}</p>}
-      {error && !showCredentialHelp && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
+      {!error && (message || step === "new-password") && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{message ? uiText(message) : t("passwordChangeRequired")}</p>}
+      {error && !showCredentialHelp && <p id="sign-in-error" role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{uiText(error)}</p>}
       <p className="mt-6 text-center text-sm text-text-muted">
-        {error && step === "credentials" ? t("unfinished") : t("noAccount")}{" "}
-        <Link prefetch href={signUpDestination} className="font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">{error && step === "credentials" ? t("resume") : t("registerNow")}</Link>
+        {offerResume ? t("unfinished") : t("noAccount")}{" "}
+        <Link prefetch href={signUpDestination} className={offerResume ? `${credentialActionClass} mt-2 w-full` : "inline-flex min-h-11 items-center font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"}>{offerResume ? t("resume") : t("registerNow")}</Link>
       </p>
     </div>
   );
@@ -752,7 +721,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
   const { signUp, errors, fetchStatus } = useSignUp();
   const { signIn } = useSignIn();
   const clerk = useClerk();
-  const { isLoaded, isSignedIn } = useReadyAuth();
+  const { isLoaded, isSignedIn } = useReadyAuth(clerk.loaded !== false);
   const router = useRouter();
   const [email, setEmail] = useState(() => registrationPrefill && registrationPrefill.destination === providerDestination ? registrationPrefill.email : "");
   useEffect(clearRegistrationPrefill, []);
@@ -769,8 +738,8 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     return () => window.clearTimeout(timer);
   }, [cooldown]);
   const [message, setMessage] = useState("");
-  const [issue, setIssue] = useState<{ message: string; field?: RegistrationField } | null>(null);
-  const setError = (message: string, field?: RegistrationField) => setIssue(message ? { message, field } : null);
+  const [issue, setIssue] = useState<{ messageKey: string; field?: RegistrationField } | null>(null);
+  const setErrorKey = (message: string, field?: RegistrationField) => setIssue(message ? { messageKey: message, field } : null);
   const [requiredFields, setRequiredFields] = useState<string[]>([]);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -788,11 +757,11 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     const key = authErrorMessageKey(cause, "sign-up");
     if (cause.code === "form_param_format_invalid" || cause.code === "form_param_nil") {
       const fallback = field === "email" ? "invalidEmail" : field === "verification_code" ? "codeIncorrect" : "requiredFields";
-      return { field, message: t(fallback) };
+      return { field, messageKey: `auth.${fallback}` };
     }
     return {
       field: registrationErrorField(step, key) === field ? field : undefined,
-      message: key ? uiText(key) : step === "verify" ? t("codeError") : t("registrationError"),
+      messageKey: key ?? (step === "verify" ? "auth.codeError" : "auth.registrationError"),
     };
   }
 
@@ -802,7 +771,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       ?? (required.has("first_name") ? sdkIssue("firstName", errors.fields.firstName) : null)
       ?? (required.has("last_name") ? sdkIssue("lastName", errors.fields.lastName) : null)
       ?? sdkIssue("terms", errors.fields.legalAccepted));
-  const error = visibleIssue?.message;
+  const error = visibleIssue?.messageKey;
   const errorField = visibleIssue?.field && (step === "verify") === (visibleIssue.field === "verification_code") ? visibleIssue.field : undefined;
   const captureSetup = useSetupAnalytics({flow: "registration", step, area: "unselected", ready: isLoaded && !isSignedIn && !busy,
     errorCode: errorField ? "invalid_field" : error || errors.global ? "validation_or_request" : null, errorField});
@@ -813,12 +782,12 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
 
   function fieldHint(field: RegistrationField) {
     return error && errorField === field && <span id="registration-field-error" role="alert"
-      className="mt-1 block text-sm text-red-400">{localizeAuthMessage(error, t)}</span>;
+      className="mt-1 block text-sm text-red-400">{uiText(error)}</span>;
   }
 
   function clearField(field: RegistrationField) {
     // Suppress Clerk's previous field error while the user corrects the value.
-    if (errorField === field) setIssue({ message: "" });
+    if (errorField === field) setIssue({ messageKey: "" });
   }
 
   // Only attribute explicit validation failures from the active action. Sending,
@@ -833,7 +802,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       failure = cause;
     }
     const key = authErrorMessageKey(failure, "sign-up");
-    setError(key ? uiText(key) : step === "verify" ? t("codeError") : t("registrationError"), registrationErrorField(step, key));
+    setErrorKey(key ?? (step === "verify" ? "auth.codeError" : "auth.registrationError"), registrationErrorField(step, key));
     return false;
   }
 
@@ -854,7 +823,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
   }, [destination, isLoaded, isSignedIn, router]);
 
   const finalizeSignUp = async () => {
-    const result = await runAuthAction(uiText,
+    const result = await runAuthAction(
       () => finalizeThenNavigate(
         (params) => signUp.finalize(params),
         destination,
@@ -864,24 +833,24 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
           return finishNavigation(url, destination, (target) => clerk.navigate(target, { replace: true }));
         },
       ),
-      setError,
-      uiText("Ui.text_dadb5ea5e4bbac"),
+      setErrorKey,
+      "Ui.text_dadb5ea5e4bbac",
     );
     if (!result || result.error) {
       signUpAttemptStarted.current = false;
-      if (result?.error) setError(readableAuthError(uiText, result.error, uiText("Ui.text_dadb5ea5e4bbac")));
+      if (result?.error) setErrorKey(failureKey(result.error, "Ui.text_dadb5ea5e4bbac"));
     }
   };
 
   const startProvider = async (provider: SocialStrategy) => {
     if (!beginSubmission()) return;
     setMessage("");
-    setError("");
+    setErrorKey("");
     try {
       // Ask Clerk for an existing identity first, even from the registration page.
       const result = await signIn.sso(providerRedirect(provider, providerDestination));
       if (result.error) throw result.error;
-    } catch (error) { setError(readableAuthError(uiText, error, t("providerFailed"))); }
+    } catch (error) { setErrorKey(failureKey(error, "auth.providerFailed")); }
     finally { finishSubmission(); }
   };
 
@@ -890,26 +859,26 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     if (!beginSubmission()) return;
     captureSetup("setup_submitted");
     try {
-      setError("");
+      setErrorKey("");
       setMessage("");
-      if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
-        setError(uiText("auth.invalidEmail"), "email");
+      if (!isValidAuthEmail(email)) {
+        setErrorKey("auth.invalidEmail", "email");
         return;
       }
       if (password.length < 8) {
-        setError(uiText("auth.passwordLength"), "password");
+        setErrorKey("auth.passwordLength", "password");
         return;
       }
       if (required.has("first_name") && !firstName.trim()) {
-        setError(t("requiredFields"), "firstName");
+        setErrorKey("auth.requiredFields", "firstName");
         return;
       }
       if (required.has("last_name") && !lastName.trim()) {
-        setError(t("requiredFields"), "lastName");
+        setErrorKey("auth.requiredFields", "lastName");
         return;
       }
       if (!legalAccepted) {
-        setError(uiText("auth.requiredFields"), "terms");
+        setErrorKey("auth.requiredFields", "terms");
         legalInput.current?.focus();
         return;
       }
@@ -921,7 +890,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
         if (!response.ok || typeof data.receipt !== "string" || !data.receipt) throw new Error("Receipt unavailable");
         receipt = data.receipt;
       } catch {
-        setError(uiText("auth.registrationError"));
+        setErrorKey("auth.registrationError");
         return;
       }
       signUpAttemptStarted.current = true;
@@ -944,19 +913,19 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       setRequiredFields(signUp.missingFields);
       const missing = missingRegistrationField(signUp.missingFields);
       if (missing) {
-        setError(uiText("auth.requiredFields"), missing);
+        setErrorKey("auth.requiredFields", missing);
         return;
       }
       setStep("verify");
       setPassword("");
-      const verification = await runAuthAction(uiText, () => signUp.verifications.sendEmailCode(), setError, uiText("auth.codeSendError"));
+      const verification = await runAuthAction(() => signUp.verifications.sendEmailCode(), setErrorKey, "auth.codeSendError");
       if (!verification || verification.error) {
         if (!verification) return;
-        setError(readableAuthError(uiText, verification.error, uiText("auth.codeSendError")));
+        setErrorKey(failureKey(verification.error, "auth.codeSendError"));
         return;
       }
       setCooldown(30);
-      setMessage(uiText("auth.accountCreated"));
+      setMessage("auth.accountCreated");
     } finally {
       finishSubmission();
     }
@@ -967,10 +936,10 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     if (!beginSubmission()) return;
     captureSetup("setup_submitted");
     try {
-      setError("");
+      setErrorKey("");
       setMessage("");
       if (!code.trim()) {
-        setError(t("codeFromEmail"), "verification_code");
+        setErrorKey("auth.codeFromEmail", "verification_code");
         return;
       }
       if (!await submitFields(() => signUp.verifications.verifyEmailCode({ code: code.trim() }))) return;
@@ -978,8 +947,8 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       else if (signUp.missingFields.length > 0) {
         setRequiredFields(signUp.missingFields);
         setStep("credentials");
-        setError(uiText("Ui.text_b4abaca3b3197e"), missingRegistrationField(signUp.missingFields));
-      } else setError(uiText("Ui.text_2b7bd895a01ba7"));
+        setErrorKey("Ui.text_b4abaca3b3197e", missingRegistrationField(signUp.missingFields));
+      } else setErrorKey("Ui.text_2b7bd895a01ba7");
     } finally {
       finishSubmission();
     }
@@ -989,14 +958,14 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     if (cooldown > 0 || !beginSubmission()) return;
     setMessage("");
     try {
-      setError("");
-      const result = await runAuthAction(uiText, () => signUp.verifications.sendEmailCode(), setError, uiText("auth.codeSendError"));
+      setErrorKey("");
+      const result = await runAuthAction(() => signUp.verifications.sendEmailCode(), setErrorKey, "auth.codeSendError");
       if (!result) return;
-      if (result.error) setError(readableAuthError(uiText, result.error, uiText("auth.codeSendError")));
+      if (result.error) setErrorKey(failureKey(result.error, "auth.codeSendError"));
       else {
         setCode("");
         setCooldown(30);
-        setMessage(uiText("Ui.text_2e266434078269"));
+        setMessage("Ui.text_2e266434078269");
       }
     } finally {
       finishSubmission();
@@ -1007,9 +976,9 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
     if (!beginSubmission()) return;
     try {
       const previousEmail = signUp.emailAddress;
-      const result = await runAuthAction(uiText, () => signUp.reset(), setError, uiText("Ui.text_7a0b0cb6f5506e"));
+      const result = await runAuthAction(() => signUp.reset(), setErrorKey, "Ui.text_7a0b0cb6f5506e");
       if (!result || result.error) {
-        if (result?.error) setError(readableAuthError(uiText, result.error, uiText("Ui.text_7a0b0cb6f5506e")));
+        if (result?.error) setErrorKey(failureKey(result.error, "Ui.text_7a0b0cb6f5506e"));
         return;
       }
       setStep("credentials");
@@ -1020,7 +989,9 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       setRequiredFields([]);
       setLegalAccepted(false);
       setMessage("");
-      setError("");
+      setErrorKey("");
+    } catch {
+      setErrorKey("auth.restartError");
     } finally {
       finishSubmission();
     }
@@ -1028,19 +999,20 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
 
   return (
     <div className="w-full" data-native-auth-ready={isLoaded && !isSignedIn && !!signUp && !busy ? "v1" : undefined}>
+      <AuthServiceNotice waiting={!isLoaded || busy} />
       {step === "credentials" && isLoaded && !isSignedIn && <AuthOptions busy={busy} onProvider={startProvider} />}
       {step === "credentials" ? (
         <form onSubmit={submitSignUp} className="space-y-5" noValidate>
-          <label className="block text-sm font-medium text-text-primary">{t("email")}<input autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required value={email} {...fieldProps("email")} onChange={(event) => { setEmail(event.target.value); clearField("email"); }} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} />
+          <label className="block text-sm font-medium text-text-primary">{t("email")}<input autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required readOnly={busy} value={email} {...fieldProps("email")} onChange={(event) => { if (submissionInFlight.current) return; setEmail(event.target.value); clearField("email"); }} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} />
             {fieldHint("email")}
           </label>
-          <label className="block text-sm font-medium text-text-primary">{t("password")}<input autoComplete="new-password" type="password" minLength={8} required value={password} {...fieldProps("password")} onChange={(event) => { setPassword(event.target.value); clearField("password"); }} className={inputClass} placeholder={t("minimumPassword")} />
+          <label className="block text-sm font-medium text-text-primary">{t("password")}<input autoComplete="new-password" type="password" minLength={8} required readOnly={busy} value={password} {...fieldProps("password")} onChange={(event) => { setPassword(event.target.value); clearField("password"); }} className={inputClass} placeholder={t("minimumPassword")} />
             {fieldHint("password")}
           </label>
-          {required.has("first_name") && <label className="block text-sm font-medium text-text-primary">{t("firstName")}<input autoComplete="given-name" required value={firstName} {...fieldProps("firstName")} onChange={(event) => { setFirstName(event.target.value); clearField("firstName"); }} className={inputClass} />
+          {required.has("first_name") && <label className="block text-sm font-medium text-text-primary">{t("firstName")}<input autoComplete="given-name" required readOnly={busy} value={firstName} {...fieldProps("firstName")} onChange={(event) => { setFirstName(event.target.value); clearField("firstName"); }} className={inputClass} />
             {fieldHint("firstName")}
           </label>}
-          {required.has("last_name") && <label className="block text-sm font-medium text-text-primary">{t("lastName")}<input autoComplete="family-name" required value={lastName} {...fieldProps("lastName")} onChange={(event) => { setLastName(event.target.value); clearField("lastName"); }} className={inputClass} />
+          {required.has("last_name") && <label className="block text-sm font-medium text-text-primary">{t("lastName")}<input autoComplete="family-name" required readOnly={busy} value={lastName} {...fieldProps("lastName")} onChange={(event) => { setLastName(event.target.value); clearField("lastName"); }} className={inputClass} />
             {fieldHint("lastName")}
           </label>}
           <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary">
@@ -1056,7 +1028,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       ) : (
         <form onSubmit={verifySignUp} className="space-y-5">
           <p className="text-sm text-text-secondary"><bdi className="break-all font-semibold text-text-primary">{signUp.emailAddress || email.trim()}</bdi> {t("spamHint")}</p>
-          <label className="block text-sm font-medium text-text-primary">{t("verificationCode")}<input autoComplete="one-time-code" inputMode="numeric" required value={code} {...fieldProps("verification_code")} onChange={(event) => { setCode(event.target.value); clearField("verification_code"); }} className={inputClass} placeholder={t("codeFromEmail")} />
+          <label className="block text-sm font-medium text-text-primary">{t("verificationCode")}<input autoComplete="one-time-code" inputMode="numeric" required readOnly={busy} value={code} {...fieldProps("verification_code")} onChange={(event) => { setCode(event.target.value); clearField("verification_code"); }} className={inputClass} placeholder={t("codeFromEmail")} />
             {fieldHint("verification_code")}
           </label>
           <button type="submit" disabled={!isLoaded || !signUp || busy} className={buttonClass}>{busy ? t("verifying") : t("verifyEmail")}</button>
@@ -1064,11 +1036,11 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
           <button type="button" disabled={busy} onClick={() => void resetSignUp()} className="min-h-11 w-full text-sm text-text-muted hover:text-text-primary">{t("changeEmail")}</button>
         </form>
       )}
-      {message && !error && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{localizeAuthMessage(message, t)}</p>}
-      {error && !errorField && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{localizeAuthMessage(error, t)}</p>}
+      {message && !error && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-sm text-text-primary">{uiText(message)}</p>}
+      {error && !errorField && <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{uiText(error)}</p>}
       <p className="mt-6 text-center text-sm text-text-muted">
         {t("existingAccount")}{" "}
-        <Link prefetch href={signInDestination} className="font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">{t("signIn")}</Link>
+        <Link prefetch href={signInDestination} className="inline-flex min-h-11 items-center font-semibold text-gold hover:text-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm">{t("signIn")}</Link>
       </p>
     </div>
   );

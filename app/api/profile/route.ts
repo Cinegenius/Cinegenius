@@ -167,7 +167,7 @@ export async function POST(req: NextRequest) {
 
   if (crew && typeof crew === "object" && "location_settings" in crew) {
     const locations = normalizeLocationSettings(crew.location_settings);
-    if (!locations) return privateNoStoreJson({ error: tResponse("ProfileLocations.invalid") }, 400);
+    if (!locations) return privateNoStoreJson({ error: tResponse("ProfileLocations.invalid"), field: "location_settings" }, 400);
     crew.location_settings = locations;
   }
   if (hasInvalidCareerStage(crew) || hasInvalidProfilePresentation(crew) || hasInvalidOccupationForm(crew) || (crew && typeof crew === "object" && "price_currency" in crew && !isStoredCurrency((crew as Record<string,unknown>).price_currency))) {
@@ -404,7 +404,7 @@ export async function PATCH(req: NextRequest) {
     }
     if (safe.crew && typeof safe.crew === "object" && "location_settings" in safe.crew) {
       const locations = normalizeLocationSettings((safe.crew as Record<string, unknown>).location_settings);
-      if (!locations) return privateNoStoreJson({ error: tResponse("ProfileLocations.invalid") }, 400);
+      if (!locations) return privateNoStoreJson({ error: tResponse("ProfileLocations.invalid"), field: "location_settings" }, 400);
       safe.crew = { ...safe.crew, location_settings: locations };
     }
     let previousActivity: OccupationProfile | null = null;

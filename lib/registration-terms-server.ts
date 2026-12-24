@@ -12,7 +12,9 @@ function signingKey() {
 }
 function mac(value: string) { return createHmac("sha256", signingKey()).update(value).digest(); }
 function emailBinding(email: string) { return mac(`email:${email.trim().toLowerCase()}`).toString("base64url"); }
-export function validRegistrationEmail(value: unknown): value is string {
+// Keep already-issued receipts and Clerk-verified provider identities compatible.
+// New typed addresses are checked with isValidAuthEmail before a receipt is issued.
+function validRegistrationEmail(value: unknown): value is string {
   return typeof value === "string" && value.length <= 254 && /^\S+@\S+\.\S+$/.test(value.trim());
 }
 export function createRegistrationTermsReceipt(email: string, locale: AppLocale, now = Date.now()) {

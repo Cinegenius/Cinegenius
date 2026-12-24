@@ -1,8 +1,8 @@
 import { clerkClient } from "@clerk/nextjs/server";
 import { requireAuth } from "@/lib/auth";
 import { NextRequest, NextResponse } from "next/server";
-import { compressProfileEditorDraft, expandProfileEditorDraft } from "@/lib/profile-editor-private-draft";
-import { hasSavedSearchSetup, normalizeQuickStartDraft, QUICK_START_INTENTS, validateQuickStartDraft } from "@/lib/quick-start-flow";
+import { compressProfileEditorDraft, expandProfileEditorDraft, readSetupDescription, storeSetupDescription } from "@/lib/profile-editor-private-draft";
+import { hasSavedSearchSetup, normalizeQuickStartDraft, QUICK_START_INTENTS, validateQuickStartDraft, withoutEmptySetupLocations } from "@/lib/quick-start-flow";
 import { clerkRateLimitSeconds } from "@/lib/onboarding-save";
 import { sanitizePersonalDraft } from "@/lib/places/personal-draft";
 import { getTranslations as getResponseTranslations } from "next-intl/server";
@@ -49,6 +49,13 @@ export async function GET(request: NextRequest) {
       delete draft.profileEditorDraftEncoded;
     }
     if (draft) {
+      if (draft.quickStart) {
+        try {
+          draft.quickStart = readSetupDescription(draft.quickStart);
+        } catch {
+          return json({ error: tResponse('System.m_ab62f818b876') }, 503);
+        }
+      }
       for (const key of ["profileEditorDraft", "profileDraft", "quickStart"]) {
         if (key in draft) draft[key] = sanitizePersonalDraft(draft[key], key === "quickStart");
       }
@@ -93,7 +100,7 @@ export async function PUT(request: NextRequest) {
     if (validation) {
       return json({ error: validation.message }, 400);
     }
-    record.quickStart = sanitizePersonalDraft(normalized, true);
+    record.quickStart = sanitizePersonalDraft(withoutEmptySetupLocations(normalized), true);
   }
   if (isLocationFormDraft) {
     const raw = record.locationFormDraft;
@@ -107,7 +114,9 @@ export async function PUT(request: NextRequest) {
     }
   }
   const encoded = JSON.stringify(record);
-  const maxIncomingBytes = isProfileEditorDraft ? 100_000 : MAX_BYTES;
+  // The normalized company description can use up to 3,000 UTF-16 units.
+  // Only the incoming request gets headroom. The private storage limit stays fixed.
+  const maxIncomingBytes = isProfileEditorDraft ? 100_000 : record.quickStart ? MAX_BYTES + 18_000 : MAX_BYTES;
   if (new TextEncoder().encode(encoded).byteLength > maxIncomingBytes) {
     return json({ error: tResponse('System.m_699cf9afdb02') }, 413);
   }
@@ -155,6 +164,9 @@ export async function PUT(request: NextRequest) {
     }
     if (typeof record.setupComplete === "boolean") {
       next.setupComplete = record.setupComplete;
+    }
+    if (record.quickStart) {
+      storeSetupDescription(record.quickStart, current.quickStart, Buffer.byteLength(JSON.stringify(next)) > MAX_BYTES);
     }
     const serialized = JSON.stringify(next);
     if (new TextEncoder().encode(serialized).byteLength > MAX_BYTES) {

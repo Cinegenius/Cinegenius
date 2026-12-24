@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import AuthForm from "@/components/AuthForm";
+import { AuthServiceNotice } from "@/components/AuthServiceNotice";
 import { getAuthSwitchDestination, getSignUpSetupDestination } from "@/lib/auth-redirect";
 import { finalizeThenNavigate, getPasswordSignInAction } from "@/lib/sign-in-flow";
 import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_METADATA_KEY } from "@/lib/registration-terms";
@@ -29,7 +30,7 @@ export default function ProviderReturn({ provider, destination }: { provider: So
   const back = getAuthSwitchDestination("sign-in", destination);
 
   useEffect(() => {
-    if (!isLoaded || started.current) return;
+    if (!isLoaded || clerk.loaded === false || started.current) return;
     started.current = true;
     async function resume() {
       if (isSignedIn) return clerk.navigate(destination, { replace: true });
@@ -48,7 +49,7 @@ export default function ProviderReturn({ provider, destination }: { provider: So
       }
     }
     void resume().catch(() => setState("failed"));
-  }, [clerk, destination, isLoaded, isSignedIn, provider, signIn]);
+  }, [clerk, clerk.loaded, destination, isLoaded, isSignedIn, provider, signIn]);
 
   async function register() {
     if (!accepted || locked.current || state !== "consent") return;
@@ -88,6 +89,7 @@ export default function ProviderReturn({ provider, destination }: { provider: So
   return <div className="space-y-5" aria-busy={busy}
     data-native-auth-ready={ready ? "v1" : undefined}
     data-native-auth-recovery={ready && state === "failed" ? "v1" : undefined}>
+    <AuthServiceNotice waiting={state === "waiting" || busy} />
     {state === "waiting" && <p role="status">{t("signingIn")}</p>}
     {state === "consent" && <>
       <h1 className="font-display text-3xl font-bold text-text-primary">{t("createAccount")}</h1>

@@ -422,17 +422,39 @@ function occupationFocus(input: Pick<QuickStartDraft, "primaryOccupation" | "add
   };
 }
 
-function invalidCompanyLocation(settings?: LocationSettings) {
+function emptySetupLocation(item: LocationSettings["additional"][number]) {
+  return !item.location.replace(/[,\s]/g, "") && !item.label.trim() && !item.selectedCityId && !item.mapVisible;
+}
+
+/** Keep an added row editable until the person moves on. A selected country,
+ * label or map choice makes it a real entry and must never be discarded. */
+export function withoutEmptySetupLocations(draft: QuickStartDraft): QuickStartDraft {
+  function clean(settings: LocationSettings) {
+    return { ...settings, additional: settings.additional.filter(item => !emptySetupLocation(item)) };
+  }
+  const company = draft.sections.company;
+  return {
+    ...draft,
+    ...(draft.personLocationSettings && { personLocationSettings: clean(draft.personLocationSettings) }),
+    ...(company?.locationSettings && {
+      sections: { ...draft.sections, company: { ...company, locationSettings: clean(company.locationSettings) } },
+    }),
+  };
+}
+
+function invalidSetupLocation(owner: "company" | "person", settings?: LocationSettings, translate?: ValidationTranslator) {
   const seen = new Set<string>();
+  const issue = (field: string) => ({ field, message: translate ? translate("ProfileLocations.invalid") : "Bitte prüfe die zusätzlichen Orte." });
   for (const [index, item] of (settings?.additional ?? []).entries()) {
+    if (emptySetupLocation(item)) continue;
     const parts = item.location.split(",").map(part => part.trim());
     const country = countryCode(parts.at(-1) ?? "");
-    const field = `company-locations-${index}`;
-    if (!country || parts.length < 2) return field + "-country";
-    if (!hasPlaceCity(item.location)) return field;
+    const field = `${owner}-locations-${index}`;
+    if (!country) return issue(field + "-country");
+    if (parts.length < 2 || !hasPlaceCity(item.location)) return issue(field);
     // Leave alias resolution and ambiguous towns to the server catalogue.
     const key = JSON.stringify([country, item.selectedCityId || parts.slice(0, -1).map(placeKey).filter(Boolean), item.kind, placeKey(item.label)]);
-    if (seen.has(key)) return field;
+    if (seen.has(key)) return issue(field);
     seen.add(key);
   }
   return null;
@@ -462,8 +484,8 @@ export function quickStartDetailIssues(draft: QuickStartDraft, intent: QuickStar
   if (intent === "company") {
     if (!section?.title.trim()) issues.push({ field: "company-title", message: (translate ? translate("setup.companyNameRequired") : "Bitte gib den Namen deiner Firma ein.") });
     if (!hasPlaceCity(section?.city ?? "")) issues.push({ field: "company-city", message: (translate ? translate("setup.companyPlaceRequired") : "Bitte gib den Firmenstandort an.") });
-    const invalidLocation = invalidCompanyLocation(section?.locationSettings);
-    if (invalidLocation) issues.push({ field: invalidLocation, message: translate ? translate("ProfileLocations.invalid") : "Bitte prüfe die zusätzlichen Orte." });
+    const invalidLocation = invalidSetupLocation("company", section?.locationSettings, translate);
+    if (invalidLocation) issues.push(invalidLocation);
     if (!section?.categoryIds.length) issues.push({ field: "company-categories", message: (translate ? translate("setup.companyCategoryRequired") : "Wähle mindestens eine passende Firmenkategorie aus.") });
   }
   return issues;
@@ -479,6 +501,8 @@ export function validateQuickStartScreen(draft: QuickStartDraft, screen: QuickSt
   if (screen === "location" && (draft.intents.some(intent => ["crew", "talent", "location", "equipment"].includes(intent)))) {
     if (!hasPlaceCity(draft.personCity)) return { field: "personCity", message: (translate ? translate("setup.cityRequired") : "Bitte gib deine Stadt oder Region an.") };
     if (!draft.personCountry.trim()) return { field: "personCountry", message: (translate ? translate("setup.countryRequired") : "Bitte wähle dein Land aus.") };
+    const invalidLocation = invalidSetupLocation("person", draft.personLocationSettings, translate);
+    if (invalidLocation) return invalidLocation;
   }
   if (screen === "details") {
     const intent = activeIntent && draft.intents.includes(activeIntent)

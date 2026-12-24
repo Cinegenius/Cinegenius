@@ -30,7 +30,11 @@ export function sanitizePersonalDraft(value: unknown, quickStart = false): unkno
     settings.primary.label = "";
     settings.additional = settings.additional.map(item => {
       const fields = profilePlaceWriteFields(item.location, item.selectedCityId || undefined);
-      return { ...item, label: "", location: fields?.location ?? "", selectedCityId: fields?.place_city_id ?? "" };
+      // A country chosen before typing a town is safe to resume. Do not
+      // turn a partial row into an empty row or keep rejected address text.
+      const parts = item.location.split(",").map(part => part.trim());
+      const country = quickStart && !parts[0] ? countryCode(parts.at(-1) ?? "") : "";
+      return { ...item, label: "", location: fields?.location || (country ? ", , " + country : ""), selectedCityId: fields?.place_city_id ?? "" };
     });
     target[settingsKey] = settings;
   }

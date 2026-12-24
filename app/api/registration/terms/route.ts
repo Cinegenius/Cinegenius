@@ -1,7 +1,8 @@
 import { trustedMutationOrigin } from "@/lib/request-origin";
+import { isValidAuthEmail } from "@/lib/auth-email";
 import { isAppLocale } from "@/lib/i18n/locales";
 import { REGISTRATION_TERMS_VERSION } from "@/lib/registration-terms";
-import { createProviderTermsReceipt, createRegistrationTermsReceipt, validRegistrationEmail } from "@/lib/registration-terms-server";
+import { createProviderTermsReceipt, createRegistrationTermsReceipt } from "@/lib/registration-terms-server";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store, max-age=0", "CDN-Cache-Control": "no-store", "Vercel-CDN-Cache-Control": "no-store" };
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
     if ((data.provider === "oauth_google" || data.provider === "oauth_apple") && data.email === undefined) {
       return json({ receipt: createProviderTermsReceipt(data.provider, data.locale) });
     }
-    if (data.provider !== undefined || !validRegistrationEmail(data.email)) return json({ code: "input" }, 400);
+    if (data.provider !== undefined || !isValidAuthEmail(data.email)) return json({ code: "input" }, 400);
     return json({ receipt: createRegistrationTermsReceipt(data.email, data.locale) });
   }
   catch { return json({ code: "unavailable" }, 503); }
