@@ -1,6 +1,9 @@
 "use client";
 import { BriefcaseBusiness, CalendarDays, CircleCheck, Languages, Navigation, Wallet, SquareUserRound, Expand } from "lucide-react";
 import {publicProfileLinks} from '@/lib/profile-links';
+import ExternalShowreel from "@/components/ExternalShowreel";
+import { matchesReel, profileReels, type ProfileReel } from "@/lib/profile-reels";
+import { crewLanguageLabel } from "@/lib/crew-languages";
 import ProfileLocations from "@/components/ProfileLocations";
 import CompanyVideoPortfolio from "@/components/companies/CompanyVideoPortfolio";
 import { parseCompanyVideos } from "@/lib/company-video";
@@ -32,7 +35,7 @@ import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import {
   MapPin, MessageSquare, Award, ChevronDown, ChevronUp,
-  Pencil, ExternalLink, X, Check, Globe,
+  Pencil, ExternalLink, X, Check, Camera, Link2, ArrowUpRight,
   Ban, Users2, MoreHorizontal, Phone, Mail, Send,
   Drone, FileBadge, Forklift, HardHat, HeartPulse, IdCard, Plane, Radio, Ship, Video, Waves, Zap,
   type LucideIcon,
@@ -95,13 +98,25 @@ function safeLink(url: string | null | undefined): string | null {
   } catch { return null; }
 }
 
-function getVideoEmbed(url: string): string | null {
-  if (!url) return null;
-  const yt = url.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/);
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}?rel=0`;
-  const vi = url.match(/vimeo\.com\/(\d+)/);
-  if (vi) return `https://player.vimeo.com/video/${vi[1]}`;
-  return null;
+function useProfileContacts(profile: UserProfile, reels: readonly ProfileReel[]) {
+  const t = useTranslations();
+  type Contact = { label: string; url: string; contactIcon?: "phone" | "mail" };
+  const links: Contact[] = publicProfileLinks(profile.profile_links, profile.website_url)
+    .filter(link => !matchesReel(link.url, reels));
+  for (const [label, value] of [
+    [t("Ui.text_bad57ef7837c8e"), profile.instagram_url],
+    [t("Ui.text_1bb6fcfbf1368a"), profile.tiktok_url],
+    [t("Ui.text_fb7accfff8c6f8"), profile.youtube_url],
+    [t("Ui.text_a7a93fd1930a61"), profile.vimeo_url],
+    [t("Ui.text_dd84425b72da12"), profile.linkedin_url],
+  ] as const) {
+    const url = safeLink(value);
+    if (url && !matchesReel(url, reels) && !links.some(link => link.url === url)) links.push({label, url});
+  }
+  const phone = profile.phone?.trim(), email = profile.contact_email?.trim();
+  if (phone) links.push({label: phone, url: `tel:${phone}`, contactIcon: "phone"});
+  if (email) links.push({label: email, url: `mailto:${email}`, contactIcon: "mail"});
+  return links;
 }
 
 // ─── Shared primitives ────────────────────────────────────────────────────────
@@ -549,11 +564,8 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
   const mainShot = profile.avatar_url ?? null;
   const stripImages: ProfileImage[] = profile.profile_images ?? [];
 
-  const allVideoUrls = [
-    profile.showreel_url ?? profile.reel_url,
-    ...(profile.video_links ?? []),
-  ].filter(Boolean) as string[];
-  const videoEmbeds = allVideoUrls.map(getVideoEmbed).filter(Boolean) as string[];
+  const reels = profileReels(profile);
+  const socialLinks = useProfileContacts(profile, reels);
 
   const manualFilms: FilmographyEntry[] = profile.filmography ?? [];
   const creditTitles = new Set(
@@ -574,18 +586,6 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
   const playingAge = p.playing_age_min || p.playing_age_max
     ? [p.playing_age_min, p.playing_age_max].filter(Boolean).join("–") + " J."
     : null;
-
-  const pContact = profile as unknown as { tiktok_url?: string; vimeo_url?: string; phone?: string; contact_email?: string };
-  const socialLinks = ([
-    { label: uiText("Ui.text_bad57ef7837c8e"), url: safeLink(profile.instagram_url) },
-    { label: uiText("Ui.text_1bb6fcfbf1368a"),    url: safeLink(pContact.tiktok_url) },
-    { label: uiText("Ui.text_fb7accfff8c6f8"),   url: safeLink(profile.youtube_url) },
-    { label: uiText("Ui.text_a7a93fd1930a61"),     url: safeLink(pContact.vimeo_url) },
-    { label: uiText("Ui.text_dd84425b72da12"),  url: safeLink(profile.linkedin_url) },
-    ...publicProfileLinks(profile.profile_links, profile.website_url),
-    pContact.phone?.trim()         ? { label: pContact.phone.trim(),         url: `tel:${pContact.phone.trim()}`,             contactIcon: "phone" as const } : null,
-    pContact.contact_email?.trim() ? { label: pContact.contact_email.trim(), url: `mailto:${pContact.contact_email.trim()}`, contactIcon: "mail" as const } : null,
-  ] as const).filter((l): l is NonNullable<typeof l> & { url: string } => l !== null && !!l.url) as { label: string; url: string; icon?: boolean; contactIcon?: "phone" | "mail" }[];
 
   return (
     <div data-frame-detail="talent" className={`${talent.root} min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]`}>
@@ -737,12 +737,11 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
               {/* Social links */}
               {socialLinks.length > 0 && (
                 <div className="flex gap-2 flex-wrap">
-                  {socialLinks.map(({ label, url, icon, contactIcon }) => (
-                    <a key={label} href={url!} target="_blank" rel="noopener noreferrer"
+                  {socialLinks.map(({ label, url, contactIcon }) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-bg-elevated border border-border rounded-lg text-xs text-text-secondary hover:border-gold/50 hover:text-gold transition-all">
                       {contactIcon === "phone" && <Phone size={11} />}
                       {contactIcon === "mail"  && <Mail size={11} />}
-                      {icon && !contactIcon    && <Globe size={11} />}
                       {label}
                     </a>
                   ))}
@@ -765,26 +764,10 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
         {fundusSection}
         {profile.portfolio_videos?.length ? <><div id="talent-reel" className={talent.reelAnchor} /><CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /></> : null}
         {/* ── VIDEOS ────────────────────────────────────────────────────── */}
-        {videoEmbeds.length > 0 && (
-          <>
-            <Divider />
-            <SectionLabel>{uiText("Ui.text_c9a9639463c219")}</SectionLabel>
-            {videoEmbeds.length === 1 ? (
-              <div className="relative rounded-2xl overflow-hidden bg-black aspect-video shadow-2xl">
-                <iframe src={videoEmbeds[0]} className="absolute inset-0 w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {videoEmbeds.map((embed, i) => (
-                  <div key={i} className="relative rounded-2xl overflow-hidden bg-black aspect-video shadow-xl">
-                    <iframe src={embed} className="absolute inset-0 w-full h-full"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-                  </div>
-                ))}
-              </div>
-            )}
-          </>
+        {reels.length > 0 && (
+          <div className="my-5">
+            <ExternalShowreel key={profile.user_id} reels={reels} />
+          </div>
         )}
 
         {/* ── PORTFOLIO FOTOS ───────────────────────────────────────────── */}
@@ -1011,8 +994,8 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
     ? galleryImgs
     : portfolioImages.filter((url) => url !== resolvedMainPhotoUrl).map((url) => ({ url }));
 
-  const reelUrl = profile.showreel_url ?? profile.reel_url;
-  const reelEmbed = reelUrl ? getVideoEmbed(reelUrl) : null;
+  const reels = profileReels(profile);
+  const links = useProfileContacts(profile, reels);
   const skills: string[] = profile.skills ?? [];
   const memberships: string[] = profile.memberships ?? [];
   const languages = profile.languages ?? [];
@@ -1147,19 +1130,10 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
         )}
 
         {/* ── SHOWREEL / VIDEO ──────────────────────────────────────────── */}
-        {reelEmbed && (
-          <>
-            <Divider />
-            <SectionLabel>{uiText("Ui.text_d534be829e3219")}</SectionLabel>
-            <div className="relative rounded-2xl overflow-hidden bg-black aspect-video shadow-2xl">
-              <iframe
-                src={reelEmbed}
-                className="absolute inset-0 w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </>
+        {reels.length > 0 && (
+          <div className="my-5">
+            <ExternalShowreel key={profile.user_id} reels={reels} />
+          </div>
         )}
 
         {/* ── SPEZIALISIERUNG ───────────────────────────────────────────── */}
@@ -1232,17 +1206,6 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
         {organizationSection}
 
         {(() => {
-          const gp = profile as unknown as { tiktok_url?: string; vimeo_url?: string; phone?: string; contact_email?: string };
-          const links = ([
-            { label: uiText("Ui.text_bad57ef7837c8e"), url: safeLink(profile.instagram_url) },
-            { label: uiText("Ui.text_1bb6fcfbf1368a"),    url: safeLink(gp.tiktok_url) },
-            { label: uiText("Ui.text_fb7accfff8c6f8"),   url: safeLink(profile.youtube_url) },
-            { label: uiText("Ui.text_a7a93fd1930a61"),     url: safeLink(gp.vimeo_url) },
-            { label: uiText("Ui.text_dd84425b72da12"),  url: safeLink(profile.linkedin_url) },
-            ...publicProfileLinks(profile.profile_links, profile.website_url),
-            gp.phone?.trim()         ? { label: gp.phone.trim(),         url: `tel:${gp.phone.trim()}`,             contactIcon: "phone" as const } : null,
-            gp.contact_email?.trim() ? { label: gp.contact_email.trim(), url: `mailto:${gp.contact_email.trim()}`, contactIcon: "mail" as const } : null,
-          ] as const).filter((l): l is NonNullable<typeof l> & { url: string } => l !== null && !!l.url) as { label: string; url: string; contactIcon?: "phone" | "mail" }[];
           if (links.length === 0 && !profile.contact_requires_sign_in) return null;
           return (
             <>
@@ -1250,7 +1213,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
               <SectionLabel>{uiText("Ui.text_9024c197d84940")}</SectionLabel>
               {links.length > 0 && <div className="flex flex-wrap gap-2 pb-4">
                   {links.map(({ label, url, contactIcon }) => (
-                    <a key={label} href={url!} target="_blank" rel="noopener noreferrer"
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-bg-secondary border border-border rounded-lg text-xs text-text-secondary hover:border-gold/40 hover:text-gold transition-colors">
                       {contactIcon === "phone" && <Phone size={11} />}
                       {contactIcon === "mail"  && <Mail size={11} />}
@@ -1326,11 +1289,15 @@ function QualificationList({ kind, entries, title }: {
 }) {
   return (
     <section className={talent.qualification} data-qualification-group={kind}>
-      <h3>{kind === "certificates" && <Award size={18} aria-hidden />}{title}</h3>
+      <h3>
+        {kind === "certificates" && <Award size={18} aria-hidden />}
+        {kind === "skills" && <Camera size={18} aria-hidden />}
+        {title}
+      </h3>
       <ul data-qualification-list={kind}>
         {entries.map((entry, index) => kind === "certificates"
           ? <CertificateEntry key={index} entry={entry} />
-          : <li key={index}><span>{entry}</span></li>
+          : <li key={index}>{kind === "skills" && <Check size={15} aria-hidden />}<span dir="auto">{entry}</span></li>
         )}
       </ul>
     </section>
@@ -1351,8 +1318,8 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
   const [lightbox, setLightbox] = useState<string | null>(null);
   const [expandedFilm, setExpandedFilm] = useState<number | null>(null);
   const images: ProfileImage[] = profile.profile_images ?? [];
-  const reelUrl = profile.showreel_url ?? profile.reel_url;
-  const reelEmbed = reelUrl ? getVideoEmbed(reelUrl) : null;
+  const reels = profileReels(profile);
+  const links = useProfileContacts(profile, reels);
   const films: FilmographyEntry[] = profile.filmography ?? [];
   const awards: ProfileAward[] = profile.awards ?? [];
   const skills: string[] = profile.skills ?? [];
@@ -1373,15 +1340,15 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
     .filter((f) => !creditTitles.has(f.title.toLowerCase().trim()))
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
-  const contactDetails = profile as UserProfile & { phone?: string; contact_email?: string; tiktok_url?: string; vimeo_url?: string };
-  const hasProfileDetails = Boolean(profileLocationRows(profile, priceLocale).some(location => !location.primary) || companyMembership?.length || organizationSection
-    || (nativeAppearance && (cleanProfileBio(profile.bio) || languages.length || profile.day_rate || travel || profile.crew?.experience_years)) || skills.length || memberships.length
-    || externalProfiles.length || software.length || certificates.length || profile.contact_requires_sign_in
-    || publicProfileLinks(profile.profile_links,profile.website_url).length > 0
-    || [profile.instagram_url, profile.youtube_url, profile.linkedin_url, profile.website_url, contactDetails.tiktok_url, contactDetails.vimeo_url].some(safeLink)
-    || contactDetails.phone?.trim() || contactDetails.contact_email?.trim());
-  const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || profile.portfolio_videos?.length || reelEmbed || filmRows.length || awards.length || collaborations.length || listings.length || appsSection);
-
+  const locations = profileLocationRows(profile, priceLocale);
+  const hasAdditionalPlaces = locations.some(location => !location.primary);
+  const hasProfileDetails = Boolean(companyMembership?.length || organizationSection
+    || (nativeAppearance && (hasAdditionalPlaces || cleanProfileBio(profile.bio) || languages.length || profile.day_rate || travel || profile.crew?.experience_years))
+    || skills.length || memberships.length || externalProfiles.length || software.length || certificates.length || profile.contact_requires_sign_in || links.length);
+  const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || profile.portfolio_videos?.length || reels.length || filmRows.length || awards.length || collaborations.length || listings.length || appsSection);
+  const gallery = images.length > 0
+    ? <PhotoGrid images={images} profileId={profile.user_id} isOwner={isOwner} imageLikes={imageLikes} myImageLikes={myImageLikes} />
+    : null;
 
   const portrait = (
     presentation !== "auto" ? <PresentationPhoto profile={profile} mode={presentation} onOpen={setLightbox} /> : profile.avatar_url ? (
@@ -1435,11 +1402,21 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
   const hasBio = !!cleanProfileBio(profile.bio);
   const showSummary = hasBio || secondaryRoles.length > 0;
   const facts = [
-    { icon: MapPin, label: uiText("setup.place"), value: profile.location },
+    { icon: MapPin, label: hasAdditionalPlaces ? uiText("ProfileLocations.title") : uiText("setup.place"),
+      value: hasAdditionalPlaces ? locations.map(({place, display, primary}, index) => {
+        const kind = primary ? "primary" : place.kind === "work_area" ? "work_area" : place.kind === "branch" ? "branch" : "base";
+        const label = String((primary ? place.primary_location_label : place.label) ?? "").trim();
+        return (
+          <span data-crew-place="" key={index}>
+            <span className={primary || kind === "base" ? "sr-only" : undefined}>{uiText(`ProfileLocations.${kind}`)} </span>
+            <bdi>{display}</bdi>{label && <small> · <bdi>{label}</bdi></small>}
+          </span>
+        );
+      }) : locations[0]?.display || profile.location },
     { icon: CircleCheck, label: uiText("Apps.availability"), value: tHeader(profile.available ? "available" : "unavailable"), available: !!profile.available },
     { icon: CalendarDays, label: uiText("Ui.text_dfe794929179b3"), value: profile.crew?.experience_years ? uiText("PageCopy.years", { count: profile.crew.experience_years }) : null },
     { icon: Navigation, label: creatorText("filterTravel"), value: travel ? profileTraitLabel("travel", travel, profileText) : null },
-    { icon: Languages, label: uiText("profile.sectionLanguages"), value: languages.join(", ") },
+    { icon: Languages, label: uiText("profile.sectionLanguages"), value: languages.map(language => crewLanguageLabel(language, priceLocale)).join(", ") },
     { icon: Wallet, label: uiText("Ui.text_e43c71342ddc3d"), value: profile.day_rate ? formatOfferAmount(profile.day_rate, listingCurrency(profile.crew), priceLocale) : null },
   ].filter(fact => fact.value);
 
@@ -1493,7 +1470,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
             <button type="button" data-crew-cover="" onClick={() => setLightbox(bgImage)}
               aria-label={tHeader("imageView")}>
               <ResilientPublicImage src={bgImage} alt="" className="absolute inset-0" imageClassName="h-full w-full object-cover" containPortrait
-                imageStyle={profileCoverStyle(profile.focal_point)} loading="eager" />
+                imageStyle={profile.cover_image_url ? profileCoverStyle(profile.focal_point, 1) : undefined} loading="eager" />
               <Expand size={17} aria-hidden="true" />
             </button>
           )}
@@ -1531,7 +1508,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
         {/* Only affiliations occupy the sidebar; the portrait appears once in the header. */}
         {hasProfileDetails && <div data-crew-information={nativeAppearance ? undefined : ""} className="grid min-w-0 max-w-full grid-cols-1 md:has-[>aside:not(:empty)]:grid-cols-[200px_minmax(0,1fr)] lg:has-[>aside:not(:empty)]:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-8 lg:gap-10 mb-6 sm:mb-10">
           <aside className="min-w-0 max-w-full space-y-6 sm:space-y-8 empty:hidden">
-            <ProfileLocations row={profile} />
+            {nativeAppearance && <ProfileLocations row={profile} />}
             {(companyMembership?.length ?? 0) > 0 && (
               <CompanyBadge membership={companyMembership} />
             )}
@@ -1562,7 +1539,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
             )}
 
             {skills.length > 0 && (
-              !nativeAppearance ? <QualificationList kind="skills" entries={skills} title={uiText("Ui.text_66d0f523a379b2")} /> :
+              !nativeAppearance ? <QualificationList kind="skills" entries={skills} title={profileText("focusAreas")} /> :
               <div>
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
@@ -1591,41 +1568,23 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
               </div>
             )}
 
-            {/* Links & Kontakt — moved above certificates */}
-            {(() => {
-              const gp2 = profile as unknown as { tiktok_url?: string; vimeo_url?: string; phone?: string; contact_email?: string };
-              const links = ([
-                { label: uiText("Ui.text_bad57ef7837c8e"), url: safeLink(profile.instagram_url) },
-                { label: uiText("Ui.text_1bb6fcfbf1368a"),    url: safeLink(gp2.tiktok_url) },
-                { label: uiText("Ui.text_fb7accfff8c6f8"),   url: safeLink(profile.youtube_url) },
-                { label: uiText("Ui.text_a7a93fd1930a61"),     url: safeLink(gp2.vimeo_url) },
-                { label: uiText("Ui.text_dd84425b72da12"),  url: safeLink(profile.linkedin_url) },
-                ...publicProfileLinks(profile.profile_links, profile.website_url),
-                gp2.phone?.trim()         ? { label: gp2.phone.trim(),         url: `tel:${gp2.phone.trim()}`,             contactIcon: "phone" as const } : null,
-                gp2.contact_email?.trim() ? { label: gp2.contact_email.trim(), url: `mailto:${gp2.contact_email.trim()}`, contactIcon: "mail" as const } : null,
-              ] as const).filter((l): l is NonNullable<typeof l> & { url: string } => l !== null && !!l.url) as { label: string; url: string; contactIcon?: "phone" | "mail" }[];
-              if (links.length === 0 && !profile.contact_requires_sign_in) return null;
-              return (
-                <div>
-                  <div className="flex items-center gap-2 mb-2.5">
-                    <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
-                    <p className="text-[11px] uppercase tracking-widest text-gold font-bold">{uiText("Ui.text_2c02f24bb5b437")}</p>
-                  </div>
-                  {links.length > 0 && <div className="flex flex-wrap gap-1.5">
-                      {links.map(({ label, url, contactIcon }) => (
-                        <a key={label} href={url!} target="_blank" rel="noopener noreferrer"
-                          className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 whitespace-normal break-words px-3 py-2 bg-bg-elevated border border-border rounded-lg text-xs text-text-primary hover:border-gold/40 hover:text-gold transition-colors">
-                          {contactIcon === "phone" && <Phone size={11} className="shrink-0" />}
-                          {contactIcon === "mail"  && <Mail size={11} className="shrink-0" />}
-                          <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
-                          {!contactIcon && <ExternalLink size={9} className="shrink-0 opacity-40" />}
-                        </a>
-                      ))}
-                    </div>}
-                  <ContactSignInPrompt profile={profile} />
-                </div>
-              );
-            })()}
+            {(links.length > 0 || profile.contact_requires_sign_in) && (
+              <div data-crew-links="">
+                <h3 className="flex items-center gap-2 mb-2.5 tracking-widest text-xs font-bold">
+                  <Link2 size={18} aria-hidden />{uiText("Ui.text_2c02f24bb5b437")}
+                </h3>
+                {links.length > 0 && <div className="flex flex-wrap gap-1.5">
+                  {links.map(({ label, url, contactIcon }) => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+                      className="inline-flex min-h-11 min-w-0 max-w-full items-center gap-2 whitespace-normal break-words px-3 py-2 bg-bg-elevated border border-border rounded-lg text-xs text-text-primary hover:border-gold/40 hover:text-gold transition-colors">
+                      <bdi className="min-w-0 [overflow-wrap:anywhere]">{label}</bdi>
+                      {contactIcon === "phone" ? <Phone size={16} aria-hidden /> : contactIcon === "mail" ? <Mail size={16} aria-hidden /> : <ArrowUpRight size={17} aria-hidden />}
+                    </a>
+                  ))}
+                </div>}
+                <ContactSignInPrompt profile={profile} />
+              </div>
+            )}
 
             {/* Externe Profile */}
             {externalProfiles.length > 0 && (
@@ -1667,7 +1626,21 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
           </div>
         </div>}
 
-        {hasProfileDetails && hasPortfolioSections && <Divider />}
+        {!nativeAppearance && (gallery || reels.length > 0) && (
+          <section data-crew-portfolio="">
+            <header>
+              <h2>{uiText("Ui.text_1853eb2e9e5ed2")}<span aria-hidden="true">.</span></h2>
+              <small>{[
+                reels.length ? profileText("portfolioVideos", {count: reels.length}) : null,
+                images.length ? profileText("portfolioPhotos", {count: images.length}) : null,
+              ].filter(Boolean).join(" · ")}</small>
+            </header>
+            {reels.length > 0 && <ExternalShowreel key={profile.user_id} reels={reels} />}
+            {gallery}
+          </section>
+        )}
+
+        {nativeAppearance && hasProfileDetails && hasPortfolioSections && <Divider />}
 
         {/* Projekte — grouped by profile position, rest in Weitere */}
         {projectCredits.filter(c => c.projects).length > 0 && (() => {
@@ -1754,14 +1727,9 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
           </div>
         )}
 
-        {/* Showreel */}
-        {reelEmbed && (
-          <div className="mb-12">
-            <SectionLabel>{uiText("Ui.text_3cebfe46876003")}</SectionLabel>
-            <div className="relative rounded-2xl overflow-hidden bg-black aspect-video">
-              <iframe src={reelEmbed} className="absolute inset-0 w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
-            </div>
+        {nativeAppearance && reels.length > 0 && (
+          <div className="mb-6">
+            <ExternalShowreel key={profile.user_id} reels={reels} />
           </div>
         )}
 
@@ -1798,10 +1766,9 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
 
       </div>
 
-      {/* ── FOTO-GRID ─────────────────────────────────────────────────── */}
-      {images.length > 0 && (
+      {nativeAppearance && gallery && (
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-16">
-          <PhotoGrid images={images} profileId={profile.user_id} isOwner={isOwner} imageLikes={imageLikes} myImageLikes={myImageLikes} />
+          {gallery}
         </div>
       )}
     </div>

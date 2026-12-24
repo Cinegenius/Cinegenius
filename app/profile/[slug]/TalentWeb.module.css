@@ -175,9 +175,6 @@
 /* A crew qualification can be a short class or a long, custom credential. */
 :global(html:not([data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"])) [data-frame-detail] .qualification {
   min-width: 0;
-  &:has(> ul > li:nth-child(5)), &[data-qualification-group="certificates"]:has(> ul > li:nth-child(3)) {
-    grid-column: 1 / -1;
-  }
   & h3 {
     display: flex;
     align-items: center;
@@ -205,6 +202,10 @@
     overflow-wrap: anywhere;
   }
   & li > span { min-width: 0; }
+  &[data-qualification-group="skills"] {
+    & li { padding-block: 8px; gap: 9px; }
+    & li > svg { color: var(--frame-lime); flex: none; }
+  }
   @media (max-width: 639px) {
     & ul { grid-template-columns: minmax(0, 1fr); }
     & li:last-child { padding-block-end: 0; }

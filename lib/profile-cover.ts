@@ -6,17 +6,17 @@ function bounded(value: unknown, fallback: number, min: number, max: number): nu
 }
 
 /** Legacy opacity is the persisted brightness setting; cover position is independent of the portrait. */
-export function profileCoverSettings(value: unknown) {
+export function profileCoverSettings(value: unknown, defaultBrightness = 0.4) {
   const focal = value && typeof value === "object" ? value as Partial<ProfileFocalPoint> : {};
   return {
     x: bounded(focal.cover?.x, 50, 0, 100),
     y: bounded(focal.cover?.y, 50, 0, 100),
-    brightness: bounded(focal.opacity, 0.4, 0.1, 1),
+    brightness: bounded(focal.opacity, defaultBrightness, 0.1, 1),
   };
 }
 
-export function profileCoverStyle(value: unknown) {
-  const { x, y, brightness } = profileCoverSettings(value);
+export function profileCoverStyle(value: unknown, defaultBrightness = 0.4) {
+  const { x, y, brightness } = profileCoverSettings(value, defaultBrightness);
   return { objectPosition: `${x}% ${y}%`, filter: `brightness(${brightness})` };
 }
 

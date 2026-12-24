@@ -1,0 +1,85 @@
+.list {
+  display: grid;
+  min-width: 0;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 12px;
+}
+
+.row {
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--detail-surface, var(--color-bg-secondary));
+  border: 1px solid var(--detail-rule, var(--color-border));
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.controls, .trigger, .original {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+}
+.controls {
+  gap: 16px;
+  padding: 14px clamp(14px, 3cqi, 20px);
+}
+.trigger {
+  gap: 14px;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  flex: 1;
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-bg-primary);
+  background: var(--frame-lime, var(--color-gold));
+}
+.preview {
+  position: relative;
+  flex: none;
+  width: 88px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.preview img { object-fit: cover; width: 100%; height: 100%; }
+.meta {
+  display: block;
+  color: var(--detail-muted, var(--color-text-secondary));
+  font: 500 11px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-block-end: 2px;
+}
+.trigger strong { display: block; font: 650 clamp(16px, 3cqi, 19px)/1.35 var(--font-sans); letter-spacing: -.016em; }
+.original {
+  color: var(--frame-lime, var(--color-gold));
+  font: 600 14px/1.35 var(--font-sans);
+  gap: 8px;
+  max-width: 45%;
+}
+.original svg { flex: none; }
+.trigger:hover strong, .original:hover { text-decoration: underline; text-underline-offset: 3px; }
+.trigger:focus-visible, .original:focus-visible { outline: 2px solid var(--frame-lime, var(--color-gold)); outline-offset: 3px; }
+.frame {
+  grid-column: 1 / -1;
+  display: block;
+  border: 0;
+  width: min(100%, 57rem);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+@container (max-width: 29rem) {
+  .controls { align-items: stretch; flex-direction: column; padding: 12px 12px 4px; gap: 0; }
+  .preview { display: none; }
+  .trigger { gap: 10px; }
+  .original { margin-inline-start: 54px; max-width: none; }
+}

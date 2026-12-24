@@ -330,18 +330,63 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
   & [data-crew-facts] dt svg { position: absolute; inset-inline-start: 0; top: 3px; }
   & [data-crew-facts] dd { font-weight: 600; font-size: 14px; margin: 3px 0 0; line-height: 1.4; }
   & [data-crew-facts] dd[data-available="true"]::before { content: ""; width: 6px; height: 6px; display: inline-block; vertical-align: middle; margin-inline-end: 6px; border-radius: 50%; background: var(--frame-lime); }
+  & [data-crew-place] { display: inline-block; max-width: 100%; }
+  & [data-crew-place] + [data-crew-place]::before { content: "/"; color: var(--detail-muted); margin-inline: 8px; }
+  & [data-crew-place] small { color: var(--detail-muted); font-size: .9em; font-weight: 400; }
   & [data-crew-information] {
-    grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--crew-space);
     margin-bottom: var(--detail-gap);
   }
+  /* Each row shares its remaining width, even when only one panel fits. */
+  & [data-crew-information] > aside > *,
+  & [data-crew-information] > div > div > * { flex: 1 1 18rem; }
+  & [data-crew-information] [data-qualification-group]:has(li:nth-child(4)),
+  & [data-crew-information] [data-qualification-group="certificates"]:has(li:nth-child(3)) {
+    flex: 2 1 36rem;
+  }
   & [data-crew-information] > :is(aside,div), & [data-crew-information] > div > div { display: contents; }
-  & [data-crew-information] :is(span,a).rounded-md, & [data-crew-information] .profile-company-link { background: none; border-radius: 3px; border-color: #393d3b; }
   & [data-crew-information] .profile-company-link { padding: 0; border: none; }
-  & [data-crew-information] > div > div > div:has(.flex-wrap > :nth-child(5)) { grid-column: 1/-1; }
-  & [data-crew-information] .flex-wrap > span { background: transparent; border: none; color: #d7d9d5; padding: 0; font-size: 13px; }
-  & [data-crew-information] .flex-wrap:has(> span) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 8px 20px; }
-  & [data-crew-information] .flex-wrap > span::before { content: "–"; color: var(--frame-lime); margin-inline-end: 7px; }
+  & [data-crew-links] > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0 20px;
+  }
+  & [data-crew-links] svg { color: var(--frame-lime); flex: none; }
+  & [data-crew-links] > div > a {
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--detail-rule);
+    border-radius: 0;
+    font-size: 14px;
+    justify-content: space-between;
+    padding-inline: 0;
+  }
+  & [data-crew-portfolio] {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+    margin-bottom: var(--detail-gap);
+  }
+  & [data-crew-portfolio] > header {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  & [data-crew-portfolio] h2 {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    font: 400 clamp(23px, 2vw, 29px)/1.2 var(--font-impact);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  & [data-crew-portfolio] h2 > span { color: var(--frame-lime); }
+  & [data-crew-portfolio] h2::after { content: ""; margin-inline-start: 16px; flex: 1; height: 1px; background: var(--detail-rule); }
+  & [data-crew-portfolio] small { font-size: 13px; color: var(--detail-muted); }
+  & [data-crew-portfolio] #portfolio > div { border-radius: 3px; }
   & [data-crew-content] > .h-px { margin-block: var(--detail-gap); }
   @media(min-width: 1024px) { --crew-inset: var(--site-gutter-desktop); }
   @media(min-width: 820px) {
@@ -349,7 +394,13 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
     & [data-crew-intro] > .profile-actions { justify-content: flex-end; }
     & [data-crew-intro] > [data-crew-summary] { grid-column: 1/-1; }
     & [data-profile-header="banner"] [data-crew-cover] { grid-column: 1/-1; }
-    & [data-profile-header="banner"]:has([data-crew-summary]) [data-crew-cover] { grid-column: 1; }
+    & [data-profile-header="banner"]:has([data-crew-summary]) [data-crew-cover] {
+      grid-column: 1;
+      align-self: stretch;
+      aspect-ratio: auto;
+      min-height: clamp(230px,22vw,320px);
+      max-height: clamp(320px,34vw,520px);
+    }
     & [data-profile-header="banner"] > [data-crew-summary] { grid-column: 2; grid-template-columns: 1fr; }
     & [data-profile-header="portrait"] { grid-template-columns: clamp(190px,20vw,262px) 1fr; align-content: center; }
     & [data-profile-header="portrait"] [data-crew-portrait] { grid-area: 1 / 1 / span 3; }
@@ -358,14 +409,16 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
     & [data-profile-header="portrait"] > [data-crew-summary] { grid-area: 3 / 2; align-self: start; }
   }
   @media(max-width: 819px) {
+    & [data-crew-place] { display: block; }
+    & [data-crew-place] + [data-crew-place]::before { content: none; }
     & [data-crew-cover], & [data-crew-portrait] { grid-row: 1; }
     & [data-crew-portrait] { width: min(76%,230px); }
-    & [data-crew-facts] { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; border: 0; padding: 0; grid-row: 3; }
+    & [data-crew-facts] { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; grid-row: 3; }
     & [data-crew-intro]:is([data-profile-header="banner"],[data-profile-header="portrait"]) [data-crew-facts] { grid-row: 4; }
-    & [data-crew-facts] > div { background: var(--detail-surface); padding: 12px; border: 1px solid #303332; border-radius: 3px; }
+    & [data-crew-facts] > div { flex: 1 1 calc(50% - 4px); background: var(--detail-surface); padding: 12px; border: 1px solid #303332; border-radius: 3px; }
+    & [data-crew-facts] > div:has([data-crew-place]) { flex-basis: 100%; }
     & [data-crew-facts] dt { display: flex; gap: 7px; align-items: center; }
     & [data-crew-facts] dt svg { position: static; width: 14px; }
-    & [data-crew-facts] > div:only-child, & [data-crew-facts] > div:last-child:nth-child(odd) { grid-column: 1/-1; }
     & [data-crew-heading] { gap: 11px; }
     & [data-crew-heading] h1 { font-size: clamp(25px,6.5vw,33px); }
   }

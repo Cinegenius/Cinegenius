@@ -240,16 +240,15 @@ async function HomePartnersAndLocations({ dataPromise }: { dataPromise: HomeData
   if (!data) return null;
   return <>
     <HomeLocations dataPromise={dataPromise} />
-    {data.companies.length > 0 && <section aria-labelledby="home-companies-title">
+    {data.companies.length > 0 && <HomeCompanyPartners companies={data.companies.map(c => ({
+      id: c.id, href: `/companies/${c.slug ?? c.id}`, name: c.name, logo: c.logo, logoBackground: c.logoBackground, city: c.city,
+      category: taxonomyLabel(COMPANY_CATEGORIES.find(category => category.id === c.category)?.label ?? "", uiText) || undefined,
+    }))}>
       <div className="home-row-heading">
         <h2 id="home-companies-title"><Building2 aria-hidden="true" /><span>{t("companiesTitle")}</span></h2>
         <Link href="/companies" id="home-companies-all" aria-labelledby="home-companies-title home-companies-all" title={t("discoverCompanies")}>{uiText("common.viewAll")} <ArrowRight size={15} aria-hidden="true" /></Link>
       </div>
-      <HomeCompanyPartners companies={data.companies.map(c => ({
-        id: c.id, href: `/companies/${c.slug ?? c.id}`, name: c.name, logo: c.logo, logoBackground: c.logoBackground, city: c.city,
-        category: taxonomyLabel(COMPANY_CATEGORIES.find(category => category.id === c.category)?.label ?? "", uiText) || undefined,
-      }))} />
-    </section>}
+    </HomeCompanyPartners>}
   </>;
 }
 

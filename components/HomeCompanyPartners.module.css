@@ -47,12 +47,12 @@
   .hint, .back { display: none; }
 }
 
-:global(.home-feed) .partners > div {
+:global(.home-feed) .partners > .cards {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 26px clamp(14px, 2vw, 30px);
 }
-:global(.home-feed) .partners > div > a {
+:global(.home-feed) .partners > .cards > a {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
@@ -66,11 +66,11 @@
 :global(.home-feed) .partners a p + p { color: var(--color-text-muted); margin-top: 0; }
 :global(.home-feed) .hint { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 1023px) {
-  :global(.home-feed) .partners > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :global(.home-feed) .partners > .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  :global(.home-feed) .partners > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
-  :global(.home-feed) .partners > div > a { gap: 8px; }
+  :global(.home-feed) .partners > .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  :global(.home-feed) .partners > .cards > a { gap: 8px; }
   :global(.home-feed) .partners a p + p { display: none; }
   :global(.home-feed) .partners h3 { font-size: 14px; }
   :global(.home-feed) .coin { height: 54px; }

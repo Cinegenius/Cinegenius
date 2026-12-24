@@ -397,6 +397,9 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   // when strict-dynamic is present, giving nonce-level protection while keeping
   // unsafe-inline as a fallback for legacy browsers and Clerk's UI scripts.
   const nonce = generateNonce();
+  // App Router navigations keep the initial document policy, e.g. Crew → profile.
+  // Only allow the two player paths, never provider scripts or general pages.
+  const reelFrames = isApi ? "" : " https://www.youtube-nocookie.com/embed/ https://player.vimeo.com/video/";
   const contentSecurityPolicy = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://*.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co https://js.stripe.com https://challenges.cloudflare.com https://*.protect.clerk.com`,
@@ -404,7 +407,7 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     "img-src 'self' data: blob: https://*.supabase.co https://www.google.com https://images.unsplash.com https://plus.unsplash.com https://upload.wikimedia.org https://img.clerk.com https://*.cinegenius.co https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://tiles.openfreemap.org",
     "font-src 'self' data:",
     `connect-src 'self'${process.env.NODE_ENV !== "production" ? " ws://localhost:* wss://localhost:* http://localhost:*" : ""} https://eu.i.posthog.com https://*.supabase.co https://*.clerk.com https://api.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co wss://*.supabase.co https://*.protect.clerk.com:* https://tiles.openfreemap.org`,
-    "frame-src https://js.stripe.com https://hooks.stripe.com https://*.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co https://challenges.cloudflare.com https://*.protect.clerk.com",
+    `frame-src https://js.stripe.com https://hooks.stripe.com https://*.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co https://challenges.cloudflare.com https://*.protect.clerk.com${reelFrames}`,
     "worker-src 'self' blob:",
     "frame-ancestors 'none'",
   ].join("; ");

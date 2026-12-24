@@ -25,6 +25,8 @@ import { uiErrorMessage } from "@/lib/ui-error-message";
 import ConnectButton from "@/components/ConnectButton";
 import { contactId } from "@/lib/contact-connections";
 import ProfileAboutCard from "@/components/ProfileAboutCard";
+import ExternalShowreel, { matchesReel, profileReels } from "@/components/ExternalShowreel";
+import { profileLinkUrl } from "@/lib/profile-links";
 
 type FilmographyEntry = {
   year: number;
@@ -68,16 +70,6 @@ type Creator = {
   travel_ready?: boolean;
   ownerId?: string;
 };
-
-function getEmbedUrl(url: string): string | null {
-  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/);
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
-  const vimeo = url.match(/vimeo\.com\/(\d+)/);
-  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
-  return null;
-}
-
-
 
 type Recommendation = {
   id: string;
@@ -205,7 +197,10 @@ export default function CreatorDetail({
   const alreadyWroteRec = recommendations.some((r) => r.author_id === currentUserId);
 
   const positions = (creator.positions?.length ? creator.positions : [creator.role]);
-  const allVideos = [creator.reel_url, ...(creator.video_links ?? [])].filter(Boolean) as string[];
+  const reels = profileReels(creator);
+  const otherVideos = [...new Set([creator.reel_url, ...(Array.isArray(creator.video_links) ? creator.video_links : [])]
+    .map(profileLinkUrl)
+    .filter((url): url is string => !!url && !matchesReel(url, reels)))];
   const socialLinks = [
     { url: creator.instagram_url, icon: AtSign,        label: uiText("Ui.text_bad57ef7837c8e"),  color: "text-pink-400" },
     { url: creator.tiktok_url,    icon: PlayCircle,    label: uiText("Ui.text_1bb6fcfbf1368a"),     color: "text-text-secondary" },
@@ -333,27 +328,19 @@ export default function CreatorDetail({
             )}
 
             {/* Showreel / Videos */}
-            {allVideos.length > 0 && (
+            {(reels.length > 0 || otherVideos.length > 0) && (
               <section>
                 <SectionTitle icon={Play}>{uiText("profile.sectionVideos")}</SectionTitle>
                 <div className="space-y-4">
-                  {allVideos.map((url, i) => {
-                    const embedUrl = getEmbedUrl(url);
-                    return embedUrl ? (
-                      <div key={i} className="relative aspect-video rounded-2xl overflow-hidden border border-border shadow-lg">
-                        <iframe src={embedUrl} title={uiText("Ui.text_7c5f4551b266c9", { value1: String(i + 1) })}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen className="absolute inset-0 w-full h-full" />
-                      </div>
-                    ) : (
-                      <a key={i} href={url} target="_blank" rel="noopener noreferrer"
-                        className="flex items-center gap-3 p-4 border border-border rounded-xl hover:border-gold transition-colors text-text-secondary hover:text-gold">
-                        <Play size={18} />
-                        <span className="text-sm truncate">{url}</span>
-                        <ExternalLink size={14} className="shrink-0 ml-auto" />
-                      </a>
-                    );
-                  })}
+                  <ExternalShowreel key={creator.id} reels={reels} />
+                  {otherVideos.map(url => (
+                    <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-3 p-4 border border-border rounded-xl hover:border-gold transition-colors text-text-secondary hover:text-gold">
+                      <Play size={18} />
+                      <span className="text-sm truncate">{url}</span>
+                      <ExternalLink size={14} className="shrink-0 ml-auto" />
+                    </a>
+                  ))}
                 </div>
               </section>
             )}

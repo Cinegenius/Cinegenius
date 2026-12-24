@@ -2,7 +2,7 @@
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 
 import Link from "next/link";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { MoveHorizontal } from "lucide-react";
 import CompanyLogo from "@/components/CompanyLogo";
@@ -14,10 +14,12 @@ type Gesture = { id: number; x: number; y: number; lastX: number; time: number; 
 type Motion = { rotor: HTMLElement; angle: number; frame: number; gesture: Gesture | null };
 
 /** Homepage-only interaction. Names and links never rotate with the logo. */
-export default function HomeCompanyPartners({ companies }: { companies: Partner[] }) {
+export default function HomeCompanyPartners({ companies, children }: { companies: Partner[]; children: ReactNode }) {
   const t = useTranslations("homeCompanyLogos");
-  const logoSources = companies.map(company => `${company.id}:${company.logo ?? ""}`).join("|");
-  const root = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
+  const visible = companies.filter(company => company.logo?.trim() && !failed.has(company.logo)).slice(0, 6);
+  const logoSources = visible.map(company => `${company.id}:${company.logo ?? ""}`).join("|");
+  const root = useRef<HTMLElement>(null);
   const motions = useRef(new Map<HTMLElement, Motion>());
   const reduced = useRef(true);
   const dragClick = useRef<{ link: Element | null; until: number } | null>(null);
@@ -148,13 +150,15 @@ export default function HomeCompanyPartners({ companies }: { companies: Partner[
     animate(coin, motion, plan.target, plan.duration);
   }
 
-  return <div ref={root} className={styles.partners} onPointerDownCapture={() => { dragClick.current = null; }}>
-    {companies.some(company => company.logo) && <p className={`${styles.hint} mb-4 flex items-center justify-end gap-1.5 text-xs text-text-muted`}>
+  if (!visible.length) return null;
+  return <section aria-labelledby="home-companies-title" ref={root} className={styles.partners} onPointerDownCapture={() => { dragClick.current = null; }}>
+    {children}
+    <p className={`${styles.hint} mb-4 flex items-center justify-end gap-1.5 text-xs text-text-muted`}>
       <MoveHorizontal size={14} aria-hidden="true" />
       <span className={styles.touchHint}>{t("touchHint")}</span><span className={styles.dragHint}>{t("dragHint")}</span>
-    </p>}
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-      {companies.map(company => <Link key={company.id} href={company.href} draggable={false}
+    </p>
+    <div className={`${styles.cards} grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4`}>
+      {visible.map(company => <Link key={company.id} href={company.href} draggable={false}
         className="group flex min-w-0 flex-col items-center text-center gap-2"
         onDragStart={event => event.preventDefault()}
         onClickCapture={event => {
@@ -165,7 +169,8 @@ export default function HomeCompanyPartners({ companies }: { companies: Partner[
         <div className={styles.coin} data-logo-coin={company.logo ? "" : undefined}
           onErrorCapture={event => {
             const coin = event.currentTarget;
-            coin.dataset.logoFailed = "true";
+            const src = company.logo;
+            if (src) setFailed(previous => previous.has(src) ? previous : new Set(previous).add(src));
             const motion = motions.current.get(coin);
             if (motion) reset(coin, motion);
           }}
@@ -196,5 +201,5 @@ export default function HomeCompanyPartners({ companies }: { companies: Partner[
         </div>
       </Link>)}
     </div>
-  </div>;
+  </section>;
 }
