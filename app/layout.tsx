@@ -118,10 +118,10 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon", type: "image/png", sizes: "64x64" },
+      { url: "/icon.png", type: "image/png", sizes: "64x64" },
     ],
     shortcut: "/icon.svg",
-    apple: "/icon",
+    apple: "/apple-touch-icon.png",
   },
   robots: {
     index: true,
