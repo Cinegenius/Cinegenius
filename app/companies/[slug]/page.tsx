@@ -66,7 +66,7 @@ async function publicCatalogPreview(companyId: string) {
 async function getCompanyPublicData(companyId: string, ownerUserId: string, viewerId: string | null = null) {
     const [listingsRes, rawMembersRes, servicesRes] = await Promise.all([
       db.from("privacy_visible_listings")
-        .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, title, type, category, price, city, image_url, created_at, price_currency:metadata->>price_currency, price_negotiable:metadata->price_negotiable, price_on_request:metadata->price_on_request, rental_type:metadata->>rental_type, marketplace:metadata->marketplace")
+        .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, title, type, category, price, city, image_url, created_at, focal_point:metadata->focal_point, price_currency:metadata->>price_currency, price_negotiable:metadata->price_negotiable, price_on_request:metadata->price_on_request, rental_type:metadata->>rental_type, marketplace:metadata->marketplace")
         .eq("company_id", companyId)
         .eq("published", true)
         .order("created_at", { ascending: false }),

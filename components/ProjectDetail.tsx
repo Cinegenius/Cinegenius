@@ -537,8 +537,8 @@ export default function ProjectDetail({
   );
 
   return (
-    <div className="pt-16 min-h-screen bg-bg-primary mobile-bottom-nav-clear">
-      <div className="site-container py-8 sm:py-10">
+    <div data-frame-item="project" className="pt-16 min-h-screen bg-bg-primary mobile-bottom-nav-clear">
+      <div data-item-shell className="site-container py-8 sm:py-10">
 
         <ContextBackLink href="/projects" className="inline-flex min-h-11 items-center gap-1.5 text-xs text-text-muted hover:text-gold transition-colors mb-6">{uiText.rich("Ui.text_6537e36e485dda", { part1: () => (<ArrowLeft size={13} />) })}</ContextBackLink>
 
@@ -551,8 +551,8 @@ export default function ProjectDetail({
         {draftError && <p role="alert" className="mb-5 text-sm text-red-400">{draftError}</p>}
 
         {/* ════════ HEADER ════════ */}
-        <div className="flex gap-8 mb-10 flex-col sm:flex-row">
-          {project.poster_url && <div className="flex w-full shrink-0 items-start gap-3 sm:block sm:w-40">
+        <div data-project-heading className="flex gap-8 mb-10 flex-col sm:flex-row">
+          {project.poster_url && <div data-project-poster className="flex w-full shrink-0 items-start gap-3 sm:block sm:w-40">
             <MediaImage src={project.poster_url} alt={project.title} width={160} height={240} className="h-auto w-24 shrink-0 rounded-xl border border-border sm:w-full" />
             {project.image_credit && <p dir="auto" className="min-w-0 flex-1 break-words text-xs text-text-muted sm:mt-2">{project.image_credit}</p>}
           </div>}
@@ -568,7 +568,7 @@ export default function ProjectDetail({
                 }
                 <ProjectSeriesHeading project={initialProject} series={series} />
                 <div className="flex items-center gap-2.5 flex-wrap mb-4">
-                  {project.type && <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${typeColor}`}>{projectTypeLabel(project.type, uiText)}</span>}
+                  {project.type && <span data-project-kind className={`px-3 py-1 text-xs font-semibold rounded-full border ${typeColor}`}>{projectTypeLabel(project.type, uiText)}</span>}
                   {project.year && <span className="flex items-center gap-1.5 text-sm text-text-muted"><Calendar size={14} />{project.year}</span>}
                   <ProjectPhaseBadge project={{ phase: readProjectPhase(project.status) }} />
                   {wonCount > 0 && (
@@ -703,7 +703,7 @@ export default function ProjectDetail({
         )}
 
         {/* ════════ TABS ════════ */}
-        <div className="border-b border-border mb-8">
+        <div data-project-tabs className="border-b border-border mb-8">
           <div className="flex gap-0 overflow-x-auto">
             {([
               { id: "stab",         label: uiText("Ui.text_df571f1e3813ee"),  icon: Users,    count: credits.length },
@@ -742,7 +742,7 @@ export default function ProjectDetail({
                 <p className="text-sm">{optionalMedia("noPhotos")}</p>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              <div data-project-photos className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {project.images.map((url, i) => (
                   <div key={url} className="relative group aspect-video rounded-xl overflow-hidden border border-border">
                     <button type="button" onClick={() => setLightboxIndex(i)} className="h-full w-full min-h-11" aria-label={uiText("Ui.text_31b5322f7aaa57", { value1: String(i + 1) })}><MediaImage width={320} height={180} src={url} alt={uiText("Ui.text_31b5322f7aaa57", { value1: String(i + 1) })} className="w-full h-full object-cover" /></button>

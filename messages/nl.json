@@ -118,6 +118,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Mijn apps",
+    "schoolsShort": "Scholen",
     "schools": "Scholen en academies",
     "mySchool": "Schoolprofiel beheren",
     "forShoot": "Voor je productie",
@@ -364,6 +365,12 @@
     "badgeHero": "Film · Foto · Content · Reclame",
     "heroTitle1": "Locaties, crew en",
     "heroTitle2": "apparatuur vinden.",
+    "shootTitle": "Voor je opnames",
+    "shootSearch": "Beroep, bedrijf of apparatuur",
+    "framesIntro": "Ontdek het werk van de community en de mensen erachter.",
+    "framesMore": "Meer werk",
+    "framesProfile": "Profiel bekijken",
+    "framesPlay": "Video afspelen",
     "homepageDescription": "Vind locaties, crew, talent en apparatuur voor film, fotografie en content.",
     "heroSearchAction": "Zoeken voor mijn project",
     "heroPresentAction": "Gratis beginnen",
@@ -15804,6 +15811,12 @@
     "allCountries": "Alle landen",
     "empty": "Er zijn nog geen goedgekeurde scholen voor deze selectie.",
     "all": "Alles bekijken",
+    "groups": {
+      "university": "Hogescholen en universiteiten",
+      "academy": "Academies",
+      "vocational": "Beroepsscholen",
+      "training": "Aanbieders van bijscholing"
+    },
     "kinds": {
       "university": "Hogeschool / universiteit",
       "academy": "Academie / gespecialiseerde school",
@@ -16838,6 +16851,12 @@
     "collapse": "Vergrote weergave sluiten",
     "entries": "{count} vermeldingen",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Faciliteiten",
+    "lighting": "Licht en techniek",
+    "delivery": "Leveringen en lossen",
+    "terms": "Opnametijden en voorwaarden"
   },
   "LocationPhotos": {
     "choiceHelp": "Je kiest voor elke locatie, ook woningen en appartementen: de hoofdfoto is openbaar. Andere foto’s kunnen openbaar zijn of toestemming vereisen. Beschermde foto’s verschijnen als vervaagde voorbeelden.",

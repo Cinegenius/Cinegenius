@@ -14,7 +14,7 @@ export default async function CommunityPage() {
   const [{ userId }, t] = await Promise.all([auth(), getTranslations("home")]);
 
   return (
-    <main className="min-h-[70vh]">
+    <main data-web-page="board" className="min-h-[70vh]">
       <header className="relative isolate overflow-hidden border-b border-border px-4 pb-6 pt-24 sm:px-6 sm:pb-10 sm:pt-28">
         <SiteBackdrop />
         <div className="relative z-10 mx-auto max-w-5xl">

@@ -280,9 +280,10 @@ export default async function CreatorsPage({
   ];
 
   return (
-    <DirectoryPage area="crew">
+    <DirectoryPage area="crew" publicIndex>
       <PageHeader
         withBackdrop={false}
+        directoryTitle={uiText("nav.crew")}
         badge={uiText("nav.crew")}
         title={t("heroTitle")}
         titleHighlight={t("heroTitleHighlight")}

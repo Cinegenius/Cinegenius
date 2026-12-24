@@ -17,7 +17,7 @@ export default async function AgbPage() {
 
   const t = await getTranslations("LegalAuditOriginal");
   return (
-    <div className="pt-16 min-h-screen min-w-0 bg-bg-primary [overflow-wrap:anywhere]">
+    <div data-web-page="legal" className="pt-16 min-h-screen min-w-0 bg-bg-primary [overflow-wrap:anywhere]">
       <div className="max-w-2xl mx-auto px-4 py-16">
 
         <div className="mb-10">

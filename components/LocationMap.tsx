@@ -9,7 +9,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
-import { MapPin, X } from "lucide-react";
+import { MapPin, RotateCcw, X } from "lucide-react";
 import ListingImage from "@/components/ListingImage";
 import BrowseResultCount from "@/components/BrowseResultCount";
 import { listingPriceLabel } from "@/lib/listing-price";
@@ -17,7 +17,8 @@ import { placeDisplay } from "@/lib/places/core";
 import { locationCategoryLabel } from "@/lib/location-category-labels";
 import { readPublicLocationArea } from "@/lib/location-privacy";
 import { hasCoordinates, inMapBounds, type MapBounds } from "@/lib/location-map";
-import { mapLabelExpression } from "@/lib/map-style";
+import { isFramesMap, mapLabelExpression } from "@/lib/map-style";
+import { homeMapLabel } from "@/lib/home-map-label";
 import { mapMarkerStyle } from "@/lib/smart-search-map";
 import type { Map as VectorMap } from "maplibre-gl";
 import type * as Leaflet from "leaflet";
@@ -34,7 +35,9 @@ type Location = {
   count?: number;
   titleContent?: ReactNode;
 };
+export type HomeMapSelection = { lat: number; lng: number; label: string };
 type Props = {
+  onHomePoint?: (point: HomeMapSelection | null) => void;
   presentation?: "directory" | "home";
   /** Embedded homepage maps leave one-finger/wheel scrolling to the page. */
   pageScroll?: boolean;
@@ -65,7 +68,7 @@ function viewportReady(active: boolean | undefined, container: HTMLDivElement | 
   return active === undefined || !!active && !!container && container.clientWidth > 0 && container.clientHeight > 0;
 }
 
-export default function LocationMap({ presentation = "directory", pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview, renderCompanyPanel }: Props) {
+export default function LocationMap({ presentation = "directory", onHomePoint, pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview, renderCompanyPanel }: Props) {
   const managesViewport = viewportActive !== undefined;
   const clusterLabel = labels?.cluster;
   const t = useTranslations("locationMap");
@@ -245,6 +248,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
     async function initializeMarkers() {
       const L = (await import("leaflet")).default;
       if (cancelled || mapRef.current !== map) return;
+      const framesHome = presentation === "home" && isFramesMap() && !!onHomePoint;
       group = L.layerGroup().addTo(map!);
       let renderedViewport = "";
       const render = () => {
@@ -274,7 +278,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
           const company = !clustered && location.companyMarker;
           const showChoices = clustered && members.some(row => row.companyMarker)
             && members.every(row => row.lat === location.lat && row.lng === location.lng);
-          const markerStyle = mapMarkerStyle(members.map(member => member.markerColor), clustered);
+          const markerStyle = framesHome ? "" : mapMarkerStyle(members.map(member => member.markerColor), clustered);
           const marker = L.marker([
             presentation === "home" ? location.lat : members.reduce((sum, member) => sum + member.lat, 0) / members.length,
             presentation === "home" ? location.lng : members.reduce((sum, member) => sum + member.lng, 0) / members.length,
@@ -303,7 +307,17 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
           if (selectionControlled) marker.getElement()?.classList.toggle("location-map-marker--active", members.some(member => member.id === controlledActive.current));
           marker.on("click", () => {
             if (presentation === "home") {
-              // Homepage overview is anonymous. No identity, preview or navigation on click.
+              // A mixed cluster drills down. A single public point can show its
+              // anonymous area totals, never an identity, profile or offer.
+              if (framesHome) {
+                if (members.every(member => member.lat === location.lat && member.lng === location.lng)) {
+                  const { lat, lng } = location;
+                  const label = homeMapLabel(vectorMap.current, lat, lng, initialLocale.current);
+                  onHomePoint({ lat, lng, label });
+                  return;
+                }
+                onHomePoint(null);
+              }
               if (map!.getZoom() < 18) map!.fitBounds(L.latLngBounds(members.map(member => [member.lat, member.lng])), { padding: [50, 50], maxZoom: Math.min(18, map!.getZoom() + 3) });
               return;
             }
@@ -330,7 +344,7 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
     let cleanupRender = () => {};
     void initializeMarkers();
     return () => { cancelled = true; cleanupRender(); group?.remove(); };
-  }, [map, locations, t, readOnly, automaticBounds, clusterLabel, presentation, selectionControlled, mapUi]);
+  }, [map, locations, t, readOnly, automaticBounds, clusterLabel, presentation, selectionControlled, mapUi, onHomePoint]);
 
   useEffect(() => {
     if (!map || mapRef.current !== map) return;
@@ -357,11 +371,19 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
       void import("leaflet").then(({ default: L }) => {
         if (mapRef.current === map && !userLocation && viewportReady(viewportActivity.current, containerRef.current)) {
           fittedMap.current = map; pendingResetFit.current = false;
-          map.fitBounds(L.latLngBounds(coords), { padding: [48, 48], maxZoom: 13, animate: false }); setMoved(false);
+          // The inline web overview opens on Europe when it has public points
+          // there. The reset control always fits *all* approved points worldwide.
+          if (presentation === "home" && onHomePoint && coords.some(([lat, lng]) =>
+            lat >= 44 && lat <= 56 && lng >= -5 && lng <= 22)) {
+            map.setView([50, 9], map.getSize().x >= 760 ? 5 : 4, { animate: false });
+          } else {
+            map.fitBounds(L.latLngBounds(coords), { padding: [48, 48], maxZoom: 13, animate: false });
+          }
+          setMoved(false);
         }
       });
     }
-  }, [map, locations, userLocation, appliedBounds, preserveViewport, viewportActive]);
+  }, [map, locations, userLocation, appliedBounds, preserveViewport, viewportActive, presentation, onHomePoint]);
 
   useEffect(() => {
     if (!map || !userLocation) return;
@@ -379,8 +401,12 @@ export default function LocationMap({ presentation = "directory", pageScroll = f
   }, [map, userLocation, radiusKm, t, appliedBounds]);
 
   return (
-    <div className="location-map relative isolate h-full min-h-0 w-full overflow-hidden rounded-xl border border-border bg-bg-secondary" aria-label={labels?.label ?? t("label")}>
+    <div className={`location-map relative isolate h-full min-h-0 w-full overflow-hidden rounded-xl border border-border bg-bg-secondary ${styles.surface}`} aria-label={labels?.label ?? t("label")}>
       <div ref={containerRef} className="h-full w-full" />
+      {presentation === "home" && onHomePoint && map && hasMapPoints && <button type="button" className={styles.resetHome} aria-label={t("resetArea")} onClick={() => {
+        onHomePoint(null);
+        map.fitBounds(locations.filter(hasCoordinates).map(location => [location.lat, location.lng] as [number, number]), { padding: [48, 48], maxZoom: 13, animate: false });
+      }}><RotateCcw size={17} aria-hidden="true" /></button>}
       {presentation !== "home" && <div className="location-map-count pointer-events-none absolute left-3 top-3 z-[500] text-xs font-medium">
         <BrowseResultCount count={countPending || (!basemapReady && !failed) ? null : visibleCount ?? locations.length}
           label={countPending ? labels?.results ?? mapUi("loading") : !basemapReady && !failed ? mapUi("loading") : labels?.results ?? locationsText("results", { count: visibleCount ?? locations.length })} />

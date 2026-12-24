@@ -10,5 +10,5 @@ export default async function AppsPage({searchParams}:{searchParams:Promise<Reco
  const [p,t]=await Promise.all([searchParams,getTranslations('Apps')]);
  // Start worldwide; only the visitor's explicit filters restrict discovery.
  const filters=appFilters(p),data=await browseAppDirectory(filters).catch(()=>null);
- return <DirectoryPage area="apps"><PageHeader badge={t('badge')} title={t('title')} description={t('subtitle')} withBackdrop={false} cta={{href:'/apps/manage',label:t('present')}}/><main className="site-container pb-10"><AppBrowse key={JSON.stringify(filters)} filters={filters} rows={data?.rows??[]} total={data?.total??0} failed={!data} sections={data?.sections??null}/></main></DirectoryPage>;
+ return <DirectoryPage area="apps" publicIndex><PageHeader directoryTitle={t('title')} badge={t('badge')} title={t('title')} description={t('subtitle')} withBackdrop={false} cta={{href:'/apps/manage',label:t('present')}}/><main className="site-container pb-10"><AppBrowse key={JSON.stringify(filters)} filters={filters} rows={data?.rows??[]} total={data?.total??0} failed={!data} sections={data?.sections??null}/></main></DirectoryPage>;
 }

@@ -77,7 +77,8 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
   const [sort, setSort] = useViewState<ProjectSort>("projects.sort", "year_desc");
   const [country, setCountry] = useViewState("projects.country", "");
   const geography = useBrowseGeography(sort === "year_desc" && !country);
-  const [view, setView] = useViewState<"list" | "grid">("projects.view", "list");
+  const [savedView, setView] = useViewState<"list" | "grid" | null>("projects.view", null);
+  const view = savedView ?? (nativeAppearance ? "list" : "grid");
   const [resultWindow, setResultWindow] = useViewState<ProjectResultWindow | null>("projects.resultWindow", null);
   const waitingForPlace = paged && geography.enabled && geography.eligible && !geography.ready;
   // A saved ordering preference is presentation only. Recheck it in parallel on

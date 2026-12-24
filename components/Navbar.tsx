@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth, useUser, useClerk } from "@clerk/nextjs";
 import {
-  Menu, Search, Loader2, User,
+  ArrowUpRight, Menu, Search, Loader2, User,
   LogOut, MessageSquare, Bell,
 } from "lucide-react";
 import HeaderNavigation from "@/components/HeaderNavigation";
@@ -331,14 +331,14 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-bg-elevated hover:text-gold transition-colors"
                 aria-label={uiText("Ui.text_9f6d74e0a12b67")}
                 title={uiText("Ui.text_9f6d74e0a12b67")}
-              ><Search size={18} aria-hidden="true" /></button>
+              ><Search size={18} aria-hidden="true" /><span aria-hidden="true" className="site-header-search-label">{uiText("Ui.text_a4f2922e2d958e")}</span></button>
               {hasSignedInSession && <Link href="/messages" prefetch={authRoute || signingOut ? false : null} aria-label={messageLabel} title={messageLabel} aria-current={activeId === "messages" ? "page" : undefined} className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-bg-elevated hover:text-gold ${activeId === "messages" ? "text-gold" : "text-text-muted"}`}>
                 <MessageSquare size={19} aria-hidden="true" />
                 {inboxFailed && <span aria-hidden="true" className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-gold" />}
                 {unreadMessages > 0 && <span aria-hidden="true" className="absolute right-0.5 top-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-crimson px-1 text-[9px] font-bold text-white">{unreadMessages > 9 ? "9+" : unreadMessages}</span>}
               </Link>}
               {noticeAction}
-              <LanguageSwitcher />
+              <LanguageSwitcher header />
               {!hasSignedInSession && (
                 <>
                   <Link
@@ -353,7 +353,7 @@ export default function Navbar({ initialIsSignedIn = false, initialAdminUserId =
                     prefetch
                     className="inline-flex min-h-11 items-center whitespace-nowrap px-3 py-2 text-xs font-semibold bg-gold text-bg-primary rounded-md hover:bg-gold-light transition-colors"
                   >
-                    {t("signUp")}
+                    {t("signUp")}<ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 </>
               )}

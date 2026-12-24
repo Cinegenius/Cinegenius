@@ -43,8 +43,8 @@ export default async function VehiclesPage() {
   } catch {
     serverError = true;
   }
-  return <div className="min-h-screen bg-bg-primary">
-    <PageHeader badge={t("props.heroBadge")} title={t("props.heroTitle")} titleHighlight={t("props.heroTitleHighlight")}
+  return <div data-frame-directory="marketplace" className="min-h-screen bg-bg-primary">
+    <PageHeader directoryTitle={t("footer.links_vehicles")} badge={t("props.heroBadge")} title={t("props.heroTitle")} titleHighlight={t("props.heroTitleHighlight")}
       description={t("props.heroDesc")}
       cta={{ label: t("props.heroCta"), href: "/inserat?group=marktplatz" }} />
     <PropsContent facetRows={facetRows} serverListings={rows} serverError={serverError} initialDepartment="fahrzeuge" />

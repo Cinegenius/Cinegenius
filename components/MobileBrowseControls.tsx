@@ -70,6 +70,14 @@ export default function MobileBrowseControls({
   const filmjournal = useNativeFilmjournal() && !!nativeFilterArea && ["crew", "locations", "marketplace", "companies", "projects"].includes(nativeFilterArea);
 
   const [open, setOpen] = useState(false);
+  const [placeOpen, setPlaceOpen] = useState(false);
+  const webDirectory = !nativeAppearance && !!nativeFilterArea;
+  const directCategories = webDirectory && !!primaryFilters;
+  // Both the quick links and the full picker use the directory's original options and change handler.
+  const categoryOptions = nativeFilterArea === "crew" && nativeCategory ? nativeCategory.options : categories;
+  const quickCategories = webDirectory ? categoryOptions.filter(option => option.value).slice(0, 5) : [];
+  const selectedCategory = webDirectory && categoryValue && categories.find(option => option.value === categoryValue);
+  if (selectedCategory && !quickCategories.some(option => option.value === selectedCategory.value)) quickCategories.splice(0, 1, selectedCategory);
   const [placeResetEpoch,setPlaceResetEpoch]=useState(0);
   const resetFilters = () => { setPlaceResetEpoch(epoch => epoch + 1); onReset(); };
   const [nativePanel, setNativePanel] = useState<"place" | "category" | "more" | null>(null);
@@ -147,20 +155,24 @@ export default function MobileBrowseControls({
   return (
     <section data-filmjournal-controls={filmjournal || undefined} className={`mobile-browse-controls${primaryFilters && !nativeAppearance ? " mobile-browse-controls--primary" : ""}`} aria-label={uiText("Ui.text_18e437adcea246")}>
       <div className="site-container mobile-browse-controls__inner">
-        {!nativeAppearance && primaryFilters && <div className="mobile-browse-primary">
-          <Fragment key={placeResetEpoch}>{primaryFilters(<MobileFilterField label={categoryLabel}>
-            <MobileFilterSelect label={categoryLabel} value={categoryValue} onChange={onCategoryChange} options={categories} placeholder={allCategoryLabel} />
-          </MobileFilterField>)}</Fragment>
-        </div>}
-
         {!filmjournal && searchField}
 
 
         {!nativeAppearance && <div className="mobile-browse-controls__row">
+          {webDirectory && primaryFilters && <button type="button" className="directory-place-toggle" aria-expanded={placeOpen}
+            aria-label={[uiText("BrowseFilters.place"), nativePlaceLabel].filter(Boolean).join(": ")} onClick={() => setPlaceOpen(value => !value)}>
+            <MapPin size={17} aria-hidden="true" /><span>{nativePlaceLabel || uiText("BrowseFilters.place")}</span><ChevronDown size={14} aria-hidden="true" />
+          </button>}
           <button type="button" className="mobile-browse-action" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open}>{primaryFilters ? <><SlidersHorizontal size={16} aria-hidden="true" /><span>{uiText("creators.moreFilters")}</span>{filterCount > 0 && <span className="mobile-browse-count">{filterCount}</span>}</> : uiText.rich("Ui.text_91811d44ec1fe7", { part1: () => (<SlidersHorizontal size={16} />), part2: chunks => (<span>{chunks}</span>), value3: () => (filterCount > 0 && <span className="mobile-browse-count">{filterCount}</span>) })}</button>
           <BrowseSelect label={uiText("creators.sort")} value={sortValue} options={sortOptions} onChange={onSortChange}
             icon={<ArrowUpDown size={15} />} className="flex-1" triggerClassName="mobile-browse-sort w-full text-left" />
           {preference}
+        </div>}
+
+        {!nativeAppearance && primaryFilters && <div className="mobile-browse-primary" hidden={webDirectory && !placeOpen}>
+          <Fragment key={placeResetEpoch}>{primaryFilters(<MobileFilterField label={categoryLabel}>
+            <MobileFilterSelect label={categoryLabel} value={categoryValue} onChange={onCategoryChange} options={categories} placeholder={allCategoryLabel} />
+          </MobileFilterField>)}</Fragment>
         </div>}
 
         {!nativeAppearance && !primaryFilters && categoryPlacement === "toolbar" && <label className="mobile-browse-category">
@@ -169,6 +181,20 @@ export default function MobileBrowseControls({
         </label>}
 
         <div className="mobile-browse-summary">
+          {directCategories && categories.length > 0 && <label className="directory-category-picker" data-active={!!categoryValue}>
+            <span aria-hidden="true">{selectedCategory ? selectedCategory.label : nativeTitle}</span>
+            <ChevronDown size={15} aria-hidden="true" />
+            <select aria-label={categoryLabel} value={categoryValue} onChange={event => onCategoryChange(event.currentTarget.value)}>
+              <option value="">{allCategoryLabel}</option>
+              {categories.filter(option => option.value).map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+            </select>
+          </label>}
+          {webDirectory && quickCategories.length > 0 && <div className="directory-quick-categories" role="group" aria-label={categoryLabel}>
+            {[{ value: "", label: uiText("common.all") }, ...quickCategories].map(option => (
+              <button key={option.value} type="button" title={option.label} aria-pressed={categoryValue === option.value}
+                onClick={() => onCategoryChange(option.value)}>{option.label}</button>
+            ))}
+          </div>}
           {nativeAppearance ? <NativeBrowseToolbar search={filmjournal ? searchField : undefined} count={resultCount} countLabel={resultSummary} viewControls={nativeViewControls ?? viewControls}
             keepTwoFilters={!!nativeFilterArea}
             filters={nativeFilterArea ? [
@@ -180,9 +206,9 @@ export default function MobileBrowseControls({
             ]}
             moreAction={<button ref={filterTrigger} type="button" onClick={() => nativeFilterArea ? setNativePanel("more") : setOpen(true)} aria-label={uiText("locations.filterBtn")} aria-haspopup="dialog" aria-expanded={nativePanel === "more" || open}><SlidersHorizontal size={17} aria-hidden="true" />{filmjournal && <span>{uiText("locations.filterBtn")}</span>}{filterCount > 0 && <span className="native-browse-filter-dot" aria-hidden="true" />}</button>} />
             : viewControls ? <div className="mobile-browse-summary-row">{resultActions ? <div className="mobile-browse-summary-with-actions"><BrowseResultCount count={resultCount} label={resultSummary} /><div className="mobile-browse-result-actions">{resultActions}</div></div> : <BrowseResultCount count={resultCount} label={resultSummary} />}{viewControls}</div> : <BrowseResultCount count={resultCount} label={resultSummary} />}
-          {chips.length > 0 && (
+          {(chips.length > 0 || (directCategories && (categoryValue || query.trim() || filterCount > 0))) && (
             <div className="mobile-browse-chips" aria-label={uiText("Ui.text_75e581194056a5")}>
-              <button type="button" className="min-h-11 px-2 text-xs underline" onClick={resetFilters}>{resetLabel}</button>
+              <button type="button" data-directory-reset={directCategories || undefined} className="min-h-11 px-2 text-xs underline" onClick={resetFilters}>{resetLabel}</button>
               {chips.slice(0, 3).map((chip) => (
                 <span key={chip.id} className="mobile-browse-chip">
                   <span className="truncate">{chip.label}</span>
@@ -244,6 +270,10 @@ export default function MobileBrowseControls({
               <button data-filter-close type="button" aria-label={uiText("ProfilePhotoCrop.close")} onClick={() => setOpen(false)}><X size={20} /></button>
             </header>
             <div className="mobile-filter-panel__content">
+              {webDirectory && <div className="directory-mobile-sort hidden">
+                {sortOptions.length > 1 && <MobileFilterField label={uiText("creators.sort")}><MobileFilterSelect label={uiText("creators.sort")} value={sortValue} options={sortOptions} onChange={onSortChange} placeholder={uiText("creators.sort")} /></MobileFilterField>}
+                {preference}
+              </div>}
               {nativeAppearance && <>
                 {sortOptions.length > 1 && <MobileFilterField label={uiText("creators.sort")}><MobileFilterSelect label={uiText("creators.sort")} value={sortValue} options={sortOptions} onChange={onSortChange} placeholder={uiText("creators.sort")} /></MobileFilterField>}
                 {preference}

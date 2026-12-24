@@ -39,7 +39,25 @@
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: rgb(255 255 255 / 6%); }
 }
-.button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border-light);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.arrow:first-of-type { margin-inline-end: 4px; }
+.arrow:last-of-type { margin-inline-start: 4px; }
+.arrow:dir(rtl) svg { transform: scaleX(-1); }
+.arrow:hover { border-color: var(--frame-lime); color: var(--frame-lime); }
+.controls[data-scrubbing="true"] .arrow { cursor: grabbing; }
+.button:focus-visible, .arrow:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
 @media (min-width: 640px) {
   .crew { --rail-card-width: 180px; }

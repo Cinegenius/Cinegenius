@@ -9,6 +9,7 @@ import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
 import { useNativeBrowseRadius } from "@/lib/use-native-browse-radius";
 import { canonicalCompanyServiceIds } from "@/lib/company-service-filter";
 import { companyDirectoryMatchesCategory, companyDirectorySections, companyDirectoryServiceIds } from "@/lib/company-directory-sections";
+import { CompanyCategoryIcon } from "@/components/companies/CompanyCategoryIcon";
 import DirectoryCategorySections from "@/components/DirectoryCategorySections";
 import BrowseGeography from "@/components/BrowseGeography";
 import { prioritizeGeographically } from "@/lib/browse-geography";
@@ -248,7 +249,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
                   </>
                 )}
               </div>
-            ) : overview ? <DirectoryCategorySections compactCompanies companyStateKey={filterKey} sections={sections} label={categoryLabel}
+            ) : overview ? <DirectoryCategorySections compactCompanies companyStateKey={filterKey} renderIcon={nativeAppearance ? undefined : id => <CompanyCategoryIcon id={id} />} sections={sections} label={categoryLabel}
               onSelect={id => {setSelectedCategory(id); resetPage(); resultsRef.current?.scrollIntoView({block:"start"});}}
               renderCard={company => <CompanyCard key={company.id} company={company} serviceLabels={companyDirectoryServiceIds(company).map(categoryLabel)} />} /> : viewMode === "grid" ? (
               <div className="directory-cards company-directory-grid">

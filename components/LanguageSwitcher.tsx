@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useTransition, useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ContentTranslationChoice } from "@/components/ContentTranslation";
-import { Check } from "lucide-react";
+import { Check, Globe2 } from "lucide-react";
 import { LANGUAGE_OPTIONS } from "@/lib/i18n/locales";
 
 const LANGUAGES = LANGUAGE_OPTIONS;
@@ -13,7 +13,7 @@ function persistLocaleCookie(code: string) {
   document.cookie = `cg_locale=${code}; path=/; max-age=31536000; samesite=lax`;
 }
 
-export default function LanguageSwitcher({ inline = false }: { inline?: boolean }) {
+export default function LanguageSwitcher({ inline = false, header = false }: { inline?: boolean; header?: boolean }) {
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -59,13 +59,15 @@ export default function LanguageSwitcher({ inline = false }: { inline?: boolean 
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={`flex min-h-11 shrink-0 items-center rounded-md text-text-muted hover:text-gold hover:bg-bg-elevated transition-colors ${inline ? "w-full gap-3 px-2 text-sm" : "w-11 justify-center text-lg"}`}
-        aria-label={t("choose")}
+        aria-label={header ? `${t("choose")} · ${currentLang?.label ?? current}` : t("choose")}
         aria-expanded={open}
         aria-controls={panelId}
         aria-busy={pending}
         disabled={pending}
       >
-        <span aria-hidden="true">{currentLang?.flag}</span>{inline && <span className="min-w-0 break-words text-start">{t("choose")} · {currentLang?.label}</span>}
+        {header ? <span aria-hidden="true" className="site-header-language"><Globe2 size={16}/>{current.toUpperCase()}</span>
+          : <span aria-hidden="true">{currentLang?.flag}</span>}
+        {inline && <span className="min-w-0 break-words text-start">{t("choose")} · {currentLang?.label}</span>}
       </button>
 
       {open && (

@@ -41,12 +41,31 @@ import { browsePlaceOptions as placeOptions, UNASSIGNED_COUNTRY } from "@/lib/pl
 import { useNearbyLocation } from "@/lib/use-nearby-location";
 import { useViewState } from "@/lib/use-view-state";
 import { useViewUrl } from "@/lib/use-view-url";
-import { ArrowRight,ChevronDown,MapPin,Navigation,Plus,Share2 } from "lucide-react";
+import {
+  Aperture, ArrowRight, Building2, Castle, ChevronDown, Cross, Drama, Dumbbell,
+  Factory, Fence, GraduationCap, Hotel, House, Landmark, Leaf, MapPin, Mountain,
+  Navigation, Plus, Share2, Sparkles, Store, Sun, Tractor, TrainFront, Trees,
+  Umbrella, Utensils, Warehouse, type LucideIcon,
+} from "lucide-react";
 import { useLocale,useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect,useMemo,useRef,useState } from "react";
+
+const locationIcons = new Map<string, LucideIcon>([
+  ["Studio", Aperture], ["Wohnen", House], ["Villa", Castle], ["Gastronomie", Utensils],
+  ["Industrie", Factory], ["Natur", Leaf], ["Büro", Building2], ["Speziallocation", Sparkles],
+  ["Hotel", Hotel], ["Historisch", Landmark], ["Kultur", Drama], ["Bildung", GraduationCap],
+  ["Medizin", Cross], ["Sport", Dumbbell], ["Handel", Store], ["Verkehr", TrainFront],
+  ["Landwirtschaft", Tractor], ["Strand", Umbrella], ["Wald", Trees], ["Gebirge", Mountain],
+  ["Wüste", Sun], ["Dachterrasse", Fence], ["Leerstand", Warehouse],
+]);
+
+function renderLocationIcon(id: string) {
+  const Icon = locationIcons.get(id) ?? MapPin;
+  return <Icon size={20} strokeWidth={1.8} aria-hidden="true" />;
+}
 
 export type LocationCard = {
   id: string; title: string; type: string; city: string; price: number;
@@ -207,9 +226,10 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   );
 
   return (
-    <DirectoryPage area="locations">
+    <DirectoryPage area="locations" publicIndex>
       <PageHeader
         withBackdrop={false}
+        directoryTitle={uiText("nav.locations")}
         badge={t("landingBadge")}
         title={t("heroTitle")}
         titleHighlight={t("heroTitleHighlight")}
@@ -252,7 +272,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
         ) : (
           <section aria-label={t("landingDiscover")} className="min-w-0">
             {(filters.type || filters.section) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {updateFilters({type:"",section:"",q:""});setViewMode("grid");}}>{sectionText("back")}</button>}
-            {filtered.length === 0 ? <EmptyState icon={MapPin} title={t("emptyTitleFiltered")} description={t("emptyDescFiltered")} action={{ label: t("emptyActionReset"), onClick: resetFilters }} /> : overview ? <DirectoryCategorySections compactOffers sections={sections} label={sectionLabel} onSelect={section => {updateFilters({section,type:""});resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderLocation} /> : <div className={effectiveView === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>
+            {filtered.length === 0 ? <EmptyState icon={MapPin} title={t("emptyTitleFiltered")} description={t("emptyDescFiltered")} action={{ label: t("emptyActionReset"), onClick: resetFilters }} /> : overview ? <DirectoryCategorySections compactOffers renderIcon={nativeAppearance ? undefined : renderLocationIcon} sections={sections} label={sectionLabel} onSelect={section => {updateFilters({section,type:""});resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderLocation} /> : <div className={effectiveView === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>
               {locations.map(renderLocation)}
             </div>}
             {!overview && filtered.length > locations.length && (

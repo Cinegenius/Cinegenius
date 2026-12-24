@@ -8,7 +8,7 @@ export async function generateMetadata() {
 
 export default async function ToolsPage() {
   const [t, nav] = await Promise.all([getTranslations("AiTools"), getTranslations("nav")]);
-  return <main className="mobile-bottom-nav-clear min-h-screen bg-bg-primary">
+  return <main data-web-page="guide" className="mobile-bottom-nav-clear min-h-screen bg-bg-primary">
     <PageHeader badge={nav("comingSoon")} title={t("title")} description={t("description")} />
     <div className="site-container space-y-8 py-6 sm:py-8">
       <section className="max-w-2xl border-t border-border pt-6" aria-labelledby="room-scan-title">

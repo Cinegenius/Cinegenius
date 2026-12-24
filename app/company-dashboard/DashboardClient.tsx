@@ -100,7 +100,7 @@ export default function DashboardClient({ accountId, company, permissionRole, co
   ];
 
   return (
-    <div className="pt-16 min-h-screen bg-bg-primary flex">
+    <div data-web-account="companies" className="pt-16 min-h-screen bg-bg-primary flex">
 
       {/* ── SIDEBAR ─────────────────────────────────────────────────────── */}
       <aside className="hidden lg:flex flex-col w-56 shrink-0 border-r border-border bg-bg-secondary min-h-screen sticky top-16 self-start" style={{ height: "calc(100vh - 64px)" }}>
@@ -121,7 +121,7 @@ export default function DashboardClient({ accountId, company, permissionRole, co
         {/* Nav */}
         <nav className="flex-1 p-2">
           {tabs.map(({ id, label, icon: Icon }) => (
-            <button key={id} onClick={() => setTab(id)}
+            <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}
               className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm mb-0.5 transition-colors text-left ${
                 tab === id
                   ? "bg-gold/10 text-gold font-semibold"
@@ -153,9 +153,9 @@ export default function DashboardClient({ accountId, company, permissionRole, co
         )}
 
         {/* Mobile tab bar */}
-        <div className="lg:hidden flex border-b border-border bg-bg-secondary overflow-x-auto">
+        <div data-company-mobile-tabs="" className="lg:hidden flex border-b border-border bg-bg-secondary overflow-x-auto">
           {tabs.map(({ id, label, icon: Icon }) => (
-            <button key={id} onClick={() => setTab(id)}
+            <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}
               className={`flex items-center gap-1.5 px-4 py-3 text-sm shrink-0 border-b-2 transition-colors ${
                 tab === id
                   ? "border-gold text-gold font-semibold"
@@ -166,7 +166,7 @@ export default function DashboardClient({ accountId, company, permissionRole, co
           ))}
         </div>
 
-        <div className="p-6 lg:p-8 max-w-3xl">
+        <div data-company-workspace="" className="p-6 lg:p-8 max-w-3xl">
           {isOwner && userId && userId === accountId && company.published && (tab === "overview" || tab === "catalog") && (
             <Link href={`/dashboard/inventory-review?company=${encodeURIComponent(company.id)}`} prefetch={false}
               className="mb-3 inline-flex min-h-11 max-w-full items-center gap-2 text-sm font-semibold text-gold hover:underline [overflow-wrap:anywhere]">

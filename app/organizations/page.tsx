@@ -14,8 +14,8 @@ export default async function OrganizationsPage({ searchParams }: { searchParams
   const filters = parseOrganizationDirectoryFilters(params);
   const data = await organizationDirectory(filters, locale, AbortSignal.timeout(20_000));
   return <NativeOrganizations data={data}>
-    <main className="min-h-screen bg-bg-primary">
-      <PageHeader badge={t('eyebrow')} title={t('organizations')} description={t('description')} />
+    <main className="min-h-screen bg-bg-primary" data-frame-directory="organizations">
+      <PageHeader directoryTitle={t('organizations')} badge={t('eyebrow')} title={t('organizations')} description={t('description')} />
       <OrganizationDirectoryBrowser data={data} />
     </main>
   </NativeOrganizations>;

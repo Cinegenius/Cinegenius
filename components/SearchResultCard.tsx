@@ -169,20 +169,16 @@ export default function ResultCard({ result, compact = false, showEvidence = fal
             <Icon size={compact ? 22 : 32} className={`${cfg.color} opacity-40`} />
           </div>
         )}
-        {/* Type badge */}
-        {!compact && !nativeAppearance && <div data-result-type-badge className={`absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-1 rounded-full text-[10px] font-semibold border backdrop-blur-sm ${cfg.bgColor}`}>
-          <Icon size={10} className={cfg.color} />
-          <span className={cfg.color}>{result.type === "animal" ? animals("portfolio") : cfg.label}</span>
-        </div>}
-        {/* Availability dot for profiles */}
-        {!nativeCrew && !compact && isProfile && result.available !== null && (
-          <div className={`absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full border-2 border-bg-secondary ${result.available ? "bg-success" : "bg-text-muted"}`}
-            title={result.available ? uiText("common.available") : uiText("common.booked")} />
-        )}
       </div>
 
       {/* Content */}
-      <div className={`min-w-0 flex-1 flex flex-col ${compact ? "" : "p-4"}`}>
+      <div data-result-content="" className={`min-w-0 flex-1 flex flex-col ${compact ? "" : "p-4"}`}>
+        {!compact && !nativeAppearance && (
+          <div data-result-type-badge className={styles.category}>
+            <Icon size={13} aria-hidden="true" />
+            <span>{result.type === "prop" ? uiText("nav.marketplace") : result.type === "animal" ? animals("portfolio") : cfg.label}</span>
+          </div>
+        )}
         {!compact && nativeAppearance && !isProfile && <div data-result-type-badge className={`mb-2 inline-flex self-start items-center gap-1.5 rounded-full border px-2 py-1 text-[10px] font-semibold ${cfg.bgColor}`}>
           <Icon size={10} className={cfg.color} aria-hidden="true" />
           <span className={cfg.color}>{result.type === "animal" ? animals("portfolio") : cfg.label}</span>

@@ -19,7 +19,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Searc
   const t = await getTranslations("auth");
 
   return (
-    <div className="pt-16 min-h-screen flex items-center justify-center bg-bg-primary px-4">
+    <div data-web-page="access" className="pt-16 min-h-screen flex items-center justify-center bg-bg-primary px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <p className="text-xs uppercase tracking-widest text-gold font-semibold mb-2">{t("welcomeBack")}</p>

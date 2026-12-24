@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "@/components/OfferDetail.module.css";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -88,7 +89,7 @@ function ItemDetail({ item, viewerId, ownerId, canInquire, href }: Pick<Props, "
   const canAsk = viewerId !== ownerId && canInquire && item.mode !== "display";
   const values = fields.filter(field => item.specs[field]);
   const requestLabel = item.mode === "crew" ? t("crewRequest") : ui("CompanyCatalog.inquire");
-  return <article className="grid min-w-0 items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+  return <article data-fundus-item className={`grid min-w-0 items-start gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] ${styles.fundus}`}>
     <div className="min-w-0">
       {item.images.length ? <>
         <button type="button" className={"relative block max-h-[60svh] w-full overflow-hidden rounded-xl bg-bg-secondary " + aspect}
@@ -109,7 +110,7 @@ function ItemDetail({ item, viewerId, ownerId, canInquire, href }: Pick<Props, "
           onClose={() => setEnlarged(false)} />}
       </> : <div className="grid min-h-24 place-items-center rounded-xl bg-bg-secondary"><Icon aria-hidden className={color} size={30} /></div>}
     </div>
-    <div className="min-w-0 space-y-3">
+    <div data-fundus-info className="min-w-0 space-y-3">
       <p className="flex items-center gap-2 text-xs text-text-secondary"><Icon aria-hidden className={"shrink-0 " + color} size={17} />
         {marketplaceCategoryLabel(item.category, categories)}{item.collection && " · " + item.collection}
       </p>

@@ -145,10 +145,10 @@ export default async function VehicleDetailPage({
   };
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div data-frame-item="vehicle" className="pt-16 min-h-screen">
       {mode.preview?<ListingPreviewNotice id={vehicle.id}/>:<JsonLd data={jsonLd} />}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center gap-2 text-xs text-text-muted mb-6">
+      <div data-item-shell className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div data-item-return className="flex items-center gap-2 text-xs text-text-muted mb-6">
           <Link href="/" className="hover:text-gold transition-colors">{uiText("Ui.text_3a78695388b38b")}</Link>
           <span>/</span>
           <Link href="/vehicles" className="hover:text-gold transition-colors">{uiText("footer.links_vehicles")}</Link>
@@ -161,7 +161,7 @@ export default async function VehicleDetailPage({
           <span className="inline-block max-w-full break-words rounded-full border border-border bg-bg-elevated px-3 py-1 text-sm text-text-muted">{vehicle.type}</span>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div data-item-columns className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="min-w-0 lg:col-span-2 space-y-6">
             <div className="relative">
               <VehicleImageGallery
@@ -251,7 +251,7 @@ export default async function VehicleDetailPage({
             )}
           </div>
 
-          <div className="lg:col-span-1">
+          <div data-item-sidebar className="lg:col-span-1">
             <div className="sticky top-24 space-y-4">
               <div className="p-6 rounded-2xl border border-border bg-bg-secondary">
                 <div className="mb-5">

@@ -140,6 +140,7 @@
     "homies": "Marafiki",
     "apps": "Programu & Vifaa",
     "myApps": "Programu zangu",
+    "schoolsShort": "Shule",
     "schools": "Shule & vyuo",
     "mySchool": "Simamia profaili ya shule",
     "forShoot": "Kwa uzalishaji wako",
@@ -386,6 +387,12 @@
     "badgeHero": "Filamu · Picha · Yaliyomo · Matangazo",
     "heroTitle1": "Tafuta Maeneo, Wafanyakazi &",
     "heroTitle2": "Vifaa.",
+    "shootTitle": "Kwa upigaji wako",
+    "shootSearch": "Taaluma, kampuni au vifaa",
+    "framesIntro": "Gundua kazi za wanajamii na watu waliozitengeneza.",
+    "framesMore": "Kazi zaidi",
+    "framesProfile": "Fungua wasifu",
+    "framesPlay": "Cheza video",
     "homepageDescription": "Tafuta maeneo, wafanyakazi, vipaji na vifaa kwa filamu, upigaji picha na yaliyomo.",
     "heroSearchAction": "Tafuta kwa mradi wangu",
     "heroPresentAction": "Anza bure",
@@ -15798,6 +15805,12 @@
     "allCountries": "Nchi zote",
     "empty": "Hakuna shule zilizothibitishwa zinazolingana na uchaguzi huu bado.",
     "all": "Angalia zote",
+    "groups": {
+      "university": "Vyuo vikuu",
+      "academy": "Akademia",
+      "vocational": "Shule za ufundi",
+      "training": "Watoa huduma za elimu endelevu"
+    },
     "kinds": {
       "university": "Chuo kikuu / chuo",
       "academy": "Akademia / shule maalum",
@@ -16832,6 +16845,12 @@
     "collapse": "Funga mtazamo uliopanuliwa",
     "entries": "{count} rekodi",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Miundombinu",
+    "lighting": "Taa na vifaa vya kiufundi",
+    "delivery": "Uwasilishaji na upakuaji wa vifaa",
+    "terms": "Muda na masharti ya kurekodi filamu"
   },
   "LocationPhotos": {
     "choiceHelp": "Unachagua kwa kila eneo, ikijumuisha nyumba na vyumba: picha kuu ni ya umma. Picha nyingine zinaweza kuwa za umma au zinahitaji idhini. Picha zilizo na ulinzi huonekana kama mapitio yaliyopigwa blur.",

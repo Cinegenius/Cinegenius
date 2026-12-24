@@ -170,14 +170,18 @@ export default function HelpPage() {
   const toggle = (key: string) =>
     setOpenItems((prev) => ({ ...prev, [key]: !prev[key] }));
 
+  const term = query.trim().toLowerCase();
+  const passwordHelp = term.length >= 3 && [uiText("auth.forgotPassword"), uiText("auth.resetPassword"), uiText("auth.password")]
+    .some((text) => text.toLowerCase().startsWith(term));
   const filtered = categories
     .map((cat) => ({
       ...cat,
       items: cat.items.filter(
         (item) =>
-          !query.trim() ||
-          item.q.toLowerCase().includes(query.toLowerCase()) ||
-          item.a.toLowerCase().includes(query.toLowerCase())
+          !term ||
+          cat.label.toLowerCase().includes(term) ||
+          item.q.toLowerCase().includes(term) ||
+          item.a.toLowerCase().includes(term)
       ),
     }))
     .filter(
@@ -186,7 +190,7 @@ export default function HelpPage() {
     );
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div data-web-page="help" className="pt-16 min-h-screen">
       {/* Header */}
       <div className="bg-bg-secondary border-b border-border py-16 px-4">
         <div className="max-w-2xl mx-auto text-center">
@@ -195,21 +199,23 @@ export default function HelpPage() {
           <div className="flex items-center gap-2 bg-bg-elevated border border-border rounded-xl px-4 focus-within:border-gold transition-colors">
             <Search size={16} className="text-text-muted" />
             <input
-              type="text"
+              type="search"
+              aria-label={uiText("Ui.text_1b86a7229ab830")}
               placeholder={uiText("Ui.text_1b86a7229ab830")}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setActiveCategory(null); }}
               className="bg-transparent border-none py-3.5 text-sm w-full focus:outline-none"
             />
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <div data-help-content="" className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
         {/* Category tabs */}
-        {!query && (
-          <div className="flex flex-wrap gap-2 mb-10 justify-center">
+        {!term && (
+          <div data-help-topics="" className="flex flex-wrap gap-2 mb-10 justify-center">
             <button
+              aria-pressed={activeCategory === null}
               onClick={() => setActiveCategory(null)}
               className={`px-4 py-2 rounded-full text-xs font-medium border transition-all ${
                 !activeCategory
@@ -220,6 +226,7 @@ export default function HelpPage() {
             {categories.map(({ label, icon: Icon }) => (
               <button
                 key={label}
+                aria-pressed={activeCategory === label}
                 onClick={() => setActiveCategory(activeCategory === label ? null : label)}
                 className={`px-4 py-2 rounded-full text-xs font-medium border transition-all flex items-center gap-1.5 ${
                   activeCategory === label
@@ -234,7 +241,13 @@ export default function HelpPage() {
         )}
 
         {/* FAQ Sections */}
-        {filtered.length === 0 ? (
+        {passwordHelp && (
+          <Link href="/sign-in" className="flex min-h-11 flex-wrap items-center justify-between gap-2 border-y border-border py-3 text-sm hover:text-gold">
+            <span>{uiText("auth.forgotPassword")}</span>
+            <span className="text-gold">{uiText("nav.signIn")} <span aria-hidden="true">→</span></span>
+          </Link>
+        )}
+        {filtered.length === 0 && !passwordHelp ? (
           <div className="text-center py-16">
             <p className="text-text-muted mb-2">{uiText.rich("Ui.text_ca4ec38ac19663", { value1: () => (query) })}</p>
             <button
@@ -242,8 +255,8 @@ export default function HelpPage() {
               className="text-gold text-sm hover:text-gold-light transition-colors"
             >{uiText("Ui.text_b75f4841525e7a")}</button>
           </div>
-        ) : (
-          <div className="space-y-10">
+        ) : filtered.length > 0 && (
+          <div data-help-answers="" className="space-y-10">
             {filtered.map(({ label, icon: Icon, items }) => (
               <section key={label}>
                 <div className="flex items-center gap-2 mb-4">
@@ -253,10 +266,11 @@ export default function HelpPage() {
                 <div className="space-y-2">
                   {items.map((item) => {
                     const key = `${label}-${item.q}`;
-                    const isOpen = openItems[key];
+                    const isOpen = !!openItems[key];
                     return (
                       <div key={key} className="border border-border rounded-xl overflow-hidden">
                         <button
+                          aria-expanded={isOpen}
                           onClick={() => toggle(key)}
                           className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left hover:bg-bg-elevated transition-colors"
                         >
@@ -282,7 +296,7 @@ export default function HelpPage() {
         )}
 
         {/* Contact */}
-        <div className="mt-16 p-8 bg-bg-secondary border border-border rounded-2xl text-center">
+        <div data-help-contact="" className="mt-16 p-8 bg-bg-secondary border border-border rounded-2xl text-center">
           <h2 className="font-display text-2xl font-bold text-text-primary mb-2">{uiText("Ui.text_28881025f27160")}</h2>
           <Link href="/support" className="mb-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-semibold text-gold hover:border-gold"><MessageSquare size={16} aria-hidden="true" />{uiText("SupportContact.link")}</Link>
           <p className="text-text-muted mb-6 text-sm">{uiText("Ui.text_eb2f0ea66d2081")}</p>

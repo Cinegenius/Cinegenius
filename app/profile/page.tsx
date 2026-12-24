@@ -1521,7 +1521,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
         onClose={() => setFocalPickerImage(null)}
       />
     )}
-    <div className="pt-16 min-h-screen">
+    <div data-web-account="profile" className="pt-16 min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
         {/* ── Header ── */}
@@ -1594,7 +1594,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                       </div>
                       <span className="rounded-full border border-border bg-bg-elevated px-3 py-1 text-xs text-text-secondary">{uiText.rich("Ui.text_1ca75155a0cc55", { value1: () => (completion.score) })}</span>
                     </div>
-                    <div className="mt-4 overflow-hidden rounded-xl border border-border bg-bg-primary divide-y divide-border">
+                    <div data-profile-editor-links="" className="mt-4 overflow-hidden rounded-xl border border-border bg-bg-primary divide-y divide-border">
                       {profileEditorSections.map((section) => (
                         <button key={section.step} type="button" data-no-draft onClick={() => goToEditorStep(section.step, section.step === 3 && !form.name.trim() ? "name" : undefined)}
                           className="flex min-h-16 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold">

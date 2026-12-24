@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/PublicDetail.module.css";
 
 import { TranslatedText } from "@/components/ContentTranslation";
 
@@ -99,10 +100,10 @@ export default function TiereDetail({ animal }: { animal: Animal }) {
   const images = [animal.image, ...(animal.extra_images ?? [])].filter(Boolean) as string[];
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div data-frame-item="animal" className={`pt-16 min-h-screen ${styles.animal}`}>
       {animal.privatePreview && <p role="status" className="site-container pt-8 text-sm text-gold">{animals("previewNotice")}</p>}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Link href="/tiere" className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-gold transition-colors mb-6">
+      <div data-item-shell className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Link data-context-back href="/tiere" className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-gold transition-colors mb-6">
           <ArrowLeft size={14} /> {animals("back")}
         </Link>
 
@@ -114,10 +115,10 @@ export default function TiereDetail({ animal }: { animal: Animal }) {
           fallback={<PawPrint size={48} className="text-text-muted/20" />}
         />
 
-        <div className="flex gap-10 flex-col lg:flex-row">
+        <div data-item-columns className="flex gap-10 flex-col lg:flex-row">
           {/* LEFT */}
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-wrap gap-2 mb-3">
+          <div data-animal-info className="flex-1 min-w-0">
+            <div data-animal-tags className="flex flex-wrap gap-2 mb-3">
               <span className="px-2.5 py-1 bg-bg-secondary border border-border text-text-muted text-xs rounded-full flex items-center gap-1">
                 <PawPrint size={11} /> {animalSpecies(animal.category) ? animals(`species.${animalSpecies(animal.category)!.id}`) : animal.category}
               </span>
@@ -136,7 +137,7 @@ export default function TiereDetail({ animal }: { animal: Animal }) {
               )}
             </div>
 
-            <div className="flex items-start justify-between gap-3 mb-2">
+            <div data-animal-heading className="flex items-start justify-between gap-3 mb-2">
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-text-primary">{animal.title}</h1>
               <div className="flex items-center gap-1 shrink-0 mt-1">
                 {isOwner && (
@@ -150,12 +151,12 @@ export default function TiereDetail({ animal }: { animal: Animal }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 text-sm text-text-muted mb-4">
+            <div data-animal-place className="flex items-center gap-1.5 text-sm text-text-muted mb-4">
               <MapPin size={14} className="text-gold" /> {animal.location || uiText("FilmAnimals.locationRequest")}
             </div>
 
             {/* Rating */}
-            <div className="flex items-center gap-3 py-4 border-y border-border mb-6">
+            <div data-item-rating className="flex items-center gap-3 py-4 border-y border-border mb-6">
               <div className="flex gap-0.5">
                 {[1,2,3,4,5].map((s) => (
                   <button key={s} type="button" onClick={() => handleRate(s)} disabled={!canRate}
@@ -175,7 +176,7 @@ export default function TiereDetail({ animal }: { animal: Animal }) {
             </div>
 
             {/* Specs */}
-            <div className="grid grid-cols-2 gap-3 mb-8">
+            <div data-item-facts className="grid grid-cols-2 gap-3 mb-8">
               {[
                 { label: animals("speciesField"), value: animalSpecies(animal.category) ? animals(`species.${animalSpecies(animal.category)!.id}`) : animal.category, icon: <PawPrint size={14} className="text-gold" /> },
                 { label: animals("count"), value: animal.count, icon: <Users size={14} className="text-gold" /> },
@@ -241,7 +242,7 @@ export default function TiereDetail({ animal }: { animal: Animal }) {
           </div>
 
           {/* SIDEBAR */}
-          <div className="lg:w-[360px] shrink-0">
+          <div data-item-sidebar className="lg:w-[360px] shrink-0">
             <div className="sticky top-20">
               <div className="bg-bg-secondary border border-border rounded-xl p-6">
                 <h2 className="mb-4 font-display text-2xl font-bold text-text-primary">{animals("inquire")}</h2>

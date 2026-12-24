@@ -1,4 +1,5 @@
 "use client";
+import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import NativeDirectoryMapEntry, { useNativeDirectorySelection } from "@/components/app/NativeDirectorySelection";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
@@ -42,11 +43,27 @@ import MobileBrowseControls,{ MobileFilterField,MobileFilterSelect,type BrowseCh
 import { MARKETPLACE_PAGE_SIZE,marketplaceSectionKey,marketplaceCardData,marketplaceCategorySelection,readMarketplaceBrowseState,type MarketplaceOfferFilter,type MarketplaceSort } from "@/lib/marketplace-browse";
 import { MARKETPLACE_SECTION_ORDER,localizedMarketplaceDepartments,marketplaceMatches,marketplaceSearchCategories,marketplaceSearchTerms } from "@/lib/marketplaceCategories";
 import { useAuth,useUser } from "@clerk/nextjs";
-import { Heart,MapPin,Package,Star } from "lucide-react";
+import {
+  AudioLines, Boxes, Camera, Car, Clapperboard, Flame, Handshake, Heart,
+  MapPin, MonitorPlay, Package, Scissors, Shirt, Sparkles, Spotlight, Star,
+  Theater, Utensils, Wrench, Zap, type LucideIcon,
+} from "lucide-react";
 import { useLocale,useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname,useSearchParams } from "next/navigation";
 import React,{ Suspense,useEffect,useMemo,useRef,useState } from "react";
+
+const departmentIcons = new Map<string, LucideIcon>([
+  ["kamera", Camera], ["licht", Spotlight], ["grip", Wrench], ["ton", AudioLines],
+  ["stunts", Flame], ["requisiten", Boxes], ["fahrzeuge", Car], ["dienstleistungen", Handshake],
+  ["strom", Zap], ["video", MonitorPlay], ["kostuem", Shirt], ["maske", Scissors],
+  ["produktion", Clapperboard], ["catering", Utensils], ["sfx", Sparkles], ["studio", Theater],
+]);
+
+function renderDepartmentIcon(id: string) {
+  const Icon = departmentIcons.get(id) ?? Package;
+  return <Icon size={20} strokeWidth={1.8} aria-hidden="true" />;
+}
 
 type Prop = {
   [key: string]: unknown;
@@ -110,6 +127,7 @@ type PropsContentProps = { serverListings: Prop[]; serverError?: boolean; facetR
 type RatingState = { owner: string; ratings: Record<string, { avg: number; count: number }>; mine: Record<string, number>; eligible: Set<string> };
 
 function PropsInner({ serverListings, serverError = false, facetRows, initialDepartment }: PropsContentProps) {
+  const nativeAppearance = useNativeAppAppearance();
   const filmjournal = useNativeFilmjournal();
   const uiText = useTranslations(), locale = useLocale(), t = useTranslations("props");
   const sectionText = useTranslations("DirectorySections");
@@ -441,7 +459,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
         {(selectedDept || selectedSub) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {changeCategory(null);setQuery("");setView("grid");}}>{sectionText("back")}</button>}
         {overview && browseLoading && <div className="min-h-96 rounded-2xl border border-border/50 bg-bg-secondary/30" aria-hidden="true" />}
         {visibleRows.length > 0 ? <>
-          {overview ? <DirectoryCategorySections compactOffers sections={sections} label={sectionLabel} onSelect={id => {changeCategory(id);resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderProp} /> : <div className={viewMode === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>{visibleRows.map(renderProp)}</div>}
+          {overview ? <DirectoryCategorySections compactOffers renderIcon={nativeAppearance ? undefined : renderDepartmentIcon} sections={sections} label={sectionLabel} onSelect={id => {changeCategory(id);resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderProp} /> : <div className={viewMode === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>{visibleRows.map(renderProp)}</div>}
           {!overview && listCount > visibleCount && <div className="mt-8 text-center"><button type="button" disabled={browseLoading} onClick={() => setPagination({ filterKey, visibleCount: visibleCount + MARKETPLACE_PAGE_SIZE })} className="min-h-11 rounded-xl border border-border px-8 py-3 text-sm font-semibold text-text-secondary transition-colors hover:border-gold hover:text-gold disabled:opacity-50">{t("loadMore", { count: listCount - visibleCount })}</button></div>}
         </> : !failed && !browseLoading ? <EmptyState icon={Package} title={serverListings.length === 0 ? t("emptyTitle") : t("emptyTitleFiltered")} description={serverListings.length === 0 ? t("emptyDesc") : t("emptyDescFiltered")} action={chips.length || query ? { label: t("emptyReset"), onClick: clearAll } : undefined} /> : null}
       </div>

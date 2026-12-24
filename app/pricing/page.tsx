@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { SupportServiceNotice } from "@/components/SupportServiceNotice";
 import Link from "next/link";
 import {
@@ -52,7 +51,7 @@ export default async function PricingPage() {
   ];
 
   return (
-    <div className="pt-20 min-h-screen">
+    <div data-web-page="pricing" className="pt-20 min-h-screen">
       {/* Hero */}
       <div className="text-center py-20 px-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-success/30 bg-success/10 text-success text-xs font-semibold uppercase tracking-widest mb-6">
@@ -80,7 +79,7 @@ export default async function PricingPage() {
 
       {/* 3 Pillar */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div data-pricing="pillars" className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {pillars.map(({ icon: Icon, title, desc, color, iconColor, featured }) => (
             <div key={title} className={`relative p-7 rounded-2xl border ${color} flex flex-col items-center text-center`}>
               {featured && (
@@ -102,7 +101,7 @@ export default async function PricingPage() {
 
       {/* Free features */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="p-8 rounded-2xl border border-border bg-bg-secondary">
+        <div data-pricing="features" className="p-8 rounded-2xl border border-border bg-bg-secondary">
           <h2 className="font-display text-2xl font-bold text-text-primary mb-6 text-center">
             {t("featuresLabel")}
           </h2>
@@ -124,7 +123,7 @@ export default async function PricingPage() {
           <h2 className="font-display text-3xl font-bold text-text-primary mb-2">{t("categoriesTitle")}</h2>
           <p className="text-text-muted text-sm">{t("categoriesDesc")}</p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div data-pricing="categories" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {categories.map(({ icon: Icon, name }) => (
             <div key={name} className="flex min-w-0 items-center gap-3 p-4 rounded-xl border border-border bg-bg-secondary">
               <div className="w-9 h-9 rounded-lg bg-gold/10 border border-gold/20 flex items-center justify-center shrink-0">
@@ -144,7 +143,7 @@ export default async function PricingPage() {
         <h2 className="font-display text-2xl font-bold text-text-primary text-center mb-8">
           {t("faqsLabel")}
         </h2>
-        <div className="space-y-4">
+        <div data-pricing="faq" className="space-y-4">
           {faqs.map((faq) => (
             <div key={faq.q} className="p-5 rounded-xl border border-border bg-bg-secondary">
               <h3 className="font-semibold text-text-primary mb-2">{faq.q}</h3>

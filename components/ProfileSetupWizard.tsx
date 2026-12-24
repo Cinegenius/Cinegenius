@@ -966,7 +966,7 @@ function ProfileSetupContent() {
   if (!ready) return <div className="min-h-screen bg-bg-primary px-4 pt-20 text-center text-sm text-text-muted"><Loader2 className="mx-auto mb-3 animate-spin" />{t("copy47")}</div>;
   if (loadError) return <div className="min-h-[75vh] bg-bg-primary px-4 pb-8 pt-8 sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-6 text-center"><p role="alert" className="text-sm leading-6 text-red-300">{localizeSetupError(loadError, t)}</p><p className="mt-2 text-xs leading-5 text-text-muted">{t("copy48")}</p><button type="button" onClick={() => { setReady(false); setLoadError(""); setLoadAttempt((value) => value + 1); }} className="mt-5 min-h-12 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{t("copy49")}</button></section></div>;
 
-  if (finished) return <div className="min-h-screen bg-bg-primary px-4 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
+  if (finished) return <div data-web-account="setup-result" className="min-h-screen bg-bg-primary px-4 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
     <CheckCircle2 size={36} className="mb-5 text-gold" />
     <p className="mb-2 text-xs font-semibold text-gold">{t("copy50")}</p>
     <h1 className="font-display text-2xl font-bold sm:text-3xl">{finishedOffers.length && !finished.completed.profile && !finished.completed.company ? offersText("accountReady") : finished.completed.profile ? profilePublic ? uiText("Ui.text_90dcfa548fa27f") : uiText("Ui.text_7dbb1c94689383") : finished.completed.company ? uiText("Ui.text_b9fb2d98e35cc0") : finished.intents.every(intent => intent === "search") ? uiText("Ui.text_14e36d94e6b4ed") : uiText("Ui.text_34a8feea167284")}</h1>
@@ -1013,7 +1013,7 @@ function ProfileSetupContent() {
   </section></div>;
   const pauseButton = !completionPending && <button type="button" disabled={pauseDisabled} onClick={finishLater}
     className="inline-flex min-h-11 items-center justify-center py-2 text-sm font-medium text-gold hover:underline disabled:opacity-50">{t("finishLater")}</button>;
-  if (draft.welcomeAcknowledged === false) return <div className="min-h-screen bg-bg-primary px-4 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
+  if (draft.welcomeAcknowledged === false) return <div data-web-account="setup-welcome" className="min-h-screen bg-bg-primary px-4 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
     <CheckCircle2 size={32} className="mb-5 text-gold" /><p className="mb-2 text-xs font-semibold text-gold">{t("copy55")}</p>
     <h1 className="font-display text-2xl font-bold sm:text-3xl">{t("copy56")}</h1>
     <p className="mt-4 text-sm leading-6 text-text-secondary">{t("copy57")}</p>
@@ -1028,7 +1028,7 @@ function ProfileSetupContent() {
     <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-text-muted"><Lock size={14} className="mt-0.5 shrink-0" />{t("copy61")}</p>
   </section></div>;
 
-  return <div className="min-h-screen bg-bg-primary px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-6 sm:pt-10">
+  return <div data-web-account="setup" className="min-h-screen bg-bg-primary px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-6 sm:pt-10">
     <div className="mx-auto w-full max-w-2xl">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{t("copy62")}</p>

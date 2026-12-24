@@ -118,6 +118,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "My apps",
+    "schoolsShort": "Schools",
     "schools": "Schools & academies",
     "mySchool": "Manage school profile",
     "forShoot": "For your production",
@@ -364,6 +365,12 @@
     "badgeHero": "Film · Photo · Content · Advertising",
     "heroTitle1": "Find Locations, Crew &",
     "heroTitle2": "Equipment.",
+    "shootTitle": "For your shoot",
+    "shootSearch": "Role, company or equipment",
+    "framesIntro": "Discover work by the community and the people behind it.",
+    "framesMore": "More work",
+    "framesProfile": "View profile",
+    "framesPlay": "Play video",
     "homepageDescription": "Find locations, crew, talent and equipment for film, photography and content.",
     "heroSearchAction": "Find for my project",
     "heroPresentAction": "Get started free",
@@ -15804,6 +15811,12 @@
     "allCountries": "All countries",
     "empty": "No approved schools match this selection yet.",
     "all": "View all",
+    "groups": {
+      "university": "Universities",
+      "academy": "Academies",
+      "vocational": "Vocational schools",
+      "training": "Continuing education providers"
+    },
     "kinds": {
       "university": "University / college",
       "academy": "Academy / specialist school",
@@ -16838,6 +16851,12 @@
     "collapse": "Close expanded view",
     "entries": "{count} entries",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Facilities",
+    "lighting": "Lighting & technical equipment",
+    "delivery": "Loading & deliveries",
+    "terms": "Filming hours & conditions"
   },
   "LocationPhotos": {
     "choiceHelp": "You choose for every location, including homes and apartments: the main photo is public. Other photos can be public or require approval. Protected photos appear as blurred previews.",

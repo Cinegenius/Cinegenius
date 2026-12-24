@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/PublicDetail.module.css";
 import ProjectCreditRows, { type FilmCredit } from "@/components/ProjectCreditRows";
 import { formatOfferAmount } from "@/lib/currency";
 
@@ -216,10 +217,10 @@ export default function CreatorDetail({
 
 
   return (
-    <div className="pt-16 min-h-screen bg-bg-primary">
+    <div className={`pt-16 min-h-screen bg-bg-primary ${styles.creator}`}>
 
       {/* ── COVER IMAGE ── */}
-      <div className="relative h-52 sm:h-72 w-full overflow-hidden bg-bg-secondary">
+      <div data-creator-cover={creator.cover_image_url ? "image" : "empty"} className="relative h-52 sm:h-72 w-full overflow-hidden bg-bg-secondary">
         {creator.cover_image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={creator.cover_image_url} alt="" className="w-full h-full object-cover" />
@@ -240,10 +241,10 @@ export default function CreatorDetail({
         )}
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-creator-shell className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── PROFILE HEADER ── */}
-        <div className="relative -mt-16 sm:-mt-20 mb-6 flex flex-col sm:flex-row sm:items-end gap-4">
+        <div data-creator-intro className="relative -mt-16 sm:-mt-20 mb-6 flex flex-col sm:flex-row sm:items-end gap-4">
 
           {/* Avatar */}
           <div className="relative shrink-0 self-start">
@@ -262,7 +263,7 @@ export default function CreatorDetail({
             </div>
 
             {/* Positions */}
-            <div className="flex flex-wrap gap-1.5 mb-2">
+            <div data-creator-roles className="flex flex-wrap gap-1.5 mb-2">
               {positions.map((p) => (
                 <span key={p} className="px-2.5 py-1 bg-gold/10 border border-gold/20 rounded-full text-xs font-semibold text-gold">{p}</span>
               ))}
@@ -283,7 +284,7 @@ export default function CreatorDetail({
         </div>
 
         {/* ── SOCIAL LINKS + STATS ROW ── */}
-        <div className="flex flex-wrap items-center gap-2 mb-8 pb-6 border-b border-border">
+        <div data-creator-social className="flex flex-wrap items-center gap-2 mb-8 pb-6 border-b border-border">
 
           {/* Friend button */}
           {!isOwnProfile && creator.ownerId && <ConnectButton targetUserId={creator.ownerId} />}
@@ -319,7 +320,7 @@ export default function CreatorDetail({
           </div>
         </div>
 
-        <div className="flex gap-10 flex-col lg:flex-row">
+        <div data-creator-columns className="flex gap-10 flex-col lg:flex-row">
           {/* ── LEFT COLUMN ── */}
           <div className="flex-1 min-w-0 space-y-10">
 

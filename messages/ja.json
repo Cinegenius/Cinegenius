@@ -140,6 +140,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "自分のアプリ",
+    "schoolsShort": "学校",
     "schools": "学校・アカデミー",
     "mySchool": "学校プロフィールの管理",
     "forShoot": "制作のために",
@@ -386,6 +387,12 @@
     "badgeHero": "映画・写真・コンテンツ・広告",
     "heroTitle1": "ロケ地、クルー、",
     "heroTitle2": "機材を探す。",
+    "shootTitle": "撮影に必要なもの",
+    "shootSearch": "職種、会社、機材",
+    "framesIntro": "コミュニティの作品と、それを手がけた人たちを見つけよう。",
+    "framesMore": "ほかの作品",
+    "framesProfile": "プロフィールを見る",
+    "framesPlay": "動画を再生",
     "homepageDescription": "映画、写真、コンテンツのロケ地、クルー、タレント、機材を見つける。",
     "heroSearchAction": "プロジェクトを探す",
     "heroPresentAction": "無料で始める",
@@ -15804,6 +15811,12 @@
     "allCountries": "すべての国・地域",
     "empty": "この条件に一致する承認済みの学校はまだありません。",
     "all": "すべて表示",
+    "groups": {
+      "university": "大学・高等教育機関",
+      "academy": "アカデミー",
+      "vocational": "専門学校",
+      "training": "継続教育機関"
+    },
     "kinds": {
       "university": "大学",
       "academy": "アカデミー・専門スクール",
@@ -16838,6 +16851,12 @@
     "collapse": "拡大表示を閉じる",
     "entries": "{count} 件",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "施設・設備",
+    "lighting": "照明・撮影機材",
+    "delivery": "機材の搬入",
+    "terms": "撮影時間・条件"
   },
   "LocationPhotos": {
     "choiceHelp": "住宅やアパートを含むすべてのロケ地で選択できます。メイン写真は公開され、その他の写真は公開または承認制に設定できます。保護された写真はぼかしたプレビューで表示されます。",

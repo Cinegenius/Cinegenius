@@ -14,12 +14,14 @@ import { locationRoomLabel } from "@/lib/location-rooms";
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import styles from "./LocationDetail.module.css";
+import web from "./LocationWeb.module.css";
+import { LocationDescription, LocationOverview, LocationTitle } from "./LocationOverview";
 import Link from "next/link";
 import { useTranslations , useLocale } from "next-intl";
 import { bookingDateKey } from "@/lib/booking-request";
 import ContextBackLink from "@/components/ContextBackLink";
 import {
-  MapPin, Star, CheckCircle, Users, Zap, ArrowLeft,
+  MapPin, Star, CheckCircle, Users, Zap, ArrowLeft, Mail, CalendarDays,
   Shield, MessageSquare,
   Wifi, Car, Zap as Power, Coffee, DoorOpen, Truck,
   Thermometer, Volume2, Wind, Accessibility, ArrowUpDown,
@@ -38,7 +40,7 @@ import ListingProviderCard from "@/components/ListingProviderCard";
 import LocationPhotoGallery from "@/components/LocationPhotoGallery";
 import type { ListingProvider } from "@/lib/listing-provider";
 
-interface LocationMeta {
+export interface LocationMeta {
   profile_links?: unknown;
   production_details?: unknown;
   sqm?: number | null;
@@ -94,6 +96,19 @@ function getLocalizedAMENITY_LABELS(translate: (key: string) => string): Record<
   generator: translate("Ui.text_1ade60abe93f5c"), sound_insulated: translate("Ui.text_e60eee0f0e49fe"), ac: translate("Ui.text_ea0e1904f1726c"),
   heating: translate("Ui.text_744b4873e74c5c"), elevator: translate("Ui.text_02861aeff786cd"), disabled_access: translate("Ui.text_4e0b1087084fdb"),
 }); }
+
+// A repeat click can keep the same URL after the visitor has scrolled back up.
+function revisitSection(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+  const { hash } = event.currentTarget;
+  if (hash && hash === window.location.hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({block: "start"});
+    }
+  }
+}
 
 export default function LocationDetail({ location }: { location: Location }) {
   const nativeAppearance = useNativeAppAppearance();
@@ -226,56 +241,116 @@ export default function LocationDetail({ location }: { location: Location }) {
     : meta.indoor_outdoor === "innen" ? uiText("locations.filterInnen")
     : null;
 
+  const contact = <>
+    <ListingProviderCard provider={location.provider} />
+    {location.ownerId ? <InquiryForm serviceScope={location.provider.service?.id} listingId={location.id} listingTitle={location.title} listingType="location"
+      serviceDates={bookingStart && bookingEnd ? `${bookingDateKey(bookingStart)} – ${bookingDateKey(bookingEnd)}` : undefined} ownerId={location.ownerId} ownerName={location.ownerName ?? "Anbieter"} /> : <p className="rounded-xl border border-gold/30 bg-gold/10 p-4 text-xs leading-5 text-text-secondary">{uiText("Ui.text_5a8432095e77f2")}</p>}
+  </>;
+
+  const listingActions = (
+    <div className="flex items-center gap-1">
+      {isOwner && (
+        <Link href={`/dashboard?tab=listings`}
+          className="flex items-center gap-1.5 px-3 py-1.5 border border-gold/40 text-gold text-xs font-medium rounded-lg hover:bg-gold/10 transition-colors">{uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={12} />) })}</Link>
+      )}
+      <FavoriteButton listingId={location.id} listingType="location" listingTitle={location.title}
+        listingCity={location.city} listingPrice={location.price} listingImage={location.image} />
+      <ReportButton listingId={location.id} />
+    </div>
+  );
+  const tags = (
+    <div className="flex flex-wrap gap-2 mb-2">
+      {location.tags.map((t) => (
+        <span key={t} className="px-2 py-0.5 bg-bg-secondary border border-border text-text-muted text-xs rounded">{t}</span>
+      ))}
+      {location.verified && (
+        <span className="flex items-center gap-1 px-2 py-0.5 bg-success/10 border border-success/20 text-success text-xs rounded">{uiText.rich("Ui.text_712de43869af36", { part1: () => (<CheckCircle size={11} />) })}</span>
+      )}
+    </div>
+  );
+  const inquire = location.ownerId && !isOwner && !location.instantBook;
+  // The embedded app positions its own action bar above the native navigation.
+  const priceActions = (
+    <div ref={mobileActions} data-location-mobile-actions="v1" className={`${styles.mobileActionBar} lg:hidden fixed bottom-0 inset-x-0 z-40 bg-bg-primary/95 backdrop-blur-sm border-t border-border px-4 py-3 flex items-center gap-3`}>
+      <div className="flex-1">
+        <div className="text-lg font-bold font-display text-text-primary">
+          {listingPriceLabel(location.price,location.metadata, undefined, uiPriceLocale, uiPriceText)}
+        </div>
+        {nativeAppearance && <div className="flex items-center gap-1">
+          {ratingSummary.count > 0 ? (
+            <>{uiText.rich("Ui.text_27e8dc5cef9291", { part1: () => (<Star size={11} className="text-gold fill-gold" />), value3: () => (ratingSummary.avg.toFixed(1)), value4: () => (ratingSummary.count), count5: ratingSummary.count, part2: chunks => (<span className="text-xs text-text-secondary">{chunks}</span>) })}</>
+          ) : <span className="text-xs text-text-secondary">{uiText("home.reviewsEmpty")}</span>}
+        </div>}
+      </div>
+      <button
+        onClick={() => {
+          const sidebar = document.getElementById("booking-sidebar");
+          if (sidebar) sidebar.scrollIntoView({ behavior: "smooth" });
+        }}
+        className="bg-gold text-bg-primary font-semibold px-5 py-2.5 rounded-xl text-sm hover:bg-gold-light transition-colors shrink-0"
+      >
+        {location.instantBook ? uiText("Ui.text_4a1f597b972d57") : uiText("Ui.text_5dfb5bcd667e78")}
+      </button>
+    </div>
+  );
+
   return (
-    <div className="pt-16 min-h-screen">
+    <div data-frame-item="location" className={`pt-16 min-h-screen ${nativeAppearance ? "" : web.locationWeb}`}>
       {/* Back */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+      <div data-item-shell data-item-return className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <ContextBackLink href="/locations" className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-gold transition-colors mb-4">{uiText.rich("Ui.text_bbd0c5ecf20e22", { part1: () => (<ArrowLeft size={14} />) })}</ContextBackLink>
+        {!nativeAppearance && listingActions}
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <LocationPhotoGallery listingId={location.id} lockedImages={location.lockedImages}
-          images={allImages}
-          title={location.title}
-          label={uiText("Ui.text_e6ba89e6f89b71")}
-          alt={uiText("Ui.text_46e748668f5e7a", { value1: String(location.title) })}
-          focalPoint={location.focalPoint}
-          fallback={<MapPin size={42} aria-hidden="true" />}
-        />
+      <div className={nativeAppearance ? "contents" : web.lead}>
+        {!nativeAppearance && <div data-location-heading className={web.heading}>
+          <LocationTitle title={location.title} id={location.id} />
+          <p><MapPin size={15} aria-hidden />{[location.city, location.type].filter(Boolean).join(" · ")}</p>
+        </div>}
+
+        <div data-location-gallery className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+          <LocationPhotoGallery locationMosaic={!nativeAppearance} listingId={location.id} lockedImages={location.lockedImages}
+            images={allImages}
+            title={location.title}
+            label={uiText("Ui.text_e6ba89e6f89b71")}
+            alt={uiText("Ui.text_46e748668f5e7a", { value1: String(location.title) })}
+            focalPoint={location.focalPoint}
+            fallback={<MapPin size={42} aria-hidden="true" />}
+          />
+        </div>
+
+        {!nativeAppearance && <>
+          <LocationOverview id={location.id} city={location.city} type={location.type} meta={meta}
+            amenityLabels={AMENITY_LABELS} setting={lageLabel} />
+          <div className={web.action}>
+            <strong>{listingPriceLabel(location.price, location.metadata, undefined, uiPriceLocale, uiPriceText)}</strong>
+            <a href={inquire ? "#location-contact" : "#booking-sidebar"} onClick={revisitSection}>
+              {inquire ? <Mail size={17} aria-hidden /> : <CalendarDays size={17} aria-hidden />}
+              {inquire ? bookingCopy("send") : location.instantBook ? uiText("Ui.text_4a1f597b972d57") : uiText("Ui.text_5dfb5bcd667e78")}
+            </a>
+          </div>
+        </>}
       </div>
 
       {/* Content + sidebar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 lg:pb-20">
-        <div className="flex gap-10 flex-col lg:flex-row">
+      <div data-location-content className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 lg:pb-20">
+        <div data-item-columns className="flex gap-10 flex-col lg:flex-row">
           {/* Left */}
           <div className="flex-1 min-w-0">
-            {/* Header */}
-            <div className="flex items-start justify-between gap-4 flex-wrap mb-2">
+            {nativeAppearance ? <div data-location-heading className="flex items-start justify-between gap-4 flex-wrap mb-2">
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap gap-2 mb-2">
-                  {location.tags.map((t) => (
-                    <span key={t} className="px-2 py-0.5 bg-bg-secondary border border-border text-text-muted text-xs rounded">{t}</span>
-                  ))}
-                  {location.verified && (
-                    <span className="flex items-center gap-1 px-2 py-0.5 bg-success/10 border border-success/20 text-success text-xs rounded">{uiText.rich("Ui.text_712de43869af36", { part1: () => (<CheckCircle size={11} />) })}</span>
-                  )}
-                </div>
+                {tags}
                 <h1 className="font-display text-3xl sm:text-4xl font-bold text-text-primary mb-1"><TranslatedText kind="listing" id={location.id} field="title">{location.title}</TranslatedText></h1>
                 <p className="text-text-secondary flex items-center gap-1.5">{uiText.rich("Ui.text_97a14078c43165", { part1: () => (<MapPin size={14} className="text-gold" />), value2: () => (location.city), value3: () => (location.type) })}</p>
               </div>
-              <div className="flex items-center gap-1">
-                {isOwner && (
-                  <Link href={`/dashboard?tab=listings`}
-                    className="flex items-center gap-1.5 px-3 py-1.5 border border-gold/40 text-gold text-xs font-medium rounded-lg hover:bg-gold/10 transition-colors">{uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={12} />) })}</Link>
-                )}
-                <FavoriteButton listingId={location.id} listingType="location" listingTitle={location.title}
-                  listingCity={location.city} listingPrice={location.price} listingImage={location.image} />
-                <ReportButton listingId={location.id} />
-              </div>
-            </div>
+              {listingActions}
+            </div> : <>
+              {(location.verified || location.tags.length > 0) && tags}
+              {location.description && <LocationDescription id={location.id} source={location.description} />}
+            </>}
 
             {/* Rating */}
-            <div className="flex items-center gap-3 py-4 border-b border-border mb-6">
+            {(nativeAppearance || canRate || ratingSummary.count > 0) && <div data-item-rating className="flex items-center gap-3 py-4 border-b border-border mb-6">
               <div className="flex gap-0.5">
                 {[1,2,3,4,5].map((s) => (
                   <button key={s} type="button"
@@ -292,14 +367,15 @@ export default function LocationDetail({ location }: { location: Location }) {
               ) : (
                 <span className="text-text-muted text-sm">{canRate ? uiText("Ui.text_a375a02f805fef") : user && !isOwner ? uiText("Ui.text_c05dd8c953b77c") : uiText("home.reviewsEmpty")}</span>
               )}
-            </div>
+            </div>}
 
             {readPublicLocationArea(location.metadata) && <section className="mb-8 space-y-3">
               <h2 className="text-lg font-semibold text-text-primary">{uiText("locationPrivacy.publicArea")}</h2>
               <div className="h-80"><LocationAreaMap readOnly locations={[{ ...location, metadata: location.metadata as Record<string, unknown> }]} activeId={null} onHover={ignoreMapChange} userLocation={null} radiusKm={0} appliedBounds={null} onApplyBounds={ignoreMapChange} /></div>
             </section>}
+            {nativeAppearance && <>
             {/* Key specs */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div data-item-facts className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
               {(() => {
                 const specIcons: Record<string, React.ReactNode> = {
                   [uiText("Ui.text_858a56aaf92c35")]: <Maximize2 size={14} className="text-gold" />,
@@ -337,8 +413,10 @@ export default function LocationDetail({ location }: { location: Location }) {
               </div>
             )}
 
+            </>}
             <ProductionCreditsDisplay credits={productionCredits} heading={uiText("Ui.text_308ba00501fe58")} />
 
+            {nativeAppearance && <>
             {/* Strom */}
             {meta.power_available && (
               <div className="mb-6 flex items-start gap-3 p-4 bg-bg-secondary border border-border rounded-xl">
@@ -392,6 +470,7 @@ export default function LocationDetail({ location }: { location: Location }) {
               </div>
             )}
 
+            </>}
             <ListingProductionSummary context="location" value={meta.production_details} />
             {/* Grundriss */}
             {location.floor_plan_url && (
@@ -409,7 +488,7 @@ export default function LocationDetail({ location }: { location: Location }) {
           </div>
 
           {/* Booking sidebar */}
-          <div className="lg:w-[360px] shrink-0">
+          <div data-item-sidebar className="lg:w-[360px] shrink-0">
             <div id="booking-sidebar" className="sticky top-20 space-y-4">
               <div className="bg-bg-secondary border border-border rounded-xl p-5">
                 <div className="flex items-end gap-1 mb-1">
@@ -424,6 +503,9 @@ export default function LocationDetail({ location }: { location: Location }) {
                   ) : <span className="text-text-muted text-sm">{uiText("home.reviewsEmpty")}</span>}
                 </div>
 
+                {!nativeAppearance && location.ownerId && !isOwner && <a href="#location-contact" onClick={revisitSection} className={web.contactLink}>
+                  {uiText.rich("Ui.text_003661ebcf8ea9", { part1: () => <MessageSquare size={15} aria-hidden /> })}
+                </a>}
                 <AvailabilityCalendar
                   dailyRate={location.price} currency={listingCurrency(location.metadata)}
                   onSelect={handleCalendarSelect}
@@ -443,37 +525,13 @@ export default function LocationDetail({ location }: { location: Location }) {
               </div>
 
               <ProfileLinks value={meta.profile_links} className="mb-4"/>
-            <ListingProviderCard provider={location.provider} />
-              {location.ownerId ? <InquiryForm serviceScope={location.provider.service?.id} listingId={location.id} listingTitle={location.title} listingType="location"
-                serviceDates={bookingStart && bookingEnd ? `${bookingDateKey(bookingStart)} – ${bookingDateKey(bookingEnd)}` : undefined} ownerId={location.ownerId} ownerName={location.ownerName ?? "Anbieter"} /> : <p className="rounded-xl border border-gold/30 bg-gold/10 p-4 text-xs leading-5 text-text-secondary">{uiText("Ui.text_5a8432095e77f2")}</p>}
+              {nativeAppearance ? contact : <div id="location-contact" className="space-y-3">{contact}</div>}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile sticky CTA */}
-      <div ref={mobileActions} data-location-mobile-actions="v1" className={`${styles.mobileActionBar} lg:hidden fixed bottom-0 inset-x-0 z-40 bg-bg-primary/95 backdrop-blur-sm border-t border-border px-4 py-3 flex items-center gap-3`}>
-        <div className="flex-1">
-          <div className="text-lg font-bold font-display text-text-primary">
-            {listingPriceLabel(location.price,location.metadata, undefined, uiPriceLocale, uiPriceText)}
-
-          </div>
-          <div className="flex items-center gap-1">
-            {ratingSummary.count > 0 ? (
-              <>{uiText.rich("Ui.text_27e8dc5cef9291", { part1: () => (<Star size={11} className="text-gold fill-gold" />), value3: () => (ratingSummary.avg.toFixed(1)), value4: () => (ratingSummary.count), count5: ratingSummary.count, part2: chunks => (<span className="text-xs text-text-secondary">{chunks}</span>) })}</>
-            ) : <span className="text-xs text-text-secondary">{uiText("home.reviewsEmpty")}</span>}
-          </div>
-        </div>
-        <button
-          onClick={() => {
-            const sidebar = document.getElementById("booking-sidebar");
-            if (sidebar) sidebar.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="bg-gold text-bg-primary font-semibold px-5 py-2.5 rounded-xl text-sm hover:bg-gold-light transition-colors shrink-0"
-        >
-          {location.instantBook ? uiText("Ui.text_4a1f597b972d57") : uiText("Ui.text_5dfb5bcd667e78")}
-        </button>
-      </div>
+      {nativeAppearance && priceActions}
     </div>
   );
 }

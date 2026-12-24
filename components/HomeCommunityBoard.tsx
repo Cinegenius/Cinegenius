@@ -36,7 +36,7 @@ export default function HomeCommunityBoard({ loggedIn }: { loggedIn: boolean }) 
     };
   }, [visible, setVisible]);
 
-  return <div ref={root} className="home-section-divider home-section-divider--wide">
-    {visible ? <CommunityBoard loggedIn={loggedIn} /> : <div className="site-container py-4"><Link href="/community" className="inline-flex min-h-11 items-center text-sm text-gold">{t("boardSeeAll")}</Link></div>}
+  return <div ref={root} className="min-w-0">
+    {visible ? <CommunityBoard loggedIn={loggedIn} /> : <Link href="/community" className="inline-flex min-h-11 items-center text-sm text-gold">{t("boardSeeAll")}</Link>}
   </div>;
 }

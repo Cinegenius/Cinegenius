@@ -106,3 +106,12 @@
 @media (min-width: 1024px) {
   .portrait { width: 144px; }
 }
+
+:global(html:not([data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"])) .page {
+  & .team { padding-block: 18px 28px; }
+  & .team article { padding-top: 16px; border-top: 1px solid var(--web-line); }
+  & .portrait, & .contact .join { border-radius: 3px; }
+  & :is(.team,.story) h2 { font-size: clamp(19px,1.65vw,24px); letter-spacing: -.025em; }
+  & .bio, & .story p { font-size: 15px; }
+  & .story { padding-block: 28px; }
+}

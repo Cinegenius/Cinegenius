@@ -1,0 +1,98 @@
+.section {
+  container: home-apps / inline-size;
+  min-inline-size: 0;
+}
+:global(.home-feed) > .section { margin-block-start: 0; }
+.list, .empty, .invite {
+  font: 400 13px/1.4 var(--font-dm-sans), sans-serif;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+.list {
+  --logo-size: 46px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.list li { min-inline-size: 0; }
+.list li + li, .invite { border-block-start: 1px solid var(--color-border); }
+.row {
+  display: grid;
+  grid-template-columns: var(--logo-size) minmax(0, 1fr) 15px;
+  grid-template-areas:
+    "icon description arrow"
+    "icon price       arrow";
+  gap: 4px clamp(10px, 2cqi, 14px);
+  align-content: start;
+  min-block-size: 44px;
+  padding-block: 14px;
+}
+.logo {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  position: relative;
+  inline-size: var(--logo-size);
+  block-size: var(--logo-size);
+  margin-block-start: 2px;
+}
+.logo img { object-fit: contain; }
+.details {
+  grid-area: description;
+  display: grid;
+  gap: 3px;
+  min-inline-size: 0;
+  text-wrap: pretty;
+}
+.details strong {
+  font: 620 16px/1.3 var(--font-dm-sans), sans-serif;
+  letter-spacing: -.022em;
+  color: var(--color-text-primary);
+}
+.price {
+  grid-area: price;
+  min-inline-size: 0;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+.row > svg { grid-area: arrow; align-self: center; }
+.row > svg, .row:is(:hover, :focus-visible) strong, .invite a { color: var(--frame-lime); }
+.invite {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  padding-block-start: 4px;
+}
+.invite a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.invite a svg { flex: none; }
+.invite a:hover { text-decoration: underline; }
+.invite span { flex: 1 1 205px; min-width: 0; }
+.empty { padding-block: 14px; }
+
+@container home-apps (min-width: 56rem) {
+  .list {
+    --logo-size: clamp(52px, 4.6cqi, 60px);
+    --inset: clamp(16px, 1.9cqi, 28px);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding-block: 10px 22px;
+  }
+  .list li + li { border-block-start: 0; border-inline-start: 1px solid var(--color-border); }
+  .list li:not(:first-child) .row { padding-inline-start: var(--inset); }
+  .list li:not(:last-child) .row { padding-inline-end: var(--inset); }
+  .row { block-size: 100%; padding-block: 4px; row-gap: 7px; }
+  .row > svg { align-self: start; margin-block-start: 3px; }
+  .details strong { font-size: 17px; }
+  .invite { padding-block-start: 8px; }
+}

@@ -140,6 +140,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Moje aplikacje",
+    "schoolsShort": "Szkoły",
     "schools": "Szkoły i akademie",
     "mySchool": "Zarządzaj profilem szkoły",
     "forShoot": "Do Twojej produkcji",
@@ -386,6 +387,12 @@
     "badgeHero": "Film · Fotografia · Treści · Reklama",
     "heroTitle1": "Znajdź lokalizacje, ekipę i",
     "heroTitle2": "sprzęt.",
+    "shootTitle": "Na twój plan",
+    "shootSearch": "Zawód, firma lub sprzęt",
+    "framesIntro": "Poznaj prace społeczności i osoby, które je tworzą.",
+    "framesMore": "Więcej prac",
+    "framesProfile": "Zobacz profil",
+    "framesPlay": "Odtwórz film",
     "homepageDescription": "Znajdź lokalizacje, ekipę, talenty i sprzęt do filmów, fotografii i treści.",
     "heroSearchAction": "Znajdź do mojego projektu",
     "heroPresentAction": "Rozpocznij za darmo",
@@ -15804,6 +15811,12 @@
     "allCountries": "Wszystkie kraje",
     "empty": "Nie ma jeszcze zatwierdzonych szkół dla tego wyboru.",
     "all": "Zobacz wszystkie",
+    "groups": {
+      "university": "Uczelnie",
+      "academy": "Akademie",
+      "vocational": "Szkoły zawodowe",
+      "training": "Placówki kształcenia ustawicznego"
+    },
     "kinds": {
       "university": "Uczelnia",
       "academy": "Akademia / szkoła specjalistyczna",
@@ -16838,6 +16851,12 @@
     "collapse": "Zamknij powiększony widok",
     "entries": "{count} wpisów",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Zaplecze",
+    "lighting": "Oświetlenie i sprzęt techniczny",
+    "delivery": "Dostawy i rozładunek",
+    "terms": "Godziny i warunki realizacji zdjęć"
   },
   "LocationPhotos": {
     "choiceHelp": "Decydujesz dla każdej lokacji, także domów i mieszkań: zdjęcie główne jest publiczne. Pozostałe mogą być publiczne lub wymagać zgody. Chronione zdjęcia pojawiają się jako rozmyte podglądy.",

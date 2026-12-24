@@ -1,5 +1,8 @@
 "use client";
 import BrowseResultCount from "@/components/BrowseResultCount";
+import PageHeader from "@/components/PageHeader";
+import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
+import styles from "./Search.module.css";
 
 import ResultCard, { getLocalizedTypeConfig } from "@/components/SearchResultCard";
 import dynamic from "next/dynamic";
@@ -55,14 +58,14 @@ function getLocalizedSUGGESTIONS(translate: (key: string) => string) { return ([
   translate("Ui.text_ae6b424c00c367"),
 ]); }
 
-function getLocalizedTABS(translate: (key: string) => string) {
+function getLocalizedTABS(translate: (key: string) => string, native: boolean) {
   return ([
   { id: "all",      label: translate("common.all"),       icon: Search   },
   { id: "profile",  label: translate("nav.crew"),       icon: Users    },
   { id: "location", label: translate("nav.locations"),   icon: MapPin   },
   { id: "job",      label: translate("nav.jobs"),       icon: Briefcase },
   { id: "vehicle",  label: translate("footer.links_vehicles"),  icon: Car      },
-  { id: "prop",     label: translate("search.typeProps"), icon: Package  },
+  { id: "prop",     label: native ? translate("search.typeProps") : translate("nav.marketplace"), icon: Package  },
   { id: "company",  label: translate("nav.companies"),     icon: Building2 },
   {id:"animal", label:ANIMAL_DEPARTMENT_LABEL, icon:PawPrint},
 ] as const);
@@ -74,7 +77,7 @@ function EmptyState({ query }: { query: string }) {
   const uiText = useTranslations();
 
   return (
-    <div className="flex flex-col items-center justify-center py-20 text-center">
+    <div data-search-empty="" className="flex flex-col items-center justify-center py-20 text-center">
       <div className="w-16 h-16 rounded-2xl bg-bg-elevated border border-border flex items-center justify-center mb-4">
         <Search size={24} className="text-text-muted" />
       </div>
@@ -108,7 +111,8 @@ function SearchContent() {
   };
 
   const typeConfig = getLocalizedTypeConfig(uiText);
-  const TABS = getLocalizedTABS(uiText);
+  const native = useNativeAppAppearance();
+  const TABS = getLocalizedTABS(uiText, native);
 
 
   const t = useTranslations("search");
@@ -125,15 +129,15 @@ function SearchContent() {
   const [availableTypes, setAvailableTypes] = useState<string[]>([]);
   const searchSerial = useRef({ value: 0 });
   const [searchError, setSearchError] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(initialQ.trim().length >= 2);
   const [hasSearched, setHasSearched] = useState(!!initialQ);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const doSearch = useCallback(async (q: string, tab?: string) => {
     const serial = ++searchSerial.current.value;
-    if (q.length < 2) { setResults([]); setAvailableTypes([]); setLoading(false); return; }
     setSearchError(false);
+    if (q.length < 2) { setResults([]); setAvailableTypes([]); setLoading(false); setHasSearched(false); return; }
     setLoading(true);
     setHasSearched(true);
     const t = tab ?? activeTab;
@@ -156,7 +160,7 @@ function SearchContent() {
     ++counter.value;
     debounceRef.current = setTimeout(() => {
       if (!inputValue.trim()) {
-        setAvailableTypes([]); setLoading(false); setResults([]); setQuery(""); setHasSearched(false);
+        setAvailableTypes([]); setLoading(false); setResults([]); setQuery(""); setHasSearched(false); setSearchError(false);
         return;
       }
       setQuery(inputValue.trim());
@@ -186,19 +190,25 @@ function SearchContent() {
   };
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div data-frame-search="" className={native ? "pt-16 min-h-screen" : styles.page}>
+      {!native && <PageHeader
+        badge={t("accessibleLabel")}
+        title={uiText("Ui.text_a4f2922e2d958e")}
+        description={t("hint")}
+        withBackdrop={false}
+      />}
       {/* ── Header / Search bar ── */}
-      <div className="bg-bg-secondary border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="mb-2">
+      <div data-search-tools="" className={native ? "bg-bg-secondary border-b border-border" : "site-container"}>
+        <div className={native ? "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8" : undefined}>
+          {native && <div className="mb-2">
             <p className="text-xs uppercase tracking-widest text-gold font-semibold mb-1">{uiText("Ui.text_a4f2922e2d958e")}</p>
             <h1 className="font-display text-3xl font-bold text-text-primary">
               {query ? <>{uiText.rich("Ui.text_5e878a7206c9f4", { value2: () => (query), part1: chunks => (<span className="text-gradient-gold">{chunks}</span>) })}</> : uiText("Ui.text_2380dfc08d3487")}
             </h1>
-          </div>
+          </div>}
 
           {/* Search input */}
-          <div className="relative mt-5">
+          <div data-search-field="" className={native ? "relative mt-5" : "relative"}>
             {loading
               ? <Loader2 size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-gold animate-spin" />
               : <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted" />
@@ -206,6 +216,7 @@ function SearchContent() {
             <input
               aria-label={t("accessibleLabel")}
               ref={inputRef}
+              enterKeyHint="search"
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
@@ -233,7 +244,7 @@ function SearchContent() {
 
           {/* Suggestion chips — only when empty */}
           {!inputValue && (
-            <div className="flex flex-wrap gap-2 mt-3">
+            <div data-search-suggestions="" className="flex flex-wrap gap-2 mt-3">
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
@@ -248,15 +259,18 @@ function SearchContent() {
         </div>
 
         {/* ── Category Tabs ── */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={native ? "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" : undefined}>
           {searchError && <p role="alert" className="flex items-center gap-3 text-sm text-text-secondary">{uiText("System.requestFailed")}<button type="button" className="min-h-11 underline" onClick={() => doSearch(query)}>{uiText("MarketplaceNavigation.retry")}</button></p>}
-          <div className="flex flex-wrap gap-1 pb-px">
+          <div data-search-tabs="" hidden={!native && !hasSearched && activeTab === "all"} className="flex flex-wrap gap-1 pb-px">
             {TABS.filter(tab => tab.id === "all" || tab.id === activeTab || availableTypes.includes(tab.id)).map(({ id, label, icon: Icon }) => {
               const count = countFor(id);
               const isActive = activeTab === id;
               return (
                 <button
                   key={id}
+                  type="button"
+                  data-search-tab={id}
+                  aria-pressed={isActive}
                   onClick={() => setActiveTab(id)}
                   className={`flex items-center gap-1.5 px-4 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition-all ${
                     isActive
@@ -266,7 +280,7 @@ function SearchContent() {
                 >
                   <Icon size={13} />
                   {id === "animal" ? animals("portfolio") : label}
-                  {results.length > 0 && count > 0 && (
+                  {results.length > 0 && count > 0 && (native || (id !== "all" && activeTab === "all")) && (
                     <span className={`ml-0.5 text-xs px-1.5 py-0.5 rounded-full ${isActive ? "bg-gold/15 text-gold" : "bg-bg-elevated text-text-muted"}`}>
                       {count}
                     </span>
@@ -274,13 +288,16 @@ function SearchContent() {
                 </button>
               );
             })}
+            {!native && hasSearched && !searchError && (
+              <span role="status" data-search-count="">{!loading && t("resultCount", { count: filtered.length })}</span>
+            )}
           </div>
         </div>
       </div>
 
       {/* ── Results ── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {(hasSearched || loading) && (
+      <div data-search-output="" aria-busy={loading} className={native ? "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8" : "site-container"}>
+        {native && (hasSearched || loading) && (
             <div className="flex items-center justify-between mb-6">
               <BrowseResultCount count={loading ? null : filtered.length} label={uiText.rich("Ui.text_a225506f79fe9e", { count: filtered.length, part1: chunks => (<span className="font-semibold text-text-primary">{chunks}</span>), value4: () => (activeTab !== "all" && uiText("Ui.text_935a17e04ee5cc", { value1: String(TABS.find((t) => t.id === activeTab)?.label) })) })} />
             </div>
@@ -292,7 +309,7 @@ function SearchContent() {
         )}
 
         {!loading && !hasSearched && (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
+          <div data-search-start="" className="flex flex-col items-center justify-center py-20 text-center">
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 mb-10 max-w-lg mx-auto">
               {Object.entries(typeConfig).filter(([k]) => k !== "creator").map(([key, cfg]) => {
                 const Icon = cfg.icon;
@@ -303,7 +320,7 @@ function SearchContent() {
                     className={`flex flex-col items-center gap-2 p-3 rounded-xl border ${cfg.bgColor} hover:scale-105 transition-transform`}
                   >
                     <Icon size={18} className={cfg.color} />
-                    <span className={`text-[10px] font-medium ${cfg.color}`}>{key === "animal" ? animals("portfolio") : cfg.pluralLabel}</span>
+                    <span className={`text-[10px] font-medium ${cfg.color}`}>{key === "animal" ? animals("portfolio") : key === "prop" && !native ? uiText("nav.marketplace") : cfg.pluralLabel}</span>
                   </Link>
                 );
               })}
@@ -320,7 +337,7 @@ function SearchContent() {
           <>
 
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <div data-frame-results="" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
               {filtered.map((r) => (
                 <ResultCard key={`${r.type}-${r.id}`} result={r} />
               ))}
@@ -328,14 +345,14 @@ function SearchContent() {
 
             {/* Quick links to category pages */}
             {query && (
-              <div className="mt-10 pt-8 border-t border-border">
+              <div data-search-more="" className="mt-10 pt-8 border-t border-border">
                 <p className="text-xs uppercase tracking-widest text-text-muted font-semibold mb-4">{uiText("Ui.text_dc1a8174b56c72")}</p>
                 <div className="flex flex-wrap gap-3">
                   {[
                     { href: `/creators?q=${encodeURIComponent(query)}`, label: uiText("Ui.text_eef367c607be80"), icon: Users },
                     { href: `/locations?q=${encodeURIComponent(query)}`, label: uiText("locations.allLocations"), icon: MapPin },
                     { href: `/jobs?q=${encodeURIComponent(query)}`, label: uiText("Ui.text_3743bce939bbde"), icon: Briefcase },
-                    { href: `/props?q=${encodeURIComponent(query)}`, label: uiText("Ui.text_56e36065868342"), icon: Package },
+                    { href: `/props?q=${encodeURIComponent(query)}`, label: native ? uiText("Ui.text_56e36065868342") : uiText("nav.marketplace"), icon: Package },
                     { href: `/vehicles?q=${encodeURIComponent(query)}`, label: uiText("Ui.text_21411272cc2504"), icon: Car },
                   ].map(({ href, label, icon: Icon }) => (
                     <Link
@@ -359,7 +376,9 @@ function SearchContent() {
 const UnifiedSearchResults = dynamic(() => import("@/components/UnifiedSearchResults"));
 function SearchRoute() {
   const params = useSearchParams();
-  return params.has("plan") || params.get("smart") === "1" ? <UnifiedSearchResults /> : <SearchContent />;
+  const native = useNativeAppAppearance();
+  if (!params.has("plan") && params.get("smart") !== "1") return <SearchContent />;
+  return native ? <UnifiedSearchResults /> : <div className={styles.smart}><UnifiedSearchResults /></div>;
 }
 
 export default function SearchPage() {

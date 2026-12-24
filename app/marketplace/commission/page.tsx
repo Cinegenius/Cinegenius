@@ -106,7 +106,7 @@ export default function CommissionPage() {
   }
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div data-web-page="commission" className="pt-16 min-h-screen">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
         <Link href="/marketplace" className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-gold transition-colors mb-8">{uiText.rich("Ui.text_e36e18db08afaa", { part1: () => (<ArrowLeft size={14} />) })}</Link>
 
@@ -155,6 +155,7 @@ export default function CommissionPage() {
                   {propTypes.map((t) => (
                     <button
                       key={t}
+                      aria-pressed={form.propType === t}
                       onClick={() => set("propType", t)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
                         form.propType === t

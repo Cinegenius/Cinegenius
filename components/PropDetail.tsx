@@ -1,4 +1,5 @@
 "use client";
+import styles from "@/components/OfferDetail.module.css";
 import ProfileLinks from '@/components/ProfileLinks';
 import ListingProductionSummary from '@/components/ListingProductionSummary';
 import { productionContext } from '@/lib/listing-production-details';
@@ -115,8 +116,8 @@ export default function PropDetail({ prop }: { prop: Prop }) {
   const images = [prop.image, ...(prop.extra_images ?? [])].filter(Boolean) as string[];
 
   return (
-    <div className="pt-16 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div data-frame-item="prop" className={`pt-16 min-h-screen ${styles.market}`}>
+      <div data-item-shell className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <ContextBackLink href="/props" className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-gold transition-colors mb-6">{uiText.rich("Ui.text_b9e55c90e630d4", { part1: () => (<ArrowLeft size={14} />) })}</ContextBackLink>
 
         <header data-offer-heading className="mb-6 min-w-0">
@@ -124,7 +125,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
               <h1 className="min-w-0 break-words font-display text-3xl font-bold leading-tight text-text-primary sm:text-4xl [overflow-wrap:anywhere]">
                 <TranslatedText kind="listing" id={prop.id} field="title">{prop.title}</TranslatedText>
               </h1>
-            <div className="flex flex-wrap gap-2 mb-3">
+            <div data-offer-tags className="flex flex-wrap gap-2 mb-3">
               <span className="max-w-full break-words rounded-full border border-border bg-bg-secondary px-2.5 py-1 text-xs text-text-muted [overflow-wrap:anywhere]">
                 {marketplaceCategoryLabel(prop.category,catalog)}
               </span>
@@ -151,7 +152,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
 
         <ListingPhotoGallery images={images} title={prop.title} label={uiText("Ui.text_b4115e7d5bd859")} focalPoint={prop.focalPoint} />
 
-        <div className="flex gap-10 flex-col lg:flex-row">
+        <div data-item-columns className="flex gap-10 flex-col lg:flex-row">
           {/* LEFT */}
           <div className="flex-1 min-w-0">
             <div data-offer-actions className="mb-5 min-w-0 space-y-3">
@@ -187,7 +188,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
             </div>
 
             {/* Rating */}
-            <div className="flex items-center gap-3 py-4 border-y border-border mb-6">
+            <div data-item-rating className="flex items-center gap-3 py-4 border-y border-border mb-6">
               <div className="flex gap-0.5">
                 {[1,2,3,4,5].map((s) => (
                   <button key={s} type="button"
@@ -206,7 +207,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
               )}
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div data-item-facts className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
               {[
                 { label: market("mode"), value: listingPriceLabel(prop.dailyRate,prop.pricing,"/Tag",locale,market) },
                 ...(!service ? [{ label: uiText("props.conditionLabel"), value: prop.condition || "—" }] : []),
@@ -241,7 +242,7 @@ export default function PropDetail({ prop }: { prop: Prop }) {
           </div>
 
           {/* BOOKING SIDEBAR */}
-          <div className="lg:w-[360px] shrink-0">
+          <div data-item-sidebar className="lg:w-[360px] shrink-0">
             <div className="sticky top-20">
               <div className="bg-bg-secondary border border-border rounded-xl p-6">
                 <div className="flex items-end gap-1 mb-5">

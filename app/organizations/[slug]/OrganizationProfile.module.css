@@ -1,0 +1,187 @@
+:global(html:not([data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"])) :global(.site-main:not([data-native-app-surface])) .profile {
+  overflow-wrap: anywhere;
+  --line: #363936;
+
+  & :global(.site-container) { max-width: 1240px; }
+  & :global(.site-page-hero) {
+    border-color: var(--line);
+  }
+  & :global(.site-page-hero) > :global(.site-container) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) fit-content(30%);
+    align-items: center;
+    gap: 5px 0;
+    padding-block: 24px;
+  }
+  & :global(.site-page-hero) > :global(.site-container) > div,
+  & :global(.site-page-hero) > :global(.site-container) > div:first-child > div,
+  & [data-org-meta] { display: contents; }
+  & [data-org-logo] {
+    grid-area: 1 / 1 / span 4;
+    width: clamp(125px,13vw,174px);
+    height: auto;
+    aspect-ratio: 1.78;
+    padding: 9px;
+    margin: 0;
+    margin-inline: 0 22px;
+    border: 0;
+    border-radius: 3px;
+  }
+  & [data-org-logo] img { object-fit: contain; min-height: 0; }
+  & [data-page-header="badge"], & [data-page-header="title"], & [data-page-header="description"],
+  & [data-org-topics], & [data-org-meta] > p {
+    grid-column: 2;
+    min-width: 0;
+    margin: 0;
+  }
+  & [data-page-header="badge"] { padding: 0; border: 0; background: none; }
+  & [data-page-header="badge"] span { font: 600 11px/1.4 var(--font-mono-face); color: var(--frame-lime); }
+  & [data-page-header="title"] { font: 400 clamp(25px,2.45vw,34px)/1.13 var(--font-impact); text-wrap: balance; }
+  & [data-page-header="description"] { max-width: none; color: var(--color-text-secondary); font-size: 14px; }
+  & [data-org-topics] { gap: 5px 13px; }
+  & [data-org-topics] span { padding: 0; margin: 0; color: var(--color-text-muted); border: 0; }
+  & [data-org-topics]:empty, & [data-org-contact]:empty { display: none; }
+  & [data-org-contact] {
+    grid-area: 1 / 3 / span 4;
+    justify-content: flex-end;
+    margin: 0;
+    margin-inline-start: 20px;
+    gap: 8px;
+    min-width: 0;
+  }
+  & [data-org-contact] [data-profile-links] { justify-content: inherit; }
+  & [data-org-contact] a { border-radius: 3px; font-weight: 600; justify-content: center; }
+  & [data-org-contact] > a, & [data-org-contact]:not(:has(> a)) [data-profile-links] > a:first-child {
+    background: var(--frame-lime);
+    color: #111212;
+    border-color: var(--frame-lime);
+  }
+  & [data-org-contact] a:hover { border-color: var(--frame-lime); text-decoration: underline; }
+  & [data-org-main] { padding-top: 22px; }
+  & [data-org-main] h2 { font: 700 clamp(18px,1.6vw,22px)/1.3 var(--font-sans); letter-spacing: -.025em; }
+  & [aria-labelledby="organization-description"] {
+    min-width: 0;
+    max-width: none;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: clamp(16px,1.7vw,24px);
+    margin: 0;
+  }
+  & [id="organization-intro"] { font-size: 15px; line-height: 1.6; white-space: pre-line; }
+  & [aria-labelledby="public-organization-entries"] > div:has(> form) {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+  & [aria-labelledby="public-organization-entries"] :is(input,button,nav a) { border-radius: 3px; }
+  & [aria-labelledby="public-organization-entries"] > div:has(> form) > div { gap: 8px; align-items: end; }
+  & [aria-labelledby="public-organization-entries"] > div:has(> form) button[type="submit"] {
+    background: var(--frame-lime);
+    color: #111212;
+  }
+  & div:has(> [data-news-observation]) { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
+  & [data-news-observation] {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    padding: 18px 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  & [data-news-observation] > div { gap: 16px; }
+  & [data-news-observation] figure { width: 29%; max-width: 150px; }
+  & [data-news-observation] figure a { aspect-ratio: 1.78; height: auto; border-radius: 3px; }
+  & [data-news-observation] figure img { object-fit: contain; }
+  & [data-news-observation] h3 { margin-top: 4px; font-size: 17px; line-height: 1.32; text-wrap: pretty; }
+  & [data-news-observation] > p { margin-top: 7px; line-height: 1.5; }
+
+  & [aria-labelledby="public-organization-entries"] > div:has(> [aria-label]:empty) > [aria-label]:empty { display: none; }
+
+  @media (min-width: 901px) {
+    /* Keep sorting beside the search when no active filters need their own row. */
+    & [aria-labelledby="public-organization-entries"]:has(> div:nth-child(3) > [aria-label]:empty) {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(145px,28%);
+      gap: 14px 10px;
+      & > div { grid-column: 1 / -1; margin-block: 0; }
+      & > div:has(> form) { display: contents; }
+      & form { grid-area: 2 / 1; }
+      & > div:has(> form) > div { grid-area: 3 / 1 / auto / -1; margin-top: 0; }
+      & > div:nth-child(3) { grid-area: 2 / 2; min-width: 0; }
+      & > div:nth-child(3) > div:last-child { width: 100%; }
+    }
+    & [data-org-main]:has(> [aria-labelledby="organization-description"]) {
+      display: grid;
+      grid-template-columns: minmax(0,1.7fr) minmax(0,1fr);
+      column-gap: clamp(20px,2.5vw,34px);
+      align-items: start;
+    }
+    & [aria-labelledby="organization-description"] { grid-area: 1 / 2 / span 2; }
+    & [data-org-main] > :not([aria-labelledby="organization-description"]) { grid-column: 1; min-width: 0; }
+  }
+
+  @media (max-width: 900px) {
+    & :global(.site-page-hero) > :global(.site-container) { grid-template-columns: auto minmax(0,1fr); padding-block: 16px; }
+    & [data-org-logo] { width: clamp(74px,20vw,130px); margin-inline-end: 12px; padding: 5px; }
+    & [data-page-header="title"] { font-size: clamp(21px,5.55vw,28px); }
+    & [data-page-header="description"] { font-size: 13px; }
+    & [data-org-contact] { grid-area: auto / 1 / auto / -1; justify-content: flex-start; margin: 8px 0 0; }
+    & [data-org-main] { padding-top: 14px; }
+    & [aria-labelledby="public-organization-entries"] > div:not(:last-child) { margin-bottom: 10px; }
+    & [aria-labelledby="public-organization-entries"] > div:has(> form) > div { margin-top: 8px; }
+    & [aria-labelledby="organization-description"] { margin-bottom: 18px; padding: 14px 16px 4px; }
+    & [aria-labelledby="organization-description"]:not(:has([data-org-expand])) { padding-bottom: 14px; }
+    & [id="organization-description"] { margin-bottom: 6px; }
+    & [id="organization-intro"] { font-size: 14px; }
+    & [id="organization-intro"][data-compact="true"] { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    & [data-org-expand] { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; color: var(--frame-lime); font-size: 14px; font-weight: 600; }
+    & [data-news-observation] > div { gap: 10px; }
+    & [data-news-observation] h3 { font-size: 15px; }
+    & [data-news-observation] { padding-block: 14px; }
+    & [aria-labelledby="public-organization-entries"] > div:has(> form) > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+}
+
+:global(html:not([data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"])) :global(.site-main:not([data-native-app-surface])) .profile[data-org-showcase="true"] {
+  & [data-org-main] {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-items: start;
+    gap: 18px;
+  }
+  & [data-org-main] > :not([aria-labelledby="organization-description"]) { grid-column: 1/-1; }
+  & [aria-labelledby="organization-description"] { margin: 0; }
+  & [id="organization-intro"][data-compact="true"] {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  & [data-org-expand] { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; color: var(--frame-lime); font-size: 14px; font-weight: 600; }
+  & [data-news-observation] { min-width: 0; overflow-wrap: anywhere; }
+  @media (min-width:901px) {
+    & [data-org-logo], & [data-org-topics] { display: none; }
+    & [data-org-main]:has([aria-labelledby="organization-description"]) {
+      grid-template-columns: minmax(0,2.7fr) minmax(260px,1fr);
+    }
+    & [data-org-main] > :first-child { grid-column: 1; }
+    & [aria-labelledby="organization-description"] { grid-area: 1 / 2; align-self: stretch; }
+    & [id="organization-intro"][data-compact="true"] { -webkit-line-clamp: 6; }
+    & div:has(> [data-news-observation]) {
+      grid-template-columns: repeat(auto-fit,minmax(min(100%,285px),1fr));
+      gap: 14px;
+    }
+    & [data-news-observation] {
+      padding: 16px;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    & [data-news-observation] > div { flex-direction: column; gap: 9px; }
+    & [data-news-observation] figure { width: 100%; max-width: none; }
+    & [data-news-observation] figure a { aspect-ratio: 2.1; }
+    & [data-news-observation] h3 { font-size: 16px; }
+    & [data-news-observation]:has(h3 a:hover) { border-color: var(--frame-lime); }
+  }
+}

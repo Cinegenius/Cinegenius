@@ -25,9 +25,10 @@ function CompanyCategoryRow({ id, label, stateKey, children }: { id: string; lab
     onClickCapture={save}>{children}</div>;
 }
 
-export default function DirectoryCategorySections<T>({ sections, label, onSelect, renderCard, compactOffers = false, compactCompanies = false, companyStateKey = "" }: {
+export default function DirectoryCategorySections<T>({ sections, label, onSelect, renderCard, renderIcon, compactOffers = false, compactCompanies = false, companyStateKey = "" }: {
   sections: DirectorySection<T>[]; label: (id: string) => string;
   onSelect: (id: string) => void; renderCard: (row: T) => ReactNode;
+  renderIcon?: (id: string) => ReactNode;
   compactOffers?: boolean;
   compactCompanies?: boolean;
   companyStateKey?: string;
@@ -36,7 +37,7 @@ export default function DirectoryCategorySections<T>({ sections, label, onSelect
   return <div className={`directory-category-sections${compactOffers ? " directory-offer-sections" : ""}${compactCompanies ? " directory-company-sections" : ""}`}>
     {sections.map(section => <section key={section.id} className="directory-category-section" aria-label={label(section.id)}>
       <div className="directory-category-heading">
-        <h2>{label(section.id)}</h2>
+        <h2>{renderIcon ? <>{renderIcon(section.id)}<span>{label(section.id)}</span></> : label(section.id)}</h2>
         <button type="button" onClick={() => onSelect(section.id)} aria-label={t("showCategory", { category: label(section.id) })}>
           {t("showAll")}<ArrowRight size={16} aria-hidden="true" />
         </button>

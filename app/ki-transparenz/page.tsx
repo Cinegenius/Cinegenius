@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AiTransparencyPage() {
   const t = await getTranslations("AiTransparency");
-  return <main className="min-h-screen pb-12">
+  return <main data-web-page="guide" className="min-h-screen pb-12">
     <PageHeader badge={t("badge")} title={t("title")} description={t("description")} />
     <div className="site-container space-y-6 py-6 sm:py-9">
       <section aria-labelledby="ai-development" className="rounded-xl border border-border bg-bg-secondary p-5 sm:p-6">

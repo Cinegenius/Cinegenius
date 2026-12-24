@@ -89,8 +89,10 @@ export function jobDateLabel(job: BrowseJob, locale: string): string {
   const schedule = job.schedule;
   if (!schedule?.startDate) return jobFacts(job).shootDates;
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+  // Node and browser ICU versions differ on thin spaces in date ranges during hydration.
   return schedule.endDate && schedule.endDate !== schedule.startDate
-    ? dates.formatRange(new Date(schedule.startDate), new Date(schedule.endDate)) : dates.format(new Date(schedule.startDate));
+    ? dates.formatRange(new Date(schedule.startDate), new Date(schedule.endDate)).replace(/[\u2009\u202f]/g, " ")
+    : dates.format(new Date(schedule.startDate));
 }
 
 export function jobRecord(row: Record<string, unknown>): BrowseJob {

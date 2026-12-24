@@ -120,7 +120,7 @@ export default async function BTSPage() {
   }
 
   return (
-    <div className="relative min-h-screen">
+    <div data-web-page="bts" className="relative min-h-screen">
       <div className="relative z-10">
 
       {/* Hero */}

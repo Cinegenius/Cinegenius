@@ -140,6 +140,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "As minhas aplicações",
+    "schoolsShort": "Escolas",
     "schools": "Escolas e academias",
     "mySchool": "Gerir perfil da escola",
     "forShoot": "Para a tua produção",
@@ -386,6 +387,12 @@
     "badgeHero": "Cinema · Fotografia · Conteúdo · Publicidade",
     "heroTitle1": "Encontre Locais, Equipa &",
     "heroTitle2": "Equipamento.",
+    "shootTitle": "Para a tua rodagem",
+    "shootSearch": "Profissão, empresa ou equipamento",
+    "framesIntro": "Descobre os trabalhos da comunidade e quem os criou.",
+    "framesMore": "Mais trabalhos",
+    "framesProfile": "Ver perfil",
+    "framesPlay": "Reproduzir vídeo",
     "homepageDescription": "Encontre locais, equipa, talento e equipamento para cinema, fotografia e conteúdo.",
     "heroSearchAction": "Encontrar para o meu projeto",
     "heroPresentAction": "Começar gratuitamente",
@@ -15804,6 +15811,12 @@
     "allCountries": "Todos os países",
     "empty": "Ainda não há escolas aprovadas para esta seleção.",
     "all": "Ver todas",
+    "groups": {
+      "university": "Instituições de ensino superior",
+      "academy": "Academias",
+      "vocational": "Escolas profissionais",
+      "training": "Entidades de formação contínua"
+    },
     "kinds": {
       "university": "Universidade / ensino superior",
       "academy": "Academia / escola especializada",
@@ -16838,6 +16851,12 @@
     "collapse": "Fechar vista ampliada",
     "entries": "{count} entradas",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Infraestruturas",
+    "lighting": "Iluminação e equipamento técnico",
+    "delivery": "Entregas e descargas",
+    "terms": "Horários e condições de filmagem"
   },
   "LocationPhotos": {
     "choiceHelp": "Escolhes em cada local, incluindo casas e apartamentos: a foto principal é pública. As restantes podem ser públicas ou exigir autorização. As fotos protegidas aparecem como pré-visualizações desfocadas.",

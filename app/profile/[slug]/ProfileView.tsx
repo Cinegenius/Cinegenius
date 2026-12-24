@@ -1,4 +1,5 @@
 "use client";
+import { BriefcaseBusiness, CalendarDays, CircleCheck, Languages, Navigation, Wallet, SquareUserRound, Expand } from "lucide-react";
 import {publicProfileLinks} from '@/lib/profile-links';
 import ProfileLocations from "@/components/ProfileLocations";
 import CompanyVideoPortfolio from "@/components/companies/CompanyVideoPortfolio";
@@ -21,6 +22,8 @@ import { profileTraitLabel, profileTravelValue } from "@/lib/profile-trait-label
 import { listingPriceLabel } from "@/lib/listing-price";
 import { marketplaceCategoryLabel } from "@/lib/marketplace-offer";
 import Image from "@/components/MediaImage";
+import ProfileLocationGallery from "@/components/ProfileLocationGallery";
+import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import ListingImage from "@/components/ListingImage";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
@@ -31,7 +34,10 @@ import {
   MapPin, MessageSquare, Award, ChevronDown, ChevronUp,
   Pencil, ExternalLink, X, Check, Globe,
   Ban, Users2, MoreHorizontal, Phone, Mail, Send,
+  Drone, FileBadge, Forklift, HardHat, HeartPulse, IdCard, Plane, Radio, Ship, Video, Waves, Zap,
+  type LucideIcon,
 } from "lucide-react";
+import { licenseDetails } from "@/lib/licenses";
 import type { UserProfile, ProfileImage, FilmographyEntry, ProfileAward, ProjectCredit } from "@/lib/profile-types";
 import ReviewsSection from "@/components/ReviewsSection";
 import { PROFILE_CATEGORY_MAP, PROFILE_TYPE_LABELS } from "@/lib/profile-types";
@@ -41,6 +47,8 @@ import PhotoLikeButton from "@/components/PhotoLikeButton";
 import { markPhotoNavigation, photoHref } from "@/lib/photo-link";
 import CompanyBadge, { type CompanyMemberships } from "@/components/ProfileCompanyLinks";
 import ProfileRoles from "./ProfileRoles";
+import { TalentFeature, TalentStat } from "./TalentOverview";
+import talent from "./TalentWeb.module.css";
 import ProfileCardPhoto from "@/components/ProfileCardPhoto";
 import ResilientPublicImage from "@/components/ResilientPublicImage";
 import { profileCoverStyle } from "@/lib/profile-cover";
@@ -152,7 +160,7 @@ function AdditionalProfileOccupations({profile}: {profile: UserProfile}) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 mb-4">
+    <div data-person-heading="" role="heading" aria-level={2} className="flex items-center gap-2 mb-4">
       <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
       <p className="text-[10px] uppercase tracking-widest text-text-muted/70 font-semibold">
         {children}
@@ -375,17 +383,21 @@ function ListingsSection({ listings }: { listings: PublicListing[] }) {
 
 
   const market=useTranslations("MarketplaceOffer"),catalog=useTranslations("MarketplaceCatalog"),locale=useLocale();
+  const nativeAppearance = useNativeAppAppearance();
   if (!listings.length) return null;
   const grouped = listings.reduce<Record<string, PublicListing[]>>((acc, l) => {
     (acc[l.type] = acc[l.type] ?? []).push(l);
     return acc;
   }, {});
+  const locations = nativeAppearance ? [] : grouped.location ?? [];
+  const groups = Object.entries(grouped).filter(([type]) => !locations.length || type !== "location");
   return (
     <>
       <Divider />
-      <SectionLabel>{uiText("profile.tabListings")}</SectionLabel>
+      {locations.length > 0 && <ProfileLocationGallery locations={locations} />}
+      {groups.length > 0 && <SectionLabel>{uiText("profile.tabListings")}</SectionLabel>}
       <div className="space-y-3">
-        {Object.entries(grouped).map(([type, items]) => {
+        {groups.map(([type, items]) => {
           const meta = LISTING_TYPE_META[type] ?? { label: type, color: "text-text-muted", href: (id: string) => `/${type}/${id}` };
           return (
             <div key={type}>
@@ -531,6 +543,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
   const crewEquipment = crewData.equipment_known ?? [];
   const crewSoftware = crewData.software ?? [];
   const crewCertificates = crewData.certificates ?? [];
+  const nativeAppearance = useNativeAppAppearance();
 
   // Main headshot = avatar; strip = profile_images
   const mainShot = profile.avatar_url ?? null;
@@ -575,19 +588,19 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
   ] as const).filter((l): l is NonNullable<typeof l> & { url: string } => l !== null && !!l.url) as { label: string; url: string; icon?: boolean; contactIcon?: "phone" | "mail" }[];
 
   return (
-    <div className="min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
+    <div data-frame-detail="talent" className={`${talent.root} min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]`}>
       {lightbox && <Lightbox src={lightbox} onClose={() => setLightbox(null)} />}
 
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className="pt-16 bg-bg-primary">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
           {presentation === "cover" && <PresentationCover profile={profile} />}
-          <div data-profile-presentation={presentation} className={presentation === "auto" ? "grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10 items-start" : largePresentation ? "grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-[96px_minmax(0,1fr)]"}>
+          <div data-talent-lead="" data-profile-presentation={presentation} className={presentation === "auto" ? "grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10 items-start" : largePresentation ? "grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-[96px_minmax(0,1fr)]"}>
 
             {/* ── Main headshot (= avatar) ── */}
-            <div className={presentation === "auto" ? "lg:col-span-2" : "min-w-0"}>
+            <div data-talent-portrait="" className={presentation === "auto" ? "lg:col-span-2" : "min-w-0"}>
               {presentation !== "auto" ? <PresentationPhoto profile={profile} mode={presentation} onOpen={setLightbox} /> : mainShot ? (
-                <div
+                <button type="button" aria-label={uiText("profileHeader.openPhoto")}
                   className="relative w-full aspect-[3/4] rounded-xl overflow-hidden cursor-pointer group bg-bg-elevated"
                   onClick={() => setLightbox(mainShot)}
                 >
@@ -597,7 +610,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
                   {profile.verified && (
                     <div className="absolute z-20 top-2.5 left-2.5 flex items-center gap-1 bg-black/60 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-1 rounded-full"><Check size={9} aria-hidden="true" /> {uiText("common.verified")}</div>
                   )}
-                </div>
+                </button>
               ) : (
                 <div className="w-full aspect-[3/4] rounded-xl bg-bg-elevated border border-border flex items-center justify-center">
                   <span className="text-5xl font-display font-bold text-text-muted/20">
@@ -608,12 +621,19 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
             </div>
 
             {/* ── Info panel ── */}
-            <div className={`${presentation === "auto" ? "lg:col-span-3 " : ""}min-w-0 flex flex-col gap-5 lg:pt-1`}>
+            {(presentation === "auto" || largePresentation) && (
+              <TalentFeature
+                photo={stripImages.find((image) => image.url !== mainShot && image.featured)?.url ?? stripImages.find((image) => image.url !== mainShot)?.url}
+                video={profile.portfolio_videos?.[0]}
+                onOpen={setLightbox}
+              />
+            )}
+            <div data-talent-info="" className={`${presentation === "auto" ? "lg:col-span-3 " : ""}min-w-0 flex flex-col gap-5 lg:pt-1`}>
 
               {/* Top bar: availability + name + CTAs */}
-              <div className="flex flex-col sm:flex-row items-start gap-3">
-                <div className="flex-1 min-w-0 w-full">
-                  <div className="flex items-center gap-2 flex-wrap mb-2">
+              <div data-talent-heading="" className="flex flex-col sm:flex-row items-start gap-3">
+                <div data-talent-identity="" className="flex-1 min-w-0 w-full">
+                  <div data-talent-status="" className="flex items-center gap-2 flex-wrap mb-2">
                     <span className={`w-2 h-2 rounded-full shrink-0 ${profile.available ? "bg-emerald-400" : "bg-red-400"}`} />
                     <span className="text-xs font-medium text-text-muted">
                       {profile.available ? tc("available") : tc("unavailable")}
@@ -653,7 +673,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
                     </p>
                   )}
                 </div>
-                <div className="flex items-center gap-2 flex-wrap sm:shrink-0 sm:mt-1">
+                <div data-talent-actions="" className="flex items-center gap-2 flex-wrap sm:shrink-0 sm:mt-1">
                   {!isOwner ? (
                     <>
                       {canContact && (
@@ -672,24 +692,24 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
 
               {/* Stats grid — only non-null values */}
               {(playingAge || p.height_cm || p.clothing_size || p.shoe_size || p.hair_color || p.eye_color || languages.length > 0 || dialects.length > 0 || drivingLicenses.length > 0 || p.body_type || profile.day_rate || travel) && (
-                <div className="grid grid-cols-3 gap-x-4 gap-y-4 py-5 border-y border-border">
-                  {playingAge        && <StatPill label={uiText("creators.filterAge")} value={playingAge} />}
-                  {p.height_cm       && <StatPill label={uiText("MarketplaceOffer.fields.size")}      value={`${p.height_cm} cm`} />}
-                  {p.clothing_size   && <StatPill label={uiText("Ui.text_4d0a63d41fbd12")} value={p.clothing_size} />}
-                  {p.shoe_size       && <StatPill label={uiText("Ui.text_edccd3bba39b7b")} value={p.shoe_size} />}
-                  {p.hair_color      && <StatPill label={profileText("castingHair")} value={profileTraitLabel("hair", p.hair_color, profileText)} />}
-                  {p.eye_color       && <StatPill label={profileText("castingEyes")} value={profileTraitLabel("eyes", p.eye_color, profileText)} />}
-                  {p.body_type       && <StatPill label={profileText("castingBody")} value={profileTraitLabel("body", p.body_type, profileText)} />}
-                  {languages.length > 0 && <StatPill label={uiText("profile.sectionLanguages")} value={languages.join(", ")} />}
-                  {dialects.length > 0 && <StatPill label={uiText("Ui.text_c36026be4f20c4")} value={dialects.join(", ")} />}
-                  {drivingLicenses.length > 0 && <StatPill label={uiText("Ui.text_b64c9c6e5a0fcd")} value={drivingLicenses.join(", ")} />}
-                  {profile.day_rate  && <StatPill label={uiText("Ui.text_e43c71342ddc3d")}  value={formatOfferAmount(profile.day_rate, listingCurrency(profile.crew), priceLocale)} />}
-                  {travel && <StatPill label={creatorText("filterTravel")} value={profileTraitLabel("travel", travel, profileText)} />}
+                <div data-talent-facts="" className="grid grid-cols-3 gap-x-4 gap-y-4 py-5 border-y border-border">
+                  {playingAge        && <TalentStat label={uiText("creators.filterAge")} value={playingAge} />}
+                  {p.height_cm       && <TalentStat label={uiText("MarketplaceOffer.fields.size")}      value={`${p.height_cm} cm`} />}
+                  {p.clothing_size   && <TalentStat label={uiText("Ui.text_4d0a63d41fbd12")} value={p.clothing_size} />}
+                  {p.shoe_size       && <TalentStat label={uiText("Ui.text_edccd3bba39b7b")} value={p.shoe_size} />}
+                  {p.hair_color      && <TalentStat label={profileText("castingHair")} value={profileTraitLabel("hair", p.hair_color, profileText)} />}
+                  {p.eye_color       && <TalentStat label={profileText("castingEyes")} value={profileTraitLabel("eyes", p.eye_color, profileText)} />}
+                  {p.body_type       && <TalentStat label={profileText("castingBody")} value={profileTraitLabel("body", p.body_type, profileText)} />}
+                  {languages.length > 0 && <TalentStat label={uiText("profile.sectionLanguages")} value={languages.join(", ")} />}
+                  {dialects.length > 0 && <TalentStat label={uiText("Ui.text_c36026be4f20c4")} value={dialects.join(", ")} />}
+                  {drivingLicenses.length > 0 && <TalentStat label={uiText("Ui.text_b64c9c6e5a0fcd")} value={drivingLicenses.join(", ")} />}
+                  {profile.day_rate  && <TalentStat label={uiText("Ui.text_e43c71342ddc3d")}  value={formatOfferAmount(profile.day_rate, listingCurrency(profile.crew), priceLocale)} />}
+                  {travel && <TalentStat label={creatorText("filterTravel")} value={profileTraitLabel("travel", travel, profileText)} />}
                 </div>
               )}
 
               {/* Bio */}
-              {profile.bio && <ProfileAboutCard crew={profile.crew}><ProfileBio userId={profile.user_id} value={profile.bio} /></ProfileAboutCard>}
+              {profile.bio && <ProfileAboutCard crew={profile.crew}><h2 className={talent.bioTitle}>{uiText("Ui.text_3f8ab8360131de")}</h2><ProfileBio userId={profile.user_id} value={profile.bio} /></ProfileAboutCard>}
 
               {(crewData.experience_years || crewData.department || crewEquipment.length > 0 || crewSoftware.length > 0 || crewCertificates.length > 0) && (
                 <div className="rounded-xl border border-border bg-bg-secondary/70 p-4 space-y-3">
@@ -702,7 +722,10 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
                   )}
                   {crewEquipment.length > 0 && <p className="text-xs text-text-secondary">{uiText.rich("Ui.text_155eacd9aefbad", { part1: chunks => (<span className="text-text-muted">{chunks}</span>), value2: () => (crewEquipment.join(", ")) })}</p>}
                   {crewSoftware.length > 0 && <p className="text-xs text-text-secondary">{uiText.rich("Ui.text_8c53e376abeba4", { part1: chunks => (<span className="text-text-muted">{chunks}</span>), value2: () => (crewSoftware.join(", ")) })}</p>}
-                  {crewCertificates.length > 0 && <p className="text-xs text-text-secondary">{uiText.rich("Ui.text_740514ba7e9c64", { part1: chunks => (<span className="text-text-muted">{chunks}</span>), value2: () => (crewCertificates.join(", ")) })}</p>}
+                  {crewCertificates.length > 0 && (nativeAppearance
+                    ? <p className="text-xs text-text-secondary">{uiText.rich("Ui.text_740514ba7e9c64", { part1: chunks => (<span className="text-text-muted">{chunks}</span>), value2: () => (crewCertificates.join(", ")) })}</p>
+                    : <QualificationList kind="certificates" entries={crewCertificates} title={uiText("Ui.text_4c730b5fbc3008")} />
+                  )}
                 </div>
               )}
 
@@ -740,7 +763,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {fundusSection}
-        {profile.portfolio_videos?.length ? <CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /> : null}
+        {profile.portfolio_videos?.length ? <><div id="talent-reel" className={talent.reelAnchor} /><CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /></> : null}
         {/* ── VIDEOS ────────────────────────────────────────────────────── */}
         {videoEmbeds.length > 0 && (
           <>
@@ -803,7 +826,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
                 const isOpen = expandedFilm === i;
                 const hasDetails = !!(film.director || film.festival || film.type || film.production);
                 return (
-                  <div key={`film-${i}`} className="border-b border-border last:border-b-0">
+                  <div key={`film-${i}`} data-film-entry="" className="border-b border-border last:border-b-0">
                     <div className="flex items-center gap-3 px-3 py-1.5 hover:bg-bg-elevated transition-colors">
                       <span className="text-[10px] tabular-nums text-gold font-bold shrink-0 w-8">{film.year || "—"}</span>
                       <div className="flex-1 min-w-0">
@@ -820,7 +843,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
                         {film.role && <span className="text-[10px] text-text-primary truncate max-w-[120px]">{film.role}</span>}
                         {film.festival && <span className="text-[10px] text-gold">★</span>}
                         {hasDetails && (
-                          <button type="button" onClick={() => setExpandedFilm(isOpen ? null : i)}
+                          <button type="button" aria-expanded={isOpen} aria-label={film.title} onClick={() => setExpandedFilm(isOpen ? null : i)}
                             className="text-text-muted hover:text-text-primary transition-colors">
                             <ChevronDown size={11} className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
                           </button>
@@ -1016,14 +1039,14 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
   ].filter((entry): entry is [string, string | number] => entry[1] !== null && entry[1] !== undefined && entry[1] !== "");
 
   return (
-    <div className="min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
+    <div data-frame-detail="talent" className={`${talent.root} min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]`}>
       {lightbox && <Lightbox src={lightbox} onClose={() => setLightbox(null)} />}
 
       <section className="border-b border-border bg-bg-primary pt-16 sm:pt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
           {presentation === "cover" && <PresentationCover profile={profile} />}
-          <div data-profile-presentation={presentation} className={presentation === "auto" ? "grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-5 sm:gap-8 lg:gap-12 items-start" : largePresentation ? "grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-[96px_minmax(0,1fr)]"}>
-            <div className={presentation === "auto" ? "relative mx-auto w-full max-w-[520px] lg:max-w-none" : "min-w-0"}>
+          <div data-talent-lead="" data-profile-presentation={presentation} className={presentation === "auto" ? "grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-5 sm:gap-8 lg:gap-12 items-start" : largePresentation ? "grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-[96px_minmax(0,1fr)]"}>
+            <div data-talent-portrait="" className={presentation === "auto" ? "relative mx-auto w-full max-w-[520px] lg:max-w-none" : "min-w-0"}>
               {presentation !== "auto" ? <PresentationPhoto profile={profile} mode={presentation} onOpen={setLightbox} /> : (
               <button type="button" onClick={() => resolvedMainPhotoUrl && setLightbox(resolvedMainPhotoUrl)} disabled={!resolvedMainPhotoUrl}
                 aria-label={resolvedMainPhotoUrl ? uiText("Ui.text_7418b51c63879f") : undefined}
@@ -1035,15 +1058,22 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
                     className="absolute inset-0"
                     imageClassName="h-full w-full object-cover"
                     loading="eager"
-                    style={{ objectPosition: profile.focal_point ? `${profile.focal_point.x}% ${profile.focal_point.y}%` : "50% 38%" }}
+                    imageStyle={{ objectPosition: profile.focal_point ? `${profile.focal_point.x}% ${profile.focal_point.y}%` : "50% 38%" }}
                   />
                 ) : <span className="flex h-full items-center justify-center font-display text-5xl font-bold text-text-muted/30">{(profile.display_name ?? "?")[0]}</span>}
                 {profile.verified && <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white"><Check size={10} aria-hidden="true" /> {uiText("common.verified")}</span>}
               </button>)}
             </div>
 
-            <div className="min-w-0 space-y-4">
-              <div className="flex flex-wrap items-center gap-2">
+            {(presentation === "auto" || largePresentation) && (
+              <TalentFeature
+                photo={galleryPhotos[0]?.url}
+                video={!galleryPhotos.length ? profile.portfolio_videos?.[0] : undefined}
+                onOpen={setLightbox}
+              />
+            )}
+            <div data-talent-info="" className="min-w-0 space-y-4">
+              <div data-talent-status="" className="flex flex-wrap items-center gap-2">
                 <span className={`inline-flex items-center gap-2 text-xs font-medium ${profile.available ? "text-emerald-400" : "text-text-muted"}`}>
                   <span className={`h-2 w-2 rounded-full ${profile.available ? "bg-emerald-400" : "bg-text-muted"}`} />
                   {profile.available ? uiText("common.available") : uiText("Ui.text_fd1ad60de9424b")}
@@ -1051,7 +1081,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
                 {profile.verified && <span className="rounded-full border border-gold/25 bg-gold/10 px-2.5 py-1 text-[10px] font-semibold text-gold">{uiText("common.verified")}</span>}
                 {isOwner && <Link href="/profile" className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-3 text-xs text-text-secondary hover:border-gold/40 hover:text-gold">{uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={12} />) })}</Link>}
               </div>
-              <div>
+              <div data-talent-identity="">
                 <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">{profile.display_name ?? uiText("Ui.text_276ffa1fb4f970")}<VerifiedBadge verified={profile.verified} label={uiText("common.verified")} /></h1>
                 <ProfilePronouns profile={profile} />
                 <ProfileRoles positions={roleLabels} /><AdditionalProfileOccupations profile={profile} /><CareerStageBadge crew={profile.crew}/>
@@ -1059,10 +1089,17 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
                 {profile.tagline && <p className="mt-2 text-sm italic text-text-secondary">{cleanProfileBio(profile.tagline)}</p>}
               </div>
 
-              {!isOwner && canContact && <div className="flex flex-wrap gap-2">{uiText.rich("Ui.text_7b21662e97de90", { part2: () => (<ExternalLink size={12} />), part1: chunks => (<Link href={`/booking?profile=${profile.user_id}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold px-4 text-xs font-semibold text-bg-primary hover:bg-gold-light">{chunks}</Link>), part4: () => (<MessageSquare size={13} />), part3: chunks => (<Link href={`/messages?to=${profile.user_id}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-bg-secondary px-4 text-xs font-medium text-text-primary hover:border-gold/40">{chunks}</Link>), part5: () => (<BlockReportBar targetId={profile.user_id} initialYouBlocked={blockStatus?.youBlocked ?? false} />) })}</div>}
+              {!isOwner && canContact && <div data-talent-actions="" className="flex flex-wrap gap-2">{uiText.rich("Ui.text_7b21662e97de90", { part2: () => (<ExternalLink size={12} />), part1: chunks => (<Link href={`/booking?profile=${profile.user_id}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold px-4 text-xs font-semibold text-bg-primary hover:bg-gold-light">{chunks}</Link>), part4: () => (<MessageSquare size={13} />), part3: chunks => (<Link href={`/messages?to=${profile.user_id}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-bg-secondary px-4 text-xs font-medium text-text-primary hover:border-gold/40">{chunks}</Link>), part5: () => (<BlockReportBar targetId={profile.user_id} initialYouBlocked={blockStatus?.youBlocked ?? false} />) })}</div>}
 
-              {castingFacts.length > 0 && <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 rounded-xl border border-border bg-bg-secondary p-4 sm:p-5">
-                {castingFacts.map(([label, value]) => <StatPill key={label} label={label} value={value} />)}
+              {profile.bio && (
+                <div className={talent.modelIntro}>
+                  <h2 className={talent.bioTitle}>{uiText("Ui.text_3f8ab8360131de")}</h2>
+                  <ProfileBio userId={profile.user_id} value={profile.bio} limit={220} />
+                </div>
+              )}
+
+              {castingFacts.length > 0 && <div data-talent-facts="" className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 rounded-xl border border-border bg-bg-secondary p-4 sm:p-5">
+                {castingFacts.map(([label, value]) => <TalentStat key={label} label={label} value={value} />)}
               </div>}
 
               {(skills.length > 0 || profile.crew?.experience_years || profile.crew?.equipment_known?.length || profile.crew?.software?.length) && (
@@ -1081,7 +1118,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {fundusSection}
-        {profile.portfolio_videos?.length ? <CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /> : null}
+        {profile.portfolio_videos?.length ? <><div id="talent-reel" className={talent.reelAnchor} /><CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /></> : null}
         {/* ── PORTFOLIO GRID ────────────────────────────────────────────── */}
         {galleryPhotos.length > 0 && (
           <>
@@ -1128,7 +1165,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
         {/* ── SPEZIALISIERUNG ───────────────────────────────────────────── */}
         {(skills.length > 0 || profile.bio || memberships.length > 0 || specialSkills.length > 0) && (
           <>
-            <Divider />
+            <div data-talent-more=""><Divider />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
               {profile.bio && <ProfileAboutCard crew={profile.crew}><SectionLabel>{uiText("Ui.text_3f8ab8360131de")}</SectionLabel><ProfileBio userId={profile.user_id} value={profile.bio} /></ProfileAboutCard>}
               {skills.length > 0 && (
@@ -1163,7 +1200,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
                   </div>
                 </div>
               )}
-            </div>
+            </div></div>
           </>
         )}
 
@@ -1185,7 +1222,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
 
 
         <ProfileLocations row={profile} />
-        {companyMembership?.length && (
+        {!!companyMembership?.length && (
           <>
             <Divider />
             <CompanyBadge membership={companyMembership} />
@@ -1250,10 +1287,61 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
 // GENERIC PROFILE (Crew, Creative, Vendor etc.)
 // ═══════════════════════════════════════════════════════════════════════════════
 
+const certificateIcons: Record<string, LucideIcon> = {
+  "fuehrerschein-pkw": IdCard,
+  "fuehrerschein-schwer": IdCard,
+  drohnen: Drone,
+  luftfahrt: Plane,
+  wasserfahrzeuge: Ship,
+  "tauchen-padi": Waves,
+  "tauchen-sonstige": Waves,
+  hebebuehnen: Forklift,
+  "elektro-veranstaltung": Zap,
+  "film-kamera": Video,
+  arbeitssicherheit: HardHat,
+  funk: Radio,
+  "rettung-medizin": HeartPulse,
+};
+
+function CertificateEntry({ entry }: { entry: string }) {
+  const { category, code, title, reference } = licenseDetails(entry);
+  const Icon = (category && certificateIcons[category]) || FileBadge;
+  return (
+    <li>
+      {code
+        ? <span data-licence-code dir="ltr">{code}</span>
+        : <Icon size={19} strokeWidth={1.75} aria-hidden />}
+      <span>
+        <bdi>{title}</bdi>
+        {reference && <small dir="auto">{reference}</small>}
+      </span>
+    </li>
+  );
+}
+
+function QualificationList({ kind, entries, title }: {
+  kind: "certificates" | "skills" | "memberships" | "software";
+  entries: string[];
+  title: string;
+}) {
+  return (
+    <section className={talent.qualification} data-qualification-group={kind}>
+      <h3>{kind === "certificates" && <Award size={18} aria-hidden />}{title}</h3>
+      <ul data-qualification-list={kind}>
+        {entries.map((entry, index) => kind === "certificates"
+          ? <CertificateEntry key={index} entry={entry} />
+          : <li key={index}><span>{entry}</span></li>
+        )}
+      </ul>
+    </section>
+  );
+}
+
 function GenericProfile({ fundusSection, appsSection, organizationSection, profile, isOwner, projectCredits, companyMembership, externalProfiles, listings = [], blockStatus = null, collaborations = [], imageLikes = {}, myImageLikes = [] }: { fundusSection?: React.ReactNode; appsSection?: React.ReactNode; organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits: ProjectCredit[]; companyMembership: CompanyMemberships; externalProfiles: ExternalProfileRow[]; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[]; imageLikes?: Record<string, number>; myImageLikes?: string[] }) {
   const uiText = useTranslations(), priceLocale=useLocale();
 
   const profileText = useTranslations("profile");
+  const nativeAppearance = useNativeAppAppearance();
   const creatorText = useTranslations("creators");
   const travel = profileTravelValue(profile);
   const tHeader = useTranslations("profileHeader");
@@ -1273,7 +1361,8 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
   const certificates: string[] = profile.crew?.certificates ?? [];
   const software: string[] = profile.crew?.software ?? [];
   const bgImage = presentation === "auto" ? profile.cover_image_url ?? (images.find((i) => i.featured)?.url) : presentation === "cover" ? profile.cover_image_url : null;
-  const roleLabels = displayPositions(profile, getLocalizedProfileTypeLabels(uiText)).map(label => taxonomyLabel(label, uiText, occupationFormFromCrew(profile.crew)));
+  const summaryRoles = displayPositions(profile, getLocalizedProfileTypeLabels(uiText));
+  const roleLabels = summaryRoles.map(label => taxonomyLabel(label, uiText, occupationFormFromCrew(profile.crew)));
 
   // Filmografie shows only manual entries — linked project credits appear as visual cards in "Projekte"
   const creditTitles = new Set(
@@ -1285,87 +1374,162 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
     .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
 
   const contactDetails = profile as UserProfile & { phone?: string; contact_email?: string; tiktok_url?: string; vimeo_url?: string };
-  const hasProfileDetails = Boolean(profileLocationRows(profile, priceLocale).some(location => !location.primary) || companyMembership?.length || organizationSection || cleanProfileBio(profile.bio)
-    || languages.length || profile.day_rate || travel || profile.crew?.experience_years || skills.length || memberships.length
+  const hasProfileDetails = Boolean(profileLocationRows(profile, priceLocale).some(location => !location.primary) || companyMembership?.length || organizationSection
+    || (nativeAppearance && (cleanProfileBio(profile.bio) || languages.length || profile.day_rate || travel || profile.crew?.experience_years)) || skills.length || memberships.length
     || externalProfiles.length || software.length || certificates.length || profile.contact_requires_sign_in
     || publicProfileLinks(profile.profile_links,profile.website_url).length > 0
     || [profile.instagram_url, profile.youtube_url, profile.linkedin_url, profile.website_url, contactDetails.tiktok_url, contactDetails.vimeo_url].some(safeLink)
     || contactDetails.phone?.trim() || contactDetails.contact_email?.trim());
   const hasPortfolioSections = Boolean(projectCredits.some(credit => credit.projects) || profile.portfolio_videos?.length || reelEmbed || filmRows.length || awards.length || collaborations.length || listings.length || appsSection);
 
-  return (
-    <div className="pt-16 min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
-      {lightbox && <Lightbox src={lightbox} onClose={() => setLightbox(null)} />}
 
-      {/* Hero */}
-      <section data-profile-presentation={presentation} data-profile-header={bgImage ? "banner" : largePresentation ? "portrait" : "compact"} className={`relative isolate flex items-end ${bgImage ? "min-h-[300px] sm:min-h-[340px]" : "profile-hero--compact"}`}>
-        {bgImage ? (
-          <>
-            <ResilientPublicImage src={bgImage} alt="" className="absolute inset-0" imageClassName="h-full w-full object-cover" imageStyle={profileCoverStyle(profile.focal_point)} loading="eager" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[65px] bg-gradient-to-b from-transparent to-bg-primary" />
-          </>
-        ) : null}
-
-        <div className={`relative z-10 mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 lg:px-8 pb-5 sm:pb-6 ${bgImage ? "pt-40 sm:pt-44" : "pt-6 sm:pt-8"}`}>
-          <div className={bgImage ? "flex w-fit min-w-0 max-w-[min(100%,36rem)] items-center gap-3 rounded-2xl bg-bg-primary/95 p-3 sm:gap-4 sm:p-4" : largePresentation ? "grid min-w-0 grid-cols-1 items-center gap-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "profile-identity--compact flex w-full min-w-0 items-center gap-4 rounded-2xl p-4 sm:gap-5 sm:p-6"}>
-            {presentation !== "auto" ? <PresentationPhoto profile={profile} mode={presentation} onOpen={setLightbox} /> : profile.avatar_url ? (
+  const portrait = (
+    presentation !== "auto" ? <PresentationPhoto profile={profile} mode={presentation} onOpen={setLightbox} /> : profile.avatar_url ? (
               <button type="button" onClick={() => setLightbox(profile.avatar_url!)} aria-label={tHeader("openPhoto")}
                 className="shrink-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
                 <ProfileCardPhoto src={profile.avatar_url ?? ""} name={profile.display_name ?? ""} focalPoint={profile.focal_point} className={bgImage ? "h-16 w-16 rounded-xl sm:h-20 sm:w-20" : "h-20 w-20 rounded-xl sm:h-24 sm:w-24"} sizes={bgImage ? "(max-width: 640px) 64px, 80px" : "(max-width: 640px) 80px, 96px"} />
               </button>
             ) : (
               <ProfileCardPhoto src={profile.avatar_url ?? ""} name={profile.display_name ?? ""} focalPoint={profile.focal_point} className={bgImage ? "h-16 w-16 rounded-xl sm:h-20 sm:w-20" : "h-20 w-20 rounded-xl sm:h-24 sm:w-24"} sizes={bgImage ? "(max-width: 640px) 64px, 80px" : "(max-width: 640px) 80px, 96px"} />
-            )}
-            <div className="flex-1 min-w-0 w-full max-w-full [overflow-wrap:anywhere]">
-              <h1 className="min-w-0 max-w-full break-words font-display text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight [overflow-wrap:anywhere]" style={bgImage ? { textShadow: "0 2px 4px #000, 0 0 22px rgba(0,0,0,0.7)" } : undefined}>
-                {profile.display_name ?? uiText("Ui.text_276ffa1fb4f970")}<VerifiedBadge verified={profile.verified} label={uiText("common.verified")} />
-                <span className="block h-0.5 w-12 bg-gold mt-2 rounded-full" />
-              </h1>
-              <ProfilePronouns profile={profile} />
-              {roleLabels[0] && <p className="mt-2 text-sm sm:text-base font-semibold text-gold break-words">{roleLabels[0]}</p>}
+            )
+  );
+  const identity = (
+    <div className="flex-1 min-w-0 w-full max-w-full [overflow-wrap:anywhere]">
+      <h1 className="min-w-0 max-w-full break-words font-display text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight [overflow-wrap:anywhere]" style={bgImage ? { textShadow: "0 2px 4px #000, 0 0 22px rgba(0,0,0,0.7)" } : undefined}>
+        {profile.display_name ?? uiText("Ui.text_276ffa1fb4f970")}<VerifiedBadge verified={profile.verified} label={uiText("common.verified")} />
+        <span className="block h-0.5 w-12 bg-gold mt-2 rounded-full" />
+      </h1>
+      <ProfilePronouns profile={profile} />
+      {roleLabels[0] && <p className="mt-2 text-sm sm:text-base font-semibold text-gold break-words">{roleLabels[0]}</p>}
 
+    </div>
+  );
+  const actions = (
+    <div className={`profile-actions flex min-w-0 max-w-full items-center gap-2 flex-wrap ${isOwner ? "sm:shrink-0" : ""}`}>
+      {!isOwner ? (
+        <>
+          {canContact && (
+            <>
+              <Link href={`/messages?to=${profile.user_id}`}
+                className="profile-action-button inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-1.5 px-3 py-2 font-medium rounded-lg text-xs">{uiText.rich("Ui.text_e670272347a032", { part1: () => (<MessageSquare size={11} />) })}</Link>
+              <ConnectButton targetUserId={profile.user_id} disabled={!canContact} />
+              <Link href={`/booking?profile=${profile.user_id}`}
+                className="profile-action-button inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-1.5 px-3 py-2 font-medium rounded-lg text-xs">{uiText.rich("Ui.text_9855da52a3b061", { part1: () => (<ExternalLink size={11} />) })}</Link>
+            </>
+          )}
+          <BlockReportBar targetId={profile.user_id} initialYouBlocked={blockStatus?.youBlocked ?? false} />
+        </>
+      ) : (
+        <Link href="/profile" className="inline-flex min-h-11 items-center gap-1.5 bg-black/60 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/20 transition-colors">{uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={10} />) })}</Link>
+      )}
+    </div>
+  );
+  // An explicit photo choice wins. A missing image only changes the rendered
+  // frame, never the person's stored choice or the visibility of other media.
+  const layout = bgImage ? "banner" : largePresentation ? "portrait" : "compact";
+  const secondaryRoles = [...new Set([
+    ...roleLabels.slice(1),
+    ...(profile.positions ?? []).filter(title => !summaryRoles.includes(title))
+      .map(title => taxonomyLabel(title, uiText, occupationFormFromCrew(profile.crew))),
+  ])].filter(label => label && label !== roleLabels[0]);
+  const hasBio = !!cleanProfileBio(profile.bio);
+  const showSummary = hasBio || secondaryRoles.length > 0;
+  const facts = [
+    { icon: MapPin, label: uiText("setup.place"), value: profile.location },
+    { icon: CircleCheck, label: uiText("Apps.availability"), value: tHeader(profile.available ? "available" : "unavailable"), available: !!profile.available },
+    { icon: CalendarDays, label: uiText("Ui.text_dfe794929179b3"), value: profile.crew?.experience_years ? uiText("PageCopy.years", { count: profile.crew.experience_years }) : null },
+    { icon: Navigation, label: creatorText("filterTravel"), value: travel ? profileTraitLabel("travel", travel, profileText) : null },
+    { icon: Languages, label: uiText("profile.sectionLanguages"), value: languages.join(", ") },
+    { icon: Wallet, label: uiText("Ui.text_e43c71342ddc3d"), value: profile.day_rate ? formatOfferAmount(profile.day_rate, listingCurrency(profile.crew), priceLocale) : null },
+  ].filter(fact => fact.value);
+
+  return (
+    <div data-frame-detail="crew" className="pt-16 min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
+      {lightbox && <Lightbox src={lightbox} onClose={() => setLightbox(null)} />}
+
+      {nativeAppearance ? (
+        <>
+          {/* Hero */}
+          <section data-profile-presentation={presentation} data-profile-header={bgImage ? "banner" : largePresentation ? "portrait" : "compact"} className={`relative isolate flex items-end ${bgImage ? "min-h-[300px] sm:min-h-[340px]" : "profile-hero--compact"}`}>
+            {bgImage ? (
+              <>
+                <ResilientPublicImage src={bgImage} alt="" className="absolute inset-0" imageClassName="h-full w-full object-cover" imageStyle={profileCoverStyle(profile.focal_point)} loading="eager" />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[65px] bg-gradient-to-b from-transparent to-bg-primary" />
+              </>
+            ) : null}
+
+            <div className={`relative z-10 mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 lg:px-8 pb-5 sm:pb-6 ${bgImage ? "pt-40 sm:pt-44" : "pt-6 sm:pt-8"}`}>
+              <div className={bgImage ? "flex w-fit min-w-0 max-w-[min(100%,36rem)] items-center gap-3 rounded-2xl bg-bg-primary/95 p-3 sm:gap-4 sm:p-4" : largePresentation ? "grid min-w-0 grid-cols-1 items-center gap-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : "profile-identity--compact flex w-full min-w-0 items-center gap-4 rounded-2xl p-4 sm:gap-5 sm:p-6"}>
+                {portrait}
+                {identity}
+
+              </div>
             </div>
+          </section>
 
+
+          <div data-crew-contact="" className="mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-secondary">
+              {profile.location && <p className="flex min-w-0 items-start gap-1.5 break-words"><MapPin size={14} className="mt-0.5 shrink-0" />{profile.location}</p>}
+              <span className="inline-flex items-center gap-1.5 text-xs">
+                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${profile.available ? "bg-gold" : "bg-red-400"}`} />
+                {tHeader(profile.available ? "available" : "unavailable")}
+              </span>
+            </div>
+            <ProfileRoles positions={roleLabels.slice(1)} secondaryOnly /><AdditionalProfileOccupations profile={profile} /><CareerStageBadge crew={profile.crew}/>
+            {actions}
           </div>
-        </div>
-      </section>
-
-
-      <div className="mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 lg:px-8 py-4 space-y-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm text-text-secondary">
-          {profile.location && <p className="flex min-w-0 items-start gap-1.5 break-words"><MapPin size={14} className="mt-0.5 shrink-0" />{profile.location}</p>}
-          <span className="inline-flex items-center gap-1.5 text-xs">
-            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${profile.available ? "bg-gold" : "bg-red-400"}`} />
-            {tHeader(profile.available ? "available" : "unavailable")}
-          </span>
-        </div>
-        <ProfileRoles positions={roleLabels.slice(1)} secondaryOnly /><AdditionalProfileOccupations profile={profile} /><CareerStageBadge crew={profile.crew}/>
-            <div className={`profile-actions flex min-w-0 max-w-full items-center gap-2 flex-wrap ${isOwner ? "sm:shrink-0" : ""}`}>
-              {!isOwner ? (
-                <>
-                  {canContact && (
-                    <>
-                      <Link href={`/messages?to=${profile.user_id}`}
-                        className="profile-action-button inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-1.5 px-3 py-2 font-medium rounded-lg text-xs">{uiText.rich("Ui.text_e670272347a032", { part1: () => (<MessageSquare size={11} />) })}</Link>
-                      <ConnectButton targetUserId={profile.user_id} disabled={!canContact} />
-                      <Link href={`/booking?profile=${profile.user_id}`}
-                        className="profile-action-button inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-1.5 px-3 py-2 font-medium rounded-lg text-xs">{uiText.rich("Ui.text_9855da52a3b061", { part1: () => (<ExternalLink size={11} />) })}</Link>
-                    </>
-                  )}
-                  <BlockReportBar targetId={profile.user_id} initialYouBlocked={blockStatus?.youBlocked ?? false} />
-                </>
-              ) : (
-                <Link href="/profile" className="inline-flex min-h-11 items-center gap-1.5 bg-black/60 backdrop-blur-md text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 hover:bg-white/20 transition-colors">{uiText.rich("Ui.text_603ead2ae843f0", { part1: () => (<Pencil size={10} />) })}</Link>
+        </>
+      ) : (
+        <section data-crew-intro="" data-profile-presentation={presentation} data-profile-header={layout}>
+          <div data-crew-heading="" className={layout === "compact" ? "profile-identity--compact" : undefined}>
+            {!largePresentation && portrait}
+            {identity}
+            <CareerStageBadge crew={profile.crew} />
+          </div>
+          {actions}
+          {largePresentation && <div data-crew-portrait="">{portrait}</div>}
+          {bgImage && (
+            <button type="button" data-crew-cover="" onClick={() => setLightbox(bgImage)}
+              aria-label={tHeader("imageView")}>
+              <ResilientPublicImage src={bgImage} alt="" className="absolute inset-0" imageClassName="h-full w-full object-cover" containPortrait
+                imageStyle={profileCoverStyle(profile.focal_point)} loading="eager" />
+              <Expand size={17} aria-hidden="true" />
+            </button>
+          )}
+          {showSummary && (
+            <div data-crew-summary="">
+              {hasBio && (
+                <div>
+                  <h2><SquareUserRound aria-hidden="true" size={17} />{uiText("Ui.text_3f8ab8360131de")}</h2>
+                  <ProfileBio value={profile.bio} userId={profile.user_id} limit={240} />
+                </div>
+              )}
+              {secondaryRoles.length > 0 && (
+                <div>
+                  <h2><BriefcaseBusiness aria-hidden="true" size={17} />{uiText("profileRoles.additional")}</h2>
+                  <ul>{secondaryRoles.map(label => <li key={label}><Check aria-hidden="true" size={14} />{label}</li>)}</ul>
+                </div>
               )}
             </div>
-      </div>
+          )}
+          <dl data-crew-facts="">
+            {facts.map(({icon: Icon, label, value, available}) => (
+              <div key={label}>
+                <dt><Icon size={17} aria-hidden="true" />{label}</dt>
+                <dd data-available={available}>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
-      <div className={`mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 lg:px-8 pb-10 ${hasProfileDetails || hasPortfolioSections ? "pt-6 sm:pt-8" : "pt-2 sm:pt-3"}`}>
+      <div data-crew-content="" className={`mx-auto w-full min-w-0 max-w-5xl px-4 sm:px-6 lg:px-8 pb-10 ${hasProfileDetails || hasPortfolioSections ? "pt-6 sm:pt-8" : "pt-2 sm:pt-3"}`}>
 
         {fundusSection}
         {profile.portfolio_videos?.length ? <CompanyVideoPortfolio key={profile.user_id} videos={profile.portfolio_videos} /> : null}
         {/* Only affiliations occupy the sidebar; the portrait appears once in the header. */}
-        {hasProfileDetails && <div className="grid min-w-0 max-w-full grid-cols-1 md:has-[>aside:not(:empty)]:grid-cols-[200px_minmax(0,1fr)] lg:has-[>aside:not(:empty)]:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-8 lg:gap-10 mb-6 sm:mb-10">
+        {hasProfileDetails && <div data-crew-information={nativeAppearance ? undefined : ""} className="grid min-w-0 max-w-full grid-cols-1 md:has-[>aside:not(:empty)]:grid-cols-[200px_minmax(0,1fr)] lg:has-[>aside:not(:empty)]:grid-cols-[220px_minmax(0,1fr)] gap-6 md:gap-8 lg:gap-10 mb-6 sm:mb-10">
           <aside className="min-w-0 max-w-full space-y-6 sm:space-y-8 empty:hidden">
             <ProfileLocations row={profile} />
             {(companyMembership?.length ?? 0) > 0 && (
@@ -1378,7 +1542,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
           <div className="min-w-0 max-w-full [overflow-wrap:anywhere]">
             <div className="min-w-0 max-w-full space-y-6 sm:space-y-8 [overflow-wrap:anywhere]">
 
-            {profile.bio && (
+            {nativeAppearance && profile.bio && (
               <ProfileAboutCard crew={profile.crew}>
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
@@ -1388,7 +1552,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
               </ProfileAboutCard>
             )}
 
-            {(languages.length > 0 || profile.day_rate || travel || profile.crew?.experience_years) && (
+            {nativeAppearance && (languages.length > 0 || profile.day_rate || travel || profile.crew?.experience_years) && (
               <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-x-6 gap-y-5">
                 {languages.length > 0 && <StatPill label={uiText("profile.sectionLanguages")} value={languages.join(", ")} />}
                 {profile.day_rate && <StatPill label={uiText("Ui.text_e43c71342ddc3d")} value={formatOfferAmount(profile.day_rate, listingCurrency(profile.crew), priceLocale)} />}
@@ -1398,6 +1562,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
             )}
 
             {skills.length > 0 && (
+              !nativeAppearance ? <QualificationList kind="skills" entries={skills} title={uiText("Ui.text_66d0f523a379b2")} /> :
               <div>
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
@@ -1412,6 +1577,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
             )}
 
             {memberships.length > 0 && (
+              !nativeAppearance ? <QualificationList kind="memberships" entries={memberships} title={uiText("Ui.text_f96bf692d5a4c5")} /> :
               <div>
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
@@ -1467,6 +1633,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
             )}
 
             {software.length > 0 && (
+              !nativeAppearance ? <QualificationList kind="software" entries={software} title={uiText("Ui.text_9b3289a385a530")} /> :
               <div>
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
@@ -1482,6 +1649,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
 
             {/* Lizenzen & Zertifikate */}
             {certificates.length > 0 && (
+              !nativeAppearance ? <QualificationList kind="certificates" entries={certificates} title={uiText("Ui.text_4c730b5fbc3008")} /> :
               <div>
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-1 h-1 rounded-full bg-gold shrink-0" />
@@ -1547,7 +1715,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
                 const isOpen = expandedFilm === i;
                 const hasDetails = !!(film.director || film.festival || film.type || film.production);
                 return (
-                  <div key={`film-${i}`} className="border-b border-border/60 last:border-b-0">
+                  <div key={`film-${i}`} data-film-entry="" className="border-b border-border/60 last:border-b-0">
                     <div className="flex items-center gap-3 px-3 py-2 hover:bg-bg-elevated/60 transition-colors">
                       <span className="text-[10px] tabular-nums text-gold font-bold shrink-0 w-8">{film.year || "—"}</span>
                       <div className="flex-1 min-w-0">
@@ -1564,7 +1732,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
                         {film.role && <span className="text-[10px] text-text-primary truncate max-w-[120px]">{film.role}</span>}
                         {film.festival && <span className="text-[10px] text-gold">★</span>}
                         {hasDetails && (
-                          <button type="button" onClick={() => setExpandedFilm(isOpen ? null : i)}
+                          <button type="button" aria-expanded={isOpen} aria-label={film.title} onClick={() => setExpandedFilm(isOpen ? null : i)}
                             className="text-text-muted hover:text-text-primary transition-colors">
                             <ChevronDown size={11} className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
                           </button>
@@ -1843,7 +2011,7 @@ function SimilarProfilesSection({ profiles }: { profiles: SimilarProfile[] }) {
 
   if (profiles.length === 0) return null;
   return (
-    <section className="border-t border-border bg-bg-secondary py-10">
+    <section data-similar-profiles="" className="border-t border-border bg-bg-secondary py-10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="flex min-w-0 max-w-full items-center justify-between mb-5">
           <h2 className="font-display text-lg font-bold text-text-primary">{uiText("Ui.text_d1c117352cd1c3")}</h2>

@@ -675,13 +675,13 @@ select.cg-form-select {
 input:where(:not([type="checkbox"]):not([type="radio"]):not([type="range"])),
 select,
 textarea {
-  border-color: #3D4963;
+  border-color: var(--control-outline, #3D4963);
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #A4AEC0;
+  color: var(--control-placeholder, #A4AEC0);
   opacity: 1;
 }
 
@@ -696,28 +696,28 @@ textarea:focus-visible {
 /* Raise the outline on composite search bars without changing their layout. */
 :where(div, label, form):has(> input[placeholder]),
 form:has(input[type="search"]) {
-  border-color: #3D4963;
+  border-color: var(--control-outline, #3D4963);
 }
 
 /* Outlined filter buttons and dropdowns should look tappable at a glance. */
 :where(button, a)[class*="border-border"][class*="rounded"] {
-  border-color: #3D4963;
+  border-color: var(--control-outline, #3D4963);
 }
 
 :where(button, a)[class*="border-border"][class*="text-text-muted"] {
-  background-color: rgba(30, 35, 48, 0.76);
-  color: #B2BBC8;
+  background-color: var(--control-secondary, rgba(30, 35, 48, 0.76));
+  color: var(--control-muted, #B2BBC8);
 }
 
 button[aria-expanded],
 button[aria-haspopup],
 button[aria-pressed] {
-  border-color: #3D4963;
+  border-color: var(--control-outline, #3D4963);
 }
 
 button[aria-expanded="false"],
 button[aria-pressed="false"] {
-  color: #B2BBC8;
+  color: var(--control-muted, #B2BBC8);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

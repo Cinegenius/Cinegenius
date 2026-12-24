@@ -1,6 +1,6 @@
 import { maplibreGL } from "@maplibre/maplibre-gl-leaflet";
 import { setWorkerCount, setWorkerUrl } from "maplibre-gl";
-import { cinegeniusMapStyle, MAP_ATTRIBUTION } from "./map-style";
+import { cinegeniusMapStyle, isFramesMap, MAP_ATTRIBUTION } from "./map-style";
 import { guardMapLayerFrames } from "./map-layer-lifecycle";
 
 // Webpack emits the bundled worker on our own origin; no third-party executable code.
@@ -9,7 +9,7 @@ setWorkerCount(2);
 
 export function createBasemap(locale: string) {
   const layer = maplibreGL({
-    style: cinegeniusMapStyle(locale),
+    style: cinegeniusMapStyle(locale, isFramesMap()),
     attributionControl: { customAttribution: MAP_ATTRIBUTION },
     // Markers, viewport filters and accessible controls stay in the shared Leaflet map.
     interactive: false,

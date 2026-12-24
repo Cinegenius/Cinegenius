@@ -55,7 +55,7 @@ export default function CompanyVideoPortfolio({ videos, compact = false, onFrame
   />;
   if (compact) return player;
 
-  return <section className={styles.portfolio} aria-labelledby={heading}>
+  return <section data-public-showreel="" className={styles.portfolio} aria-labelledby={heading}>
     <div className={styles.heading}>
       <h2 id={heading}><Film size={21} aria-hidden />{t("publicTitle")}</h2>
       {(videos.length > 1 || active.before) && <button type="button"

@@ -621,7 +621,7 @@ export default function CompanySetupPage() {
   </div></div>;
 
   return (
-      <div className="pt-16 min-h-screen bg-bg-primary">
+      <div data-web-account="company-setup" className="pt-16 min-h-screen bg-bg-primary">
         <div className="max-w-2xl mx-auto px-4 py-12 sm:py-16">
 
           {/* Header */}

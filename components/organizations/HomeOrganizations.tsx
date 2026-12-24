@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowRight, ArrowUpRight, PenLine} from 'lucide-react';
+import {ArrowRight, ArrowUpRight, Newspaper, PenLine} from 'lucide-react';
 import {getLocale, getNow, getTranslations} from 'next-intl/server';
 import {organizationDiscovery, latestOrganizationEntries} from '@/lib/organization-discovery';
 import {newsRegion} from '@/lib/news-region-server';
@@ -15,8 +15,8 @@ import {journalClass, NewsMasthead, NewsStory, NewsOrganizations} from './NewsEd
 type Entry = Awaited<ReturnType<typeof latestOrganizationEntries>>[number];
 
 export default async function HomeOrganizations() {
- const [t, entryT, editorialT, galleryT, locale, region, now] = await Promise.all([
-  getTranslations('OrganizationDiscovery'), getTranslations('Organizations'), getTranslations('HomeNews'), getTranslations('NewsGallery'), getLocale(), newsRegion(), getNow(),
+ const [t, entryT, editorialT, galleryT, locale, region, now, common] = await Promise.all([
+  getTranslations('OrganizationDiscovery'), getTranslations('Organizations'), getTranslations('HomeNews'), getTranslations('NewsGallery'), getLocale(), newsRegion(), getNow(), getTranslations("common"),
  ]);
  const topic = await homeNewsTopic(region.cookieName);
  const selectedTopic = topic.selection === 'all' ? '' : topic.selection;
@@ -47,11 +47,11 @@ export default async function HomeOrganizations() {
   const date = entry.entry_type === 'news' ? entry.created_at : entry.starts_at;
   return <NewsStory key={entry.id} scope={region.cookieName} entry={entry} variant={variant} level="h4" labels={{type:entryT(`entryType.${entry.entry_type}`), topic:isOrganizationTopic(entry.topic) ? entryT(`topic.${entry.topic}`) : undefined, date:date && Number.isFinite(Date.parse(date)) ? dates.format(new Date(date)) : undefined, dateTime:date || undefined, read:entryT('openEntry'), creator:galleryT('creator'), source:galleryT('source'), changes:galleryT('changes')}}/>;
  }
- return <section className="home-section-divider home-section-divider--wide py-5 sm:py-7" aria-labelledby="home-industry-title">
-  <div className="site-container"><div className={`${styles.panel} ${journalClass}`} data-home-news data-film-journal="home">
-   <NewsMasthead journal={{name:editorialT('nameplate'), label:editorialT('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')} subtitle={editorialT('filmWorld')}
+ return <section className={`home-section-divider home-section-divider--wide py-5 sm:py-7 ${styles.section}`} aria-labelledby="home-industry-title">
+  <div className={`site-container ${styles.container}`}><div className={`${styles.panel} ${journalClass}`} data-home-news data-film-journal="home">
+   <NewsMasthead icon={<Newspaper className={styles.newsIcon} aria-hidden="true" />} journal={{name:editorialT('nameplate'), label:editorialT('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')} subtitle={editorialT('filmWorld')}
     titleAction={<Link href="/organization-dashboard" className={`min-h-11 ${styles.publish}`}><PenLine size={15} aria-hidden="true"/>{editorialT('publishNews')}</Link>}
-    action={<Link href={newsHref} className={`min-h-11 ${styles.allNews}`}>{editorialT('allNews')}<ArrowRight size={16} aria-hidden="true"/></Link>}/>
+    action={<Link href={newsHref} id="home-news-all" data-home-all="" className={`min-h-11 ${styles.allNews}`} title={editorialT('allNews')} aria-labelledby="home-industry-title home-news-all"><span className={styles.nativeLabel}>{editorialT('allNews')}</span><span className={styles.webLabel}>{common('viewAll')}</span><ArrowRight size={16} aria-hidden="true"/></Link>}/>
    <HomeNewsRegion key={region.cookieName} region={region} codes={codes} topic={topic} topics={topics} empty={!front.length} failed={failed}/>
    {front.length > 0 && <div className={styles.front} data-count={front.length}>
     <div className={styles.column}>

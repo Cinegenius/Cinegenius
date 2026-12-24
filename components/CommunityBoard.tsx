@@ -15,7 +15,7 @@ import { FormEvent, useCallback, useEffect, useLayoutEffect, useMemo, useRef, us
 import Link from "next/link";
 import Image from "@/components/MediaImage";
 import { useLocale, useTranslations } from "next-intl";
-import { MapPin, MessageCircle, Pin, Plus, Search, Send, Trash2, X } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, Pin, Plus, Search, Send, Trash2, X } from "lucide-react";
 import { useUser } from "@clerk/nextjs";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
@@ -23,6 +23,7 @@ import { useNativeAppModalLock } from "@/lib/use-native-app-content-region";
 import { browseCountryChoice } from "@/lib/browse-country";
 import NativeCountrySelect from "@/components/app/NativeCountrySelect";
 import styles from "./CommunityBoard.module.css";
+import closing from "./HomeCommunityNote.module.css";
 
 type Kind = "question" | "recommendation" | "request" | "offer";
 type Reply = { id: string; body: string; created_at: string; author_name: string; author_avatar: string | null; is_mine?: boolean };
@@ -60,6 +61,7 @@ const KIND_CARD_STYLE: Record<Kind, { card: string; accent: string }> = {
 
 export default function CommunityBoard({ loggedIn = false, fullPage = false }: { loggedIn?: boolean; fullPage?: boolean }) {
   const t = useTranslations("home");
+  const common = useTranslations("common");
   const locale = useLocale();
   const { user, isLoaded } = useUser();
   const nativeAppearance = useNativeAppAppearance();
@@ -202,6 +204,48 @@ export default function CommunityBoard({ loggedIn = false, fullPage = false }: {
     <PlaceField value={form.city} selectedCityId={form.selected_place_city_id} onChange={(value, cityId) => setForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }))} />
     <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end"><button type="button" onClick={() => leaveComposer(() => setComposerOpen(false))} className="min-h-11 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary">{t("boardCancel")}</button><button disabled={busy || !boardDraft.loaded} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary disabled:opacity-60"><Pin size={15} />{t("boardSubmit")}</button></div>
   </form> : <div className="rounded-xl border border-border bg-bg-primary/50 p-5 text-center"><p className="text-sm text-text-secondary">{t("boardLoginPrompt")}</p><Link href="/sign-in?redirect_url=%2Fcommunity" className="mt-4 inline-flex min-h-10 items-center rounded-xl bg-gold px-4 text-sm font-semibold text-bg-primary">{t("boardLogin")}</Link></div>;
+
+  if (!fullPage && !nativeAppearance) {
+    return <section className={closing.note} aria-labelledby="community-board-title">
+      <div className="home-row-heading">
+        <h2 id="community-board-title"><Pin aria-hidden /><span>{t("boardLabel")}</span></h2>
+        <Link href="/community" id="home-board-all" aria-labelledby="community-board-title home-board-all" title={t("boardSeeAll")}>{common("viewAll")} <ArrowRight size={15} aria-hidden /></Link>
+      </div>
+      {!posts.length && <p>{t("boardEmptyDescription")}</p>}
+      <div className={closing.actions}>
+        <button type="button" aria-expanded={composerOpen} onClick={() => {
+          if (composerOpen) leaveComposer(() => setComposerOpen(false));
+          else { setError(""); setComposerOpen(true); }
+        }}>
+          {composerOpen ? <X size={15} aria-hidden /> : <Plus size={15} aria-hidden />}
+          {composerOpen ? t("boardCancel") : t("boardCreate")}
+        </button>
+      </div>
+      {composerOpen && <div className={styles.homeComposer}>
+        {activeLoggedIn && <><h3>{t("boardComposeTitle")}</h3><p>{t("boardExpiresHint")}</p></>}
+        <FormDraftStatus draft={boardDraft} />
+        {composerContent}
+      </div>}
+      {error && <p role="alert">{error}</p>}
+      {loading && !posts.length && <p className="sr-only" role="status">{t("boardLoading")}</p>}
+      {posts.map(post => <article key={post.id} id={post.id} className={styles.homePost}>
+        <header>
+          <span>{t(`boardKind_${post.kind}`)}</span>
+          <time dateTime={post.created_at}>{formatDate(post.created_at)}</time>
+          {activeLoggedIn && post.is_mine && <button type="button" onClick={() => void deletePost(post.id)} disabled={deleting === post.id}>
+            <Trash2 size={14} aria-hidden /> {deleting === post.id ? t("boardDeleting") : t("boardDelete")}
+          </button>}
+        </header>
+        <h3><Link href={`/community#${post.id}`}><TranslatedText kind="community" id={post.id} field="title">{post.title}</TranslatedText></Link></h3>
+        <p className="line-clamp-2"><TranslatedText kind="community" id={post.id} field="body">{post.body}</TranslatedText></p>
+        <footer>
+          {post.author_avatar && <Image src={post.author_avatar} alt="" width={22} height={22} unoptimized className="size-[22px] rounded-full object-cover" />}
+          <span className="truncate">{post.author_name}{post.city && ` · ${placeDisplay(post, post.city, locale)}`}</span>
+          <Link href={`/community#${post.id}`}><MessageCircle size={14} aria-hidden /> {t("boardReplies", { count: post.reply_count })}</Link>
+        </footer>
+      </article>)}
+    </section>;
+  }
 
   return (
     <section className={fullPage ? "mx-auto max-w-5xl px-4 pt-3 pb-8 sm:px-6 sm:py-12" : "px-4 py-7 sm:px-6 sm:py-9 lg:px-8"} aria-labelledby="community-board-title">

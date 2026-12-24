@@ -1,3 +1,5 @@
+import FreshFrames, { FreshFramesLoading } from "@/components/FreshFrames";
+import { homeShowreels } from "@/lib/home-showreels";
 import HomeCommunityNote from "@/components/HomeCommunityNote";
 import HomeApps from '@/components/apps/HomeApps';
 import NativeHomePresentation from "@/components/app/NativeHomePresentation";
@@ -18,7 +20,7 @@ import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import ListingImage from "@/components/ListingImage";
 import { getTranslations, getLocale } from "next-intl/server";
-import { Fragment, Suspense } from "react";
+import { Suspense } from "react";
 import { SkeletonBox } from "@/components/Skeleton";
 
 export async function generateMetadata(): Promise<import("next").Metadata> {
@@ -38,8 +40,8 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 export const revalidate = 60;
 
 import {
-  MapPin, Briefcase, ArrowRight,
-  Clock, Package2, Film, Smartphone,
+  MapPin, ArrowRight,
+  Clock, Package2, Film, Smartphone, Building2, BriefcaseBusiness, ShoppingBag,
 } from "lucide-react";
 import HeroSearch from "@/components/HeroSearch";
 import HomeCommunityBoard from "@/components/HomeCommunityBoard";
@@ -159,24 +161,54 @@ type HomeDataPromise = Promise<Awaited<ReturnType<typeof getHomeData>> | null>;
 async function HomeLocations({ dataPromise }: { dataPromise: HomeDataPromise }) {
   const [data, t, tc] = await Promise.all([dataPromise, getTranslations("home"), getTranslations("common")]);
   if (!data?.liveLocations.length) return null;
-  return <section className="home-section-divider min-w-0" aria-labelledby="home-locations-title">
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><h2 id="home-locations-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("locationsTitle")}</h2><Link href="/locations" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{tc("viewAll")} <ArrowRight size={13} /></Link></div>
+  return <section aria-labelledby="home-locations-title">
+    <div className="home-row-heading">
+      <h2 id="home-locations-title"><MapPin aria-hidden="true" /><span>{t("locationsTitle")}</span></h2>
+      <Link href="/locations" aria-labelledby="home-locations-title home-locations-all" id="home-locations-all">{tc("viewAll")} <ArrowRight size={15} aria-hidden="true" /></Link>
+    </div>
     <HomeCardRail id="home-locations-rail" labelledBy="home-locations-title" hint={t("locationScrollHint")} itemCount={data.liveLocations.length} variant="location" wide>
-      {data.liveLocations.map(loc => <Link key={loc.id} href={`/locations/${loc.id}`} className="group relative isolate block aspect-[4/3] min-h-11 min-w-0 overflow-hidden rounded-2xl border border-border bg-bg-elevated sm:aspect-[3/2]">
-        {loc.image ? <ListingImage src={loc.image} alt={loc.title} fill mediaSize="thumbnail" className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-105" style={{ objectPosition: loc.focalPoint ? `${loc.focalPoint.x}% ${loc.focalPoint.y}%` : "50% 50%" }} sizes="(min-width:1024px) 33vw,(min-width:640px) 60vw,72vw" /> : <div className="absolute inset-0 flex items-center justify-center text-text-muted/30"><MapPin size={32} aria-hidden="true" /></div>}
-        <div className="absolute inset-0 bg-gradient-to-t from-bg-primary via-bg-primary/30 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-3.5"><h3 className="line-clamp-2 text-sm font-semibold leading-snug text-white"><TranslatedText kind="listing" id={loc.id} field="title">{loc.title}</TranslatedText></h3><div className="mt-1.5 flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs"><span className="min-w-0 truncate text-white/75">{loc.city}</span><span className="font-semibold text-gold [overflow-wrap:anywhere]">{loc.priceLabel}</span></div></div>
+      {data.liveLocations.map(loc => <Link key={loc.id} href={`/locations/${loc.id}`} className="home-location">
+        <div className="home-media">
+          {loc.image ? <ListingImage src={loc.image} alt="" fill mediaSize="thumbnail" className="object-cover"
+            style={{ objectPosition: loc.focalPoint ? `${loc.focalPoint.x}% ${loc.focalPoint.y}%` : "50% 50%" }}
+            sizes="(min-width:1024px) 24vw,(min-width:640px) 45vw,72vw" /> : <MapPin size={28} aria-hidden="true" />}
+        </div>
+        <h3><TranslatedText kind="listing" id={loc.id} field="title">{loc.title}</TranslatedText></h3>
+        <div className="home-location-info"><span>{loc.city}</span><span>{loc.priceLabel}</span></div>
       </Link>)}
     </HomeCardRail>
   </section>;
 }
 
-
 async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromise }) {
+  const [data, t, tc] = await Promise.all([dataPromise, getTranslations("home"), getTranslations("common")]);
+  if (!data) return <p role="status" className="text-sm text-text-muted">{t("recommendationsUnavailable")}</p>;
+  if (!data.liveProps.length) return null;
+  return <section aria-labelledby="home-marketplace-title">
+    <div className="home-row-heading">
+      <h2 id="home-marketplace-title"><ShoppingBag aria-hidden="true" /><span>{t("findEquipmentTitle")}</span></h2>
+      <Link href="/marketplace" id="home-marketplace-all" aria-labelledby="home-marketplace-title home-marketplace-all" title={t("findEquipmentAndProps")}>{tc("viewAll")} <ArrowRight size={15} aria-hidden="true" /></Link>
+    </div>
+    <div className="home-products">
+      {data.liveProps.map(prop => <Link key={prop.id} href={prop.detailHref ?? "/props"} className="home-product">
+        <div className="home-media">
+          {prop.image ? <ListingImage src={prop.image} alt="" fill mediaSize="thumbnail" className="object-contain"
+            sizes="(max-width:859px) 45vw,(max-width:1440px) 23vw,320px" /> : <Package2 size={25} aria-hidden="true" />}
+        </div>
+        <div>
+          <h3><TranslatedText kind="listing" id={prop.id} field="title">{prop.title}</TranslatedText></h3>
+          <p title={prop.providerName}>{[prop.providerName, prop.city].filter(Boolean).join(" · ")}</p>
+          <strong>{prop.priceLabel}</strong>
+        </div>
+      </Link>)}
+    </div>
+  </section>;
+}
+
+async function HomeJobs({ dataPromise }: { dataPromise: HomeDataPromise }) {
   const [uiText, uiLocale, t, tc, data] = await Promise.all([getTranslations(), getLocale(), getTranslations("home"), getTranslations("common"), dataPromise]);
-  if (!data) return <section className="site-container py-7"><p role="status" className="rounded-xl border border-border bg-bg-secondary px-4 py-6 text-sm text-text-muted">{t("recommendationsUnavailable")}</p></section>;
-  const { liveJobs, liveProps, currentTime } = data;
-  if (!liveJobs.length && !liveProps.length) return null;
+  if (!data?.liveJobs.length) return null;
+  const { liveJobs, currentTime } = data;
   function formatDate(iso: string): string {
     if (!iso) return "";
     const diff = Math.floor((currentTime - new Date(iso).getTime()) / 86400000);
@@ -186,101 +218,59 @@ async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromi
     if (diff < 14) return tc("weekAgo");
     return tc("weeksAgo", { weeks: Math.floor(diff / 7) });
   }
-  return <div className="site-container grid items-start gap-7 py-7 sm:gap-8 sm:py-9">
-    {liveProps.length > 0 && <section className="home-section-divider min-w-0" aria-labelledby="home-marketplace-title">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><h2 id="home-marketplace-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("findEquipmentTitle")}</h2><Link href="/marketplace" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{t("findEquipmentAndProps")} <ArrowRight size={13} /></Link></div>
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
-        {liveProps.map((prop) => (
-                <Link
-                  key={prop.id}
-                  href={prop.detailHref ?? "/props"}
-                  className="card-hover group block overflow-hidden rounded-2xl border border-border bg-bg-elevated shadow-lg shadow-black/10 transition-colors hover:border-gold/35"
-                >
-                  <div className="relative aspect-square overflow-hidden bg-bg-elevated sm:aspect-video">
-                    {prop.image ? <ListingImage
-                      src={prop.image}
-                      alt={prop.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      style={{ objectPosition: prop.focalPoint ? `${prop.focalPoint.x}% ${prop.focalPoint.y}%` : "50% 66%" }}
-                      sizes="(max-width:1023px) 50vw,25vw"
-                    /> : <div className="absolute inset-0 flex items-center justify-center text-text-muted/30"><Package2 size={36} aria-hidden="true" /></div>}
-                    <div className="absolute inset-0 bg-gradient-to-t from-bg-primary/55 via-bg-primary/10 to-transparent" />
-                    <div className="absolute top-2 left-2">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-bg-primary/80 backdrop-blur-sm border border-border text-[10px] font-semibold text-text-secondary">
-                        <Package2 size={9} className="text-gold" />
-                        {prop.type === "vehicle" ? uiText("AdminAccounts.contentKinds.vehicle") : uiText("companies.groupAusstattung")}
-                      </span>
-                    </div>
-                    <div className="absolute bottom-2 left-2 right-2 sm:left-3 sm:right-3">
-                      <h3 className="line-clamp-2 text-xs font-semibold leading-tight text-white drop-shadow-md sm:text-sm"><TranslatedText kind="listing" id={prop.id} field="title">{prop.title}</TranslatedText></h3>
-                      {prop.city && (
-                        <p className="text-[10px] sm:text-xs text-white/70 flex items-center gap-1 mt-0.5">
-                          <MapPin size={10} /> {prop.city}
-                        </p>
-                      )}
-                      <p className="mt-1 truncate text-[10px] text-white/75">{uiText.rich("Ui.text_c84554a48878b8", { value1: () => (prop.providerName) })}</p>
-                    </div>
-                  </div>
-                  <div className="px-2.5 py-2 sm:px-4 sm:py-3 flex items-center justify-between gap-1">
-                    <span className="text-[10px] sm:text-xs text-text-muted truncate">{formatDate(prop.created_at)}</span>
-                    <span className="text-xs sm:text-sm font-semibold text-gold whitespace-nowrap">
-                      {prop.priceLabel}
-                    </span>
-                  </div>
-                </Link>
-              ))}
+  return <section aria-labelledby="home-jobs-title">
+    <div className="home-row-heading">
+      <h2 id="home-jobs-title"><BriefcaseBusiness aria-hidden="true" /><span>{t("findJobsTitle")}</span></h2>
+      <Link href="/jobs" id="home-jobs-all" aria-labelledby="home-jobs-title home-jobs-all" title={t("viewAllFilmJobs")}>{tc("viewAll")} <ArrowRight size={15} aria-hidden="true" /></Link>
+    </div>
+    {liveJobs.map(job => <Link key={job.id} href={`/jobs/${job.id}`} className="home-job">
+      <h3><TranslatedText kind="listing" id={job.id} field="title">{job.title}</TranslatedText></h3>
+      <div className="home-job-meta">
+          {job.location && <span><MapPin size={13} aria-hidden="true" />{job.location}</span>}
+          {job.created_at && <span><Clock size={13} aria-hidden="true" />{formatDate(job.created_at)}</span>}
       </div>
-    </section>}
-    {liveJobs.length > 0 && <section className="home-section-divider home-section-divider--border min-w-0 border-t border-transparent pt-4" aria-labelledby="home-jobs-title">
-      <div className="relative isolate overflow-hidden rounded-3xl border border-gold/40 bg-bg-primary bg-gradient-to-br from-gold/[0.12] via-bg-secondary/95 to-cyan-400/[0.08] p-4 shadow-[0_22px_60px_rgba(0,0,0,0.3)] sm:p-6 lg:p-7 before:pointer-events-none before:absolute before:-right-12 before:-top-24 before:h-72 before:w-72 before:rounded-full before:bg-gold/[0.14] before:blur-3xl">
-        <div className="relative mb-4 flex flex-wrap items-center justify-between gap-3 sm:mb-5"><h2 id="home-jobs-title" className="font-display text-2xl font-bold text-text-primary sm:text-3xl">{t("jobsTitle")}</h2><Link href="/jobs" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gold px-3 text-xs font-bold text-bg-primary transition-colors hover:bg-gold-light sm:text-sm">{t("viewAllFilmJobs")} <ArrowRight size={14} aria-hidden="true" /></Link></div>
-        <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
-          {liveJobs.map(job => <Link key={job.id} href={`/jobs/${job.id}`} className="group relative flex min-h-11 min-w-0 items-start gap-3 overflow-hidden rounded-2xl border border-gold/25 bg-bg-secondary p-4 shadow-[0_12px_30px_rgba(0,0,0,0.26)] transition-colors hover:border-gold/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-gold via-gold/80 to-cyan-400/70" />
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold/10 text-gold"><Briefcase size={18} aria-hidden="true" /></span>
-            <div className="min-w-0 flex-1">
-              <h3 className="break-words text-sm font-semibold leading-snug text-text-primary [overflow-wrap:anywhere] group-hover:text-gold"><TranslatedText kind="listing" id={job.id} field="title">{job.title}</TranslatedText></h3>
-              <p className="mt-1 break-words text-xs text-text-secondary [overflow-wrap:anywhere]">{job.location}</p>
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <p className="flex items-center gap-1 text-[10px] text-text-muted"><Clock size={11} className="shrink-0" aria-hidden="true" />{formatDate(job.created_at)}</p>
-                <span className="min-w-0 text-xs font-semibold text-gold [overflow-wrap:anywhere]">{job.rawPrice ? uiText("Ui.text_8ae8849cdb3aaa", { value1: String(job.rawPrice.toLocaleString(uiLocale)), value2: String(tc("perDay")) }) : tc("onRequest")}</span>
-              </div>
-            </div>
-          </Link>)}
-        </div>
-      </div>
-    </section>}
-  </div>;
+      <span>{job.rawPrice ? uiText("Ui.text_8ae8849cdb3aaa", { value1: String(job.rawPrice.toLocaleString(uiLocale)), value2: String(tc("perDay")) }) : tc("onRequest")}</span>
+      <ArrowRight size={15} aria-hidden="true" />
+    </Link>)}
+  </section>;
 }
 
 async function HomePartnersAndLocations({ dataPromise }: { dataPromise: HomeDataPromise }) {
   const [data, uiText, t] = await Promise.all([dataPromise, getTranslations(), getTranslations("home")]);
-  if (!data || (!data.companies.length && !data.liveLocations.length)) return null;
-  const { companies } = data;
-  return <div className="site-container grid items-start gap-7 py-7 sm:gap-8 sm:py-9">
-    {companies.length > 0 && <section className="home-section-divider min-w-0" aria-labelledby="home-companies-title">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3"><div><p className="mb-1 text-xs font-semibold uppercase tracking-widest text-gold">{t("companiesLabel")}</p><h2 id="home-companies-title" className="font-display text-xl font-bold text-text-primary sm:text-2xl">{t("companiesTitle")}</h2></div><Link href="/companies" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-gold hover:text-gold-light sm:text-sm">{t("discoverCompanies")} <ArrowRight size={13} /></Link></div>
-      <HomeCompanyPartners companies={companies.map(c => ({
+  if (!data) return null;
+  return <>
+    <HomeLocations dataPromise={dataPromise} />
+    {data.companies.length > 0 && <section aria-labelledby="home-companies-title">
+      <div className="home-row-heading">
+        <h2 id="home-companies-title"><Building2 aria-hidden="true" /><span>{t("companiesTitle")}</span></h2>
+        <Link href="/companies" id="home-companies-all" aria-labelledby="home-companies-title home-companies-all" title={t("discoverCompanies")}>{uiText("common.viewAll")} <ArrowRight size={15} aria-hidden="true" /></Link>
+      </div>
+      <HomeCompanyPartners companies={data.companies.map(c => ({
         id: c.id, href: `/companies/${c.slug ?? c.id}`, name: c.name, logo: c.logo, logoBackground: c.logoBackground, city: c.city,
         category: taxonomyLabel(COMPANY_CATEGORIES.find(category => category.id === c.category)?.label ?? "", uiText) || undefined,
       }))} />
     </section>}
-    <HomeLocations dataPromise={dataPromise} />
-  </div>;
+  </>;
 }
 
-async function HomePhotoRecommendations({ viewerId }: { viewerId: string | null }) {
-  if (process.env.NODE_ENV === "development" && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY)) return null;
-  let newPhotos: DiscoverPhoto[];
+async function homePhotos(viewerId: string | null): Promise<DiscoverPhoto[]> {
   try {
     const { photos } = await getCommunityMedia({ homeSelection: true, limit: 24, viewerId, diverse: true, includeTotal: false, signal: AbortSignal.timeout(4000) });
-    newPhotos = photos.slice(0, 24);
+    return photos.slice(0, 24);
   } catch {
     console.error("[homepage] Photo discovery unavailable");
-    return null;
+    return [];
   }
-  return <NativeHomePhotos photos={newPhotos} />;
+}
+
+async function HomePhotoRecommendations({ photos }: { photos: Promise<DiscoverPhoto[]> }) {
+  const newPhotos = await photos;
+  return newPhotos.length ? <NativeHomePhotos photos={newPhotos} /> : null;
+}
+
+async function HomeFeature({ photos, viewerId, offline }: { photos: Promise<DiscoverPhoto[]>; viewerId: string | null; offline: boolean }) {
+  const reels = offline ? [] : await homeShowreels(viewerId, AbortSignal.timeout(3500)).catch(() => []);
+  return <FreshFrames photos={await photos} reels={reels} />;
 }
 
 export default async function HomePage() {
@@ -289,30 +279,32 @@ export default async function HomePage() {
     console.error("[homepage] Recommendations unavailable");
     return null;
   });
-  const [{ userId }, t] = await Promise.all([auth(), getTranslations("home")]);
+  const [{ userId }, t, discovery] = await Promise.all([auth(), getTranslations("home"), getTranslations("NativeSimpleDiscovery")]);
   const isLoggedIn = !!userId;
+  const offline = process.env.NODE_ENV === "development" && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const photos = offline ? Promise.resolve([]) : homePhotos(userId);
   return <NativeHomePresentation
     backdrop={<SiteBackdrop className="pointer-events-none fixed inset-0 z-[-1]" />}
     intro={<div className="min-w-0">
-          <p className="mb-2 flex w-full flex-wrap items-center justify-between gap-1 text-xs font-semibold uppercase tracking-widest text-gold">
-            {t("badgeHero").split(" · ").map((topic, index) => <Fragment key={topic}>
-              {index > 0 && <span aria-hidden="true">·</span>}
-              <span>{topic}</span>
-            </Fragment>)}
-          </p>
-          <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-text-primary lg:text-5xl">{t("heroTitle1")} <span className="text-gradient-gold">{t("heroTitle2")}</span></h1>
-          <p className="mb-4 mt-3 max-w-xl text-sm leading-relaxed text-text-secondary">{t("homepageDescription")}</p>
-          <p data-home-app-notice className="mb-4 flex items-center gap-2 text-sm text-gold"><Smartphone size={18} className="shrink-0" aria-hidden="true" /><span>{t("appComingSoon")}</span></p>
-          <HeroSearch />
-        </div>}
+      <h1 className="sr-only">{t("heroTitle1")} <span>{t("heroTitle2")}</span></h1>
+      <p className="sr-only">{t("homepageDescription")}</p>
+      <HeroSearch />
+    </div>}
+    feature={<Suspense fallback={<FreshFramesLoading />}><HomeFeature photos={photos} viewerId={userId} offline={offline} /></Suspense>}
     discovery={<HomeDiscovery />}
     note={<HomeCommunityNote />}
+    notice={<p data-home-app-notice><Smartphone size={15} aria-hidden="true"/>{t("appComingSoon")}</p>}
+    jobs={<Suspense fallback={null}><HomeJobs dataPromise={dataPromise} /></Suspense>}
     news={<Suspense fallback={null}><HomeOrganizations /></Suspense>}
-    recommendations={<Suspense fallback={<div aria-hidden="true" className="site-container py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>}
+    recommendations={<Suspense fallback={<div aria-hidden="true" className="py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>}
     apps={<Suspense fallback={null}><HomeApps /></Suspense>}
-    photos={<Suspense fallback={null}><HomePhotoRecommendations viewerId={userId} /></Suspense>}
+    photos={<Suspense fallback={null}><HomePhotoRecommendations photos={photos} /></Suspense>}
     partners={<Suspense fallback={null}><HomePartnersAndLocations dataPromise={dataPromise} /></Suspense>}
     board={<HomeCommunityBoard loggedIn={isLoggedIn} />}
-    projects={<section className="site-container py-5 sm:py-7" aria-labelledby="home-projects-title"><div className="home-section-divider home-section-divider--border flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-transparent pt-4"><h2 id="home-projects-title" className="flex items-center gap-2 text-sm font-medium text-text-muted"><Film size={15} aria-hidden="true" />{t("projectsTitle")}</h2><Link href="/projects/alle" className="inline-flex min-h-11 items-center gap-1 text-sm text-text-secondary hover:text-gold">{t("findProjectsLink")} <ArrowRight size={13} /></Link></div></section>}
+    projects={<Link href="/projects/alle" className="home-projects">
+      <Film size={22} aria-hidden="true" />
+      <span>{t("projectsTitle")}<small>{discovery("projectsDescription")}</small></span>
+      <ArrowRight size={17} aria-hidden="true" />
+    </Link>}
   />;
 }

@@ -62,7 +62,7 @@ export default function TrustSafetyPage() {
 
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div data-web-page="trust" className="pt-16 min-h-screen">
       {/* Hero */}
       <div className="relative py-16 bg-bg-secondary border-b border-border overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-success/5 via-transparent to-transparent" />

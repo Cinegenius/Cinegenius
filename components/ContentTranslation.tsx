@@ -67,10 +67,10 @@ export function useTranslatedContent({kind, id, field, source, active = true}: C
 }
 
 /** Explicit public display fields only. Never wrap editors, private messages or legal documents. */
-export function TranslatedText({kind, id, field, children, className, onStatusChange}: ContentReference & {field: string; children: string | null | undefined; className?: string; onStatusChange?: (reference: ContentTranslationObservation, status: ContentTranslation["status"] | undefined) => void}) {
+export function TranslatedText({kind, id, field, children, className, renderBlock, onStatusChange}: ContentReference & {field: string; children: string | null | undefined; className?: string; renderBlock?: (text: string) => ReactNode; onStatusChange?: (reference: ContentTranslationObservation, status: ContentTranslation["status"] | undefined) => void}) {
   const {client} = useContext(Context);
   const t = useTranslations("contentTranslation");
-  const element = useRef<HTMLSpanElement>(null);
+  const element = useRef<HTMLDivElement>(null);
   const instance = useRef<object>({});
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -93,10 +93,11 @@ export function TranslatedText({kind, id, field, children, className, onStatusCh
     onStatusChange(reference, result.status);
     return () => onStatusChange(reference, undefined);
   }, [onStatusChange, kind, id, field, result.status]);
-  return <span ref={element} className={className} data-content-kind={kind} data-content-field={field}
+  const Element = renderBlock ? "div" : "span";
+  return <Element ref={element} className={className} data-content-kind={kind} data-content-field={field}
     data-machine-translated={result.translated ? "true" : undefined} lang={result.translated ? result.locale : undefined} title={result.translated ? t("machineLabel") : undefined}>
-    {result.text}
-  </span>;
+    {renderBlock ? renderBlock(result.text ?? "") : result.text}
+  </Element>;
 }
 
 /** Compact native control using the same preference and only already-visible translation errors. */

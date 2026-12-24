@@ -7,7 +7,7 @@ export default function NotFound() {
   const uiText = useTranslations();
 
   return (
-    <div className="pt-16 min-h-screen flex items-center justify-center px-4">
+    <div data-web-page="error" className="pt-16 min-h-screen flex items-center justify-center px-4">
       <div className="text-center max-w-lg">
         {/* 404 */}
         <div className="relative mb-6">

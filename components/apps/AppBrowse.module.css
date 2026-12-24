@@ -1,0 +1,131 @@
+/* Only the web directory uses comparison rows. The profile cards, app
+   detail gallery and native shells keep their own presentation. */
+:global(html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"])) [data-frame-directory="apps"] .browse {
+  --directory-columns: 1;
+  overflow-wrap: anywhere;
+
+  /* The directory's main element already supplies the page gutters. */
+  & :global(.mobile-browse-controls__inner) { padding-inline: 0; max-width: none; }
+  & :global(.mobile-browse-search):has([data-search-submit]) > svg { display: none; }
+  & :global(.browse-result-count) { inline-size: auto; white-space: normal; font: 500 13px/1.4 var(--font-sans); }
+  & :global(.browse-result-count) > [aria-hidden] { display: none; }
+  & :global(.browse-result-count) > :global(.sr-only) {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  & :global(.directory-category-sections) { gap: clamp(24px, 2.6vw, 36px); }
+  & :global(.directory-category-section) { min-width: 0; }
+  & :global(.directory-category-heading) {
+    margin: 0;
+    gap: 8px;
+    padding: 4px clamp(10px, 1.2vw, 16px);
+    background: #1c1f1e;
+    border-block-start: 1px solid #5c615e;
+    border-block-end: 1px solid var(--directory-rule);
+  }
+  & :global(.directory-category-heading) h2 {
+    font: 400 clamp(19px, 1.65vw, 24px)/1.2 var(--font-impact);
+    text-transform: uppercase;
+    letter-spacing: .005em;
+  }
+  & :global(.directory-category-heading) h2::after {
+    content: "";
+    display: inline-block;
+    width: .15em;
+    aspect-ratio: 1;
+    margin-inline-start: .06em;
+    background: var(--frame-lime);
+  }
+  & :global(.directory-category-heading) button {
+    min-width: 0;
+    max-width: 38%;
+    padding-inline: 0;
+    color: var(--frame-lime);
+    font-weight: 600;
+    text-align: end;
+  }
+  & .list, & :global(.directory-cards) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-width: 0;
+  }
+  & :global(.browse-card)[data-app-entry] {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 18px;
+    grid-template-areas:
+      "logo name arrow"
+      "logo platforms arrow"
+      "summary summary summary"
+      "price price price";
+    align-items: center;
+    gap: 4px 12px;
+    padding: 15px 0;
+    border-block-end: 1px solid var(--directory-rule);
+    height: auto;
+  }
+  & [data-app-entry]:focus-visible { outline: 2px solid var(--frame-lime); outline-offset: -2px; }
+  & [data-app-entry]:is(:hover, :focus-visible) h3 { color: var(--frame-lime); }
+  & [data-app-identity], & [data-app-details] { display: contents; }
+  & [data-app-identity] > :first-child {
+    grid-area: logo;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: var(--directory-field);
+  }
+  & [data-app-identity] > div:nth-child(2) { grid-area: name; align-self: end; }
+  & [data-app-identity] h3 {
+    display: block;
+    font: 680 17px/1.25 var(--font-sans);
+    letter-spacing: -.025em;
+  }
+  & [data-app-identity] p { white-space: normal; }
+  & [data-app-identity] > svg { grid-area: arrow; }
+  & :global(.directory-app-preview) [data-app-identity] p,
+  & [data-app-screenshot] { display: none; }
+
+  & [data-app-entry] > p {
+    grid-area: summary;
+    display: block;
+    margin: 6px 0 2px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--directory-muted);
+    text-wrap: pretty;
+  }
+  & [data-app-details] > span:first-child {
+    grid-area: platforms;
+    align-self: start;
+    gap: 4px 10px;
+    color: var(--directory-muted);
+  }
+  & [data-app-details] > span:last-child {
+    grid-area: price;
+    max-width: none;
+    white-space: normal;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--frame-lime);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 800px) {
+    & :global(.browse-card)[data-app-entry] {
+      grid-template-columns: 64px minmax(0, 1.15fr) minmax(0, 2fr) minmax(0, 1fr) 18px;
+      grid-template-areas:
+        "logo name summary price arrow"
+        "logo platforms summary price arrow";
+      gap: 4px clamp(14px, 1.5vw, 24px);
+      padding-block: 18px;
+    }
+    & [data-app-entry] > p { margin: 0; }
+    & [data-app-details] > span:last-child { text-align: end; }
+  }
+}

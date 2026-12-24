@@ -207,3 +207,65 @@
 .guideActions .guideNext { background:var(--color-gold); color:var(--color-bg-primary); font-weight:600; }
 .guideReplay { flex-shrink:0; margin:4px 14px; text-align:left; color:var(--color-gold); }
 .guide button:focus-visible, .guideReplay:focus-visible { outline:2px solid var(--color-gold); outline-offset:2px; }
+
+/* A compact, movable launcher leaves the map and its controls within reach. */
+:global(html:not([data-cg-native-community-appearance="app"])) .launcherDock .launcher {
+  min-height: 46px;
+  min-width: 46px;
+  padding: 0 13px;
+  border-radius: 4px;
+  border-color: #647047;
+  background: #171917;
+  color: var(--frame-lime);
+  box-shadow: 0 4px 16px #0004;
+}
+:global(html:not([data-cg-native-community-appearance="app"])) .launcherLabel { display: none; }
+:global(html:not([data-cg-native-community-appearance="app"])) .panel { border-radius: 6px; background: var(--color-bg-secondary); }
+@media (max-width: 760px) {
+  :global(html:not([data-cg-native-community-appearance="app"])) .launcherDock .launcher { padding: 0; }
+  :global(html:not([data-cg-native-community-appearance="app"])) .launcherCopy { display: none; }
+}
+/* On a two-line guest header the free corner keeps the map and film controls clear. */
+@media (max-width:479px) {
+  :global(html:not([data-cg-native-community-appearance="app"]) body:has(.site-header-row[data-guest])) .launcherDock:not([style]) {
+    top: 0;
+    right: auto;
+    inset-inline-end: calc(var(--site-gutter) + 88px);
+    bottom: auto;
+    z-index: 51;
+  }
+  :global(html:not([data-cg-native-community-appearance="app"]) body:has(.site-header-row[data-guest])) .launcherDock:not([style]) .launcher {
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+  :global(html:not([data-cg-native-community-appearance="app"]) body:has(.site-header-row[data-guest])) .launcherDock:not([style]) .hideLauncher {
+    right: auto;
+    inset-inline-end: 46px;
+    top: 0;
+  }
+}
+
+/* Keep the default desktop control in the page gutter, clear of the search button. */
+@media (min-width: 761px) and (max-width: 1639px) {
+  :global(html:not([data-cg-native-community-appearance="app"])) .launcherDock:not([style]) {
+    right: max(4px, env(safe-area-inset-right, 0px));
+  }
+  :global(html:not([data-cg-native-community-appearance="app"])) .launcherDock:not([style]) .launcher {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  :global(html:not([data-cg-native-community-appearance="app"])) .launcherDock:not([style]) .launcherCopy { display: none; }
+}
+
+:global(html:not([data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"])) {
+  & .welcome, & .panel { border: 1px solid var(--color-border-light); border-radius: 4px; box-shadow: 0 14px 48px #0007; }
+  & .panel .header { background: none; padding-block: 4px; border-bottom: 1px solid var(--web-line); }
+  & .panel .title h2 { font-size: 18px; font-weight: 700; }
+  & .panel :is(.iconButton,.sendButton,.assistantMessage,.userMessage,.input,.beta,.guideReplay), & .welcomeAction { border-radius: 3px; }
+  & .panel .beta { background: none; color: var(--frame-lime); font: 500 11px var(--font-mono-face); text-transform: uppercase; }
+  & .panel .assistantMessage { background: none; padding-inline: 0; }
+  & .panel .userMessage { border-inline-start: 2px solid var(--frame-lime); }
+  & .panel .speaker { font-size: 12px; }
+}

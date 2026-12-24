@@ -44,9 +44,10 @@ export default async function TierePage() {
   }); });
 
   return (
-    <DirectoryPage area="animals">
+    <DirectoryPage area="animals" publicIndex>
       <PageHeader
         withBackdrop={false}
+        directoryTitle={t("portfolio")}
         badge={t("department")}
         title={t("browse")}
         description={t("description")}

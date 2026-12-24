@@ -2,10 +2,11 @@ import SchoolFollowing from '@/components/schools/SchoolFollowing';
 import {publicPageMetadata} from '@/lib/public-page-metadata';
 import Link from 'next/link';
 import {getLocale, getTranslations} from 'next-intl/server';
-import {ArrowRight, ArrowUpRight, ChevronDown, Clapperboard, GraduationCap, MapPin, Search} from 'lucide-react';
+import {ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Clapperboard, GraduationCap, MapPin, Search} from 'lucide-react';
+import MediaImage from '@/components/MediaImage';
 import CompanyLogo from '@/components/CompanyLogo';
 import PageHeader from '@/components/PageHeader';
-import {schoolDirectory, type SchoolCard} from '@/lib/school-directory';
+import {schoolAgenda, schoolDirectory, type SchoolCard} from '@/lib/school-directory';
 import {SCHOOL_KINDS, type SchoolKind} from '@/lib/schools';
 import {SCHOOL_SUBJECTS, isSchoolSubject, schoolSubjectIds, schoolMatchesSearch} from '@/lib/school-subjects';
 import {countryName} from '@/lib/places/core';
@@ -33,13 +34,21 @@ export default async function SchoolsPage({searchParams}: {searchParams: Promise
     .filter(group => group.items.length) : [];
   const multipleGroups = groups.length > 1;
 
+  const solo = filtered.length === 1;
+  const preview = solo ? filtered : groups.flatMap(group => group.items.slice(0,6));
+  const courses = await schoolAgenda(preview);
+  const dateDay = new Intl.DateTimeFormat(locale, {day:'2-digit', timeZone:'UTC'});
+  const dateMonth = new Intl.DateTimeFormat(locale, {month:'short', timeZone:'UTC'});
+
   function cards(items: SchoolCard[]) {
-    const Name = multipleGroups ? 'h3' : 'h2';
+    const Name = grouped ? 'h3' : 'h2';
     return <div className={styles.results}>
       {items.map(item => {
         const place = [item.city, item.place_country_code && countryName(item.place_country_code, locale)].filter(Boolean).join(' · ');
         const fields = schoolSubjectIds(item.subjectIds);
-        return <Link key={item.id} href={`/schools/${encodeURIComponent(item.slug)}`} className={styles.school}>
+        return <Link key={item.id} href={`/schools/${encodeURIComponent(item.slug)}`} className={styles.school} data-school-card="">
+          {item.cover && <div className={styles.cover}><MediaImage src={item.cover} alt="" fill mediaSize="thumbnail"
+              sizes={solo ? "(max-width:520px) 95vw, 480px" : "(max-width:1040px) 47vw, 24vw"} className="object-cover"/></div>}
           <div className={styles.logo}>
             {item.logo_url
               ? <CompanyLogo src={item.logo_url} name={item.name} background={item.logoBackground ?? 'none'} className="h-full w-full p-2"/>
@@ -59,8 +68,8 @@ export default async function SchoolsPage({searchParams}: {searchParams: Promise
     </div>;
   }
 
-  return <div data-school-surface="" className={styles.directory}>
-    <PageHeader badge={ui('nav.jobsEducation')} title={t('directory')} description={t('description')}
+  return <div data-school-surface="" data-frame-directory="schools" className={styles.directory}>
+    <PageHeader badge={ui('nav.jobsEducation')} directoryTitle={ui('nav.schools')} title={t('directory')} description={t('description')}
       cta={{label:t('create'), href:'/schools/manage'}}/>
     <div className="site-container">
       <SchoolFollowing/>
@@ -94,17 +103,32 @@ export default async function SchoolsPage({searchParams}: {searchParams: Promise
       </form>
       {hasFilters && <Link className={styles.reset} href="/schools">{ui('common.resetFilters')}</Link>}
       {!filtered.length && <p className={styles.empty}>{t('empty')}</p>}
-      {grouped ? groups.map(({id, items}) => <section className={styles.group} key={id}>
-        {multipleGroups && <h2>{t(`kinds.${id}`)}</h2>}
-        {cards(items.slice(0,6))}
-        {items.length > 6 && <Link href={href(id)} className={styles.all}>{t('all')}<ArrowRight size={16} aria-hidden="true"/></Link>}
-      </section>) : <>
-        {cards(filtered.slice((page-1)*36, page*36))}
-        {filtered.length > 36 && <nav className={styles.pages} aria-label={shared('pages')}>
-          {page > 1 && <Link href={href(kind,page-1)}>{shared('previous')}</Link>}
-          {page*36 < filtered.length && <Link href={href(kind,page+1)}>{shared('next')}</Link>}
-        </nav>}
-      </>}
+      {filtered.length > 0 && <div className={styles.collection} data-school-results="" data-solo={solo || undefined}>
+        {grouped ? groups.map(({id, items}) => <section className={styles.group} key={id} data-school-group={id}>
+          {multipleGroups && <h2 className={styles.nativeTitle}>{t(`kinds.${id}`)}</h2>}
+          <h2 className={styles.bar} data-school-heading=""><GraduationCap size={21} aria-hidden="true"/>{t(`groups.${id}`)}</h2>
+          {cards(items.slice(0,6))}
+          {items.length > 6 && <Link href={href(id)} className={styles.all}>{t('all')}<ArrowRight size={16} aria-hidden="true"/></Link>}
+        </section>) : <>
+          {cards(filtered.slice((page-1)*36, page*36))}
+          {filtered.length > 36 && <nav className={styles.pages} aria-label={shared('pages')}>
+            {page > 1 && <Link href={href(kind,page-1)}>{shared('previous')}</Link>}
+            {page*36 < filtered.length && <Link href={href(kind,page+1)}>{shared('next')}</Link>}
+          </nav>}
+        </>}
+        {courses.length > 0 && <section className={styles.agenda} data-school-agenda="">
+          <h2 className={styles.bar} data-school-heading=""><CalendarDays size={21} aria-hidden="true"/>{t('courses')}</h2>
+          {courses.map(({school,id,title,start,kind}) => {
+            const when = start && new Date(start+'T00:00:00Z');
+            return <Link key={school.id+':'+id} href={'/schools/'+encodeURIComponent(school.slug)+'#courses/'+id}>
+              {when ? <time dateTime={start}><b>{dateDay.format(when)}</b>{dateMonth.format(when)}</time>
+                : <GraduationCap size={22} aria-hidden="true"/>}
+              <span><strong>{title}</strong><small>{[school.name, school.city, t('courseKinds.'+kind)].filter(Boolean).join(' · ')}</small></span>
+              <ArrowUpRight size={19} aria-hidden="true"/>
+            </Link>;
+          })}
+        </section>}
+      </div>}
       <div className={styles.student}>
         <Link href="/projects/neu"><Clapperboard size={20} aria-hidden="true"/>{t('studentProjects')}<ArrowUpRight size={17} aria-hidden="true"/></Link>
       </div>

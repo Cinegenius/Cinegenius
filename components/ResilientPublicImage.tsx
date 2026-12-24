@@ -14,6 +14,7 @@ type ResilientPublicImageProps = {
   loading?: "eager" | "lazy";
   style?: CSSProperties;
   imageStyle?: CSSProperties;
+  containPortrait?: boolean;
 };
 
 /** Keep broken public media understandable without hiding or replacing the stored image URL. */
@@ -25,10 +26,12 @@ export default function ResilientPublicImage({
   loading = "lazy",
   style,
   imageStyle,
+  containPortrait = false,
 }: ResilientPublicImageProps) {
   const uiText = useTranslations();
 
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [portraitSrc, setPortraitSrc] = useState<string | null>(null);
 
   return (
     <div className={`h-full w-full min-w-0 overflow-hidden ${className}`} style={style}>
@@ -40,7 +43,12 @@ export default function ResilientPublicImage({
         >{uiText.rich("Ui.text_d98b12e8bfcae8", { part1: () => (<ImageOff size={20} aria-hidden="true" />), part2: chunks => (<span>{chunks}</span>) })}</div>
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={alt} loading={loading} className={imageClassName} style={imageStyle} onError={() => setFailedSrc(src)} />
+        <img src={src} alt={alt} loading={loading} className={imageClassName}
+          style={containPortrait && portraitSrc === src ? { ...imageStyle, objectFit: "contain", objectPosition: "center" } : imageStyle}
+          onLoad={containPortrait ? ({currentTarget: img}) => {
+            if (img.naturalWidth <= img.naturalHeight) setPortraitSrc(src);
+          } : undefined}
+          onError={() => setFailedSrc(src)} />
       )}
     </div>
   );

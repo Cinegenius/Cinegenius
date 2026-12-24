@@ -1,3 +1,5 @@
+import {servicePublicRoutes} from '@/lib/managed-services-server';
+import {publicCatalogFacets, type CatalogFacetRow, catalogCategories, catalogOffers, catalogPage, matchesCatalogOffer, type CompanyOffer, type PublicCatalogItem} from '@/lib/public-company-catalog';
 import {validateProfileLinks} from '@/lib/profile-links';
 import {NextRequest,NextResponse} from 'next/server';
 import {getTranslations} from 'next-intl/server';
@@ -14,9 +16,38 @@ const uuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{
 const publicColumns='profile_links,id,name,category,brand,model,description,images,currency,price_day,price_week,price_on_request,catalog_mode,catalog_sale_price,catalog_rent_unit,quantity,available,condition';
 function response(data:unknown,status=200){return NextResponse.json(data,{status,headers});}
 
+// The marketplace view also projects selected equipment. Reading the privacy view
+// directly returns original listings only, so a selected product is never counted twice.
+async function publicOffers(companyId:string, idsOnly:boolean) {
+ const columns='id,type,title,category,image_url,price,price_currency:metadata->>price_currency,price_negotiable:metadata->price_negotiable,price_on_request:metadata->price_on_request,rental_type:metadata->>rental_type,marketplace:metadata->marketplace';
+ const offers:CompanyOffer[]=[];
+ for(let offset=0;;offset+=500){
+  const {data,error}=await db.from('privacy_visible_listings').select(idsOnly?'id':columns)
+   .eq('company_id',companyId).eq('published',true).in('type',['prop','vehicle']).order('id').range(offset,offset+499);
+  if(error || !data)throw new Error('company_listings_unavailable');
+  const rows=data as unknown as CompanyOffer[];
+  const managed=new Set((await servicePublicRoutes(rows.map(row=>row.id))).map(route=>route.listing_id));
+  offers.push(...rows.filter(row=>!managed.has(row.id)));
+  if(rows.length<500)return offers;
+ }
+}
+
+async function publishedFacets(companyId: string, offers: PublicCatalogItem[]) {
+ const rows: CatalogFacetRow[] = [];
+ for(let offset=0;;offset+=500){
+  const {data,error}=await db.from('company_equipment').select('category,catalog_mode')
+   .eq('company_id',companyId).eq('published',true).order('id').range(offset,offset+499);
+  if(error||!data)throw new Error('company_facets_unavailable');
+  rows.push(...data);
+  if(data.length<500)break;
+ }
+ return publicCatalogFacets([...rows,...offers]);
+}
+
 export async function GET(req:NextRequest){
  const t=await getTranslations('CompanyCatalog');
  const p=req.nextUrl.searchParams,manage=p.get('scope')==='manage';
+ let offers:PublicCatalogItem[]=[];
  let companyId=p.get('company')??'';
  if(manage){
   const auth=await requireAuth();if(auth instanceof NextResponse)return auth;
@@ -28,36 +59,69 @@ export async function GET(req:NextRequest){
   if(company.error)return response({error:t('unavailable')},503);
   if(!company.data)return response({error:t('unavailable')},404);
   companyId=company.data.id;
-  if(p.get('summary')==='1'){
+  const idsOnly=p.get('summary')==='1';
+  const listings=await publicOffers(companyId,idsOnly).catch(()=>null);
+  if(!listings)return response({error:t('unavailable')},503);
+  if(idsOnly){
    const {data,error}=await db.rpc('company_catalog_summary',{p_company:companyId,p_private:false});
    const total=data?.total;
    if(error||!Number.isSafeInteger(total)||total<0)return response({error:t('unavailable')},503);
-   return response({summary:{total}});
+   return response({summary:{total:total+listings.length}});
   }
+  offers=catalogOffers(listings);
  }
- const rawPage=Number(p.get('page')??0),page=Number.isSafeInteger(rawPage)&&rawPage>=0?Math.min(rawPage,208):0;
- let query=db.from('company_equipment').select(manage?'*':publicColumns,{count:'exact'}).eq('company_id',companyId);
- if(!manage)query=query.eq('published',true);
- // Recover an ambiguous create response by immutable id, within this editor's company only.
- if(manage&&p.has('item')){
-  const id=p.get('item');
-  if(!uuid(id))return response({error:t('invalid')},400);
-  query=query.eq('id',id);
- }
+ const rawPage=Number(p.get('page')??0),page=Number.isSafeInteger(rawPage)&&rawPage>=0?Math.min(rawPage,208+Math.ceil(offers.length/24)):0;
  const q=(p.get('q')??'').slice(0,100).replace(/[(),%*\\]/g,' ').trim();
- if(q)query=query.or(`name.ilike.%${q}%,brand.ilike.%${q}%,model.ilike.%${q}%`);
- const category=p.get('category');if(category&&category.length<=120)query=query.eq('category',category);
- const mode=p.get('mode');if(mode==='rent'||mode==='sale')query=query.in('catalog_mode',[mode,'both']);
- const status=p.get('status');if(manage&&status==='published')query=query.eq('published',true);else if(manage&&status==='draft')query=query.eq('published',false);
- const sort=p.get('sort'),currency=p.get('currency');
- if(sort==='price-asc'||sort==='price-desc'){
-  if(currency)query=query.eq('currency',currency);
-  // No currency conversion or misleading cross-currency ranking.
-  else query=query.eq('currency','EUR');
-  query=query.order(mode==='sale'?'catalog_sale_price':'price_day',{ascending:sort==='price-asc',nullsFirst:false});
+ const category=(p.get('category')??'').length<=120?p.get('category')??'':'';
+ const mode=['rent','sale','service'].includes(p.get('mode')??'')?p.get('mode')!:'';
+ const sort=['price-asc','price-desc'].includes(p.get('sort')??'')?p.get('sort')!:'name';
+ const currency=p.get('currency')||'EUR';
+ const itemId=manage?p.get('item'):null;
+ if(itemId!==null&&!uuid(itemId))return response({error:t('invalid')},400);
+ function equipment(columns:string) {
+  let query=db.from('company_equipment').select(columns,{count:'exact'}).eq('company_id',companyId);
+  if(!manage)query=query.eq('published',true);
+  if(itemId)query=query.eq('id',itemId);
+  if(q)query=query.or(`name.ilike.%${q}%,brand.ilike.%${q}%,model.ilike.%${q}%`);
+  if(category)query=query.eq('category',category);
+  if(mode)query=query.in('catalog_mode',mode==='service'?['service']:[mode,'both']);
+  const status=p.get('status');
+  if(manage&&(status==='published'||status==='draft'))query=query.eq('published',status==='published');
+  if(sort!=='name')query=query.eq('currency',currency);
+  return query;
  }
+ const withFacets=!manage&&p.get('facets')==='1';
+ const facets=withFacets?await publishedFacets(companyId,offers).catch(()=>null):null;
+ if(withFacets&&!facets)return response({error:t('unavailable')},503);
+ if(offers.length){
+  const summary=facets?{data:{total:facets.total-offers.length,categories:facets.categories},error:null}:await db.rpc('company_catalog_summary',{p_company:companyId,p_private:false});
+  if(summary.error||!Number.isSafeInteger(summary.data?.total)||!Array.isArray(summary.data?.categories))return response({error:t('unavailable')},503);
+  const combined=offers.filter(row=>matchesCatalogOffer(row,{q,category,mode,sort,currency}));
+  // Sort both sources before taking the page. For large mixed catalogs fetch only
+  // sort keys, then hydrate at most 24 public equipment records from this company.
+  const keysOnly=summary.data.total>24;
+  if(summary.data.total>0){
+   for(let offset=0;;offset+=500){
+    const rows=await equipment(keysOnly?'id,name,price_day,catalog_sale_price':publicColumns).order('id').range(offset,offset+499);
+    if(rows.error||!rows.data)return response({error:t('unavailable')},503);
+    combined.push(...rows.data as unknown as PublicCatalogItem[]);
+    if(rows.data.length<500)break;
+   }
+  }
+  let data=catalogPage(combined,sort,mode,page);
+  const ids=data.filter(row=>!row.listing).map(row=>row.id);
+  if(keysOnly&&ids.length){
+   const rows=await equipment(publicColumns).in('id',ids);
+   if(rows.error||!rows.data)return response({error:t('unavailable')},503);
+   const byId=new Map((rows.data as unknown as PublicCatalogItem[]).map(row=>[row.id,row]));
+   data=data.flatMap(row=>row.listing?[row]:byId.get(row.id)??[]);
+  }
+  return response({data,count:combined.length,summary:facets??{total:summary.data.total+offers.length,hasServices:offers.some(item=>item.catalog_mode==='service'),categories:catalogCategories(summary.data.categories,offers)}});
+ }
+ let query=equipment(manage?'*':publicColumns);
+ if(sort!=='name')query=query.order(mode==='sale'?'catalog_sale_price':'price_day',{ascending:sort==='price-asc',nullsFirst:false});
  query=query.order('name',{ascending:true}).order('id').range(page*24,page*24+23);
- const [rows,summary]=await Promise.all([query,db.rpc('company_catalog_summary',{p_company:companyId,p_private:manage})]);
+ const [rows,summary]=await Promise.all([query,facets?{data:facets,error:null}:db.rpc('company_catalog_summary',{p_company:companyId,p_private:manage})]);
  if(rows.error||summary.error)return response({error:t('unavailable')},503);
  return response({data:rows.data??[],count:rows.count??0,summary:summary.data});
 }

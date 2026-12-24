@@ -19,8 +19,8 @@ export interface CategoryConfig {
 
 export default async function ProjectCategoryPage({ config }: { config: CategoryConfig }) {
   const [t, entry] = await Promise.all([getTranslations(), projectBrowseEntry()]);
-  return <DirectoryPage area="projects">
-    <PageHeader withBackdrop={false} badge={config.badge} title={config.headline} titleHighlight={config.highlight} description={config.description}
+  return <DirectoryPage area="projects" publicIndex>
+    <PageHeader withBackdrop={false} directoryTitle={config.label} badge={config.badge} title={config.headline} titleHighlight={config.highlight} description={config.description}
       cta={{ label: t("projects.addProject"), href: "/projects/neu" }} ctaSecondary={{ label: t("common.allProjects"), href: "/projects" }} />
     <ProjectBrowseEntry {...entry} category={canonicalProjectCategoryId(config.slug)} />
   </DirectoryPage>;

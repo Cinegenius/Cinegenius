@@ -140,6 +140,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Mes apps",
+    "schoolsShort": "Écoles",
     "schools": "Écoles et académies",
     "mySchool": "Gérer le profil de l’école",
     "forShoot": "Pour votre production",
@@ -386,6 +387,12 @@
     "badgeHero": "Cinéma · Photo · Contenu · Publicité",
     "heroTitle1": "Trouvez lieux, équipe &",
     "heroTitle2": "matériel.",
+    "shootTitle": "Pour ton tournage",
+    "shootSearch": "Métier, entreprise ou matériel",
+    "framesIntro": "Découvre les réalisations de la communauté et les personnes qui les signent.",
+    "framesMore": "Autres réalisations",
+    "framesProfile": "Voir le profil",
+    "framesPlay": "Lire la vidéo",
     "homepageDescription": "Trouvez lieux, équipe, talents et matériel pour cinéma, photographie et contenu.",
     "heroSearchAction": "Chercher pour mon projet",
     "heroPresentAction": "Commencer gratuitement",
@@ -15804,6 +15811,12 @@
     "allCountries": "Tous les pays",
     "empty": "Aucune école approuvée ne correspond encore à cette sélection.",
     "all": "Tout voir",
+    "groups": {
+      "university": "Établissements d’enseignement supérieur",
+      "academy": "Académies",
+      "vocational": "Écoles professionnelles",
+      "training": "Organismes de formation continue"
+    },
     "kinds": {
       "university": "Université / grande école",
       "academy": "Académie / école spécialisée",
@@ -16838,6 +16851,12 @@
     "collapse": "Fermer la vue agrandie",
     "entries": "{count} entrées",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Infrastructures",
+    "lighting": "Éclairage et matériel technique",
+    "delivery": "Livraisons et déchargement",
+    "terms": "Horaires et conditions de tournage"
   },
   "LocationPhotos": {
     "choiceHelp": "Vous choisissez pour chaque lieu, y compris les maisons et appartements : la photo principale est publique. Les autres photos peuvent être publiques ou soumises à autorisation. Les photos protégées apparaissent en aperçu flouté.",

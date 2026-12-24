@@ -83,7 +83,7 @@ export default async function SocialMediaPage() {
     }));
 
   return (
-    <div className="relative min-h-screen">
+    <div data-web-page="social" className="relative min-h-screen">
       <div className="relative z-10">
 
       {/* Hero */}

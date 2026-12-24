@@ -3,7 +3,7 @@
 import {useEffect,useRef,useState,useSyncExternalStore,type ReactNode} from 'react';
 import {useTranslations} from 'next-intl';
 import Link from 'next/link';
-import {ArrowLeft,ArrowRight,ArrowUpRight,ChevronDown,ChevronRight,Globe,GraduationCap,MapPin,Play,Share2} from 'lucide-react';
+import {Award,Layers,LayoutGrid,ArrowLeft,ArrowRight,ArrowUpRight,ChevronDown,ChevronRight,Globe,GraduationCap,MapPin,Play,Share2} from 'lucide-react';
 import CompanyLogo from '@/components/CompanyLogo';
 import ProfileLinks from '@/components/ProfileLinks';
 import AppDescription from '@/components/apps/AppDescription';
@@ -14,10 +14,21 @@ import SchoolCourses from './SchoolCourses';
 import SchoolGallery from './SchoolGallery';
 import SchoolFollowing from './SchoolFollowing';
 import s from './School.module.css';
+import look from './Institution.module.css';
 
 function subscribe(update:()=>void) {
   window.addEventListener('hashchange',update);
   return ()=>window.removeEventListener('hashchange',update);
+}
+
+// Keep the overview to one brief thought. Full text retains its original formatting.
+function schoolIntro(text:string) {
+  const plain = text.replace(/^(?:#{1,3}|[-*•])\s+/gm,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+  const start = Array.from(plain).slice(0,170).join('');
+  const sentence = start.match(/^.{60,}?(?:[.!?](?=\s|$)|[。！？])/u)?.[0];
+  if (sentence) return sentence;
+  const words = start.replace(/\s+\S*$/u,'').trim();
+  return (words.length >= 90 ? words : start.trimEnd())+'…';
 }
 
 function People({people}:{people:SchoolPerson[]}) {
@@ -44,8 +55,10 @@ type Props={school:SchoolDetails;slug:string;name:string;city?:string;descriptio
 export default function SchoolProfile({school,slug,name,city,description,logo,website,profileLinks,films,children,notice}:Props) {
   const t=useTranslations('Schools');
   const [expanded,setExpanded]=useState(false);
+  const [subjectsOpen,setSubjectsOpen]=useState(false);
   const [shareMessage,setShareMessage]=useState('');
   const [hash,selected]=useSyncExternalStore(subscribe,()=>window.location.hash.slice(1),()=>'').split('/');
+  const portrait = schoolImages(school)[0];
   const people = films.flatMap(f=>f.crew);
   const film = films.find(f=>f.id===selected) ?? films[0];
   const tabs = {overview:t('overview'),courses:school.courses.length && t('courses'),films:films.length && t('films'),
@@ -62,7 +75,15 @@ export default function SchoolProfile({school,slug,name,city,description,logo,we
     bar.querySelector('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
   },[hash,selected]);
   const courseProps={items:school.courses,city,website};
-  const fields=[...(school.subjectIds??[]).map(id=>t('disciplines.'+id)),...school.subjects.split('·').map(v=>v.trim()).filter(Boolean)];
+  const fields=[...new Set([...(school.subjectIds??[]).map(id=>t('disciplines.'+id)),...school.subjects.split('·').map(v=>v.trim()).filter(Boolean)])];
+  const org=useTranslations('Organizations');
+  const firstCourse=[...school.courses].sort((a,b)=>(a.start || 'z').localeCompare(b.start || 'z'))[0];
+  const spotlight=tab==='overview' && !!(portrait || firstCourse);
+  // Some course titles include a separate level. Keep both halves verbatim.
+  const titleParts=firstCourse?.title.split(/\s+\|\s+/u);
+  const hasLevel=titleParts?.length===2 && titleParts[1].length<=28;
+  const qualification=firstCourse?.qualification && school.courses.every(c=>c.qualification===firstCourse.qualification)
+    ? firstCourse.qualification : null;
   async function share() {
     const url = window.location.origin + window.location.pathname;
     try {
@@ -70,7 +91,7 @@ export default function SchoolProfile({school,slug,name,city,description,logo,we
       else { await navigator.clipboard.writeText(url); setShareMessage(t('copied')); }
     } catch(error) { if (!(error instanceof Error && error.name==='AbortError')) setShareMessage(url); }
   }
-  return <div data-school-surface="" className={s.school}>
+  return <div data-school-surface="" data-school-showcase={spotlight} className={s.school+' '+look.institution}>
     <div className={s.banner}><div className="site-container">
       <div className={s.tools}>
         <Link href="/schools"><ArrowLeft size={17}/>{t('directory')}</Link>
@@ -78,7 +99,11 @@ export default function SchoolProfile({school,slug,name,city,description,logo,we
       </div>
       {shareMessage && <p role="status" className="select-all text-end text-sm">{shareMessage}</p>}
       <div className={s.identity}>
-        <div className={s.logo}>{logo ? <CompanyLogo src={logo} name={name} background={school.logoBackground ?? 'none'} className="h-full w-full p-2"/> : <GraduationCap size={38}/>}</div>
+        <div className={s.logo}>
+          {portrait && <a href="#media" aria-label={t('images')} className={s.portrait}>
+            <MediaImage src={portrait} alt="" fill sizes="(max-width:640px) 36vw, 380px" className="object-cover" />
+          </a>}
+          {logo ? <CompanyLogo src={logo} name={name} background={school.logoBackground ?? 'none'} className="h-full w-full p-2"/> : <GraduationCap size={38}/>}</div>
         <div><h1>{name}</h1><div className={s.meta}>{city && <span><MapPin size={16}/>{city}</span>}<span><GraduationCap size={17}/>{t('kinds.'+school.kind)}</span></div></div>
         <div className={s.actions}>
           {website && <a href={website} target="_blank" rel="noopener noreferrer"><Globe size={16}/>{t('website')} <ArrowUpRight size={16}/></a>}
@@ -92,12 +117,37 @@ export default function SchoolProfile({school,slug,name,city,description,logo,we
     <div className={'site-container '+s.content}>
       {tab==='overview' && <>
         <div className={s.grid}>
+          {spotlight && <>
+            <div className={look.showcase}>
+              {logo && <div className={look.mark}><CompanyLogo src={logo} name={name} background={school.logoBackground ?? 'none'} className="h-full w-full p-4"/></div>}
+              {portrait ? <a href="#media" className={look.visual}>
+                <MediaImage src={portrait} alt="" fill sizes="(max-width:900px) 95vw, 560px"/>
+                <span className={look.caption}><LayoutGrid size={15}/>{t('images')}</span>
+              </a> : <a href={'#courses/'+firstCourse.id} className={look.visual+' '+look.poster}>
+                <span><GraduationCap size={21}/>{hasLevel ? titleParts[0] : fields[0] || t('courseKinds.'+firstCourse.kind)}</span>
+                <strong data-short={hasLevel}>{hasLevel ? titleParts[1] : firstCourse.title}</strong>
+                <span className={look.caption}><LayoutGrid size={15}/>{t('courses')}</span>
+              </a>}
+            </div>
+            <dl className={look.summary}>
+              {city && <div><dt><MapPin size={18}/>{org('city')}</dt><dd>{city}</dd></div>}
+              {fields.length>0 && <div><dt><Layers size={18}/>{t('subjects')}</dt><dd>{fields[0]}{fields.length>1 && ' +'+(fields.length-1)}</dd></div>}
+              {firstCourse && <div><dt><GraduationCap size={18}/>{t('courses')}</dt><dd>{school.courses.length}</dd></div>}
+              <div><dt><Award size={18}/>{t(qualification?'qualification':'kind')}</dt><dd>{qualification || t('kinds.'+school.kind)}</dd></div>
+            </dl>
+          </>}
           <div className={s.stack}>
-            <section className={s.panel}><h2>{t('about')}</h2>
+            <section className={s.panel+' '+s.about}><h2>{t('about')}</h2>
+              {!expanded && description?.length>275 && <p className={s.intro}>{schoolIntro(description)}</p>}
               {description && <AppDescription text={!expanded && description.length>275 ? description.slice(0,270).replace(/\s+\S*$/,'')+'…' : description}/>}
               {description?.length>275 && <button type="button" className={s.link} onClick={()=>setExpanded(!expanded)} aria-expanded={expanded}>{t(expanded?'less':'more')} <ChevronDown size={16} className={expanded?'rotate-180':''}/></button>}
               <ProfileLinks value={profileLinks}/>
-              {!!fields.length && <div className={s.tags}>{[...new Set(fields)].map(label=><span key={label}>{label}</span>)}</div>}
+              {!!fields.length && <>
+                <button type="button" className={s.subjectToggle} aria-expanded={subjectsOpen} aria-controls="school-subjects" onClick={()=>setSubjectsOpen(!subjectsOpen)}>
+                  <span>{t('subjects')} ({fields.length})</span><ChevronDown aria-hidden size={17} className={subjectsOpen?'rotate-180':''}/>
+                </button>
+                <div id="school-subjects" className={s.tags}>{fields.map(label=><span key={label}>{label}</span>)}</div>
+              </>}
             </section>
             <SchoolGallery school={school} compact/>
             <FilmList films={films} compact/>

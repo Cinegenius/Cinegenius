@@ -118,6 +118,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Moje aplikace",
+    "schoolsShort": "Školy",
     "schools": "Školy a akademie",
     "mySchool": "Správa profilu školy",
     "forShoot": "Pro vaši produkci",
@@ -364,6 +365,12 @@
     "badgeHero": "Film · Foto · Obsah · Reklama",
     "heroTitle1": "Najdi Lokace, Štáb &",
     "heroTitle2": "Vybavení.",
+    "shootTitle": "Pro tvé natáčení",
+    "shootSearch": "Profese, firma nebo technika",
+    "framesIntro": "Objev tvorbu komunity a lidi, kteří za ní stojí.",
+    "framesMore": "Další práce",
+    "framesProfile": "Zobrazit profil",
+    "framesPlay": "Přehrát video",
     "homepageDescription": "Najdi lokace, štáb, talenty a vybavení pro film, fotografii a tvorbu obsahu.",
     "heroSearchAction": "Hledat pro můj projekt",
     "heroPresentAction": "Začít zdarma",
@@ -15804,6 +15811,12 @@
     "allCountries": "Všechny země",
     "empty": "Pro tento výběr zatím nejsou schválené školy.",
     "all": "Zobrazit vše",
+    "groups": {
+      "university": "Vysoké školy",
+      "academy": "Akademie",
+      "vocational": "Odborné školy",
+      "training": "Další vzdělávání"
+    },
     "kinds": {
       "university": "Vysoká škola",
       "academy": "Akademie / specializovaná škola",
@@ -16838,6 +16851,12 @@
     "collapse": "Zavřít zvětšený náhled",
     "entries": "{count} záznamů",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Zázemí",
+    "lighting": "Osvětlení a technika",
+    "delivery": "Příjezd a vykládka",
+    "terms": "Časy a podmínky natáčení"
   },
   "LocationPhotos": {
     "choiceHelp": "U každé lokace, včetně domů a bytů, rozhodujete sami: hlavní fotografie je veřejná. Další mohou být veřejné nebo vyžadovat schválení. Chráněné fotografie se zobrazují jako rozmazané náhledy.",

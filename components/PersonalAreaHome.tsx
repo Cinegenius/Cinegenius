@@ -22,7 +22,7 @@ export default function PersonalAreaHome() {
     { title: area("content"), items: PERSONAL_CONTENT_ITEMS },
     { title: area("activity"), items: PERSONAL_ACTIVITY_ITEMS },
   ];
-  return <div className="space-y-6">
+  return <div data-web-account="home" className="space-y-6">
     <ProjectCreditSuggestions />
     {groups.map(group => <section key={group.title}>
       <h2 className="mb-2 px-1 text-sm font-semibold text-text-muted">{group.title}</h2>

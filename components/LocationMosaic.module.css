@@ -1,0 +1,120 @@
+.gallery {
+  min-width: 0;
+}
+
+.gallery [data-location-mosaic] {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(4px, .6vw, 8px);
+  width: 100%;
+  aspect-ratio: 3.2;
+  margin: 0;
+  touch-action: pan-y;
+}
+
+.gallery [data-photo-tile],
+.gallery [data-photo-strip] button {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-bg-secondary);
+  cursor: zoom-in;
+}
+
+.gallery [data-photo-tile]:first-child,
+.gallery [data-location-mosaic="2"] [data-photo-tile] {
+  grid-row: 1 / -1;
+}
+
+.gallery [data-location-mosaic="1"] [data-photo-tile] {
+  grid-column: 1 / -1;
+}
+
+.gallery [data-location-mosaic="2"] {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.gallery [data-photo-tile] img {
+  object-fit: cover;
+}
+
+.gallery [data-photo-all] {
+  position: absolute;
+  inset-inline-end: clamp(7px, 1vw, 14px);
+  bottom: clamp(7px, 1vw, 14px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100% - 2rem);
+  min-height: 44px;
+  padding: 8px 13px;
+  color: #fff;
+  background: rgb(9 11 10 / 88%);
+  font: 600 13px/1.25 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.gallery [data-photo-all] svg {
+  flex-shrink: 0;
+}
+
+/* Leave room for touch without hiding extra detail in the smaller photo. */
+.gallery [data-photo-all]::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.gallery [data-photo-all]:hover {
+  background: #090b0a;
+  color: var(--frame-lime, #c5f52c);
+}
+
+.gallery button:focus-visible {
+  outline: 3px solid var(--frame-lime, #c5f52c);
+  outline-offset: -3px;
+}
+
+.gallery [data-photo-strip] {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-top: 6px;
+  padding-bottom: 4px;
+}
+
+.gallery [data-photo-strip] button {
+  flex: 0 0 64px;
+  height: 52px;
+  cursor: pointer;
+}
+
+.gallery [data-photo-strip] [aria-pressed="true"] {
+  outline: 2px solid var(--frame-lime, #c5f52c);
+  outline-offset: -2px;
+}
+
+.gallery [data-photo-strip] button > span > span {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .gallery [data-location-mosaic] {
+    aspect-ratio: 1.82;
+  }
+
+  .gallery [data-location-mosaic="3"] {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .gallery [data-photo-all] {
+    min-height: 36px;
+    padding: 6px 9px;
+    gap: 5px;
+    font-size: 11px;
+  }
+}

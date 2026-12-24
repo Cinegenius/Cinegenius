@@ -118,6 +118,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Saját alkalmazások",
+    "schoolsShort": "Iskolák",
     "schools": "Iskolák és akadémiák",
     "mySchool": "Iskolai profil kezelése",
     "forShoot": "A produkciódhoz",
@@ -364,6 +365,12 @@
     "badgeHero": "Film · Fotó · Tartalom · Reklám",
     "heroTitle1": "Találj Helyszíneket, Stábot &",
     "heroTitle2": "Felszerelést.",
+    "shootTitle": "A forgatásodhoz",
+    "shootSearch": "Szakma, cég vagy felszerelés",
+    "framesIntro": "Fedezd fel a közösség munkáit és alkotóikat.",
+    "framesMore": "További munkák",
+    "framesProfile": "Profil megtekintése",
+    "framesPlay": "Videó lejátszása",
     "homepageDescription": "Találj helyszíneket, stábot, tehetségeket és felszerelést filmhez, fotózáshoz és tartalomkészítéshez.",
     "heroSearchAction": "Keresés a projektemhez",
     "heroPresentAction": "Kezdj ingyen",
@@ -15804,6 +15811,12 @@
     "allCountries": "Minden ország",
     "empty": "Ehhez a választáshoz még nincs jóváhagyott iskola.",
     "all": "Összes megtekintése",
+    "groups": {
+      "university": "Felsőoktatási intézmények",
+      "academy": "Akadémiák",
+      "vocational": "Szakképző iskolák",
+      "training": "Továbbképző intézmények"
+    },
     "kinds": {
       "university": "Egyetem / főiskola",
       "academy": "Akadémia / szakiskola",
@@ -16838,6 +16851,12 @@
     "collapse": "Nagyított nézet bezárása",
     "entries": "{count} bejegyzés",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Infrastruktúra",
+    "lighting": "Világítás és technika",
+    "delivery": "Beszállítás és rakodás",
+    "terms": "Forgatási időpontok és feltételek"
   },
   "LocationPhotos": {
     "choiceHelp": "Minden helyszínnél te döntesz, házaknál és lakásoknál is: a fő kép nyilvános. A többi kép lehet nyilvános vagy engedélyhez kötött. A védett képek elmosott előnézetként jelennek meg.",

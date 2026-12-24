@@ -6,6 +6,7 @@ import {useTranslations} from 'next-intl';
 import Link from 'next/link';
 import {LockKeyhole, RefreshCw} from 'lucide-react';
 import ListingPhotoGallery, {type ListingPhotoGalleryProps} from './ListingPhotoGallery';
+import mosaic from './LocationMosaic.module.css';
 import FormDraftStatus from './FormDraftStatus';
 import {useFormDraft} from '@/lib/use-form-draft';
 import type {LocationPhotoState} from '@/lib/location-photos';
@@ -72,7 +73,7 @@ function PhotoAccess({listingId, account, ready, ...gallery}:Props & {account:st
   const requestPhotos = () => {setShowForm(true); panel.current?.scrollIntoView({behavior:'smooth',block:'center'});};
   const photos = state?.photos;
   return <>
-    <ListingPhotoGallery {...gallery} images={photos?.map(p=>p.reference) ?? gallery.images} lockedImages={photos?.filter(p=>p.locked).map(p=>p.reference) ?? gallery.lockedImages} onRequestPhotos={requestPhotos}/>
+    <ListingPhotoGallery {...gallery} className={gallery.locationMosaic ? mosaic.gallery : undefined} images={photos?.map(p=>p.reference) ?? gallery.images} lockedImages={photos?.filter(p=>p.locked).map(p=>p.reference) ?? gallery.lockedImages} onRequestPhotos={requestPhotos}/>
     {hasPrivate && state?.hasPrivate !== false && <div ref={panel} id="photo-access" className="mb-8 scroll-mt-28 rounded-xl border border-gold/25 bg-bg-secondary p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-base font-semibold text-text-primary"><LockKeyhole size={18} className="text-gold"/>{t(state?.editor ? 'manage' : 'heading')}</h2>

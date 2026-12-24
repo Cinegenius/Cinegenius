@@ -1,5 +1,5 @@
 import { localeDirection } from "@/lib/i18n/locales";
-import { Playfair_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Anton, Playfair_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { cookies } from "next/headers";
 import { ContentTranslationProvider } from "@/components/ContentTranslation";
@@ -9,6 +9,14 @@ import AppIntlProvider from "@/components/AppIntlProvider";
 import { getLocale, getMessages, getNow, getTimeZone } from "next-intl/server";
 import { clientMessages } from "@/lib/i18n/client-messages";
 import "./globals.css";
+import "./fresh-frames.css";
+import "./fresh-pages.css";
+import "./fresh-account.css";
+import "./fresh-header.css";
+import "./fresh-home.css";
+import "./fresh-directories.css";
+import "./fresh-details.css";
+import "./fresh-item-details.css";
 import AppChrome from "@/components/AppChrome";
 import { isConfiguredAdmin } from "@/lib/admin-policy";
 import { canUseWorkspaceBrowser } from '@/lib/workspace-browser-access';
@@ -25,6 +33,14 @@ import AuthSessionBoundary from "@/components/AuthSessionBoundary";
 import { AUTH_TASK_URLS } from "@/lib/auth-session-tasks";
 import Genie from "@/components/Genie";
 import { getTranslations as getMetadataTranslations } from "next-intl/server";
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  display: "swap",
+  preload: false,
+});
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -141,7 +157,7 @@ export default async function RootLayout({
         dir={localeDirection(locale)}
         data-theme="dark"
         suppressHydrationWarning
-        className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable}`}
+        className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable} ${anton.variable}`}
       >
         <head>
           {/* Clerk JS loads from these domains — early connection cuts auth init time */}
@@ -164,7 +180,7 @@ export default async function RootLayout({
                 </ServerSmartProvider>
                 <CookieBanner />
                 <ProductAnalytics />
-                <Genie />
+                <Genie guestPreview={!userId && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !process.env.VERCEL} />
               </FormDraftProvider>
               </ContentTranslationProvider>
               </AuthSessionBoundary>

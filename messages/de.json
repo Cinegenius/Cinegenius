@@ -118,6 +118,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Meine Apps",
+    "schoolsShort": "Schulen",
     "schools": "Schulen & Akademien",
     "mySchool": "Schulprofil verwalten",
     "forShoot": "Für deine Produktion",
@@ -364,6 +365,12 @@
     "badgeHero": "Film · Foto · Content · Werbung",
     "heroTitle1": "Locations, Crew &",
     "heroTitle2": "Equipment finden.",
+    "shootTitle": "Für deinen Dreh",
+    "shootSearch": "Beruf, Firma oder Equipment",
+    "framesIntro": "Entdecke Arbeiten aus der Community und die Menschen dahinter.",
+    "framesMore": "Weitere Arbeiten",
+    "framesProfile": "Zum Profil",
+    "framesPlay": "Video abspielen",
     "homepageDescription": "Finde Drehorte, Crew, Talente und Ausstattung für Film, Foto und Content.",
     "heroSearchAction": "Für mein Projekt suchen",
     "heroPresentAction": "Kostenlos starten",
@@ -15804,6 +15811,12 @@
     "allCountries": "Alle Länder",
     "empty": "Hier gibt es noch keine freigegebenen Schulen für diese Auswahl.",
     "all": "Alle ansehen",
+    "groups": {
+      "university": "Hochschulen",
+      "academy": "Akademien",
+      "vocational": "Berufsfachschulen",
+      "training": "Weiterbildungsanbieter"
+    },
     "kinds": {
       "university": "Hochschule",
       "academy": "Akademie / spezialisierte Schule",
@@ -16838,6 +16851,12 @@
     "collapse": "Großansicht schließen",
     "entries": "{count} Einträge",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Infrastruktur",
+    "lighting": "Licht & Technik",
+    "delivery": "Anlieferung",
+    "terms": "Drehzeiten & Bedingungen"
   },
   "LocationPhotos": {
     "choiceHelp": "Du entscheidest bei jeder Location, auch bei Wohnungen und Häusern: Das Hauptbild ist öffentlich. Weitere Fotos kannst du öffentlich zeigen oder nur nach Freigabe öffnen. Geschützte Bilder erscheinen als unscharfe Vorschau.",

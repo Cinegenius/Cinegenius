@@ -72,6 +72,10 @@ export default function GlobalSearch() {
   const [loading, setLoading] = useState(false);
   const [selectedIdx, setSelectedIdx] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const selectedRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!nativeAppearance && selectedIdx >= 0) selectedRef.current?.scrollIntoView({ block: "nearest" });
+  }, [nativeAppearance, selectedIdx]);
   const router = useFormRouter();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -84,7 +88,7 @@ export default function GlobalSearch() {
   }> = {
     location: { label: t("typeLocations"), icon: MapPin,    href: (id) => `/locations/${id}`,  color: "text-sky-400"     },
     vehicle:  { label: t("typeVehicles"),  icon: Car,       href: (id) => `/vehicles/${id}`,   color: "text-orange-400"  },
-    prop:     { label: t("typeProps"),     icon: Package,   href: (id) => `/props/${id}`,      color: "text-violet-400"  },
+    prop:     { label: nativeAppearance ? t("typeProps") : uiText("nav.marketplace"),     icon: Package,   href: (id) => `/props/${id}`,      color: "text-violet-400"  },
     job:      { label: t("typeJobs"),      icon: Briefcase, href: (id) => `/jobs/${id}`,       color: "text-emerald-400" },
     creator:  { label: t("typeCreators"), icon: Users,     href: (id) => `/profile/${id}`,    color: "text-gold"        },
     profile:  { label: t("typeCreators"), icon: User,      href: (id) => `/profile/${id}`,    color: "text-gold"        },
@@ -157,24 +161,6 @@ export default function GlobalSearch() {
     router.push(config.href(result.id));
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setSelectedIdx((i) => Math.min(i + 1, results.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setSelectedIdx((i) => Math.max(i - 1, -1));
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      if (selectedIdx >= 0 && results[selectedIdx]) {
-        navigate(results[selectedIdx]);
-      } else if (query.trim()) {
-        closeSearch();
-        router.push(`/search?q=${encodeURIComponent(query.trim())}`);
-      }
-    }
-  };
-
   // Group by type, sorted by TYPE_ORDER
   const grouped = TYPE_ORDER.reduce<Record<string, Result[]>>((acc, t) => {
     const items = results.filter((r) => r.type === t);
@@ -189,6 +175,29 @@ export default function GlobalSearch() {
     }
   });
 
+  // The API order can differ from the visible groups. Arrow keys must follow
+  // the same rows as the eye and Enter must open the highlighted item.
+  const ordered = nativeAppearance ? results : Object.values(grouped).flat();
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSelectedIdx((i) => Math.min(i + 1, ordered.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSelectedIdx((i) => Math.max(i - 1, -1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (selectedIdx >= 0 && ordered[selectedIdx]) {
+        navigate(ordered[selectedIdx]);
+      } else if (query.trim()) {
+        closeSearch();
+        router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+      }
+    }
+  };
+
   if (!open) return null;
 
   return (
@@ -200,6 +209,7 @@ export default function GlobalSearch() {
             : <Search size={18} className="text-text-muted shrink-0" />
           }
           <input
+            enterKeyHint="search"
             aria-label={t("accessibleLabel")}
             ref={inputRef}
             type="text"
@@ -217,10 +227,9 @@ export default function GlobalSearch() {
         </div>
 
         {/* Results */}
-        <div>
-
+        <div data-global-search-list="" aria-busy={loading}>
           {/* Empty suggestion chips */}
-          {!query && (
+          {(!query || (!nativeAppearance && query.trim().length < 2)) && (
             <div data-global-search-suggestions className="px-4 py-8 text-center space-y-4">
               <p data-global-search-hint className="text-xs text-text-muted">{t("hint")}</p>
               <div className="flex flex-wrap justify-center gap-2">
@@ -240,7 +249,7 @@ export default function GlobalSearch() {
           </div>}
 
           {/* No results */}
-          {query.length >= 2 && !loading && !failed && results.length === 0 && (
+          {query.trim().length >= 2 && !loading && !failed && results.length === 0 && (
             <div className="px-4 py-10 text-center">
               <p className="text-text-muted text-sm">{t("noResults", { query })}</p>
               <p className="text-xs text-text-muted mt-1 opacity-70">{t("noResultsHint")}</p>
@@ -253,21 +262,24 @@ export default function GlobalSearch() {
             if (!config) return null;
             const Icon = config.icon;
             return (
-              <div key={type}>
-                <div className="px-4 pt-3 pb-1 flex items-center gap-2">
+              <div data-global-search-group={type} key={type}>
+                <div data-global-search-label="" className="px-4 pt-3 pb-1 flex items-center gap-2">
                   <Icon size={11} className={config.color} />
                   <p className="text-[10px] uppercase tracking-widest text-text-muted font-semibold">
                     {config.label}
                   </p>
                 </div>
                 {items.map((r) => {
-                  const globalIdx = results.indexOf(r);
+                  const globalIdx = ordered.indexOf(r);
                   const isSelected = selectedIdx === globalIdx;
                   const isProfile = r.type === "profile" || r.type === "creator";
                   const PreviewImage = ["location", "vehicle", "prop", "animal"].includes(r.type) ? ListingImage : MediaImage;
                   return (
                     <button
                       key={r.id}
+                      data-global-search-result={r.type}
+                      data-highlighted={isSelected || undefined}
+                      ref={isSelected ? selectedRef : undefined}
                       onClick={() => navigate(r)}
                       className={`flex min-h-11 items-center gap-3 w-full px-4 py-2.5 transition-colors text-left ${
                         isSelected ? "bg-gold/15" : "hover:bg-gold/10"
@@ -282,11 +294,11 @@ export default function GlobalSearch() {
                           <Icon size={14} className={config.color} />
                         </div>
                       )}
-                      <div className="flex-1 min-w-0">
+                      <div data-global-search-identity="" className="flex-1 min-w-0">
                         <p data-global-search-copy className="text-sm font-medium text-text-primary truncate">{r.title}</p>
                         <p data-global-search-copy className="text-xs text-text-muted truncate">{r.subtitle}</p>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div data-global-search-detail="" className="flex items-center gap-2 shrink-0">
                         {isProfile && r.available !== null && (
                           <span className={`w-2 h-2 rounded-full ${r.available ? "bg-success" : "bg-text-muted"}`} />
                         )}
@@ -303,7 +315,7 @@ export default function GlobalSearch() {
 
           {/* Footer */}
           {query.length >= 2 && results.length > 0 && (
-            <div className="px-4 py-3 border-t border-border flex items-center justify-between">
+            <div data-global-search-footer="" className="px-4 py-3 border-t border-border flex items-center justify-between">
               <p className="text-xs text-text-muted">{t("resultCount", { count: results.length })}</p>
               <button
                 onClick={() => { closeSearch(); router.push(`/search?q=${encodeURIComponent(query.trim())}`); }}
@@ -313,8 +325,8 @@ export default function GlobalSearch() {
               </button>
             </div>
           )}
-          {query.length >= 2 && results.length === 0 && !loading && (
-            <div className="px-4 py-3 border-t border-border text-center">
+          {query.trim().length >= 2 && results.length === 0 && !loading && (
+            <div data-global-search-footer="" className="px-4 py-3 border-t border-border text-center">
               <button
                 onClick={() => { closeSearch(); router.push(`/search?q=${encodeURIComponent(query.trim())}`); }}
                 className="text-xs text-text-muted hover:text-gold transition-colors"

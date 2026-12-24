@@ -1,3 +1,7 @@
+import {Files, Layers, MapPin, MapPinned} from 'lucide-react';
+import look from '@/components/schools/Institution.module.css';
+import OrganizationIntro from './OrganizationIntro';
+import styles from './OrganizationProfile.module.css';
 import ProfileLinks from '@/components/ProfileLinks';
 import {publicPageMetadata} from '@/lib/public-page-metadata';
 import WebsitePublic from '@/components/schools/WebsitePublic';
@@ -13,7 +17,7 @@ import { approvedOrganizationBySlug } from "@/lib/organization-data";
 import { parsePublicEntryFilters, publicEntryHref } from '@/lib/public-organization-entries';
 import { publicOrganizationEntries } from '@/lib/public-organization-entries-server';
 import PublicOrganizationEntries from '@/components/organizations/PublicOrganizationEntries';
-import OrganizationNewsCards from '@/components/organizations/OrganizationNewsCards';
+import OrganizationNewsCards, {OrganizationEntryImage} from '@/components/organizations/OrganizationNewsCards';
 
 export const dynamic = "force-dynamic";
 
@@ -42,32 +46,55 @@ export default async function OrganizationPage({ params, searchParams }: { param
   const browse = { total, page, pages, available, facets };
   if (linked.error) throw new Error("organization_company_link_load_failed");
   const company = linked.data?.company as unknown as {name:string;slug:string}|null;
-  return <main className="min-h-screen bg-bg-primary">
+  // Use only approved images in this result set. A filter or page change should
+  // keep readers at the results instead of pushing them past a new feature.
+  const feature = page===1 && !filters.search && !filters.country && !filters.source && !filters.type && !filters.topic
+    ? entries.find(item=>item.image) : undefined;
+  const photo=feature?.image;
+  return <main data-org-showcase={!!photo} className={`${styles.profile} ${look.institution} min-h-screen bg-bg-primary`}>
     <NativeNewsSections section="organizations" country={organization.place_country_code ?? ""} />
     <PageHeader
       badge={t("organization")}
       title={organization.name}
       description={[organization.city, organization.region].filter(Boolean).join(" · ") || t("organizationFallbackDescription")}
       leading={organization.logo_url ? (
-        <div className="mb-4 flex h-24 w-48 max-w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-white p-3 sm:h-28 sm:w-56">
+        <div data-org-logo className="mb-4 flex h-24 w-48 max-w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-white p-3 sm:h-28 sm:w-56">
           <Image src={organization.logo_url} alt={organization.name} width={448} height={224} className="h-full w-full object-contain" />
         </div>
       ) : undefined}
     >
-        <div className="min-w-0">
-          <div className="flex flex-wrap gap-2">{organization.topics.map((topic: string) => <span key={topic} className="rounded-full border border-border px-3 py-2 text-xs text-text-secondary">{t(`topic.${topic}`)}</span>)}</div>
+        <div data-org-meta className="min-w-0">
+          <div data-org-topics className="flex flex-wrap gap-2">{organization.topics.map((topic: string) => <span key={topic} className="rounded-full border border-border px-3 py-2 text-xs text-text-secondary">{t(`topic.${topic}`)}</span>)}</div>
           {company && <p className="mt-5 text-sm text-text-secondary">{accessT("companyLinks")}: <Link className="text-gold" href={`/companies/${company.slug}`}>{company.name}</Link></p>}
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div data-org-contact className="mt-5 flex flex-wrap gap-3">
             <ProfileLinks value={organization.profile_links} website={organization.website_url}/>
             {organization.public_contact_email && <a className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-text-secondary" href={`mailto:${organization.public_contact_email}`}>{t("contact")}</a>}
           </div>
         </div>
     </PageHeader>
-    <section className="site-container py-6 pb-28 sm:py-8 sm:pb-28 xl:pb-10">
+    <section data-org-main className="site-container py-6 pb-28 sm:py-8 sm:pb-28 xl:pb-10">
+      {feature && photo && <>
+        <div className={look.showcase}>
+          {organization.logo_url && <div className={look.mark}>
+            <Image src={organization.logo_url} alt={organization.name} width={448} height={224} className="p-4" />
+          </div>}
+          <OrganizationEntryImage key={photo.url} image={photo} title={feature.title} caption={t('openEntry')}
+            href={`/news/${encodeURIComponent(organization.slug)}/${encodeURIComponent(feature.slug)}`} />
+        </div>
+        <dl className={look.summary}>
+          {organization.city && <div><dt><MapPin size={18}/>{t('city')}</dt><dd>{organization.city}</dd></div>}
+          {organization.region && <div><dt><MapPinned size={18}/>{t('region')}</dt><dd>{organization.region}</dd></div>}
+          {organization.topics.length>0 && <div><dt><Layers size={18}/>{t('topics')}</dt>
+            <dd>{organization.topics.map((topic:string)=>t(`topic.${topic}`)).join(' · ')}</dd></div>}
+          <div><dt><Files size={18}/>{t('organizationEntries')}</dt><dd>{total}</dd></div>
+        </dl>
+      </>}
       {organization.description && (
         <section className="mb-8 max-w-3xl" aria-labelledby="organization-description">
           <h2 id="organization-description" className="mb-3 font-serif text-xl text-text-primary sm:text-2xl">{t("description")}</h2>
-          <p className="whitespace-pre-line break-words text-sm leading-7 text-text-secondary sm:text-base"><TranslatedText kind="organization" id={organization.id} field="description">{organization.description}</TranslatedText></p>
+          <OrganizationIntro collapsible={organization.description.length > 240}>
+            <TranslatedText kind="organization" id={organization.id} field="description">{organization.description}</TranslatedText>
+          </OrganizationIntro>
         </section>
       )}
       <WebsitePublic organizationId={organization.id}/>

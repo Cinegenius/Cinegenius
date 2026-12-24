@@ -1,0 +1,174 @@
+/* These routes are also used inside the native shell. Limit the presentation
+   to web pages, with the same exclusions as the public directories. */
+:global(html:not([data-cg-native-community-appearance="app"],[data-cg-native-work-team-container="v1"],[data-cg-native-work-browser-container="v1"])) :global(.site-main:not([data-native-app-surface])) :is(.creator,.animal[data-frame-item],.app) {
+  --font-display: var(--font-sans);
+  --profile-width: min(100%, var(--site-content-max));
+  --profile-gap: clamp(16px, 2vw, 30px);
+  overflow-wrap: anywhere;
+
+  & h1 {
+    font: 400 clamp(2rem, 3.25vw, 2.95rem)/1.15 var(--font-impact);
+    text-transform: uppercase;
+    text-wrap: pretty;
+    letter-spacing: -.01em;
+    min-width: 0;
+  }
+  & h1::after {
+    content: "";
+    display: inline-block;
+    width: .14em;
+    aspect-ratio: 1;
+    margin-inline-start: .05em;
+    background: var(--frame-lime);
+  }
+  & :is([data-item-shell], [data-creator-shell], [data-creator-cover="empty"]) {
+    max-width: var(--profile-width);
+    padding-inline: var(--site-gutter);
+  }
+  @media (min-width: 768px) {
+    & :is([data-item-shell], [data-creator-shell], [data-creator-cover="empty"]) { padding-inline: var(--site-gutter-tablet); }
+  }
+  @media (min-width: 1024px) {
+    & :is([data-item-shell], [data-creator-shell], [data-creator-cover="empty"]) { padding-inline: var(--site-gutter-desktop); }
+  }
+  & :is([data-creator-columns], [data-item-columns]) { gap: var(--profile-gap); }
+  & :is([data-creator-columns], [data-item-columns]) > * { min-width: 0; }
+  & :is([data-creator-columns], [data-animal-info], [data-item-sidebar]) :is(:global(.rounded-xl), :global(.rounded-lg)) {
+    border-radius: 4px;
+    box-shadow: none;
+  }
+  & :is([data-creator-roles], [data-animal-tags]) > span {
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 4px 8px;
+    min-width: 0;
+  }
+
+  /* Older crew listings have a portrait but may have no cover. Keep the
+     back/edit controls in the normal flow when there is no banner. */
+  & [data-creator-cover] { height: clamp(148px, 18vw, 244px); }
+  & [data-creator-cover] a { border-radius: 3px; min-height: 44px; }
+  & [data-creator-cover="empty"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: var(--profile-width);
+    margin-inline: auto;
+    background: transparent;
+    height: auto;
+    padding-block: 6px;
+  }
+  & [data-creator-cover="empty"] > div:nth-child(-n+2) { display: none; }
+  & [data-creator-cover="empty"] > div { position: static; max-width: 100%; }
+  & [data-creator-cover="empty"] a {
+    background: transparent;
+    padding-inline: 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+  }
+  & [data-creator-cover="empty"] a:hover { color: var(--frame-lime); }
+  & [data-creator-cover="empty"] + [data-creator-shell] > [data-creator-intro] { margin-top: 8px; }
+  & [data-creator-intro] {
+    align-items: center;
+    gap: var(--profile-gap);
+    margin-bottom: 18px;
+  }
+  & [data-creator-intro] > div:first-child > div {
+    border-radius: 5px;
+    box-shadow: none;
+    border-width: 2px;
+  }
+  & [data-creator-social] { padding-bottom: 16px; margin-bottom: 24px; }
+  & [data-creator-social] > :is(a, button) { border-radius: 3px; min-height: 44px; }
+  & [data-creator-social] > div:last-child { flex-wrap: wrap; gap: 12px; }
+  & [data-creator-columns] h2 { font: 650 18px/1.32 var(--font-sans); }
+  @media (max-width: 639px) {
+    & [data-creator-intro] { align-items: start; gap: 12px; }
+    & [data-creator-intro] > div:first-child > div { width: 96px; height: 96px; }
+    & [data-creator-social] > div:last-child { width: 100%; justify-content: space-between; }
+  }
+
+  /* The animal's portrait stays fully visible, including tall photos. */
+  & [data-animal-info] { display: flex; flex-direction: column; }
+  & [data-animal-heading] { order: -3; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  & [data-animal-heading] > div { flex-wrap: wrap; max-width: 100%; margin-top: 0; }
+  & [data-animal-heading] > div > :is(a, button) { min-height: 44px; min-width: 44px; justify-content: center; }
+  & [data-animal-place] { order: -2; }
+  & [data-animal-tags] { margin-bottom: 16px; }
+  & [data-animal-info] > [data-item-facts] { order: -1; margin-bottom: 16px; }
+  & [data-item-facts] > div {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    align-items: center;
+    column-gap: 10px;
+    padding: 12px;
+    text-align: start;
+  }
+  & [data-item-facts] > div > div:first-child { grid-row: 1 / 3; margin: 0; }
+  & [data-item-facts] svg { width: 19px; height: 19px; }
+  & [data-item-facts] > div > div:nth-child(2) {
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.35;
+    margin-bottom: 2px;
+  }
+  & [data-item-facts] > div > div:last-child { font-size: 16px; line-height: 1.3; }
+  & [data-animal-info] > a { flex-wrap: wrap; padding: 14px; gap: 12px; }
+  & [data-animal-info] > a > div:nth-child(2) { flex-basis: 130px; }
+  & [data-animal-info] > a > span { max-width: 100%; }
+  @media (min-width: 980px) {
+    &[data-frame-item="animal"] > [data-item-shell] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-areas: "back back" "gallery info" "contact info";
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--profile-gap);
+      align-items: start;
+    }
+    & [data-context-back] { grid-area: back; justify-self: start; }
+    & [data-item-columns] { display: contents; }
+    & [data-animal-info] { grid-area: info; }
+    & :is([data-item-gallery], [data-empty-gallery]) { grid-area: gallery; }
+    & [data-item-gallery] > div:first-child { height: clamp(340px, 36vw, 500px); }
+    & [data-item-gallery] > div:first-child:has(> div:only-child) { height: clamp(380px, 39vw, 540px); }
+    & [data-item-sidebar] { grid-area: contact; width: auto; }
+    & [data-item-facts] { gap: 0; border-block: 1px solid var(--color-border); padding-block: 15px; }
+    & [data-item-facts] > div { padding: 0; background: transparent; border: none; border-radius: 0; }
+    & [data-item-facts] > div + div { padding-inline-start: 18px; border-inline-start: 1px solid var(--color-border); }
+  }
+
+  /* Only /apps/[id] carries the module class. Reviews and editors keep their UI. */
+  &.app { max-width: var(--profile-width); padding-top: calc(4rem + 8px); }
+  &.app > a { font-size: 13px; color: var(--color-text-secondary); }
+  &.app > a:hover { color: var(--frame-lime); }
+  &.app > article > :is(header, footer, div:has(> [data-app-description])) {
+    border: 0;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  &.app > article > header > div:first-child { gap: 16px var(--profile-gap); align-items: center; }
+  &.app > article > header > div:first-child > div:first-child { flex: 1 1 min(100%, 320px); }
+  &.app > article > header > div:first-child > div:first-child > div:first-child {
+    border-radius: 4px;
+    width: clamp(64px, 9vw, 96px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  &.app > article > header a { max-width: 100%; overflow-wrap: anywhere; }
+  &.app > article > header a[target="_blank"] { border-radius: 3px; }
+  &.app > article > header a[target="_blank"]:first-child { background: var(--frame-lime); color: #111210; border-color: transparent; }
+  &.app > article > header a[target="_blank"]:first-child:hover { background: var(--color-gold-light); }
+  &.app > article > header > p { max-width: 68ch; font-size: clamp(16px,1.25vw,18px); margin-block: 18px; line-height: 1.5; }
+  &.app > article > header > div:last-child { padding-block: 14px; border-block: 1px solid var(--color-border); gap: 8px 20px; }
+  &.app > article > header > div:last-child > span { font-size: 14px; }
+  &.app > article > div[aria-label] { margin-block: 16px; gap: 10px; }
+  &.app > article > div[aria-label] > button { border-radius: 4px; }
+  &.app > article > div[aria-label] > button > img { object-fit: contain; }
+  &.app [data-app-description] { max-width: 76ch; font-size: 15px; line-height: 1.65; }
+  &.app > article > footer { border-top: 1px solid var(--color-border); padding-top: 18px; }
+  &.app > article > footer dl > div { min-width: 0; }
+}

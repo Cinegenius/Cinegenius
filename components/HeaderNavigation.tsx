@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown, ChevronRight, Menu } from "lucide-react";
 import NavigationIcon from "@/components/NavigationIcon";
 import { useSiteNavigation } from "@/contexts/SiteNavigationContext";
-import { DESKTOP_NAV_ITEMS, NAVIGATION_GROUPS, headerGroupsFit, routeMatches, SITE_NAV_MENU_ID } from "@/lib/site-navigation";
+import { DESKTOP_NAV_ITEMS, NAVIGATION_GROUPS, WIDE_HEADER_LINKS, WIDE_HEADER_MORE, headerGroupsFit, routeMatches, SITE_NAV_MENU_ID } from "@/lib/site-navigation";
 import { BEFORE_FORM_NAVIGATION_EVENT } from "@/lib/form-navigation-events";
 
 export default function HeaderNavigation({ prefetch, onOpen }: { prefetch: boolean | null; onOpen: () => void }) {
@@ -15,31 +15,39 @@ export default function HeaderNavigation({ prefetch, onOpen }: { prefetch: boole
   const labels = useTranslations("NavigationGroups");
   const pathname = usePathname();
   const { menuOpen, openMenu } = useSiteNavigation();
-  const [fits, setFits] = useState(false);
+  const [layout, setLayout] = useState<"compact" | "grouped" | "wide">("compact");
+  const fits = layout !== "compact";
+  const wide = layout === "wide";
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const nav = useRef<HTMLElement>(null);
   const measure = useRef<HTMLDivElement>(null);
+  const wideMeasure = useRef<HTMLDivElement>(null);
   const fallbackButton = useRef<HTMLButtonElement>(null);
   const frame = useRef(0);
   const focusWithin = useRef(false);
 
   useLayoutEffect(() => {
-    const element = nav.current, sizing = measure.current;
-    if (!element || !sizing) return;
+    const element = nav.current, sizing = measure.current, direct = wideMeasure.current;
+    if (!element || !sizing || !direct) return;
     const update = () => {
-      const next = headerGroupsFit(element.clientWidth, sizing.getBoundingClientRect().width);
-      if (!next && (focusWithin.current || element.contains(document.activeElement)) && document.activeElement !== fallbackButton.current) {
+      const next = headerGroupsFit(element.clientWidth, direct.getBoundingClientRect().width) ? "wide"
+        : headerGroupsFit(element.clientWidth, sizing.getBoundingClientRect().width) ? "grouped" : "compact";
+      if (element.dataset.layout === next) return;
+      if (focusWithin.current || element.contains(document.activeElement)) {
         cancelAnimationFrame(frame.current);
         frame.current = requestAnimationFrame(() => {
-          const target = element.getClientRects().length ? fallbackButton.current : document.querySelector<HTMLButtonElement>(`.site-header-compact [aria-controls="${SITE_NAV_MENU_ID}"]`);
+          if (element.contains(document.activeElement) && document.activeElement?.getClientRects().length) return;
+          const target = !element.getClientRects().length
+            ? document.querySelector<HTMLButtonElement>(`.site-header-compact [aria-controls="${SITE_NAV_MENU_ID}"]`)
+            : next === "compact" ? fallbackButton.current : element.querySelector<HTMLAnchorElement>("[data-header-destination]");
           target?.focus({ preventScroll: true });
         });
       }
-      setFits(next);
-      if (!next) setOpenGroup(null);
+      setLayout(next);
+      setOpenGroup(null);
     };
     const observer = new ResizeObserver(update);
-    observer.observe(element); observer.observe(sizing); update();
+    observer.observe(element); observer.observe(sizing); observer.observe(direct); update();
     return () => { observer.disconnect(); cancelAnimationFrame(frame.current); };
   }, []);
 
@@ -68,7 +76,8 @@ export default function HeaderNavigation({ prefetch, onOpen }: { prefetch: boole
     });
   };
 
-  return <nav ref={nav} aria-label={t("discover")} className="site-header-primary relative hidden min-w-0 flex-1 items-center justify-center lg:flex"
+  const linkLabel = (item: typeof WIDE_HEADER_LINKS[number]) => t(item.id === "schools" ? "schoolsShort" : item.key);
+  return <nav ref={nav} data-layout={layout} aria-label={t("discover")} className="site-header-primary relative hidden min-w-0 flex-1 items-center justify-center lg:flex"
     onFocusCapture={() => { focusWithin.current = true; }}
     onBlurCapture={event => {
       if (nav.current?.getClientRects().length && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) focusWithin.current = false;
@@ -82,9 +91,17 @@ export default function HeaderNavigation({ prefetch, onOpen }: { prefetch: boole
       <div ref={measure} className="site-header-group-measure">
         {DESKTOP_NAV_ITEMS.map(item => <span key={item.id} className="site-header-item">{t(item.key)}{item.kind === "menu" && <ChevronDown size={14} />}</span>)}
       </div>
+      <div ref={wideMeasure} className="site-header-group-measure">
+        {WIDE_HEADER_LINKS.map(item => <span key={item.id} className="site-header-item">{linkLabel(item)}</span>)}
+        <span className="site-header-item">{t(WIDE_HEADER_MORE.key)}<ChevronDown size={14} /></span>
+      </div>
     </div>
-    <Link data-header-destination="crew" href="/creators" prefetch={prefetch} aria-current={routeMatches(pathname, "/creators") ? "page" : undefined} className="site-header-item" onClick={() => setOpenGroup(null)}>{t("crew")}</Link>
-    {NAVIGATION_GROUPS.map(group => {
+    {(wide ? WIDE_HEADER_LINKS : WIDE_HEADER_LINKS.slice(0, 1)).map(item =>
+      <Link key={item.id} data-header-destination={item.id} href={item.href} prefetch={prefetch}
+        aria-current={routeMatches(pathname, item.href) ? "page" : undefined}
+        className="site-header-item" onClick={() => setOpenGroup(null)}>{linkLabel(item)}</Link>
+    )}
+    {(wide ? [WIDE_HEADER_MORE] : NAVIGATION_GROUPS).map(group => {
       const expanded = fits && !menuOpen && openGroup === group.id;
       return <div key={group.id} className="site-header-group" hidden={!fits}>
         <button type="button" data-header-group={group.id} aria-expanded={expanded} aria-controls={`header-group-${group.id}`} data-active={group.items.some(item => routeMatches(pathname, item.href)) || undefined}
@@ -104,7 +121,7 @@ export default function HeaderNavigation({ prefetch, onOpen }: { prefetch: boole
             event.preventDefault();
             links[event.key === "Home" ? 0 : event.key === "End" ? links.length - 1 : (index + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length]?.focus();
           }}>
-          <p className="site-group-hint">{labels(group.hintKey)}</p>
+          {group.hintKey && <p className="site-group-hint">{labels(group.hintKey)}</p>}
           {group.items.map(item => <Link key={item.id} href={item.href} prefetch={prefetch} onClick={() => setOpenGroup(null)} aria-current={routeMatches(pathname, item.href) ? "page" : undefined} className="site-group-link">
             <NavigationIcon name={item.icon} className="shrink-0 text-gold" size={22} />
             <span><strong>{t(item.key)}</strong><small>{labels(`${item.id}Description`)}</small></span>

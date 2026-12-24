@@ -6,16 +6,19 @@ import {useLocale, useTranslations} from 'next-intl';
 import {ArrowRight, ChevronUp, Package, Search} from 'lucide-react';
 import ListingImage from '@/components/ListingImage';
 import CurrencySelect from '@/components/CurrencySelect';
+import {marketplaceCategory} from '@/lib/marketplaceCategories';
 import {marketplaceCategoryLabel} from '@/lib/marketplace-offer';
 import {listingPriceLabel} from '@/lib/listing-price';
 import {useViewState} from '@/lib/use-view-state';
-import {catalogItemHref, catalogPriceMetadata, type CatalogEquipment} from '@/lib/company-catalog';
+import {TranslatedText} from '@/components/ContentTranslation';
+import type {PublicCatalogFacets, PublicCatalogItem} from '@/lib/public-company-catalog';
+import {catalogItemHref, catalogPriceMetadata} from '@/lib/company-catalog';
 
-export type CatalogPreview = {data: CatalogEquipment[]; count: number; categories: string[]; total: number};
+export type CatalogPreview = Partial<PublicCatalogFacets> & {data: PublicCatalogItem[]; count: number; hasServices?: boolean; categories: string[]; total: number};
 
 // Give different product categories a place in the first row without changing the full catalog sort.
-function previewOrder(items: CatalogEquipment[]) {
-  const groups = new Map<string, {item: CatalogEquipment; size: number}>();
+function previewOrder(items: PublicCatalogItem[]) {
+  const groups = new Map<string, {item: PublicCatalogItem; size: number}>();
   for (const item of items) {
     if (item.available === false || !item.images?.[0]) continue;
     const group = groups.get(item.category);
@@ -38,7 +41,11 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
   const [filters, setFilters] = useViewState('companyCatalog.filters', defaults);
   const {q, category, mode, sort, currency, page} = filters;
   const [retry, setRetry] = useState(0);
-  const key = new URLSearchParams({slug, q, category, mode, sort, page: String(page), currency}).toString();
+  // Opening the public web catalog requests counts. Leave the preview and embedded app on their existing response.
+  const webFilters = expanded && typeof document !== 'undefined' && !document.documentElement.matches(
+    '[data-cg-native-community-appearance="app"],[data-cg-native-work-team-container="v1"],[data-cg-native-work-browser-container="v1"]',
+  );
+  const key = new URLSearchParams({slug, q, category, mode, sort, page: String(page), currency, ...(webFilters ? {facets: '1'} : {})}).toString();
   const [result, setResult] = useState<(CatalogPreview & {key: string}) | null>(() => initial ? {...initial, key} : null);
   const [error, setError] = useState('');
 
@@ -63,19 +70,48 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
         if (!response.ok) throw new Error();
         const body = await response.json();
         if (controller.signal.aborted) return;
-        // A previous history entry may refer to a category whose last public item was withdrawn.
-        if (category && !body.summary.categories.includes(category)) {
-          setFilters(previous => ({...previous, category: '', page: 0}));
+        // A restored history entry may refer to inventory that was withdrawn.
+        const staleCategory = category && !body.summary.categories.includes(category);
+        const staleMode = mode && body.summary.modes && (body.summary.modes.length < 2 || !body.summary.modes.includes(mode));
+        if (staleCategory || staleMode) {
+          setFilters(previous => ({...previous, ...(staleCategory ? {category: ''} : {}), ...(staleMode ? {mode: ''} : {}), page: 0}));
+          return;
         }
-        setResult({key, data: body.data, count: body.count, categories: body.summary.categories, total: body.summary.total});
+        if (page && page * 24 >= body.count) {
+          setFilters(previous => ({...previous, page: Math.max(0, Math.ceil(body.count / 24) - 1)}));
+          return;
+        }
+        setResult({key, data: body.data, count: body.count, ...body.summary});
         setError('');
       } catch {
         if (!controller.signal.aborted) setError(key);
       }
     }, 180);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [key, retry, category, setFilters]);
+  }, [key, retry, category, mode, page, setFilters]);
 
+  const modes = webFilters ? result?.modes ?? [] : ['rent', 'sale', ...(result?.hasServices ? ['service'] : [])];
+  const showModes = modes.length > 1;
+  const nativeGroups = new Map<string, string[]>();
+  const options = (expanded ? result?.categories ?? [] : []).flatMap(id => {
+    const count = result?.categoryCounts?.[id];
+    const department = marketplaceCategory(id)?.department ?? '';
+    if (!webFilters) {
+      const group = nativeGroups.get(department) ?? [];
+      group.push(id);
+      nativeGroups.set(department, group);
+      return [];
+    }
+    if (!count || count <= 0) return [];
+    const name = id.toLowerCase() === 'sonstiges' ? ui('profile.typeOther') : marketplaceCategoryLabel(id, categories);
+    return [{id, name, department, count}];
+  });
+  const labels = new Map<string, number>();
+  for (const item of options) labels.set(item.name, (labels.get(item.name) ?? 0) + 1);
+  const choices = options.map(({id, name, department, count}) => {
+    const title = department && (labels.get(name) ?? 0) > 1 ? categories(`categories.${department}`) + ' · ' + name : name;
+    return {id, title, count};
+  }).sort((a,b) => a.title.localeCompare(b.title, locale));
   const busy = result?.key !== key, errorHere = error === key;
   const items = busy ? [] : result.data;
   function updateFilters(change: Partial<typeof defaults>) {
@@ -110,7 +146,7 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
           {expanded ? <ChevronUp size={17} aria-hidden="true"/> : <ArrowRight size={17} aria-hidden="true" className="shrink-0 rtl:rotate-180"/>}
         </button>
       </div>
-      {expanded && <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
+      {expanded && <div className={`grid min-w-0 gap-3 ${showModes ? 'sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]' : 'sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1.4fr)_minmax(0,1fr)]'}`}>
         <label className={label}>{t('searchLabel')}
           <span className="relative min-w-0">
             <Search aria-hidden="true" size={17} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-text-muted"/>
@@ -118,16 +154,23 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
           </span>
         </label>
         <label className={label}>{ui('MarketplaceNavigation.category')}
-          <select className={control} value={category} onChange={e => updateFilters({category: e.target.value})}>
+          <select data-catalog-category={webFilters ? '' : undefined} className={control} value={category} onChange={e => updateFilters({category: e.target.value})}>
             <option value="">{ui('common.all')}</option>
-            {result?.categories.map(id => <option key={id} value={id}>{marketplaceCategoryLabel(id, categories)}</option>)}
+            {webFilters ? choices.map(({id, title, count}) => <option key={id} value={id}>{title} ({count})</option>)
+              : [...nativeGroups].map(([group, ids]) => {
+                const children = ids.map(id => <option key={id} value={id}>{marketplaceCategoryLabel(id, categories)}</option>);
+                return group && nativeGroups.size > 1
+                  ? <optgroup key={group} label={categories(`categories.${group}`)}>{children}</optgroup>
+                  : children;
+              })}
           </select>
         </label>
-        <label className={label}>{market('mode')}
-          <select className={control} value={mode} onChange={e => updateFilters({mode: e.target.value})}>
-            <option value="">{ui('common.all')}</option><option value="rent">{market('rent')}</option><option value="sale">{market('sale')}</option>
+        {showModes && <label className={label}>{market('mode')}
+          <select data-catalog-mode="" className={control} value={mode} onChange={e => updateFilters({mode: e.target.value})}>
+            <option value="">{ui('common.all')}</option>
+            {modes.map(value => <option key={value} value={value}>{market(value)}</option>)}
           </select>
-        </label>
+        </label>}
         <label className={label}>{t('sort')}
           <select className={control} value={sort} onChange={e => updateFilters({sort: e.target.value})}>
             <option value="name">{t('nameSort')}</option><option value="price-asc">{ui('props.sortPriceAsc')}</option><option value="price-desc">{ui('props.sortPriceDesc')}</option>
@@ -143,7 +186,7 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
         : busy ? <p role="status" className="text-sm text-text-muted">{ui('MarketplaceNavigation.loading')}</p> : <>
           {expanded && <p className="text-sm text-text-muted" role="status">{ui('props.results', {count: result.count})}</p>}
           <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 ${expanded ? '' : 'max-sm:[&>:nth-child(n+3)]:hidden sm:max-md:[&>:nth-child(n+4)]:hidden md:max-lg:[&>:nth-child(n+5)]:hidden lg:max-xl:[&>:nth-child(n+6)]:hidden xl:[&>:nth-child(n+7)]:hidden'}`}>
-            {(expanded ? items : previewOrder(items)).map(item => <Link key={item.id} href={catalogItemHref(slug,item.id)}
+            {(expanded ? items : previewOrder(items)).map(item => <Link key={item.listing?.href ?? item.id} href={item.listing?.href ?? catalogItemHref(slug,item.id)} prefetch={false}
               className="browse-card flex min-w-0 flex-col transition-colors hover:border-gold/60">
               <div className={`relative overflow-hidden bg-bg-elevated ${item.category === 'kostuem-kleidung' ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}>
                 {item.images?.[0]
@@ -151,9 +194,13 @@ export default function CompanyCatalog({slug, initial}: {slug: string; initial: 
                   : <Package aria-hidden="true" size={30} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-text-muted"/>}
               </div>
               <div className="flex flex-1 flex-col gap-1.5 p-3">
-                <span className="text-xs font-medium text-gold">{market(item.catalog_mode === 'sale' ? 'sale' : item.catalog_mode === 'both' ? 'both' : 'rent')}</span>
-                <h3 className="line-clamp-2 text-sm font-semibold leading-5">{item.name}</h3>
-                <p className="mt-auto pt-1 text-sm text-text-primary">{listingPriceLabel(item.price_day ?? 0, catalogPriceMetadata(item), '', locale, market)}</p>
+                <span className="text-xs font-medium text-gold">{market(item.catalog_mode === 'service' ? 'service' : item.catalog_mode === 'sale' ? 'sale' : item.catalog_mode === 'both' ? 'both' : 'rent')}</span>
+                <h3 className="line-clamp-2 text-sm font-semibold leading-5 [overflow-wrap:anywhere]">{item.listing
+                  ? <TranslatedText kind="listing" id={item.id} field="title">{item.name}</TranslatedText>
+                  : item.name}</h3>
+                <p className="mt-auto pt-1 text-sm text-text-primary">{item.listing
+                  ? listingPriceLabel(item.listing.price, item.listing.metadata, '/Tag', locale, market)
+                  : listingPriceLabel(item.price_day ?? 0, catalogPriceMetadata(item), '', locale, market)}</p>
                 {typeof item.available === 'boolean' && (expanded || !item.available) && <p className={item.available ? 'text-xs text-emerald-400' : 'text-xs text-text-muted'}>{ui(item.available ? 'common.available' : 'common.unavailable')}</p>}
               </div>
             </Link>)}

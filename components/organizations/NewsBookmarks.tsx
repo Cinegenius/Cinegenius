@@ -55,9 +55,10 @@ export default function NewsBookmarks({scope, article}: {scope: string; article?
 
   if (article) {
     const active = saved.some(item => item.href === article.href);
-    const label = (active ? t('remove') : t('saveHere')) + ' · ' + article.title;
+    const action = active ? t('remove') : t('saveHere');
+    const label = action + ' · ' + article.title;
     return <div className={styles.mark}>
-      <button type="button" aria-pressed={active} aria-label={label} title={label} onClick={() => toggle(article)}>
+      <button type="button" aria-pressed={active} aria-label={label} title={action} onClick={() => toggle(article)}>
         <Bookmark size={19} aria-hidden="true" fill={active ? 'currentColor' : 'none'}/>
       </button>
       {error && <span role="alert">{t('savedUnavailable')}</span>}
@@ -65,8 +66,8 @@ export default function NewsBookmarks({scope, article}: {scope: string; article?
   }
 
   return <>
-    <button type="button" className={styles.saved} onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
-      <Bookmark size={17} aria-hidden="true"/>{t('saved')}{saved.length > 0 && ' (' + saved.length + ')'}
+    <button type="button" className={styles.saved} onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" title={t('saved')}>
+      <Bookmark size={17} aria-hidden="true"/><span>{t('saved')}{saved.length > 0 && ' (' + saved.length + ')'}</span>
     </button>
     <dialog ref={dialog} className={styles.readingList} aria-label={t('saved')}>
       <div><strong>{t('saved')}</strong><button type="button" aria-label={t('close')} onClick={() => dialog.current?.close()}><X size={20}/></button></div>

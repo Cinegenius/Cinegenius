@@ -4,7 +4,7 @@ import { Check, Copy, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-export default function CompanyProfileLink({ slug, name }: { slug: string; name: string }) {
+export default function CompanyProfileLink({ slug, name, menu = false }: { slug: string; name: string; menu?: boolean }) {
   const t = useTranslations();
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
   const url = `https://www.cinegenius.co/companies/${encodeURIComponent(slug)}`;
@@ -35,6 +35,7 @@ export default function CompanyProfileLink({ slug, name }: { slug: string; name:
     </button>
     <button type="button" className={style} onClick={share} aria-label={t("Schools.share")} title={t("Schools.share")}>
       <Share2 size={16} aria-hidden />
+      {menu && t("Schools.share")}
     </button>
     {status === "manual" && <input readOnly aria-label={t("Feedback.copy")} value={url}
       onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()}

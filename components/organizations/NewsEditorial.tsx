@@ -12,15 +12,15 @@ import styles from './NewsEditorial.module.css';
 
 export const journalClass = styles.journal;
 
-export function NewsMasthead({title, eyebrow, deck, subtitle, journal, id, level = 'h2', action, titleAction}: {
- title: string; eyebrow: string; deck: string; subtitle?: string; journal?: {name: string; label: string; date: string; scope: string}; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode; titleAction?: ReactNode;
+export function NewsMasthead({title, eyebrow, deck, subtitle, journal, id, icon, level = 'h2', action, titleAction}: {
+ title: string; icon?: ReactNode; eyebrow: string; deck: string; subtitle?: string; journal?: {name: string; label: string; date: string; scope: string}; id?: string; level?: 'h1' | 'h2' | 'p'; action?: ReactNode; titleAction?: ReactNode;
 }) {
  const Heading = level;
  return <header className={styles.masthead}>
   <p className="sr-only"><span translate="no">CineGenius</span> · {eyebrow}</p>
   {journal && <div className={styles.dateline}><span>{journal.label}</span><span>{journal.date}</span></div>}
   <div className={styles.brand}>
-   <div className={styles.titleLine}><Heading id={id} className={styles.word}>
+   <div className={styles.titleLine}><Heading id={id} className={styles.word}>{icon}
     <span className={styles.legacy}>{title}</span>
     {journal && <span className={styles.nameplate}>{journal.name}<span aria-hidden="true">.</span></span>}
    </Heading><div className={styles.edition}><p className={styles.subtitle}>{subtitle || deck}</p>{subtitle && <p className={styles.deck}>{deck}</p>}</div></div>

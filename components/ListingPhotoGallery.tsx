@@ -2,15 +2,17 @@
 
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import type { ReactNode, TouchEvent as ReactTouchEvent } from "react";
+import type { MouseEventHandler, ReactNode, TouchEvent as ReactTouchEvent } from "react";
 import Image from "@/components/MediaImage";
 import dynamic from "next/dynamic";
-import { Expand, ImageOff, ImageIcon, LockKeyhole } from "lucide-react";
+import { Expand, Grid2X2, ImageOff, ImageIcon, LockKeyhole } from "lucide-react";
 import { getListingGalleryPreview } from "@/lib/listing-image-gallery";
 
 const Lightbox = dynamic(() => import("@/components/Lightbox"), { ssr: false });
 
 export type ListingPhotoGalleryProps = {
+  locationMosaic?: boolean;
+  className?: string;
   lockedImages?: string[];
   onRequestPhotos?: () => void;
   images: string[];
@@ -23,6 +25,8 @@ export type ListingPhotoGalleryProps = {
 };
 
 export default function ListingPhotoGallery({
+  locationMosaic = false,
+  className,
   images: rawImages,
   title,
   alt,
@@ -36,6 +40,7 @@ export default function ListingPhotoGallery({
   const t = useTranslations("MediaGallery");
   const privacy = useTranslations("LocationPhotos");
   const optionalMedia = useTranslations("OptionalMedia");
+  const ui = useTranslations();
   const galleryLabel = label || t("listingPhotos");
   const images = [...new Set(rawImages.filter((url) => typeof url === "string").map((url) => url.trim()).filter(Boolean))];
   const [activeImage, setActiveImage] = useState<string | null>(null);
@@ -44,6 +49,8 @@ export default function ListingPhotoGallery({
     setActiveImage(current => images[typeof next === "function"
       ? next(Math.max(0, images.indexOf(current ?? images[0]))) : next] ?? null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  // Keep the location cover and preview order independent of lightbox navigation.
+  const [mosaicPhoto, setMosaicPhoto] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
   const touchStartX = useRef<number | null>(null);
   const didSwipe = useRef(false);
@@ -61,6 +68,13 @@ export default function ListingPhotoGallery({
   const selectImage = (index: number, open = false) => {
     setActiveIndex(index);
     if (open && !lockedImages.includes(images[index])) setLightboxOpen(true);
+  };
+
+  const onGalleryClick: MouseEventHandler = (event) => {
+    if (!didSwipe.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    didSwipe.current = false;
   };
 
   const onTouchStart = (event: ReactTouchEvent) => {
@@ -98,22 +112,112 @@ export default function ListingPhotoGallery({
     </div>
   );
 
+  if (locationMosaic) {
+    const count = Math.min(images.length, 3);
+    const zoomIndex = mosaicPhoto ? unlocked.indexOf(mosaicPhoto) : -1;
+    const openPhoto = (url: string) => {
+      if (lockedImages.includes(url)) onRequestPhotos?.();
+      else setMosaicPhoto(url);
+    };
+    const stepPhoto = (step: number) => setMosaicPhoto(current => {
+      const index = current ? unlocked.indexOf(current) : -1;
+      return index < 0 ? null : unlocked[(index + step + unlocked.length) % unlocked.length];
+    });
+    const allLabel = !unlocked.length ? privacy("request") : unlocked.length === 1
+      ? t("enlargeOne") : t("allCount", { count: unlocked.length });
+
+    return (
+      <>
+        <section aria-label={galleryLabel} data-item-gallery className={className}>
+          <figure data-location-mosaic={count} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onClickCapture={onGalleryClick}>
+            {Array.from({ length: count }, (_, position) => {
+              const index = (safeActiveIndex + position) % images.length;
+              const url = images[index];
+              const locked = lockedImages.includes(url);
+              const lead = position === 0;
+              return (
+                <button
+                  key={url}
+                  type="button"
+                  data-photo-tile
+                  aria-label={locked ? privacy("request") : t("enlarge", { number: index + 1 })}
+                  onClick={() => openPhoto(url)}
+                >
+                  {failedImages.has(url) ? renderUnavailable("absolute inset-0") : (
+                    <Image
+                      src={url}
+                      alt={lead ? alt ?? title : ""}
+                      fill
+                      priority={priority && lead && index === 0}
+                      mediaSize={lead ? "detail" : "thumbnail"}
+                      onError={() => handleImageError(url)}
+                      className="object-cover"
+                      style={{ objectPosition: index === 0 && focalPoint ? `${focalPoint.x}% ${focalPoint.y}%` : "50% 50%" }}
+                      sizes={count === 1 ? "(min-width: 1280px) 1216px, 100vw" : lead
+                        ? "(min-width: 1280px) 846px, 69vw"
+                        : "(min-width: 1280px) 410px, 34vw"}
+                    />
+                  )}
+                  {locked && lockBadge}
+                </button>
+              );
+            })}
+            <button type="button" data-photo-all aria-label={allLabel} onClick={() => openPhoto(unlocked[0] ?? images[0])}>
+              {!unlocked.length ? <LockKeyhole size={15} aria-hidden="true" /> : unlocked.length === 1
+                ? <Expand size={15} aria-hidden="true" /> : <Grid2X2 size={15} aria-hidden="true" />}
+              {unlocked.length > 1 ? (
+                <>
+                  <span className="hidden sm:inline">{allLabel}</span>
+                  <span className="sm:hidden">{ui("Ui.text_2efcc0193f915c", { value1: String(unlocked.length) })}</span>
+                </>
+              ) : <span>{allLabel}</span>}
+            </button>
+          </figure>
+          {lockedImages.length > 0 && images.length > count && (
+            <div data-photo-strip aria-label={galleryLabel}>
+              {images.map((url, index) => (
+                <button
+                  key={url}
+                  type="button"
+                  aria-label={t("select", { number: index + 1 })}
+                  aria-pressed={safeActiveIndex === index}
+                  onClick={() => selectImage(index)}
+                >
+                  {failedImages.has(url) ? <ImageOff size={18} aria-hidden="true" /> : (
+                    <Image src={url} alt="" fill mediaSize="thumbnail" onError={() => handleImageError(url)} className="object-cover" sizes="64px" />
+                  )}
+                  {lockedImages.includes(url) && lockBadge}
+                </button>
+              ))}
+            </div>
+          )}
+        </section>
+        {zoomIndex >= 0 && (
+          <Lightbox
+            images={unlocked}
+            activeIndex={zoomIndex}
+            alt={alt ?? title}
+            manageFocus
+            onClose={() => setMosaicPhoto(null)}
+            onPrev={() => stepPhoto(-1)}
+            onNext={() => stepPhoto(1)}
+          />
+        )}
+      </>
+    );
+  }
+
   return (
     <>
-      <section aria-label={galleryLabel} className="mb-8">
+      <section aria-label={galleryLabel} data-item-gallery className="mb-8">
         <div
           className="relative grid min-w-0 grid-cols-1 gap-2 overflow-hidden rounded-xl sm:h-72 sm:grid-cols-5 sm:grid-rows-2 lg:h-96"
           style={{ touchAction: "pan-y" }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          onClickCapture={(event) => {
-            if (!didSwipe.current) return;
-            event.preventDefault();
-            event.stopPropagation();
-            didSwipe.current = false;
-          }}
+          onClickCapture={onGalleryClick}
         >
-          <div className={`relative col-span-1 row-span-1 aspect-[4/3] min-h-0 overflow-hidden bg-bg-secondary sm:row-span-2 sm:aspect-auto ${images.length > 1 ? "sm:col-span-3" : "sm:col-span-5"}`}>
+          <div data-gallery-stage className={`relative col-span-1 row-span-1 aspect-[4/3] min-h-0 overflow-hidden bg-bg-secondary sm:row-span-2 sm:aspect-auto ${images.length > 1 ? "sm:col-span-3" : "sm:col-span-5"}`}>
             {preview.activeImage ? (
               failedImages.has(preview.activeImage)
                 ? renderUnavailable("absolute inset-0")
@@ -142,12 +246,13 @@ export default function ListingPhotoGallery({
             {activeLocked && lockBadge}
             {images.length > 0 && (
               <>
-                <span className="absolute bottom-3 left-3 rounded-lg border border-border bg-bg-primary/85 px-2.5 py-1 text-xs text-text-secondary backdrop-blur-sm">
+                <span data-gallery-counter className="absolute bottom-3 left-3 rounded-lg border border-border bg-bg-primary/85 px-2.5 py-1 text-xs text-text-secondary backdrop-blur-sm">
                   {safeActiveIndex + 1} / {images.length}
                 </span>
                 <button
                   type="button"
                   onClick={openActive}
+                  data-gallery-open
                   className="absolute bottom-3 right-3 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-bg-primary/85 px-3 text-xs text-text-secondary backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
                 >
                   {activeLocked ? <LockKeyhole size={14}/> : <Expand size={13}/>} {activeLocked ? privacy("request") : t(images.length > 1 ? "all" : "enlargeOne")}
@@ -157,7 +262,7 @@ export default function ListingPhotoGallery({
           </div>
 
           {preview.thumbnails.length > 0 && (
-            <div className={`col-span-2 row-span-2 hidden min-h-0 min-w-0 gap-2 sm:grid ${thumbnailGridClass}`}>
+            <div data-gallery-previews className={`col-span-2 row-span-2 hidden min-h-0 min-w-0 gap-2 sm:grid ${thumbnailGridClass}`}>
               {preview.thumbnails.map(({ url, index }, thumbnailIndex) => (
                 <button
                   key={url}

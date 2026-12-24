@@ -1,7 +1,7 @@
 import NativeDecorativeBackdrop from "@/components/app/NativeDecorativeBackdrop";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import styles from "./PageHeader.module.css";
 
 /** Photo-free mauve/anthracite backdrop with quiet, static light arcs. */
@@ -22,6 +22,8 @@ type PageHeaderProps = {
   badge: string;
   title: ReactNode;
   titleHighlight?: string;
+  /** Short, localized title for the public directory masthead. */
+  directoryTitle?: string;
   /** Complete native accessible title when public artwork uses translated fragments. */
   nativeTitle?: string;
   /** Optional short section label, visible only in the validated simple app look. */
@@ -40,6 +42,7 @@ export default function PageHeader({
   badge,
   title,
   titleHighlight,
+  directoryTitle,
   nativeTitle,
   simpleTitle,
   simpleDescription,
@@ -60,6 +63,7 @@ export default function PageHeader({
               <span className="text-[11px] font-bold uppercase tracking-widest text-text-secondary">{badge}</span>
             </div>
             <h1 data-page-header="title" className="mb-1.5 font-display text-xl font-bold leading-tight text-text-primary sm:text-3xl lg:text-4xl">
+              {directoryTitle && <span className="hidden" data-directory-title="" style={{ fontSize: `min(var(--directory-headline), calc(100cqi / ${Math.max(1, directoryTitle.length * 0.55 + 0.25)}))` }}>{directoryTitle}</span>}
               {simpleTitle && <span className={styles.simpleTitle} data-page-header="simple-title">{simpleTitle}</span>}
               <span data-page-header="regular-title">{nativeTitle ? <><span className={styles.nativeTitle} data-page-header="native-title">{nativeTitle}</span><span data-page-header="visual-title">{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</span></> : <>{title}{titleHighlight && <> <span className="text-gradient-gold">{titleHighlight}</span></>}</>}</span>
             </h1>
@@ -73,7 +77,7 @@ export default function PageHeader({
                   href={ctaSecondary.href}
                   className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/20 px-4 py-2.5 text-sm text-white/75 backdrop-blur-sm transition hover:border-white/40 hover:text-white"
                 >
-                  {ctaSecondary.label} <ArrowRight size={13} />
+                  {directoryTitle ? <span>{ctaSecondary.label}</span> : ctaSecondary.label} <ArrowRight size={13} />
                 </Link>
               )}
               {cta && (
@@ -81,7 +85,8 @@ export default function PageHeader({
                   href={cta.href}
                   className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gold px-4 py-2.5 text-sm font-semibold text-bg-primary transition hover:bg-gold-light"
                 >
-                  {cta.label} <ArrowRight size={13} />
+                  {directoryTitle ? <span>{cta.label.replace(/^\s*\+\s*/, "")}</span> : cta.label} <ArrowRight size={13} />
+                  {directoryTitle && <Plus aria-hidden="true" className="hidden" data-directory-add size={20} />}
                 </Link>
               )}
             </div>

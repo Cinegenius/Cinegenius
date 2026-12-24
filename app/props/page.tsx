@@ -50,10 +50,12 @@ export default async function PropsPage() {
     serverError = true;
   }
 
+  const nav = await getTranslations("nav");
   return (
-    <DirectoryPage area="marketplace">
+    <DirectoryPage area="marketplace" publicIndex>
       <PageHeader
         withBackdrop={false}
+        directoryTitle={nav("marketplace")}
         badge={t("heroBadge")}
         title={t("heroTitle")}
         titleHighlight={t("heroTitleHighlight")}

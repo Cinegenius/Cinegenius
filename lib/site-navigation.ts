@@ -42,6 +42,15 @@ export const NAVIGATION_GROUPS = [
   { id: "explore", key: "explore", hintKey: "exploreHint", ids: ["news", "projects", "organizations", "apps"] },
 ].map(group => ({ ...group, items: group.ids.map(id => BROWSE_NAV_ITEMS.find(item => item.id === id)!) }));
 
+// On wide screens, put the most used destinations directly in the header.
+// The remaining entries follow the same order as in the compact menu.
+export const WIDE_HEADER_LINKS = (["crew", "companies", "locations", "marketplace", "jobs", "schools", "news"] as const)
+  .map(id => publicNavigationItem(id));
+export const WIDE_HEADER_MORE = {
+  id: "more", key: "more", hintKey: "",
+  items: NAVIGATION_GROUPS.flatMap(group => group.items).filter(item => !WIDE_HEADER_LINKS.includes(item)),
+};
+
 export function headerGroupsFit(available: number, required: number) {
   return Number.isFinite(available) && Number.isFinite(required) && required > 0 && available >= required + 2;
 }

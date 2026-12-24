@@ -316,3 +316,15 @@ export const LICENSE_CATEGORIES: LicenseCategory[] = [
 export const ALL_LICENSES: { category: string; label: string }[] = LICENSE_CATEGORIES.flatMap(
   (cat) => cat.items.map((item) => ({ category: cat.label, label: item }))
 );
+
+/** Split catalogue labels for display only. Free-form qualifications keep their original wording. */
+export function licenseDetails(entry: string) {
+  const category = LICENSE_CATEGORIES.find(({ items }) => items.includes(entry))?.id;
+  const driving = /^(AM|A[12]?|B96|BE?|C1E?|CE(?: 79)?|C|D1|DE?|L|M|S|T)\s+[–—-]\s+(.+)$/u.exec(entry);
+  if (driving) return { category, code: driving[1], title: driving[2] };
+
+  // Only the final standard is secondary. Short forms such as (EuP) belong to the name.
+  const standard = category && /^(.+) \(([^()]*(?:DIN|DGUV|BGG|BG ETEM|AEVO)\b[^()]*)\)$/u.exec(entry);
+  if (standard) return { category, title: standard[1], reference: standard[2] };
+  return { category, title: entry };
+}

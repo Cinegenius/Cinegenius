@@ -199,6 +199,7 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
           ref={launcher}
           type="button"
           data-genie-open=""
+          title={t("open")}
           className={styles.launcher}
           aria-label={t("open")}
           aria-describedby={`${id}-move-hint`}
@@ -251,7 +252,7 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
   );
 }
 
-export default function Genie({ mode = "floating" }: { mode?: "floating" | "tool" }) {
+export default function Genie({ mode = "floating", guestPreview = false }: { mode?: "floating" | "tool"; guestPreview?: boolean }) {
   const pathname = usePathname();
   const t = useTranslations("Genie");
   const tools = useTranslations("AiTools");
@@ -261,7 +262,9 @@ export default function Genie({ mode = "floating" }: { mode?: "floating" | "tool
   const filmjournal = useNativeFilmjournal();
   const appGuideEnabled = mode === "floating" && nativeAppearance && nativeBootSession({ authLoaded: auth.isLoaded,
     sessionLoaded: isLoaded, signedIn: auth.isSignedIn, userId: auth.userId, sessionId: auth.sessionId, session }) === "member";
-  const memoryScope = session?.id ?? null;
+  // Clerk only initializes on its registered domains. The local design preview
+  // can render the guest launcher, with no conversation or account access.
+  const memoryScope = guestPreview ? null : session?.id ?? null;
   const nativeOwned = useNativeSharedGenieOwner();
   const nativeEmbedded = useNativeEmbeddedGenie();
   const workContainer=useSyncExternalStore(nativeWorkBrowserContainerSubscribe,nativeWorkBrowserContainerAvailable,nativeWorkBrowserContainerServer);
@@ -308,5 +311,5 @@ export default function Genie({ mode = "floating" }: { mode?: "floating" | "tool
     <GenieMark className={styles.mark} />
     <div className={styles.toolCopy}><strong>{t("name")}</strong><span>{tools("genieDescription")}</span><span role="status">{isLoaded ? tools("noticeFirst") : t("loading")}</span></div>
   </div>;
-  return !isLoaded || cookieVisible || replacedByTool || teamContainer || workContainer || (mode === "floating" && filmjournal) ? null : <AvailableGenie key={`${memoryScope ?? "guest"}:${appGuideEnabled}`} memoryScope={memoryScope} mode={mode} dismissed={dismissed} position={position} onHide={() => setDismissed(true)} onPositionChange={rememberPosition} nativeOwned={nativeOwned} nativeEmbedded={nativeEmbedded} appGuideEnabled={appGuideEnabled} />;
+  return (!isLoaded && !guestPreview) || cookieVisible || replacedByTool || teamContainer || workContainer || (mode === "floating" && filmjournal) ? null : <AvailableGenie key={`${memoryScope ?? "guest"}:${appGuideEnabled}`} memoryScope={memoryScope} mode={mode} dismissed={dismissed} position={position} onHide={() => setDismissed(true)} onPositionChange={rememberPosition} nativeOwned={nativeOwned} nativeEmbedded={nativeEmbedded} appGuideEnabled={appGuideEnabled} />;
 }

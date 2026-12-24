@@ -1,0 +1,185 @@
+/* Website-only account surfaces. Keep the app shell, embedded inbox and
+   external account dialogs outside these layout and interaction rules. */
+html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"]) {
+  & [data-web-account], & [data-personal-area-heading] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & [data-web-account] h1.font-display,
+  & [data-personal-area-heading] h1,
+  & .inbox-shell > aside > header:not([data-native-inbox-header]) h1 {
+    font: 400 clamp(1.75rem, 2.65vw, 2.375rem)/1.15 var(--font-impact);
+    text-transform: uppercase;
+    letter-spacing: -.01em;
+    text-wrap: balance;
+  }
+  & [data-personal-area-heading] h1,
+  & .inbox-shell > aside > header:not([data-native-inbox-header]) h1 {
+    font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  }
+  & [data-web-account="home"] > section > h2,
+  & [data-web-account="company-setup"] [aria-labelledby^="company-step-"] h2,
+  & [data-company-workspace] h2.font-display,
+  & [data-catalog-editor] > h3 {
+    font: 650 clamp(1.125rem, 1.5vw, 1.35rem)/1.25 var(--font-sans);
+    letter-spacing: -.025em;
+    color: var(--color-text-primary);
+  }
+
+  /* Account links and expanding settings use one row per destination. */
+  & [data-personal-area-heading] { padding-block: 9px; }
+  & [data-personal-area-heading] a { min-width: 44px; justify-content: center; }
+  & [data-web-account="home"] {
+    & > section > h2 { margin-bottom: 12px; padding: 0; }
+    & > .divide-y, & > section > h2 + .divide-y {
+      border-inline: 0;
+      border-radius: 0;
+      background: transparent;
+      & > a {
+        padding: 10px 6px;
+        min-height: 50px;
+        font-weight: 550;
+        & > svg:first-child { color: var(--frame-lime); width: 18px; }
+        &:is(:hover,:focus-visible) { background: var(--color-bg-secondary); }
+      }
+    }
+  }
+  & [data-web-account="settings"] > div:first-child {
+    background: transparent;
+    border-inline: 0;
+    border-radius: 0;
+    & > section > button {
+      min-height: 52px;
+      padding: 12px 8px;
+      text-align: start;
+      &:focus-visible { outline-offset: -2px; }
+      &[aria-expanded="true"] { background: var(--color-bg-secondary); color: var(--frame-lime); }
+    }
+    & > section > [role="region"] { padding: 14px 8px 20px; }
+  }
+
+  /* Setup. Keep progress, radio indicators, errors and footer insets intact. */
+  & [data-web-account^="setup-"] > section {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    & > h1 { padding-bottom: 16px; border-bottom: 1px solid var(--web-line); }
+    & > svg:first-child { width: 26px; height: 26px; margin-bottom: 12px; }
+  }
+  & [data-web-account="setup"] > div {
+    & > div:first-child > p { font: 500 12px/1.4 var(--font-mono-face); letter-spacing: .065em; }
+    & > h1 + p { margin-bottom: 16px; color: var(--color-text-secondary); }
+    & > section { padding: clamp(14px, 2.2vw, 22px); border-color: var(--web-line); }
+    & > section:has(> #quick-start-goals) { padding: 0; border: 0; background: none; }
+  }
+  & [data-web-account="setup"] #quick-start-goals {
+    gap: 8px;
+    & > label {
+      min-height: 74px;
+      padding: 12px;
+      gap: 10px;
+      background: var(--color-bg-secondary);
+      & > input + span { background: transparent; width: 22px; height: 22px; }
+      &:has(input:checked) { background: var(--color-bg-elevated); border-color: var(--frame-lime); }
+      &:has(input:checked) > input + span { color: var(--frame-lime); }
+    }
+  }
+
+  /* Public profile editor and company setup share a short, left-aligned heading. */
+  & [data-web-account="profile"] > div, & [data-web-account="company-setup"] > div {
+    padding-top: clamp(16px, 2vw, 30px);
+    & > div:first-child:has(h1) { text-align: start; margin-bottom: 20px; }
+  }
+  & [data-web-account="profile"] {
+    & a[href="/dashboard"] { min-height: 44px; margin-bottom: 2px; }
+    & aside > nav {
+      gap: 2px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      & > a { padding: 9px; border-radius: 0; border-bottom: 1px solid var(--web-line); text-align: start; }
+      & > a > svg { flex: none; }
+      & > a[aria-current="page"] {
+        background: var(--color-bg-secondary);
+        color: var(--frame-lime);
+        border-bottom-color: currentColor;
+      }
+    }
+    & [data-profile-editor-links] {
+      background: transparent;
+      border-inline: 0;
+      border-radius: 0;
+      & > button { min-height: 54px; padding: 10px 4px; text-align: start; }
+      & > button:is(:focus-visible,:hover) > svg { color: var(--frame-lime); }
+    }
+  }
+  & [data-web-account="company-setup"] > div {
+    & > div:first-child:has(h1) {
+      & > div:first-child { border: 0; background: none; padding: 0; margin-bottom: 10px; }
+      & > div:first-child span { font: 500 12px/1.4 var(--font-mono-face); letter-spacing: .06em; }
+      & > p { margin-inline: 0; max-width: 68ch; }
+    }
+    & [aria-labelledby^="company-step-"] h2 { padding-block-start: 15px; border-top: 1px solid var(--web-line); }
+  }
+
+  /* Company administration. Keep both navigation modes and the current tab. */
+  & [data-web-account="companies"] {
+    & > aside {
+      min-height: 0;
+      overflow-y: auto;
+      & > nav { padding: 8px 12px; }
+      & > nav > button, & > div > a {
+        min-height: 44px;
+        margin-block: 0;
+        text-align: start;
+        border-radius: 0;
+        & > svg { flex-shrink: 0; }
+      }
+      & > nav > button {
+        border-bottom: 1px solid var(--web-line);
+        &[aria-pressed="true"] { background: var(--color-bg-elevated); border-bottom-color: var(--frame-lime); }
+      }
+    }
+    & [data-company-mobile-tabs] > button { min-height: 44px; padding-inline: 12px; }
+    & [data-company-workspace] {
+      max-width: 64rem;
+      padding: clamp(16px, 2.1vw, 30px);
+      & [role="tab"] { min-height: 44px; }
+      & [data-catalog-editor] {
+        padding: clamp(12px, 1.5vw, 20px);
+        border-color: var(--web-line);
+        & > h3 { padding-block-end: 12px; border-bottom: 1px solid var(--web-line); }
+        & > fieldset { gap: 12px 18px; }
+      }
+    }
+  }
+
+  /* Only the website's inbox list. Never override viewport or composer offsets. */
+  & .inbox-shell > aside > header:not([data-native-inbox-header]) {
+    padding-block: 10px;
+    & > nav {
+      margin: 4px 0 10px;
+      gap: 0;
+      & > a {
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--web-line);
+        border-radius: 0;
+        padding-inline: 5px;
+        gap: 6px;
+        & > svg { flex-shrink: 0; }
+        & > span { min-width: 0; overflow-wrap: anywhere; }
+        &[aria-current="page"] { color: var(--frame-lime); border-bottom: 2px solid currentColor; }
+      }
+    }
+    & > label:has(input[type="search"]) {
+      background: var(--color-bg-secondary);
+      &:focus-within { border-color: var(--frame-lime); }
+    }
+  }
+  & .inbox-shell > aside:has(> header:not([data-native-inbox-header])) > div > button[aria-pressed="true"] {
+    background: var(--color-bg-elevated);
+    box-shadow: inset 3px 0 var(--frame-lime);
+    &:dir(rtl) { box-shadow: inset -3px 0 var(--frame-lime); }
+  }
+}

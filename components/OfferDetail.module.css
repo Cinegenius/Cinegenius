@@ -1,0 +1,188 @@
+/* The detail views share the website typography and media controls. The
+   native shell and the location mosaic use their own presentation. */
+:global(html:not([data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"])) :global(.site-main:not([data-native-app-surface])) :is(.catalog[data-frame-item], .market[data-frame-item], .fundus) {
+  --rule: var(--color-border);
+  --space: clamp(14px, 1.6vw, 24px);
+  overflow-wrap: anywhere;
+
+  & :is([data-profile-links] a, [data-empty-gallery], [data-gallery-counter]) { border-radius: 3px; }
+  & :is([data-catalog-title] h1, [data-fundus-info] h3) {
+    font: 400 clamp(1.55rem, 2.35vw, 2.25rem)/1.17 var(--font-impact);
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+    text-wrap: pretty;
+  }
+  & :is([data-catalog-title] h1, [data-fundus-info] h3, [data-offer-heading] h1)::after {
+    display: inline-block;
+    width: .14em;
+    aspect-ratio: 1;
+    margin-inline-start: .07em;
+    content: "";
+    background: var(--frame-lime);
+  }
+
+  /* Leave the entire image visible. The count and enlarged view action
+     sit in their own row and can wrap in longer languages. */
+  & [data-item-gallery] > div:first-child > [data-gallery-stage] {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / auto 1fr;
+    align-items: center;
+    aspect-ratio: auto;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+  }
+  & [data-gallery-stage] > :is(button:first-child, [role="img"]) {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1 / 2 / -1;
+    min-height: 0;
+    height: 100%;
+    width: 100%;
+  }
+  & [data-gallery-stage] > :is([data-gallery-counter], [data-gallery-open]) {
+    position: static;
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+  }
+  & [data-gallery-counter] { font-variant-numeric: tabular-nums; }
+  & [data-gallery-open] { justify-self: end; min-width: 0; }
+  & [data-gallery-open] svg { flex-shrink: 0; color: var(--frame-lime); }
+  & [data-item-gallery] > div:first-child { height: clamp(15rem, 50vw, 22rem); }
+  & [data-item-gallery] :is([data-gallery-previews], [aria-pressed]) img {
+    object-fit: contain;
+    scale: 1;
+  }
+  /* A pair belongs in one column. The default two-by-two preview grid
+     otherwise leaves half the rail empty when there are three photos. */
+  & [data-gallery-previews]:has(> button:nth-child(2):last-child) { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) {
+    & [data-item-gallery] > div:first-child:has(> [data-gallery-previews] > button:nth-child(2):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) repeat(2, minmax(0, .65fr));
+    }
+  }
+  & [data-gallery-previews] button:hover { outline: 1px solid var(--frame-lime); outline-offset: -1px; }
+  & [data-item-gallery] button:focus-visible { outline: 2px solid var(--frame-lime); outline-offset: -3px; }
+
+  /* Company catalog. Keep title, price and contact aligned alongside the
+     gallery on wide screens, with a single reading column on a phone. */
+  &.catalog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space);
+    max-width: 78rem;
+    align-items: start;
+    padding-top: calc(4rem + 6px);
+  }
+  &.catalog :is([data-catalog-return], [data-catalog-layout], [data-catalog-description],
+      [data-catalog-title], [data-catalog-info], [data-item-gallery], [data-empty-gallery]) { margin: 0; }
+  & [data-catalog-return] {
+    gap: 9px;
+    justify-self: start;
+    font-size: .8125rem;
+    color: var(--color-text-secondary);
+  }
+  & :is([data-catalog-return], [data-catalog-supplier]):hover { color: var(--frame-lime); }
+  & :is([data-catalog-return], [data-catalog-supplier]) span[aria-hidden] { display: none; }
+  & :is([data-catalog-return], [data-catalog-terms]) svg { display: inline-block; }
+  & [data-catalog-layout], & [data-catalog-info] { display: contents; }
+  & [data-catalog-title] { grid-area: 2 / 1; min-width: 0; }
+  & [data-catalog-title] > * { margin: 0; }
+  & [data-catalog-title] p:first-child {
+    font: 500 .75rem/1.45 var(--font-mono-face);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 6px;
+  }
+  & [data-catalog-title] p:last-child { margin-top: 6px; }
+  & [data-catalog-terms] { min-width: 0; }
+  & [data-catalog-terms] > * { margin: 0; }
+  & [data-catalog-terms] [data-offer-price] {
+    font: 650 clamp(1.25rem, 1.65vw, 1.5rem)/1.3 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.025em;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  & [data-catalog-terms] [data-catalog-quantity] { margin-top: 12px; }
+  & [data-catalog-quantity] strong { color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+  & [data-catalog-terms] [data-offer-hint] { margin-top: 6px; font-size: .8125rem; line-height: 1.5; }
+  & [data-catalog-terms] [data-catalog-status] { margin-top: 10px; font-size: .8125rem; }
+  & [data-available="true"] { color: var(--frame-lime); }
+  & [data-catalog-terms] [data-catalog-supplier] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 12px 0;
+    margin-block: 14px;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 0;
+    font-size: .9375rem;
+  }
+  & [data-catalog-supplier] span { grid-column: 1; }
+  & [data-catalog-supplier] svg { grid-area: 1 / 2 / 3; color: var(--frame-lime); }
+  & [data-catalog-inquire] { gap: 8px; border-radius: 3px; font-size: .9375rem; }
+  & [data-catalog-inquire]:hover { background: var(--color-gold-light); }
+  & [data-catalog-terms] :is([data-catalog-delivery], [data-profile-links]) { margin-top: 14px; }
+  & [data-catalog-delivery] { column-gap: 14px; }
+  & [data-catalog-delivery] span { display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; font-size: .8125rem; }
+  & [data-catalog-delivery] svg { color: var(--frame-lime); }
+  & [data-catalog-description] {
+    min-width: 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    padding: var(--space) 0 0;
+    border-radius: 0;
+    background: none;
+  }
+  & [data-catalog-description] h2 { display: block; font-size: 1.0625rem; font-weight: 650; margin-bottom: 8px; }
+  & [data-catalog-description] p { font-size: .9375rem; line-height: 1.6; max-width: 75ch; }
+
+  @media (min-width: 900px) {
+    &.catalog {
+      grid-template-columns: minmax(0, 1.45fr) minmax(21rem, 1fr);
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas: "back back" "media info" "description info";
+    }
+    & [data-catalog-return] { grid-area: back; }
+    &.catalog :is([data-empty-gallery], [data-item-gallery]) { grid-area: media; }
+    &.catalog [data-item-gallery] > div:first-child { height: clamp(23rem, 36vw, 30rem); }
+    & [data-catalog-description] { grid-area: description; }
+    & [data-catalog-info] {
+      display: block;
+      grid-area: info;
+      background: none;
+      border: 0;
+      border-inline-start: 1px solid var(--rule);
+      border-radius: 0;
+      padding: 0;
+      padding-inline-start: var(--space);
+    }
+    & [data-catalog-terms] { padding-top: 14px; }
+  }
+
+  /* Personal collections and marketplace listings retain their own facts
+     and controls, including the costume-specific portrait format. */
+  &.fundus { gap: var(--space); }
+  &.fundus > div:first-child :is(button, button > span, div:only-child) { border-radius: 3px; }
+  & [data-fundus-info] > span { display: block; font-size: .9375rem; font-weight: 600; }
+  & [data-fundus-info] dl { border-block: 1px solid var(--rule); }
+  & [data-fundus-info] dd { font-weight: 550; }
+  & [data-fundus-info] > p:first-child svg { color: var(--frame-lime); }
+  & [data-offer-tags] { gap: 8px 0; }
+  & [data-offer-tags] > span {
+    background: none;
+    color: var(--color-text-secondary);
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    font-size: .8125rem;
+    line-height: 1.4;
+  }
+  & [data-offer-tags] > span + span { border-inline-start: 1px solid var(--color-border-light); margin-inline-start: 10px; padding-inline-start: 10px; }
+  & [data-offer-tags] > span:first-child { color: var(--frame-lime); }
+  &.market [data-item-columns] :is(:global(.rounded-xl), :global(.rounded-lg)) { border-radius: 3px; }
+  &.market :is([data-marketplace-summary], [data-production-summary]) { padding: var(--space); }
+}

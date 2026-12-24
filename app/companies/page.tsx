@@ -26,10 +26,12 @@ export default async function CompaniesPage() {
   const t = await getTranslations("companies");
   const companies = await getDirectoryCompanies(locale);
 
+  const nav = await getTranslations("nav");
   return (
-    <DirectoryPage area="companies">
+    <DirectoryPage area="companies" publicIndex>
       <PageHeader
         withBackdrop={false}
+        directoryTitle={nav("companies")}
         badge={t("badge")}
         title={t("title")}
         titleHighlight={t("titleHighlight")}

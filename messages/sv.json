@@ -118,6 +118,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "Mina appar",
+    "schoolsShort": "Skolor",
     "schools": "Skolor och akademier",
     "mySchool": "Hantera skolprofil",
     "forShoot": "För din produktion",
@@ -364,6 +365,12 @@
     "badgeHero": "Film · Foto · Innehåll · Reklam",
     "heroTitle1": "Hitta inspelningsplatser, filmteam och",
     "heroTitle2": "utrustning.",
+    "shootTitle": "För din inspelning",
+    "shootSearch": "Yrke, företag eller utrustning",
+    "framesIntro": "Upptäck verk från communityn och människorna bakom dem.",
+    "framesMore": "Fler verk",
+    "framesProfile": "Visa profil",
+    "framesPlay": "Spela upp video",
     "homepageDescription": "Hitta inspelningsplatser, filmteam, talanger och utrustning för film, foto och innehåll.",
     "heroSearchAction": "Sök till mitt projekt",
     "heroPresentAction": "Kom igång gratis",
@@ -15804,6 +15811,12 @@
     "allCountries": "Alla länder",
     "empty": "Det finns ännu inga godkända skolor för detta urval.",
     "all": "Visa alla",
+    "groups": {
+      "university": "Universitet och högskolor",
+      "academy": "Akademier",
+      "vocational": "Yrkesskolor",
+      "training": "Fortbildningsanordnare"
+    },
     "kinds": {
       "university": "Högskola / universitet",
       "academy": "Akademi / specialiserad skola",
@@ -16838,6 +16851,12 @@
     "collapse": "Stäng förstorad vy",
     "entries": "{count} poster",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "Faciliteter",
+    "lighting": "Ljus och teknik",
+    "delivery": "Leveranser och avlastning",
+    "terms": "Inspelningstider och villkor"
   },
   "LocationPhotos": {
     "choiceHelp": "Du väljer för varje inspelningsplats, även hus och lägenheter: huvudbilden är offentlig. Andra bilder kan vara offentliga eller kräva godkännande. Skyddade bilder visas som suddiga förhandsvisningar.",

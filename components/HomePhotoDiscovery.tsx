@@ -282,7 +282,7 @@ export function HomePhotoDiscovery({ ratedPhotos, newPhotos }: { ratedPhotos: Di
   }
   function move(direction: number) { rows.forEach(row => row.move(direction)); }
   function stopHints() { rows.forEach(row => row.stopHint.current()); }
-  const title = uiText(isRatedSelection ? "Ui.text_8164423ceb0d22" : "Ui.text_00d91ff46043ce");
+  const title = uiText(isRatedSelection ? "Ui.text_8164423ceb0d22" : "MediaGallery.gallery");
   return <section className="home-section-divider home-section-divider--wide home-section-divider--border border-y border-transparent bg-bg-primary py-6 sm:py-8">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">

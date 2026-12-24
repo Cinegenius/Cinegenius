@@ -1,0 +1,135 @@
+/* Public listing and production details. The app and its controls stay separate. */
+html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance="app"], [data-cg-native-work-team-container="v1"], [data-cg-native-work-browser-container="v1"]) .site-main:not([data-native-app-surface]) [data-frame-item]:not([data-frame-item="location"]) {
+  --item-gap: clamp(16px, 1.8vw, 26px);
+  --item-width: 72rem;
+  --font-display: var(--font-sans);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+
+  & [data-item-shell] {
+    max-width: var(--item-width);
+    min-width: 0;
+  }
+  & [data-item-shell] { padding-top: .5rem; }
+  & [data-item-shell] > [data-context-back], & [data-item-return] > a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-bottom: .5rem;
+    font-size: .8125rem;
+  }
+  & [data-item-return] {
+    margin-bottom: 0;
+    min-width: 0;
+    & > a { margin: 0; flex-shrink: 0; max-width: 65%; }
+    & > :last-child { min-width: 0; }
+  }
+  @media (max-width: 480px) {
+    /* The full vehicle name is directly below the breadcrumb. */
+    &[data-frame-item="vehicle"] [data-item-return] > span:nth-last-child(-n+2) { display: none; }
+  }
+  & [data-offer-heading] > span.rounded-full,
+  & [data-project-kind] {
+    border-radius: 2px;
+    padding: 3px 8px;
+    font-size: 12px;
+    background: var(--color-bg-secondary);
+    border-color: var(--color-border-light);
+    color: var(--color-text-secondary);
+  }
+  & h1 {
+    font: 400 clamp(24px, 6.8vw, 28px)/1.13 var(--font-impact), sans-serif;
+    letter-spacing: -.012em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  & h2.font-display { font: 650 1.0625rem/1.3 var(--font-sans); }
+  & [data-item-columns] { gap: var(--item-gap); }
+  & [data-item-columns] > * { min-width: 0; }
+  & [data-item-columns] > :first-child > .mb-8 { margin-bottom: 1.25rem; }
+  & [data-offer-heading] { margin-bottom: .875rem; }
+  & [data-offer-heading] > div { margin-bottom: 0; }
+  & [data-offer-heading] > div > :last-child { margin-bottom: 0; }
+  & [data-offer-actions] a { min-height: 44px; }
+  & [data-item-rating] { flex-wrap: wrap; gap: .5rem; padding-block: .5rem; margin-bottom: 1rem; }
+  & [data-item-rating] button:enabled { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+  & [data-item-facts] { gap: .5rem; }
+  & [data-item-facts] > div {
+    min-width: 0;
+    padding: .75rem .5rem;
+    border-radius: 4px;
+  }
+  & [data-item-facts] .uppercase { letter-spacing: .06em; }
+  & [data-item-sidebar] > .sticky > :first-child, & #job-application > .browse-card {
+    padding: 1rem;
+    border-radius: 5px;
+  }
+  & [data-item-sidebar] .text-3xl { font-size: 1.4rem; line-height: 1.25; }
+  & [data-item-sidebar] > .sticky { top: calc(var(--site-header-height) + 1rem); }
+
+  /* Keep the complete active photo in view. Only previews are cropped. */
+  & :is([data-item-gallery], [data-empty-gallery]) { min-width: 0; margin-bottom: 1rem; }
+  & [data-item-gallery] > div:first-child { gap: .375rem; border-radius: 4px; }
+  & [data-item-gallery] > div:first-child > div:first-child { aspect-ratio: 3 / 2; }
+  & [data-item-gallery] img, & [data-project-photos] img { object-fit: cover; }
+  & [data-item-gallery] > div:first-child > div:first-child img { object-fit: contain; }
+  & [data-item-gallery] button { border-radius: 3px; }
+  & [data-item-gallery] button[aria-pressed] { height: 3.25rem; width: 4rem; }
+  & [data-item-gallery] button[aria-pressed] + button:not([aria-pressed]) { height: 3.25rem; }
+
+  /* Job details have no photo slot. Leave room for the fixed site header. */
+  &[data-frame-item="job"] { padding-top: 4rem; }
+  & [data-job-heading] { flex-wrap: wrap; }
+  & [data-job-heading] > :first-child { flex: 1 1 15rem; }
+  & [data-job-heading] + div { margin-top: .875rem; gap: .5rem 1rem; }
+  & [data-job-pay] { margin-block: 1rem; padding-block: .75rem; }
+  & [data-item-columns] > article > h2 + p { max-width: 74ch; line-height: 1.65; }
+  & #job-application { scroll-margin-top: calc(var(--site-header-height) + 1rem); }
+
+  & [data-project-heading] { gap: 1rem; margin-bottom: 1.25rem; }
+  & [data-project-heading] h1 { margin-bottom: .625rem; }
+  & [data-project-poster] > img {
+    width: 4.75rem;
+    height: auto;
+    max-height: 7.5rem;
+    object-fit: contain;
+    border-radius: 3px;
+  }
+  & [data-project-tabs] { margin-bottom: 1rem; }
+  & [data-project-tabs] button { min-height: 44px; padding: .625rem .8rem; gap: .375rem; }
+  & [data-project-photos] { gap: .625rem; }
+  & [data-project-photos] > div { border-radius: 4px; }
+
+  @media (min-width: 640px) {
+    & h1 { font-size: clamp(30px, 2.5vw, 38px); }
+    & [data-item-shell] { padding-top: .875rem; }
+    & [data-item-gallery] > div:first-child { height: clamp(15rem, 29vw, 20rem); }
+    & [data-item-gallery] > div:first-child > div:first-child { aspect-ratio: auto; }
+    & [data-project-heading] { gap: var(--item-gap); }
+    & [data-project-poster] { width: 8.5rem; }
+    & [data-project-poster] > img { width: 100%; max-height: 13rem; }
+  }
+
+  /* Align the booking panel with the gallery instead of a separate full-width
+     strip. Both content wrappers are plain divs. The mobile reading order,
+     private-photo access panel and all gallery controls stay in the DOM. */
+  @media (min-width: 1024px) {
+    &[data-frame-item="prop"] > [data-item-shell] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 360px);
+      column-gap: var(--item-gap);
+      align-content: start;
+    }
+    &[data-frame-item="prop"] > [data-item-shell] {
+      grid-template-areas: "back back" "heading heading" "media side" "info side";
+      grid-template-rows: auto auto auto 1fr;
+    }
+    &[data-frame-item="prop"] [data-item-columns] { display: contents; }
+    & [data-item-return], &[data-frame-item="prop"] [data-context-back] { grid-area: back; justify-self: start; }
+    &[data-frame-item="prop"] :is([data-item-gallery], [data-empty-gallery]) { grid-area: media; }
+    &[data-frame-item="prop"] [data-offer-heading] { grid-area: heading; }
+    &[data-frame-item="prop"] [data-item-columns] > :first-child { grid-area: info; }
+    &[data-frame-item="prop"] [data-item-sidebar] { grid-area: side; width: auto; }
+  }
+}

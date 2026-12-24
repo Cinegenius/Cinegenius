@@ -140,6 +140,7 @@
     "homies": "Homies",
     "apps": "Apps & Tools",
     "myApps": "我的应用",
+    "schoolsShort": "学校",
     "schools": "学校与学院",
     "mySchool": "管理学校主页",
     "forShoot": "制作资源",
@@ -386,6 +387,12 @@
     "badgeHero": "电影 · 摄影 · 内容 · 广告",
     "heroTitle1": "寻找场地、团队及",
     "heroTitle2": "设备。",
+    "shootTitle": "拍摄所需",
+    "shootSearch": "职业、公司或设备",
+    "framesIntro": "探索社区作品，认识幕后的创作者。",
+    "framesMore": "更多作品",
+    "framesProfile": "查看个人资料",
+    "framesPlay": "播放视频",
     "homepageDescription": "为电影、摄影和内容寻找场地、团队、人才和设备。",
     "heroSearchAction": "为我的项目寻找",
     "heroPresentAction": "免费开始",
@@ -15804,6 +15811,12 @@
     "allCountries": "所有国家和地区",
     "empty": "此筛选条件下暂无已审核的学校。",
     "all": "查看全部",
+    "groups": {
+      "university": "高等院校",
+      "academy": "学院",
+      "vocational": "职业学校",
+      "training": "继续教育机构"
+    },
     "kinds": {
       "university": "高等院校",
       "academy": "学院／专业学校",
@@ -16838,6 +16851,12 @@
     "collapse": "关闭放大视图",
     "entries": "{count} 个条目",
     "pointCount": "{area}: {count}"
+  },
+  "LocationProfile": {
+    "infrastructure": "场地设施",
+    "lighting": "灯光与技术设备",
+    "delivery": "器材运送与装卸",
+    "terms": "拍摄时间与条件"
   },
   "LocationPhotos": {
     "choiceHelp": "每个场地都由你自行决定，包括住宅和公寓：主图公开，其他照片可公开或仅在批准后查看。受保护照片以模糊预览显示。",

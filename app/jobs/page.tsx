@@ -37,5 +37,5 @@ export default async function JobsPage() {
     if (!data || data.length < 250) break;
   }
 
-  return <DirectoryPage area="jobs"><JobsContent serverJobs={serverJobs} /></DirectoryPage>;
+  return <DirectoryPage area="jobs" publicIndex><JobsContent serverJobs={serverJobs} /></DirectoryPage>;
 }

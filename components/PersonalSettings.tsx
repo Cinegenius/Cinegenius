@@ -53,7 +53,7 @@ export default function PersonalSettings({ accountId, verification, dangerZone }
     </section>
   );
 
-  return <div className="min-w-0 max-w-2xl space-y-5">
+  return <div data-web-account="settings" className="min-w-0 max-w-2xl space-y-5">
     <div className="overflow-hidden rounded-2xl border border-border bg-bg-secondary">
       {group("security", t("nav.securityAndSignIn"), ShieldCheck, <div className="space-y-4">
         <div><p className="text-xs text-text-muted">{t("profile.fieldEmail")}</p><p className="mt-1 break-words text-sm text-text-primary [overflow-wrap:anywhere]">{user?.primaryEmailAddress?.emailAddress ?? "—"}</p></div>
