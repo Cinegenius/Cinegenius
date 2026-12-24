@@ -1,7 +1,7 @@
 "use client";
 
 import NewsObservation from "@/components/organizations/NewsObservation";
-import { ContentTranslationActions, TranslatedText, type ContentTranslationObservation } from "@/components/ContentTranslation";
+import { TranslatedText } from "@/components/ContentTranslation";
 
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
@@ -20,7 +20,6 @@ import { hasCoordinates } from "@/lib/location-map";
 import styles from "./NativeNews.module.css";
 import NativeNewsSections from "./NativeNewsSections";
 import type { PublicOrganization } from "@/lib/organization-discovery";
-import type { ContentTranslation } from "@/lib/content-translation";
 
 export type NativeNewsEntry = {
   id: string; href: string; title: string; summary: string | null; image: string | null;
@@ -61,7 +60,7 @@ export default function NativeNews(props: Props) {
 
 function NativeNewsView(props: Props & {filterKey: string}) {
   const [view, setView] = useViewState<DirectoryView>("news.view", "grid");
-  // Only the view survives a filter push. Map selection and translation status belong to its result page.
+  // Only the view survives a filter push. Map selection belongs to its result page.
   return <NativeNewsPresentation key={props.filterKey} {...props} view={view} setView={setView} />;
 }
 
@@ -73,39 +72,28 @@ function NativeNewsPresentation({ controls, entries, page, previousHref, nextHre
   const t = useTranslations("Organizations"), news = useTranslations("NativeNews");
   const mapText = useTranslations("directoryMap");
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [unavailableTranslations, setUnavailableTranslations] = useState<Set<object>>(() => new Set());
-  const reportTranslation = useCallback((reference: ContentTranslationObservation, status: ContentTranslation["status"] | undefined) => {
-    const key = reference.instance, unavailable = status === "unavailable";
-    setUnavailableTranslations(current => {
-      if (current.has(key) === unavailable) return current;
-      const next = new Set(current); if (unavailable) next.add(key); else next.delete(key); return next;
-    });
-  }, []);
   // Keep the whole loaded page beneath the map, including all unlocated entries.
   const retainPage = useCallback(() => {}, []);
   const clusterLabel = useCallback((count: number) => mapText("cluster", { count }), [mapText]);
   const locations = useMemo(() => entries.map(entry => ({
     id: entry.id, title: entry.title, city: entry.city, image: entry.image || "", type: "", price: 0,
-    lat: entry.lat, lng: entry.lng, titleContent: <TranslatedText kind="news" id={entry.id} field="title" onStatusChange={reportTranslation}>{entry.title}</TranslatedText>,
-  })), [entries, reportTranslation]);
+    lat: entry.lat, lng: entry.lng, titleContent: <TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText>,
+  })), [entries]);
   const mapped = locations.filter(hasCoordinates).length;
   const row = (entry: NativeNewsEntry, preview = false) => <Link href={entry.href} className={`${styles.card} ${preview ? styles.preview : ""}`} data-news-id={entry.id} data-news-observation data-has-image={entry.image ? "true" : "false"}>
     {entry.image && <div className={styles.image}><MediaImage src={entry.image} alt="" width={640} height={360} className={styles.photo} /></div>}
     <NewsObservation id={entry.id} /><div className={styles.copy}>
       <p className={styles.type}>{[entry.typeLabel, entry.topicLabel].filter(Boolean).join(" · ")}</p>
-    <h2><TranslatedText kind="news" id={entry.id} field="title" onStatusChange={reportTranslation}>{entry.title}</TranslatedText></h2>
+    <h2><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></h2>
       <p className={styles.organization}>{[entry.organization, entry.city].filter(Boolean).join(" · ")}</p>
       {entry.dateLabel && <p className={styles.date}><time dateTime={entry.startsAt ?? undefined}>{entry.dateLabel}</time></p>}
       {entry.ended && <p className={styles.ended}>{t("status.ended")}</p>}
-      {entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary" onStatusChange={reportTranslation}>{entry.summary}</TranslatedText></p>}
+      {entry.summary && <p className={styles.summary}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
     </div>
     <ChevronRight size={17} aria-hidden="true" className={styles.chevron} />
   </Link>;
   const context = <div className={styles.context} data-native-news-context>
         <div className={styles.organizationSlot}>{organizationRail ?? <NativeNewsOrganizationRail organizations={organizations} href={organizationsHref} />}</div>
-        <div className={styles.tools}>
-          <ContentTranslationActions unavailable={unavailableTranslations.size > 0} className={styles.translationTools} />
-        </div>
       </div>;
   const browseControls = <NewsBrowseControls key={filterKey} {...controls} nativeJournal={journal} nativeViewControls={native ? <DirectoryViewControls value={view} onChange={setView} /> : undefined} />;
   const hasActiveFilters = Boolean(controls.filters.q.trim() || controls.filters.type ||
@@ -114,7 +102,7 @@ function NativeNewsPresentation({ controls, entries, page, previousHref, nextHre
   return <>
     {!native && websiteHeader}
     {journal && <div className={styles.journalHeading} data-news-journal-heading={view}>{journalHeader}</div>}
-    {!native && <div className={styles.websiteNotice} data-native-news-website-notice>{notice}</div>}
+    {!native && notice && <div className={styles.websiteNotice} data-native-news-website-notice>{notice}</div>}
     <div className={`${styles.browseHeader} ${journal ? styles.filmjournalHeader : ""}`}>
       {!journal && <NativeNewsSections section="entries" country={controls.region.country} />}
       {simple && !journal ? <details className={styles.filterDisclosure}>

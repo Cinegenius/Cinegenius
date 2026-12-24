@@ -1,3 +1,5 @@
+import { selectedNewsLocale } from '@/lib/news-language-server';
+import { newsEditionColumns, publicNewsCopy } from '@/lib/public-news-editions';
 import 'server-only';
 import { db } from '@/lib/db';
 import { getCompanyAccess } from '@/lib/company-access';
@@ -30,8 +32,9 @@ export async function companyNewsWorkspace(companyId: string, userId: string) {
 export async function publicCompanyNews(companyId: string) {
   if (!uuid(companyId)) return [];
   const now = Date.now();
+  const locale = await selectedNewsLocale();
   const { data, error } = await db.from('organization_entries')
-    .select('id,slug,title,summary,created_at,entry_type,moderation_status,ends_at,image_url,image_gallery,organization:organizations!inner(id,name,slug,moderation_status,links:organization_company_links!inner(company_id,status,company:companies!inner(id,published)))')
+    .select('id,slug,title,summary,created_at,entry_type,moderation_status,ends_at,image_url,image_gallery' + newsEditionColumns(locale, 'card') + ',organization:organizations!inner(id,name,slug,moderation_status,links:organization_company_links!inner(company_id,status,company:companies!inner(id,published)))')
     .eq('entry_type', 'news').eq('moderation_status', 'approved')
     .eq('organization.moderation_status', 'approved')
     .eq('organization.links.company_id', companyId).eq('organization.links.status', 'accepted')
@@ -39,7 +42,7 @@ export async function publicCompanyNews(companyId: string) {
     .or(`ends_at.is.null,ends_at.gte.${new Date(now).toISOString()}`)
     .order('created_at', { ascending: false }).order('id', { ascending: false }).limit(6);
   if (error || !data) throw new Error('company_news_unavailable');
-  return publicCompanyNewsRows(data as unknown as PublicCompanyNewsRow[], companyId, now).map(({ image_url, image_gallery, ...entry }) => ({
+  return publicCompanyNewsRows((data as unknown as PublicCompanyNewsRow[]).map(row => publicNewsCopy(row, locale)), companyId, now).map(({ image_url, image_gallery, ...entry }) => ({
     ...entry, image: newsPreviewImage(image_url, image_gallery),
   }));
 }

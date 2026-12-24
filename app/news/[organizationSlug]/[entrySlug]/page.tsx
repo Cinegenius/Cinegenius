@@ -28,7 +28,7 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
   const { organizationSlug, entrySlug } = await params;
   const result = await approvedEntryBySlugs(organizationSlug, entrySlug);
   if (!result) notFound();
-  const { entry, organization } = result;
+  const { entry, organization, entryLocale } = result;
   const video = ownedNewsVideo(organization.id, entry.id);
   if (organization.slug !== organizationSlug || entry.slug !== entrySlug) permanentRedirect(`/news/${encodeURIComponent(organization.slug)}/${encodeURIComponent(entry.slug)}`);
   const [t, companyText, company, discovery, editorial, nav, ui] = await Promise.all([getTranslations("Organizations"), getTranslations("CompanyNews"), publicCompanyForPublisher(organization.id).catch(() => null), getTranslations("OrganizationDiscovery"), getTranslations("HomeNews"), getTranslations("nav"), getTranslations("Ui")]);
@@ -49,8 +49,8 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
           <p className={styles.rubric}>{entry.topic ? t(`topic.${entry.topic}`) : t(`entryType.${entry.entry_type}`)}</p>
           <NewsBookmarks scope={scope} article={{href: `/news/${organization.slug}/${entry.slug}`, title: entry.title}} />
         </div>
-        <h1><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></h1>
-        {entry.summary && <p className={styles.standfirst}><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
+        <h1 lang={entryLocale} dir="auto"><TranslatedText kind="news" id={entry.id} field="title">{entry.title}</TranslatedText></h1>
+        {entry.summary && <p className={styles.standfirst} lang={entryLocale} dir="auto"><TranslatedText kind="news" id={entry.id} field="summary">{entry.summary}</TranslatedText></p>}
         <div className={styles.byline}><Link href={`/organizations/${organization.slug}`}>{organization.name}</Link>{entry.created_at && <time dateTime={entry.created_at}>{new Intl.DateTimeFormat(locale, {dateStyle:"medium", timeZone:"Europe/Berlin"}).format(new Date(entry.created_at))}</time>}</div>
       </header>
       {entry.publication_authority === "editorial" && <p className="mb-5 text-xs text-text-muted">{t("editorialNote")}</p>}
@@ -68,7 +68,7 @@ export default async function EntryPage({ params }: { params: Promise<{ organiza
         {(entry.starts_at || entry.ends_at) && <p className="text-xs text-text-muted">{t("timeZoneNotice")}</p>}
         {entry.venue && <p className="break-words">{t("venue")}: {entry.venue}</p>}
       </div>}
-      {entry.description && <div className={`whitespace-pre-wrap break-words text-base leading-8 text-text-secondary ${styles.body}`}><TranslatedText kind="news" id={entry.id} field="description">{entry.description}</TranslatedText></div>}
+      {entry.description && <div lang={entryLocale} dir="auto" className={`whitespace-pre-wrap break-words text-base leading-8 text-text-secondary ${styles.body}`}><TranslatedText kind="news" id={entry.id} field="description">{entry.description}</TranslatedText></div>}
       <div className={`mt-10 flex flex-wrap gap-3 ${styles.actions}`}>
         {entry.registration_url && !ended && <a href={entry.registration_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-bg-primary">{t("registerExternal")}</a>}
         {video ? video.destinations.map(destination => <Link key={destination.href} href={destination.href} className="inline-flex min-h-11 items-center rounded-xl border border-border px-5 py-3 text-sm text-text-secondary">{nav(destination.label)}</Link>)

@@ -26,14 +26,18 @@ async function boundedProviderJson(response: Response) {
   } finally { await reader.cancel().catch(() => {}); }
 }
 
-export async function generateTranslation(source: TranslationSource, locale: AppLocale, signal: AbortSignal) {
+// Legacy cache/validation helpers have no ambient network or credential access.
+// No application route supplies a provider.
+type TranslationProvider = {request: typeof fetch; apiKey: string};
+
+export async function generateTranslation(source: TranslationSource, locale: AppLocale, signal: AbortSignal, provider: TranslationProvider) {
   const {fields} = source;
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  const apiKey = provider?.apiKey.trim();
   if (!apiKey) throw new Error("unavailable");
   const protectedInput = protectTranslationFields(fields, randomUUID().replaceAll("-", ""), source.names, source.policy === "news-v2" ? locale : undefined);
   const keys = Object.keys(fields);
   const target = LANGUAGE_OPTIONS.find(option => option.code === locale)!.label;
-  const response = await fetch("https://api.openai.com/v1/responses", {
+  const response = await provider.request("https://api.openai.com/v1/responses", {
     method: "POST", cache: "no-store",
     signal: AbortSignal.any([signal, AbortSignal.timeout(25000)]),
     headers: {Authorization: "Bearer " + apiKey, "Content-Type": "application/json"},
@@ -70,14 +74,14 @@ export async function generateTranslation(source: TranslationSource, locale: App
 }
 
 /** Reusable text is separate from current visibility. Neither rights nor source snapshots are cached. */
-export async function translateContent(ref: ContentReference, locale: AppLocale, viewerId: string | null, principal: string, signal: AbortSignal): Promise<ContentTranslation | null> {
+export async function translateContent(ref: ContentReference, locale: AppLocale, viewerId: string | null, principal: string, signal: AbortSignal, provider?: TranslationProvider): Promise<ContentTranslation | null> {
+  if (!provider) return null;
   const source = await translationSource(ref, viewerId, signal);
   if (!source) return null;
   const fingerprint = translationFingerprint(source);
   const base = {...ref, locale, fingerprint};
   const fallback = (status: "original" | "pending" | "unavailable"): ContentTranslation => ({...base, fields: {}, originals: {}, status});
   if (!Object.keys(source.fields).length) return fallback("original");
-  if (process.env.CONTENT_TRANSLATION_ENABLED !== "true") return fallback("unavailable");
   const params = {p_kind: ref.kind, p_source_id: ref.id, p_source_hash: fingerprint, p_locale: locale};
   const read = () => db.rpc("read_content_translation", params).abortSignal(signal);
   const currentResult = async (translated: TranslationFields): Promise<ContentTranslation | null> => {
@@ -89,7 +93,7 @@ export async function translateContent(ref: ContentReference, locale: AppLocale,
   const cached = await read();
   if (cached.error) return fallback("unavailable");
   if (cached.data?.state === "ready" && validateTranslationFields(cached.data.fields, source.fields)) return currentResult(cached.data.fields);
-  if (!process.env.OPENAI_API_KEY?.trim()) return fallback("unavailable");
+  if (!provider.apiKey.trim()) return fallback("unavailable");
   signal.throwIfAborted();
   const claim = await db.rpc("claim_content_translation", {...params,
     p_characters: Object.values(source.fields).join("").length, p_principal: principal}).abortSignal(signal);
@@ -102,7 +106,7 @@ export async function translateContent(ref: ContentReference, locale: AppLocale,
   const lease = claim.data.lease;
   const finish = (fields: TranslationFields | null) => db.rpc("finish_content_translation", {...params, p_lease: lease, p_fields: fields});
   try {
-    const translated = await generateTranslation(source, locale, signal);
+    const translated = await generateTranslation(source, locale, signal, provider);
     const current = await translationSource(ref, viewerId, signal);
     if (!current || translationFingerprint(current) !== fingerprint) {
       await finish(null).abortSignal(AbortSignal.timeout(3000));

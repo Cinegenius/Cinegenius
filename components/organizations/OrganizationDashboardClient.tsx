@@ -20,6 +20,8 @@ import OrganizationEntryBrowser from "./OrganizationEntryBrowser";
 import { useTranslations } from "next-intl";
 import { CalendarDays, ExternalLink, ImagePlus, Loader2, Newspaper, Plus, Save, Trash2 } from "lucide-react";
 import NewsGalleryEditor from "./NewsGalleryEditor";
+import NewsEditionEditor from "./NewsEditionEditor";
+import type { NewsEditions } from "@/lib/news-editions";
 import type { NewsGalleryImage } from "@/lib/news-gallery";
 import MediaImage from "@/components/MediaImage";
 import ResponsiblePersonFields from "@/components/ResponsiblePersonFields";
@@ -35,7 +37,7 @@ type Organization = {
   school_details?: SchoolDetails | null; responsible_person: ResponsiblePerson; logo_url: string | null;
 };
 type Entry = {
-  id: string; updated_at: string; organization_id: string; slug: string; entry_type: string; title: string; summary: string; description: string;
+  id: string; updated_at: string; organization_id: string; slug: string; entry_type: string; language_editions?: NewsEditions | null; title: string; summary: string; description: string;
   topic: string; format: string; city: string; venue: string; starts_at: string | null; ends_at: string | null;
   registration_url: string | null; external_url: string | null; image_url: string | null; image_gallery?: NewsGalleryImage[]; moderation_status: string; moderation_reason: string;
 };
@@ -45,10 +47,10 @@ export type PublishingContext = { kind: 'company' | 'admin'; organizationId: str
 export type OrganizationSetupContext = {companyId: string; name: string; backHref: string; backLabel: string; description: string};
 type DashboardProps = {organizationSetup?: OrganizationSetupContext;  schoolsOnly?: boolean; accountId: string; initialWorkspace: Workspace; responsiblePerson: ResponsiblePerson; publishingContext?: PublishingContext };
 type OrganizationForm = { schoolDetails?: SchoolDetails | null; selected_place_city_id?: string; id: string; expectedUpdatedAt: string; name: string; description: string; topics: string[]; city: string; region: string; profileLinks?: ProfileLink[]; websiteUrl: string; publicContactEmail: string; logoUrl: string; responsiblePerson: ResponsiblePerson };
-type EntryForm = { selected_place_city_id?: string; id: string; expectedUpdatedAt: string; organizationId: string; entryType: string; title: string; summary: string; description: string; topic: string; format: string; city: string; venue: string; startsAt: string; endsAt: string; registrationUrl: string; externalUrl: string; imageUrl: string; imageGallery?: NewsGalleryImage[] };
+type EntryForm = { languageEditions: NewsEditions | null; selected_place_city_id?: string; id: string; expectedUpdatedAt: string; organizationId: string; entryType: string; title: string; summary: string; description: string; topic: string; format: string; city: string; venue: string; startsAt: string; endsAt: string; registrationUrl: string; externalUrl: string; imageUrl: string; imageGallery?: NewsGalleryImage[] };
 
 const input = "min-h-11 w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-text-primary outline-none focus:border-gold";
-const emptyEntry = (organizationId = ""): EntryForm => ({ id: "", expectedUpdatedAt: "", organizationId, entryType: "news", title: "", summary: "", description: "", topic: "industry", format: "onsite", city: "", venue: "", startsAt: "", endsAt: "", registrationUrl: "", externalUrl: "", imageUrl: "" });
+const emptyEntry = (organizationId = ""): EntryForm => ({ id: "", expectedUpdatedAt: "", organizationId, entryType: "news", languageEditions: null, title: "", summary: "", description: "", topic: "industry", format: "onsite", city: "", venue: "", startsAt: "", endsAt: "", registrationUrl: "", externalUrl: "", imageUrl: "" });
 
 function localDate(value: string | null) {
   if (!value) return "";
@@ -79,6 +81,10 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
   const [mode, setMode] = useState<"organization" | "entry">(publishingContext ? "entry" : schoolsOnly || organizationSetup ? "organization" : initialWorkspace.organizations.length ? "entry" : "organization");
   const [organization, setOrganization] = useState<OrganizationForm>({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", profileLinks: [], websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) });
   const [entry, setEntry] = useState<EntryForm>(emptyEntry(defaultPublisher));
+  // Keep unchanged editions out of private snapshots and unrelated PATCHes.
+  // A null draft means untouched, while an empty object explicitly clears them.
+  const [savedEditions, setSavedEditions] = useState<NewsEditions>({});
+  const currentEditions = entry.languageEditions ?? (entry.id ? savedEditions : {});
   const [canUploadMedia, setCanUploadMedia] = useState(true);
   const [adminMediaReferences, setAdminMediaReferences] = useState<string[]>([]);
   const operationPending = useRef(false);
@@ -153,7 +159,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
     setBusy(true); setMessage(null);
     try {
       const value = kind === "organization" ? organization : entry;
-      const payload = kind === "entry" ? { ...entry, startsAt: entry.startsAt ? new Date(entry.startsAt).toISOString() : "", endsAt: entry.endsAt ? new Date(entry.endsAt).toISOString() : "" } : organization;
+      const payload = kind === "entry" ? { ...entry, languageEditions: entry.entryType === "news" || entry.id ? entry.languageEditions ?? undefined : undefined, startsAt: entry.startsAt ? new Date(entry.startsAt).toISOString() : "", endsAt: entry.endsAt ? new Date(entry.endsAt).toISOString() : "" } : organization;
       const response = await fetch(kind === "organization" ? "/api/organizations" : entryEndpoint, {
         method: value.id ? "PATCH" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, submit }),
       });
@@ -166,7 +172,8 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
       } else {
         if (isAdminNews) setAdminMediaReferences([entry.imageUrl, ...(entry.imageGallery ?? []).map(image => image.url)].filter(Boolean));
         await entryDraft.complete();
-        setEntry(current => ({ ...current, id: result.entry.id, expectedUpdatedAt: result.entry.updated_at }));
+        setSavedEditions(entry.entryType === "news" ? currentEditions : {});
+        setEntry(current => ({ ...current, languageEditions: null, id: result.entry.id, expectedUpdatedAt: result.entry.updated_at }));
       }
       // The write is confirmed; a failed list refresh must not report a failed save.
       await refresh().catch(() => {});
@@ -199,7 +206,8 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
   const editEntry = (item: Entry) => {
     if (mode === "entry" && entry.id === item.id) return;
     if (isAdminNews) setAdminMediaReferences([item.image_url || '', ...(item.image_gallery ?? []).map(image => image.url)].filter(Boolean));
-    setEntry({ id: item.id, expectedUpdatedAt: item.updated_at, organizationId: item.organization_id, entryType: item.entry_type, title: item.title, summary: item.summary || "", description: item.description || "", topic: item.topic, format: item.format, city: placeInputValue(item,item.city || ""), selected_place_city_id: (item as {place_city_id?: string}).place_city_id || "", venue: item.venue || "", startsAt: localDate(item.starts_at), endsAt: localDate(item.ends_at), registrationUrl: item.registration_url || "", externalUrl: item.external_url || "", imageUrl: item.image_url || "", imageGallery: item.image_gallery ?? [] });
+    setSavedEditions(item.language_editions ?? {});
+    setEntry({ languageEditions: null, id: item.id, expectedUpdatedAt: item.updated_at, organizationId: item.organization_id, entryType: item.entry_type, title: item.title, summary: item.summary || "", description: item.description || "", topic: item.topic, format: item.format, city: placeInputValue(item,item.city || ""), selected_place_city_id: (item as {place_city_id?: string}).place_city_id || "", venue: item.venue || "", startsAt: localDate(item.starts_at), endsAt: localDate(item.ends_at), registrationUrl: item.registration_url || "", externalUrl: item.external_url || "", imageUrl: item.image_url || "", imageGallery: item.image_gallery ?? [] });
     setMode("entry"); setMessage(null);
   };
 
@@ -265,13 +273,15 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
         <fieldset disabled={busy || uploading !== null} className="contents">
         <div className="flex items-center gap-2"><CalendarDays className="text-gold" /><h2 className="text-xl font-semibold text-text-primary">{entry.id ? t("editEntry") : t("createEntry")}</h2></div>
         <label className="block text-sm text-text-primary">{t("organization")} *<select required disabled={!!entry.id || Boolean(publishingContext)} className={`${input} mt-1`} value={entry.organizationId} onChange={event => setEntry({ ...entry, organizationId: event.target.value })}><option value="">{t("choose")}</option>{workspace.organizations.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-        <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm text-text-primary">{t("type")} *<select disabled={Boolean(publishingContext)} className={`${input} mt-1`} value={entry.entryType} onChange={event => setEntry({ ...entry, entryType: event.target.value })}>{ORGANIZATION_ENTRY_TYPES.map(value => <option key={value} value={value}>{t(`entryType.${value}`)}</option>)}</select></label><label className="text-sm text-text-primary">{t("topicLabel")} *<select className={`${input} mt-1`} value={entry.topic} onChange={event => setEntry({ ...entry, topic: event.target.value })}>{ORGANIZATION_TOPICS.map(value => <option key={value} value={value}>{t(`topic.${value}`)}</option>)}</select></label></div>
+        <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm text-text-primary">{t("type")} *<select disabled={Boolean(publishingContext) || (entry.entryType === "news" && Object.keys(currentEditions).length > 0)} className={`${input} mt-1`} value={entry.entryType} onChange={event => setEntry({ ...entry, entryType: event.target.value })}>{ORGANIZATION_ENTRY_TYPES.map(value => <option key={value} value={value}>{t(`entryType.${value}`)}</option>)}</select></label><label className="text-sm text-text-primary">{t("topicLabel")} *<select className={`${input} mt-1`} value={entry.topic} onChange={event => setEntry({ ...entry, topic: event.target.value })}>{ORGANIZATION_TOPICS.map(value => <option key={value} value={value}>{t(`topic.${value}`)}</option>)}</select></label></div>
         <label className="block text-sm text-text-primary">{t("title")} *<input required minLength={2} maxLength={180} className={`${input} mt-1`} value={entry.title} onChange={event => setEntry({ ...entry, title: event.target.value })} /></label>
         <NewsGalleryEditor canUpload={canUploadMedia} adminPreviewReferences={isAdminNews ? adminMediaReferences : undefined} value={entry} onChange={value => setEntry(current => ({...current, ...value}))} disabled={busy || uploading !== null}
           onBusy={active => {if (active) entryDraft.resume(); setUploading(active ? "entry" : null);}} onError={() => setMessage({tone: "error", text: t("imageError")})} />
         {!canUploadMedia && <p className="text-sm leading-6 text-text-muted">{newsText("mediaEditingRestricted")}</p>}
         <label className="block text-sm text-text-primary">{t("summary")}<textarea maxLength={500} className={`${input} mt-1 min-h-24`} value={entry.summary} onChange={event => setEntry({ ...entry, summary: event.target.value })} /></label>
         <label className="block text-sm text-text-primary">{t("description")}<textarea maxLength={12000} className={`${input} mt-1 min-h-40`} value={entry.description} onChange={event => setEntry({ ...entry, description: event.target.value })} /></label>
+        {entry.entryType === "news" && <NewsEditionEditor key={entry.id} value={currentEditions}
+          onChange={languageEditions => setEntry(current => ({ ...current, languageEditions }))} />}
         <PlaceField value={entry.city} selectedCityId={entry.selected_place_city_id} onChange={(value, cityId) => setEntry({ ...entry, city: value, selected_place_city_id: cityId || "" })} />
         {entry.entryType !== "news" && <>
         <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm text-text-primary">{t("formatLabel")}<select className={`${input} mt-1`} value={entry.format} onChange={event => setEntry({ ...entry, format: event.target.value })}>{ORGANIZATION_FORMATS.map(value => <option key={value} value={value}>{t(`format.${value}`)}</option>)}</select></label></div>
@@ -283,7 +293,7 @@ function OrganizationWorkspace({ initialWorkspace, responsiblePerson, schoolsOnl
         <label className="block text-sm text-text-primary">{t("externalUrl")}<input type="url" className={`${input} mt-1`} value={entry.externalUrl} onChange={event => setEntry({ ...entry, externalUrl: event.target.value })} /></label>
         <FormDraftStatus draft={entryDraft} />
         {publishingContext && <p className="text-sm leading-6 text-text-muted">{newsText('draftHelp')}</p>}
-        <div className="flex flex-wrap gap-3"><button disabled={busy || uploading !== null} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 font-semibold text-text-primary disabled:opacity-50"><Save size={17} />{t("saveDraft")}</button><button type="button" disabled={busy || uploading !== null} onClick={() => void save("entry", true)} className="min-h-11 rounded-xl bg-gold px-4 py-2 font-semibold text-black disabled:opacity-50">{t("submitReview")}</button></div>
+        <div className="flex flex-wrap gap-3"><button disabled={busy || uploading !== null} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border px-4 py-2 font-semibold text-text-primary disabled:opacity-50"><Save size={17} />{t("saveDraft")}</button><button type="button" disabled={busy || uploading !== null} onClick={event => { if (event.currentTarget.form?.reportValidity()) void save("entry", true); }} className="min-h-11 rounded-xl bg-gold px-4 py-2 font-semibold text-black disabled:opacity-50">{t("submitReview")}</button></div>
         </fieldset>
       </form>}
       {mode === "organization" && <aside className="min-w-0 space-y-4"><div className="flex items-center justify-between"><h2 className="font-semibold text-text-primary">{mode === "organization" ? t("yourOrganizations") : t("yourEntries")}</h2><button type="button" disabled={!(mode === "organization" ? organization.id : entry.id)} onClick={() => void changeForm(() => mode === "organization" ? setOrganization({ ...(schoolsOnly ? {schoolDetails: emptySchool()} : {}), id: "", expectedUpdatedAt: "", name: organizationSetup?.name || "", description: "", topics: schoolsOnly ? ['education'] : [], city: "", region: "", profileLinks: [], websiteUrl: "", publicContactEmail: "", logoUrl: "", responsiblePerson: responsiblePersonDraft(responsiblePerson) }) : setEntry(emptyEntry(fixedPublisher || workspace.organizations[0]?.id)))} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold"><Plus size={16} />{t("new")}</button></div>

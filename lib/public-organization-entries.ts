@@ -25,7 +25,7 @@ export function publicEntryHref(pathname: string, filters: PublicEntryFilters) {
   return pathname + (params.size ? `?${params}` : '');
 }
 export type PublicEntryIndex = {
-  id: string; title: string; topic: string | null; entry_type: string;
+  id: string; title: string; originalTitle?: string; topic: string | null; entry_type: string;
   place_country_code: string | null; external_url: string | null; created_at: string;
 };
 const normalize = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
@@ -40,7 +40,10 @@ const facetValue = (entry: PublicEntryIndex, facet: Facet) => facet === 'country
 export function browsePublicEntries(rows: PublicEntryIndex[], filters: PublicEntryFilters) {
   const unique = [...new Map(rows.map(row => [row.id, row])).values()];
   const terms = normalize(filters.search).split(/\s+/).filter(Boolean);
-  const searched = unique.filter(row => terms.every(term => normalize(`${row.title} ${entrySource(row.external_url)}`).includes(term)));
+  const searched = terms.length ? unique.filter(row => {
+    const text = normalize(`${row.title} ${row.originalTitle ?? ''} ${entrySource(row.external_url)}`);
+    return terms.every(term => text.includes(term));
+  }) : unique;
   const matches = (row: PublicEntryIndex, except?: Facet) => facets.every(key => key === except || !filters[key] || facetValue(row, key) === filters[key]);
   const choices = Object.fromEntries(facets.map(key => {
     const counts: Record<string, number> = Object.create(null);

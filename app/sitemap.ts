@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!rows.length || (page + 1) * 24 >= total) break;
   }
   for (let page = 1; page <= 10000; page++) {
-    const result = await approvedEntries({page});
+    const result = await approvedEntries({page, original: true});
     for (const entry of result.entries) {
       const org = Array.isArray(entry.organization) ? entry.organization[0] : entry.organization;
       if (org) discovered.push({url: `${BASE}/news/${encodeURIComponent(org.slug)}/${encodeURIComponent(entry.slug)}`});

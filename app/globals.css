@@ -1585,6 +1585,14 @@ html[data-cg-native-work-browser-container="v1"],
 html[data-cg-native-work-browser-container="v1"] body,
 html[data-cg-native-work-browser-container="v1"] [data-native-work-browser-container="v1"] { background: transparent; background-image: none; }
 
+/* Language names and multilingual news fields also appear in other locales. */
+:where(body [lang="hi"]) { font-family: var(--font-dm-sans), var(--font-devanagari), sans-serif; }
+:where(body [lang="ta"]) { font-family: var(--font-dm-sans), var(--font-tamil), sans-serif; }
+:where(body [lang="te"]) { font-family: var(--font-dm-sans), var(--font-telugu), sans-serif; }
+html:is([lang="hi"], [lang="ta"], [lang="te"]) :is(.tracking-widest, .tracking-wider, .tracking-tight, .tracking-tighter) {
+  letter-spacing: normal;
+}
+
 /* Arabic uses native bidi layout; Latin identifiers and map coordinates retain
    their own reading order. These rules do not mirror images or canvas content. */
 html[dir="rtl"] .text-left { text-align: start; }

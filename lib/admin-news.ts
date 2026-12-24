@@ -1,3 +1,4 @@
+import { parseNewsEditions } from '@/lib/news-editions';
 import 'server-only';
 import { db } from '@/lib/db';
 import { canManageOrganization } from '@/lib/organization-access';
@@ -58,9 +59,12 @@ function newsFields(body: Record<string, unknown>) {
   if (body.entryType !== 'news' || title.length < 2 || !isOrganizationFormat(body.format) || !isOrganizationTopic(body.topic)) {
     throw new AdminNewsError('required', 400);
   }
+  const versions = body.languageEditions === undefined ? undefined : parseNewsEditions(body.languageEditions);
+  if (versions === null) throw new AdminNewsError('required', 400);
   const externalUrl = safeExternalUrl(body.externalUrl);
   if (body.externalUrl && !externalUrl) throw new AdminNewsError('url', 400);
   return {
+    ...(versions !== undefined && { language_editions: versions }),
     entry_type: 'news', title, summary: clean(body.summary, 500), description: clean(body.description, 12000),
     topic: body.topic, format: body.format, venue: '', starts_at: null, ends_at: null,
     registration_url: null, external_url: externalUrl,

@@ -1,4 +1,6 @@
 import 'server-only';
+import { selectedNewsLocale } from '@/lib/news-language-server';
+import { newsEditionColumns, publicNewsCopy } from '@/lib/public-news-editions';
 import { db } from '@/lib/db';
 import { scanOrganizationRows } from '@/lib/organization-entry-browser-server';
 import { browsePublicEntries, type PublicEntryFilters, type PublicEntryIndex } from '@/lib/public-organization-entries';
@@ -14,19 +16,26 @@ type CardRow = PublicEntryIndex & {
 /** This public reader has no workspace/admin endpoint or membership scope.
  * Each database read requires current public entry AND publisher approval. */
 export async function publicOrganizationEntries(organizationId: string, filters: PublicEntryFilters) {
+  const locale = await selectedNewsLocale();
   const publicQuery = (columns: string) => db.from('organization_entries').select(columns + PARENT)
     .eq('organization_id', organizationId).in('moderation_status', ['approved', 'ended'])
     .eq('organization.moderation_status', 'approved');
-  const index = await scanOrganizationRows<PublicEntryIndex>(after => {
-    let query = publicQuery(INDEX).order('id').limit(500);
+  const rawIndex = await scanOrganizationRows<PublicEntryIndex>(after => {
+    let query = publicQuery(INDEX + newsEditionColumns(locale, 'title')).order('id').limit(500);
     if (after) query = query.gt('id', after);
     return query.then(result => ({ data: result.data as unknown as PublicEntryIndex[] | null, error: result.error }));
   });
+  // The selected headline and the original are both searchable. Keep both
+  // for the second-read consistency check, then expose only the selected one.
+  const indexedCopy = <T extends PublicEntryIndex>(row: T) => ({
+    ...publicNewsCopy(row, locale), originalTitle: row.title,
+  });
+  const index = rawIndex.map(indexedCopy);
   const result = browsePublicEntries(index, filters);
   if (!result.ids.length) return { ...result, entries: [] };
-  const { data, error } = await publicQuery(`${INDEX},slug,summary,image_url,image_gallery,starts_at,ends_at`).in('id', result.ids);
+  const { data, error } = await publicQuery(`${INDEX},slug,summary,image_url,image_gallery,starts_at,ends_at` + newsEditionColumns(locale, 'card')).in('id', result.ids);
   if (error || !data) throw new Error('public_organization_entries_unavailable');
-  const rows = data as unknown as CardRow[];
+  const rows = (data as unknown as CardRow[]).map(indexedCopy);
   // A concurrent withdrawal must not leave stale totals or partially filled pages.
   // Fail retryably rather than presenting the earlier index as a current success.
   if (rows.length !== result.ids.length || rows.some(row => {

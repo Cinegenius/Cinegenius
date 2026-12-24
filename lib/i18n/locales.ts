@@ -1,4 +1,4 @@
-export const SUPPORTED_LOCALES = ['de', 'en', 'es', 'it', 'cs', 'hu', 'nl', 'nl-BE', 'sv', 'fr', 'pl', 'pt-PT', 'zh-Hans', 'ja', 'ko', 'ru', 'uk', 'ar', 'sw'] as const;
+export const SUPPORTED_LOCALES = ['de', 'en', 'es', 'it', 'cs', 'hu', 'nl', 'nl-BE', 'sv', 'fr', 'pl', 'pt-PT', 'zh-Hans', 'ja', 'ko', 'ru', 'uk', 'ar', 'sw', 'hi', 'pt-BR', 'ta', 'te', 'tr'] as const;
 export type AppLocale = typeof SUPPORTED_LOCALES[number];
 export const DEFAULT_LOCALE: AppLocale = 'de';
 /** Last resort for visitors without a supported language or known country preference. */
@@ -17,14 +17,18 @@ export const LANGUAGE_OPTIONS: readonly {code: AppLocale; label: string; flag: s
   {code:'ja',label:'日本語',flag:'🇯🇵'}, {code:'ko',label:'한국어',flag:'🇰🇷'},
   {code:'ru',label:'Русский',flag:'🇷🇺'}, {code:'uk',label:'Українська',flag:'🇺🇦'},
   {code:'ar',label:'العربية',flag:'🌐'}, {code:'sw',label:'Kiswahili',flag:'🌍'},
+  {code:'hi',label:'हिन्दी',flag:'🇮🇳'}, {code:'pt-BR',label:'Português (Brasil)',flag:'🇧🇷'},
+  {code:'ta',label:'தமிழ்',flag:'🇮🇳'}, {code:'te',label:'తెలుగు',flag:'🇮🇳'},
+  {code:'tr',label:'Türkçe',flag:'🇹🇷'},
 ];
 export function isAppLocale(value: unknown): value is AppLocale {
   return typeof value === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(value);
 }
-/** Canonicalize regional preferences while preserving Belgium as its own choice. */
+/** Canonicalize regional preferences while preserving distinct regional editions. */
 export function appLocale(value: unknown): AppLocale | undefined {
   if (typeof value !== 'string') return undefined;
   const tag = value.trim().replace(/_/g, '-').toLowerCase();
+  if (tag === 'pt-br' || tag.startsWith('pt-br-')) return 'pt-BR';
   if (tag === 'pt' || tag.startsWith('pt-')) return 'pt-PT';
   if (tag === 'zh' || tag === 'zh-cn' || tag === 'zh-sg' || tag === 'zh-hans' || tag.startsWith('zh-hans-')) return 'zh-Hans';
   return SUPPORTED_LOCALES.find(locale => locale.toLowerCase() === tag)
@@ -43,7 +47,7 @@ export function resolveLocale(saved: unknown, acceptLanguage = '', requestCountr
     .sort((a, b) => b.quality - a.quality || a.index - b.index);
   // A coarse country is only a last resort. Residence must never override an
   // explicit choice or a supported browser language (including multilingual countries).
-  const countryFallback: Record<string, AppLocale> = {DE:'de',AT:'de',CH:'de',IT:'it',ES:'es',MX:'es',CZ:'cs',HU:'hu',NL:'nl',SE:'sv',GB:'en',IE:'en',US:'en',AU:'en',NZ:'en',FR:'fr',PL:'pl',PT:'pt-PT',CN:'zh-Hans',JP:'ja',KR:'ko',RU:'ru',UA:'uk'};
+  const countryFallback: Record<string, AppLocale> = {DE:'de',AT:'de',CH:'de',IT:'it',ES:'es',MX:'es',CZ:'cs',HU:'hu',NL:'nl',SE:'sv',GB:'en',IE:'en',US:'en',AU:'en',NZ:'en',FR:'fr',PL:'pl',PT:'pt-PT',BR:'pt-BR',TR:'tr',CN:'zh-Hans',JP:'ja',KR:'ko',RU:'ru',UA:'uk'};
   return preferred[0]?.locale ?? countryFallback[requestCountry.toUpperCase()] ?? DEFAULT_WEBSITE_LOCALE;
 }
 

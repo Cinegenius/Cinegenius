@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect, useTransition, useId } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { ContentTranslationChoice } from "@/components/ContentTranslation";
 import { Check, Globe2 } from "lucide-react";
 import { LANGUAGE_OPTIONS } from "@/lib/i18n/locales";
 
@@ -72,7 +71,6 @@ export default function LanguageSwitcher({ inline = false, header = false }: { i
 
       {open && (
         <div id={panelId} className={`${inline ? "relative w-full" : "absolute top-full end-0 w-56 max-w-[calc(100vw-2rem)]"} mt-1.5 max-h-[70dvh] overflow-y-auto overscroll-contain browse-popup-surface border border-border rounded-lg shadow-xl z-50`}>
-          <ContentTranslationChoice />
           {LANGUAGES.map((lang) => (
             <button
               key={lang.code}

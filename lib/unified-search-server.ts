@@ -1,3 +1,5 @@
+import { selectedNewsLocale } from "@/lib/news-language-server";
+import { newsEditionColumns, newsSearchFilter, publicNewsCopy } from "@/lib/public-news-editions";
 import { companyLogoBackground } from "@/lib/company-logo-background";
 import { createHash } from "node:crypto";
 import { isDiscoverySeed, validDiscoveryCursor, type DiscoveryCursor } from "./discovery-seed";
@@ -47,7 +49,7 @@ export async function searchWishLabel(wish: SearchWish, locale: string) {
   return [title, places.join(" / ")].filter(Boolean).join(" · ");
 }
 
-function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categories: string[], map = false, browse = false, homeMap = false) {
+function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categories: string[], map = false, browse = false, homeMap = false, newsLocale = "") {
   const evidence = !!(wish.requirements?.length || wish.exclude?.length);
   const patterns = (columns: string[]) => terms.flatMap(term => columns.map(column => `${column}.ilike.${containsLiteral(term)}`));
   const kinds = LISTING_AREAS[area];
@@ -89,8 +91,8 @@ function queryFor(area: SearchArea, wish: SearchWish, terms: string[], categorie
   if (area === "projects") return filtered(db.from("projects").select(`${PLACE_COLUMNS},id,title,description,poster_url,metadata,created_by${browse ? ",type" : ""}`), patterns(["title", "description", "director"])).order("id");
   if (area === "organizations") return filtered(db.from("organizations").select(`${PLACE_COLUMNS},id,slug,name,city,logo_url${evidence ? ",description" : ""}`)
     .eq("moderation_status", "approved"), patterns(["name", "description"])).order("id");
-  return filtered(db.from("organization_entries").select(`${PLACE_COLUMNS},id,slug,title,city,image_url,organization:organizations!inner(slug,moderation_status)${evidence ? ",summary,description" : ""}`)
-    .in("moderation_status", ["approved", "ended"]).eq("organization.moderation_status", "approved"), patterns(["title", "summary", "description"])).order("id");
+  return filtered(db.from("organization_entries").select(`${PLACE_COLUMNS},id,slug,entry_type,title,city,image_url${newsEditionColumns(newsLocale, evidence ? "article" : "title")},organization:organizations!inner(slug,moderation_status)${evidence ? ",summary,description" : ""}`)
+    .in("moderation_status", ["approved", "ended"]).eq("organization.moderation_status", "approved"), terms.map(term => newsSearchFilter(term, newsLocale, "article"))).order("id");
 }
 
 function geographyRow(row: Row, area: SearchArea): Row {
@@ -112,6 +114,7 @@ type ReadProfilePage = (offset: number) => Promise<ProfilePage>;
 type ReadDiscoveryAccess = ReturnType<typeof createNativeDiscoveryProfileAccess>;
 async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, offset: number, locale: string, viewerId: string | null, signal: AbortSignal, view: "list" | "map" | "combined", nearbyAfter?: NearbyCursor, segment?: string, rankAfter?: SearchRankCursor, readProfilePage?: ReadProfilePage, discoverySeed?: string, discoveryAfter?: DiscoveryCursor, readDiscoveryAccess?: ReadDiscoveryAccess, browseFilters?: SearchBrowseFilters, mapProjection: "public" | "city" = "public"): Promise<ResultPage> {
   const wish = plan.searches[wishIndex];
+  const newsLocale = area === "news" ? await selectedNewsLocale() : "";
   const taxonomy = await getTranslations({ locale, namespace: "Taxonomy" });
   const productionCrew = area === "crew" && !wish.department && isProductionCrewQuery(wish.query);
   const terms = segment ? productionCrew ? productionCrewTerms(segment, locale, taxonomy) : departmentHeadTerms(locale, taxonomy, segment) : wishSearchTerms({ ...wish, area }, locale, taxonomy);
@@ -214,14 +217,14 @@ async function readGroup(plan: SearchPlan, wishIndex: number, area: SearchArea, 
   for (let pass = 0; ; pass++) {
     signal.throwIfAborted();
     const shared = productionCrew && readProfilePage ? await readProfilePage(offset) : null;
-    const { data, error } = shared ?? await queryFor(area, wish, productionCrew ? [] : terms, categories, view !== "list", browseFilters !== undefined, mapProjection === "city").range(offset, offset + PAGE - 1).abortSignal(signal);
+    const { data, error } = shared ?? await queryFor(area, wish, productionCrew ? [] : terms, categories, view !== "list", browseFilters !== undefined, mapProjection === "city", newsLocale).range(offset, offset + PAGE - 1).abortSignal(signal);
     if (error) throw new Error("search_unavailable");
     const rows = (data ?? []) as unknown as Row[];
     const privacy = area === "crew" ? shared?.privacy ?? await (shuffled && readDiscoveryAccess
       ? readDiscoveryAccess(rows.map(row => String(row.user_id)))
       : profileAccessFor(rows.map(row => String(row.user_id)), viewerId, { signal, throwOnError: true })) : null;
     for (let i = 0; i < rows.length; i++) {
-      let row = rows[i];
+      let row = area === "news" ? publicNewsCopy(rows[i], newsLocale) : rows[i];
       if (area === "crew") {
         const access = privacy!.get(String(row.user_id));
         if (!access?.profile || (wish.places.length && !access.location)) continue;

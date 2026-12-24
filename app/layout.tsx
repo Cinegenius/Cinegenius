@@ -1,10 +1,8 @@
 import { localeDirection } from "@/lib/i18n/locales";
-import { Anton, Playfair_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Anton, Playfair_Display, DM_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Noto_Sans_Tamil, Noto_Sans_Telugu } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
-import { cookies } from "next/headers";
-import { ContentTranslationProvider } from "@/components/ContentTranslation";
 import { auth } from "@clerk/nextjs/server";
-import { arSA, deDE, enUS, esES, csCZ, huHU, itIT, nlNL, nlBE, svSE, frFR, plPL, ptPT, zhCN, jaJP, koKR, ruRU, ukUA } from "@clerk/localizations";
+import { arSA, hiIN, ptBR, taIN, teIN, trTR, deDE, enUS, esES, csCZ, huHU, itIT, nlNL, nlBE, svSE, frFR, plPL, ptPT, zhCN, jaJP, koKR, ruRU, ukUA } from "@clerk/localizations";
 import AppIntlProvider from "@/components/AppIntlProvider";
 import { getLocale, getMessages, getNow, getTimeZone } from "next-intl/server";
 import { clientMessages } from "@/lib/i18n/client-messages";
@@ -63,6 +61,24 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+// Next serves the font files locally. Keep the brand faces first for Latin
+// names and only extend a page's font stacks for its selected script.
+const devanagari = Noto_Sans_Devanagari({ variable: "--font-devanagari", subsets: ["devanagari"], preload: false });
+const tamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], preload: false });
+const telugu = Noto_Sans_Telugu({ variable: "--font-telugu", subsets: ["telugu"], preload: false });
+
+function scriptFontStyles(locale: string): React.CSSProperties | undefined {
+  const font = locale === "hi" ? devanagari : locale === "ta" ? tamil : locale === "te" ? telugu : undefined;
+  if (!font) return;
+  const fallback = font.style.fontFamily;
+  return {
+    "--font-dm-sans": `${dmSans.style.fontFamily}, ${fallback}`,
+    "--font-playfair": `${playfair.style.fontFamily}, ${fallback}`,
+    "--font-anton": `${anton.style.fontFamily}, ${fallback}`,
+    "--font-jetbrains": `${jetbrains.style.fontFamily}, ${fallback}`,
+  } as React.CSSProperties;
+}
+
 export const viewport = {
   width: "device-width",
   initialScale: 1,
@@ -88,7 +104,7 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
   creator: "CineGenius",
   openGraph: {
     type: "website",
-    locale: ({de: "de_DE", en: "en_US", es: "es_ES", it: "it_IT", cs: "cs_CZ", hu: "hu_HU", nl: "nl_NL", "nl-BE": "nl_BE", sv: "sv_SE", fr: "fr_FR", pl: "pl_PL", "pt-PT": "pt_PT", "zh-Hans": "zh_CN", ja: "ja_JP", ko: "ko_KR", ru: "ru_RU", uk: "uk_UA", ar: "ar_SA", sw: "sw_KE"} as Record<string, string>)[locale] ?? "de_DE",
+    locale: ({de: "de_DE", en: "en_US", es: "es_ES", it: "it_IT", cs: "cs_CZ", hu: "hu_HU", nl: "nl_NL", "nl-BE": "nl_BE", sv: "sv_SE", fr: "fr_FR", pl: "pl_PL", "pt-PT": "pt_PT", "zh-Hans": "zh_CN", ja: "ja_JP", ko: "ko_KR", ru: "ru_RU", uk: "uk_UA", ar: "ar_SA", sw: "sw_KE", hi: "hi_IN", "pt-BR": "pt_BR", ta: "ta_IN", te: "te_IN", tr: "tr_TR"} as Record<string, string>)[locale] ?? "de_DE",
     siteName: "CineGenius",
     title: tMetadata('m_4cae16b2a04c'),
     description:
@@ -120,6 +136,7 @@ const CLERK_LOCALIZATIONS: Record<string, typeof deDE> = {
   en: enUS,
   ar: arSA,
   sw: enUS, // Clerk has no official Swahili bundle; our sign-in/up forms use sw messages.
+  hi: hiIN, "pt-BR": ptBR, ta: taIN, te: teIN, tr: trTR,
   es: esES,
   cs: csCZ,
   hu: huHU,
@@ -131,6 +148,7 @@ const CLERK_LOCALIZATIONS: Record<string, typeof deDE> = {
 
 const HTML_LANG: Record<string, string> = {
   de: "de", en: "en", es: "es", cs: "cs", hu: "hu", it: "it", nl: "nl", "nl-BE": "nl-BE", sv: "sv", fr: "fr", pl: "pl", "pt-PT": "pt-PT", "zh-Hans": "zh-Hans", ja: "ja", ko: "ko", ru: "ru", uk: "uk", ar: "ar", sw: "sw",
+  hi: "hi", "pt-BR": "pt-BR", ta: "ta", te: "te", tr: "tr",
 };
 
 export default async function RootLayout({
@@ -140,7 +158,6 @@ export default async function RootLayout({
 }>) {
   const [locale, messages, now, timeZone, { userId, sessionId }] = await Promise.all([getLocale(), getMessages(), getNow(), getTimeZone(), auth()]);
   const clerkLocalization = CLERK_LOCALIZATIONS[locale] ?? deDE;
-  const originalContent = (await cookies()).get("cg_content_original")?.value === "1";
   const htmlLang = HTML_LANG[locale] ?? "de";
 
   return (
@@ -157,7 +174,8 @@ export default async function RootLayout({
         dir={localeDirection(locale)}
         data-theme="dark"
         suppressHydrationWarning
-        className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable} ${anton.variable}`}
+        className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable} ${anton.variable} ${devanagari.variable} ${tamil.variable} ${telugu.variable}`}
+        style={scriptFontStyles(locale)}
       >
         <head>
           {/* Clerk JS loads from these domains — early connection cuts auth init time */}
@@ -171,7 +189,6 @@ export default async function RootLayout({
           <ThemeProvider>
             <ToastProvider>
               <AuthSessionBoundary initialSessionId={sessionId}>
-              <ContentTranslationProvider enabled={process.env.CONTENT_TRANSLATION_ENABLED === "true"} initialOriginal={originalContent} initialUserId={userId}>
               <FormDraftProvider>
                 <GlobalEffects />
                 <GlobalSearch />
@@ -182,7 +199,6 @@ export default async function RootLayout({
                 <ProductAnalytics />
                 <Genie guestPreview={!userId && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !process.env.VERCEL} />
               </FormDraftProvider>
-              </ContentTranslationProvider>
               </AuthSessionBoundary>
             </ToastProvider>
           </ThemeProvider>

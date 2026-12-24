@@ -1,5 +1,36 @@
 # Public content display translations
 
+## Website and news editions · 24 December 2026
+
+The site language in the header applies to the interface and to news. The site
+supports 24 languages, including Hindi, Brazilian Portuguese, Tamil, Telugu and
+Turkish. A news country filter controls which stories appear. It leaves the
+reader's language unchanged.
+
+Editors can add languages to a news article under **Sprachfassungen**. Keep
+the original in the main fields, choose **Originalsprache** if known and use
+**Fassung hinzufügen** for each additional version. Each version needs its own
+headline, summary and complete text. Submit the whole article for review.
+Updating a version of an approved article also requires review. For example,
+one camera firmware story can serve several countries and languages under a
+single URL, with common sources, credits and media.
+
+Readers see the approved version in their selected language. Belgian Dutch
+can also use Dutch if there is no exact match. Otherwise the original remains
+visible. Older articles work unchanged. Profiles, offers and other user text
+remain in the language their authors used.
+
+No page requests machine translations. The retired endpoint returns a
+non-cacheable 503 to valid legacy requests before reading the request body.
+The old feature flag cannot turn it back on. Existing stored data remains
+subject to the established access, retention and erasure controls. Interface
+catalog preparation is a separate, one-time process using fixed UI strings.
+
+## Historical implementation · 19 November 2026
+
+The sections below document the retired system. Its activation and deployment
+steps are historical records.
+
 Prepared and approved for publication on 19 November 2026. This is separate
 from the live messages repair at `9715c7d` and preserves the newer app layout
 at `2537d92`. The additive translation schema has been applied and its actual

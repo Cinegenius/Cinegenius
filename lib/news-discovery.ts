@@ -1,4 +1,6 @@
 import 'server-only';
+import { selectedNewsLocale } from '@/lib/news-language-server';
+import { newsTitleFilter } from '@/lib/public-news-editions';
 import { cache } from 'react';
 import { db } from '@/lib/db';
 import { collectFacetRows } from '@/lib/browse-facets';
@@ -15,13 +17,16 @@ export type NewsIndexRow = {
 /** The existing facet scan doubles as a light public discovery index. Read every
  * metadata page (no 1,000-row ceiling), never bodies, photos or private contacts.
  * React cache deduplicates within this render only; approvals aren't cached across requests. */
-export const newsDiscoveryIndex = cache(async (search = ''): Promise<NewsIndexRow[]> => collectFacetRows<NewsIndexRow>((from, to) => {
-  let query = db.from('organization_entries')
-    .select('id,entry_type,topic,place_country_code,city,starts_at,ends_at,created_at,moderation_status,organization:organizations!inner(place_country_code,region,moderation_status)')
-    .in('moderation_status', ['approved', 'ended']).eq('organization.moderation_status', 'approved');
-  if (search) query = query.ilike('title', `%${search.slice(0, 120).replace(/[\\%_]/g, ' ')}%`);
-  return query.order('created_at', {ascending: false}).order('id').range(from, to);
-}));
+export const newsDiscoveryIndex = cache(async (search = ''): Promise<NewsIndexRow[]> => {
+  const filter = search ? newsTitleFilter(search, await selectedNewsLocale()) : '';
+  return collectFacetRows<NewsIndexRow>((from, to) => {
+    let query = db.from('organization_entries')
+      .select('id,entry_type,topic,place_country_code,city,starts_at,ends_at,created_at,moderation_status,organization:organizations!inner(place_country_code,region,moderation_status)')
+      .in('moderation_status', ['approved', 'ended']).eq('organization.moderation_status', 'approved');
+    if (filter) query = query.or(filter);
+    return query.order('created_at', {ascending: false}).order('id').range(from, to);
+  });
+});
 
 export function regionalNews(rows: NewsIndexRow[], country = '', currentOnly = false, now = Date.now()) {
   return rows.filter(row => {

@@ -3,7 +3,7 @@ import type { AppLocale } from "@/lib/i18n/locales";
 
 type Entry = { ref: ContentReference; value?: ContentTranslation; listeners: Set<() => void>; attempts: number; queued: boolean };
 /** Ephemeral, scoped to one mounted page/account/language. It is not an authorization cache. */
-export function createContentTranslationClient(locale: AppLocale, request: typeof fetch = fetch) {
+export function createContentTranslationClient(locale: AppLocale, request: typeof fetch) {
   const entries = new Map<string, Entry>();
   const timers = new Set<ReturnType<typeof setTimeout>>();
   let controller: AbortController | null = null;

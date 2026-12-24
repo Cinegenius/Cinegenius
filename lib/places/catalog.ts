@@ -19,18 +19,18 @@ const regionDisplayCityIds: Record<string,string> = {
 };
 export function regionDisplayName(regionId:string,locale:string) {
  const region=regionById.get(regionId),city=cityById.get(regionDisplayCityIds[regionId]);
- return city?.names[locale]??city?.name??region?.names[locale]??region?.name??'';
+ return city ? city.names[locale] ?? cityName(city.id,city.name,locale) : region?.names[locale] ?? region?.name ?? '';
 }
 export function regionAliases(region:RegionEntry) {
  const city=cityById.get(regionDisplayCityIds[region.id]);
- return [...new Set([region.name,...region.aliases,...Object.values(region.names),...(city?[city.name,...Object.values(city.names)]:[])])];
+ return [...new Set([region.name,...region.aliases,...Object.values(region.names),...(city?[city.name,...Object.values(city.names),...SUPPORTED_LOCALES.map(locale=>cityName(city.id,city.name,locale))]:[])])];
 }
 export function cityDistrictName(city:CityEntry,locale:string) {
  const district=districtById.get(city.district);return district?.names[locale]??district?.name??'';
 }
 export function localizedPlaceFields(fields:Record<string,unknown>,locale:string): Record<string,unknown> {
  const city=cityById.get(String(fields.place_city_id??'')),region=regionById.get(String(fields.place_region_id??''));
- return {...fields,place_search_terms:[...new Set([city?.name??"",...Object.values(city?.names??{}),...(aliasOverrides[city?.id??""]??[]),...(region?regionAliases(region):[]),...(SUPPORTED_LOCALES.map(language=>fields.place_country_code?countryName(String(fields.place_country_code),language):""))])],place_region_aliases:region?regionAliases(region):[],place_city_name:city?.names[locale]??fields.place_city_name,place_region_name:region?regionDisplayName(region.id,locale):fields.place_region_name};
+ return {...fields,place_search_terms:[...new Set([city?.name??"",...Object.values(city?.names??{}),...(aliasOverrides[city?.id??""]??[]),...(region?regionAliases(region):[]),...(SUPPORTED_LOCALES.map(language=>fields.place_country_code?countryName(String(fields.place_country_code),language):""))])],place_region_aliases:region?regionAliases(region):[],place_city_name:city ? city.names[locale] ?? cityName(city.id,String(fields.place_city_name??city.name),locale) : fields.place_city_name,place_region_name:region?regionDisplayName(region.id,locale):fields.place_region_name};
 }
 export function aliases(city:typeof data.cities[number]) {return [...new Set([city.name,...city.aliases,...Object.values(city.names),...SUPPORTED_LOCALES.map(locale=>cityName(city.id,city.name,locale)),...(aliasOverrides[city.id]??[])])];}
 type CityRecord=typeof data.cities[number];

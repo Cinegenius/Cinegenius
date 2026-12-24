@@ -12,6 +12,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Building2, CalendarDays, ExternalLink, RefreshCw, Search } from "lucide-react";
 import OrganizationEntryBrowser from "@/components/organizations/OrganizationEntryBrowser";
 import NewsGallery from "@/components/organizations/NewsGallery";
+import { NewsEditionReview } from "@/components/organizations/NewsEditionEditor";
+import type { NewsEditions } from "@/lib/news-editions";
 import MediaImage from "@/components/MediaImage";
 import { confirmDialog, promptDialog, dismissNativeDialog } from "@/lib/native-dialog";
 
@@ -41,6 +43,7 @@ type OrganizationItem = {
 };
 
 type EntryItem = {
+  language_editions?: NewsEditions | null;
   publication_authority?: "admin" | "editorial" | null;
   id: string;
   slug: string;
@@ -311,6 +314,7 @@ function AdminOrganizationWorkspace() {
               </div>
               <div>{entry.moderation_status === "approved" && entry.organization && <Link href={`/news/${entry.organization.slug}/${entry.slug}`} target="_blank" className="inline-flex items-center gap-1 text-xs text-gold">{t("openPublic")}<ExternalLink size={12} /></Link>}</div>
             </div>
+            {entry.entry_type === "news" && entry.language_editions && <NewsEditionReview value={entry.language_editions} />}
             {Array.isArray(entry.image_gallery) && entry.image_gallery.length > 0 && <details className="mt-3"><summary className="min-h-11 cursor-pointer text-sm text-text-primary">{organizationText("entryImage")}</summary><NewsGallery cover={entry.image_url} gallery={entry.image_gallery} review /></details>}
             <div className="mt-4">{actionButtons("entry", entry.id, entry.moderation_status)}</div>
           </article>

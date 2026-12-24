@@ -14,14 +14,10 @@
 .organizationSlot{min-width:0;flex:1}
 .organizations{display:flex;align-items:center;gap:8px;min-width:0;flex:1;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
 .organizations::-webkit-scrollbar{display:none}
-.organizations a,.organizations button,.tools button{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;flex-shrink:0;border:1px solid var(--cg-app-border,rgba(255,255,255,.13));border-radius:14px;background:var(--cg-app-surface,#1b1d23);color:var(--cg-app-muted,#b8b9be)}
+.organizations a,.organizations button{display:flex;align-items:center;justify-content:center;min-width:44px;height:44px;flex-shrink:0;border:1px solid var(--cg-app-border,rgba(255,255,255,.13));border-radius:14px;background:var(--cg-app-surface,#1b1d23);color:var(--cg-app-muted,#b8b9be)}
 .organizations a{width:52px}
 .organizationLogo{display:block;max-width:44px;max-height:36px;object-fit:contain}
-.tools,.translationTools{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.tools:empty{display:none}
-.tools button{width:44px;cursor:pointer}
-.tools button[aria-pressed="true"]{color:var(--cg-app-accent,#c2f135)}
-.organizations a:focus-visible,.organizations button:focus-visible,.tools button:focus-visible{outline:2px solid var(--cg-app-accent,#c2f135);outline-offset:2px}
+.organizations a:focus-visible,.organizations button:focus-visible{outline:2px solid var(--cg-app-accent,#c2f135);outline-offset:2px}
 .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
 .results article{min-width:0}
 .card{display:flex;position:relative;flex-direction:column;min-width:0;height:100%;overflow:hidden;border:1px solid var(--cg-app-border,rgba(255,255,255,.13));border-radius:18px;background:var(--cg-app-surface,#1b1d23);color:var(--cg-app-ink,#f4f4f6);text-decoration:none}

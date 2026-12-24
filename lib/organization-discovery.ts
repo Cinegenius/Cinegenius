@@ -1,3 +1,6 @@
+import type { OrganizationNewsEntry } from '@/lib/organization-data';
+import { selectedNewsLocale } from '@/lib/news-language-server';
+import { newsEditionColumns, publicNewsCopy } from '@/lib/public-news-editions';
 import "server-only";
 import { db } from "@/lib/db";
 import { newsDiscoveryIndex, regionalNews } from '@/lib/news-discovery';
@@ -44,6 +47,7 @@ export async function organizationDiscovery(page=1,limit=24,country:unknown='',p
 export async function latestOrganizationEntries(country = '', topic: OrganizationTopic | '' = '', requestedLimit = 3, withCover = false) {
  const limit = Number.isFinite(requestedLimit) ? Math.min(12, Math.max(1, Math.floor(requestedLimit))) : 3;
  const selectedTopic = isOrganizationTopic(topic) ? topic : '';
+ const locale = await selectedNewsLocale();
  const ids = country ? regionalNews(await newsDiscoveryIndex(), country, true)
   .filter(row => !selectedTopic || row.topic === selectedTopic).slice(0, withCover ? undefined : limit).map(row => row.id) : null;
  if (ids && !ids.length) return [];
@@ -52,7 +56,7 @@ export async function latestOrganizationEntries(country = '', topic: Organizatio
   ? Array.from({length: Math.ceil(ids.length / 200)}, (_, index) => ids.slice(index * 200, (index + 1) * 200)) : [ids];
  const read = async (batch: string[] | null, remaining: number) => {
   let query=db.from('organization_entries')
-   .select('id,slug,title,summary,entry_type,topic,image_url,image_gallery,starts_at,ends_at,created_at,place_country_code,city,organization:organizations!inner(id,slug,name,logo_url,moderation_status,place_country_code,region)')
+   .select('id,slug,title,summary,entry_type,topic,image_url,image_gallery,starts_at,ends_at,created_at,place_country_code,city' + newsEditionColumns(locale, 'card') + ',organization:organizations!inner(id,slug,name,logo_url,moderation_status,place_country_code,region)')
    .eq('moderation_status','approved').eq('organization.moderation_status','approved')
    .or(`entry_type.eq.news,ends_at.gte.${new Date().toISOString()},and(ends_at.is.null,starts_at.gte.${new Date().toISOString()})`)
    .order('created_at',{ascending:false}).order('id').limit(remaining);
@@ -61,12 +65,13 @@ export async function latestOrganizationEntries(country = '', topic: Organizatio
   if (selectedTopic) query = query.eq('topic', selectedTopic);
   const result = await query;
   if(result.error) throw new Error('organization_entries_unavailable');
-  return (result.data??[]).filter(row => (!selectedTopic || row.topic === selectedTopic) && newsMatchesCountry(row, country));
+  const rows = (result.data ?? []) as unknown as Omit<OrganizationNewsEntry, 'moderation_status'>[];
+  return rows.filter(row => (!selectedTopic || row.topic === selectedTopic) && newsMatchesCountry(row, country));
  };
  const entries: Awaited<ReturnType<typeof read>> = [];
  for (const batch of batches) {
   entries.push(...await read(batch, limit - entries.length));
   if (entries.length >= limit) break;
  }
- return entries.slice(0, limit);
+ return entries.slice(0, limit).map(row => publicNewsCopy(row, locale));
 }
