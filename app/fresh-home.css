@@ -1,3 +1,80 @@
+/* Align the promise and benefits with the two Fresh Frames columns. */
+.home-positioning {
+  container-type: inline-size;
+  min-width: 0;
+  grid-column: 1 / -1;
+  border-block-end: 1px solid #414442;
+  /* Fresh Frames already provides the space below the divider. */
+  margin-block-end: -1rem;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+.home-positioning-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4%;
+  padding-block: clamp(22px, 2.05cqi, 30px) clamp(21px, 1.95cqi, 28px);
+}
+.home-positioning h1 {
+  font: 400 clamp(30px, 3.52cqi, 47px)/1.12 var(--font-impact);
+  text-transform: uppercase;
+  letter-spacing: -.021em;
+  text-wrap: balance;
+}
+.home-positioning h1 span { color: var(--frame-lime); }
+/* The display face has no Cyrillic glyphs. Keep long words intact in the wider fallback. */
+.home-positioning h1:is(:lang(ru), :lang(uk)) {
+  font: 700 clamp(28px, 3.2cqi, 43px)/1.15 var(--font-dm-sans), sans-serif;
+  text-transform: none;
+}
+.home-positioning h1:is(:lang(ru), :lang(uk), :lang(sw), :lang(ta)) span { display: block; }
+.home-positioning h1:is(:lang(hi), :lang(ta), :lang(te)) { line-height: 1.32; letter-spacing: normal; }
+.home-positioning p {
+  margin-block-start: 10px;
+  font-size: clamp(15px, 1.4cqi, 19px);
+  color: #d4d7d2;
+  letter-spacing: -.014em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.home-positioning ul {
+  margin-inline-start: -2cqi;
+  padding-inline-start: 2cqi;
+  border-inline-start: 1px solid #414442;
+  display: grid;
+  gap: 8px;
+  font-weight: 550;
+  color: #f3f4ef;
+  font-size: clamp(14px, 1.18cqi, 16px);
+  line-height: 1.35;
+  letter-spacing: -.009em;
+}
+.home-positioning li { display: flex; align-items: center; gap: 11px; }
+.home-positioning svg { flex: none; color: var(--frame-lime); width: 1.17em; height: 1.17em; stroke-width: 2.4; }
+@container (max-width: 865px) {
+  .home-positioning-content { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .home-positioning ul {
+    border-inline-start: 0;
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+  }
+  .home-positioning h1 { font-size: clamp(29px, 4.85cqi, 40px); }
+  .home-positioning p { margin-block-start: 8px; font-size: 16px; }
+}
+@container (max-width: 610px) {
+  .home-positioning-content { padding-block: 20px 18px; gap: 13px; }
+  .home-positioning h1 { font-size: clamp(27px, 9.5cqi, 40px); line-height: 1.15; letter-spacing: -.023em; }
+  .home-positioning h1:is(:lang(ru), :lang(uk), :lang(ta)) { font-size: clamp(19px, 6.75cqi, 36px); }
+  .home-positioning h1 span { display: block; }
+  .home-positioning p { font-size: 15px; max-width: 42ch; margin-block-start: 10px; text-wrap: balance; }
+  .home-positioning ul { display: grid; gap: 5px; font-size: 14px; }
+  .home-positioning li { gap: 9px; }
+}
+
 /* Alternating edge-to-edge sections keep the same content edges as the map. */
 .home-feed {
   --home-gap: clamp(20px, 3vw, 46px);

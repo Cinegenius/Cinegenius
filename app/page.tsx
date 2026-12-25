@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 export const revalidate = 60;
 
 import {
-  MapPin, ArrowRight,
+  MapPin, ArrowRight, Check,
   Clock, Package2, Film, Smartphone, Building2, BriefcaseBusiness, ShoppingBag,
 } from "lucide-react";
 import HeroSearch from "@/components/HeroSearch";
@@ -284,12 +284,23 @@ export default async function HomePage() {
   const photos = offline ? Promise.resolve([]) : homePhotos(userId);
   return <NativeHomePresentation
     backdrop={<SiteBackdrop className="pointer-events-none fixed inset-0 z-[-1]" />}
-    intro={<div className="min-w-0">
-      <h1 className="sr-only">{t("heroTitle1")} <span>{t("heroTitle2")}</span></h1>
-      <p className="sr-only">{t("homepageDescription")}</p>
-      <HeroSearch />
-    </div>}
-    feature={<Suspense fallback={<FreshFramesLoading />}><HomeFeature photos={photos} viewerId={userId} offline={offline} /></Suspense>}
+    intro={<div className="min-w-0"><HeroSearch /></div>}
+    feature={<>
+      <div className="home-positioning">
+        <div className="home-positioning-content">
+          <div>
+            <h1>{t("positioningFrom")} <span>{t("positioningFor")}</span></h1>
+            <p>{t("positioningDescription")}</p>
+          </div>
+          <ul>
+            <li><Check aria-hidden="true" />{t("positioningProfiles")}</li>
+            <li><Check aria-hidden="true" />{t("positioningCommission")}</li>
+            <li><Check aria-hidden="true" />{t("positioningContact")}</li>
+          </ul>
+        </div>
+      </div>
+      <Suspense fallback={<FreshFramesLoading />}><HomeFeature photos={photos} viewerId={userId} offline={offline} /></Suspense>
+    </>}
     discovery={<HomeDiscovery />}
     note={<HomeCommunityNote />}
     notice={<p data-home-app-notice><Smartphone size={15} aria-hidden="true"/>{t("appComingSoon")}</p>}
