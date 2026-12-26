@@ -6,7 +6,6 @@ import { publicNavigationItem } from "@/lib/site-navigation";
 import styles from "./HomeDiscovery.module.css";
 
 const mainAreas = ["crew", "companies", "locations", "marketplace"] as const;
-const moreAreas = ["jobs", "schools", "news", "projects", "organizations", "apps"] as const;
 
 export default async function HomeDiscovery() {
   const [t, nav] = await Promise.all([getTranslations("home"), getTranslations("nav")]);
@@ -19,12 +18,6 @@ export default async function HomeDiscovery() {
             <Image src={`/fresh-frames/${id}.webp`} alt="" fill unoptimized />
             <span>{nav(key)}</span><ArrowUpRight size={22} aria-hidden="true" />
           </Link>;
-        })}
-      </div>
-      <div className={styles.more}>
-        {moreAreas.map(id => {
-          const { href, key } = publicNavigationItem(id);
-          return <Link key={id} href={href}>{nav(key)}<ArrowUpRight size={15} aria-hidden="true" /></Link>;
         })}
       </div>
     </nav>
