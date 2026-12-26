@@ -179,6 +179,7 @@ function ProfileSetupContent() {
   const [finished, setFinished] = useState<QuickStartDraft | null>(null);
   const [profileIsPrivate, setProfileIsPrivate] = useState(false);
   const [profilePublic, setProfilePublic] = useState(false);
+  const [initialPrivacy, setInitialPrivacy] = useState(false);
   const [profileExists, setProfileExists] = useState(false);
   const [completionPending, setCompletionPending] = useState(false);
   const [retrySeconds, setRetrySeconds] = useState(0);
@@ -273,7 +274,7 @@ function ProfileSetupContent() {
       fetchSetup("/api/user-settings", { cache: "no-store", headers }).then(response => response.ok ? response.json() : null).catch(() => null),
     ]).then(([saved, profile, settings]) => {
       if (!active) return;
-      if (typeof settings?.settings?.show_in_home_crew !== "boolean") throw new Error(uiText("PrivacySettings.error"));
+      if (typeof settings?.settings?.show_in_home_crew !== "boolean" || (!profile.exists && typeof settings.hasSavedSettings !== "boolean")) throw new Error(uiText("PrivacySettings.error"));
       setProfileIsPrivate(["private", "members"].includes(settings?.settings?.profile_visibility) || settings?.settings?.ghost_mode === true);
       setProfileExists(profile?.exists === true);
       setSavedProfile(profile?.profile ?? null);
@@ -322,7 +323,11 @@ function ProfileSetupContent() {
       nextDraft = initializeSetupCareerStage(nextDraft, profile?.exists ? profile.profile : null);
       nextDraft = initializeSetupOccupationForm(nextDraft, profile?.exists ? profile.profile : null);
       nextDraft = initializeSetupPresentation(nextDraft, profile?.exists ? profile.profile : null);
-      nextDraft = { ...nextDraft, showInHomeCrew: nextDraft.showInHomeCrew ?? settings.settings.show_in_home_crew };
+      const firstChoice = !profile.exists && settings.hasSavedSettings === false;
+      setInitialPrivacy(firstChoice);
+      nextDraft = { ...nextDraft, ...(firstChoice && {shareProfileCity: nextDraft.shareProfileCity === true, shareProfileMap: nextDraft.shareProfileCity === true && nextDraft.shareProfileMap === true}), showInHomeCrew: firstChoice
+        ? typeof nextDraft.shareProfileCity === "boolean" && nextDraft.showInHomeCrew === true
+        : nextDraft.showInHomeCrew ?? settings.settings.show_in_home_crew };
       setDraft(nextDraft);
 
       setReady(true);
@@ -655,7 +660,13 @@ function ProfileSetupContent() {
 
       if (needsPublicSetupProfile(progress.intents)) {
         if (!user?.id || typeof progress.showInHomeCrew !== "boolean") throw new Error(uiText("PrivacySettings.error"));
-        try { await saveHomeCrewPreference(user.id, progress.showInHomeCrew); }
+        try {
+          const location = progress.shareProfileCity === true;
+          const map = location && progress.shareProfileMap === true;
+          await saveHomeCrewPreference(user.id, progress.showInHomeCrew,
+            initialPrivacy ? {location, map} : undefined);
+          setInitialPrivacy(false);
+        }
         catch { throw new Error(uiText("PrivacySettings.error")); }
       }
 
@@ -1080,6 +1091,27 @@ function ProfileSetupContent() {
         </div>}
 
         {draft.step === "review" && <div className="space-y-4">
+          {needsProfile && initialPrivacy && <fieldset className="min-w-0 rounded-xl border border-border p-4">
+            <legend className="px-2 text-sm font-semibold">{uiText("PrivacySettings.visibility")}</legend>
+            <p className="mb-3 text-sm text-text-secondary">{uiText("PrivacySettings.locationHelp")}</p>
+            {(["shareProfileCity", "shareProfileMap"] as const).map(field => (
+              <label key={field} className="flex min-h-11 items-center justify-between gap-3 text-sm">
+                {uiText(field === "shareProfileCity" ? "PrivacySettings.location_visibility" : "PrivacySettings.map_visibility")}
+                <select className="min-h-11 min-w-0 max-w-[55%] rounded-lg border border-border bg-bg-primary px-2"
+                  value={draft[field] && draft.shareProfileCity ? "public" : "hidden"}
+                  disabled={saving || (field === "shareProfileMap" && !draft.shareProfileCity)}
+                  onChange={event => {
+                    const visible = event.target.value === "public";
+                    setDraft(current => ({ ...current, [field]: visible,
+                      ...(!visible && {shareProfileMap: false}) }));
+                    setError("");
+                  }}>
+                  <option value="hidden">{uiText("PrivacySettings.audience.hidden")}</option>
+                  <option value="public">{uiText("PrivacySettings.audience.public")}</option>
+                </select>
+              </label>
+            ))}
+          </fieldset>}
           {needsProfile && <HomeCrewPreference checked={draft.showInHomeCrew === true} disabled={saving} onChange={value => update("showInHomeCrew", value)} />}
           <ReviewSection title={t("copy66")} onEdit={() => editReview("name")}><ReviewRow label={t("name")} value={draft.name} /></ReviewSection>
           {!companyOnly && <ReviewSection title={t("copy83")} onEdit={() => editReview("location")}><ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /></ReviewSection>}

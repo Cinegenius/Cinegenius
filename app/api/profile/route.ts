@@ -115,14 +115,7 @@ export async function GET(req: NextRequest) {
   // Reading a profile must not write Clerk metadata: session claims can lag,
   // and repeated GETs otherwise exhaust the per-user metadata write limit.
   if (data) {
-    const res = privateNoStoreJson({ profile: data, exists: true, unavailableFields });
-    res.cookies.set("cg_profile_ok", "1", {
-      httpOnly: true,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 30,
-    });
-    return res;
+    return privateNoStoreJson({ profile: data, exists: true, unavailableFields });
   }
 
   return privateNoStoreJson({ profile: null, exists: false, unavailableFields: [] });
@@ -311,16 +304,7 @@ export async function POST(req: NextRequest) {
 
   revalidateTag("profiles", { expire: 0 });
 
-  // Set a cookie so the middleware can immediately pass the user through
-  // without waiting for the JWT to be re-issued with the new metadata.
-  const res = NextResponse.json({ profile: data, unavailableFields });
-  res.cookies.set("cg_profile_ok", "1", {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30, // 30 days
-  });
-  return res;
+  return NextResponse.json({ profile: data, unavailableFields });
 }
 
 // All known profile columns — any unknown key from the client is silently dropped

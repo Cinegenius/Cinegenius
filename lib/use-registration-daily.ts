@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { readAnalyticsConsent } from "@/lib/analytics-consent";
+import { readSetupConsent } from "@/lib/analytics-consent";
 import { registrationDays, type RegistrationStep } from "@/lib/registration-daily";
 
 /** Only this mounted email form remembers which steps it has already reported. */
@@ -11,7 +11,7 @@ export function createRegistrationCounter() {
   return (step: RegistrationStep) => {
     try {
       if (typeof window === "undefined" || window.location.pathname !== "/sign-up" ||
-          readAnalyticsConsent() !== "accepted" || sent.has(step)) return;
+          readSetupConsent() !== "accepted" || sent.has(step)) return;
       if (step === "started") day = registrationDays()[0];
       if (!day) return;
       sent.add(step);

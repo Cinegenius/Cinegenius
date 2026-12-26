@@ -75,6 +75,8 @@ export type QuickStartDraft = {
   profileCoverUrl?: string;
   profilePresentation?: ProfilePresentation;
   showInHomeCrew?: boolean;
+  shareProfileCity?: boolean;
+  shareProfileMap?: boolean;
   occupationForm?: OccupationForm;
   careerStage?: CareerStage;
   primaryOccupation?: PrimaryOccupation | null;
@@ -299,6 +301,8 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
     providerImageUrl: typeof input.providerImageUrl === "string" ? input.providerImageUrl.slice(0, 1200) : "",
     ...(typeof input.profileAvatarUrl === "string" ? { profileAvatarUrl: input.profileAvatarUrl.slice(0, 1200) } : {}),
     ...(typeof input.profileCoverUrl === "string" ? { profileCoverUrl: input.profileCoverUrl.slice(0, 1200) } : {}),
+    ...(typeof input.shareProfileCity === "boolean" ? { shareProfileCity: input.shareProfileCity } : {}),
+    ...(typeof input.shareProfileMap === "boolean" ? { shareProfileMap: input.shareProfileMap } : {}),
     ...(typeof input.showInHomeCrew === "boolean" ? { showInHomeCrew: input.showInHomeCrew } : {}),
     ...(isProfilePresentation(input.profilePresentation) ? { profilePresentation: input.profilePresentation } : {}),
     ...(isCareerStage(input.careerStage) ? {careerStage: input.careerStage} : {}),
