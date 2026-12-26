@@ -4232,7 +4232,7 @@
     "text_188abb11361064": "19. Bezpieczeństwo danych",
     "text_5e6d173d294b4f": "Wszystkie transfery danych są szyfrowane protokołem HTTPS/TLS. Dostęp do danych w bazie jest ściśle ograniczony do upoważnionych użytkowników przez Row Level Security (RLS) — każdy użytkownik ma dostęp tylko do dozwolonych rekordów. Nie przechowujemy haseł. Dostęp administracyjny do platformy jest rejestrowany i ograniczony do niewielkiej liczby osób.",
     "text_421e74a6d64849": "20. Twoje prawa (art. 15–21 RODO)",
-    "text_c7bccc84802cbf": "Przysługują Ci następujące prawa wobec nas jako administratora danych:",
+    "text_c7bccc84802cbf": "W zależności od sposobu przetwarzania danych możesz skorzystać z następujących praw.",
     "text_471d3044e1c802": "<part1>Dostęp</part1> — Jakie dane o Tobie przetwarzamy (art. 15 RODO)",
     "text_36d9ab8e2fbb50": "<part1>Sprostowanie</part1> — Poprawa nieścisłych danych (art. 16 RODO)",
     "text_94d0d1954f6b1e": "<part1>Usunięcie</part1> — Twoich danych, chyba że obowiązki przechowywania temu zapobiegają (art. 17 RODO)",

@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Segurança dos dados",
     "text_5e6d173d294b4f": "Todas as transferências de dados são criptografadas com HTTPS/TLS. O acesso aos dados do banco é estritamente limitado a usuários autorizados via Row Level Security (RLS) — cada usuário acessa apenas registros permitidos. Não armazenamos senhas. O acesso administrativo à plataforma é registrado e restrito a poucas pessoas.",
     "text_421e74a6d64849": "20. Seus direitos (Art. 15–21 GDPR)",
-    "text_c7bccc84802cbf": "Você tem os seguintes direitos contra nós como controlador de dados:",
+    "text_c7bccc84802cbf": "Dependendo do tratamento dos seus dados, você pode exercer os seguintes direitos.",
     "text_471d3044e1c802": "<part1>Acesso</part1> — Quais dados processamos sobre você (Art. 15 GDPR)",
     "text_36d9ab8e2fbb50": "<part1>Retificação</part1> — Correção de dados imprecisos (Art. 16 GDPR)",
     "text_94d0d1954f6b1e": "<part1>Eliminação</part1> — Dos seus dados, salvo obrigações legais de retenção (Art. 17 GDPR)",

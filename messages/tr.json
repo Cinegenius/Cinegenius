@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Veri güvenliği",
     "text_5e6d173d294b4f": "Tüm veri aktarımları HTTPS/TLS ile şifrelenir. Veritabanı erişimi, Satır Düzeyi Güvenlik (RLS) ile yetkili kullanıcılarla sınırlıdır — her kullanıcı yalnızca izin verilen kayıtlara erişebilir. Şifreleri saklamıyoruz. Yönetici platform erişimi kaydedilir ve sınırlı sayıda kişiyle kısıtlanmıştır.",
     "text_421e74a6d64849": "20. Haklarınız (GDPR Madde 15–21)",
-    "text_c7bccc84802cbf": "Veri sorumlusu olarak bize karşı aşağıdaki haklara sahipsiniz:",
+    "text_c7bccc84802cbf": "Verilerinin nasıl işlendiğine bağlı olarak aşağıdaki hakları kullanabilirsin.",
     "text_471d3044e1c802": "<part1>Erişim</part1> — Hakkınızda işlenen veriler (GDPR Madde 15)",
     "text_36d9ab8e2fbb50": "<part1>Düzeltme</part1> — Yanlış verilerin düzeltilmesi (GDPR Madde 16)",
     "text_94d0d1954f6b1e": "<part1>Silme</part1> — Verilerinizin silinmesi, saklama yükümlülükleri engellemediği sürece (GDPR Madde 17)",

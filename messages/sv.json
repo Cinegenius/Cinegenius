@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Datasäkerhet",
     "text_5e6d173d294b4f": "Alla dataöverföringar krypteras med HTTPS/TLS. Åtkomst till databasuppgifter begränsas strikt till behöriga användare genom Row Level Security (RLS). Varje användare får endast tillgång till de poster som användaren har rätt att se. Vi lagrar inga lösenord. Administrativ åtkomst till plattformen loggas och begränsas till ett fåtal personer.",
     "text_421e74a6d64849": "20. Dina rättigheter (artikel 15–21 i GDPR)",
-    "text_c7bccc84802cbf": "Du har följande rättigheter gentemot oss som personuppgiftsansvarig:",
+    "text_c7bccc84802cbf": "Beroende på hur vi behandlar dina uppgifter kan du utöva följande rättigheter.",
     "text_471d3044e1c802": "<part1>Tillgång</part1> – vilka uppgifter vi behandlar om dig (artikel 15 i GDPR)",
     "text_36d9ab8e2fbb50": "<part1>Rättelse</part1> – korrigering av felaktiga uppgifter (artikel 16 i GDPR)",
     "text_94d0d1954f6b1e": "<part1>Radering</part1> – av dina uppgifter, om inte lagringsskyldigheter hindrar detta (artikel 17 i GDPR)",

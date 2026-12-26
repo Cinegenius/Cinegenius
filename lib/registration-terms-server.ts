@@ -3,6 +3,13 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/locales";
 import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_SOURCE, REGISTRATION_TERMS_METADATA_KEY } from "@/lib/registration-terms";
 
+// New submissions must use the current version. A verified creation webhook
+// may arrive later for a registration started under the preceding terms.
+const signedTermsSources = new Map<string, string>([
+  [REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_SOURCE],
+  ["2026-12-12.1", "2dec04d66c6c30f91df2406099997900d3bb3d9b"],
+]);
+
 const MAX_COMPLETION_DELAY = 7 * 24 * 60 * 60 * 1000;
 function signingKey() {
   const secret = process.env.CLERK_WEBHOOK_SECRET;
@@ -42,7 +49,8 @@ export function registrationTermsFromCreatedUser(data: Record<string, unknown>) 
   if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) return null;
   let receipt: Record<string, unknown>;
   try { receipt = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")); } catch { return null; }
-  if (!receipt || receipt.version !== REGISTRATION_TERMS_VERSION || receipt.source !== REGISTRATION_TERMS_SOURCE
+  if (!receipt || typeof receipt.version !== "string" || typeof receipt.source !== "string"
+    || signedTermsSources.get(receipt.version) !== receipt.source
     || !isAppLocale(receipt.locale) || typeof receipt.acceptedAt !== "number" || !Number.isSafeInteger(receipt.acceptedAt)
     || typeof data.created_at !== "number" || !Number.isSafeInteger(data.created_at)
     || receipt.acceptedAt < 1 || data.created_at < receipt.acceptedAt - 60_000 || data.created_at - receipt.acceptedAt > MAX_COMPLETION_DELAY) return null;

@@ -4232,7 +4232,7 @@
     "text_188abb11361064": "19. Segurança dos dados",
     "text_5e6d173d294b4f": "Todas as transferências de dados são encriptadas com HTTPS/TLS. O acesso aos dados da base é estritamente limitado a utilizadores autorizados através de Row Level Security (RLS) — cada utilizador acede apenas a registos permitidos. Não armazenamos palavras-passe. O acesso administrativo à plataforma é registado e restrito a poucas pessoas.",
     "text_421e74a6d64849": "20. Os seus direitos (Art. 15–21 RGPD)",
-    "text_c7bccc84802cbf": "Tem os seguintes direitos contra nós como controlador de dados:",
+    "text_c7bccc84802cbf": "Consoante o tratamento dos teus dados, podes exercer os seguintes direitos.",
     "text_471d3044e1c802": "<part1>Acesso</part1> — Que dados processamos sobre si (Art. 15 RGPD)",
     "text_36d9ab8e2fbb50": "<part1>Retificação</part1> — Correção de dados incorretos (Art. 16 RGPD)",
     "text_94d0d1954f6b1e": "<part1>Eliminação</part1> — Dos seus dados, salvo obrigações de conservação (Art. 17 RGPD)",

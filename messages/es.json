@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Seguridad de los datos",
     "text_5e6d173d294b4f": "Todas las transmisiones de datos están cifradas mediante HTTPS/TLS. El acceso a los datos de la base de datos está limitado estrictamente a los usuarios autorizados mediante Row Level Security (RLS): cada usuario solo puede acceder a los registros permitidos. No almacenamos contraseñas. Los accesos administrativos a la plataforma quedan registrados y se limitan a unas pocas personas.",
     "text_421e74a6d64849": "20. Tus derechos (arts. 15–21 del RGPD)",
-    "text_c7bccc84802cbf": "Tienes los siguientes derechos frente a nosotros como responsables del tratamiento:",
+    "text_c7bccc84802cbf": "Según el tratamiento de tus datos, puedes ejercer los siguientes derechos.",
     "text_471d3044e1c802": "<part1>Acceso</part1>: saber qué datos tuyos tratamos (art. 15 del RGPD)",
     "text_36d9ab8e2fbb50": "<part1>Rectificación</part1>: corregir datos inexactos (art. 16 del RGPD)",
     "text_94d0d1954f6b1e": "<part1>Supresión</part1>: eliminar tus datos, salvo obligaciones de conservación (art. 17 del RGPD)",

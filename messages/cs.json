@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Zabezpečení údajů",
     "text_5e6d173d294b4f": "Veškeré přenosy dat jsou šifrovány pomocí HTTPS/TLS. Přístup k databázovým údajům je pomocí Row Level Security (RLS) přísně omezen na oprávněné uživatele – každý uživatel může přistupovat pouze k povoleným záznamům. Hesla neukládáme. Administrátorské přístupy na platformu se zaznamenávají a jsou omezeny na několik osob.",
     "text_421e74a6d64849": "20. Vaše práva (čl. 15–21 GDPR)",
-    "text_c7bccc84802cbf": "Vůči nám jako správci máte následující práva:",
+    "text_c7bccc84802cbf": "V závislosti na způsobu zpracování údajů můžeš uplatnit následující práva.",
     "text_471d3044e1c802": "<part1>Přístup k údajům</part1> – jaké údaje o vás zpracováváme (čl. 15 GDPR)",
     "text_36d9ab8e2fbb50": "<part1>Oprava</part1> – oprava nesprávných údajů (čl. 16 GDPR)",
     "text_94d0d1954f6b1e": "<part1>Výmaz</part1> – vašich údajů, nebrání-li tomu povinnosti uchovávání (čl. 17 GDPR)",

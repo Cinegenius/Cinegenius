@@ -163,6 +163,8 @@ export default async function RootLayout({
   return (
     <ClerkProvider
       dynamic
+      telemetry={false}
+      prefetchUI={false}
       localization={clerkLocalization}
       taskUrls={AUTH_TASK_URLS}
       signUpForceRedirectUrl="/profile-setup?welcome=1"
@@ -177,13 +179,6 @@ export default async function RootLayout({
         className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable} ${anton.variable} ${devanagari.variable} ${tamil.variable} ${telugu.variable}`}
         style={scriptFontStyles(locale)}
       >
-        <head>
-          {/* Clerk JS loads from these domains — early connection cuts auth init time */}
-          <link rel="preconnect" href="https://clerk.cinegenius.co" />
-          <link rel="preconnect" href="https://img.clerk.com" />
-          <link rel="dns-prefetch" href="https://clerk.cinegenius.co" />
-          <link rel="dns-prefetch" href="https://clerk.com" />
-        </head>
         <body className="min-h-screen flex flex-col bg-bg-primary text-text-primary font-sans">
           <AppIntlProvider locale={locale} messages={clientMessages(messages)} now={now} timeZone={timeZone}>
           <ThemeProvider>

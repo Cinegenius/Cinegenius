@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Adatbiztonság",
     "text_5e6d173d294b4f": "Minden adatátvitelt HTTPS/TLS titkosítás véd. Az adatbázis adataihoz való hozzáférést a sorszintű biztonság (RLS) szigorúan a jogosult felhasználókra korlátozza — minden felhasználó csak a számára engedélyezett rekordokat érheti el. Jelszavakat nem tárolunk. A platform adminisztratív hozzáféréseit naplózzuk, és kevés személyre korlátozzuk.",
     "text_421e74a6d64849": "20. Jogaid (GDPR 15–21. cikk)",
-    "text_c7bccc84802cbf": "Velünk mint adatkezelővel szemben a következő jogok illetnek meg:",
+    "text_c7bccc84802cbf": "Az adatkezelés módjától függően az alábbi jogokat gyakorolhatod.",
     "text_471d3044e1c802": "<part1>Hozzáférés</part1> — Milyen adatokat kezelünk rólad (GDPR 15. cikk)",
     "text_36d9ab8e2fbb50": "<part1>Helyesbítés</part1> — Pontatlan adatok javítása (GDPR 16. cikk)",
     "text_94d0d1954f6b1e": "<part1>Törlés</part1> — Adataid törlése, ha azt megőrzési kötelezettség nem akadályozza (GDPR 17. cikk)",

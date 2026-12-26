@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Gegevensbeveiliging",
     "text_5e6d173d294b4f": "Alle gegevensoverdrachten zijn versleuteld met HTTPS/TLS. Toegang tot databasegegevens is via Row Level Security (RLS) strikt beperkt tot bevoegde gebruikers — elke gebruiker kan uitsluitend de toegestane records benaderen. We slaan geen wachtwoorden op. Beheertoegang tot het platform wordt vastgelegd en is beperkt tot enkele personen.",
     "text_421e74a6d64849": "20. Je rechten (art. 15–21 AVG)",
-    "text_c7bccc84802cbf": "Je hebt tegenover ons als verwerkingsverantwoordelijke de volgende rechten:",
+    "text_c7bccc84802cbf": "Afhankelijk van hoe we je gegevens verwerken, kan je de volgende rechten uitoefenen.",
     "text_471d3044e1c802": "<part1>Inzage</part1> — Welke gegevens we over je verwerken (art. 15 AVG)",
     "text_36d9ab8e2fbb50": "<part1>Rectificatie</part1> — Correctie van onjuiste gegevens (art. 16 AVG)",
     "text_94d0d1954f6b1e": "<part1>Verwijdering</part1> — Van je gegevens, tenzij bewaarplichten zich daartegen verzetten (art. 17 AVG)",

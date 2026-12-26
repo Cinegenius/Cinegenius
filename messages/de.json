@@ -4157,7 +4157,7 @@
     "text_188abb11361064": "19. Datensicherheit",
     "text_5e6d173d294b4f": "Alle Datenübertragungen sind mit HTTPS/TLS verschlüsselt. Der Zugriff auf Datenbankdaten ist durch Row Level Security (RLS) strikt auf autorisierte Nutzer beschränkt — jeder Nutzer kann ausschließlich auf die ihm erlaubten Datensätze zugreifen. Passwörter werden von uns nicht gespeichert. Administrative Zugriffe auf die Plattform sind protokolliert und auf wenige Personen beschränkt.",
     "text_421e74a6d64849": "20. Deine Rechte (Art. 15–21 DSGVO)",
-    "text_c7bccc84802cbf": "Du hast folgende Rechte gegenüber uns als Verantwortlichem:",
+    "text_c7bccc84802cbf": "Je nach Verarbeitung kannst du folgende Rechte geltend machen.",
     "text_471d3044e1c802": "<part1>Auskunft</part1> — Welche Daten wir über dich verarbeiten (Art. 15 DSGVO)",
     "text_36d9ab8e2fbb50": "<part1>Berichtigung</part1> — Korrektur unrichtiger Daten (Art. 16 DSGVO)",
     "text_94d0d1954f6b1e": "<part1>Löschung</part1> — Deiner Daten, sofern keine Aufbewahrungspflichten entgegenstehen (Art. 17 DSGVO)",
