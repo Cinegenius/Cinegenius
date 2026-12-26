@@ -60,6 +60,23 @@
     "scope": "Clerk · Ostatnie 24 godziny do {time}. Liczone są oczekujące potwierdzenia po wysłaniu kodu oraz nieudane próby logowania i rejestracji. Jedna osoba może podjąć kilka prób.",
     "saved": "Ostatni zapisany krok · {step, select, name {Imię i nazwisko} goals {Wybór obszaru} location {Lokalizacja} details {Szczegóły} intro {Prezentacja} review {Podsumowanie} other {Konfiguracja}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Rejestracja przez e-mail",
+    "today": "Dzisiaj",
+    "yesterday": "Wczoraj",
+    "date": "Wybierz dzień",
+    "started": "Rozpoczęto",
+    "input": "Z błędem w formularzu",
+    "requested": "Poproszono o kod",
+    "verified": "Kod potwierdzony",
+    "completed": "Konto utworzone",
+    "note": "Zliczanie rozpoczyna się przy pierwszym wysłaniu formularza i wymaga zgody na analizę. Każdy krok jest liczony tylko raz na formularz, nawet przy wielu próbach. Błędy można później poprawić.",
+    "empty": "Brak danych za ten dzień.",
+    "unavailable": "Statystyki dzienne są niedostępne.",
+    "refresh": "Odśwież",
+    "loading": "Wczytywanie statystyk dziennych…",
+    "timezone": "Czas berliński"
+  },
   "CompanyDirectory": {
     "byCategory": "Według kategorii",
     "allCompanies": "Wszystkie firmy",

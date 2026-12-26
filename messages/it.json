@@ -60,6 +60,23 @@
     "scope": "Clerk · Ultime 24 ore fino a {time}. Si contano le conferme in sospeso dopo l’invio del codice e i tentativi di accesso e registrazione non riusciti. Una persona può fare più tentativi.",
     "saved": "Ultimo passaggio salvato · {step, select, name {Nome} goals {Scelta del settore} location {Località} details {Dettagli} intro {Presentazione} review {Riepilogo} other {Configurazione}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Registrazione via e-mail",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "date": "Seleziona giorno",
+    "started": "Avviata",
+    "input": "Con errori di compilazione",
+    "requested": "Codice richiesto",
+    "verified": "Codice verificato",
+    "completed": "Account creato",
+    "note": "Il conteggio inizia al primo invio e richiede il consenso all’analisi dei dati. Ogni passaggio viene conteggiato una sola volta per modulo, anche in caso di più tentativi. Gli errori possono essere corretti in seguito.",
+    "empty": "Non ci sono ancora dati per questo giorno.",
+    "unavailable": "Statistiche giornaliere non disponibili.",
+    "refresh": "Aggiorna",
+    "loading": "Caricamento delle statistiche giornaliere…",
+    "timezone": "Ora di Berlino"
+  },
   "CompanyDirectory": {
     "byCategory": "Per categoria",
     "allCompanies": "Tutte le aziende",

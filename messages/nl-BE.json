@@ -60,6 +60,23 @@
     "scope": "Clerk · Laatste 24 uur tot {time}. De telling omvat openstaande bevestigingen na het verzenden van een code en mislukte aanmeld- en registratiepogingen. Eén persoon kan meerdere pogingen doen.",
     "saved": "Laatst opgeslagen stap · {step, select, name {Naam} goals {Keuze van onderdeel} location {Plaats} details {Details} intro {Voorstelling} review {Overzicht} other {Instellingen}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Registratie via e-mail",
+    "today": "Vandaag",
+    "yesterday": "Gisteren",
+    "date": "Dag kiezen",
+    "started": "Gestart",
+    "input": "Met invoerfouten",
+    "requested": "Code aangevraagd",
+    "verified": "Code bevestigd",
+    "completed": "Account aangemaakt",
+    "note": "De telling begint bij de eerste verzending en vereist toestemming voor analyse. Elke stap telt maar één keer per formulier, ook bij meerdere pogingen. Fouten kunnen later worden verbeterd.",
+    "empty": "Voor deze dag zijn nog geen gegevens beschikbaar.",
+    "unavailable": "Dagstatistieken zijn niet beschikbaar.",
+    "refresh": "Vernieuwen",
+    "loading": "Dagstatistieken laden…",
+    "timezone": "Berlijnse tijd"
+  },
   "CompanyDirectory": {
     "byCategory": "Per categorie",
     "allCompanies": "Alle bedrijven",

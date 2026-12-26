@@ -14,6 +14,7 @@ import { finalizeThenNavigate, getMfaResendChannel, getPasswordSignInAction, res
 import { classifyPasswordResetError, PASSWORD_RESET_RESEND_COOLDOWN_SECONDS, validateNewPassword } from "@/lib/password-reset-flow";
 import { authErrorMessageKey, readableAuthError, type AuthErrorContext } from "@/lib/auth-error-message";
 import { useSetupAnalytics } from "@/lib/use-setup-analytics";
+import { useRegistrationDaily } from "@/lib/use-registration-daily";
 import { REGISTRATION_TERMS_VERSION, REGISTRATION_TERMS_METADATA_KEY } from "@/lib/registration-terms";
 
 // Clerk can finish loading before React hydrates. Keep the server and first
@@ -42,6 +43,24 @@ const inputClass = "mt-2 min-h-12 w-full rounded-xl border border-border bg-bg-s
 const buttonClass = "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-gold px-5 text-base font-bold text-bg-primary transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-60";
 const secondaryButtonClass = "inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-4 text-sm font-semibold text-text-secondary transition-colors hover:border-gold hover:text-gold disabled:opacity-60";
 const credentialActionClass = "inline-flex min-h-11 min-w-0 flex-1 basis-44 items-center justify-center rounded-xl border border-gold/60 bg-gold/5 px-3 py-2 text-center text-sm font-semibold text-gold [overflow-wrap:anywhere] hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-60";
+
+function usePasswordVisibility(id: string, busy: boolean) {
+  const t = useTranslations("auth");
+  const [visible, setVisible] = useState(false);
+  return {
+    hide: () => setVisible(false),
+    inputProps: {
+      id, type: visible ? "text" : "password", spellCheck: false, autoCorrect: "off", autoCapitalize: "none",
+      className: `${inputClass} pe-14`,
+    },
+    toggle: <button type="button" aria-controls={id} aria-pressed={visible}
+      aria-label={visible ? t("hidePassword") : t("showPassword")} disabled={busy}
+      onMouseDown={event => event.preventDefault()} onClick={() => setVisible(shown => !shown)}
+      className="absolute end-1 bottom-0.5 inline-flex size-11 items-center justify-center rounded-md text-text-muted hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+      {visible ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
+    </button>,
+  };
+}
 
 function revealCredentialHelp(panel: HTMLDivElement | null) {
   panel?.scrollIntoView({ block: "nearest" });
@@ -123,6 +142,7 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   const signInAttemptStarted = useRef(false);
   const navigationStarted = useRef(false);
   const busy = fetchStatus === "fetching" || submitting;
+  const visibility = usePasswordVisibility("sign-in-password", busy);
   // A restored Clerk attempt can already require a new password before this
   // component's local step has changed. Do not replace or reset that attempt.
   const step = isLoaded && signIn.status === "needs_new_password" ? "new-password" : storedStep;
@@ -154,6 +174,7 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
   const beginSubmission = () => {
     if (!isLoaded || !signIn || busy || submissionInFlight.current) return false;
     submissionInFlight.current = true;
+    visibility.hide();
     setSubmitting(true);
     return true;
   };
@@ -582,12 +603,16 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
             {!credentialIssue && !error && !resetEmailError && errors.fields.identifier && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.identifier, t("invalidEmail"))}</span>}
             {resetEmailError && <span id="reset-email-error" role="alert" className="mt-1 block text-sm text-red-400">{uiText(resetEmailError)}</span>}
           </label>
-          {!recoveringPassword && <label className="block text-sm font-medium text-text-primary">
-            {t("password")}<input autoComplete="current-password" type="password" required readOnly={busy} value={password}
-              onChange={(event) => { setPassword(event.target.value); if (showCredentialHelp) setErrorKey({ credentials: "edited" }); else if (error === "auth.enterPassword") setErrorKey(""); }}
-              className={inputClass} placeholder={t("yourPassword")} aria-invalid={showCredentialHelp || error === "auth.enterPassword"} aria-describedby={showCredentialHelp ? "sign-in-credentials-error" : error === "auth.enterPassword" ? "sign-in-error" : undefined} />
+          {!recoveringPassword && <div className="text-sm font-medium text-text-primary">
+            <label htmlFor={visibility.inputProps.id} className="block">{t("password")}</label>
+            <div className="relative">
+              <input {...visibility.inputProps} autoComplete="current-password" required readOnly={busy} value={password}
+                onChange={(event) => { setPassword(event.target.value); if (showCredentialHelp) setErrorKey({ credentials: "edited" }); else if (error === "auth.enterPassword") setErrorKey(""); }}
+                placeholder={t("yourPassword")} aria-invalid={showCredentialHelp || error === "auth.enterPassword"} aria-describedby={showCredentialHelp ? "sign-in-credentials-error" : error === "auth.enterPassword" ? "sign-in-error" : undefined} />
+              {visibility.toggle}
+            </div>
             {!credentialIssue && !error && !resetEmailError && errors.fields.password && <span className="mt-1 block text-sm text-red-400">{readableAuthError(uiText, errors.fields.password, t("credentialsError"))}</span>}
-          </label>}
+          </div>}
           <button type="submit" disabled={!isLoaded || !signIn || busy || (recoveringPassword && resetCooldownSeconds > 0)} className={buttonClass}>
             {!isLoaded ? t("loadingService") : recoveringPassword && resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : recoveringPassword && busy ? t("recovering") : busy ? t("signingIn") : recoveringPassword ? t("forgotPassword") : t("signIn")}
           </button>
@@ -604,7 +629,7 @@ function SignInForm({ destination, signUpDestination, recovery, resumeChallenge 
           {!recoveringPassword && <div className={showCredentialHelp ? "flex justify-center text-sm" : "flex flex-wrap items-center justify-between gap-3 text-sm"}>
             {!showCredentialHelp && <button type="button" disabled={!isLoaded || !signIn || busy || resetCooldownSeconds > 0} onClick={() => {
               if (email.trim()) void startPasswordReset();
-              else { setErrorKey(""); setResetEmailError(""); setRecoveringPassword(true); }
+              else { visibility.hide(); setErrorKey(""); setResetEmailError(""); setRecoveringPassword(true); }
             }} className="min-h-11 text-text-muted underline-offset-4 hover:text-gold hover:underline disabled:opacity-50">
               {resetRequestInProgress ? t("recovering") : resetCooldownSeconds > 0 ? t("retrySeconds", {seconds: resetCooldownSeconds}) : t("forgotPassword")}
             </button>}
@@ -749,6 +774,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
   const [submitting, setSubmitting] = useState(false);
   const submissionInFlight = useRef(false);
   const busy = fetchStatus === "fetching" || submitting;
+  const visibility = usePasswordVisibility("sign-up-password", busy);
   const required = useMemo(() => new Set([...(signUp?.requiredFields ?? []), ...requiredFields]), [requiredFields, signUp]);
 
   // Clerk can also supply a field error separately from the action result.
@@ -773,6 +799,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       ?? sdkIssue("terms", errors.fields.legalAccepted));
   const error = visibleIssue?.messageKey;
   const errorField = visibleIssue?.field && (step === "verify") === (visibleIssue.field === "verification_code") ? visibleIssue.field : undefined;
+  const countStep = useRegistrationDaily(step === "credentials" && !!errorField);
   const captureSetup = useSetupAnalytics({flow: "registration", step, area: "unselected", ready: isLoaded && !isSignedIn && !busy,
     errorCode: errorField ? "invalid_field" : error || errors.global ? "validation_or_request" : null, errorField});
 
@@ -809,6 +836,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
   const beginSubmission = () => {
     if (!isLoaded || !signUp || busy || submissionInFlight.current) return false;
     submissionInFlight.current = true;
+    visibility.hide();
     setSubmitting(true);
     return true;
   };
@@ -829,6 +857,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
         destination,
         (url) => {
           // Clerk calls this only after committing a session without pending tasks.
+          countStep("completed");
           captureSetup("setup_completed");
           return finishNavigation(url, destination, (target) => clerk.navigate(target, { replace: true }));
         },
@@ -857,6 +886,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
   const submitSignUp = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!beginSubmission()) return;
+    countStep("started");
     captureSetup("setup_submitted");
     try {
       setErrorKey("");
@@ -918,6 +948,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
       }
       setStep("verify");
       setPassword("");
+      countStep("requested");
       const verification = await runAuthAction(() => signUp.verifications.sendEmailCode(), setErrorKey, "auth.codeSendError");
       if (!verification || verification.error) {
         if (!verification) return;
@@ -943,6 +974,7 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
         return;
       }
       if (!await submitFields(() => signUp.verifications.verifyEmailCode({ code: code.trim() }))) return;
+      if (signUp.status === "complete" || signUp.verifications.emailAddress?.status === "verified") countStep("verified");
       if (signUp.status === "complete") await finalizeSignUp();
       else if (signUp.missingFields.length > 0) {
         setRequiredFields(signUp.missingFields);
@@ -1006,9 +1038,14 @@ function SignUpForm({ destination, signInDestination, providerDestination }: { p
           <label className="block text-sm font-medium text-text-primary">{t("email")}<input autoComplete="email" autoCapitalize="none" autoCorrect="off" type="email" inputMode="email" required readOnly={busy} value={email} {...fieldProps("email")} onChange={(event) => { if (submissionInFlight.current) return; setEmail(event.target.value); clearField("email"); }} className={inputClass} placeholder={uiText("Ui.text_990cce75c691b0")} />
             {fieldHint("email")}
           </label>
-          <label className="block text-sm font-medium text-text-primary">{t("password")}<input autoComplete="new-password" type="password" minLength={8} required readOnly={busy} value={password} {...fieldProps("password")} onChange={(event) => { setPassword(event.target.value); clearField("password"); }} className={inputClass} placeholder={t("minimumPassword")} />
+          <div className="text-sm font-medium text-text-primary">
+            <label htmlFor={visibility.inputProps.id} className="block">{t("password")}</label>
+            <div className="relative">
+              <input {...visibility.inputProps} autoComplete="new-password" minLength={8} required readOnly={busy} value={password} {...fieldProps("password")} onChange={(event) => { setPassword(event.target.value); clearField("password"); }} placeholder={t("minimumPassword")} />
+              {visibility.toggle}
+            </div>
             {fieldHint("password")}
-          </label>
+          </div>
           {required.has("first_name") && <label className="block text-sm font-medium text-text-primary">{t("firstName")}<input autoComplete="given-name" required readOnly={busy} value={firstName} {...fieldProps("firstName")} onChange={(event) => { setFirstName(event.target.value); clearField("firstName"); }} className={inputClass} />
             {fieldHint("firstName")}
           </label>}

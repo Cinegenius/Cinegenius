@@ -60,6 +60,23 @@
     "scope": "Clerk · Posledních 24 hodin do {time}. Počítají se nevyřízená potvrzení po odeslání kódu a neúspěšné pokusy o přihlášení a registraci. Jedna osoba může mít více pokusů.",
     "saved": "Poslední uložený krok · {step, select, name {Jméno} goals {Výběr oblasti} location {Místo} details {Podrobnosti} intro {Představení} review {Shrnutí} other {Nastavení}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Registrace e-mailem",
+    "today": "Dnes",
+    "yesterday": "Včera",
+    "date": "Vybrat den",
+    "started": "Zahájené registrace",
+    "input": "S chybou při zadávání",
+    "requested": "Žádost o kód",
+    "verified": "Kód ověřen",
+    "completed": "Účet vytvořen",
+    "note": "Počítání začíná prvním odesláním a vyžaduje souhlas s analýzou. Každý krok se u každého formuláře počítá jen jednou, i při více pokusech. Chyby lze později opravit.",
+    "empty": "Pro tento den zatím nejsou k dispozici žádná data.",
+    "unavailable": "Denní statistiky nejsou k dispozici.",
+    "refresh": "Aktualizovat",
+    "loading": "Načítání denních statistik…",
+    "timezone": "Berlínský čas"
+  },
   "CompanyDirectory": {
     "byCategory": "Podle kategorií",
     "allCompanies": "Všechny firmy",

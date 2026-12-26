@@ -60,6 +60,23 @@
     "scope": "Clerk · Senaste 24 timmarna fram till {time}. Här räknas väntande bekräftelser efter att en kod skickats och misslyckade inloggnings- och registreringsförsök. En person kan göra flera försök.",
     "saved": "Senast sparade steg · {step, select, name {Namn} goals {Val av område} location {Plats} details {Detaljer} intro {Presentation} review {Översikt} other {Inställningar}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Registrering via e-post",
+    "today": "I dag",
+    "yesterday": "I går",
+    "date": "Välj dag",
+    "started": "Påbörjad",
+    "input": "Med inmatningsfel",
+    "requested": "Kod begärd",
+    "verified": "Kod bekräftad",
+    "completed": "Konto skapat",
+    "note": "Räkningen börjar när formuläret skickas in för första gången och kräver samtycke till analys. Varje steg räknas bara en gång per formulär, även vid flera försök. Fel kan rättas till senare.",
+    "empty": "Det finns ännu inga uppgifter för den här dagen.",
+    "unavailable": "Dagsstatistiken är inte tillgänglig.",
+    "refresh": "Uppdatera",
+    "loading": "Läser in dagsstatistik…",
+    "timezone": "Berlintid"
+  },
   "CompanyDirectory": {
     "byCategory": "Efter kategori",
     "allCompanies": "Alla företag",

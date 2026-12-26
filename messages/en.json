@@ -60,6 +60,23 @@
     "scope": "Clerk · Last 24 hours ending {time}. Counts include pending email verifications after a code was sent and failed sign-in and sign-up attempts. One person may try several times.",
     "saved": "Last saved step · {step, select, name {Name} goals {Area selection} location {Location} details {Details} intro {Introduction} review {Review} other {Setup}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Email registration",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "date": "Select day",
+    "started": "Started",
+    "input": "With input errors",
+    "requested": "Code requested",
+    "verified": "Code verified",
+    "completed": "Account created",
+    "note": "Counting starts on the first submission and requires analytics consent. Each step counts once per form, even after multiple attempts. Errors can be corrected later.",
+    "empty": "No data is available for this day yet.",
+    "unavailable": "Daily statistics are unavailable.",
+    "refresh": "Refresh",
+    "loading": "Loading daily statistics…",
+    "timezone": "Berlin time"
+  },
   "CompanyDirectory": {
     "byCategory": "By category",
     "allCompanies": "All companies",

@@ -21,6 +21,16 @@ The SDK is pinned, lazily loaded and configured for the EU ingestion endpoint. R
 
 `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` is the public, write-only token of the EU project, configured in Vercel production. It is not a personal or server administration credential and is not stored in the repository. No US project token is used. No PostHog events are sent from server routes. The existing Vercel Analytics/Speed Insights integrations are unchanged.
 
+## First-party registration totals
+
+The Accounts tab in Admin shows seven Berlin calendar days of opt-in email registration counts. This panel reads `registration_daily_counts` directly through an admin-only endpoint. It is independent of PostHog and the existing on-demand 24-hour Clerk report. Apply `20261226115653_registration_daily_counts.sql` before enabling the web changes. No historical data is imported.
+
+On `/sign-up` the first credential submission starts an observation. The form reports each step once and only while analytics consent is active. A field error can be followed by success. A code request is counted when sending is attempted. Delivery is unknown. Confirmation requires successful verification. Completion requires Clerk's committed session callback without pending tasks. Social signups, sign-in and password recovery are excluded.
+
+Only the start date and a fixed step name are sent with the consent flag. The request omits credentials, body, query and referring path. The server adds one to a daily total. The table stores the date and five integers. Each write removes rows outside the last seven calendar days. No per-visitor rate-limit key is created for this endpoint. Normal infrastructure still handles network connections.
+
+The deduplication set lives only in the mounted form. A reload or separate tab can break the sequence. Late steps are accepted until the end of the next Berlin day. Requests can be blocked, dropped or replayed, and no retries delay signup. Treat these counts as observations of forms. They cannot identify people, establish individual outcomes, prove abandonment or replace account records.
+
 ## Verification
 
 Run `lib/product-analytics.test.mjs`, `lib/setup-analytics.test.mjs`, `lib/auth-form-behavior.test.mjs` and `lib/profile-setup-navigation.test.mjs` with the repository's TypeScript test loader. They cover pending/denied/legacy consent, unavailable storage, asynchronous withdrawal/reacceptance and route races, minimal payloads, EU configuration, duplicate prevention, confirmed completion, navigation and all seventeen localized consent controls. Browser verification separately exercises the actual consent, registration and analytics components with synthetic SDK/account transports.

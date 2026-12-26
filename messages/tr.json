@@ -60,6 +60,23 @@
     "scope": "Clerk · Son 24 saat {time} itibarıyla. Sayımlar, kod gönderildikten sonra bekleyen e-posta doğrulamaları ve başarısız giriş ve kayıt denemelerini içerir. Bir kişi birden fazla kez deneyebilir.",
     "saved": "Son kaydedilen adım · {step, select, name {İsim} goals {Alan seçimi} location {Konum} details {Detaylar} intro {Giriş} review {İnceleme} other {Kurulum}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "E-posta ile kayıt",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "date": "Gün seçin",
+    "started": "Kayıt başlatıldı",
+    "input": "Formda hata",
+    "requested": "Kod istendi",
+    "verified": "Kod doğrulandı",
+    "completed": "Hesap oluşturuldu",
+    "note": "Sayım, form ilk kez gönderildiğinde başlar ve analiz onayı gerektirir. Birden fazla deneme yapılsa bile her adım form başına yalnızca bir kez sayılır. Hatalar daha sonra düzeltilebilir.",
+    "empty": "Bu gün için henüz veri yok.",
+    "unavailable": "Günlük istatistikler kullanılamıyor.",
+    "refresh": "Yenile",
+    "loading": "Günlük istatistikler yükleniyor…",
+    "timezone": "Berlin saati"
+  },
   "CompanyDirectory": {
     "byCategory": "Kategoriye göre",
     "allCompanies": "Tüm şirketler",

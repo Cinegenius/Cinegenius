@@ -60,6 +60,23 @@
     "scope": "Clerk · Dernières 24 heures jusqu’au {time}. Le décompte inclut les confirmations en attente après envoi du code et les échecs de connexion et d’inscription. Une personne peut faire plusieurs tentatives.",
     "saved": "Dernière étape enregistrée · {step, select, name {Nom} goals {Choix du domaine} location {Lieu} details {Détails} intro {Présentation} review {Récapitulatif} other {Configuration}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Inscription par e-mail",
+    "today": "Aujourd’hui",
+    "yesterday": "Hier",
+    "date": "Choisir un jour",
+    "started": "Inscription commencée",
+    "input": "Avec erreur de saisie",
+    "requested": "Code demandé",
+    "verified": "Code vérifié",
+    "completed": "Compte créé",
+    "note": "Le décompte commence au premier envoi et nécessite un consentement à l’analyse. Chaque étape ne compte qu’une fois par formulaire, même après plusieurs tentatives. Les erreurs peuvent être corrigées par la suite.",
+    "empty": "Pas encore de données pour cette journée.",
+    "unavailable": "Les statistiques du jour sont indisponibles.",
+    "refresh": "Actualiser",
+    "loading": "Chargement des statistiques du jour…",
+    "timezone": "Heure de Berlin"
+  },
   "CompanyDirectory": {
     "byCategory": "Par catégorie",
     "allCompanies": "Toutes les entreprises",

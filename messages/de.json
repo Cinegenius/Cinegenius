@@ -60,6 +60,23 @@
     "scope": "Clerk · Letzte 24 Stunden bis {time}. Gezählt werden offene Bestätigungen nach Codeversand und fehlgeschlagene Anmelde- und Registrierungsversuche. Mehrere Versuche pro Person sind möglich.",
     "saved": "Zuletzt gespeichert · {step, select, name {Name} goals {Bereichsauswahl} location {Ort} details {Details} intro {Vorstellung} review {Abschlussübersicht} other {Einrichtung}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Registrierung per E-Mail",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "date": "Tag auswählen",
+    "started": "Gestartet",
+    "input": "Mit Eingabefehler",
+    "requested": "Code angefordert",
+    "verified": "Code bestätigt",
+    "completed": "Konto erstellt",
+    "note": "Die Zählung beginnt beim ersten Absenden und setzt die Zustimmung zur Analyse voraus. Jeder Schritt zählt pro Formular nur einmal, auch bei mehreren Versuchen. Fehler können später korrigiert werden.",
+    "empty": "Für diesen Tag liegen noch keine Messwerte vor.",
+    "unavailable": "Tagesstatistik nicht verfügbar.",
+    "refresh": "Aktualisieren",
+    "loading": "Tagesstatistik wird geladen …",
+    "timezone": "Berliner Zeit"
+  },
   "CompanyDirectory": {
     "byCategory": "Nach Bereichen",
     "allCompanies": "Alle Firmen",

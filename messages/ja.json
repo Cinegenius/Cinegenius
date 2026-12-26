@@ -60,6 +60,23 @@
     "scope": "Clerk · {time} までの24時間。コード送信後のメール認証待ちと、ログインおよび新規登録の失敗を集計しています。同じ人が複数回試す場合があります。",
     "saved": "最後に保存したステップ · {step, select, name {名前} goals {分野の選択} location {所在地} details {詳細} intro {自己紹介} review {最終確認} other {設定}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "メールアドレスでの登録",
+    "today": "今日",
+    "yesterday": "昨日",
+    "date": "日付を選択",
+    "started": "登録開始",
+    "input": "入力エラーあり",
+    "requested": "コードをリクエスト",
+    "verified": "コード確認済み",
+    "completed": "アカウント作成済み",
+    "note": "分析に同意した場合のみ、フォームの初回送信時から集計します。複数回試しても、各ステップはフォームごとに1回だけカウントされます。入力内容は後から修正できます。",
+    "empty": "この日のデータはまだありません。",
+    "unavailable": "日別統計を利用できません。",
+    "refresh": "更新",
+    "loading": "日別統計を読み込み中…",
+    "timezone": "ベルリン時間"
+  },
   "CompanyDirectory": {
     "byCategory": "カテゴリー別",
     "allCompanies": "すべての会社",

@@ -60,6 +60,23 @@
     "scope": "Clerk · 截至 {time} 的过去 24 小时。统计发送验证码后仍待确认的次数以及登录和注册失败的次数。同一人可能尝试多次。",
     "saved": "上次保存的步骤 · {step, select, name {姓名} goals {选择领域} location {地点} details {详细信息} intro {介绍} review {最终确认} other {设置}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "邮箱注册",
+    "today": "今天",
+    "yesterday": "昨天",
+    "date": "选择日期",
+    "started": "开始注册",
+    "input": "输入有误",
+    "requested": "已请求验证码",
+    "verified": "验证通过",
+    "completed": "已创建账号",
+    "note": "仅在用户同意数据分析后，从首次提交表单开始统计。即使多次尝试，每份表单的每个步骤也只计一次。输入错误可在之后更正。",
+    "empty": "这一天暂无统计数据。",
+    "unavailable": "暂时无法查看每日统计数据。",
+    "refresh": "刷新",
+    "loading": "正在加载每日统计数据…",
+    "timezone": "柏林时间"
+  },
   "CompanyDirectory": {
     "byCategory": "按类别",
     "allCompanies": "所有公司",

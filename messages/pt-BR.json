@@ -60,6 +60,23 @@
     "scope": "Clerk · Últimas 24 horas até {time}. Contagens incluem verificações de e-mail pendentes após envio de código e tentativas falhas de login e cadastro. Uma pessoa pode tentar várias vezes.",
     "saved": "Última etapa salva · {step, select, name {Nome} goals {Seleção de área} location {Localização} details {Detalhes} intro {Introdução} review {Revisão} other {Configuração}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Cadastro por e-mail",
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "date": "Selecionar dia",
+    "started": "Cadastro iniciado",
+    "input": "Com erros de preenchimento",
+    "requested": "Código solicitado",
+    "verified": "Código confirmado",
+    "completed": "Conta criada",
+    "note": "A contagem começa no primeiro envio e exige consentimento para a análise. Cada etapa é contada apenas uma vez por formulário, mesmo com várias tentativas. Os erros podem ser corrigidos depois.",
+    "empty": "Ainda não há dados para este dia.",
+    "unavailable": "Estatísticas diárias indisponíveis.",
+    "refresh": "Atualizar",
+    "loading": "Carregando estatísticas diárias…",
+    "timezone": "Horário de Berlim"
+  },
   "CompanyDirectory": {
     "byCategory": "Por categoria",
     "allCompanies": "Todas as empresas",

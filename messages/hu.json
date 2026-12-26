@@ -60,6 +60,23 @@
     "scope": "Clerk · A(z) {time} időpontot megelőző 24 óra. A kódküldés után függőben lévő megerősítéseket és a sikertelen bejelentkezési és regisztrációs próbálkozásokat számoljuk. Egy személy többször is próbálkozhat.",
     "saved": "Utoljára mentett lépés · {step, select, name {Név} goals {Terület kiválasztása} location {Hely} details {Adatok} intro {Bemutatkozás} review {Összegzés} other {Beállítás}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Regisztráció e-mail-címmel",
+    "today": "Ma",
+    "yesterday": "Tegnap",
+    "date": "Nap kiválasztása",
+    "started": "Megkezdve",
+    "input": "Adatbeviteli hibával",
+    "requested": "Kód igényelve",
+    "verified": "Kód ellenőrizve",
+    "completed": "Fiók létrehozva",
+    "note": "A számlálás az első elküldéskor kezdődik, és csak az elemzéshez adott hozzájárulással történik. Minden lépés űrlaponként csak egyszer számít, több próbálkozás esetén is. A hibák később javíthatók.",
+    "empty": "Erre a napra még nincsenek adatok.",
+    "unavailable": "A napi statisztika nem érhető el.",
+    "refresh": "Frissítés",
+    "loading": "Napi statisztika betöltése…",
+    "timezone": "Berlini idő"
+  },
   "CompanyDirectory": {
     "byCategory": "Kategóriák szerint",
     "allCompanies": "Összes cég",

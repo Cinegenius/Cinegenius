@@ -82,6 +82,23 @@
     "appsPrivacy": "Mit deiner Einwilligung zählt CineGenius außerdem Aufrufe von App-Seiten und Weiterklicks zu Anbietern. Die App-Anbieter sehen nur Summen der letzten 30 Tage, keine Personen- oder Kontodaten. Diese Statistik wird bei CineGenius gespeichert und nicht an PostHog übertragen. Gezählt werden keine Installationen oder Käufe. IP-Adressen werden nur technisch und für eine täglich wechselnde, technische Kennung zur Anfragebegrenzung verarbeitet, nicht in der App-Statistik gespeichert. Die täglichen Summen werden nach 30 Tagen bei der täglichen Bereinigung gelöscht. Ein Widerruf stoppt neue Messungen.",
     "appsTerms": "App-Anbieter dürfen eigene Apps und Software kostenlos vorstellen, sofern sie hierzu und zur Nutzung der Inhalte berechtigt sind. Einträge werden vor der Veröffentlichung geprüft; CineGenius kann Korrekturen anfordern oder Einträge ablehnen bzw. ausblenden. Kauf, Download und Nutzung erfolgen beim verlinkten Anbieter zu dessen Bedingungen. CineGenius erhebt zum Start keine Vermittlungsprovision und ist nicht Vertragspartner des App-Kaufs. Die Veröffentlichung ist keine Qualitätsgarantie."
   },
+  "AdminRegistrationDaily": {
+    "title": "Usajili kwa barua pepe",
+    "today": "Leo",
+    "yesterday": "Jana",
+    "date": "Chagua siku",
+    "started": "Usajili ulioanzishwa",
+    "input": "Makosa ya kujaza fomu",
+    "requested": "Msimbo umeombwa",
+    "verified": "Msimbo umethibitishwa",
+    "completed": "Akaunti imefunguliwa",
+    "note": "Hesabu inaanza fomu inapotumwa kwa mara ya kwanza na inahitaji idhini ya uchanganuzi. Kila hatua huhesabiwa mara moja tu kwa kila fomu, hata baada ya majaribio kadhaa. Makosa yanaweza kusahihishwa baadaye.",
+    "empty": "Bado hakuna data ya siku hii.",
+    "unavailable": "Takwimu za kila siku hazipatikani.",
+    "refresh": "Onyesha upya",
+    "loading": "Inapakia takwimu za siku…",
+    "timezone": "Saa za Berlin"
+  },
   "CompanyDirectory": {
     "byCategory": "Kwa kategoria",
     "allCompanies": "Makampuni yote",

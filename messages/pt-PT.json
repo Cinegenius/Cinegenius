@@ -60,6 +60,23 @@
     "scope": "Clerk · Últimas 24 horas até {time}. Contam-se as confirmações pendentes após o envio do código e as tentativas falhadas de início de sessão e registo. Uma pessoa pode fazer várias tentativas.",
     "saved": "Último passo guardado · {step, select, name {Nome} goals {Escolha da área} location {Localização} details {Detalhes} intro {Apresentação} review {Resumo} other {Configuração}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Registo por e-mail",
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "date": "Selecionar dia",
+    "started": "Registo iniciado",
+    "input": "Com erros de preenchimento",
+    "requested": "Código pedido",
+    "verified": "Código confirmado",
+    "completed": "Conta criada",
+    "note": "A contagem começa no primeiro envio e requer consentimento para a análise. Cada passo conta apenas uma vez por formulário, mesmo que haja várias tentativas. Os erros podem ser corrigidos mais tarde.",
+    "empty": "Ainda não há dados para este dia.",
+    "unavailable": "Estatísticas diárias indisponíveis.",
+    "refresh": "Atualizar",
+    "loading": "A carregar estatísticas diárias…",
+    "timezone": "Hora de Berlim"
+  },
   "CompanyDirectory": {
     "byCategory": "Por categoria",
     "allCompanies": "Todas as empresas",

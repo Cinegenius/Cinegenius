@@ -60,6 +60,23 @@
     "scope": "Clerk · Últimas 24 horas hasta {time}. Se cuentan las verificaciones pendientes tras enviar el código y los intentos fallidos de acceso y registro. Una persona puede intentarlo varias veces.",
     "saved": "Último paso guardado · {step, select, name {Nombre} goals {Selección del área} location {Ubicación} details {Detalles} intro {Presentación} review {Revisión} other {Configuración}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "Registro por correo electrónico",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "date": "Seleccionar día",
+    "started": "Registro iniciado",
+    "input": "Con errores de entrada",
+    "requested": "Código solicitado",
+    "verified": "Código verificado",
+    "completed": "Cuenta creada",
+    "note": "El recuento empieza con el primer envío y requiere consentimiento para el análisis. Cada paso se cuenta una sola vez por formulario, aunque haya varios intentos. Los errores pueden corregirse más tarde.",
+    "empty": "Aún no hay datos para este día.",
+    "unavailable": "Las estadísticas diarias no están disponibles.",
+    "refresh": "Actualizar",
+    "loading": "Cargando estadísticas diarias…",
+    "timezone": "Hora de Berlín"
+  },
   "CompanyDirectory": {
     "byCategory": "Por categorías",
     "allCompanies": "Todas las empresas",

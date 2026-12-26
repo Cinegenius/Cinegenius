@@ -60,6 +60,23 @@
     "scope": "Clerk · {time}까지 지난 24시간 동안 코드 전송 후 대기 중인 인증과 로그인 및 가입 실패 횟수를 집계합니다. 한 사람이 여러 번 시도할 수 있습니다.",
     "saved": "마지막으로 저장한 단계 · {step, select, name {이름} goals {분야 선택} location {위치} details {세부 정보} intro {소개} review {최종 확인} other {설정}}"
   },
+  "AdminRegistrationDaily": {
+    "title": "이메일 가입",
+    "today": "오늘",
+    "yesterday": "어제",
+    "date": "날짜 선택",
+    "started": "가입 시작",
+    "input": "입력 오류 발생",
+    "requested": "인증 코드 요청",
+    "verified": "코드 인증 완료",
+    "completed": "계정 생성 완료",
+    "note": "분석에 동의한 경우에만 양식을 처음 제출할 때부터 집계합니다. 여러 번 시도해도 각 단계는 양식당 한 번만 집계됩니다. 입력 오류는 나중에 수정할 수 있습니다.",
+    "empty": "아직 이 날짜의 데이터가 없습니다.",
+    "unavailable": "일별 통계를 이용할 수 없습니다.",
+    "refresh": "새로고침",
+    "loading": "일별 통계 불러오는 중…",
+    "timezone": "베를린 시간"
+  },
   "CompanyDirectory": {
     "byCategory": "카테고리별",
     "allCompanies": "모든 회사",

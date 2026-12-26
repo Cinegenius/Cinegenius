@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 import type { RegistrationStatus } from "@/lib/admin-registration-status";
+import RegistrationDailyPanel from "./RegistrationDailyPanel";
 
 const counters = ["unconfirmed", "input", "technical", "other"] as const;
 
@@ -37,6 +38,7 @@ export default function RegistrationStatusPanel({ setupCount, showOpen }: { setu
   }
 
   return <div className="space-y-3 rounded-xl border border-border bg-bg-secondary p-3 [overflow-wrap:anywhere]">
+    <RegistrationDailyPanel />
     <div className="flex flex-wrap items-center justify-between gap-2">
       <button type="button" onClick={showOpen} className="min-h-11 text-start text-sm text-gold hover:underline">
         {t("open", { count: setupCount })}
@@ -48,12 +50,12 @@ export default function RegistrationStatusPanel({ setupCount, showOpen }: { setu
       </button>
     </div>
     <div aria-live="polite" aria-atomic="true" className="empty:hidden">
-      {result === "error" && <p className="text-sm text-crimson-light">{t("unavailable")}</p>}
+      {result === "error" && <p className="text-sm text-red-400">{t("unavailable")}</p>}
       {result && typeof result === "object" && <>
         <dl className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {counters.map(key => <div key={key} className="flex min-w-0 items-center justify-between gap-2 rounded-lg bg-bg-primary p-3">
             <dt className="text-xs text-text-secondary">{t(key)}</dt>
-            <dd className={key === "technical" && result[key] > 0 ? "font-semibold text-crimson-light" : "font-semibold text-text-primary"}>
+            <dd className={key === "technical" && result[key] > 0 ? "font-semibold text-red-400" : "font-semibold text-text-primary"}>
               {format.number(result[key])}
             </dd>
           </div>)}

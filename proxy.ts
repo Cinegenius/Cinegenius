@@ -60,6 +60,7 @@ function getAdminIds(): Set<string> {
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 const RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
+  "/api/registration/metrics": { limit: 90, windowMs: 10_000 },
   "/api/home/map": { limit: 20, windowMs: 60_000 },
   "/api/genie": { limit: 20, windowMs: 60_000 },
   "/api/content-translations": { limit: 120, windowMs: 60_000 },
@@ -98,7 +99,8 @@ async function ipRateLimit(req: NextRequest): Promise<NextResponse | null> {
   // Use matched prefix as key so sub-paths like /api/upload/avatar all count
   // against the same bucket — prevents bypass via different sub-routes
   const prefix = Object.keys(RATE_LIMITS).find((p) => path.startsWith(p))!;
-  const key = `${ip}:${prefix}`;
+  // Registration counters use a shared burst budget, without a per-visitor key.
+  const key = prefix === "/api/registration/metrics" ? prefix : `${ip}:${prefix}`;
   const now = Date.now();
   const entry = rateLimitMap.get(key);
 
@@ -331,6 +333,8 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     // apply. No other method/path skips the normal auth.protect() rules.
   } else if (request.method === "POST" && request.nextUrl.pathname === "/api/registration/terms") {
     // Exact stateless consent receipt before sign-up; origin and bounded input are checked again in the handler.
+  } else if (request.method === "POST" && request.nextUrl.pathname === "/api/registration/metrics") {
+    // Anonymous increments only. The separate admin read stays protected.
   } else if (isPublicNewsletterAction) {
     // Newsletter opt-in and signed confirmation/unsubscribe links also serve
     // visitors without a member account. Origin checks above still apply;
