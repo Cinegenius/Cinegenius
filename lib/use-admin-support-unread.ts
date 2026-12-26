@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { createAdminSupportUnreadRequestOwner, EMPTY_SUPPORT_UNREAD, SUPPORT_UNREAD_CHANGED } from "@/lib/admin-support-unread-polling";
 
 function createStore(getToken: () => Promise<string | null>) {

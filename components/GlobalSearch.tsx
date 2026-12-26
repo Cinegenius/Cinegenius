@@ -1,9 +1,10 @@
 "use client";
 
+import { requestCatalogue } from "@/lib/catalogue-request";
 import { removeRecentSearches } from "@/lib/recent-searches";
 import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { useFormRouter } from "@/lib/use-form-router";
 import { BEFORE_FORM_NAVIGATION_EVENT } from "@/lib/form-navigation-events";
 import { announceNativeHeaderAction, nativeHeaderBlocked, useNativeHeaderAction } from "@/lib/native-header-utility";
@@ -141,7 +142,7 @@ export default function GlobalSearch() {
     const current = () => !controller.signal.aborted && sequence.current === version && currentScope.current === scope;
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(query.trim())}`, { signal: controller.signal });
+        const res = await requestCatalogue(query.trim(), "all", controller.signal);
         if (!res.ok) throw new Error("Search unavailable");
         const { results: data } = await res.json();
         if (current()) setResults(Array.isArray(data) ? data : []);
@@ -193,7 +194,7 @@ export default function GlobalSearch() {
         navigate(ordered[selectedIdx]);
       } else if (query.trim()) {
         closeSearch();
-        router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+        router.push(`/search#q=${encodeURIComponent(query.trim())}`);
       }
     }
   };
@@ -318,7 +319,7 @@ export default function GlobalSearch() {
             <div data-global-search-footer="" className="px-4 py-3 border-t border-border flex items-center justify-between">
               <p className="text-xs text-text-muted">{t("resultCount", { count: results.length })}</p>
               <button
-                onClick={() => { closeSearch(); router.push(`/search?q=${encodeURIComponent(query.trim())}`); }}
+                onClick={() => { closeSearch(); router.push(`/search#q=${encodeURIComponent(query.trim())}`); }}
                 className="flex min-h-11 items-center gap-1.5 text-xs font-medium text-gold hover:text-gold-light transition-colors"
               >
                 {t("viewAll")} <ArrowRight size={11} />
@@ -328,7 +329,7 @@ export default function GlobalSearch() {
           {query.trim().length >= 2 && results.length === 0 && !loading && (
             <div data-global-search-footer="" className="px-4 py-3 border-t border-border text-center">
               <button
-                onClick={() => { closeSearch(); router.push(`/search?q=${encodeURIComponent(query.trim())}`); }}
+                onClick={() => { closeSearch(); router.push(`/search#q=${encodeURIComponent(query.trim())}`); }}
                 className="text-xs text-text-muted hover:text-gold transition-colors"
               >
                 {t("openFull")} <ArrowRight size={10} className="inline" />

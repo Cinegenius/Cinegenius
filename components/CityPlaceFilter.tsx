@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useId,useLayoutEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode} from 'react';
-import {useAuth} from '@clerk/nextjs';
+import {useAuth} from '@/lib/public-session';
 import {useLocale,useTranslations} from 'next-intl';
 import {Check,MapPin,Search,X} from 'lucide-react';
 import BrowseSelect from '@/components/BrowseSelect';

@@ -6,7 +6,7 @@ import NavigationIcon from "@/components/NavigationIcon";
 import { useSiteNavigation } from "@/contexts/SiteNavigationContext";
 import { BEFORE_FORM_NAVIGATION_EVENT } from "@/lib/form-navigation-events";
 import { BROWSE_NAV_ITEMS, NAVIGATION_GROUPS, navigationSearchMatches, SITE_NAV_MENU_ID, routeMatches } from "@/lib/site-navigation";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { Search, X, ChevronDown, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";

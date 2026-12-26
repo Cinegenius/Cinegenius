@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
-import {useAuth} from "@clerk/nextjs";
+import {useAuth} from "@/lib/public-session";
 import {useLocale,useTranslations} from "next-intl";
 import {useNativeAppAppearance} from "@/lib/use-native-app-appearance";
 import {fetchPlaceSearch,placeSearchCityId,readPlaceSearchCities,type PlaceSearchCity} from "@/lib/place-search-client";

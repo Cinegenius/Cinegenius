@@ -2,7 +2,7 @@
 
 import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type SetStateAction, type Dispatch } from "react";
 import { usePathname } from "next/navigation";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { sameViewValue, viewRecord, writeViewRecord } from "@/lib/navigation-context";
 import { ServerAdminContext } from "@/lib/server-admin-context";
 

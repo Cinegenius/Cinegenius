@@ -42,7 +42,7 @@ import EmptyState from "@/components/EmptyState";
 import MobileBrowseControls,{ MobileFilterField,MobileFilterSelect,type BrowseChip } from "@/components/MobileBrowseControls";
 import { MARKETPLACE_PAGE_SIZE,marketplaceSectionKey,marketplaceCardData,marketplaceCategorySelection,readMarketplaceBrowseState,type MarketplaceOfferFilter,type MarketplaceSort } from "@/lib/marketplace-browse";
 import { MARKETPLACE_SECTION_ORDER,localizedMarketplaceDepartments,marketplaceMatches,marketplaceSearchCategories,marketplaceSearchTerms } from "@/lib/marketplaceCategories";
-import { useAuth,useUser } from "@clerk/nextjs";
+import { useAuth,useUser } from "@/lib/public-session";
 import {
   AudioLines, Boxes, Camera, Car, Clapperboard, Flame, Handshake, Heart,
   MapPin, MonitorPlay, Package, Scissors, Shirt, Sparkles, Spotlight, Star,

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { useViewState } from "@/lib/use-view-state";
 import { subscribeToProfileUpdated } from "@/lib/profile-update-events";
 import { browsePlace, type BrowsePlace } from "@/lib/browse-geography";

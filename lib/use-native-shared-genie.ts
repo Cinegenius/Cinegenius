@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
-import { useAuth, useSession } from "@clerk/nextjs";
+import { useAuth, useSession } from "@/lib/public-session";
 import { nativeBootSession } from "./native-app-boot-readiness";
 import { nativeGenieOwnerSnapshot, nativeGenieEmbeddedSnapshot, nativeGenieOwnerServerSnapshot, subscribeNativeGenieOwner,
   nativeGeniePresentation, publishNativeGeniePresentation, SHARED_GENIE_OPEN } from "./native-shared-genie";

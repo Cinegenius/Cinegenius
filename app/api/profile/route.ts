@@ -1,3 +1,4 @@
+import { invalidProfileImageField } from "@/lib/profile-image-sources";
 import { parseCompanyVideos } from "@/lib/company-video";
 import { canPersistProfileVideos } from "@/lib/company-video-server";
 import { validateProfileLinks } from '@/lib/profile-links';
@@ -132,6 +133,16 @@ async function profileVideosForSave(value: unknown, userId: string) {
   return previous && await canPersistProfileVideos(next, previous, userId) ? next : null;
 }
 
+async function checkProfilePictures(data: Record<string, unknown>, userId: string) {
+  // Fresh uploads, built-in artwork and removals require no extra profile read.
+  if (!invalidProfileImageField(data, null, userId)) return null;
+  const current = await db.from("profiles").select("avatar_url,cover_image_url,profile_images,portfolio_images").eq("user_id", userId).maybeSingle();
+  const t = await getResponseTranslations();
+  if (current.error) return privateNoStoreJson({ error: t("System.requestFailed") }, 503);
+  const field = invalidProfileImageField(data, current.data, userId);
+  return field ? privateNoStoreJson({ error: t("mediaSecurity.saveFailed"), field }, 400) : null;
+}
+
 export async function POST(req: NextRequest) {
   const tResponse = await getResponseTranslations();
   const authResult = await requireAuth();
@@ -214,6 +225,8 @@ export async function POST(req: NextRequest) {
     if (conflict) return NextResponse.json({ error: tResponse('System.m_edf88737f30c') }, { status: 409 });
   }
 
+  const pictureError = await checkProfilePictures(body, userId);
+  if (pictureError) return pictureError;
   const videos = body.portfolio_videos === undefined ? undefined : await profileVideosForSave(body.portfolio_videos, userId);
   if (videos === null) return privateNoStoreJson({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, 400);
   const payload: Record<string, unknown> = {
@@ -339,6 +352,8 @@ export async function PATCH(req: NextRequest) {
     const safe = Object.fromEntries(
       Object.entries(body).filter(([k]) => ALLOWED_PATCH_KEYS.has(k))
     );
+    const pictureError = await checkProfilePictures(safe, userId);
+    if (pictureError) return pictureError;
     if (safe.portfolio_videos !== undefined) {
       const videos = await profileVideosForSave(safe.portfolio_videos, userId);
       if (!videos) return privateNoStoreJson({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, 400);

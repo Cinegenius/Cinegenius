@@ -2,7 +2,7 @@
 
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { nativeViewScroll, viewRecord, writeViewRecord } from "@/lib/navigation-context";
 import { ServerAdminContext } from "@/lib/server-admin-context";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";

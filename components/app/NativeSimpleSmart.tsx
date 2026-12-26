@@ -29,7 +29,7 @@ export default function NativeSimpleSmart({ ready, denied, onRetry }: { ready: b
     <form className={styles.search} onSubmit={event => {
       event.preventDefault();
       if (!routeReady || denied || !input.trim()) return;
-      router.push(`/search?${new URLSearchParams({ smart: "1", q: input.trim() })}`);
+      router.push(`/search?smart=1#${new URLSearchParams({ q: input.trim() })}`);
     }}>
       <label htmlFor="native-simple-smart-query">{search("placeholder")}</label>
       <textarea id="native-simple-smart-query" name="q" disabled={!routeReady} value={routeReady ? input : ""} onChange={event => setInput(event.target.value)}

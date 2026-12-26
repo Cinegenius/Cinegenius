@@ -29,7 +29,7 @@ export function safeLinks(value: unknown): SafeLink[] {
   for (const entry of value) {
     if (!record(entry) || typeof entry.label !== "string" || !entry.label.trim() || entry.label.length > 100
       || entry.label.includes("\0") || typeof entry.href !== "string"
-      || (!GENIE_LINKS.some(link => link.href === entry.href) && !isGenieSearchHref(entry.href)) || links.some(link => link.href === entry.href)) continue;
+      || !GENIE_LINKS.some(link => link.href === entry.href) || links.some(link => link.href === entry.href)) continue;
     links.push({ label: entry.label, href: entry.href });
     if (links.length === 4) break;
   }
@@ -64,6 +64,8 @@ function readExchanges(value: unknown): Exchange[] | null {
     if (!record(entry) || !hasOnlyKeys(entry, ["id", "user", "reply", "links"])
       || typeof entry.id !== "number" || !Number.isSafeInteger(entry.id) || entry.id <= previousId
       || !validMessage(entry.user) || !validMessage(entry.reply) || !Array.isArray(entry.links)) return null;
+    // Retire the entire legacy conversation if it carried a filtered search.
+    if (entry.links.some(link => record(link) && typeof link.href === "string" && isGenieSearchHref(link.href))) return null;
     exchanges.push({ id: entry.id, user: entry.user, reply: entry.reply, links: safeLinks(entry.links) });
     previousId = entry.id;
   }

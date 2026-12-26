@@ -24,6 +24,8 @@ safetyMedicalSearchTerms,
 } from "@/lib/safety-medical-taxonomy";
 import { getPrivateProfileIds } from "@/lib/trust";
 import { getLocale,getTranslations } from "next-intl/server";
+import { trustedMutationOrigin } from "@/lib/request-origin";
+import { GenieError, readRequestBody } from "@/lib/bounded-request";
 import { NextRequest,NextResponse } from "next/server";
 
 async function publicProfileMatches(viewerId: string | null, read: (from: number, to: number) => PromiseLike<{ data: Record<string, unknown>[] | null; error: unknown }>, queryText?: string, occupationValues: readonly string[] = []) {
@@ -44,11 +46,31 @@ async function publicProfileMatches(viewerId: string | null, read: (from: number
   return { data: visible.slice(0, 24) };
 }
 
+const headers = { "Cache-Control": "private, no-store", "CDN-Cache-Control": "no-store", "Vercel-CDN-Cache-Control": "no-store" };
+const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers });
+
+// Keep existing bookmarks and older clients readable.
 export async function GET(req: NextRequest) {
-  const raw  = req.nextUrl.searchParams.get("q")?.trim() ?? "";
-  const type = req.nextUrl.searchParams.get("type")?.trim() ?? "all";
-  if (raw.length < 2) return NextResponse.json({ results: [] });
-  if (raw.length > 100) return NextResponse.json({ results: [] });
+  return search(req.nextUrl.searchParams.get("q")?.trim() ?? "", req.nextUrl.searchParams.get("type")?.trim() ?? "all");
+}
+
+export async function POST(req: NextRequest) {
+  if (!trustedMutationOrigin({ requestUrl: req.url, origin: req.headers.get("origin"), referer: req.headers.get("referer"),
+    development: process.env.NODE_ENV !== "production", deploymentHost: process.env.VERCEL_URL })) return json({ error: "invalid_request" }, 403);
+  try {
+    const body = await readRequestBody(req);
+    if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).some(key => !["q", "type"].includes(key))
+      || !("q" in body) || typeof body.q !== "string") return json({ error: "invalid_request" }, 400);
+    const type = "type" in body ? body.type : "all";
+    if (typeof type !== "string" || type.length > 30) return json({ error: "invalid_request" }, 400);
+    return await search(body.q.trim(), type.trim());
+  } catch (error) {
+    return error instanceof GenieError ? json({ error: error.code }, error.status) : json({ error: "search_unavailable" }, 503);
+  }
+}
+
+async function search(raw: string, type: string) {
+  if (raw.length < 2 || raw.length > 100) return json({ results: [] });
 
   const { userId } = await auth();
 
@@ -195,5 +217,5 @@ export async function GET(req: NextRequest) {
   const allResults = [...listings, ...profiles, ...companies];
   const availableTypes = [...new Set(allResults.map(row => row.type === "creator" ? "profile" : row.type))];
   const results = type === "all" ? allResults : allResults.filter(row => row.type === type || (type === "profile" && row.type === "creator"));
-  return NextResponse.json({ results, availableTypes }, { headers: { "Cache-Control": "private, no-store" } });
+  return json({ results, availableTypes });
 }

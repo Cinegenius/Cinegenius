@@ -23,10 +23,11 @@ export async function POST(request: NextRequest) {
   try {
     const currentUser = await getCurrentUser();
     if (!currentUser?.userId) return json({ error: "unauthorized" }, 401);
-    const config = genieConfiguration(currentUser.userId);
     const validated = validateGenieRequest(await readGenieBody(request));
     if (!validated.ok) return json({ error: validated.error }, 400);
-    if (validated.value.searchContext && !config.smartSearch) return json({ error: "in_development" }, 403);
+    // Legacy search conversations must never be forwarded to chat.
+    if (validated.value.searchContext) return json({ error: "invalid_request" }, 400);
+    const config = genieConfiguration(currentUser.userId);
     await reserveGenieUsage(request, currentUser.userId, config);
     return json(await generateGenieAdvice(request, validated.value, config));
   } catch (error) {

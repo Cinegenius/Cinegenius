@@ -4,7 +4,7 @@ import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useAuth, useSession } from "@clerk/nextjs";
+import { useAuth, useSession } from "@/lib/public-session";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type RefObject } from "react";

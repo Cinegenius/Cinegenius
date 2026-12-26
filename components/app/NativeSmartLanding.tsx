@@ -199,7 +199,7 @@ function AccountNativeSmartLanding({ accountId, sessionId, loaded, allowed, onUn
       <div className={styles.searchRow}><form className={`smart-search-input native-browse-search ${styles.search}`} onSubmit={event => {
         event.preventDefault(); if (!input.trim()) return;
         request.current?.abort();
-        router.push(`/search?${new URLSearchParams({ smart: "1", q: input.trim() })}`, { scroll: false });
+        router.push(`/search?smart=1#${new URLSearchParams({ q: input.trim() })}`, { scroll: false });
       }}>
         <input aria-label={search("title")} value={input} maxLength={2000} onChange={event => setInput(event.target.value)} placeholder={search("placeholder")} />
         <button type="submit" aria-label={search("submit")} disabled={!input.trim()}><ArrowUp size={20} aria-hidden="true" /></button>

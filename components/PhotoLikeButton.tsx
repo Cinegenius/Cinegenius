@@ -1,6 +1,6 @@
 "use client";
 
-import { useUser } from "@clerk/nextjs";
+import { useUser } from "@/lib/public-session";
 import { Heart } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { photoHref } from "@/lib/photo-link";
