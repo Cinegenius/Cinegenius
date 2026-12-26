@@ -56,6 +56,10 @@ export default async function DatenschutzPage() {
           <h1 className="font-display text-3xl font-bold text-text-primary mb-2">{uiText("cookie.link")}</h1>
           <p lang="de" dir="ltr" className="text-text-muted text-sm">{t("privacyDate")}</p>
           <p lang="de" dir="ltr" className="mt-2 text-sm text-text-secondary">{t("originalNotice")}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-5 text-sm">
+            <AnalyticsSettingsButton />
+            <a href="#rechte" className="inline-flex min-h-11 items-center text-gold underline">{uiText("Ui.text_421e74a6d64849")}</a>
+          </div>
         </div>
 
         <div className="space-y-10 text-text-secondary text-sm leading-relaxed">
@@ -64,6 +68,10 @@ export default async function DatenschutzPage() {
             <h2 lang="de" dir="ltr" className="text-base font-semibold text-text-primary mb-3">{t("controllerTitle")}</h2>
             <p>{uiText.rich("Ui.text_6c75d83671505b", { part1: () => (<br />), part2: () => (<br />), part3: chunks => (<a href="mailto:hello@cinegenius.co" className="text-gold hover:underline">{chunks}</a>), part4: () => (<br />), part5: chunks => (<a href="tel:+491713866624" className="text-gold hover:underline">{chunks}</a>) })}</p>
             <p lang="de" dir="ltr" className="mt-3">{t("jointControl")}</p>
+            <div className="flex flex-wrap gap-x-5">
+              <a href="mailto:markus@cinegenius.co" className="inline-flex min-h-11 items-center text-gold underline">{uiText("SiteContacts.markusName")}</a>
+              <a href="mailto:mathias@cinegenius.co" className="inline-flex min-h-11 items-center text-gold underline">{uiText("SiteContacts.mathiasName")}</a>
+            </div>
           </section>
 
           <section>
@@ -122,6 +130,8 @@ export default async function DatenschutzPage() {
             <p className="mt-2">{uiText("PrivacySettings.limits")}</p>
             <p className="mt-2" lang="de">{t("pronounsDisclosure")}</p>
             <p lang="de" dir="ltr" className="mt-3">{t("peopleAndFiles")}</p>
+            <p lang="de" dir="ltr" className="mt-3">{t("separateAdvertising")}</p>
+            <Link href="/bildrechte" className="inline-flex min-h-11 items-center text-gold underline">{uiText("ProjectMediaRights.pageTitle")}</Link>
             <p lang="de" dir="ltr" className="mt-3">{t("videoProviders")}</p>
           </section>
 
@@ -173,7 +183,7 @@ export default async function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 id="mail" className="text-base font-semibold text-text-primary mb-3">{uiText("Ui.text_e966e1c8944555")}</h2>
+            <h2 id="mail" className="scroll-mt-28 text-base font-semibold text-text-primary mb-3">{uiText("Ui.text_e966e1c8944555")}</h2>
             <p>{uiText.rich("Ui.text_2f87ba40e8a08c", { value1: () => (t("resendDisclosure")), part2: () => (<br />), part3: chunks => (<a href="https://resend.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">{chunks}</a>) })}</p>
             <p lang="de" dir="ltr" className="mt-3">{t("mailDetails")}</p>
             <p lang="de" dir="ltr" className="mt-3">{t("reminders")}</p>
@@ -206,7 +216,7 @@ export default async function DatenschutzPage() {
           </section>
 
           <section lang="de">
-            <h2 id="ki" className="text-base font-semibold text-text-primary mb-3">{t("aiPurpose")}</h2>
+            <h2 id="ki" className="scroll-mt-28 text-base font-semibold text-text-primary mb-3">{t("aiPurpose")}</h2>
             <p lang="de" dir="ltr" className="mt-3">{t("aiDetails")}</p>
             <p lang="de" dir="ltr" className="mt-3">{t("aiRetention")}</p>
             <h2 className="text-base font-semibold text-text-primary mb-3">{t("genieVoiceTitle")}</h2>
@@ -244,7 +254,7 @@ export default async function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="text-base font-semibold text-text-primary mb-3">{uiText("Ui.text_421e74a6d64849")}</h2>
+            <h2 id="rechte" className="mb-3 scroll-mt-28 text-base font-semibold text-text-primary">{uiText("Ui.text_421e74a6d64849")}</h2>
             <p className="mb-3">{uiText("Ui.text_c7bccc84802cbf")}</p>
             <ul className="space-y-2 list-disc list-inside marker:text-gold">
               <li>{uiText.rich("Ui.text_471d3044e1c802", { part1: chunks => (<strong className="text-text-primary">{chunks}</strong>) })}</li>
@@ -255,6 +265,11 @@ export default async function DatenschutzPage() {
               <li>{uiText.rich("Ui.text_fc5b657f756222", { part1: chunks => (<strong className="text-text-primary">{chunks}</strong>) })}</li>
               <li>{uiText.rich("Ui.text_351e16f55e9108", { part1: chunks => (<strong className="text-text-primary">{chunks}</strong>) })}</li>
             </ul>
+            <div lang="de" dir="ltr" className="my-4 space-y-2 rounded-xl border border-border bg-bg-secondary p-4">
+              <h3 className="font-semibold text-text-primary">{t("objectionTitle")}</h3>
+              <p>{t("objection")}</p>
+              <p>{t("withdrawal")}</p>
+            </div>
             <p lang="de" dir="ltr" className="mt-3">{t("rightsContact")}</p>
             <a href="mailto:hello@cinegenius.co" className="inline-flex min-h-11 items-center text-gold underline">hello@cinegenius.co</a>
             <p className="mt-3">{uiText.rich("Ui.text_dec738ce27179f", { part1: () => (<br />), part2: chunks => (<strong className="text-text-primary">{chunks}</strong>), part3: () => (<br />), part4: chunks => (<a href="https://www.lda.bayern.de" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">{chunks}</a>) })}</p>
@@ -262,7 +277,7 @@ export default async function DatenschutzPage() {
 
           <section>
             <h2 className="text-base font-semibold text-text-primary mb-3">{uiText("Ui.text_3e62bfdd32525c")}</h2>
-            <p>{uiText.rich("Ui.text_7fb3434c1d331e", { part1: chunks => (<a href="mailto:hello@cinegenius.co" className="text-gold hover:underline">{chunks}</a>) })}</p>
+            <p lang="de" dir="ltr">{t.rich("ageNotice", { part1: chunks => (<a href="mailto:hello@cinegenius.co" className="text-gold hover:underline">{chunks}</a>) })}</p>
           </section>
 
           <section>
