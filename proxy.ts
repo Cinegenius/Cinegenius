@@ -61,6 +61,7 @@ const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 const RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
   "/api/registration/metrics": { limit: 90, windowMs: 10_000 },
+  "/api/basemap/": { limit: 600, windowMs: 60_000 },
   "/api/home/map": { limit: 20, windowMs: 60_000 },
   "/api/genie": { limit: 20, windowMs: 60_000 },
   "/api/content-translations": { limit: 120, windowMs: 60_000 },
@@ -222,6 +223,7 @@ const isWebhookRoute = createRouteMatcher(["/api/webhooks/(.*)"]);
 // This prevents a missed requireAuth() in a handler from opening write access.
 const isPublicApiGet = createRouteMatcher([
   "/api/home/map",
+  "/api/basemap/(.*)",
   "/api/browse-preference",
   "/api/places",
   "/api/places/options",
@@ -408,9 +410,9 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://*.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co https://js.stripe.com https://challenges.cloudflare.com https://*.protect.clerk.com`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://*.supabase.co https://www.google.com https://images.unsplash.com https://plus.unsplash.com https://upload.wikimedia.org https://img.clerk.com https://*.cinegenius.co https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com https://tiles.openfreemap.org",
+    "img-src 'self' data: blob: https://*.supabase.co https://www.google.com https://images.unsplash.com https://plus.unsplash.com https://upload.wikimedia.org https://img.clerk.com https://*.cinegenius.co https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com",
     "font-src 'self' data:",
-    `connect-src 'self'${process.env.NODE_ENV !== "production" ? " ws://localhost:* wss://localhost:* http://localhost:*" : ""} https://eu.i.posthog.com https://*.supabase.co https://*.clerk.com https://api.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co wss://*.supabase.co https://*.protect.clerk.com:* https://tiles.openfreemap.org`,
+    `connect-src 'self'${process.env.NODE_ENV !== "production" ? " ws://localhost:* wss://localhost:* http://localhost:*" : ""} https://eu.i.posthog.com https://*.supabase.co https://*.clerk.com https://api.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co wss://*.supabase.co https://*.protect.clerk.com:*`,
     `frame-src https://js.stripe.com https://hooks.stripe.com https://*.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co https://challenges.cloudflare.com https://*.protect.clerk.com${reelFrames}`,
     "worker-src 'self' blob:",
     "frame-ancestors 'none'",

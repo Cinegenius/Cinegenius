@@ -68,23 +68,7 @@ function viewportReady(active: boolean | undefined, container: HTMLDivElement | 
   return active === undefined || !!active && !!container && container.clientWidth > 0 && container.clientHeight > 0;
 }
 
-// Mount neither the map engine nor its external tile/font sources before a
-// deliberate activation. The choice only lasts while this map is mounted.
-export default function LocationMap(props: Props) {
-  const [active, setActive] = useState(false);
-  const t = useTranslations("directoryMap");
-  if (active) return <ActiveLocationMap {...props} />;
-  return <div className="flex h-full min-h-0 w-full flex-col overflow-y-auto rounded-xl border border-border bg-bg-secondary px-4 py-3 text-center text-sm text-text-secondary">
-    <div className="m-auto w-full max-w-lg [overflow-wrap:anywhere]">
-      <button type="button" className="mb-2 inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-5 py-2 font-semibold text-text-primary hover:border-gold"
-        onClick={() => setActive(true)}>{t("loadExternal")}</button>
-      <p>{t.rich("providerNotice", {provider: chunks =>
-        <a className="inline-flex min-h-11 items-center text-gold underline" href="https://openfreemap.org/privacy/" target="_blank" rel="noreferrer">{chunks}</a>})}</p>
-    </div>
-  </div>;
-}
-
-function ActiveLocationMap({ presentation = "directory", onHomePoint, pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview, renderCompanyPanel }: Props) {
+export default function LocationMap({ presentation = "directory", onHomePoint, pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview, renderCompanyPanel }: Props) {
   const managesViewport = viewportActive !== undefined;
   const clusterLabel = labels?.cluster;
   const t = useTranslations("locationMap");

@@ -15,6 +15,16 @@ export function isFramesMap() {
     && root?.getAttribute("data-cg-native-work-browser-container") !== "v1";
 }
 
+// TileJSON also supplies URLs to the renderer. Keep every fetch on the relay,
+// even if a response ever contains an unexpected external tile template.
+export function basemapRequest(url: string, origin: string) {
+  const target = new URL(url, origin);
+  if (target.origin !== origin || target.username || target.password || !target.pathname.startsWith("/api/basemap/")) {
+    throw new Error("Invalid basemap resource");
+  }
+  return { url: target.href, referrerPolicy: "no-referrer" as const };
+}
+
 /** Both palettes use the same OpenMapTiles sources, layers and localized labels. */
 export function cinegeniusMapStyle(locale: string, frames = false): StyleSpecification {
   const ink = (original: string, dark: string) => frames ? dark : original;
@@ -24,8 +34,8 @@ export function cinegeniusMapStyle(locale: string, frames = false): StyleSpecifi
   const textPaint = { "text-color": ink("#384b49", "#c2c7c5"), "text-halo-color": ink("#e4e5d6", "#202526"), "text-halo-width": 1.5 };
   return {
     version: 8,
-    glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-    sources: { openmaptiles: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+    glyphs: "/api/basemap/fonts/{fontstack}/{range}.pbf",
+    sources: { openmaptiles: { type: "vector", url: "/api/basemap/planet" } },
     layers: [
       { id: "land", type: "background", paint: { "background-color": ink("#cdd0bd", "#343738") } },
       {

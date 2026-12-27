@@ -200,6 +200,7 @@ export default async function DatenschutzPage() {
 
           <section>
             <h2 className="text-base font-semibold text-text-primary mb-3">{uiText("Ui.text_37ef196041cca2")}</h2>
+            <p lang="de" dir="ltr">{t("mapDelivery")}</p>
             <p lang="de" dir="ltr" className="mt-3">{t("mapDetails")}</p>
             <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-gold underline">{t("osmLink")}</a>
           </section>
