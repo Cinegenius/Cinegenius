@@ -4,6 +4,7 @@ import type {OrganizationNewsEntry} from '@/lib/organization-data';
 import {isOrganizationTopic} from '@/lib/organization-taxonomy';
 import {newsPreviewImage} from '@/lib/news-gallery';
 import {NewsOrganizations, NewsStory} from './NewsEditorial';
+import NewsMemberInvitation from './NewsMemberInvitation';
 import styles from './NewsDirectoryContent.module.css';
 
 /** Rearrange only the current approved page; retain every result and its paging. */
@@ -42,6 +43,7 @@ export default async function NewsDirectoryContent({entries, scope, now, previou
     {story(lead, 'lead', 'feature')}
     {headlines.length > 0 && <section className={styles.headlines} aria-labelledby="news-current-title"><h2 id="news-current-title">{editorial('current')}</h2>{headlines.map(entry => story(entry, 'brief'))}</section>}
    </div>
+   {!previousHref && <NewsMemberInvitation />}
    {remaining.length > 0 && <section className={styles.more} aria-labelledby="news-more-title"><h2 id="news-more-title">{editorial('latest')}</h2><div className={styles.grid}>{groups.map(group => <section key={group.topic} className={styles.topicGroup} aria-label={isOrganizationTopic(group.topic) ? t(`topic.${group.topic}`) : editorial('latest')}>
     <h3>{isOrganizationTopic(group.topic) ? t(`topic.${group.topic}`) : editorial('latest')}</h3>
     {group.entries.map(entry => story(entry, 'secondary', 'tile'))}

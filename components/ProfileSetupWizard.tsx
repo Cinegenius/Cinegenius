@@ -1,4 +1,5 @@
 "use client";
+import JournalInvitation from "@/components/JournalInvitation";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit} from '@/lib/profile-links';
 import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
@@ -180,6 +181,7 @@ function ProfileSetupContent() {
   const [profileIsPrivate, setProfileIsPrivate] = useState(false);
   const [profilePublic, setProfilePublic] = useState(false);
   const [initialPrivacy, setInitialPrivacy] = useState(false);
+  const [startedWithoutProfile, setStartedWithoutProfile] = useState(false);
   const [profileExists, setProfileExists] = useState(false);
   const [completionPending, setCompletionPending] = useState(false);
   const [retrySeconds, setRetrySeconds] = useState(0);
@@ -279,6 +281,7 @@ function ProfileSetupContent() {
       setProfileExists(profile?.exists === true);
       setSavedProfile(profile?.profile ?? null);
       const profileComplete = hasProfileBasics(profile?.profile);
+      setStartedWithoutProfile(!profileComplete);
       const personalSetupComplete = !isNewRegistration && hasCompletedPersonalQuickStart(profile?.profile, saved);
       const hasInProgressDraft = !!saved?.quickStart && saved.setupComplete !== true && !personalSetupComplete;
       setLegacySearchSetup(hasSavedSearchSetup(saved));
@@ -988,6 +991,9 @@ function ProfileSetupContent() {
     <h1 className="font-display text-2xl font-bold sm:text-3xl">{finishedOffers.length && !finished.completed.profile && !finished.completed.company ? offersText("accountReady") : finished.completed.profile ? profilePublic ? uiText("Ui.text_90dcfa548fa27f") : uiText("Ui.text_7dbb1c94689383") : finished.completed.company ? uiText("Ui.text_b9fb2d98e35cc0") : finished.intents.every(intent => intent === "search") ? uiText("Ui.text_14e36d94e6b4ed") : uiText("Ui.text_34a8feea167284")}</h1>
     <p className="mt-4 text-sm leading-6 text-text-secondary">{finished.completed.profile ? profilePublic ? uiText("Ui.text_6486ba90a4a392") : uiText("Ui.text_38e0f62f3d81d2") : finished.completed.company ? uiText("Ui.text_b99e031b3668e1") : uiText("Ui.text_175d0b1d21a866")}</p>
     <div className="mt-6 space-y-3">
+      {startedWithoutProfile && finished.completed.profile && user?.id && (
+        <JournalInvitation accountId={user.id} />
+      )}
       {finished.completed.profile && needsPublicSetupProfile(finished.intents) && (
         <nav aria-label={uiText("FundusEntry.name")} className="rounded-xl border border-gold/30 bg-bg-primary">
           <Link href="/dashboard/fundus" prefetch={false} className="flex min-h-12 items-center gap-3 rounded-t-xl px-4 py-3 text-sm hover:bg-bg-elevated">

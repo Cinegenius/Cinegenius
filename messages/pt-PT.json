@@ -17192,6 +17192,19 @@
     "empty": "Não foi encontrada nenhuma profissão correspondente. Experimenta outro termo ou departamento.",
     "results": "Profissões: {count}"
   },
+  "JournalInvitation": {
+    "title": "UMA HISTÓRIA. O NOSSO JORNAL.",
+    "intro": "Por trás de cada filme há pessoas que trabalham atrás das câmaras. Queremos contar as suas histórias.",
+    "invite": "Gostavas que o CineGenius Journal te apresentasse a ti e ao teu trabalho?",
+    "yes": "Sim, tenho interesse",
+    "later": "Talvez mais tarde",
+    "note": "Todas as respostas são opcionais. A tua mensagem será enviada em privado à equipa do CineGenius. Só publicaremos com a tua aprovação.",
+    "work": "O que torna o teu trabalho especial?",
+    "project": "Que projeto gostarias de apresentar?",
+    "image": "Que imagem conta melhor a tua história?",
+    "interest": "Gostava que o CineGenius Journal apresentasse o meu trabalho e a minha história.",
+    "sent": "Obrigado! A equipa do CineGenius recebeu a tua mensagem. Encontras as respostas na caixa de entrada."
+  },
   "HomeNews": {
     "filmWorld": "Do mundo do cinema",
     "allNews": "Ver todas as notícias",

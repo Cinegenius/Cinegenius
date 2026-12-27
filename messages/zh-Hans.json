@@ -17192,6 +17192,19 @@
     "empty": "未找到匹配的职业。请尝试其他关键词或部门。",
     "results": "{count} 个职业"
   },
+  "JournalInvitation": {
+    "title": "一个故事。我们的报纸。",
+    "intro": "每部电影的背后，都有一群在镜头外工作的人。我们想讲述他们的故事。",
+    "invite": "你希望我们在 CineGenius Journal 上介绍你和你的工作吗？",
+    "yes": "是的，我感兴趣",
+    "later": "以后再说",
+    "note": "所有问题均可选答。消息将以私信形式发送给 CineGenius 团队。只有获得你的同意后，我们才会发表文章。",
+    "work": "你的工作有什么特别之处？",
+    "project": "你想介绍哪个项目？",
+    "image": "哪张照片最能讲述你的故事？",
+    "interest": "我希望 CineGenius Journal 介绍我和我的工作。",
+    "sent": "谢谢！CineGenius 团队已收到你的消息。请在收件箱查看回复。"
+  },
   "HomeNews": {
     "filmWorld": "来自电影世界",
     "allNews": "查看全部新闻",

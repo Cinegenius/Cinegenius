@@ -17192,6 +17192,19 @@
     "empty": "Eşleşen meslek bulunamadı. Başka bir terim veya bölüm deneyin.",
     "results": "{count} meslek"
   },
+  "JournalInvitation": {
+    "title": "BİR HİKÂYE. BİZİM GAZETEMİZ.",
+    "intro": "Her filmde kameranın arkasında emek veren insanlar var. Onların hikâyelerini anlatmak istiyoruz.",
+    "invite": "Seni ve çalışmalarını CineGenius Journal’da tanıtmamızı ister misin?",
+    "yes": "Evet, ilgileniyorum",
+    "later": "Belki sonra",
+    "note": "Tüm yanıtlar isteğe bağlıdır. Mesajın CineGenius ekibine özel olarak iletilir. Yalnızca onayınla yayımlarız.",
+    "work": "Çalışmalarını özel kılan nedir?",
+    "project": "Hangi projeni tanıtmak istersin?",
+    "image": "Hikâyeni en iyi hangi görsel anlatıyor?",
+    "interest": "CineGenius Journal’da çalışmalarımın ve hikâyemin yer almasını istiyorum.",
+    "sent": "Teşekkürler! Mesajın CineGenius ekibine ulaştı. Yanıtları mesajlarında bulabilirsin."
+  },
   "HomeNews": {
     "filmWorld": "Film dünyasından",
     "allNews": "Tüm haberleri görüntüle",

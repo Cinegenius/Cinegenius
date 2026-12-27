@@ -1,4 +1,5 @@
 "use client";
+import JournalInvitation from "@/components/JournalInvitation";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit, type ProfileLink} from '@/lib/profile-links';
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
@@ -441,6 +442,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
   const [profileLoading, setProfileLoading] = useState(true);
   const [profileLoadError, setProfileLoadError] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<ProfileSaveFieldErrors>({});
+  const [justCreated, setJustCreated] = useState(false);
   const [profileExists, setProfileExists] = useState(false);
   const [profileUpdatedAt, setProfileUpdatedAt] = useState("");
   const [editorStep, setEditorStep] = useState<ProfileEditorStep>(1);
@@ -1153,7 +1155,10 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
         addToast(uiText("Ui.text_630b2e84aede8c", { value1: String(msg) }), "error");
         return;
       }
-      if (isNew) setProfileExists(true);
+      if (isNew) {
+        setProfileExists(true);
+        setJustCreated(true);
+      }
       setProfileUpdatedAt(baseResult.profile?.updated_at ?? baseResult.updated_at ?? "");
       setSavedArt({avatar: avatarUrl, cover: coverImageUrl});
       avatarArt.saved(); coverArt.saved();
@@ -1617,6 +1622,12 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                       </div>
                     )}
                   </section>
+                )}
+
+                {profileExists && !draftLoading && !draftLoadError && !profileLoadError && (
+                  <div hidden={editorStep !== 0} data-no-draft>
+                    <JournalInvitation accountId={accountId} collapsed={!justCreated} />
+                  </div>
                 )}
 
                 {!profileExists && completion.score < 100 && editorStep > 0 && (
