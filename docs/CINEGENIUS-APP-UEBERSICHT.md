@@ -1,6 +1,6 @@
 ## Fresh Frames: Bilddarstellung im Web · 27. Dezember 2026
 
-Die vollständige Bildanzeige und die platzabhängigen Gruppen aus bis zu drei Hochformatfotos betreffen ausschließlich Fresh Frames auf der Web-Startseite. Native Quellen, native Fotostrecke und gemeinsame Medienauswahl bleiben unverändert. Browserbreiten von 320 bis 1440 Pixeln sind Komponentenprüfungen, keine native Geräteabnahme. Keine Veröffentlichung oder Installation. [Website-Umfang und Prüfgrenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#vollständige-fresh-frames-bilder-und-hochformatgruppen--27-dezember-2026--veröffentlichung-beauftragt).
+Die vollständige Bildanzeige und platzabhängige Gruppen aus bis zu drei Hochformatfotos sind auf der Web-Startseite als `9d84e7a5` über `dpl_9y2MpJ7qsK9kooCnTfLJKEP4v3GE` veröffentlicht und öffentlich geprüft. Native Quellen, native Fotostrecke und gemeinsame Medienauswahl bleiben unverändert. Browserbreiten sind keine native Geräteabnahme. Keine native Veröffentlichung oder Installation. [Website-Umfang und Prüfgrenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#vollständige-fresh-frames-bilder-und-hochformatgruppen--27-dezember-2026--veröffentlicht).
 
 ## News als Zeitung innerhalb der App · 22. Dezember 2026 · veröffentlicht
 
