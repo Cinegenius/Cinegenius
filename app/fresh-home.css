@@ -139,7 +139,8 @@
   flex: none;
   stroke-width: 1.75;
 }
-.home-row-heading h2 span::after {
+.home-row-heading h2 span::after,
+.home-page .frame-search > p > span::after {
   content: "";
   display: inline-block;
   margin-inline-start: .1em;

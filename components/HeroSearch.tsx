@@ -48,7 +48,7 @@ export default function HeroSearch() {
   }
 
   return <div className="frame-search">
-    <p><Clapperboard aria-hidden="true" />{uiText("home.shootTitle")}</p>
+    <p><Clapperboard aria-hidden="true" /><span>{uiText("home.shootTitle")}</span></p>
     <form onSubmit={handleSearch} action={tab.href} method="get" role="search" aria-label={uiText("home.heroSearchAction")}>
       {activeTab === "all" && <input type="hidden" name="smart" value="1" />}
       {activeTab === "company" && <input type="hidden" name="type" value="company" />}
