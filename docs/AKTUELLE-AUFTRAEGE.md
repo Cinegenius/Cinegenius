@@ -1,3 +1,7 @@
+## Marktplatz mit Ortsauswahl und direkter Kartenansicht · 27. Dezember 2026 · veröffentlicht
+
+Webstand `85888076` über `dpl_9c9K5gFN33vY6KNf3UeEQGbxyrnq` veröffentlicht. Beide .co-Adressen geprüft. Die beiden einzeln freigegebenen Zuordnungen für Istanbul sind im öffentlichen Länder- und Stadtfilter geprüft. 448 Prüfungen zu Orten, Angeboten und Fundus sowie 230 Karten-, Zugriffs- und Datenschutzprüfungen, 22 Designprüfungen und 24 Sprachkataloge bestanden. 30 öffentliche HTTP-Prüfungen und 10 öffentliche Kartenabläufe. Ortseingabe in einem Testformular geprüft. Keine native Veröffentlichung. [Prüfbericht](test-reports/marketplace-place-and-map-2026-12-27.md).
+
 ## Datenschutz, Suche und Kontaktwege · 27. Dezember 2026 · veröffentlicht
 
 Markus hat die Veröffentlichung am 27. Dezember beauftragt. Die Website integriert die Datenschutzänderungen aus `758fb090` auf `e10c523e` einschließlich der zuletzt veröffentlichten Fresh-Frames-Darstellung. Der dokumentierte Stand für die Registrierung bleibt im Verlauf erhalten. Die Datenbankprüfung für die neue Antwortadresse der Inseratsmails wurde vor dem Release umgestellt und anschließend erneut geprüft. Die Profil-Erinnerungen bleiben aus. Es gibt keine pauschale Freigabe für weitere alte Bilder.

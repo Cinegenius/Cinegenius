@@ -1,3 +1,11 @@
+## Marktplatz mit Ortsauswahl und direkter Kartenansicht · 27. Dezember 2026 · veröffentlicht
+
+Bei Marktplatzangeboten kann die Eingabe mit der Stadt beginnen. Ein gewählter Treffer übernimmt Land, Region und Ortskennung. Wer einen kleinen Ort manuell einträgt, wählt das Land selbst. Für die Veröffentlichung und den Wechsel eines öffentlichen Standorts braucht es Ort und Land. Ein privater Inseratsentwurf darf weiterhin ohne Land gespeichert werden. Private Stücke im persönlichen Fundus und Stücke, die nur im Profil erscheinen, brauchen keinen Standort.
+
+Die gemeinsame Karte öffnet sich ohne zweite Bestätigung. Der Browser bezieht Kartendaten und Schriften von CineGenius. Bei einem Abruf durch den Server sieht OpenFreeMap die Serveradresse, den Zeitpunkt und den Ausschnitt. Die Kartenanfrage leitet weder die IP-Adresse des Besuchers noch dessen Cookies oder die besuchte Seitenadresse weiter.
+
+Webstand `85888076` über `dpl_9c9K5gFN33vY6KNf3UeEQGbxyrnq` veröffentlicht. Beide .co-Adressen geprüft. 448 Prüfungen zu Orten, Angeboten und Fundus sowie 230 Karten-, Zugriffs- und Datenschutzprüfungen, 22 Designprüfungen und 24 Sprachkataloge bestanden. 30 öffentliche HTTP-Prüfungen und 10 öffentliche Kartenabläufe. Ortseingabe in einem Testformular geprüft. Keine native Veröffentlichung. [Prüfbericht](docs/test-reports/marketplace-place-and-map-2026-12-27.md).
+
 ## Vollständige Fresh-Frames-Bilder und Hochformatgruppen · 27. Dezember 2026 · veröffentlicht
 
 Hauptbild und Vorschaubilder der Web-Startseite zeigen das vollständige Motiv proportional. Bei mehreren bekannten Hochformatfotos passen bis zu drei nebeneinander in den tatsächlich gemessenen Rahmen; bei weniger Platz bleiben zwei oder eines. Jedes Foto behält Namen und eigenen Galerielink. Querformat, Quadrat, Video und redaktioneller Ersatz bleiben einzeln. Der Profilknopf nennt unabhängig von der Gruppengröße den aktiven Autor. Originale, Auswahlrechte, Quellen und bestehende Vorschaugrößen bleiben erhalten.

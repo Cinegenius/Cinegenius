@@ -1,3 +1,7 @@
+## Marktplatz mit Ortsauswahl und direkter Kartenansicht · 27. Dezember 2026
+
+Im gemeinsamen Webformular übernimmt ein gewählter Marktplatzort sein Land. Die geteilte Kartenansicht ruft Kacheln und Schriftdateien über CineGenius ab. Die Änderung betrifft die Webinhalte. Keine neue native Installation oder Geräteabnahme. Webstand `85888076` über `dpl_9c9K5gFN33vY6KNf3UeEQGbxyrnq` veröffentlicht. Beide .co-Adressen geprüft. [Prüfbericht](test-reports/marketplace-place-and-map-2026-12-27.md).
+
 ## Datenschutz, Suche und Kontaktwege im Web · 27. Dezember 2026
 
 Die Webansichten von Smart verwenden die katalogbasierte Suche ohne externe KI. Bestehende Projektbilder unter `/api/media/` benötigen die aktuelle Zugriffsprüfung. Bei Kontowechseln keine alten Porträts wiederherstellen. Die API für Nutzereinstellungen unterscheidet frühere Vorgaben und den erstmaligen Einrichtungszustand. Die Wahl der Webanalyse gilt für die jeweiligen Webzwecke. Für native Ansichten sind Zustimmung, Darstellung und Navigation separat zu prüfen. Die Profil-Erinnerungen sind serverseitig pausiert. Die Übergabe an APP Entwicklung umfasst keine Veröffentlichung der nativen App und keine Abnahme auf realen Geräten. [Website](CINEGENIUS-WEBSITE-UEBERSICHT.md) · [Datenschutzprüfung](legal-review/2026-12-26/README.md)

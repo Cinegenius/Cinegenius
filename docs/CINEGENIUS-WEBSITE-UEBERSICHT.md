@@ -1,3 +1,11 @@
+## Marktplatz mit Ortsauswahl und direkter Kartenansicht · 27. Dezember 2026 · veröffentlicht
+
+Bei Marktplatzangeboten kann die Eingabe mit der Stadt beginnen. Ein gewählter Treffer übernimmt Land, Region und Ortskennung. Wer einen kleinen Ort manuell einträgt, wählt das Land selbst. Für die Veröffentlichung und den Wechsel eines öffentlichen Standorts braucht es Ort und Land. Ein privater Inseratsentwurf darf weiterhin ohne Land gespeichert werden. Private Stücke im persönlichen Fundus und Stücke, die nur im Profil erscheinen, brauchen keinen Standort.
+
+Die gemeinsame Karte öffnet sich ohne zweite Bestätigung. Der Browser bezieht Kartendaten und Schriften von CineGenius. Bei einem Abruf durch den Server sieht OpenFreeMap die Serveradresse, den Zeitpunkt und den Ausschnitt. Die Kartenanfrage leitet weder die IP-Adresse des Besuchers noch dessen Cookies oder die besuchte Seitenadresse weiter.
+
+Webstand `85888076` über `dpl_9c9K5gFN33vY6KNf3UeEQGbxyrnq` veröffentlicht. Beide .co-Adressen geprüft. [Prüfbericht](test-reports/marketplace-place-and-map-2026-12-27.md).
+
 ## Datenschutz, Suche und Kontaktwege · 27. Dezember 2026 · veröffentlicht
 
 Die zentrale Suche einschließlich Smart arbeitet ohne externe KI. Suchtexte werden dort im Anfrageinhalt übermittelt. Verzeichnisfilter und bereits außerhalb der zentralen Suche verwendete Adressen können Suchparameter enthalten. Der separate Genie-Chat bleibt eigenständig. Das Laden der Anmeldeoberfläche wird bei einfachen Gastaufrufen zurückgestellt. Geänderte Profildaten werden im Browser ohne dauerhafte Kopie für Seitenwechsel mitgeteilt.

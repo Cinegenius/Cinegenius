@@ -28,11 +28,14 @@ Sources checked 13 November 2026:
 - https://github.com/maplibre/maplibre-gl-js (BSD-3-Clause renderer)
 - https://github.com/maplibre/maplibre-gl-leaflet (ISC integration)
 
-The renderer and its worker are bundled locally and loaded with the map. Remote
-requests go to `tiles.openfreemap.org` for public basemap tiles and fonts. Member
-names, profiles, messages and marker data are not uploaded to the map provider.
-The privacy page lists this provider and describes browser requests; this is a
-technical inventory update, not a new legal compliance certification.
+The renderer and its worker are bundled locally. Opening a map loads the
+background through the same-origin `/api/basemap/` routes. The server retrieves
+only the permitted OpenFreeMap dataset metadata, tile coordinates and glyph ranges.
+It rebuilds the tile template to point at CineGenius. It sends a fixed identifier
+without forwarding incoming cookies, IP headers, credentials or page URLs.
+OpenFreeMap can see the server address, request time and requested tile area.
+The client must never fall back to direct provider requests after an error.
+Keep provider attribution visible and the privacy notice aligned with this flow.
 
 Keep the existing Leaflet viewport, clusters, approximate-location circles and
 history behavior. MapLibre only renders the background; locale changes update its
