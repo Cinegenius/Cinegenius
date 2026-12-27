@@ -1,3 +1,9 @@
+## Grüner Punkt bei „Für deinen Dreh“ · 27. Dezember 2026 · veröffentlicht
+
+Die Überschrift über der Startseitensuche hat denselben grünen Schlusspunkt wie die anderen Startseitenbereiche. Seine Größe richtet sich nach der Schriftgröße. Suchziele und Übersetzungen bleiben unverändert.
+
+Webstand `5e9a18aa` über `dpl_FhtJcPvbyqV312md1GfcbuTxaS93` veröffentlicht. 20 Suchtests, 22 Designprüfungen und 24 Sprachkataloge bestanden. Die Suchkomponente wurde in allen 24 Sprachen bei 320 und 1440 Pixeln geprüft. Auf beiden .co-Einstiegen im Browser den Punkt, die Abstände und den Wechsel zur Crew-Suche bei beiden Breiten geprüft. Beim Erstellen der Website erschien der bekannte Hinweis zu fehlenden Empfehlungen. Beide öffentlichen Startseiten lieferten bei der Nachprüfung je zehn unterschiedliche Locationlinks. Keine native Veröffentlichung oder physische Geräteabnahme.
+
 ## Marktplatz mit Ortsauswahl und direkter Kartenansicht · 27. Dezember 2026 · veröffentlicht
 
 Bei Marktplatzangeboten kann die Eingabe mit der Stadt beginnen. Ein gewählter Treffer übernimmt Land, Region und Ortskennung. Wer einen kleinen Ort manuell einträgt, wählt das Land selbst. Für die Veröffentlichung und den Wechsel eines öffentlichen Standorts braucht es Ort und Land. Ein privater Inseratsentwurf darf weiterhin ohne Land gespeichert werden. Private Stücke im persönlichen Fundus und Stücke, die nur im Profil erscheinen, brauchen keinen Standort.
