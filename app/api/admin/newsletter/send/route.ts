@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/lib/requireAdmin";
 import { db } from "@/lib/db";
+import { newsletterLink } from "@/lib/newsletter-link";
 import { finishAdminAudit, startAdminAudit } from "@/lib/admin-audit";
 import { sendNewsletterCampaignBatch } from "@/lib/email";
 import { NEWSLETTER_BATCH_SIZE, NEWSLETTER_MAX_CAMPAIGN_SIZE, newsletterUnsubscribeProof, validateNewsletterCopy } from "@/lib/newsletter";
@@ -115,10 +116,8 @@ export async function POST(request: Request) {
     if (!confirmed.length) continue;
     const messages = confirmed.map(subscriber => {
       const proof = newsletterUnsubscribeProof(subscriber.id);
-      const unsubscribe = new URL("/newsletter/unsubscribe", base);
-      unsubscribe.searchParams.set("id", subscriber.id);
-      unsubscribe.searchParams.set("proof", proof);
-      return { to: subscriber.email, unsubscribeUrl: unsubscribe.toString(), copy };
+      const unsubscribeUrl = newsletterLink(base, { mode: "unsubscribe", id: subscriber.id, proof });
+      return { to: subscriber.email, unsubscribeUrl, copy };
     });
     const campaignT = await getTranslations({ locale: campaign.locale as typeof locale, namespace: "AdminNewsletter" });
     const localizedCopy = {

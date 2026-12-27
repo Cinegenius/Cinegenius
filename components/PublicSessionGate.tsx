@@ -9,6 +9,7 @@ import { useNativeCapability } from "@/lib/use-native-capability";
 // New routes, account flows and the native bridge always get the real provider.
 const guestPages = new Set([
   "/", "/search", "/creators", "/locations", "/props", "/companies", "/jobs", "/projects", "/news",
+  "/about", "/melden", "/newsletter/confirm", "/newsletter/unsubscribe",
   "/datenschutz", "/impressum", "/agb", "/bildrechte", "/ki-transparenz",
 ]);
 

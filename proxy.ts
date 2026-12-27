@@ -424,10 +424,12 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   // Override any client-supplied value; the dashboard uses this only as a safe return path.
   const returnUrl = new URL(request.url);
   returnUrl.searchParams.delete("_rsc");
+  const newsletterPage = returnUrl.pathname === "/newsletter/confirm" || returnUrl.pathname === "/newsletter/unsubscribe";
+  if (newsletterPage) returnUrl.search = "";
   requestHeaders.set("X-CineGenius-Return-Path", `${returnUrl.pathname}${returnUrl.search}`);
 
   const res = NextResponse.next({ request: { headers: requestHeaders } });
-  if (request.nextUrl.pathname.startsWith("/admin/review/") || request.nextUrl.pathname.startsWith("/api/admin/reviews/")) {
+  if (newsletterPage || request.nextUrl.pathname.startsWith("/admin/review/") || request.nextUrl.pathname.startsWith("/api/admin/reviews/")) {
     res.headers.set("Cache-Control", "private, no-store, max-age=0");
     res.headers.set("CDN-Cache-Control", "no-store");
     res.headers.set("Vercel-CDN-Cache-Control", "no-store");
@@ -438,7 +440,7 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   }
   res.headers.set("X-Content-Type-Options", "nosniff");
   res.headers.set("X-Frame-Options", "DENY");
-  res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.headers.set("Referrer-Policy", newsletterPage ? "no-referrer" : "strict-origin-when-cross-origin");
   res.headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
   res.headers.set("Content-Security-Policy", contentSecurityPolicy);
   return res;

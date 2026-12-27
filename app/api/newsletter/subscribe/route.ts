@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
+import { newsletterLink } from "@/lib/newsletter-link";
 import { sendNewsletterConfirmationEmail } from "@/lib/email";
 import { hashNewsletterToken, NEWSLETTER_CONSENT_VERSION, normalizeNewsletterEmail } from "@/lib/newsletter";
 import { rateLimit } from "@/lib/rateLimit";
@@ -38,9 +39,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: t("submitError") }, { status: 503, headers: { "Cache-Control": "no-store" } });
     }
     const base = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.cinegenius.co";
-    const confirmationUrl = new URL("/newsletter/confirm", base);
-    confirmationUrl.searchParams.set("token", token);
-    const sent = await sendNewsletterConfirmationEmail(email, confirmationUrl.toString(), {
+    const confirmationUrl = newsletterLink(base, { mode: "confirm", token });
+    const sent = await sendNewsletterConfirmationEmail(email, confirmationUrl, {
       subject: t("confirmSubject"), heading: t("confirmHeading"), body: t("confirmBody"),
       button: t("confirmButton"), ignore: t("confirmIgnore"),
     }, locale);
