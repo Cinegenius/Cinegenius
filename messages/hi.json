@@ -2832,6 +2832,7 @@
     "unavailable": "अप्राप्य"
   },
   "Places": {
+    "marketplaceRequired": "कोई शहर या कस्बा चुनें या जगह और देश का नाम खुद दर्ज करें।",
     "confirmPlaceTitle": "क्या यह आपका स्थान है?",
     "confirmPlace": "पुष्टि करें: {place}",
     "showAllPlaces": "और स्थान दिखाएँ",

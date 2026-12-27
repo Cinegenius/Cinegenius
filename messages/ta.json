@@ -2832,6 +2832,7 @@
     "unavailable": "கிடைக்கவில்லை"
   },
   "Places": {
+    "marketplaceRequired": "ஓர் ஊரைத் தேர்ந்தெடுக்கவும் அல்லது ஊரையும் நாட்டையும் நீங்களே உள்ளிடவும்.",
     "confirmPlaceTitle": "இது உங்கள் இடமா?",
     "confirmPlace": "உறுதிப்படுத்து: {place}",
     "showAllPlaces": "மேலும் இடங்களை காண்பி",

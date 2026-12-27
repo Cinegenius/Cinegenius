@@ -2832,6 +2832,7 @@
     "unavailable": "అందుబాటులో లేదు"
   },
   "Places": {
+    "marketplaceRequired": "ఒక ఊరిని ఎంచుకోండి లేదా ఊరు, దేశం పేర్లను మీరే నమోదు చేయండి.",
     "confirmPlaceTitle": "ఇది మీ స్థలంనా?",
     "confirmPlace": "నిర్ధారించండి: {place}",
     "showAllPlaces": "మరిన్ని స్థలాలు చూపించు",

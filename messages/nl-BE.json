@@ -2832,6 +2832,7 @@
     "unavailable": "Niet beschikbaar"
   },
   "Places": {
+    "marketplaceRequired": "Kies een plaats of vul de plaats en het land manueel in.",
     "confirmPlaceTitle": "Is dit jouw plaats?",
     "confirmPlace": "Bevestigen: {place}",
     "showAllPlaces": "Meer plaatsen tonen",

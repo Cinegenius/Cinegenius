@@ -15,6 +15,7 @@ import { storedCurrency } from "@/lib/currency";
 import GenieWritingAssistant from "@/components/GenieWritingAssistant";
 
 import PlaceField from "@/components/PlaceField";
+import { hasMarketplacePlace, marketplacePlaceLabel } from "@/lib/places/marketplace";
 import { locationRooms } from "@/lib/location-rooms";
 import { getDepartmentRoleFormLabels, getOccupationSearchTerms, resolveDepartmentOccupation, taxonomyLabel } from "@/lib/departments";
 import { projectTypeLabel, roleOptionMatchesSearch } from "@/lib/project-type-labels";
@@ -984,6 +985,11 @@ export default function InseratPage() {
       return;
     }
     if(selected?.type === "prop" || selected?.type === "vehicle") {
+      if (!privateDraft && !hasMarketplacePlace(form.city)) {
+        setError(uiText("Places.marketplaceRequired"));
+        document.getElementById(form.city.split(",")[0].trim() ? "listing-city-country" : "listing-city")?.focus();
+        return;
+      }
       const issue=validateMarketplaceOffer(marketplace.category,selected.type,serializeMarketplaceDraft(marketplace),!privateDraft);
       if(issue){setError(marketText(issue));return;}
     }
@@ -1305,7 +1311,7 @@ export default function InseratPage() {
             </div>
           </div>
 
-          {marketReview && (type === "prop" || type === "vehicle") && <div className="space-y-4"><h2 className="font-display text-xl">{marketText("preview")}</h2><h3 className="break-words text-lg font-semibold">{buildPayload()?.title}</h3><p className="text-text-secondary">{form.city}</p><p className="whitespace-pre-wrap break-words text-sm">{form.description}</p>{articleImages.length>0&&<div className="grid grid-cols-3 gap-2">{articleImages.map((src,index)=><div key={src} className="relative aspect-square overflow-hidden rounded-lg"><MediaImage src={src} alt={String(index+1)} fill sizes="200px" className="object-contain"/></div>)}</div>}<MarketplaceOfferSummary category={marketplace.category} price={marketplaceBasePrice(marketplace)} metadata={marketplaceMetadataPatch(marketplace)} /><button type="button" className="min-h-11 text-gold" onClick={()=>setMarketReview(false)}>{marketText("edit")}</button></div>}
+          {marketReview && (type === "prop" || type === "vehicle") && <div className="space-y-4"><h2 className="font-display text-xl">{marketText("preview")}</h2><h3 className="break-words text-lg font-semibold">{buildPayload()?.title}</h3><p className="text-text-secondary">{marketplacePlaceLabel(form.city, uiLocale)}</p><p className="whitespace-pre-wrap break-words text-sm">{form.description}</p>{articleImages.length>0&&<div className="grid grid-cols-3 gap-2">{articleImages.map((src,index)=><div key={src} className="relative aspect-square overflow-hidden rounded-lg"><MediaImage src={src} alt={String(index+1)} fill sizes="200px" className="object-contain"/></div>)}</div>}<MarketplaceOfferSummary category={marketplace.category} price={marketplaceBasePrice(marketplace)} metadata={marketplaceMetadataPatch(marketplace)} /><button type="button" className="min-h-11 text-gold" onClick={()=>setMarketReview(false)}>{marketText("edit")}</button></div>}
           <div className="space-y-5">
           <div hidden={marketReview} className="space-y-5">
             <ResponsiblePersonFields value={responsible} onChange={setResponsible} errors={responsibleErrors} accountPrefill compactWhenProfile={selected?.type === "prop" || selected?.type === "vehicle"} />
@@ -1903,10 +1909,18 @@ export default function InseratPage() {
                 )}
               </div>
               <div>
-                <label className="block text-xs font-semibold text-text-muted uppercase tracking-widest mb-2">
+                {type !== "prop" && type !== "vehicle" && <label htmlFor="listing-city" className="block text-xs font-semibold text-text-muted uppercase tracking-widest mb-2">
                   {isJob ? uiText("Ui.text_85c04c4052dde9") : uiText("Ui.text_a7f3095e67f2ba")}
-                </label>
-                <PlaceField value={form.city} selectedCityId={form.selected_place_city_id} onChange={(value, cityId) => setForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }))} required />
+                </label>}
+                <PlaceField cityFirst={type === "prop" || type === "vehicle"} id="listing-city"
+                  value={form.city} selectedCityId={form.selected_place_city_id} required
+                  issue={error === uiText("Places.marketplaceRequired")
+                    ? { country: Boolean(form.city.split(",")[0].trim()), message: error } : undefined}
+                  onChange={(value, cityId) => {
+                    if (error === uiText("Places.marketplaceRequired")) setError("");
+                    setForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }));
+                  }}
+                />
               </div>
             </div>
 
@@ -2018,7 +2032,7 @@ export default function InseratPage() {
 
             </div>
             {['location','prop','vehicle'].includes(type) && <ProfileLinksEditor value={profileLinksForEdit(form.profileLinks)} onChange={links=>setForm(current=>({...current,profileLinks:links}))} disabled={loading}/>}
-          {error && (
+          {error && (marketReview || error !== uiText("Places.marketplaceRequired")) && (
               <div className="flex items-start gap-3 text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-4 py-3">
                 <AlertTriangle size={16} className="shrink-0 mt-0.5" />
                 <span>{error}</span>

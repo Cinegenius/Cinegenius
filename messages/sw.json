@@ -2832,6 +2832,7 @@
     "unavailable": "Haipatikani"
   },
   "Places": {
+    "marketplaceRequired": "Chagua mji au weka mwenyewe jina la eneo na nchi.",
     "confirmPlaceTitle": "Je, hii ni eneo lako?",
     "confirmPlace": "Thibitisha: {place}",
     "showAllPlaces": "Onyesha maeneo zaidi",

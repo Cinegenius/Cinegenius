@@ -12,6 +12,7 @@ import { geographicPage, geographicTop, prioritizeGeographically } from "@/lib/b
 import { preferredBrowsePlace } from "@/lib/browse-preference-server";
 import { publicMapPoint } from "@/lib/places/public-map-point";
 import { cityWriteFields, placeReadFields, placeSearchFilter } from "@/lib/places/catalog";
+import { validMarketplaceLocation } from "@/lib/places/marketplace";
 import { placeCitySearchAliases } from "@/lib/places/core";
 import { DEPARTMENTS, ALL_VALUES, MARKETPLACE_SECTION_ORDER, marketplaceBrowseSection, marketplaceFilterValues, deptValues, groupValues, marketplaceCategory, marketplaceSearchCategories } from "@/lib/marketplaceCategories";
 import { validateMarketplaceOffer } from "@/lib/marketplace-offer";
@@ -209,7 +210,13 @@ export async function POST(req: Request) {
 
   const VALID_LISTING_TYPES = new Set(["job", "location", "prop", "vehicle", "creator", "animal"]);
 
-  if (!type || !title || typeof city !== "string" || !cityWriteFields(city, body.selected_place_city_id).city.trim()) {
+  if (typeof city === "string" && city.length > 320) return NextResponse.json({ error: (await getTranslations("Places"))("invalid") }, { status: 400 });
+  const place = typeof city === "string" ? cityWriteFields(city, body.selected_place_city_id) : null;
+  if ((type === "prop" || type === "vehicle") && draft !== true
+    && (!place || !validMarketplaceLocation(city, place, body.selected_place_city_id))) {
+    return privateNoStoreJson({ error: tResponse("Places.marketplaceRequired"), field: "city" }, 400);
+  }
+  if (!type || !title || !place?.city.trim()) {
     return NextResponse.json({ error: tResponse('System.m_d98b431b33dc') }, { status: 400 });
   }
 
@@ -230,7 +237,6 @@ export async function POST(req: Request) {
 
   // SECURITY: input length limits and price sanitization
   if (title.length > 200) return NextResponse.json({ error: tResponse('System.m_bee8a7bccee9') }, { status: 400 });
-  if (city.length > 320) return NextResponse.json({ error: (await getTranslations("Places"))("invalid") }, { status: 400 });
   if (description && description.length > 5000) return NextResponse.json({ error: tResponse('System.m_0749b2d405e8') }, { status: 400 });
   const safePrice = Math.max(0, Math.min(Number(price) || 0, 1_000_000));
 
@@ -304,7 +310,7 @@ export async function POST(req: Request) {
       title,
       description: description ?? "",
       price: type === "animal" ? 0 : marketplace && metadata?.marketplace ? (metadata.marketplace.mode === "sale" ? metadata.marketplace.sale_mode === "request" ? 0 : metadata.marketplace.sale_price : metadata.marketplace.rent_mode === "request" ? 0 : metadata.marketplace.rent_price) ?? 0 : safePrice,
-      ...cityWriteFields(city, body.selected_place_city_id),
+      ...place,
       image_url: storedImageUrl,
       company_id: company_id ?? null,
       // Saving or completing an offer never grants public release.

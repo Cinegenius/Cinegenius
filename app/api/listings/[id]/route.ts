@@ -6,6 +6,7 @@ import { productionContext, productionDetailsError, mergeProductionDetails } fro
 import { jobExpiryError } from "@/lib/job-expiry";
 import { jobSchedule } from "@/lib/job-metadata";
 import { cityWriteFields } from "@/lib/places/catalog";
+import { validMarketplaceLocation } from "@/lib/places/marketplace";
 import { isMarketplaceService, validateMarketplaceOffer } from "@/lib/marketplace-offer";
 import { attemptedApproval } from "@/lib/offer-moderation";
 import { bindResponsiblePerson } from "@/lib/responsible-person";
@@ -114,15 +115,22 @@ export async function PATCH(
     // Older editors and recovered drafts can resend legacy city text without
     // the catalogue ID. Preserve known country/region fields even when the
     // municipality is still pending. Explicitly clearing the place resolves anew.
-    const preservePlace = body.selected_place_city_id === undefined
+    const unchanged = body.selected_place_city_id === undefined
       && city.trim() !== ""
-      && String(current.city ?? "").trim() === city.trim()
-      && (current.place_status === "verified"
+      && String(current.city ?? "").trim() === city.trim();
+    const preservePlace = unchanged && (marketplace || current.place_status === "verified"
         || (current.place_status === "pending" && Boolean(current.place_country_code || current.place_region_id)));
     // Keep the stored legacy text exact so the database does not interpret
     // whitespace normalization as a location change and invalidate its fields.
     if (preservePlace) updates.city = current.city;
-    else Object.assign(updates, cityWriteFields(city.trim(), body.selected_place_city_id));
+    else {
+      const place = cityWriteFields(city.trim(), body.selected_place_city_id);
+      if (marketplace && current.published && published !== false
+        && !validMarketplaceLocation(city, place, body.selected_place_city_id)) {
+        return NextResponse.json({ error: tResponse("Places.marketplaceRequired"), field: "city" }, { status: 400 });
+      }
+      Object.assign(updates, place);
+    }
   }
   if (published === false)       updates.published   = false;
   if (image_url !== undefined || extra_images !== undefined || metadata !== undefined || blocked_dates !== undefined) {

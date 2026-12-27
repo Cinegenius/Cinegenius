@@ -20,7 +20,7 @@ export type PublicFundusItem = {
 };
 export type FundusDraft = Omit<PublicFundusItem, "listingId" | "priceLabel"> & {
   revision: number; visibility: typeof FUNDUS_ACCESS[number]; storage: string; city: string;
-  currency: string; rent: string; sale: string;
+  selectedCityId?: string; currency: string; rent: string; sale: string;
 };
 export type ManagedFundusItem = FundusDraft & { published: boolean };
 export const FUNDUS_UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
@@ -57,7 +57,8 @@ export function parseFundusDraft(value: unknown, owner: string): FundusDraft | n
       !FUNDUS_KINDS.includes(d.kind) || FUNDUS_CATEGORIES.get(d.category) !== d.kind ||
       !FUNDUS_ACCESS.includes(d.visibility) || !FUNDUS_MODES.includes(d.mode) ||
       !text(d.title, 120) || !d.title.trim() || !text(d.description, 1500) || !text(d.collection, 80) ||
-      !text(d.storage, 180) || !text(d.city, 140) || !isCurrencyCode(d.currency) ||
+      !text(d.storage, 180) || !text(d.city, 210) || !isCurrencyCode(d.currency) ||
+      (d.selectedCityId !== undefined && !text(d.selectedCityId, 100)) ||
       !text(d.sale, 12) || !text(d.rent, 12) || !amount(d.sale) || !amount(d.rent) ||
       !Array.isArray(d.images) || !d.images.length || d.images.length > 10 || new Set(d.images).size !== d.images.length ||
       !d.images.every(url => typeof url === "string" && isOwnedProtectedMedia(url, owner) &&
@@ -71,6 +72,7 @@ export function parseFundusDraft(value: unknown, owner: string): FundusDraft | n
     category: d.category, collection: d.collection.trim(), storage: d.storage.trim(), visibility: d.visibility,
     images: d.images, mode: d.mode, specs: itemSpecs(d.kind, d.specs), currency: d.currency,
     city: d.visibility === "marketplace" ? d.city.trim() : "",
+    ...(d.visibility === "marketplace" && d.selectedCityId ? {selectedCityId:d.selectedCityId} : {}),
     rent: ["rent","both"].includes(d.mode) ? d.rent.replace(",", ".") : "",
     sale: ["sale","both"].includes(d.mode) ? d.sale.replace(",", ".") : "",
   };

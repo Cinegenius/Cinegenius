@@ -2832,6 +2832,7 @@
     "unavailable": "Nicht verfügbar"
   },
   "Places": {
+    "marketplaceRequired": "Bitte wähle einen Ort aus oder gib Ort und Land manuell an.",
     "confirmPlaceTitle": "Ist das dein Ort?",
     "confirmPlace": "Bestätigen: {place}",
     "showAllPlaces": "Weitere Orte anzeigen",

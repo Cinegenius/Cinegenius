@@ -6,11 +6,12 @@ import { hasProfileBasics } from "@/lib/profile-setup-flow";
 import { listingPriceLabel } from "@/lib/listing-price";
 import { fundusKind, itemSpecs, type ManagedFundusItem, type PublicFundusItem } from "@/lib/fundus";
 import type { MarketplaceOffer } from "@/lib/marketplace-offer";
+import type { cityWriteFields } from "@/lib/places/catalog";
 
 type Listing = {
   id: string; title: string; description: string | null; category: string; image_url: string | null;
   extra_images: string[] | null; published: boolean; created_at: string; marketplace?: MarketplaceOffer;
-  price_currency?: string; rental_type?: string; price?: number; place_original?: string;
+  price_currency?: string; rental_type?: string; price?: number; place_original?: string; city?: string; place_city_id?: string;
 };
 type PublicRow = Listing & { collection?: string; presentation?: PublicFundusItem["mode"]; specs?: Record<string,string> };
 const columns = "id,title,description,category,image_url,extra_images,published,created_at";
@@ -80,7 +81,7 @@ type PrivateRow = { revision: number; visibility: ManagedFundusItem["visibility"
   shelf: string; collection: string; specs: ManagedFundusItem["specs"]; listings: Listing };
 export async function ownedFundus(userId: string) {
   const rows = await pages<PrivateRow>((from,to) => db.from("personal_fundus")
-    .select("revision,visibility,presentation,shelf,collection,specs,listings!inner("+columns+",place_original,"+prices+")")
+    .select("revision,visibility,presentation,shelf,collection,specs,listings!inner("+columns+",city,place_original,place_city_id,"+prices+")")
     .eq("owner_id",userId).eq("listings.user_id",userId).is("listings.company_id",null).eq("listings.type","prop")
     .order("created_at",{ascending:false}).order("listing_id").range(from,to));
   return rows.map((entry): ManagedFundusItem => {
@@ -90,8 +91,22 @@ export async function ownedFundus(userId: string) {
       id:row.id, kind, category:row.category, title:row.title, description:row.description ?? "",
       visibility:entry.visibility, mode:entry.presentation, storage:entry.shelf, collection:entry.collection,
       images:photos(row), revision:entry.revision, specs:entry.specs, published:row.published,
-      city:row.place_original ?? "", currency:row.price_currency ?? "EUR",
+      city:row.place_original || row.city || "", currency:row.price_currency ?? "EUR",
+      ...(row.place_city_id ? {selectedCityId:row.place_city_id} : {}),
       rent:String(row.marketplace?.rent_price ?? ""), sale:String(row.marketplace?.sale_price ?? ""),
     };
   });
+}
+
+// Only an already published, owner-managed listing can keep a legacy place.
+// The save RPC checks both revisions again inside the write transaction.
+export async function publishedFundusPlace(userId: string, id: string, revision: number, requestId: string) {
+  const {data,error} = await db.from("personal_fundus")
+    .select("revision,last_request,listings!inner(city,place_original,place_city_id,place_region_id,place_country_code,place_city_name,place_region_name,place_status)")
+    .eq("owner_id",userId).eq("listing_id",id).eq("visibility","marketplace")
+    .eq("listings.user_id",userId).is("listings.company_id",null).eq("listings.type","prop").eq("listings.published",true)
+    .maybeSingle<{revision:number;last_request:string;listings:ReturnType<typeof cityWriteFields>}>();
+  if (error) throw new Error("fundus_read_unavailable");
+  if (!data || (data.revision !== revision && data.last_request !== requestId)) return null;
+  return data.listings;
 }

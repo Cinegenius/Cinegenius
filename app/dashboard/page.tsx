@@ -23,6 +23,7 @@ import { listingPlaceEditFields } from "@/lib/listing-place-edit";
 
 import PrivateLocationEditor from "@/components/PrivateLocationEditor";
 import PlaceField from "@/components/PlaceField";
+import { hasMarketplacePlace } from "@/lib/places/marketplace";
 import ContentUsageNotice from "@/components/ContentUsageNotice";
 import DashboardDate from "@/components/DashboardDate";
 import ServiceWorkspaceEntry from "@/components/services/ServiceWorkspaceEntry";
@@ -343,6 +344,11 @@ function DashboardContent() {
     if (editingListing?.type === "job") { const issue = jobExpiryError(editJob.expiry); if (issue) { setEditError(uiText(`JobExpiry.${issue}`)); return; } }
     const savedDescription = editingListing?.type === "job" ? jobEditDescription(editJob, editForm.description, uiLocale) : editForm.description;
     if(editingListing?.type === "prop" || editingListing?.type === "vehicle"){
+      if (editingListing.published && placeEdit.city !== undefined && !hasMarketplacePlace(placeEdit.city)) {
+        setEditError(uiText("Places.marketplaceRequired"));
+        document.getElementById(editForm.city.split(",")[0].trim() ? "edit-listing-city-country" : "edit-listing-city")?.focus();
+        return;
+      }
       const issue=validateMarketplaceOffer(editMarketplace.category,editingListing.type,serializeMarketplaceDraft(editMarketplace),editingListing.published);
       if(issue && (JSON.stringify(editMarketplace)!==JSON.stringify(marketplaceDraft(editingListing.category??"",editingListing.price,editingListing.metadata)) || !!editingListing.metadata?.marketplace)){setEditError(marketText(issue));return;}
     }
@@ -873,7 +879,7 @@ function DashboardContent() {
                     <p className="text-xs font-semibold text-gold uppercase tracking-widest">{uiText("Ui.text_9f452b430cd77c")}</p>
                     <p className="mb-3 text-xs leading-5 text-text-muted">{moderation("editNotice")}</p><FormDraftStatus draft={editDraft} />
                     {['location','prop','vehicle'].includes(myListings.find(row=>row.id===editingId)?.type??'') && <ProfileLinksEditor value={profileLinksForEdit(editForm.profileLinks)} onChange={links=>setEditForm(current=>({...current,profileLinks:links}))} disabled={editSaving}/>}
-        {editError && (
+        {editError && editError !== uiText("Places.marketplaceRequired") && (
                       <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">{editError}</p>
                     )}
                     {l.type === "location" && <PrivateLocationEditor key={l.id} id={l.id} onSaved={() => { void fetch("/api/listings?mine=true", { cache: "no-store" }).then(r => r.json()).then(body => { if (Array.isArray(body.data)) setMyListings(body.data); }).catch(() => {}); }} />}
@@ -976,8 +982,16 @@ function DashboardContent() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs uppercase tracking-widest text-text-muted font-semibold block mb-1">{uiText("Ui.text_a7f3095e67f2ba")}</label>
-                        <PlaceField value={editForm.city} selectedCityId={editForm.selected_place_city_id} onChange={(value, cityId) => setEditForm(p => ({ ...p, city: value, selected_place_city_id: cityId || "" }))} required />
+                        {l.type !== "prop" && l.type !== "vehicle" && <label htmlFor="edit-listing-city" className="text-xs uppercase tracking-widest text-text-muted font-semibold block mb-1">{uiText("Ui.text_a7f3095e67f2ba")}</label>}
+                        <PlaceField cityFirst={l.type === "prop" || l.type === "vehicle"} id="edit-listing-city"
+                          value={editForm.city} selectedCityId={editForm.selected_place_city_id} required
+                          issue={editError === uiText("Places.marketplaceRequired")
+                            ? { country: Boolean(editForm.city.split(",")[0].trim()), message: editError } : undefined}
+                          onChange={(value, cityId) => {
+                            if (editError === uiText("Places.marketplaceRequired")) setEditError("");
+                            setEditForm(current => ({ ...current, city: value, selected_place_city_id: cityId || "" }));
+                          }}
+                        />
                       </div>
                     </div>
                     <div>

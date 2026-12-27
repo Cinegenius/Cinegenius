@@ -7,6 +7,8 @@ import { ArrowLeft, Check, Images, LockKeyhole, Star, Trash2, X } from "lucide-r
 import CurrencySelect from "@/components/CurrencySelect";
 import FormDraftStatus from "@/components/FormDraftStatus";
 import MediaImage from "@/components/MediaImage";
+import PlaceField from "@/components/PlaceField";
+import { hasMarketplacePlace } from "@/lib/places/marketplace";
 import { compressImage, MAX_FUNCTION_UPLOAD_BYTES } from "@/lib/compressImage";
 import { FUNDUS_ACCESS, FUNDUS_CATEGORIES, FUNDUS_MODES, MAX_FUNDUS_BATCH, parseFundusDraft, type FundusDraft } from "@/lib/fundus";
 import { pendingItems, restoreFundusWork, type FundusWork } from "@/lib/fundus-editor";
@@ -20,7 +22,7 @@ const field = "min-h-11 w-full min-w-0 max-w-full rounded-xl border border-borde
 const label = "grid min-w-0 content-start gap-1.5 text-sm font-medium text-text-secondary";
 const button = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-center text-sm font-semibold disabled:opacity-50";
 const box = "min-w-0 space-y-4 rounded-2xl border border-border bg-bg-secondary p-4 sm:p-6";
-type Props = {account: string; initial: FundusDraft; profile: {label:string} | null; items: FundusDraft[];
+type Props = {account: string; initial: FundusDraft & {published?: boolean}; profile: {label:string} | null; items: FundusDraft[];
   close: (changed:boolean, saved:boolean) => void};
 
 export default function FundusEditor({account,initial,profile,items,close}: Props) {
@@ -40,6 +42,8 @@ export default function FundusEditor({account,initial,profile,items,close}: Prop
   const photos = separate ? rows.map(row => row.image) : item.images;
   const remaining = (separate ? MAX_FUNDUS_BATCH : 10) - photos.length;
   const market = item.visibility==="marketplace";
+  const unchangedPlace = initial.published === true && initial.visibility === "marketplace" &&
+    initial.city.trim() === item.city.trim() && initial.selectedCityId === item.selectedCityId;
   const pricing = !separate && item.mode!=="display" && item.mode!=="crew";
   function update(fields: Partial<FundusWork>) {
     if (active.current) return;
@@ -89,6 +93,7 @@ export default function FundusEditor({account,initial,profile,items,close}: Prop
     const entries = pendingItems(value);
     if (!remove) {
       if (!entries.length || entries.some(e => !e.item.title.trim() || !e.item.images.length)) {setError(t("missing"));return;}
+      if (!separate && market && !unchangedPlace && !hasMarketplacePlace(item.city)) {setError(ui("Places.marketplaceRequired"));return;}
       if (entries.some(e => !parseFundusDraft(e.item,account))) {setError(t("invalid"));return;}
     }
     const controller = new AbortController();
@@ -105,6 +110,7 @@ export default function FundusEditor({account,initial,profile,items,close}: Prop
         });
         const body = await response.json().catch(() => null);
         if (!response.ok || (remove ? body?.ok!==true : body?.id!==entry.item.id)) {
+          if (body?.code === "Places.marketplaceRequired") {setError(ui("Places.marketplaceRequired"));return;}
           const known = ["invalid","failed","profileNeeded","restricted","limit","conflict"];
           setError(t(known.includes(body?.code) ? body.code : response.status===429 ? "limit" : "failed"));
           return;
@@ -223,9 +229,8 @@ export default function FundusEditor({account,initial,profile,items,close}: Prop
               {FUNDUS_MODES.filter(m => !market || (m!=="display" && m!=="crew")).map(m => <option key={m} value={m}>{t("mode."+m)}</option>)}
             </select>
           </label>
-          {market && <label className={label}>{ui("ManagedServices.city")}
-            <input className={field} required maxLength={140} value={item.city} onChange={e => patch({city:e.target.value})}/>
-          </label>}
+          {market && <PlaceField cityFirst required={!unchangedPlace} value={item.city} selectedCityId={item.selectedCityId}
+            onChange={(city,selectedCityId) => patch({city,selectedCityId})}/>}
           {pricing && <>
             {(["rent","sale"] as const).filter(k => k===item.mode || item.mode==="both").map(k =>
               <label key={k} className={label}>{ui("MarketplaceOffer."+k+"Price")}{k==="rent" && " / "+ui("MarketplaceOffer.day")}

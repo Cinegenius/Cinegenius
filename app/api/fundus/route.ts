@@ -4,8 +4,9 @@ import { requireAuth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { rateLimit } from "@/lib/rateLimit";
 import { cityWriteFields } from "@/lib/places/catalog";
+import { validMarketplaceLocation } from "@/lib/places/marketplace";
 import { FUNDUS_UUID, fundusOffer, parseFundusDraft } from "@/lib/fundus";
-import { fundusIdentity, ownedFundus } from "@/lib/fundus-server";
+import { fundusIdentity, ownedFundus, publishedFundusPlace } from "@/lib/fundus-server";
 import { validateMarketplaceResponsiblePerson } from "@/lib/responsible-person-server";
 import { getListingProvider } from "@/lib/listing-provider";
 import { validateListingPublication } from "@/lib/listing-publication";
@@ -40,8 +41,19 @@ export async function POST(request: Request) {
     if (!(await rateLimit("fundus:"+userId,100,60)).allowed ||
         (market && !(await rateLimit("listing:"+userId,10,3600)).allowed)) return reply({code:"limit"},429);
     const metadata = fundusOffer(item);
-    const place = cityWriteFields(item.city);
-    if (!metadata || (market && !place.city.trim())) return reply({code:"invalid"},400);
+    if (!metadata) return reply({code:"invalid"},400);
+    let place = cityWriteFields(item.city,item.selectedCityId);
+    if (market) {
+      const valid = validMarketplaceLocation(item.city, place, item.selectedCityId);
+      // Older clients may omit a previously verified city ID. Never replace it
+      // with a guess, and never accept client-supplied publication flags.
+      const prior = item.revision > 0 && (!item.selectedCityId || !valid)
+        ? await publishedFundusPlace(userId,item.id,item.revision,body.requestId) : null;
+      if (prior && (prior.place_original || prior.city)?.trim() === item.city &&
+          (!item.selectedCityId || prior.place_city_id === item.selectedCityId)) {
+        place = prior;
+      } else if (!valid) return reply({code:"Places.marketplaceRequired"},400);
+    }
     if (item.visibility !== "private" && !await fundusIdentity(userId)) return reply({code:"profileNeeded"},409);
     let contact = null;
     if (market) {

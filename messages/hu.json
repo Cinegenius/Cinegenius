@@ -2832,6 +2832,7 @@
     "unavailable": "Nem elérhető"
   },
   "Places": {
+    "marketplaceRequired": "Válassz települést, vagy add meg kézzel a települést és az országot.",
     "confirmPlaceTitle": "Ez a településed?",
     "confirmPlace": "Megerősítés: {place}",
     "showAllPlaces": "További települések",

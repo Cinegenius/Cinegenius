@@ -2832,6 +2832,7 @@
     "unavailable": "Inte tillgänglig"
   },
   "Places": {
+    "marketplaceRequired": "Välj en ort eller ange ort och land manuellt.",
     "confirmPlaceTitle": "Är det här din ort?",
     "confirmPlace": "Bekräfta: {place}",
     "showAllPlaces": "Visa fler orter",

@@ -2832,6 +2832,7 @@
     "unavailable": "사용 불가"
   },
   "Places": {
+    "marketplaceRequired": "도시를 선택하거나 지역과 국가를 직접 입력하세요.",
     "confirmPlaceTitle": "이 지역이 맞나요?",
     "confirmPlace": "확인: {place}",
     "showAllPlaces": "다른 지역 보기",

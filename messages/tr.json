@@ -2832,6 +2832,7 @@
     "unavailable": "Mevcut değil"
   },
   "Places": {
+    "marketplaceRequired": "Bir yer seç veya yer ve ülke bilgilerini elle gir.",
     "confirmPlaceTitle": "Burası sizin konumunuz mu?",
     "confirmPlace": "Onayla: {place}",
     "showAllPlaces": "Daha fazla yer göster",

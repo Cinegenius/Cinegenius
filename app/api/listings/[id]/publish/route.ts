@@ -1,3 +1,4 @@
+import { hasStoredMarketplacePlace } from "@/lib/places/marketplace";
 import { jobExpiryError } from "@/lib/job-expiry";
 import { validateResponsiblePerson } from "@/lib/responsible-person-server";
 import { getTranslations } from "next-intl/server";
@@ -43,6 +44,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({error: tResponse("FundusEntry.open"), code: "fundus_editor_required"}, {status: 409});
   }
   if (listing.type === "prop" || listing.type === "vehicle") {
+    if (!listing.published && !hasStoredMarketplacePlace(listing)) {
+      return NextResponse.json({ error: tResponse("Places.marketplaceRequired"), field: "city" }, { status: 400 });
+    }
     const publication = await (await import("@/lib/marketplace-publication-server")).publishMarketplaceOffer(listing, userId);
     if (publication.outcome === "published") {
       revalidatePath("/", "layout"); revalidateTag("listings", { expire: 0 });

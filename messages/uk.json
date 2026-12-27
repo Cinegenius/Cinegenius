@@ -2832,6 +2832,7 @@
     "unavailable": "Недоступний"
   },
   "Places": {
+    "marketplaceRequired": "Вибери населений пункт або вкажи населений пункт і країну вручну.",
     "confirmPlaceTitle": "Це ваш населений пункт?",
     "confirmPlace": "Підтвердити: {place}",
     "showAllPlaces": "Показати інші місця",

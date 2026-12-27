@@ -2832,6 +2832,7 @@
     "unavailable": "Není k dispozici"
   },
   "Places": {
+    "marketplaceRequired": "Vyber obec nebo zadej obec a zemi ručně.",
     "confirmPlaceTitle": "Je toto vaše obec?",
     "confirmPlace": "Potvrdit: {place}",
     "showAllPlaces": "Zobrazit další místa",

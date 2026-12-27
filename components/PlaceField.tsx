@@ -3,17 +3,20 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Check, ChevronDown } from 'lucide-react';
+import { fetchPlaceSearch, readPlaceSearchCities } from '@/lib/place-search-client';
 import { COUNTRY_CODES } from '@/lib/places/countries';
 import { countryCode, placeKey } from '@/lib/places/core';
 
 type RegionOption = { id: string; name: string; aliases: string[] };
-type CityOption = { id: string; name: string; canonicalName: string; regionId: string; region: string; district?: string };
+type CityOption = { id: string; name: string; canonicalName: string; regionId: string; region: string; district?: string; countryCode?: string };
 type SearchResult = { country: string; locale: string; query: string; regionId: string; regions: RegionOption[]; cities: CityOption[]; regionOnly: RegionOption | null };
 type PlaceFieldProps = {
   value: string;
   onChange: (value: string, cityId?: string) => void;
   id?: string;
   required?: boolean;
+  /** Allow catalogue search before explicitly selecting a country. */
+  cityFirst?: boolean;
   lockedCountry?: string;
   selectedCityId?: string;
   personal?: boolean;
@@ -26,16 +29,18 @@ type PlaceFieldProps = {
 
 /** The legacy text is a compatibility field. Selection IDs are explicit and
  * remain server-validated; typing a place never silently creates an identity. */
-export default function PlaceField({ issue, value, onChange, id, required = false, selectedCityId, onSelection, onFilterChange, lockedCountry, personal = false }: PlaceFieldProps) {
+export default function PlaceField({ issue, value, onChange, id, required = false, cityFirst = false, selectedCityId, onSelection, onFilterChange, lockedCountry, personal = false }: PlaceFieldProps) {
   const generated = useId(), base = id ?? generated;
   const warning = issue && <p id={`${base}-issue`} role="alert" className="mb-2 text-sm leading-5 text-red-300">{issue.message}</p>;
   const t = useTranslations('Places'), locale = useLocale(), countryText = useTranslations('CountryNames');
-  const parts = value.split(',').map(part => part.trim()), code = lockedCountry ?? countryCode(parts.at(-1) ?? '');
-  const city = code && parts.length === 1 ? '' : parts[0] ?? '';
-  const region = code ? parts.slice(1, -1).join(', ') : '';
+  const startsWithCity = cityFirst && !lockedCountry && !personal && !onFilterChange;
+  const parts = value.split(','), code = lockedCountry ?? countryCode(parts.at(-1)?.trim() ?? '');
+  // Preserve a trailing space while the user types a multi-word town.
+  const city = code && parts.length === 1 ? '' : startsWithCity ? parts[0] : parts[0].trim();
+  const region = code ? parts.slice(1, -1).map(part => part.trim()).join(', ') : '';
   const [result, setResult] = useState<SearchResult | null>(null);
   const [failed, setFailed] = useState(false), [loading, setLoading] = useState(false);
-  const [picked, setPicked] = useState<{ id: string; raw: string } | null>(null);
+  const [picked, setPicked] = useState<{ id: string; raw: string; automaticCountry: boolean } | null>(null);
   const [open, setOpen] = useState(false), [activeIndex, setActiveIndex] = useState(-1);
   const cityInput = useRef<HTMLInputElement | null>(null), activeOption = useRef<HTMLButtonElement | null>(null);
   const current = result?.country === code && result.locale === locale ? result : null;
@@ -45,6 +50,9 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
   const matchingResult = current?.query === city && current.regionId === regionId ? current : null;
   const cities = matchingResult?.cities ?? [], regionOnly = matchingResult?.regionOnly ?? null;
   const selectionId = selectedCityId ?? (picked?.raw === value ? picked.id : '');
+  // Editing the region invalidates the ID, but the country may still be
+  // derived from the original city. A restored selection has the same rule.
+  const automaticCountry = startsWithCity && (picked?.raw === value ? picked.automaticCountry : !!selectionId);
   const selectedCity = selectionId ? cities.find(option => option.id === selectionId) : null;
   const showSuggestions = open && cities.length > 0 && !regionOnly;
   // Keep an explicit choice reachable after blur and when editing a saved
@@ -56,26 +64,43 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
   const countries = useMemo(() => COUNTRY_CODES.map(country => ({ value: country, label: countryText(country) }))
     .sort((a, b) => a.label.localeCompare(b.label, locale)), [locale, countryText]);
   const ambiguousSelection = selectedCity && cities.filter(option => option.name === selectedCity.name && option.regionId === selectedCity.regionId).length > 1;
-  const selectionLabel = [selectedCity?.name ?? city, ambiguousSelection ? selectedCity?.district : '', selectedCity?.region ?? selectedRegion?.name ?? region, code ? countryText(code) : ''].filter(Boolean).join(', ');
+  function placeLabel(name: string, district: string | undefined, area: string, country: string) {
+    return [name, district, startsWithCity && area === name ? '' : area, country && countryText(country)].filter(Boolean).join(', ');
+  }
+  const selectionLabel = placeLabel(selectedCity?.name ?? city, ambiguousSelection ? selectedCity?.district : '', selectedCity?.region ?? selectedRegion?.name ?? region, code);
 
-  function emit(country: string, nextRegion: string, nextCity: string) {
-    setPicked(null);
-    setActiveIndex(-1);
+  function emit(country: string, nextRegion: string, nextCity: string, keepAutomaticCountry = false) {
     const raw = [nextCity, nextRegion, country].join(', ');
+    setPicked(keepAutomaticCountry ? { id: '', raw, automaticCountry: true } : null);
+    setActiveIndex(-1);
     onChange(raw);
     const region = country === code ? regions.find(option => [option.name, ...option.aliases].some(name => placeKey(name) === placeKey(nextRegion))) : undefined;
     onFilterChange?.({country,region:region?.id ?? '',city:''},raw);
   }
 
+  function editCity(next: string) {
+    setOpen(true);
+    if (startsWithCity && (selectionId || automaticCountry)) {
+      emit(automaticCountry ? '' : code, '', next);
+    } else {
+      emit(code, region, next);
+    }
+  }
+
+  function optionLabel(option: CityOption, includeCountry: boolean) {
+    return placeLabel(option.name, option.district, option.region, includeCountry ? option.countryCode || code : '');
+  }
+
   function choose(option: CityOption) {
-    const raw = [option.name, option.region, code].join(', ');
+    const country = option.countryCode || code;
+    const raw = [option.name, option.region, country].join(', ');
     cityInput.current?.focus();
-    setPicked({ id: option.id, raw });
+    setPicked({ id: option.id, raw, automaticCountry: !code || automaticCountry });
     setOpen(false);
     setActiveIndex(-1);
     onChange(raw, option.id);
     onSelection?.(option.id);
-    onFilterChange?.({country:code,region:option.regionId,city:option.id},raw);
+    onFilterChange?.({country,region:option.regionId,city:option.id},raw);
   }
 
   function handleCityKey(event: KeyboardEvent<HTMLInputElement>) {
@@ -109,10 +134,18 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
   useEffect(() => {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
-      if (!code) { setResult(null); setLoading(false); return; }
+      if (!code && (!startsWithCity || city.trim().length < 2)) { setResult(null); setLoading(false); setFailed(false); return; }
       setLoading(true);
       setFailed(false);
       try {
+        if (!code) {
+          const data = await fetchPlaceSearch(new URLSearchParams({ mode: 'cities', q: city.trim(), locale }), controller.signal);
+          if (!controller.signal.aborted) {
+            setResult({ country: '', locale, query: city, regionId: '', regions: [], cities: readPlaceSearchCities(data), regionOnly: null });
+            setActiveIndex(-1);
+          }
+          return;
+        }
         const params = new URLSearchParams({ country: code, region: regionId, q: city, locale });
         const response = await fetch(`/api/places?${params}`, { signal: controller.signal, cache: 'no-store' });
         if (!response.ok) throw Error();
@@ -142,7 +175,7 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
       }
     }, 250);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [code, city, regionId, locale]);
+  }, [code, city, regionId, locale, startsWithCity]);
 
   useEffect(() => {
     if (active >= 0) activeOption.current?.scrollIntoView({ block: 'nearest' });
@@ -150,6 +183,20 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
 
   const input = 'min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-secondary px-3 py-2.5 text-sm text-text-primary outline-none focus:border-gold';
   const manual = !selectionId && city.trim().length >= 2 && !!matchingResult && !cities.length && !regionOnly;
+  const countryFields = <>
+    {issue?.country && warning}
+    <div><label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-country`}>{t('country')}{startsWithCity && required && <span aria-hidden="true" className="text-gold"> *</span>}</label><div className="relative">
+      <select id={`${base}-country`} aria-invalid={issue?.country || undefined} aria-describedby={issue?.country ? `${base}-issue` : undefined} autoComplete="country" required={required} value={code} disabled={!!lockedCountry} onChange={event => { setOpen(false); emit(event.target.value, '', code && (!startsWithCity || selectionId) ? '' : city); }} className={`${input} appearance-none pr-9`}>
+        <option value="">{t('chooseCountry')}</option>{countries.map(country => <option key={country.value} value={country.value}>{country.label}</option>)}
+      </select><ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted" />
+    </div></div>
+    {code && (regions.length > 0 || region || failed) && <div>
+        <label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-region`}>{t(code === 'CH' ? 'canton' : ['DE', 'AT'].includes(code) ? 'state' : 'region')}</label>
+        <input id={`${base}-region`} autoComplete="address-level1" maxLength={100} list={`${base}-regions`} value={selectedRegion?.name ?? region} onChange={event => { setOpen(false); emit(code, event.target.value, city, automaticCountry); }} className={input} />
+        <datalist id={`${base}-regions`}>{regions.map(option => <option key={option.id} value={option.name} />)}</datalist>
+        <p className="mt-1 text-xs text-text-muted">{t('regionOptional')}</p>
+      </div>}
+  </>;
   return <fieldset className="min-w-0 space-y-3" onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
       // These choices are in normal document flow. Collapsing them between
@@ -159,28 +206,17 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
       setActiveIndex(-1);
     }
   }}>
-    <legend className="mb-2 text-sm font-medium text-text-primary">{t('location')}</legend>
+    <legend className={startsWithCity ? 'sr-only' : 'mb-2 text-sm font-medium text-text-primary'}>{t('location')}</legend>
     {personal && <p className="text-sm leading-5 text-text-muted">{t('personalCityOnly')}</p>}
-    {issue?.country && warning}
-    <div><label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-country`}>{t('country')}</label><div className="relative">
-      <select id={`${base}-country`} aria-invalid={issue?.country || undefined} aria-describedby={issue?.country ? `${base}-issue` : undefined} autoComplete="country" required={required} value={code} disabled={!!lockedCountry} onChange={event => { setOpen(false); emit(event.target.value, '', code ? '' : city); }} className={`${input} appearance-none pr-9`}>
-        <option value="">{t('chooseCountry')}</option>{countries.map(country => <option key={country.value} value={country.value}>{country.label}</option>)}
-      </select><ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text-muted" />
-    </div></div>
-    {code && <>
-      {(regions.length > 0 || region || failed) && <div>
-        <label className="mb-1 block text-sm text-text-secondary" htmlFor={`${base}-region`}>{t(code === 'CH' ? 'canton' : ['DE', 'AT'].includes(code) ? 'state' : 'region')}</label>
-        <input id={`${base}-region`} autoComplete="address-level1" maxLength={100} list={`${base}-regions`} value={selectedRegion?.name ?? region} onChange={event => { setOpen(false); emit(code, event.target.value, city); }} className={input} />
-        <datalist id={`${base}-regions`}>{regions.map(option => <option key={option.id} value={option.name} />)}</datalist>
-        <p className="mt-1 text-xs text-text-muted">{t('regionOptional')}</p>
-      </div>}
+    {!startsWithCity && countryFields}
+    {(startsWithCity || code) && <>
       <div>
         {!issue?.country && warning}
-        <label className="mb-1 block text-sm text-text-secondary" htmlFor={base}>{t('city')}</label>
+        <label className="mb-1 block text-sm text-text-secondary" htmlFor={base}>{t('city')}{startsWithCity && required && <span aria-hidden="true" className="text-gold"> *</span>}</label>
         <input ref={cityInput} id={base} role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded={showSuggestions} aria-controls={showSuggestions ? listId : undefined} aria-activedescendant={active >= 0 ? optionId(active) : undefined} aria-busy={loading} aria-invalid={regionOnly || (issue && !issue.country) ? true : undefined}
           autoComplete="address-level2" required={required} maxLength={100} placeholder={t('cityPlaceholder')} value={selectedCity?.name ?? city}
           onFocus={() => { if (!selectionId && city.trim().length >= 2) setOpen(true); }}
-          onChange={event => { setOpen(true); emit(code, region, event.target.value); }} onKeyDown={handleCityKey}
+          onChange={event => editCity(event.target.value)} onKeyDown={handleCityKey}
           aria-describedby={[issue && !issue.country ? `${base}-issue` : "", `${base}-help`, regionOnly ? `${base}-region-warning` : '', selectionId && city && !regionOnly ? `${base}-selected` : ''].filter(Boolean).join(' ')} className={input} />
       </div>
       {regionOnly && <div id={`${base}-region-warning`} role="alert" className="text-sm text-text-secondary">
@@ -192,12 +228,12 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
           : loading ? t('searching') : failed ? t('unavailable') : showSuggestions ? t('suggestionCount', { count: cities.length }) : open && manual ? t('noSuggestions') : ''}
       </div>
       {showSuggestions && <div className="rounded-xl border border-border bg-bg-primary">
-        <p id={`${base}-suggestion-label`} className="px-3 pt-3 text-xs text-text-muted">{t('suggestions')}</p>
+        <p id={`${base}-suggestion-label`} className={startsWithCity ? 'sr-only' : 'px-3 pt-3 text-xs text-text-muted'}>{t('suggestions')}</p>
         <div id={listId} role="listbox" aria-labelledby={`${base}-suggestion-label`} className="max-h-60 overflow-y-auto">
           {cities.map((option, index) => <button id={optionId(index)} key={option.id} ref={index === active ? activeOption : undefined} type="button" role="option" tabIndex={-1} aria-selected={index === active}
             onMouseDown={event => event.preventDefault()} onMouseEnter={() => setActiveIndex(index)} onClick={() => choose(option)}
             className={`block min-h-11 w-full break-words px-3 py-3 text-left text-sm hover:bg-bg-elevated focus-visible:outline-gold${index === active ? ' bg-bg-elevated' : ''}`}>
-            {[option.name, option.district, option.region].filter(Boolean).join(', ')}
+            {optionLabel(option, startsWithCity)}
           </button>)}
         </div>
       </div>}
@@ -207,18 +243,19 @@ export default function PlaceField({ issue, value, onChange, id, required = fals
           {cities.slice(0, 3).map(option => <button key={option.id} type="button" onClick={() => choose(option)}
             className="flex min-h-11 w-full items-center gap-2 rounded-lg border border-border px-3 py-2 text-left text-sm text-text-primary hover:bg-bg-elevated focus-visible:outline-gold">
             <Check size={16} aria-hidden="true" className="shrink-0 text-gold" />
-            <span className="min-w-0 break-words">{t('confirmPlace', { place: [option.name, option.district, option.region, countryText(code)].filter(Boolean).join(', ') })}</span>
+            <span className="min-w-0 break-words">{t('confirmPlace', { place: optionLabel(option, true) })}</span>
           </button>)}
           {cities.length > 3 && <button type="button" onClick={() => { cityInput.current?.focus(); setOpen(true); }}
             className="min-h-11 rounded-lg px-3 py-2 text-left text-sm text-gold focus-visible:outline-gold">{t('showAllPlaces')}</button>}
         </div>
-        <p className="mt-2 text-xs leading-5 text-text-muted">{t('confirmLater')}</p>
+        {!startsWithCity && <p className="mt-2 text-xs leading-5 text-text-muted">{t('confirmLater')}</p>}
       </div>}
-      <p id={`${base}-help`} className="text-xs leading-5 text-text-muted">{t('citySearchHelp')}</p>
-      {(manual || failed) && <p className="text-xs leading-5 text-text-muted">{t('manualHelp')}</p>}
-      {!onFilterChange && !selectionId && (manual || failed) && <p className="text-xs leading-5 text-text-muted">{t('confirmLater')}</p>}
+      <p id={`${base}-help`} className={startsWithCity && (city.trim().length >= 2 || issue) ? 'sr-only' : 'text-xs leading-5 text-text-muted'}>{t('citySearchHelp')}</p>
+      {!startsWithCity && (manual || failed) && <p className="text-xs leading-5 text-text-muted">{t('manualHelp')}</p>}
+      {!startsWithCity && !onFilterChange && !selectionId && (manual || failed) && <p className="text-xs leading-5 text-text-muted">{t('confirmLater')}</p>}
     </>}
-    {!code && value && <p className="break-words text-xs text-text-muted">{t('legacy', { value })}</p>}
+    {startsWithCity && countryFields}
+    {!startsWithCity && !code && value && <p className="break-words text-xs text-text-muted">{t('legacy', { value })}</p>}
     <p className="text-xs text-text-muted"><a href="https://www.geonames.org/" target="_blank" rel="noreferrer">{t('source')}</a>{' · '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">{t('sourceLicense')}</a>{' · '}{t('sourceChanges')}</p>
   </fieldset>;
 }

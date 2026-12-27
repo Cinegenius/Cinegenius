@@ -2748,6 +2748,7 @@
     "parentRequired": "関連組織を先に承認してください。"
   },
   "Places": {
+    "marketplaceRequired": "市区町村を選択するか、市区町村と国を手入力してください。",
     "confirmPlaceTitle": "お住まいの市区町村はこちらですか？",
     "confirmPlace": "確認：{place}",
     "showAllPlaces": "他の候補を表示",

@@ -2832,6 +2832,7 @@
     "unavailable": "不可用"
   },
   "Places": {
+    "marketplaceRequired": "请选择城镇，或手动填写所在地和国家。",
     "confirmPlaceTitle": "这是你所在的城市或城镇吗？",
     "confirmPlace": "确认：{place}",
     "showAllPlaces": "显示更多地点",

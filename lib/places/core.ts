@@ -11,9 +11,22 @@ export function countryName(code: string, locale = 'de') {
  if (!code || !/^(?:[a-z]{2}|[0-9]{3})$/i.test(code)) return code;
  return (countryLabelers.get(locale) ?? new Intl.DisplayNames([locale], {type:'region'})).of(code) ?? code;
 }
-const countryAliases = new Map<string,string>();
-for (const code of COUNTRY_CODES) { countryAliases.set(placeKey(code),code); for (const locale of SUPPORTED_LOCALES) countryAliases.set(placeKey(countryName(code,locale)),code); }
-export function countryCode(value: string) { return countryAliases.get(placeKey(value)) ?? ''; }
+// Vowel marks distinguish countries such as Togo and Tonga in Hindi.
+// Keep full labels first and allow loose spelling only for unique aliases.
+const exactCountries = new Map<string, string>();
+const countryAliases = new Map<string, string>();
+function countryKey(value: string) { return value.trim().normalize('NFC').toLowerCase(); }
+for (const code of COUNTRY_CODES) {
+ for (const name of [code, ...SUPPORTED_LOCALES.map(locale => countryName(code, locale))]) {
+  exactCountries.set(countryKey(name), code);
+  const key = placeKey(name);
+  const previous = countryAliases.get(key);
+  countryAliases.set(key, previous === undefined || previous === code ? code : '');
+ }
+}
+export function countryCode(value: string) {
+ return exactCountries.get(countryKey(value)) ?? countryAliases.get(placeKey(value)) ?? '';
+}
 const names: Record<string,Record<string,string>> = {
  'geonames:2886242': {de:'Köln',en:'Cologne',es:'Colonia',it:'Colonia',cs:'Kolín nad Rýnem',hu:'Köln',nl:'Keulen','nl-BE':'Keulen',sv:'Köln',fr:'Cologne',pl:'Kolonia','pt-PT':'Colónia','zh-Hans':'科隆',ja:'ケルン',ko:'쾰른',ru:'Кёльн',uk:'Кельн',hi:'कोलोन','pt-BR':'Colônia',ta:'கொலோன்',te:'కొలోన్',tr:'Köln'},
  'geonames:2925533': {de:'Frankfurt am Main',en:'Frankfurt am Main',es:'Fráncfort del Meno',it:'Francoforte sul Meno',cs:'Frankfurt nad Mohanem',hu:'Frankfurt am Main',nl:'Frankfurt am Main','nl-BE':'Frankfurt am Main',sv:'Frankfurt am Main',fr:'Francfort-sur-le-Main',pl:'Frankfurt nad Menem','pt-PT':'Frankfurt am Main','zh-Hans':'美因河畔法兰克福',ja:'フランクフルト・アム・マイン',ko:'프랑크푸르트암마인',ru:'Франкфурт-на-Майне',uk:'Франкфурт-на-Майні',hi:'फ़्रैंकफ़र्ट आम माइन','pt-BR':'Frankfurt am Main',ta:'ஃபிராங்க்ஃபர்ட் ஆம் மைன்',te:'ఫ్రాంక్‌ఫర్ట్ ఆమ్ మైన్',tr:'Frankfurt am Main'},

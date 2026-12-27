@@ -10,7 +10,7 @@ export function pendingItems(work: FundusWork): {item: FundusDraft; requestId: s
   return work.rows.map(({id, title, image, requestId}) => ({
     requestId,
     item: { ...work.item, id, title, revision: 0, visibility: "private", mode: "display", images: [image],
-      city: "", sale: "", rent: "" },
+      city: "", selectedCityId: undefined, sale: "", rent: "" },
   }));
 }
 
@@ -27,6 +27,7 @@ export function restoreFundusWork(base: FundusWork, saved: Record<string, unknow
       (item.category !== "" && FUNDUS_CATEGORIES.get(item.category) !== item.kind) ||
       !FUNDUS_MODES.includes(item.mode) || !FUNDUS_ACCESS.includes(item.visibility) || !isCurrencyCode(item.currency) ||
       ![item.title,item.description,item.collection,item.storage,item.city,item.sale,item.rent].every(v => typeof v === "string") ||
+      (item.selectedCityId !== undefined && typeof item.selectedCityId !== "string") ||
       !item.specs || typeof item.specs !== "object" || !Array.isArray(item.images) ||
       item.images.length > (separate ? 0 : 10) || !item.images.every(validImage) ||
       !Array.isArray(rows) || rows.length > (separate ? MAX_FUNDUS_BATCH : 0) ||
