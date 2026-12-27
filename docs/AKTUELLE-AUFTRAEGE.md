@@ -1,8 +1,10 @@
-## Datenschutz, Suche und Kontaktwege · 27. Dezember 2026 · zur Veröffentlichung freigegeben
+## Datenschutz, Suche und Kontaktwege · 27. Dezember 2026 · veröffentlicht
 
-Markus hat die Veröffentlichung am 27. Dezember beauftragt. Die Website integriert die Datenschutzänderungen aus `758fb090` auf `e10c523e` einschließlich der zuletzt veröffentlichten Fresh-Frames-Darstellung. Der dokumentierte Stand für die Registrierung bleibt im Verlauf erhalten. Den Wechsel der Antwortadresse für Inseratsmails mit der Datenbankprüfung koordinieren. Die Profil-Erinnerungen bleiben aus. Es gibt keine pauschale Freigabe für weitere alte Bilder.
+Markus hat die Veröffentlichung am 27. Dezember beauftragt. Die Website integriert die Datenschutzänderungen aus `758fb090` auf `e10c523e` einschließlich der zuletzt veröffentlichten Fresh-Frames-Darstellung. Der dokumentierte Stand für die Registrierung bleibt im Verlauf erhalten. Die Datenbankprüfung für die neue Antwortadresse der Inseratsmails wurde vor dem Release umgestellt und anschließend erneut geprüft. Die Profil-Erinnerungen bleiben aus. Es gibt keine pauschale Freigabe für weitere alte Bilder.
 
 [Geprüfter Umfang und Grenzen](legal-review/2026-12-26/README.md) · [Website](CINEGENIUS-WEBSITE-UEBERSICHT.md) · [App](CINEGENIUS-APP-UEBERSICHT.md)
+
+Der Webstand `a5b40a34` ging am 27. Dezember 2026 um 13.56 Uhr MEZ über den geschützten Produktionsprozess live. Beide Domains wurden dem geprüften Commit und dem Deployment `dpl_E8dbhWGRDH2MbFqjUidzef5tF4dB` mit Status READY zugeordnet.
 
 ## Vollständige Fresh-Frames-Bilder und Hochformatgruppen · 27. Dezember 2026 · veröffentlicht
 

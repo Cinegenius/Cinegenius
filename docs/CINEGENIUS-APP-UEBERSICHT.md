@@ -2,6 +2,9 @@
 
 Die Webansichten von Smart verwenden die katalogbasierte Suche ohne externe KI. Bestehende Projektbilder unter `/api/media/` benötigen die aktuelle Zugriffsprüfung. Bei Kontowechseln keine alten Porträts wiederherstellen. Die API für Nutzereinstellungen unterscheidet frühere Vorgaben und den erstmaligen Einrichtungszustand. Die Wahl der Webanalyse gilt für die jeweiligen Webzwecke. Für native Ansichten sind Zustimmung, Darstellung und Navigation separat zu prüfen. Die Profil-Erinnerungen sind serverseitig pausiert. Die Übergabe an APP Entwicklung umfasst keine Veröffentlichung der nativen App und keine Abnahme auf realen Geräten. [Website](CINEGENIUS-WEBSITE-UEBERSICHT.md) · [Datenschutzprüfung](legal-review/2026-12-26/README.md)
 
+Der Webstand `a5b40a34` ging am 27. Dezember 2026 um 13.56 Uhr MEZ über den geschützten Produktionsprozess live. Beide Domains wurden dem geprüften Commit und dem Deployment `dpl_E8dbhWGRDH2MbFqjUidzef5tF4dB` mit Status READY zugeordnet. Der Produktionsstand wurde an APP Entwicklung gemeldet.
+Bei der getrennt freigegebenen Bereinigung alter Bilddateien blieben die Adressen erhalten. Die neu abgerufenen Dateien wurden auf verbliebene GPS-Angaben geprüft. Bereits lokal gespeicherte Kopien können noch ältere Metadaten enthalten.
+
 ## Fresh Frames: Bilddarstellung im Web · 27. Dezember 2026
 
 Die vollständige Bildanzeige und platzabhängige Gruppen aus bis zu drei Hochformatfotos sind auf der Web-Startseite als `9d84e7a5` über `dpl_9y2MpJ7qsK9kooCnTfLJKEP4v3GE` veröffentlicht und öffentlich geprüft. Native Quellen, native Fotostrecke und gemeinsame Medienauswahl bleiben unverändert. Browserbreiten sind keine native Geräteabnahme. Keine native Veröffentlichung oder Installation. [Website-Umfang und Prüfgrenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#vollständige-fresh-frames-bilder-und-hochformatgruppen--27-dezember-2026--veröffentlicht).

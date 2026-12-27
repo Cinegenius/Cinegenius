@@ -1,6 +1,18 @@
 # CineGenius · Datenschutzprüfung vom 26. Dezember 2026
 
-Dieser Stand ist ein unveröffentlichter Entwurf für die Website. Er baut auf der E-Mail-Registrierungsstatistik in 5b37ffe5 auf. Interne Fallzahlen, personenbezogene Belege und Vereinbarungen gehören in die geschützte Betriebsdokumentation.
+## Veröffentlichung und Nachprüfung am 27. Dezember 2026
+
+Der Webstand `a5b40a34` ging am 27. Dezember 2026 um 13.56 Uhr MEZ über den geschützten Produktionsprozess live. Beide Domains wurden dem geprüften Commit und dem Deployment `dpl_E8dbhWGRDH2MbFqjUidzef5tF4dB` mit Status READY zugeordnet. Die 1.888 Fachtests, 22 Designprüfungen, 24 Sprachkataloge mit 14.715 Schlüsseln und der Produktionsbau mit TypeScript waren erfolgreich. 18 Abrufe einschließlich der Weiterleitung von /dashboard zur Anmeldung auf demselben Host bestanden. Im Browser bei 320 und 1.440 Pixeln blieben die geprüften Gastseiten nach Ablehnung der Analyse ohne Browseranfragen an Clerk, PostHog oder OpenAI. Auf dem schmalen Bildschirm verwendete Smart zwei POST-Anfragen. Der Testbegriff erschien weder in der Browseradresse noch im Verweisheader. Ein Hinweis zu fehlenden Empfehlungen beim Erstellen der Seite wurde live nachgeprüft. Firmen, Locations und Bilder waren sichtbar, die Fehlermeldung war nicht zu sehen. Keine Anmeldung als Mitglied, kein Testversand an echte Empfänger, keine native Geräteprüfung.
+
+Die serverseitige Plausibilitätsprüfung für Inseratsmails wurde im selben Wartungsfenster umgestellt. Bei der Prüfung gab es weder laufende noch vorgemerkte Zustellungen mit festgeschriebener alter Antwortadresse. Die neue Adresse, die Beschränkung auf den Versanddienst und die fortbestehende Pause der Profil-Erinnerungen wurden nach der Veröffentlichung erneut bestätigt. Die Übernahme der Website ist keine nachträgliche Zustimmung von Bestandskonten oder pauschale Freigabe alter Bilder. Individuelle Nachweise, Dateilisten und Zugangsdaten bleiben außerhalb des Repositories.
+
+## Gesonderte Medienpflege am 27. Dezember 2026
+
+Nach ausdrücklicher Freigabe wurden bestätigte Standortdaten in älteren JPEG- und HEIC-Dateien entfernt. Das Verfahren umfasste die verschlüsselte Sicherung der Originale, Wiederherstellung im Arbeitsspeicher, Prüfung von Bildinhalt, Ausrichtung und eingebetteten Metadaten sowie den öffentlichen Abruf nach gezielter Leerung der Bildzwischenspeicher. Die Speicherpfade blieben gleich. Die früher gesperrten Projektposter blieben geschützt. Zuvor heruntergeladene Kopien können außerhalb des Einflussbereichs der Website bestehen. Die technische Korrektur ersetzt weder den Nachweis der Rechte an den einzelnen Dateien noch die gesonderte Bewertung eines möglichen Datenschutzvorfalls.
+
+## Prüfstand vom 26. Dezember 2026 vor der Veröffentlichung
+
+Die folgenden Abschnitte dokumentieren den damaligen Entwurf auf Basis von `5b37ffe5`. Der Veröffentlichungsstand oben ersetzt frühere Angaben zum geplanten Release. Offene rechtliche und organisatorische Punkte gelten bis zu ihrer jeweiligen Klärung weiter.
 
 ## Was sich für Besucher ändert
 
