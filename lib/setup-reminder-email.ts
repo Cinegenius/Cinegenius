@@ -5,7 +5,7 @@ import { emailLayout, emailButton } from "@/lib/email-layout";
 import { safeReminderResumePath, type ReminderTemplate } from "@/lib/setup-reminder-policy";
 
 const FROM = "CineGenius <noreply@cinegenius.co>";
-const REPLY_TO = "cinegenius.co@gmail.com";
+const REPLY_TO = "hello@cinegenius.co";
 const ORIGIN = "https://www.cinegenius.co";
 export type SetupReminderEmail = { from: string; to: string; replyTo: string; subject: string; html: string; text: string; href: string };
 const escape = (text: string) => text.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

@@ -3,10 +3,10 @@ import {useEffect} from 'react';
 import {useTranslations} from 'next-intl';
 import {ExternalLink} from 'lucide-react';
 import {APP_PLATFORMS,type AppContent} from '@/lib/app-catalog';
-import {readAnalyticsConsent,subscribeAnalyticsConsent} from '@/lib/analytics-consent';
+import {readAppConsent,subscribeAnalyticsConsent} from '@/lib/analytics-consent';
 const measured=new Set<string>();
 function measure(id:string,event:'view'|'click',platform=''){
- if(readAnalyticsConsent()!=='accepted'||document.visibilityState!=='visible')return;
+ if(readAppConsent()!=='accepted'||document.visibilityState!=='visible')return;
  const key=`${id}:${event}:${platform}`;if(measured.has(key))return;
  measured.add(key);
  void fetch('/api/apps/metrics',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,event,platform,consent:true}),keepalive:true,credentials:'omit'}).catch(()=>{});

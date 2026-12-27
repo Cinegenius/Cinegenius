@@ -6,7 +6,7 @@ import { Resend } from "resend";
 import { isAppLocale, type AppLocale } from "@/lib/i18n/locales";
 
 const FROM = "CineGenius <noreply@cinegenius.co>";
-const REPLY_TO = "cinegenius.co@gmail.com";
+const REPLY_TO = "hello@cinegenius.co";
 const APP_ORIGIN = "https://cinegenius.co";
 
 /** Store this exact payload before the first attempt; retries must not re-render it. */

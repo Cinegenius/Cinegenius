@@ -11,13 +11,16 @@ const resend = process.env.RESEND_API_KEY
   : null;
 
 const FROM = "CineGenius <noreply@cinegenius.co>";
+const PUBLIC_REPLY_ADDRESS = "hello@cinegenius.co";
+// Keep the internal recipient out of public receipts. No fallback to a personal mailbox.
+const REPORT_RECIPIENT = "markus@cinegenius.co";
 const BASE = process.env.NEXT_PUBLIC_APP_URL ?? "https://cinegenius.co";
 
 // Send an email — silently skips if Resend is not configured
 async function send(to: string, subject: string, html: string) {
   if (!resend) return;
   try {
-    const { error } = await resend.emails.send({ from: FROM, to, subject, html });
+    const { error } = await resend.emails.send({ from: FROM, to, replyTo: PUBLIC_REPLY_ADDRESS, subject, html });
     if (error) {
       // Keep provider failures visible in server logs without recording the
       // recipient address or message contents.
@@ -118,7 +121,6 @@ export async function sendPublicReportEmails(report: PublicReport, receipt: Publ
     getTranslations({locale: DEFAULT_LOCALE, namespace: "PublicReport"}),
   ]);
   const categoryLabel = categories(`categories.${report.category}`);
-  const recipient = process.env.CG_LEGAL_REPORT_TO ?? "cinegenius.co@gmail.com";
   const submittedAt = new Date().toISOString();
   const reference = `CG-MELDUNG-${submittedAt.slice(0, 10).replace(/-/g, "")}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   const reporter = [report.reporterName, report.reporterEmail].filter(Boolean).join(" <") + (report.reporterEmail && report.reporterName ? ">" : "");
@@ -136,7 +138,7 @@ export async function sendPublicReportEmails(report: PublicReport, receipt: Publ
   try {
     const { data, error } = await resend.emails.send({
       from: FROM,
-      to: recipient,
+      to: REPORT_RECIPIENT,
       replyTo: report.reporterEmail ?? undefined,
       subject: normalizedEmailText(operator("operator.subject", {category: categoryLabel})),
       html: operatorHtml,
@@ -156,7 +158,7 @@ export async function sendPublicReportEmails(report: PublicReport, receipt: Publ
     const { data, error } = await resend.emails.send({
       from: FROM,
       to: report.reporterEmail,
-      replyTo: "cinegenius.co@gmail.com",
+      replyTo: PUBLIC_REPLY_ADDRESS,
       subject: normalizedEmailText(receipt.subject),
       html: wrap(`
         ${h1(escapeHtml(receipt.heading))}
@@ -289,7 +291,7 @@ export async function sendNewsletterTestEmail(to: string, copy: NewsletterTestCo
     const { data, error } = await resend.emails.send({
       from: FROM,
       to,
-      replyTo: "support@cinegenius.co",
+      replyTo: PUBLIC_REPLY_ADDRESS,
       subject: normalizedEmailText(copy.subject),
       html: newsletterMarkup(copy, null, true, locale),
     });
@@ -314,7 +316,7 @@ export async function sendNewsletterConfirmationEmail(to: string, confirmationUr
       from: FROM,
       to,
       subject: normalizedEmailText(copy.subject),
-      replyTo: "support@cinegenius.co",
+      replyTo: PUBLIC_REPLY_ADDRESS,
       html: emailLayout(`${h1(escapeHtml(copy.heading))}${p(escapeHtml(copy.body))}${btn(escapeHtml(copy.button), confirmationUrl)}`, {locale, footerHtml: escapeHtml(copy.ignore), title: copy.subject, siteUrl: BASE}),
     });
     if (error || !data?.id) {
@@ -339,7 +341,7 @@ export async function sendNewsletterCampaignBatch(
     const result = await resend.batch.send(messages.map(({ to, unsubscribeUrl, copy }) => ({
       from: FROM,
       to,
-      replyTo: "support@cinegenius.co",
+      replyTo: PUBLIC_REPLY_ADDRESS,
       subject: normalizedEmailText(copy.subject),
       html: newsletterMarkup(copy, unsubscribeUrl, false, locale),
     })), { idempotencyKey }) as unknown as { data?: Array<{ id: string }> | null; error?: { name?: string; statusCode?: number } | null };

@@ -30,7 +30,7 @@ import { ChevronDown,Clapperboard,LayoutGrid,LayoutList } from "lucide-react";
 import { useLocale,useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { useEffect,useMemo } from "react";
 
 type ProjectsContentProps = { projects: BrowseProject[]; category?: ProjectCategoryId | null; paged?: boolean };

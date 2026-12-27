@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
-import { useAuth, useSession } from "@clerk/nextjs";
+import { useAuth, useSession } from "@/lib/public-session";
 import { useNativeCapability } from "./use-native-capability";
 import { installNativeAppBootReadiness, nativeBootSession } from "./native-app-boot-readiness";
 import { installNativeAppAuthContext } from "./native-app-auth-context";

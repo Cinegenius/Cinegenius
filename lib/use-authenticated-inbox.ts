@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useAuth, useSession } from "@clerk/nextjs";
+import { useAuth, useSession } from "@/lib/public-session";
 import { useLocale } from "next-intl";
 import { createInboxPolling, type InboxSnapshot } from "@/lib/inbox-polling";
 import { subscribeToMessageReads } from "@/lib/message-read-sync";

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Heart, AlertCircle } from "lucide-react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { readFavorite } from "@/lib/favorites-batch";

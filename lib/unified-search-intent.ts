@@ -42,7 +42,7 @@ function keywordIndex(locale: string, taxonomy?: (key: string) => string) {
   return index;
 }
 
-/** Fully recognized keyword lists only. Unknown modifiers/names are left to Genie.
+/** Fully recognized keyword lists only. Unknown modifiers and names remain literal.
  * Longest catalogue phrases win, so "Assistant Costume Designer" stays one job.
  * Conjunctions and commas are optional; nothing is silently discarded. */
 function keywords(text: string, locale: string, taxonomy?: (key: string) => string, index = keywordIndex(locale, taxonomy)): Keyword[] | null {
@@ -101,7 +101,7 @@ export function normalizeKeywordPlan(plan: SearchPlan, locale = "de", taxonomy?:
 }
 
 /** Complete, unqualified production briefs only. Extra requirements, negation,
- * multi-city attachment and follow-ups stay with the conversational interpreter. */
+ * multi-city attachment and follow-ups require separate handling. */
 function productionSearchPlan(text: string): SearchPlan | null {
   const request = text.trim().replace(/[.!?]+$/, "");
   const german = /^ich\s+(?:drehe|plane|produziere)\s+(?:in\s+(.+?)\s+)?(?:einen?\s+)?(polizei[ -]?film|krimi|mittelalter[ -]?film|film)(?:\s+in\s+(.+?))?(?:[,;]\s*(?:dafür|dafuer)\s+brauche\s+ich\s+alles)?$/i.exec(request);
@@ -140,12 +140,11 @@ function productionSearchPlan(text: string): SearchPlan | null {
   ].map(wish => ({ ...wish, recommended: true })) });
 }
 
-/** A complete, simple request can correct an omitted/misclassified model wish.
+/** Recognize short queries and complete, simple requests.
  * Complex place attachment, negation, refinements and unknown text are never guessed. */
-function simpleSearchPlan(text: string, locale = "de", taxonomy?: (key: string) => string): SearchPlan | null {
+function simpleSearchPlan(text: string, locale: string, taxonomy: ((key: string) => string) | undefined, index: Map<string, Keyword>): SearchPlan | null {
   const production = productionSearchPlan(text);
   if (production) return production;
-  const index = keywordIndex(locale, taxonomy);
   const request = text.trim().replace(/[.!?]+$/, "").replace(/^(?:(?:ich\s+)?suche|zeig(?:e)?\s+mir|ich\s+brauche|find|show\s+me|i(?:'m|\s+am)\s+looking\s+for)\s+/i, "");
   let parts = keywords(request, locale, taxonomy, index);
   let places: SearchWish["places"] = [];
@@ -182,9 +181,10 @@ function simpleSearchPlan(text: string, locale = "de", taxonomy?: (key: string) 
 }
 
 /** Compose only fully recognized clauses. Longest phrases are attempted first;
- * ambiguous attachments and unknown modifiers still go to the interpreter. */
+ * leave ambiguous attachments and unknown modifiers intact. */
 export function keywordSearchPlan(text: string, locale = "de", taxonomy?: (key: string) => string): SearchPlan | null {
-  const direct = simpleSearchPlan(text, locale, taxonomy);
+  const index = keywordIndex(locale, taxonomy);
+  const direct = simpleSearchPlan(text, locale, taxonomy, index);
   if (direct) return direct;
   const request = text.trim().replace(/[.!?]+$/, "").replace(/^(?:(?:ich\s+)?suche|zeig(?:e)?\s+mir|ich\s+brauche|find|show\s+me|i(?:'m|\s+am)\s+looking\s+for)\s+/i, "");
   const chunks = request.split(/\s+(?:und|and|en|och|y|e|sowie)\s+|\s*[,;]\s*/i);
@@ -194,7 +194,7 @@ export function keywordSearchPlan(text: string, locale = "de", taxonomy?: (key: 
     let parsed = false;
     for (let end = chunks.length; end > i; end--) {
       const phrase = chunks.slice(i, end).join(" und ");
-      const part = simpleSearchPlan(phrase.replace(/^(?:in|en|v|ve|i)\s+/i, ""), locale, taxonomy);
+      const part = simpleSearchPlan(phrase.replace(/^(?:in|en|v|ve|i)\s+/i, ""), locale, taxonomy, index);
       if (part && !part.searches.some(wish => wish.recommended)) {
         wishes.push(...part.searches); i = end; parsed = true; break;
       }
@@ -217,4 +217,52 @@ export function keywordSearchPlan(text: string, locale = "de", taxonomy?: (key: 
     wishes.forEach(wish => { if (!wish.places.length) wish.places = last.places; });
   }
   return readSearchPlan({ version: 2, searches: wishes });
+}
+
+function directPlace(value: string) {
+  const text = value.trim();
+  const country = text.length > 2 ? countryCode(text) : "";
+  if (!country && searchCityCandidates(text).length !== 1) return null;
+  return { city: country ? "" : text, country, continent: "", radiusKm: 0 };
+}
+
+/** Catalogue rules first. A name or unknown title is a literal query. Only
+ * separate an explicit, recognized place, never infer properties of a person. */
+export function localSearchPlan(text: string, locale: string, taxonomy: (key: string) => string,
+  context?: { plan: SearchPlan; wishIndex?: number }): SearchPlan | null {
+  const input = text.trim().replace(/\s+/gu, " ");
+  if (!input || input.length > 500) return null;
+  const selected = context?.wishIndex;
+  const original = context?.plan.searches ?? [];
+  if (selected !== undefined && !original[selected]) return null;
+  const update = (searches: SearchWish[]) => readSearchPlan({ version: 2, searches });
+  if (context) {
+    const place = directPlace(input.replace(/^(?:(?:lieber|stattdessen|instead)\s+)?(?:in|en|v|ve|i)\s+/i, ""));
+    if (place) return update(original.map((wish, i) => {
+      if (selected !== undefined && selected !== i) return wish;
+      const radiusKm = place.city && wish.places.length === 1 ? wish.places[0].radiusKm : 0;
+      return { ...wish, places: [{ ...place, radiusKm }] };
+    }));
+  }
+  const request = context ? input.replace(/^(?:auch|noch|zusätzlich|add|also)\s+/i, "") : input;
+  let plan = keywordSearchPlan(request, locale, taxonomy);
+  if (!plan) {
+    const literal = request.replace(/^(?:ich suche|suche|zeig(?:e)? mir|find|show me|i am looking for)\s+/i, "");
+    const match = /^(.+?)\s+(?:in|en|v|ve|i|à|em)\s+(.+)$/iu.exec(literal);
+    const place = match && directPlace(match[2]);
+    const query = match && place ? match[1] : literal;
+    plan = update([{ area: "all", query, department: "", places: place ? [place] : [] }]);
+  }
+  if (!plan || !context) return plan;
+  if (selected !== undefined) {
+    if (plan.searches.length !== 1) return null;
+    const change = plan.searches[0];
+    return update(original.map((wish, i) => i !== selected ? wish : {
+      ...wish, ...change, area: change.area === "all" && !change.department ? wish.area : change.area,
+      places: change.places.length ? change.places : wish.places,
+    }));
+  }
+  // Additional wishes inherit a location only when every previous wish agrees.
+  const common = original.every(wish => JSON.stringify(wish.places) === JSON.stringify(original[0].places));
+  return update([...original, ...plan.searches.map(wish => common && !wish.places.length ? { ...wish, places: original[0].places } : wish)]);
 }

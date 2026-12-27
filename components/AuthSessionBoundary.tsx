@@ -1,6 +1,6 @@
 "use client";
 
-import { useClerk, useSession } from "@clerk/nextjs";
+import { useClerk, useSession } from "@/lib/public-session";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Fragment, useEffect, useRef } from "react";

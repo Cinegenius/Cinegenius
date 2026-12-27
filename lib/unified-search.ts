@@ -18,7 +18,7 @@ function object(value: unknown): value is Record<string, unknown> {
 }
 const cleanText = (value: unknown, length: number) => typeof value === "string" && value.length <= length && !/[\u0000-\u001f<>\\]/.test(value);
 
-/** Same bounded contract at the provider, navigation and data boundaries. No URLs or IDs of members. */
+/** Same bounded contract at the navigation and data boundaries. No URLs or IDs of members. */
 export function readSearchPlan(value: unknown): SearchPlan | null {
   if (!object(value) || ![1, 2].includes(Number(value.version)) || typeof value.version !== "number" || Object.keys(value).some(key => !["version", "searches"].includes(key))
     || !Array.isArray(value.searches) || !value.searches.length || value.searches.length > MAX_SEARCHES) return null;
@@ -63,12 +63,13 @@ export function decodeSearchPlan(encoded: string | null): SearchPlan | null {
 }
 
 export function unifiedSearchHref(plan: SearchPlan): string {
-  return `/search?${new URLSearchParams({ plan: JSON.stringify(plan) })}`;
+  return `/search?smart=1#${new URLSearchParams({ plan: JSON.stringify(plan) })}`;
 }
 
 export function searchPlanFromHref(href: string): SearchPlan | null {
-  if (!href.startsWith("/search?") || href.length > MAX_PLAN_LENGTH * 3 || /[\\\u0000-\u001f#]/.test(href)) return null;
-  const params = new URLSearchParams(href.slice(8));
+  const prefix = href.startsWith("/search?smart=1#") ? "/search?smart=1#" : "/search?";
+  if (!href.startsWith(prefix) || href.length > MAX_PLAN_LENGTH * 9 || /[\\\u0000-\u001f#]/.test(href.slice(prefix.length))) return null;
+  const params = new URLSearchParams(href.slice(prefix.length));
   return params.size === 1 && params.has("plan") ? decodeSearchPlan(params.get("plan")) : null;
 }
 
@@ -90,16 +91,3 @@ export type SearchGroup = { area: SearchArea; wishIndex: number; label: string; 
   segment?: string; rankCursor?: SearchRankCursor; nearby?: true; nearbyCursor?: NearbyCursor };
 
 export const searchGroupKey = (group: Pick<SearchGroup, "area" | "wishIndex" | "segment">) => `${group.area}:${group.wishIndex}:${group.segment ?? ""}`;
-
-export const SEARCH_WISH_SCHEMA = { type: "array", maxItems: MAX_SEARCHES, items: { type: "object", additionalProperties: false,
-  properties: {
-    area: { type: "string", enum: ["all", ...SEARCH_AREAS] }, query: { type: "string" }, department: { type: "string" },
-    quantity: { type: ["integer", "null"], minimum: 1, maximum: 999 }, recommended: { type: "boolean" },
-    requirements: { type: "array", maxItems: 5, items: { type: "array", minItems: 1, maxItems: 4, items: { type: "string", maxLength: 60 } } },
-    exclude: { type: "array", maxItems: 6, items: { type: "string", maxLength: 60 } },
-    places: { type: "array", maxItems: 4, items: { type: "object", additionalProperties: false, properties: {
-      city: { type: "string" }, country: { type: "string", enum: ["", ...COUNTRY_CODES] },
-      continent: { type: "string", enum: ["", ...CONTINENTS] }, radiusKm: { type: "integer", minimum: 0, maximum: 200 },
-    }, required: ["city", "country", "continent", "radiusKm"] } },
-  }, required: ["area", "query", "department", "places", "quantity", "recommended", "requirements", "exclude"],
-} };

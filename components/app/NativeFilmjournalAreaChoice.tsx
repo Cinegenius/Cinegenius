@@ -37,7 +37,7 @@ export default function NativeFilmjournalAreaChoice({ requestText, children }: {
       if (!ready || !input.trim()) return;
       const plan = nativeFilmjournalAreaPlan(input, selected);
       if (plan) router.push(unifiedSearchHref(plan));
-      else if (!choice && input !== requestText) router.push(`/search?${new URLSearchParams({ smart: "1", q: input.trim() })}`);
+      else if (!choice && input !== requestText) router.push(`/search?smart=1#${new URLSearchParams({ q: input.trim() })}`);
     }}>
       <label className={styles.query}><span className="sr-only">{t("editQuery")}</span><Search size={18} aria-hidden="true" />
         <input value={input} maxLength={2000} onChange={event => setInput(event.target.value)} aria-label={t("editQuery")} />

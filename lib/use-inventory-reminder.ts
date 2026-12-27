@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { useAuth, useSession } from "@clerk/nextjs";
+import { useAuth, useSession } from "@/lib/public-session";
 import type { ReviewScope } from "@/lib/inventory-review";
 
 const day = 24 * 60 * 60 * 1000;

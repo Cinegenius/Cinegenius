@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { validateGenieRequest } from "@/lib/genie";
-import { GenieError, genieConfiguration, generateGenieAdvice, readGenieBody, reserveGenieUsage } from "@/lib/genie-server";
+import { GenieError, readRequestBody, publicSearchGuestRateKey } from "@/lib/bounded-request";
+import { rateLimit } from "@/lib/rateLimit";
+import { catalogueSearch } from "@/lib/unified-search-plan-server";
 import { trustedMutationOrigin } from "@/lib/request-origin";
 
 export const runtime = "nodejs";
@@ -23,14 +25,15 @@ export async function POST(request: NextRequest) {
   try {
     const currentUser = await getCurrentUser();
     const userId = currentUser?.userId ?? null;
-    const validated = validateGenieRequest(await readGenieBody(request));
+    const validated = validateGenieRequest(await readRequestBody(request));
     if (!validated.ok) return json({ error: validated.error }, 400);
     // Only public search interpretation is exposed here. General account help,
     // writing and transcription keep their existing authenticated endpoints.
     if (validated.value.area !== "general" || validated.value.writing) return json({ error: "invalid_request" }, 400);
-    const config = genieConfiguration(userId);
-    await reserveGenieUsage(request, userId, config);
-    return json(await generateGenieAdvice(request, validated.value, config));
+    const key = userId ? `unified-search:${userId}` : publicSearchGuestRateKey(request);
+    if (!(await rateLimit(`interpret:${key}`, 30, 60)).allowed) return json({ error: "rate_limited" }, 429);
+    const { locale, messages, searchContext } = validated.value;
+    return json(await catalogueSearch(messages.at(-1)!.content, locale, searchContext));
   } catch (error) {
     return error instanceof GenieError
       ? json({ error: error.code }, error.status)

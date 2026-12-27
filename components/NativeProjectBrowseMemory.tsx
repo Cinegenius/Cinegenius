@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { useLocale } from "next-intl";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { createProjectBrowseMemory, type ProjectBrowseMemory } from "@/lib/project-browse-memory";

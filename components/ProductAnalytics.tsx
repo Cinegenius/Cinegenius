@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { analyticsPage, analyticsProperties, newsAnalyticsSurface, newsAnalyticsProperties, type NewsAnalyticsEvent } from "@/lib/analytics-policy";
-import { analyticsConsentRevision, readAnalyticsConsent, subscribeAnalyticsConsent } from "@/lib/analytics-consent";
+import { analyticsConsentRevision, readAnalyticsConsent, readSetupConsent, subscribeAnalyticsConsent } from "@/lib/analytics-consent";
 import type { PostHog } from "posthog-js";
 import { setupAnalyticsFlow, setupAnalyticsProperties, type SetupAnalyticsContext, type SetupAnalyticsError, type SetupAnalyticsEvent } from "@/lib/setup-analytics";
 
@@ -18,7 +18,11 @@ async function getClient(purpose: "page" | "news" | "setup" = "page") {
   if (client) return client;
   loading ??= import("posthog-js").then(({ default: posthog }) => posthog).catch(error => { loading = null; throw error; });
   const posthog = await loading;
-  if (!client && readAnalyticsConsent() === "accepted" && (analyticsPage(window.location.pathname) || (purpose === "news" && newsAnalyticsSurface(window.location.pathname)) || (purpose === "setup" && setupAnalyticsFlow(window.location.pathname))) && token) {
+  const path = window.location.pathname;
+  const allowed = purpose === "setup"
+    ? readSetupConsent() === "accepted" && setupAnalyticsFlow(path)
+    : readAnalyticsConsent() === "accepted" && (purpose === "news" ? newsAnalyticsSurface(path) : analyticsPage(path));
+  if (!client && allowed && token) {
     posthog.init(token, {
       api_host: "https://eu.i.posthog.com",
       ui_host: "https://eu.posthog.com",
@@ -45,7 +49,9 @@ async function getClient(purpose: "page" | "news" | "setup" = "page") {
       save_referrer: false,
       save_campaign_params: false,
       before_send(event) {
-        if (!event || readAnalyticsConsent() !== "accepted") return null;
+        if (!event) return null;
+        const consent = event.event.startsWith("setup_") ? readSetupConsent() : readAnalyticsConsent();
+        if (consent !== "accepted") return null;
         const page = analyticsPage(window.location.pathname);
         const properties = event.event === "$pageview" && page ? analyticsProperties(page)
           : newsAnalyticsProperties(event.event, event.properties ?? {}, window.location.pathname)
@@ -63,14 +69,14 @@ async function getClient(purpose: "page" | "news" | "setup" = "page") {
 /** Only closed setup events; capture failures never affect registration/saving. */
 export async function captureSetup(event: SetupAnalyticsEvent, values: SetupAnalyticsContext & {error_code?: SetupAnalyticsError; error_field?: string}, stillCurrent: () => boolean = () => true) {
   try {
-    if (typeof window === "undefined" || !token || readAnalyticsConsent() !== "accepted") return false;
+    if (typeof window === "undefined" || !token || readSetupConsent() !== "accepted") return false;
     const path = window.location.pathname;
     const revision = analyticsConsentRevision();
     const properties = setupAnalyticsProperties(event, values, path);
     if (!properties || !stillCurrent()) return false;
     // The warm path captures before navigation; no network wait in the user flow.
     const instance = client ?? await getClient("setup");
-    if (!instance || readAnalyticsConsent() !== "accepted" || analyticsConsentRevision() !== revision || window.location.pathname !== path || !stillCurrent()) return false;
+    if (!instance || readSetupConsent() !== "accepted" || analyticsConsentRevision() !== revision || window.location.pathname !== path || !stillCurrent()) return false;
     const stepKey = `${revision}:${properties.flow}:${properties.step}:${properties.area}`;
     if (event === "setup_step_viewed" && setupStepsSeen.has(stepKey)) return true;
     if (instance.has_opted_out_capturing()) instance.opt_in_capturing({captureEventName: false});
@@ -86,6 +92,7 @@ export async function captureSetup(event: SetupAnalyticsEvent, values: SetupAnal
 /** Called only by rendered public article/card observers, never from private editors. */
 export async function captureNews(event: NewsAnalyticsEvent, articleId: string, stillVisible: () => boolean = () => true) {
   if (!token || readAnalyticsConsent() !== "accepted") return false;
+  const revision = analyticsConsentRevision();
   const path = window.location.pathname;
   const properties = newsAnalyticsProperties(event, {article_id: articleId, surface: newsAnalyticsSurface(path)}, path);
   if (!properties || !stillVisible()) return false;
@@ -93,7 +100,7 @@ export async function captureNews(event: NewsAnalyticsEvent, articleId: string, 
   if (now - (newsSeen.get(key) ?? 0) < 30 * 60_000) return true;
   try {
     const instance = await getClient("news");
-    if (!instance || readAnalyticsConsent() !== "accepted" || window.location.pathname !== path || !stillVisible()) return false;
+    if (!instance || revision !== analyticsConsentRevision() || readAnalyticsConsent() !== "accepted" || window.location.pathname !== path || !stillVisible()) return false;
     if (now - (newsSeen.get(key) ?? 0) < 30 * 60_000) return true;
     if (instance.has_opted_out_capturing()) instance.opt_in_capturing({captureEventName: false});
     newsSeen.set(key, now);
@@ -106,14 +113,15 @@ export async function captureNews(event: NewsAnalyticsEvent, articleId: string, 
 export default function ProductAnalytics() {
   const pathname = usePathname();
   const consent = useSyncExternalStore(subscribeAnalyticsConsent, readAnalyticsConsent, () => null);
+  const setup = useSyncExternalStore(subscribeAnalyticsConsent, readSetupConsent, () => null);
   useEffect(() => {
     let cancelled = false;
     const page = analyticsPage(pathname ?? "");
+    if (setup !== "accepted") setupStepsSeen.clear();
     if (consent !== "accepted") {
-      client?.opt_out_capturing();
+      if (setup !== "accepted") client?.opt_out_capturing();
       lastPage = null;
       newsSeen.clear();
-      setupStepsSeen.clear();
       return;
     }
     if (!token || !page) { lastPage = null; return; }
@@ -125,6 +133,6 @@ export default function ProductAnalytics() {
       instance.capture("$pageview", analyticsProperties(page));
     }).catch(() => { lastPage = null; });
     return () => { cancelled = true; };
-  }, [pathname, consent]);
+  }, [pathname, consent, setup]);
   return null;
 }

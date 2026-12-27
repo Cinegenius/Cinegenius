@@ -23,14 +23,15 @@ export default async function AgbPage() {
         <div className="mb-10">
           <p className="text-xs uppercase tracking-widest text-text-muted font-semibold mb-3">{uiText("Ui.text_0da5374b4c42ae")}</p>
           <h1 className="font-display text-3xl font-bold text-text-primary mb-2">{uiText("Ui.text_986664fa33f063")}</h1>
-          <p lang="de" className="text-text-muted text-sm">{t("termsDate")}</p>
+          <p lang="de" dir="ltr" className="text-text-muted text-sm">{t("termsDate")}</p>
+          <p lang="de" dir="ltr" className="mt-2 text-sm text-text-secondary">{t("originalNotice")}</p>
         </div>
 
         <div className="space-y-8 text-text-secondary">
 
           <section>
             <h2 className="text-base font-semibold text-text-primary mb-2">{uiText("Ui.text_75cfed8707d5a4")}</h2>
-            <p className="text-sm leading-relaxed">
+            <p lang="de" dir="ltr" className="text-sm leading-relaxed">
               {t("scope")}
             </p>
           </section>
@@ -75,7 +76,15 @@ export default async function AgbPage() {
               <li>{uiText("Ui.text_d8d9366ed5b49a")}</li>
               <li>{uiText("Ui.text_30df77c4b36847")}</li>
             </ul>
-            <p className="text-sm leading-relaxed mt-3">{uiText("Ui.text_d2f07788d23e30")}</p>
+            <div id="nutzungsrechte" lang="de" dir="ltr" className="mt-3 scroll-mt-28 space-y-3 text-sm leading-relaxed">
+              <p>{t("contentLicence")}</p>
+              <p>{t("contentRemoval")}</p>
+              <p>{t("separateAdvertising")}</p>
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-5 text-sm">
+              <Link href="/bildrechte" className="inline-flex min-h-11 min-w-11 items-center text-gold underline">{uiText("ProjectMediaRights.pageTitle")}</Link>
+              <Link href="/datenschutz#rechte" className="inline-flex min-h-11 min-w-11 items-center text-gold underline">{uiText("footer.links_privacy")}</Link>
+            </div>
           </section>
 
           <section>
@@ -136,6 +145,7 @@ export default async function AgbPage() {
             <h2 className="text-base font-semibold text-text-primary mb-2">{uiText("Ui.text_78c4ba6e0dc10d")}</h2>
             <p className="text-sm leading-relaxed">{uiText("Ui.text_f038ba765b8b25")}</p>
             <p className="text-sm leading-relaxed mt-3">{uiText("Ui.text_f5315cb707d7cd")}</p>
+            <p lang="de" dir="ltr" className="mt-3 text-sm leading-relaxed">{t("statutoryClaims")}</p>
             <p className="text-sm leading-relaxed mt-3">{uiText("Ui.text_5c5e16ac6fa0f5")}</p>
           </section>
 
@@ -165,14 +175,14 @@ export default async function AgbPage() {
 
           <section>
             <h2 className="text-base font-semibold text-text-primary mb-2">{uiText("Ui.text_1d893ae3d54b73")}</h2>
-            <p className="text-sm leading-relaxed">{uiText("Ui.text_9d9a4ef387cc81")}</p>
-            <p className="text-sm leading-relaxed mt-3">{uiText("Ui.text_5d4732bad385f1")}</p>
+            <p lang="de" dir="ltr" className="text-sm leading-relaxed">{t("changeProposal")}</p>
+            <p lang="de" dir="ltr" className="text-sm leading-relaxed mt-3">{t("explicitAgreement")}</p>
           </section>
 
           <section>
             <h2 className="text-base font-semibold text-text-primary mb-2">{uiText("Ui.text_5b96dd58ef3f64")}</h2>
             <p className="text-sm leading-relaxed">{uiText("Ui.text_11db3fe91a9013")}</p>
-            <p className="text-sm leading-relaxed mt-3">{uiText("Ui.text_29a55ace44c843")}</p>
+            <p lang="de" dir="ltr" className="text-sm leading-relaxed mt-3">{t("invalidTerms")}</p>
           </section>
 
           <section>

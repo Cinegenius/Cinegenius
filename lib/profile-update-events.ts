@@ -12,48 +12,65 @@ export type ProfileUpdatedDetail = {
 };
 
 function isProfileUpdatedDetail(value: unknown): value is ProfileUpdatedDetail {
-  if (!value || typeof value !== "object") return false;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const detail = value as ProfileUpdatedDetail;
   return typeof detail.userId === "string"
     && (detail.avatarUrl === undefined || detail.avatarUrl === null || typeof detail.avatarUrl === "string")
+    && (detail.previousAvatarUrl === undefined || detail.previousAvatarUrl === null || typeof detail.previousAvatarUrl === "string")
     && (detail.focalPoint === undefined || validProfileFocalPoint(detail.focalPoint))
     && (detail.displayName === undefined || typeof detail.displayName === "string");
 }
 
+let channel: BroadcastChannel | undefined;
+let subscribers = 0;
+
+function removeLegacyProfileEvent() {
+  try { localStorage.removeItem(PROFILE_UPDATED_STORAGE_KEY); } catch { /* Storage may be disabled. */ }
+}
+
+function profileChannel() {
+  try {
+    if (window.BroadcastChannel) channel ??= new window.BroadcastChannel(PROFILE_UPDATED_EVENT);
+  } catch { /* Same-tab updates still work when cross-tab messaging is blocked. */ }
+  return channel;
+}
+
+function closeWhenIdle() {
+  if (!subscribers) { channel?.close(); channel = undefined; }
+}
+
 export function publishProfileUpdated(detail: ProfileUpdatedDetail): void {
   if (typeof window === "undefined" || !detail.userId) return;
+  removeLegacyProfileEvent();
   window.dispatchEvent(new CustomEvent<ProfileUpdatedDetail>(PROFILE_UPDATED_EVENT, { detail }));
-
-  // Notify other CineGenius tabs without storing credentials or relying on a
-  // user-agnostic avatar cache. Storage events only reach the other tabs.
-  try {
-    localStorage.setItem(PROFILE_UPDATED_STORAGE_KEY, JSON.stringify({ ...detail, nonce: crypto.randomUUID() }));
-  } catch {
-    // Private browsing or disabled storage only affects cross-tab immediacy.
-  }
+  // One channel per document prevents a second delivery to the sending tab.
+  try { profileChannel()?.postMessage(detail); } catch { /* Best effort across tabs. */ }
+  finally { closeWhenIdle(); }
 }
 
 export function subscribeToProfileUpdated(listener: (detail: ProfileUpdatedDetail) => void): () => void {
   if (typeof window === "undefined") return () => {};
-
+  removeLegacyProfileEvent();
   const onLocalUpdate = (event: Event) => {
     const detail = (event as CustomEvent<ProfileUpdatedDetail>).detail;
     if (isProfileUpdatedDetail(detail)) listener(detail);
   };
-  const onCrossTabUpdate = (event: StorageEvent) => {
-    if (event.key !== PROFILE_UPDATED_STORAGE_KEY || !event.newValue) return;
-    try {
-      const value: unknown = JSON.parse(event.newValue);
-      if (isProfileUpdatedDetail(value)) listener(value);
-    } catch {
-      // Ignore malformed or stale storage events.
-    }
+  const onCrossTabUpdate = (event: MessageEvent<unknown>) => {
+    if (isProfileUpdatedDetail(event.data)) listener(event.data);
   };
-
+  const onLegacyWrite = (event: StorageEvent) => {
+    if (event.key === PROFILE_UPDATED_STORAGE_KEY && event.newValue) removeLegacyProfileEvent();
+  };
+  const current = profileChannel();
+  subscribers++;
   window.addEventListener(PROFILE_UPDATED_EVENT, onLocalUpdate);
-  window.addEventListener("storage", onCrossTabUpdate);
+  window.addEventListener("storage", onLegacyWrite);
+  current?.addEventListener("message", onCrossTabUpdate);
   return () => {
     window.removeEventListener(PROFILE_UPDATED_EVENT, onLocalUpdate);
-    window.removeEventListener("storage", onCrossTabUpdate);
+    window.removeEventListener("storage", onLegacyWrite);
+    current?.removeEventListener("message", onCrossTabUpdate);
+    subscribers--;
+    closeWhenIdle();
   };
 }

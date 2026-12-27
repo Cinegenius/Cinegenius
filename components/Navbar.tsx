@@ -4,7 +4,7 @@ import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useAuth, useUser, useClerk } from "@clerk/nextjs";
+import { useAuth, useUser, useClerk } from "@/lib/public-session";
 import {
   ArrowUpRight, Menu, Search, Loader2, User,
   LogOut, MessageSquare, Bell,

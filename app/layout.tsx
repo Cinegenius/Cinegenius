@@ -2,6 +2,9 @@ import { localeDirection } from "@/lib/i18n/locales";
 import { Anton, Playfair_Display, DM_Sans, JetBrains_Mono, Noto_Sans_Devanagari, Noto_Sans_Tamil, Noto_Sans_Telugu } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
+import { cookies } from "next/headers";
+import PublicSessionGate from "@/components/PublicSessionGate";
+import { ConnectedSession } from "@/lib/public-session";
 import { arSA, hiIN, ptBR, taIN, teIN, trTR, deDE, enUS, esES, csCZ, huHU, itIT, nlNL, nlBE, svSE, frFR, plPL, ptPT, zhCN, jaJP, koKR, ruRU, ukUA } from "@clerk/localizations";
 import AppIntlProvider from "@/components/AppIntlProvider";
 import { getLocale, getMessages, getNow, getTimeZone } from "next-intl/server";
@@ -160,51 +163,55 @@ export default async function RootLayout({
   const clerkLocalization = CLERK_LOCALIZATIONS[locale] ?? deDE;
   const htmlLang = HTML_LANG[locale] ?? "de";
 
-  return (
+  const browserCookies = await cookies();
+  const needsSession = !!userId || !!sessionId || browserCookies.getAll().some(({ name, value }) =>
+    /^__(?:session|clerk|client_uat)(?:_|$)/.test(name) && value !== "" && value !== "0");
+  const application = (
+    <AuthSessionBoundary initialSessionId={sessionId}>
+      <FormDraftProvider>
+        <GlobalEffects />
+        <GlobalSearch />
+        <ServerSmartProvider userId={unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS, process.env.SMART_BETA_USER_IDS).canReadResults ? userId : null}>
+          <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null} initialWorkspaceUserId={canUseWorkspaceBrowser(userId,process.env.WORKSPACE_BROWSER_USER_IDS)?userId:null}>{children}</AppChrome>
+        </ServerSmartProvider>
+        <CookieBanner />
+        <ProductAnalytics />
+        <Genie guestPreview={!userId && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !process.env.VERCEL} />
+      </FormDraftProvider>
+    </AuthSessionBoundary>
+  );
+  const connected = (
     <ClerkProvider
       dynamic
+      telemetry={false}
+      prefetchUI={false}
       localization={clerkLocalization}
       taskUrls={AUTH_TASK_URLS}
       signUpForceRedirectUrl="/profile-setup?welcome=1"
       signInFallbackRedirectUrl="/dashboard"
       afterMultiSessionSingleSignOutUrl="/"
     >
-      <html
-        lang={htmlLang}
-        dir={localeDirection(locale)}
-        data-theme="dark"
-        suppressHydrationWarning
-        className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable} ${anton.variable} ${devanagari.variable} ${tamil.variable} ${telugu.variable}`}
-        style={scriptFontStyles(locale)}
-      >
-        <head>
-          {/* Clerk JS loads from these domains — early connection cuts auth init time */}
-          <link rel="preconnect" href="https://clerk.cinegenius.co" />
-          <link rel="preconnect" href="https://img.clerk.com" />
-          <link rel="dns-prefetch" href="https://clerk.cinegenius.co" />
-          <link rel="dns-prefetch" href="https://clerk.com" />
-        </head>
-        <body className="min-h-screen flex flex-col bg-bg-primary text-text-primary font-sans">
-          <AppIntlProvider locale={locale} messages={clientMessages(messages)} now={now} timeZone={timeZone}>
-          <ThemeProvider>
-            <ToastProvider>
-              <AuthSessionBoundary initialSessionId={sessionId}>
-              <FormDraftProvider>
-                <GlobalEffects />
-                <GlobalSearch />
-                <ServerSmartProvider userId={unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS, process.env.SMART_BETA_USER_IDS).canReadResults ? userId : null}>
-                  <AppChrome initialIsSignedIn={!!userId} initialAdminUserId={isConfiguredAdmin(userId, process.env.ADMIN_USER_IDS) ? userId : null} initialWorkspaceUserId={canUseWorkspaceBrowser(userId,process.env.WORKSPACE_BROWSER_USER_IDS)?userId:null}>{children}</AppChrome>
-                </ServerSmartProvider>
-                <CookieBanner />
-                <ProductAnalytics />
-                <Genie guestPreview={!userId && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !process.env.VERCEL} />
-              </FormDraftProvider>
-              </AuthSessionBoundary>
-            </ToastProvider>
-          </ThemeProvider>
-          </AppIntlProvider>
-        </body>
-      </html>
+      <ConnectedSession>{application}</ConnectedSession>
     </ClerkProvider>
+  );
+  return (
+    <html
+      lang={htmlLang}
+      dir={localeDirection(locale)}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${playfair.variable} ${dmSans.variable} ${jetbrains.variable} ${anton.variable} ${devanagari.variable} ${tamil.variable} ${telugu.variable}`}
+      style={scriptFontStyles(locale)}
+    >
+      <body className="min-h-screen flex flex-col bg-bg-primary text-text-primary font-sans">
+        <AppIntlProvider locale={locale} messages={clientMessages(messages)} now={now} timeZone={timeZone}>
+        <ThemeProvider>
+          <ToastProvider>
+            <PublicSessionGate needsSession={needsSession} connected={connected}>{application}</PublicSessionGate>
+          </ToastProvider>
+        </ThemeProvider>
+        </AppIntlProvider>
+      </body>
+    </html>
   );
 }

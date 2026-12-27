@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Bell, ChevronDown, ChevronRight, ShieldCheck, Trash2, Wallet, type LucideIcon } from "lucide-react";
+import AnalyticsSettingsButton from "@/components/AnalyticsSettingsButton";
 import PrivacySettings from "@/components/PrivacySettings";
 import NotificationPreferences from "@/components/NotificationPreferences";
 import NativePushSettings from "@/components/app/NativePushSettings";
@@ -60,7 +61,16 @@ export default function PersonalSettings({ accountId, verification, dangerZone }
         <PasskeySettings key={activeAccount} accountId={activeAccount} />
         <button type="button" onClick={() => openUserProfile()} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-bg-primary px-4 py-2 text-sm font-medium text-text-primary hover:bg-bg-hover">{t("nav.accountSettings")}<ChevronRight size={16} aria-hidden="true" /></button>
       </div>)}
-      {group("privacy", t("PrivacySettings.title"), ShieldCheck, <PrivacySettings accountId={activeAccount} showEmailPreference={false} embedded />)}
+      {group("privacy", t("PrivacySettings.title"), ShieldCheck, <div className="space-y-5">
+        <PrivacySettings accountId={activeAccount} showEmailPreference={false} embedded />
+        <div className="min-w-0 border-t border-border pt-3 text-sm [overflow-wrap:anywhere]">
+          <Link className="inline-flex min-h-11 items-center font-medium text-gold underline" href="/datenschutz#rechte">{t("PrivacySettings.rights")}</Link>
+          <div><AnalyticsSettingsButton /></div>
+          <a className="inline-flex min-h-11 items-center text-gold underline" href={`mailto:hello@cinegenius.co?subject=${encodeURIComponent(t("PrivacySettings.requestCopy"))}`}>{t("PrivacySettings.requestCopy")}</a>
+          <p className="text-text-secondary">{t("PrivacySettings.requestHint")}</p>
+          <a className="inline-flex min-h-11 items-center text-text-secondary underline" dir="ltr" href="mailto:hello@cinegenius.co">hello@cinegenius.co</a>
+        </div>
+      </div>)}
       {group("notifications", t("nav.notifications"), Bell, <div className="space-y-4"><NativePushSettings /><NotificationPreferences accountId={activeAccount} /></div>)}
       <Link href="/invoices" className="flex min-h-16 items-center gap-3 border-b border-border px-4 py-4 text-sm font-medium text-text-primary transition-colors hover:bg-bg-hover sm:px-5"><Wallet size={19} className="shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1 break-words">{t("nav.payments")}</span><ChevronRight size={16} className="shrink-0 text-text-muted" aria-hidden="true" /></Link>
       {verification && group("verification", t("profile.tabVerification"), ShieldCheck, verification)}

@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { useProjectBrowseMemory } from "@/components/NativeProjectBrowseMemory";
 import { retainProjectPage } from "./project-browse-memory";
 import { projectPageQueryKey, projectPageScope, projectPageMatchesPhase, type ProjectPage, type ProjectPageQuery } from "./project-browse-page";

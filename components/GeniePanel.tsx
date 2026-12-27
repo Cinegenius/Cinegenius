@@ -9,9 +9,6 @@ import { GENIE_MAX_MESSAGE_CHARS, genieAreaForPath } from "@/lib/genie";
 import { clearConversation, GENIE_IDLE_MS, GENIE_MEMORY_ACTIVITY, readConversationSnapshot, safeLinks, saveConversation, trimExchanges, type ConversationSnapshot, type Exchange } from "@/lib/genie-conversation";
 import styles from "./Genie.module.css";
 import { nativeGenieVoice } from "@/lib/genie-voice";
-import { isGenieSearchHref } from "@/lib/genie-search";
-import { searchPlanFromHref } from "@/lib/unified-search";
-import { useFormRouter } from "@/lib/use-form-router";
 import GenieVoiceControls from "./GenieVoiceControls";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -31,7 +28,6 @@ const SERVER_ERRORS: Record<string, Status> = {
 export default function GeniePanel({ active, requestRef, memoryScope }: { active: boolean; requestRef: RefObject<AbortController | null>; memoryScope: string | null }) {
   const t = useTranslations("Genie");
   const locale = useLocale();
-  const router = useFormRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [loginRequired, setLoginRequired] = useState(!memoryScope);
@@ -134,7 +130,6 @@ export default function GeniePanel({ active, requestRef, memoryScope }: { active
       { role: "assistant" as const, content: entry.reply },
     ]);
     messages.push({ role: "user", content });
-    const lastPlan = previous.flatMap(entry => entry.links).map(link => searchPlanFromHref(link.href)).filter(plan => plan !== null).at(-1);
     const controller = new AbortController();
     requestRef.current = controller;
     setPendingUser(content);
@@ -160,7 +155,7 @@ export default function GeniePanel({ active, requestRef, memoryScope }: { active
         cache: "no-store",
         referrerPolicy: "no-referrer",
         signal: controller.signal,
-        body: JSON.stringify({ area: genieAreaForPath(pathname), locale, messages, ...(lastPlan ? { searchContext: { plan: lastPlan } } : {}) }),
+        body: JSON.stringify({ area: genieAreaForPath(pathname), locale, messages }),
       });
       if (requestRef.current !== controller) return;
       if (controller.signal.aborted) throw new DOMException("", "AbortError");
@@ -197,8 +192,6 @@ export default function GeniePanel({ active, requestRef, memoryScope }: { active
       }]);
       setExchanges(updated);
       recordActivity();
-      const searchLink = updated.at(-1)?.links.find(link => isGenieSearchHref(link.href));
-      if (spoken && searchLink) router.push(searchLink.href);
       setVoiceReply({ id: sequence.current, text: result.reply, locale: "language" in result && typeof result.language === "string" ? result.language : locale, spoken });
     } catch {
       if (requestRef.current !== controller) return;

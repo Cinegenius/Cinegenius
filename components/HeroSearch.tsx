@@ -36,10 +36,11 @@ export default function HeroSearch() {
     const params = new URLSearchParams();
     if (activeTab === "all") params.set("smart", "1");
     if (activeTab === "company") params.set("type", "company");
-    if (query.trim()) params.set("q", query.trim());
+    const fragment = tab.href === "/search" && query.trim() ? `#${new URLSearchParams({ q: query.trim() })}` : "";
+    if (!fragment && query.trim()) params.set("q", query.trim());
     if (hasCity && city.trim()) params.set(cityParam, city.trim());
     const qs = params.toString();
-    router.push(`${tab.href}${qs ? `?${qs}` : ""}`);
+    router.push(`${tab.href}${qs ? `?${qs}` : ""}${fragment}`);
   };
 
   function closeMenu() {

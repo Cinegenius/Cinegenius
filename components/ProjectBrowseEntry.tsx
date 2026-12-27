@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth } from "@/lib/public-session";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import ProjectsContent from "@/app/projects/ProjectsContent";

@@ -15,12 +15,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PublicReportPage() {
   const t = await getTranslations("PublicReport");
+  const analytics = await getTranslations("AnalyticsPrivacy");
   return (
     <main className="min-h-screen pb-12">
       <PageHeader badge={t("badge")} title={t("title")} description={t("description")} />
       <div className="site-container grid gap-6 py-6 sm:py-9 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section aria-labelledby="report-form-title" className="min-w-0">
           <h2 id="report-form-title" className="sr-only">{t("formTitle")}</h2>
+          <Link href="/datenschutz#mail" className="inline-flex min-h-11 items-center text-sm text-gold underline">{analytics("privacy")}</Link>
           <PublicReportForm />
         </section>
         <aside className="space-y-4">

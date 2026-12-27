@@ -27,6 +27,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({
     settings: { ...DEFAULT_PRIVACY, ...data },
+    hasSavedSettings: data !== null,
   }, { headers: { "Cache-Control": "private, no-store, max-age=0" } });
 }
 
@@ -42,7 +43,7 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: tResponse('System.m_436f7cd0980c') }, { status: 400 });
   }
   if (body.accountId !== undefined && body.accountId !== userId) return NextResponse.json({ error: tResponse('System.requestFailed') }, { status: 409 });
-  if (Object.keys(body).some(key => key !== 'accountId' && !Object.hasOwn(DEFAULT_PRIVACY,key))) return NextResponse.json({ error: tResponse('System.m_436f7cd0980c') }, { status: 400 });
+  if (Object.keys(body).some(key => key !== 'accountId' && key !== 'initialPrivacy' && !Object.hasOwn(DEFAULT_PRIVACY,key))) return NextResponse.json({ error: tResponse('System.m_436f7cd0980c') }, { status: 400 });
   const update: Record<string, unknown> = { user_id: userId, updated_at: new Date().toISOString() };
 
   if (body.profile_visibility !== undefined) {
@@ -77,14 +78,37 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: tResponse('System.m_4ffefb496bf3') }, { status: 400 });
   }
 
-  const { data: saved, error } = await db
+  // First publication must never overwrite a concurrent choice in another tab.
+  const initial = body.initialPrivacy === true;
+  if (body.initialPrivacy !== undefined && (!initial || body.accountId !== userId ||
+      !["hidden", "public"].includes(body.location_visibility) ||
+      !["hidden", "public"].includes(body.map_visibility) ||
+      typeof body.show_in_home_crew !== "boolean" ||
+      (body.location_visibility === "hidden" && body.map_visibility !== "hidden") ||
+      Object.keys(body).some(key => !["initialPrivacy", "accountId", "location_visibility", "map_visibility", "show_in_home_crew"].includes(key)))) {
+    return NextResponse.json({error: tResponse("System.requestFailed")}, {status: 400});
+  }
+  const { data: written, error } = await db
     .from("user_settings")
-    .upsert(update, { onConflict: "user_id" })
+    .upsert(update, { onConflict: "user_id", ignoreDuplicates: initial })
     .select(USER_SETTINGS_COLUMNS)
     .abortSignal(AbortSignal.any([req.signal, AbortSignal.timeout(8000)]))
-    .single();
+    .maybeSingle();
 
   if (error) return NextResponse.json({ error: tResponse('System.requestFailed') }, { status: 500 });
+  let saved = written;
+  if (initial && !saved) {
+    // A lost acknowledgement may have followed a successful insert. Only
+    // confirm a retry if all requested settings are still identical.
+    const current = await db.from("user_settings").select(USER_SETTINGS_COLUMNS)
+      .eq("user_id", userId).abortSignal(AbortSignal.any([req.signal, AbortSignal.timeout(8000)])).maybeSingle();
+    if (current.error) return NextResponse.json({error: tResponse("System.requestFailed")}, {status: 500});
+    if (current.data && current.data.location_visibility === body.location_visibility &&
+        current.data.map_visibility === body.map_visibility && current.data.show_in_home_crew === body.show_in_home_crew) {
+      saved = current.data;
+    }
+  }
+  if (!saved) return NextResponse.json({error: tResponse("System.requestFailed")}, {status: 409, headers: {"Cache-Control":"private, no-store"}});
   // Privacy withdrawal must expire, never stale-while-revalidate, every public projection.
   for (const tag of ["profiles", "creator-directory", "companies", "projects", "listings", "community-media"]) revalidateTag(tag, { expire: 0 });
   revalidatePath("/sitemap.xml");

@@ -10,16 +10,9 @@ export function moveCompanyGalleryImage(images: string[], from: number, to: numb
 }
 
 export function isCompanyImageUrlOwnedByUser(url: string, userId: string, supabaseUrl: string): boolean {
-  if (isOwnedProtectedMedia(url, userId)) return true;
-  try {
-    const parsed = new URL(url);
-    const storageOrigin = new URL(supabaseUrl).origin;
-    if (parsed.origin !== storageOrigin) return false;
-    const path = decodeURIComponent(parsed.pathname);
-    return path.startsWith(`/storage/v1/object/public/listing-images/${userId}/`);
-  } catch {
-    return false;
-  }
+  // Historical public URLs are allowed only by the saved-reference checks below.
+  void supabaseUrl;
+  return !url.includes("?") && isOwnedProtectedMedia(url, userId);
 }
 
 export function canPersistCompanyImages(

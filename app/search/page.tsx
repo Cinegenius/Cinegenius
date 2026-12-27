@@ -1,4 +1,5 @@
 "use client";
+import { requestCatalogue } from "@/lib/catalogue-request";
 import BrowseResultCount from "@/components/BrowseResultCount";
 import PageHeader from "@/components/PageHeader";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
@@ -8,6 +9,7 @@ import ResultCard, { getLocalizedTypeConfig } from "@/components/SearchResultCar
 import dynamic from "next/dynamic";
 
 import { ANIMAL_DEPARTMENT_LABEL } from "@/lib/animal-taxonomy";
+import { useSearchLocation } from "@/lib/use-search-location";
 import { useViewUrl } from "@/lib/use-view-url";
 import {
 ArrowRight,
@@ -117,7 +119,7 @@ function SearchContent() {
 
   const t = useTranslations("search");
   const animals = useTranslations("FilmAnimals");
-  const searchParams = useSearchParams();
+  const searchParams = useSearchLocation();
 
   const initialQ = searchParams.get("q") ?? "";
   const initialType = searchParams.get("type") ?? "all";
@@ -125,6 +127,9 @@ function SearchContent() {
   const [query, setQuery] = useState(initialQ);
   const [inputValue, setInputValue] = useState(initialQ);
   const [activeTab, setActiveTab] = useState(initialType);
+  // Browser Back and a new header search can reuse this mounted page.
+  useEffect(() => { setInputValue(initialQ); }, [initialQ]);
+  useEffect(() => { setActiveTab(initialType); }, [initialType]);
   const [results, setResults] = useState<Result[]>([]);
   const [availableTypes, setAvailableTypes] = useState<string[]>([]);
   const searchSerial = useRef({ value: 0 });
@@ -142,7 +147,7 @@ function SearchContent() {
     setHasSearched(true);
     const t = tab ?? activeTab;
     try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}${t !== "all" ? `&type=${t}` : ""}`);
+      const res = await requestCatalogue(q, t);
       if (!res.ok) throw new Error("search_unavailable");
       const { results: data, availableTypes: types } = await res.json();
       if (serial !== searchSerial.current.value) return;
@@ -170,9 +175,9 @@ function SearchContent() {
   }, [inputValue, activeTab, doSearch]);
 
   const filterParams = new URLSearchParams();
-  if (inputValue.trim()) filterParams.set("q", inputValue.trim());
+  const terms = inputValue.trim() ? `#${new URLSearchParams({ q: inputValue.trim() })}` : "";
   if (activeTab !== "all") filterParams.set("type", activeTab);
-  useViewUrl(filterParams.size ? `/search?${filterParams}` : "/search", 250);
+  useViewUrl((filterParams.size ? `/search?${filterParams}` : "/search") + terms, 250);
 
   // Filter by active tab
   const filtered = activeTab === "all"
@@ -358,6 +363,7 @@ function SearchContent() {
                     <Link
                       key={href}
                       href={href}
+                      prefetch={false}
                       className="flex items-center gap-2 px-4 py-2 text-xs font-medium border border-border rounded-lg text-text-secondary hover:border-gold/40 hover:text-gold transition-all"
                     >
                       <Icon size={13} /> {label} <ArrowRight size={11} />

@@ -1,3 +1,9 @@
+## Datenschutz, Suche und Kontaktwege · 27. Dezember 2026 · zur Veröffentlichung freigegeben
+
+Markus hat die Veröffentlichung am 27. Dezember beauftragt. Die Website integriert die Datenschutzänderungen aus `758fb090` auf `e10c523e` einschließlich der zuletzt veröffentlichten Fresh-Frames-Darstellung. Der dokumentierte Stand für die Registrierung bleibt im Verlauf erhalten. Den Wechsel der Antwortadresse für Inseratsmails mit der Datenbankprüfung koordinieren. Die Profil-Erinnerungen bleiben aus. Es gibt keine pauschale Freigabe für weitere alte Bilder.
+
+[Geprüfter Umfang und Grenzen](legal-review/2026-12-26/README.md) · [Website](CINEGENIUS-WEBSITE-UEBERSICHT.md) · [App](CINEGENIUS-APP-UEBERSICHT.md)
+
 ## Vollständige Fresh-Frames-Bilder und Hochformatgruppen · 27. Dezember 2026 · veröffentlicht
 
 Nach Markus’ Liveauftrag und der für diesen Livegang erlaubten Git-Ausnahme als `9d84e7a5` über `dpl_9y2MpJ7qsK9kooCnTfLJKEP4v3GE` veröffentlicht; beide .co-Adressen READY und als Gast geprüft. Bilder vollständig, bis zu drei Hochformate je nach tatsächlichem Platz mit eigenen Namen und Fotolinks. 31 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und der vollständige gehostete Bau einschließlich TypeScript bestanden. Isolierte Komponenten bei 320/390/768/1440 Pixeln; live beide .co-Einstiege bei 390/1440 Pixeln einschließlich Zweiergruppe, Bildwechsel, Fokus und ohne Seitenfehler/Seitenüberlauf geprüft. Bestehende Auftragsprioritäten bleiben erhalten; keine native Veröffentlichung. [Umfang und Grenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#vollständige-fresh-frames-bilder-und-hochformatgruppen--27-dezember-2026--veröffentlicht).

@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-/** Populate editable input only: an example never triggers a paid request. */
+/** Populate editable input only: an example never triggers a search. */
 export default function SmartSearchExamples({ onSelect }: { onSelect: (text: string) => void }) {
   const t = useTranslations("UnifiedSearch.discovery");
   return <div className="mt-3" role="group" aria-label={t("examplesLabel")}>

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import { captureSetup } from "@/components/ProductAnalytics";
-import { readAnalyticsConsent, subscribeAnalyticsConsent } from "@/lib/analytics-consent";
+import { readSetupConsent, subscribeAnalyticsConsent } from "@/lib/analytics-consent";
 import { setupErrorField, type SetupAnalyticsContext, type SetupAnalyticsError, type SetupAnalyticsEvent } from "@/lib/setup-analytics";
 
 /** Best-effort observations; never await analytics in a save or navigation. */
@@ -10,7 +10,7 @@ export function useSetupAnalytics({flow, step, area, ready, errorCode = null, er
   ready: boolean; errorCode?: SetupAnalyticsError | null; errorField?: string;
 }) {
   const field = setupErrorField(step, errorField);
-  const consent = useSyncExternalStore(subscribeAnalyticsConsent, readAnalyticsConsent, () => null);
+  const consent = useSyncExternalStore(subscribeAnalyticsConsent, readSetupConsent, () => null);
   const seen = useRef(new Set<string>());
   const lastError = useRef<string | null>(null);
   const capture = useCallback((event: SetupAnalyticsEvent) => {

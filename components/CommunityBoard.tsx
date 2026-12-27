@@ -16,7 +16,7 @@ import Link from "next/link";
 import Image from "@/components/MediaImage";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, MapPin, MessageCircle, Pin, Plus, Search, Send, Trash2, X } from "lucide-react";
-import { useUser } from "@clerk/nextjs";
+import { useUser } from "@/lib/public-session";
 import { uiErrorMessage } from "@/lib/ui-error-message";
 import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import { useNativeAppModalLock } from "@/lib/use-native-app-content-region";

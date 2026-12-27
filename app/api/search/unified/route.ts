@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getLocale } from "next-intl/server";
 import { getCurrentUser } from "@/lib/auth";
 import { trustedMutationOrigin } from "@/lib/request-origin";
-import { GenieError, readGenieBody, publicSearchGuestRateKey } from "@/lib/genie-server";
+import { GenieError, readRequestBody, publicSearchGuestRateKey } from "@/lib/bounded-request";
 import { validateResolvedSearchPlan } from "@/lib/unified-search-plan-server";
 import { executeUnifiedSearch, validSearchCursor, type SearchCursor } from "@/lib/unified-search-server";
 import { unifiedSearchAccess } from "@/lib/unified-search-access";
@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
     const userId = user?.userId ?? null;
     if (!unifiedSearchAccess(userId, process.env.ADMIN_USER_IDS, process.env.GENIE_BETA_USER_IDS, process.env.SMART_BETA_USER_IDS).canReadResults) return json({ error: "in_development" }, 403);
     if (!(await rateLimit(userId ? `unified-search:${userId}` : publicSearchGuestRateKey(request), 40, 60)).allowed) return json({ error: "rate_limited" }, 429);
-    const body = await readGenieBody(request);
+    const body = await readRequestBody(request);
     if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).some(key => !["plan", "cursor", "view", "discoverySeed", "browseFilters"].includes(key))) return json({ error: "invalid_request" }, 400);
     const { plan: rawPlan, cursor, view, discoverySeed, browseFilters: rawFilters } = body as { plan: unknown; cursor?: SearchCursor; view?: unknown; discoverySeed?: unknown; browseFilters?: unknown };
     const browseFilters = rawFilters === undefined ? undefined : readSearchBrowseFilters(rawFilters);

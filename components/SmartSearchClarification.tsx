@@ -71,7 +71,7 @@ export default function SmartSearchClarification({ question, requestText, onUnau
     try {
       const response = await fetch("/api/search/interpret", {
         method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-        cache: "no-store", referrerPolicy: "no-referrer", signal: controller.signal,
+        cache: "no-store", referrerPolicy: "origin", signal: controller.signal,
         body: JSON.stringify(validated.value),
       });
       if (controller.signal.aborted) return;

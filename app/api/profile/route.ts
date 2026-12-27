@@ -1,3 +1,4 @@
+import { invalidProfileImageField } from "@/lib/profile-image-sources";
 import { parseCompanyVideos } from "@/lib/company-video";
 import { canPersistProfileVideos } from "@/lib/company-video-server";
 import { validateProfileLinks } from '@/lib/profile-links';
@@ -115,14 +116,7 @@ export async function GET(req: NextRequest) {
   // Reading a profile must not write Clerk metadata: session claims can lag,
   // and repeated GETs otherwise exhaust the per-user metadata write limit.
   if (data) {
-    const res = privateNoStoreJson({ profile: data, exists: true, unavailableFields });
-    res.cookies.set("cg_profile_ok", "1", {
-      httpOnly: true,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 30,
-    });
-    return res;
+    return privateNoStoreJson({ profile: data, exists: true, unavailableFields });
   }
 
   return privateNoStoreJson({ profile: null, exists: false, unavailableFields: [] });
@@ -137,6 +131,16 @@ async function profileVideosForSave(value: unknown, userId: string) {
   if (current.error) return null;
   const previous = parseCompanyVideos(current.data?.portfolio_videos ?? []);
   return previous && await canPersistProfileVideos(next, previous, userId) ? next : null;
+}
+
+async function checkProfilePictures(data: Record<string, unknown>, userId: string) {
+  // Fresh uploads, built-in artwork and removals require no extra profile read.
+  if (!invalidProfileImageField(data, null, userId)) return null;
+  const current = await db.from("profiles").select("avatar_url,cover_image_url,profile_images,portfolio_images").eq("user_id", userId).maybeSingle();
+  const t = await getResponseTranslations();
+  if (current.error) return privateNoStoreJson({ error: t("System.requestFailed") }, 503);
+  const field = invalidProfileImageField(data, current.data, userId);
+  return field ? privateNoStoreJson({ error: t("mediaSecurity.saveFailed"), field }, 400) : null;
 }
 
 export async function POST(req: NextRequest) {
@@ -221,6 +225,8 @@ export async function POST(req: NextRequest) {
     if (conflict) return NextResponse.json({ error: tResponse('System.m_edf88737f30c') }, { status: 409 });
   }
 
+  const pictureError = await checkProfilePictures(body, userId);
+  if (pictureError) return pictureError;
   const videos = body.portfolio_videos === undefined ? undefined : await profileVideosForSave(body.portfolio_videos, userId);
   if (videos === null) return privateNoStoreJson({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, 400);
   const payload: Record<string, unknown> = {
@@ -311,16 +317,7 @@ export async function POST(req: NextRequest) {
 
   revalidateTag("profiles", { expire: 0 });
 
-  // Set a cookie so the middleware can immediately pass the user through
-  // without waiting for the JWT to be re-issued with the new metadata.
-  const res = NextResponse.json({ profile: data, unavailableFields });
-  res.cookies.set("cg_profile_ok", "1", {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30, // 30 days
-  });
-  return res;
+  return NextResponse.json({ profile: data, unavailableFields });
 }
 
 // All known profile columns — any unknown key from the client is silently dropped
@@ -355,6 +352,8 @@ export async function PATCH(req: NextRequest) {
     const safe = Object.fromEntries(
       Object.entries(body).filter(([k]) => ALLOWED_PATCH_KEYS.has(k))
     );
+    const pictureError = await checkProfilePictures(safe, userId);
+    if (pictureError) return pictureError;
     if (safe.portfolio_videos !== undefined) {
       const videos = await profileVideosForSave(safe.portfolio_videos, userId);
       if (!videos) return privateNoStoreJson({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, 400);

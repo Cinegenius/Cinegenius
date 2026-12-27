@@ -1,4 +1,5 @@
 "use client";
+import { requestCatalogue } from "@/lib/catalogue-request";
 import ProjectPhaseField from "@/components/ProjectPhaseField";
 import ProjectSeriesFields from "@/components/ProjectSeriesFields";
 import { isSeriesProject } from "@/lib/project-series";
@@ -303,7 +304,7 @@ export default function NewProjectPage() {
     locationTimer.current = setTimeout(async () => {
       setSearchingLocation(true);
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&type=location`);
+        const res = await requestCatalogue(q, "location");
         const json = await res.json();
         setLocationResults(
           (json.results ?? []).map((r: { id: string; title: string; city?: string }) => ({
