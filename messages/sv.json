@@ -17193,6 +17193,19 @@
     "empty": "Ingen passande yrkesroll hittades. Prova ett annat sökord eller en annan avdelning.",
     "results": "Yrkesroller: {count}"
   },
+  "JournalInvitation": {
+    "title": "EN BERÄTTELSE. VÅR TIDNING.",
+    "intro": "Bakom varje film finns människor bakom kameran. Vi vill berätta deras historier.",
+    "invite": "Vill du att vi presenterar dig och ditt arbete i CineGenius Journal?",
+    "yes": "Ja, jag är intresserad",
+    "later": "Kanske senare",
+    "note": "Alla svar är frivilliga. Ditt meddelande skickas privat till CineGenius-teamet. Vi publicerar bara med ditt godkännande.",
+    "work": "Vad gör ditt arbete speciellt?",
+    "project": "Vilket projekt vill du presentera?",
+    "image": "Vilken bild berättar bäst din historia?",
+    "interest": "Jag vill gärna att CineGenius Journal presenterar mig och mitt arbete.",
+    "sent": "Tack! CineGenius-teamet har fått ditt meddelande. Du hittar svaren i din inkorg."
+  },
   "HomeNews": {
     "filmWorld": "Från filmvärlden",
     "allNews": "Visa alla nyheter",

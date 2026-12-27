@@ -17193,6 +17193,19 @@
     "empty": "Keine passende Tätigkeit gefunden. Versuche einen anderen Begriff oder ein anderes Gewerk.",
     "results": "{count} Tätigkeiten"
   },
+  "JournalInvitation": {
+    "title": "EINE GESCHICHTE. UNSERE ZEITUNG.",
+    "intro": "Jeder Film hat Menschen hinter der Kamera. Wir möchten ihre Geschichten erzählen.",
+    "invite": "Möchtest du mit deiner Arbeit im CineGenius Journal vorgestellt werden?",
+    "yes": "Ja, ich bin interessiert",
+    "later": "Vielleicht später",
+    "note": "Alle Antworten sind freiwillig. Deine Nachricht geht privat an das CineGenius-Team. Wir veröffentlichen nur mit deiner Freigabe.",
+    "work": "Was macht deine Arbeit besonders?",
+    "project": "Welches Projekt möchtest du vorstellen?",
+    "image": "Welches Bild erzählt deine Geschichte am besten?",
+    "interest": "Ich möchte mit meiner Arbeit im CineGenius Journal vorgestellt werden.",
+    "sent": "Danke! Deine Nachricht ist beim CineGenius-Team angekommen. Antworten findest du in deinen Nachrichten."
+  },
   "HomeNews": {
     "filmWorld": "Aus der Filmwelt",
     "allNews": "Alle News ansehen",

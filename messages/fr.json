@@ -17193,6 +17193,19 @@
     "empty": "Aucun métier correspondant trouvé. Essaie un autre terme ou un autre département.",
     "results": "Métiers : {count}"
   },
+  "JournalInvitation": {
+    "title": "UNE HISTOIRE. NOTRE JOURNAL.",
+    "intro": "Derrière chaque film, des personnes travaillent dans l’ombre. Nous voulons raconter leurs histoires.",
+    "invite": "Aimerais-tu que le CineGenius Journal te consacre un portrait et présente ton travail ?",
+    "yes": "Oui, ça m’intéresse",
+    "later": "Peut-être plus tard",
+    "note": "Toutes les réponses sont facultatives. Ton message est envoyé en privé à l’équipe CineGenius. Nous ne publierons rien sans ton accord.",
+    "work": "Qu’est-ce qui rend ton travail unique ?",
+    "project": "Quel projet aimerais-tu présenter ?",
+    "image": "Quelle image raconte le mieux ton histoire ?",
+    "interest": "J’aimerais que le CineGenius Journal me consacre un portrait et présente mon travail.",
+    "sent": "Merci ! L’équipe CineGenius a reçu ton message. Tu trouveras les réponses dans ta messagerie."
+  },
   "HomeNews": {
     "filmWorld": "Du monde du cinéma",
     "allNews": "Voir toutes les actualités",

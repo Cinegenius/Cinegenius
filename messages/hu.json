@@ -17193,6 +17193,19 @@
     "empty": "Nincs megfelelő foglalkozás. Próbálj másik kifejezést vagy részleget.",
     "results": "Foglalkozások: {count}"
   },
+  "JournalInvitation": {
+    "title": "EGY TÖRTÉNET. A MI ÚJSÁGUNK.",
+    "intro": "Minden film mögött ott vannak a kamera túloldalán dolgozó emberek. Az ő történeteiket szeretnénk elmesélni.",
+    "invite": "Szeretnéd, hogy bemutassunk téged és a munkádat a CineGenius Journalban?",
+    "yes": "Igen, érdekel",
+    "later": "Talán később",
+    "note": "A válaszadás önkéntes. Üzenetedet privátban kapja meg a CineGenius csapata. Csak a jóváhagyásoddal publikálunk.",
+    "work": "Mitől különleges a munkád?",
+    "project": "Melyik projektedet mutatnád be?",
+    "image": "Melyik kép meséli el legjobban a történetedet?",
+    "interest": "Szeretném, ha a CineGenius Journal bemutatna engem és a munkámat.",
+    "sent": "Köszönjük! A CineGenius csapata megkapta az üzenetedet. A válaszokat az üzeneteid között találod."
+  },
   "HomeNews": {
     "filmWorld": "A film világából",
     "allNews": "Összes hír",

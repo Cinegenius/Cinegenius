@@ -17193,6 +17193,19 @@
     "empty": "No matching occupation found. Try another term or department.",
     "results": "{count} occupations"
   },
+  "JournalInvitation": {
+    "title": "ONE STORY. OUR NEWSPAPER.",
+    "intro": "Behind every film are people working off camera. We want to tell their stories.",
+    "invite": "Would you like us to feature you and your work in the CineGenius Journal?",
+    "yes": "Yes, I’m interested",
+    "later": "Maybe later",
+    "note": "All answers are optional. Your message goes privately to the CineGenius team. We’ll only publish with your approval.",
+    "work": "What makes your work special?",
+    "project": "Which project would you like to share?",
+    "image": "Which image best tells your story?",
+    "interest": "I’d like the CineGenius Journal to feature me and my work.",
+    "sent": "Thank you! The CineGenius team has received your message. You’ll find replies in your inbox."
+  },
   "HomeNews": {
     "filmWorld": "From the film world",
     "allNews": "View all news",

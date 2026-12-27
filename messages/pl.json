@@ -17193,6 +17193,19 @@
     "empty": "Nie znaleziono pasującego zawodu. Spróbuj innego hasła lub pionu.",
     "results": "Liczba zawodów: {count}"
   },
+  "JournalInvitation": {
+    "title": "JEDNA HISTORIA. NASZA GAZETA.",
+    "intro": "Za każdym filmem stoją ludzie pracujący za kamerą. Chcemy opowiedzieć ich historie.",
+    "invite": "Czy chcesz, żebyśmy przedstawili Ciebie i Twoją pracę w CineGenius Journal?",
+    "yes": "Tak, interesuje mnie to",
+    "later": "Może później",
+    "note": "Odpowiedzi są dobrowolne. Twoja wiadomość trafi prywatnie do zespołu CineGenius. Opublikujemy materiał tylko za Twoją zgodą.",
+    "work": "Co wyróżnia Twoją pracę?",
+    "project": "Który projekt chcesz przedstawić?",
+    "image": "Które zdjęcie najlepiej opowiada Twoją historię?",
+    "interest": "Chcę, żeby CineGenius Journal przedstawił mnie i moją pracę.",
+    "sent": "Dziękujemy! Zespół CineGenius otrzymał Twoją wiadomość. Odpowiedzi znajdziesz w skrzynce odbiorczej."
+  },
   "HomeNews": {
     "filmWorld": "Ze świata filmu",
     "allNews": "Wszystkie wiadomości",

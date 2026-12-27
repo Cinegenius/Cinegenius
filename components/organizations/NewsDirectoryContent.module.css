@@ -6,6 +6,16 @@
 .headlines > h2 { font-size:21px; color:var(--ink); font-weight:700; letter-spacing:-.035em; padding-bottom:11px; border-bottom:2px solid; margin-bottom:16px; }
 .headlines > article + article { border-top:1px solid var(--rule); margin-top:16px; padding-top:16px; }
 .front[data-count="1"] { grid-template-columns:1fr; }
+.invitation {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  --color-text-secondary: var(--ink);
+  --color-gold: var(--accent);
+  & > div { max-width: 44rem; margin-inline: auto; }
+  & > div > button { width: 100%; }
+  & > div > section { box-shadow: none; }
+}
 .more { margin-top:28px; border-top:3px solid var(--ink); padding-top:18px; }
 .more > h2 { font:700 26px var(--font-display); margin-bottom:18px; }
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; align-items:start; }

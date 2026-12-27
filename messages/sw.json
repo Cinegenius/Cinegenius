@@ -17187,6 +17187,19 @@
     "action": "Tuma maoni",
     "question": "Tunawezaje kuboresha tovuti?"
   },
+  "JournalInvitation": {
+    "title": "HADITHI MOJA. GAZETI LETU.",
+    "intro": "Kila filamu ina watu wanaofanya kazi nyuma ya kamera. Tunataka kusimulia hadithi zao.",
+    "invite": "Ungependa tukutambulishe wewe na kazi yako katika CineGenius Journal?",
+    "yes": "Ndiyo, ningependa",
+    "later": "Labda baadaye",
+    "note": "Majibu yote ni ya hiari. Ujumbe wako utatumwa kwa faragha kwa timu ya CineGenius. Tutachapisha tu kwa idhini yako.",
+    "work": "Ni nini kinachofanya kazi yako iwe ya kipekee?",
+    "project": "Ungependa kutambulisha mradi gani?",
+    "image": "Ni picha gani inayosimulia hadithi yako vizuri zaidi?",
+    "interest": "Ningependa CineGenius Journal initambulishe mimi na kazi yangu.",
+    "sent": "Asante! Timu ya CineGenius imepokea ujumbe wako. Utapata majibu kwenye kikasha chako."
+  },
   "HomeNews": {
     "filmWorld": "Kutoka ulimwengu wa filamu",
     "allNews": "Tazama habari zote",

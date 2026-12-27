@@ -17193,6 +17193,19 @@
     "empty": "Nenhuma ocupação correspondente encontrada. Tente outro termo ou departamento.",
     "results": "{count} ocupações"
   },
+  "JournalInvitation": {
+    "title": "UMA HISTÓRIA. NOSSO JORNAL.",
+    "intro": "Por trás de cada filme há pessoas que trabalham atrás das câmeras. Queremos contar suas histórias.",
+    "invite": "Você gostaria que o CineGenius Journal apresentasse você e seu trabalho?",
+    "yes": "Sim, tenho interesse",
+    "later": "Talvez mais tarde",
+    "note": "Todas as respostas são opcionais. Sua mensagem será enviada em particular à equipe do CineGenius. Só publicaremos com sua aprovação.",
+    "work": "O que torna seu trabalho especial?",
+    "project": "Qual projeto você gostaria de apresentar?",
+    "image": "Qual imagem conta melhor a sua história?",
+    "interest": "Gostaria que o CineGenius Journal apresentasse meu trabalho e minha história.",
+    "sent": "Obrigado! A equipe do CineGenius recebeu sua mensagem. Você encontrará as respostas na caixa de entrada."
+  },
   "HomeNews": {
     "filmWorld": "Do mundo do cinema",
     "allNews": "Ver todas as notícias",

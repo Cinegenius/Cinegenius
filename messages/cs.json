@@ -17193,6 +17193,19 @@
     "empty": "Nenalezena žádná odpovídající profese. Zkus jiný výraz nebo jiné oddělení.",
     "results": "Počet profesí: {count}"
   },
+  "JournalInvitation": {
+    "title": "JEDEN PŘÍBĚH. NAŠE NOVINY.",
+    "intro": "Za každým filmem stojí lidé za kamerou. Chceme vyprávět jejich příběhy.",
+    "invite": "Chceš, abychom tebe a tvou práci představili v CineGenius Journal?",
+    "yes": "Ano, mám zájem",
+    "later": "Možná později",
+    "note": "Všechny odpovědi jsou dobrovolné. Zpráva přijde soukromě týmu CineGenius. Publikovat budeme jen s tvým souhlasem.",
+    "work": "Čím je tvá práce výjimečná?",
+    "project": "Který projekt chceš představit?",
+    "image": "Který snímek nejlépe vypráví tvůj příběh?",
+    "interest": "Mám zájem o představení své práce a svého příběhu v CineGenius Journal.",
+    "sent": "Děkujeme! Tým CineGenius obdržel tvou zprávu. Odpovědi najdeš ve svých zprávách."
+  },
   "HomeNews": {
     "filmWorld": "Ze světa filmu",
     "allNews": "Všechny zprávy",

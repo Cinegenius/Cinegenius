@@ -17193,6 +17193,19 @@
     "empty": "Geen passende functie gevonden. Probeer een andere term of een ander vakgebied.",
     "results": "Functies: {count}"
   },
+  "JournalInvitation": {
+    "title": "ÉÉN VERHAAL. ONZE KRANT.",
+    "intro": "Achter elke film staan mensen achter de camera. Wij willen hun verhalen vertellen.",
+    "invite": "Wil je dat we jou en je werk voorstellen in het CineGenius Journal?",
+    "yes": "Ja, ik heb interesse",
+    "later": "Misschien later",
+    "note": "Je kiest zelf welke vragen je beantwoordt. Je bericht gaat privé naar het CineGenius-team. We publiceren alleen met jouw toestemming.",
+    "work": "Wat maakt je werk bijzonder?",
+    "project": "Welk project wil je laten zien?",
+    "image": "Welk beeld vertelt jouw verhaal het best?",
+    "interest": "Ik wil graag dat het CineGenius Journal mij en mijn werk voorstelt.",
+    "sent": "Bedankt! Het CineGenius-team heeft je bericht ontvangen. Je vindt de antwoorden in je inbox."
+  },
   "HomeNews": {
     "filmWorld": "Uit de filmwereld",
     "allNews": "Alle nieuws bekijken",
