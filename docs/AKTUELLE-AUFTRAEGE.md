@@ -1,3 +1,7 @@
+## Vollständige Fresh-Frames-Bilder und Hochformatgruppen · 27. Dezember 2026 · Veröffentlichung beauftragt
+
+Gemeldeter Bildbeschnitt bestätigt und lokal korrigiert. Nach Markus’ Ergänzung stehen mehrere Hochformatbilder je nach tatsächlichem Platz zu zweit oder dritt nebeneinander; jedes behält Namen und eigenen Link. 31 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und die tatsächlichen Komponenten bei 320/390/768/1440 Pixeln geprüft. Markus hat den Livegang ausdrücklich beauftragt. Noch nicht veröffentlicht; der vollständige gehostete Produktionsbau steht noch aus. Bestehende Auftragsprioritäten und native Quellen bleiben erhalten. [Umfang und Grenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#vollständige-fresh-frames-bilder-und-hochformatgruppen--27-dezember-2026--veröffentlichung-beauftragt).
+
 ## Showreel für persönliche Profile und Firmen · 23. Dezember 2026 · veröffentlicht
 
 „Showreel abspielen“ zeigt die fertigen Fassungen von bis zu sechs Arbeitsproben in der gewählten Reihenfolge. Jede Szene kann einen eigenen Titel, ein Titelbild aus dem Clip, Projekt, Jahr, Tätigkeit, Beschreibung und bis zu acht Mitwirkende mit optionalen CineGenius-Links haben. Vorher-Clip und Vergleichsregler bleiben in der Einzelansicht. Bestehende Clips, Bilder und externe Showreel-Links bleiben erhalten. Die Wiedergabe erzeugt keine neue Videodatei.

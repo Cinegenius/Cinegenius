@@ -15,6 +15,7 @@ type ResilientPublicImageProps = {
   style?: CSSProperties;
   imageStyle?: CSSProperties;
   containPortrait?: boolean;
+  onDimensions?: (width: number, height: number) => void;
 };
 
 /** Keep broken public media understandable without hiding or replacing the stored image URL. */
@@ -27,6 +28,7 @@ export default function ResilientPublicImage({
   style,
   imageStyle,
   containPortrait = false,
+  onDimensions,
 }: ResilientPublicImageProps) {
   const uiText = useTranslations();
 
@@ -44,9 +46,13 @@ export default function ResilientPublicImage({
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={alt} loading={loading} className={imageClassName}
+          ref={onDimensions ? img => {
+            if (img?.complete && img.naturalWidth > 0 && img.naturalHeight > 0) onDimensions(img.naturalWidth, img.naturalHeight);
+          } : undefined}
           style={containPortrait && portraitSrc === src ? { ...imageStyle, objectFit: "contain", objectPosition: "center" } : imageStyle}
-          onLoad={containPortrait ? ({currentTarget: img}) => {
-            if (img.naturalWidth <= img.naturalHeight) setPortraitSrc(src);
+          onLoad={containPortrait || onDimensions ? ({currentTarget: img}) => {
+            if (containPortrait && img.naturalWidth <= img.naturalHeight) setPortraitSrc(src);
+            if (img.naturalWidth > 0 && img.naturalHeight > 0) onDimensions?.(img.naturalWidth, img.naturalHeight);
           } : undefined}
           onError={() => setFailedSrc(src)} />
       )}

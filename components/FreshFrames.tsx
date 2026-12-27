@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { companyClipUrl } from "@/lib/company-video";
 import type { HomeReel } from "@/lib/home-showreels";
 import { selectHomeDiscoveryPhotos } from "@/lib/home-discovery";
+import { FRESH_FRAME_GAP, FRESH_FRAME_MIN_WIDTH, selectPortraitFrames, type FrameDimensions } from "@/lib/fresh-frame-layout";
 import { communityPreviewUrl } from "@/lib/community-preview";
 import { markPhotoNavigation, photoHref } from "@/lib/photo-link";
 import type { DiscoverPhoto } from "./HomePhotoDiscovery";
@@ -48,8 +49,33 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
   const [selection, setSelection] = useState<string>();
   const [playing, setPlaying] = useState<string>();
   const [broken, setBroken] = useState<string>();
+  const [dimensions, setDimensions] = useState<Record<string, FrameDimensions>>({});
+  const [screen, setScreen] = useState({ width: 0, height: 0 });
   const strip = useRef<HTMLDivElement>(null);
   const feature = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = feature.current;
+    if (!element) return;
+    function measure() {
+      const { width, height } = element!.getBoundingClientRect();
+      setScreen(current => current.width === width && current.height === height ? current : { width, height });
+    }
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(element);
+    window.addEventListener("resize", measure);
+    return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
+  }, []);
+
+  function rememberDimensions(poster: string, width: number, height: number) {
+    setDimensions(current => {
+      const previous = current[poster];
+      // A smaller thumbnail must not replace the more precise detail ratio.
+      if (previous && Math.max(previous.width, previous.height) >= Math.max(width, height)) return current;
+      return { ...current, [poster]: { width, height } };
+    });
+  }
   const stills: Frame[] = selectHomeDiscoveryPhotos(photos)
     .filter(photo => photo.fit !== "contain")
     .map(photo => ({
@@ -62,8 +88,9 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
     poster: "/fresh-frames/editorial.webp", title: "", author: "", href: "/photo", editorial: true,
   };
   const isClip = !active.photo && !active.editorial;
-  const description = [active.title !== active.author ? active.author : "", active.role].filter(Boolean).join(" · ");
-  const more = works.filter(work => work.poster !== active.poster);
+  const featured = selectPortraitFrames(works, active, dimensions, screen);
+  const visiblePosters = new Set(featured.map(item => item.poster));
+  const more = works.filter(work => !visiblePosters.has(work.poster));
 
   function select(item: Frame) {
     setSelection(item.poster);
@@ -83,10 +110,17 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
     rail.scrollTo({ left: (target > max + 2 ? 0 : target < -2 ? max : target) * reverse, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
-  const image = <ResilientPublicImage loading="eager" src={active.photo ? communityPreviewUrl(active.poster, "detail") : active.poster} alt="" />;
-  const caption = active.title && <span className={styles.caption}>
-    <strong dir="auto">{active.title}</strong>{description && <span dir="auto">{description}</span>}
-  </span>;
+  function image(item: Frame) {
+    return <ResilientPublicImage loading="eager" src={item.photo ? communityPreviewUrl(item.poster, "detail") : item.poster} alt=""
+      imageClassName="h-full w-full object-contain" onDimensions={(width, height) => rememberDimensions(item.poster, width, height)} />;
+  }
+
+  function caption(item: Frame) {
+    const description = [item.title !== item.author ? item.author : "", item.role].filter(Boolean).join(" · ");
+    return item.title && <span className={styles.caption}>
+      <strong dir="auto">{item.title}</strong>{description && <span dir="auto">{description}</span>}
+    </span>;
+  }
 
   return <section className={styles.frames} aria-labelledby="frames-title">
     <div className={styles.hero}>
@@ -96,15 +130,21 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
           <video key={active.poster} poster={active.poster} src={companyClipUrl(active.poster)} controls playsInline autoPlay
             aria-label={active.title} onError={() => { setPlaying(undefined); setBroken(active.poster); }} /> :
           <button onClick={() => setPlaying(active.poster)} type="button" aria-label={`${t("framesPlay")} · ${active.title}`}>
-            {image}<span className={styles.play}><Play size={27} aria-hidden="true" fill="currentColor" /></span>
-            {broken === active.poster ? <span className={styles.caption}>{gallery("unavailable")}</span> : caption}
-          </button> :
+            {image(active)}<span className={styles.play}><Play size={27} aria-hidden="true" fill="currentColor" /></span>
+            {broken === active.poster ? <span className={styles.caption}>{gallery("unavailable")}</span> : caption(active)}
+          </button> : featured.length > 1 ?
+          <div className={styles.photoGroup} style={{ gap: FRESH_FRAME_GAP }}>
+            {featured.map(item => <Link key={item.poster} href={item.photo!} prefetch={false} onClick={() => markPhotoNavigation()}
+              aria-label={item.title || gallery("gallery")} style={{ width: Math.max(FRESH_FRAME_MIN_WIDTH, screen.height * dimensions[item.poster].width / dimensions[item.poster].height) }}>
+              {image(item)}{caption(item)}
+            </Link>)}
+          </div> :
           <Link href={active.photo || active.href} prefetch={false} onClick={() => markPhotoNavigation()}
-            aria-label={active.title || gallery("gallery")}>{image}{caption}</Link>}
+            aria-label={active.title || gallery("gallery")}>{image(active)}{caption(active)}</Link>}
       </div>
       <div className={styles.links}>
         {!active.editorial && <Link href={active.href} prefetch={false} className={styles.profile}>
-          <span>{t("framesProfile")}</span><ArrowUpRight size={23} aria-hidden="true" />
+          <span>{t("framesProfile")}<small dir="auto">{active.author}</small></span><ArrowUpRight size={23} aria-hidden="true" />
         </Link>}
         <Link href="/photo" prefetch={false} className={active.editorial ? styles.profile : styles.gallery}>
           {gallery("gallery")}<ArrowRight size={20} aria-hidden="true" />
@@ -122,7 +162,8 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
       <div className={styles.rail} ref={strip}>
         {more.map(item => <button type="button" key={item.poster} aria-pressed={item.poster === active.poster} onClick={() => select(item)}>
           <span className={styles.thumb}>
-            <ResilientPublicImage src={item.photo ? communityPreviewUrl(item.poster) : item.poster} alt="" />
+            <ResilientPublicImage src={item.photo ? communityPreviewUrl(item.poster) : item.poster} alt="" imageClassName="h-full w-full object-contain"
+              onDimensions={(width, height) => rememberDimensions(item.poster, width, height)} />
             {!item.photo && <span className={styles.play}><Play size={13} fill="currentColor" aria-hidden="true" /></span>}
           </span>
           <strong dir="auto">{item.title}</strong>
