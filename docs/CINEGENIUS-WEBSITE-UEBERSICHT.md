@@ -1,3 +1,9 @@
+## Gastbesuche und Newsletter-Links · 27. Dezember 2026 · veröffentlicht
+
+Bei direkten Gastbesuchen ohne Sitzung laden `/about`, `/melden`, `/newsletter/confirm` und `/newsletter/unsubscribe` zunächst keine Clerk-Software im Browser. Der Browser liest die Codes neuer Mail-Links aus dem Fragment und entfernt sie aus der Adresszeile. Ältere Links mit Abfrageparametern bleiben innerhalb ihrer Gültigkeit verwendbar. Erst ein ausdrücklicher Klick löst die Aktion aus. Nach Neuladen ist der Link aus der E-Mail erneut zu öffnen.
+
+Webstand `a00654c9` auf beiden .co-Adressen bestätigt. 573 gezielte Tests, 22 Designprüfungen, 24 Sprachen bei 320 Pixeln, 21 Live-Aufrufe und acht Browserfälle bestanden. Die Prüfung simulierte Versand und Abo-Änderungen. [Datenschutz und Nachweis](legal-review/2026-12-26/README.md) · [Übergabe an die App-Entwicklung](CINEGENIUS-APP-UEBERSICHT.md)
+
 ## Grüner Punkt bei „Für deinen Dreh“ · 27. Dezember 2026 · veröffentlicht
 
 Die Überschrift über der Startseitensuche hat denselben grünen Schlusspunkt wie die anderen Startseitenbereiche. Seine Größe richtet sich nach der Schriftgröße. Suchziele und Übersetzungen bleiben unverändert.

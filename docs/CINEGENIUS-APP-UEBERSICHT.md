@@ -1,3 +1,9 @@
+## Newsletter-Links im Web · 27. Dezember 2026
+
+Der [Webstand](CINEGENIUS-WEBSITE-UEBERSICHT.md) `a00654c9` ist auf beiden .co-Adressen live. Bei Übergabe eines neuen Bestätigungs- oder Abmeldelinks an die Website muss das vollständige Fragment hinter `#` erhalten bleiben. Es enthält `token` oder `id` und `proof`. Die Webansicht entfernt die Codes nach dem Einlesen aus der Adresse. Nach einem Neuladen ist der ursprüngliche Mail-Link erforderlich. Vorhandene POST-Schnittstellen und die native Sitzungseinbindung bleiben unverändert.
+
+An APP Entwicklung übergeben. Alte und neue Links im Browser mit simulierten Aktionen bei 320 und 1440 Pixeln geprüft. Kein nativer Quellcode geändert. Die Übergabe aus realen Mail-Apps auf Geräten wurde nicht geprüft. [Prüfumfang](legal-review/2026-12-26/README.md)
+
 ## Marktplatz mit Ortsauswahl und direkter Kartenansicht · 27. Dezember 2026
 
 Im gemeinsamen Webformular übernimmt ein gewählter Marktplatzort sein Land. Die geteilte Kartenansicht ruft Kacheln und Schriftdateien über CineGenius ab. Die Änderung betrifft die Webinhalte. Keine neue native Installation oder Geräteabnahme. Webstand `85888076` über `dpl_9c9K5gFN33vY6KNf3UeEQGbxyrnq` veröffentlicht. Beide .co-Adressen geprüft. [Prüfbericht](test-reports/marketplace-place-and-map-2026-12-27.md).

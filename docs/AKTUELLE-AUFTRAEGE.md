@@ -1,3 +1,9 @@
+## Gastbesuche und Newsletter-Links · 27. Dezember 2026 · veröffentlicht
+
+Auf Markus’ Freigabe nach den Tests ist `a00654c9` auf beiden .co-Adressen live. Vier öffentliche Seiten laden bei direkten Gastbesuchen zunächst keine Clerk-Software im Browser. Neue Bestätigungs- und Abmeldelinks halten die Codes aus dem ersten Seitenabruf heraus. Keine Abonnements oder Altbestände geändert.
+
+[Prüfergebnis und Grenzen](legal-review/2026-12-26/README.md) · [Website](CINEGENIUS-WEBSITE-UEBERSICHT.md) · [App](CINEGENIUS-APP-UEBERSICHT.md)
+
 ## Marktplatz mit Ortsauswahl und direkter Kartenansicht · 27. Dezember 2026 · veröffentlicht
 
 Webstand `85888076` über `dpl_9c9K5gFN33vY6KNf3UeEQGbxyrnq` veröffentlicht. Beide .co-Adressen geprüft. Die beiden einzeln freigegebenen Zuordnungen für Istanbul sind im öffentlichen Länder- und Stadtfilter geprüft. 448 Prüfungen zu Orten, Angeboten und Fundus sowie 230 Karten-, Zugriffs- und Datenschutzprüfungen, 22 Designprüfungen und 24 Sprachkataloge bestanden. 30 öffentliche HTTP-Prüfungen und 10 öffentliche Kartenabläufe. Ortseingabe in einem Testformular geprüft. Keine native Veröffentlichung. [Prüfbericht](test-reports/marketplace-place-and-map-2026-12-27.md).
