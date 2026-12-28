@@ -10,6 +10,7 @@ import { useUnsavedForm } from "@/lib/use-form-draft";
 import ReferenceEditor from "./ReferenceEditor";
 import s from "./Desk.module.css";
 
+const failureKey = "FocusDesk.error";
 type Mention = {id:string; title:string; author:string; role?:string; revision:number; decision:"pending"|"accepted"|"declined"};
 
 async function submit(accountId:string, action:"targets"|"mentions", payload:unknown) {
@@ -19,13 +20,13 @@ async function submit(accountId:string, action:"targets"|"mentions", payload:unk
   });
   const result=await response.json();
   if (!response.ok) throw new Error(response.status===409?"ManagedServices.stale":
-    result.code==="source_unavailable"?"FocusDesk.visibility":"FocusDesk.error");
+    result.code==="source_unavailable"?"FocusDesk.visibility":failureKey);
   return result;
 }
 
 function failure(cause:unknown) {
   return cause instanceof Error && ["ManagedServices.stale","FocusDesk.visibility"].includes(cause.message)
-    ? cause.message : "FocusDesk.error";
+    ? cause.message : failureKey;
 }
 
 export function ManageReferences({accountId,entry,update,open,setOpen}:{
@@ -84,7 +85,7 @@ export function ProfileMentions({accountId}:{accountId:string}) {
         const body=await response.json();
         if(!Array.isArray(body.mentions)) throw new Error();
         if(!controller.signal.aborted) setItems(body.mentions);
-      } catch {if(!controller.signal.aborted) setError("FocusDesk.error");}
+      } catch {if(!controller.signal.aborted) setError(failureKey);}
     }
     void load();
     return ()=>controller.abort();

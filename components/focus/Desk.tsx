@@ -18,7 +18,7 @@ import { DeskFields, Story, chooseKind, fromProject, proposal, toContent, validP
 import DeskQueue from "./DeskQueue";
 import s from "./Desk.module.css";
 
-const invalidKey="ManagedServices.invalid", failureKey="FocusDesk.error";
+const invalidKey="ManagedServices.invalid", failureKey="FocusDesk.error", sizeKey="FocusLinks.tooLarge";
 
 type DeskProps = { accountId: string; scope: "mine" | "admin" | "sources"; kind?: FocusKind; project?: string; id?: string };
 type Payload = {sources:FocusSources} | {entries:FocusEntry[];draftTitle?:string};
@@ -189,7 +189,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
   async function proceed(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(disabled || lock.current || !row.kind) return;
-    if(row.step>1 && !focusContentFits(content)) return setError("FocusLinks.tooLarge");
+    if(row.step>1 && !focusContentFits(content)) return setError(sizeKey);
     if(row.step>1 && !validProposal(row)) return setError(invalidKey);
     if(row.step<3) return change({step:row.step+1});
     if(!rights) return;

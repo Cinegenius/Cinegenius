@@ -14,7 +14,7 @@ import { DeskFields, Story, proposal, toContent, validProposal } from "./DeskFie
 import type { Send } from "./Desk";
 import s from "./Desk.module.css";
 
-const invalidKey="ManagedServices.invalid", failureKey="FocusDesk.error";
+const invalidKey="ManagedServices.invalid", failureKey="FocusDesk.error", sizeKey="FocusLinks.tooLarge";
 
 function mayPreviewMedia(admin:boolean,status:FocusStatus) {
   return !admin || (status!=="archive" && status!=="no");
@@ -114,7 +114,7 @@ function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:F
   async function move(next:FocusStatus,options:Partial<FocusCommand>={},confirm?:string) {
     if(lock.current) return;
     const changingContent=editing && ["edit","review","sent"].includes(next);
-    if(changingContent && !focusContentFits(toContent(draft))) return setError("FocusLinks.tooLarge");
+    if(changingContent && !focusContentFits(toContent(draft))) return setError(sizeKey);
     if(changingContent && (!validProposal(draft) || !form.current?.reportValidity())) return setError(invalidKey);
     if(next==="planned" && options.scheduledAt && !(Date.parse(options.scheduledAt)>Date.now())) return setError(invalidKey);
     if(confirm && !window.confirm(confirm)) return;
@@ -163,7 +163,7 @@ function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:F
             disabled={modified || hasNote || !!when} onClick={()=>move("edit",{},status==="review"?undefined:t("newVersion"))}>{ui("Apps.edit")}</button>}
           {editing && <button type="button" className={s.link}
             onClick={()=>{
-              if(!preview && !focusContentFits(toContent(draft))) return setError("FocusLinks.tooLarge");
+              if(!preview && !focusContentFits(toContent(draft))) return setError(sizeKey);
               if(preview || (form.current?.reportValidity() && validProposal(draft))) setPreview(!preview);
               else setError(invalidKey);
             }}>

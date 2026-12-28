@@ -52,7 +52,7 @@ export function StoryDetails({facts,onChange}:{facts:FocusFact[];onChange:(rows:
           <label>{t("time")}<input type="time" value={row.time??""} onChange={e=>update(index,{time:e.target.value})}/></label>
         </>}
         <label className={s.wide}>{show?t("tickets"):ui("Organizations.website")}
-          <input dir="ltr" type="url" maxLength={512} placeholder="https://" value={row.url??""} aria-invalid={!!invalid}
+          <input dir="ltr" type="url" maxLength={512} placeholder={ui("setup.copy40")} value={row.url??""} aria-invalid={!!invalid}
             ref={node=>{node?.setCustomValidity(invalid ? ui("FocusLinks.invalid"):"");}}
             onChange={e=>update(index,{url:e.target.value})}/>
           {invalid && <span role="alert">{ui("FocusLinks.invalid")}</span>}
