@@ -8,7 +8,7 @@ import { readLocationSettings } from "@/lib/profile-locations";
 import { isLearningStage } from "@/lib/career-stage";
 import CareerStageField from "@/components/CareerStageField";
 import CompanyCategoryPicker from "@/components/CompanyCategoryPicker";
-import { countryCode } from "@/lib/places/core";
+import { countryCode, countryName } from "@/lib/places/core";
 import SetupRolePicker from "@/components/SetupRolePicker";
 import ProjectCreditSuggestions from "@/components/ProjectCreditSuggestions";
 import ProfilePresentationPicker from "@/components/ProfilePresentationPicker";
@@ -187,6 +187,7 @@ function ProfileSetupContent() {
   const [profileIsPrivate, setProfileIsPrivate] = useState(false);
   const [profilePublic, setProfilePublic] = useState(false);
   const [initialPrivacy, setInitialPrivacy] = useState(false);
+  const [mapHiddenByPrivacy, setMapHiddenByPrivacy] = useState(false);
   const [startedWithoutProfile, setStartedWithoutProfile] = useState(false);
   const [profileExists, setProfileExists] = useState(false);
   const [completionPending, setCompletionPending] = useState(false);
@@ -337,9 +338,19 @@ function ProfileSetupContent() {
       nextDraft = initializeSetupPresentation(nextDraft, profile?.exists ? profile.profile : null);
       const firstChoice = !profile.exists && settings.hasSavedSettings === false;
       setInitialPrivacy(firstChoice);
-      nextDraft = { ...nextDraft, ...(firstChoice && {shareProfileCity: nextDraft.shareProfileCity === true, shareProfileMap: nextDraft.shareProfileCity === true && nextDraft.shareProfileMap === true}), showInHomeCrew: firstChoice
-        ? typeof nextDraft.shareProfileCity === "boolean" && nextDraft.showInHomeCrew === true
-        : nextDraft.showInHomeCrew ?? settings.settings.show_in_home_crew };
+      setMapHiddenByPrivacy(settings.settings.location_visibility === "hidden" || settings.settings.map_visibility === "hidden");
+      if (firstChoice) {
+        // Older drafts could independently opt out of a pin at the main location.
+        const shareProfileCity = nextDraft.cityAudienceChosen || nextDraft.shareProfileCity === true
+          ? nextDraft.shareProfileCity : undefined;
+        nextDraft = {
+          ...nextDraft, shareProfileCity,
+          shareProfileMap: shareProfileCity === true && nextDraft.shareProfileMap === true && nextDraft.personLocationSettings?.primary.mapVisible !== false,
+          showInHomeCrew: typeof nextDraft.shareProfileCity === "boolean" && nextDraft.showInHomeCrew === true,
+        };
+      } else {
+        nextDraft = { ...nextDraft, showInHomeCrew: nextDraft.showInHomeCrew ?? settings.settings.show_in_home_crew };
+      }
       setDraft(nextDraft);
 
       setReady(true);
@@ -398,6 +409,8 @@ function ProfileSetupContent() {
   const intentTitle = (intent: QuickStartIntent) => compact && (intent === "crew" || intent === "company" || intent === "location") ? entryPaths[intent].title : intent === "equipment" ? uiText("FundusEntry.goal") : t(`${intent}Intent`);
   const selectedIntentTitles = draft.intents.map(intentTitle);
   const needsProfile = needsPublicSetupProfile(draft.intents);
+  const reviewLocations = [[...draft.personCity.split(","), countryName(draft.personCountry, locale)]
+    .map(part => part.trim()).filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ");
   const hasCompanyIntent = draft.intents.includes("company");
   const hasOfferIntent = draft.intents.includes("location") || draft.intents.includes("equipment");
   const canSkipIntro = !compact && draft.step === "details" && activeDetailIndex === detailIntents.length - 1
@@ -417,6 +430,66 @@ function ProfileSetupContent() {
     if (key === "occupationForm") { setDraft(current => selectQuickStartOccupationForm(current, value)); setError(""); return; }
     setDraft((current) => ({ ...current, [key]: value, ...(["name", "personCity", "personCountry", "personLocationSettings", "talentIntro", "providerImageUrl", "primaryOccupation", "additionalOccupation"].includes(key) ? { completed: { ...current.completed, profile: false } } : {}) }));
     setError("");
+  }
+
+  function updatePersonalPlace(location: string, cityId = "") {
+    // PlaceField emits a slot for an optional region. Keep a missing city empty.
+    const parts = location.split(",");
+    const personCountry = parts.pop()?.trim() ?? "";
+    if (parts.length > 1 && !parts.at(-1)?.trim()) parts.pop();
+    setDraft(current => ({
+      ...current, personCity: parts.join(",").trim(), personCountry, personPlaceCityId: cityId,
+      completed: { ...current.completed, profile: false },
+    }));
+    setError("");
+  }
+
+  function needsCityAudienceChoice() {
+    if (!initialPrivacy || !needsProfile || typeof draft.shareProfileCity === "boolean") return false;
+    setError(uiText("PrivacySettings.cityAudienceRequired"), "city-audience");
+    return true;
+  }
+
+  function renderLocationPrivacy() {
+    if (!needsProfile || !initialPrivacy) return null;
+    return <fieldset id="quick-start-city-audience" tabIndex={-1} className="min-w-0 space-y-2" disabled={saving}>
+      <legend className="mb-2 text-sm font-semibold text-text-primary">{uiText("PrivacySettings.cityAudienceQuestion")} <span aria-hidden className="text-gold">*</span></legend>
+      {fieldNotice("city-audience")}
+      <div className="grid gap-2 sm:grid-cols-2">
+        {(["public", "hidden"] as const).map(audience => {
+          const share = audience === "public";
+          const checked = draft.shareProfileCity === share;
+          return <label key={audience} className={`flex min-h-11 min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-sm ${checked ? "border-gold/60 bg-gold/5 text-text-primary" : "border-border text-text-secondary"}`}>
+            <input type="radio" name="profile-city-audience" value={audience} checked={checked} required {...fieldProps("city-audience")}
+              className="size-5 shrink-0 accent-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+              onChange={() => {
+                setDraft(current => ({ ...current, cityAudienceChosen: true, shareProfileCity: share, shareProfileMap: false }));
+                setError("");
+              }} />
+            <span className="min-w-0 break-words">{uiText(share ? "PrivacySettings.cityAudiencePublic" : "PrivacySettings.audience.hidden")}</span>
+          </label>;
+        })}
+      </div>
+      {draft.shareProfileCity && <label className="flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-sm text-text-primary">
+        <input id="quick-start-profile-map" type="checkbox" checked={draft.shareProfileMap === true}
+          className="size-5 shrink-0 accent-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          onChange={event => {
+            const checked = event.target.checked;
+            setDraft(current => {
+              const settings = current.personLocationSettings;
+              // A former per-place veto is lifted only by explicitly selecting the map.
+              if (checked && settings?.primary.mapVisible === false) {
+                return { ...current, shareProfileMap: true, personLocationSettings: { ...settings, primary: { ...settings.primary, mapVisible: true } } };
+              }
+              return { ...current, shareProfileMap: checked };
+            });
+            setError("");
+          }} />
+        <span>{uiText("PrivacySettings.cityMapOption")}
+          <span className="mt-1 block text-xs leading-5 text-text-muted">{uiText("ProfileLocations.mapHint")}</span>
+        </span>
+      </label>}
+    </fieldset>;
   }
 
   function updateSection(intent: QuickStartIntent, value: Partial<QuickStartIntentData>) {
@@ -495,6 +568,7 @@ function ProfileSetupContent() {
         return;
       }
     }
+    if (step === "review" && showPlace && needsCityAudienceChoice()) return;
     setError("");
     const next = { ...withoutEmptySetupLocations(source), step, activeIntent: intent };
     setSaving(true);
@@ -563,6 +637,7 @@ function ProfileSetupContent() {
       return;
     }
 
+    if (draft.step === "location" && needsCityAudienceChoice()) return;
     if (draft.step === "details") {
       if (activeDetailIndex < detailIntents.length - 1) {
         await transition("details", detailIntents[activeDetailIndex + 1]);
@@ -691,6 +766,7 @@ function ProfileSetupContent() {
       setDraft(corrected);
       return;
     }
+    if (needsCityAudienceChoice()) return;
     if (timer.current) clearTimeout(timer.current);
     // State updates render later. Lock this attempt synchronously so rapid
     // clicks cannot create different request keys for the same company/offer.
@@ -708,6 +784,7 @@ function ProfileSetupContent() {
           const map = location && progress.shareProfileMap === true;
           await saveHomeCrewPreference(user.id, progress.showInHomeCrew,
             initialPrivacy ? {location, map} : undefined);
+          if (initialPrivacy) setMapHiddenByPrivacy(!map);
           setInitialPrivacy(false);
         }
         catch { throw new Error(uiText("PrivacySettings.error")); }
@@ -847,7 +924,7 @@ function ProfileSetupContent() {
     : detailIssues.find(issue => issue.field.startsWith("company-locations-"))?.field;
   const locationIssue = locationField?.match(/^company-locations-(\d+)(-country)?$/);
   const personalLocationIssue = errorField?.match(/^person-locations-(\d+)(-country)?$/);
-  const inlineIssue = errorField && (companyIssue || personalLocationIssue || ["name", "personCity", "personCountry", "person-locations", "goals", "primaryOccupation",
+  const inlineIssue = errorField && (companyIssue || personalLocationIssue || ["name", "personCity", "personCountry", "person-locations", "city-audience", "goals", "primaryOccupation",
     "crew-departments", "crew-roles", "talent-roles", `${activeIntent}-category`, `${activeIntent}-title`,
     `${activeIntent}-city`, `${activeIntent}-links`, `${activeIntent}-price`].includes(errorField));
   const alert = error && <p id="quick-start-error" tabIndex={-1} role="alert" className="mt-2 scroll-mt-24 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm leading-6 text-red-300">{localizeSetupError(error, t)}</p>;
@@ -1181,12 +1258,14 @@ function ProfileSetupContent() {
         {draft.step === "name" && !contactIntent && (draft.name && !draft.accountPerson ? <div><label htmlFor="quick-start-name" className="mb-2 block text-sm font-medium text-text-primary">{t("copy65")}<span className="text-gold">*</span></label><input id="quick-start-name" autoComplete="name" maxLength={120} value={draft.name} onChange={(event) => update("name", event.target.value)} placeholder={t("copy66")} className={inputClass} aria-describedby="quick-start-name-help" /><p id="quick-start-name-help" className="mt-2 text-xs leading-5 text-text-muted">{t("copy67")}</p></div> : <ResponsiblePersonFields identityOnly accountPrefill value={draft.accountPerson ?? NEW_RESPONSIBLE_PERSON} errors={responsibleErrors} onChange={person => { setError(""); if (Object.keys(responsibleErrors).length) setResponsibleErrors(responsiblePersonErrors(person)); setDraft(current => ({ ...current, accountPerson: person, name: `${person.firstName} ${person.lastName}`.trim() })); }} />)}
 
         {enteringData && !hasProfileIntent && renderDetails()}
-        {showPlace && <PlaceField personal issue={placeIssue(errorField === "personCountry" ? "personCountry" : "personCity", draft.personCountry)} id="quick-start-person-city" selectedCityId={draft.personPlaceCityId} value={[draft.personCity, draft.personCountry].filter(Boolean).join(", ")} onChange={(value, cityId) => { const parts = value.split(","); setDraft(current => ({ ...current, personCity: parts.slice(0,-1).join(",").trim(), personCountry: parts.at(-1)?.trim() ?? "", personPlaceCityId: cityId || "", completed: { ...current.completed, profile: false } })); setError(""); }} required={needsProfile} />}
-        {showPlace && needsProfile && <div id="quick-start-person-locations" tabIndex={-1} className="scroll-mt-24">
+        {showPlace && <PlaceField personal issue={placeIssue(errorField === "personCountry" ? "personCountry" : "personCity", draft.personCountry)} id="quick-start-person-city" selectedCityId={draft.personPlaceCityId} value={[draft.personCity, draft.personCountry].filter(Boolean).join(", ")} onChange={updatePersonalPlace} required={needsProfile} />}
+        {showPlace && needsProfile && <div id="quick-start-person-locations" tabIndex={-1} className="scroll-mt-24 space-y-4">
           {errorField === "person-locations" && alert}
-          <ProfileLocationsEditor id="quick-start-person-locations"
+          {renderLocationPrivacy()}
+          <ProfileLocationsEditor id="quick-start-person-locations" mapManagedBySetup={initialPrivacy || (!profileExists && mapHiddenByPrivacy)}
             issue={personalLocationIssue ? { index: Number(personalLocationIssue[1]), country: !!personalLocationIssue[2], message: fieldMessage(personalLocationIssue[0])! } : undefined}
-            value={readLocationSettings(draft.personLocationSettings ?? savedProfile?.crew?.location_settings)} onChange={value => update("personLocationSettings", value)} primary={{location: [draft.personCity, draft.personCountry].filter(Boolean).join(", "), selectedCityId: draft.personPlaceCityId ?? ""}} onPrimaryChange={place => { const parts = place.location.split(","); setDraft(current => ({...current, personCity: parts.slice(0,-1).join(",").trim(), personCountry: parts.at(-1)?.trim() ?? "", personPlaceCityId: place.selectedCityId, completed: {...current.completed, profile: false}})); }} />
+            value={readLocationSettings(draft.personLocationSettings ?? savedProfile?.crew?.location_settings)} onChange={value => update("personLocationSettings", value)} primary={{location: [draft.personCity, draft.personCountry].filter(Boolean).join(", "), selectedCityId: draft.personPlaceCityId ?? ""}}
+            onPrimaryChange={place => updatePersonalPlace(place.location, place.selectedCityId)} />
         </div>}
 
         {draft.step === "goals" && fieldNotice("goals")}
@@ -1228,37 +1307,19 @@ function ProfileSetupContent() {
         </div>}
 
         {draft.step === "review" && <div className="space-y-4">
-          {needsProfile && initialPrivacy && <fieldset className="min-w-0 rounded-xl border border-border p-4">
-            <legend className="px-2 text-sm font-semibold">{uiText("PrivacySettings.visibility")}</legend>
-            <p className="mb-3 text-sm text-text-secondary">{uiText("PrivacySettings.locationHelp")}</p>
-            {(["shareProfileCity", "shareProfileMap"] as const).map(field => (
-              <label key={field} className="flex min-h-11 items-center justify-between gap-3 text-sm">
-                {uiText(field === "shareProfileCity" ? "PrivacySettings.location_visibility" : "PrivacySettings.map_visibility")}
-                <select className="min-h-11 min-w-0 max-w-[55%] rounded-lg border border-border bg-bg-primary px-2"
-                  value={draft[field] && draft.shareProfileCity ? "public" : "hidden"}
-                  disabled={saving || (field === "shareProfileMap" && !draft.shareProfileCity)}
-                  onChange={event => {
-                    const visible = event.target.value === "public";
-                    setDraft(current => ({ ...current, [field]: visible,
-                      ...(!visible && {shareProfileMap: false}) }));
-                    setError("");
-                  }}>
-                  <option value="hidden">{uiText("PrivacySettings.audience.hidden")}</option>
-                  <option value="public">{uiText("PrivacySettings.audience.public")}</option>
-                </select>
-              </label>
-            ))}
-          </fieldset>}
-          {needsProfile && <HomeCrewPreference checked={draft.showInHomeCrew === true} disabled={saving} onChange={value => update("showInHomeCrew", value)} />}
           <ReviewSection title={t("copy66")} onEdit={() => editReview("name")}><ReviewRow label={t("name")} value={draft.name} /></ReviewSection>
-          {!companyOnly && <ReviewSection title={t("copy83")} onEdit={() => editReview("location")}><ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /></ReviewSection>}
+          {!companyOnly && <ReviewSection title={t("copy83")} onEdit={() => editReview("location")}>
+            <ReviewRow label={t("place")} value={reviewLocations} />
+            {renderLocationPrivacy()}
+          </ReviewSection>}
+          {needsProfile && <HomeCrewPreference checked={draft.showInHomeCrew === true} disabled={saving} onChange={value => update("showInHomeCrew", value)} />}
           <ReviewSection title={t("copy84")} onEdit={() => editReview("goals")}><p className="break-words text-sm text-text-primary">{selectedIntentTitles.join(" · ") || "—"}</p></ReviewSection>
           {compact && draft.intents.includes("location") && <ReviewSection title={t("kind")} onEdit={() => editReview("details", "location")}>
             {draft.sections.location?.offerLater ? providerText("offerLater") : taxonomyLabel(QUICK_START_CATEGORIES.location.find(item => item.value === draft.sections.location?.category)?.label ?? "", uiText)}
           </ReviewSection>}
-          {hasOfferIntent && <ReviewSection title={providerText("title")} onEdit={() => editReview("intro", draft.intents.find(intent => intent === "location" || intent === "equipment"))}><ReviewRow label={t("name")} value={draft.name} /><ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} />{!hasProfileIntent && draft.talentIntro && <ReviewRow label={t("introduction")} value={draft.talentIntro} />}{!hasProfileIntent && renderArtworkReview()}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{providerText(profileIsPrivate ? "privateNotice" : "publicNotice")}</p></ReviewSection>}
+          {hasOfferIntent && <ReviewSection title={providerText("title")} onEdit={() => editReview("intro", draft.intents.find(intent => intent === "location" || intent === "equipment"))}><ReviewRow label={t("name")} value={draft.name} /><ReviewRow label={t("place")} value={reviewLocations} />{!hasProfileIntent && draft.talentIntro && <ReviewRow label={t("introduction")} value={draft.talentIntro} />}{!hasProfileIntent && renderArtworkReview()}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{providerText(profileIsPrivate ? "privateNotice" : "publicNotice")}</p></ReviewSection>}
           {(draft.intents.includes("crew") || draft.intents.includes("talent")) && <>
-            <ReviewSection title={t("copy85")} onEdit={() => editReview("details", draft.intents.includes("crew") ? "crew" : "talent")}>{draft.careerStage && draft.careerStage !== "none" && <ReviewRow label={uiText("CareerStage.label")} value={uiText(`CareerStage.${draft.careerStage}`)}/>}<ReviewRow label={t("occupations")} value={selectedRoles.map((role) => getDepartmentRoleLabel(role.departmentId, role.role, locale, animals, taxonomyText, occupationForm)).join(", ")} />{!compact && renderPrimaryOccupation()}<ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /><p className="rounded-xl border border-amber-400/25 bg-amber-500/5 p-3 text-xs leading-5 text-text-muted">{t("copy86")}</p></ReviewSection>
+            <ReviewSection title={t("copy85")} onEdit={() => editReview("details", draft.intents.includes("crew") ? "crew" : "talent")}>{draft.careerStage && draft.careerStage !== "none" && <ReviewRow label={uiText("CareerStage.label")} value={uiText(`CareerStage.${draft.careerStage}`)}/>}<ReviewRow label={t("occupations")} value={selectedRoles.map((role) => getDepartmentRoleLabel(role.departmentId, role.role, locale, animals, taxonomyText, occupationForm)).join(", ")} />{!compact && renderPrimaryOccupation()}<ReviewRow label={t("place")} value={reviewLocations} /><p className="rounded-xl border border-amber-400/25 bg-amber-500/5 p-3 text-xs leading-5 text-text-muted">{t("copy86")}</p></ReviewSection>
             <ReviewSection title={t("copy87")} onEdit={() => editReview("intro", draft.intents.includes("crew") ? "crew" : "talent")}>{renderArtworkReview()}<ReviewRow label={t("introduction")} value={draft.talentIntro} />{renderReviewLinks(setupProfileLinkSection(draft))}</ReviewSection>
           </>}
           {draft.intents.filter((intent): intent is "location" | "equipment" => (intent === "location" || intent === "equipment") && !draft.sections[intent]?.offerLater).map((intent) => { const data = draft.sections[intent] ?? createQuickStartIntentData(); const categoryName = intent === "equipment" ? marketplaceCategoryLabel(data.category,marketCatalog) : QUICK_START_CATEGORIES[intent].find((item) => item.value === data.category)?.label ?? data.category; return <div key={intent} className="space-y-3"><ReviewSection title={intentTitle(intent)} onEdit={() => editReview(compact ? "name" : "details", intent)}>{!compact && <ReviewRow label={t("kind")} value={taxonomyLabel(categoryName, uiText)} />}<ReviewRow label={t("listing")} value={data.title} /><ReviewRow label={t("place")} value={[data.city, ...(data.locationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /></ReviewSection><ReviewSection title={uiText("Ui.text_de70e79498ecb6", { value1: String(t(`${intent}Intent`)) })} onEdit={() => editReview("intro", intent)}>{data.description && <ReviewRow label={t("description")} value={data.description} />}<ReviewRow label={t("copy41")} value={listingPriceLabel(Number(data.price), {price_currency:data.currency,price_on_request:data.priceOnRequest,price_negotiable:data.priceNegotiable}, undefined, locale, uiPriceText)} />{data.imageUrl && <Image src={data.imageUrl} alt={t("copy90")} width={720} height={480} sizes="(max-width: 640px) 100vw, 640px" className="max-h-40 w-full rounded-lg object-contain" />}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{t("copy91")}</p></ReviewSection></div>; })}

@@ -7,11 +7,12 @@ import PlaceField from "./PlaceField";
 import { MAX_EXTRA_LOCATIONS, swapPrimaryLocation, type LocationSettings } from "@/lib/profile-locations";
 
 /** Part of the parent's protected draft; never saves or publishes independently. */
-export default function ProfileLocationsEditor({ id, issue, primaryMapId, compactPrimaryLabel = false, value, onChange, primary, onPrimaryChange, company = false }: {
+export default function ProfileLocationsEditor({ id, issue, primaryMapId, compactPrimaryLabel = false, value, onChange, primary, onPrimaryChange, company = false, mapManagedBySetup = false }: {
   value: LocationSettings; onChange: (value: LocationSettings) => void;
   primary: { location: string; selectedCityId: string };
   onPrimaryChange: (value: { location: string; selectedCityId: string }) => void;
   company?: boolean; id?: string; primaryMapId?: string; compactPrimaryLabel?: boolean;
+  mapManagedBySetup?: boolean;
   issue?: { index: number; country: boolean; message: string };
 }) {
   const t = useTranslations("ProfileLocations"), base = useId(), addButton = useRef<HTMLButtonElement>(null);
@@ -21,14 +22,14 @@ export default function ProfileLocationsEditor({ id, issue, primaryMapId, compac
       <input value={value.primary.label} maxLength={100} onChange={event => onChange({ ...value, primary: { ...value.primary, label: event.target.value } })} className="mt-1 min-h-11 w-full rounded-xl border border-border bg-bg-secondary px-3 text-text-primary" />
     </label>;
   return <section className="min-w-0 space-y-4" aria-label={t("title")}>
-    <p className="text-sm text-text-muted">{t(company ? "companyHint" : "personHint")}</p>
+    {!mapManagedBySetup && <p className="text-sm text-text-muted">{t(company ? "companyHint" : "personHint")}</p>}
     {company && (compactPrimaryLabel ? <details open={showPrimaryLabel} onToggle={event => setShowPrimaryLabel(event.currentTarget.open)}>
       <summary className="min-h-11 cursor-pointer py-3 text-sm text-text-secondary">{t("primaryLabel")}</summary>
       {primaryLabel}
     </details> : primaryLabel)}
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-primary">
+    {!mapManagedBySetup && <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-primary">
       <input id={primaryMapId} type="checkbox" checked={value.primary.mapVisible} onChange={event => onChange({ ...value, primary: { ...value.primary, mapVisible: event.target.checked } })} className="size-5 shrink-0 accent-gold focus:outline-2 focus:outline-offset-4 focus:outline-gold" />{t("primaryMap")}
-    </label>
+    </label>}
     {value.additional.map((item, index) => <fieldset key={item.id} className="min-w-0 space-y-3 rounded-xl border border-border bg-bg-secondary p-3 sm:p-4">
       <legend className="px-1 text-sm font-semibold text-text-primary">{t("number", { number: index + 1 })}</legend>
       <label className="block text-sm text-text-secondary" htmlFor={`${base}-${item.id}-kind`}>{t("kind")}</label>
@@ -40,7 +41,7 @@ export default function ProfileLocationsEditor({ id, issue, primaryMapId, compac
         <input value={item.label} maxLength={100} onChange={event => update(index, { label: event.target.value })} className="mt-1 min-h-11 w-full rounded-lg border border-border bg-bg-primary px-3 text-text-primary" />
       </label>}
       <PlaceField issue={issue?.index === index ? issue : undefined} id={id ? `${id}-${index}` : `${base}-${item.id}-place`} personal value={item.location} selectedCityId={item.selectedCityId} onChange={(location, selectedCityId) => update(index, { location, selectedCityId: selectedCityId ?? "" })} required />
-      {item.kind === "work_area" ? <p className="text-sm text-text-muted">{t("areaHint")}</p> : company && <>
+      {item.kind === "work_area" ? !mapManagedBySetup && <p className="text-sm text-text-muted">{t("areaHint")}</p> : company && <>
         <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-text-primary"><input type="checkbox" checked={item.mapVisible} onChange={event => update(index, { mapVisible: event.target.checked })} className="size-5 shrink-0 accent-gold" />{t("showMap")}</label>
         {item.mapVisible && !item.selectedCityId && <p role="status" className="text-sm text-text-muted">{t("confirmPlace")}</p>}
       </>}
@@ -57,6 +58,6 @@ export default function ProfileLocationsEditor({ id, issue, primaryMapId, compac
       onChange({ ...value, additional: [...value.additional, { id, label: "", kind: company ? "branch" : "base", location: "", selectedCityId: "", mapVisible: false }] });
       requestAnimationFrame(() => document.getElementById(`${base}-${id}-kind`)?.focus());
     }} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3 text-sm text-gold disabled:opacity-50"><Plus size={16} aria-hidden="true" />{t("add")}</button>
-    <p className="text-xs text-text-muted">{t("mapHint")}</p>
+    {!mapManagedBySetup && <p className="text-xs text-text-muted">{t("mapHint")}</p>}
   </section>;
 }

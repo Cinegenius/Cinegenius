@@ -76,6 +76,8 @@ export type QuickStartDraft = {
   profilePresentation?: ProfilePresentation;
   showInHomeCrew?: boolean;
   shareProfileCity?: boolean;
+  // Older setup drafts wrote false automatically, even without a user choice.
+  cityAudienceChosen?: true;
   shareProfileMap?: boolean;
   occupationForm?: OccupationForm;
   careerStage?: CareerStage;
@@ -305,6 +307,7 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
     ...(typeof input.profileAvatarUrl === "string" ? { profileAvatarUrl: input.profileAvatarUrl.slice(0, 1200) } : {}),
     ...(typeof input.profileCoverUrl === "string" ? { profileCoverUrl: input.profileCoverUrl.slice(0, 1200) } : {}),
     ...(typeof input.shareProfileCity === "boolean" ? { shareProfileCity: input.shareProfileCity } : {}),
+    ...(input.cityAudienceChosen === true && typeof input.shareProfileCity === "boolean" ? { cityAudienceChosen: true as const } : {}),
     ...(typeof input.shareProfileMap === "boolean" ? { shareProfileMap: input.shareProfileMap } : {}),
     ...(typeof input.showInHomeCrew === "boolean" ? { showInHomeCrew: input.showInHomeCrew } : {}),
     ...(isProfilePresentation(input.profilePresentation) ? { profilePresentation: input.profilePresentation } : {}),
