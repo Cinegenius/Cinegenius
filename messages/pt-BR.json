@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Melhorar texto",
+    "suggesting": "Preparando sugestão…",
+    "errorRateLimited": "Limite de uso atingido. Tente novamente mais tarde.",
+    "errorUnavailable": "A ajuda de escrita não está disponível. Tente novamente mais tarde.",
     "open": "Escrever com Genie",
     "close": "Fechar",
     "notes": "Suas anotações",

@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Förbättra text",
+    "suggesting": "Tar fram ett förslag…",
+    "errorRateLimited": "Användningsgränsen är nådd. Försök igen senare.",
+    "errorUnavailable": "Skrivhjälpen är inte tillgänglig just nu. Försök igen senare.",
     "open": "Skriv med Genie",
     "close": "Stäng",
     "notes": "Dina stödord",

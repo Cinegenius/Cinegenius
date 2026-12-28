@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Popraw tekst",
+    "suggesting": "Przygotowywanie propozycji…",
+    "errorRateLimited": "Osiągnięto limit użycia. Spróbuj ponownie później.",
+    "errorUnavailable": "Pomoc w pisaniu jest niedostępna. Spróbuj ponownie później.",
     "open": "Pisz z Genie",
     "close": "Zamknij",
     "notes": "Twoje notatki",

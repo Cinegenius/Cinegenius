@@ -176,7 +176,10 @@ export default async function RootLayout({
         </ServerSmartProvider>
         <CookieBanner />
         <ProductAnalytics />
-        <Genie guestPreview={!userId && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !process.env.VERCEL} />
+        <Genie
+          webChatPaused={now.getTime() < Date.parse("2027-01-27T10:15:00Z")}
+          guestPreview={!userId && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !process.env.VERCEL}
+        />
       </FormDraftProvider>
     </AuthSessionBoundary>
   );

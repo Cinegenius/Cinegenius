@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Sparkles, X } from "lucide-react";
 import { GENIE_MAX_MESSAGE_CHARS } from "@/lib/genie";
+import { useNativeAppAppearance } from "@/lib/use-native-app-appearance";
 import styles from "./GenieWritingAssistant.module.css";
 
 type WritingArea = "profile" | "company" | "location" | "marketplace";
@@ -32,6 +33,8 @@ export default function GenieWritingAssistant(props: Props) {
 export function GenieWritingContent({ area, value, onApply, maxLength, disabled = false }: Props) {
   const t = useTranslations("GenieWriting");
   const errors = useTranslations("Genie");
+  const native = useNativeAppAppearance();
+  const trigger = t(native ? "open" : "improve");
   const locale = useLocale();
   const id = useId();
   const limit = Math.min(2000, Math.max(1, Math.floor(maxLength)));
@@ -136,10 +139,10 @@ export function GenieWritingContent({ area, value, onApply, maxLength, disabled 
   return (
     <div className={styles.root}>
       <button type="button" className={styles.trigger} disabled={disabled} aria-expanded={open} aria-controls={`${id}-panel`} onClick={() => open ? close() : setOpen(true)}>
-        <Sparkles size={15} aria-hidden="true" /> {t("open")}
+        <Sparkles size={15} aria-hidden="true" /> {trigger}
       </button>
       {open && (
-        <section id={`${id}-panel`} className={styles.panel} aria-label={t("open")} aria-busy={pending}>
+        <section id={`${id}-panel`} className={styles.panel} aria-label={trigger} aria-busy={pending}>
           <div className={styles.heading}>
             <label htmlFor={`${id}-notes`}>{t("notes")}</label>
             <button type="button" className={styles.close} onClick={close} aria-label={t("close")}><X size={17} aria-hidden="true" /></button>
@@ -149,10 +152,12 @@ export function GenieWritingContent({ area, value, onApply, maxLength, disabled 
           {value && <button type="button" className={styles.copy} disabled={pending || disabled} onClick={useCurrent}>{t("useCurrent")}</button>}
           <p id={`${id}-privacy`} className={styles.help}>{t("privacy")}</p>
           <div className={styles.actions}>
-            <button type="button" className={styles.primary} disabled={pending || disabled || !notes.trim()} onClick={() => void generate()}>{t(pending ? "generating" : "generate")}</button>
+            <button type="button" className={styles.primary} disabled={pending || disabled || !notes.trim()} onClick={() => void generate()}>{pending ? t(native ? "generating" : "suggesting") : t("generate")}</button>
             {pending && <button type="button" className={styles.secondary} onClick={() => request.current?.abort()}>{t("cancel")}</button>}
           </div>
-          {errorKey && <p role="alert" className={styles.error}>{errors(errorKey)}</p>}
+          {errorKey && <p role="alert" className={styles.error}>
+            {!native && (errorKey === "errorRateLimited" || errorKey === "errorUnavailable") ? t(errorKey) : errors(errorKey)}
+          </p>}
           {notice && <p role={notice === "applied" ? "status" : "alert"} className={notice === "applied" ? styles.success : styles.help}>{t(notice)}</p>}
           {preview !== null && (
             <div className={styles.preview}>

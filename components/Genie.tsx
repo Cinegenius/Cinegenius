@@ -252,7 +252,11 @@ function AvailableGenie({ memoryScope, mode, dismissed, position, onHide, onPosi
   );
 }
 
-export default function Genie({ mode = "floating", guestPreview = false }: { mode?: "floating" | "tool"; guestPreview?: boolean }) {
+export default function Genie({ mode = "floating", guestPreview = false, webChatPaused = false }: {
+  mode?: "floating" | "tool";
+  guestPreview?: boolean;
+  webChatPaused?: boolean;
+}) {
   const pathname = usePathname();
   const t = useTranslations("Genie");
   const tools = useTranslations("AiTools");
@@ -305,6 +309,8 @@ export default function Genie({ mode = "floating", guestPreview = false }: { mod
       document.removeEventListener("visibilitychange", checkStoredHistory);
     };
   }, [isLoaded, memoryScope]);
+  // Keep session cleanup active during the web trial. Native shells still own their guide and chat.
+  if (webChatPaused && !nativeAppearance && !nativeOwned && !nativeEmbedded) return null;
   // Unmounting also aborts and clears the chat if the cookie notice returns.
   const replacedByTool = mode === "floating" && (pathname === "/tools" || pathname.startsWith("/tools/"));
   if (mode === "tool" && (!isLoaded || cookieVisible)) return <div className={styles.toolLauncher}>

@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "文章を改善する",
+    "suggesting": "提案を作成中…",
+    "errorRateLimited": "利用上限に達しました。しばらくしてからもう一度お試しください。",
+    "errorUnavailable": "現在、文章作成支援を利用できません。しばらくしてからもう一度お試しください。",
     "open": "Genieで作成",
     "close": "閉じる",
     "notes": "メモ",

@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "优化文本",
+    "suggesting": "正在生成建议…",
+    "errorRateLimited": "已达到使用上限，请稍后重试。",
+    "errorUnavailable": "写作助手暂时不可用，请稍后重试。",
     "open": "使用Genie写作",
     "close": "关闭",
     "notes": "您的笔记",

@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Vylepšit text",
+    "suggesting": "Připravuji návrh…",
+    "errorRateLimited": "Byl dosažen limit použití. Zkus to později.",
+    "errorUnavailable": "Pomoc s psaním není k dispozici. Zkus to později.",
     "open": "Napsat s Genie",
     "close": "Zavřít",
     "notes": "Tvoje poznámky",

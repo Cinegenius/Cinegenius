@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Improve text",
+    "suggesting": "Preparing suggestion…",
+    "errorRateLimited": "Usage limit reached. Please try again later.",
+    "errorUnavailable": "Writing help is unavailable right now. Please try again later.",
     "open": "Write with Genie",
     "close": "Close",
     "notes": "Your notes",

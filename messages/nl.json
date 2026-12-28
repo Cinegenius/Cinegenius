@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Tekst verbeteren",
+    "suggesting": "Suggestie wordt gemaakt…",
+    "errorRateLimited": "Gebruikslimiet bereikt. Probeer het later opnieuw.",
+    "errorUnavailable": "De schrijfhulp is nu niet beschikbaar. Probeer het later opnieuw.",
     "open": "Schrijven met Genie",
     "close": "Sluiten",
     "notes": "Je steekwoorden",

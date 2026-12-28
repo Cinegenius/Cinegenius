@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "문장 다듬기",
+    "suggesting": "제안 작성 중…",
+    "errorRateLimited": "사용 한도에 도달했습니다. 나중에 다시 시도해 주세요.",
+    "errorUnavailable": "지금은 글쓰기 도움을 이용할 수 없습니다. 나중에 다시 시도해 주세요.",
     "open": "Genie와 함께 작성하기",
     "close": "닫기",
     "notes": "메모",

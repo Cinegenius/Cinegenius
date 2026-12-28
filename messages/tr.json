@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Metni iyileştir",
+    "suggesting": "Öneri hazırlanıyor…",
+    "errorRateLimited": "Kullanım sınırına ulaşıldı. Lütfen daha sonra tekrar dene.",
+    "errorUnavailable": "Yazma yardımı şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
     "open": "Genie ile yaz",
     "close": "Kapat",
     "notes": "Notlarınız",

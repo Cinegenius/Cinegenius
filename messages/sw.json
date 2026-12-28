@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Boresha maandishi",
+    "suggesting": "Pendekezo linaandaliwa…",
+    "errorRateLimited": "Umefikia kikomo cha matumizi. Jaribu tena baadaye.",
+    "errorUnavailable": "Usaidizi wa kuandika haupatikani kwa sasa. Jaribu tena baadaye.",
     "open": "Andika na Genie",
     "close": "Funga",
     "notes": "Maelezo yako",

@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Szöveg javítása",
+    "suggesting": "Javaslat készítése…",
+    "errorRateLimited": "Elérted a használati korlátot. Próbáld újra később.",
+    "errorUnavailable": "Az írássegéd most nem érhető el. Próbáld újra később.",
     "open": "Fogalmazás Genie-vel",
     "close": "Bezárás",
     "notes": "Rövid jegyzeteid",

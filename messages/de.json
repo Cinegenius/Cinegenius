@@ -12991,6 +12991,10 @@
     }
   },
   "GenieWriting": {
+    "improve": "Text verbessern",
+    "suggesting": "Vorschlag wird erstellt …",
+    "errorRateLimited": "Nutzungslimit erreicht. Bitte versuche es später erneut.",
+    "errorUnavailable": "Die Schreibhilfe ist gerade nicht verfügbar. Bitte versuche es später erneut.",
     "open": "Mit Genie formulieren",
     "close": "Schließen",
     "notes": "Deine Stichpunkte",
