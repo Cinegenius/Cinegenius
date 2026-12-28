@@ -1046,32 +1046,43 @@ function ProfileSetupContent() {
   if (!ready) return <div className="min-h-screen bg-bg-primary px-4 pt-20 text-center text-sm text-text-muted"><Loader2 className="mx-auto mb-3 animate-spin" />{t("copy47")}</div>;
   if (loadError) return <div className="min-h-[75vh] bg-bg-primary px-4 pb-8 pt-8 sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-6 text-center"><p role="alert" className="text-sm leading-6 text-red-300">{localizeSetupError(loadError, t)}</p><p className="mt-2 text-xs leading-5 text-text-muted">{t("copy48")}</p><button type="button" onClick={() => { setReady(false); setLoadError(""); setLoadAttempt((value) => value + 1); }} className="mt-5 min-h-12 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{t("copy49")}</button></section></div>;
 
-  if (finished) return <div data-web-account="setup-result" className="min-h-screen bg-bg-primary px-4 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">
+  const personalResult = finished?.compactSetup && finished.completed.profile && finished.intents.includes("crew");
+  if (finished) return <div data-web-account="setup-result" className="min-h-screen bg-bg-primary px-3 pt-4 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12">
+    <section className="mx-auto max-w-xl rounded-xl border border-border bg-bg-secondary p-4 [overflow-wrap:anywhere] sm:p-6">
+    {personalResult ? (
+      <h1 className="flex items-center gap-2 border-b border-border pb-3 text-sm font-semibold">
+        <CheckCircle2 size={20} aria-hidden className="shrink-0 text-gold" />
+        {profilePublic ? uiText("Ui.text_90dcfa548fa27f") : uiText("Ui.text_7dbb1c94689383")}
+      </h1>
+    ) : <>
     <CheckCircle2 size={36} className="mb-5 text-gold" />
     <p className="mb-2 text-xs font-semibold text-gold">{t("copy50")}</p>
     <h1 className="font-display text-2xl font-bold sm:text-3xl">{finishedOffers.length && !finished.completed.profile && !finished.completed.company ? offersText("accountReady") : finished.completed.profile ? profilePublic ? uiText("Ui.text_90dcfa548fa27f") : uiText("Ui.text_7dbb1c94689383") : finished.completed.company ? uiText("Ui.text_b9fb2d98e35cc0") : finished.intents.every(intent => intent === "search") ? uiText("Ui.text_14e36d94e6b4ed") : uiText("Ui.text_34a8feea167284")}</h1>
     <p className="mt-4 text-sm leading-6 text-text-secondary">{finished.completed.profile ? profilePublic ? uiText("Ui.text_6486ba90a4a392") : uiText("Ui.text_38e0f62f3d81d2") : finished.completed.company ? uiText("Ui.text_b99e031b3668e1") : uiText("Ui.text_175d0b1d21a866")}</p>
-    <div className="mt-6 space-y-3">
-      {startedWithoutProfile && finished.completed.profile && user?.id && (
-        <JournalInvitation accountId={user.id} />
-      )}
-      {finished.compactSetup && finished.completed.profile && finished.intents.includes("crew") && !fundusLater && (
-        <section aria-label={uiText("FundusEntry.name")} className="space-y-3 border-y border-border py-5">
-          <h2 className="flex items-center gap-2 text-lg font-bold"><Package size={20} aria-hidden className="shrink-0 text-gold"/>{start("fundus")}</h2>
-          <p className="text-sm leading-6 text-text-secondary">{start("areas")}</p>
-          <div className="flex flex-wrap gap-2">{fundusAreas.map(area => {
+    </>}
+    <div className={personalResult ? "mt-4 space-y-3" : "mt-6 space-y-3"}>
+      {personalResult && !fundusLater && (
+        <section data-setup-fundus aria-label={uiText("FundusEntry.name")} className="space-y-2 border-b border-border pb-3 sm:space-y-3 sm:pb-4">
+          <h2 className="flex items-start gap-3 text-xl font-bold leading-tight sm:text-2xl">
+            <Package size={25} aria-hidden className="mt-0.5 shrink-0 text-gold"/><span className="sm:hidden">{uiText("FundusEntry.name")}</span><span className="hidden sm:inline">{start("fundus")}</span>
+          </h2>
+          <p className="text-sm leading-5 text-text-secondary">{start("areas")}</p>
+          <div className="flex flex-wrap gap-1 sm:gap-2">{fundusAreas.map(area => {
             const selected = areas.includes(area);
+            const label = area === "costume" ? uiText("menu.marketCostumes") : area === "props" ? uiText("menu.marketProps") : uiText("Fundus.kind.equipment");
             return <button key={area} type="button" aria-pressed={selected} data-setup-area={area}
               onClick={() => setAreas(previous => previous.includes(area) ? previous.filter(id => id !== area) : [...previous, area])}
-              className={`flex min-h-11 grow items-center justify-center gap-2 rounded border px-3 text-sm ${selected ? "border-gold bg-gold/10 text-gold" : "border-border"}`}>
-              {selected && <CheckCircle2 size={16} aria-hidden/>}{uiText(`Fundus.kind.${area}`)}
+              className={`min-h-11 min-w-0 grow rounded border px-1 text-xs font-semibold sm:px-2 sm:text-sm ${selected ? "border-gold bg-gold/10 text-gold" : "border-border bg-bg-primary hover:border-gold/60"}`}>
+              {label}
             </button>;
           })}</div>
-          <p className="text-xs leading-5 text-text-secondary">{uiText("FundusEntry.hint")}</p>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" className="min-h-11 text-sm text-text-secondary" onClick={() => setFundusLater(true)}>{uiText("JournalInvitation.later")}</button>
-            {areas.length > 0 && <Link prefetch={false} href={"/dashboard/fundus?" + areas.map(area => "area=" + area).join("&")}
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-gold">{uiText("FundusProfile.setup")}<ArrowRight size={16} aria-hidden className="rtl:rotate-180"/></Link>}
+          <p className="flex gap-2 text-xs leading-5 text-text-secondary"><Lock size={14} aria-hidden className="mt-0.5 shrink-0"/>{uiText("FundusEntry.hint")}</p>
+          <div className="flex flex-wrap items-center gap-x-2">
+            <Link prefetch={false} href={areas.length ? "/dashboard/fundus?" + areas.map(area => "area=" + area).join("&") : "/dashboard/fundus"}
+              className="inline-flex min-h-11 min-w-0 grow items-center justify-center gap-2 rounded bg-gold px-2 py-2 text-sm font-bold text-bg-primary">
+              {uiText("FundusProfile.setup")}<ArrowRight size={16} aria-hidden className="hidden shrink-0 rtl:rotate-180 sm:inline"/>
+            </Link>
+            <button type="button" className="min-h-11 grow text-sm text-text-secondary hover:underline" onClick={() => setFundusLater(true)}>{uiText("JournalInvitation.later")}</button>
           </div>
         </section>
       )}
@@ -1103,6 +1114,11 @@ function ProfileSetupContent() {
           <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
         </Link>
       )}
+      {startedWithoutProfile && finished.completed.profile && user?.id && (
+        <div data-setup-journal className="border-b border-border pb-3">
+          <JournalInvitation accountId={user.id} collapsed />
+        </div>
+      )}
       {finished.completed.profile && <ProjectCreditSuggestions />}
       {finishedOffers.length > 0 && <SetupCompletionOffers offers={finishedOffers} />}
       {finished.completed.profile && finished.intents.some(intent => intent === "location" || intent === "equipment") && <Link href="/inserat" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{providerText("addOffer")}<ArrowRight size={16} /></Link>}
@@ -1112,7 +1128,7 @@ function ProfileSetupContent() {
       {finished.intents.length === 1 && finished.intents[0] === "search" && (
         <Link href="/search" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{t("searchFinish")}<ArrowRight size={16} /></Link>
       )}
-      <Link href="/" className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold ${finishedOffers.length || finished.intents[0] === "search" ? "border border-border text-text-secondary" : "bg-gold text-bg-primary"}`}>{t("copy51")}<ArrowRight size={16} /></Link>
+      <Link href="/" className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold ${personalResult || finishedOffers.length || finished.intents[0] === "search" ? "border border-border text-text-secondary" : "bg-gold text-bg-primary"}`}>{t("copy51")}<ArrowRight size={16} /></Link>
       {finished.completed.company && !finished.completed.profile && !profileExists && <div className="border-t border-border pt-4"><p className="text-sm leading-6 text-text-secondary">{companyCopy("completionHint")}</p><Link href="/profile" className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-border px-4 py-3 text-center text-sm font-semibold text-text-primary">{companyCopy("optionalCrew")}</Link></div>}
       {redirectTo && redirectTo !== "/dashboard" && <button type="button" onClick={() => router.replace(redirectTo)} className="flex min-h-12 w-full items-center justify-center rounded-xl border border-border px-4 text-sm text-text-primary">{t("copy54")}</button>}
     </div>
