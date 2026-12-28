@@ -22,6 +22,7 @@ export const BROWSE_NAV_ITEMS: readonly NavigationLink[] = [
   { id: "jobs", href: "/jobs", key: "jobs", icon: "jobs" },
   { id: "companies", href: "/companies", key: "companies", icon: "companies" },
   { id: "news", href: "/news", key: "news", icon: "news" },
+  { id: "focus", href: "/spotlight", key: "focus", icon: "projects" },
   { id: "schools", href: "/schools", key: "schools", icon: "schools" },
   { id: "organizations", href: "/organizations", key: "organizations", icon: "organizations" },
   { id: "projects", href: "/projects", key: "productions", icon: "projects" },
@@ -39,7 +40,7 @@ export const DESKTOP_NAV_ITEMS = PRIMARY_NAV_ITEMS;
 export const NAVIGATION_GROUPS = [
   { id: "production", key: "forShoot", hintKey: "productionHint", ids: ["locations", "marketplace", "companies"] },
   { id: "education", key: "jobsEducation", hintKey: "educationHint", ids: ["jobs", "schools"] },
-  { id: "explore", key: "explore", hintKey: "exploreHint", ids: ["news", "projects", "organizations", "apps"] },
+  { id: "explore", key: "explore", hintKey: "exploreHint", ids: ["news", "focus", "projects", "organizations", "apps"] },
 ].map(group => ({ ...group, items: group.ids.map(id => BROWSE_NAV_ITEMS.find(item => item.id === id)!) }));
 
 // On wide screens, put the most used destinations directly in the header.

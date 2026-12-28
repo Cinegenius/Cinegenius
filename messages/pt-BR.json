@@ -192,7 +192,8 @@
     "forShoot": "Para sua produção",
     "jobsEducation": "Empregos e educação",
     "explore": "Descobrir",
-    "productions": "Produções"
+    "productions": "Produções",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "O marketplace completo para produção de cinema e mídia. Locais, equipe, adereços, equipamentos — tudo em um só lugar.",
@@ -2523,7 +2524,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SetupOffers": {
     "accountReady": "Sua conta de fornecedor está configurada.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "Ferramentas digitais para sua filmagem",
     "search": "Encontrar uma seção",
     "clearSearch": "Limpar busca",
-    "noResults": "Nenhuma seção correspondente encontrada."
+    "noResults": "Nenhuma seção correspondente encontrada.",
+    "focusDescription": "Da primeira ideia à estreia."
   },
   "ProfileLocations": {
     "title": "Locais",
@@ -17247,18 +17252,12 @@
     "empty": "Nenhuma ocupação correspondente encontrada. Tente outro termo ou departamento.",
     "results": "{count} ocupações"
   },
-  "JournalInvitation": {
-    "title": "UMA HISTÓRIA. NOSSO JORNAL.",
-    "intro": "Por trás de cada filme há pessoas que trabalham atrás das câmeras. Queremos contar suas histórias.",
-    "invite": "Você gostaria que o CineGenius Journal apresentasse você e seu trabalho?",
-    "yes": "Sim, tenho interesse",
-    "later": "Talvez mais tarde",
-    "note": "Todas as respostas são opcionais. Sua mensagem será enviada em particular à equipe do CineGenius. Só publicaremos com sua aprovação.",
-    "work": "O que torna seu trabalho especial?",
-    "project": "Qual projeto você gostaria de apresentar?",
-    "image": "Qual imagem conta melhor a sua história?",
-    "interest": "Gostaria que o CineGenius Journal apresentasse meu trabalho e minha história.",
-    "sent": "Obrigado! A equipe do CineGenius recebeu sua mensagem. Você encontrará as respostas na caixa de entrada."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "Sua história. Seu palco.",
+    "intro": "Apresente-se ou mostre sua empresa ou seu filme. Revele os bastidores ou busque equipe e financiamento para sua ideia de filme ou seu projeto.",
+    "submit": "Apresentar agora",
+    "later": "Talvez mais tarde"
   },
   "HomeNews": {
     "filmWorld": "Do mundo do cinema",
@@ -17484,5 +17483,93 @@
     "reminder": "Está tudo atualizado?",
     "reminderHint": "Revise seus dados públicos e anúncios.",
     "reminderAccessible": "Revisão anual pendente"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "Da primeira ideia à estreia.",
+    "discover": "Descobrir",
+    "mine": "Minhas contribuições",
+    "submit": "Apresentar agora",
+    "kind": {
+      "self": "Retrato",
+      "company": "Empresa",
+      "idea": "Ideia de filme",
+      "script": "Roteiro",
+      "project": "Projeto",
+      "funding": "Financiamento",
+      "film": "Filme",
+      "set": "Bastidores"
+    },
+    "phase": {
+      "idea": "Ideia de filme",
+      "script": "Roteiro",
+      "entwicklung": "Em desenvolvimento",
+      "finanzierung": "Financiamento",
+      "vorbereitung": "Preparação",
+      "dreh": "Filmagem",
+      "postproduktion": "Pós-produção",
+      "fertiggestellt": "Finalizado",
+      "veroeffentlicht": "Lançamento"
+    },
+    "pay": {
+      "paid": "Remunerado",
+      "voluntary": "Não remunerado",
+      "partner": "Parceria"
+    },
+    "campaign": "Ver campanha",
+    "funding": "Financiamento",
+    "author": "Por",
+    "paypal": "Apoiar pelo PayPal",
+    "paypalNote": "Link externo. O CineGenius não processa pagamentos.",
+    "scriptHint": "Bastam um título provisório e um resumo. Inclua só o que quiser publicar. Compartilhe o roteiro completo em particular.",
+    "people": "Pessoas",
+    "cinema": "CineGenius Cinema",
+    "estimate": "Dados da equipe",
+    "uploadError": "Falha no envio. Confira o formato, o tamanho e a duração.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Redação",
+    "intro": "Todo filme começa com uma ideia. Conte em que você está trabalhando, quem participa e o que pretende alcançar.",
+    "question": "O que você quer apresentar?",
+    "choice": {
+      "self": "Meu trabalho e eu",
+      "company": "Minha empresa",
+      "idea": "Uma ideia para um filme",
+      "project": "Um projeto em andamento",
+      "funding": "Um projeto em busca de financiamento",
+      "film": "Um filme concluído",
+      "set": "Os bastidores"
+    },
+    "story": "Sua história",
+    "need": "Função procurada",
+    "goal": "Meta em euros",
+    "raised": "Arrecadado em euros",
+    "purpose": "Para que você precisa do dinheiro?",
+    "until": "Prazo",
+    "campaign": "Link da campanha",
+    "replace": "Substituir o título, os textos e a capa pelos dados do projeto?",
+    "rights": "Tenho permissão para enviar textos, imagens e vídeos para análise da redação.",
+    "next": "A redação analisará sua proposta. Só poderá publicá-la depois que você aprovar a versão final aqui.",
+    "approval": "Tenho os direitos e autorizo a publicação desta versão exata com todos os textos, mídias e links.",
+    "visibility": "Confira se seu perfil é público e se o conteúdo selecionado continua disponível.",
+    "error": "Algo deu errado. Verifique seu acesso e tente novamente.",
+    "highlight": "Destacar",
+    "newVersion": "Criar outra versão? A publicação atual será retirada e será necessária uma nova autorização.",
+    "sendPreview": "Enviar prévia",
+    "publish": "Publicar esta história?",
+    "ask": "Enviar pergunta",
+    "schedule": "Publicação no horário local",
+    "withdraw": "Retirar e arquivar esta história permanentemente?",
+    "status": {
+      "question": "Pergunta",
+      "edit": "Em edição",
+      "sent": "Prévia enviada",
+      "pending": "Aguardando aprovação",
+      "planned": "Agendado",
+      "archive": "Arquivado"
+    }
   }
 }

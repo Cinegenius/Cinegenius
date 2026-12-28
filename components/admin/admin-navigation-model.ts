@@ -27,6 +27,7 @@ export function getLocalizedNavItems(translate: (key: string) => string): { icon
 
 export function getAdminNavLinks(t: (key: string) => string): AdminNavLink[] {
   return [
+    { href: '/admin/spotlight', label: t('Focus.title'), group: 'content' },
     { href: '/admin/news', label: t('PublisherNews.adminTitle'), group: 'content' },
     { href: '/admin/team', label: t('AdminTeam.title'), group: 'system' },
     { href: '/services/apps', label: t('Apps.reviewTitle'), group: 'review' },

@@ -196,7 +196,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SiteContacts": {
     "markusName": "Markus Müller",
@@ -258,7 +261,8 @@
     "forShoot": "制作资源",
     "jobsEducation": "工作与教育",
     "explore": "发现",
-    "productions": "影视制作"
+    "productions": "影视制作",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "影视制作一站式市场。场地、剧组、道具、设备——尽在掌握。",
@@ -16085,7 +16089,8 @@
     "appsDescription": "拍摄实用数字工具",
     "search": "搜索栏目",
     "clearSearch": "清除搜索",
-    "noResults": "未找到匹配的栏目。"
+    "noResults": "未找到匹配的栏目。",
+    "focusDescription": "从最初的创意到首映。"
   },
   "ProfileLocations": {
     "title": "地点",
@@ -17247,18 +17252,12 @@
     "empty": "未找到匹配的职业。请尝试其他关键词或部门。",
     "results": "{count} 个职业"
   },
-  "JournalInvitation": {
-    "title": "一个故事。我们的报纸。",
-    "intro": "每部电影的背后，都有一群在镜头外工作的人。我们想讲述他们的故事。",
-    "invite": "你希望我们在 CineGenius Journal 上介绍你和你的工作吗？",
-    "yes": "是的，我感兴趣",
-    "later": "以后再说",
-    "note": "所有问题均可选答。消息将以私信形式发送给 CineGenius 团队。只有获得你的同意后，我们才会发表文章。",
-    "work": "你的工作有什么特别之处？",
-    "project": "你想介绍哪个项目？",
-    "image": "哪张照片最能讲述你的故事？",
-    "interest": "我希望 CineGenius Journal 介绍我和我的工作。",
-    "sent": "谢谢！CineGenius 团队已收到你的消息。请在收件箱查看回复。"
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "你的故事，你的舞台。",
+    "intro": "介绍自己、你的公司或电影。分享拍摄花絮，或为你的电影创意或项目寻找团队和资金支持。",
+    "submit": "立即介绍",
+    "later": "以后再说"
   },
   "HomeNews": {
     "filmWorld": "来自电影世界",
@@ -17484,5 +17483,93 @@
     "reminder": "所有信息仍然准确吗？",
     "reminderHint": "请核对公开资料和发布的信息。",
     "reminderAccessible": "该进行年度核对了"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "从最初的创意到首映。",
+    "discover": "发现",
+    "mine": "我的投稿",
+    "submit": "立即介绍",
+    "kind": {
+      "self": "人物特写",
+      "company": "公司",
+      "idea": "电影创意",
+      "script": "剧本",
+      "project": "项目",
+      "funding": "融资",
+      "film": "电影",
+      "set": "幕后花絮"
+    },
+    "phase": {
+      "idea": "电影创意",
+      "script": "剧本",
+      "entwicklung": "开发阶段",
+      "finanzierung": "融资",
+      "vorbereitung": "筹备",
+      "dreh": "拍摄中",
+      "postproduktion": "后期制作",
+      "fertiggestellt": "已完成",
+      "veroeffentlicht": "发行"
+    },
+    "pay": {
+      "paid": "有偿",
+      "voluntary": "无偿",
+      "partner": "合作"
+    },
+    "campaign": "查看筹款活动",
+    "funding": "融资",
+    "author": "作者",
+    "paypal": "通过 PayPal 支持",
+    "paypalNote": "外部链接。CineGenius 不处理付款。",
+    "scriptHint": "只需暂定片名和简短介绍。仅填写想公开的内容，请私下分享完整剧本。",
+    "people": "人物",
+    "cinema": "CineGenius 影院",
+    "estimate": "团队提供的数据",
+    "uploadError": "上传失败，请检查格式、大小和时长。",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "编辑部",
+    "intro": "每部电影都始于一个想法。告诉我们你正在做什么、谁参与其中，以及你希望实现什么目标。",
+    "question": "你想介绍什么？",
+    "choice": {
+      "self": "我和我的作品",
+      "company": "我的公司",
+      "idea": "电影创意",
+      "project": "进行中的项目",
+      "funding": "正在寻求资金的项目",
+      "film": "已完成的影片",
+      "set": "幕后花絮"
+    },
+    "story": "你的故事",
+    "need": "招募职位",
+    "goal": "目标金额（欧元）",
+    "raised": "已筹金额（欧元）",
+    "purpose": "资金用途",
+    "until": "截止日期",
+    "campaign": "筹款活动链接",
+    "replace": "要用项目资料替换标题、文字和封面吗？",
+    "rights": "我有权将文字、图片和视频提交给编辑部审核。",
+    "next": "编辑部会审核你提交的内容。只有你在此确认最终版本后，编辑部才能发布。",
+    "approval": "我拥有相关权利，并同意按此版本原样发布，包括全部文字、媒体和链接。",
+    "visibility": "请确认你的个人资料已公开，所选内容仍可用。",
+    "error": "操作失败。请检查访问权限后重试。",
+    "highlight": "设为精选",
+    "newVersion": "要创建新版本吗？已发布的版本将下架，并需要重新授权。",
+    "sendPreview": "发送预览",
+    "publish": "要发布这篇故事吗？",
+    "ask": "发送问题",
+    "schedule": "发布时间（本地时间）",
+    "withdraw": "要永久撤回这篇故事并归档吗？",
+    "status": {
+      "question": "待答疑",
+      "edit": "编辑中",
+      "sent": "已发送预览",
+      "pending": "等待授权",
+      "planned": "已排期",
+      "archive": "已归档"
+    }
   }
 }

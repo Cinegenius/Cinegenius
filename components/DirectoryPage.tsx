@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteBackdrop } from "@/components/PageHeader";
 
-type DirectoryArea = "apps" | "crew" | "marketplace" | "news" | "locations" | "companies" | "projects" | "jobs" | "animals";
+type DirectoryArea = "apps" | "crew" | "marketplace" | "news" | "locations" | "companies" | "projects" | "jobs" | "animals" | "spotlight";
 
 /** The public directories share the homepage's photo-free backdrop. */
 export default function DirectoryPage({ area, publicIndex, children }: { area: DirectoryArea; publicIndex?: boolean; children: ReactNode }) {

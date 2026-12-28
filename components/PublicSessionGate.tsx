@@ -8,7 +8,7 @@ import { useNativeCapability } from "@/lib/use-native-capability";
 // Only these exact public pages have been checked for guest rendering.
 // New routes, account flows and the native bridge always get the real provider.
 const guestPages = new Set([
-  "/", "/search", "/creators", "/locations", "/props", "/companies", "/jobs", "/projects", "/news",
+  "/", "/search", "/creators", "/locations", "/props", "/companies", "/jobs", "/projects", "/news", "/spotlight",
   "/about", "/melden", "/newsletter/confirm", "/newsletter/unsubscribe",
   "/datenschutz", "/impressum", "/agb", "/bildrechte", "/ki-transparenz",
 ]);

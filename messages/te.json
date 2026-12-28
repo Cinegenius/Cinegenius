@@ -192,7 +192,8 @@
     "forShoot": "మీ ఉత్పత్తికి",
     "jobsEducation": "ఉద్యోగాలు & విద్య",
     "explore": "అన్వేషించండి",
-    "productions": "ఉత్పత్తులు"
+    "productions": "ఉత్పత్తులు",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "సినిమా మరియు మీడియా ఉత్పత్తికి సమగ్ర మార్కెట్‌ప్లేస్. లొకేషన్లు, క్రూ, ప్రాప్స్, పరికరాలు — ఒకే చోట.",
@@ -2523,7 +2524,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SetupOffers": {
     "accountReady": "మీ ప్రొవైడర్ ఖాతా సెట్ అయింది.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "మీ షూట్ కోసం డిజిటల్ టూల్స్",
     "search": "విభాగాన్ని కనుగొనండి",
     "clearSearch": "శోధనను క్లియర్ చేయండి",
-    "noResults": "సరిపోయే విభాగం కనుగొనబడలేదు."
+    "noResults": "సరిపోయే విభాగం కనుగొనబడలేదు.",
+    "focusDescription": "మొదటి ఆలోచన నుంచి తొలి ప్రదర్శన వరకు."
   },
   "ProfileLocations": {
     "title": "స్థానాలు",
@@ -17247,18 +17252,12 @@
     "empty": "పట్టుబడే ఉద్యోగం కనుగొనబడలేదు. మరొక పదం లేదా విభాగాన్ని ప్రయత్నించండి.",
     "results": "{count} ఉద్యోగాలు"
   },
-  "JournalInvitation": {
-    "title": "ఒక కథ. మన పత్రిక.",
-    "intro": "ప్రతి సినిమా వెనుక కెమెరాకు అవతల పనిచేసే మనుషులు ఉంటారు. వారి కథలు చెప్పాలని మేము కోరుకుంటున్నాం.",
-    "invite": "మిమ్మల్ని, మీ పనిని CineGenius Journalలో పరిచయం చేయాలనుకుంటున్నారా?",
-    "yes": "అవును, నాకు ఆసక్తి ఉంది",
-    "later": "తర్వాత చూద్దాం",
-    "note": "సమాధానాలు ఇవ్వడం మీ ఇష్టం. మీ సందేశం CineGenius బృందానికి ప్రైవేట్‌గా వెళ్తుంది. మీ ఆమోదంతోనే ప్రచురిస్తాం.",
-    "work": "మీ పని ప్రత్యేకత ఏమిటి?",
-    "project": "మీరు ఏ ప్రాజెక్టును పరిచయం చేయాలనుకుంటున్నారు?",
-    "image": "మీ కథను ఏ చిత్రం బాగా చెబుతుంది?",
-    "interest": "నన్ను, నా పనిని CineGenius Journalలో పరిచయం చేయాలని కోరుకుంటున్నాను.",
-    "sent": "ధన్యవాదాలు! CineGenius బృందానికి మీ సందేశం అందింది. జవాబులు మీ ఇన్‌బాక్స్‌లో కనిపిస్తాయి."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "మీ కథ. మీ వేదిక.",
+    "intro": "మిమ్మల్ని, మీ సంస్థను లేదా మీ సినిమాను పరిచయం చేయండి. తెరవెనుక దృశ్యాలను చూపండి లేదా మీ సినిమా ఆలోచనకు లేదా ప్రాజెక్ట్‌కు బృందం, నిధులు వెతకండి.",
+    "submit": "ఇప్పుడే పరిచయం చేయండి",
+    "later": "తర్వాత చూద్దాం"
   },
   "HomeNews": {
     "filmWorld": "సినీ ప్రపంచం నుంచి",
@@ -17484,5 +17483,93 @@
     "reminder": "అన్నీ ఇంకా తాజా ఉన్నాయా?",
     "reminderHint": "మీ ప్రజా వివరాలు మరియు జాబితాలను సమీక్షించండి.",
     "reminderAccessible": "వార్షిక సమీక్ష సమయం వచ్చింది"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "మొదటి ఆలోచన నుంచి తొలి ప్రదర్శన వరకు.",
+    "discover": "అన్వేషించండి",
+    "mine": "నా సమర్పణలు",
+    "submit": "ఇప్పుడే పరిచయం చేయండి",
+    "kind": {
+      "self": "పరిచయం",
+      "company": "కంపెనీ",
+      "idea": "సినిమా ఆలోచన",
+      "script": "స్క్రీన్‌ప్లే",
+      "project": "ప్రాజెక్ట్",
+      "funding": "నిధుల సమకూర్చడం",
+      "film": "చిత్రం",
+      "set": "తెర వెనుక"
+    },
+    "phase": {
+      "idea": "సినిమా ఆలోచన",
+      "script": "స్క్రీన్‌ప్లే",
+      "entwicklung": "అభివృద్ధిలో ఉంది",
+      "finanzierung": "నిధుల సమకూర్చడం",
+      "vorbereitung": "తయారీ",
+      "dreh": "చిత్రీకరణ",
+      "postproduktion": "పోస్ట్-ప్రొడక్షన్",
+      "fertiggestellt": "పూర్తయింది",
+      "veroeffentlicht": "విడుదల"
+    },
+    "pay": {
+      "paid": "వేతనంతో",
+      "voluntary": "వేతనం లేకుండా",
+      "partner": "భాగస్వామ్యం"
+    },
+    "campaign": "ప్రచారాన్ని చూడండి",
+    "funding": "నిధుల సమకూర్చడం",
+    "author": "రచయిత",
+    "paypal": "PayPal ద్వారా మద్దతివ్వండి",
+    "paypalNote": "బాహ్య లింక్. CineGenius చెల్లింపులు నిర్వహించదు.",
+    "scriptHint": "తాత్కాలిక శీర్షిక మరియు చిన్న సారాంశం చాలు. ప్రచురించాలనుకున్నవి మాత్రమే రాయండి. పూర్తి స్క్రిప్ట్‌ను వ్యక్తిగతంగా పంచుకోండి.",
+    "people": "వ్యక్తులు",
+    "cinema": "CineGenius సినిమా",
+    "estimate": "బృందం ఇచ్చిన వివరాలు",
+    "uploadError": "అప్‌లోడ్ విఫలమైంది. ఫార్మాట్, పరిమాణం మరియు వ్యవధి తనిఖీ చేయండి.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "సంపాదక బృందం",
+    "intro": "ప్రతి సినిమా ఒక ఆలోచనతో మొదలవుతుంది. మీ పని, మీ బృందం, మీ లక్ష్యం గురించి చెప్పండి.",
+    "question": "దేన్ని పరిచయం చేయాలనుకుంటున్నారు?",
+    "choice": {
+      "self": "నన్ను, నా పనిని",
+      "company": "నా సంస్థను",
+      "idea": "ఒక సినిమా ఆలోచనను",
+      "project": "కొనసాగుతున్న ప్రాజెక్టును",
+      "funding": "నిధుల కోసం చూస్తున్న ప్రాజెక్టును",
+      "film": "పూర్తయిన సినిమాను",
+      "set": "తెరవెనుక విశేషాలను"
+    },
+    "story": "మీ కథ",
+    "need": "కావాల్సిన నిపుణులు",
+    "goal": "లక్ష్యం (యూరోలలో)",
+    "raised": "సేకరించిన మొత్తం (యూరోలలో)",
+    "purpose": "నిధులు దేనికి కావాలి?",
+    "until": "చివరి తేదీ",
+    "campaign": "ప్రచార లింక్",
+    "replace": "శీర్షిక, పాఠ్యం, ముఖచిత్రం స్థానంలో ప్రాజెక్టు వివరాలు ఉంచాలా?",
+    "rights": "పాఠ్యం, చిత్రాలు, వీడియోలను సమీక్ష కోసం సంపాదక బృందానికి పంపే అనుమతి నాకు ఉంది.",
+    "next": "సంపాదక బృందం మీ కథను పరిశీలిస్తుంది. తుది రూపాన్ని మీరు ఇక్కడ ఆమోదించిన తర్వాతే ప్రచురించవచ్చు.",
+    "approval": "నాకు అవసరమైన హక్కులు ఉన్నాయి. పాఠ్యం, మీడియా, లింకులతో సహా సరిగ్గా ఈ రూపంలోనే ప్రచురించడానికి అంగీకరిస్తున్నాను.",
+    "visibility": "మీ ప్రొఫైల్ అందరికీ కనిపిస్తోందని, ఎంచుకున్న సమాచారం ఇంకా అందుబాటులో ఉందని నిర్ధారించుకోండి.",
+    "error": "పూర్తి కాలేదు. మీ అనుమతులను పరిశీలించి మళ్లీ ప్రయత్నించండి.",
+    "highlight": "ప్రత్యేకంగా చూపు",
+    "newVersion": "కొత్త రూపాన్ని సృష్టించాలా? ఇప్పటికే ప్రచురించినది తీసివేస్తాం. మళ్లీ ఆమోదం అవసరం.",
+    "sendPreview": "ముందస్తు వీక్షణ పంపు",
+    "publish": "ఈ కథను ప్రచురించాలా?",
+    "ask": "ప్రశ్న పంపు",
+    "schedule": "ప్రచురణ స్థానిక సమయం",
+    "withdraw": "ఈ కథను శాశ్వతంగా వెనక్కి తీసుకుని భద్రపరచాలా?",
+    "status": {
+      "question": "ప్రశ్న",
+      "edit": "సవరణలో ఉంది",
+      "sent": "ముందస్తు వీక్షణ పంపాం",
+      "pending": "ఆమోదం కోసం వేచి ఉంది",
+      "planned": "సమయం నిర్ణయించాం",
+      "archive": "భద్రపరిచాం"
+    }
   }
 }

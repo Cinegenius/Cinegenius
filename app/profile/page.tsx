@@ -1,5 +1,5 @@
 "use client";
-import JournalInvitation from "@/components/JournalInvitation";
+import FocusInvitation from "@/components/FocusInvitation";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit, type ProfileLink} from '@/lib/profile-links';
 import ProfileLocationsEditor from "@/components/ProfileLocationsEditor";
@@ -1626,7 +1626,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
 
                 {profileExists && !draftLoading && !draftLoadError && !profileLoadError && (
                   <div hidden={editorStep !== 0} data-no-draft>
-                    <JournalInvitation accountId={accountId} collapsed={!justCreated} />
+                    <FocusInvitation key={accountId} collapsed={!justCreated} />
                   </div>
                 )}
 

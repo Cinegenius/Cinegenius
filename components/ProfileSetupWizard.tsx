@@ -1,5 +1,5 @@
 "use client";
-import JournalInvitation from "@/components/JournalInvitation";
+import FocusInvitation from "@/components/FocusInvitation";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit} from '@/lib/profile-links';
 import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
@@ -1082,7 +1082,7 @@ function ProfileSetupContent() {
               className="inline-flex min-h-11 min-w-0 grow items-center justify-center gap-2 rounded bg-gold px-2 py-2 text-sm font-bold text-bg-primary">
               {uiText("FundusProfile.setup")}<ArrowRight size={16} aria-hidden className="hidden shrink-0 rtl:rotate-180 sm:inline"/>
             </Link>
-            <button type="button" className="min-h-11 grow text-sm text-text-secondary hover:underline" onClick={() => setFundusLater(true)}>{uiText("JournalInvitation.later")}</button>
+            <button type="button" className="min-h-11 grow text-sm text-text-secondary hover:underline" onClick={() => setFundusLater(true)}>{uiText("FocusInvitation.later")}</button>
           </div>
         </section>
       )}
@@ -1114,9 +1114,9 @@ function ProfileSetupContent() {
           <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
         </Link>
       )}
-      {startedWithoutProfile && finished.completed.profile && user?.id && (
-        <div data-setup-journal className="border-b border-border pb-3">
-          <JournalInvitation accountId={user.id} collapsed />
+      {user?.id && (isNewRegistration || (startedWithoutProfile && !providerEntry)) && (
+        <div data-setup-focus className="border-b border-border pb-3">
+          <FocusInvitation />
         </div>
       )}
       {finished.completed.profile && <ProjectCreditSuggestions />}

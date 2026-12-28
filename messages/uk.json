@@ -196,7 +196,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SiteContacts": {
     "markusName": "Маркус Мюллер",
@@ -258,7 +261,8 @@
     "forShoot": "Для вашого виробництва",
     "jobsEducation": "Робота й навчання",
     "explore": "Відкривати",
-    "productions": "Кінопроєкти"
+    "productions": "Кінопроєкти",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "Універсальний маркетплейс для кіновиробництва та медіа. Локації, команда, реквізит, обладнання — усе в одному місці.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "Цифрові інструменти для зйомок",
     "search": "Знайти розділ",
     "clearSearch": "Очистити пошук",
-    "noResults": "Відповідного розділу не знайдено."
+    "noResults": "Відповідного розділу не знайдено.",
+    "focusDescription": "Від першої ідеї до прем’єри."
   },
   "ProfileLocations": {
     "title": "Місця роботи",
@@ -17247,18 +17252,12 @@
     "empty": "Відповідної професії не знайдено. Спробуй інший запит або інший цех.",
     "results": "Професії: {count}"
   },
-  "JournalInvitation": {
-    "title": "ОДНА ІСТОРІЯ. НАША ГАЗЕТА.",
-    "intro": "За кожним фільмом стоять люди, які залишаються за кадром. Ми хочемо розповісти їхні історії.",
-    "invite": "Хочеш, щоб ми розповіли про тебе й твою роботу в CineGenius Journal?",
-    "yes": "Так, мені цікаво",
-    "later": "Можливо, пізніше",
-    "note": "Відповідати на запитання необов’язково. Команда CineGenius отримає приватне повідомлення. Ми опублікуємо матеріал лише за твоєю згодою.",
-    "work": "Чим особлива твоя робота?",
-    "project": "Про який проєкт хочеш розповісти?",
-    "image": "Яка світлина найкраще передає твою історію?",
-    "interest": "Хочу, щоб CineGenius Journal розповів про мене й мою роботу.",
-    "sent": "Дякуємо! Команда CineGenius отримала твоє повідомлення. Відповіді надійдуть в особисті повідомлення."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "Твоя історія. Твоя сцена.",
+    "intro": "Розкажи про себе, свою компанію чи фільм. Покажи залаштунки зйомок або знайди команду й фінансування для своєї ідеї чи кінопроєкту.",
+    "submit": "Розповісти зараз",
+    "later": "Можливо, пізніше"
   },
   "HomeNews": {
     "filmWorld": "Зі світу кіно",
@@ -17484,5 +17483,93 @@
     "reminder": "Усе ще актуально?",
     "reminderHint": "Перевірте свої загальнодоступні дані й оголошення.",
     "reminderAccessible": "Час пройти щорічну перевірку"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "Від першої ідеї до прем’єри.",
+    "discover": "Відкривати",
+    "mine": "Мої заявки",
+    "submit": "Розповісти зараз",
+    "kind": {
+      "self": "Портрет",
+      "company": "Компанія",
+      "idea": "Ідея фільму",
+      "script": "Сценарій",
+      "project": "Проєкт",
+      "funding": "Фінансування",
+      "film": "Фільм",
+      "set": "За лаштунками"
+    },
+    "phase": {
+      "idea": "Ідея фільму",
+      "script": "Сценарій",
+      "entwicklung": "У розробці",
+      "finanzierung": "Фінансування",
+      "vorbereitung": "Підготовка",
+      "dreh": "Зйомки",
+      "postproduktion": "Постпродакшн",
+      "fertiggestellt": "Завершено",
+      "veroeffentlicht": "Випуск"
+    },
+    "pay": {
+      "paid": "З оплатою",
+      "voluntary": "Без оплати",
+      "partner": "Партнерство"
+    },
+    "campaign": "До кампанії",
+    "funding": "Фінансування",
+    "author": "Автор",
+    "paypal": "Підтримати через PayPal",
+    "paypalNote": "Зовнішнє посилання. CineGenius не обробляє платежі.",
+    "scriptHint": "Достатньо робочої назви й короткого опису. Пиши лише те, що хочеш опублікувати. Повним сценарієм ділися приватно.",
+    "people": "Люди",
+    "cinema": "CineGenius Кіно",
+    "estimate": "За даними команди",
+    "uploadError": "Не вдалося завантажити файл. Перевір формат, розмір і тривалість.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Редакція",
+    "intro": "Кожен фільм починається з ідеї. Розкажи, над чим працюєш, хто бере участь і чого прагнеш.",
+    "question": "Що хочеш представити?",
+    "choice": {
+      "self": "Себе та свою роботу",
+      "company": "Свою компанію",
+      "idea": "Ідею фільму",
+      "project": "Проєкт у роботі",
+      "funding": "Проєкт у пошуку фінансування",
+      "film": "Готовий фільм",
+      "set": "Лаштунки зйомок"
+    },
+    "story": "Твоя історія",
+    "need": "Потрібна спеціальність",
+    "goal": "Мета в євро",
+    "raised": "Зібрано в євро",
+    "purpose": "На що потрібні кошти?",
+    "until": "Термін",
+    "campaign": "Посилання на кампанію",
+    "replace": "Замінити заголовок, тексти й обкладинку даними проєкту?",
+    "rights": "Я маю право передати тексти, зображення й відео редакції на перевірку.",
+    "next": "Редакція розгляне заявку. Публікація можлива лише після твого схвалення остаточної версії на цій сторінці.",
+    "approval": "Я маю права й дозволяю опублікувати саме цю версію з усіма текстами, медіафайлами та посиланнями.",
+    "visibility": "Перевір, чи твій профіль відкритий і чи доступні вибрані матеріали.",
+    "error": "Не вдалося виконати дію. Перевір доступ і спробуй знову.",
+    "highlight": "Виділити матеріал",
+    "newVersion": "Створити нову версію? Наявну публікацію буде знято, потрібна нова згода.",
+    "sendPreview": "Надіслати на перегляд",
+    "publish": "Опублікувати цю історію?",
+    "ask": "Надіслати запитання",
+    "schedule": "Публікація за місцевим часом",
+    "withdraw": "Остаточно відкликати й архівувати цю історію?",
+    "status": {
+      "question": "Запитання",
+      "edit": "У редакції",
+      "sent": "Надіслано на перегляд",
+      "pending": "Очікує на згоду",
+      "planned": "Заплановано",
+      "archive": "В архіві"
+    }
   }
 }

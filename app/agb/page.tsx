@@ -195,6 +195,7 @@ export default async function AgbPage() {
             </div>
           </section>
           <section lang="de"><h2 className="mb-3 text-base font-semibold text-text-primary">{uiText("LegalAuditOriginal.appsTitle")}</h2><p className="text-sm leading-relaxed">{uiText("LegalAuditOriginal.appsTerms")}</p></section>
+          <section lang="de" id="spotlight"><h2 className="mb-3 text-base font-semibold text-text-primary">{uiText("LegalAuditOriginal.spotlightTitle")}</h2><p className="text-sm leading-relaxed">{uiText("LegalAuditOriginal.spotlightTerms")}</p></section>
 
         </div>
 

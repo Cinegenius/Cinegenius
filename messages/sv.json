@@ -192,7 +192,8 @@
     "forShoot": "För din produktion",
     "jobsEducation": "Jobb & utbildning",
     "explore": "Upptäck",
-    "productions": "Produktioner"
+    "productions": "Produktioner",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "Den kompletta marknadsplatsen för film- och medieproduktion. Inspelningsplatser, filmteam, rekvisita och utrustning – allt på ett ställe.",
@@ -2523,7 +2524,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SetupOffers": {
     "accountReady": "Ditt leverantörskonto är färdigt.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "Digitala verktyg för inspelningen",
     "search": "Sök efter ett område",
     "clearSearch": "Rensa sökning",
-    "noResults": "Inget matchande område hittades."
+    "noResults": "Inget matchande område hittades.",
+    "focusDescription": "Från första idén till premiären."
   },
   "ProfileLocations": {
     "title": "Platser",
@@ -17247,18 +17252,12 @@
     "empty": "Ingen passande yrkesroll hittades. Prova ett annat sökord eller en annan avdelning.",
     "results": "Yrkesroller: {count}"
   },
-  "JournalInvitation": {
-    "title": "EN BERÄTTELSE. VÅR TIDNING.",
-    "intro": "Bakom varje film finns människor bakom kameran. Vi vill berätta deras historier.",
-    "invite": "Vill du att vi presenterar dig och ditt arbete i CineGenius Journal?",
-    "yes": "Ja, jag är intresserad",
-    "later": "Kanske senare",
-    "note": "Alla svar är frivilliga. Ditt meddelande skickas privat till CineGenius-teamet. Vi publicerar bara med ditt godkännande.",
-    "work": "Vad gör ditt arbete speciellt?",
-    "project": "Vilket projekt vill du presentera?",
-    "image": "Vilken bild berättar bäst din historia?",
-    "interest": "Jag vill gärna att CineGenius Journal presenterar mig och mitt arbete.",
-    "sent": "Tack! CineGenius-teamet har fått ditt meddelande. Du hittar svaren i din inkorg."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "Din berättelse. Din scen.",
+    "intro": "Presentera dig själv, ditt företag eller din film. Visa vad som händer bakom kulisserna eller sök filmteam och finansiering för din filmidé eller ditt projekt.",
+    "submit": "Presentera nu",
+    "later": "Kanske senare"
   },
   "HomeNews": {
     "filmWorld": "Från filmvärlden",
@@ -17484,5 +17483,93 @@
     "reminder": "Stämmer allt fortfarande?",
     "reminderHint": "Se över dina offentliga uppgifter och annonser.",
     "reminderAccessible": "Dags för årlig genomgång"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "Från första idén till premiären.",
+    "discover": "Upptäck",
+    "mine": "Mina bidrag",
+    "submit": "Presentera nu",
+    "kind": {
+      "self": "Porträtt",
+      "company": "Företag",
+      "idea": "Filmidé",
+      "script": "Manus",
+      "project": "Projekt",
+      "funding": "Finansiering",
+      "film": "Film",
+      "set": "Bakom kulisserna"
+    },
+    "phase": {
+      "idea": "Filmidé",
+      "script": "Manus",
+      "entwicklung": "Under utveckling",
+      "finanzierung": "Finansiering",
+      "vorbereitung": "Förberedelse",
+      "dreh": "Under inspelning",
+      "postproduktion": "Efterbearbetning",
+      "fertiggestellt": "Färdigställt",
+      "veroeffentlicht": "Premiär"
+    },
+    "pay": {
+      "paid": "Betalt",
+      "voluntary": "Obetalt",
+      "partner": "Partnerskap"
+    },
+    "campaign": "Visa kampanjen",
+    "funding": "Finansiering",
+    "author": "Av",
+    "paypal": "Stöd via PayPal",
+    "paypalNote": "Extern länk. CineGenius hanterar inga betalningar.",
+    "scriptHint": "En arbetstitel och en kort sammanfattning räcker. Skriv bara det du vill publicera. Dela hela manuset privat.",
+    "people": "Personer",
+    "cinema": "CineGenius Bio",
+    "estimate": "Uppgifter från teamet",
+    "uploadError": "Uppladdningen misslyckades. Kontrollera format, storlek och längd.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Redaktion",
+    "intro": "Varje film börjar med en idé. Berätta vad du arbetar med, vilka som är med och vad du vill uppnå.",
+    "question": "Vad vill du presentera?",
+    "choice": {
+      "self": "Mig och mitt arbete",
+      "company": "Mitt företag",
+      "idea": "En filmidé",
+      "project": "Ett pågående projekt",
+      "funding": "Ett projekt som söker finansiering",
+      "film": "En färdig film",
+      "set": "Bakom kulisserna"
+    },
+    "story": "Din berättelse",
+    "need": "Sökt roll",
+    "goal": "Mål i euro",
+    "raised": "Insamlat i euro",
+    "purpose": "Vad ska pengarna användas till?",
+    "until": "Slutdatum",
+    "campaign": "Kampanjlänk",
+    "replace": "Ersätta titel, texter och omslagsbild med projektuppgifterna?",
+    "rights": "Jag har rätt att skicka texterna, bilderna och videorna till redaktionen för granskning.",
+    "next": "Redaktionen granskar ditt bidrag. Det kan publiceras först när du har godkänt den slutliga versionen här.",
+    "approval": "Jag har rättigheterna och godkänner att just den här versionen publiceras med alla texter, medier och länkar.",
+    "visibility": "Kontrollera att din profil är offentlig och att valt innehåll fortfarande är tillgängligt.",
+    "error": "Det gick inte. Kontrollera din åtkomst och försök igen.",
+    "highlight": "Lyft fram",
+    "newVersion": "Skapa en ny version? Den publicerade versionen tas bort och ett nytt godkännande krävs.",
+    "sendPreview": "Skicka förhandsvisning",
+    "publish": "Publicera den här berättelsen?",
+    "ask": "Skicka fråga",
+    "schedule": "Publicering i lokal tid",
+    "withdraw": "Dra tillbaka och arkivera berättelsen permanent?",
+    "status": {
+      "question": "Fråga",
+      "edit": "Redigeras",
+      "sent": "Förhandsvisning skickad",
+      "pending": "Väntar på godkännande",
+      "planned": "Schemalagd",
+      "archive": "Arkiverad"
+    }
   }
 }

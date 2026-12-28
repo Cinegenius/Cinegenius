@@ -174,7 +174,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "AdminRegistrationDaily": {
     "title": "Usajili kwa barua pepe",
@@ -258,7 +261,8 @@
     "forShoot": "Kwa uzalishaji wako",
     "jobsEducation": "Kazi & elimu",
     "explore": "Gundua",
-    "productions": "Uzalishaji"
+    "productions": "Uzalishaji",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "Soko la kila kitu kwa uzalishaji wa filamu na vyombo vya habari. Maeneo, wafanyakazi, vifaa, vifaa — yote mahali pamoja.",
@@ -16454,7 +16458,8 @@
     "appsDescription": "Zana za kidijitali kwa upigaji picha wako",
     "search": "Tafuta sehemu",
     "clearSearch": "Futa utafutaji",
-    "noResults": "Hakuna sehemu inayolingana iliyo patikana."
+    "noResults": "Hakuna sehemu inayolingana iliyo patikana.",
+    "focusDescription": "Kutoka wazo la kwanza hadi onyesho la kwanza."
   },
   "WebsiteSync": {
     "title": "Unganisha tovuti",
@@ -17241,18 +17246,12 @@
     "action": "Tuma maoni",
     "question": "Tunawezaje kuboresha tovuti?"
   },
-  "JournalInvitation": {
-    "title": "HADITHI MOJA. GAZETI LETU.",
-    "intro": "Kila filamu ina watu wanaofanya kazi nyuma ya kamera. Tunataka kusimulia hadithi zao.",
-    "invite": "Ungependa tukutambulishe wewe na kazi yako katika CineGenius Journal?",
-    "yes": "Ndiyo, ningependa",
-    "later": "Labda baadaye",
-    "note": "Majibu yote ni ya hiari. Ujumbe wako utatumwa kwa faragha kwa timu ya CineGenius. Tutachapisha tu kwa idhini yako.",
-    "work": "Ni nini kinachofanya kazi yako iwe ya kipekee?",
-    "project": "Ungependa kutambulisha mradi gani?",
-    "image": "Ni picha gani inayosimulia hadithi yako vizuri zaidi?",
-    "interest": "Ningependa CineGenius Journal initambulishe mimi na kazi yangu.",
-    "sent": "Asante! Timu ya CineGenius imepokea ujumbe wako. Utapata majibu kwenye kikasha chako."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "Hadithi yako. Jukwaa lako.",
+    "intro": "Jitambulishe au utambulishe kampuni yako au filamu yako. Onyesha kinachotokea nyuma ya pazia au tafuta timu na ufadhili kwa wazo lako la filamu au mradi wako.",
+    "submit": "Wasilisha sasa",
+    "later": "Labda baadaye"
   },
   "HomeNews": {
     "filmWorld": "Kutoka ulimwengu wa filamu",
@@ -17478,5 +17477,93 @@
     "reminder": "Kila kitu bado ni sahihi?",
     "reminderHint": "Kagua taarifa na matangazo yako ya umma.",
     "reminderAccessible": "Ni wakati wa ukaguzi wa kila mwaka"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "Kutoka wazo la kwanza hadi onyesho la kwanza.",
+    "discover": "Gundua",
+    "mine": "Mawasilisho yangu",
+    "submit": "Wasilisha sasa",
+    "kind": {
+      "self": "Wasifu",
+      "company": "Kampuni",
+      "idea": "Wazo la filamu",
+      "script": "Mwandishi wa skripti",
+      "project": "Mradi",
+      "funding": "Ufadhili",
+      "film": "Filamu",
+      "set": "Nyuma ya pazia"
+    },
+    "phase": {
+      "idea": "Wazo la filamu",
+      "script": "Mwandishi wa skripti",
+      "entwicklung": "Katika maendeleo",
+      "finanzierung": "Ufadhili",
+      "vorbereitung": "Maandalizi",
+      "dreh": "Kurekodi",
+      "postproduktion": "Baada ya uzalishaji",
+      "fertiggestellt": "Imekamilika",
+      "veroeffentlicht": "Kutolewa"
+    },
+    "pay": {
+      "paid": "Inalipwa",
+      "voluntary": "Haina malipo",
+      "partner": "Ushirikiano"
+    },
+    "campaign": "Tazama kampeni",
+    "funding": "Ufadhili",
+    "author": "Na",
+    "paypal": "Saidia kupitia PayPal",
+    "paypalNote": "Kiungo cha nje. CineGenius haishughulikii malipo.",
+    "scriptHint": "Kichwa cha muda na muhtasari mfupi vinatosha. Andika tu unachotaka kuchapisha. Shiriki hati kamili kwa faragha.",
+    "people": "Watu",
+    "cinema": "CineGenius Sinema",
+    "estimate": "Taarifa za timu",
+    "uploadError": "Upakiaji umeshindwa. Angalia umbizo, ukubwa na muda.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Wahariri",
+    "intro": "Kila filamu huanza na wazo. Tuonyeshe unachofanyia kazi, wanaoshiriki na lengo lako.",
+    "question": "Ungependa kuwasilisha nini?",
+    "choice": {
+      "self": "Mimi na kazi yangu",
+      "company": "Kampuni yangu",
+      "idea": "Wazo la filamu",
+      "project": "Mradi unaoendelea",
+      "funding": "Mradi unaotafuta ufadhili",
+      "film": "Filamu iliyokamilika",
+      "set": "Nyuma ya pazia"
+    },
+    "story": "Hadithi yako",
+    "need": "Nafasi inayohitajika",
+    "goal": "Lengo kwa euro",
+    "raised": "Kiasi kilichopatikana kwa euro",
+    "purpose": "Fedha zitatumika kwa nini?",
+    "until": "Tarehe ya mwisho",
+    "campaign": "Kiungo cha kampeni",
+    "replace": "Ungependa kubadilisha kichwa, maandishi na picha ya jalada kwa maelezo ya mradi?",
+    "rights": "Nina ruhusa ya kutuma maandishi, picha na video kwa wahariri ili wakague.",
+    "next": "Wahariri watapitia kazi yako. Wanaweza kuichapisha baada tu ya kuidhinisha toleo la mwisho hapa.",
+    "approval": "Nina haki zinazohitajika na ninaidhinisha uchapishaji wa toleo hili hasa, pamoja na maandishi, picha, video na viungo vyote.",
+    "visibility": "Hakikisha wasifu wako ni wa umma na maudhui uliyochagua bado yanapatikana.",
+    "error": "Imeshindikana. Hakikisha una ruhusa na ujaribu tena.",
+    "highlight": "Angazia hadithi",
+    "newVersion": "Uunde toleo jipya? Toleo lililochapishwa litaondolewa na idhini mpya itahitajika.",
+    "sendPreview": "Tuma onyesho la awali",
+    "publish": "Uchapishe hadithi hii?",
+    "ask": "Tuma swali",
+    "schedule": "Muda wa kuchapisha wa eneo lako",
+    "withdraw": "Uondoe na kuweka hadithi hii kwenye kumbukumbu kabisa?",
+    "status": {
+      "question": "Swali",
+      "edit": "Inahaririwa",
+      "sent": "Onyesho la awali limetumwa",
+      "pending": "Inasubiri idhini",
+      "planned": "Imepangiwa muda",
+      "archive": "Kwenye kumbukumbu"
+    }
   }
 }

@@ -1,3 +1,4 @@
+import FocusHome from "@/components/focus/FocusHome";
 import FreshFrames, { FreshFramesLoading } from "@/components/FreshFrames";
 import { homeShowreels } from "@/lib/home-showreels";
 import HomeCommunityNote from "@/components/HomeCommunityNote";
@@ -300,6 +301,7 @@ export default async function HomePage() {
         </div>
       </div>
       <Suspense fallback={<FreshFramesLoading />}><HomeFeature photos={photos} viewerId={userId} offline={offline} /></Suspense>
+      {!offline && <Suspense fallback={null}><FocusHome /></Suspense>}
     </>}
     discovery={<HomeDiscovery />}
     note={<HomeCommunityNote />}

@@ -196,7 +196,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SiteContacts": {
     "markusName": "マルクス・ミュラー",
@@ -258,7 +261,8 @@
     "forShoot": "制作のために",
     "jobsEducation": "仕事と学び",
     "explore": "見つける",
-    "productions": "映像制作"
+    "productions": "映像制作",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "映画・メディア制作のためのオールインワンマーケットプレイス。ロケ地、クルー、小道具、機材がすべてここに。",
@@ -16085,7 +16089,8 @@
     "appsDescription": "撮影に役立つデジタルツール",
     "search": "カテゴリを検索",
     "clearSearch": "検索をクリア",
-    "noResults": "一致するカテゴリが見つかりません。"
+    "noResults": "一致するカテゴリが見つかりません。",
+    "focusDescription": "最初のアイデアから初上映まで。"
   },
   "ProfileLocations": {
     "title": "拠点",
@@ -17247,18 +17252,12 @@
     "empty": "該当する職種が見つかりません。別のキーワードや部門をお試しください。",
     "results": "職種：{count}件"
   },
-  "JournalInvitation": {
-    "title": "ひとつの物語。私たちの新聞。",
-    "intro": "どの映画にも、カメラの後ろで働く人たちがいます。私たちはその人たちの物語を伝えたいと考えています。",
-    "invite": "CineGenius Journal で、あなたとあなたの仕事を紹介してもよろしいですか？",
-    "yes": "はい、興味があります",
-    "later": "また今度",
-    "note": "回答はすべて任意です。メッセージは非公開で CineGenius チームに届きます。掲載前に必ずあなたの承認を得ます。",
-    "work": "あなたの仕事ならではの魅力は何ですか？",
-    "project": "どのプロジェクトを紹介したいですか？",
-    "image": "あなたの物語を一番よく伝えるのはどんな写真ですか？",
-    "interest": "CineGenius Journal で私と私の仕事を紹介してほしいです。",
-    "sent": "ありがとうございます。CineGenius チームがメッセージを受け取りました。返信は受信トレイで確認できます。"
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "あなたの物語。あなたの舞台。",
+    "intro": "ご自身や会社、映画を紹介できます。撮影の舞台裏を見せたり、映画のアイデアや企画に必要なスタッフや資金を募ったりしましょう。",
+    "submit": "今すぐ紹介する",
+    "later": "また今度"
   },
   "HomeNews": {
     "filmWorld": "映画の世界から",
@@ -17484,5 +17483,93 @@
     "reminder": "掲載内容は最新ですか？",
     "reminderHint": "公開中の情報や掲載内容をご確認ください。",
     "reminderAccessible": "年に一度の確認の時期です"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "最初のアイデアから初上映まで。",
+    "discover": "発見する",
+    "mine": "自分の投稿",
+    "submit": "今すぐ紹介する",
+    "kind": {
+      "self": "人物紹介",
+      "company": "会社",
+      "idea": "映画のアイデア",
+      "script": "脚本",
+      "project": "プロジェクト",
+      "funding": "資金調達",
+      "film": "映画",
+      "set": "舞台裏"
+    },
+    "phase": {
+      "idea": "映画のアイデア",
+      "script": "脚本",
+      "entwicklung": "企画中",
+      "finanzierung": "資金調達",
+      "vorbereitung": "準備",
+      "dreh": "撮影中",
+      "postproduktion": "ポストプロダクション",
+      "fertiggestellt": "完成",
+      "veroeffentlicht": "公開"
+    },
+    "pay": {
+      "paid": "有償",
+      "voluntary": "無償",
+      "partner": "パートナーシップ"
+    },
+    "campaign": "キャンペーンを見る",
+    "funding": "資金調達",
+    "author": "投稿者",
+    "paypal": "PayPal で支援",
+    "paypalNote": "外部リンクです。CineGenius では決済を行いません。",
+    "scriptHint": "仮タイトルと短い概要だけで十分です。公開したい内容だけを記入し、脚本全文は個別に共有してください。",
+    "people": "人物",
+    "cinema": "CineGenius シネマ",
+    "estimate": "チームの申告値",
+    "uploadError": "アップロードできませんでした。形式、サイズ、長さを確認してください。",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "編集部",
+    "intro": "どの映画も一つのアイデアから始まります。取り組んでいることや仲間、目指していることを教えてください。",
+    "question": "何を紹介しますか？",
+    "choice": {
+      "self": "自分と自分の仕事",
+      "company": "自分の会社",
+      "idea": "映画のアイデア",
+      "project": "進行中の企画",
+      "funding": "資金を募集中の企画",
+      "film": "完成した映画",
+      "set": "舞台裏"
+    },
+    "story": "あなたの物語",
+    "need": "募集する職種",
+    "goal": "目標額（ユーロ）",
+    "raised": "調達額（ユーロ）",
+    "purpose": "資金の使い道",
+    "until": "締め切り",
+    "campaign": "キャンペーンのリンク",
+    "replace": "タイトル、本文、カバー画像を企画の情報に置き換えますか？",
+    "rights": "文章、画像、動画を編集部の審査に提出する許可を得ています。",
+    "next": "編集部が投稿を確認します。ここで最終版を承認してから初めて公開できます。",
+    "approval": "必要な権利を持ち、すべての文章、メディア、リンクを含むこの版の公開を承認します。",
+    "visibility": "プロフィールが公開されていて、選択した内容が引き続き利用できることをご確認ください。",
+    "error": "操作に失敗しました。アクセス権を確認してやり直してください。",
+    "highlight": "注目記事にする",
+    "newVersion": "新版を作成しますか？ 公開中の版は取り下げられ、再度承認が必要です。",
+    "sendPreview": "プレビューを送信",
+    "publish": "この記事を公開しますか？",
+    "ask": "質問を送信",
+    "schedule": "公開日時（現地時間）",
+    "withdraw": "この記事を完全に取り下げてアーカイブしますか？",
+    "status": {
+      "question": "質問あり",
+      "edit": "編集中",
+      "sent": "プレビュー送信済み",
+      "pending": "承認待ち",
+      "planned": "公開予約済み",
+      "archive": "アーカイブ済み"
+    }
   }
 }

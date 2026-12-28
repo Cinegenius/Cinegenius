@@ -192,7 +192,8 @@
     "forShoot": "Voor je productie",
     "jobsEducation": "Werk & opleiding",
     "explore": "Ontdekken",
-    "productions": "Producties"
+    "productions": "Producties",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "De alles-in-éénmarktplaats voor film- en mediaproductie. Locaties, crew, rekwisieten, apparatuur — alles op één plek.",
@@ -2523,7 +2524,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SetupOffers": {
     "accountReady": "Je aanbiedersaccount is ingesteld.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "Digitale hulpmiddelen voor opnames",
     "search": "Onderdeel zoeken",
     "clearSearch": "Zoekopdracht wissen",
-    "noResults": "Geen passend onderdeel gevonden."
+    "noResults": "Geen passend onderdeel gevonden.",
+    "focusDescription": "Van het eerste idee tot de première."
   },
   "ProfileLocations": {
     "title": "Locaties",
@@ -17247,18 +17252,12 @@
     "empty": "Geen passende functie gevonden. Probeer een andere term of een ander vakgebied.",
     "results": "Functies: {count}"
   },
-  "JournalInvitation": {
-    "title": "ÉÉN VERHAAL. ONZE KRANT.",
-    "intro": "Achter elke film staan mensen achter de camera. Wij willen hun verhalen vertellen.",
-    "invite": "Wil je dat we jou en je werk voorstellen in het CineGenius Journal?",
-    "yes": "Ja, ik heb interesse",
-    "later": "Misschien later",
-    "note": "Je kiest zelf welke vragen je beantwoordt. Je bericht gaat privé naar het CineGenius-team. We publiceren alleen met jouw toestemming.",
-    "work": "Wat maakt je werk bijzonder?",
-    "project": "Welk project wil je laten zien?",
-    "image": "Welk beeld vertelt jouw verhaal het best?",
-    "interest": "Ik wil graag dat het CineGenius Journal mij en mijn werk voorstelt.",
-    "sent": "Bedankt! Het CineGenius-team heeft je bericht ontvangen. Je vindt de antwoorden in je inbox."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "Jouw verhaal. Jouw podium.",
+    "intro": "Stel jezelf, je bedrijf of je film voor. Laat zien wat er achter de schermen gebeurt of zoek crew en financiering voor je filmidee of project.",
+    "submit": "Nu voorstellen",
+    "later": "Misschien later"
   },
   "HomeNews": {
     "filmWorld": "Uit de filmwereld",
@@ -17484,5 +17483,93 @@
     "reminder": "Klopt alles nog?",
     "reminderHint": "Controleer je openbare gegevens en advertenties.",
     "reminderAccessible": "Tijd voor de jaarlijkse controle"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "Van het eerste idee tot de première.",
+    "discover": "Ontdekken",
+    "mine": "Mijn inzendingen",
+    "submit": "Nu voorstellen",
+    "kind": {
+      "self": "Portret",
+      "company": "Bedrijf",
+      "idea": "Filmidee",
+      "script": "Scenario",
+      "project": "Project",
+      "funding": "Financiering",
+      "film": "Film",
+      "set": "Achter de schermen"
+    },
+    "phase": {
+      "idea": "Filmidee",
+      "script": "Scenario",
+      "entwicklung": "In ontwikkeling",
+      "finanzierung": "Financiering",
+      "vorbereitung": "Voorbereiding",
+      "dreh": "In opname",
+      "postproduktion": "Postproductie",
+      "fertiggestellt": "Afgerond",
+      "veroeffentlicht": "Release"
+    },
+    "pay": {
+      "paid": "Betaald",
+      "voluntary": "Onbetaald",
+      "partner": "Partnerschap"
+    },
+    "campaign": "Naar de campagne",
+    "funding": "Financiering",
+    "author": "Door",
+    "paypal": "Steunen via PayPal",
+    "paypalNote": "Externe link. CineGenius verwerkt geen betalingen.",
+    "scriptHint": "Een werktitel en korte samenvatting volstaan. Deel hier alleen wat je wilt publiceren. Stuur het hele scenario privé.",
+    "people": "Mensen",
+    "cinema": "CineGenius Bioscoop",
+    "estimate": "Opgave van het team",
+    "uploadError": "Upload mislukt. Controleer indeling, grootte en duur.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Redactie",
+    "intro": "Elke film begint met een idee. Laat zien waaraan je werkt, wie meedoet en wat je wilt bereiken.",
+    "question": "Wat wil je voorstellen?",
+    "choice": {
+      "self": "Mijn werk en ik",
+      "company": "Mijn bedrijf",
+      "idea": "Een filmidee",
+      "project": "Een lopend project",
+      "funding": "Een project dat financiering zoekt",
+      "film": "Een voltooide film",
+      "set": "Een kijkje achter de schermen"
+    },
+    "story": "Je verhaal",
+    "need": "Gezochte functie",
+    "goal": "Doel in euro’s",
+    "raised": "Opgehaald in euro’s",
+    "purpose": "Waarvoor heb je het geld nodig?",
+    "until": "Einddatum",
+    "campaign": "Campagnelink",
+    "replace": "Titel, teksten en omslag vervangen door de projectgegevens?",
+    "rights": "Ik mag de teksten, foto’s en video’s ter beoordeling aan de redactie sturen.",
+    "next": "De redactie bekijkt je inzending. Publicatie kan pas nadat je hier de definitieve versie hebt goedgekeurd.",
+    "approval": "Ik heb de rechten en geef toestemming voor publicatie van precies deze versie met alle teksten, media en links.",
+    "visibility": "Controleer of je profiel openbaar is en de gekozen inhoud nog beschikbaar is.",
+    "error": "Dit is niet gelukt. Controleer je toegang en probeer opnieuw.",
+    "highlight": "Uitlichten",
+    "newVersion": "Een nieuwe versie maken? De gepubliceerde versie wordt verwijderd en er is opnieuw toestemming nodig.",
+    "sendPreview": "Voorbeeld sturen",
+    "publish": "Dit verhaal publiceren?",
+    "ask": "Vraag sturen",
+    "schedule": "Publicatie in lokale tijd",
+    "withdraw": "Dit verhaal definitief intrekken en archiveren?",
+    "status": {
+      "question": "Vraag",
+      "edit": "In bewerking",
+      "sent": "Voorbeeld verstuurd",
+      "pending": "Wacht op toestemming",
+      "planned": "Gepland",
+      "archive": "Gearchiveerd"
+    }
   }
 }

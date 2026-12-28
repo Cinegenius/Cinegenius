@@ -192,7 +192,8 @@
     "forShoot": "Pro vaši produkci",
     "jobsEducation": "Práce a vzdělávání",
     "explore": "Objevovat",
-    "productions": "Produkce"
+    "productions": "Produkce",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "Komplexní tržiště pro filmovou a mediální produkci. Lokace, štáb, rekvizity, vybavení — vše na jednom místě.",
@@ -2523,7 +2524,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SetupOffers": {
     "accountReady": "Tvůj účet poskytovatele je nastavený.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "Digitální nástroje pro natáčení",
     "search": "Hledat sekci",
     "clearSearch": "Vymazat hledání",
-    "noResults": "Žádná odpovídající sekce."
+    "noResults": "Žádná odpovídající sekce.",
+    "focusDescription": "Od prvního nápadu k premiéře."
   },
   "ProfileLocations": {
     "title": "Lokality",
@@ -17247,18 +17252,12 @@
     "empty": "Nenalezena žádná odpovídající profese. Zkus jiný výraz nebo jiné oddělení.",
     "results": "Počet profesí: {count}"
   },
-  "JournalInvitation": {
-    "title": "JEDEN PŘÍBĚH. NAŠE NOVINY.",
-    "intro": "Za každým filmem stojí lidé za kamerou. Chceme vyprávět jejich příběhy.",
-    "invite": "Chceš, abychom tebe a tvou práci představili v CineGenius Journal?",
-    "yes": "Ano, mám zájem",
-    "later": "Možná později",
-    "note": "Všechny odpovědi jsou dobrovolné. Zpráva přijde soukromě týmu CineGenius. Publikovat budeme jen s tvým souhlasem.",
-    "work": "Čím je tvá práce výjimečná?",
-    "project": "Který projekt chceš představit?",
-    "image": "Který snímek nejlépe vypráví tvůj příběh?",
-    "interest": "Mám zájem o představení své práce a svého příběhu v CineGenius Journal.",
-    "sent": "Děkujeme! Tým CineGenius obdržel tvou zprávu. Odpovědi najdeš ve svých zprávách."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "Tvůj příběh. Tvoje scéna.",
+    "intro": "Představ sebe, svou firmu nebo film. Ukaž zákulisí natáčení nebo hledej štáb a financování pro svůj filmový nápad či projekt.",
+    "submit": "Představit nyní",
+    "later": "Možná později"
   },
   "HomeNews": {
     "filmWorld": "Ze světa filmu",
@@ -17484,5 +17483,93 @@
     "reminder": "Je vše stále aktuální?",
     "reminderHint": "Zkontroluj své veřejné údaje a nabídky.",
     "reminderAccessible": "Je čas na roční kontrolu"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "Od prvního nápadu k premiéře.",
+    "discover": "Objevovat",
+    "mine": "Moje příspěvky",
+    "submit": "Představit nyní",
+    "kind": {
+      "self": "Portrét",
+      "company": "Firma",
+      "idea": "Námět na film",
+      "script": "Scénář",
+      "project": "Projekt",
+      "funding": "Financování",
+      "film": "Film",
+      "set": "Ze zákulisí"
+    },
+    "phase": {
+      "idea": "Námět na film",
+      "script": "Scénář",
+      "entwicklung": "Ve vývoji",
+      "finanzierung": "Financování",
+      "vorbereitung": "Příprava",
+      "dreh": "V natáčení",
+      "postproduktion": "Postprodukce",
+      "fertiggestellt": "Dokončeno",
+      "veroeffentlicht": "Uvedení"
+    },
+    "pay": {
+      "paid": "Placená práce",
+      "voluntary": "Neplacená práce",
+      "partner": "Partnerství"
+    },
+    "campaign": "Zobrazit kampaň",
+    "funding": "Financování",
+    "author": "Autor",
+    "paypal": "Podpořit přes PayPal",
+    "paypalNote": "Externí odkaz. CineGenius nezpracovává platby.",
+    "scriptHint": "Stačí pracovní název a krátký popis. Uveď jen to, co chceš zveřejnit. Celý scénář sdílej soukromě.",
+    "people": "Lidé",
+    "cinema": "CineGenius Kino",
+    "estimate": "Údaje od týmu",
+    "uploadError": "Nahrávání se nezdařilo. Zkontroluj formát, velikost a délku.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Redakce",
+    "intro": "Každý film začíná nápadem. Ukaž nám, na čem pracuješ, kdo za tím stojí a čeho chceš dosáhnout.",
+    "question": "Co chceš představit?",
+    "choice": {
+      "self": "Sebe a svou práci",
+      "company": "Svou firmu",
+      "idea": "Nápad na film",
+      "project": "Rozpracovaný projekt",
+      "funding": "Projekt hledající financování",
+      "film": "Hotový film",
+      "set": "Pohled do zákulisí"
+    },
+    "story": "Tvůj příběh",
+    "need": "Hledaná profese",
+    "goal": "Cíl v eurech",
+    "raised": "Vybráno v eurech",
+    "purpose": "Na co peníze potřebuješ?",
+    "until": "Termín",
+    "campaign": "Odkaz na kampaň",
+    "replace": "Nahradit název, texty a titulní obrázek údaji z projektu?",
+    "rights": "Mám oprávnění předat texty, obrázky a videa redakci k posouzení.",
+    "next": "Redakce příspěvek posoudí. Zveřejnit ho může až po tvém schválení konečné verze na této stránce.",
+    "approval": "Mám příslušná práva a schvaluji zveřejnění přesně této verze včetně všech textů, médií a odkazů.",
+    "visibility": "Zkontroluj, zda je tvůj profil veřejný a vybraný obsah stále dostupný.",
+    "error": "Akce se nezdařila. Zkontroluj přístup a zkus to znovu.",
+    "highlight": "Zvýraznit",
+    "newVersion": "Vytvořit novou verzi? Publikovaná verze se stáhne a bude potřeba nové schválení.",
+    "sendPreview": "Odeslat náhled",
+    "publish": "Zveřejnit tento příběh?",
+    "ask": "Odeslat dotaz",
+    "schedule": "Zveřejnění v místním čase",
+    "withdraw": "Trvale stáhnout a archivovat tento příběh?",
+    "status": {
+      "question": "Dotaz",
+      "edit": "V redakci",
+      "sent": "Náhled odeslán",
+      "pending": "Čeká na schválení",
+      "planned": "Naplánováno",
+      "archive": "Archivováno"
+    }
   }
 }

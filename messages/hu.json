@@ -192,7 +192,8 @@
     "forShoot": "A produkciódhoz",
     "jobsEducation": "Munka és képzés",
     "explore": "Felfedezés",
-    "productions": "Produkciók"
+    "productions": "Produkciók",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "Az all-in-one piactér film- és médiaprodukcióhoz. Helyszínek, stáb, kellékek, felszerelés — minden egy helyen.",
@@ -2523,7 +2524,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SetupOffers": {
     "accountReady": "A szolgáltatói fiókod beállítása kész.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "Digitális eszközök a forgatáshoz",
     "search": "Terület keresése",
     "clearSearch": "Keresés törlése",
-    "noResults": "Nincs megfelelő terület."
+    "noResults": "Nincs megfelelő terület.",
+    "focusDescription": "Az első ötlettől a premierig."
   },
   "ProfileLocations": {
     "title": "Helyszínek",
@@ -17247,18 +17252,12 @@
     "empty": "Nincs megfelelő foglalkozás. Próbálj másik kifejezést vagy részleget.",
     "results": "Foglalkozások: {count}"
   },
-  "JournalInvitation": {
-    "title": "EGY TÖRTÉNET. A MI ÚJSÁGUNK.",
-    "intro": "Minden film mögött ott vannak a kamera túloldalán dolgozó emberek. Az ő történeteiket szeretnénk elmesélni.",
-    "invite": "Szeretnéd, hogy bemutassunk téged és a munkádat a CineGenius Journalban?",
-    "yes": "Igen, érdekel",
-    "later": "Talán később",
-    "note": "A válaszadás önkéntes. Üzenetedet privátban kapja meg a CineGenius csapata. Csak a jóváhagyásoddal publikálunk.",
-    "work": "Mitől különleges a munkád?",
-    "project": "Melyik projektedet mutatnád be?",
-    "image": "Melyik kép meséli el legjobban a történetedet?",
-    "interest": "Szeretném, ha a CineGenius Journal bemutatna engem és a munkámat.",
-    "sent": "Köszönjük! A CineGenius csapata megkapta az üzenetedet. A válaszokat az üzeneteid között találod."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "A te történeted. A te színpadod.",
+    "intro": "Mutatkozz be, mutasd be a cégedet vagy a filmedet. Engedj bepillantást a kulisszák mögé, vagy keress stábot és finanszírozást a filmötletedhez vagy a projektedhez.",
+    "submit": "Bemutatkozás",
+    "later": "Talán később"
   },
   "HomeNews": {
     "filmWorld": "A film világából",
@@ -17484,5 +17483,93 @@
     "reminder": "Még minden naprakész?",
     "reminderHint": "Nézd át a nyilvános adataidat és hirdetéseidet.",
     "reminderAccessible": "Ideje elvégezni az éves ellenőrzést"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "Az első ötlettől a premierig.",
+    "discover": "Felfedezés",
+    "mine": "Beküldött anyagaim",
+    "submit": "Bemutatkozás",
+    "kind": {
+      "self": "Portré",
+      "company": "Cég",
+      "idea": "Filmötlet",
+      "script": "Forgatókönyv",
+      "project": "Projekt",
+      "funding": "Finanszírozás",
+      "film": "Film",
+      "set": "A kulisszák mögött"
+    },
+    "phase": {
+      "idea": "Filmötlet",
+      "script": "Forgatókönyv",
+      "entwicklung": "Fejlesztés alatt",
+      "finanzierung": "Finanszírozás",
+      "vorbereitung": "Előkészítés",
+      "dreh": "Forgatás alatt",
+      "postproduktion": "Utómunka",
+      "fertiggestellt": "Befejezve",
+      "veroeffentlicht": "Megjelenés"
+    },
+    "pay": {
+      "paid": "Fizetett",
+      "voluntary": "Fizetés nélküli",
+      "partner": "Partnerség"
+    },
+    "campaign": "Kampány megnyitása",
+    "funding": "Finanszírozás",
+    "author": "Szerző",
+    "paypal": "Támogatás PayPallal",
+    "paypalNote": "Külső hivatkozás. A CineGenius nem kezel fizetéseket.",
+    "scriptHint": "Elég egy munkacím és egy rövid összefoglaló. Csak azt írd le, amit közzétennél. A teljes forgatókönyvet privátban oszd meg.",
+    "people": "Emberek",
+    "cinema": "CineGenius Mozi",
+    "estimate": "A csapat adatai",
+    "uploadError": "Sikertelen feltöltés. Ellenőrizd a formátumot, a méretet és a hosszt.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Szerkesztőség",
+    "intro": "Minden film egy ötlettel kezdődik. Mutasd meg, min dolgozol, kik állnak mögötte, és mit szeretnél elérni.",
+    "question": "Mit szeretnél bemutatni?",
+    "choice": {
+      "self": "Magamat és a munkámat",
+      "company": "A cégemet",
+      "idea": "Egy filmötletet",
+      "project": "Egy folyamatban lévő projektet",
+      "funding": "Egy támogatást kereső projektet",
+      "film": "Egy kész filmet",
+      "set": "A kulisszák mögötti munkát"
+    },
+    "story": "A történeted",
+    "need": "Keresett munkakör",
+    "goal": "Cél euróban",
+    "raised": "Összegyűlt euróban",
+    "purpose": "Mire kell a pénz?",
+    "until": "Határidő",
+    "campaign": "A kampány linkje",
+    "replace": "Lecseréled a címet, a szövegeket és a borítóképet a projekt adataira?",
+    "rights": "Jogomban áll a szövegeket, képeket és videókat a szerkesztőségnek ellenőrzésre elküldeni.",
+    "next": "A szerkesztőség átnézi az anyagot. Csak a végleges változat itteni jóváhagyása után teheti közzé.",
+    "approval": "Rendelkezem a jogokkal, és jóváhagyom pontosan ennek a változatnak a közzétételét minden szöveggel, médiával és linkkel együtt.",
+    "visibility": "Ellenőrizd, hogy a profilod nyilvános-e, és a kiválasztott tartalom még elérhető-e.",
+    "error": "Nem sikerült. Ellenőrizd a jogosultságodat, majd próbáld újra.",
+    "highlight": "Kiemelés",
+    "newVersion": "Új változatot készítesz? A közzétett változatot visszavonjuk, és új jóváhagyás kell.",
+    "sendPreview": "Előnézet küldése",
+    "publish": "Közzéteszed a történetet?",
+    "ask": "Kérdés küldése",
+    "schedule": "Közzététel helyi idő szerint",
+    "withdraw": "Végleg visszavonod és archiválod a történetet?",
+    "status": {
+      "question": "Kérdés",
+      "edit": "Szerkesztés alatt",
+      "sent": "Előnézet elküldve",
+      "pending": "Jóváhagyásra vár",
+      "planned": "Ütemezve",
+      "archive": "Archiválva"
+    }
   }
 }

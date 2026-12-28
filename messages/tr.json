@@ -192,7 +192,8 @@
     "forShoot": "Prodüksiyonunuz için",
     "jobsEducation": "İşler ve eğitim",
     "explore": "Keşfet",
-    "productions": "Prodüksiyonlar"
+    "productions": "Prodüksiyonlar",
+    "focus": "Spotlight"
   },
   "footer": {
     "tagline": "Film ve medya prodüksiyonu için hepsi bir arada pazar yeri. Mekanlar, ekip, aksesuarlar, ekipman — hepsi tek yerde.",
@@ -2523,7 +2524,10 @@
     "backup": "Nach einer Löschanfrage prüfen wir den Umfang, entfernen entbehrliche Daten aus den aktiven Systemen und prüfen getrennt, welche Daten bei Dienstleistern, in Sicherungen oder als Nachweis noch verbleiben. Die täglichen Datenbanksicherungen bei Supabase stehen uns für sieben Tage zur Wiederherstellung zur Verfügung. Hochgeladene Dateien sind darin nicht enthalten und werden gesondert behandelt. Sicherungskopien können bis zur turnusmäßigen Ersetzung noch gelöschte Daten enthalten. Eine Löschung im aktiven Konto ist daher keine Zusicherung, dass im selben Moment jede Sicherung und jedes technische Protokoll gelöscht wurde.",
     "retentionProviders": "Bei Supabase stehen uns Plattformprotokolle im aktuellen Tarif grundsätzlich sieben Tage zur Verfügung. Vercel stellt Laufzeitprotokolle im regulären Pro-Tarif für einen Tag bereit. Diese Zugriffsfenster gelten nicht pauschal für alle Sicherheitsprotokolle oder Kopien. Resend weist für seine Standardtarife 30 Tage für E-Mails und Protokolle sowie sieben Tage für Sicherungen aus. Das gilt nicht für bereits zugestellte Nachrichten in Postfächern.",
     "securityScope": "Wir setzen verschlüsselte Verbindungen, serverseitige Berechtigungsprüfungen und Datenbank-Zugriffsregeln ein. Privilegierte Serverdienste benötigen für einzelne Aufgaben weitergehende Zugriffe. Berechtigungen für geschützte Medien werden vor der Auslieferung geprüft.",
-    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund."
+    "rightsContact": "Eine Kontolöschung kannst du in den Kontoeinstellungen anfordern. Für eigene Firmen und zugehörige Inhalte kann eine zusätzliche Auswahl erforderlich sein. Gesetzliche Pflichten, konkrete Rechtsansprüche und die Rechte anderer an gemeinsamen Inhalten können einer sofortigen vollständigen Löschung entgegenstehen. Du kannst dich für alle Rechte auch ohne Anmeldung an uns wenden. Wir informieren dich grundsätzlich innerhalb eines Monats über die Bearbeitung. Wenn eine zulässige Verlängerung erforderlich ist, teilen wir dir das innerhalb des ersten Monats mit und erklären den Grund.",
+    "spotlightTitle": "Spotlight · Deutscher Originaltext",
+    "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
+    "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
   "SetupOffers": {
     "accountReady": "Sağlayıcı hesabınız kuruldu.",
@@ -16085,7 +16089,8 @@
     "appsDescription": "Çekiminiz için dijital araçlar",
     "search": "Bir bölüm bulun",
     "clearSearch": "Aramayı temizle",
-    "noResults": "Eşleşen bölüm bulunamadı."
+    "noResults": "Eşleşen bölüm bulunamadı.",
+    "focusDescription": "İlk fikirden galaya."
   },
   "ProfileLocations": {
     "title": "Konumlar",
@@ -17247,18 +17252,12 @@
     "empty": "Eşleşen meslek bulunamadı. Başka bir terim veya bölüm deneyin.",
     "results": "{count} meslek"
   },
-  "JournalInvitation": {
-    "title": "BİR HİKÂYE. BİZİM GAZETEMİZ.",
-    "intro": "Her filmde kameranın arkasında emek veren insanlar var. Onların hikâyelerini anlatmak istiyoruz.",
-    "invite": "Seni ve çalışmalarını CineGenius Journal’da tanıtmamızı ister misin?",
-    "yes": "Evet, ilgileniyorum",
-    "later": "Belki sonra",
-    "note": "Tüm yanıtlar isteğe bağlıdır. Mesajın CineGenius ekibine özel olarak iletilir. Yalnızca onayınla yayımlarız.",
-    "work": "Çalışmalarını özel kılan nedir?",
-    "project": "Hangi projeni tanıtmak istersin?",
-    "image": "Hikâyeni en iyi hangi görsel anlatıyor?",
-    "interest": "CineGenius Journal’da çalışmalarımın ve hikâyemin yer almasını istiyorum.",
-    "sent": "Teşekkürler! Mesajın CineGenius ekibine ulaştı. Yanıtları mesajlarında bulabilirsin."
+  "FocusInvitation": {
+    "name": "Spotlight",
+    "title": "Senin hikâyen. Senin sahnen.",
+    "intro": "Kendini, şirketini veya filmini tanıt. Kamera arkasını göster ya da film fikrin veya projen için ekip ve finansman ara.",
+    "submit": "Şimdi tanıt",
+    "later": "Belki sonra"
   },
   "HomeNews": {
     "filmWorld": "Film dünyasından",
@@ -17484,5 +17483,93 @@
     "reminder": "Her şey hâlâ güncel mi?",
     "reminderHint": "Herkese açık bilgilerinizi ve listelemelerinizi gözden geçirin.",
     "reminderAccessible": "Yıllık inceleme zamanı"
+  },
+  "Focus": {
+    "title": "Spotlight",
+    "tagline": "İlk fikirden galaya.",
+    "discover": "Keşfet",
+    "mine": "Gönderilerim",
+    "submit": "Şimdi tanıt",
+    "kind": {
+      "self": "Portre",
+      "company": "Şirket",
+      "idea": "Film fikri",
+      "script": "Senaryo",
+      "project": "Proje",
+      "funding": "Finansman",
+      "film": "Film",
+      "set": "Kamera arkası"
+    },
+    "phase": {
+      "idea": "Film fikri",
+      "script": "Senaryo",
+      "entwicklung": "Geliştirme aşamasında",
+      "finanzierung": "Finansman",
+      "vorbereitung": "Hazırlık",
+      "dreh": "Çekim",
+      "postproduktion": "Post-prodüksiyon",
+      "fertiggestellt": "Tamamlandı",
+      "veroeffentlicht": "Yayın"
+    },
+    "pay": {
+      "paid": "Ücretli",
+      "voluntary": "Ücretsiz çalışma",
+      "partner": "Ortaklık"
+    },
+    "campaign": "Kampanyayı gör",
+    "funding": "Finansman",
+    "author": "Hazırlayan",
+    "paypal": "PayPal ile destekle",
+    "paypalNote": "Harici bağlantı. CineGenius ödeme işlemez.",
+    "scriptHint": "Geçici bir başlık ve kısa bir özet yeterli. Yalnızca yayımlamak istediklerini yaz. Senaryonun tamamını özel olarak paylaş.",
+    "people": "Kişiler",
+    "cinema": "CineGenius Sinema",
+    "estimate": "Ekibin beyanı",
+    "uploadError": "Yüklenemedi. Biçimi, boyutu ve süreyi kontrol et.",
+    "platforms": "Kickstarter · Startnext · Indiegogo · Seed&Spark",
+    "paymentProvider": "PayPal",
+    "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
+  },
+  "FocusDesk": {
+    "desk": "Yayın ekibi",
+    "intro": "Her film bir fikirle başlar. Neye çalıştığını, ekipte kimlerin olduğunu ve hedefini anlat.",
+    "question": "Neyi tanıtmak istersin?",
+    "choice": {
+      "self": "Kendimi ve çalışmalarımı",
+      "company": "Şirketimi",
+      "idea": "Bir film fikrini",
+      "project": "Devam eden bir projeyi",
+      "funding": "Finansman arayan bir projeyi",
+      "film": "Tamamlanmış bir filmi",
+      "set": "Kamera arkasını"
+    },
+    "story": "Hikâyen",
+    "need": "Aranan görev",
+    "goal": "Hedef tutar (avro)",
+    "raised": "Toplanan tutar (avro)",
+    "purpose": "Parayı ne için kullanacaksın?",
+    "until": "Son tarih",
+    "campaign": "Kampanya bağlantısı",
+    "replace": "Başlık, metinler ve kapak proje bilgileriyle değiştirilsin mi?",
+    "rights": "Metin, görsel ve videoları inceleme için yayın ekibine gönderme iznim var.",
+    "next": "Yayın ekibi gönderini inceler. Yalnızca son sürümü burada onayladıktan sonra yayımlayabilir.",
+    "approval": "Gerekli haklara sahibim ve tüm metin, medya ve bağlantılarla tam olarak bu sürümün yayımlanmasını onaylıyorum.",
+    "visibility": "Profilinin herkese açık ve seçilen içeriğin hâlâ erişilebilir olduğundan emin ol.",
+    "error": "İşlem başarısız. Erişimini kontrol edip tekrar dene.",
+    "highlight": "Öne çıkar",
+    "newVersion": "Yeni sürüm oluşturulsun mu? Mevcut yayın kaldırılacak ve yeniden onay gerekecek.",
+    "sendPreview": "Önizlemeyi gönder",
+    "publish": "Bu hikâye yayımlansın mı?",
+    "ask": "Soru gönder",
+    "schedule": "Yerel saatle yayın zamanı",
+    "withdraw": "Bu hikâye kalıcı olarak geri çekilip arşivlensin mi?",
+    "status": {
+      "question": "Soru",
+      "edit": "Düzenleniyor",
+      "sent": "Önizleme gönderildi",
+      "pending": "Onay bekliyor",
+      "planned": "Planlandı",
+      "archive": "Arşivlendi"
+    }
   }
 }

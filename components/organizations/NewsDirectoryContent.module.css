@@ -10,11 +10,17 @@
   margin-top: 22px;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
-  --color-text-secondary: var(--ink);
-  --color-gold: var(--accent);
-  & > div { max-width: 44rem; margin-inline: auto; }
-  & > div > button { width: 100%; }
-  & > div > section { box-shadow: none; }
+  text-align: center;
+  & > a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  & strong, & svg { color: var(--accent); }
+  & a:hover { text-decoration: underline; }
 }
 .topicGroup { min-width:0; margin-top:clamp(24px,3vw,38px); }
 .sectionHeading {
