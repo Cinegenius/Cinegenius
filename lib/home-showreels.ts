@@ -10,6 +10,7 @@ export type HomeReel = {
   author: string;
   href: string;
   role?: string;
+  vimeo?: { id: string; image: string };
 };
 
 /** Public work only. The poster and the player enforce the same media grant again when opened. */

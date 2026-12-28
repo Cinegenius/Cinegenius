@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { companyClipUrl } from "@/lib/company-video";
 import type { HomeReel } from "@/lib/home-showreels";
@@ -46,6 +46,9 @@ export function FreshFramesLoading() {
 export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]; reels: HomeReel[] }) {
   const t = useTranslations("home");
   const gallery = useTranslations("MediaGallery");
+  const ui = useTranslations();
+  const provider = ui("Ui.text_a7a93fd1930a61");
+  const [vimeo, setVimeo] = useState<HomeReel[]>([]);
   const [selection, setSelection] = useState<string>();
   const [playing, setPlaying] = useState<string>();
   const [broken, setBroken] = useState<string>();
@@ -53,6 +56,18 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
   const [screen, setScreen] = useState({ width: 0, height: 0 });
   const strip = useRef<HTMLDivElement>(null);
   const feature = useRef<HTMLDivElement>(null);
+
+  // A slow or unavailable provider must never delay the initial selection.
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/home/vimeo", { signal: controller.signal, cache: "no-store" })
+      .then(response => response.ok ? response.json() : [])
+      .then(items => {
+        if (!controller.signal.aborted && Array.isArray(items)) setVimeo(items);
+      })
+      .catch(() => { /* Keep the original works. */ });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const element = feature.current;
@@ -84,6 +99,7 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
       photo: photoHref(photo.profileId, photo.imageUrl),
     }));
   const works: Frame[] = [...reels, ...stills];
+  works.splice(1, 0, ...vimeo);
   const active: Frame = works.find(work => work.poster === selection) ?? works[0] ?? {
     poster: "/fresh-frames/editorial.webp", title: "", author: "", href: "/photo", editorial: true,
   };
@@ -111,12 +127,12 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
   }
 
   function image(item: Frame) {
-    return <ResilientPublicImage loading="eager" src={item.photo ? communityPreviewUrl(item.poster, "detail") : item.poster} alt=""
+    return <ResilientPublicImage loading="eager" src={item.photo ? communityPreviewUrl(item.poster, "detail") : item.vimeo?.image ?? item.poster} alt=""
       imageClassName="h-full w-full object-contain" onDimensions={(width, height) => rememberDimensions(item.poster, width, height)} />;
   }
 
   function caption(item: Frame) {
-    const description = [item.title !== item.author ? item.author : "", item.role].filter(Boolean).join(" · ");
+    const description = [item.title !== item.author ? item.author : "", item.role, item.vimeo && provider].filter(Boolean).join(" · ");
     return item.title && <span className={styles.caption}>
       <strong dir="auto">{item.title}</strong>{description && <span dir="auto">{description}</span>}
     </span>;
@@ -127,9 +143,13 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
       <FreshFramesHeading />
       <div className={styles.screen} ref={feature} tabIndex={-1} aria-live="polite">
         {isClip ? playing === active.poster ?
+          active.vimeo ?
+          <iframe key={active.poster} title={active.title + " · " + provider}
+            src={`https://player.vimeo.com/video/${active.vimeo.id}?autoplay=1&dnt=1`}
+            referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /> :
           <video key={active.poster} poster={active.poster} src={companyClipUrl(active.poster)} controls playsInline autoPlay
             aria-label={active.title} onError={() => { setPlaying(undefined); setBroken(active.poster); }} /> :
-          <button onClick={() => setPlaying(active.poster)} type="button" aria-label={`${t("framesPlay")} · ${active.title}`}>
+          <button onClick={() => setPlaying(active.poster)} type="button" aria-label={[t("framesPlay"), active.title, active.vimeo && provider].filter(Boolean).join(" · ")}>
             {image(active)}<span className={styles.play}><Play size={27} aria-hidden="true" fill="currentColor" /></span>
             {broken === active.poster ? <span className={styles.caption}>{gallery("unavailable")}</span> : caption(active)}
           </button> : featured.length > 1 ?
@@ -146,6 +166,12 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
         {!active.editorial && <Link href={active.href} prefetch={false} className={styles.profile}>
           <span>{t("framesProfile")}<small dir="auto">{active.author}</small></span><ArrowUpRight size={23} aria-hidden="true" />
         </Link>}
+        {active.vimeo && playing === active.poster && <div className={styles.playerLinks}>
+          <button type="button" aria-label={ui("HomeNews.close")} onClick={() => select(active)}><X size={20} aria-hidden="true" /></button>
+          <a href={"https://vimeo.com/" + active.vimeo.id} target="_blank" rel="noopener noreferrer">
+            {ui("CompanyVideos.watchOn", { provider })}<ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>}
         <Link href="/photo" prefetch={false} className={active.editorial ? styles.profile : styles.gallery}>
           {gallery("gallery")}<ArrowRight size={20} aria-hidden="true" />
         </Link>
@@ -162,12 +188,12 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
       <div className={styles.rail} ref={strip}>
         {more.map(item => <button type="button" key={item.poster} aria-pressed={item.poster === active.poster} onClick={() => select(item)}>
           <span className={styles.thumb}>
-            <ResilientPublicImage src={item.photo ? communityPreviewUrl(item.poster) : item.poster} alt="" imageClassName="h-full w-full object-contain"
+            <ResilientPublicImage src={item.photo ? communityPreviewUrl(item.poster) : item.vimeo?.image ?? item.poster} alt="" imageClassName="h-full w-full object-contain"
               onDimensions={(width, height) => rememberDimensions(item.poster, width, height)} />
             {!item.photo && <span className={styles.play}><Play size={13} fill="currentColor" aria-hidden="true" /></span>}
           </span>
           <strong dir="auto">{item.title}</strong>
-          {item.author !== item.title && <small dir="auto">{item.author}</small>}
+          {(item.vimeo || item.author !== item.title) && <small dir="auto">{[item.vimeo && provider, item.author !== item.title && item.author].filter(Boolean).join(" · ")}</small>}
         </button>)}
       </div>
     </div>}
