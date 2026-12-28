@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Var vill du börja?",
+    "hint": "Ett konto räcker. Du kan lägga till fler områden senare.",
+    "personal": "Visa mitt arbete",
+    "personalHint": "Filmteam, fotografer och alla framför kameran",
+    "company": "Presentera ett företag",
+    "companyHint": "Produktionsbolag, uthyrare och tjänsteföretag",
+    "location": "Erbjuda en inspelningsplats",
+    "profession": "Vad arbetar du med?",
+    "roles": "Välj din huvudroll och upp till tre andra yrkesroller.",
+    "data": "Dina uppgifter",
+    "fundus": "Vill du lägga till en egen samling?",
+    "areas": "Du kan välja flera områden. Du behöver inget företag.",
+    "begin": "Start",
+    "choose": "Val",
+    "info": "Uppgifter",
+    "review": "Granska"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Video",

@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Čím chcete začít?",
+    "hint": "Stačí jeden účet. Další oblasti můžete přidat později.",
+    "personal": "Představit sebe a svou práci",
+    "personalHint": "Štáb, fotografie a všichni před kamerou",
+    "company": "Představit firmu",
+    "companyHint": "Produkční firmy, půjčovny a poskytovatelé služeb",
+    "location": "Nabídnout místo k natáčení",
+    "profession": "Čemu se věnujete?",
+    "roles": "Zvolte hlavní profesi a až tři další činnosti.",
+    "data": "Vaše údaje",
+    "fundus": "Chcete přidat vlastní fundus?",
+    "areas": "Můžete vybrat více oblastí. Firmu nepotřebujete.",
+    "begin": "Začátek",
+    "choose": "Výběr",
+    "info": "Údaje",
+    "review": "Kontrola"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Video",

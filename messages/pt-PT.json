@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Por onde quer começar?",
+    "hint": "Basta uma conta. Pode adicionar outras áreas mais tarde.",
+    "personal": "Mostrar o meu trabalho",
+    "personalHint": "Equipa, fotografia e quem está à frente da câmara",
+    "company": "Apresentar uma empresa",
+    "companyHint": "Produtoras, empresas de aluguer e prestadores de serviços",
+    "location": "Disponibilizar um local de filmagem",
+    "profession": "Qual é a sua profissão?",
+    "roles": "Escolha a sua atividade principal e até três outras atividades.",
+    "data": "Os seus dados",
+    "fundus": "Quer adicionar uma coleção pessoal?",
+    "areas": "Pode escolher várias áreas. Não precisa de ter empresa.",
+    "begin": "Início",
+    "choose": "Escolha",
+    "info": "Dados",
+    "review": "Revisão"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Vídeo",

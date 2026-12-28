@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Da dove vuoi iniziare?",
+    "hint": "Basta un solo account. Potrai aggiungere altre sezioni in seguito.",
+    "personal": "Presentare il mio lavoro",
+    "personalHint": "Troupe, fotografia e chi lavora davanti alla camera",
+    "company": "Presentare un’azienda",
+    "companyHint": "Case di produzione, noleggiatori e fornitori di servizi",
+    "location": "Offrire un luogo per le riprese",
+    "profession": "Di cosa ti occupi?",
+    "roles": "Scegli il tuo ruolo principale e fino ad altri tre ruoli.",
+    "data": "I tuoi dati",
+    "fundus": "Vuoi aggiungere una raccolta personale?",
+    "areas": "Puoi scegliere più categorie. Non serve un’azienda.",
+    "begin": "Inizio",
+    "choose": "Scelta",
+    "info": "Dati",
+    "review": "Verifica"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Video",

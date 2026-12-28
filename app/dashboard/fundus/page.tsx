@@ -29,6 +29,7 @@ function InventoryManager({account}: {account: string}) {
   const [failed, setFailed] = useState(false);
   const [version, setVersion] = useState(0);
   const [kind, setKind] = useState<FundusKind | "">("");
+  const [suggested, setSuggested] = useState<FundusKind[]>([]);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<FundusDraft>();
   const [saved, setSaved] = useState(false);
@@ -41,8 +42,14 @@ function InventoryManager({account}: {account: string}) {
         if (controller.signal.aborted) return;
         setInventory(data);
         const url = new URL(window.location.href);
-        const area = FUNDUS_KINDS.find(key => key===url.searchParams.get("area"));
-        if (!version && area) setKind(area);
+        if (!version) {
+          const areas = [...new Set(url.searchParams.getAll("area"))].filter((key): key is FundusKind =>
+            FUNDUS_KINDS.some(kind => kind === key));
+          if (areas.length) {
+            setSuggested(areas);
+            setKind(areas[0]);
+          }
+        }
         const target = url.searchParams.get("item");
         if (target) {
           const match = (data as Inventory).items.find(item => item.id===target);
@@ -66,6 +73,7 @@ function InventoryManager({account}: {account: string}) {
     const url = new URL(window.location.href);
     if (area) url.searchParams.set("area", area);
     else url.searchParams.delete("area");
+    for (const key of suggested) if (key !== area && area) url.searchParams.append("area", key);
     window.history.replaceState(window.history.state,"",url);
   }
   function edit(item: FundusDraft) {
@@ -83,7 +91,7 @@ function InventoryManager({account}: {account: string}) {
   const items = inventory?.items ?? [];
   const used = FUNDUS_KINDS.filter(key => items.some(item => item.kind===key));
   const current = kind || (used.length===1 ? used[0] : "");
-  const available = !current && !used.length ? FUNDUS_KINDS : FUNDUS_KINDS.filter(key => key===current || used.includes(key));
+  const available = !current && !used.length ? FUNDUS_KINDS : FUNDUS_KINDS.filter(key => key===current || used.includes(key) || suggested.includes(key));
   const extra = FUNDUS_KINDS.filter(key => !available.includes(key));
   const preview = inventory?.profile && items.some(item => (!current || current===item.kind) && (item.visibility==="profile" || item.published));
   const anchor = current ? "#fundus-"+current : "#fundus";

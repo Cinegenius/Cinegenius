@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Par où commencer ?",
+    "hint": "Un seul compte suffit. Vous pourrez ajouter d’autres rubriques plus tard.",
+    "personal": "Présenter mon travail",
+    "personalHint": "Équipe technique, photographie et personnes devant la caméra",
+    "company": "Présenter une entreprise",
+    "companyHint": "Sociétés de production, loueurs et prestataires",
+    "location": "Proposer un lieu de tournage",
+    "profession": "Quel est votre métier ?",
+    "roles": "Choisissez votre activité principale et jusqu’à trois autres activités.",
+    "data": "Vos coordonnées",
+    "fundus": "Ajouter une collection personnelle ?",
+    "areas": "Vous pouvez choisir plusieurs catégories, même sans entreprise.",
+    "begin": "Début",
+    "choose": "Choix",
+    "info": "Infos",
+    "review": "Vérifier"
+  },
   "CompanyVideos": {
     "publicTitle": "Bande démo",
     "video": "Vidéo",

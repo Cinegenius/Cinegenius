@@ -19,15 +19,14 @@ import type { ProfileType } from "@/lib/profile-types";
 import { COMPANY_CATEGORIES } from "@/lib/companyCategories";
 import { CATERING_COMPANY_CATEGORY, normalizeCateringCompanyDetails, type CateringCompanyDetails } from "@/lib/catering-taxonomy";
 
-export const QUICK_START_NEW_INTENTS = ["crew", "talent", "location", "equipment", "company"] as const;
+export const QUICK_START_NEW_INTENTS = ["crew", "company", "location"] as const;
 // Keep the retired identifier readable for existing members and saved drafts.
-export const QUICK_START_INTENTS = [...QUICK_START_NEW_INTENTS, "search"] as const;
+export const QUICK_START_INTENTS = ["crew", "talent", "location", "equipment", "company", "search"] as const;
 export type QuickStartIntent = typeof QUICK_START_INTENTS[number];
 export type QuickStartProviderIntent = Exclude<QuickStartIntent, "search">;
 
-/** The registration wizard always has the same six named steps. Intent-specific
- * detail panels are subviews within steps 4 and 5, not extra progress steps. */
-// Choose the starting goal before checking its location requirements.
+// The existing identifiers remain readable for saved drafts, validation and analytics.
+const COMPACT_SCREENS = ["goals", "details", "name", "review"] as const;
 export const QUICK_START_SCREENS = ["name", "goals", "location", "details", "intro", "review"] as const;
 export type QuickStartScreen = typeof QUICK_START_SCREENS[number];
 
@@ -59,6 +58,7 @@ export type QuickStartIntentData = {
 };
 export type QuickStartDraft = {
   version: 3;
+  compactSetup?: true;
   welcomeAcknowledged?: boolean;
   step: QuickStartScreen;
   intents: QuickStartIntent[];
@@ -289,6 +289,9 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
   return {
     ...(input.accountPerson ? { accountPerson: responsiblePersonDraft(input.accountPerson) } : {}),
     version: 3,
+    ...(input.compactSetup === true && intents.length <= 1 &&
+      intents.every(intent => QUICK_START_NEW_INTENTS.some(id => id === intent)) &&
+      COMPACT_SCREENS.some(id => id === migratedStep) ? {compactSetup: true as const} : {}),
     welcomeAcknowledged: input.welcomeAcknowledged !== false,
     step: migratedStep,
     intents,
@@ -330,6 +333,7 @@ export function normalizeQuickStartDraft(value: unknown): QuickStartDraft {
 export type QuickStartScreenDefinition = { id: QuickStartScreen; intent?: QuickStartIntent; optional?: boolean };
 
 export function buildQuickStartScreens(draft: QuickStartDraft): QuickStartScreenDefinition[] {
+  if (draft.compactSetup) return COMPACT_SCREENS.map(id => ({ id, optional: false }));
   const companyOnly = draft.intents.length === 1 && draft.intents[0] === "company";
   return QUICK_START_SCREENS.filter(id => !companyOnly || id !== "location").map((id) => ({ id, optional: id === "intro" }));
 }
@@ -532,6 +536,22 @@ export function validateQuickStartScreen(draft: QuickStartDraft, screen: QuickSt
   return null;
 }
 
+export function validateSetupOccupation(draft: QuickStartDraft, translate?: ValidationTranslator): QuickStartValidation | null {
+  const personalRoles = activeQuickStartRoles(draft);
+  if (personalRoles.length && !primaryOccupationForPositions(draft.primaryOccupation, personalRoles.map(item=>item.role))) return {field: "primaryOccupation", message: (translate ? translate("setup.mainRequired") : "Bitte wähle deine Haupttätigkeit aus.")};
+  if (personalRoles.length) {
+    const positions = personalRoles.map(item => item.role);
+    const occupations = personalRoles.map(item => ({departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}`}));
+    const focusError = profileOccupationFocusError({positions, crew: {primaryOccupation: draft.primaryOccupation, occupations: selectedCrewOccupations(positions, occupations), additionalOccupation: draft.additionalOccupation}});
+    if (focusError) return {field: "primaryOccupation", message: translate ? translate(`occupation.${focusError}`) : `occupation.${focusError}`};
+  }
+  return null;
+}
+
+export function isSetupChoice(field: string) {
+  return ["company-categories", "location-category", "crew-roles", "crew-departments", "primaryOccupation"].includes(field);
+}
+
 export function validateQuickStartDraft(draft: QuickStartDraft, { requirePrimary = true, translate }: { requirePrimary?: boolean; translate?: ValidationTranslator } = {}): QuickStartValidation | null {
   const name = validateQuickStartScreen(draft, "name", undefined, translate);
   if (name) return name;
@@ -543,14 +563,8 @@ export function validateQuickStartDraft(draft: QuickStartDraft, { requirePrimary
     const details = validateQuickStartIntentDetails(draft, intent, translate);
     if (details) return details;
   }
-  const personalRoles = activeQuickStartRoles(draft);
-  if (requirePrimary && personalRoles.length && !primaryOccupationForPositions(draft.primaryOccupation, personalRoles.map(item=>item.role))) return {field: "primaryOccupation", message: (translate ? translate("setup.mainRequired") : "Bitte wähle deine Haupttätigkeit aus.")};
-  if (requirePrimary && personalRoles.length) {
-    const positions = personalRoles.map(item => item.role);
-    const occupations = personalRoles.map(item => ({departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}`}));
-    const focusError = profileOccupationFocusError({positions, crew: {primaryOccupation: draft.primaryOccupation, occupations: selectedCrewOccupations(positions, occupations), additionalOccupation: draft.additionalOccupation}});
-    if (focusError) return {field: "primaryOccupation", message: translate ? translate(`occupation.${focusError}`) : `occupation.${focusError}`};
-  }
+  const focus = requirePrimary && validateSetupOccupation(draft, translate);
+  if (focus) return focus;
   const intro = validateQuickStartScreen(draft, "intro", undefined, translate);
   if (intro) return intro;
   return null;
@@ -563,7 +577,7 @@ export function selectQuickStartIntent(draft: QuickStartDraft, intent: QuickStar
     ...((intent === "crew" || intent === "talent") && occupationFocus(draft, draft.sections[intent]?.roles ?? [])),
     completed: { ...draft.completed, profile: false },
     sections: draft.sections[intent] ? draft.sections : { ...draft.sections,
-      [intent]: { ...createQuickStartIntentData(), ...((intent === "location" || intent === "equipment") ? { offerLater: true } : {}) },
+      [intent]: { ...createQuickStartIntentData(), ...((intent === "location" || intent === "equipment") ? { offerLater: !draft.compactSetup } : {}) },
     },
   };
 }

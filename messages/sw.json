@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Ungependa kuanzia wapi?",
+    "hint": "Akaunti moja inatosha. Unaweza kuongeza sehemu nyingine baadaye.",
+    "personal": "Kujitambulisha na kuonyesha kazi yangu",
+    "personalHint": "Wafanyakazi wa filamu, wapiga picha na walio mbele ya kamera",
+    "company": "Kutambulisha kampuni",
+    "companyHint": "Kampuni za uzalishaji, wakodishaji na watoa huduma",
+    "location": "Kutoa eneo la kurekodia",
+    "profession": "Unafanya kazi gani?",
+    "roles": "Chagua kazi yako kuu na hadi kazi tatu nyingine.",
+    "data": "Maelezo yako",
+    "fundus": "Ungependa kuongeza mkusanyo wako binafsi?",
+    "areas": "Unaweza kuchagua sehemu kadhaa. Huhitaji kampuni.",
+    "begin": "Anza",
+    "choose": "Chagua",
+    "info": "Taarifa",
+    "review": "Kagua"
+  },
   "CompanyVideos": {
     "publicTitle": "Video ya kazi",
     "video": "Video",

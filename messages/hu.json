@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Mivel szeretnél kezdeni?",
+    "hint": "Egy fiók is elég. Később további területeket adhatsz hozzá.",
+    "personal": "Bemutatom a munkámat",
+    "personalHint": "Stábtagok, fotósok és a kamera előtt dolgozók",
+    "company": "Bemutatok egy céget",
+    "companyHint": "Produkciós cégek, kölcsönzők és szolgáltatók",
+    "location": "Forgatási helyszínt kínálok",
+    "profession": "Mivel foglalkozol?",
+    "roles": "Válaszd ki a fő foglalkozásod és legfeljebb három további tevékenységet.",
+    "data": "Adataid",
+    "fundus": "Szeretnél saját gyűjteményt hozzáadni?",
+    "areas": "Több területet is választhatsz. Nincs szükség céges fiókra.",
+    "begin": "Kezdés",
+    "choose": "Választás",
+    "info": "Adatok",
+    "review": "Ellenőrzés"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Videó",

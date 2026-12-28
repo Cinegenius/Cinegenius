@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Where would you like to start?",
+    "hint": "One account is enough. You can add more areas later.",
+    "personal": "Showcase my work",
+    "personalHint": "Crew, photographers and anyone in front of the camera",
+    "company": "Introduce a company",
+    "companyHint": "Production companies, rental houses and service providers",
+    "location": "Offer a filming location",
+    "profession": "What do you do?",
+    "roles": "Choose your main role and up to three other roles.",
+    "data": "Your details",
+    "fundus": "Would you like to add a personal collection?",
+    "areas": "Choose as many areas as you like. No company required.",
+    "begin": "Start",
+    "choose": "Choose",
+    "info": "Details",
+    "review": "Review"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Video",

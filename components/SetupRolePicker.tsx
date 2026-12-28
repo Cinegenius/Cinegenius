@@ -7,9 +7,11 @@ import { departments } from "@/lib/departments";
 import { findQuickStartRoles, getQuickStartDepartments, type QuickStartRoleSelection } from "@/lib/quick-start-flow";
 
 const crewDepartments = getQuickStartDepartments();
+const allDepartments = departments.filter(item => item.roles.length > 0);
 const pageSize = 12;
 
-export default function SetupRolePicker({ invalidDescription, intent, value, onToggle, roleLabel, departmentLabel, searchLabels, learningDepartmentIds, onLearningDepartmentToggle }: {
+export default function SetupRolePicker({ includeCast = false, invalidDescription, intent, value, onToggle, roleLabel, departmentLabel, searchLabels, learningDepartmentIds, onLearningDepartmentToggle }: {
+  includeCast?: boolean;
   invalidDescription?: string;
   intent: "crew" | "talent";
   value: readonly QuickStartRoleSelection[];
@@ -24,7 +26,8 @@ export default function SetupRolePicker({ invalidDescription, intent, value, onT
   const [query, setQuery] = useState("");
   const [departmentId, setDepartmentId] = useState("");
   const [visibleCount, setVisibleCount] = useState(pageSize);
-  const allowed = intent === "talent" ? ["cast"] : departmentId ? [departmentId] : crewDepartments.map(item => item.id);
+  const options = includeCast ? allDepartments : crewDepartments;
+  const allowed = intent === "talent" ? ["cast"] : departmentId ? [departmentId] : options.map(item => item.id);
   const browsing = intent === "talent" || !!departmentId;
   const matches = query.trim()
     ? findQuickStartRoles(query, Number.MAX_SAFE_INTEGER, allowed, searchLabels, departmentLabel)
@@ -47,7 +50,7 @@ export default function SetupRolePicker({ invalidDescription, intent, value, onT
     {intent === "crew" && <div>
       <label htmlFor="quick-start-crew-departments" className="mb-2 block text-xs text-text-muted">{learningDepartmentIds ? ui("Ui.text_00ecd863c9281f") : t("department")}</label>
       <select id="quick-start-crew-departments" value={departmentId} onChange={event => { const id = event.target.value; setDepartmentId(id); setVisibleCount(pageSize); if (id && learningDepartmentIds && !learningDepartmentIds.includes(id)) onLearningDepartmentToggle?.(id); }} className="min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-primary px-3 py-2 text-base text-text-primary focus-visible:outline-2 focus-visible:outline-gold">
-        <option value="">{t("all")}</option>{crewDepartments.map(item => <option key={item.id} value={item.id}>{departmentLabel(item.id)}</option>)}
+        <option value="">{t("all")}</option>{options.map(item => <option key={item.id} value={item.id}>{departmentLabel(item.id)}</option>)}
       </select>
       {learningDepartmentIds && <div className="mt-2 flex flex-wrap gap-2">{learningDepartmentIds.map(id => {
         const hasRole = value.some(role => role.departmentId === id);

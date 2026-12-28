@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "你想从哪里开始？",
+    "hint": "一个账号就够了，稍后可以添加其他板块。",
+    "personal": "介绍自己和作品",
+    "personalHint": "剧组人员、摄影师和所有幕前工作者",
+    "company": "介绍公司",
+    "companyHint": "制作公司、租赁公司和服务商",
+    "location": "提供拍摄场地",
+    "profession": "你从事什么工作？",
+    "roles": "请选择一个主要职业，另外最多可选三个职业。",
+    "data": "你的信息",
+    "fundus": "要添加个人收藏吗？",
+    "areas": "可以选择多个类别，无需拥有公司。",
+    "begin": "开始",
+    "choose": "选择",
+    "info": "信息",
+    "review": "核对"
+  },
   "CompanyVideos": {
     "publicTitle": "作品集锦",
     "video": "视频",

@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Od czego chcesz zacząć?",
+    "hint": "Wystarczy jedno konto. Później możesz dodać kolejne sekcje.",
+    "personal": "Przedstawić siebie i swoją pracę",
+    "personalHint": "Ekipa, fotografia i osoby przed kamerą",
+    "company": "Przedstawić firmę",
+    "companyHint": "Firmy produkcyjne, wypożyczalnie i usługodawcy",
+    "location": "Zaoferować miejsce do zdjęć",
+    "profession": "Czym się zajmujesz?",
+    "roles": "Wybierz główny zawód i maksymalnie trzy dodatkowe zajęcia.",
+    "data": "Twoje dane",
+    "fundus": "Chcesz dodać własną kolekcję?",
+    "areas": "Możesz wybrać kilka kategorii. Nie potrzebujesz firmy.",
+    "begin": "Start",
+    "choose": "Wybór",
+    "info": "Dane",
+    "review": "Sprawdź"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Wideo",

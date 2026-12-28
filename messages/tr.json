@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Nereden başlamak istersin?",
+    "hint": "Tek hesap yeterli. Diğer alanları daha sonra ekleyebilirsin.",
+    "personal": "Kendimi ve işlerimi tanıtmak",
+    "personalHint": "Ekip, fotoğrafçılar ve kamera önündeki herkes",
+    "company": "Bir şirketi tanıtmak",
+    "companyHint": "Yapım şirketleri, kiralama firmaları ve hizmet sağlayıcılar",
+    "location": "Çekim mekânı sunmak",
+    "profession": "Ne iş yapıyorsun?",
+    "roles": "Ana mesleğini ve en fazla üç ek görev seç.",
+    "data": "Bilgilerin",
+    "fundus": "Kişisel koleksiyon eklemek ister misin?",
+    "areas": "Birden çok alan seçebilirsin. Şirketin olması gerekmez.",
+    "begin": "Başla",
+    "choose": "Seçim",
+    "info": "Bilgiler",
+    "review": "Kontrol"
+  },
   "CompanyVideos": {
     "publicTitle": "Tanıtım Videosu",
     "video": "Video",

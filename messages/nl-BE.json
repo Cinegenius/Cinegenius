@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Waar wil je beginnen?",
+    "hint": "Eén account is genoeg. Je kunt later meer onderdelen toevoegen.",
+    "personal": "Mijn werk laten zien",
+    "personalHint": "Crew, fotografie en iedereen voor de camera",
+    "company": "Een bedrijf voorstellen",
+    "companyHint": "Productiebedrijven, verhuurders en dienstverleners",
+    "location": "Een filmlocatie aanbieden",
+    "profession": "Wat doe je?",
+    "roles": "Kies je hoofdberoep en maximaal drie andere functies.",
+    "data": "Je gegevens",
+    "fundus": "Wil je een eigen collectie toevoegen?",
+    "areas": "Je kunt meerdere categorieën kiezen. Een bedrijf is niet nodig.",
+    "begin": "Start",
+    "choose": "Keuze",
+    "info": "Gegevens",
+    "review": "Controle"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Video",

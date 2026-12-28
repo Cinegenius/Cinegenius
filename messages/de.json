@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "Womit möchtest du starten?",
+    "hint": "Ein Konto reicht. Weitere Bereiche kannst du später hinzufügen.",
+    "personal": "Mich und meine Arbeit zeigen",
+    "personalHint": "Crew, Fotografie und alle vor der Kamera",
+    "company": "Eine Firma vorstellen",
+    "companyHint": "Produktionsfirmen, Verleiher und Dienstleister",
+    "location": "Einen Drehort anbieten",
+    "profession": "Was ist deine Tätigkeit?",
+    "roles": "Wähle deinen Hauptberuf und bis zu drei weitere Tätigkeiten.",
+    "data": "Deine Angaben",
+    "fundus": "Möchtest du einen eigenen Fundus ergänzen?",
+    "areas": "Du kannst mehrere Bereiche wählen. Eine Firma brauchst du dafür nicht.",
+    "begin": "Start",
+    "choose": "Auswahl",
+    "info": "Daten",
+    "review": "Prüfen"
+  },
   "CompanyVideos": {
     "publicTitle": "Showreel",
     "video": "Video",

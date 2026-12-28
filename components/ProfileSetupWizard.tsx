@@ -62,7 +62,7 @@ import { safeAuthRedirect } from "@/lib/auth-redirect";
 import { hasCompletedNonPersonalSetup, hasCompletedPersonalQuickStart, hasProfileBasics, shouldSkipProfileSetup } from "@/lib/profile-setup-flow";
 import { createOnboardingSaveQueue, isQuickStartContentSaved } from "@/lib/onboarding-save";
 import {
-  buildQuickStartScreens, completedCompanyHref, createQuickStartIntentData, getQuickStartIntroIntents,
+  buildQuickStartScreens, isSetupChoice, QUICK_START_NEW_INTENTS, validateSetupOccupation, completedCompanyHref, createQuickStartIntentData, getQuickStartIntroIntents,
   normalizeQuickStartDraft, selectQuickStartIntent, selectQuickStartOccupationForm, QUICK_START_CATEGORIES, hasSavedSearchSetup,
   START_QUICK_START_DRAFT,
   activeQuickStartRoles, quickStartDetailIssues, validateQuickStartDraft, validateQuickStartScreen, validateQuickStartIntentDetails, withoutEmptySetupLocations,
@@ -123,7 +123,8 @@ function intentForField(field: string): QuickStartIntent | null {
   return null;
 }
 
-function screenForField(field: string): QuickStartScreen {
+function screenForField(field: string, draft: QuickStartDraft): QuickStartScreen {
+  if (draft.compactSetup) return field === "goals" ? "goals" : isSetupChoice(field) ? "details" : "name";
   if (field === "name") return "name";
   if (field === "personCity" || field === "personCountry" || field.startsWith("person-locations")) return "location";
   if (field === "goals") return "goals";
@@ -148,6 +149,7 @@ function ProfileSetupContent() {
   const uiText = useTranslations();
   const [legacySearchSetup, setLegacySearchSetup] = useState(false);
   const paths = getLocalizedPaths(uiText).filter(path => path.id !== "search" || legacySearchSetup);
+  const start = useTranslations("SetupStart");
   const stepContent = getLocalizedStepContent(uiText);
 
 
@@ -172,6 +174,10 @@ function ProfileSetupContent() {
   const [checkedDetails, setCheckedDetails] = useState<QuickStartIntent | null>(null);
   const [responsibleErrors, setResponsibleErrors] = useState<Record<string, string>>({});
   const [draft, setDraft] = useState<QuickStartDraft>(START_QUICK_START_DRAFT);
+  const compact = draft.compactSetup === true;
+  const [optionalOpen, setOptionalOpen] = useState(false);
+  const [areas, setAreas] = useState<(typeof fundusAreas)[number][]>([]);
+  const [fundusLater, setFundusLater] = useState(false);
   const occupationForm = normalizeOccupationForm(draft.occupationForm);
   const hasProfileIntent = draft.intents.includes("crew") || draft.intents.includes("talent");
   const localizedRoleForms = useMemo(() => new Map<string, string[]>(hasProfileIntent ? departments.flatMap(department => department.roles.map(role => [
@@ -302,6 +308,9 @@ function ProfileSetupContent() {
       let nextDraft = hasInProgressDraft
         ? withoutEmptySetupLocations(normalizeQuickStartDraft(saved.quickStart))
         : { ...START_QUICK_START_DRAFT, name: existingName, ...(responsibleAccountName({ firstName: user?.firstName, lastName: user?.lastName }) ? { accountPerson: { ...NEW_RESPONSIBLE_PERSON, ...responsibleAccountName({ firstName: user?.firstName, lastName: user?.lastName })! } } : {}) };
+      if (!hasInProgressDraft && !providerEntry) {
+        nextDraft = {...nextDraft, compactSetup: true, welcomeAcknowledged: true, step: "goals"};
+      }
       if (providerEntry && !hasInProgressDraft) nextDraft = { ...nextDraft, welcomeAcknowledged: true, intents: [providerEntry], activeIntent: providerEntry, sections: { [providerEntry]: { ...createQuickStartIntentData(), offerLater: true } } };
       if (hasInProgressDraft) saveQueue.acknowledge(normalizeQuickStartDraft(saved.quickStart));
       if (!profileComplete && nextDraft.completed.profile) nextDraft = { ...nextDraft, completed: { ...nextDraft.completed, profile: false } };
@@ -312,7 +321,7 @@ function ProfileSetupContent() {
         // Repair missing prerequisites, but never jump past the screen the person left.
         const missing = validateQuickStartDraft(nextDraft, { requirePrimary: false });
         if (missing) {
-          const step = screenForField(missing.field);
+          const step = screenForField(missing.field, nextDraft);
           const order = buildQuickStartScreens(nextDraft).map(screen => screen.id);
           if (order.includes(step) && order.indexOf(step) < order.indexOf(nextDraft.step)) {
             nextDraft = { ...nextDraft, step, activeIntent: intentForField(missing.field) ?? nextDraft.activeIntent };
@@ -358,7 +367,16 @@ function ProfileSetupContent() {
   const screens = useMemo(() => buildQuickStartScreens(draft), [draft]);
   const currentIndex = Math.max(0, screens.findIndex((screen) => screen.id === draft.step));
   const companyOnly = draft.intents.length === 1 && draft.intents[0] === "company";
-  const currentContent = companyOnly && draft.step === "details" ? {title: companyCopy("detailsTitle"), description: companyCopy("detailsDescription")}
+  const choosing = compact && draft.step === "details";
+  const enteringData = compact && draft.step === "name";
+  const showPlace = draft.step === "location" || (enteringData && !companyOnly);
+  const contactIntent = !compact ? null : companyOnly ? "company" : draft.intents.includes("location") && !draft.sections.location?.offerLater ? "location" : null;
+  const currentContent = compact && draft.step === "goals" ? { title: start("title"), description: start("hint") }
+    : enteringData ? { title: start("data"), description: companyOnly ? t("copy96") : t("locationDescription") }
+    : choosing && hasProfileIntent ? { title: start("profession"), description: start("roles") }
+    : choosing && companyOnly ? { title: t("copy17"), description: t("copy96") }
+    : choosing ? { title: t("copy9"), description: providerText("multiple") }
+    : companyOnly && draft.step === "details" ? {title: companyCopy("detailsTitle"), description: companyCopy("detailsDescription")}
     : companyOnly && draft.step === "intro" ? {title: companyCopy("introTitle"), description: companyCopy("introDescription")}
     : companyOnly && draft.step === "review" ? {title: companyCopy("reviewTitle"), description: stepContent.review.description}
     : stepContent[draft.step];
@@ -372,12 +390,17 @@ function ProfileSetupContent() {
   const activeDetailIndex = activeIntent === "search" ? 0 : Math.max(0, detailIntents.indexOf(activeIntent));
   const activeIntroIndex = Math.max(0, introIntents.indexOf(activeIntent));
   const selectedRoles = activeQuickStartRoles(draft);
-  const intentTitle = (intent: QuickStartIntent) => intent === "equipment" ? uiText("FundusEntry.goal") : t(`${intent}Intent`);
+  const entryPaths = {
+    crew: {title: start("personal"), detail: start("personalHint"), Icon: UserRound},
+    company: {title: start("company"), detail: start("companyHint"), Icon: Building2},
+    location: {title: start("location"), detail: t("locationDetail"), Icon: MapPin},
+  };
+  const intentTitle = (intent: QuickStartIntent) => compact && (intent === "crew" || intent === "company" || intent === "location") ? entryPaths[intent].title : intent === "equipment" ? uiText("FundusEntry.goal") : t(`${intent}Intent`);
   const selectedIntentTitles = draft.intents.map(intentTitle);
   const needsProfile = needsPublicSetupProfile(draft.intents);
   const hasCompanyIntent = draft.intents.includes("company");
   const hasOfferIntent = draft.intents.includes("location") || draft.intents.includes("equipment");
-  const canSkipIntro = draft.step === "details" && activeDetailIndex === detailIntents.length - 1
+  const canSkipIntro = !compact && draft.step === "details" && activeDetailIndex === detailIntents.length - 1
     && draft.intents.length === 1 && activeIntent !== "search"
     && (!hasOfferIntent || (activeIntent === "equipment" && draft.sections.equipment?.offerLater === true));
   const completionActionLabel = !hasProfileIntent && hasOfferIntent ? providerText(hasCompanyIntent ? (profileIsPrivate ? "savePrivateWithCompany" : "publishWithCompany") : profileIsPrivate ? "savePrivate" : "publish") : hasProfileIntent
@@ -462,21 +485,21 @@ function ProfileSetupContent() {
     else if (issue.message && !document.activeElement?.matches("input, textarea, select")) focusValidation("error");
   }, [issue]);
 
-  async function transition(step: QuickStartScreen, intent = activeIntent) {
+  async function transition(step: QuickStartScreen, intent = activeIntent, source = draft) {
     if (saving) return;
     if (step === "review") {
       const validation = validateQuickStartDraft(draft, { requirePrimary: false, translate: uiText });
       if (validation) {
         setError(validation.message, validation.field);
-        setDraft(current => ({ ...current, step: screenForField(validation.field), activeIntent: intentForField(validation.field) ?? intent }));
+        setDraft(current => ({ ...current, step: screenForField(validation.field, draft), activeIntent: intentForField(validation.field) ?? intent }));
         return;
       }
     }
     setError("");
-    const next = { ...withoutEmptySetupLocations(draft), step, activeIntent: intent };
+    const next = { ...withoutEmptySetupLocations(source), step, activeIntent: intent };
     setSaving(true);
     try {
-      if (draft.step === "name" && step !== "name" && draft.accountPerson) {
+      if (draft.step === "name" && step !== "name" && (!compact || step === "review") && draft.accountPerson) {
         const name = responsibleAccountName(draft.accountPerson);
         if (!name) { setResponsibleErrors(responsiblePersonErrors(draft.accountPerson)); focusResponsiblePerson(); return; }
         const response = await fetchSetup("/api/responsible-person", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...name, userId: user?.id }) });
@@ -484,6 +507,7 @@ function ProfileSetupContent() {
         if (!response.ok || result.saved !== true) { setError(result.error || contact("accountSaveError")); return; }
       }
       if (await persist(next)) {
+        if (step !== "name") setOptionalOpen(false);
         setCheckedDetails(null);
         setResponsibleErrors({});
         setDraft(next);
@@ -499,7 +523,11 @@ function ProfileSetupContent() {
   async function next(directReview = false) {
     captureSetup("setup_submitted");
     setError("");
-    if (draft.step === "name" && (!draft.name || draft.accountPerson)) {
+    if (enteringData && contactIntent) {
+      const errors = responsiblePersonErrors(draft.sections[contactIntent]?.responsible ?? draft.accountPerson, companyOnly);
+      setResponsibleErrors(errors);
+      if (Object.keys(errors).length) { focusResponsiblePerson(); return; }
+    } else if (draft.step === "name" && (!draft.name || draft.accountPerson)) {
       const errors = responsiblePersonErrors(draft.accountPerson);
       setResponsibleErrors(errors);
       if (Object.keys(errors).length) { focusResponsiblePerson(); return; }
@@ -507,6 +535,18 @@ function ProfileSetupContent() {
     if (draft.step === "details") setCheckedDetails(activeIntent);
     if (draft.step === "goals" && draft.intents.length !== 1) {
       setError(uiText("setup.goalRequired"), "goals");
+      return;
+    }
+    if (choosing) {
+      const issue = quickStartDetailIssues(draft, activeIntent, uiText).find(item => isSetupChoice(item.field))
+        ?? validateSetupOccupation(draft, uiText);
+      if (issue) { setError(issue.message, issue.field); return; }
+      // Use the same name for the account and contact without asking twice.
+      if (contactIntent && draft.accountPerson && !draft.sections[contactIntent]?.responsible) {
+        const section = draft.sections[contactIntent] ?? createQuickStartIntentData();
+        await transition("name", activeIntent, {...draft, sections: {...draft.sections,
+          [contactIntent]: {...section, responsible: draft.accountPerson}}});
+      } else await transition("name");
       return;
     }
     if (draft.step === "details" && activeIntent === "company") {
@@ -554,7 +594,7 @@ function ProfileSetupContent() {
       await transition("details", detailIntents.at(-1) ?? "search");
       return;
     }
-    if (draft.step === "review") {
+    if (!compact && draft.step === "review") {
       await transition("intro", introIntents.at(-1) ?? "search");
       return;
     }
@@ -638,13 +678,13 @@ function ProfileSetupContent() {
     if (saving || retrySeconds > 0 || finishInFlight.current) return;
     captureSetup("setup_submitted");
     if (draft.intents.includes("company") && Object.keys(responsiblePersonErrors(draft.sections.company?.responsible, true)).length) {
-      setDraft(current => ({ ...current, step: "details", activeIntent: "company" }));
+      setDraft(current => ({ ...current, step: compact ? "name" : "details", activeIntent: "company" }));
       setResponsibleErrors(responsiblePersonErrors(draft.sections.company?.responsible, true));
       requestAnimationFrame(focusResponsiblePerson); return;
     }
     const validation = validateQuickStartDraft(draft, { translate: uiText });
     if (validation) {
-      const firstBadScreen = validation.field === "primaryOccupation" ? "review" : screenForField(validation.field);
+      const firstBadScreen = screenForField(validation.field, draft);
       setError(validation.message, validation.field);
       const matchingIntent = intentForField(validation.field) ?? activeIntent;
       const corrected = { ...draft, step: firstBadScreen, activeIntent: matchingIntent };
@@ -686,7 +726,7 @@ function ProfileSetupContent() {
           const firstField = Object.keys(result.fieldErrors ?? {})[0];
           const field = result.field === "location_settings" ? "person-locations"
             : firstField === "display_name" ? "name" : firstField === "location" ? "personCity" : firstField === "activity" ? (progress.intents.includes("crew") ? "crew-roles" : "talent-roles") : null;
-          if (field) setDraft({ ...progress, step: screenForField(field), activeIntent: intentForField(field) ?? activeIntent });
+          if (field) setDraft({ ...progress, step: screenForField(field, progress), activeIntent: intentForField(field) ?? activeIntent });
           setError(uiErrorMessage(new Error(result.fieldErrors?.[firstField] ?? result.error ?? uiText("Ui.text_92added47b1ce3")), uiText("setup.requestError")), field ?? undefined);
           return;
         }
@@ -760,7 +800,7 @@ function ProfileSetupContent() {
             : result.field === "profile_links" ? "company-links"
             : result.field === "responsible_person" ? "company-responsible" : null;
           if (field) {
-            setDraft({ ...progress, step: screenForField(field), activeIntent: "company" });
+            setDraft({ ...progress, step: screenForField(field, progress), activeIntent: "company" });
             setError(uiErrorMessage(new Error(result.error ?? ""), uiText("Ui.text_18bcc117d9aba1")), field);
             return;
           }
@@ -778,13 +818,14 @@ function ProfileSetupContent() {
   }
 
   function editReview(step: QuickStartScreen, intent?: QuickStartIntent) {
-    void transition(step, intent ?? activeIntent);
+    if (compact) setOptionalOpen(step === "intro");
+    void transition(compact && (step === "intro" || step === "location") ? "name" : step, intent ?? activeIntent);
   }
 
   const companyIssue = error && errorField?.startsWith("company-") ? errorField : null;
   // After the first attempt, keep all remaining hints in sync with edits.
   const detailIssues = draft.step === "details" && checkedDetails === activeIntent
-    ? quickStartDetailIssues(draft, activeIntent, uiText) : [];
+    ? quickStartDetailIssues(draft, activeIntent, uiText).filter(issue => !compact || isSetupChoice(issue.field)) : [];
   function fieldMessage(field: string) {
     return errorField === field && error ? localizeSetupError(error, t)
       : detailIssues.find(issue => issue.field === field)?.message;
@@ -858,6 +899,10 @@ function ProfileSetupContent() {
       <ReviewRow key={index} label={link.label.trim() || uiText("ProfileLinks.number", {number: index + 1})} value={link.url} />);
   }
 
+  function renderPrimaryOccupation() {
+    return <>{fieldNotice("primaryOccupation")}<PrimaryOccupationPicker invalidDescription={fieldProps("primaryOccupation")["aria-describedby"]} occupationForm={occupationForm} id="quick-start-primary-occupation" positions={selectedRoles.map(role=>role.role)} selections={selectedRoles.map(item => ({departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}`}))} additionalValue={draft.additionalOccupation ?? null} onAdditionalChange={value=>update("additionalOccupation", value)} value={draft.primaryOccupation ?? null} onChange={value=>update("primaryOccupation", value)} /></>;
+  }
+
   function renderRolePicker(intent: "crew" | "talent") {
     const data = draft.sections[intent] ?? createQuickStartIntentData();
     return <div className="space-y-5">
@@ -867,12 +912,13 @@ function ProfileSetupContent() {
       }} />}
       {fieldNotice(`${intent}-roles`)}
       {intent === "crew" && fieldNotice("crew-departments")}
-      <SetupRolePicker invalidDescription={fieldProps(`${intent}-roles`)["aria-describedby"] ?? fieldProps("crew-departments")["aria-describedby"]} key={intent} intent={intent} value={data.roles} onToggle={item => toggleRole(item, intent)}
+      <SetupRolePicker includeCast={compact} invalidDescription={fieldProps(`${intent}-roles`)["aria-describedby"] ?? fieldProps("crew-departments")["aria-describedby"]} key={intent} intent={intent} value={data.roles} onToggle={item => toggleRole(item, intent)}
         learningDepartmentIds={intent === "crew" && isLearningStage(draft.careerStage) ? data.departmentIds : undefined}
         onLearningDepartmentToggle={id => updateSection("crew", { departmentIds: data.departmentIds.includes(id) ? data.departmentIds.filter(value => value !== id || data.roles.some(role => role.departmentId === id)) : [...data.departmentIds, id] })}
         roleLabel={(id, role) => getDepartmentRoleLabel(id, role, locale, animals, taxonomyText, occupationForm)}
         departmentLabel={id => getDeptLabel(departments.find(department => department.id === id)!, locale, animals, taxonomyText)}
         searchLabels={(id, role) => [getDepartmentRoleLabel(id, role, locale, animals, taxonomyText, occupationForm), ...(localizedRoleForms.get(`${id}:${role}`) ?? [])]} />
+      {compact && renderPrimaryOccupation()}
       <details className="rounded-xl border border-border px-3">
         <summary className="min-h-11 cursor-pointer py-3 text-sm text-text-secondary">{uiText("CrewRolePicker.wording")}</summary>
         <div className="space-y-3 pb-3"><OccupationFormSelect value={occupationForm} onChange={value => update("occupationForm", value)} />
@@ -880,6 +926,18 @@ function ProfileSetupContent() {
         </div>
       </details>
     </div>;
+  }
+
+  function renderContact(intent: "location" | "equipment" | "company", data: QuickStartIntentData) {
+    const company = intent === "company";
+    const person = data.responsible ?? (compact ? draft.accountPerson : null) ?? NEW_RESPONSIBLE_PERSON;
+    return <ResponsiblePersonFields errors={responsibleErrors} company={company} value={person}
+      accountPrefill compactWhenProfile={intent === "equipment"} onChange={value => {
+        if (Object.keys(responsibleErrors).length) setResponsibleErrors(responsiblePersonErrors(value, company));
+        updateSection(intent, {responsible: value});
+        if (compact) setDraft(current => ({...current, accountPerson: {...NEW_RESPONSIBLE_PERSON, firstName: value.firstName, lastName: value.lastName},
+          name: [value.firstName, value.lastName].join(" ").trim(), completed: {...current.completed, profile: false}}));
+      }} />;
   }
 
   function renderDetails() {
@@ -891,6 +949,7 @@ function ProfileSetupContent() {
     if (intent === "location" || intent === "equipment") {
       const choices = QUICK_START_CATEGORIES[intent];
       return <div className="space-y-5">
+        {!enteringData && <>
         {intent === "equipment" ? <>
           <p className="rounded-xl border border-border bg-bg-primary p-4 text-sm leading-6 text-text-secondary">
             <span className="mb-1 block font-semibold text-text-primary">{uiText("FundusEntry.name")}</span>
@@ -901,15 +960,18 @@ function ProfileSetupContent() {
             {providerText("addOffer")} · {uiText("Fundus.optional")}
           </label>
         </> : <>
-          <p className="rounded-xl border border-border bg-bg-primary p-4 text-sm leading-6 text-text-secondary">{providerText("multiple")}</p>
+          {!compact && <p className="rounded-xl border border-border bg-bg-primary p-4 text-sm leading-6 text-text-secondary">{providerText("multiple")}</p>}
           <label className="flex min-h-12 items-center gap-3 text-sm text-text-primary"><input type="checkbox" checked={data.offerLater === true} onChange={event => updateSection(intent, { offerLater: event.target.checked })} />{providerText("offerLater")}</label>
         </>}
         {!data.offerLater && <>
-        <ResponsiblePersonFields value={data.responsible ?? NEW_RESPONSIBLE_PERSON} onChange={value => updateSection(intent, { responsible: value })} accountPrefill compactWhenProfile={intent === "equipment"} />
         <div id={`quick-start-${intent}-category`} tabIndex={-1} role="group" {...fieldProps(`${intent}-category`)}>
         {fieldNotice(`${intent}-category`)}
-        {intent === "equipment" ? <MarketplaceCategoryPicker value={data.category} onChange={value=>updateSection(intent,{category:value})} /> : <div><p className="mb-2 text-sm font-medium text-text-primary">{t("copy9")}</p><div className="grid gap-2 sm:grid-cols-2">{choices.map((item) => <button key={item.value} type="button" aria-pressed={data.category === item.value} onClick={() => updateSection(intent, { category: item.value })} className={`min-h-14 min-w-0 rounded-xl border px-4 py-3 text-start ${data.category === item.value ? "border-gold bg-gold/10" : "border-border bg-bg-primary"}`}><span className="block break-words text-sm font-semibold text-text-primary">{taxonomyLabel(item.label, uiText)}</span>{item.example !== item.label && <span className="mt-1 block break-words text-xs text-text-muted">{taxonomyLabel(item.example, uiText)}</span>}</button>)}</div></div>}
+        {intent === "equipment" ? <MarketplaceCategoryPicker value={data.category} onChange={value=>updateSection(intent,{category:value})} /> : <div>{!compact && <p className="mb-2 text-sm font-medium text-text-primary">{t("copy9")}</p>}<div className="grid gap-2 sm:grid-cols-2">{choices.map((item) => <button key={item.value} type="button" aria-pressed={data.category === item.value} onClick={() => updateSection(intent, { category: item.value })} className={`min-h-14 min-w-0 rounded-xl border px-4 py-3 text-start ${data.category === item.value ? "border-gold bg-gold/10" : "border-border bg-bg-primary"}`}><span className="block break-words text-sm font-semibold text-text-primary">{taxonomyLabel(item.label, uiText)}</span>{item.example !== item.label && <span className="mt-1 block break-words text-xs text-text-muted">{taxonomyLabel(item.example, uiText)}</span>}</button>)}</div></div>}
         </div>
+        </>}
+        </>}
+        {!choosing && !data.offerLater && <>
+        {renderContact(intent, data)}
         <div><label htmlFor={`quick-start-${intent}-title`} className="mb-2 block text-sm font-medium text-text-primary">{t("copy10")}<span className="text-gold">*</span></label>{fieldNotice(`${intent}-title`)}<input {...fieldProps(`${intent}-title`)} id={`quick-start-${intent}-title`} maxLength={200} value={data.title} onChange={(event) => updateSection(intent, { title: event.target.value })} placeholder={intent === "location" ? uiText("Ui.text_0db8a8c4620ad1") : uiText("Ui.text_d55cb9291e7b66")} className={inputClass} /></div>
         <div><label htmlFor={`quick-start-${intent}-city`} className="mb-2 block text-sm font-medium text-text-primary">{t("copy11")}<span className="text-gold">*</span></label><PlaceField cityFirst={intent === "equipment"} issue={placeIssue(`${intent}-city`, data.city)} id={`quick-start-${intent}-city`} value={data.city} selectedCityId={data.selected_place_city_id} onChange={(value, cityId) => updateSection(intent, { city: value, selected_place_city_id: cityId || "" })} required /></div>
         </>}
@@ -917,12 +979,10 @@ function ProfileSetupContent() {
     }
     const company = draft.sections.company ?? createQuickStartIntentData();
     return <div className="space-y-4">
+      {!choosing && <>
       <p className="text-sm leading-6 text-text-secondary">{companyCopy("contactHint")}</p>
       {companyIssue === "company-responsible" && alert}
-      <ResponsiblePersonFields errors={responsibleErrors} company value={company.responsible ?? NEW_RESPONSIBLE_PERSON} onChange={value => {
-        if (Object.keys(responsibleErrors).length) setResponsibleErrors(responsiblePersonErrors(value, true));
-        updateSection("company", { responsible: value });
-      }} accountPrefill />
+      {renderContact("company", company)}
       <div><label htmlFor="quick-start-company-title" className="mb-2 block text-sm font-medium text-text-primary">{t("copy13")}<span className="text-gold">*</span></label>{fieldNotice("company-title")}<input {...fieldProps("company-title")} id="quick-start-company-title" autoComplete="organization" maxLength={200} value={company.title} onChange={(event) => updateSection("company", { title: event.target.value })} placeholder={t("copy14")} className={inputClass} /></div>
       <div><label htmlFor="quick-start-company-city" className="mb-2 block text-sm font-medium text-text-primary">{t("copy15")}<span className="text-gold">*</span></label><PlaceField issue={placeIssue("company-city", company.city)} id="quick-start-company-city" value={company.city} selectedCityId={company.selected_place_city_id} onChange={(value, cityId) => updateSection("company", { city: value, selected_place_city_id: cityId || "" })} required /></div>
       <div id="quick-start-company-locations" tabIndex={-1} className="scroll-mt-24">
@@ -931,7 +991,8 @@ function ProfileSetupContent() {
           issue={locationIssue ? { index: Number(locationIssue[1]), country: !!locationIssue[2], message: fieldMessage(locationIssue[0])! } : undefined}
           value={readLocationSettings(company.locationSettings)} onChange={locationSettings => updateSection("company", { locationSettings })} primary={{location: company.city, selectedCityId: company.selected_place_city_id ?? ""}} onPrimaryChange={place => updateSection("company", {city: place.location, selected_place_city_id: place.selectedCityId})} />
       </div>
-      <div id="quick-start-company-categories" tabIndex={-1} role="group" {...fieldProps("company-categories")}>
+      </>}
+      {!enteringData && <div id="quick-start-company-categories" tabIndex={-1} role="group" {...fieldProps("company-categories")}>
         {fieldNotice("company-categories")}
         <CompanyCategoryPicker value={company.categoryIds} label={companyCategoryLabel} onToggle={id => {
           const selected = company.categoryIds.includes(id);
@@ -939,7 +1000,7 @@ function ProfileSetupContent() {
           updateSection("company", {categoryIds, ...(selected && id === CATERING_COMPANY_CATEGORY.id ? {cateringDetails: EMPTY_CATERING_COMPANY_DETAILS} : {}), ...(selected && id === SAFETY_MEDICAL_COMPANY_CATEGORY_ID ? {services: []} : {})});
         }} />
         <p className="mt-2 text-xs leading-5 text-text-muted">{t("copy20")}</p>
-      </div>
+      </div>}
     </div>;
   }
 
@@ -994,7 +1055,27 @@ function ProfileSetupContent() {
       {startedWithoutProfile && finished.completed.profile && user?.id && (
         <JournalInvitation accountId={user.id} />
       )}
-      {finished.completed.profile && needsPublicSetupProfile(finished.intents) && (
+      {finished.compactSetup && finished.completed.profile && finished.intents.includes("crew") && !fundusLater && (
+        <section aria-label={uiText("FundusEntry.name")} className="space-y-3 border-y border-border py-5">
+          <h2 className="flex items-center gap-2 text-lg font-bold"><Package size={20} aria-hidden className="shrink-0 text-gold"/>{start("fundus")}</h2>
+          <p className="text-sm leading-6 text-text-secondary">{start("areas")}</p>
+          <div className="flex flex-wrap gap-2">{fundusAreas.map(area => {
+            const selected = areas.includes(area);
+            return <button key={area} type="button" aria-pressed={selected} data-setup-area={area}
+              onClick={() => setAreas(previous => previous.includes(area) ? previous.filter(id => id !== area) : [...previous, area])}
+              className={`flex min-h-11 grow items-center justify-center gap-2 rounded border px-3 text-sm ${selected ? "border-gold bg-gold/10 text-gold" : "border-border"}`}>
+              {selected && <CheckCircle2 size={16} aria-hidden/>}{uiText(`Fundus.kind.${area}`)}
+            </button>;
+          })}</div>
+          <p className="text-xs leading-5 text-text-secondary">{uiText("FundusEntry.hint")}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" className="min-h-11 text-sm text-text-secondary" onClick={() => setFundusLater(true)}>{uiText("JournalInvitation.later")}</button>
+            {areas.length > 0 && <Link prefetch={false} href={"/dashboard/fundus?" + areas.map(area => "area=" + area).join("&")}
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-gold">{uiText("FundusProfile.setup")}<ArrowRight size={16} aria-hidden className="rtl:rotate-180"/></Link>}
+          </div>
+        </section>
+      )}
+      {!finished.compactSetup && finished.completed.profile && needsPublicSetupProfile(finished.intents) && (
         <nav aria-label={uiText("FundusEntry.name")} className="rounded-xl border border-gold/30 bg-bg-primary">
           <Link href="/dashboard/fundus" prefetch={false} className="flex min-h-12 items-center gap-3 rounded-t-xl px-4 py-3 text-sm hover:bg-bg-elevated">
             <Package size={20} aria-hidden="true" className="shrink-0 text-gold" />
@@ -1054,22 +1135,38 @@ function ProfileSetupContent() {
   </section></div>;
 
   return <div data-web-account="setup" className="min-h-screen bg-bg-primary px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-6 sm:pt-10">
-    <div className="mx-auto w-full max-w-2xl">
+    <div className={compact ? "mx-auto w-full max-w-5xl md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-10" : "mx-auto w-full max-w-2xl"}>
+      {compact && <ol className="mb-6 grid grid-cols-4 gap-1 self-start border-b border-border md:sticky md:top-28 md:grid-cols-1 md:border-0">
+        {(["begin", "choose", "info", "review"] as const).map((key, index) => {
+          const active = index === currentIndex;
+          const label = start(key);
+          return <li key={key} aria-current={active ? "step" : undefined}
+            className={`flex min-w-0 flex-col items-center gap-1 border-b-2 py-3 text-center text-xs font-semibold [overflow-wrap:anywhere] md:flex-row md:gap-3 md:border-s-2 md:border-b-0 md:px-4 md:text-start md:text-sm ${active ? "border-gold bg-bg-secondary text-gold" : "border-transparent text-text-muted"}`}>
+            <span aria-hidden className="font-mono">{index < currentIndex ? "✓" : index + 1}</span>{label}
+          </li>;
+        })}
+      </ol>}
+      <div className="min-w-0">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{t("copy62")}</p>
+        {compact ? <p className="text-sm font-semibold text-text-secondary">{t("stepCounter", {current:currentIndex+1,total:screens.length})}</p>
+          : <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{t("copy62")}</p>}
         {pauseButton}
       </div>
-      <div className="mb-5 flex items-center justify-between gap-4" aria-label={t("stepCounter", {current:currentIndex+1,total:screens.length})}><span className="text-sm font-semibold text-text-secondary">{t("stepCounter", {current:currentIndex+1,total:screens.length})}</span><span role="status" aria-live="polite" className="text-xs text-text-muted">{localizeSetupMessage(saveLabel, t)}</span></div>
-      <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-bg-elevated"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${((currentIndex + 1) / screens.length) * 100}%` }} /></div>
-      <h1 className="mb-2 break-words font-display text-2xl font-bold text-text-primary sm:text-3xl">{localizeSetupMessage(currentContent.title, t)}</h1>
+      {compact ? <div role="status" aria-live="polite" className="mb-3 min-h-4 text-xs text-text-muted">{localizeSetupMessage(saveLabel, t)}</div> :
+      <div className="mb-5 flex items-center justify-between gap-4" aria-label={t("stepCounter", {current:currentIndex+1,total:screens.length})}><span className="text-sm font-semibold text-text-secondary">{t("stepCounter", {current:currentIndex+1,total:screens.length})}</span><span role="status" aria-live="polite" className="text-xs text-text-muted">{localizeSetupMessage(saveLabel, t)}</span></div>}
+      {!compact && <div className="mb-6 h-1.5 overflow-hidden rounded-full bg-bg-elevated"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${((currentIndex + 1) / screens.length) * 100}%` }} /></div>}
+      <h1 className={compact ? "mb-3 break-words [font-family:var(--font-anton)] text-3xl uppercase leading-tight text-text-primary sm:text-4xl" : "mb-2 break-words font-display text-2xl font-bold text-text-primary sm:text-3xl"}>
+        {compact ? <>{currentContent.title.replace(/[?؟？]$/, "")}<span className="text-gold">{currentContent.title.match(/[?؟？]$/)?.[0] ?? "."}</span></> : localizeSetupMessage(currentContent.title, t)}
+      </h1>
       <p className="mb-6 max-w-2xl text-sm leading-6 text-text-muted">{localizeSetupMessage(currentContent.description, t)}</p>
 
-      <section className="min-w-0 rounded-2xl border border-border bg-bg-secondary p-4 sm:p-7">
+      <section className={compact ? "min-w-0 space-y-5 border-y border-border bg-bg-secondary px-4 py-4 sm:px-7" : "min-w-0 rounded-2xl border border-border bg-bg-secondary p-4 sm:p-7"}>
         {draft.step === "name" && fieldNotice("name")}
-        {draft.step === "name" && (draft.name && !draft.accountPerson ? <div><label htmlFor="quick-start-name" className="mb-2 block text-sm font-medium text-text-primary">{t("copy65")}<span className="text-gold">*</span></label><input id="quick-start-name" autoComplete="name" maxLength={120} value={draft.name} onChange={(event) => update("name", event.target.value)} placeholder={t("copy66")} className={inputClass} aria-describedby="quick-start-name-help" /><p id="quick-start-name-help" className="mt-2 text-xs leading-5 text-text-muted">{t("copy67")}</p></div> : <ResponsiblePersonFields identityOnly accountPrefill value={draft.accountPerson ?? NEW_RESPONSIBLE_PERSON} errors={responsibleErrors} onChange={person => { setError(""); if (Object.keys(responsibleErrors).length) setResponsibleErrors(responsiblePersonErrors(person)); setDraft(current => ({ ...current, accountPerson: person, name: `${person.firstName} ${person.lastName}`.trim() })); }} />)}
+        {draft.step === "name" && !contactIntent && (draft.name && !draft.accountPerson ? <div><label htmlFor="quick-start-name" className="mb-2 block text-sm font-medium text-text-primary">{t("copy65")}<span className="text-gold">*</span></label><input id="quick-start-name" autoComplete="name" maxLength={120} value={draft.name} onChange={(event) => update("name", event.target.value)} placeholder={t("copy66")} className={inputClass} aria-describedby="quick-start-name-help" /><p id="quick-start-name-help" className="mt-2 text-xs leading-5 text-text-muted">{t("copy67")}</p></div> : <ResponsiblePersonFields identityOnly accountPrefill value={draft.accountPerson ?? NEW_RESPONSIBLE_PERSON} errors={responsibleErrors} onChange={person => { setError(""); if (Object.keys(responsibleErrors).length) setResponsibleErrors(responsiblePersonErrors(person)); setDraft(current => ({ ...current, accountPerson: person, name: `${person.firstName} ${person.lastName}`.trim() })); }} />)}
 
-        {draft.step === "location" && <PlaceField personal issue={placeIssue(errorField === "personCountry" ? "personCountry" : "personCity", draft.personCountry)} id="quick-start-person-city" selectedCityId={draft.personPlaceCityId} value={[draft.personCity, draft.personCountry].filter(Boolean).join(", ")} onChange={(value, cityId) => { const parts = value.split(","); setDraft(current => ({ ...current, personCity: parts.slice(0,-1).join(",").trim(), personCountry: parts.at(-1)?.trim() ?? "", personPlaceCityId: cityId || "", completed: { ...current.completed, profile: false } })); setError(""); }} required={needsProfile} />}
-        {draft.step === "location" && needsProfile && <div id="quick-start-person-locations" tabIndex={-1} className="scroll-mt-24">
+        {enteringData && !hasProfileIntent && renderDetails()}
+        {showPlace && <PlaceField personal issue={placeIssue(errorField === "personCountry" ? "personCountry" : "personCity", draft.personCountry)} id="quick-start-person-city" selectedCityId={draft.personPlaceCityId} value={[draft.personCity, draft.personCountry].filter(Boolean).join(", ")} onChange={(value, cityId) => { const parts = value.split(","); setDraft(current => ({ ...current, personCity: parts.slice(0,-1).join(",").trim(), personCountry: parts.at(-1)?.trim() ?? "", personPlaceCityId: cityId || "", completed: { ...current.completed, profile: false } })); setError(""); }} required={needsProfile} />}
+        {showPlace && needsProfile && <div id="quick-start-person-locations" tabIndex={-1} className="scroll-mt-24">
           {errorField === "person-locations" && alert}
           <ProfileLocationsEditor id="quick-start-person-locations"
             issue={personalLocationIssue ? { index: Number(personalLocationIssue[1]), country: !!personalLocationIssue[2], message: fieldMessage(personalLocationIssue[0])! } : undefined}
@@ -1077,9 +1174,22 @@ function ProfileSetupContent() {
         </div>}
 
         {draft.step === "goals" && fieldNotice("goals")}
-        {draft.step === "goals" && <div id="quick-start-goals" {...fieldProps("goals")} tabIndex={-1} role="radiogroup" aria-label={uiText("setup.goalsTitle")} className="grid gap-3 sm:grid-cols-2">{paths.map(({ id, detail, Icon }) => { const selected = draft.intents.length === 1 && draft.intents[0] === id; return <label key={id} className={`flex min-h-24 min-w-0 cursor-pointer focus-within:ring-2 focus-within:ring-gold items-start gap-3 rounded-xl border p-4 text-start transition-colors ${selected ? "border-gold bg-gold/10" : "border-border bg-bg-primary hover:border-gold/50"}`}><input type="radio" name="quick-start-intent" value={id} checked={selected} onChange={() => toggleIntent(id)} className="sr-only" /><span className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-gold/15 text-gold" : "bg-bg-elevated text-text-muted"}`}><Icon size={19} /></span><span className="min-w-0 flex-1"><span className="block break-words text-sm font-semibold text-text-primary">{intentTitle(id)}</span><span className="mt-1 block break-words text-xs leading-5 text-text-muted">{localizeSetupMessage(detail, t)}</span></span><span aria-hidden="true" className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs ${selected ? "border-gold bg-gold text-bg-primary" : "border-border text-transparent"}`}>✓</span></label>; })}</div>}
+        {draft.step === "goals" && compact && <div id="quick-start-goals" tabIndex={-1} className="divide-y divide-border">
+          {QUICK_START_NEW_INTENTS.map(id => {
+            const {title, detail, Icon} = entryPaths[id];
+            return <button type="button" key={id} data-setup-path={id} disabled={saving || retrySeconds > 0}
+              onClick={() => void transition("details", id, selectQuickStartIntent(draft, id))}
+              className="group flex w-full items-center gap-4 py-5 text-start hover:text-gold focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-60">
+              <Icon size={24} aria-hidden className="shrink-0 text-gold"/>
+              <span className="min-w-0 flex-1"><span className="block text-lg font-bold">{title}</span>
+                <span className="mt-1 block text-sm leading-5 text-text-secondary">{detail}</span></span>
+              <ArrowRight size={18} aria-hidden className="shrink-0 text-gold rtl:rotate-180"/>
+            </button>;
+          })}
+        </div>}
+        {draft.step === "goals" && !compact && <div id="quick-start-goals" {...fieldProps("goals")} tabIndex={-1} role="radiogroup" aria-label={uiText("setup.goalsTitle")} className="grid gap-3 sm:grid-cols-2">{paths.map(({ id, detail, Icon }) => { const selected = draft.intents.length === 1 && draft.intents[0] === id; return <label key={id} className={`flex min-h-24 min-w-0 cursor-pointer focus-within:ring-2 focus-within:ring-gold items-start gap-3 rounded-xl border p-4 text-start transition-colors ${selected ? "border-gold bg-gold/10" : "border-border bg-bg-primary hover:border-gold/50"}`}><input type="radio" name="quick-start-intent" value={id} checked={selected} onChange={() => toggleIntent(id)} className="sr-only" /><span className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-gold/15 text-gold" : "bg-bg-elevated text-text-muted"}`}><Icon size={19} /></span><span className="min-w-0 flex-1"><span className="block break-words text-sm font-semibold text-text-primary">{intentTitle(id)}</span><span className="mt-1 block break-words text-xs leading-5 text-text-muted">{localizeSetupMessage(detail, t)}</span></span><span aria-hidden="true" className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs ${selected ? "border-gold bg-gold text-bg-primary" : "border-border text-transparent"}`}>✓</span></label>; })}</div>}
 
-        {draft.step === "goals" && <div className="mt-4"><SchoolProfileGuide compact showStartAction initiallyOpen={redirectTo.split(/[?#]/)[0] === "/schools/manage"} /></div>}
+        {draft.step === "goals" && (!compact || redirectTo.split(/[?#]/)[0] === "/schools/manage") && <div className="mt-4"><SchoolProfileGuide compact showStartAction initiallyOpen={redirectTo.split(/[?#]/)[0] === "/schools/manage"} /></div>}
 
         {draft.step === "details" && <div>
           {detailIntents.length > 1 && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-primary px-3 py-2"><span className="text-xs text-text-muted">{t("areaCounter", {current:activeDetailIndex+1,total:detailIntents.length})}</span><span className="text-xs font-medium text-text-primary">{intentTitle(activeIntent)}</span></div>}
@@ -1090,6 +1200,11 @@ function ProfileSetupContent() {
           </button>}
         </div>}
 
+        {enteringData && <details className="border-t border-border pt-3" open={optionalOpen || !!errorField?.match(/-(links|price|photo|catering)/)}
+          onToggle={event => setOptionalOpen(event.currentTarget.open)}>
+          <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-gold">{companyOnly ? companyCopy("introTitle") : t("introTitle")} {t("copy23")}</summary>
+          {renderOptionalDetails()}
+        </details>}
         {draft.step === "intro" && <div>
           {introIntents.length > 1 && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-primary px-3 py-2"><span className="text-xs text-text-muted">{t("additionCounter", {current:activeIntroIndex+1,total:introIntents.length})}</span><span className="text-xs font-medium text-text-primary">{activeIntent === "crew" && draft.intents.includes("talent") ? t("copy85") : intentTitle(activeIntent)}</span></div>}
           {renderOptionalDetails()}
@@ -1122,14 +1237,18 @@ function ProfileSetupContent() {
           <ReviewSection title={t("copy66")} onEdit={() => editReview("name")}><ReviewRow label={t("name")} value={draft.name} /></ReviewSection>
           {!companyOnly && <ReviewSection title={t("copy83")} onEdit={() => editReview("location")}><ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /></ReviewSection>}
           <ReviewSection title={t("copy84")} onEdit={() => editReview("goals")}><p className="break-words text-sm text-text-primary">{selectedIntentTitles.join(" · ") || "—"}</p></ReviewSection>
+          {compact && draft.intents.includes("location") && <ReviewSection title={t("kind")} onEdit={() => editReview("details", "location")}>
+            {draft.sections.location?.offerLater ? providerText("offerLater") : taxonomyLabel(QUICK_START_CATEGORIES.location.find(item => item.value === draft.sections.location?.category)?.label ?? "", uiText)}
+          </ReviewSection>}
           {hasOfferIntent && <ReviewSection title={providerText("title")} onEdit={() => editReview("intro", draft.intents.find(intent => intent === "location" || intent === "equipment"))}><ReviewRow label={t("name")} value={draft.name} /><ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} />{!hasProfileIntent && draft.talentIntro && <ReviewRow label={t("introduction")} value={draft.talentIntro} />}{!hasProfileIntent && renderArtworkReview()}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{providerText(profileIsPrivate ? "privateNotice" : "publicNotice")}</p></ReviewSection>}
           {(draft.intents.includes("crew") || draft.intents.includes("talent")) && <>
-            <ReviewSection title={t("copy85")} onEdit={() => editReview("details", draft.intents.includes("crew") ? "crew" : "talent")}>{draft.careerStage && draft.careerStage !== "none" && <ReviewRow label={uiText("CareerStage.label")} value={uiText(`CareerStage.${draft.careerStage}`)}/>}<ReviewRow label={t("occupations")} value={selectedRoles.map((role) => getDepartmentRoleLabel(role.departmentId, role.role, locale, animals, taxonomyText, occupationForm)).join(", ")} />{fieldNotice("primaryOccupation")}<PrimaryOccupationPicker invalidDescription={fieldProps("primaryOccupation")["aria-describedby"]} occupationForm={occupationForm} id="quick-start-primary-occupation" positions={selectedRoles.map(role=>role.role)} selections={selectedRoles.map(item => ({departmentId: item.departmentId, roleId: `${item.departmentId}/${encodeURIComponent(item.role)}`}))} additionalValue={draft.additionalOccupation ?? null} onAdditionalChange={value=>update("additionalOccupation", value)} value={draft.primaryOccupation ?? null} onChange={value=>update("primaryOccupation", value)} /><ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /><p className="rounded-xl border border-amber-400/25 bg-amber-500/5 p-3 text-xs leading-5 text-text-muted">{t("copy86")}</p></ReviewSection>
+            <ReviewSection title={t("copy85")} onEdit={() => editReview("details", draft.intents.includes("crew") ? "crew" : "talent")}>{draft.careerStage && draft.careerStage !== "none" && <ReviewRow label={uiText("CareerStage.label")} value={uiText(`CareerStage.${draft.careerStage}`)}/>}<ReviewRow label={t("occupations")} value={selectedRoles.map((role) => getDepartmentRoleLabel(role.departmentId, role.role, locale, animals, taxonomyText, occupationForm)).join(", ")} />{!compact && renderPrimaryOccupation()}<ReviewRow label={t("place")} value={[[draft.personCity, draft.personCountry].filter(Boolean).join(", "), ...(draft.personLocationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /><p className="rounded-xl border border-amber-400/25 bg-amber-500/5 p-3 text-xs leading-5 text-text-muted">{t("copy86")}</p></ReviewSection>
             <ReviewSection title={t("copy87")} onEdit={() => editReview("intro", draft.intents.includes("crew") ? "crew" : "talent")}>{renderArtworkReview()}<ReviewRow label={t("introduction")} value={draft.talentIntro} />{renderReviewLinks(setupProfileLinkSection(draft))}</ReviewSection>
           </>}
-          {draft.intents.filter((intent): intent is "location" | "equipment" => (intent === "location" || intent === "equipment") && !draft.sections[intent]?.offerLater).map((intent) => { const data = draft.sections[intent] ?? createQuickStartIntentData(); const categoryName = intent === "equipment" ? marketplaceCategoryLabel(data.category,marketCatalog) : QUICK_START_CATEGORIES[intent].find((item) => item.value === data.category)?.label ?? data.category; return <div key={intent} className="space-y-3"><ReviewSection title={t(`${intent}Intent`)} onEdit={() => editReview("details", intent)}><ReviewRow label={t("kind")} value={taxonomyLabel(categoryName, uiText)} /><ReviewRow label={t("listing")} value={data.title} /><ReviewRow label={t("place")} value={[data.city, ...(data.locationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /></ReviewSection><ReviewSection title={uiText("Ui.text_de70e79498ecb6", { value1: String(t(`${intent}Intent`)) })} onEdit={() => editReview("intro", intent)}>{data.description && <ReviewRow label={t("description")} value={data.description} />}<ReviewRow label={t("copy41")} value={listingPriceLabel(Number(data.price), {price_currency:data.currency,price_on_request:data.priceOnRequest,price_negotiable:data.priceNegotiable}, undefined, locale, uiPriceText)} />{data.imageUrl && <Image src={data.imageUrl} alt={t("copy90")} width={720} height={480} sizes="(max-width: 640px) 100vw, 640px" className="max-h-40 w-full rounded-lg object-contain" />}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{t("copy91")}</p></ReviewSection></div>; })}
+          {draft.intents.filter((intent): intent is "location" | "equipment" => (intent === "location" || intent === "equipment") && !draft.sections[intent]?.offerLater).map((intent) => { const data = draft.sections[intent] ?? createQuickStartIntentData(); const categoryName = intent === "equipment" ? marketplaceCategoryLabel(data.category,marketCatalog) : QUICK_START_CATEGORIES[intent].find((item) => item.value === data.category)?.label ?? data.category; return <div key={intent} className="space-y-3"><ReviewSection title={intentTitle(intent)} onEdit={() => editReview(compact ? "name" : "details", intent)}>{!compact && <ReviewRow label={t("kind")} value={taxonomyLabel(categoryName, uiText)} />}<ReviewRow label={t("listing")} value={data.title} /><ReviewRow label={t("place")} value={[data.city, ...(data.locationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /></ReviewSection><ReviewSection title={uiText("Ui.text_de70e79498ecb6", { value1: String(t(`${intent}Intent`)) })} onEdit={() => editReview("intro", intent)}>{data.description && <ReviewRow label={t("description")} value={data.description} />}<ReviewRow label={t("copy41")} value={listingPriceLabel(Number(data.price), {price_currency:data.currency,price_on_request:data.priceOnRequest,price_negotiable:data.priceNegotiable}, undefined, locale, uiPriceText)} />{data.imageUrl && <Image src={data.imageUrl} alt={t("copy90")} width={720} height={480} sizes="(max-width: 640px) 100vw, 640px" className="max-h-40 w-full rounded-lg object-contain" />}<p className="rounded-xl border border-border bg-bg-primary p-3 text-xs leading-5 text-text-muted">{t("copy91")}</p></ReviewSection></div>; })}
           {draft.intents.includes("company") && (() => { const data = draft.sections.company ?? createQuickStartIntentData(); const categoryLabels = QUICK_START_CATEGORIES.company.filter((category) => data.categoryIds.includes(category.value)).map((category) => companyCategoryLabel(category.value, category.label)); const catering = data.cateringDetails; return <>
-            <ReviewSection title={t("copy92")} onEdit={() => editReview("details", "company")}><ReviewRow label={t("name")} value={data.title} /><ReviewRow label={t("place")} value={[data.city, ...(data.locationSettings?.additional ?? []).map(item => item.location)].join(" · ")} /><ReviewRow label={t("industries")} value={categoryLabels.join(", ")} /><ReviewRow label={contact("title")} value={[data.responsible?.firstName, data.responsible?.lastName].filter(Boolean).join(" ")} /></ReviewSection>
+            {compact && <ReviewSection title={t("industries")} onEdit={() => editReview("details", "company")}>{categoryLabels.join(", ")}</ReviewSection>}
+            <ReviewSection title={t("copy92")} onEdit={() => editReview(compact ? "name" : "details", "company")}><ReviewRow label={t("name")} value={data.title} /><ReviewRow label={t("place")} value={[data.city, ...(data.locationSettings?.additional ?? []).map(item => item.location)].join(" · ")} />{!compact && <ReviewRow label={t("industries")} value={categoryLabels.join(", ")} />}<ReviewRow label={contact("title")} value={[data.responsible?.firstName, data.responsible?.lastName].filter(Boolean).join(" ")} /></ReviewSection>
             <ReviewSection title={t("copy93")} onEdit={() => editReview("intro", "company")}>{data.description && <ReviewRow label={t("description")} value={data.description} />}{data.contactEmail && <ReviewRow label={t("copy35")} value={data.contactEmail} />}{data.contactPhone && <ReviewRow label={t("copy37")} value={data.contactPhone} />}{renderReviewLinks(data, data.website)}{isAnimalCompany(data.categoryIds) && <AnimalCompanySummary value={data.animalDetails} />}{data.categoryIds.includes(CATERING_COMPANY_CATEGORY.id) && catering.serviceTypes.length > 0 && <ReviewRow label={t("copy45")} value={catering.serviceTypes.map(item => taxonomyLabel(item, uiText)).join(", ")} />}{data.categoryIds.includes(SAFETY_MEDICAL_COMPANY_CATEGORY_ID) && data.services.length > 0 && <ReviewRow label={safetyMedical("servicesLabel")} value={data.services.map(service => safetyMedicalCompanyServiceLabel(service, safetyMedical)).join(", ")} />}{data.imageUrl && <Image src={data.imageUrl} alt={t("copy94")} width={320} height={160} sizes="320px" className="max-h-32 rounded-lg object-contain" />}</ReviewSection>
             <ReviewSection title={t("copy95")} onEdit={() => editReview("details", "company")}><p className="rounded-xl border border-gold/20 bg-gold/5 p-3 text-xs leading-5 text-text-secondary">{t("copy96")}</p></ReviewSection>
           </>; })()}
@@ -1139,11 +1258,12 @@ function ProfileSetupContent() {
 
       {completionPending && draft.completed.profile && <p role="status" className="mt-4 rounded-xl border border-gold/30 bg-gold/5 p-4 text-sm text-text-primary">{t("copy98")}</p>}
       {!inlineIssue && alert}
-      <div className="sticky bottom-0 z-30 max-sm:pr-28 -mx-4 mt-5 flex flex-col-reverse items-stretch justify-between gap-3 border-t border-border bg-bg-primary/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+      {(!compact || draft.step !== "goals") && <div className="sticky bottom-0 z-30 max-sm:pr-28 -mx-4 mt-5 flex flex-col-reverse items-stretch justify-between gap-3 border-t border-border bg-bg-primary/95 px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
         <button type="button" disabled={saving || uploading || currentIndex === 0} onClick={() => void back()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm text-text-primary disabled:cursor-not-allowed disabled:opacity-40"><ArrowLeft size={16} /> {t("copy99")}</button>
         {draft.step !== "review" ? <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">{draft.step === "intro" && <button type="button" disabled={saving || uploading || retrySeconds > 0} onClick={() => void skipOptional()} className="min-h-12 rounded-xl border border-border px-4 text-sm text-text-secondary disabled:opacity-50">{t("copy100")}</button>}<button type="button" disabled={saving || uploading || retrySeconds > 0} onClick={() => void next()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary disabled:opacity-50">{saving ? <><Loader2 size={16} className="animate-spin" /> {t("copy101")}</> : <>{t("copy102")}<ArrowRight size={16} /></>}</button></div> : <button type="button" disabled={saving || uploading || retrySeconds > 0} onClick={() => void finish()} className="inline-flex min-h-12 flex-wrap items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-center text-sm font-semibold leading-5 text-bg-primary disabled:opacity-50">{saving ? <><Loader2 size={17} className="shrink-0 animate-spin" /><span>{t("copy103")}</span></> : <><CheckCircle2 size={17} className="shrink-0" /><span>{retrySeconds > 0 ? t("retryFinish", {seconds:retrySeconds}) : completionPending ? t("finishPending") : completionActionLabel}</span></>}</button>}
-      </div>
+      </div>}
       <p className="mt-4 text-center text-xs leading-5 text-text-muted">{t("copy104")}</p>
+      </div>
     </div>
   </div>;
 }

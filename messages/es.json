@@ -1,4 +1,22 @@
 {
+  "SetupStart": {
+    "title": "¿Por dónde quieres empezar?",
+    "hint": "Solo necesitas una cuenta. Puedes añadir más secciones después.",
+    "personal": "Mostrar mi trabajo",
+    "personalHint": "Equipo técnico, fotografía y personas ante la cámara",
+    "company": "Presentar una empresa",
+    "companyHint": "Productoras, empresas de alquiler y servicios",
+    "location": "Ofrecer un lugar de rodaje",
+    "profession": "¿A qué te dedicas?",
+    "roles": "Elige tu actividad principal y hasta tres más.",
+    "data": "Tus datos",
+    "fundus": "¿Quieres añadir una colección personal?",
+    "areas": "Puedes elegir varias categorías. No necesitas una empresa.",
+    "begin": "Inicio",
+    "choose": "Elegir",
+    "info": "Datos",
+    "review": "Revisar"
+  },
   "CompanyVideos": {
     "publicTitle": "Videobook",
     "video": "Vídeo",
