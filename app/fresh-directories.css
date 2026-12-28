@@ -807,9 +807,8 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
     & .browse-directory__details:not(:has(> :not(.browse-directory__credits--empty, .browse-directory__director--empty))) { display: none; }
   }
 
-  /* Public vacancies are divided by fine rules; the listing itself remains
-     the only link. All rate, urgency, employer and date details stay intact. */
-  & [data-directory-job] {
+  /* Keep the row divider for both internal and external jobs after the card reset. */
+  &[data-frame-directory="jobs"] [data-directory-job] {
     margin-block: 0;
     border-bottom: 1px solid var(--directory-rule);
     overflow-wrap: anywhere;
