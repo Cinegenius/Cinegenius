@@ -16,6 +16,10 @@ Markus hat die Veröffentlichung am 27. Dezember beauftragt. Die Website integri
 
 Der Webstand `a5b40a34` ging am 27. Dezember 2026 um 13.56 Uhr MEZ über den geschützten Produktionsprozess live. Beide Domains wurden dem geprüften Commit und dem Deployment `dpl_E8dbhWGRDH2MbFqjUidzef5tF4dB` mit Status READY zugeordnet.
 
+## Erweiterung um externe Jobvorschläge · 28. Dezember 2026 · lokal geprüft
+
+[Einreichung und redaktionelle Prüfung](job-proposals.md) sind lokal vorbereitet. 167 Fachtests, 22 Designprüfungen und beide Ansichten in 24 Sprachen geprüft. AGENT JOBS recherchiert, MAIL klärt Freigaben. Keine Einreichung und keine Änderung bestehender Nutzerjobs. Datenbank, Agentenzugang und Webveröffentlichung bleiben bis zum separaten Auftrag offen.
+
 ## Vollständige Fresh-Frames-Bilder und Hochformatgruppen · 27. Dezember 2026 · veröffentlicht
 
 Nach Markus’ Liveauftrag und der für diesen Livegang erlaubten Git-Ausnahme als `9d84e7a5` über `dpl_9y2MpJ7qsK9kooCnTfLJKEP4v3GE` veröffentlicht; beide .co-Adressen READY und als Gast geprüft. Bilder vollständig, bis zu drei Hochformate je nach tatsächlichem Platz mit eigenen Namen und Fotolinks. 31 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und der vollständige gehostete Bau einschließlich TypeScript bestanden. Isolierte Komponenten bei 320/390/768/1440 Pixeln; live beide .co-Einstiege bei 390/1440 Pixeln einschließlich Zweiergruppe, Bildwechsel, Fokus und ohne Seitenfehler/Seitenüberlauf geprüft. Bestehende Auftragsprioritäten bleiben erhalten; keine native Veröffentlichung. [Umfang und Grenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#vollständige-fresh-frames-bilder-und-hochformatgruppen--27-dezember-2026--veröffentlicht).
