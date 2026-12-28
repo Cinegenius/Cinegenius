@@ -1,3 +1,7 @@
+## Kombinierbare Vorstellungen in Spotlight · 28. Dezember 2026 · Website veröffentlicht
+
+Die Mehrfachauswahl, Bewerbung, Videopräsentation, Auszeichnungen, Agenturen, Kinotermine und Verlinkungen sind auf der Website verfügbar. Die redaktionelle Prüfung bleibt aktiv. Die angemeldeten Abläufe mit echten Konten sowie die Prüfung auf einem physischen Gerät sind separat zu bestätigen. [Prüfbericht](test-reports/spotlight-links-2026-12-28.md)
+
 ## Spotlight · 28. Dezember 2026 · Website veröffentlicht
 
 [Spotlight](/spotlight) und die [Redaktion](/admin/spotlight) sind auf der Website verfügbar. Der erste öffentliche Beitrag erfordert eine Einreichung, die Abnahme durch das Mitglied und die redaktionelle Veröffentlichung. Erst ein als Highlight ausgewählter öffentlicher Beitrag aktiviert den Startseitenbereich. Geräteprüfung und Durchgang mit zwei echten Konten bleiben offen. [Prüfbericht](test-reports/spotlight-2026-12-28.md)

@@ -1,3 +1,9 @@
+## Kombinierbare Vorstellungen in Spotlight · 28. Dezember 2026 · Website veröffentlicht
+
+Unter [Spotlight](/spotlight/einreichen) sind alle acht Bereiche frei kombinierbar. Ein persönliches Porträt kann zum Beispiel einen Drehbuchauszug, Teamgesuche und eine Videopräsentation enthalten. Bewerbung, Interviewfragen, Auszeichnungen, Agenturen und Kinotermine sind freiwillig. Das Crew- oder Firmenprofil bleibt erhalten. Redaktion und einreichendes Mitglied geben die Fassung vor Veröffentlichung frei. Andere genannte Personen entscheiden unter [Meine Beiträge](/spotlight/meine-beitraege) über ihren Profilverweis.
+
+Webstand `7eb0ed1b` über `dpl_Ffy53V8CNwdscpakPCuqAy8AXYjT` veröffentlicht. 395 Fachtests, 22 Designprüfungen, 24 Sprachkataloge, beide vollständigen Bauten und acht Datenbankzugriffsprüfungen bestanden. 26 öffentliche Abrufe und acht Gastabläufe auf beiden .co-Adressen geprüft. Schreibende Browserabläufe mit Testdaten. Keine native Veröffentlichung oder physische Geräteabnahme. [Prüfbericht](docs/test-reports/spotlight-links-2026-12-28.md)
+
 ## Spotlight · 28. Dezember 2026 · Website veröffentlicht
 
 Unter `/spotlight` stellen Mitglieder sich, Firmen, Projekte und Filme vor. Nach der persönlichen Profileinrichtung steht die freiwillige Einladung unter dem Fundus. Die Redaktion prüft unter `/admin/spotlight`. Erst nach Bestätigung der konkreten Fassung durch das Mitglied kann ein anderer berechtigter Admin veröffentlichen oder terminieren. Private Journal- und Supportnachrichten bleiben unverändert.

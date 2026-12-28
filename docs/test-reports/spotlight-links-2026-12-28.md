@@ -1,0 +1,31 @@
+# Kombinierbare Vorstellungen und Verlinkungen in Spotlight · 28. Dezember 2026
+
+## Aus Sicht der Mitglieder
+
+Eine [Vorstellung](/spotlight/einreichen) ist ein eigenständiger Beitrag mit einer Adresse. Eigene Arbeit, Bewerbung, Projektidee und eine Präsentation fürs Kino oder die Messe können zusammenstehen. Das Crew- oder Firmenprofil bleibt erhalten. Die [Anleitung](../spotlight-medien.md) beschreibt die Auswahl, Medien, Grenzen und Zustimmung zu Verlinkungen.
+
+Beim Vergleich mit anderen Plattformen waren die Angaben zu Mitwirkenden, Regiestatement, Vorführungen und Auszeichnungen bei [FilmFreeway](https://filmfreeway.com/help/article/16082/what-information-does-filmfreeway-collect-from-submitters) sowie Agenturverweise und Showreels bei [Filmmakers Europe](https://api.filmmakers.eu/actor-profiles) für die Gestaltung hilfreich. Die Mitglieder wählen in Spotlight selbst aus, welche Aspekte sie zusammen zeigen möchten. Es gibt keinen Datenimport von diesen Plattformen.
+
+## Fachliche und technische Prüfungen
+
+- 395 gezielte Tests bestanden. Die Tests durchlaufen für acht Rubriken alle 255 nicht leeren Kombinationen. Weitere Fälle prüfen vorhandene Entwürfe, ausgewählte und ausgeblendete Kapitel, Vorstellung und Bewerbung, Video, Kinotermin, Suche, Teamgesuche, Links, Sichtbarkeit und Redaktion. Die Zahl der Kombinationen ist in den Testläufen enthalten.
+- 22 Designprüfungen und 24 Sprachkataloge bestanden. Nach Korrektur von fünf markierten Textstellen wurden die Prüfungen wiederholt. Die statische Prüfung der 32 Spotlight-Dateien war sauber. Im persönlichen Profileditor blieben dieselben zwei Fehler und zwei Warnungen wie im Ausgangsstand. Die öffentliche Profilseite war bei dieser Prüfung fehlerfrei.
+- Browserprüfungen mit lokalen Beispielen in Chromium und WebKit umfassten unter anderem die Übersicht und den Artikel bei 320, 390, 768 und 1.440 Pixeln. Für den Editor gab es weitere Prüfungen bei 320 Pixeln in 24 Sprachen. Der erste WebKit-Aufbau blockierte auch lokale Mediensymbole des Browsers. Mit der korrigierten lokalen Versuchsanordnung bestand die Wiederholung.
+- In beiden Browsern wurden auf dem abschließenden Stand Porträt, Idee und Drehbuch kombiniert, Kapitel aus- und eingeblendet, Bewerbung und Video gemeinsam aktiviert, Filmpreis, Agentur und Kinotermin ergänzt, der Entwurf gespeichert und erneut geladen sowie Vorschau und Einreichung geprüft. Ein vollständiger Kinotermin ohne Upload bestand. Ein unvollständiger Termin und eine Videopräsentation ohne Video wurden abgewiesen.
+- Die Datenbanktests prüfen unter anderem die Freigabe einer konkreten Fassung, Ablehnen und Widerrufen, Profilrückverweise, gesperrte Personen und die erneute Prüfung nach einer Änderung. Der Zugriff auf die öffentlichen Quellen wurde mit Anfragen ohne Ergebniszeilen geprüft.
+
+## Freigabe und Betrieb
+
+Der lokale Gesamtbau in einer getrennten Kopie erzeugte 236 statische Seiten. Diese Kopie verwendete einen separaten Bauprozess und einen Worker. Für den lokalen Bau ohne Produktionszugänge standen die Startseitenempfehlungen und die Datenbank für die Projektansicht nicht zur Verfügung. Die zusätzliche TypeScript-Prüfung auf dem unveränderten Veröffentlichungsstand bestand.
+
+Die Änderung `20261228173255_focus_references.sql` wurde in zwei zurückgerollten Proben mit anschließendem Leseabgleich geprüft, zuerst für die Ausgangsfassung und nach den Textkorrekturen für die endgültige Fassung. Nach der Übernahme bestätigte der unabhängige Abgleich die Datenbankmerkmale, die Vorgaben zu Kontolöschung, Speicher und Wiederherstellung. Acht Leseprüfungen ohne Ergebniszeilen bestätigten die vier erlaubten Serverzugriffe und die vier abgewiesenen anonymen Direktzugriffe. Es gab keine Kontolöschung und keine Wiederherstellung.
+
+Webstand `7eb0ed1b` über `dpl_Ffy53V8CNwdscpakPCuqAy8AXYjT` veröffentlicht. 395 Fachtests, 22 Designprüfungen, 24 Sprachkataloge, beide vollständigen Bauten und acht Datenbankzugriffsprüfungen bestanden. 26 öffentliche Abrufe und acht Gastabläufe auf beiden .co-Adressen geprüft. Schreibende Browserabläufe mit Testdaten. Keine native Veröffentlichung oder physische Geräteabnahme.
+
+Ausgangspunkt war `8060f916`. Die beiden Produktänderungen `0c8c87ab` und `7eb0ed1b` gingen über den unveränderten geschützten Ablauf aus sauberem `main` bei identischem `origin/main` an das geprüfte Projekt. Alle 64 geänderten Dateien wurden abgeglichen. 4553 gemeinsame Quellen wurden mit dem gehosteten Stand verglichen. Die private Demo blieb ausgeschlossen. Die Liste der 48 Produktionsvariablen blieb unverändert.
+
+Chrome und WebKit prüften bei 320, 390, 768 und 1.440 Pixeln die Übersicht, Menschen, Projekte, Hinter den Kulissen, Kino, Finanzierung und den Anmelderückweg. Weitere Abläufe führten von der deutschen und englischen Startseite über die Navigation zu Spotlight und per Browser zurück. Für fehlende Artikel wurden Fehleransicht und `noindex` geprüft. Die neuen geschützten Zugänge zu Zielen, Weiterleitung und Erwähnungen lieferten Gästen 401 mit Speichersperre.
+
+Der gehostete Bau meldete zeitweise fehlende Startseitenempfehlungen. Alle vier nachfolgenden Aufrufe der Startseite im Browser enthielten jeweils zehn Locationlinks. Von 18:12:09 bis 18:13:04 UTC verzeichnete der Anbieter für den veröffentlichten Stand keine Fehler der Stufen Error oder Fatal. Das ist eine Momentaufnahme. Für die bisher gemessenen Aufrufe von Startseite und News sowie Abschlüsse und Fehler der Profileinrichtung wurden vor und nach der Veröffentlichung ausschließlich Summen abgefragt. In den ersten 37 Sekunden nach dem Wechsel gab es noch keine neuen Ereignisse in diesen Gruppen. Eine Nutzungsquote für Spotlight ist daraus nicht ableitbar. Es wurden keine neuen Messereignisse zu Beiträgen oder Verweisen angelegt.
+
+Die Browserprüfungen zur Einreichung und Rückmeldung verwendeten lokale Testdaten. Weder ein Beitrag noch eine Freigabe wurde zum Test öffentlich eingestellt. Ein Durchgang mit zwei angemeldeten Livekonten, ein produktiver Medienupload, die externe Videowiedergabe, eine Zahlung, die native App und ein physischer Safari-Test bleiben außerhalb dieser Prüfung. Die internen Nachweise liegen unter `/srv/cinegenius/handoffs/20261228-spotlight-links/`.
