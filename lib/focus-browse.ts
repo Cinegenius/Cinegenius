@@ -49,7 +49,10 @@ export function focusTabMatches(item:FocusCard, tab: FocusTab, saved: readonly s
 
 export const focusFacets = ["kind","phase","need","genre","country","city","language","year","minutes"] as const;
 export type FocusFacet = typeof focusFacets[number];
-export type Facets = Partial<Record<FocusFacet,string>>;
+export type Facets = Partial<Record<FocusFacet,string>> & {kinds?:string[]};
+export function selectedFocusKinds(filters: Facets) {
+  return filters.kinds ?? (filters.kind ? [filters.kind] : []);
+}
 function facetValues(row:FocusCard,key:FocusFacet):string[] {
   if(key==="kind") return focusKinds(row);
   if(key==="need") return focusNeeds(row).map(item=>item.need);
@@ -61,8 +64,10 @@ export function focusOptions(items: FocusCard[], key: FocusFacet) {
 const normal = (value:string) => value.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase();
 export function filterFocus(items:FocusCard[], query:string, filters:Facets, translate?:(key:string)=>string) {
   const parts = normal(query.trim()).split(/\s+/).filter(Boolean);
+  const kinds = selectedFocusKinds(filters);
   return items.filter(item => {
-    if (focusFacets.some(key=>filters[key] && !facetValues(item,key).includes(filters[key]))) return false;
+    if (kinds.length && !focusKinds(item).some(kind=>kinds.includes(kind))) return false;
+    if (focusFacets.some(key=>key!=="kind" && filters[key] && !facetValues(item,key).includes(filters[key]))) return false;
     if (!parts.length) return true;
     const words = normal([item.title,item.author,item.intro,item.factSearch,...focusFacets.flatMap(key=>facetValues(item,key).flatMap(value=>
       translate && (key==="kind" || key==="phase") ? [value,translate("Focus."+key+"."+value)] : [value]

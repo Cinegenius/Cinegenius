@@ -9,7 +9,7 @@ import HomeMap from "@/components/HomeMap";
 import NativeSimpleAreas from "./NativeSimpleAreas";
 import styles from "./NativeSimpleDiscovery.module.css";
 
-type Props = { backdrop: ReactNode; intro: ReactNode; feature?: ReactNode; discovery: ReactNode; note: ReactNode; news: ReactNode; jobs: ReactNode; recommendations: ReactNode; notice: ReactNode; apps: ReactNode; photos: ReactNode; partners: ReactNode; board: ReactNode; projects: ReactNode };
+type Props = { backdrop: ReactNode; intro: ReactNode; feature?: ReactNode; discovery: ReactNode; note: ReactNode; news: ReactNode; jobs: ReactNode; recommendations: ReactNode; notice: ReactNode; apps: ReactNode; photos: ReactNode; partners: ReactNode; board: ReactNode };
 
 /** One set of server reader slots, one mounted map. No native boot/auth mutations. */
 export default function NativeHomePresentation(slots: Props) {
@@ -46,7 +46,7 @@ export default function NativeHomePresentation(slots: Props) {
     </> : <>
       <div className="site-container home-feed">
         {slots.news}
-        <div className="home-opportunities">{slots.jobs}{slots.projects}</div>
+        {slots.jobs}
         {slots.partners}
         {slots.recommendations}
         {slots.apps}

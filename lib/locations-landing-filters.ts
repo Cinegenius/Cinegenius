@@ -8,7 +8,7 @@ import { matchesBrowsePlace, type BrowseRadius } from "./browse-radius";
 
 export type LocationLandingFilters = LocationDetailFilters & {
   q: string; cityText: string; country: string; region: string; city: string;
-  type: string; section?: string; currency?: string; min: string; max: string; sort: string;
+  type: string; moreTypes?: string[]; section?: string; currency?: string; min: string; max: string; sort: string;
   lage: string; power: string; instant: string; verified: string;
 };
 
@@ -43,6 +43,30 @@ function category(value: string | string[] | undefined): string {
   return KNOWN_TYPES.find(type => textKey(type) === key) ?? original;
 }
 
+// Keep the existing type parameter intact. Custom location names may contain commas.
+function moreLocationTypes(value: string | string[] | undefined, primary: string): string[] {
+  if (!primary || !value) return [];
+  let items: unknown = value;
+  if (typeof value === "string") {
+    try { items = JSON.parse(value); } catch { return []; }
+  }
+  if (!Array.isArray(items)) return [];
+  const seen = new Set([textKey(primary)]);
+  const result: string[] = [];
+  for (const item of items) {
+    if (typeof item !== "string") continue;
+    const name = category(item), key = textKey(name);
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
+    result.push(name);
+  }
+  return result;
+}
+
+export function selectedLocationTypes(filters: LocationLandingFilters): string[] {
+  return filters.type ? [filters.type, ...(filters.moreTypes ?? [])] : [];
+}
+
 function price(value: string | string[] | undefined): string {
   const raw = first(value);
   if (raw.length > 20 || !/^\d+(?:[.,]\d{1,6})?$/.test(raw)) return "";
@@ -52,12 +76,13 @@ function price(value: string | string[] | undefined): string {
 
 export function readLocationLandingFilters(params: Record<string, string | string[] | undefined>): LocationLandingFilters {
   const sort = first(params.sort);
+  const type = category(params.type), moreTypes = moreLocationTypes(params.moreTypes, type);
   return {
     ...readLocationDetailFilters(params),
     q: text(params.q, 200), cityText: text(params.cityText, 120),
     country: identifier(params.country), region: identifier(params.region), city: identifier(params.city),
     ...(isCurrencyCode(first(params.currency)) ? {currency:first(params.currency)} : {}),
-    type: category(params.type), ...(identifier(params.section) ? {section: locationSectionKey(identifier(params.section))} : {}), min: price(params.min), max: price(params.max),
+    type, ...(moreTypes.length ? { moreTypes } : {}), ...(identifier(params.section) ? {section: locationSectionKey(identifier(params.section))} : {}), min: price(params.min), max: price(params.max),
     sort: SORTS.has(sort) ? sort : "featured",
     lage: ["Innen", "Außen", "Innen & Außen"].includes(first(params.lage)) ? first(params.lage) : "",
     power: first(params.power) === "1" ? "1" : "",
@@ -69,6 +94,7 @@ export function readLocationLandingFilters(params: Record<string, string | strin
 export function locationLandingParams(filters: LocationLandingFilters): URLSearchParams {
   const normalized = readLocationLandingFilters(filters), params = new URLSearchParams();
   for (const key of PARAMS) if (normalized[key] && !(key === "sort" && normalized.sort === "featured")) params.set(key, normalized[key]);
+  if (normalized.moreTypes) params.set("moreTypes", JSON.stringify(normalized.moreTypes));
   return params;
 }
 
@@ -82,7 +108,9 @@ function locationMatches(row: FilterableLocation, query: string): boolean {
 }
 
 export function filterLandingLocations<T extends FilterableLocation>(rows: T[], filters: LocationLandingFilters, categoryLabel: (value: string) => string, radius: BrowseRadius | null = null, options: { requireFacts?: boolean } = {}): T[] {
-  const f = readLocationLandingFilters(filters), query = textKey(f.q), categoryKey = textKey(f.type);
+  const f = readLocationLandingFilters(filters), query = textKey(f.q);
+  const selected = selectedLocationTypes(f);
+  const categoryKeys = new Set(selected.map(textKey));
   const currency = f.currency || (f.min || f.max || f.sort.startsWith("price-") ? "EUR" : "");
   const result = rows.filter(row => {
     if (f.section && locationSectionKey(row.type) !== f.section) return false;
@@ -97,7 +125,10 @@ export function filterLandingLocations<T extends FilterableLocation>(rows: T[], 
     if (f.instant && !row.instantBook) return false;
     if (f.verified && !row.verified) return false;
     if (f.cityText && !radius && !locationMatches(row, f.cityText)) return false;
-    if (categoryKey && textKey(category(row.type)) !== categoryKey && !locationCategoryMatches(category(row.type), f.type)) return false;
+    if (selected.length) {
+      const type = category(row.type);
+      if (!categoryKeys.has(textKey(type)) && !selected.some(value => locationCategoryMatches(type, value))) return false;
+    }
     if (f.min || f.max) {
       if (!hasKnownPrice(row)) return false;
       if (f.min && row.price < Number(f.min)) return false;
@@ -126,14 +157,16 @@ export function filterLandingLocations<T extends FilterableLocation>(rows: T[], 
   }).map(({ row }) => row);
 }
 
-export function locationLandingCategoryOptions(rows: { type: string }[], labelFn: (value: string) => string, locale: string, selectedType?: string): { value: string; label: string }[] {
+export function locationLandingCategoryOptions(rows: { type: string }[], labelFn: (value: string) => string, locale: string, selectedType?: string | string[]): { value: string; label: string }[] {
   const values = new Map<string, { value: string; label: string }>();
   for (const row of rows) {
     const value = category(row.type), key = textKey(value);
     if (value && !values.has(key)) values.set(key, { value, label: labelFn(value) });
   }
-  const selected = category(selectedType), selectedKey = textKey(selected);
-  if (selected) values.set(selectedKey, { value: selected, label: values.get(selectedKey)?.label ?? labelFn(selected) });
+  for (const choice of Array.isArray(selectedType) ? selectedType : [selectedType]) {
+    const selected = category(choice), selectedKey = textKey(selected);
+    if (selected) values.set(selectedKey, { value: selected, label: values.get(selectedKey)?.label ?? labelFn(selected) });
+  }
   const collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
   return [...values.values()].sort((a, b) => collator.compare(a.label, b.label) || a.value.localeCompare(b.value, locale));
 }

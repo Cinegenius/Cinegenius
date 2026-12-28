@@ -292,23 +292,34 @@ function CreatorsInner({
 
   // Hierarchical filter state
   const [selectedRoles, setSelectedRoles] = useViewState<Set<string>>("crew.selectedRoles", () => new Set(initialFilters.role ? [initialFilters.role] : []));
-  const [sidebarDept, setSidebarDept] = useViewState<string | null>("crew.sidebarDept", () => initialFilters.department || null);
+  const [departmentFilter, setSidebarDept] = useViewState<string | null>("crew.sidebarDept", () => initialFilters.department || null);
+
+  const sidebarDept = nativeAppearance ? departmentFilter?.split(",")[0] || null : departmentFilter;
+  const selectedDepartments = useMemo(() => sidebarDept && !isProviderFilter(sidebarDept)
+    ? sidebarDept.split(",") : [], [sidebarDept]);
 
   // Keep canonical catalogue IDs and order; show only roles represented by public profiles.
   const availableOccupations = useMemo(() => occupationCatalogue.filter(option => filterCrewOccupations(allCreators, null, [option.roleId]).length > 0), [allCreators]);
   const roleFilterOptions = useMemo(() => availableOccupations
-    .filter(option => !sidebarDept || sidebarDept === CREW_PROVIDER_FILTER || option.departmentId === sidebarDept)
+    .filter(option => !sidebarDept || sidebarDept === CREW_PROVIDER_FILTER || selectedDepartments.includes(option.departmentId))
     .map(option => ({
       value: option.roleId,
       label: getDepartmentRoleLabel(option.departmentId, option.label, locale, animals, taxonomyText),
       searchTerms: [...getOccupationSearchTerms(option.label), ...getDepartmentRoleFormLabels(option.departmentId, option.label, locale, animals, taxonomyText)],
-    })), [availableOccupations, sidebarDept, locale, animals, taxonomyText]);
+    })), [availableOccupations, sidebarDept, selectedDepartments, locale, animals, taxonomyText]);
   const activeDepts = useMemo(() => departments.filter(dept => filterCrewOccupations(allCreators, dept.id).length > 0), [allCreators]);
 
   const chooseSidebarDept = (deptId: string | null) => {
     setSelectedRoles(new Set());
     setSidebarDept(deptId);
     if (deptId === null && viewMode !== "map") setViewMode("grid");
+  };
+
+  const chooseDepartments = (values: string[]) => {
+    const ids = values.filter(id => departments.some(department => department.id === id));
+    setSidebarDept(ids.join(",") || null);
+    setSelectedRoles(previous => new Set([...previous].filter(role =>
+      !ids.length || ids.includes(occupationById(role)?.departmentId ?? ""))));
   };
 
   const removeRole = (role: string) =>
@@ -331,7 +342,7 @@ function CreatorsInner({
   }, [launchKey]);
 
   const filterParams = new URLSearchParams();
-  if (sidebarDept && departments.some(dept => dept.id === sidebarDept)) filterParams.set("department", sidebarDept);
+  if (selectedDepartments.length) filterParams.set("department", selectedDepartments.join(","));
   if (selectedRoles.size === 1) filterParams.set("role", [...selectedRoles][0]);
   if (near) { filterParams.set("near", near.id); filterParams.set("radius", String(near.radius)); }
   if (query) filterParams.set("q", query);
@@ -375,7 +386,7 @@ function CreatorsInner({
     if (isProviderFilter(sidebarDept)) {
       result = filterProviderProfiles(result, sidebarDept!);
     } else if (sidebarDept) {
-      result = filterCrewOccupations(result, sidebarDept);
+      result = filterCrewOccupations(result, selectedDepartments);
     }
 
     if (vendorOnly) result = result.filter((c) => c.isVendor === true);
@@ -419,7 +430,7 @@ function CreatorsInner({
     }
 
     return result;
-  }, [query, selectedRoles, sidebarDept, availableOnly, vendorOnly, near, cityText, cityFilter, countryFilter, regionFilter, languageFilter,
+  }, [query, selectedRoles, sidebarDept, selectedDepartments, availableOnly, vendorOnly, near, cityText, cityFilter, countryFilter, regionFilter, languageFilter,
       profileTypeFilter, hairFilter, eyeFilter, bodyFilter, travelFilter, ageMinFilter, ageMaxFilter,
       sortKey, allCreators, isTopMode, locale, uiText, mixEpoch]);
 
@@ -440,8 +451,8 @@ function CreatorsInner({
   const visibleCount = pagination.filterKey === resultKey ? pagination.visibleCount : PAGE_SIZE;
   const crewGroups = useMemo(() => viewMode === "grid" || directoryPending
     ? []
-    : groupCrewByDepartment(filtered, visibleCount, sidebarDept, selectedRoles),
-  [viewMode, directoryPending, filtered, visibleCount, sidebarDept, selectedRoles]);
+    : groupCrewByDepartment(filtered, visibleCount, selectedDepartments, selectedRoles),
+  [viewMode, directoryPending, filtered, visibleCount, selectedDepartments, selectedRoles]);
   const setVisibleCount = (next: number | ((value: number) => number)) =>
     setPagination({ filterKey: resultKey, visibleCount: typeof next === "function" ? next(visibleCount) : next });
 
@@ -471,26 +482,17 @@ function CreatorsInner({
 
   // ── Mobile promoted role shortcuts ────────────────────────────────────
 
-  const secondaryFilterCount = [
-    availableOnly,
-    !!near,
-    !!cityText,
-    !!cityFilter,
-    !!countryFilter,
-    !!regionFilter,
-    !!languageFilter,
-    !!profileTypeFilter,
-    !!hairFilter,
-    !!eyeFilter,
-    !!bodyFilter,
-    !!travelFilter,
-    !!(ageMinFilter || ageMaxFilter),
-  ].filter(Boolean).length + selectedRoles.size;
-
   const mobileChips: BrowseChip[] = [
     ...(near ? [{ id: "near", label: uiText("Genie.searchNear", { city: placeLabels("city", near.id, near.name), radius: near.radius }), onRemove: () => setNear(null) }] : []),
     ...(cityText ? [{ id: "city-text", label: `${uiText("Places.city")}: ${cityText}`, onRemove: () => setCityText("") }] : []),
-    ...(sidebarDept ? [{ id: "area", label: sidebarDept === CREW_PROVIDER_FILTER ? uiText("nav.crew") : sidebarDept === "__locations" ? uiText("nav.locations") : sidebarDept === "__marktplatz" ? uiText("nav.marketplace") : getDeptLabel(departments.find((department) => department.id === sidebarDept) ?? departments[0], locale, animals, taxonomyText), onRemove: () => chooseSidebarDept(null) }] : []),
+    ...(isProviderFilter(sidebarDept) ? [{
+      id: "area", label: sidebarDept === CREW_PROVIDER_FILTER ? uiText("nav.crew") : sidebarDept === LOCATION_PROVIDER_FILTER ? uiText("nav.locations") : uiText("nav.marketplace"),
+      onRemove: () => chooseSidebarDept(null),
+    }] : []),
+    ...selectedDepartments.map(id => ({
+      id: "category:" + id, label: getDeptLabel(departments.find(department => department.id === id) ?? departments[0], locale, animals, taxonomyText),
+      onRemove: () => chooseDepartments(selectedDepartments.filter(value => value !== id)),
+    })),
     ...[...selectedRoles].map((role) => ({ id: `role-${role}`, label: taxonomyLabel(occupationById(role)?.label ?? role, uiText), onRemove: () => removeRole(role) })),
     ...(cityFilter ? [{ id: "city", label: cityLabel(cityFilter), onRemove: () => setCityFilter("") }] : []),
     ...(countryFilter ? [{ id: "country", label: countryLabel(countryFilter), onRemove: () => changePlaceFilters({country:"",region:"",city:""}) }] : []),
@@ -537,11 +539,13 @@ function CreatorsInner({
         categoryLabel={t("deptFilter")}
         allCategoryLabel={uiText("Ui.text_bc0b501bb3186b")}
         categories={[
-          ...(filterProviderProfiles(allCreators, CREW_PROVIDER_FILTER).length ? [{value:CREW_PROVIDER_FILTER,label:uiText("nav.crew")}] : []),
+          ...(nativeAppearance && filterProviderProfiles(allCreators, CREW_PROVIDER_FILTER).length ? [{value:CREW_PROVIDER_FILTER,label:uiText("nav.crew")}] : []),
           ...activeDepts.map((department) => ({ value: department.id, label: getDeptLabel(department, locale, animals, taxonomyText) })),
-          ...(filterProviderProfiles(allCreators, LOCATION_PROVIDER_FILTER).length ? [{ value: LOCATION_PROVIDER_FILTER, label: uiText("Ui.text_e05308bad64468") }] : []),
-          ...(filterProviderProfiles(allCreators, MARKETPLACE_PROVIDER_FILTER).length ? [{ value: MARKETPLACE_PROVIDER_FILTER, label: uiText("Ui.text_47ce00e52d872a") }] : []),
+          ...(nativeAppearance && filterProviderProfiles(allCreators, LOCATION_PROVIDER_FILTER).length ? [{ value: LOCATION_PROVIDER_FILTER, label: uiText("Ui.text_e05308bad64468") }] : []),
+          ...(nativeAppearance && filterProviderProfiles(allCreators, MARKETPLACE_PROVIDER_FILTER).length ? [{ value: MARKETPLACE_PROVIDER_FILTER, label: uiText("Ui.text_47ce00e52d872a") }] : []),
         ]}
+        categoryValues={selectedDepartments}
+        onCategoryValuesChange={chooseDepartments}
         categoryValue={sidebarDept ?? ""}
         onCategoryChange={(value) => { setSelectedRoles(new Set()); chooseSidebarDept(value || null); }}
         resultCount={directoryPending ? null : matching.length} resultSummary={directoryPending ? (loadError ? t("resultsLoadFailed") : t("resultsLoading")) : t("results", { count: matching.length })}
@@ -551,7 +555,7 @@ function CreatorsInner({
           marketplace={filterProviderProfiles(allCreators, MARKETPLACE_PROVIDER_FILTER).length > 0}
           onChange={value => { setSelectedRoles(new Set()); chooseSidebarDept(value); }} />}
         viewControls={viewControls}
-        filterCount={secondaryFilterCount + (sidebarDept ? 1 : 0)}
+        filterCount={mobileChips.length}
         chips={mobileChips}
         onReset={resetMobileFilters}
         resetLabel={t("resetFilters")}

@@ -296,7 +296,8 @@ export default async function CreatorsPage({
         hasMoreProfiles={profiles.length >= 96}
         initialFilters={{
           genie: params.genie === "1",
-          department: typeof params.department === "string" && departments.some(dept => dept.id === params.department) ? params.department : "",
+          department: typeof params.department === "string"
+            ? [...new Set(params.department.split(",").filter(id => departments.some(department => department.id === id)))].join(",") : "",
           role: typeof params.role === "string" ? occupationById(params.role)?.roleId ?? "" : "",
           near: typeof params.near === "string" && typeof params.radius === "string" ? resolveCrewNear(params.near, params.radius, locale) : null,
           view: Array.isArray(params.view) ? params.view[0] ?? "" : params.view ?? "",

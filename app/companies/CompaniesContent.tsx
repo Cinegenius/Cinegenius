@@ -8,7 +8,7 @@ import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters"
 import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
 import { useNativeBrowseRadius } from "@/lib/use-native-browse-radius";
 import { canonicalCompanyServiceIds } from "@/lib/company-service-filter";
-import { companyDirectoryMatchesCategory, companyDirectorySections, companyDirectoryServiceIds } from "@/lib/company-directory-sections";
+import { companyDirectoryCategories, companyDirectoryMatchesCategory, companyDirectorySections, companyDirectoryServiceIds, companyMatchesAnyCategory } from "@/lib/company-directory-sections";
 import { CompanyCategoryIcon } from "@/components/companies/CompanyCategoryIcon";
 import DirectoryCategorySections from "@/components/DirectoryCategorySections";
 import BrowseGeography from "@/components/BrowseGeography";
@@ -45,7 +45,7 @@ MapPin
 import { useLocale,useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback,useEffect,useMemo,useRef } from "react";
+import { startTransition,useCallback,useEffect,useMemo,useOptimistic,useRef } from "react";
 
 
 const PAGE_SIZE = 24;
@@ -81,15 +81,25 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
 
   const [search, setSearch] = useViewState("companies.search", "");
   const router = useRouter(), pathname = usePathname(), params = useSearchParams();
-  const category = params.get("category");
-  const selectedCategory = category && Object.hasOwn(COMPANY_CATEGORY_BY_ID, category) ? category : null;
-  const setSelectedCategory = (id: string | null) => {
-    if (id === category || (id && !Object.hasOwn(COMPANY_CATEGORY_BY_ID, id))) return;
+  const [category, showCategory] = useOptimistic(params.get("category"));
+  const selectedCategories = useMemo(() => {
+    const ids = companyDirectoryCategories(category);
+    return nativeAppearance ? ids.slice(0, 1) : ids;
+  }, [category, nativeAppearance]);
+  const selectedCategory = selectedCategories[0] ?? null;
+  const setSelectedCategories = (ids: string[]) => {
+    const value = ids.join(",") || null;
+    if (value === category) return;
     const next = new URLSearchParams(params);
-    if (id) next.set("category", id);
+    if (value) next.set("category", value);
     else next.delete("category");
-    router.replace(pathname + (next.size ? `?${next}` : "") + window.location.hash, { scroll: false });
+    // Reflect a second selection immediately while Next updates the current URL.
+    startTransition(() => {
+      showCategory(value);
+      router.replace(pathname + (next.size ? `?${next}` : "") + window.location.hash, { scroll: false });
+    });
   };
+  const setSelectedCategory = (id: string | null) => setSelectedCategories(id ? [id] : []);
   const [cityFilter, setCityFilter] = useViewState("companies.cityFilter", "");
   const [countryFilter, setCountryFilter] = useViewState("companies.countryFilter", "");
   const [regionFilter, setRegionFilter] = useViewState("companies.regionFilter", "");
@@ -131,15 +141,15 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
           companyCategoryMatchesQuery(id, q, taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText)));
       });
     }
-    if (selectedCategory) result = result.filter((c) => companyDirectoryMatchesCategory(c,selectedCategory));
+    if (selectedCategories.length) result = result.filter(c => companyMatchesAnyCategory(c, selectedCategories));
     result = result.filter(c => matchesBrowsePlace(c,{country:countryFilter,region:regionFilter,city:cityFilter},radius));
     if (verifiedOnly) result = result.filter((c) => c.verified);
     if (sortKey === "newest") result = [...result].sort((a, b) => b.created_at.localeCompare(a.created_at));
     if (sortKey === "name") result = [...result].sort((a, b) => a.name.localeCompare(b.name, locale));
     return prioritizeGeographically(result, geography.preferred);
-  }, [initialCompanies, search, selectedCategory, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, locale, geography.preferred, radius, companyCategoryLabel, uiText]);
+  }, [initialCompanies, search, selectedCategories, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, locale, geography.preferred, radius, companyCategoryLabel, uiText]);
 
-  const filterKey = JSON.stringify([search, selectedCategory, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, geography.key, radius]);
+  const filterKey = JSON.stringify([search, selectedCategories.join(",") || null, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, geography.key, radius]);
   const acceptsMapPlace = useMemo(() => (place: object) => matchesBrowseLocation(place, {country: countryFilter, region: regionFilter, city: cityFilter}, radius), [countryFilter, regionFilter, cityFilter, radius]);
   const map = useDirectoryMap("companies", filterKey, filtered, viewMode === "map", acceptsMapPlace);
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -169,11 +179,13 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
     setCountryFilter(""); setRegionFilter(""); setVerifiedOnly(false); setSortKey("newest"); map.setBounds(null); resetPage();
   };
 
-  const selectedCat = selectedCategory ? COMPANY_CATEGORY_BY_ID[selectedCategory] : null;
   const hasAnyFilter = Boolean(regionFilter || search || selectedCategory || cityFilter || countryFilter || verifiedOnly || (viewMode === "map" && map.bounds));
 
   const mobileChips: BrowseChip[] = [
-    ...(selectedCat ? [{ id: "category", label: taxonomyLabel(companyCategoryLabel(selectedCat.id, selectedCat.label), uiText), onRemove: () => setSelectedCategory(null) }] : []),
+    ...selectedCategories.map(id => ({
+      id: nativeAppearance ? "category" : `category:${id}`, label: categoryLabel(id),
+      onRemove: () => setSelectedCategories(selectedCategories.filter(value => value !== id)),
+    })),
     ...(cityFilter ? [{ id: "city", label: cityLabel(cityFilter), onRemove: () => setCityFilter("") }] : []),
     ...(countryFilter ? [{ id: "country", label: countryLabel(countryFilter), onRemove: () => { setCountryFilter(""); setRegionFilter(""); setCityFilter(""); } }] : []),
     ...(regionFilter ? [{ id: "region", label: regionLabel(regionFilter), onRemove: () => { setRegionFilter(""); setCityFilter(""); } }] : []),
@@ -198,7 +210,8 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         onSortChange={value => { geography.setEnabled(false); setSortKey(value); }}
         categoryLabel={t("filterCategory")}
         allCategoryLabel={uiText("Ui.text_aecf68fa0908cc")}
-        categories={COMPANY_CATEGORIES.filter(category => category.id === selectedCategory || initialCompanies.some(company => companyDirectoryMatchesCategory(company,category.id))).map((category) => ({ value: category.id, label: taxonomyLabel(companyCategoryLabel(category.id, category.label), uiText) }))}
+        categories={COMPANY_CATEGORIES.filter(category => selectedCategories.includes(category.id) || initialCompanies.some(company => companyDirectoryMatchesCategory(company,category.id))).map(category => ({ value: category.id, label: categoryLabel(category.id) }))}
+        categoryValues={selectedCategories} onCategoryValuesChange={setSelectedCategories}
         categoryValue={selectedCategory ?? ""}
         onCategoryChange={(value) => setSelectedCategory(value || null)}
         resultCount={filtered.length} resultSummary={`${filtered.length} ${t("resultsCount")}`}

@@ -53,7 +53,12 @@ export default function TiereContent({ serverListings }: { serverListings: Anima
   const speciesLabel = (value: string) => animalSpecies(value) ? animals(`species.${animalSpecies(value)!.id}`) : value;
   const trainingLabel = (value: string) => ({ "Kinoprofi": uiText("BrowseFilters.trainingPro"), "Erfahren": uiText("BrowseFilters.trainingExperienced"), "Grundgehorsam": uiText("BrowseFilters.trainingBasic"), "Ungeübt": uiText("BrowseFilters.trainingNone") })[value] ?? value;
 
-  const [species, setSpecies] = useViewState("animals.species", "Alle");
+  const [species, setSpecies] = useViewState<string | string[]>("animals.species", "Alle");
+  // Previous history entries and the native picker use a single species.
+  const selectedSpecies = useMemo(() => {
+    const values = Array.isArray(species) ? species : [species];
+    return [...new Set(values.filter(value => value && value !== "Alle").map(value => animalSpecies(value)?.id ?? value))];
+  }, [species]);
   const [training, setTraining] = useViewState("animals.training", "Alle");
   const [deliveryOnly, setDeliveryOnly] = useViewState("animals.delivery", false);
   const [liveRatings, setLiveRatings] = useState<Record<string, { avg: number; count: number }>>({});
@@ -127,14 +132,14 @@ export default function TiereContent({ serverListings }: { serverListings: Anima
       if (!matchesPlace(a, "country", place.country) || !matchesPlace(a, "region", place.region) || !matchesPlace(a, "city", place.city)) return false;
       if (search && !a.title.toLowerCase().includes(search.toLowerCase()) &&
           !a.category.toLowerCase().includes(search.toLowerCase())) return false;
-      if (species !== "Alle" && (animalSpecies(a.category)?.id ?? a.category) !== (animalSpecies(species)?.id ?? species)) return false;
+      if (selectedSpecies.length && !selectedSpecies.includes(animalSpecies(a.category)?.id ?? a.category)) return false;
       if (training !== "Alle" && a.trainingLevel !== training) return false;
       if (deliveryOnly && !a.delivery) return false;
       return true;
     });
     if (sort === "name") rows.sort((a,b) => a.title.localeCompare(b.title,locale));
     return prioritizeGeographically(rows, geography.preferred);
-  }, [serverListings, search, species, training, deliveryOnly, place, sort, locale, geography.preferred]);
+  }, [serverListings, search, selectedSpecies, training, deliveryOnly, place, sort, locale, geography.preferred]);
 
   const [pageState, setPageState] = useViewState("animals.page", { key: "", count: 24 });
   const filterKey = JSON.stringify([search, place, sort, species, training, deliveryOnly, geography.preferred]);
@@ -175,15 +180,16 @@ export default function TiereContent({ serverListings }: { serverListings: Anima
 
   const reset = () => { setSearch(""); setSpecies("Alle"); setTraining("Alle"); setDeliveryOnly(false); setPlace(EMPTY_PLACE_FILTERS); };
   const chips = [
-    ...(species !== "Alle" ? [{ id: "species", label: speciesLabel(species), onRemove: () => setSpecies("Alle") }] : []),
+    ...selectedSpecies.map(value => ({ id: `category:${value}`, label: speciesLabel(value), onRemove: () => setSpecies(selectedSpecies.filter(item => item !== value)) })),
     ...(training !== "Alle" ? [{ id: "training", label: trainingLabel(training), onRemove: () => setTraining("Alle") }] : []),
     ...(deliveryOnly ? [{ id: "delivery", label: animals("delivery"), onRemove: () => setDeliveryOnly(false) }] : []),
     ...(["country", "region", "city"] as const).flatMap(kind => place[kind] ? [{ id: kind, label: place[kind] === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeOptions(serverListings, kind, locale).find(option => option.value === place[kind])?.label ?? place[kind], onRemove: () => setPlace(kind === "country" ? EMPTY_PLACE_FILTERS : kind === "region" ? { ...place, region: "", city: "" } : { ...place, city: "" }) }] : []),
   ];
   return <div className="mobile-bottom-nav-clear">
-    <MobileBrowseControls preference={<BrowseGeography geography={geography} />} query={search} onQueryChange={setSearch} searchPlaceholder={uiText("Ui.text_daec3cc1690074")}
+    <MobileBrowseControls categoryPlacement="toolbar" preference={<BrowseGeography geography={geography} />} query={search} onQueryChange={setSearch} searchPlaceholder={uiText("Ui.text_daec3cc1690074")}
       sortValue={sort} onSortChange={value => { geography.setEnabled(false); setSort(value); }} sortOptions={[{ value: "newest", label: geography.preferred ? uiText("BrowseGeography.recommended") : uiText("jobs.sortNewest") }, { value: "name", label: uiText("Ui.text_7ed96629073e83") }]}
-      categoryLabel={animals("speciesField")} allCategoryLabel={animals("allSpecies")} categoryValue={species === "Alle" ? "" : species} onCategoryChange={value => setSpecies(value || "Alle")}
+      categoryLabel={animals("speciesField")} allCategoryLabel={animals("allSpecies")} categoryValue={selectedSpecies[0] ?? ""} onCategoryChange={value => setSpecies(value || "Alle")}
+      categoryValues={selectedSpecies} onCategoryValuesChange={setSpecies}
       categories={[...new Set(serverListings.map(row => animalSpecies(row.category)?.id ?? row.category))].map(value => ({ value, label: speciesLabel(value) }))}
       resultCount={filtered.length} resultSummary={uiText("BrowseFilters.results", { count: filtered.length })} filterCount={chips.length} chips={chips} onReset={reset} resetLabel={uiText("projects.resetFilters")} showResultsLabel={uiText("Ui.text_52ca04e867ebdc", { value1: String(filtered.length) })}>
       <PlaceFilters rows={serverListings} value={place} onChange={value => { geography.setEnabled(false); setPlace(value); }} />

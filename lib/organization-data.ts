@@ -34,9 +34,10 @@ export async function approvedEntries(filters: { original?: boolean; type?: stri
   const columns = ORGANIZATION_ENTRY_CARD_SELECT + (locale ? newsEditionColumns(locale, 'card') : '');
   // Use the same effective source/entry country as the facet choices. Pagination
   // selects at most 24 IDs, then rechecks both approvals before loading content.
+  const topics = filters.topic?.split(",").filter(Boolean) ?? [];
   if (filters.country) {
     const matching = regionalNews(await (filters.q ? newsDiscoveryIndex(filters.q) : newsDiscoveryIndex()), filters.country)
-      .filter(row => (!filters.type || row.entry_type === filters.type) && (!filters.topic || row.topic === filters.topic));
+      .filter(row => (!filters.type || row.entry_type === filters.type) && (!topics.length || topics.some(topic => row.topic === topic)));
     const ids = matching.slice((page - 1) * pageSize, page * pageSize).map(row => row.id);
     if (!ids.length) return {entries: [], hasMore: false, page, count: matching.length};
     const {data, error} = await db.from('organization_entries')
@@ -53,7 +54,8 @@ export async function approvedEntries(filters: { original?: boolean; type?: stri
     .in("moderation_status", ["approved", "ended"]).eq("organization.moderation_status", "approved")
     .order("created_at", { ascending: false }).order("id", { ascending: true });
   if (filters.type) query = query.eq("entry_type", filters.type);
-  if (filters.topic) query = query.eq("topic", filters.topic);
+  if (topics.length === 1) query = query.eq("topic", topics[0]);
+  else if (topics.length) query = query.in("topic", topics);
   if (filters.q) query = query.or(newsTitleFilter(filters.q, locale));
   if (clause) query = query.or(clause);
   return range ? query.range(range.from, range.to) : query;

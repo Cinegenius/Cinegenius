@@ -33,9 +33,14 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   const dates = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Berlin" });
   const params = await searchParams;
   const region = await newsRegion(params.country || (params.geo === 'off' ? 'all' : undefined));
-  const topic = await homeNewsTopic(region.cookieName, params.topic);
+  const requestedTopics = typeof params.topic === "string" ? params.topic.split(",") : [];
+  const combined = requestedTopics.length > 1 && requestedTopics.every(isOrganizationTopic)
+    ? [...new Set(requestedTopics)] : [];
+  // A temporary combination must not overwrite the member's preferred start topic.
+  const topic = await homeNewsTopic(region.cookieName, combined.length ? "all" : params.topic);
+  const selectedTopics = combined.length ? combined : isOrganizationTopic(topic.selection) ? [topic.selection] : [];
   const filters = { country: region.selection, type: isOrganizationEntryType(params.type) ? params.type : undefined,
-    topic: isOrganizationTopic(topic.selection) ? topic.selection : undefined, q: params.q?.trim().slice(0, 120) || "" };
+    topic: selectedTopics.join(",") || undefined, q: params.q?.trim().slice(0, 120) || "" };
   const [{ entries: filtered, hasMore, page, count }, facets] = await Promise.all([
     approvedEntries({ ...filters, country: region.country, page: Number(params.page) || 1 }), newsFacetRows(filters.q),
   ]);
@@ -49,8 +54,13 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
 
   const availableTopics = new Set(facets.map(row => row.topic));
-  const sections = JOURNAL_TOPICS.filter(value => availableTopics.has(value) || filters.topic === value)
-    .map(value => ({ value, label: t(`topic.${value}`), href: href({ topic: value, page: 1 }), active: filters.topic === value }));
+  const sections = JOURNAL_TOPICS.filter(value => availableTopics.has(value) || selectedTopics.includes(value))
+    .map(value => ({ value, label: t(`topic.${value}`), href: href({ topic: value, page: 1 }), active: selectedTopics.includes(value) }));
+
+  const topicLinks = sections.map(section => {
+    const next = section.active ? selectedTopics.filter(id => id !== section.value) : [...selectedTopics, section.value];
+    return { ...section, href: href({ topic: next.join(",") || "all", page: 1 }) };
+  });
 
   const nativeEntries: NativeNewsEntry[] = filtered.map(entry => {
     // Selected by approvedEntries already. Only this entry's own public place;
@@ -75,7 +85,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
       journalHeader={<NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:'', scope:region.cookieName}}
         level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')}/>}
       journalActions={<><NewsBookmarks scope={region.cookieName}/><Link href="/organization-dashboard" className={styles.publish}>{editorial('publishNews')}</Link></>}
-      websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', year:'numeric', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} subtitle={editorial('filmWorld')} titleAction={<Link href="/organization-dashboard" className={styles.publish} title={editorial('publishNews')}><PenLine size={17} aria-hidden="true"/><span>{editorial('publishNews')}</span></Link>}/><NewsTopicLinks label={t('topics')} topics={[{value:'all',label:editorial('now'),href:href({topic:'all',page:1}),active:!filters.topic}, ...sections]}/></div>}
+      websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', year:'numeric', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} subtitle={editorial('filmWorld')} titleAction={<Link href="/organization-dashboard" className={styles.publish} title={editorial('publishNews')}><PenLine size={17} aria-hidden="true"/><span>{editorial('publishNews')}</span></Link>}/><NewsTopicLinks label={t('topics')} topics={[{value:'all',label:editorial('now'),href:href({topic:'all',page:1}),active:!filters.topic}, ...topicLinks]}/></div>}
       organizationRail={<Suspense fallback={<NativeNewsOrganizationRail organizations={[]} href={organizationsCountryHref(region.country)} />}><NativeNewsOrganizations country={region.country} /></Suspense>}
       controls={{ filters, facets, count, region, topicCookieName: topic.cookieName }} entries={nativeEntries} page={page}
       previousHref={page > 1 ? href({ page: page - 1 }) : null} nextHref={hasMore ? href({ page: page + 1 }) : null}>

@@ -5,18 +5,74 @@ import {APP_CATEGORIES,APP_PLATFORMS,APP_PRICING,APP_STATES,appUuid,appIdentitie
 import {COUNTRY_CODES} from './places/countries';
 export const APP_PRIVATE_HEADERS={'Cache-Control':'private, no-store, max-age=0','CDN-Cache-Control':'no-store','Vercel-CDN-Cache-Control':'no-store'};
 export type AppFilters={q:string;category:string;platform:string;country:string;language:string;pricing:string;sort:string;page:number};
-export function appFilters(p:Record<string,unknown>):AppFilters {
+export function appFilters(p:Record<string,unknown>, multiple=true):AppFilters {
  const member=(v:unknown,values:readonly string[])=>typeof v==='string'&&values.includes(v)?v:'';
- return {q:typeof p.q==='string'?p.q.slice(0,100).trim():'',category:member(p.category,APP_CATEGORIES),platform:member(p.platform,APP_PLATFORMS),country:member(p.country,COUNTRY_CODES),language:typeof p.language==='string'&&/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(p.language)?p.language:'',pricing:member(p.pricing,APP_PRICING),sort:p.sort==='name'?'name':'newest',page:Math.min(1000,Math.max(0,Math.floor(Number(p.page)||0)))};
+ const categories = multiple && typeof p.category === 'string' ? p.category.split(',') : [p.category];
+ const category = categories.every(id => member(id,APP_CATEGORIES)) ? [...new Set(categories)].join(',') : '';
+ return {q:typeof p.q==='string'?p.q.slice(0,100).trim():'',category,platform:member(p.platform,APP_PLATFORMS),country:member(p.country,COUNTRY_CODES),language:typeof p.language==='string'&&/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(p.language)?p.language:'',pricing:member(p.pricing,APP_PRICING),sort:p.sort==='name'?'name':'newest',page:Math.min(1000,Math.max(0,Math.floor(Number(p.page)||0)))};
 }
 export async function browseApps(filters:Partial<AppFilters>&{id?:string;limit?:number}={}) {
  if(process.env.NODE_ENV==='development'&&process.env.CINEGENIUS_LOCAL_PREVIEW==='1'&&!process.env.SUPABASE_SERVICE_ROLE_KEY)return {rows:[] as CatalogApp[],total:0};
  const {data,error}=await db.rpc('app_catalog_browse',{p:filters});if(error)throw new Error('apps_unavailable');
  return data as {rows:CatalogApp[];total:number};
 }
+// The public RPC returns 24 rows in this order. Each approved app belongs to
+// exactly one category. Read only these public slices, never the underlying table.
+const APP_PAGE_SIZE = 24;
+const compare = (a:string,b:string) => a < b ? -1 : a > b ? 1 : 0;
+function compareApps(a:CatalogApp,b:CatalogApp,sort:string) {
+ return (sort === 'name' ? compare(a.content.name.toLowerCase(),b.content.name.toLowerCase()) : 0)
+  || compare(b.updated_at,a.updated_at) || compare(a.id,b.id);
+}
+
+async function combinedApps(filters:AppFilters, categories:string[]) {
+ const sources = categories.map(category=>({category, cursor:0, total:Infinity, pages:new Map<number,CatalogApp[]>()}));
+ type Source = typeof sources[number];
+ const read = async (source:Source,index:number) => {
+  const page = Math.floor(index / APP_PAGE_SIZE);
+  let rows = source.pages.get(page);
+  if (!rows) {
+   const result = await browseApps({...filters, category:source.category,page});
+   if (Number.isFinite(source.total) && source.total !== result.total) throw new Error('apps_unavailable');
+   source.total = result.total;
+   rows = result.rows;
+   source.pages.set(page,rows);
+  }
+  const row = rows[index % APP_PAGE_SIZE];
+  if (!row && index < source.total) throw new Error('apps_unavailable');
+  return row;
+ };
+ async function batch<T>(items:Source[], action:(source:Source)=>Promise<T>) {
+  const results:T[]=[];
+  for(let i=0;i<items.length;i+=4) results.push(...await Promise.all(items.slice(i,i+4).map(action)));
+  return results;
+ }
+ await batch(sources,source=>read(source,0));
+ const total = sources.reduce((sum,source)=>sum+source.total,0);
+ let skip = filters.page * APP_PAGE_SIZE;
+ const rows:CatalogApp[]=[];
+ if (skip >= total) return {rows,total};
+ while (rows.length < APP_PAGE_SIZE) {
+  const active = sources.filter(source=>source.cursor < source.total);
+  if (!active.length) break;
+  // To skip k results from n ordered lists we can discard the smallest
+  // k/n-th prefix. Power-of-two steps reuse pages even for deep links.
+  const step = 2 ** Math.floor(Math.log2(Math.max(1,skip / active.length)));
+  const candidates = await batch(active, async source=>{
+   const count = Math.min(step,source.total-source.cursor);
+   return {source,count,row:await read(source,source.cursor+count-1)};
+  });
+  const best = candidates.reduce((a,b)=>compareApps(a.row,b.row,filters.sort)<=0 ? a : b);
+  best.source.cursor += best.count;
+  if (skip) skip -= best.count;
+  else rows.push(best.row);
+ }
+ return {rows,total};
+}
+
 /** Filter first, then take a bounded preview of every non-empty category. */
 export async function browseAppDirectory(filters: AppFilters) {
- const first = await browseApps(filters);
+ const first = filters.category.includes(',') ? await combinedApps(filters,filters.category.split(',')) : await browseApps(filters);
  if(filters.category || filters.q || filters.page>0)return {...first,sections:null};
  const sections = first.total<=24
   ? directorySections(first.rows, row=>row.content.category, APP_CATEGORIES)
@@ -27,7 +83,7 @@ export function appManagePayload(raw:unknown):{action:string;payload:Record<stri
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||JSON.stringify(raw).length>40000)return null;
  const b=raw as Record<string,unknown>;
  if(b.action==='profileOptions')return {action:'profileOptions',payload:{}};
- if(['mine','reviewList'].includes(String(b.action)))return {action:String(b.action),payload:{...appFilters(b),status:APP_STATES.includes(b.status as typeof APP_STATES[number])?b.status:''}};
+ if(['mine','reviewList'].includes(String(b.action)))return {action:String(b.action),payload:{...appFilters(b,false),status:APP_STATES.includes(b.status as typeof APP_STATES[number])?b.status:''}};
  if(!appUuid(b.id))return null;
  if(b.action==='stats')return {action:'stats',payload:{id:b.id}};
  if(!Number.isSafeInteger(b.revision)||Number(b.revision)<0)return null;

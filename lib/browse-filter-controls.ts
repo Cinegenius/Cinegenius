@@ -26,3 +26,22 @@ export function browseFilterControls(value?: SearchBrowseFilters): SearchBrowseF
 export function hasBrowseFilterControls(value?: SearchBrowseFilters): boolean {
   return Object.keys(browseFilterControls(value)).length > 1;
 }
+
+type ActiveFilter = { id: string; label: string; onRemove: () => void };
+
+/** A city lookup can set three dependent facets. Render them as a single
+ * selection, cleared through the outermost facet's existing reset handler. */
+export function directoryFilterChips(chips: ActiveFilter[]): ActiveFilter[] {
+  const byPart = (part: string) => chips.find(chip => chip.id === part || chip.id === "place-" + part);
+  const country = byPart("country"), region = byPart("region"), city = byPart("city");
+  const radius = byPart("radius"), near = byPart("near");
+  const parent = country ?? region ?? city;
+  if (!parent || !(region || city || near)) return chips;
+  const parts = [city ?? near ?? region, country]
+    .flatMap(chip => chip?.label.split(", ") ?? []).filter(Boolean);
+  const label = [[...new Set(parts)].join(", "), radius?.label].filter(Boolean).join(" · ");
+  const group = [country, region, city, radius, near];
+  return chips.flatMap(chip => chip === parent ? [{
+    id: "place", label, onRemove: () => { parent.onRemove(); radius?.onRemove(); near?.onRemove(); },
+  }] : group.includes(chip) ? [] : [chip]);
+}

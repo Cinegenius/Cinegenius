@@ -43,7 +43,7 @@ export const revalidate = 60;
 
 import {
   MapPin, ArrowRight, Check,
-  Clock, Package2, Film, Smartphone, Building2, BriefcaseBusiness, ShoppingBag,
+  Clock, Package2, Smartphone, Building2, BriefcaseBusiness, ShoppingBag,
 } from "lucide-react";
 import HeroSearch from "@/components/HeroSearch";
 import HomeCommunityBoard from "@/components/HomeCommunityBoard";
@@ -214,7 +214,7 @@ async function HomeExternalJobs() {
   if (!jobs.length) return null;
   const regions = new Intl.DisplayNames(locale, {type:"region"});
   const dates = new Intl.DateTimeFormat(locale, {dateStyle:"medium", timeZone:"UTC"});
-  return <section aria-labelledby="home-external-jobs-title">
+  return <section className="home-opportunities" aria-labelledby="home-external-jobs-title">
     <div className="home-row-heading">
       <h2 id="home-external-jobs-title"><BriefcaseBusiness aria-hidden="true" /><span>{t("notices")}</span></h2>
       <Link href="/jobs/external" id="home-external-all" aria-labelledby="home-external-jobs-title home-external-all">
@@ -246,7 +246,7 @@ async function HomeJobs({ dataPromise }: { dataPromise: HomeDataPromise }) {
     if (diff < 14) return tc("weekAgo");
     return tc("weeksAgo", { weeks: Math.floor(diff / 7) });
   }
-  return <section aria-labelledby="home-jobs-title">
+  return <section className="home-opportunities" aria-labelledby="home-jobs-title">
     <div className="home-row-heading">
       <h2 id="home-jobs-title"><BriefcaseBusiness aria-hidden="true" /><span>{t("findJobsTitle")}</span></h2>
       <Link href="/jobs" id="home-jobs-all" aria-labelledby="home-jobs-title home-jobs-all" title={t("viewAllFilmJobs")}>{tc("viewAll")} <ArrowRight size={15} aria-hidden="true" /></Link>
@@ -306,7 +306,7 @@ export default async function HomePage() {
     console.error("[homepage] Recommendations unavailable");
     return null;
   });
-  const [{ userId }, t, discovery] = await Promise.all([auth(), getTranslations("home"), getTranslations("NativeSimpleDiscovery")]);
+  const [{ userId }, t] = await Promise.all([auth(), getTranslations("home")]);
   const isLoggedIn = !!userId;
   const offline = process.env.NODE_ENV === "development" && process.env.CINEGENIUS_LOCAL_PREVIEW === "1" && !(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
   const photos = offline ? Promise.resolve([]) : homePhotos(userId);
@@ -343,10 +343,5 @@ export default async function HomePage() {
     photos={<Suspense fallback={null}><HomePhotoRecommendations photos={photos} /></Suspense>}
     partners={<Suspense fallback={null}><HomePartnersAndLocations dataPromise={dataPromise} /></Suspense>}
     board={<HomeCommunityBoard loggedIn={isLoggedIn} />}
-    projects={<Link href="/projects/alle" className="home-projects">
-      <Film size={22} aria-hidden="true" />
-      <span>{t("projectsTitle")}<small>{discovery("projectsDescription")}</small></span>
-      <ArrowRight size={17} aria-hidden="true" />
-    </Link>}
   />;
 }

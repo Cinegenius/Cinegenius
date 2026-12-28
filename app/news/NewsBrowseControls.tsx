@@ -32,7 +32,7 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
   };
   const apply = (values = draft, saveTopic = topicChanged) => {
     if (!rememberNewsCountry(region.cookieName, values.country)) { setSaveError(true); return; }
-    if (saveTopic && !rememberNewsTopic(topicCookieName, values.topic || 'all')) { setSaveError(true); return; }
+    if (saveTopic && !values.topic?.includes(',') && !rememberNewsTopic(topicCookieName, values.topic || 'all')) { setSaveError(true); return; }
     setSaveError(false);
     setTopicChanged(false);
     const query = new URLSearchParams();
@@ -41,10 +41,29 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     startTransition(() => router.push(query.size ? `/news?${query}` : "/news", { scroll: false }));
   };
   const reset = () => { const values = { ...draft, q: "", type: "", topic: "", country: "all" }; setDraft(values); setTopicChanged(true); apply(values, true); };
-  const chips = (["type", "topic", "country"] as const).flatMap(key => draft[key] && (key !== 'country' || !['auto', 'all'].includes(draft.country)) ? [{ id: key, label: draft[key] === UNASSIGNED_COUNTRY ? ui("NewsRegion.unassignedCountry") : key === "country" ? (ui.has(`CountryNames.${draft[key]}`) ? ui(`CountryNames.${draft[key]}`) : draft[key]!) : t(`${key === "type" ? "entryType" : "topic"}.${draft[key]}`), onRemove: () => { const next = { ...draft, [key]: key === 'country' ? 'all' : '' }; setDraft(next); if (key === 'topic') setTopicChanged(true); apply(next, key === 'topic' || topicChanged); } }] : []);
+  const selectedTopics = draft.topic?.split(",").filter(Boolean) ?? [];
+  const chips = [
+    ...(["type", "country"] as const).flatMap(key => {
+      const value = draft[key];
+      if (!value || (key === "country" && ["auto", "all"].includes(value))) return [];
+      const label = key === "type" ? t(`entryType.${value}`) : value === UNASSIGNED_COUNTRY
+        ? ui("NewsRegion.unassignedCountry") : countryName(value, locale);
+      return [{ id: key, label, onRemove: () => {
+        const next = { ...draft, [key]: key === "country" ? "all" : "" };
+        setDraft(next); apply(next);
+      }}];
+    }),
+    ...selectedTopics.map(topic => ({
+      id: selectedTopics.length === 1 ? "topic" : "topic:" + topic, label: t(`topic.${topic}`),
+      onRemove: () => {
+        const next = { ...draft, topic: selectedTopics.filter(value => value !== topic).join(",") };
+        setDraft(next); apply(next, selectedTopics.length === 1);
+      },
+    })),
+  ];
   const preference = <BrowsePreferenceControl active={draft.country === 'auto'} label={ui(draft.country === 'auto' ? 'Places.allCountries' : 'NewsRegion.automatic')} onClick={() => { const next = {...draft, country: draft.country === 'auto' ? 'all' : 'auto'}; setDraft(next); apply(next); }} />;
   const codes = newsCountryCodes(facets.filter(row =>
-    (!draft.topic || row.topic === draft.topic) && (!draft.type || row.type === draft.type)
+    (!selectedTopics.length || selectedTopics.includes(row.topic)) && (!draft.type || row.type === draft.type)
   ));
   const countryLabel = (code: string) => code === UNASSIGNED_COUNTRY ? ui("NewsRegion.unassignedCountry") : countryName(code, locale);
   const availableCountries = codes.filter(code => code !== UNASSIGNED_COUNTRY).sort((a, b) => countryLabel(a).localeCompare(countryLabel(b), locale));
@@ -97,14 +116,11 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     sortValue="newest" sortOptions={[{ value: "newest", label: ui("jobs.sortNewest") }]} onSortChange={() => {}}
     categoryLabel={t("type")} allCategoryLabel={t("all")} categoryValue={draft.type ?? ""} onCategoryChange={type => change({ type })}
     categories={typeOptions}
-    primaryFilters={() => <div className="grid min-w-0 grid-cols-2 items-end gap-3">
-      <MobileFilterField label={t('type')}><MobileFilterSelect label={t('type')} value={draft.type ?? ''} onChange={applyType} placeholder={t('type')} options={typeOptions} /></MobileFilterField>
-      <MobileFilterField label={ui("NewsRegion.countryLabel")}><NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} codes={codes} disabled={pending} onChange={country => { const next={...draft,country};setDraft(next);apply(next); }}/></MobileFilterField>
-    </div>}
+    onClearSearch={() => { const next = {...draft, q: ""}; setDraft(next); apply(next); }}
     nativeQuickFilters={quickFilters} nativeViewControls={nativeViewControls}
     resultCount={pending ? null : count} resultSummary={pending ? ui("MarketplaceNavigation.loading") : ui("BrowseFilters.results", { count })}
     filterCount={chips.length} chips={chips} onReset={reset} resetLabel={ui("projects.resetFilters")} showResultsLabel={t("search")} onSearch={() => apply()} preference={preference}>
-    <NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} onChange={country => change({ country })} codes={codes} disabled={pending}/>
-    <MobileFilterField label={t("topicLabel")}><MobileFilterSelect value={draft.topic ?? ""} onChange={topic => change({ topic })} placeholder={t("all")} options={ORGANIZATION_TOPICS.filter(topic => topic === draft.topic || facets.some(row => row.topic === topic)).map(topic => ({ value: topic, label: t(`topic.${topic}`), disabled: !facets.some(row => row.topic === topic) }))} /></MobileFilterField>
+    <MobileFilterField label={ui("Places.country")}><NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} onChange={country => change({ country })} codes={codes} disabled={pending}/></MobileFilterField>
+    {selectedTopics.length < 2 && <MobileFilterField label={t("topicLabel")}><MobileFilterSelect value={draft.topic ?? ""} onChange={topic => change({ topic })} placeholder={t("all")} options={ORGANIZATION_TOPICS.filter(topic => topic === draft.topic || facets.some(row => row.topic === topic)).map(topic => ({ value: topic, label: t(`topic.${topic}`), disabled: !facets.some(row => row.topic === topic) }))} /></MobileFilterField>}
   </MobileBrowseControls>{saveError && <p role="alert" className="site-container py-2 text-sm text-text-secondary">{ui('NewsRegion.saveError')}</p>}</div>;
 }

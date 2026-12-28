@@ -14,7 +14,7 @@ import { publicMapPoint } from "@/lib/places/public-map-point";
 import { cityWriteFields, placeReadFields, placeSearchFilter } from "@/lib/places/catalog";
 import { validMarketplaceLocation } from "@/lib/places/marketplace";
 import { placeCitySearchAliases } from "@/lib/places/core";
-import { DEPARTMENTS, ALL_VALUES, MARKETPLACE_SECTION_ORDER, marketplaceBrowseSection, marketplaceFilterValues, deptValues, groupValues, marketplaceCategory, marketplaceSearchCategories } from "@/lib/marketplaceCategories";
+import { DEPARTMENTS, ALL_VALUES, MARKETPLACE_SECTION_ORDER, marketplaceBrowseSection, marketplaceFilterValues, deptValues, groupValues, marketplaceDepartmentIds, marketplaceSearchCategories } from "@/lib/marketplaceCategories";
 import { validateMarketplaceOffer } from "@/lib/marketplace-offer";
 import { attemptedApproval } from "@/lib/offer-moderation";
 import { getTranslations, getLocale } from "next-intl/server";
@@ -100,10 +100,14 @@ export async function GET(req: NextRequest) {
 
   const marketplaceOnly=req.nextUrl.searchParams.get("marketplace")==="1";
   const department=req.nextUrl.searchParams.get("dept");const subcategory=req.nextUrl.searchParams.get("sub");
-  const selected=department?DEPARTMENTS.find(d=>d.id===(marketplaceCategory(department)?.department??department)):null;
+  const departmentIds = department ? marketplaceDepartmentIds(department) : [];
+  const selected = DEPARTMENTS.find(row => row.id === departmentIds?.[0]);
   const group=subcategory?DEPARTMENTS.flatMap(d=>d.groups).find(g=>g.id===subcategory):null;
   const text=(req.nextUrl.searchParams.get("q")??"").trim().slice(0,100).replace(/[(),%*\\]/g," ");
-  if(marketplaceOnly&&((department&&!selected&&department!=="__other")||(subcategory&&(!group||(selected&&!selected.groups.some(g=>g.id===subcategory))))))return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},{status:400});
+  if (marketplaceOnly && (!departmentIds || (subcategory && (!group || (department && (departmentIds.length !== 1 || !selected?.groups.includes(group))))))) {
+    return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},{status:400});
+  }
+  const combined = departmentIds && departmentIds.length > 1 ? departmentIds : null;
   const catalog = await getTranslations("MarketplaceCatalog");
   const sort=req.nextUrl.searchParams.get("sort");
   let preferred = null;
@@ -114,14 +118,29 @@ export async function GET(req: NextRequest) {
   const read = (clause: string | null, range: {from:number;to:number} | null, section?: string, exact = true) => {
   let query = db.from(marketplaceOnly ? "marketplace_catalog_offers" : "privacy_visible_listings").select(LISTING_COLS_PUBLIC + (marketplaceOnly ? ",catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible" : ""),{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
   const selectedDepartment = section ? DEPARTMENTS.find(row => row.id === section) : selected;
-  const other = (section ?? department) === "__other";
+  const other = (section ?? departmentIds?.[0]) === "__other";
   if(currency)query=currency==="EUR"?query.or("metadata->>price_currency.eq.EUR,metadata->>price_currency.is.null"):query.eq("metadata->>price_currency",currency);
   if(marketplaceOnly)query=query.in("type",["prop","vehicle"]);
   else if(type)query=query.eq("type",type);
   if(marketplaceOnly){
     const provider=req.nextUrl.searchParams.get("provider");
     if(provider==="company"||provider==="private")query=query.eq("provider_kind",provider);
-    if(other)query=query.eq("type","prop").or(`category.is.null,category.not.in.(${marketplaceFilterValues(ALL_VALUES)})`);
+    if (combined) {
+      // Apply one union before counts, geographic ranking and pagination. Use
+      // catalogue values exclusively, including legacy vehicle-only records.
+      const values = DEPARTMENTS.filter(row => combined.includes(row.id)).flatMap(deptValues);
+      const vehicles = combined.includes("fahrzeuge");
+      if (combined.includes("__other")) {
+        // Excluding the remaining categories keeps the query bounded even with many selections.
+        const remaining = ALL_VALUES.filter(value => !values.includes(value));
+        if (remaining.length) {
+          const unclassifiedOrSelected = `category.is.null,category.not.in.(${marketplaceFilterValues(remaining)})`;
+          query = query.or(vehicles ? `type.eq.vehicle,${unclassifiedOrSelected}`
+            : `category.in.(${marketplaceFilterValues(values)}),and(type.eq.prop,or(${unclassifiedOrSelected}))`);
+        }
+      } else if (vehicles) query = query.or(`type.eq.vehicle,category.in.(${marketplaceFilterValues(values)})`);
+      else query = query.in("category", values);
+    } else if(other)query=query.eq("type","prop").or(`category.is.null,category.not.in.(${marketplaceFilterValues(ALL_VALUES)})`);
     else if(group)query=query.in("category",groupValues(group));
     else if(selectedDepartment?.id==='fahrzeuge')query=query.or(`type.eq.vehicle,category.in.(${deptValues(selectedDepartment).map(value=>JSON.stringify(value)).join(',')})`);
     else if(selectedDepartment)query=query.in("category",deptValues(selectedDepartment));

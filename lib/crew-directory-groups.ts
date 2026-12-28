@@ -43,13 +43,16 @@ function groupId(row: CrewRow, selectedRoles: ReadonlySet<string>): string {
 /** Keep the same visible people as the grid. Count all matching profiles in
  * the viewport, but only create headings for groups with visible rows. */
 export function groupCrewByDepartment<T extends CrewRow>(
-  rows: readonly T[], visibleCount: number, department: string | null, selectedRoles: ReadonlySet<string>,
+  rows: readonly T[], visibleCount: number, department: string | readonly string[] | null, selectedRoles: ReadonlySet<string>,
 ) {
-  const selected = department && departmentById.has(department) ? department : null;
+  const selected = (typeof department === "string" ? [department] : department ?? []).filter(id => departmentById.has(id));
   const groups = new Map<string, { members: T[]; total: number }>();
   rows.forEach((row, index) => {
     // A department filter can explicitly match a secondary job or a subject.
-    const id = selected ?? groupId(row, selectedRoles);
+    const preferred = groupId(row, selectedRoles);
+    const id = !selected.length || selected.includes(preferred) ? preferred
+      : selected.find(value => (row.occupationIds ?? []).some(role => occupationById(role)?.departmentId === value)
+        || careerDepartmentIds(row).includes(value)) ?? selected[0];
     let group = groups.get(id);
     if (!group) {
       group = { members: [], total: 0 };

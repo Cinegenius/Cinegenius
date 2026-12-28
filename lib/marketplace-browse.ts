@@ -1,5 +1,5 @@
 import { catalogItemHref } from "./company-catalog";
-import { DEPARTMENTS, marketplaceCategory, marketplaceBrowseSection } from "./marketplaceCategories";
+import { marketplaceCategory, marketplaceBrowseSection, marketplaceDepartmentIds } from "./marketplaceCategories";
 
 export const MARKETPLACE_PAGE_SIZE = 24;
 export type MarketplaceSort = "featured" | "price-asc" | "price-desc";
@@ -7,10 +7,10 @@ export type MarketplaceOfferFilter = "alle" | "miete" | "kauf" | "dienstleistung
 
 /** Keep a child filter visible by resolving its parent, and reject mismatched paths. */
 export function marketplaceCategorySelection(department: string | null, subcategory: string | null) {
-  const parent = marketplaceCategory(department)?.department ?? department;
+  const parent = marketplaceDepartmentIds(department)?.join(",");
   const child = marketplaceCategory(subcategory);
   const childId = child?.subcategory ?? "";
-  const departmentId = (parent === "__other" || DEPARTMENTS.some(row => row.id === parent)) ? parent : childId ? child?.department : null;
+  const departmentId = parent || (childId ? child?.department : null);
   return {
     department: departmentId ?? null,
     subcategory: childId && child?.department === departmentId ? childId : "",

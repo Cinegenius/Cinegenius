@@ -50,7 +50,11 @@ export async function readProjectPage(input: ProjectPageQuery, scope: string, tr
   const secret = process.env.PROJECT_BROWSE_CURSOR_SECRET!;
   for (let attempt = 0; attempt < 2; attempt++) {
     const projection = cached ?? await metadataProjection();
-    const categoryRows = input.category ? projection.projects.filter(p => projectCategoryForType(p.type) === input.category) : projection.projects;
+    const categories = input.categories ?? (input.category ? [input.category] : []);
+    const categoryRows = categories.length ? projection.projects.filter(project => {
+      const id = projectCategoryForType(project.type);
+      return id && categories.includes(id);
+    }) : projection.projects;
     const selected = projectBrowseSelection(categoryRows, input, input.locale, translate);
     const query = { ...input, director: selected.director };
     const key = projectPageQueryKey(query);

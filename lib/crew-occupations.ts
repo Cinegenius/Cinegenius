@@ -28,25 +28,26 @@ export function crewOccupationIds(profile: {positions?: string[] | null; role?: 
   return selectedCrewOccupations(profile.positions ?? [], profile.crew?.occupations, profile.role, profile.crew?.primaryOccupation).map(option => option.roleId);
 }
 
-export function filterCrewOccupations<T extends {careerStage?: unknown; careerDepartments?: readonly string[]; occupationIds?: readonly string[]; profile_type?: string | null; profile_types?: readonly string[] | null}>(profiles: readonly T[], departmentId: string | null, roles: readonly string[] = []): T[] {
-  if (!departmentId && !roles.length) return [...profiles];
+export function filterCrewOccupations<T extends {careerStage?: unknown; careerDepartments?: readonly string[]; occupationIds?: readonly string[]; profile_type?: string | null; profile_types?: readonly string[] | null}>(profiles: readonly T[], departmentId: string | readonly string[] | null, roles: readonly string[] = []): T[] {
+  const departments = new Set(typeof departmentId === "string" ? [departmentId] : departmentId);
+  if (!departments.size && !roles.length) return [...profiles];
   const ids = new Set(roles.flatMap(role => {
     const option = occupationById(role);
     return option ? [option.roleId] : occupationChoices([role]).map(choice => choice.roleId);
   }));
   return profiles.filter(profile => {
     // A learning subject is an exact department selection, never a job qualification.
-    if (departmentId && !roles.length && careerDepartmentIds(profile).includes(departmentId)) return true;
+    if (departments.size && !roles.length && careerDepartmentIds(profile).some(id => departments.has(id))) return true;
     // Legacy talent profiles sometimes have a stable talent type but no saved
     // occupation ID. Keep them in the Cast & Performance department and count
     // them there; role-specific filters still require an exact saved role.
-    if (departmentId === 'cast' && !roles.length) {
+    if (departments.has('cast') && !roles.length) {
       const profileTypes = [profile.profile_type, ...(profile.profile_types ?? [])].filter((type): type is string => !!type);
       if (profileTypes.some(type => PROFILE_CATEGORY_MAP[type as ProfileType] === 'talent')) return true;
     }
     return (profile.occupationIds ?? []).some(id => {
       const option = occupationById(id);
-      return !!option && (!departmentId || option.departmentId === departmentId) && (!roles.length || ids.has(option.roleId));
+      return !!option && (!departments.size || departments.has(option.departmentId)) && (!roles.length || ids.has(option.roleId));
     });
   });
 }

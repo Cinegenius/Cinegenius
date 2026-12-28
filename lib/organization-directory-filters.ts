@@ -2,7 +2,13 @@ import { browseCountryChoice } from "./browse-country";
 import { isOrganizationTopic, type OrganizationTopic } from "./organization-taxonomy";
 import { UNASSIGNED_COUNTRY } from "./places/core";
 
-export type OrganizationDirectoryFilters = { country: string; city: string; q: string; page: number; automatic?: boolean; topic?: OrganizationTopic | ""; sort?: "name" | "newest" };
+export type OrganizationDirectoryFilters = { country: string; city: string; q: string; page: number; automatic?: boolean; topic?: OrganizationTopic | ""; topics?: OrganizationTopic[]; sort?: "name" | "newest" };
+
+// Keep the existing single-topic field for old links and native pickers.
+export function organizationTopics(filters: OrganizationDirectoryFilters): OrganizationTopic[] {
+  if (!filters.topic) return [];
+  return filters.topics?.[0] === filters.topic ? filters.topics : [filters.topic];
+}
 
 export function organizationDirectoryHref(filters: OrganizationDirectoryFilters) {
   const query = new URLSearchParams();
@@ -11,7 +17,7 @@ export function organizationDirectoryHref(filters: OrganizationDirectoryFilters)
   if (filters.country || !filters.automatic) query.set("country", filters.country || "all");
   if (filters.city) query.set("city", filters.city);
   if (filters.q) query.set("q", filters.q);
-  if (filters.topic) query.set("topic", filters.topic);
+  for (const topic of organizationTopics(filters)) query.append("topic", topic);
   if (filters.sort) query.set("sort", filters.sort);
   if (filters.page > 1) query.set("page", String(filters.page));
   return `/organizations${query.size ? `?${query}` : ""}`;
@@ -34,5 +40,6 @@ export function parseOrganizationDirectoryFilters(params: Record<string, string 
   let city = "";
   try { if (organizationCityFilter(rawCity)) city = rawCity; } catch { /* Invalid legacy URL: retain the other filters. */ }
   const page = Math.min(10000, Math.max(1, Math.floor(Number(value("page", 10)) || 1)));
-  return { country, city, q: value("q", 120), page, topic: isOrganizationTopic(params.topic) ? params.topic : "", sort: params.sort === "newest" ? "newest" : "name", automatic: false };
+  const topics = [...new Set((Array.isArray(params.topic) ? params.topic : [params.topic]).filter(isOrganizationTopic))];
+  return { country, city, q: value("q", 120), page, topic: topics[0] ?? "", ...(topics.length > 1 ? {topics} : {}), sort: params.sort === "newest" ? "newest" : "name", automatic: false };
 }

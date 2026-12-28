@@ -84,7 +84,7 @@
   color: var(--color-text-primary);
   overflow-wrap: anywhere;
 }
-.home-page .home-feed > section, .home-opportunities, .home-closing > * {
+.home-page .home-feed > section, .home-closing > * {
   padding-block: var(--home-padding);
   min-width: 0;
   border-block-start: 1px solid var(--color-border-light);
@@ -163,8 +163,8 @@
   text-align: center;
 }
 .home-row-heading > a { flex-shrink: 0; max-width: 46%; }
-.home-feed :is(.home-row-heading, .home-job, .home-projects) svg { flex: none; }
-.home-feed :is(.home-row-heading a, .home-job, .home-projects):dir(rtl) > svg:last-child { transform: scaleX(-1); }
+.home-feed :is(.home-row-heading, .home-job) svg { flex: none; }
+.home-feed :is(.home-row-heading a, .home-job):dir(rtl) > svg:last-child { transform: scaleX(-1); }
 .home-feed .home-row-heading > a:hover, .home-feed #home-news-all:hover {
   background: var(--frame-lime); border-color: var(--frame-lime); color: #101110;
 }
@@ -190,8 +190,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .45fr) 15px;
   align-items: center;
   gap: 12px;
-  padding-block: 20px;
-  border-top: 1px solid var(--color-border);
+  padding: 20px 4px;
+  border-top: 1px solid var(--color-border-light);
   color: var(--color-text-secondary);
   font-size: 13px;
 }
@@ -204,42 +204,17 @@
 .home-job-meta, .home-job-meta span { display: flex; align-items: center; gap: 4px; }
 .home-job > span { text-align: end; }
 .home-job-meta { flex-wrap: wrap; gap: 4px 22px; color: var(--color-text-muted); }
-.home-opportunities:has(#home-jobs-title, #home-external-jobs-title) {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(225px, 1fr);
-  align-items: start;
-  column-gap: var(--home-gap);
-}
-.home-opportunities > section { display: contents; }
-.home-opportunities .home-row-heading { grid-column: 1 / -1; }
-.home-job { grid-column: 1; align-self: stretch; padding-inline: 4px; border-color: var(--color-border-light); }
 .home-job:last-child { border-bottom: 1px solid var(--color-border-light); }
 .home-external-job, #home-external-jobs-title { overflow-wrap: anywhere; }
 .home-external-job .home-job-meta > span { min-width: 0; }
 @media (max-width: 359px) {
   #home-external-jobs-title > svg { display: none; }
 }
-.home-opportunities > section + section .home-row-heading { margin-top: 24px; }
+/* The two job feeds stream independently and share a band when both are present. */
+.home-page .home-feed > .home-opportunities:has(~ .home-opportunities) { padding-block-end: 24px; }
+.home-page .home-feed > .home-opportunities ~ .home-opportunities { padding-block-start: 0; border-block-start: 0; }
 .home-job:hover { background: #ffffff06; }
 .home-job > svg { color: var(--frame-lime); }
-.home-projects {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  grid-column: 2;
-  grid-row: 2;
-  align-self: stretch;
-  padding: 18px 22px;
-  color: var(--color-text-primary);
-  font-size: 15px;
-  font-weight: 600;
-  background: var(--color-bg-primary);
-  border-inline-start: 2px solid var(--frame-lime);
-}
-.home-projects svg, .home-projects:hover { color: var(--frame-lime); }
-.home-projects small { display: block; margin-top: 3px; color: var(--color-text-muted); font-size: 13px; font-weight: 400; }
-.home-projects svg:last-child { margin-inline-start: auto; }
-
 
 .home-feed #home-locations-rail {
   --rail-card-width: calc((100% - 48px) / 4);
@@ -296,9 +271,7 @@
   .home-feed #home-locations-rail { --rail-card-width: calc((100% - 24px) / 3); }
 }
 @media (max-width: 899px) {
-  .home-opportunities:has(#home-jobs-title, #home-external-jobs-title), .home-thanks { grid-template-columns: minmax(0, 1fr); }
-  .home-projects { grid-column: auto; grid-row: auto; padding: 15px 14px; }
-  .home-opportunities:has(#home-jobs-title, #home-external-jobs-title) .home-projects { margin-top: 16px; }
+  .home-thanks { grid-template-columns: minmax(0, 1fr); }
   .home-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .home-feed [data-home-app-notice] { padding-block: 0; }
   .home-job { grid-template-columns: minmax(0,1fr) auto 15px; }

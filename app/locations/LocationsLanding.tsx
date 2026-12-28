@@ -35,7 +35,7 @@ import MapResultSummary from "@/components/MapResultSummary";
 import { hasCoordinates,inMapBounds,mapResultCounts,locationDistanceKm,type MapBounds } from "@/lib/location-map";
 import {
 DEFAULT_LOCATION_LANDING_FILTERS,filterLandingLocations,locationLandingCategoryOptions,
-locationLandingParams,readLocationLandingFilters,type LocationLandingFilters,
+locationLandingParams,readLocationLandingFilters,selectedLocationTypes,type LocationLandingFilters,
 } from "@/lib/locations-landing-filters";
 import { browsePlaceOptions as placeOptions, UNASSIGNED_COUNTRY } from "@/lib/places/core";
 import { useNearbyLocation } from "@/lib/use-nearby-location";
@@ -92,7 +92,9 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
   const locale = useLocale();
   const t = useTranslations("locations");
   const categoryText = useTranslations("menu");
-  const [filters, setFilters] = useViewState("locations.landing.filters", () => ({ ...initialFilters }));
+  const [savedFilters, setFilters] = useViewState("locations.landing.filters", () => ({ ...initialFilters }));
+  const filters = useMemo(() => nativeAppearance && savedFilters.moreTypes?.length
+    ? { ...savedFilters, moreTypes: undefined } : savedFilters, [nativeAppearance, savedFilters]);
   const placeLabels = useDiscoveryPlaceLabels(filters.city, true);
   const [placeRadius, setPlaceRadius] = useNativeBrowseRadius("locations", filters.city, true);
   const [pagination, setPagination] = useViewState("locations.landing.pagination", { filterKey: "", visibleCount: 24 });
@@ -132,11 +134,15 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
     } catch { setCopied(false); }
   };
   const resultsRef = useRef<HTMLDivElement>(null);
-  const updateFilters = (patch: Partial<LocationLandingFilters>) => setFilters(current => ({ ...current, ...patch }));
+  const updateFilters = (patch: Partial<LocationLandingFilters>) => setFilters(current => ({
+    ...current, ...(patch.type !== undefined ? { moreTypes: undefined } : {}), ...patch,
+  }));
   const resetFilters = () => { setPlaceRadius(null); setFilters({ ...DEFAULT_LOCATION_LANDING_FILTERS }); setMapBounds(null); clearLocation(); };
   const changePlaces = (next: PlaceFilterValue) => { setPlaceRadius(null); updateFilters({ ...next, cityText: "" }); };
   const categoryLabel = (value: string) => locationCategoryLabel(value, categoryText);
-  const categories = locationLandingCategoryOptions(allLocations, categoryLabel, locale, filters.type);
+  const selectedTypes = selectedLocationTypes(filters);
+  const changeTypes = ([type = "", ...moreTypes]: string[]) => updateFilters({ type, moreTypes, section: "" });
+  const categories = locationLandingCategoryOptions(allLocations, categoryLabel, locale, selectedTypes);
   const sectionLabel = (id: string) => id === "Studio" ? sectionText("studios") : id === "__other" ? sectionText("other") : categoryLabel(id);
   const geography = useBrowseGeography(filters.sort === "featured" && !filters.country && !filters.region && !filters.city && !filters.cityText && !nearby.coordinates);
   // The web preview already contains only public listings. Geography changes
@@ -173,7 +179,10 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
     ...(filters.lage ? [{id: "lage", label: t(filters.lage === "Innen" ? "filterInnen" : filters.lage === "Außen" ? "filterAussen" : "filterInnenAussen"), onRemove: () => updateFilters({lage: ""})}] : []),
     ...([['power', 'filterPower'], ['instant', 'filterInstant'], ['verified', 'filterVerified']] as const).flatMap(([key,label]) => filters[key] ? [{id: key, label: t(label), onRemove: () => updateFilters({[key]: ""})}] : []),
     ...(effectiveView === "map" && mapBounds ? [{ id: "map-area", label: uiText("locationMap.areaActive"), onRemove: () => setMapBounds(null) }] : []),
-    ...(filters.type ? [{ id: "type", label: categoryLabel(filters.type), onRemove: () => updateFilters({ type: "" }) }] : []),
+    ...selectedTypes.map(type => ({
+      id: nativeAppearance ? "type" : `category:${type}`, label: categoryLabel(type),
+      onRemove: () => changeTypes(selectedTypes.filter(value => value !== type)),
+    })),
     ...(["country", "region", "city"] as const).flatMap(kind => filters[kind] ? [{
       id: kind, label: filters[kind] === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeLabels(kind, filters[kind], placeOptions(allLocations, kind, locale).find(option => option.value === filters[kind])?.label ?? filters[kind]),
       onRemove: () => updateFilters(kind === "country" ? EMPTY_PLACE_FILTERS : kind === "region" ? { region: "", city: "" } : { city: "" }),
@@ -244,6 +253,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
         query={filters.q} onQueryChange={value => updateFilters({ q: value })} searchPlaceholder={t("searchPlaceholder")}
         sortValue={filters.sort} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); updateFilters({ sort: value }); }}
         categoryLabel={t("categoryLabel")} allCategoryLabel={t("allLocations")} categories={categories}
+        categoryValues={selectedTypes} onCategoryValuesChange={changeTypes}
         categoryValue={filters.type} onCategoryChange={value => updateFilters({ type: value, section: "" })}
         viewControls={viewControls}
         resultCount={mapLocations.length} resultSummary={t("results", { count: mapLocations.length })} filterCount={chips.length + (filters.q ? 1 : 0)} chips={chips}

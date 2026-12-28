@@ -636,6 +636,14 @@ export function marketplaceSearchCategories(query:string,t?:(key:string)=>string
 
 export const MARKETPLACE_SECTION_ORDER = [...new Set(["kamera", "licht", "grip", "ton", "stunts", "requisiten", "fahrzeuge", ...DEPARTMENTS.map(row => row.id), "__other"])];
 
+/** Retain old single-category links. Combined links contain only catalogue IDs. */
+export function marketplaceDepartmentIds(value: string | null): string[] | null {
+  if (!value) return [];
+  const parts = value.includes(",") ? value.split(",") : [marketplaceCategory(value)?.department ?? value];
+  if (parts.some(id => !MARKETPLACE_SECTION_ORDER.includes(id))) return null;
+  return [...new Set(parts)];
+}
+
 const browseDepartmentsByValue = new Map(DEPARTMENTS.flatMap(department => deptValues(department).map(value => [value, department.id] as const)));
 /** Match the public database's exact category predicates. Unsupported legacy spellings remain discoverable under Other. */
 export function marketplaceBrowseSection(category: unknown, type?: string): string {

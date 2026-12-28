@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import {useState} from "react";
-import {ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Play, Search, SlidersHorizontal} from "lucide-react";
+import {ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Play, Search, SlidersHorizontal, X} from "lucide-react";
 import {useTranslations,useLocale} from "next-intl";
 import MediaImage from "@/components/MediaImage";
+import DirectoryChoices from "@/components/DirectoryChoices";
+import {useNativeAppAppearance} from "@/lib/use-native-app-appearance";
 import {useViewState} from "@/lib/use-view-state";
 import {focusByline, focusKinds, focusNeeds} from "@/lib/focus";
-import {filterFocus, focusFacets, focusOptions, focusShelf, focusTabs, focusTabMatches, type Facets, type FocusCard, type FocusTab} from "@/lib/focus-browse";
+import {filterFocus, focusFacets, focusOptions, focusShelf, focusTabs, focusTabMatches, selectedFocusKinds, type Facets, type FocusCard, type FocusFacet, type FocusTab} from "@/lib/focus-browse";
 import {FocusBookmark,useSavedFocus} from "./FocusActions";
 import s from "./Focus.module.css";
 
@@ -20,7 +22,7 @@ function Card({item,marks,tab,filters,hero=false}:{item:FocusCard;marks:Marks;he
   const picture=item.image && !broken;
   const funding=tab==="funding";
   const kinds=focusKinds(item);
-  const activeKind=filters?.kind || kinds.find(kind=>kind===tab || focusShelf(kind)===tab);
+  const activeKind=kinds.find(kind=>filters&&selectedFocusKinds(filters).includes(kind)) || kinds.find(kind=>kind===tab || focusShelf(kind)===tab);
   const rubrics=[...kinds].sort((a,b)=>Number(b===activeKind)-Number(a===activeKind)).map(kind=>t("kind."+kind));
   const roles=focusNeeds(item);
   const selected=roles.find(role=>role.need===filters?.need) ?? roles[0];
@@ -77,18 +79,25 @@ const labels={discover:"Focus.discover",people:"Focus.people",projects:"nav.proj
 const initial={tab:"discover" as FocusTab,query:"",filters:{} as Facets,expanded:false,slide:0};
 export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const t=useTranslations();
+  const native=useNativeAppAppearance();
   const locale=useLocale();
   const marks=useSavedFocus();
   const [view,set]=useViewState("focus",initial);
   const {tab,filters,query,expanded,slide}=view;
   const section=items.filter(row=>focusTabMatches(row,tab,marks.saved));
   const results=filterFocus(section,query,filters,t);
-  const showHero=tab==="discover"&&!query.trim()&&!Object.values(filters).some(Boolean);
+  const optionLabel=(key:FocusFacet,value:string)=>key==="kind"||key==="phase"?t("Focus."+key+"."+value):key==="minutes"?value+" min":value;
+  const kinds=selectedFocusKinds(filters);
+  const active=focusFacets.flatMap(key=>key!=="kind"&&filters[key]?[{key,label:optionLabel(key,filters[key])}]:[]);
+  const filterCount=active.length+kinds.length;
+  const showHero=tab==="discover"&&!query.trim()&&!filterCount;
   const heroItems=showHero?results.filter(item=>item.highlight).slice(0,5):[];
   const slideIndex=slide%Math.max(1,heroItems.length);
   const hero=heroItems[slideIndex];
   const facets=focusFacets.map(key=>({key,list:focusOptions(section,key)}))
     .filter(({key,list})=>list.length>1 || (list.length===1 && section.some(row=>!row[key])));
+  const category=facets.find(({key})=>key==="kind");
+  const extra=native?facets:facets.filter(({key})=>key!=="kind");
   const groups=showHero?(["people","projects","cinema","set"] as const).map(sectionId=>({
     sectionId,rows:results.filter(row=>row!==hero && focusShelf(row.kind)===sectionId),
   })):[{sectionId:tab,rows:results}];
@@ -106,21 +115,35 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
       <div className={s.search}><label><Search size={18} aria-hidden/>
         <input type="search" placeholder={t("search.buttonLabel")} aria-label={t("locations.landingSearch")} value={query} maxLength={120}
           onChange={e=>set({...view,query:e.target.value})}/></label>
-        {!!facets.length && <button className={s.action} aria-expanded={expanded} onClick={()=>set({...view,expanded:!expanded})}>
-          <SlidersHorizontal size={17} aria-hidden/>{t("locations.filterBtn")}{Object.values(filters).some(Boolean)?" · "+Object.values(filters).filter(Boolean).length:""}
+        {!!extra.length && <button className={s.action} aria-expanded={expanded} aria-controls={expanded?"spotlight-filters":undefined} onClick={()=>set({...view,expanded:!expanded})}>
+          <SlidersHorizontal size={17} aria-hidden/><span>{t("locations.filterBtn")}</span>
+          {filterCount>0 && <b>{filterCount}</b>}
         </button>}
       </div>
     </div>
-    {expanded && <div className={s.filters}>
-      {facets.map(({key,list})=><label key={key}>{t(options[key])}
+    {!native && (category || kinds.length>0) && <DirectoryChoices label={t(options.kind)}
+      options={[...new Set([...(category?.list??[]),...kinds])].map(value=>({value,label:optionLabel("kind",value)}))}
+      values={kinds} onChange={values=>set({...view,filters:{...filters,kind:"",kinds:values}})}/>}
+    {expanded && !!extra.length && <div className={native?s.filters:s.webFilters} id="spotlight-filters">
+      {extra.map(({key,list})=>native?<label key={key}>{t(options[key])}
         <select value={filters[key]||""} onChange={e=>set({...view,filters:{...filters,[key]:e.target.value}})}>
           <option value="">{t("common.all")}</option>
           {list.sort((a,b)=>a.localeCompare(b,locale,{numeric:true})).map(value=><option key={value} value={value}>
-            {key==="kind"||key==="phase"?t("Focus."+key+"."+value):key==="minutes"?value+" min":value}
+            {optionLabel(key,value)}
           </option>)}
-        </select></label>)}
+        </select></label>:<DirectoryChoices key={key} multiple={false} label={t(options[key])}
+          values={filters[key]?[filters[key]]:[]}
+          options={list.sort((a,b)=>a.localeCompare(b,locale,{numeric:true})).map(value=>({value,label:optionLabel(key,value)}))}
+          onChange={([value=""])=>set({...view,filters:{...filters,[key]:value}})}/>)}
     </div>}
-    {(query||Object.values(filters).some(Boolean))&&<button className={s.action} onClick={reset}>{t("common.resetFilters")}</button>}
+    {(query||filterCount>0)&&<div className={s.activeRow}>
+      {!expanded && active.map(({key,label})=><button type="button" className={s.selection} key={key}
+        aria-label={t("OrganizationBrowser.remove",{value:label})}
+        onClick={()=>set({...view,filters:{...filters,[key]:""}})}>
+        <span>{label}</span><X size={14} aria-hidden/>
+      </button>)}
+      <button className={s.action} onClick={reset}>{t("common.resetFilters")}</button>
+    </div>}
     {marks.failed&&<p role="status">{t("HomeNews.savedUnavailable")}</p>}
     {hero && <div className={s.lead}>
       <Card key={hero.id} item={hero} hero marks={marks}/>

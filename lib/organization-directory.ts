@@ -3,7 +3,7 @@ import { db } from "@/lib/db";
 import { browseCountryChoice } from "@/lib/browse-country";
 import { publicMapPoint } from "@/lib/places/public-map-point";
 import { UNASSIGNED_COUNTRY, cityName, countryName } from "@/lib/places/core";
-import { organizationCityFilter, type OrganizationDirectoryFilters } from "./organization-directory-filters";
+import { organizationCityFilter, organizationTopics, type OrganizationDirectoryFilters } from "./organization-directory-filters";
 import { isOrganizationTopic, type OrganizationTopic } from "./organization-taxonomy";
 import { geographicPage, type BrowsePlace } from "./browse-geography";
 
@@ -18,7 +18,9 @@ export async function organizationDirectory(filters: OrganizationDirectoryFilter
   const country = browseCountryChoice(filters.country);
   if (country === undefined || !Number.isInteger(filters.page) || filters.page < 1 || filters.page > 10000
     || filters.q.length > 120 || filters.city.length > 220 || /[\u0000-\u001f]/.test(filters.q + filters.city)
-    || (filters.topic && !isOrganizationTopic(filters.topic)) || (filters.sort !== undefined && !["name", "newest"].includes(filters.sort))
+    || (filters.topic && !isOrganizationTopic(filters.topic))
+    || (filters.topics !== undefined && (!Array.isArray(filters.topics) || !filters.topics.every(isOrganizationTopic)))
+    || (filters.sort !== undefined && !["name", "newest"].includes(filters.sort))
     || (filters.automatic !== undefined && typeof filters.automatic !== "boolean")) throw new Error("organization_filters_invalid");
   signal.throwIfAborted();
   const base = (projection: string, count = false, head = false, global = false) => {
@@ -28,6 +30,7 @@ export async function organizationDirectory(filters: OrganizationDirectoryFilter
     return query;
   };
   const city = organizationCityFilter(filters.city);
+  const selected = organizationTopics(filters);
   const readFacets = async () => {
     const cities = new Map<string, string>(), countries = new Map<string, number>(), topics = new Map<OrganizationTopic, number>();
     // Inspect every approved organization for facets, never just the visible page.
@@ -40,10 +43,11 @@ export async function organizationDirectory(filters: OrganizationDirectoryFilter
       for (const row of rows) {
         const rowCountry = browseCountryChoice(row.place_country_code) || UNASSIGNED_COUNTRY;
         const rowTopics = Array.isArray(row.topics) ? [...new Set(row.topics.filter(isOrganizationTopic))] : [];
-        if (!filters.topic || rowTopics.includes(filters.topic)) countries.set(rowCountry, (countries.get(rowCountry) ?? 0) + 1);
+        const matches = !selected.length || selected.some(topic => rowTopics.includes(topic));
+        if (matches) countries.set(rowCountry, (countries.get(rowCountry) ?? 0) + 1);
         if (country && country !== rowCountry) continue;
         for (const topic of rowTopics) topics.set(topic, (topics.get(topic) ?? 0) + 1);
-        if (filters.topic && !rowTopics.includes(filters.topic)) continue;
+        if (!matches) continue;
         const verified = row.place_status === "verified" && row.place_city_id && row.place_city_name;
         const name = verified ? cityName(row.place_city_id!, row.place_city_name!, locale) : row.city?.trim();
         const value = verified ? `id:${row.place_city_id}` : row.city && rowCountry !== undefined ? `text:${rowCountry || UNASSIGNED_COUNTRY}:${row.city}` : "";
@@ -57,7 +61,7 @@ export async function organizationDirectory(filters: OrganizationDirectoryFilter
   const readPage = () => geographicPage(async (clause, range) => {
     signal.throwIfAborted();
     let query = base(fields, true, range === null);
-    if (filters.topic) query = query.contains("topics", [filters.topic]);
+    if (selected.length) query = query.overlaps("topics", selected);
     if (city && "id" in city) query = query.eq("place_city_id", city.id).eq("place_status", "verified");
     else if (city) {
       query = query.eq("city", city.text);

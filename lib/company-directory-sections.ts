@@ -1,4 +1,4 @@
-import { COMPANY_CATEGORIES } from "./companyCategories";
+import { COMPANY_CATEGORIES, COMPANY_CATEGORY_BY_ID } from "./companyCategories";
 import { canonicalCompanyServiceIds, companyMatchesService } from "./company-service-filter";
 import { directorySections } from "./directory-sections";
 
@@ -20,6 +20,14 @@ export function companyOverviewCategory(company: Company): string {
 export function companyDirectoryMatchesCategory(company: Company, category: string): boolean {
   return companyMatchesService(company, category)
     || (category === "sonstiges" && companyDirectoryServiceIds(company).length === 0);
+}
+
+export function companyDirectoryCategories(value: string | null): string[] {
+  return [...new Set((value ?? "").split(",").filter(id => Object.hasOwn(COMPANY_CATEGORY_BY_ID, id)))];
+}
+
+export function companyMatchesAnyCategory(company: Company, categories: readonly string[]): boolean {
+  return !categories.length || categories.some(id => companyDirectoryMatchesCategory(company, id));
 }
 
 export function companyDirectorySections<T extends Company>(rows: readonly T[]) {

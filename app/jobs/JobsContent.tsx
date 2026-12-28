@@ -45,7 +45,11 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
   const nativeAppearance = useNativeAppAppearance();
   const [nativeView,setNativeView] = useViewState<DirectoryView>("jobs.nativeView","list");
   const [query, setQuery] = useViewState("jobs.query", () => params.get("q") ?? "");
-  const [selectedDeptId, setSelectedDeptId] = useViewState<string | null>("jobs.selectedDeptId", () => normalizeGripDepartmentId(params.get("dept")));
+  const [storedDepartments, setStoredDepartments] = useViewState<string | null>("jobs.selectedDeptId", () => params.get("dept"));
+  const selectedDeptIds = useMemo(() => {
+    const ids = (storedDepartments ?? "").split(",").map(normalizeGripDepartmentId);
+    return [...new Set(ids.filter((id): id is string => !!id && FILM_DEPARTMENTS.some(row => row.id === id)))];
+  }, [storedDepartments]);
   const [selectedRoleId, setSelectedRoleId] = useViewState<string | null>("jobs.selectedRoleId", () => normalizeGripRoleId(params.get("role")));
   const [activeType, setActiveType] = useViewState("jobs.activeType", () => params.get("type") ?? "");
   const [urgentOnly, setUrgentOnly] = useViewState("jobs.urgentOnly", () => params.get("urgent") === "1");
@@ -62,24 +66,28 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
   const [pagination, setPagination] = useViewState("jobs.pagination", { filterKey: "", visibleCount: PAGE_SIZE });
   const geography = useBrowseGeography(sortKey === "newest" && !countryFilter && !regionFilter && !cityFilter && !cityText);
   const allJobs = useMemo(() => serverJobs.map(job => ({ ...job, facts: jobFacts(job), occupation: jobOccupation(job) })), [serverJobs]);
-  const selectedDepartment = FILM_DEPARTMENTS.find(row => row.id === selectedDeptId);
+  const selectedDepartments = useMemo(() => FILM_DEPARTMENTS.filter(row => selectedDeptIds.includes(row.id)), [selectedDeptIds]);
   const departments = FILM_DEPARTMENTS.filter(row => allJobs.some(job => job.occupation?.department === row.id || job.category === row.label)).map(row => ({ value: row.id, label: taxonomyLabel(row.label, ui) })).sort((a, b) => a.label.localeCompare(b.label, locale));
-  const roles = [...new Map((selectedDepartment ? selectedDepartment.roles : FILM_DEPARTMENTS.flatMap(row => row.roles)).map(role => [role.id, { value: role.id, label: taxonomyLabel(role.label, ui) }])).values()].filter(role => allJobs.some(job => job.occupation?.role === role.value));
+  const roles = [...new Map((selectedDepartments.length ? selectedDepartments : FILM_DEPARTMENTS).flatMap(row => row.roles).map(role => [role.id, { value: role.id, label: taxonomyLabel(role.label, ui) }])).values()].filter(role => allJobs.some(job => job.occupation?.role === role.value));
   const types = [...new Set(allJobs.map(job => job.facts.projectType).filter(Boolean))].map(value => ({ value, label: projectTypeLabel(value, ui) }));
   const payTypes = [...new Set<string>(allJobs.map(job => canonicalJobPayType(job.facts.payType)).filter(Boolean))].map(value => ({ value, label: jobPayLabel(value, ui) }));
   const employments = [{ value: "freelance", label: t("filterFreelance") }, { value: "festanstellung", label: t("filterFulltime") }, { value: "praktikum", label: t("filterInternship") }];
   const sorts = [{ value: "newest", label: geography.preferred ? ui("BrowseGeography.recommended") : t("sortNewest") }, { value: "rate", label: t("sortRateDesc") }, { value: "urgent", label: t("sortUrgent") }];
   const updatePlaceFilters = (value: { country: string; region: string; city: string }) => { setCountryFilter(value.country); setRegionFilter(value.region); setCityFilter(value.city); if (value.city) setCityText(""); };
-  const changeDepartment = (value: string) => { setSelectedDeptId(value || null); setSelectedRoleId(null); };
+  const changeDepartments = (values: string[]) => {
+    setStoredDepartments(values.join(",") || null);
+    setSelectedRoleId(null);
+  };
+  const changeDepartment = (value: string) => changeDepartments(value ? [value] : []);
   const url = new URLSearchParams();
-  for (const [key, value] of Object.entries({ q: query, dept: selectedDeptId, role: selectedRoleId, type: activeType, pay: payTypeFilter, employment: jobTypeFilter === "alle" ? "" : jobTypeFilter, city: cityFilter, cityText, country: countryFilter, region: regionFilter, sort: sortKey === "newest" ? "" : sortKey, urgent: urgentOnly ? "1" : "" })) if (value) url.set(key, value);
+  for (const [key, value] of Object.entries({ q: query, dept: selectedDeptIds.join(","), role: selectedRoleId, type: activeType, pay: payTypeFilter, employment: jobTypeFilter === "alle" ? "" : jobTypeFilter, city: cityFilter, cityText, country: countryFilter, region: regionFilter, sort: sortKey === "newest" ? "" : sortKey, urgent: urgentOnly ? "1" : "" })) if (value) url.set(key, value);
   useViewUrl(url.size ? `/jobs?${url}` : "/jobs");
-  const preferred = geography.preferred, selectedDepartmentLabel = selectedDepartment?.label;
+  const preferred = geography.preferred;
   const filtered = useMemo(() => {
     const needle = normalizedCatalogueSearch(query, locale);
     const rows = allJobs.filter(job => {
       const facts = job.facts;
-      if (selectedDeptId && job.occupation?.department !== selectedDeptId && job.category !== selectedDepartmentLabel) return false;
+      if (selectedDepartments.length && !selectedDepartments.some(row => job.occupation?.department === row.id || job.category === row.label)) return false;
       if (selectedRoleId && job.occupation?.role !== selectedRoleId) return false;
       if (activeType && facts.projectType !== activeType) return false;
       if (urgentOnly && !facts.urgent) return false;
@@ -99,10 +107,13 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
       return time;
     });
     return prioritizeGeographically(rows, preferred);
-  }, [allJobs, query, locale, selectedDeptId, selectedDepartmentLabel, selectedRoleId, activeType, urgentOnly, payTypeFilter, jobTypeFilter, countryFilter, regionFilter, cityFilter, cityText, sortKey, ui, preferred, radius]);
-  const clearAll = () => { setRadius(null); setQuery(""); setSelectedDeptId(null); setSelectedRoleId(null); setActiveType(""); setUrgentOnly(false); setPayTypeFilter(""); setJobTypeFilter("alle"); setCityText(""); updatePlaceFilters({ country: "", region: "", city: "" }); };
+  }, [allJobs, query, locale, selectedDepartments, selectedRoleId, activeType, urgentOnly, payTypeFilter, jobTypeFilter, countryFilter, regionFilter, cityFilter, cityText, sortKey, ui, preferred, radius]);
+  const clearAll = () => { setRadius(null); setQuery(""); changeDepartments([]); setActiveType(""); setUrgentOnly(false); setPayTypeFilter(""); setJobTypeFilter("alle"); setCityText(""); updatePlaceFilters({ country: "", region: "", city: "" }); };
   const chips: BrowseChip[] = [
-    ...(selectedDeptId ? [{ id: "department", label: departments.find(row => row.value === selectedDeptId)?.label ?? selectedDeptId, onRemove: () => changeDepartment("") }] : []),
+    ...selectedDepartments.map(row => ({
+      id: `department:${row.id}`, label: taxonomyLabel(row.label, ui),
+      onRemove: () => changeDepartments(selectedDeptIds.filter(id => id !== row.id)),
+    })),
     ...(selectedRoleId ? [{ id: "role", label: roles.find(row => row.value === selectedRoleId)?.label ?? selectedRoleId, onRemove: () => setSelectedRoleId(null) }] : []),
     ...(activeType ? [{ id: "type", label: projectTypeLabel(activeType, ui), onRemove: () => setActiveType("") }] : []),
     ...(payTypeFilter ? [{ id: "pay", label: jobPayLabel(payTypeFilter, ui), onRemove: () => setPayTypeFilter("") }] : []),
@@ -173,7 +184,8 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
     <PageHeader withBackdrop={false} directoryTitle={ui("nav.jobs")} badge={t("heroBadge")} title={t("heroTitle")} titleHighlight={t("heroTitleHighlight")} description={copy("intro")} cta={{ label: t("postJobBtn"), href: "/inserat?group=jobs" }} />
     {children}
     <MobileBrowseControls nativeMoreCategory nativeViewControls={<DirectoryViewControls value={nativeView} onChange={setNativeView} />} nativePlaceFilters={<NativeBrowsePlaceFilters area="jobs" rows={allJobs} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="jobs" placeFilters={placeFields} nativeCategory={{label:ui("BrowseFilters.jobs"),value:jobTypeFilter === "alle" ? "" : jobTypeFilter,options:employments,onChange:value => setJobTypeFilter(value || "alle")}} nativeCategoryKind="departments" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sorts} onSortChange={value => { geography.setEnabled(false); setSortKey(value); }}
-      categoryLabel={t("filterDeptRole")} allCategoryLabel={ui("Ui.text_bc0b501bb3186b")} categories={departments} categoryValue={selectedDeptId ?? ""} onCategoryChange={changeDepartment}
+      categoryLabel={t("filterDeptRole")} allCategoryLabel={ui("Ui.text_bc0b501bb3186b")} categories={departments} categoryValue={selectedDeptIds[0] ?? ""} onCategoryChange={changeDepartment}
+      categoryValues={selectedDeptIds} onCategoryValuesChange={changeDepartments}
       resultCount={filtered.length} resultSummary={t("results", { count: filtered.length })} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("emptyReset")} showResultsLabel={t("results", { count: filtered.length })}>
 
       {fields.map(field => <MobileFilterField key={field.label} label={field.label}><MobileFilterSelect {...field} placeholder={ui("common.all")} /></MobileFilterField>)}

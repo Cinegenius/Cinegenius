@@ -126,6 +126,8 @@ function PropCard({ p, list, ratingSpace, ratingData, myRating, onRate, canRate,
 type PropsContentProps = { serverListings: Prop[]; serverError?: boolean; facetRows: Array<{ category: string; type: string; rentalType: string }>; initialDepartment?: string };
 type RatingState = { owner: string; ratings: Record<string, { avg: number; count: number }>; mine: Record<string, number>; eligible: Set<string> };
 
+const QUICK_DEPARTMENTS = ["kamera", "licht", "kostuem"];
+
 function PropsInner({ serverListings, serverError = false, facetRows, initialDepartment }: PropsContentProps) {
   const nativeAppearance = useNativeAppAppearance();
   const filmjournal = useNativeFilmjournal();
@@ -138,6 +140,14 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const owner = isSignedIn && user?.id ? user.id : "guest";
   const privateVendor = t("vendorPrivate");
   const departments = useMemo(() => [...marketplaceBrowseDepartments(localizedMarketplaceDepartments(catalog), facetRows), {id:"__other",label:sectionText("other"),groups:[]}], [catalog, facetRows, sectionText]);
+  const categoryOptions = departments.map(({id, label}) => ({
+    value:id, label,
+    shortLabel: !nativeAppearance && QUICK_DEPARTMENTS.includes(id) ? uiText(`Taxonomy.departments.${id}`) : undefined,
+  }));
+  if (!nativeAppearance) {
+    const priority = (id:string) => QUICK_DEPARTMENTS.includes(id) ? QUICK_DEPARTMENTS.indexOf(id) : QUICK_DEPARTMENTS.length;
+    categoryOptions.sort((a,b) => priority(a.value) - priority(b.value));
+  }
   const sectionLabel = (id: string) => id === "__other" ? sectionText("other") : catalog(`categories.${id}`);
   const initialParameters = new URLSearchParams(searchParams.toString());
   if (!initialParameters.get("dept") && !initialParameters.get("sub") && initialDepartment) initialParameters.set("dept", initialDepartment);
@@ -160,6 +170,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
 
   const selected = marketplaceCategorySelection(department, subcategory);
   const selectedDept = selected.department ? String(selected.department) : null;
+  const selectedDeptIds = useMemo(() => selectedDept?.split(",") ?? [], [selectedDept]);
   const selectedSub = String(selected.subcategory);
   const rentalTypeFilter = offer === "miete" || offer === "kauf" || offer === "dienstleistung" ? offer : "alle";
   const sortKey = sort === "price-asc" || sort === "price-desc" ? sort : "featured";
@@ -171,6 +182,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     const next = marketplaceCategorySelection(nextDepartment, nextSubcategory ?? "");
     setDepartment(next.department); setSubcategory(next.subcategory);
   };
+  const changeDepartments = (values: string[]) => changeCategory(values.join(",") || null);
   const updatePlaceFilters = (next: typeof placeFilters) => { setRadius(null); setPlaceFilters(next); setCityText(""); };
   const activeDepartment = departments.find(row => row.id === selectedDept);
   const activeSubcategory = activeDepartment?.groups.find(row => row.id === selectedSub);
@@ -200,7 +212,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     const rows = serverListings.filter(row => {
       if (provider !== "all" && (row.provider_kind ?? "private") !== provider) return false;
       if (activeCurrency && listingCurrency(row.meta) !== activeCurrency) return false;
-      if ((selectedDept || selectedSub) && !marketplaceMatches(row.category, selectedDept, selectedSub || null, row.type)) return false;
+      if (selectedDeptIds.length && !selectedDeptIds.some(id => marketplaceMatches(row.category, id, selectedSub || null, row.type))) return false;
       if (!matchesBrowsePlace(row,placeFilters,radius)) return false;
       if (cityText && !radius && !placeSearchMatches(row, cityText) && !row.location.toLocaleLowerCase(locale).includes(cityText.toLocaleLowerCase(locale))) return false;
       if (rentalTypeFilter !== "alle" && (row.rentalType ?? "miete") !== rentalTypeFilter && !(row.rentalType === "beides" && rentalTypeFilter !== "dienstleistung")) return false;
@@ -213,7 +225,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     const sortPrice = (row:Prop) => { const canonical=row.meta?.marketplace as {sale_price?:number|null}|undefined;return rentalTypeFilter==="kauf" ? canonical?.sale_price ?? (row.rentalType==="kauf" ? row.dailyRate : Infinity) : row.meta?.price_on_request || !row.dailyRate ? Infinity : row.dailyRate; };
     if (sortKey === "price-asc" || sortKey === "price-desc") rows.sort((a,b)=>{const x=sortPrice(a),y=sortPrice(b);return x===y?0:!Number.isFinite(x)?1:!Number.isFinite(y)?-1:sortKey==="price-asc"?x-y:y-x;});
     return prioritizeGeographically(rows, geography.preferred);
-  }, [serverListings, query, locale, catalog, departments, selectedDept, selectedSub, placeFilters, cityText, rentalTypeFilter, sortKey, activeCurrency, geography.preferred, radius, provider]);
+  }, [serverListings, query, locale, catalog, departments, selectedDeptIds, selectedSub, placeFilters, cityText, rentalTypeFilter, sortKey, activeCurrency, geography.preferred, radius, provider]);
   const [remote, setRemote] = useState<{ key: string; rows: Prop[]; count: number; pages: number; complete?: boolean; sections?: boolean } | null>(null);
   const remoteRef = useRef(remote);
   useEffect(() => { remoteRef.current = remote; }, [remote]);
@@ -429,7 +441,10 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
     ...(provider !== "all" ? [{id:"provider",label:uiText(`CompanyCatalog.${provider === "company" ? "companies" : "private"}`),onRemove:()=>setProvider("all")}] : []),
     ...(radius ? [{id:"radius",label:uiText("locations.inRadius",{radius:radius.km}),onRemove:()=>setRadius(null)}] : []),
     ...(activeCurrency ? [{id:"currency",label:activeCurrency,onRemove:()=>{setCurrency("");setSort("featured");}}] : []),
-    ...(activeDepartment ? [{ id: "category", label: activeDepartment.label, onRemove: () => changeCategory(null) }] : []),
+    ...selectedDeptIds.map(id => ({
+      id: `category:${id}`, label: departments.find(row => row.id === id)?.label ?? sectionLabel(id),
+      onRemove: () => changeDepartments(selectedDeptIds.filter(value => value !== id)),
+    })),
     ...(activeSubcategory ? [{ id: "subcategory", label: activeSubcategory.label, onRemove: () => changeCategory(null) }] : []),
     ...(cityText ? [{ id: "city-text", label: `${uiText("Places.city")}: ${cityText}`, onRemove: () => setCityText("") }] : []),
     ...(["country", "region", "city"] as const).flatMap(kind => placeFilters[kind] ? [{ id: `place-${kind}`, label: placeFilters[kind] === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeLabels(kind, placeFilters[kind], placeOptions(facetRows, kind, locale).find(option => option.value === placeFilters[kind])?.label ?? placeFilters[kind]), onRemove: () => updatePlaceFilters(kind === "country" ? EMPTY_PLACE_FILTERS : kind === "region" ? { ...placeFilters, region: "", city: "" } : { ...placeFilters, city: "" }) }] : []),
@@ -445,7 +460,8 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   return <div className="min-h-screen mobile-bottom-nav-clear">
     {!filmjournal && <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setView(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />}
       <MobileBrowseControls nativePlaceLabel={[placeFilters.city ? placeLabels("city",placeFilters.city,placeFilters.city) : cityText || placeFilters.country, radius ? uiText("locations.inRadius",{radius:radius.km}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["marketplace"]} layout="toolbar" value={placeFilters} label={placeFilters.city ? placeLabels("city",placeFilters.city,placeFilters.city) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCityText("");updatePlaceFilters(value);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
-        nativeCategoryPanel={<NativeMarketplaceFilterChoices options={departments.map(row => ({value:row.id,label:row.label}))} selected={selectedDept?[selectedDept]:[]} onChange={value => changeCategory(value===selectedDept?null:value)}>{categoryDetailField}</NativeMarketplaceFilterChoices>} nativeAdditionalFilters={<>{currencyField}{offerField}{providerField}</>} nativePlaceFilters={<NativeBrowsePlaceFilters area="marketplace" rows={facetRows} value={placeFilters} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="marketplace" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as MarketplaceSort); }} categoryLabel={navigation("category")} allCategoryLabel={navigation("allCategories")} categories={departments.map(row => ({ value: row.id, label: row.label }))} categoryValue={selectedDept ?? ""} onCategoryChange={value => changeCategory(value || null)} categoryPlacement="filters" resultCount={!hasRemote || browseLoading || ((viewMode === "map" || radius) && !remote?.complete) ? null : resultCount} resultSummary={countNotice ?? (browseLoading ? navigation("loading") : t("results", { count: resultCount }))} viewControls={viewControls} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("clearAllFilters")} showResultsLabel={t("results", { count: resultCount })}>
+        nativeCategoryPanel={<NativeMarketplaceFilterChoices options={departments.map(row => ({value:row.id,label:row.label}))} selected={selectedDeptIds} onChange={value => changeCategory(value===selectedDept?null:value)}>{categoryDetailField}</NativeMarketplaceFilterChoices>} nativeAdditionalFilters={<>{currencyField}{offerField}{providerField}</>} nativePlaceFilters={<NativeBrowsePlaceFilters area="marketplace" rows={facetRows} value={placeFilters} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="marketplace" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as MarketplaceSort); }} categoryLabel={navigation("category")} allCategoryLabel={navigation("allCategories")} categories={categoryOptions} categoryValue={selectedDeptIds[0] ?? ""} onCategoryChange={value => changeCategory(value || null)}
+        categoryValues={selectedDeptIds} onCategoryValuesChange={changeDepartments} categoryPlacement="filters" resultCount={!hasRemote || browseLoading || ((viewMode === "map" || radius) && !remote?.complete) ? null : resultCount} resultSummary={countNotice ?? (browseLoading ? navigation("loading") : t("results", { count: resultCount }))} viewControls={viewControls} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("clearAllFilters")} showResultsLabel={t("results", { count: resultCount })}>
       {currencyField}<PlaceFilters rows={facetRows} value={placeFilters} onChange={value => { geography.setEnabled(false); updatePlaceFilters(value); }} />{categoryDetailField}{offerField}{providerField}
     </MobileBrowseControls>
 
@@ -456,7 +472,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
       {browseLoading && <p role="status" className="mb-4 text-sm text-text-muted">{navigation("loading")}</p>}
       <DirectoryResults filmjournal={filmjournal} view={viewMode} map={<DirectoryMap selection={filmjournal ? {...selection, select: id => {selection.select(id); const index = map.rows.findIndex(row => row.id === id); if (index >= visibleCount) setPagination({filterKey,visibleCount:index+1});}} : undefined} compact kind="marketplace" onShowAll={() => { map.setBounds(null); setView("list"); }} countNotice={countNotice} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}>
       <div aria-busy={browseLoading}>
-        {(selectedDept || selectedSub) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {changeCategory(null);setQuery("");setView("grid");}}>{sectionText("back")}</button>}
+        {nativeAppearance && (selectedDept || selectedSub) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {changeCategory(null);setQuery("");setView("grid");}}>{sectionText("back")}</button>}
         {overview && browseLoading && <div className="min-h-96 rounded-2xl border border-border/50 bg-bg-secondary/30" aria-hidden="true" />}
         {visibleRows.length > 0 ? <>
           {overview ? <DirectoryCategorySections compactOffers renderIcon={nativeAppearance ? undefined : renderDepartmentIcon} sections={sections} label={sectionLabel} onSelect={id => {changeCategory(id);resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderProp} /> : <div className={viewMode === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>{visibleRows.map(renderProp)}</div>}
