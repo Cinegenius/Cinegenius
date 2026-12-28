@@ -50,6 +50,11 @@ export type FocusNeed = { need: string; pay: FocusPay };
 export function focusKinds(item: Partial<FocusContent>): FocusKind[] {
   return item.kinds?.length ? item.kinds : item.kind ? [item.kind] : [];
 }
+// A self-portrait often uses the author's name as its headline.
+export function focusByline(title: string | undefined, author: string, locale: string) {
+  return title?.trim().toLocaleLowerCase(locale)===author.trim().toLocaleLowerCase(locale) ? "" : author;
+}
+
 const projectKinds = new Set<string>(["idea","script","project","funding"]);
 export function focusHasProject(kinds: readonly string[]) {
   return kinds.some(k=>projectKinds.has(k));

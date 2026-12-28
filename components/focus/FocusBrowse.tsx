@@ -6,7 +6,7 @@ import {ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Play, Search, SlidersHori
 import {useTranslations,useLocale} from "next-intl";
 import MediaImage from "@/components/MediaImage";
 import {useViewState} from "@/lib/use-view-state";
-import {focusKinds, focusNeeds} from "@/lib/focus";
+import {focusByline, focusKinds, focusNeeds} from "@/lib/focus";
 import {filterFocus, focusFacets, focusOptions, focusShelf, focusTabs, focusTabMatches, type Facets, type FocusCard, type FocusTab} from "@/lib/focus-browse";
 import {FocusBookmark,useSavedFocus} from "./FocusActions";
 import s from "./Focus.module.css";
@@ -26,7 +26,7 @@ function Card({item,marks,tab,filters,hero=false}:{item:FocusCard;marks:Marks;he
   const selected=roles.find(role=>role.need===filters?.need) ?? roles[0];
   const Heading=hero?"h2":"h3";
   const euros=new Intl.NumberFormat(locale,{style:"currency",currency:"EUR",maximumFractionDigits:0});
-  const info=[item.author,item.city,item.phase&&t("phase."+item.phase),item.year].filter(Boolean).join(" · ");
+  const info=[focusByline(item.title,item.author,locale),item.city,item.phase&&t("phase."+item.phase),item.year].filter(Boolean).join(" · ");
   return <article className={hero?"browse-card "+s.hero:s.card} data-picture={!!picture}>
     <Link prefetch={false} href={"/spotlight/"+item.id}>
       {picture && <div className={s.photo}>
@@ -39,7 +39,7 @@ function Card({item,marks,tab,filters,hero=false}:{item:FocusCard;marks:Marks;he
           <span>{rubrics.slice(0,2).join(" · ")}{rubrics.length>2 && <> <bdi dir="ltr">+{rubrics.length-2}</bdi></>}</span>
         </span>
         <Heading dir="auto">{item.title}<ArrowUpRight size={19} aria-hidden/></Heading>
-        <p className={s.muted}>{info}</p>
+        {info && <p className={s.muted}>{info}</p>}
         {(hero||!picture||item.kind!=="film") && <p dir="auto" className={s.excerpt}>{item.intro}</p>}
         {funding && item.goal && <div className={s.meter}>
           {item.raised!=null && <progress aria-label={t("funding")} value={item.raised} max={item.goal}/>}

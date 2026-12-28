@@ -1,3 +1,7 @@
+## Spotlight für kurze und kombinierte Vorstellungen · 28. Dezember 2026 · Webentwurf
+
+Die [adaptive Vorstellung der Website](CINEGENIUS-WEBSITE-UEBERSICHT.md#spotlight-für-kurze-und-kombinierte-vorstellungen--28-dezember-2026--lokal-geprüft) wurde lokal im Browser geprüft. Keine neue Webveröffentlichung, native Änderung, Installation oder Geräteprüfung.
+
 ## Kombinierbare Vorstellungen in Spotlight · 28. Dezember 2026 · Website veröffentlicht
 
 Die Webansicht unterstützt kombinierbare Spotlight-Beiträge und die Zustimmung zu Profilverlinkungen. Der veröffentlichte Stand betrifft die Website. Es gab keine Änderung an nativen Quellen und keine neue Installation. Die Prüfung in der App und auf einem physischen Gerät steht aus. [Prüfbericht](test-reports/spotlight-links-2026-12-28.md)

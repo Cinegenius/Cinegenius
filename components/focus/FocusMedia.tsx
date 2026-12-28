@@ -12,12 +12,18 @@ type Props=Pick<FocusContent,"title"|"image"|"photos"|"clip"|"vimeo"|"videoFirst
 export default function FocusMedia({title,image,photos=[],clip,vimeo,videoFirst}:Props) {
   const t=useTranslations();
   const [active,setActive]=useState(false);
+  const [playClip,setPlayClip]=useState(false);
   const [photo,setPhoto]=useState("");
   const dialog=useRef<HTMLDialogElement>(null);
   const reel=vimeoShowreel(vimeo);
   const cover=image||photos[0];
   const poster=videoFirst && (reel || clip) ? cover : undefined;
-  const video=clip && <video src={clip} aria-label={title} controls poster={poster} preload={videoFirst?"none":"metadata"} playsInline className={s.cover}/>;
+  const video=clip && (videoFirst && !poster && !playClip
+    ? <button type="button" className={s.button} onClick={()=>setPlayClip(true)}>
+        <Play size={18} aria-hidden/>{t("HomeNews.playVideo")}
+      </button>
+    : <video src={clip} aria-label={title} controls poster={poster} autoPlay={playClip}
+        preload={videoFirst?"none":"metadata"} playsInline className={s.cover}/>);
   const playPoster=poster && !clip && !active;
   const gallery=photos.filter(url=>url!==cover);
   return <>
@@ -27,7 +33,7 @@ export default function FocusMedia({title,image,photos=[],clip,vimeo,videoFirst}
     {videoFirst && !active && video}
     {reel && <>
       <div className={s.flex}>
-        <button type="button" className={playPoster?s.poster:s.button} aria-expanded={active} onClick={()=>setActive(!active)}>
+        <button type="button" className={playPoster?s.poster:s.button} aria-expanded={active} onClick={()=>{setPlayClip(false);setActive(!active)}}>
           {playPoster && <MediaImage className={s.cover} src={poster!} alt="" width={1600} height={900} unoptimized loading="eager"/>}
           <span className={playPoster?s.button:s.flex}>
             {active?<X aria-hidden size={18}/>:<Play aria-hidden size={18}/>}

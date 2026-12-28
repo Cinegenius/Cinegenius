@@ -1,5 +1,5 @@
 import {StoryFacts} from "@/components/focus/StoryDetails";
-import {focusKinds,focusNeeds,FOCUS_QUESTIONS} from "@/lib/focus";
+import {focusByline,focusKinds,focusNeeds,FOCUS_QUESTIONS} from "@/lib/focus";
 import {StoryLinks} from "@/components/focus/StoryLinks";
 import {cache} from "react";
 import {notFound} from "next/navigation";
@@ -47,71 +47,107 @@ export default async function SpotlightArticle({params}:Props) {
   const needs=focusNeeds(item);
   const questions=FOCUS_QUESTIONS.filter(key=>item.answers?.[key]?.trim());
   const videoFirst=!!(item.videoFirst && (clip || vimeo));
-  const media=<FocusMedia key={item.id} {...{title,image,photos,clip,vimeo,videoFirst}}/>;
-  const contact=profile && <Link href={profile} className={s.button}>{t("Organizations.contact")} · <bdi>{author}</bdi><ArrowUpRight size={16} aria-hidden/></Link>;
-  const fundingContact=profile && !item.application && !needs.length && kinds.includes("funding") && !goal && !purpose && !campaign && !paypal;
+  const hasMedia=!!(image || photos?.length || clip || vimeo);
+  const hasCover=!!(image || photos?.length);
+  const story=body?.trim()!==intro.trim() ? body?.trim() : "";
+  const chapters=kinds.filter(kind=>kind!=="funding" && item.sections?.[kind]?.trim());
+  const fundingText=kinds.includes("funding") && item.sections?.funding?.trim();
+  const funding=!!(fundingText || goal || purpose || campaign || paypal || until);
+  const statements=(["expertise","availableFor"] as const).filter(key=>item[key]?.trim());
   const closed=until && until<new Date().toISOString().slice(0,10);
+  const contact=item.application || needs.length>0 || kinds.includes("funding");
+  const byline=focusByline(title,author,locale);
+  const portrait=kinds.length===1 && kinds[0]==="self" && hasCover && !clip && !vimeo &&
+    !photos?.some(photo=>photo!==(image || photos[0]));
+
+  // A sparse portrait needs neither a reserved image nor a rail just for profile actions.
+  const shortStory=!!story && story.length<=560 && !chapters.length && !questions.length;
+  const narrative=!!((story && !shortStory) || chapters.length || questions.length || item.facts?.length);
+  const supporting=!!(needs.length || funding || statements.length || facts.length);
+  const columns=(chapters.length>=2 || questions.length>=3) &&
+    (needs.length>0 || funding || statements.length>0 || facts.length>=4);
+  const text=story && <p className={s.story} dir="auto">{story}</p>;
+  const interview=questions.map(key=><div key={key}>
+    <h3>{t("FocusStory.question."+key)}</h3>
+    <p dir="auto">{item.answers?.[key]}</p>
+  </div>);
+  const details=supporting && <>
+    {needs.length>0 && <section className={s.block}>
+      <h2>{t(needs.length>1?"FocusStory.roles":"FocusDesk.need")}</h2>
+      <dl className={s.needs}>{needs.map(({need,pay})=><div key={need}>
+        <dt>{taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)}</dt>
+        <dd>{t("Focus.pay."+pay)}</dd>
+      </div>)}</dl>
+    </section>}
+    {funding && <section className={s.block}>
+      <h2>{t("Focus.funding")}</h2>
+      {fundingText && <p className={s.statement} dir="auto">{fundingText}</p>}
+      {purpose && purpose.trim()!==fundingText && <p dir="auto">{purpose}</p>}
+      {goal && <div className={s.meter}>
+        <strong>{raised!=null?euro.format(raised)+" / ":""}{euro.format(goal)}</strong>
+        {raised!=null&&<progress value={raised} max={goal} aria-label={t("Focus.funding")}/>}
+        <p className={s.info}>{t("Focus.estimate")}</p>
+      </div>}
+      {until && <p>{t("FocusDesk.until")} {date.format(new Date(until))}</p>}
+      {!closed && campaign && <a className={s.action} href={campaign} target="_blank" rel="noopener noreferrer nofollow ugc">{t("Focus.campaign")} · {new URL(campaign).hostname}<ArrowUpRight size={18}/></a>}
+      {!closed && paypal && <a className={s.action} href={paypal} target="_blank" rel="noopener noreferrer nofollow ugc">{t("Focus.paypal")} · {new URL(paypal).pathname.slice(1)}<ArrowUpRight size={18}/></a>}
+      {!closed && (campaign||paypal)&&<p className={s.info}>{t("Focus.paypalNote")}</p>}
+    </section>}
+    {statements.map(field=><section key={field} className={s.block}>
+      <h2>{t("FocusShow."+field)}</h2>
+      <p dir="auto" className={s.statement}>{item[field]}</p>
+    </section>)}
+    {facts.length>0 && <dl className={s.metadata}>{facts.map(([key,value])=><div key={key}><dt>{key}</dt><dd dir="auto">{value}</dd></div>)}</dl>}
+  </>;
   return <DirectoryPage area="spotlight">
     <article className={"site-container "+s.detail}>
       <div className={s.top}>
         <ContextBackLink href="/spotlight" className={s.action}><ArrowLeft size={18} aria-hidden/>{t("Focus.title")}</ContextBackLink>
         <FocusActions id={item.id} title={title}/>
       </div>
-      {videoFirst && <div className={s.showreel}>{media}</div>}
-      <div className={s.article}>
-        <div>
-          <p className={s.kicker}>{kinds.map(kind=>t("Focus.kind."+kind)).join(" · ")}</p>
-          <h1 dir="auto">{title}</h1>
-          <p className={s.byline}>{t("Focus.author")} {profile?<Link className={s.action} href={profile}>{author}</Link>:author} · <time dateTime={item.publishedAt}>{date.format(new Date(item.publishedAt))}</time></p>
-          <p className={s.intro} dir="auto">{intro}</p>
-          {!videoFirst && media}
-          {body && body!==intro && <p className={s.story} dir="auto">{body}</p>}
-          {kinds.map(kind=>item.sections?.[kind]?.trim() && <section className={s.chapter} key={kind}>
-            <h2>{t("Focus.kind."+kind)}</h2>
-            <p dir="auto">{item.sections?.[kind]}</p>
-          </section>)}
-          {questions.length>0 && <section className={s.interview}>
-            <h2>{t("FocusStory.questions")}</h2>
-            {questions.map(key=><div key={key}>
-              <h3>{t("FocusStory.question."+key)}</h3>
-              <p dir="auto">{item.answers?.[key]}</p>
-            </div>)}
-          </section>}
-          <StoryFacts facts={item.facts}/>
-          {!!item.references?.length && <StoryLinks refs={item.references} id={item.id}/>}
+      <div className={s.article} data-wide={hasCover || columns}>
+        <div className={s.feature} data-cover={hasCover} data-portrait={portrait}>
+          <div className={s.heading}>
+            <div className={s.identity}>
+              <p className={s.kicker}>{kinds.map(kind=>t("Focus.kind."+kind)).join(" ·\u00a0")}</p>
+              <h1 dir="auto">{title}</h1>
+              <p className={s.byline}>
+                {byline && <>{t("Focus.author")} {profile?<Link href={profile}><bdi>{byline}</bdi></Link>:<bdi>{byline}</bdi>} · </>}
+                <time dateTime={item.publishedAt}>{date.format(new Date(item.publishedAt))}</time>
+              </p>
+            </div>
+            <div className={s.follow}>
+              <p className={s.intro} dir="auto">{intro}</p>
+              {shortStory && text}
+              {profile && <Link href={profile} className={s.button}>
+                {contact?t("Organizations.contact"):t("profile.viewProfile")}
+                <ArrowUpRight size={17} aria-hidden/>
+              </Link>}
+            </div>
+          </div>
+          {hasMedia && <div className={s.visual}>
+            <FocusMedia key={item.id} {...{title,image,photos,clip,vimeo,videoFirst}}/>
+          </div>}
         </div>
-        <aside>
-          {item.application && contact && <div className={s.apply}>{contact}</div>}
-          {(["expertise","availableFor"] as const).map(field=>item[field]?.trim() && <section key={field} className={s.block}>
-            <h2>{t("FocusShow."+field)}</h2>
-            <p dir="auto" className={s.statement}>{item[field]}</p>
-          </section>)}
-          {needs.length>0 && <section className={s.block}>
-            <h2>{t(needs.length>1?"FocusStory.roles":"FocusDesk.need")}</h2>
-            <dl className={s.needs}>{needs.map(({need,pay})=><div key={need}>
-              <dt>{taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)}</dt>
-              <dd>{t("Focus.pay."+pay)}</dd>
-            </div>)}</dl>
-            {!item.application && contact}
-          </section>}
-          {(goal||purpose||campaign||paypal||until||fundingContact)&&<section className={s.block}>
-            <h2>{t("Focus.funding")}</h2>
-            {purpose&&<p dir="auto">{purpose}</p>}
-            {goal && <div className={s.meter}>
-              <strong>{raised!=null?euro.format(raised)+" / ":""}{euro.format(goal)}</strong>
-              {raised!=null&&<progress value={raised} max={goal} aria-label={t("Focus.funding")}/>}
-              <p className={s.info}>{t("Focus.estimate")}</p>
-            </div>}
-            {until && <p>{t("FocusDesk.until")} {date.format(new Date(until))}</p>}
-            {!closed && campaign && <a className={s.action} href={campaign} target="_blank" rel="noopener noreferrer nofollow ugc">{t("Focus.campaign")} · {new URL(campaign).hostname}<ArrowUpRight size={18}/></a>}
-            {!closed && paypal && <a className={s.action} href={paypal} target="_blank" rel="noopener noreferrer nofollow ugc">{t("Focus.paypal")} · {new URL(paypal).pathname.slice(1)}<ArrowUpRight size={18}/></a>}
-            {!closed && (campaign||paypal)&&<p className={s.info}>{t("Focus.paypalNote")}</p>}
-            {fundingContact && contact}
-          </section>}
-          {facts.length>0 && <dl className={s.block}>{facts.map(([key,value])=><div key={key}><dt>{key}</dt><dd dir="auto">{value}</dd></div>)}</dl>}
-          {profile && !needs.length && !item.application && !fundingContact && <Link className={s.action} href={profile}>{t("profile.viewProfile")}<ArrowUpRight size={16}/></Link>}
-          <div><Link className={s.action} href="/melden">{t("PublicReport.footerLink")}</Link></div>
-        </aside>
+        {(narrative || supporting) && <div className={s.reading} data-columns={columns}>
+          {narrative && <div>
+            {!shortStory && text}
+            {chapters.map(kind=>{
+              const heading=<h2>{t("Focus.kind."+kind)}</h2>;
+              const paragraph=<p dir="auto">{item.sections?.[kind]}</p>;
+              return chapters.length>=3
+                ? <details className={s.chapter} key={kind}><summary>{heading}</summary>{paragraph}</details>
+                : <section className={s.chapter} key={kind}>{heading}{paragraph}</section>;
+            })}
+            {questions.length>2
+              ? <details className={s.interview}><summary><h2>{t("FocusStory.questions")}</h2></summary>{interview}</details>
+              : questions.length>0 && <section className={s.interview}><h2>{t("FocusStory.questions")}</h2>{interview}</section>}
+            <StoryFacts facts={item.facts}/>
+          </div>}
+          {columns ? <aside>{details}</aside> : details}
+        </div>}
+        {!!item.references?.length && <StoryLinks refs={item.references} id={item.id}/>}
+        <div className={s.report}><Link className={s.action} href="/melden">{t("PublicReport.footerLink")}</Link></div>
       </div>
     </article>
   </DirectoryPage>;

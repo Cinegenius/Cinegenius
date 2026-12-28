@@ -11,7 +11,7 @@ import { focusContentFits, parseFocusReferences, type FocusReference } from "@/l
 import MediaImage from "@/components/MediaImage";
 import FocusMedia from "./FocusMedia";
 import {
-  FOCUS_PHASES, FOCUS_QUESTIONS, focusHasProject, focusKinds, focusNeeds,
+  FOCUS_PHASES, FOCUS_QUESTIONS, focusByline, focusHasProject, focusKinds, focusNeeds,
   type FocusContent, type FocusFact, type FocusSources,
 } from "@/lib/focus";
 import { parseFocusFacts } from "@/lib/focus-facts";
@@ -239,6 +239,13 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
   </>;
 }
 
+function detailList(rows:[string,string | number | undefined][]) {
+  const filled=rows.filter(([,value])=>value!=null && value!=="");
+  return filled.length ? <dl>{filled.map(([label,value])=>
+    <div key={label} className="contents"><dt>{label}</dt><dd dir="auto">{value}</dd></div>
+  )}</dl> : null;
+}
+
 export function Story({content:c, author, full=false}: {content:Partial<FocusContent>;author:string;full?:boolean}) {
   const focus = useTranslations("Focus"), t = useTranslations("FocusDesk"), ui = useTranslations();
   const locale = useLocale();
@@ -248,45 +255,63 @@ export function Story({content:c, author, full=false}: {content:Partial<FocusCon
   const story=useTranslations("FocusStory");
   const kinds=focusKinds(c);
   const needs=focusNeeds(c);
-  const items = [
+  const cover=c.image || c.photos?.[0];
+  const fundingText=kinds.includes("funding") && c.sections?.funding?.trim();
+  const byline=[focusByline(c.title,author,locale),c.phase && focus("phase."+c.phase)].filter(Boolean).join(" · ");
+  const questions=FOCUS_QUESTIONS.filter(id=>c.answers?.[id]?.trim());
+  const items = full && detailList([
     [ui("Organizations.city"), [c.city,c.country].filter(Boolean).join(", ")],
     [ui("ManagedServices.language"), c.language], [ui("profile.labelGenre"), c.genre],
     [ui("profile.labelYear"), c.year], [ui("Ui.text_956ba2f5f97188"), c.minutes && c.minutes+" min"],
     [ui("CompanyVideos.credits"),c.credits],
+  ]);
+  const funding = full && detailList([
     [t("goal"), c.goal?.toLocaleString(locale)],[t("raised"),c.raised?.toLocaleString(locale)],
-    [t("purpose"),c.purpose], [t("until"),c.until],
-  ].filter(([,value])=>value!==undefined && value!=="" && value!==null);
+    [t("purpose"),c.purpose?.trim()===fundingText ? undefined : c.purpose], [t("until"),c.until],
+  ]);
   return <section className={s.story}>
-    {full ? <FocusMedia title={c.title || t("story")} image={c.image} photos={c.photos} clip={c.clip} vimeo={c.vimeo} videoFirst={c.videoFirst}/> :
-      c.image && <MediaImage src={c.image} unoptimized className={s.mainimg} alt="" width={1000} height={540}/>}
     <div className={s.kicker}>{kinds.length ? kinds.map(kind=>focus("kind."+kind)).join(" · ") : ui("Apps.formatting.preview")}</div>
-    <h2>{c.title || t("story")}</h2>
-    {c.intro && <p>{c.intro}</p>}
-    <div className={s.note}>{[author,c.phase && focus("phase."+c.phase)].filter(Boolean).join(" · ")}</div>
+    <h2 dir="auto">{c.title || t("story")}</h2>
+    {c.intro && <p className={s.lead} dir="auto">{c.intro}</p>}
+    {byline && <div className={s.note}>{byline}</div>}
+    {!full && cover && <MediaImage src={cover} unoptimized className={s.mainimg} alt="" width={1000} height={540}/>}
     {full && <>
-      {c.body && c.body!==c.intro && <div className={s.text}>{c.body}</div>}
+      {(c.application || c.videoFirst) && <div className={s.modes}>
+        {(["application","videoFirst"] as const).map(key=>c[key] &&
+          <span key={key}><Check size={15} aria-hidden/>{ui("FocusShow."+key)}</span>)}
+      </div>}
+      {(c.image || c.photos?.length || c.clip || reel) ? <FocusMedia title={c.title || t("story")} image={c.image} photos={c.photos} clip={c.clip} vimeo={c.vimeo} videoFirst={c.videoFirst}/> : null}
+      {reel && <p className={s.note} dir="ltr">{reel.href}</p>}
+      {c.body?.trim() && c.body.trim()!==c.intro?.trim() && <div className={s.text} dir="auto">{c.body}</div>}
       {c.application && (["expertise","availableFor"] as const).map(key=>c[key] &&
         <div key={key} className={s.answer}><h3>{ui("FocusShow."+key)}</h3><p dir="auto">{c[key]}</p></div>)}
-      {kinds.map(kind=>c.sections?.[kind] &&
+      {kinds.map(kind=>kind!=="funding" && c.sections?.[kind]?.trim() &&
         <div key={kind} className={s.answer}><h3>{focus("kind."+kind)}</h3><p dir="auto">{c.sections[kind]}</p></div>)}
-      {FOCUS_QUESTIONS.map(id=>c.answers?.[id] && <div className={s.answer} key={id}>
-        <h3>{story("question."+id)}</h3>
-        <p dir="auto">{c.answers[id]}</p>
-      </div>)}
+      {questions.length>0 && <section className={s.conversation}>
+        <h3 className={s.kicker}>{story("questions")}</h3>
+        {questions.map(id=><div className={s.answer} key={id}>
+          <h4>{story("question."+id)}</h4>
+          <p dir="auto">{c.answers?.[id]}</p>
+        </div>)}
+      </section>}
       <StoryFacts facts={c.facts}/>
+      {items && <><h3>{ui("FocusFacts.more")}</h3>{items}</>}
       {needs.length>0 && <>
         <h3>{story("roles")}</h3>
         <dl>{needs.map(({need,pay})=><div key={need} className="contents">
           <dt>{taxonomyLabel(ROLE_BY_ID[need].label,ui)}</dt><dd>{focus("pay."+pay)}</dd>
         </div>)}</dl>
       </>}
-      {reel && <p className={s.note}>{reel.href}</p>}
       {!!c.references?.length && <ReferencePreview value={c.references}/>}
-      {items.length>0 && <dl>{items.map(([key,value])=><div key={key} className="contents"><dt>{key}</dt><dd>{value}</dd></div>)}</dl>}
-      {(c.goal || c.raised!=null || campaign || paypal) && <p className={s.note}>{focus("estimate")}</p>}
-      {campaign && <p>{t("campaign")} · <a target="_blank" rel="noopener noreferrer" href={campaign}>{campaign}</a></p>}
-      {paypal && <p>{focus("paymentProvider")} · <a target="_blank" rel="noopener noreferrer" href={paypal}>{paypal}</a></p>}
-      {paypal && <p className={s.note}>{focus("paypalNote")}</p>}
+      {(fundingText || funding || campaign || paypal) && <section>
+        <h3>{focus("funding")}</h3>
+        {fundingText && <p className={s.text} dir="auto">{fundingText}</p>}
+        {funding}
+        {(c.goal || c.raised!=null || campaign || paypal) && <p className={s.note}>{focus("estimate")}</p>}
+        {campaign && <p>{t("campaign")} · <a target="_blank" rel="noopener noreferrer" href={campaign}>{campaign}</a></p>}
+        {paypal && <p>{focus("paymentProvider")} · <a target="_blank" rel="noopener noreferrer" href={paypal}>{paypal}</a></p>}
+        {paypal && <p className={s.note}>{focus("paypalNote")}</p>}
+      </section>}
     </>}
   </section>;
 }

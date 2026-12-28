@@ -13,7 +13,7 @@
 .desk .heading em {color:var(--lime);font-style:normal}
 .desk :is(h2,h3,p) {margin:0}
 .desk h2 {font:700 clamp(22px,2vw,30px)/1.2 var(--font-dm-sans,system-ui),sans-serif;letter-spacing:-.035em}
-.desk h3 {font:700 18px/1.3 var(--font-dm-sans,system-ui),sans-serif}
+.desk h3,.desk .answer h4 {font:700 18px/1.3 var(--font-dm-sans,system-ui),sans-serif;margin:0}
 .desk p {line-height:1.55}
 .desk .kicker {font:600 11px/1.5 var(--font-jetbrains,monospace),monospace;letter-spacing:.095em;text-transform:uppercase;color:var(--lime)}
 .desk .sub {color:#d0d4cc;max-width:64ch;font:400 clamp(16px,1.2vw,18px)/1.52 var(--font-dm-sans,system-ui),sans-serif;margin:16px 0 12px}
@@ -47,6 +47,20 @@
 .desk .story h2 {margin:7px 0 10px}
 .desk .story p {color:#d9dcd5}
 .desk .story .note {margin:13px 0}
+.desk .review {max-width:48rem;margin-inline:auto}
+.desk .review .story {padding-block:clamp(4px,1.5vw,20px);border-bottom:1px solid var(--line);margin-bottom:8px}
+.desk .review .story h2 {font-size:clamp(28px,3.3vw,46px);line-height:1.1;text-wrap:balance}
+.desk .review .lead {font-size:clamp(17px,1.5vw,21px);line-height:1.45}
+.desk .review .toggle+.note {display:flex;align-items:flex-start;gap:12px}
+.desk .review .toggle+.note svg {margin:3px 2px 0}
+.desk .story .lead {white-space:pre-wrap}
+.desk .story .modes {display:flex;flex-wrap:wrap;gap:6px 20px;margin-block:14px;font-size:14px}
+.desk .modes span {display:flex;align-items:baseline;gap:6px}
+.desk .modes svg {color:var(--lime);align-self:flex-start;margin-top:3px}
+.desk .review .text {font-size:clamp(16px,1.2vw,18px)}
+.desk .story :is(.kicker,h3,h4) {text-wrap:balance}
+.desk .story .conversation {margin-block:24px;border-top:1px solid var(--line);padding-top:16px}
+.desk .conversation .answer {border:0;padding-top:0;margin-top:12px}
 .desk .text,.desk .thread p {white-space:pre-wrap;line-height:1.58}
 .desk .text {margin:14px 0 20px}
 .desk .field {display:grid;gap:7px;font-size:14px;font-weight:600;margin:0 0 17px;min-width:0}

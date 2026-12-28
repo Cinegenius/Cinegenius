@@ -1,3 +1,7 @@
+## Spotlight für kurze und kombinierte Vorstellungen · 28. Dezember 2026 · lokal geprüft
+
+Ein Porträt mit oder ohne Foto steht für sich. Die Vorschau und die Beitragsansicht nutzen nur ausgefüllte Abschnitte. Auf kleinen Bildschirmen stehen Foto und Name beim einzelnen Porträt nebeneinander. Umfangreiche Beiträge behalten ihre Gesuche, Verlinkungen und Finanzierung. Lokale Prüfungen mit Beispieldaten abgeschlossen. Kein neuer Livegang. [Website und Prüfgrenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md#spotlight-für-kurze-und-kombinierte-vorstellungen--28-dezember-2026--lokal-geprüft).
+
 ## Kombinierbare Vorstellungen in Spotlight · 28. Dezember 2026 · Website veröffentlicht
 
 Die Mehrfachauswahl, Bewerbung, Videopräsentation, Auszeichnungen, Agenturen, Kinotermine und Verlinkungen sind auf der Website verfügbar. Die redaktionelle Prüfung bleibt aktiv. Die angemeldeten Abläufe mit echten Konten sowie die Prüfung auf einem physischen Gerät sind separat zu bestätigen. [Prüfbericht](test-reports/spotlight-links-2026-12-28.md)

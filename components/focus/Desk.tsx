@@ -216,7 +216,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
           {row.step>index+1 ? <Check size={16}/> : "0"+(index+1)} <span>{name}</span>
         </button>)}
     </div>
-    <form className={s.split} onSubmit={proceed}>
+    <form className={row.step===3 ? s.review : s.split} onSubmit={proceed}>
       <fieldset className={s.fields} disabled={preparing || posting || !draft.loaded}>
         {row.step===1 && <>
           <h2>{t("question")}</h2>
