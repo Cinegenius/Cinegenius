@@ -1,3 +1,7 @@
+## Sichtbarkeit der Ortsangaben und „Sonstiges“ bei Spotlight · 28. Dezember 2026 · Website veröffentlicht
+
+Webstand `8524c3bd` über `dpl_Fssu37QM1sJTfKahN7f5ggh8tDVd` auf beiden .co-Adressen bestätigt. Die gemeinsame Weboberfläche fragt bei neuen persönlichen Profilen nach der Sichtbarkeit des Orts. Spotlight unterstützt „Sonstiges“ auch in Kombination. Die Formulare wurden in mobilen Browsergrößen mit Testdaten geprüft. Keine neue native Version, Installation oder Geräteabnahme. [Prüfumfang der Website](CINEGENIUS-WEBSITE-UEBERSICHT.md#sichtbarkeit-der-ortsangaben-und-sonstiges-bei-spotlight--28-dezember-2026--website-veröffentlicht).
+
 ## Vier Plätze für Spotlight und übersichtliche Verzeichnisfilter · 28. Dezember 2026 · Website veröffentlicht
 
 Webstand `4b409506` über `dpl_JCajp1P42H17wEiomRb1RiJjeAcd` auf beiden .co-Adressen bestätigt. Die Neuerungen betreffen die Website. Keine native Veröffentlichung oder Geräteprüfung. [Prüfstand und Grenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md).
