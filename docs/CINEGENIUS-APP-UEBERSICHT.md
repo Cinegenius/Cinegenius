@@ -1,3 +1,7 @@
+## Spotlight, kompakte Mehrfachfilter und Startseite · 28. Dezember 2026 · Website veröffentlicht
+
+Webstand `8366dd95` über `dpl_DaBnfHDPeTdaXPFYveK9Gy3B93yH` auf beiden .co-Adressen bestätigt. Die direkten Mehrfachfilter und die Änderung der Startseite betreffen die Website. Die native Projektansicht bleibt erhalten. Keine neue native Version. [Prüfstand und Grenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md).
+
 ## Spotlight für kurze und kombinierte Vorstellungen · 28. Dezember 2026 · Webentwurf
 
 Die [adaptive Vorstellung der Website](CINEGENIUS-WEBSITE-UEBERSICHT.md#spotlight-für-kurze-und-kombinierte-vorstellungen--28-dezember-2026--lokal-geprüft) wurde lokal im Browser geprüft. Keine neue Webveröffentlichung, native Änderung, Installation oder Geräteprüfung.
