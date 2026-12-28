@@ -8,7 +8,7 @@ import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters"
 import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
 import { useNativeBrowseRadius } from "@/lib/use-native-browse-radius";
 import { canonicalCompanyServiceIds } from "@/lib/company-service-filter";
-import { companyDirectoryCategories, companyDirectoryMatchesCategory, companyDirectorySections, companyDirectoryServiceIds, companyMatchesAnyCategory } from "@/lib/company-directory-sections";
+import { companyDirectoryCategories, companyDirectorySections, companyDirectoryServiceIds, companyMatchesAnyCategory } from "@/lib/company-directory-sections";
 import { CompanyCategoryIcon } from "@/components/companies/CompanyCategoryIcon";
 import DirectoryCategorySections from "@/components/DirectoryCategorySections";
 import BrowseGeography from "@/components/BrowseGeography";
@@ -125,7 +125,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
   const countryLabel = (value: string) => value === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeLabels("country", value, countryOptions.find(o => o.value === value)?.label ?? value);
   const regionLabel = (value: string) => placeLabels("region", value, regionOptions.find(option => option.value === value)?.label ?? value);
 
-  const filtered = useMemo(() => {
+  const { matches, placeRows, categoryIds, hasVerified } = useMemo(() => {
     let result = initialCompanies;
     if (search.trim()) {
       const q = search.trim().toLowerCase();
@@ -141,13 +141,42 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
           companyCategoryMatchesQuery(id, q, taxonomyLabel(companyCategoryLabel(id, COMPANY_CATEGORY_BY_ID[id]?.label ?? id), uiText)));
       });
     }
-    if (selectedCategories.length) result = result.filter(c => companyMatchesAnyCategory(c, selectedCategories));
-    result = result.filter(c => matchesBrowsePlace(c,{country:countryFilter,region:regionFilter,city:cityFilter},radius));
-    if (verifiedOnly) result = result.filter((c) => c.verified);
-    if (sortKey === "newest") result = [...result].sort((a, b) => b.created_at.localeCompare(a.created_at));
-    if (sortKey === "name") result = [...result].sort((a, b) => a.name.localeCompare(b.name, locale));
+    // Use every public company before pagination. Each picker ignores its own
+    // restriction so users can switch places or add another service.
+    const matches: Company[] = [], placeRows: Company[] = [];
+    const categoryIds = new Set(selectedCategories);
+    const place = { country: countryFilter, region: regionFilter, city: cityFilter };
+    let hasVerified = false;
+    for (const company of result) {
+      const inPlace = matchesBrowsePlace(company, place, radius);
+      const inCategory = companyMatchesAnyCategory(company, selectedCategories);
+      const verified = !verifiedOnly || company.verified;
+      if (inPlace && verified) {
+        const services = companyDirectoryServiceIds(company);
+        if (!services.length) categoryIds.add("sonstiges");
+        for (const id of services) categoryIds.add(id);
+      }
+      if (inCategory && verified) placeRows.push(company);
+      if (inCategory && inPlace) {
+        if (company.verified) hasVerified = true;
+        if (verified) matches.push(company);
+      }
+    }
+    return { matches, placeRows, categoryIds, hasVerified };
+  }, [initialCompanies, search, selectedCategories, cityFilter, countryFilter, regionFilter, verifiedOnly, radius, companyCategoryLabel, uiText]);
+
+  const availableCountryCodes = useMemo(() => {
+    const countries = new Set(placeOptions(placeRows, "country", locale).map(option => option.value));
+    if (countryFilter) countries.add(countryFilter);
+    countries.delete(UNASSIGNED_COUNTRY);
+    return [...countries];
+  }, [placeRows, countryFilter, locale]);
+  const filtered = useMemo(() => {
+    const result = [...matches];
+    if (sortKey === "newest") result.sort((a, b) => b.created_at.localeCompare(a.created_at));
+    if (sortKey === "name") result.sort((a, b) => a.name.localeCompare(b.name, locale));
     return prioritizeGeographically(result, geography.preferred);
-  }, [initialCompanies, search, selectedCategories, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, locale, geography.preferred, radius, companyCategoryLabel, uiText]);
+  }, [matches, sortKey, locale, geography.preferred]);
 
   const filterKey = JSON.stringify([search, selectedCategories.join(",") || null, cityFilter, countryFilter, regionFilter, verifiedOnly, sortKey, geography.key, radius]);
   const acceptsMapPlace = useMemo(() => (place: object) => matchesBrowseLocation(place, {country: countryFilter, region: regionFilter, city: cityFilter}, radius), [countryFilter, regionFilter, cityFilter, radius]);
@@ -200,8 +229,8 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         setViewMode(viewMode === "map" ? "list" : "map");
         requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
       }} />}
-      <MobileBrowseControls nativePlaceLabel={[cityFilter ? cityLabel(cityFilter) : countryFilter, radius ? uiText("locations.inRadius",{radius:radius.km}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["companies"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter}} label={cityFilter ? cityLabel(cityFilter) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
-        nativePlaceFilters={<NativeBrowsePlaceFilters area="companies" rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="companies" placeFilters={<PlaceFilters rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} />} preference={<BrowseGeography geography={geography} />}
+      <MobileBrowseControls nativePlaceLabel={[cityFilter ? cityLabel(cityFilter) : countryFilter, radius ? uiText("locations.inRadius",{radius:radius.km}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["companies"]} availableCountryCodes={availableCountryCodes} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter}} label={cityFilter ? cityLabel(cityFilter) : ""} onChange={value => {geography.setEnabled(false);setRadius(null);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radiusKm={radius?.km ?? null} onRadiusChange={(km,city) => setRadius(km && city?.center ? {...city.center,city:city.id,km} : null)}>{category}</CityPlaceFilter>}
+        nativePlaceFilters={<NativeBrowsePlaceFilters area="companies" rows={initialCompanies} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="companies" placeFilters={(!!placeRows.length || !!countryFilter || !!regionFilter || !!cityFilter) && <PlaceFilters rows={placeRows} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);setRadius(null);setCountryFilter(value.country);setRegionFilter(value.region);setCityFilter(value.city);}} />} preference={<BrowseGeography geography={geography} />}
         query={search}
         onQueryChange={setSearch}
         searchPlaceholder={t("searchPlaceholder")}
@@ -210,7 +239,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         onSortChange={value => { geography.setEnabled(false); setSortKey(value); }}
         categoryLabel={t("filterCategory")}
         allCategoryLabel={uiText("Ui.text_aecf68fa0908cc")}
-        categories={COMPANY_CATEGORIES.filter(category => selectedCategories.includes(category.id) || initialCompanies.some(company => companyDirectoryMatchesCategory(company,category.id))).map(category => ({ value: category.id, label: categoryLabel(category.id) }))}
+        categories={COMPANY_CATEGORIES.filter(category => categoryIds.has(category.id)).map(category => ({ value: category.id, label: categoryLabel(category.id) }))}
         categoryValues={selectedCategories} onCategoryValuesChange={setSelectedCategories}
         categoryValue={selectedCategory ?? ""}
         onCategoryChange={(value) => setSelectedCategory(value || null)}
@@ -223,7 +252,7 @@ export default function CompaniesContent({ initialCompanies }: { initialCompanie
         showResultsLabel={uiText("Ui.text_4d89b095821660", { value1: String(filtered.length) })}
       >
 
-        {(verifiedOnly || initialCompanies.some(company => company.verified)) && <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary"><input type="checkbox" className="size-4 accent-gold" checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} />{t("filterVerified")}</label>}
+        {(verifiedOnly || hasVerified) && <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary"><input type="checkbox" className="size-4 accent-gold" checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} />{t("filterVerified")}</label>}
       </MobileBrowseControls>
 
       {/* ── Filter Bar ───────────────────────────────────── */}

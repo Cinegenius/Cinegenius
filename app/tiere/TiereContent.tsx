@@ -127,18 +127,31 @@ export default function TiereContent({ serverListings }: { serverListings: Anima
     }
   };
 
-  const filtered = useMemo(() => {
-    const rows = serverListings.filter((a) => {
-      if (!matchesPlace(a, "country", place.country) || !matchesPlace(a, "region", place.region) || !matchesPlace(a, "city", place.city)) return false;
-      if (search && !a.title.toLowerCase().includes(search.toLowerCase()) &&
-          !a.category.toLowerCase().includes(search.toLowerCase())) return false;
-      if (selectedSpecies.length && !selectedSpecies.includes(animalSpecies(a.category)?.id ?? a.category)) return false;
-      if (training !== "Alle" && a.trainingLevel !== training) return false;
-      if (deliveryOnly && !a.delivery) return false;
-      return true;
-    });
+  const { filtered, speciesOptions, trainingOptions, placeRows, hasDelivery } = useMemo(() => {
+    const rows: Animal[] = [], placeRows: Animal[] = [];
+    const speciesOptions = new Set<string>(), trainingOptions = new Set<string>();
+    const query = search.toLowerCase();
+    let hasDelivery = deliveryOnly;
+    // Keep alternatives within a field, applying all other filters before pagination.
+    for (const animal of serverListings) {
+      if (query && !animal.title.toLowerCase().includes(query) && !animal.category.toLowerCase().includes(query)) continue;
+      const speciesId = animalSpecies(animal.category)?.id ?? animal.category;
+      const matchesSpecies = !selectedSpecies.length || selectedSpecies.includes(speciesId);
+      const matchesTraining = training === "Alle" || animal.trainingLevel === training;
+      const matchesDelivery = !deliveryOnly || animal.delivery;
+      if (matchesSpecies && matchesTraining && matchesDelivery) placeRows.push(animal);
+      if (!matchesPlace(animal, "country", place.country) || !matchesPlace(animal, "region", place.region) || !matchesPlace(animal, "city", place.city)) continue;
+      if (matchesTraining && matchesDelivery && speciesId) speciesOptions.add(speciesId);
+      if (matchesSpecies && matchesDelivery && animal.trainingLevel) trainingOptions.add(animal.trainingLevel);
+      if (matchesSpecies && matchesTraining && matchesDelivery) {
+        rows.push(animal);
+        if (animal.delivery) hasDelivery = true;
+      }
+    }
+    for (const id of selectedSpecies) speciesOptions.add(id);
+    if (training !== "Alle") trainingOptions.add(training);
     if (sort === "name") rows.sort((a,b) => a.title.localeCompare(b.title,locale));
-    return prioritizeGeographically(rows, geography.preferred);
+    return { filtered: prioritizeGeographically(rows, geography.preferred), speciesOptions, trainingOptions, placeRows, hasDelivery };
   }, [serverListings, search, selectedSpecies, training, deliveryOnly, place, sort, locale, geography.preferred]);
 
   const [pageState, setPageState] = useViewState("animals.page", { key: "", count: 24 });
@@ -190,11 +203,11 @@ export default function TiereContent({ serverListings }: { serverListings: Anima
       sortValue={sort} onSortChange={value => { geography.setEnabled(false); setSort(value); }} sortOptions={[{ value: "newest", label: geography.preferred ? uiText("BrowseGeography.recommended") : uiText("jobs.sortNewest") }, { value: "name", label: uiText("Ui.text_7ed96629073e83") }]}
       categoryLabel={animals("speciesField")} allCategoryLabel={animals("allSpecies")} categoryValue={selectedSpecies[0] ?? ""} onCategoryChange={value => setSpecies(value || "Alle")}
       categoryValues={selectedSpecies} onCategoryValuesChange={setSpecies}
-      categories={[...new Set(serverListings.map(row => animalSpecies(row.category)?.id ?? row.category))].map(value => ({ value, label: speciesLabel(value) }))}
+      categories={[...speciesOptions].map(value => ({ value, label: speciesLabel(value) }))}
       resultCount={filtered.length} resultSummary={uiText("BrowseFilters.results", { count: filtered.length })} filterCount={chips.length} chips={chips} onReset={reset} resetLabel={uiText("projects.resetFilters")} showResultsLabel={uiText("Ui.text_52ca04e867ebdc", { value1: String(filtered.length) })}>
-      <PlaceFilters rows={serverListings} value={place} onChange={value => { geography.setEnabled(false); setPlace(value); }} />
-      <MobileFilterField label={animals("training")}><MobileFilterSelect value={training === "Alle" ? "" : training} onChange={value => setTraining(value || "Alle")} placeholder={uiText("common.all")} options={[...new Set(serverListings.flatMap(row => row.trainingLevel ? [row.trainingLevel] : []))].map(value => ({ value, label: trainingLabel(value) }))} /></MobileFilterField>
-      {(deliveryOnly || serverListings.some(row => row.delivery)) && <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={deliveryOnly} onChange={event => setDeliveryOnly(event.target.checked)} />{animals("delivery")}</label>}
+      <PlaceFilters rows={placeRows} value={place} onChange={value => { geography.setEnabled(false); setPlace(value); }} />
+      <MobileFilterField label={animals("training")}><MobileFilterSelect value={training === "Alle" ? "" : training} onChange={value => setTraining(value || "Alle")} placeholder={uiText("common.all")} options={[...trainingOptions].map(value => ({ value, label: trainingLabel(value) }))} /></MobileFilterField>
+      {hasDelivery && <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={deliveryOnly} onChange={event => setDeliveryOnly(event.target.checked)} />{animals("delivery")}</label>}
     </MobileBrowseControls>
     <div className="site-container py-6">
       {favoriteError === favoriteScope && <p role="alert" className="mb-4 text-sm text-text-secondary">{uiText("System.requestFailed")}</p>}

@@ -1,3 +1,4 @@
+import { PROJECT_CATEGORIES, projectCategoryForType, type ProjectCategoryId } from "./project-category-filter";
 import { projectYears } from "./project-series";
 import { PROJECT_PHASE_IDS, readProjectPhase, matchesProjectPhase, type ProjectPhase, type ProjectPhaseFilter } from "./project-phase";
 import { projectPhaseLabel } from "./project-phase-labels";
@@ -31,6 +32,8 @@ export type BrowseProject = {
 export type ProjectSort = "recent" | "year_desc" | "year_asc" | "title_asc" | "crew_desc";
 
 type ProjectBrowseFilters = {
+  category?: ProjectCategoryId | null;
+  categories?: readonly ProjectCategoryId[];
   phase?: ProjectPhaseFilter;
   query: string;
   country: string;
@@ -47,31 +50,39 @@ export function projectBrowseSelection(
   const byId = new Map(projects.map(project => [project.id, project]));
   const searched = projects.filter(project => !needle || [project.title, project.episode_title ?? "", project.alt_title ?? "", byId.get(project.series_parent_id ?? "")?.title ?? "", byId.get(project.series_parent_id ?? "")?.alt_title ?? "", project.director ?? "", project.type ?? "", projectTypeLabel(project.type ?? "", translate)]
     .some(value => normalizedCatalogueSearch(value, locale).includes(needle)));
-  const matches = (project: BrowseProject, selected: ProjectBrowseFilters, except?: keyof ProjectBrowseFilters) =>
-    (except === "phase" || matchesProjectPhase(project.phase, selected.phase)) &&
-    (except === "country" || matchesPlace(project, "country", selected.country)) &&
-    (except === "type" || !selected.type || project.type === selected.type) &&
-    (except === "year" || !selected.year || String(project.year) === selected.year) &&
-    (except === "director" || !selected.director || project.director === selected.director);
-  // Resolve against the other filters first. An obsolete director must not
-  // suppress all results or hide valid options after another filter changes.
-  const directors = [...new Set(searched.filter(project => matches(project, filters, "director"))
-    .flatMap(project => project.director?.trim() ? [project.director] : []))]
-    .sort((a, b) => a.localeCompare(b, locale)).map(value => ({ value, label: value }));
-  const director = directors.some(option => option.value === filters.director) ? filters.director : "";
-  const selected = { ...filters, director };
-  const forFacet = (facet: keyof ProjectBrowseFilters) => searched.filter(project => matches(project, selected, facet));
+  const categories = filters.categories ?? (filters.category ? [filters.category] : []);
+  const inCategory = (project: BrowseProject) => {
+    if (!categories.length) return true;
+    const category = projectCategoryForType(project.type);
+    return !!category && categories.includes(category);
+  };
+  // Keep a real director selected through a temporary zero-result intersection.
+  // Drop only names that have disappeared from the entire public catalogue.
+  const director = filters.director?.trim() && projects.some(project => project.director === filters.director) ? filters.director : "";
+  const matches = (project: BrowseProject, except?: keyof ProjectBrowseFilters) =>
+    (except === "categories" || inCategory(project)) &&
+    (except === "phase" || matchesProjectPhase(project.phase, filters.phase)) &&
+    (except === "country" || matchesPlace(project, "country", filters.country)) &&
+    (except === "type" || !filters.type || project.type === filters.type) &&
+    (except === "year" || !filters.year || String(project.year) === filters.year) &&
+    (except === "director" || !director || project.director === director);
+  const forFacet = (facet: keyof ProjectBrowseFilters) => searched.filter(project => matches(project, facet));
+  const directors = new Set(forFacet("director").flatMap(project => project.director?.trim() ? [project.director] : []));
+  if (director) directors.add(director);
+  const available = new Set(forFacet("categories").map(project => projectCategoryForType(project.type)));
+  const phaseRows = forFacet("phase");
   return {
     director,
-    directors,
+    directors: [...directors].sort((a, b) => a.localeCompare(b, locale)).map(value => ({ value, label: value })),
+    categories: PROJECT_CATEGORIES.filter(item => available.has(item.id)).map(item => item.id),
     phases: (["planung", ...PROJECT_PHASE_IDS] as const)
-      .filter(phase => forFacet("phase").some(project => matchesProjectPhase(project.phase, phase)))
+      .filter(phase => phaseRows.some(project => matchesProjectPhase(project.phase, phase)))
       .map(value => ({ value, label: projectPhaseLabel(value, translate) })),
     types: projectTypeOptions(forFacet("type").flatMap(project => project.type?.trim() ? [project.type] : []), translate, locale),
     years: [...new Set(forFacet("year").flatMap(project => project.year === null ? [] : [project.year]))]
       .sort((a, b) => b - a).map(value => ({ value: String(value), label: String(value) })),
     countries: browsePlaceOptions(forFacet("country"), "country", locale),
-    projects: collapseProjectSeries(searched.filter(project => matches(project, selected)), projects),
+    projects: collapseProjectSeries(searched.filter(project => matches(project)), categories.length ? projects.filter(inCategory) : projects),
   };
 }
 

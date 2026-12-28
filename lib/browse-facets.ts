@@ -1,9 +1,19 @@
-import { marketplaceMatches, type MarketplaceDept } from "./marketplaceCategories";
+import { deptValues, groupValues, type MarketplaceDept } from "./marketplaceCategories";
 
-/** Apply the same canonical and legacy matching as the result filter. */
-export function marketplaceBrowseDepartments(departments: MarketplaceDept[], rows: { category: string; type: string }[]): MarketplaceDept[] {
-  return departments.map(dept => ({ ...dept, groups: dept.groups.filter(group => rows.some(row => marketplaceMatches(row.category, dept.id, group.id, row.type))) }))
-    .filter(dept => rows.some(row => marketplaceMatches(row.category, dept.id, null, row.type)));
+/** Use the same exact category values and vehicle exception as the listings
+ * query. Also retain explicitly selected values so they can be removed. */
+export function marketplaceBrowseDepartments(
+  departments: MarketplaceDept[], rows: { category: string; type: string }[],
+  selected: readonly string[] = [], subcategory = "",
+): MarketplaceDept[] {
+  const values = new Set(rows.map(row => row.category));
+  const vehicles = rows.some(row => row.type === "vehicle");
+  return departments.filter(dept =>
+    selected.includes(dept.id) || (vehicles && dept.id === "fahrzeuge") || deptValues(dept).some(value => values.has(value))
+  ).map(dept => ({
+    ...dept,
+    groups: dept.groups.filter(group => group.id === subcategory || groupValues(group).some(value => values.has(value))),
+  }));
 }
 
 /** Exhaust pagination before building facets. A failed page must not masquerade as a complete catalogue. */

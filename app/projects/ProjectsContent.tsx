@@ -21,7 +21,7 @@ import styles from "./NativeProjectResults.module.css";
 import BrowseSelect from "@/components/BrowseSelect";
 import DirectoryViewControls from "@/components/DirectoryViewControls";
 import { UNASSIGNED_COUNTRY } from "@/lib/places/core";
-import { PROJECT_CATEGORIES,projectCategoryForType,type ProjectCategoryId } from "@/lib/project-category-filter";
+import { PROJECT_CATEGORIES,type ProjectCategoryId } from "@/lib/project-category-filter";
 import { projectTypeLabel } from "@/lib/project-type-labels";
 import { projectBrowseSelection,sortProjects,type BrowseProject,type ProjectSort } from "@/lib/projects-browse";
 import { useViewState } from "@/lib/use-view-state";
@@ -94,7 +94,6 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
   const preferredCountry = geography.preferred?.country ?? (waitingForPlace ? memory?.page?.query.preferredCountry ?? "" : "");
   const requestedKey = JSON.stringify([userId ?? null, sessionId ?? null, isLoaded, selectedCategories, query, country, typeFilter, yearFilter, directorFilter, sort, locale, phase]);
   const remote = useProjectPages(paged && phaseValid && (!waitingForPlace || Boolean(memory?.page)), { locale: appLocale(locale) ?? "de", ...categoryQuery, query, country, type: typeFilter, year: yearFilter, director: directorFilter, phase, sort, preferredCountry }, projectResultLimit(resultWindow, requestedKey, 10000));
-  const categories = PROJECT_CATEGORIES.filter(item => paged ? remote.page?.facets.categories.includes(item.id) : projects.some(project => projectCategoryForType(project.type) === item.id)).map(item => ({ value: item.id, label: t(item.labelKey) }));
   useEffect(() => {
     if (!paged || !memory || remote.loading || !remote.page) return;
     const capture = () => {
@@ -120,14 +119,17 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
     });
     return () => cancelAnimationFrame(frame);
   }, [paged, memory, remote.loading, remote.error, remote.page, path, sessionId]);
-  const categoryProjects = useMemo(() => selectedCategories.length ? projects.filter(project => {
-    const id = projectCategoryForType(project.type);
-    return id && selectedCategories.includes(id);
-  }) : projects, [projects, selectedCategories]);
-  const selection = useMemo(() => projectBrowseSelection(categoryProjects, {
-    query, country, type: typeFilter, year: yearFilter, director: directorFilter, phase,
-  }, locale, ui), [categoryProjects, query, country, typeFilter, yearFilter, directorFilter, locale, ui, phase]);
-  const { types, years, directors, countries, phases = [] } = paged ? remote.page?.facets ?? { types: [], years: [], directors: [], countries: [] } : selection;
+  const selection = useMemo(() => projectBrowseSelection(projects, {
+    categories: selectedCategories, query, country, type: typeFilter, year: yearFilter, director: directorFilter, phase,
+  }, locale, ui), [projects, selectedCategories, query, country, typeFilter, yearFilter, directorFilter, locale, ui, phase]);
+  const facets = paged ? remote.page?.facets : selection;
+  const categories = PROJECT_CATEGORIES.filter(item => selectedCategories.includes(item.id) || facets?.categories.includes(item.id))
+    .map(item => ({ value: item.id, label: t(item.labelKey) }));
+  const { types: availableTypes = [], years: availableYears = [], directors = [], countries = [], phases = [] } = facets ?? {};
+  const types = typeFilter && !availableTypes.some(option => option.value === typeFilter)
+    ? [{ value: typeFilter, label: projectTypeLabel(typeFilter, ui) }, ...availableTypes] : availableTypes;
+  const years = yearFilter && !availableYears.some(option => option.value === yearFilter)
+    ? [{ value: yearFilter, label: yearFilter }, ...availableYears] : availableYears;
   const activeDirector = paged ? remote.page?.query.director ?? directorFilter : selection.director;
   useEffect(() => {
     if ((!paged || remote.page && !remote.checking) && directorFilter !== activeDirector) setDirectorFilter(activeDirector);
@@ -149,7 +151,6 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
   const visibleProjects = filtered.slice(0, shown);
 
   const changeCategories = (values: string[], resetPhase = false) => {
-    setTypeFilter(""); setYearFilter(""); setDirectorFilter("");
     const params = new URLSearchParams(searchParams.toString());
     if (resetPhase) params.delete("phase");
     if (values.length > 1) params.set("categories", values.join(","));
@@ -176,16 +177,17 @@ export function ProjectsBrowser({ projects, category = null, paged = false }: Pr
   const phaseOptions = phase && !phases.some(option => option.value === phase) ? [{ value: phase, label: projectPhaseLabel(phase, ui) }, ...phases] : phases;
   const fields = [{ label: ui("ProjectPhase.label"), value: phase ?? "", options: phaseOptions, onChange: setPhase }, { label: t("filterType"), value: typeFilter, options: types, onChange: setTypeFilter }, { label: t("filterYear"), value: yearFilter, options: years, onChange: setYearFilter }, { label: t("filterDirector"), value: activeDirector, options: directors, onChange: setDirectorFilter }];
 
-  const browseControls = <MobileBrowseControls nativePrimaryControl={journal ? <BrowseSelect label={ui("ProjectPhase.label")} value={phase ?? ""} options={[{value:"",label:ui("ProjectPhase.all")}, ...phaseOptions.filter(option => option.value !== "")]} onChange={setPhase} /> : undefined} nativeMoreCategory nativeFilterArea="projects" placeFilters={<CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} />} nativePlaceFilters={<><p className="mb-3 text-sm text-text-muted">{ui("BrowseFilters.projectPlaceUnavailable")}</p><CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} /></>} nativeCategory={{label:t("filterType"),value:typeFilter,options:types,onChange:setTypeFilter}} nativeCategoryKind="projectType" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")}
+  const browseControls = <MobileBrowseControls nativePrimaryControl={journal ? <BrowseSelect label={ui("ProjectPhase.label")} value={phase ?? ""} options={[{value:"",label:ui("ProjectPhase.all")}, ...phaseOptions.filter(option => option.value !== "")]} onChange={setPhase} /> : undefined} nativeMoreCategory nativeFilterArea="projects" placeFilters={(!!country || countries.length > 0) && <CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} />} nativePlaceFilters={<><p className="mb-3 text-sm text-text-muted">{ui("BrowseFilters.projectPlaceUnavailable")}</p><CountrySelect popup value={country} onChange={value => { geography.setEnabled(false); setCountry(value); }} codes={countries.map(option => option.value)} /></>} nativeCategory={{label:t("filterType"),value:typeFilter,options:types,onChange:setTypeFilter}} nativeCategoryKind="projectType" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")}
       sortValue={sort} sortOptions={sortOptions} onSortChange={value => { geography.setEnabled(false); setSort(value as ProjectSort); }}
       categoryLabel={ui("props.categoryBtn")} allCategoryLabel={ui("common.allProjects")} categories={categories} categoryValues={selectedCategories} onCategoryValuesChange={changeCategories} categoryValue={category ?? ""} onCategoryChange={changeCategory}
       nativeViewControls={<DirectoryViewControls views={journal ? ["grid", "list"] : undefined} value={view} onChange={value => { if (value !== "map") setView(value); }} unavailable={{map:ui("NativeBrowse.projectMapUnavailable")}} />}
       resultCount={countReady ? total : null} resultSummary={countSummary} viewControls={views} filterCount={chips.length} chips={chips} onReset={reset} resetLabel={t("resetFilters")} showResultsLabel={countReady ? ui("Ui.text_52ca04e867ebdc", { value1: String(total) }) : countSummary}>
 
-      {fields.filter((_field,index) => !journal || index > 1).map(field => <MobileFilterField key={field.label} label={field.label}><MobileFilterSelect value={field.value} onChange={field.onChange} options={field.options} placeholder={ui("common.all")} label={field.label} /></MobileFilterField>)}
+      {fields.filter((field,index) => (!journal || index > 1) && (field.options.length || field.value)).map(field => <MobileFilterField key={field.label} label={field.label}><MobileFilterSelect value={field.value} onChange={field.onChange} options={field.options} placeholder={ui("common.all")} label={field.label} /></MobileFilterField>)}
     </MobileBrowseControls>;
-  const phaseControls = <div className={`mb-4 flex flex-wrap gap-2 ${styles.phaseControls}`} role="group" aria-label={ui("ProjectPhase.label")}>
-        {(["", "planung"] as const).map(value => <button key={value} type="button" aria-pressed={phaseValid && (phase ?? "") === value}
+  const hasPlanning = phaseOptions.some(option => option.value === "planung");
+  const phaseControls = (!phaseValid || !!phase || hasPlanning) && <div className={`mb-4 flex flex-wrap gap-2 ${styles.phaseControls}`} role="group" aria-label={ui("ProjectPhase.label")}>
+        {(["", "planung"] as const).filter(value => !value || hasPlanning).map(value => <button key={value} type="button" aria-pressed={phaseValid && (phase ?? "") === value}
           onClick={() => setPhase(value)} className={`min-h-11 rounded-xl border px-3 text-sm ${phaseValid && (phase ?? "") === value ? "border-gold/30 bg-gold/10 text-gold" : "border-border text-text-secondary"}`}>
           {ui(value ? "ProjectPhase.planning" : "ProjectPhase.all")}
         </button>)}

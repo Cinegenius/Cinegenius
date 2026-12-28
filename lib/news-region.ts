@@ -34,9 +34,14 @@ export function newsEntryCountry(entry: NewsPlace & {organization: NewsSource | 
  * and entry geography intact rather than assigning a fictitious country. */
 export function newsMatchesCountry(entry: NewsPlace & {entry_type: string; organization: NewsSource | NewsSource[] | null}, country = '') {
   if (!country) return true;
-  const effective = newsEntryCountry(entry);
+  return newsFacetMatchesCountry({country: newsEntryCountry(entry), type: entry.entry_type}, country);
+}
+
+export function newsFacetMatchesCountry(row: {country: string; type: string}, country: string) {
+  if (!country) return true;
+  const effective = row.country;
   if (country === UNASSIGNED_COUNTRY) return !effective;
-  return effective === country || (!effective && entry.entry_type === 'news' && Boolean(countryCode(country)));
+  return effective === country || (!effective && row.type === 'news' && Boolean(countryCode(country)));
 }
 
 /** International news belongs in every feed, but only its actual geography

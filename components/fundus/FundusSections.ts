@@ -9,3 +9,27 @@ export const sections = {
   equipment: { Icon: Camera, aspect: "aspect-[4/3]", color: "text-sky-400 [[data-theme=light]_&]:text-sky-700", fields: FUNDUS_FIELDS.equipment,
     selected: "border-sky-400/70 bg-sky-400/10", grid: "lg:grid-cols-3" },
 } as const;
+
+/** Rows have already been scoped to the current shelf and search term.
+ * A facet may be replaced independently, even when nothing matches. */
+export function fundusFilterChoices<T>(
+  rows: T[], selected: Record<string, string | undefined>,
+  get: (item: T, key: string) => string | undefined, locale?: string,
+) {
+  const active = Object.entries(selected).filter(([, value]) => !!value);
+  const accepts = (item: T, excluded?: string) => active.every(([key, value]) => key === excluded || get(item, key) === value);
+  const collator = new Intl.Collator(locale, { numeric: true });
+  return {
+    matches: rows.filter(item => accepts(item)),
+    values(key: string) {
+      const values = new Set<string>();
+      const current = selected[key];
+      if (current) values.add(current);
+      for (const item of rows) {
+        const value = get(item, key);
+        if (value && accepts(item, key)) values.add(value);
+      }
+      return [...values].sort(collator.compare);
+    },
+  };
+}

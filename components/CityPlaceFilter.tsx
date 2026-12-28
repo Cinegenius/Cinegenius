@@ -7,7 +7,7 @@ import BrowseSelect from '@/components/BrowseSelect';
 import {fetchPlaceSearch,placeSearchAreas,placeSearchCityId,readPlaceSearchCities,readPlaceSearchCountries,type PlaceSearchArea,type PlaceSearchSurface,type PlaceSearchCity,type PlaceSearchCountry,type PlaceSearchValue} from '@/lib/place-search-client';
 
 /** Search filters only. Text never becomes a stored/canonical place identity. */
-export default function CityPlaceFilter({surface,areas,value,label='',onChange,radiusKm,onRadiusChange,layout='stacked',children}:{layout?:'stacked'|'toolbar';children?:ReactNode;surface:PlaceSearchSurface;areas:readonly PlaceSearchArea[];value:PlaceSearchValue;label?:string;onChange:(value:PlaceSearchValue,label:string,city:PlaceSearchCity|null)=>void;radiusKm:number|null;onRadiusChange:(km:number|null,city:PlaceSearchCity|null)=>void}){
+export default function CityPlaceFilter({surface,areas,availableCountryCodes,value,label='',onChange,radiusKm,onRadiusChange,layout='stacked',children}:{layout?:'stacked'|'toolbar';children?:ReactNode;availableCountryCodes?:readonly string[];surface:PlaceSearchSurface;areas:readonly PlaceSearchArea[];value:PlaceSearchValue;label?:string;onChange:(value:PlaceSearchValue,label:string,city:PlaceSearchCity|null)=>void;radiusKm:number|null;onRadiusChange:(km:number|null,city:PlaceSearchCity|null)=>void}){
  const t=useTranslations('PlaceSearch'),p=useTranslations('Places'),ui=useTranslations(),locale=useLocale(),id=useId();
  const {userId,sessionId,isLoaded}=useAuth();
  const areaKey=placeSearchAreas(areas).join(','),canonicalAreas=useMemo(()=>areaKey?areaKey.split(',') as PlaceSearchArea[]:[],[areaKey]);
@@ -30,7 +30,12 @@ export default function CityPlaceFilter({surface,areas,value,label='',onChange,r
  const currentCities=cityData?.key===requestKey?cityData.rows:[];
  const selected=picked?.source===source&&picked.city.id===selectedId?picked.city:exactId?currentCities.find(city=>city.id===exactId):undefined;
  const text=typing??selected?.name??(value.city?label:'');
- const countries=isLoaded&&countryData?.source===countryScope?countryData.rows:null;
+ const sourceCountries=isLoaded&&countryData?.source===countryScope?countryData.rows:null;
+ // Only narrow the directory's public country list. A free city search can still
+ // start a radius search from a town without an entry of its own.
+ const countries=sourceCountries&&availableCountryCodes
+  ?sourceCountries.filter(row=>row.id===country||availableCountryCodes.includes(row.id))
+  :sourceCountries;
  const failedCountry=countryError===countryScope,failedCity=cityError===requestKey;
  const suggestions=open&&!exactId&&query.trim().length>=2?currentCities:[];
  const selectedCountry=countries?.some(row=>row.id===country)?country:'';
@@ -65,7 +70,7 @@ export default function CityPlaceFilter({surface,areas,value,label='',onChange,r
   {busy?<p role="status" className="text-xs text-text-muted">{p('searching')}</p>:failedCity?<p role="status" className="text-xs text-text-muted">{t('unavailable')}</p>:open&&typing!==null&&query.trim().length>=2&&cityData?.key===requestKey&&!suggestions.length?<p role="status" className="text-xs text-text-muted">{t('noMatches')}</p>:typing&&<p className="text-xs text-text-muted">{t('selectSuggestion')}</p>}
   </div>
   {children && <div className="browse-primary-filters__category">{children}</div>}
-  <div className={layout==='toolbar'?'browse-primary-filters__place':('grid min-w-0 gap-3 '+(value.city?'min-[360px]:grid-cols-2':''))}><div className="mobile-filter-field"><label>{t('countryOptional')}</label><BrowseSelect label={t('countryOptional')} value={selectedCountry} disabled={!countries||failedCountry} triggerClassName="browse-filter-select" options={[{value:'',label:p('allCountries')},...(countries??[]).map(row=>({value:row.id,label:row.name}))]} onChange={chooseCountry}/>{failedCountry&&<p role="status" className="mt-1 text-xs text-text-muted">{t('countryUnavailable')}</p>}{country&&!selectedCountry&&countries&&<p className="mt-1 text-xs text-text-muted">{t('countrySelected',{country:ui.has('CountryNames.'+country)?ui('CountryNames.'+country):country})}</p>}</div>
+  <div className={layout==='toolbar'?'browse-primary-filters__place':('grid min-w-0 gap-3 '+(value.city?'min-[360px]:grid-cols-2':''))}><div className="mobile-filter-field"><label>{t('countryOptional')}</label><BrowseSelect label={t('countryOptional')} value={selectedCountry} disabled={!countries?.length||failedCountry} triggerClassName="browse-filter-select" options={[{value:'',label:p('allCountries')},...(countries??[]).map(row=>({value:row.id,label:row.name}))]} onChange={chooseCountry}/>{failedCountry&&<p role="status" className="mt-1 text-xs text-text-muted">{t('countryUnavailable')}</p>}{country&&!selectedCountry&&countries&&<p className="mt-1 text-xs text-text-muted">{t('countrySelected',{country:ui.has('CountryNames.'+country)?ui('CountryNames.'+country):country})}</p>}</div>
   {(!!value.city||layout==='toolbar')&&<div className="mobile-filter-field"><label>{t('radiusOptional')}</label><BrowseSelect label={t('radiusOptional')} value={radiusKm?String(radiusKm):''} disabled={!selected?.center} triggerClassName="browse-filter-select" options={[{value:'',label:ui('BrowseFilters.cityOnly')},...[10,25,50,100,200].map(km=>({value:String(km),label:ui('locations.inRadius',{radius:km})}))]} onChange={km=>onRadiusChange(km?Number(km):null,selected??null)}/>{selected&&!selected.center&&<p className="mt-1 text-xs text-text-muted">{t('radiusUnavailable')}</p>}</div>}</div>
   {layout==='stacked'&&<details className="text-xs text-text-muted"><summary className="flex min-h-11 cursor-pointer items-center">{p('source')}</summary><p className="break-words leading-5"><a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{p('source')}</a>{' · '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{p('sourceLicense')}</a>{' · '}{p('sourceChanges')}</p></details>}
  </fieldset>;

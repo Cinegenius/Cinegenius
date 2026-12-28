@@ -25,13 +25,19 @@ export default async function SchoolsPage({searchParams}: {searchParams: Promise
   const subject = schoolSubjectIds(Array.isArray(params.subject) ? params.subject : [params.subject]);
   const country = typeof params.country === 'string' && /^[A-Z]{2}$/.test(params.country) ? params.country : '';
   const requestedPage = Math.max(1, Math.min(10000, Number.parseInt(String(params.page), 10) || 1));
-  const countries = [...new Set([...rows.map(r => r.place_country_code).filter((v): v is string => !!v), ...(country ? [country] : [])])].sort((a,b) => countryName(a,locale).localeCompare(countryName(b,locale),locale));
-  const filtered = rows.filter(r => (!country || r.place_country_code === country) && (!kind.length || kind.includes(r.kind)) && (!subject.length || subject.some(id => r.subjectIds?.includes(id))) && (!q || schoolMatchesSearch(r, q, id => t(`disciplines.${id}`)))).sort((a,b) => a.name.localeCompare(b.name, locale) || a.id.localeCompare(b.id));
+  const matching = q ? rows.filter(row => schoolMatchesSearch(row, q, id => t(`disciplines.${id}`))) : rows;
+  const inCountry = (r: SchoolCard) => !country || r.place_country_code === country;
+  const inKind = (r: SchoolCard) => !kind.length || kind.includes(r.kind);
+  const inSubject = (r: SchoolCard) => !subject.length || subject.some(id => r.subjectIds?.includes(id));
+  const countryCodes = matching.filter(r => inKind(r) && inSubject(r)).map(r => r.place_country_code).filter((v): v is string => !!v);
+  const countries = [...new Set([...countryCodes, ...(country ? [country] : [])])].sort((a,b) => countryName(a,locale).localeCompare(countryName(b,locale),locale));
+  const local = matching.filter(inCountry);
+  const filtered = local.filter(r => inKind(r) && inSubject(r)).sort((a,b) => a.name.localeCompare(b.name, locale) || a.id.localeCompare(b.id));
   const page = Math.min(requestedPage, Math.max(1, Math.ceil(filtered.length / 36)));
   const grouped = !q && !kind.length && !subject.length;
   const applied = {q, subject, country, kind};
-  const subjects = SCHOOL_SUBJECTS.filter(id => subject.includes(id) || rows.some(row => row.subjectIds?.includes(id)));
-  const kinds = SCHOOL_KINDS.filter(id => kind.includes(id) || rows.some(row => row.kind === id));
+  const subjects = SCHOOL_SUBJECTS.filter(id => subject.includes(id) || local.some(row => inKind(row) && row.subjectIds?.includes(id)));
+  const kinds = SCHOOL_KINDS.filter(id => kind.includes(id) || local.some(row => inSubject(row) && row.kind === id));
   const active = [
     ...subject.map(id => ({key:id, label:t(`disciplines.${id}`), href:schoolHref({...applied, subject:subject.filter(value => value !== id)})})),
     ...kind.map(id => ({key:id, label:t(`kinds.${id}`), href:schoolHref({...applied, kind:kind.filter(value => value !== id)})})),

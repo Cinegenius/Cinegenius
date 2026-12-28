@@ -14,7 +14,7 @@ import { FUNDUS_KINDS, type FundusKind, type FundusSpec, type PublicFundusItem }
 import { listingDetailPath } from "@/lib/listing-routes";
 import { marketplaceCategoryLabel } from "@/lib/marketplace-offer";
 import { useViewState } from "@/lib/use-view-state";
-import { sections } from "./FundusSections";
+import { fundusFilterChoices, sections } from "./FundusSections";
 
 const Lightbox = dynamic(() => import("@/components/Lightbox"), { ssr: false });
 const MessageComposer = dynamic(() => import("@/components/messaging/MessageComposer"));
@@ -145,29 +145,32 @@ function Inventory({ items, view, filters, update, open }: {
   const { available, kind, expanded } = view;
   const scope = kind ? items.filter(item => item.kind === kind) : items;
   const fields = kind ? sections[kind].fields : [];
-  const groups = options(scope.map(item => item.category), locale);
-  const collections = options(scope.map(item => item.collection), locale);
-  const choices = fields.map(field => ({ field, values: options(scope.map(item => item.specs[field]), locale) }));
+  const allGroups = options(scope.map(item => item.category), locale);
+  const allCollections = options(scope.map(item => item.collection), locale);
+
   // A history entry can outlive the public section or individual filter values.
   const saved = expanded && filters.kind === kind ? filters : initial;
   const current: Filters = {
     ...saved, kind,
-    category: groups.length > 1 && groups.includes(saved.category) ? saved.category : "",
-    collection: collections.includes(saved.collection) ? saved.collection : "",
-    specs: Object.fromEntries(choices.flatMap(({field, values}) => {
+    category: allGroups.length > 1 && allGroups.includes(saved.category) ? saved.category : "",
+    collection: allCollections.includes(saved.collection) ? saved.collection : "",
+    specs: Object.fromEntries(fields.flatMap(field => {
       const value = saved.specs[field];
-      return value && values.includes(value) ? [[field, value]] : [];
+      return value && scope.some(item => item.specs[field] === value) ? [[field, value]] : [];
     })),
   };
   const query = current.q.trim().toLocaleLowerCase(locale);
-  const matches = scope.filter(item => {
-    if (current.category && item.category !== current.category) return false;
-    if (current.collection && item.collection !== current.collection) return false;
-    if (!fields.every(field => !current.specs[field] || current.specs[field] === item.specs[field])) return false;
+  const searched = scope.filter(item => {
     if (!query) return true;
     return [item.title, item.description, item.collection, marketplaceCategoryLabel(item.category, categories), ...sections[item.kind].fields.map(key => item.specs[key])]
       .join(" ").toLocaleLowerCase(locale).includes(query);
   });
+  const { matches, values } = fundusFilterChoices(
+    searched, { category: current.category, collection: current.collection, ...current.specs },
+    (item, key) => key === "category" || key === "collection" ? item[key] : item.specs[key as FundusSpec], locale,
+  );
+  const groups = values("category"), collections = values("collection");
+  const choices = fields.map(field => ({ field, values: values(field) }));
   const shown = expanded ? matches.slice(0, current.count) : items.slice(0, 3);
   const change = (values: Partial<Filters>) => update({ ...current, count: batch, ...values });
   return <>
@@ -195,7 +198,7 @@ function Inventory({ items, view, filters, update, open }: {
             <input type="search" className={control + " ps-10"} value={current.q} onChange={e => change({ q: e.target.value })} />
           </span>
         </label>
-        {groups.length > 1 && <label className={label}>{ui("MarketplaceNavigation.category")}
+        {(groups.length > 1 || current.category) && <label className={label}>{ui("MarketplaceNavigation.category")}
           <select value={current.category} className={control} onChange={e => change({ category: e.target.value })}>
             <option value="">{ui("common.all")}</option>
             {groups.map(id => <option key={id} value={id}>{marketplaceCategoryLabel(id, categories)}</option>)}

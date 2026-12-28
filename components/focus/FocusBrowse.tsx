@@ -9,7 +9,7 @@ import DirectoryChoices from "@/components/DirectoryChoices";
 import {useNativeAppAppearance} from "@/lib/use-native-app-appearance";
 import {useViewState} from "@/lib/use-view-state";
 import {focusByline, focusKinds, focusNeeds} from "@/lib/focus";
-import {filterFocus, focusFacets, focusOptions, focusShelf, focusTabs, focusTabMatches, selectedFocusKinds, type Facets, type FocusCard, type FocusFacet, type FocusTab} from "@/lib/focus-browse";
+import {filterFocus, focusFacets, focusChoices, focusShelf, focusTabs, focusTabMatches, selectedFocusKinds, type Facets, type FocusCard, type FocusFacet, type FocusTab} from "@/lib/focus-browse";
 import {FocusBookmark,useSavedFocus} from "./FocusActions";
 import s from "./Focus.module.css";
 
@@ -96,9 +96,10 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const marks=useSavedFocus();
   const [view,set]=useViewState("focus",initial);
   const {tab,filters,query,expanded,slide}=view;
-  const tabs=focusTabs.filter(key=>key!=="other" || tab===key || items.some(item=>focusKinds(item).includes(key)));
+  const tabs=focusTabs.filter(key=>key==="discover" || key==="saved" || tab===key || items.some(item=>focusTabMatches(item,key,marks.saved)));
   const section=items.filter(row=>focusTabMatches(row,tab,marks.saved));
-  const results=filterFocus(section,query,filters,t);
+  const matching=query.trim()?filterFocus(section,query,{},t):section;
+  const results=filterFocus(matching,"",filters);
   const optionLabel=(key:FocusFacet,value:string)=>key==="kind"||key==="phase"?t("Focus."+key+"."+value):key==="minutes"?value+" min":value;
   const kinds=selectedFocusKinds(filters);
   const active=focusFacets.flatMap(key=>key!=="kind"&&filters[key]?[{key,label:optionLabel(key,filters[key])}]:[]);
@@ -107,8 +108,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const heroItems=showHero?results.filter(item=>item.highlight).slice(0,5):[];
   const slideIndex=slide%Math.max(1,heroItems.length);
   const hero=heroItems[slideIndex];
-  const facets=focusFacets.map(key=>({key,list:focusOptions(section,key)}))
-    .filter(({key,list})=>list.length>1 || (list.length===1 && section.some(row=>!row[key])));
+  const facets=focusChoices(matching,filters);
   const category=facets.find(({key})=>key==="kind");
   const extra=native?facets:facets.filter(({key})=>key!=="kind");
   const groups=showHero?(["people","projects","cinema","set","other"] as const).map(sectionId=>({

@@ -3,7 +3,7 @@ import { useNativeFilmjournal } from "@/lib/use-native-simple-app";
 import NativeDirectoryMapEntry, { useNativeDirectorySelection } from "@/components/app/NativeDirectorySelection";
 import { directoryLocationItems } from "@/lib/directory-location-items";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
-import { matchesBrowseLocation, matchesBrowsePlace } from "@/lib/browse-radius";
+import { matchesBrowseLocation } from "@/lib/browse-radius";
 import CityPlaceFilter from "@/components/CityPlaceFilter";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
 import VerifiedBadge from "@/components/VerifiedBadge";
@@ -23,14 +23,14 @@ import PlaceFilters from "@/components/PlaceFilters";
 
 import { canonicalFilterValue,browsePlaceOptions as placeOptions, UNASSIGNED_COUNTRY,placeSearchMatches } from "@/lib/places/core";
 
-import { crewLanguageLabel,matchesCrewLanguage,normalizeCrewLanguages } from "@/lib/crew-languages";
+import { crewLanguageLabel } from "@/lib/crew-languages";
 import { profileTraitLabel,profileTraitOptions } from "@/lib/profile-trait-labels";
 import { useViewState } from "@/lib/use-view-state";
 import { useViewUrl } from "@/lib/use-view-url";
 
-import { filterCrewOccupations } from "@/lib/crew-occupations";
+import { crewDirectoryFacets } from "@/lib/crew-directory-facets";
 import { groupCrewByDepartment } from "@/lib/crew-directory-groups";
-import { filterProviderProfiles,isProviderFilter,CREW_PROVIDER_FILTER,LOCATION_PROVIDER_FILTER,MARKETPLACE_PROVIDER_FILTER } from "@/lib/profile-provider-filters";
+import { isProviderFilter,CREW_PROVIDER_FILTER,LOCATION_PROVIDER_FILTER,MARKETPLACE_PROVIDER_FILTER } from "@/lib/profile-provider-filters";
 
 import EmptyState from "@/components/EmptyState";
 import MobileBrowseControls,{ BrowseRoleFilter,MobileFilterField,MobileFilterSelect,type BrowseChip } from "@/components/MobileBrowseControls";
@@ -40,7 +40,7 @@ import ProviderQuickFilters from "@/components/ProviderQuickFilters";
 import { compareCreatorNames, mixCreatorDirectory } from "@/lib/creator-directory-order";
 import { departments,getDepartmentRoleLabel,getDepartmentRoleFormLabels,getDeptLabel,getOccupationSearchTerms,taxonomyLabel } from "@/lib/departments";
 import { gripSearchTerms,isGripDepartmentSearch,isGripOccupation,normalizeOccupation } from "@/lib/gripTaxonomy";
-import { occupationById,occupationCatalogue,type PrimaryOccupation } from "@/lib/primary-occupation";
+import { occupationById,type PrimaryOccupation } from "@/lib/primary-occupation";
 import type { ProfileFocalPoint } from "@/lib/profile-cover";
 import { crewPhotoInput, profilePhotoStyle } from "@/lib/profile-photo";
 import { subscribeToProfileUpdated } from "@/lib/profile-update-events";
@@ -110,16 +110,6 @@ function getDisplayPositions(c: ServerCreator): string[] {
   return (c.displayPositions ?? getPositions(c)).slice(0, 3);
 }
 
-function hasProfileType(c: ServerCreator, ...types: string[]): boolean {
-  return types.some((type) => c.profile_type === type || c.profile_types?.includes(type));
-}
-
-// ─── Filter Dropdown ────────────────────────────────────────────────────────
-
-// ─── Role Panel ─────────────────────────────────────────────────────────────
-
-// ─── Main ────────────────────────────────────────────────────────────────────
-
 function nativeCrewPhotoVariables(focalPoint: unknown): CSSProperties {
   const crop = profilePhotoStyle(focalPoint);
   return { "--native-crew-photo-position": crop.objectPosition, "--native-crew-photo-transform-origin": crop.transformOrigin, "--native-crew-photo-transform": crop.transform } as CSSProperties;
@@ -163,8 +153,9 @@ function CreatorsInner({
   const [near, setNear] = useViewState<CrewNear | null>("crew.near", () => initialFilters.near ?? null);
   const [availableOnly, setAvailableOnly] = useViewState("crew.availableOnly", false);
 
-  // allCreators muss VOR den useMemo-Aufrufen deklariert sein
-  const [allCreators, setAllCreators] = useState<ServerCreator[]>(serverCreators);
+  // Never render the previous viewer's facets while a new directory source replaces it.
+  const [directory, setDirectory] = useState({ source: serverCreators, rows: serverCreators });
+  const allCreators = directory.source === serverCreators ? directory.rows : serverCreators;
   const [hasMoreFromApi, setHasMoreFromApi] = useState(hasMoreProfiles);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -175,7 +166,7 @@ function CreatorsInner({
     const scope = { source: serverCreators, page: 1, hasMore: hasMoreProfiles, active: true, controller: null as AbortController | null };
     directoryRequest.current = scope;
     setCompleteSource(hasMoreProfiles ? null : serverCreators);
-    setAllCreators(serverCreators);
+    setDirectory({ source: serverCreators, rows: serverCreators });
     setHasMoreFromApi(hasMoreProfiles);
     setLoadingMore(false);
     setLoadError(false);
@@ -184,7 +175,7 @@ function CreatorsInner({
 
   useEffect(() => subscribeToProfileUpdated(({ userId, avatarUrl, previousAvatarUrl, focalPoint }) => {
     if (!userId || (avatarUrl === undefined && focalPoint === undefined)) return;
-    setAllCreators((current) => current.map((creator) => {
+    setDirectory((current) => ({ ...current, rows: current.rows.map((creator) => {
       if (creator.id !== userId) return creator;
       const imageUsedAvatar = creator.image === creator.avatar || creator.image === previousAvatarUrl;
       const nextAvatar = avatarUrl ?? "";
@@ -192,7 +183,7 @@ function CreatorsInner({
         ...(avatarUrl !== undefined ? { avatar: nextAvatar, ...(imageUsedAvatar ? { image: nextAvatar } : {}) } : {}),
         ...(focalPoint !== undefined ? { focal_point: focalPoint ?? undefined } : {}),
       };
-    }));
+    }) }));
   }), []);
 
   const loadMoreFromApi = useCallback(async () => {
@@ -211,8 +202,11 @@ function CreatorsInner({
       // A URL/session refresh replaces the first page. Older requests cannot finish that new sequence.
       if (!scope.active || directoryRequest.current !== scope) return;
       if (creators?.length) {
-        setAllCreators(prev => scope.active && directoryRequest.current === scope
-          ? [...new Map([...prev.filter(creator => !creator.id.startsWith("listing_") || !creators.some((profile: ServerCreator) => profile.id === creator.ownerId)), ...creators].map(creator => [creator.id, creator])).values()] : prev);
+        setDirectory(prev => {
+          if (!scope.active || directoryRequest.current !== scope || prev.source !== scope.source) return prev;
+          const retained = prev.rows.filter(creator => !creator.id.startsWith("listing_") || !creators.some((profile: ServerCreator) => profile.id === creator.ownerId));
+          return { ...prev, rows: [...new Map([...retained, ...creators].map(creator => [creator.id, creator])).values()] };
+        });
       }
       scope.page += 1;
       scope.hasMore = !!hasMore;
@@ -239,7 +233,6 @@ function CreatorsInner({
   const cityOptions = useMemo(() => placeOptions(allCreators, "city", locale, countryFilter), [allCreators, locale, countryFilter]);
   const countryOptions = useMemo(() => placeOptions(allCreators, "country", locale), [allCreators, locale]);
   const regionOptions = useMemo(() => placeOptions(allCreators, "region", locale), [allCreators, locale]);
-  const availableLanguages = useMemo(() => [...new Set(allCreators.flatMap(c => normalizeCrewLanguages(c.languages)))].sort((a,b) => crewLanguageLabel(a,locale).localeCompare(crewLanguageLabel(b,locale),locale)), [allCreators,locale]);
   const placeLabels = useDiscoveryPlaceLabels(cityFilter || near?.id || "", true);
   const cityLabel = (value: string) => placeLabels("city", value, cityOptions.find(o => o.value === value)?.label ?? value);
   const countryLabel = (value: string) => value === UNASSIGNED_COUNTRY ? uiText("Places.countryUnassigned") : placeLabels("country", value, countryOptions.find(o => o.value === value)?.label ?? value);
@@ -256,26 +249,6 @@ function CreatorsInner({
   const [ageMaxFilter, setAgeMaxFilter] = useViewState("crew.ageMaxFilter", "");
   const [travelFilter, setTravelFilter] = useViewState("crew.travelFilter", "");
 
-  // Optionen aus echten Daten ableiten
-  const { availableProfileTypes, availableHairColors, availableEyeColors, availableBodyTypes } = useMemo(() => {
-    const types = new Set<string>();
-    const hair  = new Set<string>();
-    const eye   = new Set<string>();
-    const body  = new Set<string>();
-    for (const c of allCreators) {
-      for (const type of c.profile_types ?? []) types.add(type);
-      if (c.profile_type) types.add(c.profile_type);
-      if (c.hair_color)   hair.add(c.hair_color);
-      if (c.eye_color)    eye.add(c.eye_color);
-      if (c.body_type)    body.add(c.body_type);
-    }
-    return {
-      availableProfileTypes: [...types].sort(),
-      availableHairColors:   profileTraitOptions("hair", [...hair], profileText, locale).map(option => option.value),
-      availableEyeColors:    profileTraitOptions("eyes", [...eye], profileText, locale).map(option => option.value),
-      availableBodyTypes:    profileTraitOptions("body", [...body], profileText, locale).map(option => option.value),
-    };
-  }, [allCreators, locale, profileText]);
   const hairLabel = (value: string) => profileTraitLabel("hair", value, profileText);
   const eyeLabel = (value: string) => profileTraitLabel("eyes", value, profileText);
   const bodyLabel = (value: string) => profileTraitLabel("body", value, profileText);
@@ -283,9 +256,6 @@ function CreatorsInner({
 
   const PROFILE_TYPE_MAP: Record<string, string> = { actor: uiText("menu.crewActors"), model: uiText("MarketplaceOffer.fields.model"), extra: uiText("Ui.text_7fb159238f13fa"), host: uiText("Ui.text_0a95f0e5c8dfe9"), dancer: uiText("Ui.text_edbf4c8ebb46d7"), stunt: uiText("Ui.text_b84275027d70dc"), voiceover: uiText("Ui.text_ecd65813175a41"), creator: uiText("Ui.text_88447b83090cde"), camera: uiText("menu.crewCamera"), lighting: uiText("menu.crewLight"), sound: uiText("menu.crewSound"), director_of_photography: uiText("Ui.text_09119154bd2ac6"), director: uiText("menu.crewDirection"), production: uiText("menu.crewProduction"), makeup: uiText("Ui.text_93c744e1d17b9a"), costume: uiText("Ui.text_a21ae87ef519df"), postproduction: uiText("Ui.text_212f3b80ce86c2"), vfx: uiText("Ui.text_23d20474305ac3"), sfx: uiText("menu.marketSfx"), art_department: uiText("Ui.text_03552f45d48cae"), broadcast: uiText("Ui.text_17bc9178343601"), filmmaker: uiText("Ui.text_93ecd734fdc054"), writer: uiText("Ui.text_c01d8914754e43"), photographer: uiText("menu.crewPhotographer"), editor: uiText("Ui.text_23891caedf928e"), motion_designer: uiText("Ui.text_8213a51cdbc986"), art_director: uiText("Ui.text_2d3b48143ed2b9"), location: uiText("profile.labelLocation"), equipment: uiText("companies.groupAusstattung"), vehicle: uiText("footer.links_vehicles"), studio: uiText("Ui.text_0aa91af2ec4c1f"), props: uiText("search.typeProps") };
 
-  const travelValues = [...new Set([...allCreators.flatMap(creator => typeof creator.travel === "string" && creator.travel ? [creator.travel] : []),
-  ])];
-  const TRAVEL_MAP = Object.fromEntries(travelValues.map(value => [value, profileTraitLabel("travel", value, profileText)]));
   const [pagination, setPagination] = useViewState("crew.pagination", { filterKey: "", visibleCount: PAGE_SIZE });
 
   const [vendorOnly, setVendorOnly] = useViewState("crew.vendorOnly", false);
@@ -298,17 +268,51 @@ function CreatorsInner({
   const selectedDepartments = useMemo(() => sidebarDept && !isProviderFilter(sidebarDept)
     ? sidebarDept.split(",") : [], [sidebarDept]);
 
-  // Keep canonical catalogue IDs and order; show only roles represented by public profiles.
-  const availableOccupations = useMemo(() => occupationCatalogue.filter(option => filterCrewOccupations(allCreators, null, [option.roleId]).length > 0), [allCreators]);
+  const searchedCreators = useMemo(() => {
+    if (!query.trim()) return allCreators;
+    const q = query.toLowerCase().trim();
+    const normalizedQuery = normalizeOccupation(query);
+    return allCreators.filter((c) =>
+      c.name.toLowerCase().includes(q) ||
+      getPositions(c).some((p) => p.toLowerCase().includes(q)
+        || taxonomyLabel(p, uiText).toLowerCase().includes(q)
+        || getOccupationSearchTerms(p).some((term) => normalizeOccupation(term).includes(normalizedQuery))
+        || gripSearchTerms(p).some((term) => normalizeOccupation(term).includes(normalizedQuery))) ||
+      (isGripDepartmentSearch(query) && getPositions(c).some(isGripOccupation)) ||
+      c.role.toLowerCase().includes(q) ||
+      (c.location.toLowerCase().includes(q) || placeSearchMatches(c,q)) ||
+      c.skills.some((s) => s.toLowerCase().includes(q))
+    );
+  }, [allCreators, query, uiText]);
+
+  const facets = useMemo(() => crewDirectoryFacets(searchedCreators, {
+    departments: selectedDepartments, roles: selectedRoles, provider: isProviderFilter(sidebarDept) ? sidebarDept : null,
+    available: availableOnly, vendor: vendorOnly,
+    place: { country: countryFilter, region: regionFilter, city: cityFilter }, cityText,
+    radius: near ? { city: near.id, km: near.radius, lat: near.lat, lng: near.lng } : null,
+    language: languageFilter, profileType: profileTypeFilter, hair: hairFilter, eyes: eyeFilter,
+    body: bodyFilter, travel: travelFilter, ageMin: ageMinFilter, ageMax: ageMaxFilter,
+  }), [searchedCreators, selectedDepartments, selectedRoles, sidebarDept, availableOnly, vendorOnly,
+    countryFilter, regionFilter, cityFilter, cityText, near, languageFilter, profileTypeFilter,
+    hairFilter, eyeFilter, bodyFilter, travelFilter, ageMinFilter, ageMaxFilter]);
+
+  const availableCountryCodes = useMemo(() => directoryPending ? undefined :
+    placeOptions(facets.places, "country", locale).map(option => option.value), [facets.places, directoryPending, locale]);
+  const { departments: activeDepts, occupations: availableOccupations } = facets;
+  const availableLanguages = useMemo(() => [...facets.languages].sort((a, b) =>
+    crewLanguageLabel(a, locale).localeCompare(crewLanguageLabel(b, locale), locale)), [facets.languages, locale]);
+  const availableProfileTypes = [...facets.profileTypes].sort();
+  const availableHairColors = profileTraitOptions("hair", facets.hair, profileText, locale);
+  const availableEyeColors = profileTraitOptions("eyes", facets.eyes, profileText, locale);
+  const availableBodyTypes = profileTraitOptions("body", facets.body, profileText, locale);
+  const TRAVEL_MAP = Object.fromEntries(facets.travel.map(value => [value, profileTraitLabel("travel", value, profileText)]));
+  const showCasting = facets.age || facets.hair.length + facets.eyes.length + facets.body.length + facets.travel.length > 0;
   const roleFilterOptions = useMemo(() => availableOccupations
-    .filter(option => !sidebarDept || sidebarDept === CREW_PROVIDER_FILTER || selectedDepartments.includes(option.departmentId))
     .map(option => ({
       value: option.roleId,
       label: getDepartmentRoleLabel(option.departmentId, option.label, locale, animals, taxonomyText),
       searchTerms: [...getOccupationSearchTerms(option.label), ...getDepartmentRoleFormLabels(option.departmentId, option.label, locale, animals, taxonomyText)],
-    })), [availableOccupations, sidebarDept, selectedDepartments, locale, animals, taxonomyText]);
-  const activeDepts = useMemo(() => departments.filter(dept => filterCrewOccupations(allCreators, dept.id).length > 0), [allCreators]);
-
+    })), [availableOccupations, locale, animals, taxonomyText]);
   const chooseSidebarDept = (deptId: string | null) => {
     setSelectedRoles(new Set());
     setSidebarDept(deptId);
@@ -324,8 +328,6 @@ function CreatorsInner({
 
   const removeRole = (role: string) =>
     setSelectedRoles((prev) => { const n = new Set(prev); n.delete(role); return n; });
-
-  const clearAll = () => { setSelectedRoles(new Set()); };
 
   // An explicit Genie link overrides restored directory filters, once per navigation.
   const launchKey = initialFilters.genie ? JSON.stringify(initialFilters) : "";
@@ -354,69 +356,8 @@ function CreatorsInner({
   if (viewMode !== "grid") filterParams.set("view", viewMode);
   useViewUrl(filterParams.size ? `/creators?${filterParams}` : "/creators");
 
-  // Filtered results
-  const isTopMode = !query.trim() && selectedRoles.size === 0 && !sidebarDept
-    && !availableOnly && !vendorOnly && !near && !cityText && !cityFilter && !countryFilter && !regionFilter && !languageFilter
-    && !profileTypeFilter && !hairFilter && !eyeFilter && !bodyFilter && !travelFilter
-    && !ageMinFilter && !ageMaxFilter;
-
   const matching = useMemo(() => {
-    let result = [...allCreators];
-
-    if (query.trim()) {
-      const q = query.toLowerCase().trim();
-      const normalizedQuery = normalizeOccupation(query);
-      result = result.filter((c) =>
-        c.name.toLowerCase().includes(q) ||
-        getPositions(c).some((p) => p.toLowerCase().includes(q)
-          || taxonomyLabel(p, uiText).toLowerCase().includes(q)
-          || getOccupationSearchTerms(p).some((term) => normalizeOccupation(term).includes(normalizedQuery))
-          || gripSearchTerms(p).some((term) => normalizeOccupation(term).includes(normalizedQuery))) ||
-        (isGripDepartmentSearch(query) && getPositions(c).some(isGripOccupation)) ||
-        c.role.toLowerCase().includes(q) ||
-        (c.location.toLowerCase().includes(q) || placeSearchMatches(c,q)) ||
-        c.skills.some((s) => s.toLowerCase().includes(q))
-      );
-    }
-
-    if (selectedRoles.size > 0) {
-      result = filterCrewOccupations(result, null, [...selectedRoles]);
-    }
-
-    if (isProviderFilter(sidebarDept)) {
-      result = filterProviderProfiles(result, sidebarDept!);
-    } else if (sidebarDept) {
-      result = filterCrewOccupations(result, selectedDepartments);
-    }
-
-    if (vendorOnly) result = result.filter((c) => c.isVendor === true);
-    if (availableOnly) result = result.filter((c) => c.available);
-
-    result = result.filter(creator => matchesBrowsePlace(creator,{country:countryFilter,region:regionFilter,city:cityFilter},near?{city:near.id,km:near.radius,lat:near.lat,lng:near.lng}:null));
-    if (cityText && !near) result = result.filter(c => placeSearchMatches(c, cityText) || c.location.toLowerCase().includes(cityText.toLowerCase()));
-    if (languageFilter) {
-      result = result.filter((c) => matchesCrewLanguage(c.languages, languageFilter));
-    }
-
-    if (profileTypeFilter) result = result.filter(c => hasProfileType(c, profileTypeFilter));
-    if (hairFilter)        result = result.filter(c => c.hair_color === hairFilter);
-    if (eyeFilter)         result = result.filter(c => c.eye_color === eyeFilter);
-    if (bodyFilter)        result = result.filter(c => c.body_type === bodyFilter);
-    if (travelFilter)      result = result.filter(c => c.travel === travelFilter);
-
-    if (ageMinFilter) {
-      const min = Number(ageMinFilter);
-      result = result.filter(c =>
-        c.playing_age_max == null || c.playing_age_max >= min
-      );
-    }
-    if (ageMaxFilter) {
-      const max = Number(ageMaxFilter);
-      result = result.filter(c =>
-        c.playing_age_min == null || c.playing_age_min <= max
-      );
-    }
-
+    let result = [...facets.matching];
     if (sortKey === "rating") {
       const rated = rankByRatingConfidence(result.filter((creator) => creator.reviews > 0), (creator) => creator.rating, (creator) => creator.reviews, (creator) => `${creator.name}:${creator.id}`);
       const unrated = result.filter((creator) => creator.reviews === 0).sort((a, b) => compareCreatorNames(a, b, locale));
@@ -430,9 +371,7 @@ function CreatorsInner({
     }
 
     return result;
-  }, [query, selectedRoles, sidebarDept, selectedDepartments, availableOnly, vendorOnly, near, cityText, cityFilter, countryFilter, regionFilter, languageFilter,
-      profileTypeFilter, hairFilter, eyeFilter, bodyFilter, travelFilter, ageMinFilter, ageMaxFilter,
-      sortKey, allCreators, isTopMode, locale, uiText, mixEpoch]);
+  }, [facets.matching, sortKey, locale, mixEpoch]);
 
   const filterKey = JSON.stringify([query, [...selectedRoles].sort(), sidebarDept, availableOnly, vendorOnly,
     near, cityText, cityFilter, countryFilter, regionFilter, languageFilter, profileTypeFilter, hairFilter, eyeFilter, bodyFilter,
@@ -528,8 +467,8 @@ function CreatorsInner({
       {near && <p className="site-container text-xs text-text-muted py-2">{uiText("Genie.radiusHint")}</p>}
       {!filmjournal && <FloatingMapToggle mapActive={viewMode === "map"} onToggle={() => { setViewMode(viewMode === "map" ? "list" : "map"); requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })); }} />}
 
-      <MobileBrowseControls nativePlaceLabel={[cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "") || countryFilter, near ? uiText("locations.inRadius", {radius:near.radius}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["crew"]} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} label={cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "")} onChange={value => {changePlaceFilters(value);setCityText("");setNear(null);}} radiusKm={near?.radius ?? null} onRadiusChange={(km,city) => {setNear(km && city?.center ? {id:city.id,name:city.name,...city.center,radius:km} : null);if(city)setCityFilter(km ? "" : city.id);}}>{category}</CityPlaceFilter>}
-        nativeCategory={{label:uiText("BrowseFilters.crew"),value:isProviderFilter(sidebarDept)?"":sidebarDept??"",options:activeDepts.map(dept => ({value:dept.id,label:getDeptLabel(dept,locale,animals,taxonomyText)})),onChange:value => {setSelectedRoles(new Set());chooseSidebarDept(value||null);}}} nativePlaceFilters={<NativeBrowsePlaceFilters area="crew" rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} onChange={value => {changePlaceFilters(value);setNear(null);}} radius={near ? {...near,city:near.id,km:near.radius} : null} onRadiusChange={value => {setNear(value ? {id:value.city,name:cityLabel(value.city),lat:value.lat,lng:value.lng,radius:value.km} : null); if(value)setCityFilter("");else if(near?.id)setCityFilter(near.id);}} />} nativeFilterArea="crew" placeFilters={<PlaceFilters rows={allCreators} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={changePlaceFilters} />} nativeCategoryKind="departments"
+      <MobileBrowseControls nativePlaceLabel={[cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "") || countryFilter, near ? uiText("locations.inRadius", {radius:near.radius}) : ""].filter(Boolean).join(" · ")} primaryFilters={category => <CityPlaceFilter surface="directory" areas={["crew"]} availableCountryCodes={availableCountryCodes} layout="toolbar" value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} label={cityText || (cityFilter ? cityLabel(cityFilter) : near?.name || "")} onChange={value => {changePlaceFilters(value);setCityText("");setNear(null);}} radiusKm={near?.radius ?? null} onRadiusChange={(km,city) => {setNear(km && city?.center ? {id:city.id,name:city.name,...city.center,radius:km} : null);if(city)setCityFilter(km ? "" : city.id);}}>{category}</CityPlaceFilter>}
+        nativeCategory={{label:uiText("BrowseFilters.crew"),value:isProviderFilter(sidebarDept)?"":sidebarDept??"",options:activeDepts.map(dept => ({value:dept.id,label:getDeptLabel(dept,locale,animals,taxonomyText)})),onChange:value => {setSelectedRoles(new Set());chooseSidebarDept(value||null);}}} nativePlaceFilters={<NativeBrowsePlaceFilters area="crew" rows={facets.places} value={{country:countryFilter,region:regionFilter,city:cityFilter || near?.id || ""}} onChange={value => {changePlaceFilters(value);setNear(null);}} radius={near ? {...near,city:near.id,km:near.radius} : null} onRadiusChange={value => {setNear(value ? {id:value.city,name:cityLabel(value.city),lat:value.lat,lng:value.lng,radius:value.km} : null); if(value)setCityFilter("");else if(near?.id)setCityFilter(near.id);}} />} nativeFilterArea="crew" placeFilters={<PlaceFilters rows={facets.places} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={changePlaceFilters} />} nativeCategoryKind="departments"
         query={query}
         onQueryChange={setQuery}
         searchPlaceholder={t("searchPlaceholder")}
@@ -539,10 +478,10 @@ function CreatorsInner({
         categoryLabel={t("deptFilter")}
         allCategoryLabel={uiText("Ui.text_bc0b501bb3186b")}
         categories={[
-          ...(nativeAppearance && filterProviderProfiles(allCreators, CREW_PROVIDER_FILTER).length ? [{value:CREW_PROVIDER_FILTER,label:uiText("nav.crew")}] : []),
+          ...(nativeAppearance && facets.crew ? [{value:CREW_PROVIDER_FILTER,label:uiText("nav.crew")}] : []),
           ...activeDepts.map((department) => ({ value: department.id, label: getDeptLabel(department, locale, animals, taxonomyText) })),
-          ...(nativeAppearance && filterProviderProfiles(allCreators, LOCATION_PROVIDER_FILTER).length ? [{ value: LOCATION_PROVIDER_FILTER, label: uiText("Ui.text_e05308bad64468") }] : []),
-          ...(nativeAppearance && filterProviderProfiles(allCreators, MARKETPLACE_PROVIDER_FILTER).length ? [{ value: MARKETPLACE_PROVIDER_FILTER, label: uiText("Ui.text_47ce00e52d872a") }] : []),
+          ...(nativeAppearance && facets.locations ? [{ value: LOCATION_PROVIDER_FILTER, label: uiText("Ui.text_e05308bad64468") }] : []),
+          ...(nativeAppearance && facets.marketplace ? [{ value: MARKETPLACE_PROVIDER_FILTER, label: uiText("Ui.text_47ce00e52d872a") }] : []),
         ]}
         categoryValues={selectedDepartments}
         onCategoryValuesChange={chooseDepartments}
@@ -550,9 +489,9 @@ function CreatorsInner({
         onCategoryChange={(value) => { setSelectedRoles(new Set()); chooseSidebarDept(value || null); }}
         resultCount={directoryPending ? null : matching.length} resultSummary={directoryPending ? (loadError ? t("resultsLoadFailed") : t("resultsLoading")) : t("results", { count: matching.length })}
         resultActions={<ProviderQuickFilters value={sidebarDept}
-          crew={filterProviderProfiles(allCreators, CREW_PROVIDER_FILTER).length > 0}
-          locations={filterProviderProfiles(allCreators, LOCATION_PROVIDER_FILTER).length > 0}
-          marketplace={filterProviderProfiles(allCreators, MARKETPLACE_PROVIDER_FILTER).length > 0}
+          crew={facets.crew}
+          locations={facets.locations}
+          marketplace={facets.marketplace}
           onChange={value => { setSelectedRoles(new Set()); chooseSidebarDept(value); }} />}
         viewControls={viewControls}
         filterCount={mobileChips.length}
@@ -570,32 +509,32 @@ function CreatorsInner({
         <MobileFilterField label={t("filterLanguage")}>
           <MobileFilterSelect value={languageFilter} onChange={setLanguageFilter} placeholder={t("filterAll")} options={availableLanguages.map((value) => ({ value, label: crewLanguageLabel(value, locale) }))} />
         </MobileFilterField>
-        <details className="rounded-xl border border-border bg-bg-primary p-3" open={hairFilter || eyeFilter || bodyFilter || travelFilter || ageMinFilter || ageMaxFilter ? true : undefined}>
+        {showCasting && <details className="rounded-xl border border-border bg-bg-primary p-3" open={hairFilter || eyeFilter || bodyFilter || travelFilter || ageMinFilter || ageMaxFilter ? true : undefined}>
           <summary className="flex min-h-11 cursor-pointer items-center text-sm text-text-secondary">{nativeAppearance ? t("moreFilters") : profileText("sectionCasting")}</summary>
           <div className="mt-3 grid gap-4">
-        <div className="grid grid-cols-2 gap-3">
+        {(facets.hair.length > 0 || facets.eyes.length > 0) && <div className="grid grid-cols-2 gap-3">
           <MobileFilterField label={t("filterHairColor")}>
-            <MobileFilterSelect value={hairFilter} onChange={setHairFilter} placeholder={t("filterAll")} options={availableHairColors.map((value) => ({ value, label: hairLabel(value) }))} />
+            <MobileFilterSelect value={hairFilter} onChange={setHairFilter} placeholder={t("filterAll")} options={availableHairColors} />
           </MobileFilterField>
           <MobileFilterField label={t("filterEyeColor")}>
-            <MobileFilterSelect value={eyeFilter} onChange={setEyeFilter} placeholder={t("filterAll")} options={availableEyeColors.map((value) => ({ value, label: eyeLabel(value) }))} />
+            <MobileFilterSelect value={eyeFilter} onChange={setEyeFilter} placeholder={t("filterAll")} options={availableEyeColors} />
           </MobileFilterField>
-        </div>
+        </div>}
         <MobileFilterField label={profileText("castingBody")}>
-          <MobileFilterSelect value={bodyFilter} onChange={setBodyFilter} placeholder={t("filterAll")} options={availableBodyTypes.map((value) => ({ value, label: bodyLabel(value) }))} />
+          <MobileFilterSelect value={bodyFilter} onChange={setBodyFilter} placeholder={t("filterAll")} options={availableBodyTypes} />
         </MobileFilterField>
-        <div className="grid grid-cols-2 gap-3">
+        {facets.age && <div className="grid grid-cols-2 gap-3">
           <MobileFilterField label={uiText("Ui.text_7f41f4ab011b53")}><input inputMode="numeric" type="number" min="1" max="99" value={ageMinFilter} onChange={(event) => setAgeMinFilter(event.target.value)} placeholder={uiText("Ui.text_d0c50fd56cbce3")} /></MobileFilterField>
           <MobileFilterField label={uiText("Ui.text_cf402a5ebe8d8f")}><input inputMode="numeric" type="number" min="1" max="99" value={ageMaxFilter} onChange={(event) => setAgeMaxFilter(event.target.value)} placeholder={uiText("Ui.text_d0c50fd56cbce3")} /></MobileFilterField>
-        </div>
+        </div>}
         <MobileFilterField label={t("filterTravel")}>
           <MobileFilterSelect value={travelFilter} onChange={setTravelFilter} placeholder={t("filterAll")} options={Object.entries(TRAVEL_MAP).map(([value, label]) => ({ value, label }))} />
         </MobileFilterField>
           </div>
-        </details>
+        </details>}
         <div className="grid gap-1">
-          {(availableOnly || allCreators.some(creator => creator.available)) && <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary"><input type="checkbox" className="size-4 accent-gold" checked={availableOnly} onChange={(event) => setAvailableOnly(event.target.checked)} />{tc("available")}</label>}
-          {(vendorOnly || allCreators.some(creator => creator.isVendor)) && <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary">{uiText.rich("Ui.text_2be79df6cf7abd", { part1: () => (<input type="checkbox" className="size-4 accent-gold" checked={vendorOnly} onChange={(event) => setVendorOnly(event.target.checked)} />) })}</label>}
+          {facets.available && <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary"><input type="checkbox" className="size-4 accent-gold" checked={availableOnly} onChange={(event) => setAvailableOnly(event.target.checked)} />{tc("available")}</label>}
+          {facets.vendor && <label className="flex min-h-11 items-center gap-3 text-sm text-text-secondary">{uiText.rich("Ui.text_2be79df6cf7abd", { part1: () => (<input type="checkbox" className="size-4 accent-gold" checked={vendorOnly} onChange={(event) => setVendorOnly(event.target.checked)} />) })}</label>}
         </div>
       </MobileBrowseControls>
 
@@ -649,7 +588,7 @@ function CreatorsInner({
                 description={allCreators.length === 0 ? t("emptyDesc") : t("emptyDescFiltered")}
                 action={allCreators.length === 0
                   ? { label: t("emptyActionCreate"), onClick: () => window.location.href = "/profile" }
-                  : { label: t("emptyActionReset"), onClick: () => { setQuery(""); clearAll(); setAvailableOnly(false); setCityFilter(""); setCountryFilter(""); setRegionFilter(""); setLanguageFilter(""); } }
+                  : { label: t("emptyActionReset"), onClick: resetMobileFilters }
                 }
               />
             )}

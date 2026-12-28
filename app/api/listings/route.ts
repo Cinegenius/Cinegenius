@@ -114,9 +114,13 @@ export async function GET(req: NextRequest) {
   if (req.nextUrl.searchParams.get("nearby") === "1" && !["country","region","city","cityText"].some(key => req.nextUrl.searchParams.get(key)) && sort !== "price-asc" && sort !== "price-desc") {
     try { preferred = (await preferredBrowsePlace()).place; } catch { /* The ordinary directory remains available. */ }
   }
-  const overview = marketplaceOnly && req.nextUrl.searchParams.get("sections") === "1" && !department && !subcategory;
+  // The search term can match descriptions. Return only filter dimensions for
+  // those hits, with the same public predicates and page bounds as the cards.
+  const facets = marketplaceOnly && text && req.nextUrl.searchParams.get("facets") === "1"
+    ? await import("@/lib/marketplace-facets") : null;
+  const overview = !facets && marketplaceOnly && req.nextUrl.searchParams.get("sections") === "1" && !department && !subcategory;
   const read = (clause: string | null, range: {from:number;to:number} | null, section?: string, exact = true) => {
-  let query = db.from(marketplaceOnly ? "marketplace_catalog_offers" : "privacy_visible_listings").select(LISTING_COLS_PUBLIC + (marketplaceOnly ? ",catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible" : ""),{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
+  let query = db.from(marketplaceOnly ? "marketplace_catalog_offers" : "privacy_visible_listings").select(facets?.marketplaceFacetColumns ?? LISTING_COLS_PUBLIC + (marketplaceOnly ? ",catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible" : ""),{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
   const selectedDepartment = section ? DEPARTMENTS.find(row => row.id === section) : selected;
   const other = (section ?? departmentIds?.[0]) === "__other";
   if(currency)query=currency==="EUR"?query.or("metadata->>price_currency.eq.EUR,metadata->>price_currency.is.null"):query.eq("metadata->>price_currency",currency);
@@ -164,10 +168,21 @@ export async function GET(req: NextRequest) {
     query = query.or(`city.ilike.${pattern},place_city_name.ilike.${pattern},place_region_name.ilike.${pattern}${aliases ? `,${aliases}` : ""}${legacyAliases ? `,${legacyAliases}` : ""}`);
   }
   for(const [param,column] of [['country','place_country_code'],['region','place_region_id'],['city','place_city_id']] as const){const value=req.nextUrl.searchParams.get(param);if(value){const expression=legacyPlaceQuery(param,value);query=expression?query.or(expression):query.eq(column,value.slice(0,100));}}
-  query=sort==='price-asc'||sort==='price-desc'?query.order(marketplaceOnly && req.nextUrl.searchParams.get("offer")==="kauf" ? "sale_sort_price" : "price",{ascending:sort==='price-asc',nullsFirst:false}).order("id"):(marketplaceOnly ? query.order("provider_rank") : query).order("created_at",{ascending:false}).order("id");
+  query=facets ? query.order('id') : sort==='price-asc'||sort==='price-desc'?query.order(marketplaceOnly && req.nextUrl.searchParams.get("offer")==="kauf" ? "sale_sort_price" : "price",{ascending:sort==='price-asc',nullsFirst:false}).order("id"):(marketplaceOnly ? query.order("provider_rank") : query).order("created_at",{ascending:false}).order("id");
   if (clause) query = query.or(clause);
   return (range ? query.range(range.from, range.to) : query).returns<Record<string, unknown>[]>();
   };
+  if (facets) {
+    const result = await read(null, {from, to});
+    if (result.error || !result.data || result.count == null) {
+      return privateNoStoreJson({error:(await getTranslations("OfferModeration"))("saveError")}, 503);
+    }
+    const locale = await getLocale();
+    return privateNoStoreJson({
+      facets: true, page, limit, count: result.count,
+      data: result.data.map(row => facets.publicListingFacet(row, locale)),
+    });
+  }
   if (overview) {
     try {
       // Most filtered catalogues fit in one page. Avoid per-category queries for these.

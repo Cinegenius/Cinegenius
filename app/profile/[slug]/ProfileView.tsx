@@ -775,27 +775,8 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
           <>
             <Divider />
             <SectionLabel>{uiText("Ui.text_1853eb2e9e5ed2")}</SectionLabel>
-            <div id="portfolio" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 scroll-mt-24">
-              {stripImages.map((img, i) => (
-                <div
-                  key={i}
-                  className="relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer group bg-bg-elevated"
-                  onClick={() => setLightbox(img.url)}
-                >
-                  <ResilientPublicImage
-                    src={img.url}
-                    alt={img.caption ?? uiText("Ui.text_31b5322f7aaa57", { value1: String(i + 1) })}
-                    className="absolute inset-0"
-                    imageClassName="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                  {img.caption && (
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <p className="text-white text-[10px] truncate">{img.caption}</p>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
+            <PhotoGrid images={stripImages} profileId={profile.user_id} isOwner={isOwner}
+              imageLikes={imageLikes} myImageLikes={myImageLikes} showCaptions />
           </>
         )}
 
@@ -957,13 +938,6 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
 
         <div className="h-16" />
       </div>
-
-      {/* ── FOTO-GRID ─────────────────────────────────────────────────── */}
-      {stripImages.length > 0 && (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <PhotoGrid images={stripImages} profileId={profile.user_id} isOwner={isOwner} imageLikes={imageLikes} myImageLikes={myImageLikes} />
-        </div>
-      )}
     </div>
   );
 }
@@ -1909,12 +1883,14 @@ function PhotoGrid({
   isOwner,
   imageLikes,
   myImageLikes,
+  showCaptions = false,
 }: {
   images: ProfileImage[];
   profileId: string;
   isOwner: boolean;
   imageLikes: Record<string, number>;
   myImageLikes: string[];
+  showCaptions?: boolean;
 }) {
   const uiText = useTranslations();
 
@@ -1944,6 +1920,11 @@ function PhotoGrid({
             <div key={img.url} className="relative aspect-[4/3] overflow-hidden rounded-xl group border border-border/50 bg-bg-elevated">
               <Link href={photoHref(profileId, img.url)} onClick={markPhotoNavigation} aria-label={uiText("Ui.text_be712cd0e6320b", { value1: String(img.caption ?? "") })} className="absolute inset-0 z-0">
               <ResilientPublicImage src={img.url} alt={img.caption ?? uiText("Ui.text_1a187a67b9a015")} className="absolute inset-0" imageClassName="h-full w-full object-cover transition-all duration-500 group-hover:brightness-110 group-hover:scale-[1.03]" />
+              {showCaptions && img.caption && (
+                <span className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/80 to-transparent p-2 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                  {img.caption}
+                </span>
+              )}
               {isTop && (
                 <div className="absolute top-2 left-2 px-2 py-0.5 bg-gold/90 rounded-full text-bg-primary text-[10px] font-bold">{uiText("Ui.text_a070b7bbe61286")}</div>
               )}

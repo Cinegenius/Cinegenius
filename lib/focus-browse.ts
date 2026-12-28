@@ -76,3 +76,15 @@ export function filterFocus(items:FocusCard[], query:string, filters:Facets, tra
     return parts.every(word=>words.includes(word));
   });
 }
+
+/** Ignore the current field for alternatives, retaining any active choices for removal. */
+export function focusChoices(matching: FocusCard[], filters: Facets) {
+  return focusFacets.flatMap(key => {
+    const active = key === "kind" ? selectedFocusKinds(filters) : filters[key] ? [filters[key]] : [];
+    const others = key === "kind" ? {...filters, kind:"", kinds:[]} : {...filters, [key]:""};
+    const candidates = filterFocus(matching, "", others);
+    const list = [...new Set([...focusOptions(candidates, key), ...active])];
+    return active.length || list.length > 1 || (list.length && candidates.some(row => !facetValues(row,key).length))
+      ? [{key,list}] : [];
+  });
+}

@@ -27,6 +27,7 @@ export async function organizationDirectory(filters: OrganizationDirectoryFilter
     let query = db.from("organizations").select(projection, count ? { count: "exact", head } : undefined).eq("moderation_status", "approved");
     if (!global && country === UNASSIGNED_COUNTRY) query = query.or('place_country_code.is.null,place_country_code.eq.""');
     else if (!global && country) query = query.eq("place_country_code", country);
+    if (filters.q.trim()) query = query.ilike("name", `%${filters.q.trim().replace(/[\\%_]/g, " ")}%`);
     return query;
   };
   const city = organizationCityFilter(filters.city);
@@ -46,7 +47,11 @@ export async function organizationDirectory(filters: OrganizationDirectoryFilter
         const matches = !selected.length || selected.some(topic => rowTopics.includes(topic));
         if (matches) countries.set(rowCountry, (countries.get(rowCountry) ?? 0) + 1);
         if (country && country !== rowCountry) continue;
-        for (const topic of rowTopics) topics.set(topic, (topics.get(topic) ?? 0) + 1);
+        // Changing country clears the city, changing a topic keeps it.
+        const inCity = !city || ("id" in city
+          ? row.place_status === "verified" && row.place_city_id === city.id
+          : row.city === city.text && rowCountry === city.country);
+        if (inCity) for (const topic of rowTopics) topics.set(topic, (topics.get(topic) ?? 0) + 1);
         if (!matches) continue;
         const verified = row.place_status === "verified" && row.place_city_id && row.place_city_name;
         const name = verified ? cityName(row.place_city_id!, row.place_city_name!, locale) : row.city?.trim();
@@ -67,7 +72,6 @@ export async function organizationDirectory(filters: OrganizationDirectoryFilter
       query = query.eq("city", city.text);
       query = city.country === UNASSIGNED_COUNTRY ? query.or('place_country_code.is.null,place_country_code.eq.""') : query.eq("place_country_code", city.country);
     }
-    if (filters.q.trim()) query = query.ilike("name", `%${filters.q.trim().replace(/[\\%_]/g, " ")}%`);
     if (clause) query = query.or(clause);
     query = filters.sort === "name" ? query.order("name", { ascending: true }).order("id") : query.order("created_at", { ascending: false }).order("id");
     if (range) query = query.range(range.from, range.to);

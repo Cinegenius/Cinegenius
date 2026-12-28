@@ -2,7 +2,7 @@
 
 import { ArrowUpDown,ChevronDown,Briefcase,Building2,Clapperboard,Home,MapPin,Search,SlidersHorizontal,Tag,UsersRound,X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Fragment,cloneElement,isValidElement,useEffect,useId,useRef,useState,type ReactNode } from "react";
+import { Children,Fragment,cloneElement,isValidElement,useEffect,useId,useRef,useState,type ReactNode } from "react";
 import BrowseSelect from "@/components/BrowseSelect";
 import DirectoryChoices from "@/components/DirectoryChoices";
 import { directoryFilterChips } from "@/lib/browse-filter-controls";
@@ -85,6 +85,8 @@ export default function MobileBrowseControls({
   const categoryOptions = categories.filter(option => option.value);
   const showCategory = webDirectory && (categoryOptions.length > 0 || selectedCategories.length > 0);
   const primaryRow = webDirectory && (!!primaryFilters || nativeFilterArea === "jobs");
+  const hasDetails = !webDirectory || !!primaryFilters || Children.toArray(children).length > 0
+    || (nativeFilterArea !== "jobs" && (!!placeFilters || sortOptions.length > 1 || !!preference));
   const categoryNames = selectedCategories.map(value => {
     const option = categoryOptions.find(item => item.value === value);
     return option?.shortLabel || option?.label || value;
@@ -225,19 +227,19 @@ export default function MobileBrowseControls({
         {!filmjournal && searchField}
         {!nativeAppearance && (
           <div className="mobile-browse-controls__row">
-            <button ref={filterTrigger} type="button" className="mobile-browse-action"
+            {hasDetails && <button ref={filterTrigger} type="button" className="mobile-browse-action"
               onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}
               onClick={() => { setChoicesOpen(false); setOpen(value => !value); }} aria-expanded={open}>
               {open ? <X size={17} aria-hidden="true" /> : <SlidersHorizontal size={17} aria-hidden="true" />}
               <span>{uiText(primaryRow ? "creators.moreFilters" : "locations.filterBtn")}</span>
               {filterCount > 0 && <span className="mobile-browse-count">{filterCount}</span>}
-            </button>
+            </button>}
             {primaryRow && sortControls}
           </div>
         )}
         {!primaryRow && choiceList}
 
-        {!nativeAppearance && open && (
+        {!nativeAppearance && hasDetails && open && (
           <div className="directory-inline-filters" onKeyDown={event => {
             if (event.key !== "Escape" || event.defaultPrevented) return;
             setOpen(false);

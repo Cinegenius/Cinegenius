@@ -7,7 +7,7 @@ import MobileBrowseControls, { MobileFilterField, MobileFilterSelect } from "@/c
 import { countryName, UNASSIGNED_COUNTRY } from "@/lib/places/core";
 import { BrowsePreferenceControl } from "@/components/BrowseGeography";
 import NewsCountrySelect from '@/components/organizations/NewsCountrySelect';
-import { rememberNewsCountry, newsCountryCodes, type NewsRegion } from '@/lib/news-region';
+import { rememberNewsCountry, newsCountryCodes, newsFacetMatchesCountry, type NewsRegion } from '@/lib/news-region';
 import { rememberNewsTopic } from '@/lib/news-topic';
 import { JOURNAL_TOPICS, ORGANIZATION_ENTRY_TYPES, ORGANIZATION_TOPICS } from "@/lib/organization-taxonomy";
 import { NativeBrowseQuickFilter } from "@/components/app/NativeBrowseToolbar";
@@ -74,8 +74,15 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     ...(!["auto", "all", UNASSIGNED_COUNTRY].includes(draft.country) && !availableCountries.includes(draft.country) ? [{ value: draft.country, label: countryLabel(draft.country), disabled: true }] : []),
     ...availableCountries.map(value => ({ value, label: countryLabel(value) })),
   ];
-  const topicOptions: { value: string; label: string; disabled?: boolean }[] = [{ value: "", label: t("all") }, ...ORGANIZATION_TOPICS.filter(topic => topic === draft.topic || facets.some(row => row.topic === topic)).map(topic => ({ value: topic, label: t(`topic.${topic}`), disabled: !facets.some(row => row.topic === topic) }))];
-  const typeOptions = ORGANIZATION_ENTRY_TYPES.filter(type => type === draft.type || facets.some(row => row.type === type)).map(type => ({ value: type, label: t(`entryType.${type}`), disabled: !facets.some(row => row.type === type) }));
+  const country = draft.country === "auto" ? region.country : draft.country === "all" ? "" : draft.country;
+  const local = facets.filter(row => newsFacetMatchesCountry(row, country));
+  const topics = new Set(local.filter(row => !draft.type || row.type === draft.type).map(row => row.topic));
+  const types = new Set(local.filter(row => !selectedTopics.length || selectedTopics.includes(row.topic)).map(row => row.type));
+  const topicOptions: { value: string; label: string; disabled?: boolean }[] = [{ value: "", label: t("all") },
+    ...ORGANIZATION_TOPICS.filter(topic => selectedTopics.includes(topic) || topics.has(topic))
+      .map(topic => ({ value: topic, label: t(`topic.${topic}`), disabled: !topics.has(topic) }))];
+  const typeOptions = ORGANIZATION_ENTRY_TYPES.filter(type => type === draft.type || types.has(type))
+    .map(type => ({ value: type, label: t(`entryType.${type}`), disabled: !types.has(type) }));
   const applyType = (type: string) => { const next = { ...draft, type }; setDraft(next); apply(next); };
   const applyTopic = (topic: string) => { const next = {...draft, topic}; setDraft(next); setTopicChanged(true); apply(next, true); };
   const quickFilters = [
@@ -121,6 +128,6 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     resultCount={pending ? null : count} resultSummary={pending ? ui("MarketplaceNavigation.loading") : ui("BrowseFilters.results", { count })}
     filterCount={chips.length} chips={chips} onReset={reset} resetLabel={ui("projects.resetFilters")} showResultsLabel={t("search")} onSearch={() => apply()} preference={preference}>
     <MobileFilterField label={ui("Places.country")}><NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} onChange={country => change({ country })} codes={codes} disabled={pending}/></MobileFilterField>
-    {selectedTopics.length < 2 && <MobileFilterField label={t("topicLabel")}><MobileFilterSelect value={draft.topic ?? ""} onChange={topic => change({ topic })} placeholder={t("all")} options={ORGANIZATION_TOPICS.filter(topic => topic === draft.topic || facets.some(row => row.topic === topic)).map(topic => ({ value: topic, label: t(`topic.${topic}`), disabled: !facets.some(row => row.topic === topic) }))} /></MobileFilterField>}
+    {selectedTopics.length < 2 && topicOptions.length > 1 && <MobileFilterField label={t("topicLabel")}><MobileFilterSelect value={draft.topic ?? ""} onChange={topic => change({ topic })} placeholder={t("all")} options={topicOptions.slice(1)} /></MobileFilterField>}
   </MobileBrowseControls>{saveError && <p role="alert" className="site-container py-2 text-sm text-text-secondary">{ui('NewsRegion.saveError')}</p>}</div>;
 }

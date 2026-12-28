@@ -3,6 +3,7 @@ import {PenLine} from 'lucide-react';
 import {publicPageMetadata} from '@/lib/public-page-metadata';
 import PageHeader from "@/components/PageHeader";
 import DirectoryPage from "@/components/DirectoryPage";
+import { newsFacetMatchesCountry } from '@/lib/news-region';
 import { newsRegion } from '@/lib/news-region-server';
 import { homeNewsTopic } from '@/lib/news-topic-server';
 import { approvedEntries,newsFacetRows } from "@/lib/organization-data";
@@ -53,7 +54,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   };
 
 
-  const availableTopics = new Set(facets.map(row => row.topic));
+  const availableTopics = new Set(facets.filter(row => newsFacetMatchesCountry(row, region.country)
+    && (!filters.type || filters.type === row.type)).map(row => row.topic));
   const sections = JOURNAL_TOPICS.filter(value => availableTopics.has(value) || selectedTopics.includes(value))
     .map(value => ({ value, label: t(`topic.${value}`), href: href({ topic: value, page: 1 }), active: selectedTopics.includes(value) }));
 

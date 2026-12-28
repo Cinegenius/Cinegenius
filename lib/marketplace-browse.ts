@@ -1,5 +1,7 @@
 import { catalogItemHref } from "./company-catalog";
-import { marketplaceCategory, marketplaceBrowseSection, marketplaceDepartmentIds } from "./marketplaceCategories";
+import { matchesBrowsePlace, type BrowseRadius } from "./browse-radius";
+import { placeSearchMatches } from "./places/core";
+import { DEPARTMENTS, groupValues, marketplaceCategory, marketplaceBrowseSection, marketplaceDepartmentIds } from "./marketplaceCategories";
 
 export const MARKETPLACE_PAGE_SIZE = 24;
 export type MarketplaceSort = "featured" | "price-asc" | "price-desc";
@@ -62,4 +64,79 @@ export function marketplaceCardData(row: Record<string, unknown>) {
 /** Vehicle type takes precedence over inconsistent old category labels. */
 export function marketplaceSectionKey(row: {type?: string; category: string}): string {
   return marketplaceBrowseSection(row.category, row.type);
+}
+
+
+export type MarketplaceFacet = {
+  category: string; type: string; rentalType: string; provider_kind?: string; price_currency?: string;
+};
+type FacetFilters = {
+  departments: string[]; subcategory: string; offer: MarketplaceOfferFilter; provider: string; currency: string;
+  place: { country: string; region: string; city: string }; cityText: string; radius: BrowseRadius | null;
+};
+
+/** The caller supplies the full search pool, including results beyond the
+ * current page. Each control is evaluated against all other controls. */
+export function marketplaceFacetChoices<T extends MarketplaceFacet>(rows: T[], filters: FacetFilters) {
+  const { departments, subcategory, offer, provider, currency, place, cityText, radius } = filters;
+  const group = subcategory && DEPARTMENTS.flatMap(dept => dept.groups).find(item => item.id === subcategory);
+  const groupCategories = group ? new Set(groupValues(group)) : null;
+  const categories: T[] = [], places: T[] = [];
+  const providers = new Set<string>(), currencies = new Set<string>(), offers = new Set<string>();
+  if (provider !== "all") providers.add(provider);
+  if (currency) currencies.add(currency);
+  if (offer !== "alle") offers.add(offer);
+  for (const row of rows) {
+    const kind = row.provider_kind ?? "private", code = row.price_currency ?? "EUR";
+    const section = marketplaceBrowseSection(row.category);
+    const categoryMatch = groupCategories ? groupCategories.has(row.category) : !departments.length
+      || (row.type === "vehicle" && departments.includes("fahrzeuge"))
+      || ((section !== "__other" || row.type === "prop") && departments.includes(section));
+    const offerMatch = offer === "alle" || row.rentalType === offer || (row.rentalType === "beides" && offer !== "dienstleistung");
+    const providerMatch = provider === "all" || provider === kind;
+    const currencyMatch = !currency || code === currency;
+    if (categoryMatch && offerMatch && providerMatch && currencyMatch) places.push(row);
+    if (!matchesBrowsePlace(row, place, radius) || (cityText && !radius && !placeSearchMatches(row, cityText))) continue;
+    if (offerMatch && providerMatch && currencyMatch) categories.push(row);
+    if (!categoryMatch) continue;
+    if (offerMatch && currencyMatch) providers.add(kind);
+    if (offerMatch && providerMatch) currencies.add(code);
+    if (providerMatch && currencyMatch) {
+      if (row.rentalType === "beides") { offers.add("miete"); offers.add("kauf"); }
+      else offers.add(row.rentalType);
+    }
+  }
+  return { categories, places, providers, currencies, offers };
+}
+
+/** Commit a search's dimensions only after every page succeeds. A stale or
+ * partial response must never remove valid options from the directory. */
+export async function readMarketplaceSearchFacets(
+  query: string, signal: AbortSignal, request: typeof fetch,
+): Promise<MarketplaceFacet[]> {
+  const unique = new Map<string, MarketplaceFacet>();
+  const limit = 100;
+  let total: number | undefined;
+  for (let page = 1; ; page++) {
+    signal.throwIfAborted();
+    const params = new URLSearchParams({ marketplace: "1", facets: "1", q: query, limit: String(limit), page: String(page) });
+    const response = await request(`/api/listings?${params}`, { signal });
+    if (!response.ok) throw new Error("marketplace_facets_unavailable");
+    const result = await response.json();
+    signal.throwIfAborted();
+    if (result.facets !== true || result.page !== page || result.limit !== limit || !Number.isSafeInteger(result.count)
+      || result.count < 0 || (total !== undefined && result.count !== total) || !Array.isArray(result.data)
+      || result.data.length !== Math.min(limit, result.count - (page - 1) * limit)) {
+      throw new Error("incomplete_marketplace_facets");
+    }
+    total = result.count;
+    for (const row of result.data) {
+      if (!row || typeof row.category !== "string" || !["prop","vehicle"].includes(row.type)
+        || typeof row.rentalType !== "string" || typeof row.price_currency !== "string" || !["company","private"].includes(row.provider_kind)) {
+        throw new Error("invalid_marketplace_facet");
+      }
+      unique.set(JSON.stringify(row), row);
+    }
+    if (page * limit >= result.count) return [...unique.values()];
+  }
 }

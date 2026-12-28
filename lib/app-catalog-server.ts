@@ -70,14 +70,78 @@ async function combinedApps(filters:AppFilters, categories:string[]) {
  return {rows,total};
 }
 
+export type AppFacets = {
+ category: string[]; platform: string[]; pricing: string[];
+ language: string[]; country: string[]; worldwide: boolean;
+};
+
+/** Only the public RPC can decide which apps are discoverable. Keep its text
+ * search intact and evaluate the remaining constraints before slicing previews.
+ * Never infer absence from a partial or changing result set. */
+async function appDirectoryFacets(filters: AppFilters, first: {rows: CatalogApp[]; total: number}): Promise<AppFacets> {
+ const picked = filters.category ? filters.category.split(',') : [];
+ const scope = appFilters({q: filters.q, sort: filters.sort});
+ const base = filters.page || picked.length || filters.platform || filters.pricing || filters.country || filters.language
+  ? await browseApps(scope) : first;
+ const {total} = base;
+ // app_catalog_browse clamps the page index to 1000.
+ if (!Number.isSafeInteger(total) || total < 0 || total > 1001 * APP_PAGE_SIZE) throw new Error('apps_unavailable');
+ const seen = new Set<string>();
+ const missing = new Set(first.rows.map(row => row.id));
+ let matches = 0;
+ const category = new Set<string>(), platform = new Set<string>(), pricing = new Set<string>();
+ const language = new Set<string>(), country = new Set<string>();
+ let worldwide = false;
+ function collect(result: typeof base) {
+  if (result.total !== total || result.rows.length !== Math.min(APP_PAGE_SIZE, total - seen.size)) throw new Error('apps_unavailable');
+  for (const {id,content} of result.rows) {
+   if (seen.has(id)) throw new Error('apps_unavailable');
+   seen.add(id);
+   const platforms = APP_PLATFORMS.filter(key => content.links?.[key]);
+   const countries = content.countries ?? [], languages = content.languages ?? [];
+   const match = {
+    category: !picked.length || picked.includes(content.category),
+    platform: !filters.platform || platforms.some(key => key === filters.platform),
+    pricing: !filters.pricing || filters.pricing === content.pricing,
+    country: !filters.country || content.worldwide || countries.includes(filters.country),
+    language: !filters.language || languages.includes(filters.language),
+   };
+   const misses = Object.values(match).filter(value => !value).length;
+   if (misses > 1) continue;
+   if (!misses) {
+    matches++;
+    missing.delete(id);
+   }
+   if (!misses || !match.category) category.add(content.category);
+   if (!misses || !match.pricing) pricing.add(content.pricing);
+   if (!misses || !match.platform) for (const value of platforms) platform.add(value);
+   if (!misses || !match.language) for (const value of languages) language.add(value);
+   if (!misses || !match.country) {
+    if (content.worldwide) worldwide = true;
+    else for (const value of countries) country.add(value);
+   }
+  }
+ }
+ collect(base);
+ const pages = Math.ceil(total / APP_PAGE_SIZE);
+ for (let start = 1; start < pages; start += 4) {
+  const next = Array.from({length: Math.min(4, pages - start)}, (_, index) => browseApps({...scope, page: start + index}));
+  for (const result of await Promise.all(next)) collect(result);
+ }
+ if (matches !== first.total || missing.size) throw new Error('apps_unavailable');
+ return {category: [...category], platform: [...platform], pricing: [...pricing], country: [...country], language: [...language], worldwide};
+}
+
 /** Filter first, then take a bounded preview of every non-empty category. */
-export async function browseAppDirectory(filters: AppFilters) {
+export async function browseAppDirectory(filters: AppFilters, includeFacets = false) {
  const first = filters.category.includes(',') ? await combinedApps(filters,filters.category.split(',')) : await browseApps(filters);
- if(filters.category || filters.q || filters.page>0)return {...first,sections:null};
+ // Facet refresh failure must not discard successfully read public results.
+ const facets = includeFacets ? await appDirectoryFacets(filters, first).catch(() => null) : null;
+ if(filters.category || filters.q || filters.page>0)return {...first,sections:null,facets};
  const sections = first.total<=24
   ? directorySections(first.rows, row=>row.content.category, APP_CATEGORIES)
   : await readDirectorySections(APP_CATEGORIES, async(category,limit)=>(await browseApps({...filters,category,page:0,limit})).rows);
- return {...first,rows:sections.flatMap(section=>section.rows),sections};
+ return {...first,rows:sections.flatMap(section=>section.rows),sections,facets};
 }
 export function appManagePayload(raw:unknown):{action:string;payload:Record<string,unknown>;field?:string}|null {
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||JSON.stringify(raw).length>40000)return null;

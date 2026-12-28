@@ -5,7 +5,6 @@ import { countryCode } from "@/lib/places/core";
 import { projectRecordWithDetails } from "@/lib/project-record";
 import { publicProjectMedia } from "@/lib/project-media-rights";
 import { projectBrowseSelection, sortProjects, type BrowseProject } from "@/lib/projects-browse";
-import { PROJECT_CATEGORIES, projectCategoryForType } from "@/lib/project-category-filter";
 import { projectPageQueryKey, type ProjectPage, type ProjectPageQuery } from "@/lib/project-browse-page";
 import { readProjectCursor, signProjectCursor } from "@/lib/project-browse-cursor";
 
@@ -50,12 +49,7 @@ export async function readProjectPage(input: ProjectPageQuery, scope: string, tr
   const secret = process.env.PROJECT_BROWSE_CURSOR_SECRET!;
   for (let attempt = 0; attempt < 2; attempt++) {
     const projection = cached ?? await metadataProjection();
-    const categories = input.categories ?? (input.category ? [input.category] : []);
-    const categoryRows = categories.length ? projection.projects.filter(project => {
-      const id = projectCategoryForType(project.type);
-      return id && categories.includes(id);
-    }) : projection.projects;
-    const selected = projectBrowseSelection(categoryRows, input, input.locale, translate);
+    const selected = projectBrowseSelection(projection.projects, input, input.locale, translate);
     const query = { ...input, director: selected.director };
     const key = projectPageQueryKey(query);
     const continuation = cursor ? readProjectCursor(secret, cursor, key, scope) : null;
@@ -85,7 +79,7 @@ export async function readProjectPage(input: ProjectPageQuery, scope: string, tr
     });
     return { revision: data.revision, query, queryKey: key, items, total: groups.length,
       facets: { phases: selected.phases, countries: selected.countries, types: selected.types, years: selected.years, directors: selected.directors,
-        categories: PROJECT_CATEGORIES.filter(c => projection.projects.some(p => projectCategoryForType(p.type) === c.id)).map(c => c.id) },
+        categories: selected.categories },
       nextCursor: offset + items.length < groups.length ? signProjectCursor(secret, data.revision, key, scope, offset + items.length) : null,
       ticket: signProjectCursor(secret, data.revision, key, scope, 0) };
   }

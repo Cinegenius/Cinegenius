@@ -107,7 +107,7 @@ function locationMatches(row: FilterableLocation, query: string): boolean {
   return textKey(row.city).includes(textKey(query)) || Boolean(placeKey(query) && placeSearchMatches(row, query));
 }
 
-export function filterLandingLocations<T extends FilterableLocation>(rows: T[], filters: LocationLandingFilters, categoryLabel: (value: string) => string, radius: BrowseRadius | null = null, options: { requireFacts?: boolean } = {}): T[] {
+export function filterLandingLocations<T extends FilterableLocation>(rows: T[], filters: LocationLandingFilters, categoryLabel: (value: string) => string, radius: BrowseRadius | null = null, options: { requireFacts?: boolean; ignoreCurrency?: boolean } = {}): T[] {
   const f = readLocationLandingFilters(filters), query = textKey(f.q);
   const selected = selectedLocationTypes(f);
   const categoryKeys = new Set(selected.map(textKey));
@@ -115,7 +115,7 @@ export function filterLandingLocations<T extends FilterableLocation>(rows: T[], 
   const result = rows.filter(row => {
     if (f.section && locationSectionKey(row.type) !== f.section) return false;
     if (!matchesLocationDetails(row.metadata, f)) return false;
-    if (currency && listingCurrency(row.metadata) !== currency) return false;
+    if (!options.ignoreCurrency && currency && listingCurrency(row.metadata) !== currency) return false;
     if (!matchesBrowsePlace(row, f, radius)) return false;
     const indoorOutdoor = row.metadata?.indoor_outdoor;
     if (options.requireFacts && f.lage && !["innen","außen","beides"].includes(String(indoorOutdoor))) return false;
@@ -169,4 +169,42 @@ export function locationLandingCategoryOptions(rows: { type: string }[], labelFn
   }
   const collator = new Intl.Collator(locale, { sensitivity: "base", numeric: true });
   return [...values.values()].sort((a, b) => collator.compare(a.label, b.label) || a.value.localeCompare(b.value, locale));
+}
+
+/** Use the entire directory before pagination or map clipping. Changing a place
+ * resets the selected origin, and changing the type resets its parent section. */
+export function locationLandingFacets<T extends FilterableLocation>(
+  rows: T[], filters: LocationLandingFilters, label: (value: string) => string,
+  radius: BrowseRadius | null = null, requireFacts = false, nearbyRows = rows,
+) {
+  // Avoid repeated sorting. Price sorting implicitly limits the currency.
+  const currency = filters.currency || (filters.min || filters.max || filters.sort.startsWith("price-") ? "EUR" : "");
+  const base = { ...filters, currency, sort: "featured" };
+  const matching = filterLandingLocations(nearbyRows, base, label, radius, { requireFacts });
+  const types = filters.type || filters.section
+    ? filterLandingLocations(nearbyRows, { ...base, type: "", section: "", moreTypes: undefined }, label, radius, { requireFacts })
+    : matching;
+  const places = radius || filters.country || filters.region || filters.city || filters.cityText || nearbyRows !== rows
+    ? filterLandingLocations(rows, { ...base, country: "", region: "", city: "", cityText: "" }, label, null, { requireFacts })
+    : matching;
+  const priced = currency
+    ? filterLandingLocations(nearbyRows, base, label, radius, { requireFacts, ignoreCurrency: true })
+    : matching;
+  const currencies = new Set(priced.map(row => listingCurrency(row.metadata)));
+  if (currency) currencies.add(currency);
+  const settings = filters.lage
+    ? filterLandingLocations(nearbyRows, { ...base, lage: "" }, label, radius, { requireFacts })
+    : matching;
+  const indoor = new Set(settings.map(row => row.metadata?.indoor_outdoor));
+  const environments = new Set<string>();
+  if (indoor.has("innen") || indoor.has("beides")) environments.add("Innen");
+  if (indoor.has("außen") || indoor.has("beides")) environments.add("Außen");
+  if (indoor.has("beides")) environments.add("Innen & Außen");
+  if (filters.lage) environments.add(filters.lage);
+  const flags = {
+    power: !!filters.power || matching.some(row => row.metadata?.power_available === true),
+    instant: !!filters.instant || matching.some(row => row.instantBook),
+    verified: !!filters.verified || matching.some(row => row.verified),
+  };
+  return { types, places, currencies, environments, flags };
 }
