@@ -1,5 +1,7 @@
 {
   "ExternalJobs": {
+    "desk": "CineGenius 채용 편집팀",
+    "attribution": "편집팀 안내입니다. 고용주의 원본 채용 공고가 우선합니다.",
     "agent": "AGENT JOBS",
     "protocol": "HTTPS",
     "zone": "UTC",

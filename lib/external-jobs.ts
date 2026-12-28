@@ -1,3 +1,4 @@
+import { FILM_DEPARTMENTS } from "@/lib/filmRoles";
 import { COUNTRY_CODES } from "@/lib/places/countries";
 
 export const permissions = ["required", "link", "granted"] as const;
@@ -11,6 +12,7 @@ export type JobNotice = {
 export type Proposal = JobNotice & {
   permission: typeof permissions[number]; evidence: string | null; source_key: string | null;
   last_checked_at: string; agent_source: string; created_by_agent: boolean;
+  trade?: string | null; language?: string | null; review_note?: string | null;
   created_by: string; status: JobStatus; revision: number;
   job_proposal_log: {status: JobStatus; actor: string; happened_at: string; revision: number; reason: string}[];
 };
@@ -58,7 +60,10 @@ function canonicalSource(url: URL) {
 }
 
 export function parseProposal(value: unknown, now = new Date()) {
-  if (!hasOnly(value, ["title","employer","city","country","source_url","source_key","apply_url","deadline","pay","permission","evidence","last_checked_at"])) return null;
+  if (!hasOnly(value, ["title","employer","city","country","source_url","source_key","apply_url","deadline","pay","permission","evidence","last_checked_at","trade","language","review_note"])) return null;
+  const context = ["trade","language","review_note"].some(key=>key in value);
+  const trade = field(value.trade,100), language = field(value.language,16), review_note = field(value.review_note,400);
+  if (context && (!FILM_DEPARTMENTS.some(d=>d.id===trade) || !review_note || !/^[a-z]{2,3}(-[A-Z][a-z]{3})?(-[A-Z]{2})?$/.test(language))) return null;
   const title = field(value.title, 160), employer = field(value.employer, 160), city = field(value.city, 120);
   const country = field(value.country, 2).toUpperCase();
   const source = externalJobUrl(value.source_url), apply = externalJobUrl(value.apply_url);
@@ -75,7 +80,7 @@ export function parseProposal(value: unknown, now = new Date()) {
     || !/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d{1,3})?)?Z$/.test(checked)
     || !Number.isFinite(Date.parse(checked)) || Date.parse(checked) > now.getTime()
     || new Date(checked).toISOString().slice(0,16) !== checked.slice(0,16)) return null;
-  return {title, employer, city, country, source_url:source.href, source_identity:canonicalSource(source),
+  return {...(context ? {trade,language,review_note} : {}),title, employer, city, country, source_url:source.href, source_identity:canonicalSource(source),
     source_key:sourceKey || null, apply_url:apply.href, deadline, pay, permission,
     evidence:evidence || null, last_checked_at:new Date(checked).toISOString()};
 }

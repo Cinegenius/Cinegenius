@@ -1,6 +1,11 @@
 # Externe Jobvorschläge im Web
 
-Stand 28. Dezember 2026. Der [Adminbereich](https://www.cinegenius.co/admin/job-proposals) und die Datenbank sind live. Die öffentliche Ausgabe und der Zugang für ein eigenes Agentenkonto bleiben aus. Bei der Veröffentlichung wurden keine echten Vorschläge eingereicht.
+## Job-Redaktion · 28. Dezember 2026
+
+Für die öffentliche Rubrik unter /jobs/external gilt EXTERNAL_JOB_NOTICES_ENABLED=1. Die zweite Person im Adminbereich entscheidet über die Anzeige jedes einzelnen Hinweises. Der technische Zugang für die automatische Einreichung bleibt deaktiviert. Die Migration 20261228111500_job_desk_context.sql ergänzt drei optionale interne Felder. Für Agenteneinreichungen sind trade als bestehende Gewerk-ID, language als Sprachcode und review_note als kurze Prüfnotiz erforderlich. Dazu kommen ein Beleg für link oder granted und eine höchstens 24 Stunden alte Prüfung. Die öffentliche Spaltenliste bleibt unverändert. Der [Entwurf](job-desk-draft.md) dokumentiert noch offene Voraussetzungen des Dienstes und geplante Filter.
+
+## Historischer Erstbetrieb am 28. Dezember 2026
+ Der [Adminbereich](https://www.cinegenius.co/admin/job-proposals) und die Datenbank sind live. Die öffentliche Ausgabe und der Zugang für ein eigenes Agentenkonto bleiben aus. Bei der Veröffentlichung wurden keine echten Vorschläge eingereicht.
 
 Webstand `5746a89d` mit Deployment `dpl_2Azffj6qRCwzJGt7mHkijbduizP8`. Nach einem Abbruch am Arbeitsspeicherlimit bestand der vollständige Neubau ohne Cache. Beide .co-Einstiege, 39 geänderte Dateien, die Gastweiterleitung mit Rückweg, die gesperrten Schnittstellen sowie die Jobsuche bei 390 und 1440 Pixeln wurden geprüft. Die Datenbankprobe mit Testdaten wurde zurückgerollt. Nach der Migration bestanden sechs REST-Zugriffsprüfungen. Löschschutz und Wiederherstellungsvorgaben wurden geprüft. Keine echte Adminentscheidung als Test. Beleg unter `/srv/cinegenius/handoffs/20261228-job-proposals-live/receipt.safe.json`.
 

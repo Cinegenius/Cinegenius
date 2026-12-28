@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
   const page = Math.max(0, Math.min(100000, Math.floor(Number(req.nextUrl.searchParams.get("page"))) || 0));
   const size = 20;
   let query = db.from("job_proposals").select(
-    "id,title,employer,country,city,source_url,source_key,apply_url,permission,evidence,pay,deadline,last_checked_at,created_by,created_by_agent,agent_source,status,revision,job_proposal_log(status,actor,reason,happened_at,revision)",
+    "id,title,employer,country,city,source_url,source_key,apply_url,permission,evidence,pay,deadline,last_checked_at,created_by,created_by_agent,agent_source,trade,language,review_note,status,revision,job_proposal_log(status,actor,reason,happened_at,revision)",
     {count:"exact"});
   if (req.nextUrl.searchParams.get("pending") === "1") {
     query = query.eq("status","pending").gte("deadline",new Date().toISOString().slice(0,10));

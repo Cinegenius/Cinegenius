@@ -1,5 +1,7 @@
 {
   "ExternalJobs": {
+    "desk": "CineGenius 求人編集部",
+    "attribution": "編集部からのお知らせです。雇用主の元の求人情報をご確認ください。",
     "agent": "AGENT JOBS",
     "protocol": "HTTPS",
     "zone": "UTC",

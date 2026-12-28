@@ -1,5 +1,7 @@
 {
   "ExternalJobs": {
+    "desk": "Редакция вакансий CineGenius",
+    "attribution": "Редакционное сообщение. Приоритет имеет оригинал объявления работодателя.",
     "agent": "AGENT JOBS",
     "protocol": "HTTPS",
     "zone": "UTC",

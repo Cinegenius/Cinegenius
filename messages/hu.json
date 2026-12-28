@@ -1,5 +1,7 @@
 {
   "ExternalJobs": {
+    "desk": "CineGenius állásrovat",
+    "attribution": "Szerkesztőségi ajánló. A munkáltató eredeti hirdetése az irányadó.",
     "agent": "AGENT JOBS",
     "protocol": "HTTPS",
     "zone": "UTC",

@@ -1,3 +1,7 @@
+## CineGenius Job-Redaktion · 28. Dezember 2026
+
+Unter Jobs führt „Externe Stellenangebote“ zu den redaktionellen Hinweisen. Nur freigegebene, gültige Einträge erscheinen dort. Bewerbungen gehen über den externen Link zum Arbeitgeber oder dessen Bewerbungsportal. Interne Angaben zu Gewerk, Sprache und Prüfung bleiben im Adminbereich. Die Agentenautomatik bleibt aus. [Betrieb](job-proposals.md)
+
 ## Vimeo in Fresh Frames · 28. Dezember 2026 · veröffentlicht
 
 Öffentliche Vimeo-Arbeiten aus persönlichen Profilen und veröffentlichten Firmenprofilen mit Logo erscheinen mit Vorschaubild in „Weitere Arbeiten“. Die erste Auswahl bleibt beim Nachladen stehen. Die Vorschau kommt über CineGenius. Erst ein Klick auf Abspielen öffnet den Vimeo-Player. Schließen und Werkwechsel beenden die Wiedergabe. Nicht gelistete Links, gesperrte Quellen und fehlende Vorschaubilder werden ausgelassen. Die native App und die gespeicherten Profildaten bleiben unverändert.

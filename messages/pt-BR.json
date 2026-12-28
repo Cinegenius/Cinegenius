@@ -1,5 +1,7 @@
 {
   "ExternalJobs": {
+    "desk": "Redação de Vagas da CineGenius",
+    "attribution": "Nota editorial. Prevalece o anúncio original do empregador.",
     "agent": "AGENT JOBS",
     "protocol": "HTTPS",
     "zone": "UTC",

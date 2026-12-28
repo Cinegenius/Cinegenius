@@ -62,6 +62,7 @@ export default function JobProposals() {
 
   return <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 [overflow-wrap:anywhere]">
     <Link className="text-gold" href="/admin?tab=listings">← {t("setup.copy99")}</Link>
+    <p className="text-sm font-semibold text-gold">{t("ExternalJobs.desk")}</p>
     <h1 className="font-display text-3xl">{t("ExternalJobs.queue")}</h1>
     <details className="rounded border border-border bg-bg-secondary p-4">
       <summary className="cursor-pointer font-semibold text-gold">{t("ExternalJobs.new")}</summary>
@@ -102,8 +103,9 @@ export default function JobProposals() {
     {queue?.proposals.map(row=>{
       const status = (row.status==="pending"||row.status==="approved") && row.deadline<today ? "expired" : row.status;
       return <article key={row.id+row.revision} className="space-y-3 border-t border-border py-4">
-        <p className="text-sm text-text-muted">{t(statusLabels[status])} · {row.created_by_agent?t("ExternalJobs.agent"):row.created_by} · {row.source_key}</p>
+        <p className="text-sm text-text-muted">{t(statusLabels[status])} · {t("ExternalJobs.desk")} · {row.created_by_agent?t("ExternalJobs.agent"):row.created_by} · {row.source_key}</p>
         <h2 className="text-xl font-bold">{row.title} · {row.employer}</h2>
+        {row.trade && <p className="text-sm [overflow-wrap:anywhere]"><bdi>{row.trade}</bdi> · <bdi>{row.language}</bdi> · <bdi>{row.review_note}</bdi></p>}
         <p>{row.city}, {countries.of(row.country)} · <strong className={row.pay==="unpaid"?"text-gold":""}>{t("ExternalJobs."+row.pay)}</strong></p>
         <p className="text-sm">{t("ExternalJobs.checked")} {new Date(row.last_checked_at).toLocaleString(locale)} · {t("ExternalJobs.deadline")} {new Date(row.deadline).toLocaleDateString(locale,{timeZone:"UTC"})} {t("ExternalJobs.zone")}</p>
         <p>{t("ExternalJobs."+row.permission)} {row.evidence && " · "+row.evidence}</p>
