@@ -21,6 +21,7 @@ import { taxonomyLabel } from "@/lib/departments";
 import { FILM_DEPARTMENTS } from "@/lib/filmRoles";
 import { normalizeGripDepartmentId,normalizeGripRoleId } from "@/lib/gripTaxonomy";
 import { canonicalJobPayType,jobDateLabel,jobFacts,jobPayLabel,jobRateLabel,type BrowseJob as Job } from "@/lib/job-metadata";
+import type { JobNotice } from "@/lib/external-jobs";
 import { jobOccupation } from "@/lib/job-occupation";
 import { placeDisplay,browsePlaceOptions as placeOptions, UNASSIGNED_COUNTRY,placeSearchMatches } from "@/lib/places/core";
 import { normalizedCatalogueSearch,projectTypeLabel } from "@/lib/project-type-labels";
@@ -36,7 +37,7 @@ import { Suspense,useMemo,type ReactNode } from "react";
 const PAGE_SIZE = 24;
 
 
-type JobsContentProps = { serverJobs: Job[]; children?: ReactNode };
+type JobsContentProps = { serverJobs: (Job & {external?: JobNotice})[]; children?: ReactNode };
 
 function JobsInner({ serverJobs, children }: JobsContentProps) {
   const ui = useTranslations(), t = useTranslations("jobs"), copy = useTranslations("JobsRefresh"), locale = useLocale();
@@ -120,13 +121,40 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
 
   const map = useDirectoryMap("jobs",filterKey,filtered,nativeAppearance && nativeView === "map");
   const jobs = nativeAppearance ? map.rows : filtered;
-  const mapItems = filtered.map(job => ({id:job.id,title:job.title,city:placeDisplay(job,job.location,locale),subtitle:job.facts.company,href:`/jobs/${job.id}`,image:"",lat:job.lat,lng:job.lng}));
+  const mapItems = filtered.map(job => ({id:job.id,title:job.title,city:placeDisplay(job,job.location,locale),subtitle:job.facts.company,href:job.external ? `/jobs/external?job=${job.external.id}` : `/jobs/${job.id}`,image:"",lat:job.lat,lng:job.lng}));
 
   const cards = <>
 
 
       {filtered.length === 0 ? <div className="browse-card p-6 text-center sm:p-10"><Briefcase size={28} className="mx-auto mb-3 text-text-muted" aria-hidden="true" /><h2 className="text-lg font-semibold">{allJobs.length ? t("emptyTitleFiltered") : t("emptyTitle")}</h2><p className="mt-2 text-sm text-text-secondary">{allJobs.length ? t("emptyDescFiltered") : t("emptyDesc")}</p><div className="mt-5 flex flex-wrap justify-center gap-3">{(chips.length > 0 || query) && <button className="min-h-11 rounded-xl border border-border px-4 text-sm" onClick={clearAll}>{t("emptyReset")}</button>}<Link className="inline-flex min-h-11 items-center rounded-xl bg-gold px-4 text-sm font-semibold text-bg-primary" href="/inserat?group=jobs">{t("postJobBtn")}</Link></div></div> : <div className={nativeAppearance && nativeView === "grid" ? "directory-cards" : "space-y-3"}>
         {jobs.slice(0, visibleCount).map(job => {
+          if (job.external) {
+            const notice = job.external;
+            return <article key={job.id} data-directory-job data-external-job className="browse-card p-4 sm:p-5 [overflow-wrap:anywhere]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-text-secondary">
+                <span>{ui("ExternalJobs.desk")}</span>
+                <span className="text-gold">{ui(`ExternalJobs.${notice.pay}`)}</span>
+              </div>
+              <h2 className="mt-2 text-base font-semibold leading-snug sm:text-lg">
+                <Link className="inline-flex min-h-11 items-center gap-2 hover:text-gold" href={`/jobs/external?job=${notice.id}`}>
+                  {job.title}<ArrowUpRight size={16} aria-hidden="true" className="shrink-0" />
+                </Link>
+              </h2>
+              <p className="text-sm text-text-secondary"><bdi>{notice.employer}</bdi></p>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-text-secondary sm:text-sm">
+                <span className="inline-flex items-center gap-1.5"><MapPin size={14} aria-hidden="true" />{placeDisplay(job,job.location,locale)}</span>
+                <span className="inline-flex items-center gap-1.5"><Calendar size={14} aria-hidden="true" />{ui("ExternalJobs.deadline")} {new Date(notice.deadline).toLocaleDateString(locale,{timeZone:"UTC"})}</span>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 border-t border-border/60 pt-1 text-sm">
+                <a href={notice.source_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-11 items-center gap-1 text-text-secondary underline">
+                  {ui("OrganizationBrowser.source")} ↗
+                </a>
+                <a href={notice.apply_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex min-h-11 items-center gap-1 font-semibold text-gold">
+                  {ui("ExternalJobs.apply")} ↗
+                </a>
+              </div>
+            </article>;
+          }
           const facts = job.facts, dates = jobDateLabel(job, locale);
           return <article key={job.id} className="browse-card group" data-directory-job><Link href={`/jobs/${job.id}`} className="block p-4 sm:p-5">
             <div className="flex items-start gap-3"><div className="hidden size-11 shrink-0 items-center justify-center rounded-xl border border-border bg-bg-elevated sm:flex"><Briefcase size={18} className="text-text-muted" aria-hidden="true" /></div><div className="min-w-0 flex-1">

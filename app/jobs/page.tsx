@@ -1,4 +1,5 @@
 import { publicMapPoint } from "@/lib/places/public-map-point";
+import { externalFeed } from "@/lib/external-job-feed";
 import { jobRecord } from "@/lib/job-metadata";
 import { placeReadFields } from "@/lib/places/catalog";
 import { db } from "@/lib/db";
@@ -25,6 +26,7 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 }
 
 export default async function JobsPage() {
+  const notices = externalFeed("jobs");
   const locale = await getLocale();
   const serverJobs = [];
   // Read complete bounded pages before applying client filters or geographic ordering.
@@ -38,6 +40,16 @@ export default async function JobsPage() {
     if (!data || data.length < 250) break;
   }
 
+  const countries = new Intl.DisplayNames(locale, {type:"region"});
+  for (const notice of await notices) {
+    const place = placeReadFields(`${notice.city}, ${notice.country}`, undefined, locale);
+    serverJobs.push({
+      id: `external-${notice.id}`, title: notice.title, company: notice.employer,
+      location: `${notice.city}, ${countries.of(notice.country)}`,
+      ...place, ...publicMapPoint({...place,city:notice.city}),
+      payType: notice.pay === "paid" ? "Paid" : "", external: notice,
+    });
+  }
   const external = process.env.EXTERNAL_JOB_NOTICES_ENABLED === "1";
   return <DirectoryPage area="jobs" publicIndex>
     <JobsContent serverJobs={serverJobs}>

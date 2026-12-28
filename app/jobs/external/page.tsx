@@ -1,21 +1,19 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { db } from "@/lib/db";
-import { externalJobUrl, type JobNotice } from "@/lib/external-jobs";
+import { noticePage } from "@/lib/external-job-feed";
+import { externalJobUrl } from "@/lib/external-jobs";
 
 export const dynamic = "force-dynamic";
 
-export default async function ExternalJobs({searchParams}:{searchParams:Promise<{page?:string}>}) {
+export default async function ExternalJobs({searchParams}:{searchParams:Promise<{page?:string;job?:string}>}) {
   if (process.env.EXTERNAL_JOB_NOTICES_ENABLED !== "1") notFound();
   const [t,locale,params] = await Promise.all([getTranslations(),getLocale(),searchParams]);
-  const page = Math.max(0,Math.min(100000,Math.floor(Number(params.page)) || 0));
-  const {data,error} = await db.from("external_job_notices")
-    .select("id,title,employer,city,country,pay,source_url,apply_url,deadline")
-    .order("deadline").order("id").range(page*20,page*20+20);
-  if (error) throw new Error("external_jobs_read_failed");
+  const id = params.job;
+  if (id !== undefined && (typeof id !== "string" || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id))) notFound();
+  const page = id ? 0 : Math.max(0,Math.min(100000,Math.floor(Number(params.page)) || 0));
+  const rows = await noticePage(page*20,id ? 1 : 21,id);
   const countries = new Intl.DisplayNames(locale,{type:"region"});
-  const rows: JobNotice[] = data ?? [];
   return <main className="site-container pt-20 pb-8 [overflow-wrap:anywhere]">
     <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-border pb-2">
       <Link href="/jobs" className="inline-flex min-h-11 items-center text-gold">← {t("nav.jobs")}</Link>
@@ -39,6 +37,7 @@ export default async function ExternalJobs({searchParams}:{searchParams:Promise<
       </article>;
     })}
     <div className="flex gap-6 text-gold [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
+      {id && <Link href="/jobs/external">{t("common.viewAll")} →</Link>}
       {page>0 && <Link href={`/jobs/external?page=${page-1}`}>{t("setup.copy99")}</Link>}
       {rows.length>20 && <Link href={`/jobs/external?page=${page+1}`}>{t("setup.copy102")}</Link>}
     </div>

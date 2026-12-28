@@ -8,6 +8,7 @@ import NativeHomePhotos from "@/components/app/NativeHomePhotos";
 import HomeDiscovery from '@/components/HomeDiscovery';
 import { companyLogoBackground } from "@/lib/company-logo-background";
 import { TranslatedText } from "@/components/ContentTranslation";
+import { externalFeed } from "@/lib/external-job-feed";
 import { homeMarketplaceOffers } from "@/lib/home-marketplace";
 import { homeCompanies } from "@/lib/home-companies";
 import { preferredBrowsePlace } from "@/lib/browse-preference-server";
@@ -206,6 +207,32 @@ async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromi
   </section>;
 }
 
+async function HomeExternalJobs() {
+  const [jobs, locale, t, common] = await Promise.all([
+    externalFeed("home"), getLocale(), getTranslations("ExternalJobs"), getTranslations("common"),
+  ]);
+  if (!jobs.length) return null;
+  const regions = new Intl.DisplayNames(locale, {type:"region"});
+  const dates = new Intl.DateTimeFormat(locale, {dateStyle:"medium", timeZone:"UTC"});
+  return <section aria-labelledby="home-external-jobs-title">
+    <div className="home-row-heading">
+      <h2 id="home-external-jobs-title"><BriefcaseBusiness aria-hidden="true" /><span>{t("notices")}</span></h2>
+      <Link href="/jobs/external" id="home-external-all" aria-labelledby="home-external-jobs-title home-external-all">
+        {common("viewAll")} <ArrowRight size={15} aria-hidden="true" />
+      </Link>
+    </div>
+    {jobs.map(job => <Link key={job.id} href={`/jobs/external?job=${job.id}`} className="home-job home-external-job">
+      <div><h3>{job.title}</h3><p className="mt-1 text-text-secondary"><bdi>{job.employer}</bdi></p></div>
+      <div className="home-job-meta">
+        <span><MapPin size={13} aria-hidden="true" /><bdi>{job.city}, {regions.of(job.country)}</bdi></span>
+        <span><Clock size={13} aria-hidden="true" /><span>{t("deadline")} {dates.format(new Date(job.deadline))}</span></span>
+      </div>
+      <span>{t(job.pay)}</span>
+      <ArrowRight size={15} aria-hidden="true" />
+    </Link>)}
+  </section>;
+}
+
 async function HomeJobs({ dataPromise }: { dataPromise: HomeDataPromise }) {
   const [uiText, uiLocale, t, tc, data] = await Promise.all([getTranslations(), getLocale(), getTranslations("home"), getTranslations("common"), dataPromise]);
   if (!data?.liveJobs.length) return null;
@@ -306,7 +333,10 @@ export default async function HomePage() {
     discovery={<HomeDiscovery />}
     note={<HomeCommunityNote />}
     notice={<p data-home-app-notice><Smartphone size={15} aria-hidden="true"/>{t("appComingSoon")}</p>}
-    jobs={<Suspense fallback={null}><HomeJobs dataPromise={dataPromise} /></Suspense>}
+    jobs={<>
+      <Suspense fallback={null}><HomeJobs dataPromise={dataPromise} /></Suspense>
+      {!offline && <Suspense fallback={null}><HomeExternalJobs /></Suspense>}
+    </>}
     news={<Suspense fallback={null}><HomeOrganizations /></Suspense>}
     recommendations={<Suspense fallback={<div aria-hidden="true" className="py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>}
     apps={<Suspense fallback={null}><HomeApps /></Suspense>}
