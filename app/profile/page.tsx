@@ -1,4 +1,6 @@
 "use client";
+import { ExternalReelEditor } from "@/components/ExternalReelEditor";
+import { draftVideoReels, validateVideoReels, videoReelsForEdit, type VideoReelInput } from "@/lib/profile-reels";
 import FocusInvitation from "@/components/FocusInvitation";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit, type ProfileLink} from '@/lib/profile-links';
@@ -544,13 +546,14 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
   const [dayRateCurrency, setDayRateCurrency] = useState("EUR");
   const [dayRate, setDayRate] = useState("");
   const [filmography, setFilmography] = useState<FilmEntry[]>([]);
-  const [videoLinks, setVideoLinks] = useState<string[]>([]);
+  const [videoReels, setVideoReels] = useState<VideoReelInput[]>([]);
+  const [reelsEdited, setReelsEdited] = useState(false);
+  const invalidReels = reelsEdited && !validateVideoReels(videoReels);
   // Missing or unreadable data must never turn into a request to clear uploads.
   const [portfolioVideos, setPortfolioVideos] = useState<CompanyVideo[] | null>(null);
   const savedPortfolioVideosRef = useRef<CompanyVideo[] | null>(null);
   const [videoUploading, setVideoUploading] = useState(false);
   const [videoInvalid, setVideoInvalid] = useState(false);
-  const [newVideoLink, setNewVideoLink] = useState("");
   const [crewCertificates, setCrewCertificates] = useState<string[]>([]);
 
   // Project credits (linked projects)
@@ -733,14 +736,8 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
           setDayRateCurrency(listingCurrency(profile.crew));
           setDayRate(profile.day_rate ? String(profile.day_rate) : "");
           setFilmography(profile.filmography ?? []);
-          // Merge legacy reel_url / showreel_url into video_links so there's one list
-          const storedLinks: string[] = profile.video_links ?? [];
-          const legacyReel = profile.reel_url ?? profile.showreel_url ?? "";
-          if (legacyReel && !storedLinks.includes(legacyReel)) {
-            setVideoLinks([legacyReel, ...storedLinks]);
-          } else {
-            setVideoLinks(storedLinks);
-          }
+          setVideoReels(videoReelsForEdit(profile));
+          setReelsEdited(false);
           setCrewCertificates(profile.crew?.certificates ?? []);
           const profileTypes = normalizeProfileTypes(profile.profile_types ?? [], profile.profile_type ?? null);
           setCurrentProfileTypes(profileTypes);
@@ -1010,6 +1007,12 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
       addToast(uiText("CompanyVideos.saveError"), "error");
       return;
     }
+    if (invalidReels) {
+      setEditorStep(4);
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-external-reel-editor] [aria-invalid=true]")?.focus());
+      addToast(uiText("MoodboardStudio.invalidLink"), "error");
+      return;
+    }
     if (avatarUploading || coverUploading || profileUploading) {
       addToast(uiText("Ui.text_57b48356540c51"), "error");
       return;
@@ -1096,7 +1099,6 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
         performance,
         languages,
         profile_images: profileImages,
-        reel_url:       videoLinks[0] || null,
         available_from: form.availableFrom || null,
         travel_ready:   form.travelReady,
         availability_config: profileEditorAvailabilityConfig(availabilityConfigRef.current, { ...form, originalTravelReady: originalTravelReadyRef.current }),
@@ -1114,7 +1116,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
         contact_email:  form.contactEmail.trim() || null,
         day_rate:       dayRate ? Number(dayRate) : null,
         filmography,
-        video_links:    videoLinks,
+        ...(reelsEdited ? { video_reels: validateVideoReels(videoReels) } : {}),
         ...(videos && JSON.stringify(videos) !== JSON.stringify(savedPortfolioVideosRef.current) ? { portfolio_videos: videos } : {}),
         crew: { ...crewDataRef.current, location_settings: form.locationSettings, careerStage: form.careerStage, careerDepartments: form.careerDepartments, price_currency: dayRateCurrency, occupationForm, profilePresentation: normalizeProfilePresentation(form.profilePresentation), additionalOccupation, occupations: selectedCrewOccupations(positions, occupationSelections, null, primaryOccupation), certificates: crewCertificates, primaryOccupation: occupationReference(primaryOccupationForPositions(primaryOccupation, positions)) },
       };
@@ -1286,7 +1288,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     location: form.city,
     bio: form.bio,
     images: profileImages.map((image) => image.url),
-    videoLinks: [...videoLinks, ...(portfolioVideos ?? []).map(video => video.after)],
+    videoLinks: [...videoReels.map(item => item.url), ...(portfolioVideos ?? []).map(video => video.after)],
     profileType: primaryProfileType,
     heightCm,
     hairColor,
@@ -1332,7 +1334,9 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
     linkedinUrl,
     dayRateCurrency, dayRate,
     filmography,
-    videoLinks,
+    videoReels, reelsEdited,
+    // Accept the pre-title draft field during schema-aware recovery only.
+    videoLinks: null as string[] | null,
     portfolioVideos,
     crewCertificates,
     primaryOccupation,
@@ -1377,7 +1381,16 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
           if (typeof saved.dayRateCurrency === "string") setDayRateCurrency(storedCurrency(saved.dayRateCurrency));
           if (typeof saved.dayRate === "string") setDayRate(saved.dayRate);
           if (Array.isArray(saved.filmography)) setFilmography(saved.filmography);
-          if (Array.isArray(saved.videoLinks)) setVideoLinks(saved.videoLinks.filter((item: unknown): item is string => typeof item === "string"));
+          const draftReels = draftVideoReels(saved.videoReels);
+          if (draftReels && saved.reelsEdited) {
+            setVideoReels(draftReels);
+            setReelsEdited(true);
+          } else if (Array.isArray(saved.videoLinks)) {
+            // A legacy draft has URLs only. Retain any titles already stored for those URLs.
+            const links = videoReelsForEdit({ video_links: saved.videoLinks });
+            setVideoReels(current => links.map(link => current.find(row => row.url === link.url) ?? link));
+            setReelsEdited(true);
+          }
           const videos = parseCompanyVideos(saved.portfolioVideos);
           if (videos && savedPortfolioVideosRef.current !== null) setPortfolioVideos(videos);
           if (Object.hasOwn(saved, "primaryOccupation")) setPrimaryOccupation(occupationReference(primaryOccupationForPositions(saved.primaryOccupation, Array.isArray(saved.positions) ? saved.positions : [])));
@@ -1661,7 +1674,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
 
                 {profileExists && editorStep > 0 && !draftLoading && !draftLoadError && (
                   <section className="rounded-xl border border-border bg-bg-secondary p-4 sm:p-6">
-                    <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep(0)} className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-text-secondary hover:bg-bg-hover">
+                    <button type="button" data-no-draft disabled={videoInvalid || (editorStep === 4 && invalidReels) || videoUploading} onClick={() => goToEditorStep(0)} className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-text-secondary hover:bg-bg-hover">
                       <ChevronLeft size={16} />{uiText("Ui.text_f07c0fcf26dc03")}
                     </button>
                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1680,7 +1693,7 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                     </div>
                     <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-bg-elevated"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${(editorStep / PROFILE_EDITOR_STEPS.length) * 100}%` }} /></div>
                     <nav aria-label={uiText("Ui.text_95a93d113efe6a")} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                      {PROFILE_EDITOR_STEPS.map((step) => <button key={step.id} type="button" disabled={videoInvalid || videoUploading} aria-current={editorStep === step.id ? "step" : undefined} onClick={() => goToEditorStep(step.id)}
+                      {PROFILE_EDITOR_STEPS.map((step) => <button key={step.id} type="button" disabled={videoInvalid || (editorStep === 4 && invalidReels) || videoUploading} aria-current={editorStep === step.id ? "step" : undefined} onClick={() => goToEditorStep(step.id)}
                         className={`min-h-11 rounded-lg border px-3 py-2 text-left text-xs transition-colors ${editorStep === step.id ? "border-gold/50 bg-gold/10 text-gold" : "border-border text-text-muted hover:border-border-light hover:text-text-primary"}`}><span className="mr-1 font-semibold">{step.id}.</span>{step.id === 4 ? mediaStepTitle : step.title}</button>)}
                     </nav>
                   </section>
@@ -1873,6 +1886,17 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                     </label>
                   )}
                 </div>
+
+                <fieldset disabled={saving || !profileDraft.loaded || profileLoadError} className="min-w-0 rounded-xl border border-border bg-bg-secondary p-4 sm:p-6">
+                  <h2 className="mb-1 font-semibold text-text-primary">{t("sectionVideos")}</h2>
+                  <p className="mb-4 text-sm text-text-muted">{t("sectionVideosDesc")}</p>
+                  <ExternalReelEditor value={videoReels} onChange={items => {
+                    if (!isCurrentEditor()) return;
+                    setVideoReels(items);
+                    setReelsEdited(true);
+                    markEditorChanged();
+                  }} />
+                </fieldset>
 
                 {portfolioVideos && <CompanyVideoEditor
                   scope="profile"
@@ -2471,59 +2495,6 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                 {/* Externe Profile */}
                 <ExternalProfilesSection />
 
-                {/* Videos & Showreel */}
-                <div className="p-4 sm:p-6 bg-bg-secondary border border-border rounded-xl">
-                  <h2 className="font-semibold text-text-primary mb-1">{t("sectionVideos")}</h2>
-                  <p className="text-xs text-text-muted mb-5">{t("sectionVideosDesc")}</p>
-                  {videoLinks.length > 0 && (
-                    <div className="space-y-2 mb-4">
-                      {videoLinks.map((url, i) => (
-                        <div key={i} className="flex items-center gap-2 p-2.5 bg-bg-elevated border border-border rounded-lg">
-                          <Video size={13} className="text-text-muted shrink-0" />
-                          <span className="flex-1 text-xs text-text-secondary truncate">{url}</span>
-                          <button
-                            type="button"
-                            onClick={() => setVideoLinks((prev) => prev.filter((_, idx) => idx !== i))}
-                            className="text-text-muted hover:text-crimson-light transition-colors"
-                          >
-                            <X size={13} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  <div className="flex gap-2">
-                    <div className="flex-1 flex items-center gap-2 bg-bg-elevated border border-border rounded-lg px-3 focus-within:border-gold transition-colors">
-                      <Link2 size={13} className="text-text-muted shrink-0" />
-                      <input
-                        type="url"
-                        value={newVideoLink}
-                        onChange={(e) => setNewVideoLink(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && newVideoLink.trim()) {
-                            setVideoLinks((p) => [...p, newVideoLink.trim()]);
-                            setNewVideoLink("");
-                          }
-                        }}
-                        placeholder={t("videoLinkPlaceholder")}
-                        className="flex-1 bg-transparent border-none py-2.5 text-sm focus:outline-none"
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (newVideoLink.trim()) {
-                          setVideoLinks((p) => [...p, newVideoLink.trim()]);
-                          setNewVideoLink("");
-                        }
-                      }}
-                      className="px-3 py-2 bg-gold/10 border border-gold/20 text-gold rounded-lg hover:bg-gold/20 transition-colors"
-                    >
-                      <Plus size={15} />
-                    </button>
-                  </div>
-                </div>
-
                 {/* Fähigkeiten */}
                 <div className="p-4 sm:p-6 bg-bg-secondary border border-border rounded-xl">
                   <h2 className="font-semibold text-text-primary mb-5">{t("sectionSkills")}</h2>
@@ -2762,14 +2733,14 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                 {editorStep > 0 && !draftLoading && !draftLoadError && (
                   <footer className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-wrap gap-2">
-                      {profileExists && <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep(0)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40">{uiText("nav.accountOverview")}</button>}
-                      {!profileExists && <button type="button" data-no-draft disabled={videoInvalid || videoUploading || profileDraft.status === "saving" || !profileDraft.loaded} onClick={() => void persistEditorDraft().catch(() => {})} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40 disabled:opacity-50">{tDraft("manualSave")}</button>}
+                      {profileExists && <button type="button" data-no-draft disabled={videoInvalid || (editorStep === 4 && invalidReels) || videoUploading} onClick={() => goToEditorStep(0)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40">{uiText("nav.accountOverview")}</button>}
+                      {!profileExists && <button type="button" data-no-draft disabled={videoInvalid || (editorStep === 4 && invalidReels) || videoUploading || profileDraft.status === "saving" || !profileDraft.loaded} onClick={() => void persistEditorDraft().catch(() => {})} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-secondary hover:border-gold/40 disabled:opacity-50">{tDraft("manualSave")}</button>}
                     </div>
                     <div className="flex flex-wrap justify-end gap-2">
-                      {!profileExists && editorStep > 1 && <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep((editorStep - 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-5 text-sm text-text-secondary hover:border-gold/40">{uiText("setup.copy99")}</button>}
+                      {!profileExists && editorStep > 1 && <button type="button" data-no-draft disabled={videoInvalid || (editorStep === 4 && invalidReels) || videoUploading} onClick={() => goToEditorStep((editorStep - 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-5 text-sm text-text-secondary hover:border-gold/40">{uiText("setup.copy99")}</button>}
                       {!profileExists && editorStep < 6 ? <>
-                        {(editorStep === 4 || editorStep === 5) && <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => goToEditorStep((editorStep + 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-muted hover:text-text-primary">{uiText("Ui.text_8e463fdd540e0b")}</button>}
-                        <button type="button" data-no-draft disabled={videoInvalid || videoUploading} onClick={() => { if (validateEditorStep(editorStep)) goToEditorStep((editorStep + 1) as ProfileEditorStep); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold px-5 text-sm font-semibold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_9b3df3ffb77b5d", { part1: chunks => (<span>{chunks}</span>), part2: chunks => (<span aria-hidden="true">{chunks}</span>) })}</button>
+                        {(editorStep === 4 || editorStep === 5) && <button type="button" data-no-draft disabled={videoInvalid || (editorStep === 4 && invalidReels) || videoUploading} onClick={() => goToEditorStep((editorStep + 1) as ProfileEditorStep)} className="min-h-11 rounded-lg border border-border px-4 text-sm text-text-muted hover:text-text-primary">{uiText("Ui.text_8e463fdd540e0b")}</button>}
+                        <button type="button" data-no-draft disabled={videoInvalid || (editorStep === 4 && invalidReels) || videoUploading} onClick={() => { if (validateEditorStep(editorStep)) goToEditorStep((editorStep + 1) as ProfileEditorStep); }} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold px-5 text-sm font-semibold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_9b3df3ffb77b5d", { part1: chunks => (<span>{chunks}</span>), part2: chunks => (<span aria-hidden="true">{chunks}</span>) })}</button>
                       </> : profileSaveButton}
                     </div>
                   </footer>

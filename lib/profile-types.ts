@@ -488,6 +488,7 @@ export interface UserProfile {
   showreel_url: string | null;
   reel_url?: string | null;
   video_links?: string[] | null;
+  video_reels?: import("./profile-reels").VideoReelInput[] | null;
   portfolio_videos?: CompanyVideo[] | null;
   downloads?: ProfileDownload[] | null;
 

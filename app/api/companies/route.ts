@@ -3,6 +3,7 @@ import { parseCompanyVideos } from "@/lib/company-video";
 import { COMPANY_CATEGORY_BY_ID, companyCategoryMatchesQuery } from "@/lib/companyCategories";
 import { taxonomyLabel } from "@/lib/departments";
 import { validateProfileLinks } from '@/lib/profile-links';
+import { validateVideoReels, type VideoReelInput } from "@/lib/profile-reels";
 import { getLocale } from "next-intl/server";
 import { getDirectoryCompanies } from "@/lib/company-directory";
 import { matchesBrowsePlace } from "@/lib/browse-radius";
@@ -45,7 +46,7 @@ function generateSlug(name: string): string {
 // Full company data — needed for the company editor/dashboard.
 const COMPANY_COLS_FULL =
   "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, name, logo_url, logo_background, cover_url, description, city, website, profile_links, email, phone, " +
-  "categories, services, portfolio_images, portfolio_videos, tagline, bio_short, usp, founded_year, " +
+  "categories, services, portfolio_images, portfolio_videos, video_reels, tagline, bio_short, usp, founded_year, " +
   "legal_form, hq_address, countries, industry_focus, social_links, catering_details, animal_details, published, " +
   "email_public, phone_public, hq_address_public, created_at, updated_at";
 
@@ -143,6 +144,15 @@ export async function DELETE(req: NextRequest) {
   return NextResponse.json({ success: true });
 }
 
+// The social channel and other contact links are independent of playable work.
+function companyReelFields(reels: VideoReelInput[], socialLinks: Record<string, unknown> | null) {
+  const links = { ...socialLinks };
+  const firstVimeo = reels.find(reel => reel.url.startsWith("https://vimeo.com/"));
+  if (firstVimeo) links.vimeo_showreel = firstVimeo.url;
+  else delete links.vimeo_showreel;
+  return { video_reels: reels, social_links: links };
+}
+
 // POST — create or update company
 export async function POST(req: NextRequest) {
   const tResponse = await getResponseTranslations();
@@ -151,6 +161,8 @@ export async function POST(req: NextRequest) {
   const { userId } = authResult;
 
   const body = await req.json();
+  const reels = body.video_reels === undefined ? undefined : validateVideoReels(body.video_reels);
+  if (reels === null) return NextResponse.json({ error: tResponse("MoodboardStudio.invalidLink"), field: "video_reels" }, { status: 400 });
   const videos = body.portfolio_videos === undefined ? undefined : parseCompanyVideos(body.portfolio_videos);
   const invalidVideos = () => NextResponse.json({ error: tResponse("CompanyVideos.saveError"), field: "portfolio_videos" }, { status: 400 });
   if (videos === null) return invalidVideos();
@@ -199,7 +211,7 @@ export async function POST(req: NextRequest) {
   if (id) {
     const { data: existing } = await db
       .from("companies")
-      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, logo_url, cover_url, portfolio_images, portfolio_videos, email_public, phone_public, hq_address_public")
+      .select("place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,location_settings,id, slug, owner_user_id, responsible_person, logo_url, cover_url, portfolio_images, portfolio_videos, social_links, email_public, phone_public, hq_address_public")
       .eq("id", id)
       .single();
 
@@ -263,7 +275,9 @@ export async function POST(req: NextRequest) {
         hq_address: hq_address?.trim() || null,
         countries: countries ?? [],
         industry_focus: industry_focus ?? [],
-        social_links: social_links ?? {},
+        ...(reels !== undefined
+          ? companyReelFields(reels, social_links ?? existing.social_links)
+          : social_links !== undefined && { social_links: social_links ?? {} }),
         ...(animal_details !== undefined && { animal_details: normalizeAnimalCompanyDetails(animal_details) }),
         ...(catering_details !== undefined && { catering_details: normalizeCateringCompanyDetails(catering_details) }),
         // Saving a company profile makes it publicly discoverable. Keep this
@@ -365,7 +379,7 @@ export async function POST(req: NextRequest) {
       hq_address: hq_address?.trim() || null,
       countries: countries ?? [],
       industry_focus: industry_focus ?? [],
-      social_links: social_links ?? {},
+      ...(reels !== undefined ? companyReelFields(reels, social_links) : { social_links: social_links ?? {} }),
       animal_details: normalizeAnimalCompanyDetails(animal_details),
       catering_details: normalizeCateringCompanyDetails(catering_details),
       published: true,

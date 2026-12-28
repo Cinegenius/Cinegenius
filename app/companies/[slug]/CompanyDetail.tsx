@@ -2,7 +2,7 @@
 import ProfileLinks from '@/components/ProfileLinks';
 import CompanyProfileLink from "@/components/companies/CompanyProfileLink";
 import ExternalShowreel from "@/components/ExternalShowreel";
-import { vimeoShowreel } from "@/lib/profile-reels";
+import { profileReels, vimeoShowreel, type VideoReelInput } from "@/lib/profile-reels";
 import CompanyVideoPortfolio from "@/components/companies/CompanyVideoPortfolio";
 import type { CompanyVideo } from "@/lib/company-video";
 import CompanyCatalog, { type CatalogPreview } from "@/components/companies/CompanyCatalog";
@@ -108,6 +108,7 @@ export type Company = {
   animal_details?: unknown;
   portfolio_images: string[];
   portfolio_videos?: CompanyVideo[];
+  video_reels?: VideoReelInput[] | null;
   social_links: Record<string, string> | null;
   verified: boolean;
   published?: boolean;
@@ -312,7 +313,10 @@ export default function CompanyDetail({
   const catalog = companyPublished ? catalogWithOffers(initialCatalog, listings) : initialCatalog;
   const otherListings = companyPublished ? listings.filter(row => !isCatalogListing(row)) : listings;
   const locations = nativeAppearance ? [] : otherListings.filter(row => row.type === "location");
-  const vimeoReel = vimeoShowreel(company.social_links?.vimeo_showreel);
+  const reels = profileReels({
+    video_reels: company.video_reels,
+    reel_url: vimeoShowreel(company.social_links?.vimeo_showreel)?.href,
+  });
   const hasCatalog = (catalog?.total ?? 0) > 0;
   const visibleCategoryBadges = cats.slice(0, 4);
   const hiddenCategoryCount = Math.max(0, cats.length - visibleCategoryBadges.length);
@@ -691,9 +695,9 @@ export default function CompanyDetail({
       {/* ── BODY ─────────────────────────────────────────────────────────── */}
       <CompanyCatalog key={company.id} slug={company.slug} initial={catalog} />
       {locations.length > 0 && <ProfileLocationGallery key={`places:${company.id}`} locations={locations} wide />}
-      {(!!company.portfolio_videos?.length || vimeoReel) && (
+      {(!!company.portfolio_videos?.length || reels.length > 0) && (
         <div className={nativeAppearance && !hasCatalog ? "mx-auto w-full max-w-4xl px-4" : `site-container ${nativeAppearance ? "" : parts.showreel}`}>
-          {vimeoReel && <ExternalShowreel key={vimeoReel.href} reels={[vimeoReel]} />}
+          {reels.length > 0 && <ExternalShowreel key={company.id} reels={reels} />}
           {!!company.portfolio_videos?.length && <CompanyVideoPortfolio key={company.id} videos={company.portfolio_videos} />}
         </div>
       )}

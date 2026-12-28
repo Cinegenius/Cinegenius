@@ -2,6 +2,7 @@ import { invalidProfileImageField } from "@/lib/profile-image-sources";
 import { parseCompanyVideos } from "@/lib/company-video";
 import { canPersistProfileVideos } from "@/lib/company-video-server";
 import { validateProfileLinks } from '@/lib/profile-links';
+import { validateVideoReels, type VideoReelInput } from "@/lib/profile-reels";
 import { normalizeLocationSettings } from "@/lib/profile-locations-server";
 import {hasInvalidCareerStage, preserveCareerStage} from "@/lib/career-stage";
 import { isStoredCurrency } from "@/lib/currency";
@@ -47,9 +48,9 @@ const PROFILE_COLS = [
 // not-yet-applied database migration cannot disable the entire profile editor.
 const PROFILE_OPTIONAL_COLS = [
   "profile_types", "physical", "performance", "model_measurements", "casting",
-  "contact_email", "imdb_url", "pronouns", "show_pronouns", "portfolio_videos",
+  "contact_email", "imdb_url", "pronouns", "show_pronouns", "portfolio_videos", "video_reels",
 ] as const;
-const PROFILE_OPTIONAL_COLUMN_SET = new Set<string>(PROFILE_OPTIONAL_COLS.filter(key => key !== "pronouns" && key !== "show_pronouns" && key !== "portfolio_videos"));
+const PROFILE_OPTIONAL_COLUMN_SET = new Set<string>(PROFILE_OPTIONAL_COLS.filter(key => key !== "pronouns" && key !== "show_pronouns" && key !== "portfolio_videos" && key !== "video_reels"));
 
 const PROFILE_TYPE_VALUES = new Set(Object.keys(PROFILE_TYPE_LABELS));
 function privateNoStoreJson(body: unknown, status = 200) {
@@ -133,6 +134,12 @@ async function profileVideosForSave(value: unknown, userId: string) {
   return previous && await canPersistProfileVideos(next, previous, userId) ? next : null;
 }
 
+// Keep both generations of readers in sync, including explicit removal of the last link.
+function profileReelFields(reels: VideoReelInput[]) {
+  const urls = reels.map(reel => reel.url);
+  return { video_reels: reels, video_links: urls, reel_url: urls[0] ?? null, showreel_url: urls[0] ?? null };
+}
+
 async function checkProfilePictures(data: Record<string, unknown>, userId: string) {
   // Fresh uploads, built-in artwork and removals require no extra profile read.
   if (!invalidProfileImageField(data, null, userId)) return null;
@@ -155,6 +162,8 @@ export async function POST(req: NextRequest) {
   if (!body) return NextResponse.json({ error: tResponse('System.m_9c5ea1715bd5') }, { status: 400 });
   const suppliedLinks = body.profile_links === undefined ? undefined : validateProfileLinks(body.profile_links);
   if (suppliedLinks && !suppliedLinks.valid) return privateNoStoreJson({error:tResponse("ProfileLinks.invalid")},400);
+  const reels = body.video_reels === undefined ? undefined : validateVideoReels(body.video_reels);
+  if (reels === null) return privateNoStoreJson({ error: tResponse("MoodboardStudio.invalidLink"), field: "video_reels" }, 400);
   const {
     display_name, pronouns, show_pronouns, bio, location, avatar_url, skills, memberships, portfolio_url, positions,
     portfolio_images, profile_images, experience, profile_types, profile_type, slug, phone, contact_email,
@@ -257,7 +266,6 @@ export async function POST(req: NextRequest) {
     available_from: available_from ?? null,
     travel_ready: travel_ready ?? false,
     availability_config: availability_config ?? null,
-    reel_url: reel_url ?? null,
     imdb_url: imdb_url ?? null,
     physical: physical ?? null,
     performance: performance ?? null,
@@ -275,7 +283,10 @@ export async function POST(req: NextRequest) {
     ...(suppliedLinks && {profile_links:suppliedLinks.links}),
     day_rate: day_rate ?? null,
     filmography: filmography ?? [],
-    video_links: video_links ?? [],
+    ...(reels !== undefined ? profileReelFields(reels) : {
+      ...(reel_url !== undefined && { reel_url: reel_url ?? null }),
+      ...(video_links !== undefined && { video_links: video_links ?? [] }),
+    }),
     focal_point: focal_point ?? null,
     updated_at: new Date().toISOString(),
   };
@@ -329,7 +340,7 @@ const ALLOWED_PATCH_KEYS = new Set([
   "skills", "memberships", "positions", "languages", "portfolio_images", "portfolio_videos", "profile_images", "experience",
   "reel_url", "imdb_url",
   "instagram_url", "tiktok_url", "youtube_url", "vimeo_url", "linkedin_url",
-  "day_rate", "filmography", "video_links",
+  "day_rate", "filmography", "video_links", "video_reels",
   "availability_config",
   "profile_types",
   "profile_type", "modules", "physical", "performance", "model_measurements", "casting", "crew", "creative", "vendor",
@@ -352,6 +363,11 @@ export async function PATCH(req: NextRequest) {
     const safe = Object.fromEntries(
       Object.entries(body).filter(([k]) => ALLOWED_PATCH_KEYS.has(k))
     );
+    if (safe.video_reels !== undefined) {
+      const reels = validateVideoReels(safe.video_reels);
+      if (reels === null) return privateNoStoreJson({ error: tResponse("MoodboardStudio.invalidLink"), field: "video_reels" }, 400);
+      Object.assign(safe, profileReelFields(reels));
+    }
     const pictureError = await checkProfilePictures(safe, userId);
     if (pictureError) return pictureError;
     if (safe.portfolio_videos !== undefined) {

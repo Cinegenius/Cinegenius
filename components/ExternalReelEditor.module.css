@@ -1,0 +1,72 @@
+.editor {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: end;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.row:first-child { padding-block-start: 0; }
+.row label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--control-outline, var(--color-border-light));
+  border-radius: 3px;
+  background: var(--color-bg-primary);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+.editor button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.editor button svg { flex: none; }
+.editor button:disabled { opacity: .35; }
+.editor button:enabled:hover { background: var(--color-bg-hover); }
+.editor :is(button,input):focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.actions, .footer { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.actions .remove {
+  margin-inline-start: auto;
+  padding: 6px 10px;
+  border: 1px solid var(--control-outline, var(--color-border-light));
+}
+.actions .remove:enabled:hover { color: #ffaca6; border-color: currentColor; }
+.row input[aria-invalid="true"] { border-color: #ffaca6; }
+.error { grid-column: 1 / -1; color: #ffaca6; font-size: 13px; }
+.footer { gap: 4px 16px; }
+.footer:not(:empty) { margin-block-start: 8px; min-height: 44px; }
+.add { color: var(--color-gold); }
+.footer span { margin-inline-start: auto; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+@container (min-width: 30rem) {
+  .row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .actions { grid-column: 1 / -1; }
+}
+@container (min-width: 45rem) {
+  .row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) fit-content(40%); }
+  .actions { grid-column: auto; }
+}

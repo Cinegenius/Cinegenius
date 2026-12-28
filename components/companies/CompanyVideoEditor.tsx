@@ -185,6 +185,9 @@ export default function CompanyVideoEditor({ accountId, scope, value, onChange, 
   const active = incomplete && incomplete.base === selected && incomplete.accountId === accountId ? incomplete.video : selected;
   const invalid = active !== selected;
   const index = value.indexOf(selected);
+  const clipNumber = `${t("video")} ${index + 1}`;
+  const clipTitle = active?.title.trim() || active?.project?.trim();
+  const clipLabel = [clipNumber, clipTitle].filter(Boolean).join(" · ");
 
   useEffect(() => {
     if (!invalid) return;
@@ -221,6 +224,25 @@ export default function CompanyVideoEditor({ accountId, scope, value, onChange, 
     next.splice(target, 0, selected);
     setSelection(selected.after);
     onChange(next);
+  }
+
+  function remove(part: "sample" | "before") {
+    if (!active || !accountId || disabled || busy || pending.current) return;
+    const beforeOnly = part === "before";
+    if (beforeOnly && (!active.before || invalid)) return;
+    const action = t(beforeOnly ? "removeBefore" : "remove");
+    const versions = !beforeOnly && active.before ? `\n${t("before")} + ${t("after")}` : "";
+    if (!window.confirm(`${action}?\n${clipLabel}${versions}`)) return;
+    if (beforeOnly) {
+      const next = { ...active };
+      delete next.before;
+      edit(next);
+    } else {
+      setIncomplete(null);
+      setSelection(value[index + 1]?.after ?? value[index - 1]?.after);
+      onChange(value.filter(item => item !== selected));
+    }
+    setError("");
   }
 
   async function upload(file: File) {
@@ -294,9 +316,9 @@ export default function CompanyVideoEditor({ accountId, scope, value, onChange, 
         </div>
         <div className="flex min-w-0 items-center justify-between gap-2">
           <div className="min-w-0 text-xs leading-relaxed" aria-live="polite">
-            <span className="flex items-center gap-1 font-semibold text-gold">
-              {index === 0 ? <><Star size={14} aria-hidden className="shrink-0" />{t("featured")}</> : t("video") + " " + (index + 1)}
-            </span>
+            {index === 0 && <span className="flex items-center gap-1 font-semibold text-gold">
+              <Star size={14} aria-hidden className="shrink-0" />{t("featured")}
+            </span>}
             <p className="text-text-muted">{t("orderHint")}</p>
           </div>
           <div className="flex shrink-0 gap-1">
@@ -310,28 +332,28 @@ export default function CompanyVideoEditor({ accountId, scope, value, onChange, 
         </div>
       </>}
       {active && <div className="@container min-w-0">
+        <div className="mb-3 flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-border pt-3">
+          <span className="min-w-0 flex-1 basis-32 truncate text-sm font-semibold text-text-primary">
+            {clipNumber}{clipTitle && <> · <bdi>{clipTitle}</bdi></>}
+          </span>
+          <button type="button" className="inline-flex min-h-11 min-w-11 max-w-full items-center gap-2 rounded-lg border border-border-light px-3 py-2 text-start text-sm font-semibold text-text-primary enabled:hover:border-crimson-light enabled:hover:text-crimson-light disabled:opacity-50"
+            aria-label={t("remove") + " · " + clipLabel} onClick={() => remove("sample")}>
+            <Trash2 size={16} className="shrink-0" aria-hidden />{t("remove")}
+          </button>
+        </div>
         <div className="grid min-w-0 grid-cols-1 gap-4 @2xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] @2xl:gap-5">
-          <Preview key={"preview:" + active.after + (active.before ?? "")} video={active} edit={edit} />
+          <div className="min-w-0">
+            <Preview key={"preview:" + active.after + (active.before ?? "")} video={active} edit={edit} />
+            <button type="button" className={textButton + " mt-2 w-full border-t border-border pt-1"} disabled={invalid}
+              aria-label={t(active.before ? "removeBefore" : "addBefore") + " · " + clipLabel}
+              onClick={() => active.before ? remove("before") : chooseFile(active.after)}>
+              <Columns2 className="shrink-0" size={17} aria-hidden />{t(active.before ? "removeBefore" : "addBefore")}
+            </button>
+          </div>
           <Metadata key={active.after} video={active} edit={edit} />
         </div>
         {invalid && !hasInvalidCredits(active) && !hasInvalidYear(active) &&
           <p role="alert" className="text-sm text-crimson-light">{t("saveError")}</p>}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border pt-2">
-          <button type="button" className={textButton} disabled={invalid}
-            onClick={() => {
-              if (!active.before) return chooseFile(active.after);
-              const next = { ...active };
-              delete next.before;
-              edit(next);
-              setError("");
-            }}>
-            <Columns2 className="shrink-0" size={17} aria-hidden />{t(active.before ? "removeBefore" : "addBefore")}
-          </button>
-          <button type="button" className="flex min-h-11 min-w-11 items-center gap-2 text-start text-xs text-text-muted hover:text-crimson-light"
-            onClick={() => { setIncomplete(null); onChange(value.filter(item => item !== selected)); setError(""); }}>
-            <Trash2 size={15} className="shrink-0" aria-hidden />{t("remove")}
-          </button>
-        </div>
       </div>}
       {busy && <p role="status" className="flex items-center gap-2 text-sm text-text-secondary"><Loader2 className="animate-spin" size={16} />{t("uploading")}</p>}
       {error && <p role="alert" className="text-sm text-crimson-light">{error}</p>}

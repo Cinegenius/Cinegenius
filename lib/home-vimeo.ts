@@ -7,7 +7,7 @@ import { homeCompanyLogo } from "@/lib/home-company-selection";
 import type { HomeReel } from "@/lib/home-showreels";
 import { blockedMediaOwnerIds } from "@/lib/linked-profile-access";
 import { profileAccess } from "@/lib/profile-privacy";
-import { profileReels, vimeoShowreel } from "@/lib/profile-reels";
+import { profileReels, vimeoShowreel, type ProfileReel } from "@/lib/profile-reels";
 
 // Cache only the resized public image. Eligibility and oEmbed are checked on each visit.
 const thumbnail = unstable_cache(async (url: string) => {
@@ -19,9 +19,9 @@ const thumbnail = unstable_cache(async (url: string) => {
   return image.length <= 120_000 ? "data:image/webp;base64," + image.toString("base64") : null;
 }, ["fresh-frames-vimeo-image-v1"], { revalidate: 3600 });
 
-type Candidate = { id: string; author: string; href: string };
+type Candidate = { id: string; author: string; href: string; title?: string };
 
-async function preview({ id, author, href }: Candidate, signal: AbortSignal): Promise<HomeReel | null> {
+async function preview({ id, author, href, title }: Candidate, signal: AbortSignal): Promise<HomeReel | null> {
   const url = new URL("https://vimeo.com/api/oembed.json");
   url.searchParams.set("url", "https://vimeo.com/" + id);
   url.searchParams.set("width", "960");
@@ -36,15 +36,15 @@ async function preview({ id, author, href }: Candidate, signal: AbortSignal): Pr
   signal.throwIfAborted();
   const image = await thumbnail(data.thumbnail_url);
   if (!image) return null;
-  return { poster: "vimeo:" + id, title: data.title.trim().slice(0, 200), author, href, vimeo: { id, image } };
+  return { poster: "vimeo:" + id, title: title || data.title.trim().slice(0, 200), author, href, vimeo: { id, image } };
 }
 
 export async function homeVimeoReels(viewerId: string | null, signal: AbortSignal): Promise<HomeReel[]> {
   const [people, companies, blocked] = await Promise.all([
-    db.from("profiles").select("user_id,slug,display_name,reel_url,showreel_url,video_links")
+    db.from("profiles").select("user_id,slug,display_name,reel_url,showreel_url,video_links,video_reels")
       .or("reel_url.ilike.*vimeo.com/*,showreel_url.ilike.*vimeo.com/*,video_links.neq.{}")
       .order("user_id").limit(80).abortSignal(signal),
-    db.from("companies").select("id,slug,name,owner_user_id,logo_url,vimeo:social_links->>vimeo_showreel")
+    db.from("companies").select("id,slug,name,owner_user_id,logo_url,video_reels,vimeo:social_links->>vimeo_showreel")
       .eq("published", true).not("social_links->>vimeo_showreel", "is", null).order("id").limit(80).abortSignal(signal),
     blockedMediaOwnerIds(viewerId, signal),
   ]);
@@ -56,23 +56,25 @@ export async function homeVimeoReels(viewerId: string | null, signal: AbortSigna
   const authors = new Map((settings.data ?? []).map(row => [row.user_id, row]));
   const day = Math.floor(Date.now() / 86_400_000);
   const candidates = new Map<string, Candidate>();
-  function add(links: string[], author: string, href: string) {
+  function add(links: ProfileReel[], author: string, href: string) {
     // Only canonical numeric links. Unlisted hashes and channel URLs stay out of discovery.
-    const videos = links.flatMap(link => /^https:\/\/vimeo\.com\/([1-9]\d{0,14})$/.exec(link)?.[1] ?? []);
+    const videos = links.flatMap(link => {
+      const id = /^https:\/\/vimeo\.com\/([1-9]\d{0,14})$/.exec(link.href)?.[1];
+      return id ? [{ id, title: link.title }] : [];
+    });
     if (!author?.trim() || !videos.length) return;
-    const id = videos[day % videos.length];
-    if (!candidates.has(id)) candidates.set(id, { id, author, href });
+    const { id, title } = videos[day % videos.length];
+    if (!candidates.has(id)) candidates.set(id, { id, author, href, title });
   }
   for (const row of people.data ?? []) {
     const prefs = authors.get(row.user_id);
     if (!row.user_id || blocked.includes(row.user_id) || prefs?.show_in_home_crew === false ||
         !profileAccess(prefs ?? null, row.user_id, null).profile) continue;
-    add(profileReels(row).map(reel => reel.href), row.display_name, "/profile/" + encodeURIComponent(row.slug || row.user_id));
+    add(profileReels(row), row.display_name, "/profile/" + encodeURIComponent(row.slug || row.user_id));
   }
   for (const row of companies.data ?? []) {
     if (!row.owner_user_id || blocked.includes(row.owner_user_id) || !homeCompanyLogo(row.logo_url)) continue;
-    const reel = vimeoShowreel(row.vimeo);
-    if (reel) add([reel.href], row.name, "/companies/" + encodeURIComponent(row.slug || row.id));
+    add(profileReels({ video_reels: row.video_reels, reel_url: vimeoShowreel(row.vimeo)?.href }), row.name, "/companies/" + encodeURIComponent(row.slug || row.id));
   }
   const pool = [...candidates.values()];
   const start = day % (pool.length || 1);

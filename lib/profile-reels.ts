@@ -8,10 +8,12 @@ export type ProfileReel = {
   title?: string;
 };
 
-type ReelFields = Partial<Pick<UserProfile, "reel_url" | "showreel_url" | "video_links" | "profile_links" | "website_url">>;
+type ReelFields = Partial<Pick<UserProfile, "reel_url" | "showreel_url" | "video_links" | "video_reels" | "profile_links" | "website_url">>;
+export type VideoReelInput = { url: string; title: string };
+export const MAX_VIDEO_REELS = 12;
 
 // Build both destinations from validated identifiers. Never embed a submitted URL.
-function parseReel(value: unknown): ProfileReel | null {
+export function parseReel(value: unknown): ProfileReel | null {
   const href = profileLinkUrl(value);
   if (!href) return null;
   const url = new URL(href);
@@ -62,7 +64,64 @@ export function matchesReel(url: string, reels: readonly ProfileReel[]): boolean
   return !!candidate && reels.some(reel => reel.href === candidate.href);
 }
 
+/** Keep titles beside their destination. A draft can still contain a partial URL. */
+export function draftVideoReels(value: unknown): VideoReelInput[] | null {
+  if (!Array.isArray(value)) return null;
+  const result: VideoReelInput[] = [];
+  for (const item of value) {
+    if (!item || typeof item.url !== "string" || typeof item.title !== "string") return null;
+    result.push({ url: item.url, title: item.title });
+  }
+  return result;
+}
+
+/** Only canonical video destinations can be saved. Empty editor rows carry no content. */
+export function validateVideoReels(value: unknown): VideoReelInput[] | null {
+  if (!Array.isArray(value) || value.length > MAX_VIDEO_REELS ||
+      value.some(item => !item || typeof item !== "object" || Array.isArray(item) ||
+        Object.keys(item).some(key => key !== "url" && key !== "title"))) return null;
+  const items = draftVideoReels(value);
+  if (!items) return null;
+  const urls = new Set<string>();
+  const result: VideoReelInput[] = [];
+  for (const item of items) {
+    if (item.title.length > 100 || /[\u0000-\u001f\u007f]/u.test(item.title) || item.url.length > 2000) return null;
+    const title = item.title.trim();
+    if (!item.url.trim() && !title) continue;
+    const reel = parseReel(item.url);
+    if (!reel || urls.has(reel.href)) return null;
+    urls.add(reel.href);
+    result.push({ url: reel.href, title });
+  }
+  return result;
+}
+
+/** Preserve old, even unsupported, destinations in the editor until their owner changes them. */
+export function videoReelsForEdit(profile: ReelFields): VideoReelInput[] {
+  const stored = draftVideoReels(profile.video_reels);
+  if (stored) return stored;
+  const urls = Array.isArray(profile.video_links) ? profile.video_links.filter(url => typeof url === "string" && url.trim()) : [];
+  const legacy = profile.reel_url || profile.showreel_url;
+  const identity = (url: string) => parseReel(url)?.href ?? url;
+  const byUrl = new Map<string, VideoReelInput>();
+  for (const url of urls) {
+    const key = identity(url);
+    if (!byUrl.has(key)) byUrl.set(key, { url, title: "" });
+  }
+  const rows = [...byUrl.values()];
+  if (typeof legacy === "string" && legacy.trim() && !byUrl.has(identity(legacy))) rows.unshift({ url: legacy, title: "" });
+  return rows;
+}
+
 export function profileReels(profile: ReelFields): ProfileReel[] {
+  // [] is an explicit removal. Never resurrect an older link after the last deletion.
+  if (profile.video_reels != null) {
+    const rows = validateVideoReels(profile.video_reels) ?? [];
+    return rows.map(({ url, title }) => {
+      const reel = parseReel(url)!;
+      return title ? { ...reel, title } : reel;
+    });
+  }
   // Match the editor: preserve the ordered list and prepend a distinct legacy reel.
   const videos = Array.isArray(profile.video_links) ? profile.video_links : [];
   const reels = new Map<string, ProfileReel>();

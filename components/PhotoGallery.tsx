@@ -1,5 +1,6 @@
 "use client";
 
+import { layoutGallery } from "@/lib/gallery-rows";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -42,7 +43,8 @@ export function PhotoGallery({
       {selectedPhoto && <PhotoDialog key={`${selectedPhoto.profileId}:${selectedPhoto.imageUrl}`} photo={selectedPhoto} onClose={closePhoto} resumeLike={resumeLike} />}
       {visibleItems.length > 0 ? (
         <section aria-label={uiText("Ui.text_18ef0b1311b0e3")} className="site-container pb-6">
-          <div role="list" className="columns-2 gap-0 md:columns-3 xl:columns-4">
+          <h2 className="hidden" data-gallery-photos="">{uiText("profile.sectionPhotos")}</h2>
+          <div ref={layoutGallery} role="list" className="columns-2 gap-0 md:columns-3 xl:columns-4">
             {visibleItems.map((item) => (
               <article role="listitem" key={`${item.profileId}-${item.imageUrl}`} className="relative block w-full break-inside-avoid overflow-hidden">
                 <Link
