@@ -1,6 +1,8 @@
-## CineGenius Job-Redaktion · 28. Dezember 2026
+## CineGenius Job-Redaktion · 28. Dezember 2026 · veröffentlicht
 
 Unter Jobs führt „Externe Stellenangebote“ zu den redaktionellen Hinweisen. Nur freigegebene, gültige Einträge erscheinen dort. Bewerbungen gehen über den externen Link zum Arbeitgeber oder dessen Bewerbungsportal. Interne Angaben zu Gewerk, Sprache und Prüfung bleiben im Adminbereich. Die Agentenautomatik bleibt aus. [Betrieb](job-proposals.md)
+
+[Externe Stellenangebote](https://www.cinegenius.co/jobs/external) sind auf beiden .co-Adressen erreichbar. Der erste Gasttest zeigte, dass die Kopfzeile den Link überdeckte. Seit Webstand `81871f3b` über `dpl_5hBjRfdaGJm9ohK7Bw5StefQLLtH` steht der Link unter der Seitenüberschrift. Beide gehosteten Bauten waren erfolgreich. Nach dem lokalen Abbruch der Überwachung wurden die Aufträge beim Anbieter und die geänderten Dateien separat geprüft. 170 Fachfälle vor und 102 nach der Korrektur, je 22 Designprüfungen und 24 Sprachkataloge, sechs Datenbankzugriffsprüfungen und Live-Navigation bei 320, 390, 768 und 1440 Pixeln bestanden. Die Startseiten lieferten trotz einer Bauwarnung je zehn Locationlinks. Keine aussagekräftigen PostHog-Daten im Prüfzeitraum. Die öffentliche Liste war leer. Keine echte Adminentscheidung, automatische Einreichung oder native Veröffentlichung. Beleg unter `/srv/cinegenius/handoffs/20261228-job-desk-live/receipt.safe.json`.
 
 ## Vimeo in Fresh Frames · 28. Dezember 2026 · veröffentlicht
 
