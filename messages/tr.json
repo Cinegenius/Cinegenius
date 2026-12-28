@@ -17584,7 +17584,8 @@
       "project": "Proje",
       "funding": "Finansman",
       "film": "Film",
-      "set": "Kamera arkası"
+      "set": "Kamera arkası",
+      "other": "Diğer"
     },
     "phase": {
       "idea": "Film fikri",
@@ -17627,7 +17628,8 @@
       "project": "Devam eden bir projeyi",
       "funding": "Finansman arayan bir projeyi",
       "film": "Tamamlanmış bir filmi",
-      "set": "Kamera arkasını"
+      "set": "Kamera arkasını",
+      "other": "Diğer"
     },
     "story": "Hikâyen",
     "need": "Aranan görev",

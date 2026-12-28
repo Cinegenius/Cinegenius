@@ -17584,7 +17584,8 @@
       "project": "Proyecto",
       "funding": "Financiación",
       "film": "Película",
-      "set": "Entre bastidores"
+      "set": "Entre bastidores",
+      "other": "Otro"
     },
     "phase": {
       "idea": "Idea para una película",
@@ -17627,7 +17628,8 @@
       "project": "Un proyecto en marcha",
       "funding": "Un proyecto que busca financiación",
       "film": "Una película terminada",
-      "set": "Entre bastidores"
+      "set": "Entre bastidores",
+      "other": "Otro"
     },
     "story": "Tu historia",
     "need": "Puesto que buscas cubrir",

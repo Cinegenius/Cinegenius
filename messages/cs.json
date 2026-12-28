@@ -17584,7 +17584,8 @@
       "project": "Projekt",
       "funding": "Financování",
       "film": "Film",
-      "set": "Ze zákulisí"
+      "set": "Ze zákulisí",
+      "other": "Jiné"
     },
     "phase": {
       "idea": "Námět na film",
@@ -17627,7 +17628,8 @@
       "project": "Rozpracovaný projekt",
       "funding": "Projekt hledající financování",
       "film": "Hotový film",
-      "set": "Pohled do zákulisí"
+      "set": "Pohled do zákulisí",
+      "other": "Jiné"
     },
     "story": "Tvůj příběh",
     "need": "Hledaná profese",

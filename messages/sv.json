@@ -17584,7 +17584,8 @@
       "project": "Projekt",
       "funding": "Finansiering",
       "film": "Film",
-      "set": "Bakom kulisserna"
+      "set": "Bakom kulisserna",
+      "other": "Övrigt"
     },
     "phase": {
       "idea": "Filmidé",
@@ -17627,7 +17628,8 @@
       "project": "Ett pågående projekt",
       "funding": "Ett projekt som söker finansiering",
       "film": "En färdig film",
-      "set": "Bakom kulisserna"
+      "set": "Bakom kulisserna",
+      "other": "Övrigt"
     },
     "story": "Din berättelse",
     "need": "Sökt roll",

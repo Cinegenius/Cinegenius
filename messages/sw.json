@@ -17578,7 +17578,8 @@
       "project": "Mradi",
       "funding": "Ufadhili",
       "film": "Filamu",
-      "set": "Nyuma ya pazia"
+      "set": "Nyuma ya pazia",
+      "other": "Nyingine"
     },
     "phase": {
       "idea": "Wazo la filamu",
@@ -17621,7 +17622,8 @@
       "project": "Mradi unaoendelea",
       "funding": "Mradi unaotafuta ufadhili",
       "film": "Filamu iliyokamilika",
-      "set": "Nyuma ya pazia"
+      "set": "Nyuma ya pazia",
+      "other": "Nyingine"
     },
     "story": "Hadithi yako",
     "need": "Nafasi inayohitajika",

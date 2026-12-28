@@ -87,7 +87,7 @@ export function HomeSpotlight({items}:{items:FocusCard[]}) {
   </section>;
 }
 const options={kind:"Organizations.type",phase:"ProjectPhase.label",need:"FocusDesk.need",genre:"profile.labelGenre",city:"creators.filterCity",country:"creators.filterCountry",language:"creators.filterLanguage",year:"CompanyVideos.year",minutes:"BookingRequest.duration"};
-const labels={discover:"Focus.discover",people:"Focus.people",projects:"nav.projects",set:"Focus.kind.set",funding:"Focus.funding",cinema:"Focus.cinema",saved:"HomeNews.saved"};
+const labels={discover:"Focus.discover",people:"Focus.people",projects:"nav.projects",set:"Focus.kind.set",funding:"Focus.funding",cinema:"Focus.cinema",other:"Focus.kind.other",saved:"HomeNews.saved"};
 const initial={tab:"discover" as FocusTab,query:"",filters:{} as Facets,expanded:false,slide:0};
 export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const t=useTranslations();
@@ -96,6 +96,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const marks=useSavedFocus();
   const [view,set]=useViewState("focus",initial);
   const {tab,filters,query,expanded,slide}=view;
+  const tabs=focusTabs.filter(key=>key!=="other" || tab===key || items.some(item=>focusKinds(item).includes(key)));
   const section=items.filter(row=>focusTabMatches(row,tab,marks.saved));
   const results=filterFocus(section,query,filters,t);
   const optionLabel=(key:FocusFacet,value:string)=>key==="kind"||key==="phase"?t("Focus."+key+"."+value):key==="minutes"?value+" min":value;
@@ -110,7 +111,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
     .filter(({key,list})=>list.length>1 || (list.length===1 && section.some(row=>!row[key])));
   const category=facets.find(({key})=>key==="kind");
   const extra=native?facets:facets.filter(({key})=>key!=="kind");
-  const groups=showHero?(["people","projects","cinema","set"] as const).map(sectionId=>({
+  const groups=showHero?(["people","projects","cinema","set","other"] as const).map(sectionId=>({
     sectionId,rows:results.filter(row=>row!==hero && focusShelf(row.kind)===sectionId),
   })):[{sectionId:tab,rows:results}];
   const reset=()=>set({...initial,tab});
@@ -118,10 +119,10 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
     <div className={"browse-toolbar "+s.toolbar}>
       <select className={s.category} aria-label={t("Focus.title")} value={tab}
         onChange={e=>set({...initial,tab:e.target.value as FocusTab})}>
-        {focusTabs.map(key=><option key={key} value={key}>{t(labels[key])}</option>)}
+        {tabs.map(key=><option key={key} value={key}>{t(labels[key])}</option>)}
       </select>
       <nav aria-label={t("Focus.title")} className={s.tabs}>
-        {focusTabs.map(key=><button key={key} aria-pressed={tab===key} onClick={()=>set({...initial,tab:key})}>
+        {tabs.map(key=><button key={key} aria-pressed={tab===key} onClick={()=>set({...initial,tab:key})}>
           {key==="saved"&&<Bookmark aria-hidden size={15}/>}{t(labels[key])}</button>)}
       </nav>
       <div className={s.search}><label><Search size={18} aria-hidden/>

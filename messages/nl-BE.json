@@ -17584,7 +17584,8 @@
       "project": "Project",
       "funding": "Financiering",
       "film": "Film",
-      "set": "Achter de schermen"
+      "set": "Achter de schermen",
+      "other": "Anders"
     },
     "phase": {
       "idea": "Filmidee",
@@ -17627,7 +17628,8 @@
       "project": "Een lopend project",
       "funding": "Een project dat financiering zoekt",
       "film": "Een voltooide film",
-      "set": "Een kijkje achter de schermen"
+      "set": "Een kijkje achter de schermen",
+      "other": "Anders"
     },
     "story": "Je verhaal",
     "need": "Gezochte functie",

@@ -17584,7 +17584,8 @@
       "project": "Progetto",
       "funding": "Finanziamento",
       "film": "Film",
-      "set": "Dietro le quinte"
+      "set": "Dietro le quinte",
+      "other": "Altro"
     },
     "phase": {
       "idea": "Idea per un film",
@@ -17627,7 +17628,8 @@
       "project": "Un progetto in corso",
       "funding": "Un progetto in cerca di fondi",
       "film": "Un film finito",
-      "set": "Dietro le quinte"
+      "set": "Dietro le quinte",
+      "other": "Altro"
     },
     "story": "La tua storia",
     "need": "Ruolo cercato",

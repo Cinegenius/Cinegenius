@@ -17584,7 +17584,8 @@
       "project": "Projet",
       "funding": "Financement",
       "film": "Film",
-      "set": "En coulisses"
+      "set": "En coulisses",
+      "other": "Autre"
     },
     "phase": {
       "idea": "Idée de film",
@@ -17627,7 +17628,8 @@
       "project": "Un projet en cours",
       "funding": "Un projet en quête de financement",
       "film": "Un film terminé",
-      "set": "Les coulisses"
+      "set": "Les coulisses",
+      "other": "Autre"
     },
     "story": "Ton histoire",
     "need": "Poste à pourvoir",

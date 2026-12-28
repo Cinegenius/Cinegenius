@@ -1,6 +1,6 @@
 import {focusKinds, focusNeeds, focusHasProject, type FocusKind, type FocusPublic} from "./focus";
 
-export const focusTabs = ["discover", "people", "projects", "set", "funding", "cinema", "saved"] as const;
+export const focusTabs = ["discover", "people", "projects", "set", "funding", "cinema", "other", "saved"] as const;
 export type FocusTab = typeof focusTabs[number];
 export type FocusCard = Pick<FocusPublic, "id"|"kind"|"kinds"|"title"|"intro"|"author"|"image"|"phase"|"need"|"pay"|"needs"|"city"|"country"|"language"|"genre"|"year"|"minutes"|"highlight"|"goal"|"raised"|"until"> & {
   available: boolean;
@@ -31,7 +31,7 @@ export function focusCard(entry: FocusPublic, role?: string | ((id:string)=>stri
 export function focusShelf(kind:FocusKind) {
   if (kind==="self" || kind==="company") return "people";
   if (kind==="film") return "cinema";
-  if (kind==="set") return "set";
+  if (kind==="set" || kind==="other") return kind;
   return "projects";
 }
 export function focusTabMatches(item:FocusCard, tab: FocusTab, saved: readonly string[]) {
@@ -41,7 +41,8 @@ export function focusTabMatches(item:FocusCard, tab: FocusTab, saved: readonly s
     case "projects": return focusHasProject(kinds);
     case "funding": return item.funding && (!item.until || item.until >= new Date().toISOString().slice(0,10));
     case "cinema": return (kinds.includes("film") && item.available) || !!(item.screening && item.screening.date >= new Date().toISOString().slice(0,10));
-    case "set": return kinds.includes("set");
+    case "set":
+    case "other": return kinds.includes(tab);
     case "saved": return saved.includes(item.id);
     default: return true;
   }

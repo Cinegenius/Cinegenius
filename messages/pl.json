@@ -17584,7 +17584,8 @@
       "project": "Projekt",
       "funding": "Finansowanie",
       "film": "Film",
-      "set": "Za kulisami"
+      "set": "Za kulisami",
+      "other": "Inne"
     },
     "phase": {
       "idea": "Pomysł na film",
@@ -17627,7 +17628,8 @@
       "project": "Projekt w toku",
       "funding": "Projekt szukający finansowania",
       "film": "Gotowy film",
-      "set": "Kulisy produkcji"
+      "set": "Kulisy produkcji",
+      "other": "Inne"
     },
     "story": "Twoja historia",
     "need": "Poszukiwana rola",

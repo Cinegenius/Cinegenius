@@ -17584,7 +17584,8 @@
       "project": "Projekt",
       "funding": "Finanszírozás",
       "film": "Film",
-      "set": "A kulisszák mögött"
+      "set": "A kulisszák mögött",
+      "other": "Egyéb"
     },
     "phase": {
       "idea": "Filmötlet",
@@ -17627,7 +17628,8 @@
       "project": "Egy folyamatban lévő projektet",
       "funding": "Egy támogatást kereső projektet",
       "film": "Egy kész filmet",
-      "set": "A kulisszák mögötti munkát"
+      "set": "A kulisszák mögötti munkát",
+      "other": "Egyéb"
     },
     "story": "A történeted",
     "need": "Keresett munkakör",
