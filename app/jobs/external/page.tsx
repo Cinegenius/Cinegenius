@@ -16,7 +16,7 @@ export default async function ExternalJobs({searchParams}:{searchParams:Promise<
   if (error) throw new Error("external_jobs_read_failed");
   const countries = new Intl.DisplayNames(locale,{type:"region"});
   const rows: JobNotice[] = data ?? [];
-  return <main className="site-container py-8 [overflow-wrap:anywhere]">
+  return <main className="site-container pt-20 pb-8 [overflow-wrap:anywhere]">
     <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-border pb-2">
       <Link href="/jobs" className="inline-flex min-h-11 items-center text-gold">← {t("nav.jobs")}</Link>
       <p className="text-sm font-semibold text-text-muted">{t("ExternalJobs.desk")}</p>

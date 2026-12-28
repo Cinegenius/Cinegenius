@@ -31,12 +31,14 @@ import { ArrowUpRight,Briefcase,Calendar,MapPin } from "lucide-react";
 import { useLocale,useTranslations } from "next-intl";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense,useMemo } from "react";
+import { Suspense,useMemo,type ReactNode } from "react";
 
 const PAGE_SIZE = 24;
 
 
-function JobsInner({ serverJobs }: { serverJobs: Job[] }) {
+type JobsContentProps = { serverJobs: Job[]; children?: ReactNode };
+
+function JobsInner({ serverJobs, children }: JobsContentProps) {
   const ui = useTranslations(), t = useTranslations("jobs"), copy = useTranslations("JobsRefresh"), locale = useLocale();
   const params = useSearchParams();
   const nativeAppearance = useNativeAppAppearance();
@@ -141,6 +143,7 @@ function JobsInner({ serverJobs }: { serverJobs: Job[] }) {
 
   return <main className="min-h-screen mobile-bottom-nav-clear">
     <PageHeader withBackdrop={false} directoryTitle={ui("nav.jobs")} badge={t("heroBadge")} title={t("heroTitle")} titleHighlight={t("heroTitleHighlight")} description={copy("intro")} cta={{ label: t("postJobBtn"), href: "/inserat?group=jobs" }} />
+    {children}
     <MobileBrowseControls nativeMoreCategory nativeViewControls={<DirectoryViewControls value={nativeView} onChange={setNativeView} />} nativePlaceFilters={<NativeBrowsePlaceFilters area="jobs" rows={allJobs} value={{country:countryFilter,region:regionFilter,city:cityFilter}} onChange={value => {geography.setEnabled(false);updatePlaceFilters(value);}} radius={radius} onRadiusChange={setRadius} />} nativeFilterArea="jobs" placeFilters={placeFields} nativeCategory={{label:ui("BrowseFilters.jobs"),value:jobTypeFilter === "alle" ? "" : jobTypeFilter,options:employments,onChange:value => setJobTypeFilter(value || "alle")}} nativeCategoryKind="departments" preference={<BrowseGeography geography={geography} />} query={query} onQueryChange={setQuery} searchPlaceholder={t("searchPlaceholder")} sortValue={sortKey} sortOptions={sorts} onSortChange={value => { geography.setEnabled(false); setSortKey(value); }}
       categoryLabel={t("filterDeptRole")} allCategoryLabel={ui("Ui.text_bc0b501bb3186b")} categories={departments} categoryValue={selectedDeptId ?? ""} onCategoryChange={changeDepartment}
       resultCount={filtered.length} resultSummary={t("results", { count: filtered.length })} filterCount={chips.length} chips={chips} onReset={clearAll} resetLabel={t("emptyReset")} showResultsLabel={t("results", { count: filtered.length })}>
@@ -155,6 +158,6 @@ function JobsInner({ serverJobs }: { serverJobs: Job[] }) {
   </main>;
 }
 
-export default function JobsContent({ serverJobs }: { serverJobs: Job[] }) {
-  return <Suspense><JobsInner serverJobs={serverJobs} /></Suspense>;
+export default function JobsContent(props: JobsContentProps) {
+  return <Suspense><JobsInner {...props} /></Suspense>;
 }

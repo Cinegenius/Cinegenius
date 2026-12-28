@@ -40,9 +40,10 @@ export default async function JobsPage() {
 
   const external = process.env.EXTERNAL_JOB_NOTICES_ENABLED === "1";
   return <DirectoryPage area="jobs" publicIndex>
-    {external && <div className="site-container pt-3">
-      <Link className="inline-flex min-h-11 items-center font-semibold text-gold" href="/jobs/external">{(await getMetadataTranslations("ExternalJobs"))("notices")} →</Link>
-    </div>}
-    <JobsContent serverJobs={serverJobs} />
+    <JobsContent serverJobs={serverJobs}>
+      {external && <div className="site-container">
+        <Link className="inline-flex min-h-11 items-center font-semibold text-gold" href="/jobs/external">{(await getMetadataTranslations("ExternalJobs"))("notices")} →</Link>
+      </div>}
+    </JobsContent>
   </DirectoryPage>;
 }
