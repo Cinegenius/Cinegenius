@@ -34,7 +34,7 @@ import { compressImage, compressAvatar, MAX_FUNCTION_UPLOAD_BYTES, safeObjectURL
 import {
   Camera, CheckCircle, User, Lock, Bell, Film, Package,
   Plus, X, Save, Upload, ShieldCheck, AlertCircle, Loader2,
-  Globe, Plane, Video, Banknote, Clapperboard, Link2, AtSign, PlayCircle, ExternalLink,
+  Globe, Plane, Video, Banknote, Clapperboard, AtSign, PlayCircle, ExternalLink,
   Users2, Eye, EyeOff, Pencil, Check, Search, ChevronDown, ChevronLeft,
 } from "lucide-react";
 import LicensePicker from "@/components/LicensePicker";
