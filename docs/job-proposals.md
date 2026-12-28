@@ -1,5 +1,13 @@
 # Externe Jobvorschläge im Web
 
+## Startseite und Jobübersicht · 28. Dezember 2026
+
+Die Startseite liest unabhängig von den Mitgliederangeboten die ersten fünf freigegebenen Hinweise in der Reihenfolge von Frist und Kennung. Der Titel öffnet `/jobs/external?job=…`. Beim Öffnen prüft die Datenbank die öffentliche Sichtbarkeit erneut. Ausgeblendete oder abgelaufene Einträge liefern keine Stellendaten. Die vollständige Liste unter `/jobs/external` und der vom Agenten geprüfte Seitenaufbau bleiben erhalten.
+
+Unter `/jobs` fließen die öffentlichen Hinweise in die gemeinsame Suche, Trefferzahl und Blätterfunktion ein. Die Suche umfasst Arbeitgeber, Titel und Ort. Bestätigte Angaben wie Land und bezahlte Tätigkeit werden berücksichtigt. Ohne passende öffentliche Daten bleiben Fachfilter wie Beschäftigungsart oder Gewerk leer. Aus der Frist werden weder Drehbeginn noch Veröffentlichungszeit abgeleitet. Bei gleicher Sortierung ohne Veröffentlichungszeit bleiben die externen Hinweise in Fristreihenfolge. Es gibt keine interne Bewerbung auf externe Stellen. Ein Ausfall der externen Abfrage lässt die Mitgliederangebote verfügbar.
+
+170 Prüfungen zu externen Stellen, Jobdaten, Navigation und Ortssuche sowie sechs gezielte Startseitentests bestanden. Bei der breiteren Prüfung blieben drei ältere Annahmen zu News-Link, Suchziel und Anzahl der Direkteinstiege offen. Am Ausgangsstand `1f998c6b` mit derselben Ergänzung der fehlenden Spotlight-Testkomponente reproduziert. Die Startseitenvorschau wurde in 33 Kombinationen aus Sprache und Breite mit Testdaten geprüft. In der ersten deutschen 320-Pixel-Probe brach die Überschrift innerhalb eines Wortes um. Die Korrektur lässt dort zwei vollständige Zeilen zu. Die Liveprüfung umfasst Auswahl, Rückweg, vollständige Liste, Zuordnung beider externen Links und das Eingrenzen auf Helsingborg mit anschließendem Zurücksetzen. Keine Bewerbung abgeschickt und kein physisches Mobilgerät geprüft. Der Bau meldete zeitweise fehlende Startseitenempfehlungen. Bei der öffentlichen Nachprüfung lieferten beide Adressen jeweils zehn unterschiedliche Locationlinks.
+
 ## Automatische Veröffentlichung im Auftrag von Markus · 28. Dezember 2026
 
 Der neue Dienst arbeitet unabhängig von News, Clerk-Agentenkonten und der manuellen Vorschlagsliste. Für diese Liste bleibt die Prüfung durch eine zweite Person erhalten. Der im Entwurf beschriebene reine Einreichungsdienst wird nicht parallel gestartet.

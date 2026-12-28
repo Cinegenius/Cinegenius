@@ -1,3 +1,9 @@
+## Externe Stellen auf Startseite und unter Jobs · 28. Dezember 2026 · veröffentlicht
+
+Die Startseite zeigt bis zu fünf externe Stellen mit der nächsten Bewerbungsfrist. Ein Klick führt zur geprüften Einzelanzeige. „Alle anzeigen“ öffnet die vollständige Rubrik. Die Jobübersicht berücksichtigt externe Stellen bei Suche, Trefferzahl und passenden Filtern. Quelle und Bewerbung sind dort direkt erreichbar. Mitgliederinserate und ihre Bewerbungen bleiben getrennt. Grundlage ist auf allen drei Seiten dieselbe öffentliche Auswahl. Unter 360 Pixeln entfällt das dekorative Symbol vor der Überschrift.
+
+Webstand `9538f559` und anschließende Anpassung `8924dd8c` über `dpl_MPp2F6GmpYnjgb2fVgmXZ8mFJjdD` veröffentlicht. 176 gezielte Tests, 22 Designprüfungen, 24 Sprachkataloge und vollständige Typprüfung bestanden. Beide .co-Einstiege mit fünf Stellen, alle fünf Einzelansichten, Quellen und Bewerbungsziele geprüft. Gastprüfung in Chromium bei 320, 390 und 1440 Pixeln. Drei bestehende Unterschiede zwischen Startseitentests und Navigation auch am Ausgangsstand. Keine Änderung am Agenten, der Datenbank oder der nativen App. [Prüfstand und Grenzen](docs/job-proposals.md).
+
 ## Kombinierbare Vorstellungen in Spotlight · 28. Dezember 2026 · Website veröffentlicht
 
 Unter [Spotlight](/spotlight/einreichen) sind alle acht Bereiche frei kombinierbar. Ein persönliches Porträt kann zum Beispiel einen Drehbuchauszug, Teamgesuche und eine Videopräsentation enthalten. Bewerbung, Interviewfragen, Auszeichnungen, Agenturen und Kinotermine sind freiwillig. Das Crew- oder Firmenprofil bleibt erhalten. Redaktion und einreichendes Mitglied geben die Fassung vor Veröffentlichung frei. Andere genannte Personen entscheiden unter [Meine Beiträge](/spotlight/meine-beitraege) über ihren Profilverweis.
