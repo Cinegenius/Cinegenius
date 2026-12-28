@@ -216,6 +216,9 @@
 .home-job:last-child { border-bottom: 1px solid var(--color-border-light); }
 .home-external-job, #home-external-jobs-title { overflow-wrap: anywhere; }
 .home-external-job .home-job-meta > span { min-width: 0; }
+@media (max-width: 359px) {
+  #home-external-jobs-title > svg { display: none; }
+}
 .home-opportunities > section + section .home-row-heading { margin-top: 24px; }
 .home-job:hover { background: #ffffff06; }
 .home-job > svg { color: var(--frame-lime); }
