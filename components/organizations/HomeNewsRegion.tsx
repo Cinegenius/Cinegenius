@@ -38,11 +38,11 @@ export default function HomeNewsRegion({region, codes, topic, topics, empty = fa
       <div className="w-full min-w-0 lg:self-end">
         <div className="grid w-full min-w-0 grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:max-w-xl">
           <NewsCountrySelect value={region.selection} country={region.country} codes={codes} onChange={value => choose('country', value)} disabled={pending}/>
-          <BrowseSelect label={organizations('topics')} value={topic.selection} onChange={value => choose('topic', value)} disabled={pending} icon={<SlidersHorizontal size={17} />} options={[
+          <div className={styles.topicSelect}><BrowseSelect label={organizations('topics')} value={topic.selection} onChange={value => choose('topic', value)} disabled={pending} icon={<SlidersHorizontal size={17} />} options={[
             {value: 'all', label: t('allTopics')},
             ...(topic.selection !== 'all' && !topics.includes(topic.selection) ? [{value: topic.selection, label: organizations(`topic.${topic.selection}`), disabled: true}] : []),
             ...topics.map(value => ({value, label: organizations(`topic.${value}`)})),
-          ]} />
+          ]} /></div>
         </div>
         {error && <p role="alert" className="mt-2 text-sm text-text-secondary">{t('saveError')}</p>}
         {failed ? <div role="status" className="mt-2 text-sm text-text-secondary">{t('loadError')} <button type="button" onClick={() => startTransition(() => router.refresh())} disabled={pending} className="inline-flex min-h-11 items-center px-2 text-gold">{t('retry')}</button></div>

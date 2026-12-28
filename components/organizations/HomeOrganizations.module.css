@@ -62,14 +62,14 @@
  padding:0; min-width:0;
  & .front, & .front[data-count="1"] { display:block; }
  & .headlines { margin:0; padding:0; border:0; }
- & .rubric, & .selection [data-news-topics] { display:none; }
+ & .rubric { display:none; }
  & .column, & .headlines .column, & .headlines .column + .column {
    margin:0; padding-block:7px; border:0; border-top:1px solid var(--rule);
  }
- & .selection { margin-block:6px 8px; }
+
  & .filters { border:0; padding:0; margin:0; }
  & .filters > div { max-width:none; }
- & .filters > div > div:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:none; }
+ & .filters > div > div:first-child { display:block; max-width:none; }
  & .filters button[aria-haspopup] {
    font-size:13px; color:var(--ink); padding:0 10px; gap:7px;
    border:1px solid var(--rule); border-radius:2px; min-height:40px;
@@ -117,17 +117,61 @@
    }
    & .filters :is([role="alert"],[role="status"]) { color: var(--muted); }
    & .filters :is([role="alert"],[role="status"]) button { color: var(--accent); }
+   & .selection { display: contents; }
+   & .topicSelect { display: none; }
+   & .selection [data-news-topics] {
+     grid-area: 2 / 1 / 3 / -1;
+     display: grid;
+     grid-auto-flow: column;
+     grid-auto-columns: minmax(0, 1fr);
+     gap: 0;
+     margin: 10px 0 0;
+     border-block: 3px double var(--ink);
+     border-bottom: 1px solid var(--ink);
+     overflow: visible;
+     & button {
+       padding: 6px 4px;
+       min-height: 44px;
+       font: 650 14px/1.2 var(--font-sans);
+       color: var(--ink);
+       border: 0;
+       border-inline-end: 1px solid var(--rule);
+       white-space: normal;
+       overflow-wrap: anywhere;
+       hyphens: auto;
+     }
+     & button:last-child { border-inline-end: 0; }
+     & button:hover { color: var(--accent); }
+     & button[aria-pressed=true] { background: var(--accent); color: #fff; }
+     & button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+     @container (max-width: 770px) {
+       grid-auto-flow: row;
+       grid-template-columns: repeat(3, minmax(0, 1fr));
+       & button { font-size: 12px; }
+       & button:nth-child(n+4) { border-top: 1px solid var(--rule); }
+       & button:nth-child(3n) { border-inline-end: 0; }
+       & button:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+       & button:last-child:nth-child(3n+2) { grid-column: span 2; }
+     }
+   }
+   & .filters { grid-column: 1 / -1; min-width: 0; order: 3; margin-top: 8px; }
    & .front { position: relative; }
-   & .front::before, & .front::after {
+   & .front > .column { border-top: 0; }
+   & .front::after {
      content: "";
      position: absolute;
      inset-inline: 0;
      pointer-events: none;
    }
-   & .front::before { top: -1px; border-top: 3px double var(--ink); }
    & .front::after { bottom: 0; border-top: 1px solid var(--rule); }
    @container (min-width: 815px) {
-     & .front::before { top: -13px; }
+     & .filters:not(:has([role="status"],[role="alert"])) {
+       grid-area: 1 / 1 / 2 / -1;
+       justify-self: center;
+       width: 215px;
+       margin: 0;
+       order: 0;
+     }
      & .front::after { bottom: -7px; }
      & .headlines { position: relative; }
      & .headlines::before {
@@ -143,11 +187,9 @@
 
 /* Full-width feature and a separate column of shorter headlines. */
 :global(main.home-page .home-feed) .section .panel[data-home-news] {
- & .selection { max-width: 480px; width: 100%; margin-block: 8px 18px; }
  & .column, & .headlines .column, & .headlines .column + .column { padding-block: 14px; }
  @container (min-width: 815px) {
-   & .selection { grid-area: 1 / 1 / 2 / -1; justify-self: center; max-width: min(44cqi, 490px); margin: 0; }
-   & .front, & .front[data-count="1"] { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--home-gap); margin-block: 24px 12px; }
+   & .front, & .front[data-count="1"] { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--home-gap); margin-block: 14px 12px; }
    & .front > .column { padding: 0; border: 0; }
    & .headlines { display: grid; grid-auto-rows: minmax(min-content,1fr); align-self: stretch; }
    & .headlines .column { display: grid; align-content: center; }

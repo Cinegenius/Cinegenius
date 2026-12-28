@@ -5,7 +5,7 @@ import {organizationDiscovery, latestOrganizationEntries} from '@/lib/organizati
 import {newsRegion} from '@/lib/news-region-server';
 import {homeNewsFacets} from '@/lib/news-discovery';
 import {homeNewsTopic} from '@/lib/news-topic-server';
-import {isOrganizationTopic, type OrganizationTopic} from '@/lib/organization-taxonomy';
+import {JOURNAL_TOPICS, isOrganizationTopic, type OrganizationTopic} from '@/lib/organization-taxonomy';
 import {homeNewsLayout, homeNewsSection} from '@/lib/home-news-layout';
 import HomeNewsRegion from './HomeNewsRegion';
 import {countryCode} from '@/lib/places/core';
@@ -32,14 +32,18 @@ export default async function HomeOrganizations() {
    homeNewsFacets(region.country, selectedTopic),
   ]);
   organizations = results[0].organizations; entries = results[1]; illustrated = results[2];
-  codes = results[3].codes; topics = results[3].topics;
+  codes = results[3].codes;
+  topics = JOURNAL_TOPICS.filter(value => results[3].topics.includes(value) || value === selectedTopic);
  } catch {
   console.error('homepage_organization_discovery_unavailable');
   failed = true;
  }
  const dates = new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'Europe/Berlin'});
  const {front, briefs} = homeNewsLayout(entries, illustrated);
- const headlines = [...briefs, ...front.slice(1)].slice(0, 3);
+ const selected = [...briefs, ...front.slice(1)].slice(0, 3);
+ // Keep the lead and story selection intact, grouping related briefs in first-seen order.
+ const headlines = [...new Set(selected.map(entry => entry.topic))]
+  .flatMap(key => selected.filter(entry => entry.topic === key));
  const sectionLabel = (section: string) => ['education', 'networking', 'technology', 'latest'].includes(section)
   ? editorialT(section) : isOrganizationTopic(section) ? entryT(`topic.${section}`) : editorialT('latest');
  const sectionHref = (section: string) => `/news?${new URLSearchParams({country: region.selection, topic: isOrganizationTopic(section) ? section : topic.selection})}`;
