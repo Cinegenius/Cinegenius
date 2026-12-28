@@ -9,7 +9,7 @@ import { BrowsePreferenceControl } from "@/components/BrowseGeography";
 import NewsCountrySelect from '@/components/organizations/NewsCountrySelect';
 import { rememberNewsCountry, newsCountryCodes, type NewsRegion } from '@/lib/news-region';
 import { rememberNewsTopic } from '@/lib/news-topic';
-import { ORGANIZATION_ENTRY_TYPES, ORGANIZATION_TOPICS } from "@/lib/organization-taxonomy";
+import { JOURNAL_TOPICS, ORGANIZATION_ENTRY_TYPES, ORGANIZATION_TOPICS } from "@/lib/organization-taxonomy";
 import { NativeBrowseQuickFilter } from "@/components/app/NativeBrowseToolbar";
 import { Globe, Search, Tag, X } from "lucide-react";
 import NewsTopicLinks from '@/components/organizations/NewsTopicLinks';
@@ -65,9 +65,7 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
   ];
   if (nativeJournal) {
     // Presentation order only: availability and labels still come from the shared catalogue/facets.
-    const order = ['industry', 'technology', 'education', 'networking', 'funding', 'sustainability'];
-    const topics = topicOptions.filter(option => option.value && !option.disabled)
-      .sort((a, b) => order.indexOf(a.value) - order.indexOf(b.value));
+    const topics = JOURNAL_TOPICS.flatMap(value => topicOptions.filter(option => option.value === value && !option.disabled));
     return <section className={styles.controls} data-native-news-controls aria-busy={pending}>
       <NewsTopicLinks label={t('topics')} pending={pending} onSelect={applyTopic}
         topics={[{value:'', label:ui('HomeNews.now'), active:!draft.topic},
@@ -99,10 +97,9 @@ export default function NewsBrowseControls({ filters, facets, count, region, top
     sortValue="newest" sortOptions={[{ value: "newest", label: ui("jobs.sortNewest") }]} onSortChange={() => {}}
     categoryLabel={t("type")} allCategoryLabel={t("all")} categoryValue={draft.type ?? ""} onCategoryChange={type => change({ type })}
     categories={typeOptions}
-    primaryFilters={() => <div className="grid min-w-0 grid-cols-3 items-end gap-3">
+    primaryFilters={() => <div className="grid min-w-0 grid-cols-2 items-end gap-3">
       <MobileFilterField label={t('type')}><MobileFilterSelect label={t('type')} value={draft.type ?? ''} onChange={applyType} placeholder={t('type')} options={typeOptions} /></MobileFilterField>
       <MobileFilterField label={ui("NewsRegion.countryLabel")}><NewsCountrySelect value={draft.country} country={region.selection === 'auto' ? region.country : ''} codes={codes} disabled={pending} onChange={country => { const next={...draft,country};setDraft(next);apply(next); }}/></MobileFilterField>
-      <MobileFilterField label={t('topicLabel')}><MobileFilterSelect value={draft.topic ?? ''} onChange={topic => {const next={...draft,topic};setDraft(next);setTopicChanged(true);apply(next,true);}} placeholder={t('topicLabel')} options={topicOptions.filter(option => option.value)} /></MobileFilterField>
     </div>}
     nativeQuickFilters={quickFilters} nativeViewControls={nativeViewControls}
     resultCount={pending ? null : count} resultSummary={pending ? ui("MarketplaceNavigation.loading") : ui("BrowseFilters.results", { count })}

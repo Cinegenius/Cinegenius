@@ -6,7 +6,7 @@ import DirectoryPage from "@/components/DirectoryPage";
 import { newsRegion } from '@/lib/news-region-server';
 import { homeNewsTopic } from '@/lib/news-topic-server';
 import { approvedEntries,newsFacetRows } from "@/lib/organization-data";
-import { isOrganizationEntryType,isOrganizationTopic } from "@/lib/organization-taxonomy";
+import { isOrganizationEntryType, isOrganizationTopic, JOURNAL_TOPICS } from "@/lib/organization-taxonomy";
 import { getLocale,getNow,getTranslations } from "next-intl/server";
 import NativeNews, { NativeNewsOrganizationRail, type NativeNewsEntry } from "@/components/app/NativeNews";
 import { publicMapPoint } from "@/lib/places/public-map-point";
@@ -48,6 +48,10 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   };
 
 
+  const availableTopics = new Set(facets.map(row => row.topic));
+  const sections = JOURNAL_TOPICS.filter(value => availableTopics.has(value) || filters.topic === value)
+    .map(value => ({ value, label: t(`topic.${value}`), href: href({ topic: value, page: 1 }), active: filters.topic === value }));
+
   const nativeEntries: NativeNewsEntry[] = filtered.map(entry => {
     // Selected by approvedEntries already. Only this entry's own public place;
     // an organization's source country/seat is never a news/event location.
@@ -71,11 +75,11 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
       journalHeader={<NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:'', scope:region.cookieName}}
         level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')}/>}
       journalActions={<><NewsBookmarks scope={region.cookieName}/><Link href="/organization-dashboard" className={styles.publish}>{editorial('publishNews')}</Link></>}
-      websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', year:'numeric', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} subtitle={editorial('filmWorld')} titleAction={<Link href="/organization-dashboard" className={styles.publish} title={editorial('publishNews')}><PenLine size={17} aria-hidden="true"/><span>{editorial('publishNews')}</span></Link>}/><NewsTopicLinks label={t('topics')} topics={[{value:'all',label:editorial('now'),href:href({topic:'all',page:1}),active:!filters.topic}, ...[...new Set(facets.map(row => row.topic))].filter(isOrganizationTopic).map(value => ({value,label:t(`topic.${value}`),href:href({topic:value,page:1}),active:filters.topic === value}))]}/></div>}
+      websiteHeader={<div className={`site-container ${styles.heading}`}><NewsMasthead journal={{name:editorial('nameplate'), label:editorial('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', year:'numeric', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} level="h1" title={discoveryT('title')} eyebrow={discoveryT('eyebrow')} deck={editorial('deck')} subtitle={editorial('filmWorld')} titleAction={<Link href="/organization-dashboard" className={styles.publish} title={editorial('publishNews')}><PenLine size={17} aria-hidden="true"/><span>{editorial('publishNews')}</span></Link>}/><NewsTopicLinks label={t('topics')} topics={[{value:'all',label:editorial('now'),href:href({topic:'all',page:1}),active:!filters.topic}, ...sections]}/></div>}
       organizationRail={<Suspense fallback={<NativeNewsOrganizationRail organizations={[]} href={organizationsCountryHref(region.country)} />}><NativeNewsOrganizations country={region.country} /></Suspense>}
       controls={{ filters, facets, count, region, topicCookieName: topic.cookieName }} entries={nativeEntries} page={page}
       previousHref={page > 1 ? href({ page: page - 1 }) : null} nextHref={hasMore ? href({ page: page + 1 }) : null}>
-    <NewsDirectoryContent scope={region.cookieName} entries={filtered} now={now} previousHref={page > 1 ? href({page:page - 1}) : null} nextHref={hasMore ? href({page:page + 1}) : null}/>
+    <NewsDirectoryContent sections={sections} scope={region.cookieName} entries={filtered} now={now} previousHref={page > 1 ? href({page:page - 1}) : null} nextHref={hasMore ? href({page:page + 1}) : null}/>
     </NativeNews>
   </main></DirectoryPage>;
 }

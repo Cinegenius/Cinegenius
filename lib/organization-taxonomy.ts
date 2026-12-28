@@ -7,6 +7,11 @@ export const ORGANIZATION_TOPICS = [
   "networking",
 ] as const;
 
+/** Editorial order shared by the Journal tabs and the sections below the lead. */
+export const JOURNAL_TOPICS = [
+  "industry", "technology", "education", "networking", "funding", "sustainability",
+] as const satisfies readonly OrganizationTopic[];
+
 export const ORGANIZATION_ENTRY_TYPES = ["news", "workshop", "training", "event"] as const;
 export const ORGANIZATION_FORMATS = ["onsite", "online", "hybrid"] as const;
 
