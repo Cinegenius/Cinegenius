@@ -1,3 +1,11 @@
+## Vier Plätze für Spotlight und übersichtliche Verzeichnisfilter · 28. Dezember 2026 · Website veröffentlicht
+
+Auf der [Startseite](/) steht [Spotlight](/spotlight) direkt unter Fresh Frames. Die Einladung zur eigenen Vorstellung ist auch vor der ersten Veröffentlichung sichtbar. Die Redaktion kann bis zu vier freigegebene Beiträge gleichzeitig zeigen. Ein einzelner Beitrag erhält die ganze Breite. Auf dem Handy stehen mehrere Beiträge in zwei Spalten.
+
+In Crew, Firmen, Locations und Marktplatz sind Ort, Kategorie oder Gewerk, Land und Umkreis wieder direkt erreichbar. Jobs behält seine eigene Ortsauswahl. Mehrere Kategorien lassen sich auf der Seite kombinieren. Die zusätzlichen Ortsfelder haben Platz für lesbare Angaben. Auf kleinen Geräten bleibt die Aktion zum Zurücksetzen zugänglich.
+
+Webstand `4b409506` über `dpl_JCajp1P42H17wEiomRb1RiJjeAcd` auf beiden .co-Adressen bestätigt. [Prüfstand und Grenzen](CINEGENIUS-WEBSITE-UEBERSICHT.md).
+
 ## Spotlight, kompakte Mehrfachfilter und Startseite · 28. Dezember 2026 · Website veröffentlicht
 
 Spotlight passt Porträts und kombinierte Vorstellungen an die ausgefüllten Abschnitte an. Die wichtigsten Kategorien lassen sich direkt an- und abwählen. Weitere Filter öffnen sich auf der Seite. Auf der Web-Startseite entfällt der Verweis auf Filmprojekte. Die Stellenangebote nutzen die verfügbare Breite.
