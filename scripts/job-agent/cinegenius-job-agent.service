@@ -1,0 +1,16 @@
+[Unit]
+Description=CineGenius Job-Redaktion
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/cinegenius/job-agent
+Environment=STATE_DIRECTORY=/srv/cinegenius/job-agent/state
+Environment=CREDENTIALS_DIRECTORY=/srv/cinegenius/job-agent/private
+ExecStart=/usr/bin/flock -n /srv/cinegenius/job-agent/state/run.lock %h/.local/bin/node scripts/job-agent/run.mjs --publish
+TimeoutStartSec=15min
+Restart=on-failure
+RestartSec=10min
+UMask=0077
+NoNewPrivileges=yes

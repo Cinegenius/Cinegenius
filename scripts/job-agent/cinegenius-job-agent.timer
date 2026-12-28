@@ -1,0 +1,11 @@
+[Unit]
+Description=CineGenius Job-Redaktion täglich um acht Uhr Berliner Zeit
+
+[Timer]
+OnCalendar=*-*-* 08:00:00 Europe/Berlin
+AccuracySec=1s
+Persistent=true
+Unit=cinegenius-job-agent.service
+
+[Install]
+WantedBy=timers.target

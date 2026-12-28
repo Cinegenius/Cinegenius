@@ -60,6 +60,7 @@ function getAdminIds(): Set<string> {
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 const RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
+  "/api/job-desk": { limit: 60, windowMs: 60_000 },
   "/api/registration/metrics": { limit: 90, windowMs: 10_000 },
   "/api/basemap/": { limit: 600, windowMs: 60_000 },
   "/api/home/map": { limit: 20, windowMs: 60_000 },
@@ -331,6 +332,8 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     // Other cron paths and methods retain the normal session protection.
   } else if (["GET", "POST", "HEAD"].includes(request.method) && request.nextUrl.pathname === "/api/cron/profile-art") {
     // Exact fixed-input artwork worker; the handler verifies a scoped machine secret.
+  } else if (request.method === "POST" && request.nextUrl.pathname === "/api/job-desk") {
+    // The job collector signs each fixed-input request. Origin and IP limits still apply.
   } else if (isGeniePost) {
     // This exact endpoint already required authentication before its IP limit.
     // Origin protection above and the handler's own session/quota checks still

@@ -1,3 +1,9 @@
+## Job-Agent für externe Stellen · 28. Dezember 2026 · Liveauftrag erteilt
+
+Der Server sucht täglich um 08:00 Uhr Berliner Zeit nach passenden Stellen. Die Website prüft Quelle, Bewerbungsziel, Frist, Bezahlung und Nutzungsgrundlage selbst. Der erste automatische Weg umfasst fünf Arbeitgeber in Schweden. Er veröffentlicht kurze Hinweise unter [Externe Stellenangebote](https://www.cinegenius.co/jobs/external). Alle bisherigen Vorschläge und Entscheidungen bleiben geschützt. Der Tagesbericht unterscheidet Länder mit und ohne angeschlossene Quelle.
+
+Die isolierte Probe umfasst Veröffentlichung, erneuten Lauf, Ablauf, Rückzug und Sperre durch die Redaktion. Der lesende Probelauf fand fünf passende Ausschreibungen. Er hat keine Echtdaten geändert. Die Freischaltung und der öffentliche Nachweis werden separat protokolliert. Keine Änderung an der nativen App. [Betrieb und Prüfgrenzen](docs/job-proposals.md).
+
 ## Grüner Punkt bei „Für deinen Dreh“ · 27. Dezember 2026 · veröffentlicht
 
 Die Überschrift über der Startseitensuche hat denselben grünen Schlusspunkt wie die anderen Startseitenbereiche. Seine Größe richtet sich nach der Schriftgröße. Suchziele und Übersetzungen bleiben unverändert.
