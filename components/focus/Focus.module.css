@@ -268,3 +268,10 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
   }
 }
 .hero {border-radius:3px}
+
+/* Jump links only when an actual feed or a writing prompt is present. */
+.jumps {display:none}
+.article:has([id="blog"],[id^="blog-"]) .jumps {display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;max-width:760px;margin:18px auto 0;border-bottom:1px solid var(--color-border)}
+.jumps a {display:inline-flex;min-height:44px;align-items:center;font-size:15px;font-weight:650;color:var(--color-text-secondary)}
+.jumps a:hover,.jumps a:focus-visible,.jumps a:last-child {color:var(--color-gold)}
+.reading,.chapter {scroll-margin-block-start:105px}

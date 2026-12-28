@@ -1,0 +1,20 @@
+.queue {border-block:1px solid var(--color-border);margin-block:16px;overflow-wrap:anywhere}
+.queue summary,.links {display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.queue summary {min-height:48px;padding-block:10px;cursor:pointer;font-weight:650;list-style:none}
+.queue summary::-webkit-details-marker {display:none}
+.queue summary::after {content:"+";margin-inline-start:auto;color:var(--color-gold);font-size:20px}
+.queue details[open]>summary::after,.queue[open]>summary::after {content:"−"}
+.queue summary span,.queue summary strong,.meta {font-size:13px;color:var(--color-text-secondary);font-weight:500}
+.queue summary strong,.queue summary:hover,.queue button,.queue a {color:var(--color-gold)}
+.queue button,.queue a {display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:650;text-align:start;overflow-wrap:anywhere}
+.queue svg {flex:none}
+.queue button:hover,.queue a:hover {text-decoration:underline}
+.queue button:disabled {opacity:.6}
+.queue p {margin-block:8px}
+.item {border-block-start:1px solid var(--color-border);padding-inline:clamp(0px,2vw,24px)}
+.item summary bdi {min-width:0;max-width:100%;flex:1 1 190px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.text {font-size:16px;line-height:1.65;white-space:pre-wrap;max-width:74ch;margin-block:16px}
+.text[data-script=true] {font-family:ui-monospace,monospace}
+.links {gap:0 20px;margin-bottom:10px}
+.links p {flex-basis:100%;font-size:14px;color:var(--color-text-secondary)}
+.item[open]>summary bdi {white-space:normal;overflow:visible}

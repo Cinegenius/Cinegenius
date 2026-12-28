@@ -363,6 +363,10 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     // Exact public search POSTs: handlers re-read optional authentication,
     // validate bounded input and retain search rate limits. Other search
     // mutations and private Genie endpoints retain authentication below.
+  } else if (request.method==="GET" && request.nextUrl.pathname==="/api/focus/blog"
+    && (request.nextUrl.searchParams.get("scope") ?? "thread")==="thread") {
+    // The reader rechecks the viewer, presentation, reply visibility and blocks.
+    // Personal queues, moderation and all mutations retain the private API guard.
   } else if (isApi && !isPublicApiGet(request)) {
     // Private fetch endpoints must not follow Clerk's hosted sign-in redirect
     // after logout/session expiry. Keep the existing authenticated-session

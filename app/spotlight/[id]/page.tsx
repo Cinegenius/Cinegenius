@@ -9,6 +9,7 @@ import Link from "next/link";
 import ContextBackLink from "@/components/ContextBackLink";
 import DirectoryPage from "@/components/DirectoryPage";
 import FocusActions from "@/components/focus/FocusActions";
+import SpotlightBlog from "@/components/focus/SpotlightBlog";
 import FocusMedia from "@/components/focus/FocusMedia";
 import s from "@/components/focus/Focus.module.css";
 import {publicPageMetadata} from "@/lib/public-page-metadata";
@@ -66,6 +67,7 @@ export default async function SpotlightArticle({params}:Props) {
   const supporting=!!(needs.length || funding || statements.length || facts.length);
   const columns=(chapters.length>=2 || questions.length>=3) &&
     (needs.length>0 || funding || statements.length>0 || facts.length>=4);
+  const compact = !!(chapters.length || questions.length || item.facts?.length || story && story.length>560);
   const text=story && <p className={s.story} dir="auto">{story}</p>;
   const interview=questions.map(key=><div key={key}>
     <h3>{t("FocusStory.question."+key)}</h3>
@@ -129,24 +131,33 @@ export default async function SpotlightArticle({params}:Props) {
             <FocusMedia key={item.id} {...{title,image,photos,clip,vimeo,videoFirst}}/>
           </div>}
         </div>
-        {(narrative || supporting) && <div className={s.reading} data-columns={columns}>
+        {compact && <nav className={s.jumps} aria-label={t("FocusBlog.chapters")}>
+          <a href="#introduction">{t("FocusBlog.introduction")}</a>
+          <a href="#blog">{t("FocusBlog.heading")}</a>
+        </nav>}
+        {(narrative || supporting) && <div id="introduction" className={s.reading} data-columns={columns}>
           {narrative && <div>
-            {!shortStory && text}
+            {!shortStory && text && (story.length>560
+              ? <details className={s.chapter}><summary><h2>{t("FocusBlog.introduction")}</h2></summary>{text}</details>
+              : text)}
             {chapters.map(kind=>{
               const heading=<h2>{t("Focus.kind."+kind)}</h2>;
               const paragraph=<p dir="auto">{item.sections?.[kind]}</p>;
-              return chapters.length>=3
+              return chapters.length>=2 || (item.sections?.[kind]?.length ?? 0)>560
                 ? <details className={s.chapter} key={kind}><summary>{heading}</summary>{paragraph}</details>
                 : <section className={s.chapter} key={kind}>{heading}{paragraph}</section>;
             })}
-            {questions.length>2
+            {questions.length>1
               ? <details className={s.interview}><summary><h2>{t("FocusStory.questions")}</h2></summary>{interview}</details>
               : questions.length>0 && <section className={s.interview}><h2>{t("FocusStory.questions")}</h2>{interview}</section>}
-            <StoryFacts facts={item.facts}/>
+            {(item.facts?.length ?? 0)>2
+              ? <details className={s.chapter}><summary><h2>{t("FocusFacts.more")}</h2></summary><StoryFacts facts={item.facts}/></details>
+              : <StoryFacts facts={item.facts}/>}
           </div>}
           {columns ? <aside>{details}</aside> : details}
         </div>}
         {!!item.references?.length && <StoryLinks refs={item.references} id={item.id}/>}
+        <SpotlightBlog key={item.id} spotlightId={item.id}/>
         <div className={s.report}><Link className={s.action} href="/melden">{t("PublicReport.footerLink")}</Link></div>
       </div>
     </article>

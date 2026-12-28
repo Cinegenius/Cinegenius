@@ -16,6 +16,7 @@ import { useFormRouter } from "@/lib/use-form-router";
 import FormDraftStatus from "@/components/FormDraftStatus";
 import { DeskFields, Story, chooseKind, fromProject, proposal, toContent, validProposal, type Proposal } from "./DeskFields";
 import DeskQueue from "./DeskQueue";
+import BlogQueue from "./BlogQueue";
 import s from "./Desk.module.css";
 
 const invalidKey="ManagedServices.invalid", failureKey="FocusDesk.error", sizeKey="FocusLinks.tooLarge";
@@ -103,7 +104,8 @@ function PrivateDesk({accountId,scope,kind,project,id}:DeskProps) {
       <button type="button" className={s.link} onClick={()=>{setError("");setAttempt(n=>n+1);}}>{ui("Apps.retry")}</button></p>
       : !data ? <p role="status">{ui("ManagedServices.loading")}</p>
       : "sources" in data ? <Wizard sources={data.sources} kind={kind} project={project} accountId={accountId} send={send}/>
-      : <DeskQueue accountId={accountId} admin={scope==="admin"} initial={data.entries} draftTitle={data.draftTitle} selected={id} send={send}/>}
+      : <><BlogQueue key={scope+accountId} accountId={accountId} admin={scope==="admin"} stories={data.entries}/>
+        <DeskQueue accountId={accountId} admin={scope==="admin"} initial={data.entries} draftTitle={data.draftTitle} selected={id} send={send}/></>}
   </div>;
 }
 
