@@ -1,3 +1,7 @@
+## Fresh Frames, Videolinks, Filter und eine Profilgalerie · 29. Dezember 2026 · Website veröffentlicht
+
+Die Website zeigt öffentliche Videos, betitelte Videolinks, passende Auswahlmöglichkeiten und eine einzelne Talentgalerie. Webstände `15358aa3` und `5bbfa3be`. Gemeinsame Webansichten können den Stand übernehmen. Keine neue App-Version oder physische Geräteabnahme. Details im Websitebericht.
+
 ## Trennlinien zwischen Stellenanzeigen · 29. Dezember 2026 · Website veröffentlicht
 
 Die Jobsuche trennt Stellenanzeigen über die volle Listenbreite mit einer feinen Linie. Webstand `836e0e1f` über `dpl_JCpBuoCffXAj8ShdVaq9s2W3La6v` auf beiden .co-Adressen bestätigt. Die eingebettete App-Ansicht bleibt unverändert. Keine native Veröffentlichung.
