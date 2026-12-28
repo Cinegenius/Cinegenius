@@ -31,9 +31,9 @@ Der Webstand `a5b40a34` ging am 27. Dezember 2026 um 13.56 Uhr MEZ über den ges
 Die 1.888 Fachtests, 22 Designprüfungen, 24 Sprachkataloge mit 14.715 Schlüsseln und der Produktionsbau mit TypeScript waren erfolgreich. 18 Abrufe einschließlich der Weiterleitung von /dashboard zur Anmeldung auf demselben Host bestanden. Im Browser bei 320 und 1.440 Pixeln blieben die geprüften Gastseiten nach Ablehnung der Analyse ohne Browseranfragen an Clerk, PostHog oder OpenAI. Auf dem schmalen Bildschirm verwendete Smart zwei POST-Anfragen. Der Testbegriff erschien weder in der Browseradresse noch im Verweisheader. Ein Hinweis zu fehlenden Empfehlungen beim Erstellen der Seite wurde live nachgeprüft. Firmen, Locations und Bilder waren sichtbar, die Fehlermeldung war nicht zu sehen. Keine Anmeldung als Mitglied, kein Testversand an echte Empfänger, keine native Geräteprüfung.
 Bei der getrennt freigegebenen Bereinigung alter Bilddateien blieben die Adressen erhalten. Die neu abgerufenen Dateien wurden auf verbliebene GPS-Angaben geprüft. Bereits lokal gespeicherte Kopien können noch ältere Metadaten enthalten.
 
-## Externe Jobvorschläge · 28. Dezember 2026 · lokal geprüft
+## Externe Jobvorschläge · 28. Dezember 2026 · Adminbereich veröffentlicht
 
-Der Adminbereich erhält unter „Inserate“ eine getrennte Prüfung externer Stellen. Ein anderes Administratorkonto entscheidet über die Freigabe. Bewerbungen führen direkt zum Arbeitgeber. 167 Fachtests, 22 Designprüfungen und beide Ansichten in 24 Sprachen mit Testdaten bestanden. Keine produktive Migration, Aktivierung oder Veröffentlichung. [Ablauf, Prüfgrenzen und offene Schritte](job-proposals.md).
+[Jobvorschläge](job-proposals.md) stehen unter „Inserate“ bereit. Webstand `5746a89d` und Datenbank nach Freigabe veröffentlicht. 167 Fachtests, 22 Designprüfungen, 24 Sprachkataloge, sechs Datenbankzugriffe und Gastprüfungen auf beiden .co-Einstiegen bestanden. Freigabe durch eine zweite Person, Bewerbung beim Arbeitgeber. Keine öffentliche Jobausgabe, Agentenaktivierung oder echten Einreichungen. Die Prüfung einzelner Arbeitgeberfreigaben bleibt offen.
 
 ## Vollständige Fresh-Frames-Bilder und Hochformatgruppen · 27. Dezember 2026 · veröffentlicht
 

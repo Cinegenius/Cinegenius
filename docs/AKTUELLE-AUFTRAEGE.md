@@ -16,9 +16,9 @@ Markus hat die Veröffentlichung am 27. Dezember beauftragt. Die Website integri
 
 Der Webstand `a5b40a34` ging am 27. Dezember 2026 um 13.56 Uhr MEZ über den geschützten Produktionsprozess live. Beide Domains wurden dem geprüften Commit und dem Deployment `dpl_E8dbhWGRDH2MbFqjUidzef5tF4dB` mit Status READY zugeordnet.
 
-## Erweiterung um externe Jobvorschläge · 28. Dezember 2026 · lokal geprüft
+## Erweiterung um externe Jobvorschläge · 28. Dezember 2026 · Adminbereich veröffentlicht
 
-[Einreichung und redaktionelle Prüfung](job-proposals.md) sind lokal vorbereitet. 167 Fachtests, 22 Designprüfungen und beide Ansichten in 24 Sprachen geprüft. AGENT JOBS recherchiert, MAIL klärt Freigaben. Keine Einreichung und keine Änderung bestehender Nutzerjobs. Datenbank, Agentenzugang und Webveröffentlichung bleiben bis zum separaten Auftrag offen.
+[Jobvorschläge](job-proposals.md) stehen unter „Inserate“ bereit. Webstand `5746a89d` und Datenbank nach Freigabe veröffentlicht. 167 Fachtests, 22 Designprüfungen, 24 Sprachkataloge, sechs Datenbankzugriffe und Gastprüfungen auf beiden .co-Einstiegen bestanden. Freigabe durch eine zweite Person, Bewerbung beim Arbeitgeber. Keine öffentliche Jobausgabe, Agentenaktivierung oder echten Einreichungen. Die Prüfung einzelner Arbeitgeberfreigaben bleibt offen.
 
 ## Vollständige Fresh-Frames-Bilder und Hochformatgruppen · 27. Dezember 2026 · veröffentlicht
 
