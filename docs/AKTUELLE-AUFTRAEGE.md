@@ -1,6 +1,7 @@
-## Vimeo in Fresh Frames · 28. Dezember 2026
+## Vimeo in Fresh Frames · 28. Dezember 2026 · veröffentlicht
 
 Öffentliche Vimeo-Arbeiten aus persönlichen Profilen und veröffentlichten Firmenprofilen mit Logo erscheinen mit Vorschaubild in „Weitere Arbeiten“. Die erste Auswahl bleibt beim Nachladen stehen. Die Vorschau kommt über CineGenius. Erst ein Klick auf Abspielen öffnet den Vimeo-Player. Schließen und Werkwechsel beenden die Wiedergabe. Nicht gelistete Links, gesperrte Quellen und fehlende Vorschaubilder werden ausgelassen. Die native App und die gespeicherten Profildaten bleiben unverändert.
+Webstand `675daffb` auf beiden .co-Adressen über `dpl_6SXMjeMxEbw7b2Qb21SxcVqrqivF` bestätigt. Eine echte Vorschau samt Profilziel, Klickstart des Players, Link zum Original und Beenden bei 390 und 1440 Pixeln geprüft. Der Vimeo-Testfilm lief mit lokal eingesetzten Testdaten auch in der ausgelieferten Website. Beim echten Mitgliedervideo lehnte Vimeo die Verbindung des Testservers in beiden Breiten ab. Keine Abnahme auf einem physischen Gerät.
 
 ## Gastbesuche und Newsletter-Links · 27. Dezember 2026 · veröffentlicht
 
