@@ -1,5 +1,8 @@
 import { publicMapPoint } from "@/lib/places/public-map-point";
 import { externalFeed } from "@/lib/external-job-feed";
+import type { JobNotice } from "@/lib/external-jobs";
+import { jobId, rules as editorialJobs } from "@/lib/job-desk-source";
+import { FILM_DEPARTMENTS } from "@/lib/filmRoles";
 import { jobRecord } from "@/lib/job-metadata";
 import { placeReadFields } from "@/lib/places/catalog";
 import { db } from "@/lib/db";
@@ -25,6 +28,18 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 };
 }
 
+// Reuse the reviewed editorial mapping only for an exact public match. Never
+// read proposal fields or infer an occupation from a word in the job title.
+function noticeCategory(notice: JobNotice) {
+  const source = "https://arbetsformedlingen.se/platsbanken/annonser/";
+  if (notice.country !== "SE" || !notice.source_url.startsWith(source) ||
+      !jobId.test(notice.source_url.slice(source.length))) return;
+  const matches = editorialJobs.filter(rule => rule.title === notice.title &&
+    rule.employer === notice.employer && rule.city === notice.city);
+  if (matches.length !== 1) return;
+  return FILM_DEPARTMENTS.find(row => row.id === matches[0].trade)?.label;
+}
+
 export default async function JobsPage() {
   const notices = externalFeed("jobs");
   const locale = await getLocale();
@@ -44,7 +59,7 @@ export default async function JobsPage() {
   for (const notice of await notices) {
     const place = placeReadFields(`${notice.city}, ${notice.country}`, undefined, locale);
     serverJobs.push({
-      id: `external-${notice.id}`, title: notice.title, company: notice.employer,
+      id: `external-${notice.id}`, title: notice.title, company: notice.employer, category: noticeCategory(notice),
       location: `${notice.city}, ${countries.of(notice.country)}`,
       ...place, ...publicMapPoint({...place,city:notice.city}),
       payType: notice.pay === "paid" ? "Paid" : "", external: notice,
