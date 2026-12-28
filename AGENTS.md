@@ -1,3 +1,9 @@
+## Spotlight · 28. Dezember 2026 · Website veröffentlicht
+
+Unter `/spotlight` stellen Mitglieder sich, Firmen, Projekte und Filme vor. Nach der persönlichen Profileinrichtung steht die freiwillige Einladung unter dem Fundus. Die Redaktion prüft unter `/admin/spotlight`. Erst nach Bestätigung der konkreten Fassung durch das Mitglied kann ein anderer berechtigter Admin veröffentlichen oder terminieren. Private Journal- und Supportnachrichten bleiben unverändert.
+
+Webstand `9d8a4652` wurde über `dpl_6VUrZfGGo9XvPDC3LoNmjpYj9XNM` veröffentlicht. Beide .co-Adressen zeigten bei der Kontrolle denselben Stand. Drei Datenbankänderungen mit Lösch- und Wiederherstellungsprüfung, 14 Zugriffstests, 267 Fachfälle, 22 Designprüfungen und 24 Sprachen bestanden. Nach einem Speicherabbruch gelang der vollständige gehostete Bau ohne alten Cache. Live als Gast in Chrome und WebKit geprüft. Schreibabläufe mit Testdaten. Keine native Veröffentlichung. [Prüfbericht](docs/test-reports/spotlight-2026-12-28.md)
+
 ## Job-Agent für externe Stellen · 28. Dezember 2026 · veröffentlicht und aktiv
 
 Der Server sucht täglich um 08:00 Uhr Berliner Zeit nach passenden Stellen. Die Website prüft Quelle, Bewerbungsziel, Frist, Bezahlung und Nutzungsgrundlage selbst. Der erste Lauf hat fünf [externe Stellenangebote](https://www.cinegenius.co/jobs/external) veröffentlicht und einen Treffer verworfen. Das Register deckt fünf schwedische Arbeitgeber ab. Für die übrigen 57 der aktuell 58 erkannten Länder fehlen geprüfte Quellen. Bestehende Vorschläge und redaktionelle Entscheidungen bleiben geschützt.

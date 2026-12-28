@@ -1,3 +1,7 @@
+## Spotlight · 28. Dezember 2026 · Website veröffentlicht
+
+Die gemeinsam genutzte Weboberfläche enthält den Einstieg nach der Profileinrichtung und im eigenen Profil. Unverändert bleiben der native Quellcode, die native Navigation und installierte Versionen. Die Browserprüfungen betreffen den [Webstand](CINEGENIUS-WEBSITE-UEBERSICHT.md). Für die App stehen die Prüfung des eingebetteten Ablaufs und der Gerätefunktionen aus. Keine native Veröffentlichung. [Prüfbericht](test-reports/spotlight-2026-12-28.md)
+
 ## Newsletter-Links im Web · 27. Dezember 2026
 
 Der [Webstand](CINEGENIUS-WEBSITE-UEBERSICHT.md) `a00654c9` ist auf beiden .co-Adressen live. Bei Übergabe eines neuen Bestätigungs- oder Abmeldelinks an die Website muss das vollständige Fragment hinter `#` erhalten bleiben. Es enthält `token` oder `id` und `proof`. Die Webansicht entfernt die Codes nach dem Einlesen aus der Adresse. Nach einem Neuladen ist der ursprüngliche Mail-Link erforderlich. Vorhandene POST-Schnittstellen und die native Sitzungseinbindung bleiben unverändert.

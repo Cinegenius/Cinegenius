@@ -1,3 +1,7 @@
+## Spotlight · 28. Dezember 2026 · Website veröffentlicht
+
+[Spotlight](/spotlight) und die [Redaktion](/admin/spotlight) sind auf der Website verfügbar. Der erste öffentliche Beitrag erfordert eine Einreichung, die Abnahme durch das Mitglied und die redaktionelle Veröffentlichung. Erst ein als Highlight ausgewählter öffentlicher Beitrag aktiviert den Startseitenbereich. Geräteprüfung und Durchgang mit zwei echten Konten bleiben offen. [Prüfbericht](test-reports/spotlight-2026-12-28.md)
+
 ## CineGenius Job-Redaktion · 28. Dezember 2026 · veröffentlicht
 
 Unter Jobs führt „Externe Stellenangebote“ zu den redaktionellen Hinweisen. Nur freigegebene, gültige Einträge erscheinen dort. Bewerbungen gehen über den externen Link zum Arbeitgeber oder dessen Bewerbungsportal. Interne Angaben zu Gewerk, Sprache und Prüfung bleiben im Adminbereich. Die Agentenautomatik bleibt aus. [Betrieb](job-proposals.md)

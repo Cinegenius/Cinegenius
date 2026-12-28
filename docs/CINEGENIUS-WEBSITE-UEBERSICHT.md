@@ -1,3 +1,9 @@
+## Spotlight · 28. Dezember 2026 · veröffentlicht
+
+Die Navigation führt über „Mehr“ oder „Entdecken“ zu [Spotlight](/spotlight). Mitglieder können Porträts, Filmideen, Drehbuchauszüge, Setberichte und Filme einreichen. Crew- und Finanzierungssuche gehören zum selben Beitrag. Kampagnen und PayPal.Me öffnen externe Seiten. Auf der Startseite erscheinen bis zu vier öffentlich freigegebene Highlights. Die Einladung nach der Profileinrichtung ersetzt die Journal-Frage. Der Fundus behält den ersten Platz. Auch das eigene Profil bietet den Einstieg.
+
+Webstand `9d8a4652` wurde über `dpl_6VUrZfGGo9XvPDC3LoNmjpYj9XNM` veröffentlicht. Beide .co-Adressen zeigten bei der Kontrolle denselben Stand. Die Gastprüfung umfasste die Übersicht, Filter, Anmeldung und den Rückweg zur Startseite. Keine Beispielbeiträge oder privaten Nachrichten übernommen. [Prüfbericht](test-reports/spotlight-2026-12-28.md) · [Medien und Rechte](spotlight-medien.md) · [App](CINEGENIUS-APP-UEBERSICHT.md)
+
 ## Job-Agent für externe Stellen · 28. Dezember 2026 · veröffentlicht und aktiv
 
 Der Server sucht täglich um 08:00 Uhr Berliner Zeit nach passenden Stellen. Die Website prüft Quelle, Bewerbungsziel, Frist, Bezahlung und Nutzungsgrundlage selbst. Der erste Lauf hat fünf [externe Stellenangebote](https://www.cinegenius.co/jobs/external) veröffentlicht und einen Treffer verworfen. Das Register deckt fünf schwedische Arbeitgeber ab. Für die übrigen 57 der aktuell 58 erkannten Länder fehlen geprüfte Quellen. Bestehende Vorschläge und redaktionelle Entscheidungen bleiben geschützt.
