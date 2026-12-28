@@ -7,6 +7,5 @@ import {HomeSpotlight} from "./FocusBrowse";
 
 export default async function FocusHome() {
   const [items,t]=await Promise.all([listPublicFocus(true).catch(()=>[]),getTranslations()]);
-  if (!items.length) return null;
   return <HomeSpotlight items={items.map(entry=>focusCard(entry,need=>taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)))}/>;
 }

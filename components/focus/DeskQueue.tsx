@@ -40,6 +40,10 @@ export default function DeskQueue({accountId,initial,admin,selected,send,draftTi
   const visible=entries.filter(entry=>(!status || status===entry.status) && (!kind || focusKinds(entry.content).some(value=>value===kind))
     && [entry.content.title,entry.author].some(label=>label.toLowerCase().includes(query.trim().toLowerCase())));
   const row=visible.find(entry=>entry.id===current) ?? visible[0];
+  // Suggest the homepage slot only during the first release decision. Reading
+  // the queue never changes saved flags or bypasses either approval.
+  const firstRelease=admin && row?.status==="ok" && !!row.approvedAt
+    && !entries.some(entry=>entry.status==="live" || entry.status==="planned");
   function update(next:FocusEntry) {
     setEntries(rows=>rows.map(entry=>entry.id===next.id ? next : entry));
     if(status && status!==next.status) setStatus("");
@@ -82,13 +86,13 @@ export default function DeskQueue({accountId,initial,admin,selected,send,draftTi
         </div>
       </div>
       <div className={s.anchor} tabIndex={-1} ref={panel}>
-        {row && <Inspector accountId={accountId} key={row.id+":"+row.revision} entry={row} admin={admin} send={send} update={update}/>}
+        {row && <Inspector accountId={accountId} key={row.id+":"+row.revision} entry={row} admin={admin} firstRelease={firstRelease} send={send} update={update}/>}
       </div>
     </div>
   </>;
 }
 
-function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:FocusEntry;admin:boolean;send:Send;update:(entry:FocusEntry)=>void}) {
+function Inspector({accountId,entry,admin,firstRelease,send,update}:{accountId:string;entry:FocusEntry;admin:boolean;firstRelease:boolean;send:Send;update:(entry:FocusEntry)=>void}) {
   const {status,revision,id,author,content,approvedAt,scheduledAt,profileSlug,messages}=entry;
   const t=useTranslations("FocusDesk"), ui=useTranslations(), locale=useLocale();
   const previewContent=mayPreviewMedia(admin,status) ? content : {...content,image:undefined,photos:undefined,clip:undefined,vimeo:undefined};
@@ -101,14 +105,15 @@ function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:F
   const [linking,setLinking]=useState(false);
   const [approval,setApproval]=useState(false);
   const [preview,setPreview]=useState(false);
-  const [highlight,setHighlight]=useState(entry.highlight);
+  const initialHighlight=entry.highlight || firstRelease;
+  const [highlight,setHighlight]=useState(initialHighlight);
   const form=useRef<HTMLFormElement>(null);
   const lock=useRef(false);
   const editing=admin && status==="edit";
   const canReview=admin && (editing || status==="review");
   const mayPublish=admin && !!approvedAt && ["ok","planned"].includes(status);
   const mayReply=!admin && (status==="question" || status==="pending");
-  const modified=dirty || highlight!==entry.highlight;
+  const modified=dirty || highlight!==initialHighlight;
   useUnsavedForm(posting || !!message.trim() || !!when || modified);
   const time=(value:string)=>new Date(value).toLocaleString(locale,{dateStyle:"medium",timeStyle:"short"});
   async function move(next:FocusStatus,options:Partial<FocusCommand>={},confirm?:string) {
@@ -155,7 +160,7 @@ function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:F
         {scheduledAt && <div className={s.receipt}><Calendar size={18}/>{time(scheduledAt)}</div>}
         {needsApproval && <label className={s.toggle}><input type="checkbox" checked={approval} onChange={e=>setApproval(e.target.checked)}/>{t("approval")}</label>}
         {admin && (mayPublish || mayHighlight) && <label className={s.toggle}>
-          <input type="checkbox" checked={highlight} onChange={e=>setHighlight(e.target.checked)}/><Sparkles size={16}/>{t("highlight")}
+          <input type="checkbox" checked={highlight} onChange={e=>setHighlight(e.target.checked)}/><Sparkles size={16} aria-hidden/>{t("highlight")} · {ui("nav.home")}
         </label>}
         <div className={s.actions}>
           {admin && ["new","no"].includes(status) && <button type="button" className={s.btn} onClick={()=>move("review")}>{ui("ProjectReview.review")}</button>}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {useState} from "react";
-import {ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Play, Search, SlidersHorizontal, X} from "lucide-react";
+import {Aperture, ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Play, Search, SlidersHorizontal, X} from "lucide-react";
 import {useTranslations,useLocale} from "next-intl";
 import MediaImage from "@/components/MediaImage";
 import DirectoryChoices from "@/components/DirectoryChoices";
@@ -15,7 +15,7 @@ import s from "./Focus.module.css";
 
 type Marks = ReturnType<typeof useSavedFocus>;
 type CardContext={tab?:FocusTab;filters?:Facets};
-function Card({item,marks,tab,filters,hero=false}:{item:FocusCard;marks:Marks;hero?:boolean} & CardContext) {
+function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCard;marks:Marks;hero?:boolean;showIntro?:boolean} & CardContext) {
   const t=useTranslations("Focus");
   const locale=useLocale();
   const [broken,setBroken]=useState(false);
@@ -42,7 +42,7 @@ function Card({item,marks,tab,filters,hero=false}:{item:FocusCard;marks:Marks;he
         </span>
         <Heading dir="auto">{item.title}<ArrowUpRight size={19} aria-hidden/></Heading>
         {info && <p className={s.muted}>{info}</p>}
-        {(hero||!picture||item.kind!=="film") && <p dir="auto" className={s.excerpt}>{item.intro}</p>}
+        {(hero||showIntro||!picture||item.kind!=="film") && <p dir="auto" className={s.excerpt}>{item.intro}</p>}
         {funding && item.goal && <div className={s.meter}>
           {item.raised!=null && <progress aria-label={t("funding")} value={item.raised} max={item.goal}/>}
           {item.raised!=null?euros.format(item.raised)+" / ":""}{euros.format(item.goal)} · {t("estimate")}
@@ -67,10 +67,22 @@ function Tiles({items,marks,tab,filters}:{items:FocusCard[];marks:Marks} & CardC
 export function HomeSpotlight({items}:{items:FocusCard[]}) {
   const marks=useSavedFocus();
   const t=useTranslations();
-  return <section className={s.home}>
-    <div className={s.sectionHead}><h2>{t("Focus.title")}<span>.</span></h2>
-      <Link className={s.action} href="/spotlight">{t("common.viewAll")}<ArrowRight aria-hidden size={17}/></Link></div>
-    <Tiles items={items} marks={marks}/>
+  const single=items.length===1;
+  return <section className={"home-feed "+s.home} aria-labelledby="home-spotlight-title">
+    <div className="home-row-heading">
+      <h2 id="home-spotlight-title"><Aperture aria-hidden/><span>{t("Focus.title")}</span></h2>
+      <Link prefetch={false} href="/spotlight">{t(items.length ? "common.viewAll" : "Focus.discover")}<ArrowRight aria-hidden size={17}/></Link>
+    </div>
+    {items.length>0 && <div className={s.tiles}>
+      {items.map(item=><Card key={item.id} item={item} marks={marks} showIntro={single}/>)}
+    </div>}
+    <div className={s.invite}>
+      <div>
+        <p>{t("FocusInvitation.title")}</p>
+        {!items.length && <p>{t("FocusInvitation.intro")}</p>}
+      </div>
+      <Link prefetch={false} href="/spotlight/einreichen">{t("FocusInvitation.submit")}<ArrowRight aria-hidden size={17}/></Link>
+    </div>
     {marks.failed && <p role="status">{t("HomeNews.savedUnavailable")}</p>}
   </section>;
 }

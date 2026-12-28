@@ -571,7 +571,7 @@ function CreatorsInner({
           <MobileFilterSelect value={languageFilter} onChange={setLanguageFilter} placeholder={t("filterAll")} options={availableLanguages.map((value) => ({ value, label: crewLanguageLabel(value, locale) }))} />
         </MobileFilterField>
         <details className="rounded-xl border border-border bg-bg-primary p-3" open={hairFilter || eyeFilter || bodyFilter || travelFilter || ageMinFilter || ageMaxFilter ? true : undefined}>
-          <summary className="flex min-h-11 cursor-pointer items-center text-sm text-text-secondary">{t("moreFilters")}</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm text-text-secondary">{nativeAppearance ? t("moreFilters") : profileText("sectionCasting")}</summary>
           <div className="mt-3 grid gap-4">
         <div className="grid grid-cols-2 gap-3">
           <MobileFilterField label={t("filterHairColor")}>

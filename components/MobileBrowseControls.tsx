@@ -2,7 +2,7 @@
 
 import { ArrowUpDown,ChevronDown,Briefcase,Building2,Clapperboard,Home,MapPin,Search,SlidersHorizontal,Tag,UsersRound,X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Fragment,cloneElement,isValidElement,useEffect,useRef,useState,type ReactNode } from "react";
+import { Fragment,cloneElement,isValidElement,useEffect,useId,useRef,useState,type ReactNode } from "react";
 import BrowseSelect from "@/components/BrowseSelect";
 import DirectoryChoices from "@/components/DirectoryChoices";
 import { directoryFilterChips } from "@/lib/browse-filter-controls";
@@ -75,20 +75,26 @@ export default function MobileBrowseControls({
   const filmjournal = useNativeFilmjournal() && !!nativeFilterArea && ["crew", "locations", "marketplace", "companies", "projects"].includes(nativeFilterArea);
 
   const [open, setOpen] = useState(false);
-  const [placeOpen, setPlaceOpen] = useState(false);
+  const [choicesOpen, setChoicesOpen] = useState(false);
+  const choicesId = useId();
+  const choicesTrigger = useRef<HTMLButtonElement>(null);
   const webDirectory = !nativeAppearance && (!!nativeFilterArea || categoryPlacement === "toolbar");
   const chips = webDirectory ? directoryFilterChips(allChips) : allChips;
   const filterCount = nativeAppearance ? nativeFilterCount : chips.length;
   const selectedCategories = categoryValues ?? (categoryValue ? [categoryValue] : []);
   const categoryOptions = categories.filter(option => option.value);
   const showCategory = webDirectory && (categoryOptions.length > 0 || selectedCategories.length > 0);
-  const placeLabel = chips.find(chip => chip.id === "place" || chip.id === "country" || chip.id === "place-country")?.label ?? nativePlaceLabel;
+  const primaryRow = webDirectory && (!!primaryFilters || nativeFilterArea === "jobs");
+  const categoryNames = selectedCategories.map(value => {
+    const option = categoryOptions.find(item => item.value === value);
+    return option?.shortLabel || option?.label || value;
+  });
   const isDirectChoice = (chip: BrowseChip) => showCategory && categoryOptions.some(option =>
     chip.id === "category:" + option.value || chip.id === "department:" + option.value);
   const orderedChips = webDirectory ? [...chips.filter(chip => !isDirectChoice(chip)), ...chips.filter(isDirectChoice)] : chips;
   const hasFilters = filterCount > 0 || !!categoryValue;
   const [placeResetEpoch,setPlaceResetEpoch]=useState(0);
-  const resetFilters = () => { setPlaceResetEpoch(epoch => epoch + 1); onReset(); };
+  const resetFilters = () => { setPlaceResetEpoch(epoch => epoch + 1); setChoicesOpen(false); onReset(); };
   const [nativePanel, setNativePanel] = useState<"place" | "category" | "more" | null>(null);
   const placeTrigger = useRef<HTMLButtonElement>(null), categoryTrigger = useRef<HTMLButtonElement>(null);
   const nativeCategoryValue = nativeCategory?.value ?? categoryValue;
@@ -102,6 +108,21 @@ export default function MobileBrowseControls({
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLElement>(null);
   const filterTrigger = useRef<HTMLButtonElement>(null);
+  const controls = useRef<HTMLElement>(null);
+  const hasViewControls = !!viewControls;
+  // Keep the floating map shortcut clear of the filters and reset buttons.
+  useEffect(() => {
+    const element = controls.current;
+    if (!element || !primaryRow || !hasViewControls || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      element.toggleAttribute("data-filters-visible", entry.isIntersecting);
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      element.removeAttribute("data-filters-visible");
+    };
+  }, [primaryRow, hasViewControls]);
   useSwipeDismiss(panel, open && nativeAppearance, () => setOpen(false));
 
   useEffect(() => {
@@ -164,43 +185,57 @@ export default function MobileBrowseControls({
         </label>
   );
 
-  return (
-    <section data-filmjournal-controls={filmjournal || undefined} className={`mobile-browse-controls${primaryFilters && !nativeAppearance ? " mobile-browse-controls--primary" : ""}`} aria-label={uiText("Ui.text_18e437adcea246")}>
-      <div className="site-container mobile-browse-controls__inner">
-        {!filmjournal && searchField}
+  const categoryField = showCategory && (
+    <div className="mobile-filter-field directory-category-field">
+      <span>{categoryLabel}</span>
+      <button type="button" ref={choicesTrigger} className="browse-filter-select directory-category-toggle"
+        aria-label={[categoryLabel, ...categoryNames].join(", ")} aria-expanded={choicesOpen}
+        aria-controls={choicesOpen ? choicesId : undefined}
+        title={categoryNames.join(", ") || allCategoryLabel}
+        onClick={() => { setOpen(false); setChoicesOpen(value => !value); }}>
+        <span className="min-w-0 flex-1 truncate">{categoryNames.join(", ") || allCategoryLabel}</span>
+        {categoryNames.length > 1 && <span className="mobile-browse-count">{categoryNames.length}</span>}
+        <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-text-muted" />
+      </button>
+    </div>
+  );
+  const choiceList = showCategory && <DirectoryChoices label={pickerLabel} options={categoryOptions} values={selectedCategories}
+    list={primaryRow} multiple={!!onCategoryValuesChange}
+    onChange={values => onCategoryValuesChange ? onCategoryValuesChange(values) : onCategoryChange(values[0] ?? "")} />;
+  const sortControls = webDirectory && <>
+    {sortOptions.length > 1 && <BrowseSelect label={uiText("creators.sort")} value={sortValue}
+      options={sortOptions} onChange={onSortChange} icon={<ArrowUpDown size={15} />}
+      triggerClassName="mobile-browse-sort" />}
+    {preference}
+  </>;
 
+  return (
+    <section ref={controls} data-filmjournal-controls={filmjournal || undefined} className={`mobile-browse-controls${primaryRow ? " mobile-browse-controls--primary" : ""}`} aria-label={uiText("Ui.text_18e437adcea246")}>
+      <div className="site-container mobile-browse-controls__inner" onKeyDown={event => {
+        if (event.key !== "Escape" || event.defaultPrevented || !choicesOpen) return;
+        setChoicesOpen(false);
+        choicesTrigger.current?.focus({ preventScroll: true });
+      }}>
+        {primaryRow && <div className="mobile-browse-primary">
+          {primaryFilters
+            ? <Fragment key={placeResetEpoch}>{primaryFilters(categoryField)}</Fragment>
+            : <div className="directory-job-fields">{categoryField}{placeFilters}</div>}
+          {choicesOpen && <div id={choicesId}>{choiceList}</div>}
+        </div>}
+        {!filmjournal && searchField}
         {!nativeAppearance && (
           <div className="mobile-browse-controls__row">
-            {primaryFilters && (
-              <button type="button" className="directory-place-toggle" aria-expanded={placeOpen}
-                onKeyDown={event => { if (event.key === "Escape") setPlaceOpen(false); }}
-                title={placeLabel || uiText("BrowseFilters.place")}
-                aria-label={[uiText("BrowseFilters.place"), placeLabel].filter(Boolean).join(": ")}
-                onClick={() => { setOpen(false); setPlaceOpen(value => !value); }}>
-                <MapPin size={17} aria-hidden="true" />
-                <span>{placeLabel || uiText("BrowseFilters.place")}</span>
-                <ChevronDown size={14} aria-hidden="true" />
-              </button>
-            )}
             <button ref={filterTrigger} type="button" className="mobile-browse-action"
               onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}
-              onClick={() => { setPlaceOpen(false); setOpen(value => !value); }} aria-expanded={open}>
+              onClick={() => { setChoicesOpen(false); setOpen(value => !value); }} aria-expanded={open}>
               {open ? <X size={17} aria-hidden="true" /> : <SlidersHorizontal size={17} aria-hidden="true" />}
-              <span>{uiText("locations.filterBtn")}</span>
+              <span>{uiText(primaryRow ? "creators.moreFilters" : "locations.filterBtn")}</span>
               {filterCount > 0 && <span className="mobile-browse-count">{filterCount}</span>}
             </button>
+            {primaryRow && sortControls}
           </div>
         )}
-
-        {showCategory && <DirectoryChoices label={pickerLabel} options={categoryOptions} values={selectedCategories}
-          multiple={!!onCategoryValuesChange}
-          onChange={values => onCategoryValuesChange ? onCategoryValuesChange(values) : onCategoryChange(values[0] ?? "")} />}
-
-        {!nativeAppearance && primaryFilters && (
-          <div className="mobile-browse-primary" hidden={!placeOpen}>
-            <Fragment key={placeResetEpoch}>{primaryFilters(null)}</Fragment>
-          </div>
-        )}
+        {!primaryRow && choiceList}
 
         {!nativeAppearance && open && (
           <div className="directory-inline-filters" onKeyDown={event => {
@@ -208,7 +243,7 @@ export default function MobileBrowseControls({
             setOpen(false);
             filterTrigger.current?.focus();
           }}>
-              {webDirectory && <div className="directory-mobile-sort hidden">
+              {webDirectory && !primaryRow && <div className="directory-mobile-sort hidden">
                 {sortOptions.length > 1 && <MobileFilterField label={uiText("creators.sort")}>
                   <BrowseSelect label={uiText("creators.sort")} value={sortValue} options={sortOptions} onChange={onSortChange} triggerClassName="browse-filter-select" />
                 </MobileFilterField>}
@@ -218,17 +253,23 @@ export default function MobileBrowseControls({
               <MobileFilterField label={categoryLabel}>
                 <MobileFilterSelect value={categoryValue} onChange={onCategoryChange} options={categoryOptions} placeholder={allCategoryLabel} />
               </MobileFilterField>}
-            {placeFilters && <div className="directory-inline-place">{placeFilters}</div>}
+            {!primaryRow && placeFilters && <div className="directory-inline-place">{placeFilters}</div>}
             {children}
-              {primaryFilters && !nativeAppearance && <p className="text-xs text-text-muted"><a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{uiText("Places.source")}</a>{" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{uiText("Places.sourceLicense")}</a>{" · "}{uiText("Places.sourceChanges")}</p>}
-            <div className="directory-inline-actions">
+            {primaryFilters && <div className="directory-refinements">
+              {placeFilters && <details className="directory-place-facets">
+                <summary>{uiText("Places.region")} · {uiText("Places.city")} <ChevronDown size={15} aria-hidden="true" /></summary>
+                <div className="directory-inline-place">{placeFilters}</div>
+              </details>}
+              <p className="text-xs text-text-muted"><a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{uiText("Places.source")}</a>{" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline">{uiText("Places.sourceLicense")}</a>{" · "}{uiText("Places.sourceChanges")}</p>
+            </div>}
+            {!primaryRow && <div className="directory-inline-actions">
               <button type="button" onClick={resetFilters} className="mobile-filter-reset">{resetLabel}</button>
               <button type="button" className="mobile-filter-apply" onClick={() => {
                 setOpen(false);
                 filterTrigger.current?.focus({ preventScroll: true });
                 onSearch?.();
               }}>{showResultsLabel}</button>
-            </div>
+            </div>}
           </div>
         )}
 
@@ -248,12 +289,7 @@ export default function MobileBrowseControls({
                   <BrowseResultCount count={resultCount} label={resultSummary} />
                   <div className="mobile-browse-result-actions">{resultActions}</div>
                 </div> : <BrowseResultCount count={resultCount} label={resultSummary} />}
-                {webDirectory && <div className="directory-order">
-                  {sortOptions.length > 1 && <BrowseSelect label={uiText("creators.sort")} value={sortValue}
-                    options={sortOptions} onChange={onSortChange} icon={<ArrowUpDown size={15} />}
-                    triggerClassName="mobile-browse-sort" />}
-                  {preference}
-                </div>}
+                {webDirectory && !primaryRow && <div className="directory-order">{sortControls}</div>}
                 {!webDirectory && preference}
                 {viewControls}
               </div>}
