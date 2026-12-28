@@ -1,3 +1,7 @@
+## Trennlinien zwischen Stellenanzeigen · 29. Dezember 2026 · Website veröffentlicht
+
+Die Jobsuche trennt Stellenanzeigen über die volle Listenbreite mit einer feinen Linie. Webstand `836e0e1f` über `dpl_JCpBuoCffXAj8ShdVaq9s2W3La6v` auf beiden .co-Adressen bestätigt. Die eingebettete App-Ansicht bleibt unverändert. Keine native Veröffentlichung.
+
 ## Sichtbarkeit der Ortsangaben und „Sonstiges“ bei Spotlight · 28. Dezember 2026 · Website veröffentlicht
 
 Webstand `8524c3bd` über `dpl_Fssu37QM1sJTfKahN7f5ggh8tDVd` auf beiden .co-Adressen bestätigt. Die gemeinsame Weboberfläche fragt bei neuen persönlichen Profilen nach der Sichtbarkeit des Orts. Spotlight unterstützt „Sonstiges“ auch in Kombination. Die Formulare wurden in mobilen Browsergrößen mit Testdaten geprüft. Keine neue native Version, Installation oder Geräteabnahme. [Prüfumfang der Website](CINEGENIUS-WEBSITE-UEBERSICHT.md#sichtbarkeit-der-ortsangaben-und-sonstiges-bei-spotlight--28-dezember-2026--website-veröffentlicht).

@@ -1,3 +1,9 @@
+## Trennlinien zwischen Stellenanzeigen · 29. Dezember 2026 · Website veröffentlicht
+
+Die Jobsuche trennt Stellenanzeigen über die volle Listenbreite mit einer feinen Linie. Webstand `836e0e1f` über `dpl_JCpBuoCffXAj8ShdVaq9s2W3La6v` auf beiden .co-Adressen bestätigt. Die eingebettete App-Ansicht bleibt unverändert. Keine native Veröffentlichung.
+
+163 Fachfälle, 22 Designprüfungen, alle 24 Sprachkataloge und beide Produktionsbauten bestanden. Chrome und WebKit zeigten vor und nach der Veröffentlichung bei 320, 390, 768 und 1428 Pixeln fünf abgegrenzte Stellen. Detailaufruf und Zurück zur Liste funktionierten in allen acht Live-Abläufen. Vorab wurde die geänderte Stilregel lokal auf der öffentlichen Liste geprüft. Beide Bauten meldeten zeitweise fehlende Startseitenempfehlungen. Beide Startseiten lieferten bei der Nachprüfung zehn Locationlinks. Keine Anmeldung oder Geräteabnahme. Nachweise unter `/srv/cinegenius/handoffs/20261228-jobs-trennlinien`.
+
 ## Sichtbarkeit der Ortsangaben und „Sonstiges“ bei Spotlight · 28. Dezember 2026 · Website veröffentlicht
 
 Bei der ersten Einrichtung eines persönlichen Profils ohne gespeicherte Privatsphäre-Einstellungen folgt unter dem Ort die Pflichtfrage „Wer darf deine Ortsangaben im Profil und in der Suche sehen?“. „Alle, auch ohne Anmeldung“ und „Nur ich“ starten ohne Vorauswahl. Die Kartenfreigabe ist separat und zunächst aus. Wer „Nur ich“ wählt, schaltet damit auch die Karte aus. Die Entscheidung lässt sich in der Vorschau ändern. Bestehende Profile, bereits getroffene Einstellungen und der reine Firmenweg bleiben erhalten. Bei älteren, automatisch auf privat gesetzten Entwürfen fragt die Einrichtung nach. Die spätere Änderung ist unter [Einstellungen und Privatsphäre](/dashboard?tab=settings&section=privacy) möglich.
