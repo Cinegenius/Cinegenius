@@ -8,36 +8,43 @@ import {vimeoShowreel} from "@/lib/profile-reels";
 import type {FocusContent} from "@/lib/focus";
 import s from "./Focus.module.css";
 
-type Props=Pick<FocusContent,"title"|"image"|"photos"|"clip"|"vimeo">;
-export default function FocusMedia({title,image,photos=[],clip,vimeo}:Props) {
+type Props=Pick<FocusContent,"title"|"image"|"photos"|"clip"|"vimeo"|"videoFirst">;
+export default function FocusMedia({title,image,photos=[],clip,vimeo,videoFirst}:Props) {
   const t=useTranslations();
   const [active,setActive]=useState(false);
   const [photo,setPhoto]=useState("");
   const dialog=useRef<HTMLDialogElement>(null);
   const reel=vimeoShowreel(vimeo);
   const cover=image||photos[0];
+  const poster=videoFirst && (reel || clip) ? cover : undefined;
+  const video=clip && <video src={clip} aria-label={title} controls poster={poster} preload={videoFirst?"none":"metadata"} playsInline className={s.cover}/>;
+  const playPoster=poster && !clip && !active;
   const gallery=photos.filter(url=>url!==cover);
   return <>
-    {cover && !active && <button type="button" className="w-full" onClick={()=>{setPhoto(cover);dialog.current?.showModal()}} aria-label={t("AppShots.openPhoto")+" · "+title}>
+    {cover && !poster && !active && <button type="button" className="w-full" onClick={()=>{setPhoto(cover);dialog.current?.showModal()}} aria-label={t("AppShots.openPhoto")+" · "+title}>
       <MediaImage className={s.cover} src={cover} alt={title} width={1600} height={900} unoptimized loading="eager"/>
     </button>}
+    {videoFirst && !active && video}
     {reel && <>
       <div className={s.flex}>
-        <button type="button" className={s.button} aria-expanded={active} onClick={()=>setActive(!active)}>
-          {active?<X aria-hidden size={18}/>:<Play aria-hidden size={18}/>}
-          {t(active?"HomeNews.close":"HomeNews.playVideo")} · {reel.provider}
+        <button type="button" className={playPoster?s.poster:s.button} aria-expanded={active} onClick={()=>setActive(!active)}>
+          {playPoster && <MediaImage className={s.cover} src={poster!} alt="" width={1600} height={900} unoptimized loading="eager"/>}
+          <span className={playPoster?s.button:s.flex}>
+            {active?<X aria-hidden size={18}/>:<Play aria-hidden size={18}/>}
+            {t(active?"HomeNews.close":"HomeNews.playVideo")} · {reel.provider}
+          </span>
         </button>
         <a className={s.action} href={reel.href} target="_blank" rel="noopener noreferrer ugc">{t("CompanyVideos.watchOn",{provider:reel.provider})}<ArrowUpRight size={17}/></a>
       </div>
       {active && <iframe title={title} className={s.player} src={reel.embed} allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"/>}
     </>}
-    {clip && <video src={clip} aria-label={title} controls preload="metadata" playsInline className={s.cover}/>}
+    {!videoFirst && video}
     {!!gallery.length && <div className={s.gallery}>{gallery.map((url,i)=><button type="button" key={url} aria-label={t("AppShots.openPhoto")+" "+(i+1)}
         onClick={()=>{setPhoto(url);dialog.current?.showModal()}}>
         <MediaImage src={url} alt="" unoptimized width={480} height={320}/>
       </button>)}</div>}
-    {cover && <dialog className={s.lightbox} ref={dialog} aria-label={title} onClose={()=>setPhoto("")}>
+    {(gallery.length>0 || (cover && !poster)) && <dialog className={s.lightbox} ref={dialog} aria-label={title} onClose={()=>setPhoto("")}>
       <button type="button" className={s.icon} aria-label={t("HomeNews.close")} onClick={()=>dialog.current?.close()}><X size={19}/></button>
       {photo && <MediaImage src={photo} width={1800} height={1200} mediaSize="detail" alt={title} unoptimized/>}
     </dialog>}

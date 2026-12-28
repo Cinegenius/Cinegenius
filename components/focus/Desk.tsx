@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
-import { ArrowRight, Building2, Check, ChevronRight, Clapperboard, Film, ImageIcon, Lightbulb, LockKeyhole, Save, ScrollText, UserRound, Users } from "lucide-react";
-import { FOCUS_KINDS, FOCUS_PHASES, FOCUS_PAY, type FocusCommand, type FocusEntry, type FocusKind, type FocusSources } from "@/lib/focus";
+import { ArrowRight, Building2, Check, Plus, Clapperboard, Film, ImageIcon, Lightbulb, LockKeyhole, Save, ScrollText, UserRound, Users } from "lucide-react";
+import { FOCUS_KINDS, FOCUS_PHASES, type FocusCommand, type FocusEntry, type FocusKind, type FocusSources } from "@/lib/focus";
+import { focusContentFits, parseFocusReferences } from "@/lib/focus-references";
+import { parseFocusFacts } from "@/lib/focus-facts";
+import { restoreStory, toggleKind } from "./StoryFields";
 import { parseFocusUpload } from "@/lib/focus-media";
 import { mergeFormDraft } from "@/lib/form-draft";
 import { useFormDraft } from "@/lib/use-form-draft";
@@ -100,18 +103,25 @@ function PrivateDesk({accountId,scope,kind,project,id}:DeskProps) {
       <button type="button" className={s.link} onClick={()=>{setError("");setAttempt(n=>n+1);}}>{ui("Apps.retry")}</button></p>
       : !data ? <p role="status">{ui("ManagedServices.loading")}</p>
       : "sources" in data ? <Wizard sources={data.sources} kind={kind} project={project} accountId={accountId} send={send}/>
-      : <DeskQueue admin={scope==="admin"} initial={data.entries} draftTitle={data.draftTitle} selected={id} send={send}/>}
+      : <DeskQueue accountId={accountId} admin={scope==="admin"} initial={data.entries} draftTitle={data.draftTitle} selected={id} send={send}/>}
   </div>;
 }
 
 function restore(defaults:Proposal,saved:Record<string,unknown>,sources:FocusSources,accountId:string) {
   const candidate=mergeFormDraft(proposal(),saved);
-  if (!FOCUS_KINDS.some(kind=>kind===candidate.kind)) return defaults;
+  const story=restoreStory(candidate);
+  if(!story.kind && candidate.kind) return defaults;
   const safeMedia=(value:unknown):value is string=>typeof value==="string" && parseFocusUpload(value)?.ownerId===accountId;
   if(!FOCUS_PHASES.some(phase=>phase===candidate.phase)) candidate.phase="";
-  if(!FOCUS_PAY.some(pay=>pay===candidate.pay)) candidate.pay="";
   const image=(safeMedia(candidate.image) || sources.images.includes(candidate.image) || sources.projects.some(p=>p.id===candidate.projectId && p.image===candidate.image)) ? candidate.image : "";
-  return {...candidate,image,photos:candidate.photos.filter(safeMedia).slice(0,6),clip:safeMedia(candidate.clip)?candidate.clip:"",step:candidate.step > 1 ? 2 : 1};
+  return {
+    ...candidate,...story,image,references:parseFocusReferences(candidate.references)??[],
+    sections:Object.fromEntries(FOCUS_KINDS.filter(kind=>kind!=="self" && typeof candidate.sections[kind]==="string")
+      .map(kind=>[kind,candidate.sections[kind]?.slice(0,1500)])),
+    facts:parseFocusFacts(candidate.facts,true)??[],
+    photos:candidate.photos.filter(safeMedia).slice(0,6),clip:safeMedia(candidate.clip)?candidate.clip:"",
+    step:story.kind && candidate.step>1 ? 2 : 1,
+  };
 }
 
 function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:FocusSources;kind?:FocusKind;project?:string;send:Send}) {
@@ -179,6 +189,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
   async function proceed(event:React.FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(disabled || lock.current || !row.kind) return;
+    if(row.step>1 && !focusContentFits(content)) return setError("FocusLinks.tooLarge");
     if(row.step>1 && !validProposal(row)) return setError(invalidKey);
     if(row.step<3) return change({step:row.step+1});
     if(!rights) return;
@@ -197,7 +208,8 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
     }
   }
   return <>
-    <p className={s.sub}>{t("intro")}</p>
+    <p className={s.sub}>{ui("FocusShow.intro")}</p>
+
     <div ref={top} tabIndex={-1} className={s.stepper+" "+s.anchor}>
       {[ui("SetupStart.choose"),ui("props.detailsLabel"),ui("Apps.formatting.preview")].map((name,index)=>
         <button key={index} type="button" disabled={disabled || row.step<=index+1} aria-current={row.step===index+1?"step":undefined} onClick={()=>change({step:index+1})}>
@@ -208,11 +220,12 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
       <fieldset className={s.fields} disabled={preparing || posting || !draft.loaded}>
         {row.step===1 && <>
           <h2>{t("question")}</h2>
+          <p className={s.multiple}>{ui("FocusStory.multiple")}</p>
           <div className={s.types}>{FOCUS_KINDS.map(kind=>{
-            const Icon=icons[kind], selected=kind===row.kind;
-            return <button type="button" key={kind} aria-pressed={selected} onClick={()=>{if(!selected)change(chooseKind(kind));}}>
+            const Icon=icons[kind], selected=row.kinds.includes(kind);
+            return <button type="button" key={kind} aria-pressed={selected} onClick={()=>change(toggleKind(row,kind))}>
               <Icon size={21}/><span>{kind==="script"?focus("kind.script"):t("choice."+kind)}</span>
-              {selected?<Check size={19}/>:<ChevronRight size={17}/>}
+              {selected?<Check size={19} aria-hidden/>:<Plus size={17} aria-hidden/>}
             </button>;
           })}</div>
         </>}

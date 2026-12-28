@@ -1,0 +1,26 @@
+.editor,.facts {min-width:0;overflow-wrap:anywhere;margin-block:20px}
+.editor legend {font-weight:700;margin-block-end:12px;max-width:100%;padding-inline-end:4px}
+.editor legend span {font-size:14px;color:var(--color-text-secondary);font-weight:400}
+.choices {display:flex;gap:8px;flex-wrap:wrap}
+.choices button,.remove,.facts h3 {display:flex;align-items:center;gap:8px;text-align:start}
+.choices button {border:1px solid var(--color-border);border-radius:3px;min-height:44px;padding:8px 12px;font-weight:600;font-size:14px;white-space:normal;max-width:100%}
+.editor svg,.facts svg {color:var(--color-gold);flex:none}
+.choices button:hover,.row :is(input,select):focus {border-color:var(--color-gold)}
+.row {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;min-width:0;margin-top:24px;border-block-start:1px solid var(--color-border);padding-top:12px}
+.row legend {margin:0;max-width:calc(100% - 50px);font-size:14px;padding-inline-end:12px}
+.row .remove {position:absolute;inset-inline-end:0;inset-block-start:-16px;width:44px;height:44px;justify-content:center;background:var(--color-bg-primary)}
+.row label {display:grid;align-content:end;gap:7px;font-size:14px;font-weight:600;min-width:0}
+.row input,.row select {appearance:none;padding:10px 12px;min-height:46px;font:400 16px/1.35 var(--font-dm-sans,system-ui),sans-serif;background:var(--color-bg-secondary);color:var(--color-text-primary);border:1px solid var(--color-border);border-radius:2px;width:100%;min-width:0;max-width:100%;color-scheme:dark}
+.row select {appearance:auto}
+.row [role=alert] {color:var(--color-text-secondary)}
+.wide {grid-column:1/-1}
+.facts section {margin-block:24px}
+.facts section h3 {font:700 18px/1.35 var(--font-dm-sans,system-ui),sans-serif;margin-block-end:12px}
+.facts li {border-top:1px solid var(--color-border);padding:14px 0;display:flex;justify-content:space-between;gap:4px 18px;align-items:baseline;flex-wrap:wrap}
+.facts li>div {display:grid;gap:4px;min-width:0}
+.facts span,.facts time {color:var(--color-text-secondary);font-size:15px}
+.facts small,.facts a {color:var(--color-gold);font-size:14px;font-weight:600}
+.facts a {padding-block:8px}
+.facts a:hover {text-decoration:underline}
+.facts a svg {display:inline;vertical-align:middle}
+@media (max-width:620px) {.row {grid-template-columns:minmax(0,1fr)}.choices button {width:100%}.choices button svg:last-child {margin-inline-start:auto}}

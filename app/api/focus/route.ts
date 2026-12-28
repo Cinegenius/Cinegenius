@@ -1,3 +1,4 @@
+import { verifyFocusReferences } from "@/lib/focus-reference-server";
 import { NextResponse } from "next/server";
 import { requireAdmin, requireAuth } from "@/lib/auth";
 import { readRequestBody } from "@/lib/bounded-request";
@@ -60,6 +61,8 @@ export async function POST(request: Request) {
     if (!(await rateLimit("focus:"+(creating?"submit:":"review:")+account.userId,creating?10:60,60)).allowed)
       return failure("rate_limited",429);
     if (creating && command.content && !await verifyFocusUploads(account.userId,command.content))
+      return failure("source_unavailable",422);
+    if (command.content?.references && !await verifyFocusReferences(command.content.references,account.userId,command.id))
       return failure("source_unavailable",422);
     // The transaction checks ownership again and atomically compares the expected version,
     // validates the transition, records consent/audit and changes visibility.

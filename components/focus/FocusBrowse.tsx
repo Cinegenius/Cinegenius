@@ -6,16 +6,24 @@ import {ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, Play, Search, SlidersHori
 import {useTranslations,useLocale} from "next-intl";
 import MediaImage from "@/components/MediaImage";
 import {useViewState} from "@/lib/use-view-state";
-import {filterFocus, focusFacets, focusOptions, focusTabs, focusTabMatches, type Facets, type FocusCard, type FocusTab} from "@/lib/focus-browse";
+import {focusKinds, focusNeeds} from "@/lib/focus";
+import {filterFocus, focusFacets, focusOptions, focusShelf, focusTabs, focusTabMatches, type Facets, type FocusCard, type FocusTab} from "@/lib/focus-browse";
 import {FocusBookmark,useSavedFocus} from "./FocusActions";
 import s from "./Focus.module.css";
 
 type Marks = ReturnType<typeof useSavedFocus>;
-function Card({item,marks,funding=false,hero=false}:{item:FocusCard;marks:Marks;funding?:boolean;hero?:boolean}) {
+type CardContext={tab?:FocusTab;filters?:Facets};
+function Card({item,marks,tab,filters,hero=false}:{item:FocusCard;marks:Marks;hero?:boolean} & CardContext) {
   const t=useTranslations("Focus");
   const locale=useLocale();
   const [broken,setBroken]=useState(false);
   const picture=item.image && !broken;
+  const funding=tab==="funding";
+  const kinds=focusKinds(item);
+  const activeKind=filters?.kind || kinds.find(kind=>kind===tab || focusShelf(kind)===tab);
+  const rubrics=[...kinds].sort((a,b)=>Number(b===activeKind)-Number(a===activeKind)).map(kind=>t("kind."+kind));
+  const roles=focusNeeds(item);
+  const selected=roles.find(role=>role.need===filters?.need) ?? roles[0];
   const Heading=hero?"h2":"h3";
   const euros=new Intl.NumberFormat(locale,{style:"currency",currency:"EUR",maximumFractionDigits:0});
   const info=[item.author,item.city,item.phase&&t("phase."+item.phase),item.year].filter(Boolean).join(" · ");
@@ -26,7 +34,10 @@ function Card({item,marks,funding=false,hero=false}:{item:FocusCard;marks:Marks;
           onError={()=>setBroken(true)} loading={hero?"eager":"lazy"}/>
       </div>}
       <div className={s.caption}>
-        <span className={s.kicker}>{item.available && <Play size={14} aria-hidden/>}{t("kind."+item.kind)}</span>
+        <span className={s.kicker} title={rubrics.join(" · ")}>
+          {item.available && <Play size={14} aria-hidden/>}
+          <span>{rubrics.slice(0,2).join(" · ")}{rubrics.length>2 && <> <bdi dir="ltr">+{rubrics.length-2}</bdi></>}</span>
+        </span>
         <Heading dir="auto">{item.title}<ArrowUpRight size={19} aria-hidden/></Heading>
         <p className={s.muted}>{info}</p>
         {(hero||!picture||item.kind!=="film") && <p dir="auto" className={s.excerpt}>{item.intro}</p>}
@@ -34,14 +45,21 @@ function Card({item,marks,funding=false,hero=false}:{item:FocusCard;marks:Marks;
           {item.raised!=null && <progress aria-label={t("funding")} value={item.raised} max={item.goal}/>}
           {item.raised!=null?euros.format(item.raised)+" / ":""}{euros.format(item.goal)} · {t("estimate")}
         </div>}
-        {!funding && item.need && <p className={s.need}>{item.need}{item.pay&&" · "+t("pay."+item.pay)}</p>}
+        {item.screening && <p className={s.showing}>
+          <time dateTime={item.screening.date}>{new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"}).format(new Date(item.screening.date))}</time>
+          {item.screening.time && <> <bdi>{item.screening.time}</bdi></>} · <bdi>{item.screening.name}</bdi>
+        </p>}
+        {!funding && selected && <p className={s.need}>
+          {selected.need} · {t("pay."+selected.pay)}
+          {roles.length>1 && <bdi dir="ltr" title={roles.filter(role=>role!==selected).map(role=>role.need+" · "+t("pay."+role.pay)).join(", ")}>+{roles.length-1}</bdi>}
+        </p>}
       </div>
     </Link>
     <div className={s.save}><FocusBookmark marks={marks} id={item.id} title={item.title}/></div>
   </article>;
 }
-function Tiles({items,marks,funding}:{items:FocusCard[];marks:Marks;funding?:boolean}) {
-  return <div className={s.tiles}>{items.map(item=><Card key={item.id} item={item} marks={marks} funding={funding}/>)}</div>;
+function Tiles({items,marks,tab,filters}:{items:FocusCard[];marks:Marks} & CardContext) {
+  return <div className={s.tiles}>{items.map(item=><Card key={item.id} item={item} marks={marks} tab={tab} filters={filters}/>)}</div>;
 }
 
 export function HomeSpotlight({items}:{items:FocusCard[]}) {
@@ -64,18 +82,16 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const [view,set]=useViewState("focus",initial);
   const {tab,filters,query,expanded,slide}=view;
   const section=items.filter(row=>focusTabMatches(row,tab,marks.saved));
-  const results=filterFocus(section,query,filters);
+  const results=filterFocus(section,query,filters,t);
   const showHero=tab==="discover"&&!query.trim()&&!Object.values(filters).some(Boolean);
   const heroItems=showHero?results.filter(item=>item.highlight).slice(0,5):[];
   const slideIndex=slide%Math.max(1,heroItems.length);
   const hero=heroItems[slideIndex];
-  const facets=focusFacets.map(key=>({key,list:focusOptions(section,key)})).filter(f=>f.list.length>1);
-  const groups=showHero?[
-    {sectionId:"people",rows:results.filter(row=>row!==hero && ["self","company"].includes(row.kind))},
-    {sectionId:"projects",rows:results.filter(row=>row!==hero && focusTabMatches(row,"projects",[]))},
-    {sectionId:"cinema",rows:results.filter(row=>row!==hero && row.kind==="film")},
-    {sectionId:"set",rows:results.filter(row=>row!==hero && row.kind==="set")},
-  ] as const:[{sectionId:tab,rows:results}];
+  const facets=focusFacets.map(key=>({key,list:focusOptions(section,key)}))
+    .filter(({key,list})=>list.length>1 || (list.length===1 && section.some(row=>!row[key])));
+  const groups=showHero?(["people","projects","cinema","set"] as const).map(sectionId=>({
+    sectionId,rows:results.filter(row=>row!==hero && focusShelf(row.kind)===sectionId),
+  })):[{sectionId:tab,rows:results}];
   const reset=()=>set({...initial,tab});
   return <>
     <div className={"browse-toolbar "+s.toolbar}>
@@ -122,7 +138,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
     {groups.map(({sectionId:name,rows})=>rows.length?<section key={name} className={s.band}>
       <div className={s.sectionHead}><h2>{t(labels[name])}<span>.</span></h2>
         {showHero&&rows.length>4&&<button className={s.action} onClick={()=>{set({...initial,tab:name});window.scrollTo({top:0})}}>{t("common.viewAll")}<ArrowRight size={17}/></button>}</div>
-      <Tiles items={showHero?rows.slice(0,4):rows} marks={marks} funding={tab==="funding"}/>
+      <Tiles items={showHero?rows.slice(0,4):rows} marks={marks} tab={showHero?name:tab} filters={filters}/>
     </section>:null)}
   </>;
 }

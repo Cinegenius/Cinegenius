@@ -1,5 +1,7 @@
+import { parseFocusFacts, focusCalendarDate } from "./focus-facts";
+import { parseFocusReferences, focusContentFits } from "./focus-references";
 import {
-  FOCUS_KINDS, FOCUS_PAY, FOCUS_PHASES, FOCUS_STATUSES,
+  FOCUS_KINDS, FOCUS_PAY, FOCUS_PHASES, FOCUS_STATUSES, FOCUS_QUESTIONS, focusPrimary, focusHasProject,
   type FocusCommand, type FocusContent, type FocusPublic,
 } from "./focus";
 import { parseFocusUpload } from "./focus-media";
@@ -13,7 +15,7 @@ const PROJECT_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const details = { city:120, country:120, language:120, genre:120, credits:500, purpose:300 };
 const funding = ["goal","raised","purpose","until","paypal","campaign"];
 const fields = new Set(["kind","title","intro","body","image","photos","clip","vimeo","phase","need","pay",
-  ...funding,...Object.keys(details),"year","minutes"]);
+  ...funding,...Object.keys(details),"year","minutes","references","kinds","answers","needs","facts","sections","application","videoFirst","expertise","availableFor"]);
 const commands = new Set(["accountId","id","revision","status","projectId","content","rights","message","scheduledAt","highlight"]);
 
 function object(value: unknown): value is Record<string,unknown> {
@@ -46,10 +48,55 @@ export function publicFocusVideo(value: unknown) {
 export function parseFocusContent(input: unknown): FocusContent | null {
   if (!object(input) || Object.keys(input).some(k => !fields.has(k)) || !member(input.kind,FOCUS_KINDS)) return null;
   const title=text(input.title,120), intro=text(input.intro,320), body=text(input.body??"",3000);
-  if (!title || !intro || body===null || (!body && !["idea","script"].includes(input.kind))) return null;
+  const kinds=input.kinds ?? [input.kind];
+  if (input.kinds===null || !Array.isArray(kinds) || kinds.length>FOCUS_KINDS.length ||
+      !kinds.every(kind=>member(kind,FOCUS_KINDS)) || new Set(kinds).size!==kinds.length ||
+      focusPrimary(kinds)!==input.kind) return null;
+  if (!title || !intro || body===null || (!body && kinds.some(kind=>kind!=="idea" && kind!=="script"))) return null;
   const content: FocusContent = {kind:input.kind,title,intro,body};
-  if (!["idea","script","project","funding"].includes(input.kind) && funding.some(key => input[key]!==undefined)) return null;
-
+  if (kinds.length>1) content.kinds=kinds;
+  if (!focusHasProject(kinds) && funding.some(key => input[key]!==undefined)) return null;
+  if (input.videoFirst!==undefined) {
+    if (input.videoFirst!==true) return null;
+    content.videoFirst=true;
+  }
+  if (input.application!==undefined) {
+    if (input.application!==true) return null;
+    content.application=true;
+  }
+  for (const key of ["expertise","availableFor"] as const) {
+    if (input[key]===undefined) continue;
+    const value=text(input[key],700);
+    if (!content.application || !value) return null;
+    content[key]=value;
+  }
+  if (input.sections!==undefined) {
+    if (!object(input.sections)) return null;
+    const sections: NonNullable<FocusContent["sections"]>={};
+    for (const [key,section] of Object.entries(input.sections)) {
+      if (!member(key,FOCUS_KINDS) || !kinds.includes(key) || key==="self") return null;
+      const value=text(section,1500);
+      if (value===null) return null;
+      if (value) sections[key]=value;
+    }
+    if (Object.keys(sections).length) content.sections=sections;
+  }
+  if (input.answers!==undefined) {
+    if (!object(input.answers)) return null;
+    const answers: NonNullable<FocusContent["answers"]>={};
+    for (const [key,answer] of Object.entries(input.answers)) {
+      if (!member(key,FOCUS_QUESTIONS)) return null;
+      const value=text(answer,700);
+      if (value===null) return null;
+      if (value) answers[key]=value;
+    }
+    if (Object.keys(answers).length) content.answers=answers;
+  }
+  if (input.facts!==undefined) {
+    const facts=parseFocusFacts(input.facts);
+    if (!facts) return null;
+    if (facts.length) content.facts=facts;
+  }
   for (const key of Object.keys(details) as (keyof typeof details)[]) {
     if (input[key]===undefined) continue;
     const value = text(input[key],details[key]);
@@ -63,8 +110,7 @@ export function parseFocusContent(input: unknown): FocusContent | null {
   }
   if (content.raised!==undefined && (!content.goal || content.raised>content.goal)) return null;
   if (input.until!==undefined) {
-    if (typeof input.until!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(input.until) ||
-      !Number.isFinite(Date.parse(input.until)) || new Date(input.until).toISOString().slice(0,10)!==input.until) return null;
+    if (typeof input.until!=="string" || !focusCalendarDate(input.until)) return null;
     content.until=input.until;
   }
   if (input.phase!==undefined) {
@@ -75,6 +121,19 @@ export function parseFocusContent(input: unknown): FocusContent | null {
     if (typeof input.need!=="string" || !Object.hasOwn(ROLE_BY_ID,input.need) || !member(input.pay,FOCUS_PAY)) return null;
     content.need=input.need;
     content.pay=input.pay;
+  }
+  if (input.needs!==undefined) {
+    if (!Array.isArray(input.needs) || !input.needs.length || input.needs.length>12 || !focusHasProject(kinds)) return null;
+    const seen=new Set<string>();
+    content.needs=[];
+    for (const item of input.needs) {
+      if (!object(item) || Object.keys(item).length!==2 || typeof item.need!=="string" ||
+          !Object.hasOwn(ROLE_BY_ID,item.need) || !member(item.pay,FOCUS_PAY) || seen.has(item.need)) return null;
+      content.needs.push({need:item.need,pay:item.pay});
+      seen.add(item.need);
+    }
+    if (content.needs[0].need!==content.need || content.needs[0].pay!==content.pay) return null;
+    if (content.needs.length===1) delete content.needs;
   }
   if (input.image!==undefined) {
     if (!canonicalFocusImage(input.image)) return null;
@@ -95,8 +154,14 @@ export function parseFocusContent(input: unknown): FocusContent | null {
     if (!link) return null;
     content[key]=link;
   }
-  if (input.kind==="film" && !content.vimeo && !content.clip) return null;
-  return content;
+  const screening=content.facts?.some(fact=>fact.type==="screening");
+  if (!content.vimeo && !content.clip && (content.videoFirst || (kinds.includes("film") && !screening))) return null;
+  if (input.references!==undefined) {
+    const refs=parseFocusReferences(input.references);
+    if (!refs) return null;
+    if (refs.length) content.references=refs;
+  }
+  return focusContentFits(content) ? content : null;
 }
 
 export function parseFocusCommand(input: unknown, accountId: string, editor: boolean): FocusCommand | null {

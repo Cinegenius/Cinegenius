@@ -1,3 +1,4 @@
+import type { FocusReference } from "./focus-references";
 import { PROJECT_PHASE_IDS } from "./project-phase";
 
 export const FOCUS_KINDS = ["self","company","idea","script","project","funding","film","set"] as const;
@@ -13,7 +14,11 @@ export type FocusContent = {
   photos?: string[]; clip?: string; image?: string; vimeo?: string; phase?: FocusPhase; need?: string; pay?: FocusPay;
   goal?: number; raised?: number; purpose?: string; campaign?: string; paypal?: string; until?: string;
   city?: string; country?: string; language?: string; genre?: string; year?: number; minutes?: number;
-  credits?: string;
+  credits?: string; references?: FocusReference[];
+  kinds?: FocusKind[]; needs?: FocusNeed[];
+  sections?: Partial<Record<FocusKind,string>>;
+  application?: boolean; videoFirst?: boolean; expertise?: string; availableFor?: string;
+  answers?: Partial<Record<FocusQuestion,string>>; facts?: FocusFact[];
 };
 export type FocusPublic = FocusContent & {
   id: string; author: string; profileSlug: string; highlight: boolean; publishedAt: string;
@@ -33,3 +38,27 @@ export type FocusCommand = {
   content?: FocusContent; projectId?: string; rights?: boolean; message?: string;
   scheduledAt?: string; highlight?: boolean;
 };
+
+export const FOCUS_QUESTIONS = ["origin","craft","scene","challenge","team","next","collaboration","support"] as const;
+export type FocusQuestion = typeof FOCUS_QUESTIONS[number];
+export type FocusFact = {
+  type: "award" | "agency" | "screening";
+  name: string; detail?: string; date?: string; time?: string; url?: string;
+  result?: "winner" | "nominee" | "selection";
+};
+export type FocusNeed = { need: string; pay: FocusPay };
+export function focusKinds(item: Partial<FocusContent>): FocusKind[] {
+  return item.kinds?.length ? item.kinds : item.kind ? [item.kind] : [];
+}
+const projectKinds = new Set<string>(["idea","script","project","funding"]);
+export function focusHasProject(kinds: readonly string[]) {
+  return kinds.some(k=>projectKinds.has(k));
+}
+// Existing publications use a single kind. A project primary keeps the
+// existing database protections for campaigns and donations in force.
+export function focusPrimary(kinds: readonly FocusKind[]): FocusKind | undefined {
+  return kinds.find(k=>projectKinds.has(k)) ?? kinds[0];
+}
+export function focusNeeds(item: Partial<FocusContent>): FocusNeed[] {
+  return item.needs?.length ? item.needs : item.need && item.pay ? [{need:item.need,pay:item.pay}] : [];
+}

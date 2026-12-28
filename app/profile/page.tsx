@@ -1627,6 +1627,9 @@ function ProfileEditorContent({ accountId }: { accountId: string }) {
                 {profileExists && !draftLoading && !draftLoadError && !profileLoadError && (
                   <div hidden={editorStep !== 0} data-no-draft>
                     <FocusInvitation key={accountId} collapsed={!justCreated} />
+                    {!justCreated && <Link href="/spotlight/meine-beitraege" prefetch={false} className="inline-flex min-h-11 items-center text-sm text-gold hover:underline">
+                      {uiText("Focus.mine")} · {uiText("FocusLinks.mentions")}
+                    </Link>}
                   </div>
                 )}
 

@@ -25,7 +25,7 @@ export default async function Spotlight() {
         description={t("Focus.tagline")} cta={{href:"/spotlight/einreichen",label:t("Focus.submit")}}
         ctaSecondary={{href:"/spotlight/meine-beitraege",label:t("Focus.mine")}}/>
       <div className="site-container">
-        {items ? <FocusBrowse items={items.map(item=>focusCard(item,item.need && taxonomyLabel(ROLE_BY_ID[item.need]?.label??item.need,t)))}/>
+        {items ? <FocusBrowse items={items.map(item=>focusCard(item,need=>taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)))}/>
           : <div className={s.empty} role="alert"><p>{t("FocusDesk.error")}</p><FocusRetry/></div>}
       </div>
     </div>

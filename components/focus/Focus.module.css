@@ -63,7 +63,19 @@
 .card>a:hover h3,.hero>a:hover h2 {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .need,.meter {margin-top:10px;font-size:14px;font-weight:600}
 .meter progress {display:block;width:100%;height:10px;margin-block:6px;accent-color:var(--color-gold)}
-.home .excerpt,.home .need {display:none}
+.home .excerpt {display:none}
+.showing {margin-top:10px;line-height:1.45;font-size:14px;font-weight:600}
+.showing time {font-variant-numeric:tabular-nums}
+.kicker svg {flex-shrink:0}
+.need bdi {margin-inline-start:5px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums}
+.kicker bdi,.need bdi {white-space:nowrap;font-weight:700}
+.chapter,.interview {max-width:72ch;margin-block:30px}
+.chapter h2 {font-size:clamp(21px,1.7vw,25px);font-weight:700;line-height:1.25;border-top:1px solid var(--color-border);padding-top:20px}
+.chapter h2::before {content:"";display:inline-block;background:var(--color-gold);width:4px;height:.85em;margin-inline-end:10px;vertical-align:-.02em}
+.interview h2 {font-size:20px;font-weight:700;line-height:1.3;margin-bottom:12px}
+.interview>div {border-top:1px solid var(--color-border);padding-block:18px}
+.interview h3 {color:var(--color-gold);font-size:clamp(17px,1.35vw,20px);line-height:1.34;font-weight:650}
+.chapter p,.interview p {margin-top:9px;font-size:clamp(16px,1.25vw,18px);white-space:pre-line}
 .empty {margin-block:28px;border-inline-start:3px solid var(--color-gold);padding:20px;max-width:68ch}
 .empty h2 {font-size:clamp(25px,3vw,38px);margin-bottom:12px}
 .detail {padding-top:calc(4rem + 20px)}
@@ -78,10 +90,25 @@
 .block h2 {font-size:20px;font-weight:700;line-height:1.3}
 .block dt {font-size:13px;color:var(--color-text-secondary)}
 .block dd {margin-block:1px 10px}
+.needs>div {display:grid;align-items:baseline;grid-template-columns:minmax(0,1fr) fit-content(45%);gap:4px 12px;padding-block:10px}
+.needs>div+div {border-top:1px solid var(--color-border)}
+.needs dt {font-size:16px;font-weight:600;color:var(--color-text-primary)}
+.needs dd {margin:0;text-align:end;color:var(--color-gold);font-size:14px;font-weight:600}
 .button {background:var(--color-gold);color:var(--color-bg-primary);padding:10px 16px;justify-self:start;border-radius:3px}
 .detail .button:hover {color:var(--color-bg-primary);background:var(--color-gold-light)}
 .cover,.player {display:block;width:100%;max-height:75vh;object-fit:contain;background:#090a0a}
 .player {aspect-ratio:16/9;border:none}
+.apply {margin-block-end:18px}
+.apply .button {width:100%}
+.button bdi {min-width:0}
+.statement {white-space:pre-line}
+.showreel {margin-bottom:clamp(20px,3vw,40px)}
+.showreel .gallery {grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}
+.showreel .gallery img {max-height:145px}
+.showreel video:not([poster]) {aspect-ratio:16/9;max-height:50vh}
+.poster {display:grid;width:100%;position:relative;cursor:pointer}
+.poster .button {position:absolute;inset-inline-start:12px;bottom:12px;max-width:calc(100% - 24px)}
+.poster:is(:hover,:focus-visible) .button {background:var(--color-gold-light)}
 .gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .gallery img {width:100%;height:auto;aspect-ratio:1.45;object-fit:cover}
 .lightbox {margin:auto;background:#101111;color:#fff;padding:10px;max-width:96vw;max-height:92dvh}

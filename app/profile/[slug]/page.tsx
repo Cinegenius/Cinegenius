@@ -1,3 +1,4 @@
+import { profileSpotlight } from "@/components/focus/StoryLinks";
 import { parseCompanyVideos } from "@/lib/company-video";
 import PersonalCatalog from "@/components/fundus/PersonalCatalog";
 import { fundusKind } from "@/lib/fundus";
@@ -339,7 +340,7 @@ export default async function ProfilePage(
     ...contactFields,
     visibility: { ...profile.visibility, ...contactVisibility },
   };
-  const [projectCredits, companyMembership, externalProfiles, listings, blockStatus, collaborations, imageLikesData, similarProfiles, organizationSection, appsSection, fundus] = await Promise.all([
+  const [projectCredits, companyMembership, externalProfiles, listings, blockStatus, collaborations, imageLikesData, similarProfiles, organizationSection, appsSection, fundus, spotlightSection] = await Promise.all([
     getProjectCredits(profile.user_id),
     getCompanyMembership(profile.user_id),
     getExternalProfiles(profile.user_id),
@@ -393,6 +394,7 @@ export default async function ProfilePage(
     PublicProfileApps({ userId: visibleProfile.user_id, viewerId: userId }),
     // Never put viewer-specific inventory in the cached profile or listing lookup.
     publicFundus(profile.user_id, userId).catch(() => null),
+    profileSpotlight(visibleProfile.user_id,userId),
   ]);
 
   const linkedOffers = new Set(fundus?.map(item => item.listingId).filter(Boolean));
@@ -432,7 +434,7 @@ export default async function ProfilePage(
   return (
     <>
       <JsonLd data={jsonLd} />
-      <ProfileView privacyViewerId={userId} organizationSection={organizationSection} appsSection={appsSection}
+      <ProfileView privacyViewerId={userId} organizationSection={spotlightSection && !blocked ? <>{spotlightSection}{organizationSection}</> : organizationSection} appsSection={appsSection}
         profile={visibleProfile}
         fundusSection={showFundus ? <PersonalCatalog
           key={profile.user_id}

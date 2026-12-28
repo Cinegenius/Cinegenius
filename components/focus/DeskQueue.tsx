@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { ManageReferences, ProfileMentions } from "./ManageReferences";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { Calendar, Check, ChevronRight, Eye, Search, Sparkles } from "lucide-react";
 import MediaImage from "@/components/MediaImage";
-import { FOCUS_KINDS, FOCUS_STATUSES, type FocusCommand, type FocusEntry, type FocusStatus } from "@/lib/focus";
+import { FOCUS_KINDS, FOCUS_STATUSES, focusKinds, type FocusCommand, type FocusEntry, type FocusStatus } from "@/lib/focus";
+import { focusContentFits } from "@/lib/focus-references";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { useUnsavedForm } from "@/lib/use-form-draft";
 import { DeskFields, Story, proposal, toContent, validProposal } from "./DeskFields";
@@ -26,7 +28,7 @@ const statusLabels = {
   no:"Apps.status.rejected",archive:"FocusDesk.status.archive",
 };
 
-export default function DeskQueue({initial,admin,selected,send,draftTitle}:{initial:FocusEntry[];draftTitle?:string;admin:boolean;selected?:string;send:Send}) {
+export default function DeskQueue({accountId,initial,admin,selected,send,draftTitle}:{accountId:string;initial:FocusEntry[];draftTitle?:string;admin:boolean;selected?:string;send:Send}) {
   const ui=useTranslations(), focus=useTranslations("Focus"), t=useTranslations("FocusDesk");
   const {leave}=useFormNavigation();
   const [entries,setEntries]=useState(initial);
@@ -35,13 +37,13 @@ export default function DeskQueue({initial,admin,selected,send,draftTitle}:{init
   const [kind,setKind]=useState("");
   const [current,setCurrent]=useState(selected);
   const panel=useRef<HTMLDivElement>(null);
-  const visible=entries.filter(entry=>(!status || status===entry.status) && (!kind || kind===entry.content.kind)
+  const visible=entries.filter(entry=>(!status || status===entry.status) && (!kind || focusKinds(entry.content).some(value=>value===kind))
     && [entry.content.title,entry.author].some(label=>label.toLowerCase().includes(query.trim().toLowerCase())));
   const row=visible.find(entry=>entry.id===current) ?? visible[0];
   function update(next:FocusEntry) {
     setEntries(rows=>rows.map(entry=>entry.id===next.id ? next : entry));
     if(status && status!==next.status) setStatus("");
-    if(kind && kind!==next.content.kind) setKind("");
+    if(kind && !focusKinds(next.content).some(value=>value===kind)) setKind("");
     setCurrent(next.id);
     requestAnimationFrame(()=>panel.current?.focus());
   }
@@ -53,6 +55,7 @@ export default function DeskQueue({initial,admin,selected,send,draftTitle}:{init
       <p className={s.note}>{t("next")}</p>
       {draftTitle!==undefined && <Link href="/spotlight/einreichen" className={s.link}>{draftTitle || ui("Apps.status.draft")} · {ui("Apps.edit")}</Link>}
     </div>}
+    {!admin && <ProfileMentions accountId={accountId} key={accountId}/>}
     <div className={s.workspace}>
       <div>
         <div className={s.filter}>
@@ -72,20 +75,20 @@ export default function DeskQueue({initial,admin,selected,send,draftTitle}:{init
             setCurrent(entry.id);
             requestAnimationFrame(()=>panel.current?.focus());
           })}>
-            {mayPreviewMedia(admin,entry.status) && entry.content.image ? <MediaImage src={entry.content.image} unoptimized alt="" width={192} height={132}/> : <span>{focus("kind."+entry.content.kind)}</span>}
+            {mayPreviewMedia(admin,entry.status) && entry.content.image ? <MediaImage src={entry.content.image} unoptimized alt="" width={192} height={132}/> : <span>{focus("kind."+entry.content.kind)}{entry.content.kinds && entry.content.kinds.length>1 ? " +" + (entry.content.kinds.length-1) : ""}</span>}
             <span><small>{ui(statusLabels[entry.status])}</small><b>{entry.content.title}</b>{entry.author}</span><ChevronRight size={18}/>
           </button>)}
           {!row && <p className={s.empty} role="status">{ui("Ui.text_6df7e9f71b5f9a")}</p>}
         </div>
       </div>
       <div className={s.anchor} tabIndex={-1} ref={panel}>
-        {row && <Inspector key={row.id+":"+row.revision} entry={row} admin={admin} send={send} update={update}/>}
+        {row && <Inspector accountId={accountId} key={row.id+":"+row.revision} entry={row} admin={admin} send={send} update={update}/>}
       </div>
     </div>
   </>;
 }
 
-function Inspector({entry,admin,send,update}:{entry:FocusEntry;admin:boolean;send:Send;update:(entry:FocusEntry)=>void}) {
+function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:FocusEntry;admin:boolean;send:Send;update:(entry:FocusEntry)=>void}) {
   const {status,revision,id,author,content,approvedAt,scheduledAt,profileSlug,messages}=entry;
   const t=useTranslations("FocusDesk"), ui=useTranslations(), locale=useLocale();
   const previewContent=mayPreviewMedia(admin,status) ? content : {...content,image:undefined,photos:undefined,clip:undefined,vimeo:undefined};
@@ -95,6 +98,7 @@ function Inspector({entry,admin,send,update}:{entry:FocusEntry;admin:boolean;sen
   const [when,setWhen]=useState("");
   const [error,setError]=useState("");
   const [posting,setPosting]=useState(false);
+  const [linking,setLinking]=useState(false);
   const [approval,setApproval]=useState(false);
   const [preview,setPreview]=useState(false);
   const [highlight,setHighlight]=useState(entry.highlight);
@@ -110,6 +114,7 @@ function Inspector({entry,admin,send,update}:{entry:FocusEntry;admin:boolean;sen
   async function move(next:FocusStatus,options:Partial<FocusCommand>={},confirm?:string) {
     if(lock.current) return;
     const changingContent=editing && ["edit","review","sent"].includes(next);
+    if(changingContent && !focusContentFits(toContent(draft))) return setError("FocusLinks.tooLarge");
     if(changingContent && (!validProposal(draft) || !form.current?.reportValidity())) return setError(invalidKey);
     if(next==="planned" && options.scheduledAt && !(Date.parse(options.scheduledAt)>Date.now())) return setError(invalidKey);
     if(confirm && !window.confirm(confirm)) return;
@@ -135,10 +140,13 @@ function Inspector({entry,admin,send,update}:{entry:FocusEntry;admin:boolean;sen
       <span role="status" className={s.kicker}>{ui(statusLabels[status])}</span>
       {profileSlug && <Link className={s.link} href={"/profile/"+encodeURIComponent(profileSlug)}>{author} <ChevronRight size={16}/></Link>}
     </div>
+    {!admin && status!=="archive" && status!=="no" && <fieldset disabled={posting || hasNote || approval}>
+      <ManageReferences accountId={accountId} entry={entry} update={update} open={linking} setOpen={setLinking}/>
+    </fieldset>}
     <form ref={form} onSubmit={event=>event.preventDefault()}>
-      <fieldset className={s.fields} disabled={posting}>
+      <fieldset className={s.fields} disabled={posting || linking}>
         {editing && !preview ?
-          <DeskFields row={draft} change={patch=>{setDraft(current=>({...current,...patch}));setDirty(true);setError("");}} originalImage={content.image}/>
+          <DeskFields accountId={accountId} row={draft} change={patch=>{setDraft(current=>({...current,...patch}));setDirty(true);setError("");}} originalImage={content.image}/>
           : <Story content={editing?toContent(draft):previewContent} author={author} full/>}
         {messages.length>0 && <div className={s.thread}>
           {messages.map((m,i)=><p key={i}><b>{m.admin?t("desk"):author} · {time(m.at)}</b>{m.text}</p>)}
@@ -154,7 +162,11 @@ function Inspector({entry,admin,send,update}:{entry:FocusEntry;admin:boolean;sen
           {admin && ["review","sent","pending","ok","planned","live"].includes(status) && <button type="button" className={s.btn+" "+s.outline}
             disabled={modified || hasNote || !!when} onClick={()=>move("edit",{},status==="review"?undefined:t("newVersion"))}>{ui("Apps.edit")}</button>}
           {editing && <button type="button" className={s.link}
-            onClick={()=>{if(preview || (form.current?.reportValidity() && validProposal(draft))) setPreview(!preview); else setError(invalidKey);}}>
+            onClick={()=>{
+              if(!preview && !focusContentFits(toContent(draft))) return setError("FocusLinks.tooLarge");
+              if(preview || (form.current?.reportValidity() && validProposal(draft))) setPreview(!preview);
+              else setError(invalidKey);
+            }}>
             {ui(preview?"Apps.edit":"Apps.formatting.preview")}</button>}
           {canReview && <button type="button" className={s.btn} disabled={hasNote}
             onClick={()=>move("sent",highlight!==entry.highlight?{highlight}:{})}>{t("sendPreview")}</button>}
