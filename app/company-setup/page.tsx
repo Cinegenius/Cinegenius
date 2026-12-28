@@ -1,4 +1,5 @@
 "use client";
+import { vimeoShowreel } from "@/lib/profile-reels";
 import CompanyVideoEditor from "@/components/companies/CompanyVideoEditor";
 import { parseCompanyVideos, type CompanyVideo } from "@/lib/company-video";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
@@ -512,9 +513,14 @@ export default function CompanySetupPage() {
     setTeamMembers((current) => current.map((member) => member.id === id ? { ...member, public_titles, title: public_titles[0] ?? null } : member));
   };
 
+  const vimeoExample = "https://vimeo.com/123456789";
+  const vimeoLink = typeof socialLinks.vimeo_showreel === "string" ? socialLinks.vimeo_showreel : "";
+  const vimeoReel = vimeoShowreel(vimeoLink);
+  const invalidVimeo = Boolean(vimeoLink.trim() && !vimeoReel);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (videoInvalid || uploadingVideo || operationInFlight.current || !companyDraft.loaded || loadError || (!existingId && !creationKey)) return;
+    if (invalidVimeo || videoInvalid || uploadingVideo || operationInFlight.current || !companyDraft.loaded || loadError || (!existingId && !creationKey)) return;
     setError("");
     const personErrors = responsiblePersonErrors(responsible, true);
     setResponsibleErrors(personErrors);
@@ -557,7 +563,7 @@ export default function CompanySetupPage() {
           countries,
           industry_focus: industryFocus,
           social_links: Object.fromEntries(
-            Object.entries(socialLinks).filter(([, v]) => v?.trim())
+            Object.entries({ ...socialLinks, vimeo_showreel: vimeoReel?.href ?? "" }).filter(([, v]) => v?.trim())
           ),
         }),
       });
@@ -574,8 +580,26 @@ export default function CompanySetupPage() {
     }
   };
 
-  const videoEditor = <CompanyVideoEditor scope="company" accountId={user?.id ?? ""} value={portfolioVideos}
-    onChange={setPortfolioVideos} onBusyChange={setUploadingVideo} onInvalidChange={setVideoInvalid} disabled={saving || preparing} />;
+  const videoEditor = <>
+    <div className="space-y-2">
+      <label htmlFor="company-vimeo" className="block text-sm font-semibold">
+        {uiText("CompanyVideos.publicTitle")} · {uiText("Ui.text_a7a93fd1930a61")}
+      </label>
+      <input id="company-vimeo" type="text" inputMode="url" dir="ltr" maxLength={2000}
+        placeholder={vimeoExample} value={vimeoLink}
+        aria-invalid={invalidVimeo} aria-describedby={invalidVimeo ? "company-vimeo-error" : undefined}
+        onChange={event => {
+          const value = event.target.value;
+          setSocialLinks(previous => ({ ...previous, vimeo_showreel: value }));
+        }}
+        className="w-full min-h-11 rounded-xl border border-border bg-bg-secondary px-3 text-base focus:border-gold" />
+      {invalidVimeo && <p id="company-vimeo-error" role="alert" className="text-sm text-red-400">
+        {uiText("MoodboardStudio.invalidLink")} · <bdi>{vimeoExample}</bdi>
+      </p>}
+    </div>
+    <CompanyVideoEditor scope="company" accountId={user?.id ?? ""} value={portfolioVideos}
+      onChange={setPortfolioVideos} onBusyChange={setUploadingVideo} onInvalidChange={setVideoInvalid} disabled={saving || preparing} />
+  </>;
 
   const logoEditor = <>
 {/* Logo */}
@@ -712,11 +736,11 @@ export default function CompanySetupPage() {
 
                 {error && <div role="alert" className="rounded-xl border border-crimson/20 bg-crimson/10 p-3 text-sm text-crimson-light">{error}</div>}
                 <div className="flex gap-3 pt-2">
-                  {companyStep > 1 && <button disabled={videoInvalid || uploadingVideo} type="button" onClick={() => { setError(""); setCompanyStep((step) => step - 1); }} className="min-h-12 flex-1 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary hover:text-text-primary">{uiText("setup.copy99")}</button>}
+                  {companyStep > 1 && <button disabled={videoInvalid || invalidVimeo || uploadingVideo} type="button" onClick={() => { setError(""); setCompanyStep((step) => step - 1); }} className="min-h-12 flex-1 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary hover:text-text-primary">{uiText("setup.copy99")}</button>}
                   {companyStep < 3 ? (
-                    <button key="continue" disabled={videoInvalid || uploadingVideo} type="button" onClick={(event) => { event.preventDefault(); if (companyStep === 1) { const errors = responsiblePersonErrors(responsible, true); setResponsibleErrors(errors); if (Object.keys(errors).length) { focusResponsiblePerson(); return; } } if (companyStep === 1 && !validateCompanyBasics()) return; setError(""); setCompanyStep((step) => step + 1); }} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_71f09a8b7c811b", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</button>
+                    <button key="continue" disabled={videoInvalid || invalidVimeo || uploadingVideo} type="button" onClick={(event) => { event.preventDefault(); if (companyStep === 1) { const errors = responsiblePersonErrors(responsible, true); setResponsibleErrors(errors); if (Object.keys(errors).length) { focusResponsiblePerson(); return; } } if (companyStep === 1 && !validateCompanyBasics()) return; setError(""); setCompanyStep((step) => step + 1); }} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light">{uiText.rich("Ui.text_71f09a8b7c811b", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</button>
                   ) : (
-                    <button key="save" type="submit" disabled={saving || preparing || uploadingVideo || videoInvalid} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light disabled:opacity-50">{saving ? <>{uiText.rich("Ui.text_1dbff9d2077d74", { part1: () => (<Loader2 size={15} className="mr-2 inline animate-spin" />) })}</> : <>{uiText.rich("Ui.text_1367de07b6634d", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</>}</button>
+                    <button key="save" type="submit" disabled={saving || preparing || uploadingVideo || videoInvalid || invalidVimeo} className="min-h-12 flex-1 rounded-xl bg-gold px-4 text-sm font-bold text-bg-primary hover:bg-gold-light disabled:opacity-50">{saving ? <>{uiText.rich("Ui.text_1dbff9d2077d74", { part1: () => (<Loader2 size={15} className="mr-2 inline animate-spin" />) })}</> : <>{uiText.rich("Ui.text_1367de07b6634d", { part1: () => (<ArrowRight size={15} className="ml-1 inline" />) })}</>}</button>
                   )}
                 </div>
                 <FormDraftStatus draft={companyDraft} />
@@ -1175,7 +1199,7 @@ export default function CompanySetupPage() {
 
             <button
               type="submit"
-              disabled={saving || preparing || uploadingLogo || uploadingCover || uploadingPortfolio || uploadingVideo || videoInvalid}
+              disabled={saving || preparing || uploadingLogo || uploadingCover || uploadingPortfolio || uploadingVideo || videoInvalid || invalidVimeo}
               className="w-full py-4 bg-gold text-bg-primary font-bold rounded-xl hover:bg-gold-light transition-colors flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {saving ? (

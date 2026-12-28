@@ -51,6 +51,12 @@ function parseReel(value: unknown): ProfileReel | null {
   };
 }
 
+/** Only an explicitly supplied video, never a company's social channel. */
+export function vimeoShowreel(value: unknown): ProfileReel | null {
+  const reel = parseReel(value);
+  return reel?.provider === "Vimeo" ? reel : null;
+}
+
 export function matchesReel(url: string, reels: readonly ProfileReel[]): boolean {
   const candidate = parseReel(url);
   return !!candidate && reels.some(reel => reel.href === candidate.href);
