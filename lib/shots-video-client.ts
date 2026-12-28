@@ -6,13 +6,18 @@ export async function importShotClip(file: File, signal: AbortSignal, maxSide = 
   if (file.type !== 'video/mp4' || !file.size || file.size > SHOT_VIDEO_MAX_BYTES || signal.aborted) throw new Error('invalid_video');
   inspectShotVideo(new Uint8Array(await file.arrayBuffer()), maxSide);
   const url = URL.createObjectURL(file), video = createStillSource();
-  video.preload = 'auto';
+  // Only the opening frame is needed. Buffering the entire local File can
+  // make WebKit fail before it decodes even the first frame of a valid MP4.
+  video.preload = 'metadata';
   try {
     await new Promise<void>((resolve, reject) => {
-      const cleanup = () => { clearTimeout(timer); signal.removeEventListener('abort', fail); video.onloadeddata = null; video.onerror = null; };
+      const cleanup = () => { clearTimeout(timer); signal.removeEventListener('abort', fail); video.onloadedmetadata = null; video.onloadeddata = null; video.onerror = null; };
       const fail = () => { cleanup(); reject(new Error('invalid_video')); };
       const timer = setTimeout(fail, 15_000);
       signal.addEventListener('abort', fail, { once: true });
+      video.onloadedmetadata = () => {
+        if (video.readyState < video.HAVE_CURRENT_DATA) video.currentTime = 0;
+      };
       video.onerror = fail; video.onloadeddata = () => { cleanup(); resolve(); }; video.src = url;
       if(signal.aborted)fail();
     });

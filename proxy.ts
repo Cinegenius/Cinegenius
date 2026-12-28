@@ -408,6 +408,8 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   const reelFrames = isApi ? "" : " https://www.youtube-nocookie.com/embed/ https://player.vimeo.com/video/";
   const contentSecurityPolicy = [
     "default-src 'self'",
+    // Local clip validation decodes a File via a temporary object URL before upload.
+    ...(isApi ? [] : ["media-src 'self' blob:"]),
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://*.clerk.com https://*.clerk.accounts.dev https://*.cinegenius.co https://js.stripe.com https://challenges.cloudflare.com https://*.protect.clerk.com`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://*.supabase.co https://www.google.com https://images.unsplash.com https://plus.unsplash.com https://upload.wikimedia.org https://img.clerk.com https://*.cinegenius.co https://*.tile.openstreetmap.org https://tile.openstreetmap.org https://*.basemaps.cartocdn.com https://server.arcgisonline.com",
