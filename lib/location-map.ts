@@ -6,6 +6,10 @@ export function hasCoordinates<T extends { lat: number | null; lng: number | nul
 export function inMapBounds(row: { lat: number | null; lng: number | null }, bounds: MapBounds) {
   if (!hasCoordinates(row) || row.lat < bounds.south || row.lat > bounds.north) return false;
   if (bounds.east - bounds.west >= 360) return true;
+  // Keep the two edges of the single world distinct, including exactly +180°.
+  if (bounds.west >= -180 && bounds.east <= 180 && bounds.west <= bounds.east) {
+    return row.lng >= bounds.west && row.lng <= bounds.east;
+  }
   const west = ((bounds.west + 180) % 360 + 360) % 360 - 180;
   const east = ((bounds.east + 180) % 360 + 360) % 360 - 180;
   return west <= east ? row.lng >= west && row.lng <= east : row.lng >= west || row.lng <= east;

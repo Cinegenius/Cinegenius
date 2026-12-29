@@ -24,6 +24,36 @@ import type { Map as VectorMap } from "maplibre-gl";
 import type * as Leaflet from "leaflet";
 import styles from "./LocationMap.module.css";
 
+// A single world can be narrower than the viewport at the lowest zoom.
+// Side margins must never select points on the opposite side of the date line.
+function visibleBounds(map: Leaflet.Map): MapBounds {
+  const bounds = map.getBounds();
+  return {
+    south: bounds.getSouth(), north: bounds.getNorth(),
+    west: Math.max(-180, bounds.getWest()), east: Math.min(180, bounds.getEast()),
+  };
+}
+
+function constrainWorld(map: Leaflet.Map) {
+  let limit = 180;
+  const update = () => {
+    // At overview zoom lock the map to the centre even while dragging.
+    // Leaflet otherwise lets a narrow world slide across a wide viewport.
+    const worldWidth = map.getPixelWorldBounds().getSize().x;
+    const next = Math.max(180, 180 * map.getSize().x / worldWidth);
+    if (limit === next) return;
+    limit = next;
+    map.setMaxBounds([[-85, -limit], [85, limit]]);
+  };
+  map.on("zoomend", update);
+  map.on("resize", update);
+  update();
+  return () => {
+    map.off("zoomend", update);
+    map.off("resize", update);
+  };
+}
+
 type Location = {
   id: string; title: string; type: string; city: string;
   price: number; image: string; lat: number | null; lng: number | null;
@@ -164,8 +194,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
       if (!automaticBounds) { setMoved(true); return; }
       // Do not lock an empty initial map before asynchronously loaded results can fit.
       if (!hasMapPoints) return;
-      const bounds = map.getBounds();
-      const next = {south: bounds.getSouth(), north: bounds.getNorth(), west: bounds.getWest(), east: bounds.getEast()};
+      const next = visibleBounds(map);
       const key = JSON.stringify(next);
       if (key === previousBounds) return;
       previousBounds = key;
@@ -192,6 +221,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
   useEffect(() => {
     let cancelled = false;
     let instance: Leaflet.Map | null = null;
+    let releaseBounds: (() => void) | undefined;
     const observer = new ResizeObserver(() => {
       if (viewportReady(viewportActivity.current, containerRef.current)) instance?.invalidateSize();
     });
@@ -201,11 +231,12 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
         const L = leaflet.default;
         if (cancelled || !containerRef.current) return;
         const animate = !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-        instance = L.map(containerRef.current, { center: [51, 10], zoom: 6, minZoom: presentation === "home" ? 0 : 2, maxZoom: 19, maxBounds: [[-85, -Infinity], [85, Infinity]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
+        instance = L.map(containerRef.current, { center: [51, 10], zoom: 6, minZoom: presentation === "home" ? 0 : 2, maxZoom: 19, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
           // Native Smart's observer owns resize while its mounted map is hidden.
           // Leaflet's independent window handler would otherwise measure 0px.
           trackResize: !managesViewport });
         mapRef.current = instance;
+        releaseBounds = constrainWorld(instance);
         const bounds = initialBounds.current;
         pendingInitialBounds.current = null;
         if (bounds) {
@@ -228,6 +259,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
     return () => {
       cancelled = true;
       observer.disconnect();
+      releaseBounds?.();
       if (instance) {
         // Leaflet 1.9.4 leaves a 250ms zoom-end timer alive after remove(). Its
         // callback checks this flag before touching panes that no longer exist.
@@ -253,8 +285,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
       let renderedViewport = "";
       const render = () => {
         if (mapRef.current !== map) return;
-        const bounds = map!.getBounds();
-        const viewport = {south: bounds.getSouth(), north: bounds.getNorth(), west: bounds.getWest(), east: bounds.getEast()};
+        const viewport = visibleBounds(map!);
         const key = JSON.stringify([map!.getZoom(), viewport]);
         // A completed zoom emits both zoomend and moveend for the same view.
         if (key === renderedViewport) return;
@@ -412,7 +443,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
           label={countPending ? labels?.results ?? mapUi("loading") : !basemapReady && !failed ? mapUi("loading") : labels?.results ?? locationsText("results", { count: visibleCount ?? locations.length })} />
       </div>}
       {!readOnly && !automaticBounds && <div className={`absolute left-3 top-16 z-[500] flex max-w-[calc(100%-5rem)] flex-wrap gap-2 ${labels?.nativeApplyArea ? styles.nativeActions : ""}`}>
-        {moved && <button data-map-bounds-action="apply" type="button" onClick={() => { if (!map) return; const b = map.getBounds(); onApplyBounds({ south: b.getSouth(), north: b.getNorth(), west: b.getWest(), east: b.getEast() }); setMoved(false); }} className={`min-h-11 rounded-lg border border-border bg-bg-primary px-3 text-sm text-text-primary ${labels?.nativeApplyArea ? `${styles.applyButton} ${styles.nativeApplyButton}` : ""}`}>
+        {moved && <button data-map-bounds-action="apply" type="button" onClick={() => { if (!map) return; onApplyBounds(visibleBounds(map)); setMoved(false); }} className={`min-h-11 rounded-lg border border-border bg-bg-primary px-3 text-sm text-text-primary ${labels?.nativeApplyArea ? `${styles.applyButton} ${styles.nativeApplyButton}` : ""}`}>
           {labels?.nativeApplyArea ? <><span className={styles.nativeCopy}><MapPin size={15} aria-hidden="true" />{labels.nativeApplyArea}</span>{" "}<span className={styles.webCopy}>{labels.applyArea ?? t("searchArea")}</span></> : labels?.applyArea ?? t("searchArea")}
         </button>}
         {appliedBounds && <button data-map-bounds-action="reset" type="button" aria-label={t("resetArea")} onClick={() => { onApplyBounds(null); setMoved(false); }} className={`min-h-11 rounded-lg border border-border bg-bg-primary px-3 text-sm text-text-primary ${labels?.nativeApplyArea ? `${styles.applyButton} ${styles.resetButton}` : ""}`}>

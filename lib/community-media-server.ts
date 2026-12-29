@@ -27,6 +27,8 @@ export async function getCommunityMedia({
   if (imageUrl) query = query.eq("image_url", imageUrl);
   const safeLimit = Math.max(1, Math.min(limit, 100));
   const { data, error, count } = await query.range((Math.max(1, page) - 1) * safeLimit, Math.max(1, page) * safeLimit - 1);
+  // PostgREST reports an offset beyond the current selection as an invalid range.
+  if (page > 1 && error?.code === "PGRST103") return { total: 0, photos: [] };
   if (error) throw new Error("Öffentliche Einblicke konnten nicht geladen werden.");
   const photos = ((data ?? []) as CommunityMediaRow[])
     .filter(row => !homeSelection || row.source_type === "company" || (row.source_type === "profile" && homeProfileTypes.has(row.media_type)))

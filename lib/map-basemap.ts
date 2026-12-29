@@ -14,6 +14,8 @@ export function createBasemap(locale: string) {
     attributionControl: { customAttribution: MAP_ATTRIBUTION },
     // Markers, viewport filters and accessible controls stay in the shared Leaflet map.
     interactive: false,
+    // Leaflet places pins only on the original world, including at overview zoom.
+    renderWorldCopies: false,
     maxZoom: 19,
   });
   guardMapLayerFrames(layer as unknown as Parameters<typeof guardMapLayerFrames>[0]);

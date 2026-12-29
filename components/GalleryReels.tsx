@@ -35,7 +35,7 @@ function firstPage(source: HomeReel[]) {
   return { source, items: appendReels([], source.filter(item => !item?.vimeo)), next: 0 as number | null, failed: false };
 }
 
-export default function GalleryReels({ reels }: { reels: HomeReel[] }) {
+export default function GalleryReels({ reels, standalone = false }: { reels: HomeReel[]; standalone?: boolean }) {
   const t = useTranslations();
   const [feed, setFeed] = useState(() => firstPage(reels));
   const [failed, setFailed] = useState<string[]>([]);
@@ -87,11 +87,17 @@ export default function GalleryReels({ reels }: { reels: HomeReel[] }) {
     return null;
   }
   const { items } = feed;
-  if (!items.length && !feed.failed) return null;
+  if (!items.length && !feed.failed) {
+    return standalone ? (
+      <p className="site-container" role="status">
+        {feed.next === null ? t("home.framesNoVideos") : t("Ui.text_9767238939207a")}
+      </p>
+    ) : null;
+  }
   const provider = t("Ui.text_a7a93fd1930a61");
   return (
     <section className={`site-container ${styles.reels}`} aria-labelledby="gallery-videos">
-      <h2 id="gallery-videos">{t("Ui.text_c9a9639463c219")}</h2>
+      <h2 id="gallery-videos" className={standalone ? "sr-only" : undefined}>{t("Ui.text_c9a9639463c219")}</h2>
       {items.length > 0 && <ul className={styles.row}>
         {items.map(item => (
           <li key={item.poster}>
