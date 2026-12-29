@@ -23,9 +23,9 @@ export const dynamic = "force-dynamic";
 
 const photoPageSize = 48;
 const views = [
-  { key: "all", href: "/photo", label: "home.framesAll", icon: LayoutGrid },
-  { key: "videos", href: "/photo?view=videos", label: "home.framesAllVideos", icon: Clapperboard },
-  { key: "photos", href: "/photo?view=photos", label: "home.framesAllPhotos", icon: Images },
+  { key: "all", href: "/photo", messageKey: "home.framesAll", icon: LayoutGrid },
+  { key: "videos", href: "/photo?view=videos", messageKey: "home.framesAllVideos", icon: Clapperboard },
+  { key: "photos", href: "/photo?view=photos", messageKey: "home.framesAllPhotos", icon: Images },
 ] as const;
 
 async function GalleryVideos({ viewerId, standalone }: { viewerId: string | null; standalone: boolean }) {
@@ -82,10 +82,10 @@ export default async function PhotoPage({ searchParams }: { searchParams: Promis
         </section>
         <div className="site-container">
           <div className={styles.views} data-gallery-views="" role="group" aria-label={uiText("home.framesView")}>
-            {views.map(({ key, href, label, icon: Icon }) => (
+            {views.map(({ key, href, messageKey, icon: Icon }) => (
               <Link key={key} href={href} prefetch={false} scroll={false} aria-current={view === key ? "page" : undefined}>
                 <Icon size={16} aria-hidden="true" />
-                <span>{uiText(label)}</span>
+                <span>{uiText(messageKey)}</span>
               </Link>
             ))}
           </div>
