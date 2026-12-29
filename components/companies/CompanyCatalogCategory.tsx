@@ -4,7 +4,7 @@ import {memo, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {catalogCategoryIds} from '@/lib/company-catalog';
 import {catalogPhotoKind, photoKinds, type PhotoKind} from '@/lib/company-catalog-photos';
-import {DEPARTMENTS} from '@/lib/marketplaceCategories';
+import {DEPARTMENTS, marketplaceOptionSections} from '@/lib/marketplaceCategories';
 import {catalogCategoryTitle} from './CompanyCatalogMapping';
 
 const control = 'mt-1 min-h-11 w-full min-w-0 max-w-full rounded-xl border border-border bg-bg-primary px-3 py-2 text-base text-text-primary';
@@ -13,12 +13,13 @@ const label = 'block min-w-0 text-sm text-text-secondary';
 // Keep the actual list of options scoped to this area, even in a mixed catalogue.
 const CategoryOptions = memo(function CategoryOptions({kind}: {kind: PhotoKind}) {
   const t = useTranslations('MarketplaceCatalog');
-  return <>{DEPARTMENTS.filter(d => d.id !== 'dienstleistungen').map(department => {
-    const groups = department.groups.filter(group => catalogPhotoKind(group.id) === kind);
-    return groups.length ? <optgroup key={department.id} label={t('categories.' + department.id)}>
+  return <>{DEPARTMENTS.filter(d => d.id !== 'dienstleistungen').flatMap(department => marketplaceOptionSections(department).map(section => {
+    const groups = section.groups.filter(group => catalogPhotoKind(group.id) === kind);
+    const labelKey = section.id === department.id ? "categories." : "subcategories.";
+    return groups.length ? <optgroup key={section.id} label={t(labelKey + section.id)}>
       {groups.map(group => <option key={group.id} value={group.id}>{catalogCategoryTitle(group.id, t)}</option>)}
     </optgroup> : null;
-  })}</>;
+  }))}</>;
 });
 
 type Props = {value: string; change: (value: string) => void; categories?: string[]};

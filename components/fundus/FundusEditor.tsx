@@ -13,7 +13,7 @@ import { compressImage, MAX_FUNCTION_UPLOAD_BYTES } from "@/lib/compressImage";
 import { FUNDUS_ACCESS, FUNDUS_CATEGORIES, FUNDUS_MODES, MAX_FUNDUS_BATCH, parseFundusDraft, type FundusDraft } from "@/lib/fundus";
 import { pendingItems, restoreFundusWork, type FundusWork } from "@/lib/fundus-editor";
 import { uploadFundusImage } from "@/lib/fundus-upload";
-import { DEPARTMENTS } from "@/lib/marketplaceCategories";
+import { DEPARTMENTS, marketplaceOptionSections } from "@/lib/marketplaceCategories";
 import { isOwnedProtectedMedia } from "@/lib/protected-media";
 import { useFormDraft } from "@/lib/use-form-draft";
 import { sections } from "./FundusSections";
@@ -180,12 +180,13 @@ export default function FundusEditor({account,initial,profile,items,close}: Prop
           <label className={label}>{ui("MarketplaceNavigation.category")}
             <select className={field} required value={item.category} onChange={e => patch({category:e.target.value})}>
               <option value="" disabled>{ui("MarketplaceOffer.choose")}</option>
-              {DEPARTMENTS.map(d => {
-                const groups=d.groups.filter(g => FUNDUS_CATEGORIES.get(g.id)===item.kind);
-                return groups.length ? <optgroup key={d.id} label={ui("MarketplaceCatalog.categories."+d.id)}>
+              {DEPARTMENTS.flatMap(d => marketplaceOptionSections(d).map(section => {
+                const groups=section.groups.filter(g => FUNDUS_CATEGORIES.get(g.id)===item.kind);
+                const labelKey = section.id === d.id ? "categories." : "subcategories.";
+                return groups.length ? <optgroup key={section.id} label={ui("MarketplaceCatalog."+labelKey+section.id)}>
                   {groups.map(g => <option key={g.id} value={g.id}>{ui("MarketplaceCatalog.subcategories."+g.id)}</option>)}
                 </optgroup> : null;
-              })}
+              }))}
             </select>
           </label>
         </div>

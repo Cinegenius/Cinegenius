@@ -45,8 +45,9 @@ export function searchMarketplaceCategoryOptions(
   const words = text.split(/\s+/);
   const categoryIds = new Set(marketplaceSearchCategories(query, translate)
     .map(value => marketplaceCategory(value)?.subcategory).filter((value): value is string => Boolean(value)));
+  const direct = (choice: MarketplaceCategoryOption) => normalize(choice.label) === text || choice.value === query;
   return choices.filter(choice => {
     const path = normalize(`${choice.path} ${choice.value}`);
-    return categoryIds.has(choice.value) || words.every(word => path.includes(word));
-  });
+    return categoryIds.has(choice.value) || (!categoryIds.size && words.every(word => path.includes(word)));
+  }).sort((a,b) => Number(direct(b)) - Number(direct(a)));
 }

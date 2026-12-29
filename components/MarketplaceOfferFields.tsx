@@ -5,7 +5,7 @@ import { productionContext } from '@/lib/listing-production-details';
 import CurrencySelect from '@/components/CurrencySelect';
 import { useId, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { localizedMarketplaceDepartments, marketplaceCategory } from '@/lib/marketplaceCategories';
+import { localizedMarketplaceDepartments, marketplaceCategory, marketplaceOptionSections } from '@/lib/marketplaceCategories';
 import { marketplaceCategoryOptions, searchMarketplaceCategoryOptions, type MarketplaceCategoryOption } from '@/lib/marketplace-category-search';
 import { isMarketplaceService, marketplaceCommonFields, marketplaceSpecFields, type MarketplaceDraft } from '@/lib/marketplace-offer';
 
@@ -43,7 +43,12 @@ export function MarketplaceCategoryPicker({value,onChange,vehicleOnly=false}:{va
   </div>}
   <div className="grid gap-3 sm:grid-cols-2">
    <label className="min-w-0 text-sm text-text-secondary">{t('category')}<select className={`${inputClass} cg-form-select mt-1`} value={current?.id??''} onChange={event=>changeDepartment(event.target.value)}><option value="">{t('chooseCategory')}</option>{departments.map(d=><option key={d.id} value={d.id}>{d.label}</option>)}</select></label>
-   <label className="min-w-0 text-sm text-text-secondary">{t('subcategory')}<select className={`${inputClass} cg-form-select mt-1`} value={selectedChoice?.departmentId===current?.id?selectedChoice?.value??'':''} disabled={!current} onChange={event=>{const choice=choices.find(item=>item.value===event.target.value&&item.departmentId===current?.id);if(choice)choose(choice);}}><option value="">{t('chooseSubcategory')}</option>{choices.filter(choice=>choice.departmentId===current?.id).map(choice=><option key={choice.value} value={choice.value}>{choice.label}</option>)}</select></label>
+   <label className="min-w-0 text-sm text-text-secondary">{t('subcategory')}<select className={`${inputClass} cg-form-select mt-1`} value={selectedChoice?.departmentId===current?.id?selectedChoice?.value??'':''} disabled={!current} onChange={event=>{const choice=choices.find(item=>item.value===event.target.value&&item.departmentId===current?.id);if(choice)choose(choice);}}><option value="">{t('chooseSubcategory')}</option>{current && marketplaceOptionSections(current).map(section => {
+     const options = section.groups.slice().sort((a,b)=>collator.compare(a.label,b.label))
+       .map(group => <option key={group.id} value={group.id}>{group.label}</option>);
+     const label = section.id === current.id ? current.label : catalog("subcategories."+section.id);
+     return <optgroup key={section.id} label={label}>{options}</optgroup>;
+   })}</select></label>
   </div>
  </div>;
 }

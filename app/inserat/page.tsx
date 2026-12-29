@@ -50,7 +50,7 @@ import MarketplaceOfferSummary from "@/components/MarketplaceOfferSummary";
 import MediaImage from "@/components/MediaImage";
 import MarketplaceOfferFields, { MarketplaceCategoryPicker } from "@/components/MarketplaceOfferFields";
 import { marketplaceDraft, marketplaceMetadataPatch, marketplaceBasePrice, serializeMarketplaceDraft, validateMarketplaceOffer, marketplaceCategoryLabel } from "@/lib/marketplace-offer";
-import { marketplaceCategory } from "@/lib/marketplaceCategories";
+import { isProductionVehicle, marketplaceCategory } from "@/lib/marketplaceCategories";
 import FocalPointPicker, { type FocalPoint } from "@/components/FocalPointPicker";
 import ListingImageManager from "@/components/ListingImageManager";
 import { MAX_LOCATION_IMAGES } from "@/lib/listing-image-gallery";
@@ -1342,7 +1342,7 @@ export default function InseratPage() {
                   <label className="block text-xs font-semibold text-text-muted uppercase tracking-widest mb-2">{uiText("Ui.text_a3f100833c6d2c")}</label>
                   <FormSelect value={form.vehicle_subtype} onChange={(v) => f("vehicle_subtype", v)}
                     placeholder={uiText("Ui.text_5a65d3a10117a6")}
-                    options={(MEDICAL_VEHICLE_CATEGORIES.some(([id]) => id === selected.category) ? MEDICAL_VEHICLE_CATEGORIES.map(([, label]) => label) : (selected.category === "Produktionsfahrzeug" || (marketplaceCategory(selected.category)?.department === "fahrzeuge" && marketplaceCategory(selected.category)?.subcategory !== "fahrzeuge-bild"))
+                    options={(MEDICAL_VEHICLE_CATEGORIES.some(([id]) => id === selected.category) ? MEDICAL_VEHICLE_CATEGORIES.map(([, label]) => label) : isProductionVehicle(selected.category)
                       ? ["Kostümbus", "Maske & Hair", "Equipment-Transporter", "Kamera-Van", "Generator-Fahrzeug", "Catering / Crafty", "Produktions-Van", "Regisseur-Trailer", "Darsteller-Trailer", "Motorboot / Tender", "Produktionsschiff", "Helikopter (Transport)", "Kleinflugzeug (Transport)", "Sonstiges"]
                       : [...MEDICAL_VEHICLE_CATEGORIES.map(([, label]) => label), "PKW / Limousine", "Sportwagen / Cabrio", "SUV / Geländewagen", "Oldtimer / Classic Car", "Motorrad", "Roller / Scooter", "LKW / Truck", "Bus / Reisebus", "Wohnmobil / Camper", "Militärfahrzeug", "Kutsche / Pferdewagen", "Motorboot", "Segelboot / Yacht", "Jet-Ski", "Schiff / Fähre", "U-Boot (Requisite)", "Flugzeug (Prop / Stunt)", "Helikopter / Gyrocopter", "Heißluftballon", "Sonstiges"]
                     ).map(o => ({ value: o, label: taxonomyLabel(o, uiText) }))} />

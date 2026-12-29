@@ -93,6 +93,8 @@ export function wishMarketplaceCategories(query: string, t: (key: string) => str
   const key = searchKey(query);
   const values: string[] = Object.entries(SEARCH_SYNONYMS).filter(([alias]) => searchKey(alias) === key).flatMap(([, values]) => values);
   const service = marketplaceCategory(query);
+  const specific = new Set(values);
+  if (service?.subcategory) specific.add(service.subcategory);
   if (service?.department === "dienstleistungen" && service.subcategory) {
     const group = marketplaceDepartments.find(dept => dept.id === service.department)?.groups.find(group => group.id === service.subcategory);
     if (group) values.push(...groupValues(group));
@@ -100,13 +102,14 @@ export function wishMarketplaceCategories(query: string, t: (key: string) => str
   // A broad costume request includes the current clothing group. A particular
   // hat, camera brand or vehicle must not expand to every sibling in its group.
   if (["kostum", "kostuem", "costume"].includes(key)) {
-    const clothing = marketplaceDepartments.find(dept => dept.id === "kostuem")?.groups.find(group => group.id === "kostuem-kleidung");
-    if (clothing) values.push(...groupValues(clothing));
+    const costume = marketplaceDepartments.find(dept => dept.id === "kostuem");
+    if (costume) values.push(...deptValues(costume));
   }
   for (const department of marketplaceDepartments) {
     if ([department.id, department.label, t(`categories.${department.id}`)].some(label => searchKey(label) === key)) values.push(...deptValues(department));
     for (const group of department.groups) {
-      if ([group.id, group.label, t(`subcategories.${group.id}`)].some(label => searchKey(label) === key)) values.push(...groupValues(group));
+      if ((group.family && (specific.has(group.id) || specific.has(group.family) || groupValues(group).some(value => specific.has(value))))
+        || [group.id, group.label, t(`subcategories.${group.id}`)].some(label => searchKey(label) === key)) values.push(...groupValues(group));
     }
   }
   return [...new Set(values)];

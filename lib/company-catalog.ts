@@ -17,6 +17,10 @@ export type CatalogRow = {
 export type CatalogIssue = {row:number;field:string;code:'required'|'invalid'|'duplicate'|'format'|'tooLarge'};
 export const catalogCategoryIds:ReadonlySet<string> = new Set(DEPARTMENTS.filter(d => d.id !== 'dienstleistungen').flatMap(d=>d.groups.map(g=>g.id)));
 const normalize = (value:string) => value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[\s_-]+/g,'');
+const modes = new Map<string,CatalogRow['catalog_mode']>([
+  ['rent','rent'], ['miete','rent'], ['location','rent'], ['sale','sale'],
+  ['kauf','sale'], ['vente','sale'], ['both','both'], ['beides','both'],
+]);
 const aliases:Record<string,CatalogColumn> = Object.create(null);
 for (const [key, values] of Object.entries({reference:['reference','ref','sku','ugs','article_number','artikelnummer','reference_produit'],name:['name','title','titel','nom','nom_produit','titre du produit'],category:['category','kategorie','categorie','categories'],mode:['mode','offer_type','angebotsart','type_offre'],currency:['currency','waehrung','devise'],rent_price:['rent_price','price_day','mietpreis','prix_location'],sale_price:['sale_price','kaufpreis','prix_vente'],unit:['unit','zeiteinheit','unite'],quantity:['quantity','qty','stueckzahl','quantite'],brand:['brand','marke','marque'],model:['model','modell','modele'],description:['description','beschreibung']})) for(const value of values) aliases[normalize(value)] = key as CatalogColumn;
 export const requiredCatalogHeaders=['reference','name','category'] as const;
@@ -28,12 +32,10 @@ export function catalogColumnForHeader(label:string):CatalogColumn|undefined {
 export function resolveCatalogCategory(source:string,name:string):string|null {
   if(!source)return null;
   if(catalogCategoryIds.has(source))return source;
-  const known=exportCategory(source,name);
-  if(known)return known;
   // A reviewed category can retain the source's sale marker without adding a mode
   // column to every other row. Explicit offer modes still take precedence below.
   const saleId=source.startsWith('Vente > ')?source.slice('Vente > '.length):'';
-  return catalogCategoryIds.has(saleId)?saleId:null;
+  return catalogCategoryIds.has(saleId) ? saleId : exportCategory(source,name);
 }
 
 function headerDelimiter(text:string):string {
@@ -150,7 +152,7 @@ export function parseCatalogCsv(text:unknown, legacyCategory?:string, defaults: 
     for(const [key,max]of [['reference',120],['name',200],['brand',120],['model',120],['description',6000]] as const)if((value[key]??'').length>max)fail(n,key,'invalid');
     if(value.reference&&references.has(value.reference))fail(n,'reference','duplicate');references.add(value.reference);
     if(!catalogCategoryIds.has(value.category)&&value.category!==legacyCategory)fail(n,'category','invalid');
-    const mode=({rent:'rent',miete:'rent',location:'rent',sale:'sale',kauf:'sale',vente:'sale',both:'both',beides:'both'} as Record<string,CatalogRow['catalog_mode']>)[normalize(value.mode??'')];
+    const mode=modes.get(normalize(value.mode??''));
     if(!mode)fail(n,'mode','invalid');
     const currency=(value.currency??'').toUpperCase();if(!isCurrencyCode(currency))fail(n,'currency','invalid');
     const unit=value.unit||'day';if(!['hour','day','week','month','project'].includes(unit))fail(n,'unit','invalid');
@@ -162,7 +164,7 @@ export function parseCatalogCsv(text:unknown, legacyCategory?:string, defaults: 
     const rent=amount('rent_price'),sale=amount('sale_price');
     if(mode==='rent'&&sale!==null||mode==='sale'&&rent!==null)fail(n,'mode','invalid');
     const quantity=value.quantity?Number(value.quantity):1;if(value.quantity&&!/^\d+$/.test(value.quantity)||!Number.isSafeInteger(quantity)||quantity<1||quantity>1000000)fail(n,'quantity','invalid');
-    if(issues.length!==before||issues.length>=50)return;
+    if(!mode||issues.length!==before||issues.length>=50)return;
     rows.push({catalog_reference:value.reference,name:value.name,category:value.category,catalog_mode:mode,currency,price_day:rent,catalog_sale_price:sale,catalog_rent_unit:unit as CatalogRow['catalog_rent_unit'],quantity,brand:value.brand||null,model:value.model||null,description:value.description||null,price_on_request:rent===null});
   });
   return {rows,issues,ignored};
