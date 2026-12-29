@@ -1,0 +1,16 @@
+[Unit]
+Description=CineGenius internationale Stellensuche
+StartLimitIntervalSec=3h
+StartLimitBurst=2
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/cinegenius/job-agent
+Environment=STATE_DIRECTORY=/srv/cinegenius/job-agent/state
+Environment=PATH=%h/.local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/flock -n /srv/cinegenius/job-agent/state/research.lock /usr/bin/python3 -B scripts/job-agent/international.py
+TimeoutStartSec=15min
+Restart=on-failure
+RestartSec=30min
+UMask=0077
+NoNewPrivileges=yes

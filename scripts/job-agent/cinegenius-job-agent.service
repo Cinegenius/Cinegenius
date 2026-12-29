@@ -1,4 +1,5 @@
 [Unit]
+Wants=cinegenius-job-research.service
 Description=CineGenius Job-Redaktion
 StartLimitIntervalSec=3600
 StartLimitBurst=3

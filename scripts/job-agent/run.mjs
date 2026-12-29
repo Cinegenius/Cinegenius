@@ -2,24 +2,7 @@ import {readFileSync,appendFileSync} from "node:fs";
 import {setTimeout as sleep} from "node:timers/promises";
 import {api,deskPath,get,jobId,licenseCurrent,readText,rules,signature,site,verifyAd} from "../../lib/job-desk-source.ts";
 
-async function markets(load) {
-  const codes=new Set();
-  const patterns={projects:/"place_country_code":"([A-Z]{2})"/g,schools:/option value="([A-Z]{2})"/g,
-    news:/"country":"([A-Z]{2})"/g,organizations:/"country":"([A-Z]{2})"/g};
-  for (const area of ["crew","companies","locations","marketplace","jobs",...Object.keys(patterns)]) {
-    const path=patterns[area] ? area+"?geo=off" : "api/places/discovery?mode=countries&surface=directory&areas="+area;
-    let text=await readText(await load(site+"/"+path),5_000_000);
-    if (!patterns[area]) {
-      for (const row of JSON.parse(text).countries) if (/^[A-Z]{2}$/.test(row.id)) codes.add(row.id);
-      continue;
-    }
-    text=text.replaceAll('\\"','"');
-    if (area==="news") text=text.split('"facets":[').at(-1).split('],"count":')[0];
-    for (const hit of text.matchAll(patterns[area])) codes.add(hit[1]);
-  }
-  if (!codes.size) throw Error("countries_unavailable");
-  return [...codes].sort();
-}
+import {markets} from "./markets.mjs";
 
 export async function discover(load=get) {
   const ids=new Set();
@@ -78,7 +61,7 @@ export async function run({post,load=get,log=console.log,pause=sleep}={}) {
   if (!await licenseCurrent(load)) throw Error("source_license_unconfirmed");
   try {
     const countries=await markets(load);
-    log({mode:post?"publish":"dry",countries:countries.length,withoutSource:countries.filter(v=>v!=="SE")});
+    log({mode:post?"publish":"dry",countries:countries.length,withoutAutomaticPublication:countries.filter(v=>v!=="SE")});
     if (countries.includes("SE")) candidates=await discover(load);
     log({source:"SE-JobSearch",language:"sv",license:"CC0",found:candidates.length,managed:active.size});
   } catch { log({error:"discovery_incomplete"}); failed=true; }
