@@ -65,6 +65,7 @@ const RATE_LIMITS: Record<string, { limit: number; windowMs: number }> = {
   "/api/basemap/": { limit: 600, windowMs: 60_000 },
   "/api/home/map": { limit: 20, windowMs: 60_000 },
   "/api/home/vimeo": { limit: 20, windowMs: 60_000 },
+  "/api/profile/vimeo": { limit: 20, windowMs: 60_000 },
   "/api/genie": { limit: 20, windowMs: 60_000 },
   "/api/content-translations": { limit: 120, windowMs: 60_000 },
   "/api/media": { limit: 120, windowMs: 60_000 },
@@ -228,6 +229,7 @@ const isWebhookRoute = createRouteMatcher(["/api/webhooks/(.*)"]);
 const isPublicApiGet = createRouteMatcher([
   "/api/home/map",
   "/api/home/vimeo",
+  "/api/profile/vimeo",
   "/api/basemap/(.*)",
   "/api/browse-preference",
   "/api/places",

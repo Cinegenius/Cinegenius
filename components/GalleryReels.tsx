@@ -28,7 +28,7 @@ export default function GalleryReels({ reels }: { reels: HomeReel[] }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/home/vimeo", { cache: "no-store", signal: controller.signal })
+    fetch("/api/home/vimeo?gallery=1", { cache: "no-store", signal: controller.signal })
       .then(response => response.ok ? response.json() : [])
       .then(items => {
         if (!controller.signal.aborted && Array.isArray(items)) setVimeo(items.filter(isVimeoPreview));
@@ -38,7 +38,7 @@ export default function GalleryReels({ reels }: { reels: HomeReel[] }) {
   }, []);
 
   const uploads = reels.filter(item => !item.vimeo && companyClipUrl(item.poster));
-  const items = [...uploads, ...vimeo].filter(item => !failed.includes(item.poster));
+  const items = [...uploads, ...vimeo].filter(item => !failed.includes(item.poster)).slice(0, 8);
   if (!items.length && !active) return null;
   const provider = t("Ui.text_a7a93fd1930a61");
   return (
@@ -58,7 +58,7 @@ export default function GalleryReels({ reels }: { reels: HomeReel[] }) {
               }}>
               <span className={styles.poster}>
                 <MediaImage src={item.vimeo?.image ?? item.poster} alt="" fill mediaSize="thumbnail"
-                  sizes="(max-width: 540px) 80vw, 400px"
+                  sizes="(max-width: 719px) 48vw, (max-width: 959px) 32vw, 400px"
                   onError={() => setFailed(previous => [...previous, item.poster])} />
                 <span className={styles.play}><Play size={19} fill="currentColor" aria-hidden="true" /></span>
                 {item.vimeo && <span className={styles.provider}>{provider}</span>}

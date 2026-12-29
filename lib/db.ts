@@ -127,9 +127,9 @@ export const db = {
    * @example
    *   const { data, error } = await db.rpc("update_profile_physical", { p_user_id: userId });
    */
-  rpc(fn: string, args?: Record<string, unknown>) {
+  rpc(fn: string, args?: Record<string, unknown>, options?: { head: true; count: "exact" }) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return wrapBuilder(supabaseAdmin.rpc(fn, args as any), `rpc:${fn}`);
+    return wrapBuilder(supabaseAdmin.rpc(fn, args as any, options), `rpc:${fn}`);
   },
 
   /**

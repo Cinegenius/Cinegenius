@@ -766,7 +766,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
         {/* ── VIDEOS ────────────────────────────────────────────────────── */}
         {reels.length > 0 && (
           <div className="my-5">
-            <ExternalShowreel key={profile.user_id} reels={reels} />
+            <ExternalShowreel key={profile.user_id} profileId={nativeAppearance ? undefined : profile.user_id} reels={reels} />
           </div>
         )}
 
@@ -774,7 +774,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
         {stripImages.length > 0 && (
           <>
             <Divider />
-            <SectionLabel>{uiText("Ui.text_1853eb2e9e5ed2")}</SectionLabel>
+            <SectionLabel>{!nativeAppearance && reels.length > 0 ? profileText("sectionPhotos") : uiText("Ui.text_1853eb2e9e5ed2")}</SectionLabel>
             <PhotoGrid images={stripImages} profileId={profile.user_id} isOwner={isOwner}
               imageLikes={imageLikes} myImageLikes={myImageLikes} showCaptions />
           </>
@@ -947,6 +947,7 @@ function ActorProfile({ fundusSection, appsSection, organizationSection, profile
 // ═══════════════════════════════════════════════════════════════════════════════
 
 function ModelProfile({ fundusSection, appsSection, organizationSection, profile, isOwner, projectCredits = [], companyMembership, listings = [], blockStatus = null, collaborations = [] }: { fundusSection?: React.ReactNode; appsSection?: React.ReactNode; organizationSection?: React.ReactNode; profile: UserProfile; isOwner: boolean; projectCredits?: ProjectCredit[]; companyMembership: CompanyMemberships; listings?: PublicListing[]; blockStatus?: { youBlocked: boolean; theyBlocked: boolean } | null; collaborations?: PublicCollab[] }) {
+  const nativeAppearance = useNativeAppAppearance();
   const uiText = useTranslations();
 
   const profileText = useTranslations("profile");
@@ -1080,7 +1081,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
         {galleryPhotos.length > 0 && (
           <>
             <div className="py-14">
-              <SectionLabel>{uiText("Ui.text_1853eb2e9e5ed2")}</SectionLabel>
+              <SectionLabel>{!nativeAppearance && reels.length > 0 ? profileText("sectionPhotos") : uiText("Ui.text_1853eb2e9e5ed2")}</SectionLabel>
               {/* Masonry-style grid */}
               <div className="columns-2 sm:columns-3 gap-2 sm:gap-3 space-y-2 sm:space-y-3">
                 {galleryPhotos.slice(0, 12).map((img, i) => (
@@ -1106,7 +1107,7 @@ function ModelProfile({ fundusSection, appsSection, organizationSection, profile
         {/* ── SHOWREEL / VIDEO ──────────────────────────────────────────── */}
         {reels.length > 0 && (
           <div className="my-5">
-            <ExternalShowreel key={profile.user_id} reels={reels} />
+            <ExternalShowreel key={profile.user_id} profileId={nativeAppearance ? undefined : profile.user_id} reels={reels} />
           </div>
         )}
 
@@ -1609,7 +1610,7 @@ function GenericProfile({ fundusSection, appsSection, organizationSection, profi
                 images.length ? profileText("portfolioPhotos", {count: images.length}) : null,
               ].filter(Boolean).join(" · ")}</small>
             </header>
-            {reels.length > 0 && <ExternalShowreel key={profile.user_id} reels={reels} />}
+            {reels.length > 0 && <ExternalShowreel key={profile.user_id} profileId={profile.user_id} reels={reels} showHeading={false} />}
             {gallery}
           </section>
         )}

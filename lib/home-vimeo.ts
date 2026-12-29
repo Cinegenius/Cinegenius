@@ -19,9 +19,12 @@ const thumbnail = unstable_cache(async (url: string) => {
   return image.length <= 120_000 ? "data:image/webp;base64," + image.toString("base64") : null;
 }, ["fresh-frames-vimeo-image-v1"], { revalidate: 3600 });
 
-type Candidate = { id: string; author: string; href: string; title?: string };
-
-async function preview({ id, author, href, title }: Candidate, signal: AbortSignal): Promise<HomeReel | null> {
+// Both the home gallery and profiles use the same public-only source check.
+// A hash-bearing Vimeo link remains click-to-play and never enters oEmbed.
+export async function publicVimeoPreview(reel: Pick<ProfileReel, "href" | "title">, signal: AbortSignal) {
+  const id = /^https:\/\/vimeo\.com\/([1-9]\d{0,14})$/.exec(reel.href)?.[1];
+  if (!id) return null;
+  signal.throwIfAborted();
   const url = new URL("https://vimeo.com/api/oembed.json");
   url.searchParams.set("url", "https://vimeo.com/" + id);
   url.searchParams.set("width", "960");
@@ -29,17 +32,27 @@ async function preview({ id, author, href, title }: Candidate, signal: AbortSign
   if (!response.ok) return null;
   const data = await readBoundedJson(response, 96_000, new GenieError("failed", 502)) as Record<string, unknown>;
   // Missing details can indicate restricted playback. Never render provider HTML.
+  const duration = Number(data.duration);
+  const player = typeof data.html === "string" ? /^<iframe src="([^"]+)"/.exec(data.html)?.[1] : null;
   if (data.type !== "video" || data.provider_name !== "Vimeo" || String(data.video_id) !== id ||
-      typeof data.title !== "string" || !data.title.trim() || !data.author_name || !(Number(data.duration) > 0) ||
-      typeof data.html !== "string" || !data.html.startsWith('<iframe src="https://player.vimeo.com/video/' + id + '?') ||
-      typeof data.thumbnail_url !== "string" || !/^https:\/\/i\.vimeocdn\.com\/video\/[a-zA-Z0-9_-]+(?:\?[^\s#]*)?$/.test(data.thumbnail_url)) return null;
+      typeof data.title !== "string" || !data.title.trim() || !data.author_name || !Number.isSafeInteger(duration) || duration <= 0 ||
+      !player?.startsWith("https://player.vimeo.com/video/" + id + "?") ||
+      new URL(player.replaceAll("&amp;", "&")).searchParams.has("h") ||
+      typeof data.thumbnail_url !== "string" || data.thumbnail_url.length > 2048 || !/^https:\/\/i\.vimeocdn\.com\/video\/[a-zA-Z0-9_-]+(?:\?[^\s#]*)?$/.test(data.thumbnail_url)) return null;
   signal.throwIfAborted();
   const image = await thumbnail(data.thumbnail_url);
   if (!image) return null;
-  return { poster: "vimeo:" + id, title: title || data.title.trim().slice(0, 200), author, href, vimeo: { id, image } };
+  return { href: reel.href, title: reel.title || data.title.trim().slice(0, 200), duration, image };
 }
 
-export async function homeVimeoReels(viewerId: string | null, signal: AbortSignal): Promise<HomeReel[]> {
+type Candidate = { id: string; author: string; href: string; title?: string };
+
+async function preview({ id, author, href, title }: Candidate, signal: AbortSignal): Promise<HomeReel | null> {
+  const info = await publicVimeoPreview({ href: "https://vimeo.com/" + id, title }, signal);
+  return info && { poster: "vimeo:" + id, title: info.title, author, href, vimeo: { id, image: info.image } };
+}
+
+export async function homeVimeoReels(viewerId: string | null, signal: AbortSignal, gallery = false): Promise<HomeReel[]> {
   const [people, companies, blocked] = await Promise.all([
     db.from("profiles").select("user_id,slug,display_name,reel_url,showreel_url,video_links,video_reels")
       .or("reel_url.ilike.*vimeo.com/*,showreel_url.ilike.*vimeo.com/*,video_links.neq.{}")
@@ -78,7 +91,11 @@ export async function homeVimeoReels(viewerId: string | null, signal: AbortSigna
   }
   const pool = [...candidates.values()];
   const start = day % (pool.length || 1);
-  const selected = [...pool.slice(start), ...pool.slice(0, start)].slice(0, 4);
-  const checked = await Promise.all(selected.map(item => preview(item, signal).catch(() => null)));
-  return checked.filter((item): item is HomeReel => item !== null).slice(0, 2);
+  const selected = [...pool.slice(start), ...pool.slice(0, start)].slice(0, gallery ? 8 : 4);
+  const results: HomeReel[] = [];
+  for (let i = 0; i < selected.length && !signal.aborted; i += 4) {
+    const checked = await Promise.all(selected.slice(i, i + 4).map(item => preview(item, signal).catch(() => null)));
+    results.push(...checked.filter((item): item is HomeReel => item !== null));
+  }
+  return gallery ? results : results.slice(0, 2);
 }

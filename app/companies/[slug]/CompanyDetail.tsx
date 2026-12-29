@@ -697,7 +697,7 @@ export default function CompanyDetail({
       {locations.length > 0 && <ProfileLocationGallery key={`places:${company.id}`} locations={locations} wide />}
       {(!!company.portfolio_videos?.length || reels.length > 0) && (
         <div className={nativeAppearance && !hasCatalog ? "mx-auto w-full max-w-4xl px-4" : `site-container ${nativeAppearance ? "" : parts.showreel}`}>
-          {reels.length > 0 && <ExternalShowreel key={company.id} reels={reels} />}
+          {reels.length > 0 && <ExternalShowreel key={company.id} companyId={nativeAppearance ? undefined : company.id} reels={reels} />}
           {!!company.portfolio_videos?.length && <CompanyVideoPortfolio key={company.id} videos={company.portfolio_videos} />}
         </div>
       )}

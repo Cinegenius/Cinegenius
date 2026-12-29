@@ -9,6 +9,9 @@ export async function validFocusPdf(bytes: Uint8Array): Promise<boolean> {
   if (/\/(?:Encrypt|JavaScript|JS|Launch|EmbeddedFile|RichMedia|XFA)\b/.test(raw)) return false;
   let parser: PDFParse | undefined;
   try {
+    // Include the matching PDF.js worker in the server bundle. The default
+    // relative URL does not exist next to the generated Next.js chunks.
+    await import("pdfjs-dist/legacy/build/pdf.worker.min.mjs");
     const { PDFParse: Parser } = await import("pdf-parse");
     // The parser can transfer ownership of its input buffer. Keep the original for storage.
     parser = new Parser({ data: bytes.slice(), isEvalSupported: false, stopAtErrors: true, verbosity: 0 });
