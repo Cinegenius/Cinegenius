@@ -2,25 +2,54 @@ import {focusKinds, focusNeeds, focusHasProject, type FocusKind, type FocusPubli
 
 export const focusTabs = ["discover", "people", "projects", "set", "equipment", "funding", "cinema", "other", "saved"] as const;
 export type FocusTab = typeof focusTabs[number];
-export type FocusCard = Pick<FocusPublic, "id"|"kind"|"kinds"|"title"|"intro"|"author"|"image"|"phase"|"need"|"pay"|"needs"|"city"|"country"|"language"|"genre"|"year"|"minutes"|"highlight"|"goal"|"raised"|"until"> & {
+export type FocusCard = Pick<FocusPublic, "id"|"kind"|"editorial"|"kinds"|"title"|"intro"|"author"|"image"|"phase"|"need"|"pay"|"needs"|"city"|"country"|"language"|"genre"|"year"|"minutes"|"highlight"|"goal"|"raised"|"until"> & {
   available: boolean;
   funding: boolean;
   factSearch?: string;
+  previews?: Partial<Record<FocusKind,string>>;
+  support?: string;
   screening?: {name:string; date:string; time?:string};
 };
 
-// Translate roles on the server. Cards never carry interview answers, bylines
-// for linked contributors, private drafts, payment URLs or full media records.
+// Send only short, public excerpts for the selected views. Never send whole
+// interview objects, payment URLs, private drafts or attachments to the cards.
+function excerpt(value?:string) {
+  const text=value?.trim().replace(/\s+/g," ");
+  if(!text) return undefined;
+  const chars=Array.from(text);
+  return chars.length<=240 ? text : chars.slice(0,239).join("").trimEnd()+"…";
+}
+
+export function cardView(item:FocusCard,tab?:FocusTab,filters?:Facets) {
+  const kinds=focusKinds(item);
+  const chosen=selectedFocusKinds(filters??{})[0];
+  const active=kinds.find(k=>k===chosen) ?? (tab==="funding" ? "funding" :
+    tab==="projects" ? kinds.find(k=>k!=="funding" && focusShelf(k)==="projects") :
+    kinds.find(k=>k===tab || focusShelf(k)===tab));
+  const portrait=active==="self";
+  const request=active==="funding" || !active ? item.support : undefined;
+  return {active,portrait,request,summary:active && item.previews?.[active] || item.intro};
+}
+
 export function focusCard(entry: FocusPublic, role?: string | ((id:string)=>string)): FocusCard {
   const {id, kind, kinds, title, intro, author, phase, city, country, language, genre, year, minutes, highlight, goal, raised, until} = entry;
   const needs = focusNeeds(entry).flatMap(({need,pay},index) => {
     const label = typeof role==="function" ? role(need) : index===0 ? role : undefined;
     return label ? [{need:label,pay}] : [];
   });
+  const previews: FocusCard["previews"]={};
+  for (const k of focusKinds(entry)) {
+    const text=excerpt(entry.sections?.[k] || (k==="self" ? entry.body || entry.expertise :
+      k==="funding" ? entry.purpose : undefined));
+    if(text && text!==intro) previews[k]=text;
+  }
   const today = new Date().toISOString().slice(0,10);
   const next = entry.facts?.filter(fact=>fact.type==="screening" && fact.date && fact.date>=today)
     .sort((a,b)=>a.date!.localeCompare(b.date!) || (a.time??"").localeCompare(b.time??""))[0];
   return {id, kind, kinds, title, intro, author, phase, city, country, language, genre, year, minutes, highlight, goal, raised, until,
+    editorial:entry.editorial,
+    previews:Object.keys(previews).length ? previews : undefined,
+    support:excerpt(entry.answers?.support),
     screening:next?.date ? {name:next.name,date:next.date,...(next.time && {time:next.time})} : undefined,
     factSearch:entry.facts?.flatMap(fact=>[fact.name,fact.detail,fact.date,fact.time]).filter(Boolean).join(" "),
     image:entry.image || entry.photos?.[0], ...needs[0], needs:needs.length>1 ? needs : undefined, available:!!(entry.vimeo || entry.clip),

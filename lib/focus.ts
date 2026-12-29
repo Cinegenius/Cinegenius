@@ -25,6 +25,7 @@ export type FocusContent = {
 };
 export type FocusPublic = FocusContent & {
   id: string; author: string; profileSlug: string; highlight: boolean; publishedAt: string;
+  editorial?: {project:"horrorFilm"; request:"productionAndDirection"; book:string; screenplay:string};
 };
 export type FocusEntry = {
   id: string; revision: number; status: FocusStatus; author: string; profileSlug: string;

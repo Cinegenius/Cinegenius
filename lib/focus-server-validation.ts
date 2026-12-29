@@ -230,6 +230,12 @@ export function publicFocusProjection(input: unknown): FocusPublic | null {
     typeof input.author!=="string" || !input.author.trim() || typeof input.slug!=="string") return null;
   const content=parseFocusContent(input.content);
   if (!content) return null;
-  return {...content,id:input.id,...focusByline({author:input.author,slug:input.slug}),
+  // Editorial context for one verified public edition. Never attach it to a
+  // resubmission, infer a film credit from a picture, or change member content.
+  const editorial=input.id==="12b46f47-c2b6-4f5a-95ff-ab766eaa79e3" &&
+    Date.parse(input.published_at)===Date.parse("2026-12-29T13:28:30.152Z") && content.kind==="funding"
+    ? {project:"horrorFilm",request:"productionAndDirection",book:"Cabezas mojadas",screenplay:"Sospechoso número siete"} as const
+    : undefined;
+  return {...content,...(editorial && {editorial}),id:input.id,...focusByline({author:input.author,slug:input.slug}),
     highlight:input.highlight===true,publishedAt:input.published_at};
 }

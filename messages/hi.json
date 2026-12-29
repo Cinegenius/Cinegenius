@@ -17655,6 +17655,12 @@
     "reminderAccessible": "वार्षिक समीक्षा की आवश्यकता है"
   },
   "Focus": {
+    "horrorFilm": "प्रस्तावित हॉरर फ़िल्म के लिए वित्तपोषण",
+    "productionAndDirection": "आर्थिक मदद, निर्माता और हॉरर में रुचि रखने वाले निर्देशक",
+    "collection": "कहानी संग्रह",
+    "portraitPhotos": "लेखिका के परिचय की तस्वीरें",
+    "wanted": "तलाश है",
+    "write": "संदेश लिखें",
     "title": "Spotlight",
     "tagline": "पहले विचार से प्रीमियर तक।",
     "discover": "खोजें",

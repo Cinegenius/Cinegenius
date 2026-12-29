@@ -17649,6 +17649,12 @@
     "reminderAccessible": "Ni wakati wa ukaguzi wa kila mwaka"
   },
   "Focus": {
+    "horrorFilm": "Ufadhili wa mradi wa filamu ndefu ya kutisha",
+    "productionAndDirection": "Msaada wa kifedha, mtayarishaji na mwongozaji anayependa filamu za kutisha",
+    "collection": "Mkusanyiko wa hadithi fupi",
+    "portraitPhotos": "Picha za utambulisho wa mwandishi",
+    "wanted": "Anatafuta",
+    "write": "Andika ujumbe",
     "title": "Spotlight",
     "tagline": "Kutoka wazo la kwanza hadi onyesho la kwanza.",
     "discover": "Gundua",

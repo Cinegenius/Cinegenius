@@ -9,7 +9,7 @@ import DirectoryChoices from "@/components/DirectoryChoices";
 import {useNativeAppAppearance} from "@/lib/use-native-app-appearance";
 import {useViewState} from "@/lib/use-view-state";
 import {focusByline, focusKinds, focusNeeds} from "@/lib/focus";
-import {filterFocus, focusFacets, focusChoices, focusShelf, focusTabs, focusTabMatches, selectedFocusKinds, type Facets, type FocusCard, type FocusFacet, type FocusTab} from "@/lib/focus-browse";
+import {cardView, filterFocus, focusFacets, focusChoices, focusShelf, focusTabs, focusTabMatches, selectedFocusKinds, type Facets, type FocusCard, type FocusFacet, type FocusTab} from "@/lib/focus-browse";
 import {FocusBookmark,useSavedFocus} from "./FocusActions";
 import s from "./Focus.module.css";
 
@@ -19,44 +19,58 @@ function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCar
   const t=useTranslations("Focus");
   const locale=useLocale();
   const [broken,setBroken]=useState(false);
-  const picture=item.image && !broken;
-  const funding=tab==="funding";
   const kinds=focusKinds(item);
-  const activeKind=kinds.find(kind=>filters&&selectedFocusKinds(filters).includes(kind)) || kinds.find(kind=>kind===tab || focusShelf(kind)===tab);
-  const rubrics=[...kinds].sort((a,b)=>Number(b===activeKind)-Number(a===activeKind)).map(kind=>t("kind."+kind));
+  const {active:activeKind,portrait,request,summary}=cardView(item,tab,filters);
+  const funding=activeKind==="funding";
+  const picture=item.image && !broken && (!item.editorial || !activeKind || portrait);
+  const project=!portrait && (!activeKind || funding) ? item.editorial : undefined;
+  const article="/spotlight/"+item.id;
+  const profile=article+"/profil";
+  const ui=useTranslations();
+  const rubrics=kinds.map(kind=>t("kind."+kind));
   const roles=focusNeeds(item);
   const selected=roles.find(role=>role.need===filters?.need) ?? roles[0];
   const Heading=hero?"h2":"h3";
   const euros=new Intl.NumberFormat(locale,{style:"currency",currency:"EUR",maximumFractionDigits:0});
-  const info=[focusByline(item.title,item.author,locale),item.city,item.phase&&t("phase."+item.phase),item.year].filter(Boolean).join(" · ");
+  const byline=portrait?focusByline(item.author,item.title,locale):focusByline(item.title,item.author,locale);
+  const phase=item.phase && t("phase."+item.phase);
+  const info=[portrait && item.editorial ? undefined : byline,item.city,!portrait && phase && !rubrics.includes(phase) && phase,item.year].filter(Boolean).join(" · ");
   return <article className={hero?"browse-card "+s.hero:s.card} data-picture={!!picture}>
-    <Link prefetch={false} href={"/spotlight/"+item.id}>
+    <Link prefetch={false} href={portrait?profile:article}>
       {picture && <div className={s.photo}>
         <MediaImage src={item.image!} unoptimized alt="" fill mediaSize={hero?"detail":"thumbnail"}
           onError={()=>setBroken(true)} loading={hero?"eager":"lazy"}/>
+        {item.editorial && <span className={s.photoLabel}>{t("kind.self")} · <bdi>{item.author}</bdi></span>}
       </div>}
       <div className={s.caption}>
         <span className={s.kicker} title={rubrics.join(" · ")}>
           {item.available && <Play size={14} aria-hidden/>}
-          <span>{rubrics.slice(0,2).join(" · ")}{rubrics.length>2 && <> <bdi dir="ltr">+{rubrics.length-2}</bdi></>}</span>
+          <span>{project?t(project.project):activeKind?t("kind."+activeKind):rubrics.slice(0,2).join(" · ")}{!project && !activeKind && rubrics.length>2 && <> <bdi dir="ltr">+{rubrics.length-2}</bdi></>}</span>
         </span>
-        <Heading dir="auto">{item.title}<ArrowUpRight size={19} aria-hidden/></Heading>
+        <Heading dir="auto">{portrait?item.author:item.title}<ArrowUpRight size={19} aria-hidden/></Heading>
         {info && <p className={s.muted}>{info}</p>}
-        {(hero||showIntro||!picture||item.kind!=="film") && <p dir="auto" className={s.excerpt}>{item.intro}</p>}
+        {portrait && <span className={s.action}>{ui("profile.viewProfile")} <ArrowUpRight size={15}/></span>}
+        {request && <p className={s.request}><strong>{t("wanted")}</strong> <bdi>{item.editorial?t(item.editorial.request):request}</bdi></p>}
+        {!(request && funding) && (hero||showIntro||!picture||activeKind||item.kind!=="film") && <p dir="auto" className={s.excerpt}>{summary}</p>}
+        {portrait && item.editorial && <p className={s.works}>{t("collection")} · <bdi>{item.editorial.book}</bdi><br/>{t("kind.script")} · <bdi>{item.editorial.screenplay}</bdi></p>}
         {funding && item.goal && <div className={s.meter}>
           {item.raised!=null && <progress aria-label={t("funding")} value={item.raised} max={item.goal}/>}
           {item.raised!=null?euros.format(item.raised)+" / ":""}{euros.format(item.goal)} · {t("estimate")}
         </div>}
-        {item.screening && <p className={s.showing}>
+        {!portrait && item.screening && <p className={s.showing}>
           <time dateTime={item.screening.date}>{new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"}).format(new Date(item.screening.date))}</time>
           {item.screening.time && <> <bdi>{item.screening.time}</bdi></>} · <bdi>{item.screening.name}</bdi>
         </p>}
-        {!funding && selected && <p className={s.need}>
+        {!portrait && !funding && selected && <p className={s.need}>
           {selected.need} · {t("pay."+selected.pay)}
           {roles.length>1 && <bdi dir="ltr" title={roles.filter(role=>role!==selected).map(role=>role.need+" · "+t("pay."+role.pay)).join(", ")}>+{roles.length-1}</bdi>}
         </p>}
       </div>
     </Link>
+    {(portrait || request || funding) && <div className={s.cardActions}>
+      <Link prefetch={false} href={portrait?article:profile}>{portrait?ui("FocusBlog.introduction"):ui("profile.viewProfile")} <ArrowUpRight size={15}/></Link>
+      <Link prefetch={false} href={article+"/kontakt"}>{t("write")} <ArrowUpRight size={15}/></Link>
+    </div>}
     <div className={s.save}><FocusBookmark marks={marks} id={item.id} title={item.title}/></div>
   </article>;
 }
@@ -95,8 +109,11 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const locale=useLocale();
   const marks=useSavedFocus();
   const [view,set]=useViewState("focus",initial);
-  const {tab,filters,query,expanded,slide}=view;
-  const tabs=focusTabs.filter(key=>key==="discover" || key==="saved" || tab===key || items.some(item=>focusTabMatches(item,key,marks.saved)));
+  const {query,expanded,slide}=view;
+  // A previously saved multi-selection must not keep invisible filters active.
+  const tab=view.tab==="people" ? "discover" : view.tab;
+  const filters:Facets={...view.filters,kind:selectedFocusKinds(view.filters).at(-1),kinds:undefined};
+  const tabs=focusTabs.filter(key=>key!=="people" && (key==="discover" || key==="saved" || tab===key || items.some(item=>focusTabMatches(item,key,marks.saved))));
   const section=items.filter(row=>focusTabMatches(row,tab,marks.saved));
   const matching=query.trim()?filterFocus(section,query,{},t):section;
   const results=filterFocus(matching,"",filters);
@@ -134,9 +151,9 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
         </button>}
       </div>
     </div>
-    {!native && (category || kinds.length>0) && <DirectoryChoices label={t(options.kind)}
+    {!native && (category || kinds.length>0) && <DirectoryChoices multiple={false} label={t(options.kind)}
       options={[...new Set([...(category?.list??[]),...kinds])].map(value=>({value,label:optionLabel("kind",value)}))}
-      values={kinds} onChange={values=>set({...view,filters:{...filters,kind:"",kinds:values}})}/>}
+      values={kinds} onChange={values=>set({...view,filters:{...filters,kind:values[0]}})}/>}
     {expanded && !!extra.length && <div className={native?s.filters:s.webFilters} id="spotlight-filters">
       {extra.map(({key,list})=>native?<label key={key}>{t(options[key])}
         <select value={filters[key]||""} onChange={e=>set({...view,filters:{...filters,[key]:e.target.value}})}>
@@ -172,7 +189,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
       {tab!=="discover"&&<button className={s.action} onClick={()=>set(initial)}>{t("Focus.discover")} <ArrowRight size={16}/></button>}
     </section>}
     {groups.map(({sectionId:name,rows})=>rows.length?<section key={name} className={s.band}>
-      <div className={s.sectionHead}><h2>{t(labels[name])}<span>.</span></h2>
+      <div className={s.sectionHead}><h2>{kinds.length?t("Focus.kind."+kinds[0]):t(labels[name])}<span>.</span></h2>
         {showHero&&rows.length>4&&<button className={s.action} onClick={()=>{set({...initial,tab:name});window.scrollTo({top:0})}}>{t("common.viewAll")}<ArrowRight size={17}/></button>}</div>
       <Tiles items={showHero?rows.slice(0,4):rows} marks={marks} tab={showHero?name:tab} filters={filters}/>
     </section>:null)}

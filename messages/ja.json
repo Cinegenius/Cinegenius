@@ -17655,6 +17655,12 @@
     "reminderAccessible": "年に一度の確認の時期です"
   },
   "Focus": {
+    "horrorFilm": "ホラー長編映画の企画資金",
+    "productionAndDirection": "資金援助、プロデューサー、ホラーに関心のある監督",
+    "collection": "短編集",
+    "portraitPhotos": "著者紹介の画像",
+    "wanted": "募集内容",
+    "write": "メッセージを書く",
     "title": "Spotlight",
     "tagline": "最初のアイデアから初上映まで。",
     "discover": "発見する",

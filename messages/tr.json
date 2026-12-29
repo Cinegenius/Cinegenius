@@ -17655,6 +17655,12 @@
     "reminderAccessible": "Yıllık inceleme zamanı"
   },
   "Focus": {
+    "horrorFilm": "Planlanan uzun metrajlı korku filmi için finansman",
+    "productionAndDirection": "Maddi destek, yapımcı ve korku türüne ilgi duyan bir yönetmen",
+    "collection": "Öykü derlemesi",
+    "portraitPhotos": "Yazar tanıtımındaki görseller",
+    "wanted": "Aranıyor",
+    "write": "Mesaj yaz",
     "title": "Spotlight",
     "tagline": "İlk fikirden galaya.",
     "discover": "Keşfet",

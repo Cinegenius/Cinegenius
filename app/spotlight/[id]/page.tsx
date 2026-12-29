@@ -35,7 +35,7 @@ export default async function SpotlightArticle({params}:Props) {
   const paypal=item.paypal&&focusPayPal(item.paypal);
   const euro=new Intl.NumberFormat(locale,{style:"currency",currency:"EUR",maximumFractionDigits:0});
   const date=new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"});
-  const profile=item.profileSlug?"/profile/"+encodeURIComponent(item.profileSlug):null;
+  const profile=item.profileSlug?"/profile/"+encodeURIComponent(item.profileSlug):"/spotlight/"+item.id+"/profil";
   const facts=[
     [t("ProjectPhase.label"),phase&&t("Focus.phase."+phase)],
     [t("profile.labelGenre"),genre],
@@ -46,17 +46,18 @@ export default async function SpotlightArticle({params}:Props) {
   ].filter(row=>row[1]);
   const kinds=focusKinds(item);
   const needs=focusNeeds(item);
-  const questions=FOCUS_QUESTIONS.filter(key=>item.answers?.[key]?.trim());
+  const support=item.answers?.support?.trim();
+  const questions=FOCUS_QUESTIONS.filter(key=>(key!=="support" || item.editorial) && item.answers?.[key]?.trim());
   const videoFirst=!!(item.videoFirst && (clip || vimeo));
-  const hasMedia=!!(image || photos?.length || clip || vimeo);
-  const hasCover=!!(image || photos?.length);
+  const editorial=item.editorial;
+  const hasCover=!editorial && !!(image || photos?.length);
+  const hasMedia=hasCover || !!(clip || vimeo);
   const story=body?.trim()!==intro.trim() ? body?.trim() : "";
   const chapters=kinds.filter(kind=>kind!=="funding" && item.sections?.[kind]?.trim());
   const fundingText=kinds.includes("funding") && item.sections?.funding?.trim();
   const funding=!!(fundingText || goal || purpose || campaign || paypal || until);
   const statements=(["expertise","availableFor"] as const).filter(key=>item[key]?.trim());
   const closed=until && until<new Date().toISOString().slice(0,10);
-  const contact=item.application || needs.length>0 || kinds.includes("funding");
   const byline=focusByline(title,author,locale);
   const portrait=kinds.length===1 && kinds[0]==="self" && hasCover && !clip && !vimeo &&
     !photos?.some(photo=>photo!==(image || photos[0]));
@@ -111,23 +112,26 @@ export default async function SpotlightArticle({params}:Props) {
         <div className={s.feature} data-cover={hasCover} data-portrait={portrait}>
           <div className={s.heading}>
             <div className={s.identity}>
-              <p className={s.kicker}>{kinds.map(kind=>t("Focus.kind."+kind)).join(" ·\u00a0")}</p>
+              <p className={s.kicker}>{editorial?t("Focus."+editorial.project):kinds.map(kind=>t("Focus.kind."+kind)).join(" ·\u00a0")}</p>
               <h1 dir="auto">{title}</h1>
               <p className={s.byline}>
-                {byline && <>{t("Focus.author")} {profile?<Link href={profile}><bdi>{byline}</bdi></Link>:<bdi>{byline}</bdi>} · </>}
+                {byline && <>{t("Focus.author")} <Link prefetch={false} href={profile}><bdi>{byline}</bdi></Link> · </>}
                 <time dateTime={item.publishedAt}>{date.format(new Date(item.publishedAt))}</time>
               </p>
             </div>
             <div className={s.follow}>
+              {support && <p className={s.request}><strong>{t("Focus.wanted")}</strong> <bdi>{editorial?t("Focus."+editorial.request):support}</bdi></p>}
               <p className={s.intro} dir="auto">{intro}</p>
               {shortStory && text}
               {kinds.includes("script") && item.screenplay && <a className={s.action} href={item.screenplay} download>
                 <Download size={18} aria-hidden/>{t("FocusPdf.download")}
               </a>}
-              {profile && <Link href={profile} className={s.button}>
-                {contact?t("Organizations.contact"):t("profile.viewProfile")}
-                <ArrowUpRight size={17} aria-hidden/>
-              </Link>}
+              <div className={s.flex}>
+                <Link prefetch={false} href={"/spotlight/"+item.id+"/kontakt"} className={s.button}>
+                  {t("Focus.write")} <ArrowUpRight size={17} aria-hidden/>
+                </Link>
+                <Link prefetch={false} href={profile} className={s.action}>{t("profile.viewProfile")} <ArrowUpRight size={17} aria-hidden/></Link>
+              </div>
             </div>
           </div>
           {hasMedia && <div className={s.visual}>
@@ -140,9 +144,19 @@ export default async function SpotlightArticle({params}:Props) {
         </nav>}
         {(narrative || supporting) && <div id="introduction" className={s.reading} data-columns={columns}>
           {narrative && <div>
+            {editorial && <section className={s.block}>
+              <h2>{t("Focus.kind.self")} · <bdi>{author}</bdi></h2>
+              <p className={s.works}>{t("Focus.collection")} · <bdi>{editorial.book}</bdi><br/>
+                {t("Focus.kind.script")} · <bdi>{editorial.screenplay}</bdi>
+              </p>
+            </section>}
             {!shortStory && text && (story.length>560
               ? <details className={s.chapter}><summary><h2>{t("FocusBlog.introduction")}</h2></summary>{text}</details>
               : text)}
+            {editorial && (image || photos?.length) && <section className={s.portraitGallery}>
+              <h3>{t("Focus.portraitPhotos")}</h3>
+              <FocusMedia key={item.id} title={t("Focus.portraitPhotos")+" · "+author} image={image} photos={photos}/>
+            </section>}
             {chapters.map(kind=>{
               const heading=<h2>{t("Focus.kind."+kind)}</h2>;
               const paragraph=<p dir="auto">{item.sections?.[kind]}</p>;
