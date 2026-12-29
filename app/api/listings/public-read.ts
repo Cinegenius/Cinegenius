@@ -25,6 +25,38 @@ function privateNoStoreJson(body: unknown, status = 200) {
   return response;
 }
 
+type PublicRow = Record<string, unknown>;
+type WindowRange = { from: number; to: number } | null;
+const knownCategories = new Set(ALL_VALUES);
+
+/**
+ * Sending every catalogue value in one PostgREST query can exceed the request
+ * line limit. Keep all publication, place, text and sort predicates in the DB.
+ * On large unions, finish the exact category check in order, before counting
+ * and slicing. Retain at most the requested page and stop early for previews.
+ */
+async function categoryPage(
+  readBatch: (start: number, end: number) => PromiseLike<{data: PublicRow[] | null; error: {message?: string} | null}>,
+  matches: (row: PublicRow) => boolean,
+  range: WindowRange,
+  exact: boolean,
+) {
+  const data: PublicRow[] = [];
+  const size = 250;
+  let count = 0;
+  for (let start = 0; ; start += size) {
+    const result = await readBatch(start, start + size - 1);
+    if (result.error || !result.data) return { data: null, count: null, error: result.error ?? { message: "directory_unavailable" } };
+    for (const row of result.data) {
+      if (!matches(row)) continue;
+      if (range && count >= range.from && count <= range.to) data.push(row);
+      count++;
+      if (!exact && range && count > range.to) return { data, count, error: null };
+    }
+    if (result.data.length < size) return { data, count, error: null };
+  }
+}
+
 /** Shared public read. There is deliberately no owner/editor branch in this function. */
 export async function readPublicListings(params: URLSearchParams) {
   const currencyInput = params.get("currency");
@@ -57,33 +89,40 @@ export async function readPublicListings(params: URLSearchParams) {
   const facets = marketplaceOnly && text && params.get("facets") === "1"
     ? await import("@/lib/marketplace-facets") : null;
   const overview = !facets && marketplaceOnly && params.get("sections") === "1" && !department && !subcategory;
-  const read = (clause: string | null, range: {from:number;to:number} | null, section?: string, exact = true) => {
-  let query = db.from(marketplaceOnly ? "marketplace_catalog_offers" : "privacy_visible_listings").select(facets?.marketplaceFacetColumns ?? LISTING_COLS_PUBLIC + (marketplaceOnly ? ",catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible" : ""),{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
+  const read = async (clause: string | null, range: WindowRange, section?: string, exact = true) => {
   const selectedDepartment = section ? DEPARTMENTS.find(row => row.id === section) : selected;
   const other = (section ?? departmentIds?.[0]) === "__other";
+  const union = combined || (other ? ["__other"] : null);
+  const includeOther = union?.includes("__other") ?? false;
+  const vehicles = union?.includes("fahrzeuge") ?? false;
+  const values = union ? DEPARTMENTS.filter(row => union.includes(row.id)).flatMap(deptValues) : [];
+  const needsLocalFilter = marketplaceOnly && (includeOther || encodeURIComponent(marketplaceFilterValues(values)).length > 4000);
+  const included = new Set(values);
+  const columns = facets?.marketplaceFacetColumns ?? LISTING_COLS_PUBLIC + (marketplaceOnly ? ",catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible" : "");
+  let query = db.from(marketplaceOnly ? "marketplace_catalog_offers" : "privacy_visible_listings")
+    .select(needsLocalFilter ? "id,type,category" : columns, {
+      ...(exact && !needsLocalFilter ? { count: "exact" as const } : {}), head: !range && !needsLocalFilter,
+    }).eq("published",true);
   if(currency)query=currency==="EUR"?query.or("metadata->>price_currency.eq.EUR,metadata->>price_currency.is.null"):query.eq("metadata->>price_currency",currency);
   if(marketplaceOnly)query=query.in("type",["prop","vehicle"]);
   else if(type)query=query.eq("type",type);
   if(marketplaceOnly){
     const provider=params.get("provider");
     if(provider==="company"||provider==="private")query=query.eq("provider_kind",provider);
-    if (combined) {
-      // Apply one union before counts, geographic ranking and pagination. Use
-      // catalogue values exclusively, including legacy vehicle-only records.
-      const values = DEPARTMENTS.filter(row => combined.includes(row.id)).flatMap(deptValues);
-      const vehicles = combined.includes("fahrzeuge");
-      if (combined.includes("__other")) {
-        // Excluding the remaining categories keeps the query bounded even with many selections.
-        const remaining = ALL_VALUES.filter(value => !values.includes(value));
-        if (remaining.length) {
-          const unclassifiedOrSelected = `category.is.null,category.not.in.(${marketplaceFilterValues(remaining)})`;
-          query = query.or(vehicles ? `type.eq.vehicle,${unclassifiedOrSelected}`
-            : `category.in.(${marketplaceFilterValues(values)}),and(type.eq.prop,or(${unclassifiedOrSelected}))`);
-        }
-      } else if (vehicles) query = query.or(`type.eq.vehicle,category.in.(${marketplaceFilterValues(values)})`);
+    if (needsLocalFilter) {
+      // Exclude a bounded subset up front so common categories need not be
+      // transferred just to find unclassified rows. Never exclude a vehicle
+      // or an explicitly selected category through this optimization.
+      const excluded = ALL_VALUES.filter(value => !included.has(value)).slice(0, 100);
+      if (excluded.length) {
+        const allowed = `category.is.null,category.not.in.(${marketplaceFilterValues(excluded)})`;
+        query = query.or(vehicles ? `type.eq.vehicle,${allowed}` : allowed);
+      }
+      if (!combined) query = query.eq("type", "prop");
+    } else if (combined) {
+      if (vehicles) query = query.or(`type.eq.vehicle,category.in.(${marketplaceFilterValues(values)})`);
       else query = query.in("category", values);
-    } else if(other)query=query.eq("type","prop").or(`category.is.null,category.not.in.(${marketplaceFilterValues(ALL_VALUES)})`);
-    else if(group)query=query.in("category",groupValues(group));
+    } else if(group)query=query.in("category",groupValues(group));
     else if(selectedDepartment?.id==='fahrzeuge')query=query.or(`type.eq.vehicle,category.in.(${deptValues(selectedDepartment).map(value=>JSON.stringify(value)).join(',')})`);
     else if(selectedDepartment)query=query.in("category",deptValues(selectedDepartment));
     if(section && section!=="fahrzeuge")query=query.eq("type","prop");
@@ -108,6 +147,24 @@ export async function readPublicListings(params: URLSearchParams) {
   for(const [param,column] of [['country','place_country_code'],['region','place_region_id'],['city','place_city_id']] as const){const value=params.get(param);if(value){const expression=legacyPlaceQuery(param,value);query=expression?query.or(expression):query.eq(column,value.slice(0,100));}}
   query=facets ? query.order('id') : sort==='price-asc'||sort==='price-desc'?query.order(marketplaceOnly && params.get("offer")==="kauf" ? "sale_sort_price" : "price",{ascending:sort==='price-asc',nullsFirst:false}).order("id"):(marketplaceOnly ? query.order("provider_rank") : query).order("created_at",{ascending:false}).order("id");
   if (clause) query = query.or(clause);
+  if (needsLocalFilter) {
+    const page = await categoryPage(
+      (start, end) => query.range(start, end).returns<PublicRow[]>(),
+      row => (vehicles && row.type === "vehicle") || included.has(String(row.category ?? "")) ||
+        (includeOther && row.type === "prop" && !knownCategories.has(String(row.category ?? ""))),
+      range, exact,
+    );
+    if (page.error || !page.data?.length) return page;
+    // The scan above reads only the three classification fields. Re-read just
+    // this page from the public view, preserving current visibility and order.
+    const ids = page.data.map(row => String(row.id));
+    const details = await db.from("marketplace_catalog_offers")
+      .select(facets ? "id," + columns : columns).eq("published", true)
+      .in("type", ["prop", "vehicle"]).in("id", ids).returns<PublicRow[]>();
+    if (details.error || !details.data) return {data: null, count: null, error: details.error ?? {message: "directory_unavailable"}};
+    const byId = new Map<string, PublicRow>(details.data.map(row => [String(row.id), row]));
+    return {data: ids.flatMap(id => { const row = byId.get(id); return row ? [row] : []; }), count: page.count, error: null};
+  }
   return (range ? query.range(range.from, range.to) : query).returns<Record<string, unknown>[]>();
   };
   if (facets) {
