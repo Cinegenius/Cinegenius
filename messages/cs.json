@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "Vybrat soubor CSV",
     "title": "Importovat služby ze souboru CSV",
     "help": "Nejvýše {limit} služeb. Do project_price zadejte cenu za projekt nebo paušál a do currency měnu. Pro cenu na vyžádání nechte cenu prázdnou.",
     "review": "Zkontrolujte náhled. Po zveřejnění se služby zobrazí na profilu firmy.",

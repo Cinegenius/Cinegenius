@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "Välj CSV-fil",
     "title": "Importera tjänster från CSV",
     "help": "Högst {limit} tjänster. Ange projektpris eller fast pris i project_price och valuta i currency. Lämna priset tomt för offert på begäran.",
     "review": "Granska förhandsvisningen. Efter publicering visas tjänsterna i företagsprofilen.",

@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "Choose CSV file",
     "title": "Import services from CSV",
     "help": "Up to {limit} services. Enter the project or flat fee in project_price and the currency in currency. Leave the price blank for a quote on request.",
     "review": "Check the preview. Publishing lists these services under Services on your company profile.",

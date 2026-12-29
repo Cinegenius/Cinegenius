@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "CSV dosyası seç",
     "title": "CSV dosyasından hizmet aktar",
     "help": "En fazla {limit} hizmet. Proje ücretini veya sabit ücreti project_price, para birimini currency alanına girin. Talep üzerine fiyat vermek için ücreti boş bırakın.",
     "review": "Önizlemeyi kontrol edin. Yayınlanan hizmetler şirket profilinde görünür.",

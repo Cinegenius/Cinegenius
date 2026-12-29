@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "Chagua faili la CSV",
     "title": "Leta huduma kutoka CSV",
     "help": "Hadi huduma {limit}. Andika bei ya mradi au bei maalumu kwenye project_price na sarafu kwenye currency. Acha bei wazi ikiwa utatoa bei kwa ombi.",
     "review": "Kagua hakikisho. Ukichapisha, huduma zitaonekana kwenye wasifu wa kampuni.",

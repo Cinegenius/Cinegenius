@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "Escolher arquivo CSV",
     "title": "Importar serviços de CSV",
     "help": "Até {limit} serviços. Informe o preço por projeto ou o valor fixo em project_price e a moeda em currency. Para orçamento sob consulta, deixe o preço em branco.",
     "review": "Confira a prévia. Ao publicar, os serviços aparecem no perfil da empresa.",

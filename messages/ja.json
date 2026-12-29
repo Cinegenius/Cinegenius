@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "CSVファイルを選択",
     "title": "CSV からサービスをインポート",
     "help": "最大 {limit} 件。案件単価または定額料金を project_price に、通貨を currency に入力します。個別見積もりの場合は料金を空欄にしてください。",
     "review": "プレビューをご確認ください。公開すると会社プロフィールのサービス欄に表示されます。",

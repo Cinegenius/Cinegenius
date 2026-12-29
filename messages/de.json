@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "CSV-Datei auswählen",
     "title": "Dienstleistungen aus CSV importieren",
     "help": "Bis zu {limit} Leistungen. Trage den Projekt- oder Pauschalpreis in project_price und die Währung in currency ein. Für „Preis auf Anfrage“ lass den Preis leer.",
     "review": "Prüfe die Vorschau. Mit „Veröffentlichen“ werden die Leistungen im Firmenprofil unter „Leistungen“ sichtbar.",

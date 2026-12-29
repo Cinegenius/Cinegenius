@@ -59,7 +59,7 @@ export default function CompanyServiceImport({companyId,account,initial,onSaved}
         <ul className="grid gap-2 sm:grid-cols-2">{SERVICE_TYPES.map(({id})=><li key={id}>{companyServiceLabel(id,t)} · <code dir="ltr">{id}</code></li>)}</ul>
       </details>
       <label className="block space-y-2"><span className="block">{c("file")}</span>
-        <span className={button+" relative cursor-pointer focus-within:ring-2 focus-within:ring-gold"}>{t("MarketplaceOffer.choose")}
+        <span className={button+" relative cursor-pointer focus-within:ring-2 focus-within:ring-gold"}>{s("chooseFile")}
         <input type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" disabled={busy} className="absolute inset-0 size-full cursor-pointer opacity-0"
           onChange={e=>{const selected=e.currentTarget.files?.[0];e.currentTarget.value="";if(selected)void choose(selected);}}/>
         </span>

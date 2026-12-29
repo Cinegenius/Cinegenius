@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "CSV 파일 선택",
     "title": "CSV에서 서비스 가져오기",
     "help": "최대 {limit}개까지 가능합니다. 프로젝트 요금 또는 정액 요금은 project_price에, 통화는 currency에 입력하세요. 견적 문의를 받으려면 가격을 비워 두세요.",
     "review": "미리보기를 확인하세요. 게시하면 회사 프로필의 서비스에 표시됩니다.",

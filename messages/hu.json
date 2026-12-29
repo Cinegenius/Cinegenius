@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "CSV-fájl kiválasztása",
     "title": "Szolgáltatások importálása CSV-ből",
     "help": "Legfeljebb {limit} szolgáltatás. A projektárat vagy az átalánydíjat a project_price, a pénznemet a currency mezőben add meg. Egyedi árajánlathoz hagyd üresen az árat.",
     "review": "Ellenőrizd az előnézetet. Közzététel után a szolgáltatások megjelennek a cég profilján.",

@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "CSV-bestand kiezen",
     "title": "Diensten uit CSV importeren",
     "help": "Maximaal {limit} diensten. Vul de projectprijs of vaste prijs in bij project_price en de valuta bij currency. Laat de prijs leeg voor een offerte op aanvraag.",
     "review": "Controleer het voorbeeld. Na publicatie staan de diensten op je bedrijfsprofiel.",

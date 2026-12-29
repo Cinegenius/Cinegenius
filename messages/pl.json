@@ -1,5 +1,6 @@
 {
   "ServiceImport": {
+    "chooseFile": "Wybierz plik CSV",
     "title": "Importuj usługi z CSV",
     "help": "Maksymalnie {limit} usług. Wpisz cenę projektu lub ryczałt w project_price, a walutę w currency. Pozostaw cenę pustą, aby oferować wycenę na zapytanie.",
     "review": "Sprawdź podgląd. Po publikacji usługi pojawią się w profilu firmy.",
