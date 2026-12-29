@@ -1,3 +1,11 @@
+## Marktplatzgruppen und Startseitenkacheln · 29. Dezember 2026 · Website veröffentlicht
+
+In 16 Bereichen gibt es 253 Unterkategorien, davon 88 neu. Eindeutige frühere Zuordnungen werden berücksichtigt. Der gespeicherte Bestand bleibt erhalten. Der Firmenimport lässt unklare Lieferantenbezeichnungen zur Prüfung offen. Die Dienstleistungsvorlage wurde mit vier nachgestellten Beispielen für Animation, Kreativentwicklung, Postproduktion und Kooperationen geprüft. Die Originaldatei der anfragenden Firma lag nicht vor.
+
+Die drei Bilder für Crew, Firmen und Locations haben wieder die frühere Größe und stehen mittig. Auf schmalen Geräten stehen zwei nebeneinander und Locations mittig darunter.
+
+Webstand `074bdfed` mit `2244c3b1` über `dpl_FdSJWJ4NQCZKoVNHArfJ2woEFGPN` auf beiden .co-Adressen geprüft. 632 Fachfälle, 31 Startseitenfälle, 22 Designprüfungen, 24 Sprachkataloge, 2.461 Importbeispiele, acht simulierte Importabläufe und 288 Größenvergleiche bestanden. Nach lokalen Speicherproblemen gelangen der vollständige lokale und der gehostete Bau mit Typprüfung. 4.623 Quelldateien abgeglichen. 20 öffentliche Abfragen und sechs Gastabläufe in Chromium und WebKit bei 320, 390 und 1440 Pixeln mit Kategorie, Filter und Browserverlauf bestanden. Der Gasttest prüfte keine Anmeldung. Ein gesonderter Test zum Längenlimit für kombinierte Filter mit „Sonstige“ ergab eine Überschreitung. Die Korrektur der Leseabfrage wird separat geprüft. Keine Datenbankänderung und keine native Veröffentlichung.
+
 ## Weltübersicht, Marktplatz und Firmenleistungen · 29. Dezember 2026 · Website
 
 Startseite und Verzeichnisse öffnen bei gleicher Kartengröße mit derselben internationalen Übersicht. Punkte außerhalb des gemeinsamen Ausschnitts erweitern die Ansicht. Eine Ortsauswahl, ein aktiver Umkreis und gespeicherte Kartengrenzen haben Vorrang. Auf der Startseite steht die Bereichsstatistik unter der Karte. Auf schmalen Bildschirmen liegen die Werkzeuge oben. Die Karte bleibt seitlich begrenzt. Die zugelassenen Punkte und die Regeln für den Standort bleiben unverändert.
