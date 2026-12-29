@@ -4,7 +4,7 @@ import {StoryLinks} from "@/components/focus/StoryLinks";
 import {cache} from "react";
 import {notFound} from "next/navigation";
 import {getLocale,getTranslations} from "next-intl/server";
-import {ArrowLeft,ArrowUpRight} from "lucide-react";
+import {ArrowLeft,ArrowUpRight,Download} from "lucide-react";
 import Link from "next/link";
 import ContextBackLink from "@/components/ContextBackLink";
 import DirectoryPage from "@/components/DirectoryPage";
@@ -121,6 +121,9 @@ export default async function SpotlightArticle({params}:Props) {
             <div className={s.follow}>
               <p className={s.intro} dir="auto">{intro}</p>
               {shortStory && text}
+              {kinds.includes("script") && item.screenplay && <a className={s.action} href={item.screenplay} download>
+                <Download size={18} aria-hidden/>{t("FocusPdf.download")}
+              </a>}
               {profile && <Link href={profile} className={s.button}>
                 {contact?t("Organizations.contact"):t("profile.viewProfile")}
                 <ArrowUpRight size={17} aria-hidden/>

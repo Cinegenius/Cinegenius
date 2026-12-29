@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "가제와 짧은 요약만 있으면 됩니다.",
+    "upload": "시나리오를 PDF로 업로드",
+    "hint": "선택 사항, 최대 4 MiB. 시나리오의 일부 또는 전체를 비밀번호가 없는 PDF로 선택하세요.",
+    "download": "시나리오 다운로드(PDF)",
+    "remove": "PDF 제거",
+    "invalid": "비밀번호가 없는 4 MiB 이하의 유효한 PDF를 선택하세요.",
+    "failed": "PDF를 업로드하지 못했습니다. 다시 시도하세요.",
+    "consent": "선택한 대상의 PDF 다운로드를 허용합니다. 이미 저장한 사본은 그대로 남습니다.",
+    "draft": "비공개 초안 · 아직 제출하지 않음",
+    "continue": "초안 계속 편집하기",
+    "next": "미리보기를 열고 거기서 검토를 요청하세요.",
+    "audience": "누가 PDF를 다운로드할 수 있나요?",
+    "private": "나만, 제출 후에는 편집팀도 가능",
+    "public": "비회원을 포함한 모든 사람",
+    "members": "로그인한 모든 회원",
+    "producers": "프로듀서",
+    "writers": "시나리오 작가",
+    "directors": "감독",
+    "roles": "회원이 공개 프로필에 직접 등록한 직업에 따라 다운로드 권한이 정해집니다. 직업 정보는 별도로 확인하지 않습니다.",
+    "queueTitle": "Spotlight 검토",
+    "queueCount": "새로 제출된 글 {count}건"
+  },
   "FocusBlog": {
     "heading": "블로그",
     "description": "새 소식, 단편 소설, 시나리오",

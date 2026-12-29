@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Een werktitel en korte samenvatting volstaan.",
+    "upload": "Scenario als pdf uploaden",
+    "hint": "Optioneel, maximaal 4 MiB. Kies een fragment of je hele scenario als pdf zonder wachtwoord.",
+    "download": "Scenario downloaden (pdf)",
+    "remove": "Pdf verwijderen",
+    "invalid": "Kies een geldig pdf-bestand zonder wachtwoord van maximaal 4 MiB.",
+    "failed": "Het uploaden van de pdf is mislukt. Probeer het opnieuw.",
+    "consent": "Ik bevestig wie de pdf mag downloaden. Eerder opgeslagen kopieën blijven behouden.",
+    "draft": "Privéconcept · Nog niet ingediend",
+    "continue": "Verder werken aan concept",
+    "next": "Open het voorbeeld en dien daar je bijdrage in ter beoordeling.",
+    "audience": "Wie mag de pdf downloaden?",
+    "private": "Alleen ik en na indiening ook de redactie",
+    "public": "Iedereen, ook gasten",
+    "members": "Alle ingelogde leden",
+    "producers": "Producenten",
+    "writers": "Scenarioschrijvers",
+    "directors": "Regisseurs",
+    "roles": "De toegang hangt af van het beroep dat leden zelf op hun openbare profiel vermelden. We controleren die informatie niet.",
+    "queueTitle": "Spotlight beoordelen",
+    "queueCount": "{count} nieuw ingediend"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Nieuws, korte verhalen en scenario’s",

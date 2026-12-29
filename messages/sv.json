@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "En arbetstitel och en kort sammanfattning räcker.",
+    "upload": "Ladda upp manus som PDF",
+    "hint": "Valfritt, högst 4 MiB. Välj ett utdrag eller hela manuset som PDF utan lösenord.",
+    "download": "Ladda ner manus (PDF)",
+    "remove": "Ta bort PDF",
+    "invalid": "Välj en giltig PDF utan lösenord på högst 4 MiB.",
+    "failed": "Det gick inte att ladda upp PDF-filen. Försök igen.",
+    "consent": "Jag bekräftar vilka som får ladda ner PDF-filen. Redan sparade kopior finns kvar.",
+    "draft": "Privat utkast · Inte inskickat än",
+    "continue": "Fortsätt redigera utkastet",
+    "next": "Öppna förhandsvisningen och skicka in ditt bidrag för granskning där.",
+    "audience": "Vem får ladda ner PDF-filen?",
+    "private": "Bara jag och, när jag skickat in bidraget, redaktionen",
+    "public": "Alla, även gäster",
+    "members": "Alla inloggade medlemmar",
+    "producers": "Producenter",
+    "writers": "Manusförfattare",
+    "directors": "Regissörer",
+    "roles": "Åtkomsten styrs av det yrke som medlemmarna själva anger i sin offentliga profil. Vi kontrollerar inte uppgifterna.",
+    "queueTitle": "Granska Spotlight",
+    "queueCount": "Nya bidrag ({count})"
+  },
   "FocusBlog": {
     "heading": "Blogg",
     "description": "Nyheter, noveller och manus",

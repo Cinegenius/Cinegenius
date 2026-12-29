@@ -9,7 +9,9 @@ import { withTeamFileMediaWrite } from "@/lib/team-file-media-write-server";
 import { buildStoragePath } from "@/lib/uploadGuard";
 
 type FocusMime = NonNullable<ReturnType<typeof parseFocusUpload>>["mime"];
-const bucketFor = (mime: FocusMime) => db.storage.from(mime === "image/webp" ? PROTECTED_MEDIA_BUCKET : SCHOOL_VIDEO_BUCKET);
+const bucketFor = (mime: FocusMime) => db.storage.from(
+  mime === "application/pdf" ? "message-documents" : mime === "image/webp" ? PROTECTED_MEDIA_BUCKET : SCHOOL_VIDEO_BUCKET
+);
 
 function isStoragePath(value: unknown, ownerId: string, mime: FocusMime): value is string {
   if (typeof value !== "string") return false;
@@ -18,14 +20,14 @@ function isStoragePath(value: unknown, ownerId: string, mime: FocusMime): value 
 }
 
 export async function storeFocusUpload(ownerId: string, bytes: Uint8Array, mime: FocusMime) {
-  const ext = mime === "image/webp" ? "webp" : "mp4";
+  const ext = mime === "application/pdf" ? "pdf" : mime === "image/webp" ? "webp" : "mp4";
   const reference = "/api/media/" + buildStoragePath(ownerId, ext, "focus");
   // A second, independent ID keeps the private bucket path out of user input.
   // The ordinary media ledger cannot grant access to a Focus upload.
   const path = buildStoragePath(ownerId, ext);
   if (!isStoragePath(path, ownerId, mime)) throw Error("Invalid media owner");
   const save = () => persistFocusFile(ownerId, reference, path, bytes, mime);
-  if (mime === "video/mp4") return save();
+  if (mime !== "image/webp") return save();
   // The shared image bucket also holds team files. Respect its write guard,
   // including account erasure blocks, before attempting any storage mutation.
   return withTeamFileMediaWrite(path, createHash("sha256").update(bytes).digest("hex"), mime, save);
@@ -60,6 +62,10 @@ export async function verifyFocusUploads(ownerId: string, content: FocusContent)
   if (content.clip) {
     if (required.has(content.clip)) return false;
     required.set(content.clip, "video/mp4");
+  }
+  if (content.screenplay) {
+    if (required.has(content.screenplay)) return false;
+    required.set(content.screenplay, "application/pdf");
   }
   if (!required.size) return true;
   for (const [url, mime] of required) {

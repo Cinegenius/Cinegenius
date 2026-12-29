@@ -21,28 +21,31 @@ async function countRows(table: string, filter?: CountFilter) {
   return count ?? 0;
 }
 
-async function attentionCounts(includeOffers = false) {
+async function attentionCounts(editorId?: string) {
   const [pendingReports, pendingVerifications, companyClarifications, pendingOffers, legacyOffers] = await Promise.all([
     countRows("reports", { op: "eq", column: "status", value: "pending" }),
     countRows("verification_requests", { op: "eq", column: "status", value: "pending" }),
     countRows("admin_company_membership_clarifications"),
-    includeOffers ? countRows("listings", { op: "eq", column: "moderation_status", value: "pending" }) : Promise.resolve(0),
-    includeOffers ? countRows("listings", { op: "eq", column: "moderation_status", value: "legacy_review_required" }) : Promise.resolve(0),
+    editorId ? countRows("listings", { op: "eq", column: "moderation_status", value: "pending" }) : Promise.resolve(0),
+    editorId ? countRows("listings", { op: "eq", column: "moderation_status", value: "legacy_review_required" }) : Promise.resolve(0),
   ]);
-  if (!includeOffers) return { pendingReports, pendingVerifications, companyClarifications };
+  if (!editorId) return { pendingReports, pendingVerifications, companyClarifications };
   const pendingProjects = db.from("project_drafts").select("*", { count: "exact", head: true })
     .is("source_project_id", null).is("published_project_id", null).eq("review_status", "pending");
-  const [projects, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, pendingApps, places] = await Promise.all([
+  const [projects, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, pendingApps, spotlight, places] = await Promise.all([
     pendingProjects,
     countRows("company_equipment", { op: "eq", column: "moderation_status", value: "pending" }),
     countRows("company_equipment", { op: "eq", column: "moderation_status", value: "legacy_review_required" }),
     countRows("organizations", { op: "eq", column: "moderation_status", value: "submitted" }),
     countRows("organization_entries", { op: "eq", column: "moderation_status", value: "submitted" }),
     countRows("app_catalog_entries", {op:"eq",column:"status",value:"pending"}),
+    // Count only submitted work through the same authorized queue as the review desk.
+    db.rpc("focus_queue", { p_actor: editorId, p_editor: true }, { count: "exact", head: true }).eq("status", "new"),
     Promise.all(PLACE_REVIEW_TABLES.map(async table => [`places_${table}`, await countRows(table, { op: "eq", column: "place_status", value: "pending" })] as const)),
   ]);
   if (projects.error) throw new Error("Admin overview project reviews unavailable");
   return { pendingReports, pendingVerifications, companyClarifications, pendingOffers, legacyOffers,
+    pendingSpotlight: spotlight.error ? undefined : spotlight.count ?? undefined,
     pendingProjects: projects.count ?? 0, pendingEquipment, legacyEquipment, pendingOrganizations, pendingArticles, pendingApps, ...Object.fromEntries(places) };
 }
 
@@ -83,7 +86,7 @@ export async function GET(request: Request) {
       countRows("listings", { op: "in", column: "type", value: ["prop", "vehicle"] }),
       countRows("listings", { op: "eq", column: "type", value: "service" }),
       countRows("projects"),
-      attentionCounts(true),
+      attentionCounts(admin.userId),
       countRows("bookings"),
       countRows("reviews"),
       countRows("community_posts", { op: "gt", column: "expires_at", value: new Date().toISOString() }),

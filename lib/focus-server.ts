@@ -22,6 +22,8 @@ export function privateFocusEntry(row: DeskRow, editor: boolean): FocusEntry {
     delete content.image;
     delete content.photos;
     delete content.clip;
+    delete content.screenplay;
+    delete content.screenplayAudience;
     delete content.vimeo;
   }
   return {

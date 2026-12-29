@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Bastano un titolo provvisorio e una sintesi.",
+    "upload": "Carica la sceneggiatura in PDF",
+    "hint": "Facoltativo, fino a 4 MiB. Scegli un estratto o la sceneggiatura completa in PDF senza password.",
+    "download": "Scarica la sceneggiatura (PDF)",
+    "remove": "Rimuovi PDF",
+    "invalid": "Scegli un PDF valido senza password di massimo 4 MiB.",
+    "failed": "Impossibile caricare il PDF. Riprova.",
+    "consent": "Confermo chi può scaricare il PDF. Chi ha già salvato una copia la conserverà.",
+    "draft": "Bozza privata · Non ancora inviata",
+    "continue": "Continua a modificare la bozza",
+    "next": "Apri l’anteprima e da lì invia la tua proposta per la revisione.",
+    "audience": "Chi può scaricare il PDF?",
+    "private": "Solo io e, dopo l’invio, la redazione",
+    "public": "Tutti, anche i visitatori",
+    "members": "Tutti i membri che hanno effettuato l’accesso",
+    "producers": "Produttrici e produttori",
+    "writers": "Sceneggiatrici e sceneggiatori",
+    "directors": "Registe e registi",
+    "roles": "L’accesso dipende dalla professione indicata da ciascun membro nel suo profilo pubblico. Non verifichiamo questi dati.",
+    "queueTitle": "Verifica Spotlight",
+    "queueCount": "Nuove proposte ({count})"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Novità, racconti e sceneggiature",

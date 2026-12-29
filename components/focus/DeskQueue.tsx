@@ -29,7 +29,7 @@ const statusLabels = {
 };
 
 export default function DeskQueue({accountId,initial,admin,selected,send,draftTitle}:{accountId:string;initial:FocusEntry[];draftTitle?:string;admin:boolean;selected?:string;send:Send}) {
-  const ui=useTranslations(), focus=useTranslations("Focus"), t=useTranslations("FocusDesk");
+  const ui=useTranslations(), focus=useTranslations("Focus");
   const {leave}=useFormNavigation();
   const [entries,setEntries]=useState(initial);
   const [query,setQuery]=useState("");
@@ -55,12 +55,16 @@ export default function DeskQueue({accountId,initial,admin,selected,send,draftTi
     {admin ? <div className={s.stats}>{stats.map(id=><button type="button" key={id} aria-pressed={id===status}
       onClick={()=>leave(()=>setStatus(id===status ? "" : id))}>
       <strong>{entries.filter(e=>e.status===id).length}</strong><span>{ui(statusLabels[id])}</span>
-    </button>)}</div> : <div className={s.draft}>
-      <p className={s.note}>{t("next")}</p>
-      {draftTitle!==undefined && <Link href="/spotlight/einreichen" className={s.link}>{draftTitle || ui("Apps.status.draft")} · {ui("Apps.edit")}</Link>}
+    </button>)}</div> : draftTitle!==undefined && <div className={s.draft}>
+      <div>
+        <strong>{ui("FocusPdf.draft")}</strong>
+        {draftTitle && <h3 dir="auto">{draftTitle}</h3>}
+        <p className={s.note}>{ui("FocusPdf.next")}</p>
+      </div>
+      <Link href="/spotlight/einreichen" className={s.link}>{ui("FocusPdf.continue")} <ChevronRight size={18} aria-hidden/></Link>
     </div>}
     {!admin && <ProfileMentions accountId={accountId} key={accountId}/>}
-    <div className={s.workspace}>
+    {(admin || entries.length>0 || draftTitle===undefined) && <div className={s.workspace}>
       <div>
         <div className={s.filter}>
           <label><Search size={17}/><input type="search" value={query} placeholder={ui("ManagedServices.search")} aria-label={ui("ManagedServices.search")}
@@ -88,14 +92,14 @@ export default function DeskQueue({accountId,initial,admin,selected,send,draftTi
       <div className={s.anchor} tabIndex={-1} ref={panel}>
         {row && <Inspector accountId={accountId} key={row.id+":"+row.revision} entry={row} admin={admin} firstRelease={firstRelease} send={send} update={update}/>}
       </div>
-    </div>
+    </div>}
   </>;
 }
 
 function Inspector({accountId,entry,admin,firstRelease,send,update}:{accountId:string;entry:FocusEntry;admin:boolean;firstRelease:boolean;send:Send;update:(entry:FocusEntry)=>void}) {
   const {status,revision,id,author,content,approvedAt,scheduledAt,profileSlug,messages}=entry;
   const t=useTranslations("FocusDesk"), ui=useTranslations(), locale=useLocale();
-  const previewContent=mayPreviewMedia(admin,status) ? content : {...content,image:undefined,photos:undefined,clip:undefined,vimeo:undefined};
+  const previewContent=mayPreviewMedia(admin,status) ? content : {...content,image:undefined,photos:undefined,clip:undefined,vimeo:undefined,screenplay:undefined,screenplayAudience:undefined};
   const [draft,setDraft]=useState(()=>proposal(content));
   const [dirty,setDirty]=useState(false);
   const [message,setMessage]=useState("");
@@ -158,7 +162,10 @@ function Inspector({accountId,entry,admin,firstRelease,send,update}:{accountId:s
         </div>}
         {approvedAt && <div className={s.receipt}><Check size={18}/>{author} · {ui("ProjectReview.approved")} · {time(approvedAt)}</div>}
         {scheduledAt && <div className={s.receipt}><Calendar size={18}/>{time(scheduledAt)}</div>}
-        {needsApproval && <label className={s.toggle}><input type="checkbox" checked={approval} onChange={e=>setApproval(e.target.checked)}/>{t("approval")}</label>}
+        {needsApproval && <label className={s.toggle}>
+          <input type="checkbox" checked={approval} onChange={e=>setApproval(e.target.checked)}/>
+          <span>{t("approval")}{content.screenplay && <><br/><strong>{ui("FocusPdf."+(content.screenplayAudience??"private"))}</strong> · {ui("FocusPdf.consent")}</>}</span>
+        </label>}
         {admin && (mayPublish || mayHighlight) && <label className={s.toggle}>
           <input type="checkbox" checked={highlight} onChange={e=>setHighlight(e.target.checked)}/><Sparkles size={16} aria-hidden/>{t("highlight")} · {ui("nav.home")}
         </label>}

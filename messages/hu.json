@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Elég egy munkacím és egy rövid összefoglaló.",
+    "upload": "Forgatókönyv feltöltése PDF-ként",
+    "hint": "Nem kötelező, legfeljebb 4 MiB. Válassz egy részletet vagy a teljes forgatókönyvet jelszó nélküli PDF-ként.",
+    "download": "Forgatókönyv letöltése (PDF)",
+    "remove": "PDF eltávolítása",
+    "invalid": "Válassz érvényes, jelszó nélküli, legfeljebb 4 MiB méretű PDF-fájlt.",
+    "failed": "Nem sikerült feltölteni a PDF-et. Próbáld újra.",
+    "consent": "Megerősítem, hogy kik tölthetik le a PDF-et. A korábban mentett másolatok megmaradnak.",
+    "draft": "Privát piszkozat · Még nincs beküldve",
+    "continue": "Piszkozat szerkesztésének folytatása",
+    "next": "Nyisd meg az előnézetet, és onnan küldd be a bejegyzést ellenőrzésre.",
+    "audience": "Ki töltheti le a PDF-et?",
+    "private": "Csak én, beküldés után a szerkesztőség is",
+    "public": "Bárki, a vendégek is",
+    "members": "Minden bejelentkezett tag",
+    "producers": "Producerek",
+    "writers": "Forgatókönyvírók",
+    "directors": "Rendezők",
+    "roles": "A hozzáférés a tagok által a nyilvános profiljukban megadott foglalkozástól függ. Ezeket az adatokat nem ellenőrizzük.",
+    "queueTitle": "Spotlight ellenőrzése",
+    "queueCount": "{count} új beküldés"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Hírek, novellák és forgatókönyvek",

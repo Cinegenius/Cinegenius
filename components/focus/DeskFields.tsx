@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, FolderOpen } from "lucide-react";
+import { Check, Download, FolderOpen } from "lucide-react";
 import { CrewNeeds, EditKinds, Interview, draftRoles, storyDefaults } from "./StoryFields";
 import { StoryDetails, StoryFacts } from "./StoryDetails";
 import FocusUploads from "./FocusUploads";
@@ -12,7 +12,7 @@ import MediaImage from "@/components/MediaImage";
 import FocusMedia from "./FocusMedia";
 import {
   FOCUS_PHASES, FOCUS_QUESTIONS, focusByline, focusHasProject, focusKinds, focusNeeds,
-  type FocusContent, type FocusFact, type FocusSources,
+  type FocusContent, type FocusFact, type FocusSources, type FocusScreenplayAudience,
 } from "@/lib/focus";
 import { parseFocusFacts } from "@/lib/focus-facts";
 import { parseFocusContent } from "@/lib/focus-server-validation";
@@ -25,6 +25,7 @@ import s from "./Desk.module.css";
 export { chooseKind } from "./StoryFields";
 
 const empty = {
+  screenplay:"", screenplayAudience:"private" as FocusScreenplayAudience,
   application:false, videoFirst:false, expertise:"", availableFor:"",
   sections:{} as NonNullable<FocusContent["sections"]>,
   ...storyDefaults, facts:[] as FocusFact[],
@@ -41,6 +42,7 @@ export function proposal(content?: Partial<FocusContent>, projectId = ""): Propo
   if (content) {
     for (const key of Object.keys(content) as (keyof FocusContent)[]) {
       if (key==="application" || key==="videoFirst") {result[key]=content[key]===true;continue;}
+      if (key==="screenplayAudience") {result.screenplayAudience=content.screenplayAudience??"private";continue;}
       if (key==="sections") {result.sections=content.sections??{};continue;}
       if (key==="kinds" || key==="needs" || key==="answers" || key==="facts") continue;
       if (key==="references") result.references=parseFocusReferences(content.references) ?? [];
@@ -78,6 +80,7 @@ export function toContent(row: Proposal): FocusContent {
   const film=isProject || row.kinds.includes("film");
   const allowed = Object.entries(row).filter(([key, value]) => {
     if (typeof value !== "string" || !value.trim() || key === "projectId") return false;
+    if (key==="screenplay" || key==="screenplayAudience") return row.kinds.includes("script") && !!row.screenplay;
     if (key==="expertise" || key==="availableFor") return row.application;
     if (conditional.includes(key)) return isProject;
     if (["genre","year","minutes"].includes(key)) return film;
@@ -159,7 +162,7 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
         setSource(""); change({projectId:"", image:sources.images.includes(row.image) ? row.image : ""});
       }}>{ui("Apps.cancel")}</button>}
     </div>}
-    {shortPitch && <p className={s.hint}>{focus("scriptHint")}</p>}
+    {shortPitch && <p className={s.hint}>{ui("FocusPdf.pitch")}</p>}
     {field("title",ui("profile.labelTitle"))}
     {field("intro",ui("profile.labelDescription"),{rows:2,maxLength:320})}
     {field("body",row.kinds.includes("self") ? focus("kind.self")+" · "+t("story") : t("story"),{rows:4,maxLength:3000})}
@@ -173,15 +176,20 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
         <textarea name={"section-"+kind} dir="auto" maxLength={1500} rows={3} value={row.sections[kind]??""}
           onChange={event=>change({sections:{...row.sections,[kind]:event.target.value}})}/>
       </label>)}
-    {!shortPitch && row.kinds.includes("script") && <p className={s.note}>{focus("scriptHint")}</p>}
     {accountId && onBusyChange && <FocusUploads accountId={accountId} content={toContent(row)} onBusyChange={onBusyChange} onChange={patch=>{
       const update:Partial<Proposal>={};
       if("image" in patch) update.image=patch.image??"";
+      if("screenplay" in patch) update.screenplay=patch.screenplay??"";
+      if("screenplayAudience" in patch) update.screenplayAudience=patch.screenplayAudience??"private";
       if("clip" in patch) update.clip=patch.clip??"";
       if("photos" in patch) update.photos=patch.photos??[];
       change(update);
     }}/>}
     {!sources && <>
+      {row.screenplay && row.kinds.includes("script") && <div className={s.actions}>
+        <ScreenplayFile url={row.screenplay} audience={row.screenplayAudience}/>
+        <button type="button" className={s.link} onClick={()=>change({screenplay:"",screenplayAudience:"private"})}>{ui("FocusPdf.remove")}</button>
+      </div>}
       <div className={s.gallery}>{row.photos.map(photo=><button className={s.link} type="button" key={photo} onClick={()=>change({photos:row.photos.filter(item=>item!==photo),image:row.image===photo?"":row.image})}>
         <MediaImage alt="" src={photo} unoptimized width={188} height={150}/>{ui("Organizations.removeImage")}</button>)}</div>
       {row.clip && <><video className={s.mainimg} controls playsInline preload="none" src={row.clip}/><button type="button" className={s.link} onClick={()=>change({clip:""})}>{ui("Apps.delete")} · {ui("Schools.video")}</button></>}
@@ -239,6 +247,15 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
   </>;
 }
 
+function ScreenplayFile({url,audience}:{url:string;audience?:FocusScreenplayAudience}) {
+  const t=useTranslations("FocusPdf");
+  return <div className={s.screenplay}>
+    <a className={s.link} href={url} download><Download size={18} aria-hidden/>{t("download")}</a>
+    <div>{t("audience")} <strong>{t(audience??"private")}</strong></div>
+    {audience && !["private","members","public"].includes(audience) && <p className={s.note}>{t("roles")}</p>}
+  </div>;
+}
+
 function detailList(rows:[string,string | number | undefined][]) {
   const filled=rows.filter(([,value])=>value!=null && value!=="");
   return filled.length ? <dl>{filled.map(([label,value])=>
@@ -276,6 +293,7 @@ export function Story({content:c, author, full=false}: {content:Partial<FocusCon
     {byline && <div className={s.note}>{byline}</div>}
     {!full && cover && <MediaImage src={cover} unoptimized className={s.mainimg} alt="" width={1000} height={540}/>}
     {full && <>
+      {kinds.includes("script") && c.screenplay && <ScreenplayFile url={c.screenplay} audience={c.screenplayAudience}/>}
       {(c.application || c.videoFirst) && <div className={s.modes}>
         {(["application","videoFirst"] as const).map(key=>c[key] &&
           <span key={key}><Check size={15} aria-hidden/>{ui("FocusShow."+key)}</span>)}

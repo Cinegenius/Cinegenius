@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Bastam um título provisório e um resumo.",
+    "upload": "Carregar argumento em PDF",
+    "hint": "Opcional, até 4 MiB. Escolhe um excerto ou o argumento completo em PDF sem palavra-passe.",
+    "download": "Transferir argumento (PDF)",
+    "remove": "Remover PDF",
+    "invalid": "Escolhe um PDF válido, sem palavra-passe e com até 4 MiB.",
+    "failed": "Não foi possível carregar o PDF. Tenta novamente.",
+    "consent": "Confirmo quem pode transferir o PDF. As cópias já guardadas continuam na posse de quem as transferiu.",
+    "draft": "Rascunho privado · Ainda por enviar",
+    "continue": "Continuar a editar o rascunho",
+    "next": "Abre a pré-visualização e envia a tua proposta para análise a partir daí.",
+    "audience": "Quem pode transferir o PDF?",
+    "private": "Só eu e, após o envio, a equipa editorial",
+    "public": "Todos, incluindo visitantes",
+    "members": "Todos os membros com sessão iniciada",
+    "producers": "Produtoras e produtores",
+    "writers": "Argumentistas",
+    "directors": "Realizadoras e realizadores",
+    "roles": "O acesso depende da profissão que cada membro indica no seu perfil público. Não verificamos estes dados.",
+    "queueTitle": "Rever Spotlight",
+    "queueCount": "Novas propostas ({count})"
+  },
   "FocusBlog": {
     "heading": "Blogue",
     "description": "Novidades, contos e argumentos",

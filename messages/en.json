@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "A working title and a short summary are enough.",
+    "upload": "Upload screenplay as PDF",
+    "hint": "Optional, up to 4 MiB. Choose a sample or your full screenplay as a PDF without password protection.",
+    "download": "Download screenplay (PDF)",
+    "remove": "Remove PDF",
+    "invalid": "Choose a valid PDF without password protection, up to 4 MiB.",
+    "failed": "The PDF could not be uploaded. Please try again.",
+    "consent": "I confirm this download setting. Copies already saved will remain on the recipients’ devices.",
+    "draft": "Private draft · Not submitted yet",
+    "continue": "Continue editing draft",
+    "next": "Open the preview and submit your entry for review there.",
+    "audience": "Who can download the PDF?",
+    "private": "Only me and, once submitted, the editorial team",
+    "public": "Everyone, including guests",
+    "members": "All signed-in members",
+    "producers": "Producers",
+    "writers": "Screenwriters",
+    "directors": "Directors",
+    "roles": "Access depends on the occupation members list on their public profile. We don’t verify these details.",
+    "queueTitle": "Review Spotlight",
+    "queueCount": "{count} newly submitted"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Updates, short stories and screenplays",

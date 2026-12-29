@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Geçici bir başlık ve kısa bir özet yeterli.",
+    "upload": "Senaryoyu PDF olarak yükle",
+    "hint": "İsteğe bağlı, en fazla 4 MiB. Senaryonun bir bölümünü veya tamamını şifresiz PDF olarak seç.",
+    "download": "Senaryoyu indir (PDF)",
+    "remove": "PDF’yi kaldır",
+    "invalid": "En fazla 4 MiB boyutunda, şifresiz ve geçerli bir PDF seç.",
+    "failed": "PDF yüklenemedi. Lütfen tekrar dene.",
+    "consent": "PDF’yi kimlerin indirebileceğini onaylıyorum. Önceden kaydedilen kopyalar silinmez.",
+    "draft": "Özel taslak · Henüz gönderilmedi",
+    "continue": "Taslağı düzenlemeye devam et",
+    "next": "Önizlemeyi aç ve yazını oradan incelemeye gönder.",
+    "audience": "PDF’yi kimler indirebilir?",
+    "private": "Yalnızca ben ve başvurudan sonra editörler",
+    "public": "Ziyaretçiler dahil herkes",
+    "members": "Oturum açmış tüm üyeler",
+    "producers": "Yapımcılar",
+    "writers": "Senaristler",
+    "directors": "Yönetmenler",
+    "roles": "Erişim, üyelerin herkese açık profillerinde kendilerinin belirttiği mesleğe göre verilir. Bu bilgileri doğrulamıyoruz.",
+    "queueTitle": "Spotlight’ı incele",
+    "queueCount": "{count} yeni başvuru"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Haberler, kısa öyküler ve senaryolar",

@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "只需暂定片名和简短介绍。",
+    "upload": "上传 PDF 格式的剧本",
+    "hint": "可选，最大 4 MiB。请选择未设密码的 PDF 文件，内容可以是剧本节选或全文。",
+    "download": "下载剧本（PDF）",
+    "remove": "移除 PDF",
+    "invalid": "请选择未设密码且不超过 4 MiB 的有效 PDF 文件。",
+    "failed": "PDF 上传失败，请重试。",
+    "consent": "我确认所选的下载权限。已保存的副本仍会保留。",
+    "draft": "私人草稿 · 尚未提交",
+    "continue": "继续编辑草稿",
+    "next": "打开预览，在预览页提交审核。",
+    "audience": "谁可以下载这份 PDF？",
+    "private": "仅自己，提交后编辑团队也可下载",
+    "public": "所有人，包括访客",
+    "members": "所有已登录的会员",
+    "producers": "制片人",
+    "writers": "编剧",
+    "directors": "导演",
+    "roles": "下载权限取决于会员在公开资料中自行填写的职业。我们不核实这些职业信息。",
+    "queueTitle": "审核 Spotlight",
+    "queueCount": "新提交 {count} 份"
+  },
   "FocusBlog": {
     "heading": "博客",
     "description": "近况、短篇小说和剧本",

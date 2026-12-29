@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Wystarczą tytuł roboczy i krótki opis.",
+    "upload": "Prześlij scenariusz w formacie PDF",
+    "hint": "Opcjonalnie, do 4 MiB. Wybierz fragment lub cały scenariusz jako plik PDF bez hasła.",
+    "download": "Pobierz scenariusz (PDF)",
+    "remove": "Usuń PDF",
+    "invalid": "Wybierz poprawny plik PDF bez hasła o rozmiarze do 4 MiB.",
+    "failed": "Nie udało się przesłać pliku PDF. Spróbuj ponownie.",
+    "consent": "Potwierdzam, kto może pobrać PDF. Wcześniej zapisane kopie pozostaną u osób, które je pobrały.",
+    "draft": "Prywatny szkic · Jeszcze niewysłany",
+    "continue": "Kontynuuj edycję szkicu",
+    "next": "Otwórz podgląd i wyślij stamtąd swój wpis do sprawdzenia.",
+    "audience": "Kto może pobrać PDF?",
+    "private": "Tylko ja, a po wysłaniu także redakcja",
+    "public": "Wszyscy, także goście",
+    "members": "Wszyscy zalogowani użytkownicy",
+    "producers": "Producentki i producenci",
+    "writers": "Scenarzystki i scenarzyści",
+    "directors": "Reżyserki i reżyserzy",
+    "roles": "Dostęp zależy od zawodu podanego samodzielnie przez użytkownika w profilu publicznym. Nie weryfikujemy tych informacji.",
+    "queueTitle": "Sprawdź Spotlight",
+    "queueCount": "Nowo przesłane zgłoszenia ({count})"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Aktualności, opowiadania i scenariusze",

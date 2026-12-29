@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Bastam um título provisório e um resumo.",
+    "upload": "Enviar roteiro em PDF",
+    "hint": "Opcional, até 4 MiB. Escolha um trecho ou o roteiro completo em PDF sem senha.",
+    "download": "Baixar roteiro (PDF)",
+    "remove": "Remover PDF",
+    "invalid": "Escolha um PDF válido, sem senha e com até 4 MiB.",
+    "failed": "Não foi possível enviar o PDF. Tente novamente.",
+    "consent": "Confirmo quem pode baixar o PDF. Quem já salvou uma cópia continuará com ela.",
+    "draft": "Rascunho privado · Ainda não enviado",
+    "continue": "Continuar editando o rascunho",
+    "next": "Abra a prévia e envie sua proposta para análise por lá.",
+    "audience": "Quem pode baixar o PDF?",
+    "private": "Só eu e, após o envio, a equipe editorial",
+    "public": "Todos, inclusive visitantes",
+    "members": "Todos os membros conectados",
+    "producers": "Produtoras e produtores",
+    "writers": "Roteiristas",
+    "directors": "Diretoras e diretores",
+    "roles": "O acesso depende da profissão que cada membro informa no perfil público. Não verificamos esses dados.",
+    "queueTitle": "Revisar Spotlight",
+    "queueCount": "Novas propostas ({count})"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Novidades, contos e roteiros",

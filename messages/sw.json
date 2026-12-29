@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Kichwa cha muda na muhtasari mfupi vinatosha.",
+    "upload": "Pakia hati ya filamu kama PDF",
+    "hint": "Si lazima, hadi 4 MiB. Chagua dondoo au hati nzima ya filamu kama PDF isiyo na nenosiri.",
+    "download": "Pakua hati ya filamu (PDF)",
+    "remove": "Ondoa PDF",
+    "invalid": "Chagua faili halali la PDF lisilo na nenosiri lenye ukubwa usiozidi 4 MiB.",
+    "failed": "Imeshindikana kupakia PDF. Tafadhali jaribu tena.",
+    "consent": "Ninathibitisha nani anayeweza kupakua PDF. Nakala zilizohifadhiwa tayari zitabaki kwa waliozipakua.",
+    "draft": "Rasimu ya faragha · Bado haijatumwa",
+    "continue": "Endelea kuhariri rasimu",
+    "next": "Fungua onyesho la kukagua na utume chapisho lako kutoka hapo ili likaguliwe.",
+    "audience": "Nani anaweza kupakua PDF?",
+    "private": "Mimi pekee na, baada ya kuwasilisha, timu ya wahariri pia",
+    "public": "Wote, wakiwemo wageni",
+    "members": "Wanachama wote walioingia katika akaunti zao",
+    "producers": "Watayarishaji wa filamu",
+    "writers": "Waandishi wa hati za filamu",
+    "directors": "Waongozaji wa filamu",
+    "roles": "Ruhusa ya kupakua hutegemea kazi ambayo wanachama wenyewe hutaja kwenye wasifu wao wa umma. Hatuthibitishi taarifa hizo.",
+    "queueTitle": "Kagua Spotlight",
+    "queueCount": "Machapisho mapya yaliyowasilishwa ({count})"
+  },
   "FocusBlog": {
     "heading": "Blogu",
     "description": "Habari, hadithi fupi na hati za filamu",

@@ -32,7 +32,8 @@ export default function AdminAttention({ counts, loading, failed, onSelect }: {
         <span className={fast ? "font-semibold text-text-primary" : "text-sm font-medium text-text-primary"}>{label}</span>
         {!fast && shortcut.detail && <span className="mt-0.5 block text-xs text-text-muted">{t(shortcut.detail)}</span>}
       </span>
-      <strong className={count ? "text-lg text-gold" : "text-sm text-text-muted"}>{loading ? "…" : count == null ? "—" : count.toLocaleString(locale)}</strong>
+      <strong aria-label={shortcut.id === "pendingSpotlight" && count != null ? t("FocusPdf.queueCount", {count}) : undefined}
+        className={count ? "text-lg text-gold" : "text-sm text-text-muted"}>{loading ? "…" : count == null ? "—" : count.toLocaleString(locale)}</strong>
       <ChevronRight className="shrink-0 text-text-muted rtl:rotate-180" aria-hidden size={16} />
     </>;
     return shortcut.href

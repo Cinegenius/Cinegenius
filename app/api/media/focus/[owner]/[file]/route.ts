@@ -32,6 +32,10 @@ export async function GET(request: Request, {params}: Context) {
         resizeCommunityPreview(await asset.read(), size))
       : await asset.read();
     if (request.signal.aborted || (await readableFocusUpload(reference, viewer))?.path !== asset.path) return reject(404);
+    if (asset.mime === "application/pdf") return new Response(new Uint8Array(bytes), {headers:{
+      ...headers, "Content-Type":asset.mime, "Content-Disposition":'attachment; filename="Spotlight.pdf"',
+      "X-Robots-Tag":"noindex, nofollow, noarchive",
+    }});
     if (asset.mime === "video/mp4") return clipResponse(bytes, request.headers.get("range"));
     return new Response(new Uint8Array(bytes), {headers:{ ...headers, "Content-Type":"image/webp" }});
   } catch {

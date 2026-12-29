@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Building2, Check, Plus, Clapperboard, Ellipsis, Film, ImageIcon, Lightbulb, LockKeyhole, Save, ScrollText, UserRound, Users } from "lucide-react";
-import { FOCUS_KINDS, FOCUS_PHASES, type FocusCommand, type FocusEntry, type FocusKind, type FocusSources } from "@/lib/focus";
+import { FOCUS_KINDS, FOCUS_PHASES, FOCUS_SCREENPLAY_AUDIENCES, type FocusCommand, type FocusEntry, type FocusKind, type FocusSources } from "@/lib/focus";
 import { focusContentFits, parseFocusReferences } from "@/lib/focus-references";
 import { parseFocusFacts } from "@/lib/focus-facts";
 import { restoreStory, toggleKind } from "./StoryFields";
@@ -97,7 +97,7 @@ function PrivateDesk({accountId,scope,kind,project,id}:DeskProps) {
         <h1 className={s.display}>{headline.replace(/[.。]$/u,"")}<em>.</em></h1>
       </div>
       {scope==="sources" ? <Link href="/spotlight/meine-beitraege" className={s.link}>{focus("mine")} <ArrowRight size={18}/></Link>
-        : scope==="mine" && <Link href="/spotlight/einreichen" className={s.link}>{focus("submit")} <ArrowRight size={18}/></Link>}
+        : scope==="mine" && data && !("draftTitle" in data) && <Link href="/spotlight/einreichen" className={s.link}>{focus("submit")} <ArrowRight size={18}/></Link>}
     </div>
     {error ? <p role="alert">{ui(error)}{" "}
       {error==="System.m_80b5e901d33c" && <Link href="/profile" className={s.link}>{ui("creators.heroCta")} <ArrowRight size={17}/></Link>}{" "}
@@ -113,7 +113,13 @@ function restore(defaults:Proposal,saved:Record<string,unknown>,sources:FocusSou
   const candidate=mergeFormDraft(proposal(),saved);
   const story=restoreStory(candidate);
   if(!story.kind && candidate.kind) return defaults;
-  const safeMedia=(value:unknown):value is string=>typeof value==="string" && parseFocusUpload(value)?.ownerId===accountId;
+  const ownMedia=(value:unknown,mime:string):value is string=>{
+    const parsed=typeof value==="string" && parseFocusUpload(value);
+    return !!parsed && parsed.ownerId===accountId && parsed.mime===mime;
+  };
+  const safeMedia=(value:unknown):value is string=>ownMedia(value,"image/webp");
+  const screenplay=ownMedia(candidate.screenplay,"application/pdf") ? candidate.screenplay : "";
+  const screenplayAudience=FOCUS_SCREENPLAY_AUDIENCES.find(value=>screenplay && value===candidate.screenplayAudience)??"private";
   if(!FOCUS_PHASES.some(phase=>phase===candidate.phase)) candidate.phase="";
   const image=(safeMedia(candidate.image) || sources.images.includes(candidate.image) || sources.projects.some(p=>p.id===candidate.projectId && p.image===candidate.image)) ? candidate.image : "";
   return {
@@ -121,7 +127,8 @@ function restore(defaults:Proposal,saved:Record<string,unknown>,sources:FocusSou
     sections:Object.fromEntries(FOCUS_KINDS.filter(kind=>kind!=="self" && typeof candidate.sections[kind]==="string")
       .map(kind=>[kind,candidate.sections[kind]?.slice(0,1500)])),
     facts:parseFocusFacts(candidate.facts,true)??[],
-    photos:candidate.photos.filter(safeMedia).slice(0,6),clip:safeMedia(candidate.clip)?candidate.clip:"",
+    photos:candidate.photos.filter(safeMedia).slice(0,6),clip:ownMedia(candidate.clip,"video/mp4")?candidate.clip:"",
+    screenplay,screenplayAudience,
     step:story.kind && candidate.step>1 ? 2 : 1,
   };
 }
@@ -135,6 +142,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
     return {...proposal(),...(start && chooseKind(start)),...(source && fromProject(source,start || "project"))};
   });
   const [rights,setRights]=useState(false);
+  const [pdfRights,setPdfRights]=useState(false);
   const [error,setError]=useState("");
   const [posting,setPosting]=useState(false);
   const [preparing,setPreparing]=useState(false);
@@ -146,24 +154,33 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
   const [removed,setRemoved]=useState<string[]>([]);
   const [cleanupFailed,setCleanupFailed]=useState(false);
   const removing=useRef(new Set<string>());
+  const cleanupSession=useRef<AbortController|null>(null);
+  useEffect(()=>{
+    const session=new AbortController();
+    cleanupSession.current=session;
+    return ()=>session.abort();
+  },[accountId]);
   const content=toContent(row);
+  const consented=rights && (!content.screenplay || pdfRights);
   const disabled=preparing || posting || uploading || !draft.loaded || (removed.length>0 && !cleanupFailed);
   // Only explicit removals of this account's uploads qualify. The server
   // checks every draft and submission again before touching a stored file.
   useEffect(()=>{
-    if(!removed.length || cleanupFailed || !loaded || status==="error" || status==="saving" || uploading || posting) return;
+    const session=cleanupSession.current;
+    for(const url of removing.current) if(!removed.includes(url)) removing.current.delete(url);
+    if(!session || !removed.length || cleanupFailed || !loaded || status==="error" || status==="saving" || uploading || posting) return;
     const pending=removed.filter(url=>!removing.current.has(url));
     if(!pending.length) return;
+    // A flush updates its own status and can re-run this effect before it resolves.
+    for(const url of pending) removing.current.add(url);
     void flush().then(async saved=>{
-      if(!saved) return;
       for(const url of pending) {
-        if(removing.current.has(url)) continue;
-        removing.current.add(url);
+        if(!saved || session.signal.aborted) {removing.current.delete(url);continue;}
         try {
-          if(row.image!==url && row.clip!==url && !row.photos.includes(url)){
+          if(row.image!==url && row.clip!==url && row.screenplay!==url && !row.photos.includes(url)){
             const result=await fetch("/api/upload/focus",{
               method:"DELETE", headers:{"Content-Type":"application/json","X-Focus-Account":accountId},
-              body:JSON.stringify({url}),signal:AbortSignal.timeout(15000),
+              body:JSON.stringify({url}),signal:AbortSignal.any([session.signal,AbortSignal.timeout(15000)]),
             });
             // A 409 means an existing draft or submission still references it.
             if(!result.ok && result.status!==409) throw new Error();
@@ -171,8 +188,9 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
           setRemoved(items=>items.filter(item=>item!==url));
         } catch {
           // Keep the URL only in memory and offer a deliberate retry.
-          setCleanupFailed(true);
-        } finally { removing.current.delete(url); }
+          removing.current.delete(url);
+          if(!session.signal.aborted) setCleanupFailed(true);
+        }
       }
     });
   },[accountId,row,flush,loaded,status,posting,uploading,removed,cleanupFailed]);
@@ -180,11 +198,12 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
     const own=(url:string)=>parseFocusUpload(url)?.ownerId===accountId;
     const deleted=patch.photos ? row.photos.filter(url=>!patch.photos?.includes(url) && own(url)) : [];
     if(patch.clip==="" && own(row.clip)) deleted.push(row.clip);
+    if(patch.screenplay==="" && own(row.screenplay)) deleted.push(row.screenplay);
     if(deleted.length) {
       setRemoved(pending=>[...new Set([...pending,...deleted])]);
       setCleanupFailed(false);
     }
-    setError(""); setRights(false);
+    setError(""); setRights(false); setPdfRights(false);
     setRow(current=>({...current,...patch}));
     if(patch.step) top.current?.focus();
   };
@@ -194,7 +213,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
     if(row.step>1 && !focusContentFits(content)) return setError(sizeKey);
     if(row.step>1 && !validProposal(row)) return setError(invalidKey);
     if(row.step<3) return change({step:row.step+1});
-    if(!rights) return;
+    if(!consented) return;
     lock.current=true;
     setPreparing(true);
     setError("");
@@ -219,7 +238,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
         </button>)}
     </div>
     <form className={row.step===3 ? s.review : s.split} onSubmit={proceed}>
-      <fieldset className={s.fields} disabled={preparing || posting || !draft.loaded}>
+      <fieldset className={s.fields} disabled={preparing || posting || uploading || !draft.loaded}>
         {row.step===1 && <>
           <h2>{t("question")}</h2>
           <p className={s.multiple}>{ui("FocusStory.multiple")}</p>
@@ -235,14 +254,19 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
         {row.step===3 && <>
           <Story content={content} author={sources.author} full/>
           <label className={s.toggle}><input type="checkbox" checked={rights} required onChange={e=>setRights(e.target.checked)}/>{t("rights")}</label>
+          {content.screenplay && <label className={s.toggle}>
+            <input type="checkbox" checked={pdfRights} required onChange={e=>setPdfRights(e.target.checked)}/>
+            <span><strong>{ui("FocusPdf."+(content.screenplayAudience??"private"))}</strong> · {ui("FocusPdf.consent")}</span>
+          </label>}
           <p className={s.note}><LockKeyhole size={15}/> {t("next")}</p>
         </>}
+        {row.step===2 && <p className={s.note}>{ui("FocusPdf.next")}</p>}
         {cleanupFailed && <p role="alert">{ui("AppShots.deleteError")} <button className={s.link} type="button"
           onClick={()=>setCleanupFailed(false)}>{ui("Apps.retry")}</button></p>}
         {error && <p role="alert">{ui(error)}</p>}
         <div className={s.actions+" "+s.bottom}>
-          <button disabled={disabled || !row.kind || (row.step===3 && !rights)} type="submit" className={s.btn}>
-            {row.step===1?ui("FocusInvitation.submit"):row.step===2?ui("Apps.formatting.preview"):ui("ProjectReview.submit")} <ArrowRight size={18}/>
+          <button disabled={disabled || !row.kind || (row.step===3 && !consented)} type="submit" className={s.btn}>
+            {row.step===1?ui("Apps.next"):row.step===2?ui("Apps.formatting.preview"):ui("ProjectReview.submit")} <ArrowRight size={18}/>
           </button>
           {row.step>1 && <button type="button" className={s.link} disabled={uploading} onClick={()=>change({step:row.step-1})}>{ui("Apps.back")}</button>}
           <button type="button" className={s.link} disabled={disabled} onClick={async()=>{

@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Arbeitstitel und Kurzbeschreibung genügen.",
+    "upload": "Drehbuch als PDF hochladen",
+    "hint": "Optional, bis 4 MiB. Wähle eine Leseprobe oder dein ganzes Drehbuch als PDF ohne Passwort.",
+    "download": "Drehbuch herunterladen (PDF)",
+    "remove": "PDF entfernen",
+    "invalid": "Wähle eine gültige PDF ohne Passwort mit höchstens 4 MiB aus.",
+    "failed": "Die PDF konnte nicht hochgeladen werden. Bitte versuche es erneut.",
+    "consent": "Ich bestätige diese Auswahl für den Download. Bereits gespeicherte Kopien bleiben erhalten.",
+    "draft": "Privater Entwurf · Noch nicht eingereicht",
+    "continue": "Entwurf weiterbearbeiten",
+    "next": "Öffne die Vorschau und reiche deinen Beitrag dort zur Prüfung ein.",
+    "audience": "Wer darf die PDF herunterladen?",
+    "private": "Nur ich und nach Einreichung die Redaktion",
+    "public": "Alle, auch Gäste",
+    "members": "Alle angemeldeten Mitglieder",
+    "producers": "Produzentinnen und Produzenten",
+    "writers": "Drehbuchautorinnen und Drehbuchautoren",
+    "directors": "Regisseurinnen und Regisseure",
+    "roles": "Für den Zugang zählt die selbst angegebene Tätigkeit im öffentlichen Profil. Wir überprüfen die Berufsangaben nicht.",
+    "queueTitle": "Spotlight prüfen",
+    "queueCount": "{count} neu eingereicht"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Neuigkeiten, Kurzgeschichten und Drehbücher",

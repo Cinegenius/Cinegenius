@@ -1,7 +1,7 @@
 import { parseFocusFacts, focusCalendarDate } from "./focus-facts";
 import { parseFocusReferences, focusContentFits } from "./focus-references";
 import {
-  FOCUS_KINDS, FOCUS_PAY, FOCUS_PHASES, FOCUS_STATUSES, FOCUS_QUESTIONS, focusPrimary, focusHasProject,
+  FOCUS_SCREENPLAY_AUDIENCES, FOCUS_KINDS, FOCUS_PAY, FOCUS_PHASES, FOCUS_STATUSES, FOCUS_QUESTIONS, focusPrimary, focusHasProject,
   type FocusCommand, type FocusContent, type FocusPublic,
 } from "./focus";
 import { parseFocusUpload } from "./focus-media";
@@ -14,7 +14,7 @@ export const FOCUS_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}
 const PROJECT_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const details = { city:120, country:120, language:120, genre:120, credits:500, purpose:300 };
 const funding = ["goal","raised","purpose","until","paypal","campaign"];
-const fields = new Set(["kind","title","intro","body","image","photos","clip","vimeo","phase","need","pay",
+const fields = new Set(["kind","title","intro","body","image","photos","screenplay","screenplayAudience","clip","vimeo","phase","need","pay",
   ...funding,...Object.keys(details),"year","minutes","references","kinds","answers","needs","facts","sections","application","videoFirst","expertise","availableFor"]);
 const commands = new Set(["accountId","id","revision","status","projectId","content","rights","message","scheduledAt","highlight"]);
 
@@ -143,6 +143,12 @@ export function parseFocusContent(input: unknown): FocusContent | null {
     if (!Array.isArray(input.photos) || input.photos.length>6 || new Set(input.photos).size!==input.photos.length ||
       !input.photos.every(url => typeof url==="string" && parseFocusUpload(url)?.mime==="image/webp")) return null;
     content.photos=input.photos;
+  }
+  if (input.screenplay!==undefined || input.screenplayAudience!==undefined) {
+    if (!kinds.includes("script") || !member(input.screenplayAudience,FOCUS_SCREENPLAY_AUDIENCES) ||
+        typeof input.screenplay!=="string" || parseFocusUpload(input.screenplay)?.mime!=="application/pdf") return null;
+    content.screenplay=input.screenplay;
+    content.screenplayAudience=input.screenplayAudience;
   }
   if (input.clip!==undefined) {
     if (typeof input.clip!=="string" || parseFocusUpload(input.clip)?.mime!=="video/mp4") return null;

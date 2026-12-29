@@ -9,7 +9,10 @@ export type FocusKind = typeof FOCUS_KINDS[number];
 export type FocusStatus = typeof FOCUS_STATUSES[number];
 export type FocusPhase = typeof FOCUS_PHASES[number];
 export type FocusPay = typeof FOCUS_PAY[number];
+export const FOCUS_SCREENPLAY_AUDIENCES = ["private","public","members","producers","writers","directors"] as const;
+export type FocusScreenplayAudience = typeof FOCUS_SCREENPLAY_AUDIENCES[number];
 export type FocusContent = {
+  screenplay?: string; screenplayAudience?: FocusScreenplayAudience;
   kind: FocusKind; title: string; intro: string; body: string;
   photos?: string[]; clip?: string; image?: string; vimeo?: string; phase?: FocusPhase; need?: string; pay?: FocusPay;
   goal?: number; raised?: number; purpose?: string; campaign?: string; paypal?: string; until?: string;

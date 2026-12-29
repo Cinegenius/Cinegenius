@@ -1,3 +1,4 @@
+import { validFocusPdf } from "@/lib/focus-pdf";
 import { getCurrentUser } from "@/lib/auth";
 import { GenieError, readBoundedBytes, readRequestBody } from "@/lib/bounded-request";
 import { PORTFOLIO_VIDEO_MAX_SIDE } from "@/lib/company-video";
@@ -33,6 +34,14 @@ export async function POST(request: Request) {
     const form = await new Response(body, {headers:{"Content-Type":type}}).formData().catch(() => null);
     const file = form?.get("file");
     if (!form || [...form.keys()].length !== 1 || !(file instanceof File) || !file.size) return reject(400);
+    if (file.type === "application/pdf" || /\.pdf$/i.test(file.name)) {
+      if (file.size > MAX_UPLOAD_BYTES) return reject(413);
+      if (!/\.pdf$/i.test(file.name) || !["", "application/pdf", "application/octet-stream"].includes(file.type)) return reject(415);
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (!await validFocusPdf(bytes)) return reject(415);
+      const url = await storeFocusUpload(owner, bytes, "application/pdf");
+      return Response.json({url}, {headers});
+    }
     if (file.type === "video/mp4") {
       if (file.size > SHOT_VIDEO_MAX_BYTES) return reject(413);
       let bytes: Uint8Array;

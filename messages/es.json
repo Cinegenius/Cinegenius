@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Basta con un título provisional y un resumen.",
+    "upload": "Subir guion en PDF",
+    "hint": "Opcional, hasta 4 MiB. Elige un fragmento o el guion completo en un PDF sin contraseña.",
+    "download": "Descargar guion (PDF)",
+    "remove": "Quitar PDF",
+    "invalid": "Elige un PDF válido, sin contraseña y de hasta 4 MiB.",
+    "failed": "No se pudo subir el PDF. Inténtalo de nuevo.",
+    "consent": "Confirmo quién puede descargar el PDF. Quienes ya hayan guardado una copia la conservarán.",
+    "draft": "Borrador privado · Aún sin enviar",
+    "continue": "Seguir editando el borrador",
+    "next": "Abre la vista previa y desde allí envía tu propuesta a revisión.",
+    "audience": "¿Quién puede descargar el PDF?",
+    "private": "Solo yo y, tras el envío, el equipo editorial",
+    "public": "Todo el mundo, incluidos los visitantes",
+    "members": "Todos los miembros con sesión iniciada",
+    "producers": "Productoras y productores",
+    "writers": "Guionistas",
+    "directors": "Directoras y directores",
+    "roles": "El acceso depende de la profesión que cada persona indica en su perfil público. No verificamos estos datos.",
+    "queueTitle": "Revisar Spotlight",
+    "queueCount": "Propuestas nuevas ({count})"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Novedades, relatos cortos y guiones",

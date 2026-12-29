@@ -92,6 +92,13 @@
 .desk .workspace {grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,3vw,44px)}
 .desk .draft {border-block:1px solid var(--line);padding:18px 0;margin-bottom:24px}
 .desk .draft h3 {margin-top:6px}
+.desk .draft>div {min-width:0;overflow-wrap:anywhere}
+.desk .draft strong {color:var(--ink)}
+.desk .draft .note {margin-top:6px}
+.desk .screenplay {border-inline-start:2px solid var(--lime);padding-inline-start:14px;margin-block:16px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.desk .screenplay .link {justify-content:flex-start}
+.desk .screenplay .link svg {flex:none}
+.desk .screenplay .note {margin:6px 0 0}
 .desk .filter {gap:10px;margin-bottom:15px}
 .desk .filter label {flex:1 1 145px;position:relative;min-width:0}
 .desk .filter label svg {position:absolute;top:14px;inset-inline-start:12px;color:var(--soft)}

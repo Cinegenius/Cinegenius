@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Stačí pracovní název a krátký popis.",
+    "upload": "Nahrát scénář ve formátu PDF",
+    "hint": "Volitelné, do 4 MiB. Vyber ukázku nebo celý scénář jako PDF bez hesla.",
+    "download": "Stáhnout scénář (PDF)",
+    "remove": "Odebrat PDF",
+    "invalid": "Vyber platný soubor PDF bez hesla o velikosti nejvýše 4 MiB.",
+    "failed": "Soubor PDF se nepodařilo nahrát. Zkus to znovu.",
+    "consent": "Potvrzuji, kdo může PDF stáhnout. Už uložené kopie zůstanou zachovány.",
+    "draft": "Soukromý koncept · Zatím neodesláno",
+    "continue": "Pokračovat v úpravách konceptu",
+    "next": "Otevři náhled a odešli z něj svůj příspěvek ke kontrole.",
+    "audience": "Kdo může stáhnout PDF?",
+    "private": "Jen já a po odeslání také redakce",
+    "public": "Všichni včetně hostů",
+    "members": "Všichni přihlášení členové",
+    "producers": "Producentky a producenti",
+    "writers": "Scenáristky a scenáristé",
+    "directors": "Režisérky a režiséři",
+    "roles": "Přístup se řídí povoláním, které členové sami uvedou ve veřejném profilu. Tyto údaje neověřujeme.",
+    "queueTitle": "Zkontrolovat Spotlight",
+    "queueCount": "Nově odesláno {count}"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Novinky, povídky a scénáře",

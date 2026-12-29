@@ -1,4 +1,27 @@
 {
+  "FocusPdf": {
+    "pitch": "Un titre provisoire et un résumé suffisent.",
+    "upload": "Importer le scénario en PDF",
+    "hint": "Facultatif, jusqu’à 4 MiB. Choisis un extrait ou ton scénario complet au format PDF sans mot de passe.",
+    "download": "Télécharger le scénario (PDF)",
+    "remove": "Retirer le PDF",
+    "invalid": "Choisis un PDF valide sans mot de passe de 4 MiB maximum.",
+    "failed": "L’importation du PDF a échoué. Réessaie.",
+    "consent": "Je confirme qui peut télécharger le PDF. Les copies déjà enregistrées restent accessibles à leurs détenteurs.",
+    "draft": "Brouillon privé · Pas encore envoyé",
+    "continue": "Reprendre le brouillon",
+    "next": "Ouvre l’aperçu pour envoyer ta proposition à la rédaction.",
+    "audience": "Qui peut télécharger le PDF ?",
+    "private": "Moi uniquement, puis aussi la rédaction après l’envoi",
+    "public": "Tout le monde, y compris les visiteurs",
+    "members": "Tous les membres connectés",
+    "producers": "Productrices et producteurs",
+    "writers": "Scénaristes",
+    "directors": "Réalisatrices et réalisateurs",
+    "roles": "L’accès dépend du métier que chaque membre indique sur son profil public. Nous ne vérifions pas ces informations.",
+    "queueTitle": "Examiner Spotlight",
+    "queueCount": "Nouvelles propositions ({count})"
+  },
   "FocusBlog": {
     "heading": "Blog",
     "description": "Actualités, nouvelles et scénarios",

@@ -180,7 +180,12 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
 .lightbox::backdrop {background:#000d}
 .lightbox .icon {margin-inline-start:auto}
 .lightbox img {width:auto;max-width:100%;height:auto;max-height:78dvh;object-fit:contain}
-.upload {padding-block:16px;display:grid;gap:10px}
+.upload {padding-block:16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.upload>.file,.follow>.action {justify-self:start}
+.upload .file,.upload .action,.follow>.action {overflow-wrap:anywhere}
+.upload svg,.follow>.action svg {flex:none}
+.audience {display:grid;gap:7px;min-width:0;font-size:14px;font-weight:600}
+.audience select {min-width:0}
 .upload legend {font-size:15px;font-weight:650}
 .file {padding:10px 14px;overflow:hidden;border:1px solid var(--color-border);color:var(--color-gold)}
 .file input[type=file] {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
