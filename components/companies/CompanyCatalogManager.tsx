@@ -1,4 +1,6 @@
 'use client';
+import CompanyServiceImport from './CompanyServiceImport';
+import {isServiceCsv} from '@/lib/company-service-import';
 import CompanyCatalogEditor from './CompanyCatalogEditor';
 import CompanyCatalogPhotos from './CompanyCatalogPhotos';
 import MediaImage from '@/components/MediaImage';
@@ -34,6 +36,9 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
  const t=useTranslations('CompanyCatalog'),ui=useTranslations(),taxonomy=useTranslations('MarketplaceCatalog');
  const [data,setData]=useState<CatalogEquipment[]>([]),[summary,setSummary]=useState<Summary|null>(null),[count,setCount]=useState(0),[q,setQ]=useState(''),[status,setStatus]=useState(''),[page,setPage]=useState(0),[refresh,setRefresh]=useState(0),[loadedKey,setLoadedKey]=useState('');
  const [editing,setEditing]=useState<CatalogEquipment|null>(null),[importOpen,setImportOpen]=useState(false);
+ const [serviceFile,setServiceFile]=useState<{text:string;name:string;generation:number}>();
+ const servicePanel=useRef<HTMLDivElement>(null);
+ useEffect(()=>{if(serviceFile)servicePanel.current?.scrollIntoView({block:'start'});},[serviceFile]);
  const [addingPhotos,setAddingPhotos]=useState(false);
  const [defaultMode,setDefaultMode]=useState('rent'),[defaultCurrency,setDefaultCurrency]=useState('EUR');
  const defaults={mode:defaultMode,currency:defaultCurrency};
@@ -81,6 +86,13 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
     if(!current())return;
     try{text=decodeCatalogFile(new Uint8Array(bytes));}
     catch{setCsvError(t('csvFileHelp'));return;}
+    if(isServiceCsv(text)){
+     setServiceFile({text,name:file.name,generation});
+     if(fileInput.current)fileInput.current.value='';
+     setImportOpen(false);
+     return;
+    }
+    setServiceFile(undefined);
     setFilename(file.name);setOriginalCsv(text);
    }
    setCsv(text);
@@ -156,6 +168,9 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
    setEditing(null);setRefresh(n=>n+1);setNotice(t('saved'));
    if(showMapInvite&&!csv&&summary?.total===0)window.requestAnimationFrame(()=>saved.current?.scrollIntoView({block:'center'}));
   }} onClose={()=>setEditing(null)}/>}
+  {canEdit&&<div ref={servicePanel} className="scroll-mt-24">
+   <CompanyServiceImport key={serviceFile?.generation??0} account={account} companyId={companyId} initial={serviceFile}/>
+  </div>}
   {canEdit&&<details data-ph-no-capture data-sentry-mask className="min-w-0 rounded-xl border border-border bg-bg-secondary p-4" open={importOpen} onToggle={e=>setImportOpen(e.currentTarget.open)}>
    <summary className="min-h-11 cursor-pointer font-semibold">{t('importTitle')}</summary>
    <div className="space-y-4 pt-3"><p className="max-w-3xl text-sm leading-6 text-text-secondary">{t('importHelp')}</p>

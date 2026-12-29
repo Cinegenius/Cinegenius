@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "CSV からサービスをインポート",
+    "help": "最大 {limit} 件。案件単価または定額料金を project_price に、通貨を currency に入力します。個別見積もりの場合は料金を空欄にしてください。",
+    "review": "プレビューをご確認ください。公開すると会社プロフィールのサービス欄に表示されます。",
+    "duplicate": "すでに取り込んだ管理番号があります。会社のサービスをご確認ください。上書きはされていません。",
+    "saved": "会社プロフィールに保存済み · {count}",
+    "animation_production": "アニメーション制作",
+    "creative_development": "クリエイティブ開発",
+    "collaborations": "共同制作",
+    "post_production": "ポストプロダクション",
+    "custom": "その他のサービス"
+  },
   "FocusPdf": {
     "pitch": "仮タイトルと短い概要だけで十分です。",
     "upload": "脚本をPDFでアップロード",

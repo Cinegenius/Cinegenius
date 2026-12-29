@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Import services from CSV",
+    "help": "Up to {limit} services. Enter the project or flat fee in project_price and the currency in currency. Leave the price blank for a quote on request.",
+    "review": "Check the preview. Publishing lists these services under Services on your company profile.",
+    "duplicate": "A reference has already been imported. Check your company’s services. Nothing was overwritten.",
+    "saved": "Saved to company profile · {count}",
+    "animation_production": "Animation Production",
+    "creative_development": "Creative Development",
+    "collaborations": "Collaborations",
+    "post_production": "Post-Production",
+    "custom": "Other services"
+  },
   "FocusPdf": {
     "pitch": "A working title and a short summary are enough.",
     "upload": "Upload screenplay as PDF",

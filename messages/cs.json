@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Importovat služby ze souboru CSV",
+    "help": "Nejvýše {limit} služeb. Do project_price zadejte cenu za projekt nebo paušál a do currency měnu. Pro cenu na vyžádání nechte cenu prázdnou.",
+    "review": "Zkontrolujte náhled. Po zveřejnění se služby zobrazí na profilu firmy.",
+    "duplicate": "Některá reference již byla importována. Zkontrolujte služby firmy. Nic nebylo přepsáno.",
+    "saved": "Uloženo na profilu firmy · {count}",
+    "animation_production": "Produkce animace",
+    "creative_development": "Kreativní vývoj",
+    "collaborations": "Spolupráce",
+    "post_production": "Postprodukce",
+    "custom": "Další služby"
+  },
   "FocusPdf": {
     "pitch": "Stačí pracovní název a krátký popis.",
     "upload": "Nahrát scénář ve formátu PDF",

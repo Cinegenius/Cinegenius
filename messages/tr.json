@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "CSV dosyasından hizmet aktar",
+    "help": "En fazla {limit} hizmet. Proje ücretini veya sabit ücreti project_price, para birimini currency alanına girin. Talep üzerine fiyat vermek için ücreti boş bırakın.",
+    "review": "Önizlemeyi kontrol edin. Yayınlanan hizmetler şirket profilinde görünür.",
+    "duplicate": "Bir referans daha önce aktarılmış. Şirket hizmetlerini kontrol edin. Hiçbir kaydın üzerine yazılmadı.",
+    "saved": "Şirket profiline kaydedildi · {count}",
+    "animation_production": "Animasyon prodüksiyonu",
+    "creative_development": "Yaratıcı geliştirme",
+    "collaborations": "İş birlikleri",
+    "post_production": "Post prodüksiyon",
+    "custom": "Diğer hizmetler"
+  },
   "FocusPdf": {
     "pitch": "Geçici bir başlık ve kısa bir özet yeterli.",
     "upload": "Senaryoyu PDF olarak yükle",

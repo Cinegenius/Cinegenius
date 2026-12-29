@@ -1,6 +1,8 @@
 "use client";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { useAuth } from "@clerk/nextjs";
+import CompanyServiceImport from "@/components/companies/CompanyServiceImport";
+import ServicePrice from "@/components/companies/ServicePrice";
 import CompanyCatalogManager from "@/components/companies/CompanyCatalogManager";
 import CompanyWebsiteConnection from "@/components/companies/CompanyWebsiteConnection";
 import CompanyLogo from "@/components/CompanyLogo";
@@ -25,7 +27,7 @@ import {
 } from "lucide-react";
 import {
   EQUIPMENT_CATEGORIES, EQUIPMENT_CATEGORY_BY_ID,
-  CONDITION_LABELS, CONDITION_COLORS, SERVICE_TYPES, SERVICE_TYPE_BY_ID,
+  CONDITION_LABELS, CONDITION_COLORS, SERVICE_TYPES, companyServiceLabel,
 } from "@/lib/equipment-categories";
 import { CompanyMemberInvitations } from "@/components/CompanyMemberInvitations";
 import { canCompanyRoleManageTarget, normalizeCompanyPublicTitles, COMPANY_PUBLIC_TITLE_SUGGESTIONS } from "@/lib/company-roles";
@@ -177,7 +179,7 @@ export default function DashboardClient({ accountId, company, permissionRole, co
           {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany}
             showMapInvite={!readLocationSettings(company.location_settings).primary.mapVisible} />}
           {tab === "overview"  && <OverviewTab company={company} setTab={setTab} canDelete={isOwner} canEdit={canEditCompany} />}
-          {tab === "services"  && <ServicesTab companyId={company.id} canEdit={canEditCompany} />}
+          {tab === "services"  && <ServicesTab key={company.id} companyId={company.id} canEdit={canEditCompany} />}
           {tab === "team"      && <TeamTab companyId={company.id} permissionRole={permissionRole} canManageTeam={canManageTeam} />}
         </div>
       </div>
@@ -357,6 +359,7 @@ const BLANK_SERVICE = { type: "equipment_rental", title: "", description: "", us
 function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boolean }) {
   const uiText = useTranslations();
 
+  const {userId}=useAuth();
   const [items, setItems] = useState<ServiceItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<"list" | "form">("list");
@@ -434,7 +437,7 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
         <FormField label={uiText("projects.colType")}>
           <select value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
             className="w-full bg-bg-secondary border border-border rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-gold transition-colors">
-            {SERVICE_TYPES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}
+            {SERVICE_TYPES.map(t => <option key={t.id} value={t.id}>{companyServiceLabel(t.id,uiText)}</option>)}
           </select>
         </FormField>
 
@@ -514,6 +517,7 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
           className="flex items-center gap-2 px-4 py-2 bg-gold text-bg-primary rounded-xl text-sm font-semibold hover:bg-gold-light transition-colors">{uiText.rich("Ui.text_3eba69d280403f", { part1: () => (<Plus size={14} />) })}</button>}
       </div>
 
+      {canEdit && userId && <CompanyServiceImport key={userId} companyId={companyId} account={userId} onSaved={load}/>}
       {loading ? (
         <div className="flex justify-center py-12"><Loader2 size={20} className="animate-spin text-gold" /></div>
       ) : items.length === 0 ? (
@@ -527,14 +531,14 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
       ) : (
         <div className="space-y-3">
           {items.map(item => (
-            <div key={item.id} className="flex items-start gap-4 p-4 bg-bg-secondary border border-border rounded-xl group">
+            <div key={item.id} className="flex flex-wrap items-start gap-4 p-4 bg-bg-secondary border border-border rounded-xl group [overflow-wrap:anywhere]">
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex flex-wrap items-center gap-2 mb-1 [overflow-wrap:anywhere]">
                   <span className="text-[10px] uppercase tracking-wide font-semibold text-text-muted px-2 py-0.5 bg-bg-elevated border border-border rounded-full">
-                    {SERVICE_TYPE_BY_ID[item.type]?.label ?? item.type}
+                    {companyServiceLabel(item.type,uiText)}
                   </span>
                   {!item.price_on_request && item.price_note && (
-                    <span className="text-[10px] text-gold">{item.price_note}</span>
+                    <span className="text-xs text-gold"><ServicePrice note={item.price_note}/></span>
                   )}
                 </div>
                 <p className="text-sm font-semibold text-text-primary">{item.title}</p>
@@ -547,11 +551,11 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
                   </div>
                 )}
               </div>
-              {canEdit && <div className="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button onClick={() => openEdit(item)} className="p-1.5 rounded-lg hover:bg-bg-elevated text-text-muted hover:text-gold transition-colors">
+              {canEdit && <div className="flex items-center gap-1 shrink-0">
+                <button aria-label={uiText("MarketplaceOffer.edit")} onClick={() => openEdit(item)} className="min-h-11 min-w-11 p-1.5 rounded-lg hover:bg-bg-elevated text-text-muted hover:text-gold transition-colors">
                   <Pencil size={13} />
                 </button>
-                <button onClick={() => handleDelete(item.id)} className="p-1.5 rounded-lg hover:bg-crimson/10 text-text-muted hover:text-crimson-light transition-colors">
+                <button aria-label={uiText("CompanyCatalog.remove")} onClick={() => handleDelete(item.id)} className="min-h-11 min-w-11 p-1.5 rounded-lg hover:bg-crimson/10 text-text-muted hover:text-crimson-light transition-colors">
                   <Trash2 size={13} />
                 </button>
               </div>}

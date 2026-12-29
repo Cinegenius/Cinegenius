@@ -35,6 +35,9 @@ export const CONDITION_COLORS: Record<string, string> = {
 };
 
 export const SERVICE_TYPES = [
+  { id: "animation_production", label: "Animation Production" },
+  { id: "creative_development", label: "Creative Development" },
+  { id: "collaborations", label: "Collaborations" },
   { id: "full_production",    label: "Full Production" },
   { id: "service_production", label: "Service Production" },
   { id: "equipment_rental",   label: "Equipment Rental" },
@@ -52,3 +55,9 @@ export const SERVICE_TYPES = [
 export const SERVICE_TYPE_BY_ID = Object.fromEntries(
   SERVICE_TYPES.map((s) => [s.id, s])
 );
+
+export function companyServiceLabel(id: string, t: (key: string) => string) {
+  if (["animation_production","creative_development","collaborations","post_production","custom"].includes(id))
+    return t("ServiceImport." + id);
+  return SERVICE_TYPE_BY_ID[id]?.label ?? id;
+}

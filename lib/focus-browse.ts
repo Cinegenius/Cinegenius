@@ -81,7 +81,9 @@ export function focusTabMatches(item:FocusCard, tab: FocusTab, saved: readonly s
 // Secondary topics are chapters inside the article, not additional directory entries.
 export type FocusSection = "discover" | FocusKind | "saved";
 export function inFocusSection(item:FocusCard, section:FocusSection, saved:readonly string[]) {
-  if(section==="discover") return true;
+  // The curated funding edition belongs only to its primary shelf. Its article
+  // chapters, homepage feature and personal bookmarks remain independent.
+  if(section==="discover") return !item.editorial || item.kind!=="funding";
   if(section==="saved") return saved.includes(item.id);
   if(item.kind!==section) return false;
   return section!=="funding" || focusTabMatches(item,"funding",saved);
@@ -89,7 +91,9 @@ export function inFocusSection(item:FocusCard, section:FocusSection, saved:reado
 export function focusSections(items:FocusCard[]):FocusSection[] {
   const lead=["project","funding","script","self"] as const;
   const order=new Set<FocusKind>([...lead,...FOCUS_KINDS]);
-  return ["discover", ...Array.from(order).filter(key=>items.some(row=>inFocusSection(row,key,[]))), "saved"];
+  const sections:FocusSection[]=Array.from(order).filter(key=>items.some(row=>inFocusSection(row,key,[])));
+  if(!sections.length || items.some(row=>inFocusSection(row,"discover",[]))) sections.unshift("discover");
+  return [...sections,"saved"];
 }
 
 export const focusFacets = ["kind","phase","need","genre","country","city","language","year","minutes"] as const;

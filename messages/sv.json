@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Importera tjänster från CSV",
+    "help": "Högst {limit} tjänster. Ange projektpris eller fast pris i project_price och valuta i currency. Lämna priset tomt för offert på begäran.",
+    "review": "Granska förhandsvisningen. Efter publicering visas tjänsterna i företagsprofilen.",
+    "duplicate": "En referens har redan importerats. Kontrollera företagets tjänster. Inget har skrivits över.",
+    "saved": "Sparade i företagsprofilen · {count}",
+    "animation_production": "Animationsproduktion",
+    "creative_development": "Kreativ utveckling",
+    "collaborations": "Samarbeten",
+    "post_production": "Efterproduktion",
+    "custom": "Övriga tjänster"
+  },
   "FocusPdf": {
     "pitch": "En arbetstitel och en kort sammanfattning räcker.",
     "upload": "Ladda upp manus som PDF",

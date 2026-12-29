@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "CSV에서 서비스 가져오기",
+    "help": "최대 {limit}개까지 가능합니다. 프로젝트 요금 또는 정액 요금은 project_price에, 통화는 currency에 입력하세요. 견적 문의를 받으려면 가격을 비워 두세요.",
+    "review": "미리보기를 확인하세요. 게시하면 회사 프로필의 서비스에 표시됩니다.",
+    "duplicate": "이미 가져온 참조 번호가 있습니다. 회사 서비스를 확인하세요. 기존 정보는 변경되지 않았습니다.",
+    "saved": "회사 프로필에 저장됨 · {count}",
+    "animation_production": "애니메이션 제작",
+    "creative_development": "크리에이티브 개발",
+    "collaborations": "협업",
+    "post_production": "후반 작업",
+    "custom": "기타 서비스"
+  },
   "FocusPdf": {
     "pitch": "가제와 짧은 요약만 있으면 됩니다.",
     "upload": "시나리오를 PDF로 업로드",

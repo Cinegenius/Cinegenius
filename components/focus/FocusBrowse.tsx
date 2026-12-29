@@ -111,7 +111,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const [view,set]=useViewState("focus-sections",initial);
   const {query,expanded,slide}=view;
   const tabs=focusSections(items);
-  const tab=tabs.includes(view.tab)?view.tab:"discover";
+  const tab=tabs.includes(view.tab)?view.tab:tabs[0];
   const label=(key:FocusSection)=>t(key==="discover"?"Focus.discover":key==="saved"?"HomeNews.saved":"Focus.kind."+key);
   const filters=view.filters;
   const section=items.filter(row=>inFocusSection(row,tab,marks.saved));
@@ -176,7 +176,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
     {!results.length && <section className={s.empty} aria-live="polite">
       {items.length||tab!=="discover"?<h2>{t(tab==="saved"&&!section.length?"HomeNews.emptySaved":"Ui.text_6df7e9f71b5f9a")}</h2>:
         <><h2>{t("FocusInvitation.title")}</h2><p>{t("FocusInvitation.intro")}</p></>}
-      {tab!=="discover"&&<button className={s.action} onClick={()=>set(initial)}>{t("Focus.discover")} <ArrowRight size={16}/></button>}
+      {tab!==tabs[0]&&<button className={s.action} onClick={()=>set({...initial,tab:tabs[0]})}>{label(tabs[0])} <ArrowRight size={16}/></button>}
     </section>}
     {!!rows.length && <Tiles items={rows} marks={marks} tab={tab==="funding"?"funding":"discover"} filters={{...filters,kind}}/>}
   </>;

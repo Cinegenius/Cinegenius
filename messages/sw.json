@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Leta huduma kutoka CSV",
+    "help": "Hadi huduma {limit}. Andika bei ya mradi au bei maalumu kwenye project_price na sarafu kwenye currency. Acha bei wazi ikiwa utatoa bei kwa ombi.",
+    "review": "Kagua hakikisho. Ukichapisha, huduma zitaonekana kwenye wasifu wa kampuni.",
+    "duplicate": "Kumbukumbu moja tayari imeingizwa. Kagua huduma za kampuni. Hakuna kilichobadilishwa.",
+    "saved": "Zimehifadhiwa kwenye wasifu wa kampuni · {count}",
+    "animation_production": "Uzalishaji wa uhuishaji",
+    "creative_development": "Uendelezaji wa ubunifu",
+    "collaborations": "Ushirikiano",
+    "post_production": "Uhariri baada ya uzalishaji",
+    "custom": "Huduma nyingine"
+  },
   "FocusPdf": {
     "pitch": "Kichwa cha muda na muhtasari mfupi vinatosha.",
     "upload": "Pakia hati ya filamu kama PDF",

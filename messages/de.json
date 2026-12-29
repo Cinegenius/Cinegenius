@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Dienstleistungen aus CSV importieren",
+    "help": "Bis zu {limit} Leistungen. Trage den Projekt- oder Pauschalpreis in project_price und die Währung in currency ein. Für „Preis auf Anfrage“ lass den Preis leer.",
+    "review": "Prüfe die Vorschau. Mit „Veröffentlichen“ werden die Leistungen im Firmenprofil unter „Leistungen“ sichtbar.",
+    "duplicate": "Diese Referenz wurde bereits importiert. Prüfe die Leistungen im Firmenprofil. Es wurde nichts überschrieben.",
+    "saved": "Im Firmenprofil gespeichert · {count}",
+    "animation_production": "Animationsproduktion",
+    "creative_development": "Kreativentwicklung",
+    "collaborations": "Kooperationen",
+    "post_production": "Postproduktion",
+    "custom": "Sonstige Dienstleistungen"
+  },
   "FocusPdf": {
     "pitch": "Arbeitstitel und Kurzbeschreibung genügen.",
     "upload": "Drehbuch als PDF hochladen",

@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Importar serviços de CSV",
+    "help": "Até {limit} serviços. Informe o preço por projeto ou o valor fixo em project_price e a moeda em currency. Para orçamento sob consulta, deixe o preço em branco.",
+    "review": "Confira a prévia. Ao publicar, os serviços aparecem no perfil da empresa.",
+    "duplicate": "Uma referência já foi importada. Confira os serviços da empresa. Nenhum dado foi substituído.",
+    "saved": "Salvos no perfil da empresa · {count}",
+    "animation_production": "Produção de animação",
+    "creative_development": "Desenvolvimento criativo",
+    "collaborations": "Colaborações",
+    "post_production": "Pós-produção",
+    "custom": "Outros serviços"
+  },
   "FocusPdf": {
     "pitch": "Bastam um título provisório e um resumo.",
     "upload": "Enviar roteiro em PDF",

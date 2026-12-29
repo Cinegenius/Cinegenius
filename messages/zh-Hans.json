@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "从 CSV 导入服务",
+    "help": "最多导入 {limit} 项服务。在 project_price 中填写项目价格或固定费用，在 currency 中填写币种。如需询价，请将价格留空。",
+    "review": "请检查预览。发布后，这些服务将显示在公司主页的服务栏中。",
+    "duplicate": "有编号已导入。请检查公司服务，现有数据未被覆盖。",
+    "saved": "已保存到公司主页 · {count}",
+    "animation_production": "动画制作",
+    "creative_development": "创意开发",
+    "collaborations": "合作项目",
+    "post_production": "后期制作",
+    "custom": "其他服务"
+  },
   "FocusPdf": {
     "pitch": "只需暂定片名和简短介绍。",
     "upload": "上传 PDF 格式的剧本",

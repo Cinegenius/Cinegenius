@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Importer des prestations par CSV",
+    "help": "Jusqu’à {limit} prestations. Indiquez le tarif du projet ou le forfait dans project_price et la devise dans currency. Laissez le prix vide pour un devis sur demande.",
+    "review": "Vérifiez l’aperçu. Après publication, les prestations apparaissent sur la fiche de votre entreprise.",
+    "duplicate": "Une référence a déjà été importée. Vérifiez vos prestations. Aucune donnée n’a été remplacée.",
+    "saved": "Prestations enregistrées sur la fiche · {count}",
+    "animation_production": "Production d’animation",
+    "creative_development": "Développement créatif",
+    "collaborations": "Collaborations",
+    "post_production": "Postproduction",
+    "custom": "Autres prestations"
+  },
   "FocusPdf": {
     "pitch": "Un titre provisoire et un résumé suffisent.",
     "upload": "Importer le scénario en PDF",

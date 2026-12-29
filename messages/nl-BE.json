@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Diensten uit CSV importeren",
+    "help": "Maximaal {limit} diensten. Vul de projectprijs of vaste prijs in bij project_price en de valuta bij currency. Laat de prijs leeg voor een offerte op aanvraag.",
+    "review": "Controleer het voorbeeld. Na publicatie staan de diensten op je bedrijfsprofiel.",
+    "duplicate": "Een referentie is al geïmporteerd. Controleer je diensten. Er is niets overschreven.",
+    "saved": "Opgeslagen in het bedrijfsprofiel · {count}",
+    "animation_production": "Animatieproductie",
+    "creative_development": "Creatieve ontwikkeling",
+    "collaborations": "Samenwerkingen",
+    "post_production": "Postproductie",
+    "custom": "Overige diensten"
+  },
   "FocusPdf": {
     "pitch": "Een werktitel en korte samenvatting volstaan.",
     "upload": "Scenario als pdf uploaden",

@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Szolgáltatások importálása CSV-ből",
+    "help": "Legfeljebb {limit} szolgáltatás. A projektárat vagy az átalánydíjat a project_price, a pénznemet a currency mezőben add meg. Egyedi árajánlathoz hagyd üresen az árat.",
+    "review": "Ellenőrizd az előnézetet. Közzététel után a szolgáltatások megjelennek a cég profilján.",
+    "duplicate": "Egy azonosítót már importáltál. Ellenőrizd a cég szolgáltatásait. Semmit sem írtunk felül.",
+    "saved": "A cégprofilba mentve · {count}",
+    "animation_production": "Animációgyártás",
+    "creative_development": "Kreatív fejlesztés",
+    "collaborations": "Együttműködések",
+    "post_production": "Utómunka",
+    "custom": "Egyéb szolgáltatások"
+  },
   "FocusPdf": {
     "pitch": "Elég egy munkacím és egy rövid összefoglaló.",
     "upload": "Forgatókönyv feltöltése PDF-ként",

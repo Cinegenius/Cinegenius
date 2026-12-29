@@ -11,6 +11,7 @@ import { renderCompanyDescription } from "@/components/companies/CompanyDescript
 import ProfileLocations from "@/components/ProfileLocations";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 
+import ServicePrice from "@/components/companies/ServicePrice";
 import { TranslatedText } from "@/components/ContentTranslation";
 
 import ResponsiblePersonCard from "@/components/ResponsiblePersonCard";
@@ -39,7 +40,7 @@ import { normalizeAnimalCompanyDetails, isAnimalCompany, animalCategoryLabel } f
 import { safetyMedicalCompanyCategoryLabel, safetyMedicalCompanyServiceLabel } from "@/lib/safety-medical-taxonomy";
 import { CATERING_COMPANY_CATEGORY, normalizeCateringCompanyDetails } from "@/lib/catering-taxonomy";
 import {
-  SERVICE_TYPE_BY_ID,
+  companyServiceLabel,
 } from "@/lib/equipment-categories";
 import { COMPANY_PUBLIC_TITLE_SUGGESTIONS, normalizeCompanyPublicTitles } from "@/lib/company-roles";
 import { groupPublicCompanyTeam } from "@/lib/company-team";
@@ -562,13 +563,13 @@ export default function CompanyDetail({
       )}
       <div className={nativeAppearance ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : parts.offers}>
         {services.map((svc) => (
-          <div key={svc.id} className="p-4 bg-bg-secondary border border-border rounded-xl">
-            <div className="flex items-center gap-2 mb-2">
+          <div key={svc.id} className="min-w-0 p-4 bg-bg-secondary border border-border rounded-xl">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-[10px] uppercase tracking-wide font-semibold text-text-muted px-2 py-0.5 bg-bg-elevated border border-border rounded-full">
-                {nativeAppearance ? SERVICE_TYPE_BY_ID[svc.type]?.label ?? svc.type : taxonomyLabel(SERVICE_TYPE_BY_ID[svc.type]?.label ?? svc.type, uiText)}
+                {nativeAppearance ? companyServiceLabel(svc.type,uiText) : taxonomyLabel(companyServiceLabel(svc.type,uiText), uiText)}
               </span>
               {!svc.price_on_request && svc.price_note && (
-                <span className="text-[10px] text-gold"><TranslatedText kind="service" id={svc.id} field="price_note">{svc.price_note}</TranslatedText></span>
+                <span className="text-xs text-gold"><ServicePrice id={svc.id} note={svc.price_note}/></span>
               )}
               {svc.price_on_request && (
                 <span className="text-[10px] text-text-muted">{uiText("AdminReview.fields.price_on_request")}</span>

@@ -1,4 +1,16 @@
 {
+  "ServiceImport": {
+    "title": "Importuj usługi z CSV",
+    "help": "Maksymalnie {limit} usług. Wpisz cenę projektu lub ryczałt w project_price, a walutę w currency. Pozostaw cenę pustą, aby oferować wycenę na zapytanie.",
+    "review": "Sprawdź podgląd. Po publikacji usługi pojawią się w profilu firmy.",
+    "duplicate": "Jeden z identyfikatorów został już zaimportowany. Sprawdź usługi firmy. Niczego nie nadpisano.",
+    "saved": "Zapisano w profilu firmy · {count}",
+    "animation_production": "Produkcja animacji",
+    "creative_development": "Rozwój kreatywny",
+    "collaborations": "Współpraca",
+    "post_production": "Postprodukcja",
+    "custom": "Inne usługi"
+  },
   "FocusPdf": {
     "pitch": "Wystarczą tytuł roboczy i krótki opis.",
     "upload": "Prześlij scenariusz w formacie PDF",
