@@ -1,3 +1,7 @@
+## Spotlight mit Blog, Kurzgeschichten und Drehbüchern · 29. Dezember 2026 · Website
+
+Der Webstand `fa7b6fbd` ergänzt einzeln lesbare Texte und moderierte Antworten in Spotlight. Aufklappbare Kapitel, Leseansicht, Formulare und Redaktion mit Testdaten in Chromium und WebKit ab 320 Pixeln geprüft. Keine native Veröffentlichung oder physische Geräteprüfung. Die Website-Übersicht enthält den Prüfstand.
+
 ## Fresh Frames, Videolinks, Filter und eine Profilgalerie · 29. Dezember 2026 · Website veröffentlicht
 
 Die Website zeigt öffentliche Videos, betitelte Videolinks, passende Auswahlmöglichkeiten und eine einzelne Talentgalerie. Webstände `15358aa3` und `5bbfa3be`. Gemeinsame Webansichten können den Stand übernehmen. Keine neue App-Version oder physische Geräteabnahme. Details im Websitebericht.
