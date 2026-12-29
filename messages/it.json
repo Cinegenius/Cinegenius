@@ -15931,6 +15931,7 @@
     "closureEnabled": "Abilita il completamento dopo i tempi verificati",
     "activeDeletedStatus": "Account e dati personali attivi eliminati.",
     "activeNoticeSent": "Conferma della cancellazione attiva inviata.",
+    "activeNoticeUnavailable": "Non è possibile inviare la conferma dell’eliminazione via e-mail.",
     "activeNoticePending": "Conferma della cancellazione attiva non ancora inviata.",
     "closureWaiting": "La chiusura finale per backup e fornitori è ancora in sospeso.",
     "noActiveData": "Nessun dato attivo dell’account ancora da eliminare. Backup e fornitori vengono verificati separatamente.",

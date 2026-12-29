@@ -15931,6 +15931,7 @@
     "closureEnabled": "Autoriser la clôture après les délais vérifiés",
     "activeDeletedStatus": "Compte et données personnelles actives supprimés.",
     "activeNoticeSent": "Confirmation de la suppression active envoyée.",
+    "activeNoticeUnavailable": "Impossible d’envoyer la confirmation de suppression par e-mail.",
     "activeNoticePending": "Confirmation de la suppression active pas encore envoyée.",
     "closureWaiting": "La clôture finale pour les sauvegardes et les prestataires reste en attente.",
     "noActiveData": "Aucune donnée active du compte restant à supprimer. Les sauvegardes et les prestataires sont vérifiés séparément.",

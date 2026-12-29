@@ -7,7 +7,7 @@ import {ownedSummary,type OwnedCounts,type ErasureState} from '@/lib/account-era
 type Policy={active_cleanup_ready?:boolean;revision:number;enabled:boolean;evidence:string|null;valid_until:string|null;backup_days:number|null;provider_days:number|null;receipt_days:number|null};
 const filters=['all','needs_review','processing','waiting','completed'] as const;
 type Filter=typeof filters[number];
-type Row={id:string;label:string|null;firms:{name:string;others:number;invitations:number;listings:number}[];owned:OwnedCounts|null;state:ErasureState;revision:number;requested_at:string;response_due_at:string;reason:string|null;active_removed_at?:string|null;active_notice_at?:string|null};
+type Row={id:string;label:string|null;firms:{name:string;others:number;invitations:number;listings:number}[];owned:OwnedCounts|null;state:ErasureState;revision:number;requested_at:string;response_due_at:string;reason:string|null;active_removed_at?:string|null;active_notice_at?:string|null;notice_unavailable?:boolean};
 type Inventory={schema:string;table:string;matchingRows:number};
 export default function AccountErasureAdmin(){
  const {userId,sessionId,isLoaded,isSignedIn}=useAuth();
@@ -119,7 +119,9 @@ function AccountErasureAdminContent({userId}:{userId:string|null}){
       {closed?<p>{t('states.completed')}</p>:<>
         {row.active_removed_at&&<ul className="space-y-1">
           <li>✓ {t('activeDeletedStatus')}</li>
-          <li>{row.active_notice_at?'✓':'○'} {t(row.active_notice_at?'activeNoticeSent':'activeNoticePending')}</li>
+          {!row.active_notice_at&&row.notice_unavailable===true
+            ? <li className="text-text-muted">— {t('activeNoticeUnavailable')}</li>
+            : <li>{row.active_notice_at?'✓':'○'} {t(row.active_notice_at?'activeNoticeSent':'activeNoticePending')}</li>}
           <li className="text-text-muted">○ {t('closureWaiting')}</li>
         </ul>}
         <p className="font-medium">{t('deadline',{date:date(row.response_due_at)})}</p>

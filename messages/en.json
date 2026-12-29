@@ -15931,6 +15931,7 @@
     "closureEnabled": "Enable completion after verified periods",
     "activeDeletedStatus": "Account and active personal data deleted.",
     "activeNoticeSent": "Confirmation of active deletion sent.",
+    "activeNoticeUnavailable": "Deletion confirmation cannot be sent by email.",
     "activeNoticePending": "Confirmation of active deletion not yet sent.",
     "closureWaiting": "Final closure for backups and service providers is pending.",
     "noActiveData": "No outstanding active account data found. Backups and service providers are reviewed separately.",

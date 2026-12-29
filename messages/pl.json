@@ -15931,6 +15931,7 @@
     "closureEnabled": "Zezwól na zakończenie po zweryfikowanych okresach",
     "activeDeletedStatus": "Konto i aktywne dane osobowe usunięte.",
     "activeNoticeSent": "Potwierdzenie usunięcia aktywnych danych wysłane.",
+    "activeNoticeUnavailable": "Nie można wysłać potwierdzenia usunięcia e-mailem.",
     "activeNoticePending": "Potwierdzenie usunięcia aktywnych danych jeszcze niewysłane.",
     "closureWaiting": "Ostateczne zamknięcie dotyczące kopii zapasowych i usługodawców pozostaje w toku.",
     "noActiveData": "Nie znaleziono pozostałych aktywnych danych konta. Kopie zapasowe i usługodawcy są sprawdzani osobno.",

@@ -151,13 +151,18 @@ export async function runAccountErasure(id?: string) {
     if(cleaned?.review)return review(cleaned.review);
     if(cleaned?.more){await rpc('continue');return {status:'pending'};}
     if(cleaned?.ready!==true)throw new ErasureError();
-    // Newsletter consent/independent email records are not inferred from an ID.
-    // If the identity was removed elsewhere, route the missing mapping for review.
-    if(claim.identityDeleted&&!claim.identityReady)return review('provider_review');
+    // A signed deletion may arrive before we could save a verified address.
+    // Never infer newsletter ownership from an ID or target a replacement login.
+    const external=claim.identityDeleted&&!claim.identityReady;
+    if(external&&claim.externalDeletedConfirmed!==true)return review('provider_review');
     const clerk=await clerkClient();
     let user;
-    try{user=await clerk.users.getUser(claim.ownerId);}catch(cause){if(!userMissing(cause))throw cause;}
-    if(!user&&!claim.identityReady)return review('provider_review');
+    let missing=false;
+    try{user=await clerk.users.getUser(claim.ownerId);}
+    catch(cause){if(!userMissing(cause))throw cause;missing=true;}
+    if(external&&!missing)return review('provider_review');
+    if(!user&&!missing)throw new ErasureError();
+    if(missing&&!claim.identityReady&&!external)return review('provider_review');
     if(user&&!claim.identityReady) {
       if(user.id!==claim.ownerId)throw new ErasureError();
       const emails=user.emailAddresses.map(value=>value.emailAddress.toLowerCase());
@@ -175,7 +180,7 @@ export async function runAccountErasure(id?: string) {
       try {const removed=await clerk.users.deleteUser(claim.ownerId);if(removed.id!==claim.ownerId)throw new ErasureError();}
       catch(cause){if(!userMissing(cause))throw cause;}
     }
-    const result=await rpc('identity_deleted');
+    const result=await rpc('identity_deleted',external?{externalMissing:true}:{});
     if(result?.review)return review(result.review);
     if(result?.state!=='waiting')throw new ErasureError();
     return {status:'waiting'};

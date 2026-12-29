@@ -15931,6 +15931,7 @@
     "closureEnabled": "Lezárás engedélyezése az ellenőrzött időtartamok után",
     "activeDeletedStatus": "A fiók és az aktív személyes adatok törölve.",
     "activeNoticeSent": "Az aktív adatok törléséről szóló visszaigazolás elküldve.",
+    "activeNoticeUnavailable": "A törlésről nem küldhető visszaigazolás e-mailben.",
     "activeNoticePending": "Az aktív adatok törléséről szóló visszaigazolás még nincs elküldve.",
     "closureWaiting": "A biztonsági mentések és szolgáltatók végleges lezárása még folyamatban van.",
     "noActiveData": "Nem található további törlendő aktív fiókadat. A biztonsági másolatok és a szolgáltatók ellenőrzése külön történik.",

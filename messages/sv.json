@@ -15931,6 +15931,7 @@
     "closureEnabled": "Tillåt slutförande efter verifierade tider",
     "activeDeletedStatus": "Kontot och aktiva personuppgifter har raderats.",
     "activeNoticeSent": "Bekräftelse på aktiv radering har skickats.",
+    "activeNoticeUnavailable": "Det går inte att skicka en bekräftelse på raderingen via e-post.",
     "activeNoticePending": "Bekräftelse på aktiv radering har ännu inte skickats.",
     "closureWaiting": "Slutligt avslut för säkerhetskopior och tjänsteleverantörer återstår.",
     "noActiveData": "Inga kvarvarande aktiva kontouppgifter hittades. Säkerhetskopior och tjänsteleverantörer granskas separat.",

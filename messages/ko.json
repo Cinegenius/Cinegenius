@@ -15931,6 +15931,7 @@
     "closureEnabled": "확인된 기간이 지난 후 완료 허용",
     "activeDeletedStatus": "계정과 활성 개인 데이터가 삭제되었습니다.",
     "activeNoticeSent": "활성 데이터 삭제 확인을 발송했습니다.",
+    "activeNoticeUnavailable": "삭제 확인 이메일을 보낼 수 없습니다.",
     "activeNoticePending": "활성 데이터 삭제 확인이 아직 발송되지 않았습니다.",
     "closureWaiting": "백업 및 서비스 제공업체에 대한 최종 처리가 아직 완료되지 않았습니다.",
     "noActiveData": "삭제할 활성 계정 데이터가 발견되지 않았습니다. 백업과 서비스 제공업체는 별도로 확인합니다.",

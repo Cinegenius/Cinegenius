@@ -15931,6 +15931,7 @@
     "closureEnabled": "Habilitar la finalización tras los plazos verificados",
     "activeDeletedStatus": "Cuenta y datos personales activos eliminados.",
     "activeNoticeSent": "Confirmación de la eliminación activa enviada.",
+    "activeNoticeUnavailable": "No se puede enviar la confirmación de eliminación por correo electrónico.",
     "activeNoticePending": "Confirmación de la eliminación activa aún no enviada.",
     "closureWaiting": "Queda pendiente el cierre final de copias de seguridad y proveedores.",
     "noActiveData": "No se encontraron datos activos de la cuenta pendientes de eliminación. Las copias de seguridad y los proveedores se revisan por separado.",

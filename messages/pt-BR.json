@@ -15931,6 +15931,7 @@
     "closureEnabled": "Habilitar conclusão após verificação dos períodos",
     "activeDeletedStatus": "Conta e dados pessoais ativos excluídos.",
     "activeNoticeSent": "Confirmação da exclusão ativa enviada.",
+    "activeNoticeUnavailable": "Não é possível enviar a confirmação de exclusão por e-mail.",
     "activeNoticePending": "Confirmação da exclusão ativa ainda não enviada.",
     "closureWaiting": "Fechamento final para backups e provedores de serviço está pendente.",
     "noActiveData": "Nenhum dado ativo pendente da conta encontrado. Backups e provedores de serviço são revisados separadamente.",

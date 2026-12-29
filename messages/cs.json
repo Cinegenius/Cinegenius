@@ -15931,6 +15931,7 @@
     "closureEnabled": "Povolit dokončení po ověřených lhůtách",
     "activeDeletedStatus": "Účet a aktivní osobní údaje smazány.",
     "activeNoticeSent": "Potvrzení smazání aktivních údajů odesláno.",
+    "activeNoticeUnavailable": "Potvrzení o smazání nelze odeslat e-mailem.",
     "activeNoticePending": "Potvrzení smazání aktivních údajů ještě nebylo odesláno.",
     "closureWaiting": "Konečné uzavření pro zálohy a poskytovatele služeb čeká na dokončení.",
     "noActiveData": "Nebyly nalezeny žádné zbývající aktivní údaje účtu. Zálohy a poskytovatelé se ověřují zvlášť.",

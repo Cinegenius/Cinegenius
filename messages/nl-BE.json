@@ -15931,6 +15931,7 @@
     "closureEnabled": "Afronding na gecontroleerde termijnen toestaan",
     "activeDeletedStatus": "Account en actieve persoonlijke gegevens verwijderd.",
     "activeNoticeSent": "Bevestiging van de actieve verwijdering verzonden.",
+    "activeNoticeUnavailable": "De verwijdering kan niet per e-mail worden bevestigd.",
     "activeNoticePending": "Bevestiging van de actieve verwijdering nog niet verzonden.",
     "closureWaiting": "De definitieve afhandeling van back-ups en dienstverleners staat nog open.",
     "noActiveData": "Geen resterende actieve accountgegevens gevonden. Back-ups en dienstverleners worden afzonderlijk gecontroleerd.",

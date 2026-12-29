@@ -15924,6 +15924,7 @@
     "closureEnabled": "Washa kukamilika baada ya vipindi kuthibitishwa",
     "activeDeletedStatus": "Akaunti na data binafsi zinazotumika zimefutwa.",
     "activeNoticeSent": "Uthibitisho wa kufutwa kwa sasa umetumwa.",
+    "activeNoticeUnavailable": "Haiwezekani kutuma uthibitisho wa kufutwa kwa akaunti kwa barua pepe.",
     "activeNoticePending": "Uthibitisho wa kufutwa kwa sasa bado haujatumwa.",
     "closureWaiting": "Kufunga kwa mwisho kwa nakala za akiba na watoa huduma kunasubiriwa.",
     "noActiveData": "Hakuna data hai ya akaunti iliyobaki. Nakala za akiba na watoa huduma zinapitiwa tofauti.",

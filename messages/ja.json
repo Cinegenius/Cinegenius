@@ -15931,6 +15931,7 @@
     "closureEnabled": "確認済み期間の経過後に完了を許可",
     "activeDeletedStatus": "アカウントと利用中の個人データを削除しました。",
     "activeNoticeSent": "利用中のデータの削除確認を送信済みです。",
+    "activeNoticeUnavailable": "削除の確認メールを送信できません。",
     "activeNoticePending": "利用中のデータの削除確認はまだ送信されていません。",
     "closureWaiting": "バックアップとサービス提供者に関する最終処理はまだ完了していません。",
     "noActiveData": "未削除の利用中のアカウントデータは見つかりませんでした。バックアップとサービス提供者については別途確認します。",

@@ -15931,6 +15931,7 @@
     "closureEnabled": "Doğrulanmış sürelerden sonra tamamlamayı etkinleştir",
     "activeDeletedStatus": "Hesap ve aktif kişisel veriler silindi.",
     "activeNoticeSent": "Aktif silme onayı gönderildi.",
+    "activeNoticeUnavailable": "Silme onayı e-postayla gönderilemiyor.",
     "activeNoticePending": "Aktif silme onayı henüz gönderilmedi.",
     "closureWaiting": "Yedekler ve hizmet sağlayıcılar için nihai kapanış beklemede.",
     "noActiveData": "Bekleyen aktif hesap verisi bulunamadı. Yedekler ve hizmet sağlayıcılar ayrı incelenir.",

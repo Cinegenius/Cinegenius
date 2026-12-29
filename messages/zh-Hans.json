@@ -15931,6 +15931,7 @@
     "closureEnabled": "允许在核实的期限结束后完成",
     "activeDeletedStatus": "账户及现用个人数据已删除。",
     "activeNoticeSent": "现用数据删除确认已发送。",
+    "activeNoticeUnavailable": "无法通过电子邮件发送删除确认。",
     "activeNoticePending": "现用数据删除确认尚未发送。",
     "closureWaiting": "备份和服务提供商相关的最终处理尚未完成。",
     "noActiveData": "未发现待删除的现用账户数据。备份和服务提供商的数据会另行核查。",

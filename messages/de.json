@@ -15931,6 +15931,7 @@
     "closureEnabled": "Abschluss nach geprüften Fristen freigeben",
     "activeDeletedStatus": "Konto und aktive persönliche Daten gelöscht.",
     "activeNoticeSent": "Bestätigung der aktiven Löschung versendet.",
+    "activeNoticeUnavailable": "Keine Bestätigung per E-Mail möglich.",
     "activeNoticePending": "Bestätigung der aktiven Löschung noch nicht versendet.",
     "closureWaiting": "Endgültiger Abschluss für Sicherungen und Dienstleister ausstehend.",
     "noActiveData": "Keine offenen aktiven Kontodaten gefunden. Die Prüfung von Sicherungen und Dienstleistern erfolgt gesondert.",
