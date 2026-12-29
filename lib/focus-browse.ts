@@ -56,7 +56,7 @@ export function focusCard(entry: FocusPublic, role?: string | ((id:string)=>stri
     funding:!!(focusKinds(entry).includes("funding") || goal || entry.campaign || entry.paypal || entry.purpose)};
 }
 
-// A single shelf on Discover, but every matching tab and filter elsewhere.
+// Legacy search facets can match any topic. Public navigation uses the publication’s primary kind.
 export function focusShelf(kind:FocusKind) {
   if (kind==="self" || kind==="company") return "people";
   if (kind==="film") return "cinema";
@@ -78,11 +78,13 @@ export function focusTabMatches(item:FocusCard, tab: FocusTab, saved: readonly s
   }
 }
 
-// Readers choose a single subject. The author can still combine several.
+// Secondary topics are chapters inside the article, not additional directory entries.
 export type FocusSection = "discover" | FocusKind | "saved";
 export function inFocusSection(item:FocusCard, section:FocusSection, saved:readonly string[]) {
-  if(section==="discover" || section==="saved" || section==="funding") return focusTabMatches(item,section,saved);
-  return focusKinds(item).includes(section) || (section==="film" && focusTabMatches(item,"cinema",saved));
+  if(section==="discover") return true;
+  if(section==="saved") return saved.includes(item.id);
+  if(item.kind!==section) return false;
+  return section!=="funding" || focusTabMatches(item,"funding",saved);
 }
 export function focusSections(items:FocusCard[]):FocusSection[] {
   const lead=["project","funding","script","self"] as const;

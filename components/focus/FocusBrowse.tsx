@@ -28,14 +28,14 @@ function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCar
   const detail=activeKind && kinds.length>1 ? article+"#"+activeKind : article;
   const profile=article+"/profil";
   const ui=useTranslations();
-  const rubrics=kinds.map(kind=>t("kind."+kind));
+  const category=t("kind."+item.kind);
   const roles=focusNeeds(item);
   const selected=roles.find(role=>role.need===filters?.need) ?? roles[0];
   const Heading=hero?"h2":"h3";
   const euros=new Intl.NumberFormat(locale,{style:"currency",currency:"EUR",maximumFractionDigits:0});
   const byline=portrait?focusByline(item.author,item.title,locale):focusByline(item.title,item.author,locale);
   const phase=item.phase && t("phase."+item.phase);
-  const info=[portrait && item.editorial ? undefined : byline,item.city,!portrait && phase && !rubrics.includes(phase) && phase,item.year].filter(Boolean).join(" · ");
+  const info=[portrait && item.editorial ? undefined : byline,item.city,!portrait && phase && phase!==category && phase,item.year].filter(Boolean).join(" · ");
   return <article className={hero?"browse-card "+s.hero:s.card} data-picture={!!picture}>
     <Link prefetch={false} href={portrait?profile:detail}>
       {picture && <div className={s.photo}>
@@ -44,9 +44,9 @@ function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCar
         {item.editorial && <span className={s.photoLabel}>{t("kind.self")} · <bdi>{item.author}</bdi></span>}
       </div>}
       <div className={s.caption}>
-        <span className={s.kicker} title={rubrics.join(" · ")}>
+        <span className={s.kicker}>
           {item.available && <Play size={14} aria-hidden/>}
-          <span>{project?t("seekingFunding"):activeKind?t("kind."+activeKind):rubrics.slice(0,2).join(" · ")}{!project && !activeKind && rubrics.length>2 && <> <bdi dir="ltr">+{rubrics.length-2}</bdi></>}</span>
+          <span>{project?t("seekingFunding"):category}</span>
         </span>
         <Heading dir="auto">{portrait?item.author:item.title}<ArrowUpRight size={19} aria-hidden/></Heading>
         {info && <p className={s.muted}>{info}</p>}

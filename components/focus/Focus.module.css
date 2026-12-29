@@ -19,7 +19,8 @@
 .toolbar {justify-content:space-between;gap:4px 20px;margin-bottom:20px;padding-block:4px;background:transparent;border-block-end:1px solid var(--color-border)}
 .tabs {gap:clamp(12px,1.6vw,28px);max-width:100%;overflow-x:auto;scrollbar-width:thin}
 .tabs button {flex-shrink:0;position:relative;border-block-end:3px solid transparent;padding-block:10px;color:var(--color-text-secondary)}
-.tabs button:hover,.tabs button[aria-pressed=true] {color:var(--color-gold);border-color:currentColor}
+.tabs button:hover {color:var(--color-gold)}
+.tabs button[aria-pressed=true] {color:var(--color-gold);border-color:currentColor}
 .tabs button:focus-visible {outline-offset:-3px}
 .search {flex:1 1 240px;min-width:0;max-width:370px;gap:14px}
 .search label {min-width:0;flex:1;background:var(--color-bg-secondary);border:1px solid var(--color-border);padding-inline:12px;gap:8px}
