@@ -1,3 +1,11 @@
+## Spotlight-Drehbücher, Profilvideos, Fresh Frames und MAP. · 29. Dezember 2026 · Website veröffentlicht
+
+Unter [Spotlight einreichen](/spotlight/einreichen?kind=script) lässt sich ein Auszug oder ein ganzes Drehbuch als PDF bis 4 MiB ergänzen. Die Freigabe startet privat. Weitere Möglichkeiten sind öffentlich, angemeldet oder nach Produktions-, Drehbuch- und Regieberufen im öffentlichen Profil. Die Berufsangaben sind Selbstauskünfte. Die Redaktion sieht eingereichte Fassungen. Private Entwürfe erscheinen nicht in der Prüfung. Bereits heruntergeladene Kopien können beim Ändern einer Freigabe erhalten bleiben.
+
+Das Webportfolio zeigt einen Hauptfilm, weitere Titel und verfügbare öffentliche Vimeo-Vorschauen. Auf [Fresh Frames](/photo) erscheinen bis zu vier Videos pro Reihe auf breiten Bildschirmen. Die Startseitenkarte heißt in allen 24 Sprachen „MAP.“.
+
+Webstand `f3ee4a54` über `dpl_9K7mPeGjZxinbtr5R6f54JnXuGGz`. Beide Bauten, 674 Fachtests mit zwei aktualisierten Admin-Testfällen, 22 Designprüfungen und 24 Sprachkataloge bestanden. Ein lokaler Bau wurde wegen Speicherdruck wiederholt. Die PDF-Berechtigungen, Löschschutz und Wiederherstellungsvorgaben wurden geprüft. Beide .co-Einstiege, 50 Rasterprüfungen mit realem Inhalt und lokal variierten Anzahlen, vier Karten- und vier Profilansichten geprüft. Ein erster Profiltest erfasste zwei Elemente während des Seitenaufbaus. Nach der Initialisierung gab es je eine Galerie. Dateischreiben mit Testdaten, öffentliche Abläufe als Gast bis zum Öffnen des Players. Keine externe Wiedergabe, physische Geräteprüfung oder native Veröffentlichung. Der bekannte Hinweis zu den Empfehlungen beim Erstellen der Website und zwei bestehende statische Befunde im Firmenprofil bleiben dokumentiert.
+
 ## Spotlight mit Blog, Kurzgeschichten und Drehbüchern · 29. Dezember 2026 · Website
 
 Der Webstand `fa7b6fbd` ergänzt einzeln lesbare Texte und moderierte Antworten in Spotlight. Aufklappbare Kapitel, Leseansicht, Formulare und Redaktion mit Testdaten in Chromium und WebKit ab 320 Pixeln geprüft. Keine native Veröffentlichung oder physische Geräteprüfung. Die Website-Übersicht enthält den Prüfstand.
