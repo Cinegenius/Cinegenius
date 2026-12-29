@@ -34,6 +34,9 @@ function visibleBounds(map: Leaflet.Map): MapBounds {
   };
 }
 
+// Use the same worldwide framing on a fresh visit and on reset.
+const homeFit: Leaflet.FitBoundsOptions = { padding: [24, 44], maxZoom: 13, animate: false };
+
 function constrainWorld(map: Leaflet.Map) {
   let limit = 180;
   const update = () => {
@@ -231,7 +234,9 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
         const L = leaflet.default;
         if (cancelled || !containerRef.current) return;
         const animate = !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-        instance = L.map(containerRef.current, { center: [51, 10], zoom: 6, minZoom: presentation === "home" ? 0 : 2, maxZoom: 19, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
+        instance = L.map(containerRef.current, { center: presentation === "home" ? [0, 0] : [51, 10],
+          zoom: presentation === "home" ? 0 : 6, minZoom: presentation === "home" ? 0 : 2,
+          zoomSnap: presentation === "home" ? 0.1 : 1, maxZoom: 19, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
           // Native Smart's observer owns resize while its mounted map is hidden.
           // Leaflet's independent window handler would otherwise measure 0px.
           trackResize: !managesViewport });
@@ -402,14 +407,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
       void import("leaflet").then(({ default: L }) => {
         if (mapRef.current === map && !userLocation && viewportReady(viewportActivity.current, containerRef.current)) {
           fittedMap.current = map; pendingResetFit.current = false;
-          // The inline web overview opens on Europe when it has public points
-          // there. The reset control always fits *all* approved points worldwide.
-          if (presentation === "home" && onHomePoint && coords.some(([lat, lng]) =>
-            lat >= 44 && lat <= 56 && lng >= -5 && lng <= 22)) {
-            map.setView([50, 9], map.getSize().x >= 760 ? 5 : 4, { animate: false });
-          } else {
-            map.fitBounds(L.latLngBounds(coords), { padding: [48, 48], maxZoom: 13, animate: false });
-          }
+          map.fitBounds(L.latLngBounds(coords), presentation === "home" ? homeFit : { padding: [48, 48], maxZoom: 13, animate: false });
           setMoved(false);
         }
       });
@@ -436,7 +434,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
       <div ref={containerRef} className="h-full w-full" />
       {presentation === "home" && onHomePoint && map && hasMapPoints && <button type="button" className={styles.resetHome} aria-label={t("resetArea")} onClick={() => {
         onHomePoint(null);
-        map.fitBounds(locations.filter(hasCoordinates).map(location => [location.lat, location.lng] as [number, number]), { padding: [48, 48], maxZoom: 13, animate: false });
+        map.fitBounds(locations.filter(hasCoordinates).map(location => [location.lat, location.lng] as [number, number]), homeFit);
       }}><RotateCcw size={17} aria-hidden="true" /></button>}
       {presentation !== "home" && <div className="location-map-count pointer-events-none absolute left-3 top-3 z-[500] text-xs font-medium">
         <BrowseResultCount count={countPending || (!basemapReady && !failed) ? null : visibleCount ?? locations.length}

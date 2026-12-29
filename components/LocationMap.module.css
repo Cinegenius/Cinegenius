@@ -92,3 +92,7 @@
 /* A compact 32px face inside each unchanged 44px touch target. */
 :global(html:not([data-cg-native-community-appearance="app"],[data-cg-native-work-team-container="v1"],[data-cg-native-work-browser-container="v1"])) .surface :global(.leaflet-control-zoom.leaflet-bar a)::before,
 .resetHome::before { content:""; position:absolute; inset:6px; z-index:-1; pointer-events:none; border:1px solid #ffffff30; border-radius:2px; background:#111412f5; }
+
+@media (max-width: 850px) {
+  .resetHome { top: 8px; right: 144px; }
+}
