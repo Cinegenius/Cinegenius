@@ -181,7 +181,7 @@ export default async function SpotlightArticle({params}:Props) {
         <ContextBackLink href="/spotlight" className={s.action}><ArrowLeft size={18} aria-hidden/>{t("Focus.title")}</ContextBackLink>
         <FocusActions id={item.id} title={title}/>
       </div>
-      <div className={s.article} data-wide={hasCover || (!tabbed && columns)}>
+      <div className={s.article}>
         <div className={s.feature} data-cover={hasCover} data-portrait={portrait}>
           <div className={s.heading}>
             <div className={s.identity}>
@@ -230,7 +230,7 @@ export default async function SpotlightArticle({params}:Props) {
               ? <details className={s.chapter}><summary><h2>{t("FocusFacts.more")}</h2></summary><StoryFacts facts={item.facts}/></details>
               : <StoryFacts facts={item.facts}/>}
           </div>}
-          {columns ? <aside>{details}</aside> : details}
+          {tabbed ? <div className={s.extras}>{details}</div> : columns ? <aside>{details}</aside> : details}
         </div>}
         {!!item.references?.length && <StoryLinks refs={item.references} id={item.id}/>}
         <SpotlightBlog key={item.id} spotlightId={item.id}/>
