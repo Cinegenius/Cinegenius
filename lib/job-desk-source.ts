@@ -21,7 +21,7 @@ export const rules = [
 ] as const;
 
 export function signature(key:string, stamp:string, id:string, digest:string) {
-  return createHmac("sha256",key).update(["POST",site+deskPath,"se-jobsearch-v1",stamp,id,digest].join("\n")).digest("hex");
+  return createHmac("sha256",key).update(["POST",site+deskPath,id.startsWith("nrw:")?"de-nrw-v1":"se-jobsearch-v1",stamp,id,digest].join("\n")).digest("hex");
 }
 
 export async function readText(res:Response, limit=512_000) {
@@ -40,7 +40,7 @@ export async function readText(res:Response, limit=512_000) {
 
 export async function get(url:string, fields?:string) {
   return fetch(url,{cache:"no-store", redirect:"manual",signal:AbortSignal.timeout(8000),
-    headers:fields ? {"X-Fields":fields,Accept:"application/json"} : {Accept:"text/html"}});
+    headers:fields==="json" ? {Accept:"application/json"} : fields ? {"X-Fields":fields,Accept:"application/json"} : {Accept:"text/html"}});
 }
 
 function plain(html:string) {

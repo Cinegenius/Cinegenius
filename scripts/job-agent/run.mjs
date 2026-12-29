@@ -2,6 +2,7 @@ import {readFileSync,appendFileSync} from "node:fs";
 import {setTimeout as sleep} from "node:timers/promises";
 import {api,deskPath,get,jobId,licenseCurrent,readText,rules,signature,site,verifyAd} from "../../lib/job-desk-source.ts";
 
+import {nrwId,openData} from "../../lib/job-desk-nrw.ts";
 import {markets} from "./markets.mjs";
 
 export async function discover(load=get) {
@@ -31,8 +32,8 @@ export function publisher(key,send=fetch) {
     if (res.status===403 || res.status===401) throw Error("unauthorized");
     if (!res.ok) throw Error("response_"+res.status);
     const result=JSON.parse(await readText(res,32_000));
-    if (id==="managed") {
-      if (!Array.isArray(result.ids) || result.ids.length>500 || !result.ids.every(v=>typeof v==="string" && jobId.test(v))) throw Error("invalid_list");
+    if (id==="managed" || id==="nrw:managed") {
+      if (!Array.isArray(result.ids) || result.ids.length>500 || !result.ids.every(v=>typeof v==="string" && (id==="managed" ? jobId : nrwId).test(v))) throw Error("invalid_list");
       return result.ids;
     }
     if (result.id!==id || !["published","confirmed","blocked","skipped","hidden","expired"].includes(result.status)) throw Error("invalid_receipt");
@@ -55,20 +56,22 @@ export async function visible(load=get) {
   throw Error("visibility_limit");
 }
 
-export async function run({post,load=get,log=console.log,pause=sleep}={}) {
-  const active=new Set(post ? await post("managed","list") : []);
+export async function run({post,load=get,log=console.log,pause=sleep,nrw=false}={}) {
+  const provider=openData(load,readText);
+  const active=new Set(post ? await post(nrw?"nrw:managed":"managed","list") : []);
   let failed=false, candidates=[];
-  if (!await licenseCurrent(load)) throw Error("source_license_unconfirmed");
+  if (!await (nrw ? provider.licensed() : licenseCurrent(load))) throw Error("source_license_unconfirmed");
   try {
     const countries=await markets(load);
-    log({mode:post?"publish":"dry",countries:countries.length,withoutAutomaticPublication:countries.filter(v=>v!=="SE")});
-    if (countries.includes("SE")) candidates=await discover(load);
-    log({source:"SE-JobSearch",language:"sv",license:"CC0",found:candidates.length,managed:active.size});
+    log({mode:post?"publish":"dry",countries:countries.length,market:nrw?"DE":"SE"});
+    if (countries.includes(nrw?"DE":"SE")) candidates=await (nrw?provider.discover():discover(load));
+    if (nrw) log({source:"DE-Karriere.NRW",language:"de",license:"dl-de/by-2-0",found:candidates.length,managed:active.size});
+    else log({source:"SE-JobSearch",language:"sv",license:"CC0",found:candidates.length,managed:active.size});
   } catch { log({error:"discovery_incomplete"}); failed=true; }
   const pending=new Map();
   for (const id of new Set([...active,...candidates])) {
     try {
-      const checked=await verifyAd(id,load);
+      const checked=await (nrw?provider.verify(id):verifyAd(id,load));
       if (!checked && !active.has(id)) { log({id,status:"filtered"}); continue; }
       const status=post ? await post(id,checked?.digest??"closed") : "eligible";
       log({id,status});
@@ -100,6 +103,14 @@ if (import.meta.main) {
   try {
     if (process.argv.length>2 && !publish) throw Error("invalid_mode");
     const post=publish ? publisher(readFileSync(process.env.CREDENTIALS_DIRECTORY+"/job-key","utf8").trim()) : undefined;
-    if (!await run({post,log})) process.exitCode=1;
+    for (const nrw of [false,true]) {
+      try {
+        if (!await run({post,log,nrw})) process.exitCode=1;
+      } catch (err) {
+        if (err.message==="unauthorized") throw err;
+        log({market:nrw?"DE":"SE",error:/^(response_\d{3}|source_license_unconfirmed)$/.test(err.message)?err.message:"run_interrupted"});
+        process.exitCode=1;
+      }
+    }
   } catch (err) { log({error:/^(response_\d{3}|unauthorized|source_license_unconfirmed)$/.test(err.message)?err.message:"run_interrupted"}); process.exitCode=1; }
 }

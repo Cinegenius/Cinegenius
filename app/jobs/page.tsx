@@ -1,3 +1,4 @@
+import {nrwRules,nrwSource} from "@/lib/job-desk-nrw";
 import { publicMapPoint } from "@/lib/places/public-map-point";
 import { externalFeed } from "@/lib/external-job-feed";
 import type { JobNotice } from "@/lib/external-jobs";
@@ -31,6 +32,10 @@ export async function generateMetadata(): Promise<import("next").Metadata> {
 // Reuse the reviewed editorial mapping only for an exact public match. Never
 // read proposal fields or infer an occupation from a word in the job title.
 function noticeCategory(notice: JobNotice) {
+  if (notice.country==="DE" && notice.source_url.startsWith(nrwSource) && /^[0-9a-f-]{36}$/.test(notice.source_url.slice(nrwSource.length))) {
+    const rule=nrwRules.find(r=>r.employer===notice.employer && r.title===notice.title && r.city===notice.city);
+    return FILM_DEPARTMENTS.find(row=>row.id===rule?.trade)?.label;
+  }
   const source = "https://arbetsformedlingen.se/platsbanken/annonser/";
   if (notice.country !== "SE" || !notice.source_url.startsWith(source) ||
       !jobId.test(notice.source_url.slice(source.length))) return;

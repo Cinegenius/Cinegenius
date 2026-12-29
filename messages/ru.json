@@ -159,6 +159,9 @@
     "category": "Категория"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Краткое изложение по данным",
     "desk": "Редакция вакансий CineGenius",
     "attribution": "Редакционное сообщение. Приоритет имеет оригинал объявления работодателя.",
     "agent": "AGENT JOBS",

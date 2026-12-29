@@ -1,3 +1,4 @@
+import JobDataCredit from "@/components/JobDataCredit";
 import FocusHome from "@/components/focus/FocusHome";
 import FreshFrames, { FreshFramesLoading } from "@/components/FreshFrames";
 import { homeShowreels } from "@/lib/home-showreels";
@@ -230,6 +231,7 @@ async function HomeExternalJobs() {
       <span>{t(job.pay)}</span>
       <ArrowRight size={15} aria-hidden="true" />
     </Link>)}
+    <JobDataCredit sources={jobs.map(job=>job.source_url)} label={t("adapted")} provider={t("nrwProvider")} license={t("nrwLicense")} />
   </section>;
 }
 

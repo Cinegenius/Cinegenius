@@ -159,6 +159,9 @@
     "category": "カテゴリー"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "要約のデータ提供元",
     "desk": "CineGenius 求人編集部",
     "attribution": "編集部からのお知らせです。雇用主の元の求人情報をご確認ください。",
     "agent": "AGENT JOBS",

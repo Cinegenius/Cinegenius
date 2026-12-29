@@ -159,6 +159,9 @@
     "category": "카테고리"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "요약에 사용된 자료 제공처",
     "desk": "CineGenius 채용 편집팀",
     "attribution": "편집팀 안내입니다. 고용주의 원본 채용 공고가 우선합니다.",
     "agent": "AGENT JOBS",

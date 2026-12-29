@@ -1,3 +1,4 @@
+import JobDataCredit from "@/components/JobDataCredit";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -34,6 +35,7 @@ export default async function ExternalJobs({searchParams}:{searchParams:Promise<
           <a className="py-3 underline" href={source.href} rel="noopener noreferrer nofollow" target="_blank">{t("OrganizationBrowser.source")} · <bdi>{source.hostname}</bdi> ↗</a>
           <a className="py-3 font-bold text-gold" href={apply.href} rel="noopener noreferrer nofollow" target="_blank">{t("ExternalJobs.apply")} · {apply.hostname} ↗</a>
         </div>
+        <JobDataCredit sources={[source.href]} label={t("ExternalJobs.adapted")} provider={t("ExternalJobs.nrwProvider")} license={t("ExternalJobs.nrwLicense")} />
       </article>;
     })}
     <div className="flex gap-6 text-gold [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
