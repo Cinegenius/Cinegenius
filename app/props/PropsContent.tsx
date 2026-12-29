@@ -537,10 +537,10 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
         {overview && browseLoading && <div className="min-h-96 rounded-2xl border border-border/50 bg-bg-secondary/30" aria-hidden="true" />}
         {visibleRows.length > 0 ? <>
           {overview ? <DirectoryCategorySections compactOffers renderIcon={nativeAppearance ? undefined : renderDepartmentIcon} sections={sections} label={sectionLabel} onSelect={id=>openSection(id)} renderCard={renderProp} />
-          : groupItems && activeDepartment ? <div className="directory-category-sections directory-offer-sections">
+          : groupItems && activeDepartment ? <div className="directory-category-sections">
             {grouped.map(({id,rows})=>{
               const label=id==="__other" ? sectionText("other") : catalog("subcategories."+id);
-              return <section key={id} aria-label={label} className="directory-category-section">
+              return <section key={id} aria-label={label} data-marketplace-group={id} className="min-w-0">
                 <div className="directory-category-heading">
                   <h2>{label}</h2>
                   {id!=="__other" && <button type="button" aria-label={sectionText("showCategory",{category:label})}
