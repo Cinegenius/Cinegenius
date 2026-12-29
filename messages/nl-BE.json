@@ -17429,6 +17429,8 @@
     "playVideo": "Video afspelen",
     "video": "Video",
     "publishNews": "Nieuws publiceren",
+    "publishPrompt": "Heb je nieuws?",
+    "submitNews": "Nieuws insturen",
     "deck": "Mensen, ideeën en nieuwe perspectieven.",
     "education": "Opleidingen & workshops",
     "networking": "Community",
@@ -17662,6 +17664,7 @@
       "funding": "Financiering",
       "film": "Film",
       "set": "Achter de schermen",
+      "equipment": "Apparatuur en gereedschap",
       "other": "Anders"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Een project dat financiering zoekt",
       "film": "Een voltooide film",
       "set": "Een kijkje achter de schermen",
+      "equipment": "Mijn apparatuur en gereedschap",
       "other": "Anders"
     },
+    "equipmentHint": "Een camera, lamp of naaimachine – hoe heb je die in je project gebruikt? Wat werkte goed?",
     "story": "Je verhaal",
     "need": "Gezochte functie",
     "goal": "Doel in euro’s",

@@ -17429,6 +17429,8 @@
     "playVideo": "播放视频",
     "video": "视频",
     "publishNews": "发布新闻",
+    "publishPrompt": "有新消息吗？",
+    "submitNews": "提交新闻",
     "deck": "人物、创意与全新视角。",
     "education": "教育与工作坊",
     "networking": "社区",
@@ -17662,6 +17664,7 @@
       "funding": "融资",
       "film": "电影",
       "set": "幕后花絮",
+      "equipment": "设备与工具",
       "other": "其他"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "正在寻求资金的项目",
       "film": "已完成的影片",
       "set": "幕后花絮",
+      "equipment": "我的设备与工具",
       "other": "其他"
     },
+    "equipmentHint": "相机、灯光或缝纫机，你在项目中是怎么用的？哪些做法特别有效？",
     "story": "你的故事",
     "need": "招募职位",
     "goal": "目标金额（欧元）",

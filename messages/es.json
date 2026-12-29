@@ -17429,6 +17429,8 @@
     "playVideo": "Reproducir vídeo",
     "video": "Vídeo",
     "publishNews": "Publicar noticias",
+    "publishPrompt": "¿Tienes una noticia?",
+    "submitNews": "Enviar noticia",
     "deck": "Personas, ideas y nuevas perspectivas.",
     "education": "Formación y talleres",
     "networking": "Comunidad",
@@ -17662,6 +17664,7 @@
       "funding": "Financiación",
       "film": "Película",
       "set": "Entre bastidores",
+      "equipment": "Equipos y herramientas",
       "other": "Otro"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Un proyecto que busca financiación",
       "film": "Una película terminada",
       "set": "Entre bastidores",
+      "equipment": "Mis equipos y herramientas",
       "other": "Otro"
     },
+    "equipmentHint": "Una cámara, un foco o una máquina de coser… ¿Cómo los usaste en tu proyecto? ¿Qué te funcionó mejor?",
     "story": "Tu historia",
     "need": "Puesto que buscas cubrir",
     "goal": "Objetivo en euros",

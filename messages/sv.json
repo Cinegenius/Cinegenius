@@ -17429,6 +17429,8 @@
     "playVideo": "Spela video",
     "video": "Video",
     "publishNews": "Publicera nyheter",
+    "publishPrompt": "Har du en nyhet?",
+    "submitNews": "Skicka in nyhet",
     "deck": "Människor, idéer och nya perspektiv.",
     "education": "Utbildning & workshoppar",
     "networking": "Gemenskap",
@@ -17662,6 +17664,7 @@
       "funding": "Finansiering",
       "film": "Film",
       "set": "Bakom kulisserna",
+      "equipment": "Utrustning och verktyg",
       "other": "Övrigt"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Ett projekt som söker finansiering",
       "film": "En färdig film",
       "set": "Bakom kulisserna",
+      "equipment": "Min utrustning och mina verktyg",
       "other": "Övrigt"
     },
+    "equipmentHint": "Kamera, lampa eller symaskin – hur använde du den i ditt projekt? Vad fungerade bra?",
     "story": "Din berättelse",
     "need": "Sökt roll",
     "goal": "Mål i euro",

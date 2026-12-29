@@ -126,6 +126,7 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
   const isFilm=row.kinds.includes("film");
   const screening=row.facts.some(fact=>fact.type==="screening");
   const needsVideo=row.videoFirst || (isFilm && !screening);
+  const equipmentSection=row.kinds.length>1 || !!row.sections.equipment;
   const shortPitch=row.kinds.every(kind=>kind==="script" || kind==="idea");
   const images = sources ? availableImages(sources,row.projectId) : [...new Set([...(originalImage?[originalImage]:[]),...row.photos])];
   function field(key: TextField, label: string, attrs: {rows?: number; type?: string; maxLength?: number; min?: number; max?: number; placeholder?: string; list?: string} = {}) {
@@ -136,6 +137,7 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
       maxLength:120, ...rest,
     };
     return <label className={s.field}><span>{label}{props.required && " *"}</span>
+      {key==="body" && row.kind==="equipment" && !equipmentSection && <small className={s.note}>{t("equipmentHint")}</small>}
       {rows ? <textarea rows={rows} {...props}/> : <input {...props}/>}
     </label>;
   }
@@ -173,6 +175,7 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
     {row.kinds.map(kind=>kind!=="self" && (row.kinds.length>1 || row.sections[kind]) &&
       <label key={kind} className={s.field}>
         <span>{focus("kind."+kind)} · {ui("OptionalMedia.optional")}</span>
+        {kind==="equipment" && <small className={s.note}>{t("equipmentHint")}</small>}
         <textarea name={"section-"+kind} dir="auto" maxLength={1500} rows={3} value={row.sections[kind]??""}
           onChange={event=>change({sections:{...row.sections,[kind]:event.target.value}})}/>
       </label>)}

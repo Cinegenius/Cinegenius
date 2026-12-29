@@ -17429,6 +17429,8 @@
     "playVideo": "Odtwórz film",
     "video": "Film",
     "publishNews": "Opublikuj wiadomość",
+    "publishPrompt": "Masz dla nas wieści?",
+    "submitNews": "Wyślij do redakcji",
     "deck": "Ludzie, pomysły i nowe perspektywy.",
     "education": "Edukacja i warsztaty",
     "networking": "Społeczność",
@@ -17662,6 +17664,7 @@
       "funding": "Finansowanie",
       "film": "Film",
       "set": "Za kulisami",
+      "equipment": "Sprzęt i narzędzia",
       "other": "Inne"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Projekt szukający finansowania",
       "film": "Gotowy film",
       "set": "Kulisy produkcji",
+      "equipment": "Swój sprzęt i narzędzia",
       "other": "Inne"
     },
+    "equipmentHint": "Kamera, lampa czy maszyna do szycia – jak przydały się w twoim projekcie? Co się sprawdziło?",
     "story": "Twoja historia",
     "need": "Poszukiwana rola",
     "goal": "Cel w euro",

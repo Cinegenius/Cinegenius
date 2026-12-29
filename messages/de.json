@@ -17429,6 +17429,8 @@
     "playVideo": "Video abspielen",
     "video": "Video",
     "publishNews": "News veröffentlichen",
+    "publishPrompt": "Du hast News?",
+    "submitNews": "Jetzt einreichen",
     "deck": "Menschen, Ideen & neue Perspektiven.",
     "education": "Bildung & Workshops",
     "networking": "Community",
@@ -17662,6 +17664,7 @@
       "funding": "Finanzierung",
       "film": "Film",
       "set": "Hinter den Kulissen",
+      "equipment": "Technik & Werkzeuge",
       "other": "Sonstiges"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Ein Projekt auf Finanzierungssuche",
       "film": "Einen fertigen Film",
       "set": "Einen Blick hinter die Kulissen",
+      "equipment": "Meine Technik und Werkzeuge",
       "other": "Sonstiges"
     },
+    "equipmentHint": "Ob Kamera, Licht oder Nähmaschine – wie hast du dein Werkzeug im Projekt eingesetzt und was hat sich bewährt?",
     "story": "Deine Geschichte",
     "need": "Gesuchte Tätigkeit",
     "goal": "Ziel in Euro",

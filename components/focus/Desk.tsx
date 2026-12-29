@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
-import { ArrowRight, Building2, Check, Plus, Clapperboard, Ellipsis, Film, ImageIcon, Lightbulb, LockKeyhole, Save, ScrollText, UserRound, Users } from "lucide-react";
+import { ArrowRight, Building2, Check, Plus, Clapperboard, Ellipsis, Film, ImageIcon, Lightbulb, LockKeyhole, Save, ScrollText, UserRound, Users, Wrench } from "lucide-react";
 import { FOCUS_KINDS, FOCUS_PHASES, FOCUS_SCREENPLAY_AUDIENCES, type FocusCommand, type FocusEntry, type FocusKind, type FocusSources } from "@/lib/focus";
 import { focusContentFits, parseFocusReferences } from "@/lib/focus-references";
 import { parseFocusFacts } from "@/lib/focus-facts";
@@ -24,7 +24,7 @@ const invalidKey="ManagedServices.invalid", failureKey="FocusDesk.error", sizeKe
 type DeskProps = { accountId: string; scope: "mine" | "admin" | "sources"; kind?: FocusKind; project?: string; id?: string };
 type Payload = {sources:FocusSources} | {entries:FocusEntry[];draftTitle?:string};
 export type Send = (command:Omit<FocusCommand,"accountId">) => Promise<FocusEntry>;
-const icons = {self:UserRound,company:Building2,idea:Lightbulb,script:ScrollText,project:Clapperboard,funding:Users,film:Film,set:ImageIcon,other:Ellipsis};
+const icons = {self:UserRound,company:Building2,idea:Lightbulb,script:ScrollText,project:Clapperboard,funding:Users,film:Film,set:ImageIcon,equipment:Wrench,other:Ellipsis};
 
 function issue(status:number, code?:string) {
   if(code==="profile_required") return "System.m_80b5e901d33c";

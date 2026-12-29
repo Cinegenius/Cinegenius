@@ -87,7 +87,7 @@ export function HomeSpotlight({items}:{items:FocusCard[]}) {
   </section>;
 }
 const options={kind:"Organizations.type",phase:"ProjectPhase.label",need:"FocusDesk.need",genre:"profile.labelGenre",city:"creators.filterCity",country:"creators.filterCountry",language:"creators.filterLanguage",year:"CompanyVideos.year",minutes:"BookingRequest.duration"};
-const labels={discover:"Focus.discover",people:"Focus.people",projects:"nav.projects",set:"Focus.kind.set",funding:"Focus.funding",cinema:"Focus.cinema",other:"Focus.kind.other",saved:"HomeNews.saved"};
+const labels={discover:"Focus.discover",people:"Focus.people",projects:"nav.projects",set:"Focus.kind.set",equipment:"Focus.kind.equipment",funding:"Focus.funding",cinema:"Focus.cinema",other:"Focus.kind.other",saved:"HomeNews.saved"};
 const initial={tab:"discover" as FocusTab,query:"",filters:{} as Facets,expanded:false,slide:0};
 export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const t=useTranslations();
@@ -111,7 +111,7 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const facets=focusChoices(matching,filters);
   const category=facets.find(({key})=>key==="kind");
   const extra=native?facets:facets.filter(({key})=>key!=="kind");
-  const groups=showHero?(["people","projects","cinema","set","other"] as const).map(sectionId=>({
+  const groups=showHero?(["people","projects","cinema","set","equipment","other"] as const).map(sectionId=>({
     sectionId,rows:results.filter(row=>row!==hero && focusShelf(row.kind)===sectionId),
   })):[{sectionId:tab,rows:results}];
   const reset=()=>set({...initial,tab});

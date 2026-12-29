@@ -17429,6 +17429,8 @@
     "playVideo": "Přehrát video",
     "video": "Video",
     "publishNews": "Zveřejnit zprávu",
+    "publishPrompt": "Máte novinku?",
+    "submitNews": "Poslat novinku",
     "deck": "Lidé, nápady a nové pohledy.",
     "education": "Vzdělávání a workshopy",
     "networking": "Komunita",
@@ -17662,6 +17664,7 @@
       "funding": "Financování",
       "film": "Film",
       "set": "Ze zákulisí",
+      "equipment": "Technika a nástroje",
       "other": "Jiné"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Projekt hledající financování",
       "film": "Hotový film",
       "set": "Pohled do zákulisí",
+      "equipment": "Svou techniku a nástroje",
       "other": "Jiné"
     },
+    "equipmentHint": "Kamera, světlo nebo šicí stroj – jak ti při práci na projektu posloužily? Co se osvědčilo?",
     "story": "Tvůj příběh",
     "need": "Hledaná profese",
     "goal": "Cíl v eurech",

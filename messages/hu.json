@@ -17429,6 +17429,8 @@
     "playVideo": "Videó lejátszása",
     "video": "Videó",
     "publishNews": "Hír közzététele",
+    "publishPrompt": "Van egy híred?",
+    "submitNews": "Hír beküldése",
     "deck": "Emberek, ötletek és új nézőpontok.",
     "education": "Képzések és workshopok",
     "networking": "Közösség",
@@ -17662,6 +17664,7 @@
       "funding": "Finanszírozás",
       "film": "Film",
       "set": "A kulisszák mögött",
+      "equipment": "Technika és eszközök",
       "other": "Egyéb"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Egy támogatást kereső projektet",
       "film": "Egy kész filmet",
       "set": "A kulisszák mögötti munkát",
+      "equipment": "A felszerelésemet és az eszközeimet",
       "other": "Egyéb"
     },
+    "equipmentHint": "Kamera, lámpa vagy varrógép – hogyan használtad a projektedben? Mi vált be?",
     "story": "A történeted",
     "need": "Keresett munkakör",
     "goal": "Cél euróban",

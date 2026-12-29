@@ -17429,6 +17429,8 @@
     "playVideo": "Lire la vidéo",
     "video": "Vidéo",
     "publishNews": "Publier une actualité",
+    "publishPrompt": "Une info à partager ?",
+    "submitNews": "Proposer une info",
     "deck": "Des personnes, des idées et de nouvelles perspectives.",
     "education": "Formation & ateliers",
     "networking": "Communauté",
@@ -17662,6 +17664,7 @@
       "funding": "Financement",
       "film": "Film",
       "set": "En coulisses",
+      "equipment": "Matériel et outils",
       "other": "Autre"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Un projet en quête de financement",
       "film": "Un film terminé",
       "set": "Les coulisses",
+      "equipment": "Mon matériel et mes outils",
       "other": "Autre"
     },
+    "equipmentHint": "Caméra, projecteur ou machine à coudre… Comment t’en es-tu servi pour ton projet ? Qu’est-ce qui a bien fonctionné ?",
     "story": "Ton histoire",
     "need": "Poste à pourvoir",
     "goal": "Objectif en euros",

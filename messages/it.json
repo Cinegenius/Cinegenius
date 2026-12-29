@@ -17429,6 +17429,8 @@
     "playVideo": "Riproduci video",
     "video": "Video",
     "publishNews": "Pubblica notizie",
+    "publishPrompt": "Hai una notizia?",
+    "submitNews": "Invia la notizia",
     "deck": "Persone, idee e nuove prospettive.",
     "education": "Formazione e workshop",
     "networking": "Community",
@@ -17662,6 +17664,7 @@
       "funding": "Finanziamento",
       "film": "Film",
       "set": "Dietro le quinte",
+      "equipment": "Attrezzature e strumenti",
       "other": "Altro"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Un progetto in cerca di fondi",
       "film": "Un film finito",
       "set": "Dietro le quinte",
+      "equipment": "Le mie attrezzature e i miei strumenti",
       "other": "Altro"
     },
+    "equipmentHint": "Una cinepresa, un faro o una macchina da cucire… Come li hai usati nel tuo progetto? Cosa ha funzionato meglio?",
     "story": "La tua storia",
     "need": "Ruolo cercato",
     "goal": "Obiettivo in euro",

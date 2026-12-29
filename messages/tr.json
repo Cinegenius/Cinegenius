@@ -17429,6 +17429,8 @@
     "playVideo": "Videoyu oynat",
     "video": "Video",
     "publishNews": "Haber yayınla",
+    "publishPrompt": "Bir haberin mi var?",
+    "submitNews": "Haber gönder",
     "deck": "İnsanlar, fikirler ve yeni bakış açıları.",
     "education": "Eğitim ve atölyeler",
     "networking": "Topluluk",
@@ -17662,6 +17664,7 @@
       "funding": "Finansman",
       "film": "Film",
       "set": "Kamera arkası",
+      "equipment": "Ekipman ve araçlar",
       "other": "Diğer"
     },
     "phase": {
@@ -17706,8 +17709,10 @@
       "funding": "Finansman arayan bir projeyi",
       "film": "Tamamlanmış bir filmi",
       "set": "Kamera arkasını",
+      "equipment": "Ekipmanımı ve araçlarımı",
       "other": "Diğer"
     },
+    "equipmentHint": "Kamera, ışık ya da dikiş makinesi – projende bunları nasıl kullandın? En çok ne işe yaradı?",
     "story": "Hikâyen",
     "need": "Aranan görev",
     "goal": "Hedef tutar (avro)",

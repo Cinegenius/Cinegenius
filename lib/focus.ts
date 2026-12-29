@@ -1,7 +1,7 @@
 import type { FocusReference } from "./focus-references";
 import { PROJECT_PHASE_IDS } from "./project-phase";
 
-export const FOCUS_KINDS = ["self","company","idea","script","project","funding","film","set","other"] as const;
+export const FOCUS_KINDS = ["self","company","idea","script","project","funding","film","set","equipment","other"] as const;
 export const FOCUS_STATUSES = ["new","review","question","edit","sent","pending","ok","planned","live","no","archive"] as const;
 export const FOCUS_PHASES = ["idea","script",...PROJECT_PHASE_IDS] as const;
 export const FOCUS_PAY = ["paid","voluntary","partner"] as const;

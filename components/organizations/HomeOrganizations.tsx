@@ -54,8 +54,14 @@ export default async function HomeOrganizations() {
  return <section className={`home-section-divider home-section-divider--wide py-5 sm:py-7 ${styles.section}`} aria-labelledby="home-industry-title">
   <div className={`site-container ${styles.container}`}><div className={`${styles.panel} ${journalClass}`} data-home-news data-film-journal="home">
    <NewsMasthead icon={<Newspaper className={styles.newsIcon} aria-hidden="true" />} journal={{name:editorialT('nameplate'), label:editorialT('journal'), date:new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'short', timeZone:'Europe/Berlin'}).format(now), scope:region.cookieName}} id="home-industry-title" title={t('title')} eyebrow={t('eyebrow')} deck={editorialT('deck')} subtitle={editorialT('filmWorld')}
-    titleAction={<Link href="/organization-dashboard" className={`min-h-11 ${styles.publish}`}><PenLine size={15} aria-hidden="true"/>{editorialT('publishNews')}</Link>}
-    action={<Link href={newsHref} id="home-news-all" data-home-all="" className={`min-h-11 ${styles.allNews}`} title={editorialT('allNews')} aria-labelledby="home-industry-title home-news-all"><span className={styles.nativeLabel}>{editorialT('allNews')}</span><span className={styles.webLabel}>{common('viewAll')}</span><ArrowRight size={16} aria-hidden="true"/></Link>}/>
+    action={<div className={styles.newsActions} data-home-news-actions="">
+      <Link href="/organization-dashboard" id="home-news-submit" className={`min-h-11 ${styles.publish}`}>
+        <PenLine size={16} aria-hidden="true"/>
+        <span className={styles.nativeLabel}>{editorialT('publishNews')}</span>
+        <span className={styles.webLabel}>{editorialT('publishPrompt')}{' '}<strong>{editorialT('submitNews')}</strong></span>
+      </Link>
+      <Link href={newsHref} id="home-news-all" data-home-all="" className={`min-h-11 ${styles.allNews}`} title={editorialT('allNews')} aria-labelledby="home-industry-title home-news-all"><span className={styles.nativeLabel}>{editorialT('allNews')}</span><span className={styles.webLabel}>{common('viewAll')}</span><ArrowRight size={16} aria-hidden="true"/></Link>
+    </div>}/>
    <HomeNewsRegion key={region.cookieName} region={region} codes={codes} topic={topic} topics={topics} empty={!front.length} failed={failed}/>
    {front.length > 0 && <div className={styles.front} data-count={front.length}>
     <div className={styles.column}>

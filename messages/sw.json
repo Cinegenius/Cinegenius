@@ -17423,6 +17423,8 @@
     "playVideo": "Cheza video",
     "video": "Video",
     "publishNews": "Chapisha habari",
+    "publishPrompt": "Una habari mpya?",
+    "submitNews": "Tuma habari",
     "deck": "Watu, mawazo na mitazamo mipya.",
     "education": "Elimu na warsha",
     "networking": "Jumuiya",
@@ -17656,6 +17658,7 @@
       "funding": "Ufadhili",
       "film": "Filamu",
       "set": "Nyuma ya pazia",
+      "equipment": "Vifaa na zana",
       "other": "Nyingine"
     },
     "phase": {
@@ -17700,8 +17703,10 @@
       "funding": "Mradi unaotafuta ufadhili",
       "film": "Filamu iliyokamilika",
       "set": "Nyuma ya pazia",
+      "equipment": "Vifaa na zana zangu",
       "other": "Nyingine"
     },
+    "equipmentHint": "Kamera, taa au cherehani – ulitumiaje kifaa hicho katika mradi wako? Ni nini kilikufaa zaidi?",
     "story": "Hadithi yako",
     "need": "Nafasi inayohitajika",
     "goal": "Lengo kwa euro",
