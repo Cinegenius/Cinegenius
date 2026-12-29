@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "마켓플레이스에도 표시",
+    "marketplaceAll": "모든 서비스를 마켓플레이스에도 표시",
+    "marketplacePlace": "먼저 회사 프로필에 도시와 국가를 추가하거나 마켓플레이스 표시 선택을 해제하세요.",
+    "marketplaceNote": "가격 설명은 회사 프로필에만 남고 마켓플레이스에는 ‘가격 문의’가 표시됩니다.",
     "chooseFile": "CSV 파일 선택",
     "title": "CSV에서 서비스 가져오기",
     "help": "최대 {limit}개까지 가능합니다. 프로젝트 요금 또는 정액 요금은 project_price에, 통화는 currency에 입력하세요. 견적 문의를 받으려면 가격을 비워 두세요.",
@@ -2339,6 +2343,8 @@
       "sfx-schnee": "인공 강설기",
       "studio-led": "LED 월",
       "studio-tracking": "카메라 트래킹",
+      "dienstleistungen-kreativentwicklung": "크리에이티브 개발",
+      "dienstleistungen-kooperationen": "협업",
       "dienstleistungen-animation": "애니메이션 제작",
       "dienstleistungen-schnitt": "영상 편집",
       "dienstleistungen-farbe": "색 보정",

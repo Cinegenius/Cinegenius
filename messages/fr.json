@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Afficher aussi sur le marché",
+    "marketplaceAll": "Afficher aussi tous les services sur le marché",
+    "marketplacePlace": "Ajoute d’abord la ville et le pays au profil de ton entreprise ou décoche les services sélectionnés pour le marché.",
+    "marketplaceNote": "La note tarifaire reste sur le profil de ton entreprise. Le marché affichera « Prix sur demande ».",
     "chooseFile": "Choisir un fichier CSV",
     "title": "Importer des prestations par CSV",
     "help": "Jusqu’à {limit} prestations. Indiquez le tarif du projet ou le forfait dans project_price et la devise dans currency. Laissez le prix vide pour un devis sur demande.",
@@ -2326,6 +2330,8 @@
       "sfx-schnee": "Machines à neige",
       "studio-led": "Murs LED",
       "studio-tracking": "Suivi de caméra",
+      "dienstleistungen-kreativentwicklung": "Développement créatif",
+      "dienstleistungen-kooperationen": "Collaborations",
       "dienstleistungen-animation": "Animation",
       "dienstleistungen-schnitt": "Montage de films",
       "dienstleistungen-farbe": "Étalonnage",

@@ -11,11 +11,11 @@ import { readLocationSettings } from "@/lib/profile-locations";
 import CompanyOfferEntry from "@/components/CompanyOfferEntry";
 import type { CompanyLogoBackground } from "@/lib/company-logo-background";
 import CurrencySelect from "@/components/CurrencySelect";
-import { storedCurrency, formatOfferAmount } from "@/lib/currency";
+import { storedCurrency, formatOfferAmount, isCurrencyCode } from "@/lib/currency";
 import { useTranslations , useLocale } from "next-intl";
 import OfferModerationStatus from "@/components/OfferModerationStatus";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -46,7 +46,7 @@ type Company = {
 type ServiceItem = {
   id: string; company_id: string; type: string; title: string;
   description: string | null; use_cases: string[]; price_on_request: boolean;
-  price_note: string | null; order: number;
+  price_note: string | null; order: number; marketplace_visible: boolean;
 };
 
 type EquipmentItem = {
@@ -179,7 +179,7 @@ export default function DashboardClient({ accountId, company, permissionRole, co
           {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany}
             showMapInvite={!readLocationSettings(company.location_settings).primary.mapVisible} />}
           {tab === "overview"  && <OverviewTab company={company} setTab={setTab} canDelete={isOwner} canEdit={canEditCompany} />}
-          {tab === "services"  && <ServicesTab key={company.id} companyId={company.id} canEdit={canEditCompany} />}
+          {tab === "services"  && <ServicesTab key={`${userId}:${company.id}`} companyId={company.id} canEdit={canEditCompany} />}
           {tab === "team"      && <TeamTab companyId={company.id} permissionRole={permissionRole} canManageTeam={canManageTeam} />}
         </div>
       </div>
@@ -354,7 +354,7 @@ function OverviewTab({ company, setTab, canDelete, canEdit }: { company: Company
 
 // ─── Services Tab ──────────────────────────────────────────────────────────────
 
-const BLANK_SERVICE = { type: "equipment_rental", title: "", description: "", use_cases: [] as string[], price_on_request: true, price_note: "" };
+const BLANK_SERVICE = { type: "equipment_rental", title: "", description: "", use_cases: [] as string[], price_on_request: true, price_note: "", marketplace_visible: false };
 
 function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boolean }) {
   const uiText = useTranslations();
@@ -362,21 +362,34 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
   const {userId}=useAuth();
   const [items, setItems] = useState<ServiceItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const loadRequest = useRef<AbortController | null>(null);
   const [view, setView] = useState<"list" | "form">("list");
   const [editing, setEditing] = useState<ServiceItem | null>(null);
   const [form, setForm] = useState(BLANK_SERVICE);
   const [usecaseInput, setUsecaseInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const projectPrice = /^(\d{1,7}(?:\.\d{1,6})?) ([A-Z]{3}) \/ project$/.exec(form.price_note.trim());
+  const hasProjectPrice = projectPrice && isCurrencyCode(projectPrice[2]) && Number(projectPrice[1]) > 0 && Number(projectPrice[1]) <= 1_000_000;
 
   const load = useCallback(() => {
+    loadRequest.current?.abort();
+    const controller = new AbortController();
+    loadRequest.current = controller;
     setLoading(true);
-    fetch(`/api/company-services?company_id=${companyId}`)
-      .then(r => r.json()).then(({ data }) => setItems(data ?? []))
-      .finally(() => setLoading(false));
+    setLoadFailed(false);
+    fetch(`/api/company-services?company_id=${companyId}`, { signal: controller.signal, cache: "no-store" })
+      .then(async response => {
+        const result = await response.json();
+        if (!response.ok || !Array.isArray(result?.data)) throw new Error();
+        if (!controller.signal.aborted) setItems(result.data);
+      })
+      .catch(() => { if (!controller.signal.aborted) setLoadFailed(true); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
   }, [companyId]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(); return () => loadRequest.current?.abort(); }, [load]);
 
   function openNew() {
     setEditing(null);
@@ -388,13 +401,14 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
 
   function openEdit(item: ServiceItem) {
     setEditing(item);
-    setForm({ type: item.type, title: item.title, description: item.description ?? "", use_cases: item.use_cases ?? [], price_on_request: item.price_on_request, price_note: item.price_note ?? "" });
+    setForm({ type: item.type, title: item.title, description: item.description ?? "", use_cases: item.use_cases ?? [], price_on_request: item.price_on_request, price_note: item.price_note ?? "", marketplace_visible: item.marketplace_visible === true });
     setUsecaseInput("");
     setError("");
     setView("form");
   }
 
   async function handleSave() {
+    if (!userId || !canEdit) { setError(uiText("System.requestFailed")); return; }
     if (!form.title.trim()) { setError(uiText("Ui.text_c8ec0566a6a8f2")); return; }
     setSaving(true); setError("");
     try {
@@ -403,11 +417,17 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
         : { company_id: companyId, ...form };
       const res = await fetch("/api/company-services", {
         method: editing ? "PATCH" : "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "X-Company-Id": companyId, "X-Account-Id": userId },
         body: JSON.stringify(body),
       });
-      const { error: err } = await res.json();
-      if (err) throw new Error(err);
+      const result = await res.json();
+      if (res.status === 422 && result?.code === "marketplace_limit") {
+        setError(uiText("CompanyCatalog.catalog_marketplace_limit")); return;
+      }
+      if (res.status === 422 && result?.code === "marketplace_place") {
+        setError(uiText("ServiceImport.marketplacePlace")); return;
+      }
+      if (!res.ok || result?.error || !result?.data?.id) throw new Error(result?.error);
       load();
       setView("list");
     } catch (e: unknown) {
@@ -418,14 +438,25 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
   }
 
   async function handleDelete(id: string) {
-    await fetch(`/api/company-services?id=${id}`, { method: "DELETE" });
-    setItems(p => p.filter(x => x.id !== id));
+    if (!userId || !canEdit) { setError(uiText("System.requestFailed")); return; }
+    setSaving(true); setError("");
+    try {
+      const response = await fetch(`/api/company-services?id=${encodeURIComponent(id)}`, {
+        method: "DELETE", headers: { "X-Company-Id": companyId, "X-Account-Id": userId },
+      });
+      if (!response.ok || (await response.json())?.success !== true) throw new Error();
+      setItems(p => p.filter(x => x.id !== id));
+    } catch {
+      setError(uiText("System.requestFailed"));
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (view === "form" && canEdit) return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6 [overflow-wrap:anywhere]">
       <div className="flex items-center gap-3">
-        <button onClick={() => setView("list")} className="text-text-muted hover:text-text-primary transition-colors">
+        <button aria-label={uiText("CompanyCatalog.close")} disabled={saving} onClick={() => { setError(""); setView("list"); }} className="flex size-11 shrink-0 items-center justify-center text-text-muted hover:text-text-primary transition-colors">
           <X size={18} />
         </button>
         <h2 className="font-display text-xl font-bold text-text-primary">
@@ -433,7 +464,7 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
         </h2>
       </div>
 
-      <div className="space-y-4">
+      <fieldset disabled={saving} className="min-w-0 space-y-4">
         <FormField label={uiText("projects.colType")}>
           <select value={form.type} onChange={e => setForm(p => ({ ...p, type: e.target.value }))}
             className="w-full bg-bg-secondary border border-border rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-gold transition-colors">
@@ -471,18 +502,16 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
               <input value={usecaseInput} onChange={e => setUsecaseInput(e.target.value)}
                 onKeyDown={e => { if (e.key === "Enter" && usecaseInput.trim()) { e.preventDefault(); setForm(p => ({ ...p, use_cases: [...p.use_cases, usecaseInput.trim()] })); setUsecaseInput(""); }}}
                 placeholder={uiText("Ui.text_b83f6de6db7413")}
-                className="flex-1 bg-bg-secondary border border-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold transition-colors" />
+                className="min-w-0 flex-1 bg-bg-secondary border border-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-gold transition-colors" />
             </div>
           </div>
         </FormField>
 
-        <div className="flex items-center gap-3">
-          <button type="button" onClick={() => setForm(p => ({ ...p, price_on_request: !p.price_on_request }))}
-            className="text-text-muted hover:text-gold transition-colors">
-            {form.price_on_request ? <ToggleRight size={22} className="text-gold" /> : <ToggleLeft size={22} />}
-          </button>
+        <button type="button" aria-pressed={form.price_on_request} onClick={() => setForm(p => ({ ...p, price_on_request: !p.price_on_request }))}
+          className="flex min-h-11 items-center gap-3 text-start text-text-muted hover:text-gold transition-colors">
+          {form.price_on_request ? <ToggleRight size={22} className="shrink-0 text-gold" /> : <ToggleLeft size={22} className="shrink-0" />}
           <span className="text-sm text-text-secondary">{uiText("AdminReview.fields.price_on_request")}</span>
-        </div>
+        </button>
 
         {!form.price_on_request && (
           <FormField label={uiText("Ui.text_e281f58bb15f40")}>
@@ -491,35 +520,48 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
               className="w-full bg-bg-secondary border border-border rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-gold transition-colors" />
           </FormField>
         )}
-      </div>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+          <input type="checkbox" className="size-5 shrink-0 accent-gold" checked={form.marketplace_visible}
+            onChange={e => { const checked = e.target.checked; setForm(p => ({ ...p, marketplace_visible: checked })); }}/>
+          <span>{uiText("ServiceImport.marketplace")}</span>
+        </label>
+        {form.marketplace_visible && !form.price_on_request && !hasProjectPrice &&
+          <p className="text-sm text-text-secondary">{uiText("ServiceImport.marketplaceNote")}</p>}
+      </fieldset>
 
-      {error && <p className="text-sm text-crimson-light">{error}</p>}
+      {error && <p role="alert" className="text-sm text-crimson-light">{error}</p>}
 
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <button onClick={handleSave} disabled={saving}
-          className="flex items-center gap-2 px-5 py-2.5 bg-gold text-bg-primary rounded-xl text-sm font-semibold hover:bg-gold-light transition-colors disabled:opacity-50">
+          className="flex min-h-11 items-center gap-2 px-5 py-2.5 bg-gold text-bg-primary rounded-xl text-sm font-semibold hover:bg-gold-light transition-colors disabled:opacity-50">
           {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
           {editing ? uiText("profile.save") : uiText("profile.addPhoto")}
         </button>
-        <button onClick={() => setView("list")} className="px-4 py-2.5 text-sm text-text-muted hover:text-text-primary transition-colors">{uiText("home.boardCancel")}</button>
+        <button disabled={saving} onClick={() => { setError(""); setView("list"); }} className="min-h-11 px-4 py-2.5 text-sm text-text-muted hover:text-text-primary transition-colors">{uiText("home.boardCancel")}</button>
       </div>
     </div>
   );
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3 [overflow-wrap:anywhere]">
         <div>
           <h2 className="font-display text-xl font-bold text-text-primary">{uiText("AdminReview.fields.services")}</h2>
           <p className="text-sm text-text-muted mt-0.5">{uiText("Ui.text_fada6ff49d041c")}</p>
         </div>
-        {canEdit && <button onClick={openNew}
-          className="flex items-center gap-2 px-4 py-2 bg-gold text-bg-primary rounded-xl text-sm font-semibold hover:bg-gold-light transition-colors">{uiText.rich("Ui.text_3eba69d280403f", { part1: () => (<Plus size={14} />) })}</button>}
+        {canEdit && <button onClick={openNew} disabled={saving}
+          className="flex min-h-11 items-center gap-2 px-4 py-2 bg-gold text-bg-primary rounded-xl text-sm font-semibold hover:bg-gold-light transition-colors">{uiText.rich("Ui.text_3eba69d280403f", { part1: () => (<Plus size={14} />) })}</button>}
       </div>
 
       {canEdit && userId && <CompanyServiceImport key={userId} companyId={companyId} account={userId} onSaved={load}/>}
+      {error && <p role="alert" className="text-sm text-crimson-light">{error}</p>}
       {loading ? (
         <div className="flex justify-center py-12"><Loader2 size={20} className="animate-spin text-gold" /></div>
+      ) : loadFailed ? (
+        <div role="alert" className="text-sm">
+          <p>{uiText("System.requestFailed")}</p>
+          <button onClick={load} className="min-h-11 font-semibold text-gold">{uiText("CompanyCatalog.retry")}</button>
+        </div>
       ) : items.length === 0 ? (
         <EmptyState
           icon={Briefcase}
@@ -537,6 +579,7 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
                   <span className="text-[10px] uppercase tracking-wide font-semibold text-text-muted px-2 py-0.5 bg-bg-elevated border border-border rounded-full">
                     {companyServiceLabel(item.type,uiText)}
                   </span>
+                  {item.marketplace_visible && <span className="text-xs font-medium text-gold">{uiText("CompanyCatalog.marketplace")}</span>}
                   {!item.price_on_request && item.price_note && (
                     <span className="text-xs text-gold"><ServicePrice note={item.price_note}/></span>
                   )}
@@ -552,10 +595,10 @@ function ServicesTab({ companyId, canEdit }: { companyId: string; canEdit: boole
                 )}
               </div>
               {canEdit && <div className="flex items-center gap-1 shrink-0">
-                <button aria-label={uiText("MarketplaceOffer.edit")} onClick={() => openEdit(item)} className="min-h-11 min-w-11 p-1.5 rounded-lg hover:bg-bg-elevated text-text-muted hover:text-gold transition-colors">
+                <button disabled={saving} aria-label={uiText("MarketplaceOffer.edit")} onClick={() => openEdit(item)} className="min-h-11 min-w-11 p-1.5 rounded-lg hover:bg-bg-elevated text-text-muted hover:text-gold transition-colors">
                   <Pencil size={13} />
                 </button>
-                <button aria-label={uiText("CompanyCatalog.remove")} onClick={() => handleDelete(item.id)} className="min-h-11 min-w-11 p-1.5 rounded-lg hover:bg-crimson/10 text-text-muted hover:text-crimson-light transition-colors">
+                <button disabled={saving} aria-label={uiText("CompanyCatalog.remove")} onClick={() => handleDelete(item.id)} className="min-h-11 min-w-11 p-1.5 rounded-lg hover:bg-crimson/10 text-text-muted hover:text-crimson-light transition-colors">
                   <Trash2 size={13} />
                 </button>
               </div>}

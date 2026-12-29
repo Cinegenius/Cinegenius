@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "मार्केटप्लेस पर भी दिखाएँ",
+    "marketplaceAll": "सभी सेवाएँ मार्केटप्लेस पर भी दिखाएँ",
+    "marketplacePlace": "पहले कंपनी प्रोफ़ाइल में शहर और देश जोड़ें या मार्केटप्लेस के लिए किया गया चयन हटाएँ।",
+    "marketplaceNote": "कीमत का विवरण कंपनी प्रोफ़ाइल पर रहेगा। मार्केटप्लेस पर “मूल्य अनुरोध पर” दिखेगा।",
     "chooseFile": "CSV फ़ाइल चुनें",
     "title": "CSV से सेवाएँ आयात करें",
     "help": "अधिकतम {limit} सेवाएँ। प्रोजेक्ट का शुल्क या तय राशि project_price में और मुद्रा currency में भरें। अनुरोध पर कीमत बताने के लिए राशि खाली छोड़ें।",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "बर्फ़ बनाने की मशीनें",
       "studio-led": "एलईडी वॉल",
       "studio-tracking": "कैमरा ट्रैकिंग",
+      "dienstleistungen-kreativentwicklung": "रचनात्मक विकास",
+      "dienstleistungen-kooperationen": "सहयोग",
       "dienstleistungen-animation": "एनिमेशन",
       "dienstleistungen-schnitt": "फ़िल्म संपादन",
       "dienstleistungen-farbe": "कलर ग्रेडिंग",

@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Показывать и на маркетплейсе",
+    "marketplaceAll": "Показывать все услуги и на маркетплейсе",
+    "marketplacePlace": "Сначала укажите город и страну в профиле компании или снимите отметки для размещения на маркетплейсе.",
+    "marketplaceNote": "Примечание о цене останется в профиле компании. На маркетплейсе появится надпись «Цена по запросу».",
     "chooseFile": "Выбрать CSV-файл",
     "title": "Импорт услуг из CSV",
     "help": "До {limit} услуг. Укажите цену за проект или фиксированную ставку в project_price, валюту в currency. Для цены по запросу оставьте цену пустой.",
@@ -2339,6 +2343,8 @@
       "sfx-schnee": "Генераторы снега",
       "studio-led": "Светодиодные стены",
       "studio-tracking": "Отслеживание движения камеры",
+      "dienstleistungen-kreativentwicklung": "Творческая разработка",
+      "dienstleistungen-kooperationen": "Сотрудничество",
       "dienstleistungen-animation": "Анимация",
       "dienstleistungen-schnitt": "Киномонтаж",
       "dienstleistungen-farbe": "Цветокоррекция",

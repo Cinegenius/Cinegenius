@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Onyesha pia sokoni",
+    "marketplaceAll": "Onyesha huduma zote pia sokoni",
+    "marketplacePlace": "Kwanza ongeza jiji na nchi kwenye wasifu wa kampuni au ondoa uteuzi wa huduma za kuonyesha sokoni.",
+    "marketplaceNote": "Maelezo ya bei yatabaki kwenye wasifu wa kampuni. Sokoni itaonyeshwa “Bei kwa ombi”.",
     "chooseFile": "Chagua faili la CSV",
     "title": "Leta huduma kutoka CSV",
     "help": "Hadi huduma {limit}. Andika bei ya mradi au bei maalumu kwenye project_price na sarafu kwenye currency. Acha bei wazi ikiwa utatoa bei kwa ombi.",
@@ -2339,6 +2343,8 @@
       "sfx-schnee": "Mashine za theluji bandia",
       "studio-led": "Kuta za skrini za LED",
       "studio-tracking": "Ufuatiliaji wa mwendo wa kamera",
+      "dienstleistungen-kreativentwicklung": "Uendelezaji wa ubunifu",
+      "dienstleistungen-kooperationen": "Ushirikiano",
       "dienstleistungen-animation": "Uhuishaji",
       "dienstleistungen-schnitt": "Uhariri wa filamu",
       "dienstleistungen-farbe": "Urekebishaji wa rangi",

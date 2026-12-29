@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Pazar yerinde de göster",
+    "marketplaceAll": "Tüm hizmetleri pazar yerinde de göster",
+    "marketplacePlace": "Önce şirket profiline şehir ve ülke ekle veya pazar yeri seçimini kaldır.",
+    "marketplaceNote": "Fiyat notu şirket profilinde kalır. Pazar yerinde “Fiyat talep üzerine” yazısı görünür.",
     "chooseFile": "CSV dosyası seç",
     "title": "CSV dosyasından hizmet aktar",
     "help": "En fazla {limit} hizmet. Proje ücretini veya sabit ücreti project_price, para birimini currency alanına girin. Talep üzerine fiyat vermek için ücreti boş bırakın.",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "Kar makineleri",
       "studio-led": "LED duvarlar",
       "studio-tracking": "Kamera takibi",
+      "dienstleistungen-kreativentwicklung": "Yaratıcı geliştirme",
+      "dienstleistungen-kooperationen": "İş birlikleri",
       "dienstleistungen-animation": "Animasyon",
       "dienstleistungen-schnitt": "Film kurgusu",
       "dienstleistungen-farbe": "Renk düzenleme",

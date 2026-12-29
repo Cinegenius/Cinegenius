@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Package, Store, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Handshake, Package, Store, X } from "lucide-react";
 import type { DirectoryMapItem } from "@/components/DirectoryMap";
 import type { DirectoryPin } from "@/lib/marketplace-company-pins";
 import ListingImage from "@/components/ListingImage";
@@ -54,7 +54,10 @@ export default function CompanyMapPreview({ slug, offers, selectedId, back, clos
   const [total, setTotal] = useState<number | null>(null);
   const start = Math.floor(Math.min(index, offers.length - 1) / size) * size;
   const end = Math.min(start + size, offers.length);
-  const hasCatalog = total === null ? offers.some(offer => !offer.catalogCompany?.standalone) : total > 0;
+  const servicesOnly = offers.every(offer => offer.companyService);
+  const hasCatalog = !servicesOnly && (total === null
+    ? offers.some(offer => !offer.companyService && !offer.catalogCompany?.standalone)
+    : total > 0);
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => setSize(entry.contentRect.width >= 500 ? 3 : 2));
@@ -65,6 +68,7 @@ export default function CompanyMapPreview({ slug, offers, selectedId, back, clos
   // Fetch one public count on selection only. A slow or unavailable count must
   // never prevent browsing the matching offers or opening the full catalog.
   useEffect(() => {
+    if (servicesOnly) return;
     const controller = new AbortController();
     void fetch(`/api/company-catalog?slug=${encodeURIComponent(slug)}&summary=1`, { signal: controller.signal })
       .then(res => res.ok ? res.json() : null)
@@ -73,7 +77,7 @@ export default function CompanyMapPreview({ slug, offers, selectedId, back, clos
         if (!controller.signal.aborted && Number.isSafeInteger(count) && count >= 0) setTotal(count);
       }).catch(() => {});
     return () => controller.abort();
-  }, [slug]);
+  }, [slug, servicesOnly]);
 
   return <section ref={container} data-company-preview className={panel}>
     <div className="directory-map-company-heading flex items-center gap-1 px-1 py-2">
@@ -91,15 +95,18 @@ export default function CompanyMapPreview({ slug, offers, selectedId, back, clos
       {offers.slice(start, end).map(offer => <Link href={offer.href} key={offer.id} prefetch={false}
         className="directory-map-offer group flex min-w-0 flex-col rounded-lg focus-visible:outline-2 focus-visible:outline-gold">
         <div className="directory-map-offer-photo relative mb-1.5 flex h-24 items-center justify-center overflow-hidden rounded-lg bg-white text-gray-500">
-          {offer.image ? <ListingImage src={offer.image} alt="" fill mediaSize="thumbnail" sizes="200px" className="object-contain" /> : <Package size={26} />}
+          {offer.image ? <ListingImage src={offer.image} alt="" fill mediaSize="thumbnail" sizes="200px" className="object-contain" />
+            : offer.companyService ? <Handshake size={26} aria-hidden="true" /> : <Package size={26} />}
         </div>
-        <span className="line-clamp-2 text-xs font-semibold group-hover:text-gold [overflow-wrap:anywhere]" title={offer.title}>{offer.title}</span>
+        <span className="line-clamp-2 text-xs font-semibold group-hover:text-gold [overflow-wrap:anywhere]" title={offer.title}>
+          {offer.companyService ? <TranslatedText kind="service" id={offer.id} field="title">{offer.title}</TranslatedText> : offer.title}
+        </span>
         {offer.priceLabel && <span className="mt-auto pt-1 text-xs text-text-secondary [overflow-wrap:anywhere]">{offer.priceLabel}</span>}
       </Link>)}
     </div>
     <div className="flex flex-wrap items-center justify-between gap-x-1 border-t border-border ps-3">
       <Link href={`/companies/${encodeURIComponent(slug)}${hasCatalog ? "#catalog" : ""}`} prefetch={false} className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-gold hover:underline">
-        {t(hasCatalog ? "catalogLink" : "company")}{total !== null && total > 0 && ` · ${format.number(total)}`}<ArrowUpRight size={15} className="shrink-0 rtl:-rotate-90" />
+        {t(hasCatalog ? "catalogLink" : "company")}{hasCatalog && total !== null && total > 0 && ` · ${format.number(total)}`}<ArrowUpRight size={15} className="shrink-0 rtl:-rotate-90" />
       </Link>
       {offers.length > size && <div className="ms-auto flex items-center">
         <button type="button" data-company-prev className={control} disabled={!start} aria-label={catalog("previous")} onClick={() => setIndex(start - size)}><ChevronLeft size={16} className="rtl:rotate-180" /></button>

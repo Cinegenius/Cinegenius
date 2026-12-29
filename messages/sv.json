@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Visa även på marknadsplatsen",
+    "marketplaceAll": "Visa även alla tjänster på marknadsplatsen",
+    "marketplacePlace": "Ange först ort och land i företagsprofilen eller avmarkera tjänsterna som valts för marknadsplatsen.",
+    "marketplaceNote": "Prisanteckningen finns kvar i företagsprofilen. På marknadsplatsen visas ”Pris på förfrågan”.",
     "chooseFile": "Välj CSV-fil",
     "title": "Importera tjänster från CSV",
     "help": "Högst {limit} tjänster. Ange projektpris eller fast pris i project_price och valuta i currency. Lämna priset tomt för offert på begäran.",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "Snömaskiner",
       "studio-led": "LED-väggar",
       "studio-tracking": "Kameraspårning",
+      "dienstleistungen-kreativentwicklung": "Kreativ utveckling",
+      "dienstleistungen-kooperationen": "Samarbeten",
       "dienstleistungen-animation": "Animation",
       "dienstleistungen-schnitt": "Filmklippning",
       "dienstleistungen-farbe": "Färgkorrigering",

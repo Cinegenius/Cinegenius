@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "మార్కెట్‌ప్లేస్‌లో కూడా చూపించు",
+    "marketplaceAll": "అన్ని సేవలను మార్కెట్‌ప్లేస్‌లో కూడా చూపించు",
+    "marketplacePlace": "ముందుగా కంపెనీ ప్రొఫైల్‌లో నగరం, దేశం జోడించండి లేదా మార్కెట్‌ప్లేస్ కోసం చేసిన ఎంపికను తీసివేయండి.",
+    "marketplaceNote": "ధర గురించిన గమనిక కంపెనీ ప్రొఫైల్‌లో ఉంటుంది. మార్కెట్‌ప్లేస్‌లో “ధర అభ్యర్థనపై” అని కనిపిస్తుంది.",
     "chooseFile": "CSV ఫైల్ ఎంచుకోండి",
     "title": "CSV నుంచి సేవలను దిగుమతి చేయండి",
     "help": "గరిష్ఠంగా {limit} సేవలు. ప్రాజెక్టు ధర లేదా స్థిర రుసుమును project_price లో, కరెన్సీని currency లో నమోదు చేయండి. అభ్యర్థనపై ధర చెప్పేందుకు ధరను ఖాళీగా ఉంచండి.",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "కృత్రిమ మంచు యంత్రాలు",
       "studio-led": "LED తెరల గోడలు",
       "studio-tracking": "కెమెరా ట్రాకింగ్",
+      "dienstleistungen-kreativentwicklung": "సృజనాత్మక అభివృద్ధి",
+      "dienstleistungen-kooperationen": "సహకారాలు",
       "dienstleistungen-animation": "యానిమేషన్",
       "dienstleistungen-schnitt": "సినిమా ఎడిటింగ్",
       "dienstleistungen-farbe": "కలర్ గ్రేడింగ్",

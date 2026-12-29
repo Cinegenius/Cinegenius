@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "同时在市场展示",
+    "marketplaceAll": "所有服务同时在市场展示",
+    "marketplacePlace": "请先在公司资料中填写城市和国家，或取消勾选要在市场展示的服务。",
+    "marketplaceNote": "价格说明将保留在公司资料中。市场上将显示“价格面议”。",
     "chooseFile": "选择 CSV 文件",
     "title": "从 CSV 导入服务",
     "help": "最多导入 {limit} 项服务。在 project_price 中填写项目价格或固定费用，在 currency 中填写币种。如需询价，请将价格留空。",
@@ -2339,6 +2343,8 @@
       "sfx-schnee": "造雪机",
       "studio-led": "LED 屏幕墙",
       "studio-tracking": "摄像机跟踪",
+      "dienstleistungen-kreativentwicklung": "创意开发",
+      "dienstleistungen-kooperationen": "合作项目",
       "dienstleistungen-animation": "动画制作",
       "dienstleistungen-schnitt": "影片剪辑",
       "dienstleistungen-farbe": "调色",

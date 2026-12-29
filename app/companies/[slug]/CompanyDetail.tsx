@@ -563,7 +563,8 @@ export default function CompanyDetail({
       )}
       <div className={nativeAppearance ? "grid grid-cols-1 sm:grid-cols-2 gap-3" : parts.offers}>
         {services.map((svc) => (
-          <div key={svc.id} className="min-w-0 p-4 bg-bg-secondary border border-border rounded-xl">
+          <div key={svc.id} id={`service-${svc.id}`} tabIndex={-1}
+            className="min-w-0 scroll-mt-24 p-4 bg-bg-secondary border border-border rounded-xl target:outline-2 target:outline-gold target:outline-offset-4">
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-[10px] uppercase tracking-wide font-semibold text-text-muted px-2 py-0.5 bg-bg-elevated border border-border rounded-full">
                 {nativeAppearance ? companyServiceLabel(svc.type,uiText) : taxonomyLabel(companyServiceLabel(svc.type,uiText), uiText)}

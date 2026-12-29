@@ -29,6 +29,7 @@ const LocationMap = dynamic(() => import("./LocationMap"), { ssr: false, loading
 export type DirectoryMapItem = {
   entityId?: string;
   catalogCompany?: CatalogCompany;
+  companyService?: boolean;
   id: string; title: string; city: string; subtitle: string; href: string; image: string;
   logoBackground?: CompanyLogoBackground;
   verified?: boolean; priceLabel?: string; focalPoint?: { x: number; y: number } | null;
@@ -56,7 +57,7 @@ export default function DirectoryMap({ fitResults, items, kind, bounds, onBounds
     ...item, type: "", price: 0, lat: item.lat ?? null, lng: item.lng ?? null,
     companyMarker: item.offers ? t("companyMarker", { name: item.title, city: item.city, count: item.offers.length }) : undefined,
     titleContent: item.offers ? item.title : kind === "marketplace"
-      ? <TranslatedText kind="listing" id={item.id} field="title">{item.title}</TranslatedText>
+      ? <TranslatedText kind={item.companyService ? "service" : "listing"} id={item.id} field="title">{item.title}</TranslatedText>
       : <>{item.title}{kind === "crew" && <VerifiedBadge verified={item.verified} label={common("verified")} />}</>,
   })), [pins, kind, common, t]);
   const counts = useMemo(() => directoryEntityCounts(items, bounds), [items, bounds]);

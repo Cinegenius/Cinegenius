@@ -11,6 +11,10 @@ function details(family: string, labels: Record<string, string>): MarketplaceGro
 
 export const DEPARTMENTS: MarketplaceDept[] = [
   {"id": "dienstleistungen", "label": "Dienstleistungen", "iconName": "Wrench", "color": "slate", "legacyValues": [], "groups": [{"id": "dienstleistungen-kamera", "label": "Kamera, Steadicam & Fotografie", "items": [{"label": "Kamera, Steadicam & Fotografie", "value": "dienstleistungen-kamera"}]}, {"id": "dienstleistungen-licht", "label": "Licht, Pultbedienung & Grip", "items": [{"label": "Licht, Pultbedienung & Grip", "value": "dienstleistungen-licht"}]}, {"id": "dienstleistungen-ton", "label": "Ton & Audio", "items": [{"label": "Ton & Audio", "value": "dienstleistungen-ton"}]}, {"id": "dienstleistungen-kostuem-maske", "label": "Kostüm, Maske & Styling", "items": [{"label": "Kostüm, Maske & Styling", "value": "dienstleistungen-kostuem-maske"}]}, {"id": "dienstleistungen-handwerk", "label": "Handwerk & Setbau", "items": [{"label": "Handwerk & Setbau", "value": "dienstleistungen-handwerk"}]}, {"id": "dienstleistungen-produktion", "label": "Produktion & Crew-Service", "items": [{"label": "Produktion & Crew-Service", "value": "dienstleistungen-produktion"}]},
+    ...details("dienstleistungen-produktion", {
+      "dienstleistungen-kreativentwicklung": "Kreativentwicklung",
+      "dienstleistungen-kooperationen": "Kooperationen",
+    }),
     ...details("dienstleistungen-postproduktion", {
       "dienstleistungen-animation": "Animation",
       "dienstleistungen-schnitt": "Filmschnitt",

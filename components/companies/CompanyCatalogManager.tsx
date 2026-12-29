@@ -17,7 +17,7 @@ import {decodeCatalogFile} from '@/lib/company-catalog-file';
 import {CATALOG_COLUMNS,COMPANY_CATALOG_FILE_BYTES,parseCatalogCsv,type CatalogEquipment,type CatalogIssue} from '@/lib/company-catalog';
 import {DEPARTMENTS} from '@/lib/marketplaceCategories';
 
-type Summary={limits:{catalog:number;marketplace:number;storage:number;plan:string};published:number;total:number;selected:string[];categories:string[]};
+type Summary={limits:{catalog:number;marketplace:number;storage:number;plan:string};published:number;total:number;selected:string[];service_selected?:number;categories:string[]};
 type Preview={revision:string;created:number;updated:number;unchanged:number;ignored:string[];sample:Array<{name:string;catalog_reference:string;category:string;catalog_mode:string}>};
 class CatalogRequestError extends Error {
  readonly status:number;
@@ -154,7 +154,7 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
  const button=`${buttonBase} text-gold`;
  return <section className="min-w-0 space-y-6">
   <header className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-2xl font-semibold">{t('title')}</h2><Link className={button} href={`/companies/${encodeURIComponent(slug)}#catalog`}>{t('publicCatalog')} ↗</Link></header>
-  {summary&&<div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('published')}</p><p className="text-xl font-semibold">{summary.published} / {summary.limits.catalog}</p></div><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('marketplace')}</p><p className="text-xl font-semibold">{summary.selected.length} / {summary.limits.marketplace}</p></div></div>}
+  {summary&&<div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('published')}</p><p className="text-xl font-semibold">{summary.published} / {summary.limits.catalog}</p></div><div className="rounded-xl border border-border bg-bg-secondary p-4"><p className="text-sm text-text-muted">{t('marketplace')}</p><p className="text-xl font-semibold">{summary.selected.length + (summary.service_selected ?? 0)} / {summary.limits.marketplace}</p></div></div>}
   {canEdit&&!editing&&!addingPhotos&&<div className="flex flex-wrap gap-3">
    <button type="button" disabled={busy} className={`${buttonBase} bg-gold text-bg-primary max-sm:w-full`} onClick={()=>{setNotice('');setAddingPhotos(true);}}>{ui('FundusCompany.start')}</button>
    <button type="button" disabled={busy} className={`${button} max-sm:w-full`} onClick={()=>setEditing({id:crypto.randomUUID(),name:'',category:''})}>{t('newItem')}</button>
@@ -169,7 +169,7 @@ function Manager({companyId,slug,canEdit,showMapInvite,account}:ManagerProps&{ac
    if(showMapInvite&&!csv&&summary?.total===0)window.requestAnimationFrame(()=>saved.current?.scrollIntoView({block:'center'}));
   }} onClose={()=>setEditing(null)}/>}
   {canEdit&&<div ref={servicePanel} className="scroll-mt-24">
-   <CompanyServiceImport key={serviceFile?.generation??0} account={account} companyId={companyId} initial={serviceFile}/>
+   <CompanyServiceImport key={serviceFile?.generation??0} account={account} companyId={companyId} initial={serviceFile} onSaved={()=>setRefresh(n=>n+1)}/>
   </div>}
   {canEdit&&<details data-ph-no-capture data-sentry-mask className="min-w-0 rounded-xl border border-border bg-bg-secondary p-4" open={importOpen} onToggle={e=>setImportOpen(e.currentTarget.open)}>
    <summary className="min-h-11 cursor-pointer font-semibold">{t('importTitle')}</summary>

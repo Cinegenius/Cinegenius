@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Mostrar também no marketplace",
+    "marketplaceAll": "Mostrar todos os serviços também no marketplace",
+    "marketplacePlace": "Primeiro, adicione a cidade e o país ao perfil da empresa ou desmarque os serviços selecionados para o marketplace.",
+    "marketplaceNote": "A observação sobre o preço fica no perfil da empresa. No marketplace, aparecerá “Preço sob consulta”.",
     "chooseFile": "Escolher arquivo CSV",
     "title": "Importar serviços de CSV",
     "help": "Até {limit} serviços. Informe o preço por projeto ou o valor fixo em project_price e a moeda em currency. Para orçamento sob consulta, deixe o preço em branco.",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "Máquinas de neve",
       "studio-led": "Paredes de LED",
       "studio-tracking": "Rastreamento de câmera",
+      "dienstleistungen-kreativentwicklung": "Desenvolvimento criativo",
+      "dienstleistungen-kooperationen": "Colaborações",
       "dienstleistungen-animation": "Animação",
       "dienstleistungen-schnitt": "Montagem de filmes",
       "dienstleistungen-farbe": "Correção de cor",

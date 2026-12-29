@@ -19,12 +19,21 @@ export default function CompanyServiceImport({companyId,account,initial,onSaved}
   const [file,setFile]=useState(()=>initial?preview(initial):null);
   const [busy,setBusy]=useState(false), [accepted,setAccepted]=useState(false);
   const [error,setError]=useState(""), [saved,setSaved]=useState(0);
+  const [marketplace,setMarketplace]=useState<Set<number>>(()=>new Set());
   const lock=useRef(false);
+
+  function selectRow(index:number, checked:boolean){
+    setMarketplace(current=>{
+      const next=new Set(current);
+      if(checked)next.add(index);else next.delete(index);
+      return next;
+    });
+  }
 
   async function choose(source:File){
     if(lock.current)return;
     lock.current=true;
-    setBusy(true);setAccepted(false);setError("");setSaved(0);setFile(null);
+    setBusy(true);setAccepted(false);setError("");setSaved(0);setFile(null);setMarketplace(new Set());
     try{
       if(!source.size || source.size>COMPANY_CATALOG_FILE_BYTES || !/\.(csv|txt|tsv)$/i.test(source.name))throw new Error();
       const text=decodeCatalogFile(new Uint8Array(await source.arrayBuffer()));
@@ -39,11 +48,18 @@ export default function CompanyServiceImport({companyId,account,initial,onSaved}
       const res=await fetch("/api/company-services/import",{method:"POST",headers:{
         "Content-Type":"text/csv;charset=utf-8","X-Company-Id":companyId,"X-Account-Id":account,
         "X-Service-Action":"publish","X-Accept-Ignored":accepted?"yes":"no",
+        ...(marketplace.size ? {"X-Service-Marketplace":JSON.stringify([...marketplace].sort((a,b)=>a-b))} : {}),
       },body:file.text});
-      if(!res.ok){setError(res.status===409?s("duplicate"):res.status===429?c("retry"):c("unavailable"));return;}
+      if(!res.ok){
+        const code=res.status===422?(await res.json()).code:undefined;
+        if(code==="marketplace_limit")setError(c("catalog_marketplace_limit"));
+        else if(code==="marketplace_place")setError(s("marketplacePlace"));
+        else setError(res.status===409?s("duplicate"):res.status===429?c("retry"):c("unavailable"));
+        return;
+      }
       const result=await res.json();
       if(result.count!==file.rows.length)throw new Error();
-      setSaved(result.count);setFile(null);setAccepted(false);onSaved?.();
+      setSaved(result.count);setFile(null);setAccepted(false);setMarketplace(new Set());onSaved?.();
     }catch{setError(c("unavailable"));}
     finally{lock.current=false;setBusy(false);}
   }
@@ -73,12 +89,24 @@ export default function CompanyServiceImport({companyId,account,initial,onSaved}
       </div>}
       {file && file.rows.length>0 && <>
         <h3 className="font-semibold">{c("preview")} · {file.rows.length}</h3>
+        {file.rows.length>1&&<label className="flex min-h-11 cursor-pointer items-center gap-2 font-medium">
+          <input type="checkbox" className="size-5 shrink-0 accent-gold" disabled={busy}
+            ref={node=>{if(node)node.indeterminate=marketplace.size>0&&marketplace.size<file.rows.length;}}
+            checked={marketplace.size===file.rows.length}
+            onChange={e=>setMarketplace(e.target.checked?new Set(file.rows.keys()):new Set())}/>
+          <span>{s("marketplaceAll")} · <bdi>{marketplace.size} / {file.rows.length}</bdi></span>
+        </label>}
         <div role="region" aria-label={c("preview")} tabIndex={0} className="max-h-80 divide-y divide-border overflow-y-auto border-y border-border">
-          {file.rows.map(row=><article className="space-y-1 py-3" key={row.reference}>
+          {file.rows.map((row,index)=><article className="space-y-1 py-3" key={row.reference}>
             <div className="flex flex-wrap justify-between gap-1"><strong dir="auto">{row.title}</strong>
               <span className="text-gold">{row.amount===null?t("AdminReview.fields.price_on_request"):<ServicePrice note={row.amount+" "+row.currency+" / project"}/>}</span></div>
             <p className="text-text-muted">{companyServiceLabel(row.type,t)} · <bdi>{row.reference}</bdi></p>
             {row.description&&<p className="whitespace-pre-line" dir="auto">{row.description}</p>}
+            <label className="flex min-h-11 cursor-pointer items-center gap-2">
+              <input type="checkbox" disabled={busy} className="size-5 shrink-0 accent-gold"
+                checked={marketplace.has(index)} onChange={e=>selectRow(index,e.target.checked)}/>
+              <span>{s("marketplace")}<span className="sr-only"> · {row.title} · {row.reference}</span></span>
+            </label>
           </article>)}
         </div>
         {!!file.ignored.length && <label className="flex min-h-11 items-center gap-2">

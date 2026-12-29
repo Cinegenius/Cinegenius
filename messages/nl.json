@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Ook op de marktplaats tonen",
+    "marketplaceAll": "Alle diensten ook op de marktplaats tonen",
+    "marketplacePlace": "Vul eerst de plaats en het land in op je bedrijfsprofiel of maak je selectie voor de marktplaats ongedaan.",
+    "marketplaceNote": "Je prijstoelichting blijft op je bedrijfsprofiel staan. Op de marktplaats verschijnt ‘Prijs op aanvraag’.",
     "chooseFile": "CSV-bestand kiezen",
     "title": "Diensten uit CSV importeren",
     "help": "Maximaal {limit} diensten. Vul de projectprijs of vaste prijs in bij project_price en de valuta bij currency. Laat de prijs leeg voor een offerte op aanvraag.",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "Sneeuwmachines",
       "studio-led": "Ledwanden",
       "studio-tracking": "Cameratracking",
+      "dienstleistungen-kreativentwicklung": "Creatieve ontwikkeling",
+      "dienstleistungen-kooperationen": "Samenwerkingen",
       "dienstleistungen-animation": "Animatie",
       "dienstleistungen-schnitt": "Filmmontage",
       "dienstleistungen-farbe": "Kleurcorrectie",

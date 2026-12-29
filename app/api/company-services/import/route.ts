@@ -1,13 +1,28 @@
 import {createHash} from "node:crypto";
 import {NextResponse} from "next/server";
-import {requireAuth} from "@/lib/auth";
-import {hasCompanyCapability} from "@/lib/company-access";
+import {refreshPublicServices,serviceEditor,serviceFailure,serviceReply} from "../write";
 import {db} from "@/lib/db";
 import {rateLimit} from "@/lib/rateLimit";
 import {COMPANY_CATALOG_FILE_BYTES} from "@/lib/company-catalog";
 import {parseServiceCsv} from "@/lib/company-service-import";
 
-const respond = (status:number, count=0) => NextResponse.json({count}, {status,headers:{"Cache-Control":"private, no-store"}});
+const respond = (status:number, count=0) => serviceReply({count},status);
+
+// Indexes refer to parsed rows, never to physical lines (quoted cells can span lines).
+function marketplaceRows(header:string|null, rowCount:number) {
+  const selected = new Set<number>();
+  if (header === null) return selected;
+  // Refuse fractional, exponential and negative literals before JSON can round them.
+  if (!/^[\[\],\d\s]+$/.test(header)) return null;
+  let indexes: unknown;
+  try { indexes = JSON.parse(header); } catch { return null; }
+  if (!Array.isArray(indexes) || indexes.length > rowCount) return null;
+  for (const index of indexes) {
+    if (!Number.isSafeInteger(index) || index < 0 || index >= rowCount || selected.has(index)) return null;
+    selected.add(index);
+  }
+  return selected;
+}
 
 // Stable per company and reference. A single insert is atomic, including concurrent retries.
 // Never upsert a service that someone may have edited manually since the original import.
@@ -33,24 +48,25 @@ async function readFile(req:Request) {
 }
 
 export async function POST(req:Request) {
-  const auth=await requireAuth();
+  const auth=await serviceEditor(req);
   if(auth instanceof NextResponse)return auth;
-  const company=req.headers.get("x-company-id")?.toLowerCase();
-  if(!company || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(company)
-    || req.headers.get("x-account-id")!==auth.userId
-    || !await hasCompanyCapability(company,auth.userId,"edit_offers"))return respond(403);
+  const {company}=auth;
   if(req.headers.get("x-service-action")!=="publish")return respond(400);
   if(!(await rateLimit("company-service-import:"+auth.userId,10,60)).allowed)return respond(429);
   let text;
   try {text=await readFile(req);} catch {return respond(400);}
   const {rows,issues,ignored}=parseServiceCsv(text);
   if(issues.length || !rows.length || (ignored.length && req.headers.get("x-accept-ignored")!=="yes"))return respond(400);
+  const selected=marketplaceRows(req.headers.get("x-service-marketplace"),rows.length);
+  if(!selected)return respond(400);
   const entries=rows.map(({reference,type,title,description,amount,currency},order)=>({
     id:serviceId(company,reference),company_id:company,type,title,description,order,
+    marketplace_visible:selected.has(order),
     use_cases:[],price_on_request:amount===null,
     price_note:amount===null ? null : amount+" "+currency+" / project",
   }));
-  const {error}=await db.from("company_services").insert(entries);
-  if(error)return respond(error.code==="23505"?409:503);
+  const {error,count}=await db.from("company_services").insert(entries,{count:"exact"});
+  if(error || count!==entries.length)return serviceFailure(error);
+  refreshPublicServices();
   return respond(201,entries.length);
 }

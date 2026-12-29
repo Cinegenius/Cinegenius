@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "マーケットプレイスにも掲載する",
+    "marketplaceAll": "すべてのサービスをマーケットプレイスにも掲載する",
+    "marketplacePlace": "先に会社プロフィールに都市名と国を追加するか、マーケットプレイスへの掲載の選択を解除してください。",
+    "marketplaceNote": "料金に関するメモは会社プロフィールにのみ表示され、マーケットプレイスには「価格はお問い合わせください」と表示されます。",
     "chooseFile": "CSVファイルを選択",
     "title": "CSV からサービスをインポート",
     "help": "最大 {limit} 件。案件単価または定額料金を project_price に、通貨を currency に入力します。個別見積もりの場合は料金を空欄にしてください。",
@@ -2339,6 +2343,8 @@
       "sfx-schnee": "降雪機",
       "studio-led": "LEDウォール",
       "studio-tracking": "カメラトラッキング",
+      "dienstleistungen-kreativentwicklung": "クリエイティブ開発",
+      "dienstleistungen-kooperationen": "共同制作",
       "dienstleistungen-animation": "アニメーション制作",
       "dienstleistungen-schnitt": "映像編集",
       "dienstleistungen-farbe": "カラーグレーディング",

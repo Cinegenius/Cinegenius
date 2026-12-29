@@ -55,6 +55,17 @@ export function marketplaceCardData(row: Record<string, unknown>) {
   const offer = meta.marketplace && typeof meta.marketplace === "object" && !Array.isArray(meta.marketplace)
     ? meta.marketplace as Record<string, unknown> : null;
   const mode = offer?.mode;
+  // A company service lives in its public profile. Ordinary service advertisements
+  // keep their own listing page, even when the advertiser is a company.
+  const fromCatalog = row.catalog_source === "company_catalog";
+  const companyService = fromCatalog && mode === "service";
+  const slug = typeof row.company_slug === "string" ? row.company_slug.trim() : "";
+  let href: string | undefined;
+  if (fromCatalog) {
+    href = !slug || slug === "." || slug === ".." ? "/companies" : companyService
+      ? `/companies/${encodeURIComponent(slug)}#service-${encodeURIComponent(String(row.id))}`
+      : catalogItemHref(slug, String(row.id));
+  }
   const rentalType = mode === "service" ? "dienstleistung" : mode === "both" ? "beides" : mode === "sale" ? "kauf" : mode === "rent" ? "miete" : meta.rental_type;
   const focal = meta.focal_point;
   return {
@@ -63,7 +74,7 @@ export function marketplaceCardData(row: Record<string, unknown>) {
     id: String(row.id), title: String(row.title ?? ""), type: String(row.type ?? "prop"),
     category: String(row.category ?? ""), location: String(row.city ?? ""),
     dailyRate: Number(row.price) || 0, image: String(row.image_url ?? ""),
-    href: row.catalog_source === "company_catalog" && typeof row.company_slug === "string" ? catalogItemHref(row.company_slug, String(row.id)) : undefined,
+    href, companyService,
     vendor: typeof row.vendor_name === "string" ? row.vendor_name : "", condition: mode !== "service" && typeof meta.condition === "string" ? meta.condition : "",
     era: null, delivery: mode !== "service" && (meta.delivery === true || (Array.isArray(offer?.fulfilment) && offer.fulfilment.includes("delivery"))),
     rentalType: (rentalType === "kauf" || rentalType === "beides" || rentalType === "dienstleistung" ? rentalType : "miete") as "miete" | "kauf" | "beides" | "dienstleistung",

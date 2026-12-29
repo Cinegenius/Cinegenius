@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Auch im Marktplatz zeigen",
+    "marketplaceAll": "Alle Leistungen auch im Marktplatz zeigen",
+    "marketplacePlace": "Bitte ergänze zuerst Ort und Land im Firmenprofil oder hebe die Marktplatzauswahl auf.",
+    "marketplaceNote": "Die Preisnotiz bleibt im Firmenprofil. Im Marktplatz steht „Preis auf Anfrage“.",
     "chooseFile": "CSV-Datei auswählen",
     "title": "Dienstleistungen aus CSV importieren",
     "help": "Bis zu {limit} Leistungen. Trage den Projekt- oder Pauschalpreis in project_price und die Währung in currency ein. Für „Preis auf Anfrage“ lass den Preis leer.",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "Schneemaschinen",
       "studio-led": "LED-Wände",
       "studio-tracking": "Kameratracking",
+      "dienstleistungen-kreativentwicklung": "Kreativentwicklung",
+      "dienstleistungen-kooperationen": "Kooperationen",
       "dienstleistungen-animation": "Animation",
       "dienstleistungen-schnitt": "Filmschnitt",
       "dienstleistungen-farbe": "Farbkorrektur",

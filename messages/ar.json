@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "عرض الخدمة في السوق أيضًا",
+    "marketplaceAll": "عرض جميع الخدمات في السوق أيضًا",
+    "marketplacePlace": "أضف المدينة والبلد إلى ملف الشركة أولًا أو ألغِ اختيار العرض في السوق.",
+    "marketplaceNote": "تظهر ملاحظة السعر في ملف الشركة فقط. سيعرض السوق «السعر عند الطلب».",
     "chooseFile": "اختيار ملف CSV",
     "title": "استيراد الخدمات من ملف CSV",
     "help": "حتى {limit} خدمة. أدخل سعر المشروع أو المبلغ المقطوع في project_price والعملة في currency. اترك السعر فارغًا لتقديم عرض عند الطلب.",
@@ -2321,6 +2325,8 @@
       "sfx-schnee": "آلات الثلج الاصطناعي",
       "studio-led": "جدران شاشات LED",
       "studio-tracking": "تتبّع حركة الكاميرا",
+      "dienstleistungen-kreativentwicklung": "التطوير الإبداعي",
+      "dienstleistungen-kooperationen": "التعاون",
       "dienstleistungen-animation": "رسوم متحركة",
       "dienstleistungen-schnitt": "مونتاج الأفلام",
       "dienstleistungen-farbe": "تدريج الألوان",

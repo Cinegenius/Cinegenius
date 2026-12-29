@@ -71,11 +71,16 @@ type Prop = {
   dailyRate: number; image: string; condition: string; era: string | null;
   delivery: boolean; rentalType?: "miete" | "kauf" | "beides" | "dienstleistung"; focalPoint?: { x: number; y: number } | null;
   description?: string; isReal?: boolean; type?: string; meta?: Record<string, unknown> | null;
-  ownerId?: string;
+  ownerId?: string; companyService?: boolean;
   lat?: number | null; lng?: number | null;
 };
 
 type RatingData = { avg: number; count: number } | undefined;
+
+function offerPrice(p: Prop, locale: string, translate: (key: string) => string) {
+  // Legacy rental offers use a daily default. Never infer a daily rate for a company service.
+  return listingPriceLabel(p.dailyRate, { ...p.meta, rental_type: p.rentalType }, p.companyService ? "" : "/Tag", locale, translate);
+}
 
 // ─── Prop card ────────────────────────────────────────────────────
 
@@ -100,14 +105,19 @@ function PropCard({ p, list, ratingSpace, ratingData, myRating, onRate, canRate,
         {p.image ? <ListingImage src={p.image} alt="" fill mediaSize="thumbnail" loading="lazy" ambient={!list}
           sizes={list ? "64px" : "(min-width: 1200px) 17vw, (min-width: 1000px) 25vw, (min-width: 768px) 33vw, 50vw"}
           className="object-cover" style={{ objectPosition: p.focalPoint ? `${p.focalPoint.x}% ${p.focalPoint.y}%` : "50% 66%" }} />
-          : <div className="flex h-full items-center justify-center text-text-muted"><Package size={24} aria-hidden="true" /></div>}
+          : <div className="flex h-full items-center justify-center text-text-muted">
+            {p.companyService ? <Handshake size={24} aria-hidden="true" /> : <Package size={24} aria-hidden="true" />}
+          </div>}
       </div>
       <div className="directory-entry-body bg-bg-secondary">
         <span className="text-xs font-medium text-gold">{market(p.rentalType === "kauf" ? "sale" : p.rentalType === "beides" ? "both" : p.rentalType === "dienstleistung" ? "service" : "rent")}</span>
-        <h3 className="directory-entry-title" title={p.title}>{p.catalog_source === "company_catalog" ? p.title : <TranslatedText kind="listing" id={p.id} field="title">{p.title}</TranslatedText>}</h3>
+        <h3 className="directory-entry-title" title={p.title}>
+          {p.companyService ? <TranslatedText kind="service" id={p.id} field="title">{p.title}</TranslatedText>
+            : p.catalog_source === "company_catalog" ? p.title : <TranslatedText kind="listing" id={p.id} field="title">{p.title}</TranslatedText>}
+        </h3>
         <p className="directory-entry-place"><MapPin size={11} aria-hidden="true" /><span title={p.location || p.vendor}>{p.location || p.vendor}</span></p>
         {p.provider_kind === "company" && <p className="line-clamp-2 break-words text-xs text-text-muted" title={p.vendor}>{p.vendor}</p>}
-        <p className="directory-entry-price font-bold">{listingPriceLabel(p.dailyRate, { ...p.meta, rental_type: p.rentalType }, "/Tag", locale, market)}</p>
+        <p className="directory-entry-price font-bold">{offerPrice(p, locale, market)}</p>
       </div>
     </Link>
     {favorite}
@@ -379,8 +389,8 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const mapItems = useMemo(() => resultRows.map(row => ({
     id: row.id, title: row.title, city: row.location, subtitle: marketplaceCategoryLabel(row.category, catalog),
     href: typeof row.href === "string" ? row.href : row.type === "vehicle" ? `/vehicles/${encodeURIComponent(row.id)}` : `/props/${encodeURIComponent(row.id)}`,
-    image: row.image, focalPoint: row.focalPoint, ...marketplacePinFields(row),
-    priceLabel: listingPriceLabel(row.dailyRate, { ...row.meta, rental_type: row.rentalType }, "/Tag", locale, key => uiText(`MarketplaceOffer.${key}`)),
+    image: row.image, focalPoint: row.focalPoint, companyService: row.companyService, ...marketplacePinFields(row),
+    priceLabel: offerPrice(row, locale, key => uiText(`MarketplaceOffer.${key}`)),
   })), [resultRows, catalog, locale, uiText]);
   const selection = useNativeDirectorySelection("marketplace", mapItems, map.bounds);
   // Only an explicit list tap should move the viewport. Restoring a saved

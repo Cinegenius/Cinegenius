@@ -1,5 +1,9 @@
 {
   "ServiceImport": {
+    "marketplace": "Megjelenítés a piacon is",
+    "marketplaceAll": "Az összes szolgáltatás megjelenítése a piacon is",
+    "marketplacePlace": "Előbb add meg a várost és az országot a céges profilban, vagy kapcsold ki a piaci megjelenítést.",
+    "marketplaceNote": "Az árhoz fűzött megjegyzés a céges profilon marad. A piacon az „Ár kérésre” felirat jelenik meg.",
     "chooseFile": "CSV-fájl kiválasztása",
     "title": "Szolgáltatások importálása CSV-ből",
     "help": "Legfeljebb {limit} szolgáltatás. A projektárat vagy az átalánydíjat a project_price, a pénznemet a currency mezőben add meg. Egyedi árajánlathoz hagyd üresen az árat.",
@@ -2270,6 +2274,8 @@
       "sfx-schnee": "Hógépek",
       "studio-led": "LED-falak",
       "studio-tracking": "Kameramozgás követése",
+      "dienstleistungen-kreativentwicklung": "Kreatív fejlesztés",
+      "dienstleistungen-kooperationen": "Együttműködések",
       "dienstleistungen-animation": "Animáció",
       "dienstleistungen-schnitt": "Filmvágás",
       "dienstleistungen-farbe": "Fényelés",
