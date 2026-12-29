@@ -308,6 +308,7 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   const isPublicNewsletterAction = request.method === "POST" && [
     "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/setup-reminders/unsubscribe",
   ].includes(request.nextUrl.pathname);
+  const isMarketplaceRead = request.method === "POST" && request.nextUrl.pathname === "/api/listings/search";
   const isSmartSearchRead = request.method === "POST" && ["/api/search", "/api/search/unified", "/api/search/interpret"].includes(request.nextUrl.pathname);
   const isPublicReportPost = request.method === "POST" && request.nextUrl.pathname === "/api/public-reports";
   const isProjectBrowseRead = request.method === "POST" && request.nextUrl.pathname === "/api/projects/browse";
@@ -366,6 +367,8 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
   } else if (isPublicTranslationRead) {
     // Public display only: the handler re-reads canonical public sources, never
     // client text. Exact POST, origin/flood checks and generation budgets remain.
+  } else if (isMarketplaceRead) {
+    // Public, bounded catalogue filter only. POST /api/listings still requires a session.
   } else if (isSmartSearchRead) {
     // Exact public search POSTs: handlers re-read optional authentication,
     // validate bounded input and retain search rate limits. Other search

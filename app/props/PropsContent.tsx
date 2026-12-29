@@ -40,7 +40,7 @@ import ListingImage from "@/components/ListingImage";
 
 import EmptyState from "@/components/EmptyState";
 import MobileBrowseControls,{ MobileFilterField,MobileFilterSelect,type BrowseChip } from "@/components/MobileBrowseControls";
-import { marketplaceSubsections, pushMarketplaceSection, marketplaceFacetChoices,readMarketplaceSearchFacets,type MarketplaceFacet,MARKETPLACE_PAGE_SIZE,marketplaceSectionKey,marketplaceCardData,marketplaceCategorySelection,readMarketplaceBrowseState,type MarketplaceOfferFilter,type MarketplaceSort } from "@/lib/marketplace-browse";
+import { marketplaceSubsections, pushMarketplaceSection, marketplaceFacetChoices,requestMarketplacePage,readMarketplaceSearchFacets,type MarketplaceFacet,MARKETPLACE_PAGE_SIZE,marketplaceSectionKey,marketplaceCardData,marketplaceCategorySelection,readMarketplaceBrowseState,type MarketplaceOfferFilter,type MarketplaceSort } from "@/lib/marketplace-browse";
 import { MARKETPLACE_SECTION_ORDER,localizedMarketplaceDepartments,marketplaceMatches,marketplaceSearchCategories,marketplaceSearchTerms } from "@/lib/marketplaceCategories";
 import { useAuth,useUser } from "@/lib/public-session";
 import {
@@ -221,15 +221,13 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const parameters = new URLSearchParams();
   if (provider !== "all") parameters.set("provider", provider);
   if (activeCurrency) parameters.set("currency", activeCurrency);
-  if (query) parameters.set("q", query);
-  if (cityText) parameters.set("cityText", cityText);
   if (selectedDept) parameters.set("dept", selectedDept);
   if (selectedSub) parameters.set("sub", selectedSub);
   if (rentalTypeFilter !== "alle") parameters.set("offer", rentalTypeFilter);
   if (sortKey !== "featured") parameters.set("sort", sortKey);
   if (viewMode !== "grid") parameters.set("view", viewMode);
   for (const kind of ["country", "region", "city"] as const) if (placeFilters[kind]) parameters.set(kind, placeFilters[kind]);
-  useViewUrl(parameters.size ? `${pathname}?${parameters}` : pathname);
+  useViewUrl(parameters.size ? `${pathname}?${parameters}` : pathname, 300, (text, place) => { setQuery(text); setCityText(place); });
 
   function openSection(dept:string, sub="") {
     // Persist explicit parent defaults too, for Back after a reload on the child.
@@ -304,7 +302,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
           for (let page = 1; ; page++) {
             fullPoolSignal.throwIfAborted();
             const params = new URLSearchParams(base); params.set("page", String(page));
-            const response = await fetch(`/api/listings?${params}`, { signal: fullPoolSignal });
+            const response = await requestMarketplacePage(params, fullPoolSignal, fetch);
             if (!response.ok) throw new Error("listing_request_failed");
             const result = await response.json();
             if (!Array.isArray(result.data) || !Number.isSafeInteger(result.count) || result.count < 0) throw new Error("invalid_listing_response");
@@ -320,7 +318,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
       }
       if (overview) {
         base.set("sections", "1");
-        void fetch(`/api/listings?${base}`, {signal:controller.signal})
+        void requestMarketplacePage(base, controller.signal, fetch)
           .then(async response => { if(!response.ok)throw new Error("listing_request_failed");return response.json(); })
           .then(result => {
             if(controller.signal.aborted || serial !== requestSerial.current)return;
@@ -331,7 +329,7 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
       }
       void Promise.all(pages.map(async page => {
         const params = new URLSearchParams(base); params.set("page", String(page));
-        const response = await fetch(`/api/listings?${params}`, { signal: controller.signal });
+        const response = await requestMarketplacePage(params, controller.signal, fetch);
         if (!response.ok) throw new Error("listing_request_failed");
         const result = await response.json();
         if (!Array.isArray(result.data) || typeof result.count !== "number" || !Number.isFinite(result.count) || result.count < 0) throw new Error("invalid_listing_response");

@@ -4,6 +4,17 @@ import { placeSearchMatches } from "./places/core";
 import { DEPARTMENTS, groupValues, marketplaceCategory, marketplaceBrowseSection, marketplaceDepartmentIds } from "./marketplaceCategories";
 
 export const MARKETPLACE_PAGE_SIZE = 24;
+
+/** Only catalogue filters may be part of the request URL. Never retry private text over GET. */
+export function requestMarketplacePage(params: URLSearchParams, signal: AbortSignal, request: typeof fetch) {
+  const options = { signal, referrerPolicy: "origin" as const };
+  if (!params.has("q") && !params.has("cityText")) return request(`/api/listings?${params}`, options);
+  return request("/api/listings/search", {
+    ...options, method: "POST", cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.fromEntries(params)),
+  });
+}
 export type MarketplaceSort = "featured" | "price-asc" | "price-desc";
 export type MarketplaceOfferFilter = "alle" | "miete" | "kauf" | "dienstleistung";
 
@@ -120,7 +131,7 @@ export async function readMarketplaceSearchFacets(
   for (let page = 1; ; page++) {
     signal.throwIfAborted();
     const params = new URLSearchParams({ marketplace: "1", facets: "1", q: query, limit: String(limit), page: String(page) });
-    const response = await request(`/api/listings?${params}`, { signal });
+    const response = await requestMarketplacePage(params, signal, request);
     if (!response.ok) throw new Error("marketplace_facets_unavailable");
     const result = await response.json();
     signal.throwIfAborted();
@@ -162,12 +173,15 @@ export function marketplaceSubsections<T extends {category:string}>(rows: T[], d
 export function pushMarketplaceSection(browser:Window, path:string, filters:URLSearchParams, department:string, subcategory="") {
   if (browser.location.pathname!==path) return;
   const params=new URLSearchParams(filters);
+  params.delete("q"); params.delete("cityText");
   params.set("dept",department);
   if (subcategory) params.set("sub",subcategory);
   else params.delete("sub");
   const next=path+"?"+params;
   if (next===path+browser.location.search) return;
   try {
-    browser.history.pushState({...browser.history.state,marketplaceParent:path+browser.location.search},"",next);
+    const parent = new URLSearchParams(browser.location.search);
+    parent.delete("q"); parent.delete("cityText");
+    browser.history.pushState({...browser.history.state,marketplaceParent:parent.size ? path+"?"+parent : path},"",next);
   } catch { /* If history storage is unavailable the filter itself remains usable. */ }
 }

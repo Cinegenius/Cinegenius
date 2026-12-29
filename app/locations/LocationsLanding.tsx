@@ -165,14 +165,14 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
     setMapBounds(next);
     if (nearby.coordinates) setNearbyViewportRevision(current => current + 1);
   };
-  const params = locationLandingParams(filters);
+  const params = locationLandingParams({ ...filters, q: "", cityText: "" });
   const urlParams = params.toString();
-  const filterKey = JSON.stringify([urlParams, effectiveView === "map" ? nearby.coordinates ? nearbyViewportRevision : mapBounds : null, nearby.coordinates ? nearby.session : null, radiusKm, geography.key, placeRadius]);
+  const filterKey = JSON.stringify([filters.q, filters.cityText, urlParams, effectiveView === "map" ? nearby.coordinates ? nearbyViewportRevision : mapBounds : null, nearby.coordinates ? nearby.session : null, radiusKm, geography.key, placeRadius]);
   const visibleCount = pagination.filterKey === filterKey ? pagination.visibleCount : 24;
   const overview = !filmjournal && effectiveView === "grid" && !filters.type && !filters.section && !filters.q.trim();
   const sections = directorySections(filtered, row => locationSectionKey(row.type), LOCATION_SECTION_ORDER, OFFER_DIRECTORY_PREVIEW_SIZE);
   const locations = filtered.slice(0, visibleCount);
-  useViewUrl(urlParams ? `/locations?${urlParams}` : "/locations");
+  useViewUrl(urlParams ? `/locations?${urlParams}` : "/locations", 300, (text, place) => { updateFilters({ q: text, cityText: place }); });
   const sortOptions = [
     { value: "featured", label: geography.preferred ? uiText("BrowseGeography.recommended") : t("sortFeatured") }, { value: "price-asc", label: t("sortPriceAsc") },
     { value: "price-desc", label: t("sortPriceDesc") }, { value: "rating", label: t("sortRating") },

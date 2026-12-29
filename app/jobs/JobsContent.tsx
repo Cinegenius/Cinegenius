@@ -81,8 +81,8 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
   };
   const changeDepartment = (value: string) => changeDepartments(value ? [value] : []);
   const url = new URLSearchParams();
-  for (const [key, value] of Object.entries({ q: query, dept: selectedDeptIds.join(","), role: selectedRoleId, type: activeType, pay: payTypeFilter, employment: jobTypeFilter === "alle" ? "" : jobTypeFilter, city: cityFilter, cityText, country: countryFilter, region: regionFilter, sort: sortKey === "newest" ? "" : sortKey, urgent: urgentOnly ? "1" : "" })) if (value) url.set(key, value);
-  useViewUrl(url.size ? `/jobs?${url}` : "/jobs");
+  for (const [key, value] of Object.entries({ dept: selectedDeptIds.join(","), role: selectedRoleId, type: activeType, pay: payTypeFilter, employment: jobTypeFilter === "alle" ? "" : jobTypeFilter, city: cityFilter, country: countryFilter, region: regionFilter, sort: sortKey === "newest" ? "" : sortKey, urgent: urgentOnly ? "1" : "" })) if (value) url.set(key, value);
+  useViewUrl(url.size ? `/jobs?${url}` : "/jobs", 300, (text, place) => { setQuery(text); setCityText(place); });
   const preferred = geography.preferred;
   const facets = useMemo(() => {
     const needle = normalizedCatalogueSearch(query, locale);

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import SmartSearchExamples from "@/components/SmartSearchExamples";
+import { directoryDestination } from "@/lib/directory-search";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronDown, Clapperboard, MapPin, Search, SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -33,12 +34,14 @@ export default function HeroSearch() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    if (hasCity) {
+      router.push(directoryDestination(tab.href, query.trim(), city.trim()));
+      return;
+    }
     const params = new URLSearchParams();
     if (activeTab === "all") params.set("smart", "1");
     if (activeTab === "company") params.set("type", "company");
     const fragment = tab.href === "/search" && query.trim() ? `#${new URLSearchParams({ q: query.trim() })}` : "";
-    if (!fragment && query.trim()) params.set("q", query.trim());
-    if (hasCity && city.trim()) params.set(cityParam, city.trim());
     const qs = params.toString();
     router.push(`${tab.href}${qs ? `?${qs}` : ""}${fragment}`);
   };

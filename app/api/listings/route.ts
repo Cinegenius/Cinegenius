@@ -1,26 +1,18 @@
-import {validateProfileLinks} from '@/lib/profile-links';
-import {privatePhotoSelection} from "@/lib/location-photos";
-import {LISTING_EDITOR_COLUMNS} from '@/lib/listing-editor-fields';
-import { directorySections, readDirectorySections, OFFER_DIRECTORY_PREVIEW_SIZE } from "@/lib/directory-sections";
-import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
+import { validateProfileLinks } from '@/lib/profile-links';
 import { isCurrencyCode } from "@/lib/currency";
-import { publicCompanyOfferPoints } from "@/lib/marketplace-company-locations";
-import { PLACE_COLUMNS, legacyPlaceQuery } from "@/lib/places/core";
+import { privatePhotoSelection } from "@/lib/location-photos";
+import { LISTING_EDITOR_COLUMNS } from '@/lib/listing-editor-fields';
+import { productionContext, productionDetailsError, mergeProductionDetails } from '@/lib/listing-production-details';
 import { jobExpiryError } from "@/lib/job-expiry";
 import { jobSchedule } from "@/lib/job-metadata";
-import { geographicPage, geographicTop, prioritizeGeographically } from "@/lib/browse-geography";
-import { preferredBrowsePlace } from "@/lib/browse-preference-server";
-import { publicMapPoint } from "@/lib/places/public-map-point";
-import { cityWriteFields, placeReadFields, placeSearchFilter } from "@/lib/places/catalog";
+import { cityWriteFields } from "@/lib/places/catalog";
 import { validMarketplaceLocation } from "@/lib/places/marketplace";
-import { placeCitySearchAliases } from "@/lib/places/core";
-import { DEPARTMENTS, ALL_VALUES, MARKETPLACE_SECTION_ORDER, marketplaceBrowseSection, marketplaceFilterValues, deptValues, groupValues, marketplaceDepartmentIds, marketplaceSearchCategories } from "@/lib/marketplaceCategories";
 import { validateMarketplaceOffer } from "@/lib/marketplace-offer";
 import { attemptedApproval } from "@/lib/offer-moderation";
-import { getTranslations, getLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { bindResponsiblePerson } from "@/lib/responsible-person";
 import { accountResponsiblePerson, validateResponsiblePerson } from "@/lib/responsible-person-server";
-import { listingPriceMetadataError, listingPriceLabel } from "@/lib/listing-price";
+import { listingPriceMetadataError } from "@/lib/listing-price";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { rateLimit } from "@/lib/rateLimit";
@@ -35,12 +27,6 @@ import { getTranslations as getResponseTranslations } from "next-intl/server";
 // Update this list if new listing columns are added.
 const LISTING_COLS = LISTING_EDITOR_COLUMNS;
 
-// Public callers only need fields used by listings and search cards. Keep
-// internal ownership IDs, arbitrary metadata and private availability data on
-// authenticated owner endpoints.
-const LISTING_COLS_PUBLIC =
-  "place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status,id, type, category, title, description, price, city, image_url, published, extra_images, created_at, price_currency:metadata->>price_currency, price_negotiable:metadata->price_negotiable, price_on_request:metadata->price_on_request, rental_type:metadata->>rental_type, marketplace:metadata->marketplace, condition:metadata->>condition, delivery:metadata->delivery, focal_point:metadata->focal_point";
-
 function privateNoStoreJson(body: unknown, status = 200) {
   const response = NextResponse.json(body, { status });
   response.headers.set("Cache-Control", "private, no-store, max-age=0");
@@ -48,18 +34,11 @@ function privateNoStoreJson(body: unknown, status = 200) {
 }
 
 export async function GET(req: NextRequest) {
-  const tResponse = await getResponseTranslations();
-  const currencyInput = req.nextUrl.searchParams.get("currency");
-  if (currencyInput && !isCurrencyCode(currencyInput)) return NextResponse.json({error:tResponse("Regional.invalidCurrency")},{status:400});
-  const currency = currencyInput || (["price-asc", "price-desc"].includes(req.nextUrl.searchParams.get("sort") ?? "") ? "EUR" : "");
-  const type  = req.nextUrl.searchParams.get("type");
-  const mine  = req.nextUrl.searchParams.get("mine") === "true";
-  const page  = Math.max(1, (parseInt(req.nextUrl.searchParams.get("page")  ?? "1",  10)||1));
-  const limit = Math.min(100, Math.max(1, (parseInt(req.nextUrl.searchParams.get("limit") ?? "50", 10)||50)));
-  const from  = (page - 1) * limit;
-  const to    = from + limit - 1;
-
+  const mine = req.nextUrl.searchParams.get("mine") === "true";
   if (mine) {
+    const tResponse = await getResponseTranslations();
+    const currency = req.nextUrl.searchParams.get("currency");
+    if (currency && !isCurrencyCode(currency)) return privateNoStoreJson({ error: tResponse("Regional.invalidCurrency") }, 400);
     const authResult = await requireAuth();
     if (authResult instanceof NextResponse) {
       authResult.headers.set("Cache-Control", "private, no-store, max-age=0");
@@ -98,129 +77,8 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  const marketplaceOnly=req.nextUrl.searchParams.get("marketplace")==="1";
-  const department=req.nextUrl.searchParams.get("dept");const subcategory=req.nextUrl.searchParams.get("sub");
-  const departmentIds = department ? marketplaceDepartmentIds(department) : [];
-  const selected = DEPARTMENTS.find(row => row.id === departmentIds?.[0]);
-  const group=subcategory?DEPARTMENTS.flatMap(d=>d.groups).find(g=>g.id===subcategory):null;
-  const text=(req.nextUrl.searchParams.get("q")??"").trim().slice(0,100).replace(/[(),%*\\]/g," ");
-  if (marketplaceOnly && (!departmentIds || (subcategory && (!group || (department && (departmentIds.length !== 1 || !selected?.groups.includes(group))))))) {
-    return NextResponse.json({error:(await getTranslations("MarketplaceOffer"))("invalidCategory")},{status:400});
-  }
-  const combined = departmentIds && departmentIds.length > 1 ? departmentIds : null;
-  const catalog = await getTranslations("MarketplaceCatalog");
-  const sort=req.nextUrl.searchParams.get("sort");
-  let preferred = null;
-  if (req.nextUrl.searchParams.get("nearby") === "1" && !["country","region","city","cityText"].some(key => req.nextUrl.searchParams.get(key)) && sort !== "price-asc" && sort !== "price-desc") {
-    try { preferred = (await preferredBrowsePlace()).place; } catch { /* The ordinary directory remains available. */ }
-  }
-  // The search term can match descriptions. Return only filter dimensions for
-  // those hits, with the same public predicates and page bounds as the cards.
-  const facets = marketplaceOnly && text && req.nextUrl.searchParams.get("facets") === "1"
-    ? await import("@/lib/marketplace-facets") : null;
-  const overview = !facets && marketplaceOnly && req.nextUrl.searchParams.get("sections") === "1" && !department && !subcategory;
-  const read = (clause: string | null, range: {from:number;to:number} | null, section?: string, exact = true) => {
-  let query = db.from(marketplaceOnly ? "marketplace_catalog_offers" : "privacy_visible_listings").select(facets?.marketplaceFacetColumns ?? LISTING_COLS_PUBLIC + (marketplaceOnly ? ",catalog_source,company_slug,vendor_name,provider_kind,catalog_map_visible" : ""),{...(exact ? {count:"exact" as const} : {}), head: !range}).eq("published",true);
-  const selectedDepartment = section ? DEPARTMENTS.find(row => row.id === section) : selected;
-  const other = (section ?? departmentIds?.[0]) === "__other";
-  if(currency)query=currency==="EUR"?query.or("metadata->>price_currency.eq.EUR,metadata->>price_currency.is.null"):query.eq("metadata->>price_currency",currency);
-  if(marketplaceOnly)query=query.in("type",["prop","vehicle"]);
-  else if(type)query=query.eq("type",type);
-  if(marketplaceOnly){
-    const provider=req.nextUrl.searchParams.get("provider");
-    if(provider==="company"||provider==="private")query=query.eq("provider_kind",provider);
-    if (combined) {
-      // Apply one union before counts, geographic ranking and pagination. Use
-      // catalogue values exclusively, including legacy vehicle-only records.
-      const values = DEPARTMENTS.filter(row => combined.includes(row.id)).flatMap(deptValues);
-      const vehicles = combined.includes("fahrzeuge");
-      if (combined.includes("__other")) {
-        // Excluding the remaining categories keeps the query bounded even with many selections.
-        const remaining = ALL_VALUES.filter(value => !values.includes(value));
-        if (remaining.length) {
-          const unclassifiedOrSelected = `category.is.null,category.not.in.(${marketplaceFilterValues(remaining)})`;
-          query = query.or(vehicles ? `type.eq.vehicle,${unclassifiedOrSelected}`
-            : `category.in.(${marketplaceFilterValues(values)}),and(type.eq.prop,or(${unclassifiedOrSelected}))`);
-        }
-      } else if (vehicles) query = query.or(`type.eq.vehicle,category.in.(${marketplaceFilterValues(values)})`);
-      else query = query.in("category", values);
-    } else if(other)query=query.eq("type","prop").or(`category.is.null,category.not.in.(${marketplaceFilterValues(ALL_VALUES)})`);
-    else if(group)query=query.in("category",groupValues(group));
-    else if(selectedDepartment?.id==='fahrzeuge')query=query.or(`type.eq.vehicle,category.in.(${deptValues(selectedDepartment).map(value=>JSON.stringify(value)).join(',')})`);
-    else if(selectedDepartment)query=query.in("category",deptValues(selectedDepartment));
-    if(section && section!=="fahrzeuge")query=query.eq("type","prop");
-    const offer=req.nextUrl.searchParams.get("offer");
-    if(offer==="miete"||offer==="kauf")query=query.or(`metadata->>rental_type.eq.${offer},metadata->>rental_type.eq.beides${offer==='miete'?',metadata->>rental_type.is.null':''}`);
-    if(offer==="dienstleistung")query=query.eq("metadata->>rental_type","dienstleistung");
-    if(text){const placeFilter=placeSearchFilter(text);const values=marketplaceSearchCategories(text,catalog);const cats=values.map(v=>`"${v.replace(/["\\]/g,'')}"`).join(',');query=query.or(`title.ilike.%${text}%,description.ilike.%${text}%,city.ilike.%${text}%,category.ilike.%${text}%${cats?`,category.in.(${cats})`:''}${placeFilter?`,${placeFilter}`:''}`);}
-  }
-  // A homepage place query remains text; canonical filters below stay authoritative.
-  // Apply it to the database before the exact count and page range are calculated.
-  const cityText = (req.nextUrl.searchParams.get("cityText") ?? "").trim().slice(0, 120);
-  if (cityText) {
-    const aliases = placeSearchFilter(cityText);
-    // Quote PostgREST values so commas, parentheses and quotes stay literal.
-    const pattern = JSON.stringify(`%${cityText.replace(/[%*\\]/g, " ")}%`);
-    // Equivalent legacy labels are read-only matches, never inferred IDs/countries.
-    const legacyAliases = placeCitySearchAliases(cityText).flatMap(alias =>
-      ["place_city_name", "city"].map(column => `and(place_city_id.is.null,${column}.ilike.${JSON.stringify(alias)})`)
-    ).join(",");
-    query = query.or(`city.ilike.${pattern},place_city_name.ilike.${pattern},place_region_name.ilike.${pattern}${aliases ? `,${aliases}` : ""}${legacyAliases ? `,${legacyAliases}` : ""}`);
-  }
-  for(const [param,column] of [['country','place_country_code'],['region','place_region_id'],['city','place_city_id']] as const){const value=req.nextUrl.searchParams.get(param);if(value){const expression=legacyPlaceQuery(param,value);query=expression?query.or(expression):query.eq(column,value.slice(0,100));}}
-  query=facets ? query.order('id') : sort==='price-asc'||sort==='price-desc'?query.order(marketplaceOnly && req.nextUrl.searchParams.get("offer")==="kauf" ? "sale_sort_price" : "price",{ascending:sort==='price-asc',nullsFirst:false}).order("id"):(marketplaceOnly ? query.order("provider_rank") : query).order("created_at",{ascending:false}).order("id");
-  if (clause) query = query.or(clause);
-  return (range ? query.range(range.from, range.to) : query).returns<Record<string, unknown>[]>();
-  };
-  if (facets) {
-    const result = await read(null, {from, to});
-    if (result.error || !result.data || result.count == null) {
-      return privateNoStoreJson({error:(await getTranslations("OfferModeration"))("saveError")}, 503);
-    }
-    const locale = await getLocale();
-    return privateNoStoreJson({
-      facets: true, page, limit, count: result.count,
-      data: result.data.map(row => facets.publicListingFacet(row, locale)),
-    });
-  }
-  if (overview) {
-    try {
-      // Most filtered catalogues fit in one page. Avoid per-category queries for these.
-      const total = await read(null, {from:0,to:23});
-      if (total.error) throw new Error("directory_sections_unavailable");
-      const sections = (total.count ?? 0) <= 24
-        ? directorySections(prioritizeGeographically((total.data ?? []) as Record<string, unknown>[], preferred), row => marketplaceBrowseSection(row.category, String(row.type)), MARKETPLACE_SECTION_ORDER, OFFER_DIRECTORY_PREVIEW_SIZE)
-        : await readDirectorySections(MARKETPLACE_SECTION_ORDER, async (id, size) => {
-          const result = await geographicTop<Record<string, unknown>>((clause, amount) => read(clause, {from:0,to:amount-1}, id, false), size, preferred);
-          if (result.error) throw new Error("directory_sections_unavailable");
-          return result.data;
-        }, OFFER_DIRECTORY_PREVIEW_SIZE);
-      const priceText=await getTranslations("MarketplaceOffer"),locale=await getLocale();
-      const data = sections.flatMap(section => section.rows.map(listing => ({...listing, browseSection:section.id, ...placeReadFields(String(listing.city??""),listing,locale),...publicMapPoint(listing),priceLabel:listingPriceLabel(Number(listing.price),listing,'/Tag',locale,priceText)})));
-      return privateNoStoreJson({data, count:total.count??0, sections:true});
-    } catch {
-      return privateNoStoreJson({error:(await getTranslations("OfferModeration"))("saveError")},503);
-    }
-  }
-  const {data,error,count} = await geographicPage<Record<string, unknown>>((clause, range) => read(clause, range), from, to, preferred);
-  if(error){console.error("[listings GET]",error);return NextResponse.json({error:(await getTranslations("OfferModeration"))("saveError")},{status:503});}
-  const priceText=await getTranslations("MarketplaceOffer"),locale=await getLocale();
-  const listings = (data??[]).map((listing:Record<string,unknown>)=>({...listing,...placeReadFields(String(listing.city??""),listing,locale),...publicMapPoint(listing),priceLabel:listingPriceLabel(Number(listing.price),listing,'/Tag',locale,priceText)}));
-  if (marketplaceOnly && req.nextUrl.searchParams.get("map") === "1") {
-    try {
-      const points = await publicCompanyOfferPoints(listings, async slugs => {
-        const result = await db.from("companies").select(`${PLACE_COLUMNS},slug,city,location_settings`)
-          .eq("published", true).in("slug", slugs);
-        if (result.error) throw new Error("company_locations_unavailable");
-        return result.data ?? [];
-      });
-      return privateNoStoreJson({data:points, page, limit, count:count??0});
-    } catch {
-      return privateNoStoreJson({error:(await getTranslations("OfferModeration"))("saveError")},503);
-    }
-  }
-  return privateNoStoreJson({data:listings, page, limit, count:count??0});
-
+  const { readPublicListings } = await import("./public-read");
+  return readPublicListings(req.nextUrl.searchParams);
 }
 
 export async function POST(req: Request) {

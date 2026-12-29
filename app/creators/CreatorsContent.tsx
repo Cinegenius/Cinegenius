@@ -347,14 +347,12 @@ function CreatorsInner({
   if (selectedDepartments.length) filterParams.set("department", selectedDepartments.join(","));
   if (selectedRoles.size === 1) filterParams.set("role", [...selectedRoles][0]);
   if (near) { filterParams.set("near", near.id); filterParams.set("radius", String(near.radius)); }
-  if (query) filterParams.set("q", query);
-  if (cityText) filterParams.set("cityText", cityText);
   if (cityFilter) filterParams.set("city", cityFilter);
   if (countryFilter) filterParams.set("country", countryFilter);
   if (regionFilter) filterParams.set("region", regionFilter);
   if (sortKey !== "featured") filterParams.set("sort", sortKey);
   if (viewMode !== "grid") filterParams.set("view", viewMode);
-  useViewUrl(filterParams.size ? `/creators?${filterParams}` : "/creators");
+  useViewUrl(filterParams.size ? `/creators?${filterParams}` : "/creators", 300, (text, place) => { setQuery(text); setCityText(place); });
 
   const matching = useMemo(() => {
     let result = [...facets.matching];
