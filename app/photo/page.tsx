@@ -21,6 +21,7 @@ export const revalidate = 300;
 export const dynamic = "force-dynamic";
 
 async function GalleryVideos({ viewerId }: { viewerId: string | null }) {
+  // Keep the fast checked upload sample visible while the client pages through all sources.
   const reels = await homeShowreels(viewerId, AbortSignal.timeout(3500)).catch(() => []);
   return <GalleryReels reels={reels} />;
 }
@@ -33,7 +34,7 @@ export default async function PhotoPage({ searchParams }: { searchParams: Promis
   const imageParam = typeof params.image_url === "string" ? params.image_url : "";
   const resumeLike = params.action === "like";
   const { userId } = await auth();
-  // Discovery is a single bounded selection, including visits through old page links.
+  // Photo discovery is a single bounded selection, including visits through old page links.
   const { photos: gridItems } = await getCommunityMedia({ page: 1, limit: 48, viewerId: userId, includeTotal: false });
   // Reuse only this request's freshly permission-checked grid, never a stored
   // preview. A deep link outside the current page still needs its own lookup.

@@ -9,14 +9,18 @@
 }
 .reels h2::after { content: ""; flex: 1; height: 1px; background: var(--color-border); }
 .row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
   border-bottom: 1px solid var(--color-border);
   padding-block-end: 8px;
 }
-.row li { min-width: 0; display: flex; flex-direction: column; }
-.row li > .author { margin-block-start: auto; }
+.row li {
+  min-width: 0;
+  flex: 1 1 calc((100% - 48px) / 4);
+  max-width: calc((100% - 32px) / 3);
+}
 .preview { width: 100%; text-align: start; display: block; }
 .poster {
   display: grid;
@@ -55,7 +59,7 @@
   -webkit-line-clamp: 2;
   white-space: normal;
   overflow-wrap: anywhere;
-  margin-top: 9px;
+  margin-top: 7px;
   font-size: 16px;
   line-height: 1.3;
 }
@@ -67,6 +71,7 @@
   font-size: 14px;
   color: var(--color-text-secondary);
 }
+.author { min-height: 32px; }
 .author svg, .original svg { flex: none; color: var(--frame-lime); }
 .reels :is(a, button):hover, .error button { color: var(--frame-lime); }
 .reels :is(a, button):focus-visible { outline: 2px solid var(--frame-lime); outline-offset: -2px; }
@@ -93,40 +98,23 @@
 }
 .original { justify-content: flex-end; padding: 6px 16px; overflow-wrap: anywhere; }
 .error { padding: 24px 16px; text-align: center; }
-.error button { min-height: 44px; min-width: 44px; }
-/* Keep one or two available films compact without reserving empty columns. */
+.error button, .retry button { min-height: 44px; min-width: 44px; }
+.retry { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; color: var(--color-text-secondary); }
+.retry button { color: var(--frame-lime); }
+/* Distribute the last five or six films across two rows instead of leaving a lone tile. */
 @media (min-width: 960px) {
-  .row:has(> li:nth-child(3):last-child),
-  .row:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .row:not(:has(> li:nth-child(3))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .row:not(:has(> li:nth-child(3))) li {
-    position: relative;
-    justify-content: center;
-    padding-inline-start: calc(50% + 14px);
-    min-height: 0;
-    aspect-ratio: 32 / 9;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  .row:not(:has(> li:nth-child(3))) .poster {
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: 50%;
-    transform: translateY(-50%);
-    width: 50%;
-  }
-  .row:not(:has(> li:nth-child(3))) .author { margin-block-start: 0; }
-  .row:not(:has(> li:nth-child(3))) .preview strong { margin-top: 0; }
-  .row:not(:has(> li:nth-child(3))) .preview:focus-visible .poster {
-    outline: 2px solid var(--frame-lime);
-    outline-offset: -2px;
+  .row:has(> li:last-child:nth-child(4n + 5)) > li:nth-last-child(-n + 5),
+  .row:has(> li:last-child:nth-child(4n + 6)) > li:nth-last-child(-n + 6) {
+    flex-basis: calc((100% - 32px) / 3);
   }
 }
-@media (max-width: 959px) {
-  .row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 720px) and (max-width: 959px) {
+  .row li { flex-basis: calc((100% - 32px) / 3); }
 }
 @media (max-width: 719px) {
-  .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .row { gap: 8px 10px; }
+  .row li { flex-basis: calc((100% - 10px) / 2); max-width: calc((100% - 10px) / 2); }
+  .row li:only-child { max-width: min(100%, 360px); }
   .preview strong { font-size: 14px; margin-top: 6px; }
   .author { font-size: 13px; }
   .play { height: 32px; width: 32px; }

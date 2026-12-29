@@ -4,7 +4,8 @@ import sharp from "sharp";
 import { GenieError, readBoundedBytes, readBoundedJson } from "@/lib/bounded-request";
 import { db } from "@/lib/db";
 import { homeCompanyLogo } from "@/lib/home-company-selection";
-import type { HomeReel } from "@/lib/home-showreels";
+import { parseCompanyVideos } from "@/lib/company-video";
+import { checkedPortfolioReel, type HomeReel } from "@/lib/home-showreels";
 import { blockedMediaOwnerIds } from "@/lib/linked-profile-access";
 import { profileAccess } from "@/lib/profile-privacy";
 import { profileReels, vimeoShowreel, type ProfileReel } from "@/lib/profile-reels";
@@ -19,10 +20,14 @@ const thumbnail = unstable_cache(async (url: string) => {
   return image.length <= 120_000 ? "data:image/webp;base64," + image.toString("base64") : null;
 }, ["fresh-frames-vimeo-image-v1"], { revalidate: 3600 });
 
+function publicVimeoId(href: string) {
+  return /^https:\/\/vimeo\.com\/([1-9]\d{0,14})$/.exec(href)?.[1];
+}
+
 // Both the home gallery and profiles use the same public-only source check.
 // A hash-bearing Vimeo link remains click-to-play and never enters oEmbed.
 export async function publicVimeoPreview(reel: Pick<ProfileReel, "href" | "title">, signal: AbortSignal) {
-  const id = /^https:\/\/vimeo\.com\/([1-9]\d{0,14})$/.exec(reel.href)?.[1];
+  const id = publicVimeoId(reel.href);
   if (!id) return null;
   signal.throwIfAborted();
   const url = new URL("https://vimeo.com/api/oembed.json");
@@ -72,7 +77,7 @@ export async function homeVimeoReels(viewerId: string | null, signal: AbortSigna
   function add(links: ProfileReel[], author: string, href: string) {
     // Only canonical numeric links. Unlisted hashes and channel URLs stay out of discovery.
     const videos = links.flatMap(link => {
-      const id = /^https:\/\/vimeo\.com\/([1-9]\d{0,14})$/.exec(link.href)?.[1];
+      const id = publicVimeoId(link.href);
       return id ? [{ id, title: link.title }] : [];
     });
     if (!author?.trim() || !videos.length) return;
@@ -98,4 +103,81 @@ export async function homeVimeoReels(viewerId: string | null, signal: AbortSigna
     results.push(...checked.filter((item): item is HomeReel => item !== null));
   }
   return gallery ? results : results.slice(0, 2);
+}
+
+// Each source block has its own range of numeric cursors. This lets a client
+// resume within a prolific author's work without scanning every earlier row.
+const SOURCE_ROWS = 16;
+const PAGES_PER_BLOCK = 65_536;
+const REELS_PER_PAGE = 8;
+
+export async function galleryReelPage(viewerId: string | null, signal: AbortSignal, page: number) {
+  const block = Math.floor(page / PAGES_PER_BLOCK);
+  const offset = block * SOURCE_ROWS;
+  const first = (page % PAGES_PER_BLOCK) * REELS_PER_PAGE;
+  const [people, companies] = await Promise.all([
+    db.from("profiles").select("user_id,slug,display_name,reel_url,showreel_url,video_links,video_reels,portfolio_videos")
+      .or("portfolio_videos.neq.[],video_reels.neq.[],reel_url.ilike.*vimeo.com/*,showreel_url.ilike.*vimeo.com/*,video_links.neq.{}")
+      .order("user_id").range(offset, offset + SOURCE_ROWS).abortSignal(signal),
+    db.from("companies").select("id,slug,name,owner_user_id,logo_url,portfolio_videos,video_reels,vimeo:social_links->>vimeo_showreel")
+      .eq("published", true).or("portfolio_videos.neq.[],video_reels.neq.[],social_links->>vimeo_showreel.not.is.null")
+      .order("id").range(offset, offset + SOURCE_ROWS).abortSignal(signal),
+  ]);
+  if (people.error || companies.error || !people.data || !companies.data) throw new Error("Gallery sources unavailable");
+
+  // The extra row indicates continuation, even if not one source on this page is visible.
+  const more = people.data.length > SOURCE_ROWS || companies.data.length > SOURCE_ROWS;
+  const profiles = people.data.slice(0, SOURCE_ROWS);
+  const offices = companies.data.slice(0, SOURCE_ROWS);
+  const ids = profiles.map(row => row.user_id);
+  const owners = [...new Set([...ids, ...offices.map(row => row.owner_user_id)].filter(Boolean))];
+  const empty = { data: [], error: null };
+  const [settings, outgoing, incoming] = await Promise.all([
+    ids.length ? db.from("user_settings").select("user_id,ghost_mode,profile_visibility,show_in_home_crew")
+      .in("user_id", ids).abortSignal(signal) : empty,
+    viewerId && owners.length ? db.from("blocks").select("blocked_id").eq("blocker_id", viewerId)
+      .in("blocked_id", owners).abortSignal(signal) : empty,
+    viewerId && owners.length ? db.from("blocks").select("blocker_id").eq("blocked_id", viewerId)
+      .in("blocker_id", owners).abortSignal(signal) : empty,
+  ]);
+  if (settings.error || outgoing.error || incoming.error || !settings.data || !outgoing.data || !incoming.data) {
+    throw new Error("Gallery permissions unavailable");
+  }
+  const authors = new Map(settings.data.map(row => [row.user_id, row]));
+  const blocked = new Set([...outgoing.data.map(row => row.blocked_id), ...incoming.data.map(row => row.blocker_id)]);
+  const pool = new Map<string, HomeReel | Candidate>();
+  function add(author: string, href: string, uploads: unknown, links: ProfileReel[]) {
+    if (!author?.trim()) return;
+    for (const { after, title, project, role } of parseCompanyVideos(uploads) ?? []) {
+      if (!pool.has(after)) pool.set(after, { poster: after, title: title || project || author, author, href, role });
+    }
+    for (const link of links) {
+      const id = publicVimeoId(link.href);
+      if (id && !pool.has("vimeo:" + id)) pool.set("vimeo:" + id, { id, title: link.title, author, href });
+    }
+  }
+  for (const row of profiles) {
+    const prefs = authors.get(row.user_id);
+    if (!row.user_id || blocked.has(row.user_id) || prefs?.show_in_home_crew === false ||
+        !profileAccess(prefs ?? null, row.user_id, null).profile) continue;
+    add(row.display_name, "/profile/" + encodeURIComponent(row.slug || row.user_id), row.portfolio_videos, profileReels(row));
+  }
+  for (const row of offices) {
+    if (!row.owner_user_id || blocked.has(row.owner_user_id)) continue;
+    const links = homeCompanyLogo(row.logo_url)
+      ? profileReels({ video_reels: row.video_reels, reel_url: vimeoShowreel(row.vimeo)?.href }) : [];
+    add(row.name, "/companies/" + encodeURIComponent(row.slug || row.id), row.portfolio_videos, links);
+  }
+  if (pool.size > PAGES_PER_BLOCK * REELS_PER_PAGE) throw new Error("Gallery block overflow");
+  const batch = [...pool.values()].slice(first, first + REELS_PER_PAGE);
+  const reels: HomeReel[] = [];
+  for (let i = 0; i < batch.length; i += 4) {
+    signal.throwIfAborted();
+    const checked = await Promise.all(batch.slice(i, i + 4).map(item =>
+      "poster" in item ? checkedPortfolioReel(item, signal) : preview(item, signal).catch(() => null)));
+    reels.push(...checked.filter((item): item is HomeReel => item !== null));
+  }
+  signal.throwIfAborted();
+  const next = first + REELS_PER_PAGE < pool.size ? page + 1 : more ? (block + 1) * PAGES_PER_BLOCK : null;
+  return { reels, next };
 }

@@ -13,6 +13,13 @@ export type HomeReel = {
   vimeo?: { id: string; image: string };
 };
 
+/** Never use the owner's grant or a signed-in viewer's wider access for discovery. */
+export async function checkedPortfolioReel(reel: HomeReel, signal: AbortSignal): Promise<HomeReel | null> {
+  const { data, error } = await db.rpc("readable_portfolio_clip", { p_poster: reel.poster, p_viewer: null }).abortSignal(signal);
+  if (error) throw new Error("Portfolio permissions unavailable");
+  return Number.isSafeInteger(data) && Number(data) >= 128 ? reel : null;
+}
+
 /** Public work only. The poster and the player enforce the same media grant again when opened. */
 export async function homeShowreels(viewerId: string | null, signal: AbortSignal): Promise<HomeReel[]> {
   const [people, companies] = await Promise.all([
@@ -49,9 +56,9 @@ export async function homeShowreels(viewerId: string | null, signal: AbortSignal
     const videos = parseCompanyVideos(row.videos);
     if (!videos?.length) return null;
     const video = videos[day % videos.length];
-    const { data, error } = await db.rpc("readable_portfolio_clip", { p_poster: video.after, p_viewer: null }).abortSignal(signal);
-    if (error || !Number.isSafeInteger(data) || Number(data) < 128) return null;
-    return { poster: video.after, title: video.title || video.project || row.author, author: row.author, href: row.href, role: video.role };
+    return checkedPortfolioReel({
+      poster: video.after, title: video.title || video.project || row.author, author: row.author, href: row.href, role: video.role,
+    }, signal).catch(() => null);
   }));
   return checked.filter((item): item is HomeReel => item !== null);
 }
