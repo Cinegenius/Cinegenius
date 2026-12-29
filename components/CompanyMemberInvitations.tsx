@@ -45,8 +45,10 @@ export function CompanyMemberInvitations({ companyId, mode }: { companyId?: stri
     const controller = new AbortController();
     setSearching(true); setError("");
     const timer = setTimeout(() => {
-      void request<{ data: Person[] }>(uiText, `/api/company-member-search?company_id=${encodeURIComponent(companyId)}&q=${encodeURIComponent(q)}`, { signal: controller.signal })
-        .then((result) => setPeople(result.data))
+      void request<{ data: Person[] }>(uiText, "/api/company-member-search", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ company_id: companyId, q }),
+        signal: controller.signal, referrerPolicy: "origin",
+      }).then((result) => { if (!controller.signal.aborted) setPeople(result.data); })
         .catch((cause) => { if (!controller.signal.aborted) setError(uiErrorMessage(cause, uiText("Ui.text_7489b73002be55"))); })
         .finally(() => { if (!controller.signal.aborted) setSearching(false); });
     }, 300);

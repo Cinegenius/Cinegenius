@@ -20,7 +20,10 @@ export default function PeoplePicker({contacts, selected, onChange, exclude = []
     const controller = new AbortController();
     const timer = window.setTimeout(() => {
       setLoading(true); setError(false);
-      void fetch(`/api/conversations/users?q=${encodeURIComponent(search)}`, {signal: controller.signal, cache:"no-store"}).then(async response => {
+      void fetch("/api/conversations/users", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q: search }),
+        signal: controller.signal, cache: "no-store", referrerPolicy: "origin",
+      }).then(async response => {
         const payload = await response.json();
         if (!response.ok || !Array.isArray(payload.users)) throw new Error();
         if (!controller.signal.aborted) setResults({query:search, people:payload.users});

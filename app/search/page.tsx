@@ -26,7 +26,8 @@ X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { directoryDestination } from "@/lib/directory-search";
 import { Suspense,useCallback,useEffect,useRef,useState } from "react";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
@@ -98,6 +99,7 @@ function EmptyState({ query }: { query: string }) {
 // ─── Main Search Content ───────────────────────────────────────────────────────
 
 function SearchContent() {
+  const router = useRouter();
   const uiText = useTranslations();
   const SUGGESTIONS = getLocalizedSUGGESTIONS(uiText);
 
@@ -354,16 +356,20 @@ function SearchContent() {
                 <p className="text-xs uppercase tracking-widest text-text-muted font-semibold mb-4">{uiText("Ui.text_dc1a8174b56c72")}</p>
                 <div className="flex flex-wrap gap-3">
                   {[
-                    { href: `/creators?q=${encodeURIComponent(query)}`, label: uiText("Ui.text_eef367c607be80"), icon: Users },
-                    { href: `/locations?q=${encodeURIComponent(query)}`, label: uiText("locations.allLocations"), icon: MapPin },
-                    { href: `/jobs?q=${encodeURIComponent(query)}`, label: uiText("Ui.text_3743bce939bbde"), icon: Briefcase },
-                    { href: `/props?q=${encodeURIComponent(query)}`, label: native ? uiText("Ui.text_56e36065868342") : uiText("nav.marketplace"), icon: Package },
-                    { href: `/vehicles?q=${encodeURIComponent(query)}`, label: uiText("Ui.text_21411272cc2504"), icon: Car },
+                    { href: "/creators", label: uiText("Ui.text_eef367c607be80"), icon: Users },
+                    { href: "/locations", label: uiText("locations.allLocations"), icon: MapPin },
+                    { href: "/jobs", label: uiText("Ui.text_3743bce939bbde"), icon: Briefcase },
+                    { href: "/props", label: native ? uiText("Ui.text_56e36065868342") : uiText("nav.marketplace"), icon: Package },
+                    { href: "/vehicles", label: uiText("Ui.text_21411272cc2504"), icon: Car },
                   ].map(({ href, label, icon: Icon }) => (
                     <Link
                       key={href}
                       href={href}
                       prefetch={false}
+                      onNavigate={event => {
+                        event.preventDefault();
+                        router.push(directoryDestination(href, query.trim(), ""));
+                      }}
                       className="flex items-center gap-2 px-4 py-2 text-xs font-medium border border-border rounded-lg text-text-secondary hover:border-gold/40 hover:text-gold transition-all"
                     >
                       <Icon size={13} /> {label} <ArrowRight size={11} />

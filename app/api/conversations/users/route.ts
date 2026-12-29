@@ -1,3 +1,4 @@
+import { peopleSearchInput } from "@/lib/people-search-input";
 import { occupationFormFromCrew } from "@/lib/occupation-form";
 import { profileOccupationPreview } from "@/lib/crew-occupations";
 import { db } from "@/lib/db";
@@ -9,11 +10,13 @@ import { profileAccessFor } from "@/lib/profile-privacy-server";
 import { projectProfilePrivacy } from "@/lib/profile-privacy";
 
 /** Search public profiles only; account IDs and email addresses are not a directory. */
-export async function GET(request: NextRequest) {
+async function search(request: NextRequest) {
   const authResult = await requireAuth();
   if (authResult instanceof NextResponse) return authResult;
   const t = await getTranslations("MessagingBackend");
-  const query = request.nextUrl.searchParams.get("q")?.trim() ?? "";
+  const input = await peopleSearchInput(request);
+  if (!input) return NextResponse.json({ error: t("searchError") }, { status: 400, headers: MESSAGING_HEADERS });
+  const query = input.q.trim();
   const fail = () => NextResponse.json({ error: t("searchError") }, { status: 503, headers: MESSAGING_HEADERS });
   if (query.length < 2 || query.length > 80) return NextResponse.json({ users: [] }, { headers: MESSAGING_HEADERS });
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(8000)]);
@@ -36,3 +39,5 @@ export async function GET(request: NextRequest) {
     })) }, { headers: MESSAGING_HEADERS });
   } catch { return fail(); }
 }
+
+export { search as GET, search as POST };
