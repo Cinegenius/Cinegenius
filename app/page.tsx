@@ -10,21 +10,17 @@ import HomeDiscovery from '@/components/HomeDiscovery';
 import { companyLogoBackground } from "@/lib/company-logo-background";
 import { TranslatedText } from "@/components/ContentTranslation";
 import { externalFeed } from "@/lib/external-job-feed";
-import { homeMarketplaceOffers } from "@/lib/home-marketplace";
 import { homeCompanies } from "@/lib/home-companies";
 import { preferredBrowsePlace } from "@/lib/browse-preference-server";
 import { geographicTop } from "@/lib/browse-geography";
 import HomeOrganizations from "@/components/organizations/HomeOrganizations";
 import { listingPriceLabel } from "@/lib/listing-price";
 import { db } from "@/lib/db";
-import { getListingProviders } from "@/lib/listing-provider";
-import { listingDetailPath } from "@/lib/listing-routes";
 import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 import ListingImage from "@/components/ListingImage";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { SkeletonBox } from "@/components/Skeleton";
 
 export async function generateMetadata(): Promise<import("next").Metadata> {
   const tMetadata = await getMetadataTranslations("Metadata");
@@ -44,7 +40,7 @@ export const revalidate = 60;
 
 import {
   MapPin, ArrowRight, Check,
-  Clock, Package2, Smartphone, Building2, BriefcaseBusiness, ShoppingBag,
+  Clock, Smartphone, Building2, BriefcaseBusiness,
 } from "lucide-react";
 import HeroSearch from "@/components/HeroSearch";
 import HomeCommunityBoard from "@/components/HomeCommunityBoard";
@@ -58,7 +54,7 @@ import { getCommunityMedia } from "@/lib/community-media-server";
 import { getTranslations as getMetadataTranslations } from "next-intl/server";
 
 async function getHomeData() {
-  const [uiProfileText, market, marketLocale] = await Promise.all([getTranslations(), getTranslations("MarketplaceOffer"), getLocale()]);
+  const [market, marketLocale] = await Promise.all([getTranslations("MarketplaceOffer"), getLocale()]);
   const currentTime = Date.now();
   const hasSupabaseCredentials = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY,
@@ -76,7 +72,6 @@ async function getHomeData() {
     return {
       liveLocations: [],
       liveJobs: [],
-      liveProps: [],
       companies: [],
       currentTime,
     };
@@ -94,18 +89,15 @@ async function getHomeData() {
       if (clause) query = query.or(clause);
       return query.order("created_at", { ascending: false }).order("id").limit(limit);
     }, 4, preferred),
-    homeMarketplaceOffers(currentTime, preferred),
     homeCompanies(currentTime, preferred),
   ]);
   if (results.some(result => result.error)) throw new Error("Homepage recommendations unavailable");
   const [
     { data: recentLocations },
     { data: recentJobs },
-    { data: recentProps },
     { data: liveCompanies },
   ] = results;
 
-  const propProviders = await getListingProviders((recentProps ?? []).map((p) => ({ user_id: p.user_id, company_id: p.company_id, responsible_person: p.responsible_person })));
   const liveLocations = (recentLocations ?? []).map((l) => ({
     id: l.id as string,
     title: l.title as string,
@@ -126,20 +118,6 @@ async function getHomeData() {
     created_at: (j.created_at ?? "") as string,
   }));
 
-  const liveProps = (recentProps ?? []).map((p, index) => ({
-    id: p.id as string,
-    title: p.title as string,
-    city: (p.city ?? "") as string,
-    price: (p.price ?? 0) as number,
-    priceLabel: listingPriceLabel(p.price,p.metadata,"/Tag",marketLocale,market),
-    image: (p.image_url ?? "") as string,
-    focalPoint: (((p.metadata ?? {}) as Record<string, unknown>).focal_point as { x: number; y: number } | null) ?? null,
-    type: (p.type ?? "prop") as string,
-    providerName: propProviders[index]?.name ?? uiProfileText("Ui.text_fb0adca8892ab2"),
-    detailHref: listingDetailPath(p.type ?? "prop", p.id),
-    created_at: (p.created_at ?? "") as string,
-  }));
-
   const companies = (liveCompanies ?? []).map((c: { id: string; slug: string | null; name: string; logo_url: string | null; logo_background?: unknown; city: string | null; categories: string[] | null }) => ({
     id: c.id,
     slug: c.slug,
@@ -153,7 +131,6 @@ async function getHomeData() {
   return {
     liveLocations,
     liveJobs,
-    liveProps,
     companies,
     currentTime,
   };
@@ -180,31 +157,6 @@ async function HomeLocations({ dataPromise }: { dataPromise: HomeDataPromise }) 
         <div className="home-location-info"><span>{loc.city}</span><span>{loc.priceLabel}</span></div>
       </Link>)}
     </HomeCardRail>
-  </section>;
-}
-
-async function HomeRecommendations({ dataPromise }: { dataPromise: HomeDataPromise }) {
-  const [data, t, tc] = await Promise.all([dataPromise, getTranslations("home"), getTranslations("common")]);
-  if (!data) return <p role="status" className="text-sm text-text-muted">{t("recommendationsUnavailable")}</p>;
-  if (!data.liveProps.length) return null;
-  return <section aria-labelledby="home-marketplace-title">
-    <div className="home-row-heading">
-      <h2 id="home-marketplace-title"><ShoppingBag aria-hidden="true" /><span>{t("findEquipmentTitle")}</span></h2>
-      <Link href="/marketplace" id="home-marketplace-all" aria-labelledby="home-marketplace-title home-marketplace-all" title={t("findEquipmentAndProps")}>{tc("viewAll")} <ArrowRight size={15} aria-hidden="true" /></Link>
-    </div>
-    <div className="home-products">
-      {data.liveProps.map(prop => <Link key={prop.id} href={prop.detailHref ?? "/props"} className="home-product">
-        <div className="home-media">
-          {prop.image ? <ListingImage src={prop.image} alt="" fill mediaSize="thumbnail" className="object-contain"
-            sizes="(max-width:859px) 45vw,(max-width:1440px) 23vw,320px" /> : <Package2 size={25} aria-hidden="true" />}
-        </div>
-        <div>
-          <h3><TranslatedText kind="listing" id={prop.id} field="title">{prop.title}</TranslatedText></h3>
-          <p title={prop.providerName}>{[prop.providerName, prop.city].filter(Boolean).join(" · ")}</p>
-          <strong>{prop.priceLabel}</strong>
-        </div>
-      </Link>)}
-    </div>
   </section>;
 }
 
@@ -267,7 +219,7 @@ async function HomeJobs({ dataPromise }: { dataPromise: HomeDataPromise }) {
 
 async function HomePartnersAndLocations({ dataPromise }: { dataPromise: HomeDataPromise }) {
   const [data, uiText, t] = await Promise.all([dataPromise, getTranslations(), getTranslations("home")]);
-  if (!data) return null;
+  if (!data) return <p role="status" className="text-sm text-text-muted">{t("recommendationsUnavailable")}</p>;
   return <>
     <HomeLocations dataPromise={dataPromise} />
     {data.companies.length > 0 && <HomeCompanyPartners companies={data.companies.map(c => ({
@@ -340,7 +292,6 @@ export default async function HomePage() {
       {!offline && <Suspense fallback={null}><HomeExternalJobs /></Suspense>}
     </>}
     news={<Suspense fallback={null}><HomeOrganizations /></Suspense>}
-    recommendations={<Suspense fallback={<div aria-hidden="true" className="py-5"><SkeletonBox className="mb-3 h-6 w-48" /><SkeletonBox className="h-28 w-full" /></div>}><HomeRecommendations dataPromise={dataPromise} /></Suspense>}
     apps={<Suspense fallback={null}><HomeApps /></Suspense>}
     photos={<Suspense fallback={null}><HomePhotoRecommendations photos={photos} /></Suspense>}
     partners={<Suspense fallback={null}><HomePartnersAndLocations dataPromise={dataPromise} /></Suspense>}

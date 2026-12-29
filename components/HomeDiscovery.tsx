@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { publicNavigationItem } from "@/lib/site-navigation";
 import styles from "./HomeDiscovery.module.css";
 
-const mainAreas = ["crew", "companies", "locations", "marketplace"] as const;
+const mainAreas = ["crew", "companies", "locations"] as const;
 
 export default async function HomeDiscovery() {
   const [t, nav] = await Promise.all([getTranslations("home"), getTranslations("nav")]);
