@@ -17655,6 +17655,9 @@
     "reminderAccessible": "Yıllık inceleme zamanı"
   },
   "Focus": {
+    "seekingFunding": "Finansman aranıyor",
+    "filmPitch": "Bunaltıcı bir gecede bir yazar peş peşe öyküler kaleme alır. Her biri bir kısa filme dönüşür. Bölümleri birbirine bağlayan da yazarın kendisidir.",
+    "authorBio": "Mónica öyküler ve senaryolar yazıyor, edebiyat atölyeleri yürütüyor.",
     "horrorFilm": "Planlanan uzun metrajlı korku filmi için finansman",
     "productionAndDirection": "Maddi destek, yapımcı ve korku türüne ilgi duyan bir yönetmen",
     "collection": "Öykü derlemesi",

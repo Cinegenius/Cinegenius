@@ -316,3 +316,33 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
 @media(max-width:540px) {
   .portraitGallery {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.articleTabs {display:flex;flex-wrap:wrap;gap:0 clamp(14px,3vw,32px);border-bottom:1px solid var(--color-border);margin-top:18px}
+.articleTabs button {min-height:46px;padding:10px 0;border-bottom:3px solid transparent;cursor:pointer;font-size:clamp(14px,1.6vw,17px);font-weight:700;color:var(--color-text-secondary)}
+.articleTabs button[aria-pressed=true],.articleTabs button:hover {color:var(--color-gold);border-color:currentColor}
+.topic {padding-block:24px}
+.topic[hidden] {display:none}
+.topic>.intro:first-child {margin-top:0}
+.topic .block:first-child,.topic .chapter:first-child {border:0;padding-top:0}
+.topic .chapter:not(:first-child),.topic .interview {margin-top:20px}
+.topic .request {border-inline-start:3px solid var(--color-gold);padding-inline-start:16px;font-size:clamp(17px,1.6vw,21px)}
+.topic h2 {font-size:clamp(21px,2.3vw,27px);line-height:1.2;font-weight:700}
+.topic .story {margin-block:14px}
+.detail .fundingTitle {font:400 clamp(23px,2.5vw,32px)/1.25 var(--font-anton),Impact,sans-serif;display:block;color:var(--color-gold);letter-spacing:.01em;margin-bottom:8px}
+.person {display:flex;align-items:center;gap:clamp(12px,2vw,20px);width:fit-content;max-width:100%}
+.personPhoto {width:clamp(78px,22vw,114px);aspect-ratio:1;border-radius:3px;position:relative;overflow:hidden;flex-shrink:0}
+.person h2 {margin-block:4px}
+.person .action {min-height:0;min-width:0;font-size:14px}
+.person p {font-size:15px;line-height:1.5}
+.topicActions {display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;border-top:1px solid var(--color-border);padding-top:18px;margin-bottom:22px}
+.topicActions .button {margin-inline-start:auto}
+.topic .portraitGallery {margin-block:20px 0}
+.topic .portraitGallery img {aspect-ratio:4/3}
+@media(max-width:480px) {
+  .person p {font-size:14px}
+  .topic .portraitGallery {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .topicActions {gap:8px 12px}
+  .topicActions .button {padding-inline:10px}
+}
+.callTitle {margin-block-end:14px}
+.article:has(#topic-self:not([hidden])) .topicActions .action {display:none}

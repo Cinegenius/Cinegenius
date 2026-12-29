@@ -25,6 +25,7 @@ function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCar
   const picture=item.image && !broken && (!item.editorial || !activeKind || portrait);
   const project=!portrait && (!activeKind || funding) ? item.editorial : undefined;
   const article="/spotlight/"+item.id;
+  const detail=activeKind && kinds.length>1 ? article+"#"+activeKind : article;
   const profile=article+"/profil";
   const ui=useTranslations();
   const rubrics=kinds.map(kind=>t("kind."+kind));
@@ -36,7 +37,7 @@ function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCar
   const phase=item.phase && t("phase."+item.phase);
   const info=[portrait && item.editorial ? undefined : byline,item.city,!portrait && phase && !rubrics.includes(phase) && phase,item.year].filter(Boolean).join(" · ");
   return <article className={hero?"browse-card "+s.hero:s.card} data-picture={!!picture}>
-    <Link prefetch={false} href={portrait?profile:article}>
+    <Link prefetch={false} href={portrait?profile:detail}>
       {picture && <div className={s.photo}>
         <MediaImage src={item.image!} unoptimized alt="" fill mediaSize={hero?"detail":"thumbnail"}
           onError={()=>setBroken(true)} loading={hero?"eager":"lazy"}/>
@@ -45,7 +46,7 @@ function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCar
       <div className={s.caption}>
         <span className={s.kicker} title={rubrics.join(" · ")}>
           {item.available && <Play size={14} aria-hidden/>}
-          <span>{project?t(project.project):activeKind?t("kind."+activeKind):rubrics.slice(0,2).join(" · ")}{!project && !activeKind && rubrics.length>2 && <> <bdi dir="ltr">+{rubrics.length-2}</bdi></>}</span>
+          <span>{project?t("seekingFunding"):activeKind?t("kind."+activeKind):rubrics.slice(0,2).join(" · ")}{!project && !activeKind && rubrics.length>2 && <> <bdi dir="ltr">+{rubrics.length-2}</bdi></>}</span>
         </span>
         <Heading dir="auto">{portrait?item.author:item.title}<ArrowUpRight size={19} aria-hidden/></Heading>
         {info && <p className={s.muted}>{info}</p>}
@@ -68,7 +69,7 @@ function Card({item,marks,tab,filters,hero=false,showIntro=false}:{item:FocusCar
       </div>
     </Link>
     {(portrait || request || funding) && <div className={s.cardActions}>
-      <Link prefetch={false} href={portrait?article:profile}>{portrait?ui("FocusBlog.introduction"):ui("profile.viewProfile")} <ArrowUpRight size={15}/></Link>
+      <Link prefetch={false} href={portrait?detail:profile}>{portrait?ui("FocusBlog.introduction"):ui("profile.viewProfile")} <ArrowUpRight size={15}/></Link>
       <Link prefetch={false} href={article+"/kontakt"}>{t("write")} <ArrowUpRight size={15}/></Link>
     </div>}
     <div className={s.save}><FocusBookmark marks={marks} id={item.id} title={item.title}/></div>

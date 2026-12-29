@@ -17649,6 +17649,9 @@
     "reminderAccessible": "Ni wakati wa ukaguzi wa kila mwaka"
   },
   "Focus": {
+    "seekingFunding": "Inatafuta ufadhili",
+    "filmPitch": "Katika usiku wenye hali ya kutisha, mwandishi anaandika hadithi moja baada ya nyingine. Kila hadithi inakuwa filamu fupi. Mwandishi mwenyewe anaunganisha vipindi hivyo.",
+    "authorBio": "Mónica huandika hadithi fupi na miswada ya filamu na huongoza warsha za fasihi.",
     "horrorFilm": "Ufadhili wa mradi wa filamu ndefu ya kutisha",
     "productionAndDirection": "Msaada wa kifedha, mtayarishaji na mwongozaji anayependa filamu za kutisha",
     "collection": "Mkusanyiko wa hadithi fupi",

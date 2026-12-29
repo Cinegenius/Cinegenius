@@ -1,3 +1,6 @@
+import ArticleTabs,{type ArticleSection} from "@/components/focus/ArticleTabs";
+import ProfileCardPhoto from "@/components/ProfileCardPhoto";
+import {focusPortrait} from "@/lib/focus-portrait-server";
 import {StoryFacts} from "@/components/focus/StoryDetails";
 import {focusByline,focusKinds,focusNeeds,FOCUS_QUESTIONS} from "@/lib/focus";
 import {StoryLinks} from "@/components/focus/StoryLinks";
@@ -47,9 +50,11 @@ export default async function SpotlightArticle({params}:Props) {
   const kinds=focusKinds(item);
   const needs=focusNeeds(item);
   const support=item.answers?.support?.trim();
-  const questions=FOCUS_QUESTIONS.filter(key=>(key!=="support" || item.editorial) && item.answers?.[key]?.trim());
+  const questions=FOCUS_QUESTIONS.filter(key=>key!=="support" && item.answers?.[key]?.trim());
   const videoFirst=!!(item.videoFirst && (clip || vimeo));
   const editorial=item.editorial;
+  const hasPortrait=kinds.includes("self");
+  const person=hasPortrait && kinds.length>1 ? await focusPortrait(item.id,locale) : null;
   const hasCover=!editorial && !!(image || photos?.length);
   const hasMedia=hasCover || !!(clip || vimeo);
   const story=body?.trim()!==intro.trim() ? body?.trim() : "";
@@ -74,15 +79,7 @@ export default async function SpotlightArticle({params}:Props) {
     <h3>{t("FocusStory.question."+key)}</h3>
     <p dir="auto">{item.answers?.[key]}</p>
   </div>);
-  const details=supporting && <>
-    {needs.length>0 && <section className={s.block}>
-      <h2>{t(needs.length>1?"FocusStory.roles":"FocusDesk.need")}</h2>
-      <dl className={s.needs}>{needs.map(({need,pay})=><div key={need}>
-        <dt>{taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)}</dt>
-        <dd>{t("Focus.pay."+pay)}</dd>
-      </div>)}</dl>
-    </section>}
-    {funding && <section className={s.block}>
+  const finance=funding && <section className={s.block}>
       <h2>{t("Focus.funding")}</h2>
       {fundingText && <p className={s.statement} dir="auto">{fundingText}</p>}
       {purpose && purpose.trim()!==fundingText && <p dir="auto">{purpose}</p>}
@@ -95,7 +92,78 @@ export default async function SpotlightArticle({params}:Props) {
       {!closed && campaign && <a className={s.action} href={campaign} target="_blank" rel="noopener noreferrer nofollow ugc">{t("Focus.campaign")} · {new URL(campaign).hostname}<ArrowUpRight size={18}/></a>}
       {!closed && paypal && <a className={s.action} href={paypal} target="_blank" rel="noopener noreferrer nofollow ugc">{t("Focus.paypal")} · {new URL(paypal).pathname.slice(1)}<ArrowUpRight size={18}/></a>}
       {!closed && (campaign||paypal)&&<p className={s.info}>{t("Focus.paypalNote")}</p>}
+    </section>;
+  const download=kinds.includes("script") && item.screenplay && <a className={s.action} href={item.screenplay} download>
+    <Download size={18} aria-hidden/>{t("FocusPdf.download")}
+  </a>;
+  const pitch=<p className={s.intro} dir="auto">{intro}</p>;
+  const request=support && <p className={s.request}><strong>{t("Focus.wanted")}</strong> <bdi>{editorial?t("Focus."+editorial.request):support}</bdi></p>;
+  const contact=<Link prefetch={false} href={"/spotlight/"+item.id+"/kontakt"} className={s.button}>
+    {t("Focus.write")} <ArrowUpRight size={17} aria-hidden/>
+  </Link>;
+  const crewLink=<Link prefetch={false} href={profile} className={s.action}>{t("profile.viewProfile")} <ArrowUpRight size={17} aria-hidden/></Link>;
+  const bio=story && (editorial || story.length>560)
+    ? <details className={s.chapter}><summary><h2>{t(editorial?"contentTranslation.showOriginal":"FocusBlog.introduction")}</h2></summary>{text}</details> : text;
+  const portraitInfo=hasPortrait && <>
+    <Link prefetch={false} href={profile} className={s.person}>
+      {person && <ProfileCardPhoto src={person.image??""} name={author} focalPoint={person.focalPoint} className={s.personPhoto} sizes="114px"/>}
+      <div>
+        <span className={s.action}>{t("profile.viewProfile")} <ArrowUpRight size={15} aria-hidden/></span>
+        <h2 dir="auto">{author}</h2>
+        {person && <p>{person.roles.map(role=>taxonomyLabel(role,t,person.form)).join(" · ")}</p>}
+        {person?.location && <p className={s.muted} dir="auto">{person.location}</p>}
+      </div>
+    </Link>
+    {editorial && <>
+      <p className={s.story}>{t("Focus.authorBio")}</p>
+      <section className={s.portraitGallery}>
+        <h3>{t("home.framesMore")}</h3>
+        <FocusMedia key={item.id} title={t("Focus.portraitPhotos")+" · "+author} image={image} photos={photos}/>
+      </section>
+      <p className={s.works}>{t("Focus.collection")} · <bdi>{editorial.book}</bdi><br/>
+        {t("Focus.kind.script")} · <bdi>{editorial.screenplay}</bdi></p>
+    </>}
+  </>;
+  // Older combined submissions can have an introduction but no per-kind text.
+  const pitchKind=kinds.includes("script") && !item.sections?.script?.trim() ? "script" : item.kind;
+  const storyKind=editorial ? "self" : item.kind;
+  const hasFunding=kinds.includes("funding");
+  const needKind=hasFunding ? "funding" : item.kind;
+  const sections:ArticleSection[]=[];
+  if(kinds.length>1) for(const id of new Set([item.kind,...kinds])) {
+    const paragraph=id!=="funding" && item.sections?.[id]?.trim();
+    const script=id==="script" && download;
+    const money=id==="funding" && finance;
+    const face=id==="self" && portraitInfo;
+    const showRequest=id===needKind && request;
+    if(!paragraph && !script && !money && !face && !showRequest && id!==pitchKind && !(id===storyKind && story)) continue;
+    sections.push({id,label:t("Focus.kind."+id),content:<>
+      {face}
+      {showRequest && editorial && <h2 className={s.callTitle}>{t("Focus.horrorFilm")}</h2>}
+      {showRequest}
+      {showRequest && editorial && <details className={s.chapter}>
+        <summary>{t("contentTranslation.showOriginal")}</summary><p lang="es">{support}</p>
+      </details>}
+      {id===pitchKind && (editorial && locale!=="es" ? <>
+        <p className={s.intro}>{t("Focus.filmPitch")}</p>
+        <details className={s.chapter}><summary>{t("contentTranslation.showOriginal")}</summary>{pitch}</details>
+      </> : pitch)}
+      {paragraph && <section className={s.chapter}><h2>{t("Focus.kind."+id)}</h2><p dir="auto">{paragraph}</p></section>}
+      {id===storyKind && bio}
+      {script}
+      {money}
+    </>});
+  }
+  const tabbed=sections.length>1;
+  const details=supporting && <>
+    {needs.length>0 && <section className={s.block}>
+      <h2>{t(needs.length>1?"FocusStory.roles":"FocusDesk.need")}</h2>
+      <dl className={s.needs}>{needs.map(({need,pay})=><div key={need}>
+        <dt>{taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)}</dt>
+        <dd>{t("Focus.pay."+pay)}</dd>
+      </div>)}</dl>
     </section>}
+    {(!tabbed || !hasFunding) && finance}
     {statements.map(field=><section key={field} className={s.block}>
       <h2>{t("FocusShow."+field)}</h2>
       <p dir="auto" className={s.statement}>{item[field]}</p>
@@ -108,56 +176,41 @@ export default async function SpotlightArticle({params}:Props) {
         <ContextBackLink href="/spotlight" className={s.action}><ArrowLeft size={18} aria-hidden/>{t("Focus.title")}</ContextBackLink>
         <FocusActions id={item.id} title={title}/>
       </div>
-      <div className={s.article} data-wide={hasCover || columns}>
+      <div className={s.article} data-wide={hasCover || (!tabbed && columns)}>
         <div className={s.feature} data-cover={hasCover} data-portrait={portrait}>
           <div className={s.heading}>
             <div className={s.identity}>
-              <p className={s.kicker}>{editorial?t("Focus."+editorial.project):kinds.map(kind=>t("Focus.kind."+kind)).join(" ·\u00a0")}</p>
-              <h1 dir="auto">{title}</h1>
+              {!tabbed && !hasFunding && <p className={s.kicker}>{kinds.map(kind=>t("Focus.kind."+kind)).join(" ·\u00a0")}</p>}
+              <h1 dir="auto">{hasFunding && !closed && <span className={s.fundingTitle}>{t("Focus.seekingFunding")}</span>}<bdi>{title}</bdi></h1>
               <p className={s.byline}>
                 {byline && <>{t("Focus.author")} <Link prefetch={false} href={profile}><bdi>{byline}</bdi></Link> · </>}
                 <time dateTime={item.publishedAt}>{date.format(new Date(item.publishedAt))}</time>
               </p>
             </div>
-            <div className={s.follow}>
-              {support && <p className={s.request}><strong>{t("Focus.wanted")}</strong> <bdi>{editorial?t("Focus."+editorial.request):support}</bdi></p>}
-              <p className={s.intro} dir="auto">{intro}</p>
+            {!tabbed && <div className={s.follow}>
+              {request}
+              {pitch}
               {shortStory && text}
-              {kinds.includes("script") && item.screenplay && <a className={s.action} href={item.screenplay} download>
-                <Download size={18} aria-hidden/>{t("FocusPdf.download")}
-              </a>}
-              <div className={s.flex}>
-                <Link prefetch={false} href={"/spotlight/"+item.id+"/kontakt"} className={s.button}>
-                  {t("Focus.write")} <ArrowUpRight size={17} aria-hidden/>
-                </Link>
-                <Link prefetch={false} href={profile} className={s.action}>{t("profile.viewProfile")} <ArrowUpRight size={17} aria-hidden/></Link>
-              </div>
-            </div>
+              {download}
+              <div className={s.flex}>{contact}{crewLink}</div>
+            </div>}
           </div>
           {hasMedia && <div className={s.visual}>
             <FocusMedia key={item.id} {...{title,image,photos,clip,vimeo,videoFirst}}/>
           </div>}
         </div>
-        {compact && <nav className={s.jumps} aria-label={t("FocusBlog.chapters")}>
+        {tabbed && <div id="introduction">
+          <ArticleTabs key={item.id} sections={sections} label={t("FocusBlog.chapters")}/>
+          <div className={s.topicActions}>{crewLink}{contact}</div>
+        </div>}
+        {!tabbed && compact && <nav className={s.jumps} aria-label={t("FocusBlog.chapters")}>
           <a href="#introduction">{t("FocusBlog.introduction")}</a>
           <a href="#blog">{t("FocusBlog.heading")}</a>
         </nav>}
-        {(narrative || supporting) && <div id="introduction" className={s.reading} data-columns={columns}>
+        {(narrative || supporting) && <div id={tabbed ? undefined : "introduction"} className={s.reading} data-columns={!tabbed && columns}>
           {narrative && <div>
-            {editorial && <section className={s.block}>
-              <h2>{t("Focus.kind.self")} · <bdi>{author}</bdi></h2>
-              <p className={s.works}>{t("Focus.collection")} · <bdi>{editorial.book}</bdi><br/>
-                {t("Focus.kind.script")} · <bdi>{editorial.screenplay}</bdi>
-              </p>
-            </section>}
-            {!shortStory && text && (story.length>560
-              ? <details className={s.chapter}><summary><h2>{t("FocusBlog.introduction")}</h2></summary>{text}</details>
-              : text)}
-            {editorial && (image || photos?.length) && <section className={s.portraitGallery}>
-              <h3>{t("Focus.portraitPhotos")}</h3>
-              <FocusMedia key={item.id} title={t("Focus.portraitPhotos")+" · "+author} image={image} photos={photos}/>
-            </section>}
-            {chapters.map(kind=>{
+            {!tabbed && !shortStory && bio}
+            {!tabbed && chapters.map(kind=>{
               const heading=<h2>{t("Focus.kind."+kind)}</h2>;
               const paragraph=<p dir="auto">{item.sections?.[kind]}</p>;
               return chapters.length>=2 || (item.sections?.[kind]?.length ?? 0)>560
