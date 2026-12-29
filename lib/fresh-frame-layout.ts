@@ -34,3 +34,15 @@ export function selectPortraitFrames<T extends { poster: string; photo?: string 
   }
   return selected;
 }
+
+/** Stop at each image edge, including the last partial scroll, before wrapping. */
+export function nextFrameOffset(starts: number[], current: number, max: number, direction: -1 | 1) {
+  if (max <= 1) return 0;
+  // Scroll extents are rounded to pixels, while image widths can be fractional.
+  if (direction === 1) {
+    if (current >= max - 1) return 0;
+    return Math.min(max, starts.find(start => start > current + 1) ?? max);
+  }
+  if (current <= 1) return max;
+  return Math.max(0, starts.findLast(start => start < current - 1) ?? 0);
+}

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { companyClipUrl } from "@/lib/company-video";
 import type { HomeReel } from "@/lib/home-showreels";
 import { selectHomeDiscoveryPhotos } from "@/lib/home-discovery";
-import { FRESH_FRAME_GAP, FRESH_FRAME_MIN_WIDTH, selectPortraitFrames, type FrameDimensions } from "@/lib/fresh-frame-layout";
+import { FRESH_FRAME_GAP, FRESH_FRAME_MIN_WIDTH, nextFrameOffset, selectPortraitFrames, type FrameDimensions } from "@/lib/fresh-frame-layout";
 import { communityPreviewUrl } from "@/lib/community-preview";
 import { markPhotoNavigation, photoHref } from "@/lib/photo-link";
 import type { DiscoverPhoto } from "./HomePhotoDiscovery";
@@ -54,7 +54,9 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
   const [broken, setBroken] = useState<string>();
   const [dimensions, setDimensions] = useState<Record<string, FrameDimensions>>({});
   const [screen, setScreen] = useState({ width: 0, height: 0 });
+  const [canScroll, setCanScroll] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
+  const keepFirstVisible = useRef(false);
   const feature = useRef<HTMLDivElement>(null);
 
   // A slow or unavailable provider must never delay the initial selection.
@@ -63,7 +65,11 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
     fetch("/api/home/vimeo", { signal: controller.signal, cache: "no-store" })
       .then(response => response.ok ? response.json() : [])
       .then(items => {
-        if (!controller.signal.aborted && Array.isArray(items)) setVimeo(items);
+        if (!controller.signal.aborted && Array.isArray(items) && items.length) {
+          // Scroll snap would otherwise follow the former first thumbnail past the new videos.
+          keepFirstVisible.current = Math.abs(strip.current?.scrollLeft ?? 0) < 1;
+          setVimeo(items);
+        }
       })
       .catch(() => { /* Keep the original works. */ });
     return () => controller.abort();
@@ -108,6 +114,22 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
   const visiblePosters = new Set(featured.map(item => item.poster));
   const more = works.filter(work => !visiblePosters.has(work.poster));
 
+  // Loading a portrait can make several more works fit without scrolling.
+  useEffect(() => {
+    const rail = strip.current;
+    if (!rail) return;
+    if (keepFirstVisible.current) {
+      rail.scrollTo({ left: 0, behavior: "instant" });
+      keepFirstVisible.current = false;
+    }
+    const measure = () => setCanScroll(rail.scrollWidth > rail.clientWidth + 1);
+    measure();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(rail);
+    window.addEventListener("resize", measure);
+    return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
+  }, [more.length, dimensions, selection, vimeo]);
+
   function select(item: Frame) {
     setSelection(item.poster);
     setPlaying(undefined);
@@ -116,14 +138,18 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
     feature.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }
 
-  function move(amount: number) {
+  function move(direction: -1 | 1) {
     const rail = strip.current;
     if (!rail) return;
-    const reverse = getComputedStyle(rail).direction === "rtl" ? -1 : 1;
-    const distance = (rail.children[1]?.getBoundingClientRect().left ?? 0) - rail.children[0].getBoundingClientRect().left;
-    const max = rail.scrollWidth - rail.clientWidth;
-    const target = rail.scrollLeft * reverse + amount * Math.abs(distance);
-    rail.scrollTo({ left: (target > max + 2 ? 0 : target < -2 ? max : target) * reverse, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    const rtl = getComputedStyle(rail).direction === "rtl";
+    const edge = rtl ? "right" : "left";
+    const sign = rtl ? -1 : 1;
+    const origin = rail.getBoundingClientRect()[edge];
+    const current = rail.scrollLeft * sign;
+    const starts = Array.from(rail.children, child =>
+      current + (child.getBoundingClientRect()[edge] - origin) * sign);
+    const target = nextFrameOffset(starts, current, rail.scrollWidth - rail.clientWidth, direction);
+    rail.scrollTo({ left: target * sign, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
   function image(item: Frame) {
@@ -180,21 +206,26 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
     {more.length > 0 && <div className={styles.more}>
       <div className={styles.bar}>
         <h3>{t("framesMore")}</h3>
-        {more.length > 1 && <div className={styles.arrows} data-items={Math.min(5, more.length)}>
+        {canScroll && <div className={styles.arrows}>
           <button type="button" aria-label={gallery("previous")} onClick={() => move(-1)}><ArrowLeft size={20} aria-hidden="true" /></button>
           <button type="button" aria-label={gallery("next")} onClick={() => move(1)}><ArrowRight size={20} aria-hidden="true" /></button>
         </div>}
       </div>
       <div className={styles.rail} ref={strip}>
-        {more.map(item => <button type="button" key={item.poster} aria-pressed={item.poster === active.poster} onClick={() => select(item)}>
-          <span className={styles.thumb}>
-            <ResilientPublicImage src={item.photo ? communityPreviewUrl(item.poster) : item.vimeo?.image ?? item.poster} alt="" imageClassName="h-full w-full object-contain"
-              onDimensions={(width, height) => rememberDimensions(item.poster, width, height)} />
-            {!item.photo && <span className={styles.play}><Play size={13} fill="currentColor" aria-hidden="true" /></span>}
-          </span>
-          <strong dir="auto">{item.title}</strong>
-          {(item.vimeo || item.author !== item.title) && <small dir="auto">{[item.vimeo && provider, item.author !== item.title && item.author].filter(Boolean).join(" · ")}</small>}
-        </button>)}
+        {more.map(item => {
+          const size = dimensions[item.poster];
+          return <button type="button" key={item.poster} aria-pressed={item.poster === active.poster}
+            style={size ? { width: `calc(var(--thumb-height) * ${size.width / size.height})` } : undefined}
+            onClick={() => select(item)}>
+            <span className={styles.thumb}>
+              <ResilientPublicImage src={item.photo ? communityPreviewUrl(item.poster) : item.vimeo?.image ?? item.poster} alt="" imageClassName="h-full w-full object-cover"
+                onDimensions={(width, height) => rememberDimensions(item.poster, width, height)} />
+              {!item.photo && <span className={styles.play}><Play size={13} fill="currentColor" aria-hidden="true" /></span>}
+            </span>
+            <strong dir="auto">{item.title}</strong>
+            {(item.vimeo || item.author !== item.title) && <small dir="auto">{[item.vimeo && provider, item.author !== item.title && item.author].filter(Boolean).join(" · ")}</small>}
+          </button>;
+        })}
       </div>
     </div>}
   </section>;

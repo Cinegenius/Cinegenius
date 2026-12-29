@@ -1,33 +1,43 @@
 .discovery { min-width: 0; }
-/* Keep the original four-column tile size, even with only three links. */
 .links {
-  --tile-gap: clamp(10px, 1.25vw, 20px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--tile-gap);
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:clamp(10px, 1.25vw, 20px);
 }
 .link {
-  flex: none;
-  min-width: 0;
-  width: calc((100% - 3 * var(--tile-gap)) / 4);
-  position:relative; isolation:isolate; display:flex; align-items:flex-end; justify-content:space-between; aspect-ratio:2.04; gap:6px; padding:clamp(12px,1.4vw,20px); overflow:hidden; color:#fff; font-size:clamp(16px,1.4vw,20px); font-weight:600; line-height:1.12; letter-spacing:-.035em;
+  min-width:0;
+  min-height:clamp(84px, 8.25vw, 132px);
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:6px;
+  padding:clamp(10px, 1.1vw, 16px);
+  overflow:hidden;
+  color:#fff;
+  font-size:clamp(16px, 1.3vw, 19px);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:-.035em;
 }
+.projectImage { object-position:50% 28%; }
 .link img { z-index:-2; object-fit:cover; transition:transform .3s ease; }
 .link::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#0001 18%,#000b 100%); }
 .link svg { flex:none; }
 .link span { overflow-wrap:anywhere; }
 .link:hover { color:var(--frame-lime); }
 @media(prefers-reduced-motion:no-preference) { .link:hover img { transform:scale(1.04); } }
+@media(max-width:1023px) {
+  .link svg { display:none; }
+}
 @media(max-width:760px) {
+  .wideOnly { display:none; }
   .links {
-    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(6px, 1.75vw, 10px);
   }
   .link {
-    width: auto;
-    aspect-ratio: auto;
     /* Let all three tiles grow together if a translated label needs more lines. */
     min-height: clamp(64px, 18vw, 82px);
     padding: clamp(6px, 1.8vw, 10px) clamp(5px, 1.5vw, 10px);
@@ -36,5 +46,4 @@
   }
   .link::before { background: linear-gradient(180deg, #0001, #0004 38%, #000d); }
   .link span { text-wrap: balance; hyphens: auto; }
-  .link svg { display: none; }
 }
