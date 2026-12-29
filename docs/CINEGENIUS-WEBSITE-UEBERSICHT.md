@@ -1,3 +1,9 @@
+## Deutsche und schwedische Stellen · 29. Dezember 2026 · veröffentlicht
+
+Der Job-Agent hat über Karriere.NRW fünf deutsche Stellen in Köln, Gelsenkirchen, Wesel und Troisdorf veröffentlicht. Gemeinsam mit den fünf schwedischen Stellen waren beim Start zehn externe Jobs sichtbar. Die Startseite zeigte zwei deutsche Stellen unter den fünf nächsten Fristen. Die Suche in allen öffentlich erkannten Ländern läuft täglich um 08:00 Uhr Berliner Zeit. Für weitere automatische Veröffentlichungen prüft die Website Nutzungsgrundlage, Arbeitgeber, Beruf, Arbeitsort, Vergütung, Frist und Bewerbungsweg je Quelle.
+
+Webstand `7c157ea2` über `dpl_CtYp6KC4LQAS3atBZQ6veexneHJW` auf beiden .co-Adressen bestätigt. 110 Fachtests, 22 Designprüfungen, 24 Sprachkataloge, vollständige Typprüfung, sechs Datenbankzugriffstests, 16 öffentliche Seitenabrufe und Gastprüfung bei drei Breiten bestanden. Keine native Veröffentlichung. [Nachweise und Grenzen](job-proposals.md).
+
 ## Erklärung auf der Spotlight-Übersicht · 29. Dezember 2026 · Website veröffentlicht
 
 Direkt unter [Spotlight](/spotlight) erklärt ein kurzer Absatz, wie Mitglieder sich und ihre Projekte vorstellen, Drehbücher teilen, Crew oder Finanzierung suchen und anderen schreiben können. Der Text ersetzt den bisherigen Slogan in allen 24 Website-Sprachen und dient auch als Beschreibung beim Teilen. „Meine Beiträge“ und „Jetzt vorstellen“ behalten ihre bisherigen Ziele.
