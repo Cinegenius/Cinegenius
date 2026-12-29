@@ -1,3 +1,17 @@
+## Gleichwertige Einstiege in Fundus und Spotlight · 29. Dezember 2026 · Website veröffentlicht
+
+Nach der persönlichen Profileinrichtung stehen „Mein Fundus“ und „Spotlight“ ab 768 Pixeln nebeneinander, darunter untereinander. Die Einladung verwendet den aktuellen Spotlight-Text. Im [Fundus](/dashboard/fundus) führt ein Link zur [Einreichung](/spotlight/einreichen). Von dort und unter [Meine Beiträge](/spotlight/meine-beitraege) ist der Fundus erreichbar. Wenn sich der Entwurf nicht speichern lässt, bleibt die Einreichung geöffnet.
+
+Webstand `1fc270cc` über `dpl_8uS8b22s5fx71XRSmM8JfCh3CkV6` auf beiden .co-Adressen bestätigt. 338 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und vollständige lokale und gehostete Bauten bestanden. In Chrome und WebKit mit Testdaten bei fünf Breiten geprüft, alle Sprachen bei 320, 768 und 1440 Pixeln. Die Knöpfe nach einem Höhenunterschied in WebKit angeglichen und erneut geprüft. Speicherfehler und Wechsel mit Testdaten simuliert. Beide Startseiten lieferten nach dem Bauhinweis zu den Empfehlungen je zehn Locationlinks. Öffentliche Spotlight-Prüfung in 24 Sprachen und als Gast in beiden Browsern. Acht Abrufe der geschützten Wege mit erwarteter Weiterleitung. Keine Anmeldung in echten Mitgliedskonten, keine physische Geräteabnahme oder native Veröffentlichung.
+
+## Spotlight-Einleitung und Google-Suche · 29. Dezember 2026 · Website veröffentlicht
+
+Die [Spotlight-Übersicht](/spotlight) nennt in allen 24 Sprachen auch die eigene Firma, fertige Filme und neue Technik von der Kamera bis zur Nähmaschine. Sichtbarer Text und Seitenbeschreibung stimmen überein.
+
+Die Registrierung schließt sich von der Indexierung aus. Nur der genaue öffentliche Formularpfad ist für das Lesen dieses Hinweises freigegeben. Die ungültige Adresse `/&` liefert 404. Für Inserate unterscheiden die Suchmaschinendaten Kaufpreise, Miet- und Dienstleistungspreise sowie Anfragen ohne Festpreis. Der Anbietername gilt nicht mehr automatisch als Marke. Unbelegte Verfügbarkeiten und Zustände entfallen.
+
+Webstand `309ef609` über `dpl_3UBgi2sJuo2Qo8Ua5DJ8DuBi5Mur` auf beiden .co-Adressen bestätigt. 170 Spotlight- und 183 Preis-, Zugriffs- und Navigationstests, 22 Designprüfungen, 24 Sprachkataloge und beide vollständigen Bauten bestanden. Ein erster lokaler Bau endete am Speicherlimit. Nach erfolgreicher Wiederholung und Übernahme der zwischenzeitlich veröffentlichten Jobs erneut gebaut. Beim letzten Abgleich kamen ausschließlich drei Dokumentationsdateien hinzu. Öffentliche Sprachprüfung in 24 Sprachen und Gastprüfung in Chrome und WebKit bei 320, 390 und 1440 Pixeln. Beide Startseiten lieferten zehn Locationlinks. Fünf Anfragen ohne Festpreis, sechs Mietangebote, ein Verkauf und ein weiteres Lichtset geprüft. Search Console nur gelesen. Keine Validierung oder Indexierungsanträge, keine Dublettenbearbeitung. Keine erfundenen Versand- oder Rückgaberegeln. Keine Änderung an Stellenanzeigen, Freigabestatus oder nativer App. Googles erneuter Abruf steht aus.
+
 ## Erklärung auf der Spotlight-Übersicht · 29. Dezember 2026 · Website veröffentlicht
 
 Direkt unter [Spotlight](/spotlight) erklärt ein kurzer Absatz, wie Mitglieder sich und ihre Projekte vorstellen, Drehbücher teilen, Crew oder Finanzierung suchen und anderen schreiben können. Der Text ersetzt den bisherigen Slogan in allen 24 Website-Sprachen und dient auch als Beschreibung beim Teilen. „Meine Beiträge“ und „Jetzt vorstellen“ behalten ihre bisherigen Ziele.
