@@ -30,10 +30,11 @@
     aspect-ratio: auto;
     /* Let all three tiles grow together if a translated label needs more lines. */
     min-height: clamp(64px, 18vw, 82px);
-    padding: clamp(6px, 1.8vw, 10px);
+    padding: clamp(6px, 1.8vw, 10px) clamp(5px, 1.5vw, 10px);
     font-size: clamp(14px, 3.7vw, 16px);
     line-height: 1.2;
   }
   .link::before { background: linear-gradient(180deg, #0001, #0004 38%, #000d); }
+  .link span { text-wrap: balance; hyphens: auto; }
   .link svg { display: none; }
 }
