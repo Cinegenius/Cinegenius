@@ -1166,7 +1166,7 @@ function ProfileSetupContent() {
           </div>
         </section>
       )}
-      {showSpotlight && <div data-setup-focus className={showBoth ? "min-w-0 md:ps-6" : "min-w-0"}>
+      {showSpotlight && <div data-setup-focus className={showBoth ? "flex min-w-0 flex-col md:ps-6" : "min-w-0"}>
         <FocusInvitation setup />
       </div>}
       </div>}

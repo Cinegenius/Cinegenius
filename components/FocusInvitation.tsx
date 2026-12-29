@@ -28,7 +28,7 @@ export default function FocusInvitation({ collapsed = false, setup = false }: { 
   );
 
   return (
-    <section aria-labelledby={heading} className={setup ? "flex h-full min-w-0 flex-col gap-3 text-sm [overflow-wrap:anywhere]" : "text-sm [overflow-wrap:anywhere]"}>
+    <section aria-labelledby={heading} className={setup ? "flex min-w-0 flex-1 flex-col gap-3 text-sm [overflow-wrap:anywhere]" : "text-sm [overflow-wrap:anywhere]"}>
       <h2 id={heading} className={setup ? "text-xl font-bold leading-tight sm:text-2xl" : "font-bold"}>
         <Link ref={overview} href="/spotlight" prefetch={false}
           className={setup ? "flex items-start gap-3 text-start hover:underline" : "inline-flex min-h-11 max-w-full items-center gap-2 text-start hover:underline"}>
