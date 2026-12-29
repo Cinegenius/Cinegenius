@@ -17727,7 +17727,7 @@
     "campaign": "Lien de la campagne",
     "replace": "Remplacer le titre, les textes et la couverture par ceux du projet ?",
     "rights": "Je suis autorisé à transmettre les textes, les images et les vidéos à la rédaction pour examen.",
-    "next": "La rédaction étudie ta proposition. Elle pourra la publier uniquement après ta validation de la version finale ici.",
+    "next": "Après vérification, la rédaction pourra publier cette version dans Spotlight et sur la page d’accueil. Toute modification nécessitera ton accord.",
     "approval": "Je possède les droits et j’autorise la publication de cette version précise, avec tous ses textes, médias et liens.",
     "visibility": "Vérifie que ton profil est public et que le contenu choisi est encore disponible.",
     "error": "Échec de l’opération. Vérifie ton accès et réessaie.",

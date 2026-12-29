@@ -17727,7 +17727,7 @@
     "campaign": "A kampány linkje",
     "replace": "Lecseréled a címet, a szövegeket és a borítóképet a projekt adataira?",
     "rights": "Jogomban áll a szövegeket, képeket és videókat a szerkesztőségnek ellenőrzésre elküldeni.",
-    "next": "A szerkesztőség átnézi az anyagot. Csak a végleges változat itteni jóváhagyása után teheti közzé.",
+    "next": "Ellenőrzés után a szerkesztőség közzéteheti ezt a változatot a Spotlightban és a főoldalon. A módosításokat újra jóvá kell hagynod.",
     "approval": "Rendelkezem a jogokkal, és jóváhagyom pontosan ennek a változatnak a közzétételét minden szöveggel, médiával és linkkel együtt.",
     "visibility": "Ellenőrizd, hogy a profilod nyilvános-e, és a kiválasztott tartalom még elérhető-e.",
     "error": "Nem sikerült. Ellenőrizd a jogosultságodat, majd próbáld újra.",

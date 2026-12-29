@@ -38,7 +38,7 @@ export type FocusSources = {
 };
 export type FocusCommand = {
   accountId: string; id?: string; revision?: number; status: FocusStatus;
-  content?: FocusContent; projectId?: string; rights?: boolean; message?: string;
+  content?: FocusContent; projectId?: string; rights?: boolean; publicationConsent?: true; message?: string;
   scheduledAt?: string; highlight?: boolean;
 };
 

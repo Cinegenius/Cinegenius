@@ -16,7 +16,7 @@ const details = { city:120, country:120, language:120, genre:120, credits:500, p
 const funding = ["goal","raised","purpose","until","paypal","campaign"];
 const fields = new Set(["kind","title","intro","body","image","photos","screenplay","screenplayAudience","clip","vimeo","phase","need","pay",
   ...funding,...Object.keys(details),"year","minutes","references","kinds","answers","needs","facts","sections","application","videoFirst","expertise","availableFor"]);
-const commands = new Set(["accountId","id","revision","status","projectId","content","rights","message","scheduledAt","highlight"]);
+const commands = new Set(["accountId","id","revision","status","projectId","content","rights","publicationConsent","message","scheduledAt","highlight"]);
 
 function object(value: unknown): value is Record<string,unknown> {
   return !!value && typeof value==="object" && !Array.isArray(value);
@@ -198,6 +198,10 @@ export function parseFocusCommand(input: unknown, accountId: string, editor: boo
     if (input.rights!==true) return null;
     next.rights=true;
   } else if (input.rights!==undefined) return null;
+  if (input.publicationConsent!==undefined) {
+    if (editor || input.status!=="new" || input.publicationConsent!==true) return null;
+    next.publicationConsent=true;
+  }
   if (input.message!==undefined) {
     const message=text(input.message,1000);
     if (!message) return null;

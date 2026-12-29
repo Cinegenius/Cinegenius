@@ -24,7 +24,7 @@ const stats = ["new","question","ok","live"] as const;
 const statusLabels = {
   new:"common.newBadge", review:"VerificationReview.pending", question:"FocusDesk.status.question",
   edit:"FocusDesk.status.edit", sent:"FocusDesk.status.sent", pending:"FocusDesk.status.pending",
-  ok:"ProjectReview.approved", planned:"FocusDesk.status.planned", live:"Apps.status.approved",
+  ok:"ProjectReview.pending", planned:"FocusDesk.status.planned", live:"Apps.status.approved",
   no:"Apps.status.rejected",archive:"FocusDesk.status.archive",
 };
 
@@ -40,10 +40,6 @@ export default function DeskQueue({accountId,initial,admin,selected,send,draftTi
   const visible=entries.filter(entry=>(!status || status===entry.status) && (!kind || focusKinds(entry.content).some(value=>value===kind))
     && [entry.content.title,entry.author].some(label=>label.toLowerCase().includes(query.trim().toLowerCase())));
   const row=visible.find(entry=>entry.id===current) ?? visible[0];
-  // Suggest the homepage slot only during the first release decision. Reading
-  // the queue never changes saved flags or bypasses either approval.
-  const firstRelease=admin && row?.status==="ok" && !!row.approvedAt
-    && !entries.some(entry=>entry.status==="live" || entry.status==="planned");
   function update(next:FocusEntry) {
     setEntries(rows=>rows.map(entry=>entry.id===next.id ? next : entry));
     if(status && status!==next.status) setStatus("");
@@ -90,13 +86,13 @@ export default function DeskQueue({accountId,initial,admin,selected,send,draftTi
         </div>
       </div>
       <div className={s.anchor} tabIndex={-1} ref={panel}>
-        {row && <Inspector accountId={accountId} key={row.id+":"+row.revision} entry={row} admin={admin} firstRelease={firstRelease} send={send} update={update}/>}
+        {row && <Inspector accountId={accountId} key={row.id+":"+row.revision} entry={row} admin={admin} send={send} update={update}/>}
       </div>
     </div>}
   </>;
 }
 
-function Inspector({accountId,entry,admin,firstRelease,send,update}:{accountId:string;entry:FocusEntry;admin:boolean;firstRelease:boolean;send:Send;update:(entry:FocusEntry)=>void}) {
+function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:FocusEntry;admin:boolean;send:Send;update:(entry:FocusEntry)=>void}) {
   const {status,revision,id,author,content,approvedAt,scheduledAt,profileSlug,messages}=entry;
   const t=useTranslations("FocusDesk"), ui=useTranslations(), locale=useLocale();
   const previewContent=mayPreviewMedia(admin,status) ? content : {...content,image:undefined,photos:undefined,clip:undefined,vimeo:undefined,screenplay:undefined,screenplayAudience:undefined};
@@ -109,7 +105,7 @@ function Inspector({accountId,entry,admin,firstRelease,send,update}:{accountId:s
   const [linking,setLinking]=useState(false);
   const [approval,setApproval]=useState(false);
   const [preview,setPreview]=useState(false);
-  const initialHighlight=entry.highlight || firstRelease;
+  const initialHighlight=entry.highlight || (admin && status==="ok" && !!approvedAt);
   const [highlight,setHighlight]=useState(initialHighlight);
   const form=useRef<HTMLFormElement>(null);
   const lock=useRef(false);
@@ -184,7 +180,7 @@ function Inspector({accountId,entry,admin,firstRelease,send,update}:{accountId:s
             onClick={()=>move("sent",highlight!==entry.highlight?{highlight}:{})}>{t("sendPreview")}</button>}
           {(editing || (mayHighlight && modified)) && <button type="button" className={s.btn+" "+s.outline}
             disabled={hasNote} onClick={()=>move(status,{highlight})}>{ui("profile.save")}</button>}
-          {mayPublish && <button type="button" className={s.btn} onClick={()=>move("live",{highlight},t("publish"))}>{ui("AppShots.publish")}</button>}
+          {mayPublish && <button type="button" className={s.btn} onClick={()=>move("live",{highlight})}>{ui("AppShots.publish")} · {ui("Focus.title")}{highlight && " + "+ui("nav.home")}</button>}
           {!admin && status==="sent" && <button type="button" className={s.btn} onClick={()=>move("pending")}><Eye size={17}/>{ui("ProjectReview.review")}</button>}
           {needsApproval && <button type="button" className={s.btn} disabled={!approval || hasNote}
             onClick={()=>move("ok",{rights:true})}>{ui("LocationPhotos.approve")}</button>}

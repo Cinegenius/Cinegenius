@@ -220,7 +220,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
     try {
       if(!await draft.flush()) throw new Error("FormDraft.error");
       setPosting(true);
-      const entry=await send({status:"new",rights:true,content,projectId:row.projectId||undefined});
+      const entry=await send({status:"new",rights:true,publicationConsent:true,content,projectId:row.projectId||undefined});
       await draft.complete();
       router.replace("/spotlight/meine-beitraege?id="+encodeURIComponent(entry.id));
     } catch(cause) {
@@ -253,7 +253,7 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
         {row.step===2 && <DeskFields row={row} change={change} sources={sources} accountId={accountId} onBusyChange={setUploading}/>}
         {row.step===3 && <>
           <Story content={content} author={sources.author} full/>
-          <label className={s.toggle}><input type="checkbox" checked={rights} required onChange={e=>setRights(e.target.checked)}/>{t("rights")}</label>
+          <label className={s.toggle}><input type="checkbox" checked={rights} required onChange={e=>setRights(e.target.checked)}/>{t("approval")}</label>
           {content.screenplay && <label className={s.toggle}>
             <input type="checkbox" checked={pdfRights} required onChange={e=>setPdfRights(e.target.checked)}/>
             <span><strong>{ui("FocusPdf."+(content.screenplayAudience??"private"))}</strong> · {ui("FocusPdf.consent")}</span>
