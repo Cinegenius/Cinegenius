@@ -231,7 +231,7 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
       {urgentField}
     </MobileBrowseControls>
     <section className="site-container py-4 sm:py-6">
-      {nativeAppearance ? <DirectoryResults view={nativeView} map={<DirectoryMap compact kind="jobs" items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} onShowAll={() => map.setBounds(null)} />}>{cards}</DirectoryResults> : cards}
+      {nativeAppearance ? <DirectoryResults view={nativeView} map={<DirectoryMap fitResults={!!(cityFilter || cityText || countryFilter || regionFilter)} compact kind="jobs" items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} onShowAll={() => map.setBounds(null)} />}>{cards}</DirectoryResults> : cards}
 
     </section>
   </main>;

@@ -35,8 +35,8 @@ export type DirectoryMapItem = {
   lat?: number | null; lng?: number | null;
 };
 
-export default function DirectoryMap({ items, kind, bounds, onBoundsChange, compact = false, onShowAll, countNotice, selection }: {
-  items: DirectoryMapItem[]; kind: "crew" | "marketplace" | "companies" | "jobs";
+export default function DirectoryMap({ fitResults, items, kind, bounds, onBoundsChange, compact = false, onShowAll, countNotice, selection }: {
+  fitResults?: boolean; items: DirectoryMapItem[]; kind: "crew" | "marketplace" | "companies" | "jobs";
   bounds: MapBounds | null; onBoundsChange: (bounds: MapBounds | null) => void;
   selection?: { activeId: string | null; select: (id: string | null) => void };
   compact?: boolean; onShowAll?: () => void; countNotice?: string;
@@ -67,7 +67,7 @@ export default function DirectoryMap({ items, kind, bounds, onBoundsChange, comp
       {bounds && <button type="button" onClick={() => onBoundsChange(null)} className="min-h-11 rounded-lg border border-border px-3 text-sm text-gold">{mapText("resetArea")}</button>}
     </div>}
     <div className="directory-map-frame">
-      <LocationMap locations={locations} activeId={pinId} onHover={selection ? selection.select : setActiveId} selectionControlled={!!selection} userLocation={null} radiusKm={50} appliedBounds={bounds} onApplyBounds={onBoundsChange} onBoundsChange={onBoundsChange}
+      <LocationMap locations={locations} fitResults={fitResults} activeId={pinId} onHover={selection ? selection.select : setActiveId} selectionControlled={!!selection} userLocation={null} radiusKm={50} appliedBounds={bounds} onApplyBounds={onBoundsChange} onBoundsChange={onBoundsChange}
         countPending={Boolean(countNotice)} visibleCount={counts.visible} labels={{ label: (kind === "jobs" ? ui("BrowseFilters.jobsMap") : t(kind)), results: countNotice ?? t("mapped", { count: counts.visible }), empty: t("empty"), unknownCoordinates: "", cluster: clusterLabel, error: t("error") }}
         renderCompanyPanel={panelHost ? ({ selected, choices, choose, close }) => {
           if (!selected) {

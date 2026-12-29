@@ -114,7 +114,7 @@ function NativeNewsPresentation({ controls, entries, page, previousHref, nextHre
       {!simple && context}
 
       {view === "map" && <section className={styles.map} aria-label={t("newsTitle")}>
-        <div className={styles.mapFrame}><LocationMap locations={locations} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
+        <div className={styles.mapFrame}><LocationMap locations={locations} fitResults={!!controls.filters.country && !["auto","all"].includes(controls.filters.country)} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
           appliedBounds={null} onApplyBounds={retainPage} onBoundsChange={retainPage} visibleCount={mapped}
           labels={{ label: t("newsTitle"), results: news("mapScope", { mapped, loaded: entries.length }), empty: mapText("empty"), unknownCoordinates: "", cluster: clusterLabel, error: mapText("error") }}
           renderPreview={selected => { const entry = entries.find(item => item.id === selected.id); return entry ? row(entry, true) : null; }} /></div>

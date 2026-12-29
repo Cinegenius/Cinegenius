@@ -16,8 +16,8 @@ const LocationMap = dynamic(() => import("./LocationMap"), { ssr: false });
 
 /** Both surfaces share the permission-projected pool. Native map movement
  * synchronizes the local viewport; the ordinary website retains explicit Apply. */
-export default function SmartSearchMap({ groups, bounds, onApplyBounds, active = true }: {
-  groups: SearchGroup[]; bounds: MapBounds | null; onApplyBounds: (value: MapBounds | null) => void; active?: boolean;
+export default function SmartSearchMap({ fitResults, groups, bounds, onApplyBounds, active = true }: {
+  fitResults?: boolean; groups: SearchGroup[]; bounds: MapBounds | null; onApplyBounds: (value: MapBounds | null) => void; active?: boolean;
 }) {
   const t = useTranslations("UnifiedSearch"), mapText = useTranslations("directoryMap");
   const nativeAppearance = useNativeAppAppearance(), theme = useNativeAppTheme();
@@ -40,7 +40,7 @@ export default function SmartSearchMap({ groups, bounds, onApplyBounds, active =
   return <section className="smart-map min-w-0 space-y-2" aria-label={t("mapTitle")}>
     <p className="sr-only">{mapText("cityNotice")}</p>
     <div className="smart-map-frame">
-      <LocationMap locations={locations} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
+      <LocationMap locations={locations} fitResults={fitResults} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
         preserveViewport viewportActive={nativeAppearance ? active : undefined} appliedBounds={bounds} onApplyBounds={onApplyBounds} onBoundsChange={nativeAppearance ? onApplyBounds : undefined} visibleCount={visibleCount}
         labels={{ label: t("mapTitle"), results: mapText("mapped", { count: visibleCount }), empty: mapText("empty"), unknownCoordinates: "", cluster: clusterLabel, error: mapText("error"), applyArea: t("discovery.applyMapArea"), nativeApplyArea: t("discovery.searchHere") }}
         renderPreview={selected => {

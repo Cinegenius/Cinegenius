@@ -312,7 +312,7 @@ export default function SmartSearchExplorer({ plan, initialGroups, initialMapGro
       </div>}
     </section>}
     {/* One map instance; switching views keeps zoom and current result filters. */}
-    <div className={`smart-map-panel${nativeAppearance && translationInHeader ? ` ${resultStyles.headerMap}` : ""}`} hidden={!mapOpen || noNativeSources}>{mapReady && hasMapPositions && <SmartSearchMap groups={nativeAppearance ? mapPool : visible} active={mapOpen && !noNativeSources} bounds={filters.bounds} onApplyBounds={bounds => setFilters(value => ({ ...value, bounds }))} />}
+    <div className={`smart-map-panel${nativeAppearance && translationInHeader ? ` ${resultStyles.headerMap}` : ""}`} hidden={!mapOpen || noNativeSources}>{mapReady && hasMapPositions && <SmartSearchMap fitResults={plan.searches.some(wish => wish.places.length > 0)} groups={nativeAppearance ? mapPool : visible} active={mapOpen && !noNativeSources} bounds={filters.bounds} onApplyBounds={bounds => setFilters(value => ({ ...value, bounds }))} />}
       {mapReady && !hasMapPositions && count > 0 && <p className="text-xs text-text-muted">{t("discovery.unmapped", { count })}</p>}
       {nativeAppearance && translationInHeader && !noNativeSources && mapOpen && mapReady && hasMapPositions && <div className={resultStyles.mapInfo}><SmartSearchMapInfo native /></div>}
     </div>

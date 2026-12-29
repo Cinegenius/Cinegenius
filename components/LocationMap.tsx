@@ -34,8 +34,13 @@ function visibleBounds(map: Leaflet.Map): MapBounds {
   };
 }
 
-// Use the same worldwide framing on a fresh visit and on reset.
-const homeFit: Leaflet.FitBoundsOptions = { padding: [24, 44], maxZoom: 13, animate: false };
+// Shared minimum extent for the Pacific coast of North America, southern
+// South America, northern Europe and East Asia. Always include outlying pins.
+function overviewPoints(points: [number, number][]): [number, number][] {
+  return [[-36, -125], [61, 141], ...points];
+}
+
+const overviewFit: Leaflet.FitBoundsOptions = { padding: [24, 44], maxZoom: 13, animate: false };
 
 function constrainWorld(map: Leaflet.Map) {
   let limit = 180;
@@ -73,6 +78,7 @@ type Props = {
   onHomePoint?: (point: HomeMapSelection | null) => void;
   presentation?: "directory" | "home";
   /** Embedded homepage maps leave one-finger/wheel scrolling to the page. */
+  fitResults?: boolean;
   pageScroll?: boolean;
   preserveViewport?: boolean;
   /** Native Smart keeps the map mounted while hidden; pause zero-size work. */
@@ -101,7 +107,7 @@ function viewportReady(active: boolean | undefined, container: HTMLDivElement | 
   return active === undefined || !!active && !!container && container.clientWidth > 0 && container.clientHeight > 0;
 }
 
-export default function LocationMap({ presentation = "directory", onHomePoint, pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview, renderCompanyPanel }: Props) {
+export default function LocationMap({ presentation = "directory", onHomePoint, fitResults = false, pageScroll = false, preserveViewport = false, viewportActive, readOnly = false, locations, activeId, onHover, selectionControlled = false, userLocation, radiusKm, appliedBounds, onApplyBounds, onBoundsChange, visibleCount, countPending = false, labels, renderPreview, renderCompanyPanel }: Props) {
   const managesViewport = viewportActive !== undefined;
   const clusterLabel = labels?.cluster;
   const t = useTranslations("locationMap");
@@ -234,9 +240,8 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
         const L = leaflet.default;
         if (cancelled || !containerRef.current) return;
         const animate = !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-        instance = L.map(containerRef.current, { center: presentation === "home" ? [0, 0] : [51, 10],
-          zoom: presentation === "home" ? 0 : 6, minZoom: presentation === "home" ? 0 : 2,
-          zoomSnap: presentation === "home" ? 0.1 : 1, maxZoom: 19, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
+        instance = L.map(containerRef.current, { center: [0, 0], zoom: 0, minZoom: 0,
+          zoomSnap: 0.1, maxZoom: 19, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1, zoomControl: false, zoomAnimation: animate, fadeAnimation: animate,
           // Native Smart's observer owns resize while its mounted map is hidden.
           // Leaflet's independent window handler would otherwise measure 0px.
           trackResize: !managesViewport });
@@ -407,12 +412,13 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
       void import("leaflet").then(({ default: L }) => {
         if (mapRef.current === map && !userLocation && viewportReady(viewportActivity.current, containerRef.current)) {
           fittedMap.current = map; pendingResetFit.current = false;
-          map.fitBounds(L.latLngBounds(coords), presentation === "home" ? homeFit : { padding: [48, 48], maxZoom: 13, animate: false });
+          if (fitResults) map.fitBounds(L.latLngBounds(coords), { padding: [48, 48], maxZoom: 13, animate: false });
+          else map.fitBounds(L.latLngBounds(overviewPoints(coords)), overviewFit);
           setMoved(false);
         }
       });
     }
-  }, [map, locations, userLocation, appliedBounds, preserveViewport, viewportActive, presentation, onHomePoint]);
+  }, [map, locations, userLocation, appliedBounds, preserveViewport, viewportActive, fitResults]);
 
   useEffect(() => {
     if (!map || !userLocation) return;
@@ -434,7 +440,7 @@ export default function LocationMap({ presentation = "directory", onHomePoint, p
       <div ref={containerRef} className="h-full w-full" />
       {presentation === "home" && onHomePoint && map && hasMapPoints && <button type="button" className={styles.resetHome} aria-label={t("resetArea")} onClick={() => {
         onHomePoint(null);
-        map.fitBounds(locations.filter(hasCoordinates).map(location => [location.lat, location.lng] as [number, number]), homeFit);
+        map.fitBounds(overviewPoints(locations.filter(hasCoordinates).map(location => [location.lat, location.lng] as [number, number])), overviewFit);
       }}><RotateCcw size={17} aria-hidden="true" /></button>}
       {presentation !== "home" && <div className="location-map-count pointer-events-none absolute left-3 top-3 z-[500] text-xs font-medium">
         <BrowseResultCount count={countPending || (!basemapReady && !failed) ? null : visibleCount ?? locations.length}

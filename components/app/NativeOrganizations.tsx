@@ -68,7 +68,7 @@ export default function NativeOrganizations({ data, children }: { data: Organiza
       </div>
       {pending && <p role="status">{ui("common.loading")}</p>}
       {view === "map" && <section className={styles.map} aria-label={discovery("organizations")}>
-        <div className={styles.mapFrame}><LocationMap locations={locations} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
+        <div className={styles.mapFrame}><LocationMap locations={locations} fitResults={!!data.filters.country && !["auto","all"].includes(data.filters.country)} activeId={activeId} onHover={setActiveId} userLocation={null} radiusKm={50}
           appliedBounds={null} onApplyBounds={retainPage} onBoundsChange={retainPage} visibleCount={mapped}
           labels={{ label: discovery("organizations"), results: t("mapScope", { mapped, loaded: locations.length }), empty: ui("directoryMap.empty"), unknownCoordinates: "", cluster, error: ui("directoryMap.error") }}
           renderPreview={selected => { const org = data.organizations.find(item => item.id === selected.id); return org ? <div className={styles.preview}>{card(org)}</div> : null; }} /></div>

@@ -578,7 +578,7 @@ function CreatorsInner({
             {/* Count */}
 
 
-            {!directoryPending && viewMode === "map" && <DirectoryMap selection={filmjournal ? {...selection, select: id => {selection.select(id); const entity = mapItems.find(item => item.id === id)?.entityId; const index = filtered.findIndex(item => item.id === entity); if (index >= visibleCount) setVisibleCount(index + 1);}} : undefined} kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={directoryPending ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
+            {!directoryPending && viewMode === "map" && <DirectoryMap fitResults={!!(cityFilter || cityText || countryFilter || regionFilter || near)} selection={filmjournal ? {...selection, select: id => {selection.select(id); const entity = mapItems.find(item => item.id === id)?.entityId; const index = filtered.findIndex(item => item.id === entity); if (index >= visibleCount) setVisibleCount(index + 1);}} : undefined} kind="crew" onShowAll={() => { map.setBounds(null); setViewMode("list"); }} countNotice={directoryPending ? t(loadError ? "resultsLoadFailed" : "resultsLoading") : undefined} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}
 
             {/* Empty */}
             {!directoryPending && filteredCrew.length === 0 && (
