@@ -38,11 +38,32 @@ export function listingPriceMetadataError(value:unknown,translate?:(key:string)=
 export function listingStructuredOffers(price:number|null|undefined,metadata:unknown):Record<string,unknown>[]|undefined {
   const flags=listingPriceMetadata(metadata),market=flags.marketplace;
   const offer=(amount:number,kind:'rent'|'sale'|'service',unit='day')=>({
-    '@type':'Offer',price:amount,priceCurrency:listingCurrency(flags),availability:'https://schema.org/LimitedAvailability',
+    '@type':'Offer',price:amount,priceCurrency:listingCurrency(flags),
     businessFunction:kind==='service'?'http://purl.org/goodrelations/v1#ProvideService':kind==='sale'?'http://purl.org/goodrelations/v1#Sell':'http://purl.org/goodrelations/v1#LeaseOut',
     priceSpecification:{'@type':'UnitPriceSpecification',price:amount,priceCurrency:listingCurrency(flags),...(kind!=='sale'?{unitCode:({hour:'HUR',day:'DAY',week:'WEE',month:'MON',project:'C62'} as Record<string,string>)[unit],...(unit==='project'?{unitText:'project'}:{})}:{})},
   });
   if(market?.mode==='service'){const amount=market.rent_price;return market.rent_mode==='fixed'&&typeof amount==='number'&&amount>0?[offer(amount,'service',market.unit)]:undefined;}
   if(market){const offers=(['rent','sale'] as const).filter(kind=>market.mode===kind||market.mode==='both').flatMap(kind=>{const amount=market[`${kind}_price`];return market[`${kind}_mode`]==='fixed'&&typeof amount==='number'&&amount>0?[offer(amount,kind,market.unit)]:[];});return offers.length?offers:undefined;}
-  return typeof price==='number'&&price>0&&!flags.price_negotiable&&!flags.price_on_request?[offer(price,flags.rental_type==='kauf'?'sale':'rent')]:undefined;
+  return typeof price==='number'&&Number.isFinite(price)&&price>0&&!flags.price_negotiable&&!flags.price_on_request?[offer(price,flags.rental_type==='kauf'?'sale':'rent')]:undefined;
+}
+
+/** A day rate is not a purchase price. Give each transaction its own entity. */
+export function listingStructuredData(
+  price: number | null | undefined,
+  metadata: ListingPriceMetadata,
+  details: { name: string; description: string; image?: string; category?: string },
+) {
+  const context = { "@context": "https://schema.org" };
+  const offers = listingStructuredOffers(price, metadata);
+  if (!offers) {
+    if (metadata.marketplace?.mode === "service") return { ...context, "@type": "Service", ...details };
+    const { name, description, image } = details;
+    return { ...context, "@type": "ItemPage", name, description, image };
+  }
+  const entries = offers.map(offer => ({
+    "@type": offer.businessFunction === "http://purl.org/goodrelations/v1#Sell" ? "Product" : "Service",
+    ...details,
+    offers: [offer],
+  }));
+  return entries.length === 1 ? { ...context, ...entries[0] } : { ...context, "@graph": entries };
 }

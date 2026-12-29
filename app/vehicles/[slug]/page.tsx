@@ -12,7 +12,7 @@ import {placeDisplay} from "@/lib/places/core";
 import { marketplaceCategoryLabel } from "@/lib/marketplace-offer";
 import { getLocale, getTranslations } from "next-intl/server";
 import MarketplaceOfferSummary from "@/components/MarketplaceOfferSummary";
-import { listingPriceLabel, listingPriceMetadata, listingStructuredOffers } from "@/lib/listing-price";
+import { listingPriceLabel, listingPriceMetadata, listingStructuredData } from "@/lib/listing-price";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { notFound } from "next/navigation";
@@ -134,15 +134,12 @@ export default async function VehicleDetailPage({
   if (!vehicle) notFound();
   const isOwner = !!userId && userId === vehicle.ownerId;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
+  const jsonLd = listingStructuredData(vehicle.dailyRate, vehicle.pricing, {
     "name": vehicle.title,
     "description": vehicle.description || pageCopy("p_29049e735211", { value0: String(vehicle.type) }),
     "image": vehicle.image,
     "category": vehicle.type,
-    offers:listingStructuredOffers(vehicle.dailyRate,vehicle.pricing),
-  };
+  });
 
   return (
     <div data-frame-item="vehicle" className="pt-16 min-h-screen">

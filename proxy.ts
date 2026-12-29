@@ -299,6 +299,11 @@ const handleProxy=clerkMiddleware(async (auth, request) => {
     return csrfRes;
   }
 
+  // This malformed public link has no page. Do not redirect crawlers to sign-in.
+  if (request.nextUrl.pathname === "/&" && (request.method === "GET" || request.method === "HEAD")) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   const isApi = request.nextUrl.pathname.startsWith("/api/");
   const isPublicNewsletterAction = request.method === "POST" && [
     "/api/newsletter/subscribe", "/api/newsletter/confirm", "/api/newsletter/unsubscribe", "/api/setup-reminders/unsubscribe",

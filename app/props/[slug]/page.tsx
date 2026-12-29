@@ -9,7 +9,7 @@ import {getLocale, getTranslations } from "next-intl/server";
 import {placeReadFields} from "@/lib/places/catalog";
 import {placeDisplay} from "@/lib/places/core";
 import JsonLd from "@/components/JsonLd";
-import { listingPriceLabel, listingPriceMetadata, listingStructuredOffers } from "@/lib/listing-price";
+import { listingPriceLabel, listingPriceMetadata, listingStructuredData } from "@/lib/listing-price";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import type { Metadata } from "next";
@@ -109,21 +109,11 @@ export default async function PropDetailPage({
 
   const locale=await getLocale();
   const displayProp={...prop,location:placeDisplay(placeReadFields(prop.location,prop,locale),prop.location,locale)};
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": prop.pricing.marketplace?.mode === "service" ? "Service" : "Product",
+  const jsonLd = listingStructuredData(prop.dailyRate, prop.pricing, {
     "name": prop.title,
     "description": ("description" in prop && prop.description) ? String(prop.description) : pageCopy("p_64b2907066bb", { value0: String(prop.category), value1: String(prop.condition), value2: String(prop.location) }),
     "image": prop.image || undefined,
-    "brand": {
-      "@type": "Brand",
-      "name": prop.vendor,
-    },
-    offers:listingStructuredOffers(prop.dailyRate,prop.pricing),
-    "itemCondition": prop.pricing.marketplace?.mode === "service" ? undefined : prop.condition === "Neuwertig"
-      ? "https://schema.org/NewCondition"
-      : "https://schema.org/UsedCondition",
-  };
+  });
 
   return (
     <>

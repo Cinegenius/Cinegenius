@@ -8,6 +8,8 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /sign-in
 Disallow: /sign-up
+# Only the public form must be crawlable for its noindex directive.
+Allow: /sign-up$
 Disallow: /booking/checkout
 Disallow: /invoices
 

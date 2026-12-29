@@ -6,6 +6,8 @@ import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
 import { AuthSessionTaskGate } from "@/components/AuthSessionTask";
 import { getAuthSwitchDestination, getSignUpSetupDestination, safeAuthRedirect } from "@/lib/auth-redirect";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 type SearchParams = Promise<{
   redirect_url?: string | string[];
   redirect?: string | string[];
