@@ -140,3 +140,34 @@ export async function readMarketplaceSearchFacets(
     if (page * limit >= result.count) return [...unique.values()];
   }
 }
+
+/** Use catalogue IDs, including legacy aliases. Never guess a category from the item title. */
+export function marketplaceSubsections<T extends {category:string}>(rows: T[], department:string) {
+  const order=DEPARTMENTS.find(d=>d.id===department)?.groups.map(group=>group.id) ?? [];
+  const buckets=new Map<string,T[]>();
+  for (const row of rows) {
+    const category=marketplaceCategory(row.category);
+    const id=category?.department===department && category.subcategory ? category.subcategory : "__other";
+    const bucket=buckets.get(id);
+    if (bucket) bucket.push(row);
+    else buckets.set(id,[row]);
+  }
+  return [...order,"__other"].flatMap(id=>{
+    const entries=buckets.get(id);
+    return entries ? [{id,rows:entries}] : [];
+  });
+}
+
+/** Save the parent before useViewState writes the child selection into the current entry. */
+export function pushMarketplaceSection(browser:Window, path:string, filters:URLSearchParams, department:string, subcategory="") {
+  if (browser.location.pathname!==path) return;
+  const params=new URLSearchParams(filters);
+  params.set("dept",department);
+  if (subcategory) params.set("sub",subcategory);
+  else params.delete("sub");
+  const next=path+"?"+params;
+  if (next===path+browser.location.search) return;
+  try {
+    browser.history.pushState({...browser.history.state,marketplaceParent:path+browser.location.search},"",next);
+  } catch { /* If history storage is unavailable the filter itself remains usable. */ }
+}

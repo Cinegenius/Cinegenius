@@ -40,7 +40,7 @@ import ListingImage from "@/components/ListingImage";
 
 import EmptyState from "@/components/EmptyState";
 import MobileBrowseControls,{ MobileFilterField,MobileFilterSelect,type BrowseChip } from "@/components/MobileBrowseControls";
-import { marketplaceFacetChoices,readMarketplaceSearchFacets,type MarketplaceFacet,MARKETPLACE_PAGE_SIZE,marketplaceSectionKey,marketplaceCardData,marketplaceCategorySelection,readMarketplaceBrowseState,type MarketplaceOfferFilter,type MarketplaceSort } from "@/lib/marketplace-browse";
+import { marketplaceSubsections, pushMarketplaceSection, marketplaceFacetChoices,readMarketplaceSearchFacets,type MarketplaceFacet,MARKETPLACE_PAGE_SIZE,marketplaceSectionKey,marketplaceCardData,marketplaceCategorySelection,readMarketplaceBrowseState,type MarketplaceOfferFilter,type MarketplaceSort } from "@/lib/marketplace-browse";
 import { MARKETPLACE_SECTION_ORDER,localizedMarketplaceDepartments,marketplaceMatches,marketplaceSearchCategories,marketplaceSearchTerms } from "@/lib/marketplaceCategories";
 import { useAuth,useUser } from "@/lib/public-session";
 import {
@@ -231,6 +231,25 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   for (const kind of ["country", "region", "city"] as const) if (placeFilters[kind]) parameters.set(kind, placeFilters[kind]);
   useViewUrl(parameters.size ? `${pathname}?${parameters}` : pathname);
 
+  function openSection(dept:string, sub="") {
+    // Persist explicit parent defaults too, for Back after a reload on the child.
+    setDepartment(selectedDept);
+    setSubcategory(selectedSub);
+    pushMarketplaceSection(window,pathname,parameters,dept,sub);
+    changeCategory(dept,sub);
+    resultsRef.current?.scrollIntoView({block:"start"});
+  }
+  function backToParent() {
+    const parent=window.history.state?.marketplaceParent;
+    const target=typeof parent==="string" ? new URL(parent,location.origin) : null;
+    const expected=selectedSub ? selectedDept : null;
+    if (target?.pathname===pathname && target.searchParams.get("dept")===expected && !target.searchParams.has("sub")) {
+      window.history.back();
+      return;
+    }
+    changeCategory(expected);
+  }
+
   const filtered = useMemo(() => {
     const search = query.trim().toLocaleLowerCase(locale);
     const categories = search ? marketplaceSearchCategories(query, catalog) : [];
@@ -356,6 +375,9 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
   const sections = directorySections(map.rows, row => typeof row.browseSection === "string" ? row.browseSection : marketplaceSectionKey(row), MARKETPLACE_SECTION_ORDER, OFFER_DIRECTORY_PREVIEW_SIZE);
   // Commit category previews together; don't first render a shuffled slice of the latest offers.
   const visibleRows = overview ? (hasRemote && (remote.sections || remote.complete) && !browseLoading ? sections.flatMap(section => section.rows) : []) : map.rows.slice(0, visibleCount);
+  const groupItems = !!activeDepartment && activeDepartment.groups.length>0 && !selectedSub &&
+    !term && viewMode==="grid" && sortKey==="featured" && !filmjournal;
+  const grouped = groupItems && selectedDept ? marketplaceSubsections(visibleRows,selectedDept) : [];
   const mapItems = useMemo(() => resultRows.map(row => ({
     id: row.id, title: row.title, city: row.location, subtitle: marketplaceCategoryLabel(row.category, catalog),
     href: typeof row.href === "string" ? row.href : row.type === "vehicle" ? `/vehicles/${encodeURIComponent(row.id)}` : `/props/${encodeURIComponent(row.id)}`,
@@ -505,10 +527,29 @@ function PropsInner({ serverListings, serverError = false, facetRows, initialDep
       {browseLoading && <p role="status" className="mb-4 text-sm text-text-muted">{navigation("loading")}</p>}
       <DirectoryResults filmjournal={filmjournal} view={viewMode} map={<DirectoryMap selection={filmjournal ? {...selection, select: id => {selection.select(id); const index = map.rows.findIndex(row => row.id === id); if (index >= visibleCount) setPagination({filterKey,visibleCount:index+1});}} : undefined} compact kind="marketplace" onShowAll={() => { map.setBounds(null); setView("list"); }} countNotice={countNotice} items={mapItems} bounds={map.bounds} onBoundsChange={map.setBounds} />}>
       <div aria-busy={browseLoading}>
-        {nativeAppearance && (selectedDept || selectedSub) && <button type="button" className="mb-4 min-h-11 text-sm text-gold" onClick={() => {changeCategory(null);setQuery("");setView("grid");}}>{sectionText("back")}</button>}
+        {(selectedDept || selectedSub) && <button type="button" className="mb-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold" onClick={backToParent}>
+          <span aria-hidden="true" className="rtl:rotate-180">←</span>{selectedSub && activeDepartment ? activeDepartment.label : sectionText("back")}
+        </button>}
+        {groupItems && activeDepartment && <nav aria-label={navigation("subcategory")} className="mb-5 flex flex-wrap gap-x-5 border-y border-border">
+          {activeDepartment.groups.map(group=><button key={group.id} type="button" onClick={()=>openSection(activeDepartment.id,group.id)}
+            className="min-h-11 max-w-full py-2 text-start text-sm font-semibold text-text-secondary hover:text-gold focus-visible:text-gold [overflow-wrap:anywhere]">{group.label}</button>)}
+        </nav>}
         {overview && browseLoading && <div className="min-h-96 rounded-2xl border border-border/50 bg-bg-secondary/30" aria-hidden="true" />}
         {visibleRows.length > 0 ? <>
-          {overview ? <DirectoryCategorySections compactOffers renderIcon={nativeAppearance ? undefined : renderDepartmentIcon} sections={sections} label={sectionLabel} onSelect={id => {changeCategory(id);resultsRef.current?.scrollIntoView({block:"start"});}} renderCard={renderProp} /> : <div className={viewMode === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>{visibleRows.map(renderProp)}</div>}
+          {overview ? <DirectoryCategorySections compactOffers renderIcon={nativeAppearance ? undefined : renderDepartmentIcon} sections={sections} label={sectionLabel} onSelect={id=>openSection(id)} renderCard={renderProp} />
+          : groupItems && activeDepartment ? <div className="directory-category-sections directory-offer-sections">
+            {grouped.map(({id,rows})=>{
+              const label=id==="__other" ? sectionText("other") : catalog("subcategories."+id);
+              return <section key={id} aria-label={label} className="directory-category-section">
+                <div className="directory-category-heading">
+                  <h2>{label}</h2>
+                  {id!=="__other" && <button type="button" aria-label={sectionText("showCategory",{category:label})}
+                    onClick={()=>openSection(activeDepartment.id,id)}>{sectionText("showAll")}<span aria-hidden="true">↗</span></button>}
+                </div>
+                <div className="directory-cards directory-offer-cards">{rows.map(renderProp)}</div>
+              </section>;
+            })}
+          </div> : <div className={viewMode === "grid" ? "directory-cards directory-offer-cards" : "directory-list"}>{visibleRows.map(renderProp)}</div>}
           {!overview && listCount > visibleCount && <div className="mt-8 text-center"><button type="button" disabled={browseLoading} onClick={() => setPagination({ filterKey, visibleCount: visibleCount + MARKETPLACE_PAGE_SIZE })} className="min-h-11 rounded-xl border border-border px-8 py-3 text-sm font-semibold text-text-secondary transition-colors hover:border-gold hover:text-gold disabled:opacity-50">{t("loadMore", { count: listCount - visibleCount })}</button></div>}
         </> : !failed && !browseLoading ? <EmptyState icon={Package} title={serverListings.length === 0 ? t("emptyTitle") : t("emptyTitleFiltered")} description={serverListings.length === 0 ? t("emptyDesc") : t("emptyDescFiltered")} action={chips.length || query ? { label: t("emptyReset"), onClick: clearAll } : undefined} /> : null}
       </div>

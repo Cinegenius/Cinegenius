@@ -34,7 +34,7 @@ export const FUNDUS_CATEGORIES = new Map(DEPARTMENTS.flatMap(d => d.groups.map(g
 export function newFundusDraft(kind: FundusKind, id: string): FundusDraft {
   return {
     kind, id, title: "", description: "", images: [], collection: "", storage: "", mode: "display",
-    category: kind === "costume" ? "kostuem-kleidung" : kind === "props" ? "requisiten-hand" : "",
+    category: "",
     specs: {}, visibility: "private", city: "", rent: "", sale: "", currency: "EUR", revision: 0,
   };
 }
