@@ -1,3 +1,9 @@
+## Spotlight in der gewählten Sprache · 29. Dezember 2026 · Website veröffentlicht
+
+[Die erste Vorstellung](/spotlight/12b46f47-c2b6-4f5a-95ff-ab766eaa79e3) hat Lesefassungen für alle 24 Spracheinstellungen. Die Startseite, die Übersicht und die Einzelansicht zeigen den ausgewählten Text. Der Beitrag kennzeichnet die Übersetzung und bietet für die einzelnen Abschnitte das spanische Original an. Die Texte sind an die Veröffentlichung gebunden. Für neue oder neu veröffentlichte Beiträge sind eigene Sprachfassungen nötig. Ohne passende Fassung bleibt das Original sichtbar. Der abgeschaltete Übersetzungsdienst bleibt aus. Keine Änderungen an Mitgliederdaten, Entwürfen, Blogeinträgen, privaten Nachrichten oder Drehbüchern.
+
+Webstand `eda18fcf` über `dpl_Ep1YVQER8hBE5xy2Yk5SkeZc6XEb`. 169 Fachtests, 22 Designprüfungen, 24 Sprachkataloge, beide Bauten, 18 lokale Browserfälle, 72 lokalisierte Reiteransichten, 24 öffentliche Bildprüfungen und sechs Gastabläufe in Chromium und WebKit bestanden. Alle 24 Spracheinstellungen auch öffentlich am Beitrag geprüft. Keine muttersprachliche Abnahme sämtlicher Texte. Lokal ohne Produktionsdatenbank. Beim Bau fehlten zeitweise Empfehlungen. Danach lieferten beide .co-Einstiege jeweils zehn Locationlinks. Keine native Veröffentlichung oder physische Geräteabnahme.
+
 ## Spotlight mit Reitern im Beitrag · 29. Dezember 2026 · Website veröffentlicht
 
 In [Spotlight](/spotlight) können Leser direkt im Beitrag zwischen den vorhandenen Themen wechseln. Bei einer laufenden Finanzierungssuche steht „Finanzierung gesucht“ über dem Titel. Die Projektdarstellung, das Drehbuch und das Porträt sind einzeln erreichbar. Bei der ersten veröffentlichten Fassung stehen die vier Motive unter „Weitere Arbeiten“ im Porträt. Die kurzen redaktionellen Zusammenfassungen ergänzen die spanischen Originaltexte. Ein Download erscheint ausschließlich für eine zugängliche Datei.
