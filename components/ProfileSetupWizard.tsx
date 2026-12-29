@@ -1124,8 +1124,10 @@ function ProfileSetupContent() {
   if (loadError) return <div className="min-h-[75vh] bg-bg-primary px-4 pb-8 pt-8 sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-6 text-center"><p role="alert" className="text-sm leading-6 text-red-300">{localizeSetupError(loadError, t)}</p><p className="mt-2 text-xs leading-5 text-text-muted">{t("copy48")}</p><button type="button" onClick={() => { setReady(false); setLoadError(""); setLoadAttempt((value) => value + 1); }} className="mt-5 min-h-12 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{t("copy49")}</button></section></div>;
 
   const personalResult = finished?.compactSetup && finished.completed.profile && finished.intents.includes("crew");
+  const showSpotlight = user?.id && (isNewRegistration || (startedWithoutProfile && !providerEntry));
+  const showBoth = personalResult && !fundusLater && showSpotlight;
   if (finished) return <div data-web-account="setup-result" className="min-h-screen bg-bg-primary px-3 pt-4 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12">
-    <section className="mx-auto max-w-xl rounded-xl border border-border bg-bg-secondary p-4 [overflow-wrap:anywhere] sm:p-6">
+    <section className={`mx-auto rounded-xl border border-border bg-bg-secondary p-4 [overflow-wrap:anywhere] sm:p-6 ${showBoth ? "max-w-5xl" : "max-w-xl"}`}>
     {personalResult ? (
       <h1 className="flex items-center gap-2 border-b border-border pb-3 text-sm font-semibold">
         <CheckCircle2 size={20} aria-hidden className="shrink-0 text-gold" />
@@ -1138,10 +1140,11 @@ function ProfileSetupContent() {
     <p className="mt-4 text-sm leading-6 text-text-secondary">{finished.completed.profile ? profilePublic ? uiText("Ui.text_6486ba90a4a392") : uiText("Ui.text_38e0f62f3d81d2") : finished.completed.company ? uiText("Ui.text_b99e031b3668e1") : uiText("Ui.text_175d0b1d21a866")}</p>
     </>}
     <div className={personalResult ? "mt-4 space-y-3" : "mt-6 space-y-3"}>
-      {personalResult && !fundusLater && (
-        <section data-setup-fundus aria-label={uiText("FundusEntry.name")} className="space-y-2 border-b border-border pb-3 sm:space-y-3 sm:pb-4">
+      {personalResult && (!fundusLater || showSpotlight) && <div className={showBoth ? "grid gap-4 border-b border-border pb-4 md:grid-cols-2 md:gap-0" : "border-b border-border pb-4"}>
+      {!fundusLater && (
+        <section data-setup-fundus aria-label={uiText("FundusEntry.name")} className={`flex min-w-0 flex-col gap-3 ${showBoth ? "border-b border-border pb-4 md:border-b-0 md:border-e md:pe-6 md:pb-0" : ""}`}>
           <h2 className="flex items-start gap-3 text-xl font-bold leading-tight sm:text-2xl">
-            <Package size={25} aria-hidden className="mt-0.5 shrink-0 text-gold"/><span className="sm:hidden">{uiText("FundusEntry.name")}</span><span className="hidden sm:inline">{start("fundus")}</span>
+            <Package size={25} aria-hidden className="mt-0.5 shrink-0 text-gold"/><span>{uiText("FundusEntry.name")}</span>
           </h2>
           <p className="text-sm leading-5 text-text-secondary">{start("areas")}</p>
           <div className="flex flex-wrap gap-1 sm:gap-2">{fundusAreas.map(area => {
@@ -1154,15 +1157,19 @@ function ProfileSetupContent() {
             </button>;
           })}</div>
           <p className="flex gap-2 text-xs leading-5 text-text-secondary"><Lock size={14} aria-hidden className="mt-0.5 shrink-0"/>{uiText("FundusEntry.hint")}</p>
-          <div className="flex flex-wrap items-center gap-x-2">
+          <div className="mt-auto grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-stretch gap-2">
             <Link prefetch={false} href={areas.length ? "/dashboard/fundus?" + areas.map(area => "area=" + area).join("&") : "/dashboard/fundus"}
-              className="inline-flex min-h-11 min-w-0 grow items-center justify-center gap-2 rounded bg-gold px-2 py-2 text-sm font-bold text-bg-primary">
+              className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded bg-gold px-2 py-2 text-center text-sm font-bold text-bg-primary">
               {uiText("FundusProfile.setup")}<ArrowRight size={16} aria-hidden className="hidden shrink-0 rtl:rotate-180 sm:inline"/>
             </Link>
             <button type="button" className="min-h-11 grow text-sm text-text-secondary hover:underline" onClick={() => setFundusLater(true)}>{uiText("FocusInvitation.later")}</button>
           </div>
         </section>
       )}
+      {showSpotlight && <div data-setup-focus className={showBoth ? "min-w-0 md:ps-6" : "min-w-0"}>
+        <FocusInvitation setup />
+      </div>}
+      </div>}
       {!finished.compactSetup && finished.completed.profile && needsPublicSetupProfile(finished.intents) && (
         <nav aria-label={uiText("FundusEntry.name")} className="rounded-xl border border-gold/30 bg-bg-primary">
           <Link href="/dashboard/fundus" prefetch={false} className="flex min-h-12 items-center gap-3 rounded-t-xl px-4 py-3 text-sm hover:bg-bg-elevated">
@@ -1191,7 +1198,7 @@ function ProfileSetupContent() {
           <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
         </Link>
       )}
-      {user?.id && (isNewRegistration || (startedWithoutProfile && !providerEntry)) && (
+      {!personalResult && showSpotlight && (
         <div data-setup-focus className="border-b border-border pb-3">
           <FocusInvitation />
         </div>

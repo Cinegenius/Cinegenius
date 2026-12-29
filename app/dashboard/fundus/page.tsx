@@ -101,6 +101,9 @@ function InventoryManager({account}: {account: string}) {
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         <h1 className="font-display text-3xl font-bold sm:text-4xl">{ui("FundusEntry.name")}</h1>
         <div className="flex flex-wrap items-center gap-x-5">
+          <Link href="/spotlight/einreichen" prefetch={false} className={link}>
+            {ui("Focus.title")} · {ui("FocusInvitation.submit")} <ArrowUpRight size={17} aria-hidden/>
+          </Link>
           {items.some(item => item.visibility==="profile" || item.published) &&
             <Link href="/dashboard/inventory-review?personal=1" prefetch={false} className={link}>
               <Check size={17} aria-hidden="true"/>{ui("InventoryReview.checkNow")}

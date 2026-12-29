@@ -99,6 +99,9 @@ function PrivateDesk({accountId,scope,kind,project,id}:DeskProps) {
       {scope==="sources" ? <Link href="/spotlight/meine-beitraege" className={s.link}>{focus("mine")} <ArrowRight size={18}/></Link>
         : scope==="mine" && data && !("draftTitle" in data) && <Link href="/spotlight/einreichen" className={s.link}>{focus("submit")} <ArrowRight size={18}/></Link>}
     </div>
+    {scope==="mine" && <Link href="/dashboard/fundus" prefetch={false} className={s.link}>
+      {ui("FundusEntry.open")} <ArrowRight size={17} aria-hidden/>
+    </Link>}
     {error ? <p role="alert">{ui(error)}{" "}
       {error==="System.m_80b5e901d33c" && <Link href="/profile" className={s.link}>{ui("creators.heroCta")} <ArrowRight size={17}/></Link>}{" "}
       <button type="button" className={s.link} onClick={()=>{setError("");setAttempt(n=>n+1);}}>{ui("Apps.retry")}</button></p>
@@ -229,7 +232,12 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
     }
   }
   return <>
-    <p className={s.sub}>{ui("FocusShow.intro")}</p>
+    <div className="flex flex-wrap items-center justify-between gap-x-5">
+      <p className={s.sub}>{ui("FocusShow.intro")}</p>
+      <button type="button" className={s.link} disabled={disabled} onClick={async()=>{
+        if(await draft.flush()) router.push("/dashboard/fundus");
+      }}>{ui("FundusEntry.open")} <ArrowRight size={17} aria-hidden/></button>
+    </div>
 
     <div ref={top} tabIndex={-1} className={s.stepper+" "+s.anchor}>
       {[ui("SetupStart.choose"),ui("props.detailsLabel"),ui("Apps.formatting.preview")].map((name,index)=>
