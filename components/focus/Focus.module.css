@@ -220,7 +220,6 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
   .tabs button {font-size:14px}
   .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.category {display:none}
 .surface [data-page-header="actions"] a {border-radius:3px}
 .block .action {justify-self:start;justify-content:flex-start}
 .meter progress {appearance:none;height:5px;background:var(--color-border-light)}
@@ -229,15 +228,13 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
 .meter progress::-moz-progress-bar {background:var(--color-gold)}
 @media(max-width:700px){
   .toolbar {gap:10px;padding-block:12px}
-  .toolbar .tabs {display:none}
-  .category {display:block;background:var(--color-bg-secondary);border:1px solid var(--color-border-light);color:var(--color-gold);font-weight:650;font-size:16px;width:100%;min-width:0;min-height:46px;padding-inline:12px}
   .surface [data-page-header="actions"] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
   .surface [data-page-header="actions"] a {padding:8px;overflow-wrap:anywhere;text-align:center;font-size:13px;gap:4px}
   .surface [data-page-header="actions"] svg {flex-shrink:0}
   .surface :global(.site-page-hero) :global(.site-container)>div:first-child {gap:10px;flex-direction:column;align-items:stretch}
   .search {width:100%;max-width:none}
 }
-.category,.filters select {color-scheme:dark}
+.filters select {color-scheme:dark}
 .activeRow {display:contents}
 .selection {display:none}
 .search .action b::before {content:"· "}
@@ -245,7 +242,7 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
   & .toolbar {gap:10px 20px;padding-block:8px 12px;margin-bottom:12px}
   & .webFilters {display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-block:8px}
   & .search {flex:1 1 310px;max-width:none;gap:10px}
-  & .search label, & .category, & .filters select {border:1px solid #4d4f4d;border-radius:4px}
+  & .search label, & .filters select {border:1px solid #4d4f4d;border-radius:4px}
   & .search .action {
     flex:none;max-width:40vw;min-height:46px;gap:6px;padding:6px clamp(8px,1vw,16px);
     border-radius:3px;background:var(--frame-lime);color:#121411;font-weight:700;text-decoration:none;
@@ -266,7 +263,6 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
   & .selection:hover {color:var(--color-gold)}
   @media (max-width:700px) {
     & .toolbar .tabs {display:flex}
-    & .toolbar .category {display:none}
     & .search {flex-basis:100%}
   }
 }

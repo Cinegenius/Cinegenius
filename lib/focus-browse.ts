@@ -1,4 +1,4 @@
-import {focusKinds, focusNeeds, focusHasProject, type FocusKind, type FocusPublic} from "./focus";
+import {FOCUS_KINDS, focusKinds, focusNeeds, focusHasProject, type FocusKind, type FocusPublic} from "./focus";
 
 export const focusTabs = ["discover", "people", "projects", "set", "equipment", "funding", "cinema", "other", "saved"] as const;
 export type FocusTab = typeof focusTabs[number];
@@ -76,6 +76,18 @@ export function focusTabMatches(item:FocusCard, tab: FocusTab, saved: readonly s
     case "saved": return saved.includes(item.id);
     default: return true;
   }
+}
+
+// Readers choose a single subject. The author can still combine several.
+export type FocusSection = "discover" | FocusKind | "saved";
+export function inFocusSection(item:FocusCard, section:FocusSection, saved:readonly string[]) {
+  if(section==="discover" || section==="saved" || section==="funding") return focusTabMatches(item,section,saved);
+  return focusKinds(item).includes(section) || (section==="film" && focusTabMatches(item,"cinema",saved));
+}
+export function focusSections(items:FocusCard[]):FocusSection[] {
+  const lead=["project","funding","script","self"] as const;
+  const order=new Set<FocusKind>([...lead,...FOCUS_KINDS]);
+  return ["discover", ...Array.from(order).filter(key=>items.some(row=>inFocusSection(row,key,[]))), "saved"];
 }
 
 export const focusFacets = ["kind","phase","need","genre","country","city","language","year","minutes"] as const;

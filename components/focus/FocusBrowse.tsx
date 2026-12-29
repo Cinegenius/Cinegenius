@@ -9,7 +9,7 @@ import DirectoryChoices from "@/components/DirectoryChoices";
 import {useNativeAppAppearance} from "@/lib/use-native-app-appearance";
 import {useViewState} from "@/lib/use-view-state";
 import {focusByline, focusKinds, focusNeeds} from "@/lib/focus";
-import {cardView, filterFocus, focusFacets, focusChoices, focusShelf, focusTabs, focusTabMatches, selectedFocusKinds, type Facets, type FocusCard, type FocusFacet, type FocusTab} from "@/lib/focus-browse";
+import {cardView, filterFocus, focusFacets, focusChoices, focusSections, inFocusSection, type FocusSection, type Facets, type FocusCard, type FocusFacet, type FocusTab} from "@/lib/focus-browse";
 import {FocusBookmark,useSavedFocus} from "./FocusActions";
 import s from "./Focus.module.css";
 
@@ -101,46 +101,38 @@ export function HomeSpotlight({items}:{items:FocusCard[]}) {
   </section>;
 }
 const options={kind:"Organizations.type",phase:"ProjectPhase.label",need:"FocusDesk.need",genre:"profile.labelGenre",city:"creators.filterCity",country:"creators.filterCountry",language:"creators.filterLanguage",year:"CompanyVideos.year",minutes:"BookingRequest.duration"};
-const labels={discover:"Focus.discover",people:"Focus.people",projects:"nav.projects",set:"Focus.kind.set",equipment:"Focus.kind.equipment",funding:"Focus.funding",cinema:"Focus.cinema",other:"Focus.kind.other",saved:"HomeNews.saved"};
-const initial={tab:"discover" as FocusTab,query:"",filters:{} as Facets,expanded:false,slide:0};
+const initial={tab:"discover" as FocusSection,query:"",filters:{} as Facets,expanded:false,slide:0};
 export default function FocusBrowse({items}:{items:FocusCard[]}) {
   const t=useTranslations();
   const native=useNativeAppAppearance();
   const locale=useLocale();
   const marks=useSavedFocus();
-  const [view,set]=useViewState("focus",initial);
+  const [view,set]=useViewState("focus-sections",initial);
   const {query,expanded,slide}=view;
-  // A previously saved multi-selection must not keep invisible filters active.
-  const tab=view.tab==="people" ? "discover" : view.tab;
-  const filters:Facets={...view.filters,kind:selectedFocusKinds(view.filters).at(-1),kinds:undefined};
-  const tabs=focusTabs.filter(key=>key!=="people" && (key==="discover" || key==="saved" || tab===key || items.some(item=>focusTabMatches(item,key,marks.saved))));
-  const section=items.filter(row=>focusTabMatches(row,tab,marks.saved));
+  const tabs=focusSections(items);
+  const tab=tabs.includes(view.tab)?view.tab:"discover";
+  const label=(key:FocusSection)=>t(key==="discover"?"Focus.discover":key==="saved"?"HomeNews.saved":"Focus.kind."+key);
+  const filters=view.filters;
+  const section=items.filter(row=>inFocusSection(row,tab,marks.saved));
   const matching=query.trim()?filterFocus(section,query,{},t):section;
   const results=filterFocus(matching,"",filters);
   const optionLabel=(key:FocusFacet,value:string)=>key==="kind"||key==="phase"?t("Focus."+key+"."+value):key==="minutes"?value+" min":value;
-  const kinds=selectedFocusKinds(filters);
   const active=focusFacets.flatMap(key=>key!=="kind"&&filters[key]?[{key,label:optionLabel(key,filters[key])}]:[]);
-  const filterCount=active.length+kinds.length;
+  const filterCount=active.length;
   const showHero=tab==="discover"&&!query.trim()&&!filterCount;
   const heroItems=showHero?results.filter(item=>item.highlight).slice(0,5):[];
   const slideIndex=slide%Math.max(1,heroItems.length);
   const hero=heroItems[slideIndex];
   const facets=focusChoices(matching,filters);
-  const category=facets.find(({key})=>key==="kind");
-  const extra=native?facets:facets.filter(({key})=>key!=="kind");
-  const groups=showHero?(["people","projects","cinema","set","equipment","other"] as const).map(sectionId=>({
-    sectionId,rows:results.filter(row=>row!==hero && focusShelf(row.kind)===sectionId),
-  })):[{sectionId:tab,rows:results}];
+  const extra=facets.filter(({key})=>key!=="kind");
+  const rows=results.filter(row=>row!==hero);
+  const kind=tab==="discover" || tab==="saved" ? undefined : tab;
   const reset=()=>set({...initial,tab});
   return <>
     <div className={"browse-toolbar "+s.toolbar}>
-      <select className={s.category} aria-label={t("Focus.title")} value={tab}
-        onChange={e=>set({...initial,tab:e.target.value as FocusTab})}>
-        {tabs.map(key=><option key={key} value={key}>{t(labels[key])}</option>)}
-      </select>
       <nav aria-label={t("Focus.title")} className={s.tabs}>
         {tabs.map(key=><button key={key} aria-pressed={tab===key} onClick={()=>set({...initial,tab:key})}>
-          {key==="saved"&&<Bookmark aria-hidden size={15}/>}{t(labels[key])}</button>)}
+          {key==="saved"&&<Bookmark aria-hidden size={15}/>}{label(key)}</button>)}
       </nav>
       <div className={s.search}><label><Search size={18} aria-hidden/>
         <input type="search" placeholder={t("search.buttonLabel")} aria-label={t("locations.landingSearch")} value={query} maxLength={120}
@@ -151,9 +143,6 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
         </button>}
       </div>
     </div>
-    {!native && (category || kinds.length>0) && <DirectoryChoices multiple={false} label={t(options.kind)}
-      options={[...new Set([...(category?.list??[]),...kinds])].map(value=>({value,label:optionLabel("kind",value)}))}
-      values={kinds} onChange={values=>set({...view,filters:{...filters,kind:values[0]}})}/>}
     {expanded && !!extra.length && <div className={native?s.filters:s.webFilters} id="spotlight-filters">
       {extra.map(({key,list})=>native?<label key={key}>{t(options[key])}
         <select value={filters[key]||""} onChange={e=>set({...view,filters:{...filters,[key]:e.target.value}})}>
@@ -188,10 +177,6 @@ export default function FocusBrowse({items}:{items:FocusCard[]}) {
         <><h2>{t("FocusInvitation.title")}</h2><p>{t("FocusInvitation.intro")}</p></>}
       {tab!=="discover"&&<button className={s.action} onClick={()=>set(initial)}>{t("Focus.discover")} <ArrowRight size={16}/></button>}
     </section>}
-    {groups.map(({sectionId:name,rows})=>rows.length?<section key={name} className={s.band}>
-      <div className={s.sectionHead}><h2>{kinds.length?t("Focus.kind."+kinds[0]):t(labels[name])}<span>.</span></h2>
-        {showHero&&rows.length>4&&<button className={s.action} onClick={()=>{set({...initial,tab:name});window.scrollTo({top:0})}}>{t("common.viewAll")}<ArrowRight size={17}/></button>}</div>
-      <Tiles items={showHero?rows.slice(0,4):rows} marks={marks} tab={showHero?name:tab} filters={filters}/>
-    </section>:null)}
+    {!!rows.length && <Tiles items={rows} marks={marks} tab={tab==="funding"?"funding":"discover"} filters={{...filters,kind}}/>}
   </>;
 }
