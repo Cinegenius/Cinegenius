@@ -1,3 +1,9 @@
+## Schutz der Suchbegriffe · 29. Dezember 2026 · Website veröffentlicht
+
+In Crew, Locations, Jobs und Marktplatz bleiben neu eingegebene Suchtexte und freie Ortsangaben bei interaktiver Bedienung aus den Links heraus. Ausgewählte Filter bleiben teilbar. Die Übergabe beim Seitenwechsel gilt nur für den aktuellen Tab. Der Browserverlauf kann Eingaben für Zurück und Neuladen erhalten. Ältere Links und die allgemeine Suche mit Adressteil hinter # bleiben nutzbar. Technische Protokolle, insbesondere bei Datenbankabfragen, können weiterhin Suchtexte enthalten.
+
+Webstand `cd0dd9a1` über `dpl_CpMswAJc1GgYwCgYsunapvqm7aCn` auf beiden .co-Adressen bestätigt. Vollständiger lokaler Bau und Veröffentlichung nach Wiederholung ohne Build-Cache, 472 gezielte Tests, 22 Designprüfungen, 24 Sprachkataloge. 16 Live-Prüfungen in Chromium mit 320 und 1440 CSS-Pixeln sowie Weiterleitung aus der Suche und Neuladen. Ohne Sitzung verweigern beide internen Personensuchen den Zugriff. Angemeldete Rollen wurden in Tests simuliert. Keine Prüfung auf einem echten Mobilgerät und keine native Veröffentlichung.
+
 ## Marktplatzgruppen und Startseitenkacheln · 29. Dezember 2026 · Website veröffentlicht
 
 In 16 Bereichen gibt es 253 Unterkategorien, davon 88 neu. Eindeutige frühere Zuordnungen werden berücksichtigt. Der gespeicherte Bestand bleibt erhalten. Der Firmenimport lässt unklare Lieferantenbezeichnungen zur Prüfung offen. Die Dienstleistungsvorlage wurde mit vier nachgestellten Beispielen für Animation, Kreativentwicklung, Postproduktion und Kooperationen geprüft. Die Originaldatei der anfragenden Firma lag nicht vor.
