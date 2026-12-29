@@ -159,6 +159,9 @@
     "category": "类别"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "摘要数据来源",
     "desk": "CineGenius 招聘编辑部",
     "attribution": "编辑推荐，具体信息以雇主发布的原始招聘公告为准。",
     "agent": "AGENT JOBS",

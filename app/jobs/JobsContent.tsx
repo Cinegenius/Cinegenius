@@ -1,4 +1,5 @@
 "use client";
+import JobDataCredit from "@/components/JobDataCredit";
 import { useDiscoveryPlaceLabels } from "@/lib/use-discovery-place-labels";
 import NativeBrowsePlaceFilters from "@/components/app/NativeBrowsePlaceFilters";
 import DirectoryMap from "@/components/DirectoryMap";
@@ -201,6 +202,7 @@ function JobsInner({ serverJobs, children }: JobsContentProps) {
                   {ui("ExternalJobs.apply")} ↗
                 </a>
               </div>
+              <JobDataCredit sources={[notice.source_url]} label={ui("ExternalJobs.adapted")} provider={ui("ExternalJobs.nrwProvider")} license={ui("ExternalJobs.nrwLicense")} />
             </article>;
           }
           const facts = job.facts, dates = jobDateLabel(job, locale);

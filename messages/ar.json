@@ -159,6 +159,9 @@
     "category": "الفئة"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "ملخص استنادًا إلى بيانات من",
     "desk": "فريق تحرير الوظائف في CineGenius",
     "attribution": "تنويه تحريري. يُعتدّ بالإعلان الأصلي لصاحب العمل.",
     "agent": "AGENT JOBS",

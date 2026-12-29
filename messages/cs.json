@@ -159,6 +159,9 @@
     "category": "Kategorie"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Upraveno podle údajů od",
     "desk": "Redakce pracovních nabídek CineGenius",
     "attribution": "Redakční upozornění. Rozhodující je původní nabídka zaměstnavatele.",
     "agent": "AGENT JOBS",

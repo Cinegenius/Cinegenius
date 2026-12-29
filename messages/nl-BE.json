@@ -159,6 +159,9 @@
     "category": "Categorie"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Samengevat op basis van gegevens van",
     "desk": "CineGenius Vacatureredactie",
     "attribution": "Redactionele tip. De oorspronkelijke vacature van de werkgever is leidend.",
     "agent": "AGENT JOBS",

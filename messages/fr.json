@@ -159,6 +159,9 @@
     "category": "Catégorie"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Résumé à partir des données de",
     "desk": "Rédaction Emploi de CineGenius",
     "attribution": "Annonce relayée par la rédaction. L’offre originale de l’employeur fait foi.",
     "agent": "AGENT JOBS",

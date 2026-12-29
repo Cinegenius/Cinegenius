@@ -159,6 +159,9 @@
     "category": "Kategória"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Az összefoglaló adatforrása",
     "desk": "CineGenius állásrovat",
     "attribution": "Szerkesztőségi ajánló. A munkáltató eredeti hirdetése az irányadó.",
     "agent": "AGENT JOBS",

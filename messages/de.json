@@ -159,6 +159,9 @@
     "category": "Kategorie"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Kurzfassung nach Angaben von",
     "desk": "CineGenius Job-Redaktion",
     "attribution": "Redaktioneller Hinweis. Maßgeblich ist die Originalanzeige des Arbeitgebers.",
     "agent": "AGENT JOBS",

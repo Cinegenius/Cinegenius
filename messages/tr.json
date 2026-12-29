@@ -159,6 +159,9 @@
     "category": "Kategori"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Özette kullanılan verilerin kaynağı",
     "desk": "CineGenius İş İlanları Editörlüğü",
     "attribution": "Editoryal duyuru. İşverenin asıl ilanı esas alınır.",
     "agent": "AGENT JOBS",

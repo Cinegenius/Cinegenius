@@ -159,6 +159,9 @@
     "category": "Kategori"
   },
   "ExternalJobs": {
+    "nrwProvider": "Land Nordrhein-Westfalen · Karriere.NRW",
+    "nrwLicense": "dl-de/by-2-0",
+    "adapted": "Sammanfattning baserad på uppgifter från",
     "desk": "CineGenius jobbredaktion",
     "attribution": "Redaktionellt tips. Arbetsgivarens ursprungliga annons gäller.",
     "agent": "AGENT JOBS",
