@@ -13,7 +13,7 @@ import {placeDisplay} from "@/lib/places/core";
 export async function focusPortrait(id:string,locale:string) {
   const viewer=(await getCurrentUser())?.userId??null;
   const result=await db.rpc("focus_public_author",{p_id:id,p_viewer:viewer}).maybeSingle();
-  const key=result.data?.profile_key;
+  const key=result.data && "profile_key" in result.data ? result.data.profile_key : null;
   if(result.error || typeof key!=="string" || !/^[a-zA-Z0-9_-]{1,128}$/.test(key)) return null;
   const lookup=(column:"slug"|"user_id")=>db.from("profiles")
     .select("user_id,avatar_url,focal_point,role,positions,crew,location,place_country_code,place_region_id,place_city_id,place_city_name,place_region_name,place_status")
