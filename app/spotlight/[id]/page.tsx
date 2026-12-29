@@ -1,3 +1,4 @@
+import {focusEdition} from "@/lib/focus-editions";
 import ArticleTabs,{type ArticleSection} from "@/components/focus/ArticleTabs";
 import ProfileCardPhoto from "@/components/ProfileCardPhoto";
 import {focusPortrait} from "@/lib/focus-portrait-server";
@@ -27,12 +28,18 @@ const read=cache(getPublicFocus);
 export async function generateMetadata({params}:Props) {
   const item=await read((await params).id);
   if(!item) notFound();
-  return publicPageMetadata("/spotlight/"+item.id,item.title,item.intro);
+  return publicPageMetadata("/spotlight/"+item.id,item.title,focusEdition(item,await getLocale()).intro);
 }
 
 export default async function SpotlightArticle({params}:Props) {
-  const [item,t,locale]=await Promise.all([read((await params).id),getTranslations(),getLocale()]);
-  if(!item) notFound();
+  const [source,t,locale]=await Promise.all([read((await params).id),getTranslations(),getLocale()]);
+  if(!source) notFound();
+  const item=focusEdition(source,locale);
+  const translated=!!item.originalLocale;
+  const original=(value?:string)=>translated && value && <details className={s.chapter}>
+    <summary>{t("contentTranslation.showOriginal")}</summary>
+    <p lang={item.originalLocale} dir="auto" className={s.story}>{value}</p>
+  </details>;
   const {title,intro,body,author,image,photos,clip,vimeo,phase,genre,year,minutes,city,country,language,credits,goal,raised,purpose,until}=item;
   const campaign=item.campaign&&focusCampaign(item.campaign);
   const paypal=item.paypal&&focusPayPal(item.paypal);
@@ -74,10 +81,11 @@ export default async function SpotlightArticle({params}:Props) {
   const columns=(chapters.length>=2 || questions.length>=3) &&
     (needs.length>0 || funding || statements.length>0 || facts.length>=4);
   const compact = !!(chapters.length || questions.length || item.facts?.length || story && story.length>560);
-  const text=story && <p className={s.story} dir="auto">{story}</p>;
+  const text=story && <p className={s.story} dir={translated?undefined:"auto"}>{story}</p>;
   const interview=questions.map(key=><div key={key}>
     <h3>{t("FocusStory.question."+key)}</h3>
-    <p dir="auto">{item.answers?.[key]}</p>
+    <p dir="auto" className={s.statement}>{item.answers?.[key]}</p>
+    {original(source.answers?.[key])}
   </div>);
   const finance=funding && <section className={s.block}>
       <h2>{t("Focus.funding")}</h2>
@@ -96,14 +104,17 @@ export default async function SpotlightArticle({params}:Props) {
   const download=kinds.includes("script") && item.screenplay && <a className={s.action} href={item.screenplay} download>
     <Download size={18} aria-hidden/>{t("FocusPdf.download")}
   </a>;
-  const pitch=<p className={s.intro} dir="auto">{intro}</p>;
-  const request=support && <p className={s.request}><strong>{t("Focus.wanted")}</strong> <bdi>{editorial?t("Focus."+editorial.request):support}</bdi></p>;
+  const pitch=<><p className={s.intro} dir={translated?undefined:"auto"}>{intro}</p>{original(source.intro)}</>;
+  const request=support && <>
+    <p className={s.request}>{!editorial && <strong>{t("Focus.wanted")} </strong>}<bdi>{support}</bdi></p>
+    {original(source.answers?.support)}
+  </>;
   const contact=<Link prefetch={false} href={"/spotlight/"+item.id+"/kontakt"} className={s.button}>
     {t("Focus.write")} <ArrowUpRight size={17} aria-hidden/>
   </Link>;
   const crewLink=<Link prefetch={false} href={profile} className={s.action}>{t("profile.viewProfile")} <ArrowUpRight size={17} aria-hidden/></Link>;
-  const bio=story && (editorial || story.length>560)
-    ? <details className={s.chapter}><summary><h2>{t(editorial?"contentTranslation.showOriginal":"FocusBlog.introduction")}</h2></summary>{text}</details> : text;
+  const bio=story && story.length>560 && !editorial
+    ? <details className={s.chapter}><summary><h2>{t("FocusBlog.introduction")}</h2></summary>{text}{original(source.body)}</details> : <>{text}{original(source.body)}</>;
   const portraitInfo=hasPortrait && <>
     <Link prefetch={false} href={profile} className={s.person}>
       {person && <ProfileCardPhoto src={person.image??""} name={author} focalPoint={person.focalPoint} className={s.personPhoto} sizes="114px"/>}
@@ -115,7 +126,6 @@ export default async function SpotlightArticle({params}:Props) {
       </div>
     </Link>
     {editorial && <>
-      <p className={s.story}>{t("Focus.authorBio")}</p>
       <section className={s.portraitGallery}>
         <h3>{t("home.framesMore")}</h3>
         <FocusMedia key={item.id} title={t("Focus.portraitPhotos")+" · "+author} image={image} photos={photos}/>
@@ -141,13 +151,7 @@ export default async function SpotlightArticle({params}:Props) {
       {face}
       {showRequest && editorial && <h2 className={s.callTitle}>{t("Focus.horrorFilm")}</h2>}
       {showRequest}
-      {showRequest && editorial && <details className={s.chapter}>
-        <summary>{t("contentTranslation.showOriginal")}</summary><p lang="es">{support}</p>
-      </details>}
-      {id===pitchKind && (editorial && locale!=="es" ? <>
-        <p className={s.intro}>{t("Focus.filmPitch")}</p>
-        <details className={s.chapter}><summary>{t("contentTranslation.showOriginal")}</summary>{pitch}</details>
-      </> : pitch)}
+      {id===pitchKind && pitch}
       {paragraph && <section className={s.chapter}><h2>{t("Focus.kind."+id)}</h2><p dir="auto">{paragraph}</p></section>}
       {id===storyKind && bio}
       {script}
@@ -167,6 +171,7 @@ export default async function SpotlightArticle({params}:Props) {
     {statements.map(field=><section key={field} className={s.block}>
       <h2>{t("FocusShow."+field)}</h2>
       <p dir="auto" className={s.statement}>{item[field]}</p>
+      {original(source[field])}
     </section>)}
     {facts.length>0 && <dl className={s.metadata}>{facts.map(([key,value])=><div key={key}><dt>{key}</dt><dd dir="auto">{value}</dd></div>)}</dl>}
   </>;
@@ -190,7 +195,7 @@ export default async function SpotlightArticle({params}:Props) {
             {!tabbed && <div className={s.follow}>
               {request}
               {pitch}
-              {shortStory && text}
+              {shortStory && bio}
               {download}
               <div className={s.flex}>{contact}{crewLink}</div>
             </div>}
@@ -199,6 +204,7 @@ export default async function SpotlightArticle({params}:Props) {
             <FocusMedia key={item.id} {...{title,image,photos,clip,vimeo,videoFirst}}/>
           </div>}
         </div>
+        {translated && <p className={s.muted}>{t("contentTranslation.machineLabel")}</p>}
         {tabbed && <div id="introduction">
           <ArticleTabs key={item.id} sections={sections} label={t("FocusBlog.chapters")}/>
           <div className={s.topicActions}>{crewLink}{contact}</div>

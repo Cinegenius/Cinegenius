@@ -1,5 +1,6 @@
+import {focusEdition} from "@/lib/focus-editions";
 import FocusRetry from "@/components/focus/FocusRetry";
-import {getTranslations} from "next-intl/server";
+import {getLocale,getTranslations} from "next-intl/server";
 import DirectoryPage from "@/components/DirectoryPage";
 import PageHeader from "@/components/PageHeader";
 import FocusBrowse from "@/components/focus/FocusBrowse";
@@ -17,7 +18,7 @@ export async function generateMetadata() {
   return publicPageMetadata("/spotlight",meta("title"),meta("tagline"));
 }
 export default async function Spotlight() {
-  const [t,items]=await Promise.all([getTranslations(),listPublicFocus().catch(()=>null)]);
+  const [t,items,locale]=await Promise.all([getTranslations(),listPublicFocus().catch(()=>null),getLocale()]);
   const title=t("Focus.title");
   return <DirectoryPage area="spotlight">
     <div className={s.surface}>
@@ -25,7 +26,7 @@ export default async function Spotlight() {
         description={t("Focus.tagline")} cta={{href:"/spotlight/einreichen",label:t("Focus.submit")}}
         ctaSecondary={{href:"/spotlight/meine-beitraege",label:t("Focus.mine")}}/>
       <div className="site-container">
-        {items ? <FocusBrowse items={items.map(item=>focusCard(item,need=>taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)))}/>
+        {items ? <FocusBrowse items={items.map(item=>focusCard(focusEdition(item,locale),need=>taxonomyLabel(ROLE_BY_ID[need]?.label??need,t)))}/>
           : <div className={s.empty} role="alert"><p>{t("FocusDesk.error")}</p><FocusRetry/></div>}
       </div>
     </div>
