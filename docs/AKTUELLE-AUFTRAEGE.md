@@ -1,3 +1,11 @@
+## Spotlight mit Reitern im Beitrag · 29. Dezember 2026 · Website veröffentlicht
+
+In [Spotlight](/spotlight) können Leser direkt im Beitrag zwischen den vorhandenen Themen wechseln. Bei einer laufenden Finanzierungssuche steht „Finanzierung gesucht“ über dem Titel. Die Projektdarstellung, das Drehbuch und das Porträt sind einzeln erreichbar. Bei der ersten veröffentlichten Fassung stehen die vier Motive unter „Weitere Arbeiten“ im Porträt. Die kurzen redaktionellen Zusammenfassungen ergänzen die spanischen Originaltexte. Ein Download erscheint ausschließlich für eine zugängliche Datei.
+
+Die Porträtansicht verwendet das öffentliche Profilbild, die Tätigkeiten und den für den jeweiligen Besucher sichtbaren Ort. Die Schaltfläche für Nachrichten führt Gäste über die Anmeldung zum internen Kontaktweg. Der Blog bleibt unter der Vorstellung erreichbar. Keine Änderung an gespeicherten Beiträgen, Uploadfreigaben oder Profildaten.
+
+Webstand `905ad49d` über `dpl_CuGdDyFq9RuVCDSpjd6Pfs1s6qVo`. 167 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und beide vollständigen Bauten bestanden. Der erste lokale Bau deckte eine fehlende Typprüfung bei der Profilauflösung auf. Nach der Korrektur und einem abgebrochenen Zwischenlauf bestand der vollständige Nachlauf. Der lokale Bau ohne Produktionszugang meldete fehlende Datenbankvariablen. Bei der Erstellung der Startseite fehlten zeitweise Empfehlungen. Beide öffentlichen Adressen zeigten je zehn Locationlinks. 18 lokale Browserfälle, 72 Reiteransichten in 24 Sprachen, 24 Bildprüfungen und sechs öffentliche Gastabläufe in Chromium und WebKit bestanden. Keine Nachricht verschickt, keine echte Anmeldung, keine native Veröffentlichung oder physische Geräteabnahme.
+
 ## Spotlight mit direkter Veröffentlichung, Vorschauen und Kontakt · 29. Dezember 2026 · Website veröffentlicht
 
 Wer einen [Beitrag einreicht](/spotlight/einreichen), stimmt der Veröffentlichung der eingereichten Fassung zu. Die Redaktion kann diese in einem Schritt für [Spotlight](/spotlight) und die Startseite freigeben. Eine inhaltliche Änderung erfordert eine neue Zustimmung. Ältere Freigaben zur reinen Prüfung bleiben auf die Prüfung begrenzt. Für den ersten unveränderten Beitrag lag eine separat bestätigte Freigabe vor. Vollständige Vorschaubilder auf beiden Seiten.
