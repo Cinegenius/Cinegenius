@@ -1,3 +1,9 @@
+## Internationale Jobsuche · 29. Dezember 2026 · Server aktiv
+
+Der tägliche Job-Agent sucht um 08:00 Uhr Berliner Zeit in allen öffentlich erkannten CineGenius-Ländern. Der erste Lauf mit `d5b1d761` hat 59 Länder über neun Arbeitgeberportale geprüft. Unter 1.914 Anzeigen waren 79 mögliche Treffer in zehn Ländern, davon 74 außerhalb Schwedens. Zusätzlich waren 67 von 78 lokalen Seiten lesbar. Die Hinweise bleiben bis zur Prüfung intern. Die automatische Veröffentlichung der geprüften schwedischen Stellen läuft weiter.
+
+108 Tests und drei Breiten des privaten Berichts geprüft. Keine Veröffentlichung der Website, keine Datenbankänderung und keine Änderung an der nativen App. [Quellen, Prüfungen und Grenzen](docs/job-proposals.md).
+
 ## Externe Stellen auf Startseite und unter Jobs · 28. Dezember 2026 · veröffentlicht
 
 Die Startseite zeigt bis zu fünf externe Stellen mit der nächsten Bewerbungsfrist. Ein Klick führt zur geprüften Einzelanzeige. „Alle anzeigen“ öffnet die vollständige Rubrik. Die Jobübersicht berücksichtigt externe Stellen bei Suche, Trefferzahl und passenden Filtern. Quelle und Bewerbung sind dort direkt erreichbar. Mitgliederinserate und ihre Bewerbungen bleiben getrennt. Grundlage ist auf allen drei Seiten dieselbe öffentliche Auswahl. Unter 360 Pixeln entfällt das dekorative Symbol vor der Überschrift.

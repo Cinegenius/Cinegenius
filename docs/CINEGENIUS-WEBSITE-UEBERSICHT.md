@@ -1,3 +1,9 @@
+## Internationale Jobsuche · 29. Dezember 2026 · Server aktiv
+
+Der tägliche Job-Agent sucht um 08:00 Uhr Berliner Zeit in allen öffentlich erkannten CineGenius-Ländern. Der erste Lauf mit `d5b1d761` hat 59 Länder über neun Arbeitgeberportale geprüft. Unter 1.914 Anzeigen waren 79 mögliche Treffer in zehn Ländern, davon 74 außerhalb Schwedens. Zusätzlich waren 67 von 78 lokalen Seiten lesbar. Die Hinweise bleiben bis zur Prüfung intern. Die automatische Veröffentlichung der geprüften schwedischen Stellen läuft weiter.
+
+108 Tests und drei Breiten des privaten Berichts geprüft. Keine Veröffentlichung der Website, keine Datenbankänderung und keine Änderung an der nativen App. [Quellen, Prüfungen und Grenzen](job-proposals.md).
+
 ## Spotlight mit Blog, Kurzgeschichten und Drehbüchern · 29. Dezember 2026 · Website veröffentlicht
 
 In einer freigegebenen Vorstellung öffnet „Beitrag schreiben“ das Formular für einen Blogbeitrag, eine Kurzgeschichte oder ein Drehbuch. Die Vorstellung bleibt kurz, umfangreiche Abschnitte lassen sich aufklappen. Jeder Text bekommt eine Vorschau, einen eigenen Link und ein Gespräch. Gäste sehen freigegebene Texte. Mitglieder mit öffentlichem Profil können antworten. Beiträge sowie Antworten brauchen die Freigabe einer anderen berechtigten Person unter /admin/spotlight. Unter /spotlight/meine-beitraege lässt sich der Status prüfen und eine Einreichung zurückziehen. Ein leerer Blog belegt für Gäste keinen Platz.
