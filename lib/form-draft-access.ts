@@ -89,6 +89,19 @@ export async function canUseFormDraft(userId: string, key: string) {
     return conversation.data.kind !== "support" || conversation.data.receiver_id === userId;
   }
   const [kind, id] = key.split(":");
+  if (kind === "project") {
+    if (key === "project:new" || key === "project:quick") return true;
+    if (!/^project:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(key)) return false;
+    const { data, error } = await db.from("projects").select("created_by").eq("id", id).maybeSingle();
+    if (error) throw new Error("draft_access_unavailable");
+    if (!data) return false;
+    if (data.created_by === userId) return true;
+    // requireAdmin checks both the global role and this session's personal unlock.
+    // The form-drafts route still scopes the recovery copy to this actor alone.
+    const { requireAdmin } = await import("@/lib/auth");
+    const session = await requireAdmin();
+    return "userId" in session && session.userId === userId;
+  }
   if (!/^[0-9a-f-]{36}$/.test(id)) return true;
   if (kind === "app-catalog") {
     const {data,error}=await db.from("app_catalog_entries").select("owner_user_id").eq("id",id).maybeSingle();
@@ -111,11 +124,6 @@ export async function canUseFormDraft(userId: string, key: string) {
     const { data, error } = await db.from("listings").select("user_id, company_id").eq("id", id).maybeSingle();
     if (error) throw new Error("draft_access_unavailable");
     return !!data && canEditListing(userId, data);
-  }
-  if (kind === "project") {
-    const { data, error } = await db.from("projects").select("created_by").eq("id", id).maybeSingle();
-    if (error) throw new Error("draft_access_unavailable");
-    return data?.created_by === userId;
   }
   return false;
 }

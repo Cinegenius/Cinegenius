@@ -63,6 +63,7 @@ import { useFormDraft, useUnsavedForm } from "@/lib/use-form-draft";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import FormDraftStatus from "@/components/FormDraftStatus";
 import { useState } from "react";
+import ProjectPosterField from "@/components/ProjectPosterField";
 import { useTranslations , useLocale } from "next-intl";
 import { useAuth } from "@clerk/nextjs";
 
@@ -310,10 +311,12 @@ export default function ProjectDetail({
     logline:            project.logline ?? "",
     production_company: project.production_company ?? "",
     runtime_minutes:    project.runtime_minutes ? String(project.runtime_minutes) : "",
+    posterUpload:       "",
     trailer_url:        project.trailer_url ?? "",
     release_cinema:     project.release_cinema ?? "",
   });
   const [saving, setSaving] = useState(false);
+  const [uploadingPoster, setUploadingPoster] = useState(false);
   const [draftId, setDraftId] = useState<string | null>(null);
   const [draftError, setDraftError] = useState("");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -359,7 +362,7 @@ export default function ProjectDetail({
   const { leave: leaveProjectForm } = useFormNavigation();
   const projectFormDraft = useFormDraft({ formKey: `project:${project.id}`, enabled: canManage && (editing || editingTimeline || showFestivalForm || showStreamingForm || showTvForm || showJoin),
     value: { editForm, timelineForm, festivalForm, streamingForm, tvForm, joinRole, joinCharacter, joinNote, editing, editingTimeline, showFestivalForm, showStreamingForm, showTvForm, showJoin },
-    busy: saving || savingTimeline || savingFestival || savingStreaming || savingTv || joining,
+    busy: saving || uploadingPoster || savingTimeline || savingFestival || savingStreaming || savingTv || joining,
     restore: draft => { setEditForm(draft.editForm); setTimelineForm(draft.timelineForm); setFestivalForm(draft.festivalForm); setStreamingForm(draft.streamingForm); setTvForm(draft.tvForm); setJoinRole(draft.joinRole); setJoinCharacter(draft.joinCharacter); setJoinNote(draft.joinNote); },
   });
 
@@ -434,7 +437,7 @@ export default function ProjectDetail({
   };
 
   const handleSaveEdit = async () => {
-    if (!projectFormDraft.loaded) return;
+    if (!canManage || !projectFormDraft.loaded || uploadingPoster || saving) return;
     setSaving(true);
     const patch = {
       title:              editForm.title.trim(),
@@ -449,7 +452,15 @@ export default function ProjectDetail({
       trailer_url:        editForm.trailer_url.trim() || null,
       release_cinema:     editForm.release_cinema.trim() || null,
     };
-    if (await saveDraftPatch(patch)) { setProject((p) => ({ ...p, ...patch })); setEditing(false); }
+    // Leave the original and its grant untouched for ordinary text corrections.
+    const poster = !initialProject.poster_url && !initialProject.images.length && editForm.posterUpload;
+    if (await saveDraftPatch(poster ? { ...patch, poster_url: poster } : patch)) {
+      if (!editingTimeline && !showFestivalForm && !showStreamingForm && !showTvForm && !showJoin) {
+        await projectFormDraft.complete();
+      }
+      setProject((p) => ({ ...p, ...patch }));
+      setEditing(false);
+    }
     setSaving(false);
   };
 
@@ -655,9 +666,14 @@ export default function ProjectDetail({
                   <div>{label(uiText("Ui.text_c4b831169af33c"))}<input type="text" value={editForm.release_cinema} onChange={(e) => setEditForm((p) => ({ ...p, release_cinema: e.target.value }))} placeholder={uiText("Ui.text_e95c3c737389a4")} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>
                   <div>{label(uiText("Ui.text_2b55006332bb93"))}<input type="url" value={editForm.trailer_url} onChange={(e) => setEditForm((p) => ({ ...p, trailer_url: e.target.value }))} placeholder={uiText("Ui.text_f167e87e1066c3")} className="w-full bg-bg-secondary border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-gold" /></div>
                 </div>
-                <div className="flex gap-2">
-                  <button onClick={handleSaveEdit} disabled={saving} className="min-h-11 flex items-center gap-2 px-4 py-2 bg-gold text-bg-primary text-xs font-semibold rounded-lg hover:bg-gold-light transition-colors disabled:opacity-60">{uiText.rich("Ui.text_74c465184b036f", { value1: () => (saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />) })}</button>
-                  <button onClick={() => leaveProjectForm(() => setEditing(false))} className="min-h-11 px-4 py-2 border border-border text-text-secondary text-xs rounded-lg hover:border-gold hover:text-gold transition-colors">{uiText("home.boardCancel")}</button>
+                {canManage && currentUserId && !initialProject.poster_url && !initialProject.images.length && (
+                  <ProjectPosterField key={currentUserId} userId={currentUserId} value={editForm.posterUpload || ""}
+                    disabled={saving || !projectFormDraft.loaded}
+                    onBusy={setUploadingPoster} onChange={posterUpload => setEditForm(previous => ({ ...previous, posterUpload }))} />
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <button onClick={handleSaveEdit} disabled={saving || uploadingPoster || !projectFormDraft.loaded || !canManage} className="min-h-11 flex items-center gap-2 px-4 py-2 bg-gold text-bg-primary text-xs font-semibold rounded-lg hover:bg-gold-light transition-colors disabled:opacity-60">{uiText.rich("Ui.text_74c465184b036f", { value1: () => (saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />) })}</button>
+                  <button disabled={uploadingPoster || saving} onClick={() => leaveProjectForm(() => setEditing(false))} className="min-h-11 px-4 py-2 border border-border text-text-secondary text-xs rounded-lg hover:border-gold hover:text-gold transition-colors">{uiText("home.boardCancel")}</button>
                 </div>
               </div>
             )}

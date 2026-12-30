@@ -47,6 +47,18 @@ export async function saveProjectDraft(userId: string, input: {
   const base = existingDraft?.draft_data ?? sourceProject ?? {};
   if (!validProjectPhasePatch(patch, base)) return { error: translate("ProjectPhase.invalid"), status: 400 as const };
   const draftData = { ...base, ...patch };
+  if (sourceProject && patch.poster_url != null && patch.poster_url !== base.poster_url) {
+    // A hidden legacy poster must not be overwritten through a blank public preview.
+    if (sourceProject.poster_url || (Array.isArray(sourceProject.images) && sourceProject.images.length)) {
+      return { error: translate("projects.publishConflict"), status: 409 as const };
+    }
+    const { isOwnedProtectedMedia } = await import("./protected-media");
+    if (typeof patch.poster_url !== "string" || !isOwnedProtectedMedia(patch.poster_url, userId) || patch.poster_url.includes("?")) {
+      return { error: translate("mediaSecurity.invalid"), status: 400 as const };
+    }
+    // A grant is specific to the previous selection, including after a retry.
+    delete draftData.mediaRights;
+  }
   if ("genre" in patch) {
     const metadata = typeof draftData.metadata === "object" && draftData.metadata !== null && !Array.isArray(draftData.metadata)
       ? { ...(draftData.metadata as Record<string, unknown>) }

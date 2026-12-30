@@ -155,7 +155,7 @@ function ProjectDraftPreview({ id }: { id: string }) {
         <section className="rounded-2xl border border-border bg-bg-secondary p-5 sm:p-8">
           <p className="mb-5 text-sm leading-relaxed text-text-muted">{t(draft.published_project_id ? "projects.viewPublished" : "projects.draftNotice")}</p>
           <div className="flex items-start gap-4">
-            {text("poster_url") && <MediaImage src={text("poster_url")} alt="" width={64} height={88} className="h-22 w-16 shrink-0 rounded-lg object-cover" />}
+            {text("poster_url") && <MediaImage src={text("poster_url")} alt={t("Ui.text_a7870018166fb2")} width={112} height={168} className="h-auto max-h-48 w-20 shrink-0 object-contain sm:w-28" />}
             <div className="min-w-0 flex-1"><h1 className="break-words font-display text-2xl text-text-primary">{text("title")}</h1>
               <p className="mt-2 text-sm text-text-muted">{[projectTypeLabel(text("type"), t), text("year"), text("director")].filter(Boolean).join(" · ")}</p></div>
           </div>
