@@ -10,14 +10,15 @@ import { marketplaceCategoryOptions, searchMarketplaceCategoryOptions, type Mark
 import { isMarketplaceService, marketplaceCommonFields, marketplaceSpecFields, type MarketplaceDraft } from '@/lib/marketplace-offer';
 
 const inputClass='min-h-11 w-full min-w-0 rounded-xl border border-border bg-bg-elevated px-3 py-2 text-sm text-text-primary focus:border-gold focus:outline-none';
-export function MarketplaceCategoryPicker({value,onChange,vehicleOnly=false}:{value:string;onChange:(value:string)=>void;vehicleOnly?:boolean}) {
+export function MarketplaceCategoryPicker({value,onChange,vehicleOnly=false,initialDepartment}:{value:string;onChange:(value:string)=>void;vehicleOnly?:boolean;initialDepartment?:string}) {
  const t=useTranslations('MarketplaceNavigation');const catalog=useTranslations('MarketplaceCatalog');const locale=useLocale();
  const [query,setQuery]=useState('');const selected=marketplaceCategory(value);
- const [browse,setBrowse]=useState({value,department:selected?.department??''});
+ const [browse,setBrowse]=useState<{value:string;department:string}|null>(null);
  const input=useRef<HTMLInputElement>(null);const resultsId=useId();
  const collator=new Intl.Collator(locale,{sensitivity:'base',numeric:true});
  const departments=localizedMarketplaceDepartments(catalog).filter(d=>!vehicleOnly||d.id==='fahrzeuge').sort((left,right)=>collator.compare(left.label,right.label));
- const current=departments.find(d=>d.id===(browse.value===value?browse.department:selected?.department));
+ const department=browse && browse.value===value ? browse.department : value ? selected?.department : initialDepartment;
+ const current=departments.find(d=>d.id===department);
  const choices=marketplaceCategoryOptions(catalog,locale,{vehicleOnly});
  const selectedChoice=choices.find(choice=>choice.value===selected?.subcategory);
  const matches=query.trim()?searchMarketplaceCategoryOptions(query,catalog,locale,{vehicleOnly}):[];

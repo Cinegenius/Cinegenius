@@ -2817,6 +2817,25 @@
     "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
     "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
+  "SetupSuggestions": {
+    "location": "Laat filmploegen zien wat jouw draailocatie bijzonder maakt.",
+    "studio": "Presenteer je studio met foto’s en een overzicht van de voorzieningen.",
+    "locations": "Zoek geschikte draailocaties voor je volgende project.",
+    "marketplace": "Wat wil je verhuren of verkopen?",
+    "equipmentAction": "Aanbieden op de marktplaats",
+    "spotlight": "Stel jezelf en je werk voor aan de filmwereld.",
+    "script": "Deel je scenario en vind mensen die het samen met jou willen verfilmen.",
+    "services": "Laat filmploegen zien welke diensten je aanbiedt.",
+    "offerService": "Dienst aanbieden",
+    "fundus": "Voeg je spullen toe en kies zelf wat je wilt laten zien.",
+    "catalog": "Voeg de artikelen van je bedrijf één voor één toe of importeer een CSV-bestand.",
+    "project": "Presenteer je project en de mensen die eraan meewerken.",
+    "postJob": "Wie zoek je voor je volgende productie?",
+    "jobs": "Bekijk vacatures in jouw vakgebied.",
+    "animals": "Laat met foto’s en een korte beschrijving zien wat je dier kan.",
+    "school": "Stel je school en de opleidingen die je aanbiedt voor.",
+    "news": "Stuur nieuws uit de filmwereld naar de redactie."
+  },
   "SetupOffers": {
     "accountReady": "Je aanbiedersaccount is ingesteld.",
     "nextStep": "Je aanbod is afzonderlijk opgeslagen. Controleer nu de status en kies de volgende stap.",

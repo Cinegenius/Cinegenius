@@ -2817,6 +2817,25 @@
     "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
     "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
+  "SetupSuggestions": {
+    "location": "Mostra alle troupe cosa rende speciale la tua location.",
+    "studio": "Presenta il tuo studio con foto e dettagli sulle attrezzature disponibili.",
+    "locations": "Trova le location per il tuo prossimo progetto.",
+    "marketplace": "Cosa vorresti dare a noleggio o vendere?",
+    "equipmentAction": "Pubblica sul marketplace",
+    "spotlight": "Presentati e fai conoscere il tuo lavoro a chi fa cinema.",
+    "script": "Condividi la tua sceneggiatura e trova chi vuole portarla sullo schermo insieme a te.",
+    "services": "Racconta alle troupe quali servizi offri.",
+    "offerService": "Offri un servizio",
+    "fundus": "Aggiungi i tuoi articoli e scegli quali mostrare.",
+    "catalog": "Aggiungi gli articoli della tua azienda uno alla volta o importa un file CSV.",
+    "project": "Presenta il tuo progetto e le persone che ci lavorano.",
+    "postJob": "Chi cerchi per la tua prossima produzione?",
+    "jobs": "Scopri le offerte di lavoro nel tuo settore.",
+    "animals": "Mostra cosa sa fare il tuo animale con foto e una breve descrizione.",
+    "school": "Presenta la tua scuola e i suoi corsi.",
+    "news": "Invia alla redazione le novità del settore cinematografico."
+  },
   "SetupOffers": {
     "accountReady": "Il tuo account come fornitore è configurato.",
     "nextStep": "Il tuo annuncio è salvato separatamente. Controlla il suo stato e scegli il prossimo passo.",

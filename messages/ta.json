@@ -2817,6 +2817,25 @@
     "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
     "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
+  "SetupSuggestions": {
+    "location": "உங்கள் படப்பிடிப்புத் தளத்தின் சிறப்புகளைப் படக்குழுக்களுக்குக் காட்டுங்கள்.",
+    "studio": "புகைப்படங்கள் மற்றும் வசதிகளின் விவரங்களுடன் உங்கள் ஸ்டுடியோவை அறிமுகப்படுத்துங்கள்.",
+    "locations": "உங்கள் அடுத்த படைப்புக்கான படப்பிடிப்புத் தளங்களைத் தேடுங்கள்.",
+    "marketplace": "எதை வாடகைக்கு விட அல்லது விற்க விரும்புகிறீர்கள்?",
+    "equipmentAction": "சந்தையில் பட்டியலிடுங்கள்",
+    "spotlight": "திரைத்துறையினருக்கு உங்களையும் உங்கள் படைப்புகளையும் அறிமுகப்படுத்துங்கள்.",
+    "script": "உங்கள் திரைக்கதையைப் பகிர்ந்து, அதை உங்களுடன் சேர்ந்து படமாக்க விரும்புவோரைக் கண்டறியுங்கள்.",
+    "services": "நீங்கள் வழங்கும் சேவைகளைப் படக்குழுக்களுக்குத் தெரியப்படுத்துங்கள்.",
+    "offerService": "சேவையைச் சேருங்கள்",
+    "fundus": "உங்கள் பொருட்களைச் சேர்த்து, அவற்றில் எவற்றைக் காட்ட வேண்டும் என்பதைத் தேர்ந்தெடுங்கள்.",
+    "catalog": "உங்கள் நிறுவனத்தின் பொருட்களை ஒவ்வொன்றாகச் சேருங்கள் அல்லது CSV கோப்பிலிருந்து இறக்குமதி செய்யுங்கள்.",
+    "project": "உங்கள் திட்டத்தையும் அதில் பங்கேற்பவர்களையும் அறிமுகப்படுத்துங்கள்.",
+    "postJob": "அடுத்த தயாரிப்புக்கு யாரைத் தேடுகிறீர்கள்?",
+    "jobs": "உங்கள் துறையில் உள்ள வேலைவாய்ப்புகளைப் பாருங்கள்.",
+    "animals": "உங்கள் விலங்கின் திறமைகளைப் புகைப்படங்கள் மற்றும் சிறு குறிப்புடன் காட்டுங்கள்.",
+    "school": "உங்கள் பள்ளியையும் அதன் பாடநெறிகளையும் அறிமுகப்படுத்துங்கள்.",
+    "news": "திரைத்துறைச் செய்திகளை ஆசிரியர் குழுவுக்கு அனுப்புங்கள்."
+  },
   "SetupOffers": {
     "accountReady": "உங்கள் வழங்குநர் கணக்கு அமைக்கப்பட்டது.",
     "nextStep": "உங்கள் சலுகை தனியாக சேமிக்கப்பட்டுள்ளது. அதன் நிலையை சரிபார்த்து அடுத்த படியை தேர்ந்தெடுக்கவும்.",

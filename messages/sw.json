@@ -3013,6 +3013,25 @@
     "manageOrganization": "Simamia shirika",
     "timeZoneNotice": "Tarehe zinatumia saa za Europe/Berlin."
   },
+  "SetupSuggestions": {
+    "location": "Onyesha timu za kurekodi filamu kile kinachofanya eneo lako liwe la pekee.",
+    "studio": "Tambulisha studio yako kwa picha na maelezo ya vifaa vilivyopo.",
+    "locations": "Tafuta maeneo ya kurekodi filamu kwa ajili ya mradi wako ujao.",
+    "marketplace": "Ungependa kukodisha au kuuza nini?",
+    "equipmentAction": "Tangaza sokoni",
+    "spotlight": "Jitambulishe na uonyeshe kazi zako kwa watu wa tasnia ya filamu.",
+    "script": "Shiriki muswada wako na utafute watu wa kushirikiana nao kuugeuza kuwa filamu.",
+    "services": "Zijulishe timu za filamu kuhusu huduma unazotoa.",
+    "offerService": "Toa huduma",
+    "fundus": "Ongeza vitu vyako kisha uchague vile unavyotaka kuonyesha.",
+    "catalog": "Ongeza bidhaa za kampuni yako moja baada ya nyingine au uzipakie kwa faili la CSV.",
+    "project": "Tambulisha mradi wako na watu wanaoshiriki.",
+    "postJob": "Unamtafuta nani kwa ajili ya kazi yako ijayo?",
+    "jobs": "Angalia nafasi za kazi katika taaluma yako.",
+    "animals": "Onyesha uwezo wa mnyama wako kwa picha na maelezo mafupi.",
+    "school": "Tambulisha shule yako na kozi zake.",
+    "news": "Tuma habari za tasnia ya filamu kwa wahariri."
+  },
   "SetupOffers": {
     "accountReady": "Akaunti yako ya mtoa huduma imewekwa.",
     "nextStep": "Ombi lako limehifadhiwa kando. Angalia hali yake na chagua hatua inayofuata.",

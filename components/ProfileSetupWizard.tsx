@@ -1,5 +1,6 @@
 "use client";
-import FocusInvitation from "@/components/FocusInvitation";
+import SetupSuggestions from "@/components/SetupSuggestions";
+import { setupRecommendations } from "@/lib/setup-recommendations";
 import ProfileLinksEditor from '@/components/ProfileLinksEditor';
 import {profileLinksForEdit} from '@/lib/profile-links';
 import SchoolProfileGuide from "@/components/schools/SchoolProfileGuide";
@@ -176,8 +177,6 @@ function ProfileSetupContent() {
   const [draft, setDraft] = useState<QuickStartDraft>(START_QUICK_START_DRAFT);
   const compact = draft.compactSetup === true;
   const [optionalOpen, setOptionalOpen] = useState(false);
-  const [areas, setAreas] = useState<(typeof fundusAreas)[number][]>([]);
-  const [fundusLater, setFundusLater] = useState(false);
   const occupationForm = normalizeOccupationForm(draft.occupationForm);
   const hasProfileIntent = draft.intents.includes("crew") || draft.intents.includes("talent");
   const localizedRoleForms = useMemo(() => new Map<string, string[]>(hasProfileIntent ? departments.flatMap(department => department.roles.map(role => [
@@ -188,7 +187,6 @@ function ProfileSetupContent() {
   const [profilePublic, setProfilePublic] = useState(false);
   const [initialPrivacy, setInitialPrivacy] = useState(false);
   const [mapHiddenByPrivacy, setMapHiddenByPrivacy] = useState(false);
-  const [startedWithoutProfile, setStartedWithoutProfile] = useState(false);
   const [profileExists, setProfileExists] = useState(false);
   const [completionPending, setCompletionPending] = useState(false);
   const [retrySeconds, setRetrySeconds] = useState(0);
@@ -288,7 +286,6 @@ function ProfileSetupContent() {
       setProfileExists(profile?.exists === true);
       setSavedProfile(profile?.profile ?? null);
       const profileComplete = hasProfileBasics(profile?.profile);
-      setStartedWithoutProfile(!profileComplete);
       const personalSetupComplete = !isNewRegistration && hasCompletedPersonalQuickStart(profile?.profile, saved);
       const hasInProgressDraft = !!saved?.quickStart && saved.setupComplete !== true && !personalSetupComplete;
       setLegacySearchSetup(hasSavedSearchSetup(saved));
@@ -1116,18 +1113,19 @@ function ProfileSetupContent() {
   }
 
   const finishedOffers = finished ? (["location", "equipment"] as const).flatMap(kind => {
-    const id = finished.completed.listings[kind];
+    const id = finished.intents.includes(kind) && finished.completed.listings[kind];
     return id ? [{ id, kind, title: finished.sections[kind]?.title ?? "" }] : [];
   }) : [];
 
   if (!ready) return <div className="min-h-screen bg-bg-primary px-4 pt-20 text-center text-sm text-text-muted"><Loader2 className="mx-auto mb-3 animate-spin" />{t("copy47")}</div>;
   if (loadError) return <div className="min-h-[75vh] bg-bg-primary px-4 pb-8 pt-8 sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-6 text-center"><p role="alert" className="text-sm leading-6 text-red-300">{localizeSetupError(loadError, t)}</p><p className="mt-2 text-xs leading-5 text-text-muted">{t("copy48")}</p><button type="button" onClick={() => { setReady(false); setLoadError(""); setLoadAttempt((value) => value + 1); }} className="mt-5 min-h-12 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{t("copy49")}</button></section></div>;
 
-  const personalResult = finished?.compactSetup && finished.completed.profile && finished.intents.includes("crew");
-  const showSpotlight = user?.id && (isNewRegistration || (startedWithoutProfile && !providerEntry));
-  const showBoth = personalResult && !fundusLater && showSpotlight;
-  if (finished) return <div data-web-account="setup-result" className="min-h-screen bg-bg-primary px-3 pt-4 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12">
-    <section className={`mx-auto rounded-xl border border-border bg-bg-secondary p-4 [overflow-wrap:anywhere] sm:p-6 ${showBoth ? "max-w-5xl" : "max-w-xl"}`}>
+  if (finished) {
+    const personalResult = finished.compactSetup && finished.completed.profile && finished.intents.includes("crew");
+    const suggestions = setupRecommendations(finished).slice(0, 2 - finishedOffers.length);
+    const companyId = finished.intents.includes("company") ? finished.completed.company : undefined;
+    return <div data-web-account="setup-result" className="min-h-screen bg-bg-primary px-3 pt-4 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12">
+    <section className="mx-auto max-w-xl rounded-xl border border-border bg-bg-secondary p-4 [overflow-wrap:anywhere] sm:p-6">
     {personalResult ? (
       <h1 className="flex items-center gap-2 border-b border-border pb-3 text-sm font-semibold">
         <CheckCircle2 size={20} aria-hidden className="shrink-0 text-gold" />
@@ -1140,83 +1138,20 @@ function ProfileSetupContent() {
     <p className="mt-4 text-sm leading-6 text-text-secondary">{finished.completed.profile ? profilePublic ? uiText("Ui.text_6486ba90a4a392") : uiText("Ui.text_38e0f62f3d81d2") : finished.completed.company ? uiText("Ui.text_b99e031b3668e1") : uiText("Ui.text_175d0b1d21a866")}</p>
     </>}
     <div className={personalResult ? "mt-4 space-y-3" : "mt-6 space-y-3"}>
-      {personalResult && (!fundusLater || showSpotlight) && <div className={showBoth ? "grid gap-4 border-b border-border pb-4 md:grid-cols-2 md:gap-0" : "border-b border-border pb-4"}>
-      {!fundusLater && (
-        <section data-setup-fundus aria-label={uiText("FundusEntry.name")} className={`flex min-w-0 flex-col gap-3 ${showBoth ? "border-b border-border pb-4 md:border-b-0 md:border-e md:pe-6 md:pb-0" : ""}`}>
-          <h2 className="flex items-start gap-3 text-xl font-bold leading-tight sm:text-2xl">
-            <Package size={25} aria-hidden className="mt-0.5 shrink-0 text-gold"/><span>{uiText("FundusEntry.name")}</span>
-          </h2>
-          <p className="text-sm leading-5 text-text-secondary">{start("areas")}</p>
-          <div className="flex flex-wrap gap-1 sm:gap-2">{fundusAreas.map(area => {
-            const selected = areas.includes(area);
-            const label = area === "costume" ? uiText("menu.marketCostumes") : area === "props" ? uiText("menu.marketProps") : uiText("Fundus.kind.equipment");
-            return <button key={area} type="button" aria-pressed={selected} data-setup-area={area}
-              onClick={() => setAreas(previous => previous.includes(area) ? previous.filter(id => id !== area) : [...previous, area])}
-              className={`min-h-11 min-w-0 grow rounded border px-1 text-xs font-semibold sm:px-2 sm:text-sm ${selected ? "border-gold bg-gold/10 text-gold" : "border-border bg-bg-primary hover:border-gold/60"}`}>
-              {label}
-            </button>;
-          })}</div>
-          <p className="flex gap-2 text-xs leading-5 text-text-secondary"><Lock size={14} aria-hidden className="mt-0.5 shrink-0"/>{uiText("FundusEntry.hint")}</p>
-          <div className="mt-auto grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-stretch gap-2">
-            <Link prefetch={false} href={areas.length ? "/dashboard/fundus?" + areas.map(area => "area=" + area).join("&") : "/dashboard/fundus"}
-              className="inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded bg-gold px-2 py-2 text-center text-sm font-bold text-bg-primary">
-              {uiText("FundusProfile.setup")}<ArrowRight size={16} aria-hidden className="hidden shrink-0 rtl:rotate-180 sm:inline"/>
-            </Link>
-            <button type="button" className="min-h-11 grow text-sm text-text-secondary hover:underline" onClick={() => setFundusLater(true)}>{uiText("FocusInvitation.later")}</button>
-          </div>
-        </section>
-      )}
-      {showSpotlight && <div data-setup-focus className={showBoth ? "flex min-w-0 flex-col md:ps-6" : "min-w-0"}>
-        <FocusInvitation setup />
-      </div>}
-      </div>}
-      {!finished.compactSetup && finished.completed.profile && needsPublicSetupProfile(finished.intents) && (
-        <nav aria-label={uiText("FundusEntry.name")} className="rounded-xl border border-gold/30 bg-bg-primary">
-          <Link href="/dashboard/fundus" prefetch={false} className="flex min-h-12 items-center gap-3 rounded-t-xl px-4 py-3 text-sm hover:bg-bg-elevated">
-            <Package size={20} aria-hidden="true" className="shrink-0 text-gold" />
-            <span className="min-w-0 flex-1 break-words">
-              <span className="block font-semibold text-gold">{uiText("FundusEntry.open")}</span>
-              <span className="mt-1 block text-xs leading-5 text-text-secondary">{uiText("FundusEntry.hint")}</span>
-            </span>
-            <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-gold rtl:rotate-180" />
-          </Link>
-          <div className="flex flex-wrap gap-2 px-3 pb-3">
-            {fundusAreas.map(area => (
-              <Link key={area} href={`/dashboard/fundus?area=${area}`} prefetch={false}
-                className="flex min-h-11 min-w-0 grow items-center justify-center rounded-lg border border-border px-3 py-2 text-center text-sm text-text-primary hover:border-gold hover:text-gold [overflow-wrap:anywhere]">
-                {uiText(`Fundus.kind.${area}`)}
-              </Link>
-            ))}
-          </div>
-        </nav>
-      )}
-      {finished.completed.company && finished.intents.includes("company") && (
-        <Link href={`/company-dashboard?company_id=${encodeURIComponent(finished.completed.company)}&tab=catalog`} prefetch={false}
-          className="flex min-h-12 items-center gap-3 rounded-xl border border-gold/30 bg-bg-primary px-4 py-3 text-sm font-semibold text-gold hover:border-gold">
-          <Package size={20} aria-hidden="true" className="shrink-0" />
-          <span className="min-w-0 flex-1 break-words">{uiText("FundusEntry.company")}</span>
-          <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
-        </Link>
-      )}
-      {!personalResult && showSpotlight && (
-        <div data-setup-focus className="border-b border-border pb-3">
-          <FocusInvitation />
-        </div>
-      )}
-      {finished.completed.profile && <ProjectCreditSuggestions />}
       {finishedOffers.length > 0 && <SetupCompletionOffers offers={finishedOffers} />}
-      {finished.completed.profile && finished.intents.some(intent => intent === "location" || intent === "equipment") && <Link href="/inserat" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{providerText("addOffer")}<ArrowRight size={16} /></Link>}
-
+      {suggestions.length > 0 && <SetupSuggestions items={suggestions} companyId={companyId} />}
+      {finished.completed.profile && <ProjectCreditSuggestions />}
       {finished.completed.profile && user?.id && <a href={`/profile/${encodeURIComponent(user.id)}`} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold text-text-primary">{profilePublic ? uiText("nav.publicProfile") : uiText("profile.viewProfile")}<ArrowRight size={16} /></a>}
       {finished.completed.company && <a href={completedCompanyHref(finished.completed)!} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-gold/30 px-5 text-sm font-semibold text-gold">{t("copy52")}<ArrowRight size={16} /></a>}
       {finished.intents.length === 1 && finished.intents[0] === "search" && (
         <Link href="/search" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-bg-primary">{t("searchFinish")}<ArrowRight size={16} /></Link>
       )}
-      <Link href="/" className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold ${personalResult || finishedOffers.length || finished.intents[0] === "search" ? "border border-border text-text-secondary" : "bg-gold text-bg-primary"}`}>{t("copy51")}<ArrowRight size={16} /></Link>
+      <Link href="/" className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold ${suggestions.length || finishedOffers.length || finished.intents[0] === "search" ? "border border-border text-text-secondary" : "bg-gold text-bg-primary"}`}>{t("copy51")}<ArrowRight size={16} /></Link>
       {finished.completed.company && !finished.completed.profile && !profileExists && <div className="border-t border-border pt-4"><p className="text-sm leading-6 text-text-secondary">{companyCopy("completionHint")}</p><Link href="/profile" className="mt-3 flex min-h-12 items-center justify-center rounded-xl border border-border px-4 py-3 text-center text-sm font-semibold text-text-primary">{companyCopy("optionalCrew")}</Link></div>}
       {redirectTo && redirectTo !== "/dashboard" && <button type="button" onClick={() => router.replace(redirectTo)} className="flex min-h-12 w-full items-center justify-center rounded-xl border border-border px-4 text-sm text-text-primary">{t("copy54")}</button>}
     </div>
   </section></div>;
+  }
   const pauseButton = !completionPending && <button type="button" disabled={pauseDisabled} onClick={finishLater}
     className="inline-flex min-h-11 items-center justify-center py-2 text-sm font-medium text-gold hover:underline disabled:opacity-50">{t("finishLater")}</button>;
   if (draft.welcomeAcknowledged === false) return <div data-web-account="setup-welcome" className="min-h-screen bg-bg-primary px-4 pt-8 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:pt-12"><section className="mx-auto max-w-xl rounded-2xl border border-border bg-bg-secondary p-5 sm:p-7">

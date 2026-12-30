@@ -2817,6 +2817,25 @@
     "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
     "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
+  "SetupSuggestions": {
+    "location": "Çekim ekiplerine mekânını farklı kılan yönleri göster.",
+    "studio": "Stüdyonu fotoğraflarla tanıt ve donanımından bahset.",
+    "locations": "Sıradaki projen için uygun çekim mekânları bul.",
+    "marketplace": "Ne kiraya vermek veya satmak istiyorsun?",
+    "equipmentAction": "Pazar yerinde ilan ver",
+    "spotlight": "Sinema sektöründeki meslektaşlarına kendini ve çalışmalarını tanıt.",
+    "script": "Senaryonu paylaş ve onu seninle birlikte filme çekmek isteyenleri bul.",
+    "services": "Çekim ekiplerine sunduğun hizmetleri tanıt.",
+    "offerService": "Hizmet sun",
+    "fundus": "Eşyalarını ekle ve hangilerini göstermek istediğini seç.",
+    "catalog": "Şirketinin ürünlerini tek tek ekle veya bir CSV dosyasından içe aktar.",
+    "project": "Projeni ve projede yer alan kişileri tanıt.",
+    "postJob": "Bir sonraki yapımın için kimi arıyorsun?",
+    "jobs": "Uzmanlık alanındaki iş ilanlarına göz at.",
+    "animals": "Hayvanının neler yapabildiğini fotoğraflarla ve kısa bir açıklamayla göster.",
+    "school": "Okulunu ve sunduğu kursları tanıt.",
+    "news": "Sinema sektöründen haberleri editör ekibine gönder."
+  },
   "SetupOffers": {
     "accountReady": "Sağlayıcı hesabınız kuruldu.",
     "nextStep": "Teklifiniz ayrı kaydedildi. Durumunu kontrol edin ve sonraki adımı seçin.",

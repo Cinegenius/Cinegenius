@@ -2817,6 +2817,25 @@
     "reset": "Repor seleção",
     "days": "{count, plural, one {# dia} other {# dias}}"
   },
+  "SetupSuggestions": {
+    "location": "Mostra às equipas de filmagem o que torna o teu espaço especial.",
+    "studio": "Apresenta o teu estúdio com fotografias e detalhes sobre o equipamento.",
+    "locations": "Encontra locais de filmagem para o teu próximo projeto.",
+    "marketplace": "O que queres pôr para alugar ou vender?",
+    "equipmentAction": "Anunciar no mercado",
+    "spotlight": "Apresenta-te e dá a conhecer o teu trabalho a quem faz cinema.",
+    "script": "Partilha o teu guião e encontra quem queira levá-lo ao ecrã contigo.",
+    "services": "Mostra às equipas de filmagem que serviços prestas.",
+    "offerService": "Oferecer um serviço",
+    "fundus": "Adiciona os teus artigos e escolhe quais queres mostrar.",
+    "catalog": "Adiciona os artigos da tua empresa um a um ou importa um ficheiro CSV.",
+    "project": "Apresenta o teu projeto e as pessoas que nele participam.",
+    "postJob": "Quem procuras para a tua próxima produção?",
+    "jobs": "Descobre ofertas de emprego na tua área.",
+    "animals": "Mostra o que o teu animal sabe fazer com fotografias e uma breve descrição.",
+    "school": "Apresenta a tua escola e os seus cursos.",
+    "news": "Envia notícias do setor cinematográfico à redação."
+  },
   "SetupOffers": {
     "accountReady": "A sua conta de fornecedor está configurada.",
     "nextStep": "A sua oferta está guardada separadamente. Verifique o estado e escolha o próximo passo.",

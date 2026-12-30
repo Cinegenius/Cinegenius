@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import ProfileLinks from '@/components/ProfileLinks';
 import CompanyProfileLink from "@/components/companies/CompanyProfileLink";
 import ExternalShowreel from "@/components/ExternalShowreel";
@@ -53,6 +54,8 @@ import ListingImage from "@/components/ListingImage";
 import parts from "./CompanySections.module.css";
 import Lightbox from "@/components/Lightbox";
 import { uiErrorMessage } from "@/lib/ui-error-message";
+
+const CompanySetupSuggestions = dynamic(() => import("@/components/SetupSuggestions").then(module => module.CompanySetupSuggestions));
 
 type MemberProfile = {
   user_id?: string;
@@ -595,11 +598,18 @@ export default function CompanyDetail({
   return (
     <div data-frame-detail="company" className="pt-16 min-h-screen min-w-0 max-w-full bg-bg-primary text-text-primary [overflow-wrap:anywhere]">
 
-      {isWelcome && !welcomeDismissed && (
-        <div className="bg-gold/10 border-b border-gold/20">
-          <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-            <span className="text-sm text-gold flex items-center gap-2">{uiText.rich("Ui.text_d8312e10ffbd58", { part1: () => (<CheckCircle size={14} />) })}</span>
-            <button onClick={() => setWelcomeDismissed(true)}><X size={14} className="text-gold/50 hover:text-gold" /></button>
+      {isLoaded && isOwner && (isWelcome || searchParams.get("saved") === "1") && !welcomeDismissed && (
+        <div className="border-b border-border">
+          <div className="mx-auto max-w-xl px-4 py-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 text-sm font-semibold text-text-primary">
+                <CheckCircle size={18} className="shrink-0 text-gold" aria-hidden />
+                {isWelcome ? uiText("Ui.text_b9fb2d98e35cc0") : uiText("setup.saved")}
+              </span>
+              <button type="button" aria-label={uiText("HomeNews.close")} className="inline-flex size-11 shrink-0 items-center justify-center text-text-secondary hover:text-gold" onClick={() => setWelcomeDismissed(true)}><X size={18} aria-hidden /></button>
+            </div>
+            {isWelcome && companyPublished && <CompanySetupSuggestions key={company.id} companyId={company.id} categories={company.categories}
+              hasLocation={listings.some(row => row.type === "location")} />}
           </div>
         </div>
       )}

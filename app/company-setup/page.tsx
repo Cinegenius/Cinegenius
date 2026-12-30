@@ -597,7 +597,7 @@ export default function CompanySetupPage() {
       await companyDraft.complete();
       // A confirmed company save stays successful even if draft cleanup fails.
       if (guidedSetup) void fetchSetup("/api/onboarding?type=company", { method: "DELETE" }).catch(() => undefined);
-      router.replace(`/companies/${data.slug}?welcome=1`);
+      router.replace(`/companies/${data.slug}?${existingId ? "saved=1" : "welcome=1"}`);
     } catch (err: unknown) {
       setError(uiErrorMessage(err, uiText("Ui.text_a60ca96232682b")));
     } finally {

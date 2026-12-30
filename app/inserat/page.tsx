@@ -485,6 +485,7 @@ export default function InseratPage() {
   const [publishingDraft, setPublishingDraft] = useState(false);
   const [selected, setSelected] = useState<CategoryItem | null>(null);
   const [activeGroup, setActiveGroup] = useState<string | null>(null); // null = main view
+  const [entryDepartment, setEntryDepartment] = useState("");
 
   // Category-specific metadata (dynamic per prop category)
   const [marketplace, setMarketplace] = useState(() => marketplaceDraft());
@@ -618,11 +619,16 @@ export default function InseratPage() {
   const companyOptions = useCompanyOfferOptions(userId);
   const myCompanies = companyOptions.companies;
   const [selectedCompanyId, setSelectedCompanyId] = useState<string>("");
-  useEffect(() => {
+  useEffect(function applyListingEntry() {
     const params = new URLSearchParams(window.location.search);
     const group = params.get("group");
     if (group === "marktplatz" || group === "jobs" || group === "drehorte") {
       setActiveGroup(current => current ?? group);
+    }
+    // Only open the matching picker section. The user still chooses the
+    // exact category, and the link hint never becomes part of a draft.
+    if (group === "marktplatz" && params.get("animal") !== "1") {
+      setEntryDepartment(params.get("department") ?? "");
     }
     // Apply a link default only on entry, before private draft recovery. A saved
     // personal/company choice always wins; later selection changes stay intact.
@@ -660,6 +666,7 @@ export default function InseratPage() {
             const text = (key: string) => typeof savedForm[key] === "string" ? String(savedForm[key]).slice(0, key === "description" ? 5000 : 500) : "";
             setResponsible(responsiblePersonDraft(saved.responsible));
             setSelected(item);
+            setEntryDepartment("");
             setActiveGroup(typeof saved.groupId === "string" && groups.some((group) => group.id === saved.groupId) ? saved.groupId : "drehorte");
             setStep(2);
             setForm((current) => ({
@@ -710,6 +717,7 @@ export default function InseratPage() {
     enabled: !createdId,
     busy: uploading || articleGalleryState.uploading || articleGalleryState.failed > 0 || locationGalleryState.uploading || locationGalleryState.failed > 0 || locFloorUploading || !!pendingImageFile || loading,
     restore: (draft) => {
+      setEntryDepartment("");
       setForm({...draft.form, production_details: productionDetailsDraft(draft.form.production_details, "location")}); setResponsible(responsiblePersonDraft(draft.responsible));
       setSelected(groups.flatMap(group => group.items).find(item => item.id === draft.categoryId) ?? (draft.marketplace?.category ? marketplaceItem(draft.marketplace.category) : null));
       setActiveGroup(draft.activeGroup); setStep(draft.step); setCatMeta(draft.catMeta);
@@ -756,6 +764,7 @@ export default function InseratPage() {
     return {id:`market_${category}`,label:marketplaceCategoryLabel(category,marketCatalog),icon:vehicle?Car:Package,type:vehicle?'vehicle':'prop',category,color:'text-gold',bg:'bg-gold/10 border-gold/20'};
   }
   function chooseMarketplace(category:string){
+    setEntryDepartment("");
     setMarketplace(current=>({...current,category}));
     if(category){setMarketReview(false);setSelected(marketplaceItem(category));setStep(2);}
   }
@@ -1206,7 +1215,7 @@ export default function InseratPage() {
           <div className="mb-8">
             {activeGroup && (
               <button
-                onClick={() => setActiveGroup(null)}
+                onClick={() => { setEntryDepartment(""); setActiveGroup(null); }}
                 className="flex items-center gap-1.5 text-text-muted hover:text-text-primary text-sm mb-5 transition-colors"
               >{uiText.rich("Ui.text_3c9cbf8b79d036", { part1: () => (<ChevronLeft size={16} />) })}</button>
             )}
@@ -1249,7 +1258,7 @@ export default function InseratPage() {
           )}
 
           {/* Sub-category grid */}
-          {activeGroup === "marktplatz" && <MarketplaceCategoryPicker value={marketplace.category} onChange={chooseMarketplace} />}
+          {activeGroup === "marktplatz" && <MarketplaceCategoryPicker value={marketplace.category} initialDepartment={entryDepartment} onChange={chooseMarketplace} />}
           {activeGroup && activeGroup !== "marktplatz" && currentGroup && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {currentGroup.items.map((item) => (

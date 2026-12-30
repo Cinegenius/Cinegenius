@@ -2817,6 +2817,25 @@
     "reset": "Réinitialiser la sélection",
     "days": "{count, plural, one {# jour} other {# jours}}"
   },
+  "SetupSuggestions": {
+    "location": "Montre aux équipes de tournage ce qui rend ton lieu unique.",
+    "studio": "Présente ton studio avec des photos et des précisions sur ses équipements.",
+    "locations": "Trouve des lieux de tournage pour ton prochain projet.",
+    "marketplace": "Que souhaites-tu proposer à la location ou à la vente ?",
+    "equipmentAction": "Publier sur le marché",
+    "spotlight": "Fais connaître ton parcours et ton travail aux professionnels du cinéma.",
+    "script": "Partage ton scénario et trouve des personnes prêtes à le porter à l’écran avec toi.",
+    "services": "Présente tes services aux équipes de tournage.",
+    "offerService": "Proposer un service",
+    "fundus": "Ajoute tes articles et choisis ceux que tu souhaites montrer.",
+    "catalog": "Ajoute les articles de ton entreprise un par un ou importe un fichier CSV.",
+    "project": "Présente ton projet et les personnes qui y participent.",
+    "postJob": "Qui recherches-tu pour ta prochaine production ?",
+    "jobs": "Découvre les offres d’emploi dans ton domaine.",
+    "animals": "Montre ce que ton animal sait faire avec des photos et une courte description.",
+    "school": "Présente ton école et ses formations.",
+    "news": "Envoie les actualités du secteur à la rédaction."
+  },
   "SetupOffers": {
     "accountReady": "Votre compte fournisseur est configuré.",
     "nextStep": "Votre offre est enregistrée séparément. Vérifiez son statut et choisissez l’étape suivante.",

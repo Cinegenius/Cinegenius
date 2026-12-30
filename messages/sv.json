@@ -2817,6 +2817,25 @@
     "spotlightTerms": "Du behältst deine Rechte. Reiche nur eigene oder zur Nutzung freigegebene Texte, Fotos, Videos und Links ein. Kläre auch die Zustimmung erkennbarer Personen und Rechte an Musik. Wir dürfen die Einreichung intern prüfen, technisch aufbereiten und dir Änderungen vorschlagen. Mit deiner Freigabe erlaubst du CineGenius, die bestätigte Fassung einschließlich Vorschaubildern unter deinem öffentlichen Profilnamen im Dienst zu zeigen. Eine Veröffentlichung setzt zusätzlich die Freigabe durch die Redaktion voraus. Du kannst deinen Beitrag unter „Meine Beiträge“ zurückziehen. Bereits von Dritten angefertigte Kopien können wir nicht zurückholen. Veröffentliche daher nur Auszüge, die öffentlich sein dürfen. Angaben zur Finanzierung stammen vom jeweiligen Team. Vereinbarungen, Zahlungen und Kampagnen erfolgen außerhalb von CineGenius zu den dortigen Bedingungen.",
     "spotlightPrivacy": "Für deine Einreichung, die redaktionelle Prüfung und die von dir beauftragte Veröffentlichung verarbeiten wir Kontozuordnung, Profilnamen, Texte, Medien, Links, Rückfragen und Bearbeitungsstand (Art. 6 Abs. 1 Buchst. b DSGVO). Vor der Freigabe sehen nur du und berechtigte Redaktionsmitglieder die Einreichung. Ein veröffentlichter Beitrag kann weltweit abgerufen, geteilt und über Suchmaschinen gefunden werden. Du kannst ihn zurückziehen. Der Beitrag und Freigabevermerke bleiben dann im internen Archiv, hochgeladene Dateien können auch nach einem Abbruch privat gespeichert bleiben. Für Löschanfragen nutze die unten genannten Kontaktwege. Die Merkliste speichert nur auf deinen Wunsch Beitragskennungen in diesem Browser, getrennt nach Konto oder Gast, bis du sie entfernst oder die Browserdaten löschst. Beim Start eines Vimeo-Videos oder beim Öffnen einer externen Kampagne oder eines PayPal-Links erhält der jeweilige Anbieter unter anderem deine IP-Adresse."
   },
+  "SetupSuggestions": {
+    "location": "Visa filmteam vad som gör din inspelningsplats speciell.",
+    "studio": "Presentera din studio med bilder och information om utrustningen.",
+    "locations": "Hitta inspelningsplatser för ditt nästa projekt.",
+    "marketplace": "Vad vill du hyra ut eller sälja?",
+    "equipmentAction": "Annonsera på marknadsplatsen",
+    "spotlight": "Presentera dig själv och ditt arbete för filmbranschen.",
+    "script": "Dela ditt manus och hitta personer som vill göra film av det tillsammans med dig.",
+    "services": "Visa filmteam vilka tjänster du erbjuder.",
+    "offerService": "Erbjud en tjänst",
+    "fundus": "Lägg till dina saker och välj vilka du vill visa.",
+    "catalog": "Lägg till företagets artiklar en i taget eller importera en CSV-fil.",
+    "project": "Presentera ditt projekt och alla som medverkar.",
+    "postJob": "Vem söker du till din nästa produktion?",
+    "jobs": "Se lediga jobb inom ditt område.",
+    "animals": "Visa vad ditt djur kan med bilder och en kort beskrivning.",
+    "school": "Presentera din skola och era kurser.",
+    "news": "Skicka nyheter från filmbranschen till redaktionen."
+  },
   "SetupOffers": {
     "accountReady": "Ditt leverantörskonto är färdigt.",
     "nextStep": "Ditt erbjudande har sparats separat. Kontrollera nu dess status och välj nästa steg.",

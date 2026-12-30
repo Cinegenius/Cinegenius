@@ -87,7 +87,11 @@ export default function DashboardClient({ accountId, company, permissionRole, co
   const searchParams = useSearchParams();
   const { userId } = useAuth();
   const { leave } = useFormNavigation();
-  const [tab, setActiveTab] = useState<Tab>(() => searchParams.get("tab") === "website" && (permissionRole === "owner" || permissionRole === "admin") ? "website" : searchParams.get("tab") === "catalog" ? "catalog" : searchParams.get("tab") === "team" ? "team" : "overview");
+  const [tab, setActiveTab] = useState<Tab>(() => {
+    const requested = searchParams.get("tab");
+    if (requested === "website" && (permissionRole === "owner" || permissionRole === "admin")) return "website";
+    return requested === "catalog" || requested === "team" || requested === "services" ? requested : "overview";
+  });
   const isOwner = permissionRole === "owner";
   const canManageTeam = permissionRole === "owner" || permissionRole === "admin";
   const setTab = (next: Tab) => { leave(() => setActiveTab(next)); };
@@ -179,7 +183,7 @@ export default function DashboardClient({ accountId, company, permissionRole, co
           {tab === "catalog" && <CompanyCatalogManager companyId={company.id} slug={company.slug} canEdit={canEditCompany}
             showMapInvite={!readLocationSettings(company.location_settings).primary.mapVisible} />}
           {tab === "overview"  && <OverviewTab company={company} setTab={setTab} canDelete={isOwner} canEdit={canEditCompany} />}
-          {tab === "services"  && <ServicesTab key={`${userId}:${company.id}`} companyId={company.id} canEdit={canEditCompany} />}
+          {tab === "services" && userId && userId === accountId && <ServicesTab key={`${userId}:${company.id}`} companyId={company.id} canEdit={canEditCompany} />}
           {tab === "team"      && <TeamTab companyId={company.id} permissionRole={permissionRole} canManageTeam={canManageTeam} />}
         </div>
       </div>
