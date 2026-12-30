@@ -1,3 +1,11 @@
+## Passende nächste Schritte und Videovorschauen in Profilen · 30. Dezember 2026 · Website veröffentlicht
+
+Nach der Profileinrichtung erscheinen bis zu zwei freiwillige Vorschläge passend zu Ziel, Hauptberuf oder Firmenbereich. Studios können eine Location anbieten, Autorinnen und Autoren ihr Drehbuch in Spotlight vorstellen, Kamera und Licht direkt zum passenden Marktplatzbereich wechseln. Animationsfirmen erreichen die Dienstleistungen einschließlich CSV-Import. Vorhandene Entwürfe und Freigaben bleiben erhalten.
+
+Firmen-, Crew- und Talentprofile zeigen für öffentliche YouTube- und Vimeo-Videos das verfügbare Vorschaubild. Erst ein Klick lädt den externen Player. Fehlt ein Bild, bleibt der Titel bedienbar. Der Datenschutzhinweis wurde ergänzt. Die native Ansicht blieb unverändert.
+
+Webstand `fa65a374` über `dpl_3p433kUw54MrzvtWk393kGfgJqnf` auf beiden .co-Adressen bestätigt. 607 Fachtests, 22 Designprüfungen, 24 Sprachkataloge, beide vollständigen Bauten und 36 öffentliche Prüfungen bestanden. Chrome und WebKit bei 320, 390 und 1.440 Pixeln geprüft. Die YouTube-Wiedergabe lief in Chrome. Vimeo lieferte vier Vorschauen, schränkte die Wiedergabe für den Prüfserver aber ein. Profilanlage mit Testdaten, keine native Veröffentlichung oder physische Geräteprüfung. [Prüfbericht und Übergabe](test-reports/profile-completion-and-video-2026-12-30.md)
+
 ## Automatischer Abgleich extern gelöschter Konten · 30. Dezember 2026 · Website veröffentlicht
 
 Wurde die Anmeldung vor der Übernahme der bestätigten Kontaktadresse entfernt, prüft der Dienst die signierte Löschmeldung für genau diese Kontokennung und fragt den Anmeldedienst nochmals nach derselben Kennung. Nur eine eindeutige Bestätigung, dass das Konto fehlt, erlaubt zusammen mit den bisherigen Bestands-, Datei-, Team- und Zugriffsprüfungen den automatischen Abschluss der aktiven Löschung. Bei fehlender Adresse bleibt das Versanddatum leer. Die Adminansicht zeigt in allen 24 Sprachen, dass keine E-Mail-Bestätigung möglich ist. Neuanmeldungen mit eigener Kennung und unabhängige Newsletter-Daten bleiben unberührt.
