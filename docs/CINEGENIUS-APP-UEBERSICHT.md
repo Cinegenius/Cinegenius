@@ -1,3 +1,9 @@
+## Drehorte nach Motiv sortiert · 30. Dezember 2026 · Website veröffentlicht
+
+Die mobile Webübersicht zeigt Sport & Freizeit nach Gastronomie. Die Anzeige und ihre Filter verwenden die öffentliche Kategorie aus `app/locations/page.tsx`. Die Zuordnung und Reihenfolge stehen in `lib/location-directory-sections.ts`. Geprüft im Browser bei 320 und 390 Pixeln, einschließlich „Alle ansehen“ und Rückweg bei 390 Pixeln. Die gespeicherten Inserate blieben unverändert. Keine native Veröffentlichung oder physische Geräteprüfung.
+
+Webstand `669d3ea2` über `dpl_uPEey5KviyR5Vfw1tLMcffstH8Vk` auf beiden .co-Adressen bestätigt. Prüfbeleg unter `/srv/cinegenius/handoffs/20261230-locations-sort/live/receipt.safe.json`.
+
 ## Kamera zuerst, Kostüm an zweiter Stelle im Marktplatz · 30. Dezember 2026 · Website veröffentlicht
 
 Die Webübersicht zeigt Kamera vor Kostüm. Requisite, Licht, Fahrzeuge und Ton folgen wie bisher. Die Reihenfolge betrifft die Vorschauzeilen in `lib/marketplaceCategories.ts`. Die Standortsortierung und das Datenformat sind unverändert. Bei 320 und 390 Pixeln im Browser geprüft. Keine native Veröffentlichung oder Prüfung auf physischen Geräten.
