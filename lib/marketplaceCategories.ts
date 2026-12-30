@@ -901,7 +901,7 @@ export function marketplaceSearchCategories(query:string,t?:(key:string)=>string
 
 // Only the overview rows use this order. Keep the catalogue order for all remaining departments.
 export const MARKETPLACE_SECTION_ORDER = [...new Set([
-  "kostuem", "kamera", "requisiten", "licht", "fahrzeuge", "ton",
+  "kamera", "kostuem", "requisiten", "licht", "fahrzeuge", "ton",
   "maske", "dienstleistungen", "grip", "stunts", "catering",
   ...DEPARTMENTS.map(row => row.id), "__other",
 ])];
