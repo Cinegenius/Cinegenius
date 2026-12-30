@@ -1,8 +1,8 @@
-## Feste Reihenfolge im Marktplatz · 30. Dezember 2026 · Website veröffentlicht
+## Kamera zuerst, Kostüm an zweiter Stelle im Marktplatz · 30. Dezember 2026 · Website veröffentlicht
 
-Die Webübersicht beginnt bei belegten Kategorien mit Kostüm, Kamera, Requisite, Licht, Fahrzeugen und Ton. Die gemeinsame Reihenfolge in `lib/marketplaceCategories.ts` gilt für die Vorschauzeilen. Das Datenformat und die Standortsortierung bleiben erhalten. Die Webansicht wurde auch bei 320 und 390 Pixeln im Browser geprüft. Keine neue native Version oder Prüfung auf physischen Geräten.
+Die Webübersicht zeigt Kamera vor Kostüm. Requisite, Licht, Fahrzeuge und Ton folgen wie bisher. Die Reihenfolge betrifft die Vorschauzeilen in `lib/marketplaceCategories.ts`. Die Standortsortierung und das Datenformat sind unverändert. Bei 320 und 390 Pixeln im Browser geprüft. Keine native Veröffentlichung oder Prüfung auf physischen Geräten.
 
-Webstand `ea1645a6` über `dpl_9A6RrSVom9shz9ucsQC82o2S4zPM` auf beiden .co-Adressen bestätigt. Prüfbeleg unter `/srv/cinegenius/handoffs/20261230-marktplatz-order/receipt.safe.json`.
+Der Webstand `7528a922` über `dpl_AmMahnAaYB2TGpR4LCsFAW659Saz` ist auf beiden .co-Adressen bestätigt. Er tauscht die ersten beiden Plätze des zuvor veröffentlichten Stands `ea1645a6`. Prüfbeleg unter `/srv/cinegenius/handoffs/20261230-marktplatz-camera-first/receipt.safe.json`.
 
 ## Passende nächste Schritte und Videovorschauen in Profilen · 30. Dezember 2026 · Website veröffentlicht
 
