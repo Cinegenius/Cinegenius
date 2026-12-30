@@ -1,3 +1,13 @@
+## Kompakte Adminübersicht und direkte Navigation · 30. Dezember 2026 · Website veröffentlicht
+
+Die [Adminübersicht](/admin) zeigt 19 Prüfbereiche mit ihren Fallzahlen in kompakten Listen. Auch leere Bereiche sind direkt erreichbar. Offene Fälle fallen durch ihre grüne Zahl auf. Profile, Konten, Firmen und Support stehen oben. Kennzahlen und neueste Inserate bleiben sichtbar. Die linke Navigation zeigt die Ziele unter festen Überschriften, einschließlich der [Jobvorschläge](/admin/job-proposals).
+
+Auf dem Smartphone und auf schmaleren Tablets folgt das Menü direkt unter den Prüfbereichen. „Menü durchsuchen“ springt ins Eingabefeld, ohne den Browserverlauf zu verlängern. Auf mobilen Unterseiten bleibt ein gemeinsamer Menüschalter. Die Berechtigungen und die Bestätigungsschritte für Freigaben und Löschungen bleiben erhalten.
+
+Webstand `d43e3991` über `dpl_HeAXCPEWkB6f8FK6esW7wEjTHcCT` auf beiden .co-Adressen bestätigt. 143 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und beide Website-Bauten bestanden. 198 lokale Browserprüfungen mit Testdaten, 150 weitere Layoutprüfungen mit den gebauten Stilen und je vier Touch-Abläufe in Chromium und WebKit mit Wechsel ins Querformat und zurück. Alle 31 Menüziele für globale Admins und alle 19 Prüfbereiche erreichbar. 16 öffentliche Zugriffsprüfungen und vier Gastabläufe mit Anmelderückweg bestanden. Ein direkter Vergleich der geschützten Ansicht anhand lokaler Skriptnamen war nicht möglich. Die geänderten Quelldateien und die öffentlich ausgelieferten Stilregeln wurden separat geprüft.
+
+Zwei statische Fehler und zwölf Warnungen bereits auf dem Ausgangsstand. Beim lokalen Bau fehlten die Datenzugänge für Startseitenempfehlungen und die Projektübersicht. Beide Seiten waren nach Veröffentlichung auf beiden Adressen erreichbar. Keine angemeldete Liveentscheidung, keine Prüfung auf physischen Geräten und keine native Veröffentlichung. Prüfbeleg unter `/srv/cinegenius/handoffs/20261230-admin-direct/receipt.safe.json`.
+
 ## Spotlight · Interviewfragen nach Beitragsart · 30. Dezember 2026 · Website veröffentlicht
 
 Beim [Einreichen eines Beitrags](/spotlight/einreichen) bietet „Im Gespräch“ je vier eigene Fragen zu Porträt, Firma, Filmidee, Drehbuch, Projekt, Finanzierung, Film, Blick hinter die Kulissen und Technik & Werkzeuge an. Kombinierte Beiträge zeigen die Fragen getrennt nach Thema. Die Frage nach konkreter Unterstützung erscheint einmal. Unter „Sonstiges“ stehen die bisherigen allgemeinen Fragen.
