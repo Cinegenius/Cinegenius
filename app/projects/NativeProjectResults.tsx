@@ -61,6 +61,11 @@ export default function NativeProjectResults({ projects, view, suspendMedia = fa
             {project.director && <span className={styles.director}><span className={styles.label}>{t("colDirector")}: </span>{project.director}</span>}
             {project.crew_count > 0 && <span className={styles.credits} title={t("creditsCountHint")}>{(project.series_years ? `${t("colCrew")}: ${project.crew_count}` : t("creditCount", { count: project.crew_count }))}</span>}
             </div>
+            {project.poster_url && !suspendMedia && project.image_credit?.trim() && (
+              <p data-project-image-credit dir="auto" className="min-w-0 text-xs leading-4 text-text-muted [overflow-wrap:anywhere]">
+                {project.image_credit}
+              </p>
+            )}
           </div>
         </Link>
       </li>;

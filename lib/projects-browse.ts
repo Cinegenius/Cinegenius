@@ -24,6 +24,7 @@ export type BrowseProject = {
   type: string | null;
   director: string | null;
   poster_url: string | null;
+  image_credit?: string | null;
   crew_count: number;
   updated_at: string | null;
   created_at: string | null;

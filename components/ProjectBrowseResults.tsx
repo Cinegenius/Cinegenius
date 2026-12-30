@@ -40,6 +40,11 @@ export default function ProjectBrowseResults({ projects, view }: {
     <ul className="browse-directory__items" role="list">
       {projects.map(project => {
         const poster = posterSource(project.poster_url);
+        const imageCredit = poster && project.image_credit?.trim() ? (
+          <p data-project-image-credit dir="auto" className="mt-1 min-w-0 text-xs leading-4 text-text-muted [overflow-wrap:anywhere]">
+            {project.image_credit}
+          </p>
+        ) : null;
         const seriesEntries = project.series_entries && project.series_entries.length > 1 ? sortSeriesEntries(project.series_entries) : [];
         const rowContent = <>
           <span className="browse-directory__year"><span className="sr-only">{t("colYear")}: </span>{project.series_years || project.year || "—"}</span>
@@ -57,8 +62,10 @@ export default function ProjectBrowseResults({ projects, view }: {
                 {project.type && <span>{projectTypeLabel(project.type, ui)}</span>}
                 {seriesEntries.length > 1 && <span>{seriesText("heading")}</span>}
               </p>
+              {view === "list" && imageCredit}
             </div>
           </div>
+          {view === "grid" && imageCredit}
           <span className="browse-directory__type"><span className="sr-only">{t("colType")}: </span>{project.type ? projectTypeLabel(project.type, ui) : "—"}</span>
           <div className="browse-directory__details">
             <span className={`browse-directory__director ${project.director ? "" : "browse-directory__director--empty"}`}>

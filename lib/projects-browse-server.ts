@@ -34,7 +34,8 @@ export async function getBrowseProjects(): Promise<BrowseProject[]> {
       const details = projectRecordWithDetails(raw);
       const country = details.country;
       projects.push({ phase: readProjectPhase(details.status), place_country_code: countryCode(typeof country === "string" ? country : ""), id: project.id, title: project.title, year: project.year, type: project.type,
-        director: project.director, poster_url: project.poster_url, created_at: project.created_at,
+        director: project.director, poster_url: project.poster_url,
+        image_credit: project.poster_url ? project.image_credit : null, created_at: project.created_at,
         updated_at: project.updated_at, crew_count: 0, series_parent_id: project.series_parent_id, season_number: project.season_number, episode_number: project.episode_number, episode_title: project.episode_title, alt_title: details.alt_title });
     }
     if (!data || data.length < pageSize) break;

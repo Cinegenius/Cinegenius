@@ -75,7 +75,8 @@ export async function readProjectPage(input: ProjectPageQuery, scope: string, tr
       seen.add(row.id);
       // Summary only: no episode/credit arrays hidden within each of the 24 rows.
       const { matched_years, ...summary } = p;
-      return { ...summary, poster_url: publicProjectMedia(row.media).poster_url, ...(matched_years?.length ? { matched_years: [Math.min(...matched_years), Math.max(...matched_years)] } : {}), crew_count: row.crew_count };
+      const media = publicProjectMedia(row.media);
+      return { ...summary, poster_url: media.poster_url, image_credit: media.poster_url ? media.image_credit : null, ...(matched_years?.length ? { matched_years: [Math.min(...matched_years), Math.max(...matched_years)] } : {}), crew_count: row.crew_count };
     });
     return { revision: data.revision, query, queryKey: key, items, total: groups.length,
       facets: { phases: selected.phases, countries: selected.countries, types: selected.types, years: selected.years, directors: selected.directors,
