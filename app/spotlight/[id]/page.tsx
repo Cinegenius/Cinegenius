@@ -3,7 +3,7 @@ import ArticleTabs,{type ArticleSection} from "@/components/focus/ArticleTabs";
 import ProfileCardPhoto from "@/components/ProfileCardPhoto";
 import {focusPortrait} from "@/lib/focus-portrait-server";
 import {StoryFacts} from "@/components/focus/StoryDetails";
-import {focusByline,focusKinds,focusNeeds,FOCUS_QUESTIONS} from "@/lib/focus";
+import {focusByline,focusKinds,focusNeeds,focusQuestions} from "@/lib/focus";
 import {StoryLinks} from "@/components/focus/StoryLinks";
 import {cache} from "react";
 import {notFound} from "next/navigation";
@@ -57,7 +57,7 @@ export default async function SpotlightArticle({params}:Props) {
   const kinds=focusKinds(item);
   const needs=focusNeeds(item);
   const support=item.answers?.support?.trim();
-  const questions=FOCUS_QUESTIONS.filter(key=>key!=="support" && item.answers?.[key]?.trim());
+  const questions=focusQuestions(kinds).filter(key=>key!=="support" && item.answers?.[key]?.trim());
   const videoFirst=!!(item.videoFirst && (clip || vimeo));
   const editorial=item.editorial;
   const hasPortrait=kinds.includes("self");

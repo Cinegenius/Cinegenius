@@ -43,8 +43,28 @@ export type FocusCommand = {
   scheduledAt?: string; highlight?: boolean;
 };
 
-export const FOCUS_QUESTIONS = ["origin","craft","scene","challenge","team","next","collaboration","support"] as const;
-export type FocusQuestion = typeof FOCUS_QUESTIONS[number];
+// Question IDs are persisted with the answers. Never repurpose one when the
+// author changes topics or a reader switches languages.
+export const FOCUS_GENERAL_QUESTIONS = ["origin","craft","scene","challenge","team","next","collaboration","support"] as const;
+export const FOCUS_KIND_QUESTIONS = {
+  self: ["selfStart","selfMoment","selfStyle","selfWish"],
+  company: ["companySpecialty","companyTeam","companyExample","companyProcess"],
+  idea: ["ideaSpark","ideaWorld","ideaQuestion","ideaTry"],
+  script: ["scriptConflict","scriptScene","scriptVoice","scriptDraft"],
+  project: ["projectStage","projectTeam","projectShoot","projectNext"],
+  funding: ["fundingUse","fundingSecured","fundingStep","fundingPartners"],
+  film: ["filmScene","filmCut","filmAudience","filmWatch"],
+  set: ["setTask","setTrick","setSurprise","setHidden"],
+  equipment: ["equipmentTask","equipmentSetup","equipmentPractice","equipmentLimits"],
+  other: [],
+} as const satisfies Record<FocusKind,readonly string[]>;
+export type FocusQuestion = typeof FOCUS_GENERAL_QUESTIONS[number] | typeof FOCUS_KIND_QUESTIONS[FocusKind][number];
+
+// General answers also exist on older submissions of every kind. Keep them
+// readable alongside the questions from the currently selected topics.
+export function focusQuestions(kinds: readonly FocusKind[]): FocusQuestion[] {
+  return [...kinds.flatMap<FocusQuestion>(kind=>FOCUS_KIND_QUESTIONS[kind]),...FOCUS_GENERAL_QUESTIONS];
+}
 export type FocusFact = {
   type: "award" | "agency" | "screening";
   name: string; detail?: string; date?: string; time?: string; url?: string;

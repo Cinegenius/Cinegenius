@@ -7,7 +7,7 @@ import { Check, Plus, X } from "lucide-react";
 import { ALL_ROLES, ROLE_BY_ID } from "@/lib/filmRoles";
 import { taxonomyLabel } from "@/lib/departments";
 import {
-  FOCUS_KINDS, FOCUS_PAY, FOCUS_QUESTIONS, focusHasProject, focusPrimary,
+  FOCUS_KINDS, FOCUS_PAY, FOCUS_GENERAL_QUESTIONS, FOCUS_KIND_QUESTIONS, focusHasProject, focusPrimary, focusQuestions,
   type FocusKind, type FocusQuestion,
 } from "@/lib/focus";
 import type { Proposal } from "./DeskFields";
@@ -46,7 +46,8 @@ export function restoreStory(row:Proposal) {
   const kinds=[...new Set(row.kinds.filter(kind=>FOCUS_KINDS.includes(kind)))];
   if(!kinds.length) kinds.push(...FOCUS_KINDS.filter(kind=>kind===row.kind));
   const answers:Answers={};
-  for(const id of FOCUS_QUESTIONS) {
+  // Keep inactive topics in this private snapshot so reselecting one restores the work.
+  for(const id of focusQuestions(FOCUS_KINDS)) {
     const text=row.answers[id];
     if(typeof text==="string") answers[id]=text.slice(0,700);
   }
@@ -76,20 +77,30 @@ export function EditKinds({row,change}:Props) {
 }
 
 export function Interview({row,change}:Props) {
-  const story=useTranslations("FocusStory"), optional=useTranslations("OptionalMedia");
+  const story=useTranslations("FocusStory"), optional=useTranslations("OptionalMedia"), focus=useTranslations("Focus");
+  const general=FOCUS_GENERAL_QUESTIONS.filter(id=>
+    id==="support" || row.kinds.includes("other") || row.answers[id]!==undefined);
+  function prompt(id:FocusQuestion) {
+    const question=story("question."+id);
+    const value=row.answers[id]??"";
+    return <details key={id}>
+      <summary>{question} {value.trim() && <Check size={16} aria-hidden/>}</summary>
+      <textarea name={"answer-"+id} aria-label={question} dir="auto" rows={3} maxLength={700} value={value}
+        onChange={event=>change({answers:{...row.answers,[id]:event.target.value}})}/>
+      <small dir="ltr">{value.length} / 700</small>
+    </details>;
+  }
   return <fieldset className={s.interview}>
     <legend>{story("questions")} <small>· {optional("optional")}</small></legend>
     <p className={s.note}>{story("hint")}</p>
-    <div>{FOCUS_QUESTIONS.map(id=>{
-      const question=story("question."+id);
-      const value=row.answers[id]??"";
-      return <details key={id}>
-        <summary>{question} {value.trim() && <Check size={16} aria-hidden/>}</summary>
-        <textarea name={"answer-"+id} aria-label={question} rows={3} maxLength={700} value={value}
-          onChange={event=>change({answers:{...row.answers,[id]:event.target.value}})}/>
-        <small dir="ltr">{value.length} / 700</small>
-      </details>;
-    })}</div>
+    {row.kinds.map(kind=>kind!=="other" && <div key={kind} role="group" aria-label={focus("kind."+kind)}>
+      <strong>{focus("kind."+kind)}</strong>
+      {FOCUS_KIND_QUESTIONS[kind].map(prompt)}
+    </div>)}
+    <div>
+      <strong>{general.length===1 ? focus("wanted") : focus("kind.other")}</strong>
+      {general.map(prompt)}
+    </div>
   </fieldset>;
 }
 

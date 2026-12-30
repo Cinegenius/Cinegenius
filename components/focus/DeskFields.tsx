@@ -13,7 +13,7 @@ import FocusMedia from "./FocusMedia";
 import ListingCard from "./ListingCard";
 import {focusCard} from "@/lib/focus-browse";
 import {
-  FOCUS_PHASES, FOCUS_QUESTIONS, focusByline, focusHasProject, focusKinds, focusNeeds,
+  FOCUS_PHASES, focusByline, focusHasProject, focusKinds, focusNeeds, focusQuestions,
   type FocusContent, type FocusFact, type FocusSources, type FocusScreenplayAudience,
 } from "@/lib/focus";
 import { focusCalendarDate, parseFocusFacts } from "@/lib/focus-facts";
@@ -100,7 +100,7 @@ export function toContent(row: Proposal): FocusContent {
   if (row.kinds.length>1) values.kinds=row.kinds;
   if (row.facts.length) values.facts=parseFocusFacts(row.facts)??row.facts;
   if (isProject && row.need && row.extraNeeds.length) values.needs=draftRoles(row);
-  const answers=FOCUS_QUESTIONS.flatMap(id=>{
+  const answers=focusQuestions(row.kinds).flatMap(id=>{
     const answer=row.answers[id]?.trim();
     return answer ? [[id,answer]] : [];
   });
@@ -323,7 +323,7 @@ export function Story({content:c, author, full=false}: {content:Partial<FocusCon
   const cover=c.image || c.photos?.[0];
   const fundingText=kinds.includes("funding") && c.sections?.funding?.trim();
   const byline=[focusByline(c.title,author,locale),c.phase && focus("phase."+c.phase)].filter(Boolean).join(" · ");
-  const questions=FOCUS_QUESTIONS.filter(id=>c.answers?.[id]?.trim());
+  const questions=focusQuestions(kinds).filter(id=>c.answers?.[id]?.trim());
   const items = full && detailList([
     [ui("Organizations.city"), [c.city,c.country].filter(Boolean).join(", ")],
     [ui("ManagedServices.language"), c.language], [ui("profile.labelGenre"), c.genre],

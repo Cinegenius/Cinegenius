@@ -1,13 +1,16 @@
 // Public reading copies. Names and film credits stay in their original language.
 import type {AppLocale} from "../i18n/locales";
-import type {FocusQuestion} from "../focus";
+import type {FOCUS_GENERAL_QUESTIONS} from "../focus";
+
+// This published interview predates topic-specific prompts.
+type InterviewKey = typeof FOCUS_GENERAL_QUESTIONS[number];
 
 type Copy = {
   intro: string;
   body: string;
   expertise: string;
   availableFor: string;
-  answers: Record<Exclude<FocusQuestion,"team">,string> & {team: [string,string,string]};
+  answers: Record<Exclude<InterviewKey,"team">,string> & {team: [string,string,string]};
 };
 
 const versions = {

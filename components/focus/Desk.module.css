@@ -220,6 +220,8 @@
 .desk .interview,.desk .crewNeeds {padding:0;border:0;margin:0 0 18px;min-width:0}
 .desk .interview legend,.desk .crewNeeds legend {width:100%;padding:0 0 7px;font-size:15px;font-weight:650}
 .desk .interview small {color:var(--soft);font-size:13px;font-weight:400}
+.desk .interview>div>strong {grid-column:1/-1;color:var(--lime);font-size:14px;padding-block:4px 7px}
+.desk .interview summary {overflow-wrap:anywhere}
 .desk .interview details {border-top:1px solid var(--line);min-width:0}
 .desk .interview details[open] {grid-column:1/-1;padding-bottom:8px}
 .desk .interview summary svg {display:inline-block;color:var(--lime);vertical-align:middle}

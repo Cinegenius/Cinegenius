@@ -1,7 +1,7 @@
 import { parseFocusFacts, focusCalendarDate } from "./focus-facts";
 import { parseFocusReferences, focusContentFits } from "./focus-references";
 import {
-  FOCUS_SCREENPLAY_AUDIENCES, FOCUS_KINDS, FOCUS_PAY, FOCUS_PHASES, FOCUS_STATUSES, FOCUS_QUESTIONS, focusPrimary, focusHasProject,
+  FOCUS_SCREENPLAY_AUDIENCES, FOCUS_KINDS, FOCUS_PAY, FOCUS_PHASES, FOCUS_STATUSES, focusQuestions, focusPrimary, focusHasProject,
   type FocusCommand, type FocusContent, type FocusPublic,
 } from "./focus";
 import { parseFocusUpload } from "./focus-media";
@@ -83,9 +83,10 @@ export function parseFocusContent(input: unknown): FocusContent | null {
   }
   if (input.answers!==undefined) {
     if (!object(input.answers)) return null;
+    const questions=focusQuestions(kinds);
     const answers: NonNullable<FocusContent["answers"]>={};
     for (const [key,answer] of Object.entries(input.answers)) {
-      if (!member(key,FOCUS_QUESTIONS)) return null;
+      if (!member(key,questions)) return null;
       const value=text(answer,700);
       if (value===null) return null;
       if (value) answers[key]=value;
