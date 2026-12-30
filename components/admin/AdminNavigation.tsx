@@ -70,7 +70,7 @@ export function AdminNavigation({ items, links, activeTab, onSelect, activeHref,
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.nativeEvent.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    if (event.key === 'Escape' && (search || mobile)) {
+    if (event.key === 'Escape' && (search || details.current)) {
       event.preventDefault();
       if (search) clear();
       else close();
@@ -95,11 +95,11 @@ export function AdminNavigation({ items, links, activeTab, onSelect, activeHref,
       'data-admin-nav-target': item.id,
       'data-admin-nav-queue': item.queue,
       'aria-current': selected ? 'page' as const : undefined,
-      className: `flex min-h-11 w-full min-w-0 items-center gap-2 rounded-lg px-3 py-2.5 text-start text-sm ${Icon ? 'font-medium' : ''} ${selected ? 'bg-gold/10 text-gold' : 'text-text-secondary hover:bg-bg-elevated hover:text-text-primary'}`,
+      className: `flex min-h-11 w-full min-w-0 items-center scroll-my-20 gap-2 rounded-md px-2 py-1 text-start text-sm leading-snug ${Icon ? 'font-medium' : ''} ${selected ? 'bg-gold/10 text-gold' : 'text-text-secondary hover:bg-bg-elevated hover:text-text-primary'}`,
     };
     const contents = <>
       {Icon && <Icon size={16} className="shrink-0" aria-hidden />}
-      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{item.label}</span>
+      <span className="min-w-0 flex-1 hyphens-auto [overflow-wrap:anywhere]">{item.label}</span>
       {!!item.badge && <span aria-label={item.badgeLabel} className="min-w-5 shrink-0 rounded-full bg-gold px-1.5 py-0.5 text-center text-[10px] font-bold text-bg-primary">{item.badge}</span>}
       {item.errorLabel && <CircleAlert size={15} className="shrink-0" aria-label={item.errorLabel} />}
     </>;
@@ -108,8 +108,8 @@ export function AdminNavigation({ items, links, activeTab, onSelect, activeHref,
       : <button key={item.id} {...attrs} type="button" onClick={() => { onSelect(item.id); close(); }}>{contents}</button>;
   }
 
-  const content = <nav aria-label={t('AdminClarity.navigation')} className="min-w-0 space-y-2 p-3" onKeyDown={onKeyDown}>
-    <div className="relative flex min-w-0 items-center">
+  const content = <nav aria-label={t('AdminClarity.navigation')} className={mobile ? 'min-w-0' : 'min-w-0 px-2'} onKeyDown={onKeyDown}>
+    <div className={`flex min-w-0 items-center ${mobile ? 'relative pb-2' : 'sticky top-0 z-10 bg-bg-secondary py-2'}`}>
       <Search size={15} aria-hidden className="pointer-events-none absolute start-3 text-text-muted" />
       <input ref={input} data-admin-nav-search data-no-draft type="search" maxLength={100}
         aria-label={t('AdminWorkspace.search')} placeholder={t('AdminWorkspace.search')} value={search}
@@ -118,31 +118,23 @@ export function AdminNavigation({ items, links, activeTab, onSelect, activeHref,
       {search && <button type="button" aria-label={t('search.clearSearch')} className="absolute end-0 flex min-h-11 min-w-11 items-center justify-center text-text-secondary hover:text-gold" onClick={clear}><X size={16} aria-hidden /></button>}
     </div>
     {!groups.length && <p role="status" className="px-2 py-3 text-sm text-text-secondary [overflow-wrap:anywhere]">{t('AdminWorkspace.noResults')}</p>}
-    {groups.map(group => {
-      const body = <div className="space-y-1">
-        {group.entries.some(item => item.queue) && <p className="px-3 pt-1 text-xs font-medium text-gold [overflow-wrap:anywhere]">{t('AdminWorkspace.queueTitle')}</p>}
-        {group.entries.map(entry)}
-      </div>;
-      if (filtering || group.id === 'start') return <section key={group.id} aria-label={group.label}>
-        {filtering && group.id !== 'start' && <h2 className="px-3 pt-2 text-xs font-semibold text-text-muted [overflow-wrap:anywhere]">{group.label}</h2>}
-        {body}
-      </section>;
-      const active = group.entries.some(item => item.id === selectedId);
-      const initialOpen = active || group.id === 'review' && (!activeTab || activeTab === 'overview') && !activeHref;
-      return <details key={`${group.id}:${activeTab}:${activeHref ?? ''}`} data-admin-nav-group={group.id} open={initialOpen} className="group/admin-section rounded-xl border border-border/60 bg-bg-primary/30">
-        <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-3 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden ${active ? 'text-gold' : 'text-text-secondary'}`}>
-          <span className="min-w-0 [overflow-wrap:anywhere]">{group.label}</span><ChevronDown size={16} aria-hidden="true" className="shrink-0 transition-transform group-open/admin-section:rotate-180"/>
-        </summary>
-        <div className="px-1 pb-2">{body}</div>
-      </details>;
-    })}
+    <div className={mobile ? 'grid items-start gap-x-4 sm:grid-cols-2 md:grid-cols-3' : ''}>
+      {groups.map(group => <section key={group.id} data-admin-nav-group={group.id} aria-label={group.label}
+        className={group.id === 'start' ? 'min-w-0 sm:col-span-full' : 'mt-1 min-w-0 border-t border-border pt-2'}>
+        {group.id !== 'start' && <h2 className="px-2 pb-1 text-xs font-semibold text-gold [overflow-wrap:anywhere]">{group.label}</h2>}
+        <div className={mobile ? 'grid min-[380px]:grid-cols-2 sm:grid-cols-1 max-sm:[&>*]:px-1 max-sm:[&>*]:text-[13px]' : ''}>
+          {group.entries.map(entry)}
+        </div>
+      </section>)}
+    </div>
   </nav>;
   if (!mobile) return <div data-admin-nav-scroll className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">{content}</div>;
+  if (activeTab === 'overview') return <div id="admin-menu" className="min-w-0 scroll-mt-20 lg:hidden">{content}</div>;
   return <details ref={details} onToggle={event => { if (!event.currentTarget.open) setSearch(''); }} className="min-w-0 border-b border-border bg-bg-primary lg:hidden">
     <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm text-text-secondary [&::-webkit-details-marker]:hidden">
       <span className="min-w-0 [overflow-wrap:anywhere]">{t('nav.adminArea')}{activeLabel && <> · {activeLabel}</>}</span>
       <ChevronDown size={16} aria-hidden="true" className="shrink-0" />
     </summary>
-    {content}
+    <div className="px-3 pb-3">{content}</div>
   </details>;
 }

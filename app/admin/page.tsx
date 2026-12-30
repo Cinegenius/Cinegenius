@@ -28,7 +28,7 @@ import {
   ChevronRight, CircleAlert, Eye,
   Search, Users, X,
 } from "lucide-react";
-import type { AdminNavItem } from "@/components/admin/AdminNavigation";
+import { AdminNavigation, type AdminNavItem } from "@/components/admin/AdminNavigation";
 import AdminFrame from "@/components/admin/AdminFrame";
 import {getLocalizedNavItems,getAdminNavLinks,type TabId} from "@/components/admin/admin-navigation-model";
 import { SupportMessageAction } from "@/components/admin/SupportMessageAction";
@@ -251,7 +251,10 @@ function AdminContent() {
     return () => window.removeEventListener("popstate", restoreSupportLink);
   }, [setActiveTab]);
   const selectAdminTab = (id: TabId) => leaveAdminTab(() => {
-    if (id === activeTab && !queue) return;
+    if (id === activeTab && !queue) {
+      if (id === "overview") window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const url = new URL(window.location.href);
     url.searchParams.set("tab", id);
     url.searchParams.delete("queue");
@@ -676,14 +679,12 @@ function AdminContent() {
         <div className="min-w-0 space-y-5 p-4 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:p-6 sm:pb-28 lg:pb-6">
           {actionMessage && <div role={actionMessage.error ? "alert" : "status"} className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${actionMessage.error ? "border-gold/30 bg-gold/10 text-gold" : "border-success/30 bg-success/10 text-success"}`}><span className="min-w-0 break-words [overflow-wrap:anywhere]">{actionMessage.text}</span><button className="flex min-h-11 min-w-11 shrink-0 items-center justify-center" aria-label={uiText("Ui.text_91b884fe922674")} onClick={() => setActionMessage(null)}><X size={15} /></button></div>}
 
-          {activeTab === "overview" && <div className="space-y-5">
+          {activeTab === "overview" && <div className="space-y-4">
             {overviewError && <ErrorBox text={overviewError} onRetry={() => setRefreshKey((key) => key + 1)} />}
-            <AdminAttention counts={overview?.counts} loading={overviewLoading} failed={!!overviewError} onSelect={openAttention} />
-            <section>
-              <h2 className="mb-2 font-semibold text-text-primary">{uiText("AdminWorkspace.quickAccess")}</h2>
-              <div className="flex flex-wrap gap-2">
+            <section aria-label={uiText("AdminWorkspace.quickAccess")}>
+              <div className="grid grid-cols-2 gap-x-2 gap-y-1 sm:grid-cols-4 sm:gap-2">
                 {navItems.filter(item => ["users", "accounts", "companies", "support"].includes(item.id)).map(({ id, icon: Icon, label }) =>
-                  <button key={id} type="button" onClick={() => selectAdminTab(id)} className="flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-border px-3 text-start text-sm text-text-secondary hover:border-gold hover:text-gold">
+                  <button key={id} type="button" onClick={() => selectAdminTab(id)} className="flex min-h-11 min-w-0 items-center gap-2 rounded-md bg-bg-secondary px-2 py-1 text-start text-sm font-medium leading-snug text-text-primary hover:bg-bg-elevated hover:text-gold sm:px-3">
                     <Icon size={16} aria-hidden className="shrink-0" />
                     <span className="[overflow-wrap:anywhere]">{label}</span>
                     {id === "support" && (supportUnread.status === "error"
@@ -692,19 +693,19 @@ function AdminContent() {
                   </button>)}
               </div>
             </section>
-            <details className="group/metrics border-t border-border">
-              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 text-sm text-text-secondary hover:text-gold [&::-webkit-details-marker]:hidden">
-                <ChevronRight size={16} aria-hidden className="group-open/metrics:rotate-90" />{uiText("AdminWorkspace.metrics")}
-              </summary>
-              <div className="grid min-w-0 grid-cols-1 gap-5 [overflow-wrap:anywhere] xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-              <Panel className="overflow-hidden"><div className="border-b border-border p-4"><h2 className="font-semibold text-text-primary">{uiText("Ui.text_0971a32df77ed2")}</h2><p className="mt-1 text-xs text-text-muted">{uiText("Ui.text_4702ce46550e6b")}</p></div>
-                {overviewLoading ? <p className="p-6 text-sm text-text-muted">{uiText("Ui.text_437466ccf276d8")}</p> : !overview?.recentListings.length ? <p className="p-6 text-sm text-text-muted">{uiText("Ui.text_709cbabd135b9c")}</p> : <div className="divide-y divide-border">{overview.recentListings.map((item) => <div key={item.id} className="flex min-w-0 flex-wrap items-center gap-3 px-4 py-3"><div className="min-w-0 flex-1 basis-36"><p className="truncate text-sm text-text-primary">{item.title}</p><p className="truncate text-xs text-text-muted">{typeLabels[item.type] ?? item.type} · {item.city || uiText("AdminOrganizations.noLocation")} · {new Date(item.created_at).toLocaleDateString(uiLocale)}</p></div><OfferModerationStatus item={item} /></div>)}</div>}
+            <AdminAttention counts={overview?.counts} loading={overviewLoading} failed={!!overviewError} onSelect={openAttention} />
+            <AdminNavigation mobile items={groupedItems} links={navLinks} activeTab={activeTab} onSelect={selectDestination} />
+            <section data-admin-metrics className="min-w-0">
+              <h2 className="mb-2 text-sm font-semibold text-text-primary">{uiText("AdminWorkspace.metrics")}</h2>
+              <div className="grid min-w-0 grid-cols-1 gap-4 [overflow-wrap:anywhere] xl:grid-cols-2">
+              <Panel className="overflow-hidden"><div className="border-b border-border px-3 py-2"><h2 className="font-semibold text-text-primary">{uiText("Ui.text_0971a32df77ed2")}</h2><p className="mt-1 text-xs text-text-muted">{uiText("Ui.text_4702ce46550e6b")}</p></div>
+                {overviewLoading ? <p className="p-6 text-sm text-text-muted">{uiText("Ui.text_437466ccf276d8")}</p> : !overview?.recentListings.length ? <p className="p-6 text-sm text-text-muted">{uiText("Ui.text_709cbabd135b9c")}</p> : <div className="divide-y divide-border">{overview.recentListings.map((item) => <div key={item.id} className="flex min-w-0 flex-wrap items-center gap-2 px-3 py-2"><div className="min-w-0 flex-1 basis-36"><p className="truncate text-sm text-text-primary">{item.title}</p><p className="truncate text-xs text-text-muted">{typeLabels[item.type] ?? item.type} · {item.city || uiText("AdminOrganizations.noLocation")} · {new Date(item.created_at).toLocaleDateString(uiLocale)}</p></div><OfferModerationStatus item={item} /></div>)}</div>}
               </Panel>
-              <Panel className="p-4"><h2 className="font-semibold text-text-primary">{uiText("Ui.text_ae80902e590492")}</h2><div className="mt-3 grid min-w-0 grid-cols-1 gap-3 text-sm sm:grid-cols-2">{[
+              <Panel className="p-3"><h2 className="font-semibold text-text-primary">{uiText("Ui.text_ae80902e590492")}</h2><div className="mt-3 grid min-w-0 grid-cols-1 gap-x-4 gap-y-2 text-sm sm:grid-cols-2">{[
                 ["Profile", "profiles"], ["Firmen", "companies"], ["Inserate gesamt", "listings"], ["Locations", "locations"], ["Jobs", "jobs"], ["Crew / Talent", "crew"], ["Marktplatz", "marketplace"], ["Tiere", "animals"], ["Dienstleistungen", "services"], ["Projekte", "projects"], ["Aktuelle Aushänge", "communityPosts"], ["Buchungsanfragen", "bookings"], ["Bewertungen", "reviews"], ["Bewerbungen", "applications"],
-              ].map(([label, key]) => <div key={key} className="flex min-w-0 justify-between gap-2 border-b border-border/70 pb-2"><span className="min-w-0 text-text-muted [overflow-wrap:anywhere]">{(uiOptionLabels[label] ?? label)}</span><strong className="text-text-primary">{overviewLoading ? "…" : (overview?.counts[key] ?? "—")}</strong></div>)}</div><p className="mt-4 rounded-lg border border-border bg-bg-elevated p-3 text-xs leading-relaxed text-text-muted">{uiText("Ui.text_580cc9e38b682e")}</p></Panel>
+              ].map(([label, key]) => <div key={key} className="flex min-w-0 justify-between gap-2 border-b border-border/70 pb-2"><span className="min-w-0 text-text-muted [overflow-wrap:anywhere]">{(uiOptionLabels[label] ?? label)}</span><strong className="text-text-primary">{overviewLoading ? "…" : (overview?.counts[key] ?? "—")}</strong></div>)}</div><p className="mt-3 text-xs leading-relaxed text-text-muted">{uiText("Ui.text_580cc9e38b682e")}</p></Panel>
               </div>
-            </details>
+            </section>
           </div>}
 
           {activeTab === "reports" && <div className="space-y-4">

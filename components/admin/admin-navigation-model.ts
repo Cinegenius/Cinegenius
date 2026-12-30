@@ -30,6 +30,7 @@ export function getAdminNavLinks(t: (key: string) => string): AdminNavLink[] {
     { href: '/admin/spotlight', label: t('Focus.title'), group: 'content' },
     { href: '/admin/news', label: t('PublisherNews.adminTitle'), group: 'content' },
     { href: '/admin/team', label: t('AdminTeam.title'), group: 'system' },
+    { href: '/admin/job-proposals', label: t('ExternalJobs.queue'), group: 'review', keywords: [t('nav.jobs'), t('ExternalJobs.desk')] },
     { href: '/services/apps', label: t('Apps.reviewTitle'), group: 'review' },
     { href: '/services/admin', label: t('CountryAdmin.globalTitle'), group: 'system' },
     { href: '/services/offers', label: t('ManagedServices.offersWorkspace'), group: 'content' },
