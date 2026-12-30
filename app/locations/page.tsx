@@ -6,6 +6,7 @@ import { placeReadFields } from "@/lib/places/catalog";
 import { placeDisplay } from "@/lib/places/core";
 import { listingPriceLabel } from "@/lib/listing-price";
 import { readLocationLandingFilters } from "@/lib/locations-landing-filters";
+import { locationBrowseType } from "@/lib/location-directory-sections";
 import { db } from "@/lib/db";
 import { fetchRatings } from "@/lib/ratings";
 import LocationsLanding, { type LocationCard } from "./LocationsLanding";
@@ -77,7 +78,7 @@ export default async function LocationsPage({ searchParams }: { searchParams: Pr
       id: l.id,
       ...place,
       title: l.title,
-      type: l.category ?? "",
+      type: locationBrowseType(l.category ?? "", l.title),
       city: placeDisplay(place, l.city ?? "", locale),
       price: l.price,
       lat: coordinates.lat, lng: coordinates.lng, cityCenter:publicMapPoint(l),

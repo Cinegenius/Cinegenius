@@ -9,4 +9,25 @@ export function locationSectionKey(type: string): string {
   if (medical.has(canonical)) return "Medizin";
   return canonical || "__other";
 }
-export const LOCATION_SECTION_ORDER = [...new Set(["Studio", "Wohnen", "Villa", "Gastronomie", "Industrie", "Natur", ...LOCATION_CATEGORIES.map(row => locationSectionKey(row.value)), "__other"])];
+
+// Older listings sometimes used the catch-all category. Only infer a venue from
+// the start of its public title, so e.g. "Bar neben der Kartbahn" stays put.
+const sportsVenue = /^(?:bowling(?:center|bahn(?:en)?|halle|anlage)?|billard(?:bereich|halle|anlage)?|mini golf|minigolf|stunt gym|(?:location mit )?(?:go )?kart ?bahn(?:en)?)(?: |$)/;
+
+export function locationBrowseType(category: string, title: string): string {
+  if (category.trim().toLowerCase() !== "speziallocation") return category;
+  const venue = title.normalize("NFKC").trim().toLowerCase()
+    .replace(/[\s‐‑–-]+/g, " ")
+    .replace(/^gro(?:ß|ss)e[sr]? /, "")
+    .replace(/^(?:indoor|outdoor) /, "");
+  return sportsVenue.test(venue) ? "Sport" : category;
+}
+
+// Keep the directory order independent of the listing form. New types precede the catch-all sections.
+export const LOCATION_SECTION_ORDER = [...new Set([
+  "Studio", "Wohnen", "Villa", "Gastronomie", "Sport", "Hotel", "Büro", "Industrie", "Medizin",
+  "Historisch", "Kultur", "Bildung", "Handel", "Verkehr", "Dachterrasse", "Leerstand",
+  "Landwirtschaft", "Natur", "Strand", "Wald", "Gebirge", "Wüste",
+  ...LOCATION_CATEGORIES.map(row => locationSectionKey(row.value)).filter(id => id !== "Speziallocation"),
+  "Speziallocation", "__other",
+])];
