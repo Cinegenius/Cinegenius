@@ -332,7 +332,6 @@
   .portfolio .cover[data-poster="true"] .play { top: 28.125cqi; width: 46px; }
   .portfolio .thumb[data-poster="true"] .play { width: 28px; }
   .cover .duration { font-size: 11px; }
-  .thumb .duration { font-size: 10px; padding: 1px 4px; bottom: 4px; inset-inline-end: 4px; }
   .cover[data-poster="true"] .caption {
     position: static;
     display: grid;
@@ -354,6 +353,5 @@
   .thumb[data-poster="true"] { width: 40%; }
   .description strong { font-size: 15px; }
   .description > span { font-size: 12px; }
-  .thumb .duration { font-size: 9px; }
   .pick { gap: 10px; }
 }

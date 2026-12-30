@@ -118,14 +118,19 @@ function runtime(seconds: number) {
   return mm < 60 ? `${mm}:${ss}` : `${Math.floor(mm / 60)}:${String(mm % 60).padStart(2, "0")}:${ss}`;
 }
 
-function PosterPlay({ poster, onError }: { poster?: Poster; onError: () => void }) {
+function durationLabel(poster?: Poster) {
+  const seconds = poster?.duration;
+  return typeof seconds === "number" && Number.isFinite(seconds) && seconds >= 1 ? runtime(seconds) : null;
+}
+
+function PosterPlay({ poster, onError, featured }: { poster?: Poster; onError: () => void; featured?: boolean }) {
+  const duration = featured && durationLabel(poster);
   return <>
     {/* The profile route supplies already resized, inline WebP data. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     {poster && <img className={styles.still} alt="" src={poster.image} onError={onError} />}
     <span className={styles.play}><Play size={24} fill="currentColor" aria-hidden="true" /></span>
-    {poster && typeof poster.duration === "number" && Number.isFinite(poster.duration) && poster.duration >= 1 &&
-      <span dir="ltr" className={styles.duration}>{runtime(poster.duration)}</span>}
+    {duration && <span dir="ltr" className={styles.duration}>{duration}</span>}
   </>;
 }
 
@@ -170,6 +175,7 @@ function Portfolio({ reels, owner, showHeading = true }: Pick<Props, "reels" | "
   }
 
   function row(film: typeof current) {
+    const duration = durationLabel(film.poster);
     return <li key={film.href} data-reel-row="" className={styles.track}>
       <button type="button" className={styles.pick} aria-expanded={false}
         onClick={() => start(film.href)} aria-label={film.playLabel} title={film.title}>
@@ -178,7 +184,7 @@ function Portfolio({ reels, owner, showHeading = true }: Pick<Props, "reels" | "
         </span>
         <span className={styles.description}>
           <strong dir="auto">{film.title}</strong>
-          <span>{film.provider}</span>
+          <span>{film.provider}{duration && <bdi dir="ltr"> · {duration}</bdi>}</span>
         </span>
       </button>
       {original(film)}
@@ -208,7 +214,7 @@ function Portfolio({ reels, owner, showHeading = true }: Pick<Props, "reels" | "
         </> : <>
           <button type="button" ref={control} className={styles.cover} data-poster={!!current.poster}
             aria-expanded={false} onClick={() => start(current.href)} aria-label={current.playLabel} title={current.title}>
-            <PosterPlay poster={current.poster} onError={current.onError} />
+            <PosterPlay featured poster={current.poster} onError={current.onError} />
             <span className={styles.caption}>
               {current.title !== current.label && <span className={styles.eyebrow}>{current.label}</span>}
               <strong dir="auto">{current.title}</strong>
