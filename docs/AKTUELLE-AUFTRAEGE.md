@@ -1,3 +1,9 @@
+## Feste Reihenfolge im Marktplatz · 30. Dezember 2026 · Website veröffentlicht
+
+Auf `/props` und `/marketplace` stehen Kostüm, Kamera, Requisite, Licht, Fahrzeuge und Ton zuerst. Danach folgen Maske, Dienstleistungen, Grip, Stunts und Catering, anschließend die übrigen Bereiche in Katalogreihenfolge. Leere Bereiche entfallen. Die Angebote bleiben je Bereich in einer waagerechten Reihe. Die Sortierung innerhalb der Reihe und der Ortsbezug bleiben unverändert. Es gibt keine automatische Rotation.
+
+Webstand `ea1645a6` über `dpl_9A6RrSVom9shz9ucsQC82o2S4zPM` auf beiden .co-Adressen bestätigt. Öffentlich in Chrome und WebKit bei 320, 390, 1.280 und 1.440 Pixeln je vor und nach dem Neuladen geprüft. Die Angebote in den 13 belegten Reihen blieben gegenüber dem vorherigen Stand identisch sortiert. In Chrome führte „Alle ansehen“ bei Kamera zu fünf Gruppen und die Zurück-Taste zur Übersicht. Keine Datenänderung, native Veröffentlichung oder Prüfung auf physischen Geräten. Prüfbeleg unter `/srv/cinegenius/handoffs/20261230-marktplatz-order/receipt.safe.json`.
+
 ## Passende nächste Schritte und Videovorschauen in Profilen · 30. Dezember 2026 · Website veröffentlicht
 
 Nach der Profileinrichtung erscheinen bis zu zwei freiwillige Vorschläge passend zu Ziel, Hauptberuf oder Firmenbereich. Studios können eine Location anbieten, Autorinnen und Autoren ihr Drehbuch in Spotlight vorstellen, Kamera und Licht direkt zum passenden Marktplatzbereich wechseln. Animationsfirmen erreichen die Dienstleistungen einschließlich CSV-Import. Vorhandene Entwürfe und Freigaben bleiben erhalten.

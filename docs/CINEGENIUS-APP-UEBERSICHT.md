@@ -1,3 +1,9 @@
+## Feste Reihenfolge im Marktplatz · 30. Dezember 2026 · Website veröffentlicht
+
+Die Webübersicht beginnt bei belegten Kategorien mit Kostüm, Kamera, Requisite, Licht, Fahrzeugen und Ton. Die gemeinsame Reihenfolge in `lib/marketplaceCategories.ts` gilt für die Vorschauzeilen. Das Datenformat und die Standortsortierung bleiben erhalten. Die Webansicht wurde auch bei 320 und 390 Pixeln im Browser geprüft. Keine neue native Version oder Prüfung auf physischen Geräten.
+
+Webstand `ea1645a6` über `dpl_9A6RrSVom9shz9ucsQC82o2S4zPM` auf beiden .co-Adressen bestätigt. Prüfbeleg unter `/srv/cinegenius/handoffs/20261230-marktplatz-order/receipt.safe.json`.
+
 ## Passende nächste Schritte und Videovorschauen in Profilen · 30. Dezember 2026 · Website veröffentlicht
 
 Nach der Profileinrichtung erscheinen bis zu zwei freiwillige Vorschläge passend zu Ziel, Hauptberuf oder Firmenbereich. Studios können eine Location anbieten, Autorinnen und Autoren ihr Drehbuch in Spotlight vorstellen, Kamera und Licht direkt zum passenden Marktplatzbereich wechseln. Animationsfirmen erreichen die Dienstleistungen einschließlich CSV-Import. Vorhandene Entwürfe und Freigaben bleiben erhalten.
