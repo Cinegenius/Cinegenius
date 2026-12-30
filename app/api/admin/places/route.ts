@@ -46,8 +46,11 @@ export async function POST(req:NextRequest){
   if(!sources||typeof sources!=='object'||Array.isArray(sources)||!Object.hasOwn(sources,'region')||(sources.region!==null&&typeof sources.region!=='string'))return json({error:(await getTranslations('Places'))('conflict')},409);
  }
  const fields=body.cityId?placeFieldsForId(body.cityId,body.proposed):placeWriteFields(body.proposed);if(!fields||fields.place_status!=='verified'||(body.table!=='projects'&&!fields.place_city_id))return json({error:(await getTranslations('Places'))('manualHelp')},422);
- // An explicit admin selection changes canonical fields only. Preserve all legacy content.
- const result=await db.rpc('apply_place_mapping',{p_table:body.table,p_id:body.id,p_expected_raw:body.raw,p_expected:body.expected,p_fields:{...fields,place_original:body.raw},p_run:randomUUID()});
+ // The legacy city may only be the first part of the member's location.
+ // apply_place_mapping compares both the snapshot and raw text under the row lock.
+ const original=body.expected.place_original;
+ if(original!==null&&typeof original!=='string')return json({error:(await getTranslations('Places'))('conflict')},409);
+ const result=await db.rpc('apply_place_mapping',{p_table:body.table,p_id:body.id,p_expected_raw:body.raw,p_expected:body.expected,p_fields:{...fields,place_original:original??body.raw},p_run:randomUUID()});
  if(result.error)return json({error:(await getTranslations('Places'))('unavailable')},503);
  if(result.data!=='applied'&&result.data!=='unchanged')return json({error:(await getTranslations('Places'))('conflict')},409);
  for(const path of ['/creators','/companies','/locations','/props','/jobs'])revalidatePath(path);

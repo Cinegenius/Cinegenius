@@ -4,6 +4,7 @@ import { findProjectDuplicates } from "@/lib/project-duplicates-server";
 import { validateAdminReason } from "@/lib/admin-policy";
 import { startAdminAudit, finishAdminAudit } from "@/lib/admin-audit";
 import { placeWriteFields } from "@/lib/places/catalog";
+import { PROJECT_REVISION_COLUMNS, projectRevisionPlace } from "@/lib/places/project-revision";
 import { db } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { projectDraftMetadata } from "@/lib/project-drafts";
@@ -34,7 +35,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!draft.source_project_id && projectMediaUrls(data).length && !rights) {
     return NextResponse.json({ error: (await getTranslations("ProjectMediaRights"))("required") }, { status: 400 });
   }
-  const publicationMetadata = { ...projectDraftMetadata(data, id), media_rights: rights };
   const title = typeof data.title === "string" ? data.title.trim() : "";
   if (!title) return NextResponse.json({ error: tResponse('System.m_c2018abde6e3') }, { status: 400 });
   if (typeof data.type !== "string" || !data.type.trim()) {
@@ -46,7 +46,6 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: tResponse("System.m_0e4698bf4051") }, { status: 400 });
   }
   const baseProjectFields = {
-    ...placeWriteFields(typeof data.location==="string"&&data.location.trim()?data.location:typeof data.country==="string"?data.country:"",data.selected_place_city_id),
     title,
     year: parsedYear !== null && Number.isFinite(parsedYear) ? parsedYear : null,
     type: typeof data.type === "string" && data.type.trim() ? data.type.trim() : null,
@@ -67,24 +66,35 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       const projects = await findProjectDuplicates(data);
       if (projects.length) return NextResponse.json({ error: tResponse("ProjectDuplicate.notice"), code: "project_duplicate", projects }, { status: 409 });
     } catch { return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 }); }
+    const place = placeWriteFields(typeof data.location === "string" && data.location.trim() ? data.location : typeof data.country === "string" ? data.country : "", data.selected_place_city_id);
     const { data: submitted, error } = await db.rpc("country_admin_submit_project", {
-      p_actor: userId, p_draft: id, p_revision: draft.updated_at, p_rights: rights, p_country: baseProjectFields.place_country_code,
+      p_actor: userId, p_draft: id, p_revision: draft.updated_at, p_rights: rights, p_country: place.place_country_code,
     });
     if (error || !submitted) return NextResponse.json({ error: tResponse(error?.code === "PT409" ? "projects.publishConflict" : "System.requestFailed") }, { status: error?.code === "PT409" ? 409 : 503 });
     return NextResponse.json({ status: "pending", draft: { ...submitted, can_edit: false } }, { headers: { "Cache-Control": "private, no-store" } });
   }
   const reason = validateAdminReason(body?.adminReason);
-  if (draft.source_project_id && !reason) return NextResponse.json({ error: tResponse("ProjectCreditConsent.adminReason") }, { status: 400 });
-  const audit = draft.source_project_id ? await startAdminAudit({ actorUserId: userId, action: "projects.update", entityType: "project", entityId: draft.source_project_id, reason: reason! }) : null;
-  if (draft.source_project_id && !audit) return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 });
+  if (!reason) return NextResponse.json({ error: tResponse("ProjectCreditConsent.adminReason") }, { status: 400 });
+  const audit = await startAdminAudit({ actorUserId: userId, action: "projects.update", entityType: "project", entityId: draft.source_project_id, reason });
+  if (!audit) return NextResponse.json({ error: tResponse("System.requestFailed") }, { status: 503 });
+  // A place review can finish after the admin began editing. Read it immediately
+  // before publication, never from the browser or the earlier working copy.
+  const source = await db.from("projects").select(PROJECT_REVISION_COLUMNS).eq("id", draft.source_project_id).maybeSingle();
+  const revision = source.data && !source.error ? projectRevisionPlace(source.data, data) : null;
+  if (!revision) {
+    await finishAdminAudit(audit, "failed");
+    const status = source.error ? 503 : source.data ? 409 : 404;
+    return NextResponse.json({ error: tResponse(status === 409 ? "projects.publishConflict" : "System.requestFailed") }, { status });
+  }
   const { data: projectId, error } = await db.rpc("publish_project_draft", {
     p_actor: userId, p_draft_id: id, p_expected_updated_at: draft.updated_at,
-    p_fields: baseProjectFields, p_metadata: publicationMetadata, p_admin_audit: audit?.id ?? null,
+    p_fields: { ...baseProjectFields, ...revision.fields },
+    p_metadata: { ...projectDraftMetadata(revision.data, id), media_rights: rights }, p_admin_audit: audit.id,
   });
   if (error || typeof projectId !== "string") {
     // A transport failure may arrive after a committed transaction. Do not
     // overwrite its atomic success receipt with a guessed failure.
-    if (audit && error?.code) await finishAdminAudit(audit, "failed");
+    if (error?.code) await finishAdminAudit(audit, "failed");
     const conflict = error?.code === "PT409";
     return NextResponse.json({ error: tResponse(conflict ? "projects.publishConflict" : error?.code === "PT400" ? "ProjectMediaRights.required" : "System.requestFailed") },
       { status: conflict ? 409 : error?.code === "PT404" ? 404 : error?.code === "PT403" ? 403 : error?.code === "PT400" ? 400 : 503 });
