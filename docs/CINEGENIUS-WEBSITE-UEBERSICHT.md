@@ -1,3 +1,21 @@
+## Bildnachweise im Projektverzeichnis · 30. Dezember 2026 · Website veröffentlicht
+
+Die [Projektübersicht](/projects/alle) zeigt den öffentlichen Bildnachweis in der Liste beim Titel und im Raster unter dem Plakat. In der eingebetteten Ansicht steht er bei den Projektdaten. Freigabe und Adresse müssen zum dargestellten Bild passen. Ohne Bild oder ohne öffentlichen Nachweis entfällt die Zeile.
+
+Webstand `bed6d858` über `dpl_AYmPUQnNTmCEKPuB5tukYnPg7tTB` auf beiden .co-Adressen bestätigt. 93 gezielte Tests, 22 Designprüfungen, 24 Sprachkataloge und beide Bauten bestanden. 112 lokale Browserfälle mit Beispieldaten in Chromium und WebKit, darunter 72 simulierte eingebettete Ansichten. Im breiteren Prüflauf bestanden 99 von 101 Tests. Die beiden Fehler beim Wechsel von Jahr und Regie sowie drei statische Warnungen im Testcode traten am Ausgangsstand ebenfalls auf. Keine native Veröffentlichung. [Prüfbericht](test-reports/project-edits-2026-12-30.md)
+
+## Projekte bearbeiten und Plakate ergänzen · 30. Dezember 2026 · Website veröffentlicht
+
+Entsperrte Admins können einen eigenen Zwischenstand laden und zu einem Projekt ohne Bilder ein Plakat mit Vorschau und geprüftem Bildnachweis ergänzen. Vorhandene Medien und die privaten Entwürfe anderer Personen bleiben geschützt.
+
+Webstand `b5f8d6f5` über `dpl_B4wqg284oAJGndNLCGsjYYsihebn` auf beiden .co-Adressen bestätigt. 177 gezielte Fälle, 51 teilweise überlappende Nachprüfungen, 22 Designprüfungen, 24 Sprachkataloge, 68 lokale Browserfälle mit Testdaten sowie beide Bauten bestanden. Die Datenbankprüfung umfasste elf zurückgerollte Fälle. In einer zusätzlichen Testgruppe fehlen auf beiden Ständen elfmal dieselben Testdaten für regionale Jobs. Keine native Veröffentlichung. [Ablauf](projects-workflow.md) und [Prüfbericht](test-reports/project-edits-2026-12-30.md)
+
+## Ortsangaben bei der Prüfung und bei Projektkorrekturen · 30. Dezember 2026 · Website veröffentlicht
+
+Eine bestätigte Zuordnung behält den ursprünglichen Ortswortlaut. Änderungen an den Angaben zum Projekt übernehmen die aktuell hinterlegte Stadt.
+
+Webstand `85851335` über `dpl_7UQKgyo8SddZ6XYggjTZvXKpSHAY` auf beiden .co-Adressen bestätigt. 66 gezielte Tests, 22 Designprüfungen, 24 Sprachkataloge und beide Bauten bestanden. Eine ältere unvollständige Testumgebung für Ortsbezeichnungen betrifft beide Stände. [Ortszuordnung](canonical-places.md) und [Prüfbericht](test-reports/project-edits-2026-12-30.md)
+
 ## Kompakte Adminübersicht und direkte Navigation · 30. Dezember 2026 · Website veröffentlicht
 
 Die [Adminübersicht](/admin) zeigt 19 Prüfbereiche mit ihren Fallzahlen in kompakten Listen. Auch leere Bereiche sind direkt erreichbar. Offene Fälle fallen durch ihre grüne Zahl auf. Profile, Konten, Firmen und Support stehen oben. Kennzahlen und neueste Inserate bleiben sichtbar. Die linke Navigation zeigt die Ziele unter festen Überschriften, einschließlich der [Jobvorschläge](/admin/job-proposals).

@@ -54,6 +54,12 @@ Bei Projekten bleiben `country` und `shoot_locations` sowie die drei Quellen `me
 
 `organizations.region` enthält belegbar auch Wirkungsgebiete wie „Deutschland · bundesweit“ und „Schweiz“. Dieser Wert wird deshalb separat erhalten und angezeigt. Er wird beim Audit weder als Verwaltungsregion noch als Länderbeweis an `city` angehängt. Eine reine Änderung dieses Wirkungsgebiets lässt die bestehende bestätigte Stadt unverändert.
 
+## Bestätigung und Projektkorrekturen vom 30. Dezember 2026
+
+Die Zuordnung im Adminbereich erhält den vorhandenen Originaltext einschließlich Land und Region. Bei einer Korrektur der Projektangaben liest die Veröffentlichung den aktuellen Ort des Ausgangsprojekts neu. Eine Änderung von Laufzeit, Trailer oder Plakat behält damit auch eine Stadt, die erst nach dem Anlegen des Entwurfs bestätigt wurde. Eine echte Änderung an einem reinen Ländereintrag ist weiterhin möglich. Widerspricht das neue Land der bereits verknüpften Stadt, muss zuerst die Ortszuordnung geklärt werden.
+
+Bei gleichzeitigem Bearbeiten eines einzelnen Projekts bleibt zwischen der letzten Ortsabfrage und der Veröffentlichung ein kurzes Zeitfenster. Der Revisionsabgleich schützt vor Änderungen der Projektversion. Ändert eine parallele Ortsbestätigung die Version nicht, muss der Ort anschließend nochmals kontrolliert werden.
+
 ## Einführung und Rücknahme
 
 1. Datenbanksicherung und aktuellen Bestand mit berechtigtem Betreiberzugang sicherstellen.

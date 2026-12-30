@@ -18,6 +18,14 @@ Entscheidung von Markus, 13. November 2026: Mitglieder veröffentlichen ihre eig
 - Abteilungen werden über den gemeinsamen Berufskatalog und eng begrenzte exakte Altbezeichnungen bestimmt. Freie Notizen und Figurennamen beeinflussen die Zuordnung nicht. Mehrdeutige Bezeichnungen wie „Best Boy“ oder „Playback Operator“ bleiben unter „Weitere Tätigkeiten“, bis ein eindeutiger Beruf angegeben wird.
 - Gleiche Namen auf unterschiedlichen Projekten reichen nicht aus, unbeanspruchte Personenprofile automatisch zusammenzuführen. Bestehende Verknüpfungen und ursprüngliche Mitgliedstexte bleiben erhalten. Private verknüpfte Identitäten werden weiterhin vor jeder Ausgabe ausgeblendet.
 
+## Plakate zu bestehenden Projekten
+
+Ein persönlich entsperrter Admin kann für ein bestehendes Projekt seinen eigenen Bearbeitungsstand laden. Der Zugriff auf die privaten Entwürfe anderer Mitglieder ändert sich nicht. Der Zwischenspeicher und die öffentliche Fassung bleiben getrennt.
+
+Wenn ein Projekt weder Plakat noch Galerie enthält, lässt sich im Bearbeitungsformular ein Plakat hochladen, ansehen oder vor dem Speichern wieder entfernen. Auch ein älteres Bild ohne öffentliche Freigabe bleibt vor einem Überschreiben geschützt. Das Speichern erzeugt einen privaten Änderungsentwurf. Die Veröffentlichung erfordert einen Grund und die Erklärung für das konkrete Bild. Bleibt das Bild unverändert, behält es seinen bisherigen Nachweis.
+
+Die Migration `20261230221500_admin_project_poster.sql` ordnet bei der Veröffentlichung ausschließlich die zum Entwurf und zum handelnden Admin gehörende Datei dem bestehenden Projekt zu. Projektinhaber, bestätigende Person und Protokolleintrag bleiben unterscheidbar. Die Übersicht erhält mit einem freigegebenen Plakat nur den öffentlichen Nachweis. Quelle, Bestätigung und interne Nachweise bleiben privat. Ein Entzug der Freigabe entfernt Bild und Bildnachweis aus der nächsten validierten Ansicht.
+
 ## Veröffentlichung dieses Updates
 
 Vor Veröffentlichung des abhängigen Anwendungscodes muss `supabase/migrations/20261113190610_atomic_project_publication.sql` angewendet und die Funktion einschließlich ihrer Zugriffsrechte verifiziert werden. Die Migration erstellt ausschließlich eine Funktion und deren Berechtigungen; sie veröffentlicht keine alten Entwürfe und verändert keine bestehenden Mitgliedsinhalte. Ohne die Funktion schlägt die Veröffentlichung geschlossen fehl, statt auf die frühere mehrteilige Schreibfolge zurückzufallen.
