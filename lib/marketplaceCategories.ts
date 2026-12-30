@@ -899,7 +899,12 @@ export function marketplaceSearchCategories(query:string,t?:(key:string)=>string
  return [...sets[0]].filter(value=>sets.every(set=>set.has(value)));
 }
 
-export const MARKETPLACE_SECTION_ORDER = [...new Set(["kamera", "licht", "grip", "ton", "stunts", "requisiten", "fahrzeuge", ...DEPARTMENTS.map(row => row.id), "__other"])];
+// Only the overview rows use this order. Keep the catalogue order for all remaining departments.
+export const MARKETPLACE_SECTION_ORDER = [...new Set([
+  "kostuem", "kamera", "requisiten", "licht", "fahrzeuge", "ton",
+  "maske", "dienstleistungen", "grip", "stunts", "catering",
+  ...DEPARTMENTS.map(row => row.id), "__other",
+])];
 
 /** Retain old single-category links. Combined links contain only catalogue IDs. */
 export function marketplaceDepartmentIds(value: string | null): string[] | null {
