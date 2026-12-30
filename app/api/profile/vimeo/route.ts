@@ -1,5 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
-import { profileVimeoPreviews } from "@/lib/profile-vimeo";
+import { profileVideoPreviews } from "@/lib/profile-vimeo";
 
 const headers = {
   "Cache-Control": "private, no-store",
@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   try {
     const { userId } = await auth();
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(6500)]);
-    const videos = await profileVimeoPreviews(kind, id, userId, signal);
+    const videos = await profileVideoPreviews(kind, id, userId, signal);
     return Response.json({ videos }, { headers });
   } catch {
     return Response.json({ videos: [] }, { status: 503, headers });

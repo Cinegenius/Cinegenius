@@ -315,18 +315,41 @@
   .cover[data-poster="true"] strong { font-size: clamp(18px, 5.6cqi, 26px); }
 }
 @container (max-width: 460px) {
-  .portfolio .cover[data-poster="true"] .play { top: 43%; width: 46px; }
+  /* Leave the whole still visible on a phone. Keep the title and provider
+     on their own line below the film, with room for long titles. */
+  .cover[data-poster="true"] { aspect-ratio: auto; background: none; color: inherit; }
+  .cover[data-poster="true"]::before { content: none; }
+  .cover[data-poster="true"] .still {
+    position: static;
+    display: block;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 4px;
+    background: var(--detail-surface, var(--color-bg-secondary));
+    transform: none;
+  }
+  .portfolio .cover[data-poster="true"] .play { top: 28.125cqi; width: 46px; }
   .portfolio .thumb[data-poster="true"] .play { width: 28px; }
   .cover .duration { font-size: 11px; }
   .thumb .duration { font-size: 10px; padding: 1px 4px; bottom: 4px; inset-inline-end: 4px; }
-  .cover[data-poster="true"] .caption { inset-inline: 14px 88px; bottom: 13px; }
-  .cover[data-poster="true"] + .host { inset-inline-end: 12px; bottom: 3px; }
+  .cover[data-poster="true"] .caption {
+    position: static;
+    display: grid;
+    align-items: center;
+    margin-inline-end: 104px;
+    min-height: 44px;
+    margin-top: 6px;
+  }
+  .cover[data-poster="true"] .eyebrow { display: none; }
+  .cover[data-poster="true"] strong { font-size: 16px; line-height: 1.25; -webkit-line-clamp: 3; }
+  .cover[data-poster="true"] + .host { inset-inline-end: 0; bottom: 0; color: var(--subtle); }
   .description { gap: 4px; }
   .description > span { font-size: 13px; }
   .host svg { width: 18px; }
 }
 @container (max-width: 350px) {
-  .portfolio .cover[data-poster="true"] .play { top: 39%; width: 40px; }
+  .portfolio .cover[data-poster="true"] .play { width: 44px; }
   .portfolio .thumb[data-poster="true"] .play { width: 25px; }
   .thumb[data-poster="true"] { width: 40%; }
   .description strong { font-size: 15px; }

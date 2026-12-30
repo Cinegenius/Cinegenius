@@ -1,7 +1,5 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
-import sharp from "sharp";
-import { GenieError, readBoundedBytes, readBoundedJson } from "@/lib/bounded-request";
+import { publicVimeoId, publicVimeoPreview } from "@/lib/video-preview";
 import { db } from "@/lib/db";
 import { homeCompanyLogo } from "@/lib/home-company-selection";
 import { parseCompanyVideos } from "@/lib/company-video";
@@ -9,46 +7,6 @@ import { checkedPortfolioReel, type HomeReel } from "@/lib/home-showreels";
 import { blockedMediaOwnerIds } from "@/lib/linked-profile-access";
 import { profileAccess } from "@/lib/profile-privacy";
 import { profileReels, vimeoShowreel, type ProfileReel } from "@/lib/profile-reels";
-
-// Cache only the resized public image. Eligibility and oEmbed are checked on each visit.
-const thumbnail = unstable_cache(async (url: string) => {
-  const response = await fetch(url, { redirect: "error", cache: "no-store", signal: AbortSignal.timeout(3200) });
-  if (!response.ok || !/^image\/(jpeg|png|webp)\b/i.test(response.headers.get("content-type") ?? "")) return null;
-  const bytes = await readBoundedBytes(response, 1_500_000, new GenieError("failed", 502));
-  const image = await sharp(bytes, { limitInputPixels: 4_000_000 })
-    .resize(960, 720, { fit: "inside", withoutEnlargement: true }).webp({ quality: 75 }).toBuffer();
-  return image.length <= 120_000 ? "data:image/webp;base64," + image.toString("base64") : null;
-}, ["fresh-frames-vimeo-image-v1"], { revalidate: 3600 });
-
-function publicVimeoId(href: string) {
-  return /^https:\/\/vimeo\.com\/([1-9]\d{0,14})$/.exec(href)?.[1];
-}
-
-// Both the home gallery and profiles use the same public-only source check.
-// A hash-bearing Vimeo link remains click-to-play and never enters oEmbed.
-export async function publicVimeoPreview(reel: Pick<ProfileReel, "href" | "title">, signal: AbortSignal) {
-  const id = publicVimeoId(reel.href);
-  if (!id) return null;
-  signal.throwIfAborted();
-  const url = new URL("https://vimeo.com/api/oembed.json");
-  url.searchParams.set("url", "https://vimeo.com/" + id);
-  url.searchParams.set("width", "960");
-  const response = await fetch(url, { redirect: "error", cache: "no-store", signal });
-  if (!response.ok) return null;
-  const data = await readBoundedJson(response, 96_000, new GenieError("failed", 502)) as Record<string, unknown>;
-  // Missing details can indicate restricted playback. Never render provider HTML.
-  const duration = Number(data.duration);
-  const player = typeof data.html === "string" ? /^<iframe src="([^"]+)"/.exec(data.html)?.[1] : null;
-  if (data.type !== "video" || data.provider_name !== "Vimeo" || String(data.video_id) !== id ||
-      typeof data.title !== "string" || !data.title.trim() || !data.author_name || !Number.isSafeInteger(duration) || duration <= 0 ||
-      !player?.startsWith("https://player.vimeo.com/video/" + id + "?") ||
-      new URL(player.replaceAll("&amp;", "&")).searchParams.has("h") ||
-      typeof data.thumbnail_url !== "string" || data.thumbnail_url.length > 2048 || !/^https:\/\/i\.vimeocdn\.com\/video\/[a-zA-Z0-9_-]+(?:\?[^\s#]*)?$/.test(data.thumbnail_url)) return null;
-  signal.throwIfAborted();
-  const image = await thumbnail(data.thumbnail_url);
-  if (!image) return null;
-  return { href: reel.href, title: reel.title || data.title.trim().slice(0, 200), duration, image };
-}
 
 type Candidate = { id: string; author: string; href: string; title?: string };
 

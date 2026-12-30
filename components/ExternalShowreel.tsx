@@ -73,15 +73,20 @@ function CompactShowreel({reels, preview}: Props) {
   );
 }
 
-type Poster = { href: string; title: string; image: string; duration: number };
+type Poster = { href: string; title: string; image: string; duration?: number };
 
 const publicVimeo = /^https:\/\/vimeo\.com\/[1-9]\d{0,14}$/;
 
-function useVimeoPosters(owner: string, reels: readonly ProfileReel[]) {
-  const [posters, setPosters] = useState<Map<string, Poster>>(() => new Map());
-  const hasPublicLink = reels.some(reel => publicVimeo.test(reel.href));
+const youtubeVideo = /^https:\/\/www\.youtube\.com\/watch\?v=[a-zA-Z0-9_-]{11}$/;
+function supportsPreview(href: string) {
+  return publicVimeo.test(href) || youtubeVideo.test(href);
+}
+
+function useVideoPosters(owner: string, reels: readonly ProfileReel[]) {
+  const [loaded, setLoaded] = useState<{ key: string; posters: Map<string, Poster> } | null>(null);
+  const key = reels.map(reel => reel.href).filter(supportsPreview).join("\n");
   useEffect(() => {
-    if (!hasPublicLink) return;
+    if (!key) return;
     const controller = new AbortController();
     async function load() {
       // Only the owner identifier is sent. Never use a provider URL for an image.
@@ -93,17 +98,17 @@ function useVimeoPosters(owner: string, reels: readonly ProfileReel[]) {
       if (!Array.isArray(videos) || controller.signal.aborted) return;
       const items = new Map<string, Poster>();
       for (const item of videos) {
-        if (typeof item?.href === "string" && publicVimeo.test(item.href)
+        if (typeof item?.href === "string" && supportsPreview(item.href)
           && typeof item.image === "string" && item.image.startsWith("data:image/webp;base64,")
           && typeof item.title === "string") items.set(item.href, item);
       }
-      setPosters(items);
+      setLoaded({ key, posters: items });
     }
     // Poster metadata is optional. Keep every original link playable on failure.
     void load().catch(() => {});
     return () => controller.abort();
-  }, [owner, hasPublicLink]);
-  return posters;
+  }, [owner, key]);
+  return loaded?.key === key ? loaded.posters : undefined;
 }
 
 function runtime(seconds: number) {
@@ -119,7 +124,7 @@ function PosterPlay({ poster, onError }: { poster?: Poster; onError: () => void 
     {/* eslint-disable-next-line @next/next/no-img-element */}
     {poster && <img className={styles.still} alt="" src={poster.image} onError={onError} />}
     <span className={styles.play}><Play size={24} fill="currentColor" aria-hidden="true" /></span>
-    {poster && Number.isFinite(poster.duration) && poster.duration >= 1 &&
+    {poster && typeof poster.duration === "number" && Number.isFinite(poster.duration) && poster.duration >= 1 &&
       <span dir="ltr" className={styles.duration}>{runtime(poster.duration)}</span>}
   </>;
 }
@@ -127,15 +132,15 @@ function PosterPlay({ poster, onError }: { poster?: Poster; onError: () => void 
 function Portfolio({ reels, owner, showHeading = true }: Pick<Props, "reels" | "showHeading"> & { owner: string }) {
   const t = useTranslations();
   const frameId = useId();
-  const posters = useVimeoPosters(owner, reels);
+  const posters = useVideoPosters(owner, reels);
   const [broken, setBroken] = useState<Set<string>>(() => new Set());
   const [selection, setSelection] = useState<{ href: string; playing: boolean } | null>(null);
   const control = useRef<HTMLButtonElement>(null);
   const feature = useRef<HTMLDivElement>(null);
   const films = reels.map((reel, index) => {
-    const poster = broken.has(reel.href) ? undefined : posters.get(reel.href);
+    const poster = broken.has(reel.href) ? undefined : posters?.get(reel.href);
     const label = index === 0 ? t("CompanyVideos.publicTitle") : t("Ui.text_7c5f4551b266c9", { value1: String(index + 1) });
-    const title = reel.title || poster?.title || label;
+    const title = poster?.title || reel.title || label;
     return {
       ...reel, title, label, poster,
       playLabel: `${index === 0 ? t("CompanyVideos.playReel") : t("HomeNews.playVideo")} · ${title} · ${reel.provider}`,
