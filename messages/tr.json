@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Finansman aranıyor",
-    "filmPitch": "Bunaltıcı bir gecede bir yazar peş peşe öyküler kaleme alır. Her biri bir kısa filme dönüşür. Bölümleri birbirine bağlayan da yazarın kendisidir.",
+    "filmPitch": "Bir kadın yazar gece boyunca peş peşe öyküler yazıyor. Planlanan korku filminde her öykü ayrı bir kısa filme dönüşecek.",
     "authorBio": "Mónica öyküler ve senaryolar yazıyor, edebiyat atölyeleri yürütüyor.",
     "horrorFilm": "Planlanan uzun metrajlı korku filmi için finansman",
     "productionAndDirection": "Maddi destek, yapımcı ve korku türüne ilgi duyan bir yönetmen",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Spotlight listesinde görünecek görseli seç.",
+    "listingPreview": "Spotlight listesinde önizleme",
+    "fullPreview": "Gönderinin tamamı",
     "desk": "Yayın ekibi",
     "intro": "Her film bir fikirle başlar. Neye çalıştığını, ekipte kimlerin olduğunu ve hedefini anlat.",
     "question": "Neyi tanıtmak istersin?",

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Download, FolderOpen } from "lucide-react";
+import { Check, Download, FolderOpen, X } from "lucide-react";
 import { CrewNeeds, EditKinds, Interview, draftRoles, storyDefaults } from "./StoryFields";
 import { StoryDetails, StoryFacts } from "./StoryDetails";
 import FocusUploads from "./FocusUploads";
@@ -10,11 +10,13 @@ import ReferenceEditor, { ReferencePreview } from "./ReferenceEditor";
 import { focusContentFits, parseFocusReferences, type FocusReference } from "@/lib/focus-references";
 import MediaImage from "@/components/MediaImage";
 import FocusMedia from "./FocusMedia";
+import ListingCard from "./ListingCard";
+import {focusCard} from "@/lib/focus-browse";
 import {
   FOCUS_PHASES, FOCUS_QUESTIONS, focusByline, focusHasProject, focusKinds, focusNeeds,
   type FocusContent, type FocusFact, type FocusSources, type FocusScreenplayAudience,
 } from "@/lib/focus";
-import { parseFocusFacts } from "@/lib/focus-facts";
+import { focusCalendarDate, parseFocusFacts } from "@/lib/focus-facts";
 import { parseFocusContent } from "@/lib/focus-server-validation";
 import { focusCampaign, focusPayPal } from "@/lib/focus-links";
 import { vimeoShowreel } from "@/lib/profile-reels";
@@ -116,8 +118,59 @@ export function validProposal(row: Proposal) {
   return focusContentFits(content) && !!parseFocusContent(content);
 }
 
-export function DeskFields({row, change, sources, originalImage, accountId, onBusyChange}: {
-  row: Proposal; change: Change; sources?: FocusSources; originalImage?: string; accountId?:string; onBusyChange?:(busy:boolean)=>void;
+export function ListingPreview({content,author}:{content:FocusContent;author:string}) {
+  const t=useTranslations();
+  const [discover,setDiscover]=useState(false);
+  if(!content.kind) return null;
+  // Form inputs can still be incomplete. Only project the fields a visitor would see.
+  const item=focusCard({
+    ...content, id:"", author, highlight:false, title:content.title || t("profile.labelTitle"),
+    facts:content.facts?.filter(fact=>fact.type!=="screening" || focusCalendarDate(fact.date??"")),
+    needs:content.needs?.filter(role=>role.need && role.pay),
+  },need=>taxonomyLabel(ROLE_BY_ID[need]?.label??need,t));
+  const hasVariants=item.kind==="funding" || item.kind==="self" || item.support || item.previews?.[item.kind] ||
+    (item.kind==="film" && item.image);
+  const general=!!hasVariants && discover;
+  return <section className={s.listingPreview} data-listing-preview="">
+    <h2>{t("FocusDesk.listingPreview")}</h2>
+    {hasVariants && <div role="group" className={s.previewOptions} aria-label={t("FocusDesk.listingPreview")}>
+      <button type="button" aria-pressed={!general} onClick={()=>setDiscover(false)}>{t("Focus.kind."+item.kind)}</button>
+      <button type="button" aria-pressed={general} onClick={()=>setDiscover(true)}>{t("Focus.discover")}</button>
+    </div>}
+    <ListingCard key={item.image} item={item} tab={!general && item.kind==="funding"?"funding":"discover"}
+      filters={general?undefined:{kind:item.kind}}/>
+  </section>;
+}
+
+function CoverChoices({row,change,images}:{row:Proposal;change:Change;images:string[]}) {
+  const t=useTranslations();
+  const choices=[...new Set([...row.photos,...images])];
+  const cover=row.image || row.photos[0];
+  function remove(url:string) {
+    const photos=row.photos.filter(photo=>photo!==url);
+    change({photos,...(cover===url && {image:photos[0]??""})});
+  }
+  if(!choices.length) return null;
+  return <fieldset className={s.images} data-cover-choices="">
+    <legend>{t("Schools.cover")}</legend>
+    <p className={s.note}>{t("FocusDesk.coverHint")}</p>
+    <div className={s.choices}>{choices.map((url,index)=>{
+      const selected=cover===url;
+      return <div key={url}>
+        <button aria-label={t("Schools.cover")+" "+(index+1)} type="button" aria-pressed={selected}
+          onClick={()=>change({image:selected && !row.photos.includes(url) ? row.photos[0]??"" : url})}>
+          <MediaImage alt="" src={url} unoptimized width={220} height={150}/>
+          {selected && <span><Check size={16} aria-hidden/>{t("Schools.cover")}</span>}
+        </button>
+        {row.photos.includes(url) && <button type="button" aria-label={t("setup.copy0")+" "+(index+1)}
+          onClick={()=>remove(url)}><X size={18} aria-hidden/></button>}
+      </div>;
+    })}</div>
+  </fieldset>;
+}
+
+export function DeskFields({row, change, sources, originalImage, accountId, onBusyChange, inlinePreview}: {
+  row: Proposal; change: Change; sources?: FocusSources; originalImage?: string; accountId?:string; onBusyChange?:(busy:boolean)=>void; inlinePreview?:ReactNode;
 }) {
   const t = useTranslations("FocusDesk"), ui = useTranslations(), focus = useTranslations("Focus");
   const [source, setSource] = useState(row.projectId);
@@ -128,7 +181,7 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
   const needsVideo=row.videoFirst || (isFilm && !screening);
   const equipmentSection=row.kinds.length>1 || !!row.sections.equipment;
   const shortPitch=row.kinds.every(kind=>kind==="script" || kind==="idea");
-  const images = sources ? availableImages(sources,row.projectId) : [...new Set([...(originalImage?[originalImage]:[]),...row.photos])];
+  const images = sources ? availableImages(sources,row.projectId) : originalImage ? [originalImage] : [];
   function field(key: TextField, label: string, attrs: {rows?: number; type?: string; maxLength?: number; min?: number; max?: number; placeholder?: string; list?: string} = {}) {
     const {rows, ...rest} = attrs;
     const props = {
@@ -161,7 +214,7 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
         if(project && (!(row.title || row.body || row.intro || row.image) || window.confirm(t("replace")))) change(fromProject(project, row.kind));
       }}><FolderOpen size={16}/>{ui("UnifiedSearch.applyWish")}</button>
       {row.projectId && <button type="button" className={s.link} onClick={()=>{
-        setSource(""); change({projectId:"", image:sources.images.includes(row.image) ? row.image : ""});
+        setSource(""); change({projectId:"", image:sources.images.includes(row.image) || row.photos.includes(row.image) ? row.image : row.photos[0]??""});
       }}>{ui("Apps.cancel")}</button>}
     </div>}
     {shortPitch && <p className={s.hint}>{ui("FocusPdf.pitch")}</p>}
@@ -188,13 +241,13 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
       if("photos" in patch) update.photos=patch.photos??[];
       change(update);
     }}/>}
+    <CoverChoices row={row} change={change} images={images}/>
+    {inlinePreview}
     {!sources && <>
       {row.screenplay && row.kinds.includes("script") && <div className={s.actions}>
         <ScreenplayFile url={row.screenplay} audience={row.screenplayAudience}/>
         <button type="button" className={s.link} onClick={()=>change({screenplay:"",screenplayAudience:"private"})}>{ui("FocusPdf.remove")}</button>
       </div>}
-      <div className={s.gallery}>{row.photos.map(photo=><button className={s.link} type="button" key={photo} onClick={()=>change({photos:row.photos.filter(item=>item!==photo),image:row.image===photo?"":row.image})}>
-        <MediaImage alt="" src={photo} unoptimized width={188} height={150}/>{ui("Organizations.removeImage")}</button>)}</div>
       {row.clip && <><video className={s.mainimg} controls playsInline preload="none" src={row.clip}/><button type="button" className={s.link} onClick={()=>change({clip:""})}>{ui("Apps.delete")} · {ui("Schools.video")}</button></>}
     </>}
     {field("vimeo","Vimeo",{type:"url",placeholder:"https://vimeo.com/…",maxLength:512,list:"focus-videos"})}
@@ -225,14 +278,6 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
     </details>}
     {accountId && <ReferenceEditor accountId={accountId} value={row.references} allowSelf={!!sources}
       onChange={references=>change({references})}/>}
-    {images.length>0 && <fieldset className={s.images}>
-      <legend>{ui("Schools.cover")}</legend>
-      {images.map((url,index)=><button key={url} aria-label={ui("Schools.cover")+" "+(index+1)}
-        type="button" aria-pressed={row.image===url} onClick={()=>change({image:row.image===url?"":url})}>
-        <MediaImage alt="" src={url} unoptimized width={188} height={150}/>
-        {row.image===url && <Check size={19} aria-hidden/>}
-      </button>)}
-    </fieldset>}
     <details className={s.info} open={Boolean(row.city||row.country||row.language||row.genre||row.year||row.minutes||row.credits)}>
       <summary>{ui("WebsiteSync.details")} · {ui("OptionalMedia.optional")}</summary>
       <div className={s.pair}>

@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Hledá se financování",
-    "filmPitch": "Během jediné tísnivé noci píše spisovatelka jeden příběh za druhým. Každý se promění v krátký film. Jednotlivé epizody spojuje sama autorka.",
+    "filmPitch": "Spisovatelka během noci píše jeden příběh za druhým. V připravovaném hororu se má každý z nich proměnit v samostatný krátký film.",
     "authorBio": "Mónica píše povídky a scénáře a vede literární dílny.",
     "horrorFilm": "Financování plánovaného celovečerního hororu",
     "productionAndDirection": "Finanční podpora, producent a režisér se zájmem o horor",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Vyber obrázek, který se zobrazí v přehledu Spotlight.",
+    "listingPreview": "Náhled v přehledu Spotlight",
+    "fullPreview": "Celý příspěvek",
     "desk": "Redakce",
     "intro": "Každý film začíná nápadem. Ukaž nám, na čem pracuješ, kdo za tím stojí a čeho chceš dosáhnout.",
     "question": "Co chceš představit?",

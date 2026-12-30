@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Söker finansiering",
-    "filmPitch": "Under en tryckande natt skriver en författare den ena berättelsen efter den andra. Varje berättelse blir en kortfilm. Författaren själv binder samman avsnitten.",
+    "filmPitch": "Under en natt skriver en författare den ena berättelsen efter den andra. I den planerade skräckfilmen ska varje berättelse bli en egen kortfilm.",
     "authorBio": "Mónica skriver noveller och manus och leder litterära workshops.",
     "horrorFilm": "Finansiering av en planerad skräckfilm",
     "productionAndDirection": "Ekonomiskt stöd, producent och regissör med intresse för skräck",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Välj vilken bild som ska visas i Spotlight-översikten.",
+    "listingPreview": "Förhandsvisning i Spotlight-översikten",
+    "fullPreview": "Hela inlägget",
     "desk": "Redaktion",
     "intro": "Varje film börjar med en idé. Berätta vad du arbetar med, vilka som är med och vad du vill uppnå.",
     "question": "Vad vill du presentera?",

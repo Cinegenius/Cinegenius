@@ -10,7 +10,7 @@ import { FOCUS_KINDS, FOCUS_STATUSES, focusKinds, type FocusCommand, type FocusE
 import { focusContentFits } from "@/lib/focus-references";
 import { useFormNavigation } from "@/contexts/FormDraftContext";
 import { useUnsavedForm } from "@/lib/use-form-draft";
-import { DeskFields, Story, proposal, toContent, validProposal } from "./DeskFields";
+import { DeskFields, ListingPreview, Story, proposal, toContent, validProposal } from "./DeskFields";
 import type { Send } from "./Desk";
 import s from "./Desk.module.css";
 
@@ -150,6 +150,7 @@ function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:F
     </fieldset>}
     <form ref={form} onSubmit={event=>event.preventDefault()}>
       <fieldset className={s.fields} disabled={posting || linking}>
+        {editing && <ListingPreview content={toContent(draft)} author={author}/>}
         {editing && !preview ?
           <DeskFields accountId={accountId} row={draft} change={patch=>{setDraft(current=>({...current,...patch}));setDirty(true);setError("");}} originalImage={content.image}/>
           : <Story content={editing?toContent(draft):previewContent} author={author} full/>}

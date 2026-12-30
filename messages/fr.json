@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Recherche de financement",
-    "filmPitch": "Au cours d’une nuit oppressante, une autrice enchaîne les récits. Chacun devient un court métrage. L’autrice elle-même relie les épisodes.",
+    "filmPitch": "Au fil de la nuit, une écrivaine enchaîne les récits. Dans ce projet de long métrage d’horreur, chaque récit prendra la forme d’un court métrage à part entière.",
     "authorBio": "Mónica écrit des nouvelles et des scénarios et anime des ateliers littéraires.",
     "horrorFilm": "Financement d’un projet de long métrage d’horreur",
     "productionAndDirection": "Soutien financier, production et réalisation avec un intérêt pour le cinéma d’horreur",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Choisis l’image qui apparaîtra sur la page d’accueil de Spotlight.",
+    "listingPreview": "Aperçu sur la page d’accueil de Spotlight",
+    "fullPreview": "Publication complète",
     "desk": "Rédaction",
     "intro": "Chaque film commence par une idée. Présente-nous ton travail, ton équipe et tes ambitions.",
     "question": "Que veux-tu présenter ?",

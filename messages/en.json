@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Seeking funding",
-    "filmPitch": "Over one tense night, a writer pens story after story. Each becomes a short film, with the writer herself connecting the episodes.",
+    "filmPitch": "A writer spends the night writing one story after another. In this planned horror anthology, each story will become a short film of its own.",
     "authorBio": "Mónica writes short stories and screenplays and leads literary workshops.",
     "horrorFilm": "Funding for a planned horror feature",
     "productionAndDirection": "Financial support, a producer and a director interested in horror",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Choose the image to show in the Spotlight listings.",
+    "listingPreview": "Spotlight listing preview",
+    "fullPreview": "Full post",
     "desk": "Editorial desk",
     "intro": "Every film begins with an idea. Show us what you’re working on, who’s behind it and what you hope to achieve.",
     "question": "What would you like to share?",

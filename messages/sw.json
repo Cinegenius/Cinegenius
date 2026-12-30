@@ -17794,7 +17794,7 @@
   },
   "Focus": {
     "seekingFunding": "Inatafuta ufadhili",
-    "filmPitch": "Katika usiku wenye hali ya kutisha, mwandishi anaandika hadithi moja baada ya nyingine. Kila hadithi inakuwa filamu fupi. Mwandishi mwenyewe anaunganisha vipindi hivyo.",
+    "filmPitch": "Usiku, mwandishi mmoja wa kike anaandika hadithi moja baada ya nyingine. Katika filamu hii ya kutisha inayopangwa, kila hadithi itakuwa filamu fupi inayojitegemea.",
     "authorBio": "Mónica huandika hadithi fupi na miswada ya filamu na huongoza warsha za fasihi.",
     "horrorFilm": "Ufadhili wa mradi wa filamu ndefu ya kutisha",
     "productionAndDirection": "Msaada wa kifedha, mtayarishaji na mwongozaji anayependa filamu za kutisha",
@@ -17850,6 +17850,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Chagua picha itakayoonekana kwenye orodha ya machapisho ya Spotlight.",
+    "listingPreview": "Hakiki kwenye orodha ya Spotlight",
+    "fullPreview": "Chapisho kamili",
     "desk": "Wahariri",
     "intro": "Kila filamu huanza na wazo. Tuonyeshe unachofanyia kazi, wanaoshiriki na lengo lako.",
     "question": "Ungependa kuwasilisha nini?",

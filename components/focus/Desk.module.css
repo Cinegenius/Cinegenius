@@ -34,7 +34,7 @@
 .desk .stepper svg {color:var(--lime)}
 .desk .split,.desk .workspace {display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);align-items:start;gap:clamp(27px,4vw,70px)}
 .desk .split aside {border-inline-start:1px solid var(--line);padding-inline-start:clamp(22px,3.25vw,46px);min-width:0}
-.desk .split aside p {margin-top:10px}
+.desk .split aside .story p {margin-top:10px}
 .desk .types {margin-top:17px}
 .desk .types button {width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;border-top:1px solid var(--line);padding:16px 12px;font:600 17px/1.32 var(--font-dm-sans,system-ui),sans-serif;text-align:start}
 .desk .types button>svg {color:var(--soft)}
@@ -72,12 +72,6 @@
 .desk .importRow .field {flex:1 1 205px;margin-bottom:0}
 .desk .importRow button {min-height:46px}
 .desk .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.desk .images {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border:0;margin:15px 0;padding:0;min-width:0}
-.desk .images legend {font-size:14px;font-weight:600;margin-bottom:10px}
-.desk .images button {position:relative;min-height:48px}
-.desk .images img {height:auto;width:100%;aspect-ratio:1.25;min-height:48px;object-fit:cover;display:block;border-radius:3px}
-.desk .images button[aria-pressed=true] img {outline:2px solid var(--lime);outline-offset:2px}
-.desk .images svg {position:absolute;top:2px;right:2px;background:var(--lime);color:var(--bg);padding:2px;border-radius:2px}
 .desk .toggle,.desk .receipt {display:flex;align-items:flex-start;gap:12px;padding:15px 0;font-size:15px;line-height:1.5}
 .desk .toggle {cursor:pointer}
 .desk .toggle input {margin:2px 0 0;flex-shrink:0;width:19px;height:19px;accent-color:var(--lime)}
@@ -127,7 +121,6 @@
 .desk [role=alert] {color:#ffad92;font-size:15px;margin:12px 0}
 @media(max-width:980px) {
  .desk .stats button {display:grid;gap:6px}
- .desk .images {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:859px) {
  .desk .split,.desk .workspace {grid-template-columns:minmax(0,1fr)}
@@ -176,9 +169,6 @@
 .desk .fields {min-width:0;max-width:100%;border:0;padding:0;margin:0}
 
 .desk .hint {font-size:15px;color:var(--soft);margin:0 0 18px;max-width:62ch}
-.desk .gallery {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px;margin-block:16px}
-.desk .gallery img {display:block;width:100%;height:auto;max-height:420px;object-fit:contain}
-.desk .gallery button {display:flex;flex-direction:column}
 
 .desk .info summary {font-weight:600;color:var(--ink)}
 .desk .info summary::marker {color:var(--lime)}
@@ -259,3 +249,23 @@
 .desk .present {display:flex;flex-wrap:wrap;gap:4px 22px;border-bottom:1px solid var(--line);padding-block-end:10px}
 .desk .present label {display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer}
 .desk .present input[type=checkbox] {width:19px;height:19px;min-height:0;flex:none;accent-color:var(--lime)}
+
+.desk .images {margin-block:18px;min-width:0;border:0;padding:0}
+.desk .images legend,.desk .listingPreview>h2,.desk .fullPreview {font:650 17px/1.4 var(--font-dm-sans),sans-serif;letter-spacing:0;margin-block-end:8px}
+.desk .choices {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(138px,100%),1fr));gap:12px;margin-top:12px}
+.desk .choices>div {position:relative;min-width:0}
+.desk .choices button:first-child {width:100%;min-height:48px}
+.desk .choices img {width:100%;aspect-ratio:1.45;object-fit:contain;background:var(--color-bg-secondary);display:block}
+.desk .choices button[aria-pressed=true] {outline:2px solid var(--lime);outline-offset:2px}
+.desk .choices span {display:flex;align-items:center;gap:5px;padding:6px;color:var(--lime);font-size:13px}
+.desk .choices button+button {position:absolute;top:3px;inset-inline-end:3px;display:grid;place-items:center;width:44px;height:44px;background:#111212dd;border-radius:50%}
+.desk .listingPreview {min-width:0;max-width:30rem;margin-block-end:24px}
+.desk .listingPreview>h2,.desk .fullPreview {padding-bottom:10px;border-bottom:1px solid var(--line);margin-block-end:14px}
+.desk .listingPreview article {pointer-events:none}
+.desk .listingPreview:has(.previewOptions)>h2 {border:0;margin:0;padding:0}
+.desk .previewOptions {display:flex;gap:0 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:14px}
+.desk .previewOptions button {color:var(--soft);font-size:14px;font-weight:650;min-height:44px;min-width:44px;border-bottom:2px solid transparent}
+.desk .previewOptions button[aria-pressed=true] {color:var(--lime);border-color:currentColor}
+@media(min-width:860px) {
+ .desk .sidePreview {position:sticky;top:100px}
+}

@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Finanszírozást keres",
-    "filmPitch": "Egy nyomasztó éjszakán egy írónő sorra írja a történeteket. Mindegyikből rövidfilm lesz. Az epizódokat maga az írónő köti össze.",
+    "filmPitch": "Egy írónő egyetlen éjszaka alatt egyik történetet írja a másik után. A tervezett horrorfilmben minden történetből önálló rövidfilm születik.",
     "authorBio": "Mónica novellákat és forgatókönyveket ír, valamint irodalmi műhelyeket vezet.",
     "horrorFilm": "Egy tervezett horrorfilm finanszírozása",
     "productionAndDirection": "Anyagi támogatás, producer és a horror iránt érdeklődő rendező",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Válaszd ki, melyik kép jelenjen meg a Spotlight áttekintő oldalán.",
+    "listingPreview": "Előnézet a Spotlight áttekintő oldalán",
+    "fullPreview": "Teljes bejegyzés",
     "desk": "Szerkesztőség",
     "intro": "Minden film egy ötlettel kezdődik. Mutasd meg, min dolgozol, kik állnak mögötte, és mit szeretnél elérni.",
     "question": "Mit szeretnél bemutatni?",

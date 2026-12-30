@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Finanzierung gesucht",
-    "filmPitch": "In einer beklemmenden Nacht schreibt eine Autorin Geschichte um Geschichte. Jede wird zu einem eigenen Kurzfilm. Die Autorin selbst verbindet die Episoden.",
+    "filmPitch": "Eine Schriftstellerin schreibt in einer Nacht mehrere Horrorgeschichten. Jede soll eine eigene Episode des geplanten Films werden.",
     "authorBio": "Mónica schreibt Kurzgeschichten und Drehbücher und leitet Literaturworkshops.",
     "horrorFilm": "Finanzierung für einen geplanten Horrorfilm",
     "productionAndDirection": "Finanzielle Unterstützung, Produktion und Regie mit Interesse am Horrorgenre",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Wähle das Bild, das in der Spotlight-Übersicht erscheinen soll.",
+    "listingPreview": "Vorschau in der Spotlight-Übersicht",
+    "fullPreview": "Vollständiger Beitrag",
     "desk": "Redaktion",
     "intro": "Jeder Film beginnt mit einer Idee. Zeig uns, woran du arbeitest, wer dahintersteckt und was du erreichen möchtest.",
     "question": "Was möchtest du vorstellen?",

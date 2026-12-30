@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "制作資金を募集中",
-    "filmPitch": "息苦しい夜、ある作家が次々と物語を書く。それぞれが一本の短編映画になり、作家自身が各話をつないでいく。",
+    "filmPitch": "夜、ひとりの女性作家が次々と物語を書き上げる。企画中のこのホラー長編では、物語の一つひとつが独立した短編映画になる。",
     "authorBio": "モニカは短編小説と脚本を執筆し、文学のワークショップを主宰しています。",
     "horrorFilm": "ホラー長編映画の企画資金",
     "productionAndDirection": "資金援助、プロデューサー、ホラーに関心のある監督",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Spotlightの一覧に表示する画像を選んでください。",
+    "listingPreview": "Spotlight一覧でのプレビュー",
+    "fullPreview": "投稿の全文",
     "desk": "編集部",
     "intro": "どの映画も一つのアイデアから始まります。取り組んでいることや仲間、目指していることを教えてください。",
     "question": "何を紹介しますか？",

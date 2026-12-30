@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Em busca de financiamento",
-    "filmPitch": "Em uma noite sufocante, uma escritora cria um conto após o outro. Cada conto vira um curta-metragem. A própria escritora une os episódios.",
+    "filmPitch": "Uma escritora passa a noite escrevendo um conto atrás do outro. Neste projeto de longa de terror, cada conto vai virar um curta independente.",
     "authorBio": "Mónica escreve contos e roteiros e conduz oficinas literárias.",
     "horrorFilm": "Financiamento para um projeto de longa de terror",
     "productionAndDirection": "Apoio financeiro, produção e direção com interesse em terror",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Escolha a imagem que vai aparecer na página principal do Spotlight.",
+    "listingPreview": "Prévia na página do Spotlight",
+    "fullPreview": "Publicação completa",
     "desk": "Redação",
     "intro": "Todo filme começa com uma ideia. Conte em que você está trabalhando, quem participa e o que pretende alcançar.",
     "question": "O que você quer apresentar?",

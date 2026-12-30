@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Financiering gezocht",
-    "filmPitch": "Tijdens een beklemmende nacht schrijft een auteur het ene verhaal na het andere. Elk verhaal wordt een korte film. De schrijfster zelf verbindt de afleveringen.",
+    "filmPitch": "Een schrijfster schrijft ’s nachts het ene verhaal na het andere. In de geplande horrorfilm wordt elk verhaal een aparte kortfilm.",
     "authorBio": "Mónica schrijft korte verhalen en scenario’s en geeft literaire workshops.",
     "horrorFilm": "Financiering voor een geplande horrorfilm",
     "productionAndDirection": "Financiële steun, een producent en een regisseur met interesse in horror",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Kies de afbeelding die in het Spotlight-overzicht verschijnt.",
+    "listingPreview": "Voorbeeld in het Spotlight-overzicht",
+    "fullPreview": "Volledig bericht",
     "desk": "Redactie",
     "intro": "Elke film begint met een idee. Laat zien waaraan je werkt, wie meedoet en wat je wilt bereiken.",
     "question": "Wat wil je voorstellen?",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
@@ -14,7 +14,7 @@ import { mergeFormDraft } from "@/lib/form-draft";
 import { useFormDraft } from "@/lib/use-form-draft";
 import { useFormRouter } from "@/lib/use-form-router";
 import FormDraftStatus from "@/components/FormDraftStatus";
-import { DeskFields, Story, chooseKind, fromProject, proposal, toContent, validProposal, type Proposal } from "./DeskFields";
+import { DeskFields, ListingPreview, Story, chooseKind, fromProject, proposal, toContent, validProposal, type Proposal } from "./DeskFields";
 import DeskQueue from "./DeskQueue";
 import BlogQueue from "./BlogQueue";
 import s from "./Desk.module.css";
@@ -136,6 +136,14 @@ function restore(defaults:Proposal,saved:Record<string,unknown>,sources:FocusSou
   };
 }
 
+// Keep a single preview beside the form or directly under the cover choices on small screens.
+function subscribeToWidth(notify:()=>void) {
+  const query=window.matchMedia("(max-width: 859px)");
+  query.addEventListener("change",notify);
+  return ()=>query.removeEventListener("change",notify);
+}
+const narrowScreen=()=>window.matchMedia("(max-width: 859px)").matches;
+
 function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:FocusSources;kind?:FocusKind;project?:string;send:Send}) {
   const t=useTranslations("FocusDesk"), ui=useTranslations(), focus=useTranslations("Focus");
   const router=useFormRouter();
@@ -164,6 +172,8 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
     return ()=>session.abort();
   },[accountId]);
   const content=toContent(row);
+  const narrow=useSyncExternalStore(subscribeToWidth,narrowScreen,()=>false);
+  const preview=<ListingPreview content={content} author={sources.author}/>;
   const consented=rights && (!content.screenplay || pdfRights);
   const disabled=preparing || posting || uploading || !draft.loaded || (removed.length>0 && !cleanupFailed);
   // Only explicit removals of this account's uploads qualify. The server
@@ -258,8 +268,10 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
             </button>;
           })}</div>
         </>}
-        {row.step===2 && <DeskFields row={row} change={change} sources={sources} accountId={accountId} onBusyChange={setUploading}/>}
+        {row.step===2 && <DeskFields row={row} change={change} sources={sources} accountId={accountId} onBusyChange={setUploading} inlinePreview={narrow && preview}/>}
         {row.step===3 && <>
+          {preview}
+          <h2 className={s.fullPreview}>{t("fullPreview")}</h2>
           <Story content={content} author={sources.author} full/>
           <label className={s.toggle}><input type="checkbox" checked={rights} required onChange={e=>setRights(e.target.checked)}/>{t("approval")}</label>
           {content.screenplay && <label className={s.toggle}>
@@ -282,8 +294,9 @@ function Wizard({accountId,sources,kind,project,send}:{accountId:string;sources:
           }}>{row.kind && <Save size={16}/>}{row.kind?ui("Apps.saveDraft"):ui("FocusInvitation.later")}</button>
         </div>
       </fieldset>
-      <aside>
-        {row.step<3 && <Story content={content} author={sources.author}/>}
+      <aside className={row.step===2?s.sidePreview:undefined}>
+        {row.step===2 && !narrow && preview}
+        {row.step===1 && <Story content={content} author={sources.author}/>}
         <div className={s.footnote}><FormDraftStatus draft={draft}/></div>
       </aside>
     </form>

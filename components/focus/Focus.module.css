@@ -28,7 +28,7 @@
 .filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
 .filters label {font-weight:600;min-width:0;font-size:13px}
 .filters select {display:block;margin-block:5px 12px;background:var(--color-bg-secondary);border:1px solid var(--color-border);padding-inline:10px}
-.hero,.card,.lead,.photo,.thumbs>div,.file {position:relative;min-width:0}
+.hero,.card,.lead,.photo,.file {position:relative;min-width:0}
 .photo {aspect-ratio:1.78;overflow:hidden;background:var(--color-bg-secondary)}
 .photo img {object-fit:contain}
 .hero,.card[data-picture=false] {background:var(--color-bg-secondary)}
@@ -58,7 +58,7 @@
 .card[data-picture=false] .kicker {padding-inline-end:38px;min-height:30px}
 .card h3 {font-size:clamp(17px,1.45vw,21px);line-height:1.24;letter-spacing:-.02em;margin:7px 0;display:flex;gap:10px;justify-content:space-between;font-weight:700}
 .card h3 svg {flex-shrink:0}
-.card>a:hover h3,.hero>a:hover h2 {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.card>a[href]:hover h3,.hero>a[href]:hover h2 {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .need,.meter {margin-top:10px;font-size:14px;font-weight:600}
 .meter progress {display:block;width:100%;height:10px;margin-block:6px;accent-color:var(--color-gold)}
 .home {margin-top:clamp(12px,1.65vw,24px);padding-top:clamp(20px,2vw,30px);border-top:1px solid var(--color-border-light)}
@@ -189,12 +189,7 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
 .file {padding:10px 14px;overflow:hidden;border:1px solid var(--color-border);color:var(--color-gold)}
 .file input[type=file] {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .file:focus-within {outline:2px solid var(--color-gold)}
-.thumbs {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(148px,100%),1fr));gap:10px}
-.thumbs button:first-child,.upload video {width:100%}
-.thumbs button:last-child {position:absolute;top:3px;inset-inline-end:3px;display:grid;place-items:center;width:44px;height:44px;background:#111212dd;border-radius:50%}
-.thumbs button[aria-pressed=true] {outline:2px solid var(--color-gold)}
-.thumbs img {width:100%;height:auto;object-fit:cover;aspect-ratio:1.45}
-.thumbs span {display:flex;align-items:center;gap:5px;padding:6px;color:var(--color-gold);font-size:13px}
+.upload video {width:100%}
 .upload video {max-height:370px;background:#090909}
 @media(max-width:1040px){
   .tiles {grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -286,7 +281,7 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
 .cardActions {display:flex;flex-wrap:wrap;gap:0 22px;padding-block:6px 12px}
 .cardActions a {min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:650}
 .cardActions a:last-child {color:var(--color-gold)}
-.cardActions a:hover {text-decoration:underline;text-underline-offset:4px}
+.cardActions a[href]:hover {text-decoration:underline;text-underline-offset:4px}
 .hero .cardActions,.home .card:only-child .cardActions,.card[data-picture=false] .cardActions {padding-inline:22px}
 .lead:has(.pager) .hero:has(.cardActions) {padding-bottom:70px}
 .lead:has(.pager) .hero:has(.cardActions) .caption {padding-bottom:12px}
@@ -308,9 +303,6 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
 }
 .works {margin-block:12px;line-height:1.7;color:var(--color-text-secondary)}
 .works bdi {font-weight:650;color:var(--color-text-primary)}
-.photo:has(.photoLabel) {min-height:160px}
-.photo:has(.photoLabel) img {height:calc(100% - 32px)!important}
-.photoLabel {position:absolute;inset-inline:0;bottom:0;text-align:center;padding:6px 8px;color:var(--color-text-secondary);font-size:13px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .portraitGallery {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-block:22px}
 .portraitGallery h3 {grid-column:1/-1;font-size:15px;font-weight:650;margin-bottom:4px}
 .portraitGallery .gallery {display:contents}
@@ -348,3 +340,24 @@ button.button[aria-expanded] {color:var(--color-bg-primary)}
 }
 .callTitle {margin-block-end:14px}
 .article:has(#topic-self:not([hidden])) .topicActions .action {display:none}
+
+/* The author portrait belongs to the byline, separate from a project's cover. */
+.pitch {margin-block-start:14px;max-width:65ch;font-size:16px;line-height:1.5}
+.writer {display:flex;align-items:center;gap:12px;margin-block:14px;color:var(--color-text-secondary);font-weight:600;font-size:15px}
+.writer span {display:block;position:relative;flex:none;width:60px;aspect-ratio:1;overflow:hidden}
+.writer img {object-fit:cover}
+.card[data-feature=funding] .kicker {min-height:26px;padding-inline-end:42px}
+.card[data-feature=funding] .cardActions {padding-inline:18px}
+.card[data-feature=funding] .request {display:block;overflow:visible;max-width:70ch}
+.card[data-feature=funding] h3 svg {margin-inline-start:4px}
+.tiles .card[data-feature=funding]:only-child h3 {
+  align-items:center;justify-content:flex-start;font:400 clamp(30px,3.5vw,54px)/1.16 var(--font-anton),Impact,sans-serif;
+  text-transform:uppercase;letter-spacing:0;text-wrap:balance;margin-block:10px}
+@media(min-width:821px) {
+  .tiles .card[data-feature=funding]:only-child {--inset:clamp(24px,2.4vw,36px)}
+  .tiles .card[data-author-photo]:only-child {--portrait:clamp(144px,14vw,184px);--inset:calc(var(--portrait) + 68px);min-height:calc(var(--portrait) + 110px)}
+  .tiles .card[data-feature=funding]:only-child .caption {padding:30px 64px 10px;padding-inline-start:var(--inset)}
+  .tiles .card[data-feature=funding]:only-child .cardActions {padding:6px 28px 16px;padding-inline-start:var(--inset)}
+  .tiles .card:only-child .writer {position:absolute;inset-inline-start:30px;top:30px;width:var(--portrait);margin:0;display:block;text-align:center}
+  .tiles .card:only-child .writer span {width:100%;margin-bottom:10px}
+}

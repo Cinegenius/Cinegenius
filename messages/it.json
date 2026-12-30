@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "In cerca di finanziamenti",
-    "filmPitch": "In una notte opprimente una scrittrice scrive un racconto dopo l’altro. Ogni racconto diventa un cortometraggio. È lei a unire gli episodi.",
+    "filmPitch": "Una scrittrice passa la notte a scrivere un racconto dopo l’altro. Il progetto è un film horror a episodi in cui ogni racconto diventa un cortometraggio a sé.",
     "authorBio": "Mónica scrive racconti e sceneggiature e conduce laboratori letterari.",
     "horrorFilm": "Finanziamento per un progetto di lungometraggio horror",
     "productionAndDirection": "Sostegno economico, produzione e regia con interesse per il cinema horror",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Scegli l’immagine da mostrare nella pagina principale di Spotlight.",
+    "listingPreview": "Anteprima nella pagina di Spotlight",
+    "fullPreview": "Post completo",
     "desk": "Redazione",
     "intro": "Ogni film nasce da un’idea. Raccontaci a cosa lavori, chi partecipa e cosa vuoi ottenere.",
     "question": "Cosa vuoi presentare?",

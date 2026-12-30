@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "Poszukiwane finansowanie",
-    "filmPitch": "W ciągu jednej dusznej nocy pisarka tworzy kolejne opowiadania. Każde staje się filmem krótkometrażowym. Sama autorka łączy poszczególne odcinki.",
+    "filmPitch": "Nocą pisarka tworzy jedno opowiadanie po drugim. W planowanym horrorze każde z nich ma stać się osobnym filmem krótkometrażowym.",
     "authorBio": "Mónica pisze opowiadania i scenariusze oraz prowadzi warsztaty literackie.",
     "horrorFilm": "Finansowanie planowanego horroru pełnometrażowego",
     "productionAndDirection": "Wsparcie finansowe, producent i reżyser zainteresowany horrorem",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Wybierz zdjęcie, które pojawi się na liście wpisów w Spotlight.",
+    "listingPreview": "Podgląd na liście wpisów w Spotlight",
+    "fullPreview": "Pełny wpis",
     "desk": "Redakcja",
     "intro": "Każdy film zaczyna się od pomysłu. Pokaż, nad czym pracujesz, kto za tym stoi i co chcesz osiągnąć.",
     "question": "Co chcesz przedstawić?",

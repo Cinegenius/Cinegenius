@@ -3,6 +3,7 @@ import {FOCUS_KINDS, focusKinds, focusNeeds, focusHasProject, type FocusKind, ty
 export const focusTabs = ["discover", "people", "projects", "set", "equipment", "funding", "cinema", "other", "saved"] as const;
 export type FocusTab = typeof focusTabs[number];
 export type FocusCard = Pick<FocusPublic, "id"|"kind"|"editorial"|"kinds"|"title"|"intro"|"author"|"image"|"phase"|"need"|"pay"|"needs"|"city"|"country"|"language"|"genre"|"year"|"minutes"|"highlight"|"goal"|"raised"|"until"> & {
+  authorPhoto?: {src:string; focalPoint?:unknown};
   available: boolean;
   funding: boolean;
   factSearch?: string;
@@ -31,7 +32,7 @@ export function cardView(item:FocusCard,tab?:FocusTab,filters?:Facets) {
   return {active,portrait,request,summary:active && item.previews?.[active] || item.intro};
 }
 
-export function focusCard(entry: FocusPublic, role?: string | ((id:string)=>string)): FocusCard {
+export function focusCard(entry: Omit<FocusPublic,"profileSlug"|"publishedAt">, role?: string | ((id:string)=>string)): FocusCard {
   const {id, kind, kinds, title, intro, author, phase, city, country, language, genre, year, minutes, highlight, goal, raised, until} = entry;
   const needs = focusNeeds(entry).flatMap(({need,pay},index) => {
     const label = typeof role==="function" ? role(need) : index===0 ? role : undefined;
@@ -52,7 +53,7 @@ export function focusCard(entry: FocusPublic, role?: string | ((id:string)=>stri
     support:excerpt(entry.answers?.support),
     screening:next?.date ? {name:next.name,date:next.date,...(next.time && {time:next.time})} : undefined,
     factSearch:entry.facts?.flatMap(fact=>[fact.name,fact.detail,fact.date,fact.time]).filter(Boolean).join(" "),
-    image:entry.image || entry.photos?.[0], ...needs[0], needs:needs.length>1 ? needs : undefined, available:!!(entry.vimeo || entry.clip),
+    image:entry.editorial ? undefined : entry.image || entry.photos?.[0], ...needs[0], needs:needs.length>1 ? needs : undefined, available:!!(entry.vimeo || entry.clip),
     funding:!!(focusKinds(entry).includes("funding") || goal || entry.campaign || entry.paypal || entry.purpose)};
 }
 

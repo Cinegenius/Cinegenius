@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "寻求资金支持",
-    "filmPitch": "在一个令人窒息的夜晚，一位女作家写下一个又一个故事。每个故事都成为一部短片，作家本人将各段故事串联起来。",
+    "filmPitch": "夜里，一位女作家写下一个又一个故事。在这部筹拍中的恐怖长片里，每个故事都将拍成一部独立的短片。",
     "authorBio": "莫妮卡创作短篇小说和电影剧本，也主持文学工作坊。",
     "horrorFilm": "筹拍恐怖长片所需的资金",
     "productionAndDirection": "资金支持、制片人和对恐怖片感兴趣的导演",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "选择要在 Spotlight 列表中显示的图片。",
+    "listingPreview": "Spotlight 列表预览",
+    "fullPreview": "完整帖子",
     "desk": "编辑部",
     "intro": "每部电影都始于一个想法。告诉我们你正在做什么、谁参与其中，以及你希望实现什么目标。",
     "question": "你想介绍什么？",

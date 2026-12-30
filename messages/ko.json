@@ -17800,7 +17800,7 @@
   },
   "Focus": {
     "seekingFunding": "제작비 모집 중",
-    "filmPitch": "숨 막히는 어느 밤, 한 작가가 잇달아 이야기를 써 내려간다. 각각의 이야기는 단편 영화가 되고 작가 자신이 에피소드를 연결한다.",
+    "filmPitch": "한 여성 작가가 밤새 이야기를 한 편씩 써 내려간다. 기획 중인 이 장편 공포 영화에서는 각 이야기가 독립된 단편 영화로 펼쳐질 예정이다.",
     "authorBio": "모니카는 단편 소설과 시나리오를 쓰고 문학 워크숍을 진행합니다.",
     "horrorFilm": "기획 중인 장편 공포 영화 제작비 마련",
     "productionAndDirection": "재정 지원, 프로듀서, 공포 장르에 관심 있는 감독",
@@ -17856,6 +17856,9 @@
     "formats": "6 × JPG / PNG / WebP / HEIC ≤ 4 MiB · MP4 (H.264, AAC) ≤ 60 s · 1920 px · 3 MiB"
   },
   "FocusDesk": {
+    "coverHint": "Spotlight 목록에 표시할 이미지를 선택하세요.",
+    "listingPreview": "Spotlight 목록 미리보기",
+    "fullPreview": "게시물 전체 보기",
     "desk": "편집부",
     "intro": "모든 영화는 하나의 아이디어로 시작합니다. 어떤 작업을 누구와 함께 하고 있으며 무엇을 이루고 싶은지 알려 주세요.",
     "question": "무엇을 소개하고 싶으세요?",

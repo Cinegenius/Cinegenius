@@ -2,8 +2,7 @@
 
 import {useEffect, useRef, useState} from "react";
 import {useTranslations} from "next-intl";
-import {Check, Download, FileUp, ImagePlus, Video, X} from "lucide-react";
-import MediaImage from "@/components/MediaImage";
+import {Download, FileUp, ImagePlus, Video, X} from "lucide-react";
 import {FOCUS_SCREENPLAY_AUDIENCES,focusKinds,type FocusContent} from "@/lib/focus";
 import {parseFocusUpload} from "@/lib/focus-media";
 import styles from "./Focus.module.css";
@@ -56,14 +55,10 @@ export default function FocusUploads({accountId,content,onChange,onBusyChange}:P
       if(!controller.signal.aborted) setError(pdf?failedPdf:failedMedia);
     } finally {
       if(!controller.signal.aborted) {
-        if(uploaded.length) onChange(pdf?{screenplay:uploaded[0],screenplayAudience:"private"}:video?{clip:uploaded[0]}:{photos:[...photos,...uploaded],image:content.image||uploaded[0]});
+        if(uploaded.length) onChange(pdf?{screenplay:uploaded[0],screenplayAudience:"private"}:video?{clip:uploaded[0]}:{photos:[...photos,...uploaded],image:content.image||photos[0]||uploaded[0]});
         request.current=null;setPdfBusy(false);setBusy(false);onBusyChange(false);
       }
     }
-  }
-  function remove(url:string) {
-    const rest=photos.filter(photo=>photo!==url);
-    onChange(url===content.clip ? {clip:undefined} : {photos:rest,...(content.image===url?{image:rest[0]}:{})});
   }
   const audience=content.screenplayAudience??"private";
   const pdfError=error.startsWith("FocusPdf.");
@@ -97,7 +92,7 @@ export default function FocusUploads({accountId,content,onChange,onBusyChange}:P
       {pdfError && <div role="alert">{t(error)}</div>}
     </fieldset>}
     <fieldset className={styles.upload} disabled={busy} aria-busy={busy}>
-      <legend>{t("profile.sectionPhotos")} · {t("CompanyVideos.video")}</legend>
+      <legend>{t("Schools.cover")} · {t("profile.sectionPhotos")} · {t("CompanyVideos.video")}</legend>
       <p className={styles.muted}>{t("Focus.formats")}</p>
       <div className={styles.flex}>
         {photos.length<6 && <label className={styles.file}><ImagePlus aria-hidden size={18}/>{t("profile.uploadPhotos")}
@@ -110,15 +105,8 @@ export default function FocusUploads({accountId,content,onChange,onBusyChange}:P
           }}/></label>}
       </div>
       <div role="status">{busy && !pdfBusy?t("Ui.text_57c7dba7e17bc8"):error && !pdfError?t(error):""}</div>
-      {!!photos.length && <div className={styles.thumbs}>{photos.map((url,i)=><div key={url}>
-        <button type="button" aria-label={t("Schools.cover")+" "+(i+1)} aria-pressed={url===content.image} onClick={()=>onChange({image:url})}>
-          <MediaImage src={url} width={220} height={150} alt="" unoptimized/>
-          {url===content.image && <span><Check size={16} aria-hidden/>{t("Schools.cover")}</span>}
-        </button>
-        <button type="button" aria-label={t("setup.copy0")+" "+(i+1)} onClick={()=>remove(url)}><X size={18}/></button>
-      </div>)}</div>}
       {content.clip && <div><video playsInline controls preload="metadata" src={content.clip} aria-label={t("CompanyVideos.video")}/>
-        <button className={styles.action} type="button" onClick={()=>remove(content.clip!)}><X size={16}/>{t("profile.removePhoto")}</button></div>}
+        <button className={styles.action} type="button" onClick={()=>onChange({clip:undefined})}><X size={16}/>{t("profile.removePhoto")}</button></div>}
     </fieldset>
   </>;
 }
