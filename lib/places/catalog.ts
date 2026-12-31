@@ -3,7 +3,7 @@ import rawData from './catalog.json' with { type: 'json' };
 import { aliasOverrides, cityName, countryCode, countryName, placeKey, type Place } from './core';
 import { isPersonalPlaceLabel } from './personal-location';
 type LocalNames=Record<string,string>;
-type CityEntry={id:string;name:string;country:string;region:string;district:string;aliases:string[];names:LocalNames};
+type CityEntry={id:string;selectionOnly?:boolean;name:string;country:string;region:string;district:string;aliases:string[];names:LocalNames};
 type RegionEntry={id:string;code:string;name:string;country:string;aliases:string[];names:LocalNames};
 const data=rawData as {countries:string[];regions:RegionEntry[];districts:{id:string;name:string;names:LocalNames}[];cities:CityEntry[]};
 export const placeCatalog=data;

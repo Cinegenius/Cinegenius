@@ -22,6 +22,8 @@ function legacyCityPoint(row: Record<string, unknown>) {
   // A suffix may be a region, but never silently discard another city or an address.
   for (let end = parts.length; end > 0; end--) {
     for (const city of placeCandidatesForLabel(parts.slice(0, end).join(', '), country)) {
+      // Newly added names must not put an unreviewed legacy location on the map.
+      if (city.selectionOnly) continue;
       if (row.place_region_id && row.place_region_id !== city.region) continue;
       const region = regions.get(city.region);
       if (typeof row.place_region_name === 'string' && row.place_region_name.trim()

@@ -1,0 +1,297 @@
+{
+  "source": "https://download.geonames.org/export/dump/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "snapshot": "2026-12-31",
+  "inputSha256": {
+    "AT.zip": "5f0eabd16d3ae71f83e640571a6be882a12822b49cde5a5c860e4bafd3de097d",
+    "CH.zip": "5041fab88f9079040d62e68e5db99d7a569504ebeea4d8c23cec753adadda602",
+    "CZ.zip": "a412fc5c74b0a6d39b2e9976fca98e6963aa9640edb1e42aad6cb13e82b01c18",
+    "DE.zip": "13a2e3c019179181fad71a67627572aabcc9d42405d6cbbd80ea85ed5d489ca5",
+    "IT.zip": "0e40966f341d92a4b99efa900248cd7b1f3b561a5d8b55e12d4e1a0c99b19084",
+    "JP.zip": "c19b9f97224cdca6ce7d2aae411cd4564be994ebc22d88381b3d3636f46f3129",
+    "PT.zip": "8440d7a3a019d1f379f24e4842893acb3aa4701dfcb2bcbab8c16cf957c26e7c",
+    "UY.zip": "72f670ab48237b7b3b755e2bbacd9b9b92294e6450ea401954c2da4cd17e59e7",
+    "admin2Codes.txt": "51d82beb4c376a9f18054441da0892e227e54278289086db8b785d3dd950d01e"
+  },
+  "cities": [
+    {
+      "id": "geonames:2767210",
+      "name": "Rosenbach",
+      "country": "AT",
+      "region": "AT:geonames:2774686",
+      "district": "geonames:2762367",
+      "districtName": "Politischer Bezirk Villach Land",
+      "aliases": [
+        "Rosenbach"
+      ],
+      "names": {},
+      "lat": 46.53333,
+      "lng": 14.03333
+    },
+    {
+      "id": "geonames:2767468",
+      "name": "Ried im Traunkreis",
+      "country": "AT",
+      "region": "AT:geonames:2769848",
+      "district": "geonames:2774389",
+      "districtName": "Politischer Bezirk Kirchdorf an der Krems",
+      "aliases": [
+        "Ried im Traunkreis",
+        "RiedimTraunkreis"
+      ],
+      "names": {},
+      "lat": 48.02581,
+      "lng": 14.07452
+    },
+    {
+      "id": "geonames:2771828",
+      "name": "Matrei in Osttirol",
+      "country": "AT",
+      "region": "AT:geonames:2763586",
+      "district": "geonames:2772504",
+      "districtName": "Politischer Bezirk Lienz",
+      "aliases": [
+        "Matrei in Osttirol"
+      ],
+      "names": {},
+      "lat": 47.0,
+      "lng": 12.53333
+    },
+    {
+      "id": "geonames:2773698",
+      "name": "Korneuburg",
+      "country": "AT",
+      "region": "AT:geonames:2770542",
+      "district": "geonames:2773697",
+      "districtName": "Politischer Bezirk Korneuburg",
+      "aliases": [
+        "Korneuburg"
+      ],
+      "names": {},
+      "lat": 48.35,
+      "lng": 16.33333
+    },
+    {
+      "id": "geonames:2661506",
+      "name": "Biglen",
+      "country": "CH",
+      "region": "CH:geonames:2661551",
+      "district": "geonames:8260142",
+      "districtName": "Bern-Mittelland District",
+      "aliases": [
+        "Biglen"
+      ],
+      "names": {},
+      "lat": 46.92629,
+      "lng": 7.62508
+    },
+    {
+      "id": "geonames:2661766",
+      "name": "Altstätten",
+      "country": "CH",
+      "region": "CH:geonames:2658821",
+      "district": "geonames:7285000",
+      "districtName": "Wahlkreis Rheintal",
+      "aliases": [
+        "Altstaetten",
+        "Altstätten"
+      ],
+      "names": {},
+      "lat": 47.37766,
+      "lng": 9.54746
+    },
+    {
+      "id": "geonames:8029943",
+      "name": "Oberägeri",
+      "country": "CH",
+      "region": "CH:geonames:2657907",
+      "district": "geonames:6458807",
+      "districtName": "Zug",
+      "aliases": [
+        "Oberaegeri",
+        "Oberägeri"
+      ],
+      "names": {},
+      "lat": 47.13614,
+      "lng": 8.6144
+    },
+    {
+      "id": "geonames:3078122",
+      "name": "Čerčany",
+      "country": "CZ",
+      "region": "CZ:geonames:3339576",
+      "district": "geonames:3079506",
+      "districtName": "Okres Benešov",
+      "aliases": [
+        "Čerčany"
+      ],
+      "names": {},
+      "lat": 49.85293,
+      "lng": 14.70299
+    },
+    {
+      "id": "geonames:2861422",
+      "name": "Oberammergau",
+      "country": "DE",
+      "region": "DE:geonames:2951839",
+      "district": "geonames:2861322",
+      "districtName": "Upper Bavaria",
+      "aliases": [
+        "Oberammergau"
+      ],
+      "names": {},
+      "lat": 47.59812,
+      "lng": 11.06692
+    },
+    {
+      "id": "geonames:2861923",
+      "name": "Nordkirchen",
+      "country": "DE",
+      "region": "DE:geonames:2861876",
+      "district": "geonames:2867539",
+      "districtName": "Regierungsbezirk Münster",
+      "aliases": [
+        "Nordkirchen"
+      ],
+      "names": {},
+      "lat": 51.73827,
+      "lng": 7.52197
+    },
+    {
+      "id": "geonames:2893023",
+      "name": "Kappeln",
+      "country": "DE",
+      "region": "DE:geonames:2838632",
+      "district": "",
+      "districtName": "",
+      "aliases": [
+        "Kappeln"
+      ],
+      "names": {},
+      "lat": 54.66122,
+      "lng": 9.9313
+    },
+    {
+      "id": "geonames:2894771",
+      "name": "Johanniskirchen",
+      "country": "DE",
+      "region": "DE:geonames:2951839",
+      "district": "geonames:2863622",
+      "districtName": "Lower Bavaria",
+      "aliases": [
+        "Johanniskirchen"
+      ],
+      "names": {},
+      "lat": 48.53333,
+      "lng": 12.95
+    },
+    {
+      "id": "geonames:2949976",
+      "name": "Bernried am Starnberger See",
+      "country": "DE",
+      "region": "DE:geonames:2951839",
+      "district": "geonames:2861322",
+      "districtName": "Upper Bavaria",
+      "aliases": [
+        "Bernried",
+        "Bernried am Starnberger See"
+      ],
+      "names": {},
+      "lat": 47.86604,
+      "lng": 11.29386
+    },
+    {
+      "id": "geonames:3175735",
+      "name": "Guagnano",
+      "country": "IT",
+      "region": "IT:geonames:3169778",
+      "district": "geonames:3174952",
+      "districtName": "Provincia di Lecce",
+      "aliases": [
+        "Guagnano"
+      ],
+      "names": {},
+      "lat": 40.40123,
+      "lng": 17.94902
+    },
+    {
+      "id": "geonames:1854037",
+      "name": "Onna",
+      "country": "JP",
+      "region": "JP:geonames:1854345",
+      "district": "geonames:1858371",
+      "districtName": "Kunigami-gun",
+      "aliases": [
+        "Onna",
+        "Onna-son",
+        "Onnason",
+        "恩納",
+        "恩納村"
+      ],
+      "names": {
+        "ja": "恩納村"
+      },
+      "lat": 26.49543,
+      "lng": 127.85098
+    },
+    {
+      "id": "geonames:2263561",
+      "name": "Santana da Serra",
+      "country": "PT",
+      "region": "PT:geonames:2270984",
+      "district": "geonames:8010443",
+      "districtName": "Ourique",
+      "aliases": [
+        "Santa Ana da Serra",
+        "Santana da Serra"
+      ],
+      "names": {},
+      "lat": 37.50075,
+      "lng": -8.30108
+    },
+    {
+      "id": "geonames:3442867",
+      "name": "Costa Azul",
+      "country": "UY",
+      "region": "UY:geonames:3443411",
+      "district": "geonames:11820829",
+      "districtName": "La Floresta",
+      "aliases": [
+        "Costa Azul",
+        "CostaAzul"
+      ],
+      "names": {},
+      "lat": -34.76524,
+      "lng": -55.6588
+    },
+    {
+      "id": "geonames:3443785",
+      "name": "Balneario Argentino",
+      "country": "UY",
+      "region": "UY:geonames:3443411",
+      "district": "geonames:11820829",
+      "districtName": "La Floresta",
+      "aliases": [
+        "Argentino",
+        "Balneario Argentino"
+      ],
+      "names": {},
+      "lat": -34.79268,
+      "lng": -55.45435
+    },
+    {
+      "id": "geonames:7838845",
+      "name": "Solymar",
+      "country": "UY",
+      "region": "UY:geonames:3443411",
+      "district": "geonames:11820810",
+      "districtName": "Ciudad De La Costa",
+      "aliases": [
+        "Solymar"
+      ],
+      "names": {},
+      "lat": -34.82906,
+      "lng": -55.9637
+    }
+  ]
+}

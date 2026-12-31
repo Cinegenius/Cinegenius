@@ -4,8 +4,8 @@
   "snapshot": "2026-11-09",
   "countries": 250,
   "regions": 3865,
-  "districts": 12896,
-  "cities": 31793,
+  "districts": 12903,
+  "cities": 31812,
   "inputSha256": {
     "countries.txt": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04",
     "regions.txt": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
@@ -46,5 +46,11 @@
       }
     },
     "unresolvedLanguageIdGroups": 110
+  },
+  "supplement": {
+    "file": "scripts/place-additions.json",
+    "sha256": "27db29b07c6661707bda406d9ea6d7977f63043f226a420eb95060a1e15785d4",
+    "snapshot": "2026-12-31",
+    "cities": 19
   }
 }
