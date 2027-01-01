@@ -171,6 +171,8 @@
     "expertise": "Hangi becerilere ve deneyimlere sahipsin?",
     "availableFor": "Hangi projelerde çalışabilirsin?",
     "intro": "Spotlight için ayrı bir tanıtım hazırla. Ekip üyesi veya şirket profilin değişmez.",
+    "vimeoDirect": "Herkese açık tek bir Vimeo videosunun doğrudan bağlantısını yapıştır. Profil bağlantısını “{links}” bölümüne ekleyebilirsin.",
+    "vimeoOptional": "Bu alanı boş da bırakabilirsin.",
     "videoRequired": "Bir klip yükle veya herkese açık bir Vimeo bağlantısı ekle."
   },
   "FocusLinks": {

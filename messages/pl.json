@@ -171,6 +171,8 @@
     "expertise": "Jakie masz umiejętności i doświadczenie?",
     "availableFor": "Przy jakich projektach możesz pracować?",
     "intro": "Przygotuj osobną prezentację do Spotlight. Twój profil członka ekipy lub firmy pozostanie bez zmian.",
+    "vimeoDirect": "Wklej bezpośredni link do jednego publicznego filmu w serwisie Vimeo. Link do profilu możesz dodać w sekcji „{links}”.",
+    "vimeoOptional": "Możesz też zostawić to pole puste.",
     "videoRequired": "Prześlij klip lub dodaj publiczny link do Vimeo."
   },
   "FocusLinks": {

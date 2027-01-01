@@ -171,6 +171,8 @@
     "expertise": "Was bringst du mit?",
     "availableFor": "Für welche Projekte bist du verfügbar?",
     "intro": "Erstelle eine eigene Vorstellung für Spotlight. Dein Crew- oder Firmenprofil bleibt unverändert.",
+    "vimeoDirect": "Füge den direkten Link zu einem einzelnen öffentlichen Vimeo-Video ein. Ein Profil kannst du unter „{links}“ verlinken.",
+    "vimeoOptional": "Du kannst dieses Feld auch leer lassen.",
     "videoRequired": "Lade einen Clip hoch oder füge einen öffentlichen Vimeo-Link ein."
   },
   "FocusLinks": {

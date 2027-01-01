@@ -171,6 +171,8 @@
     "expertise": "Una ujuzi na uzoefu gani?",
     "availableFor": "Unapatikana kwa miradi gani?",
     "intro": "Tengeneza utambulisho maalum kwa ajili ya Spotlight. Wasifu wako wa mwanatimu au wa kampuni hautabadilika.",
+    "vimeoDirect": "Bandika kiungo cha moja kwa moja cha video moja ya umma kwenye Vimeo. Unaweza kuongeza kiungo cha wasifu katika sehemu ya “{links}”.",
+    "vimeoOptional": "Unaweza pia kuacha sehemu hii wazi.",
     "videoRequired": "Pakia kipande cha video au ongeza kiungo cha Vimeo kinachoweza kufunguliwa na umma."
   },
   "FocusLinks": {

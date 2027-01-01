@@ -65,6 +65,8 @@
 .desk .text {margin:14px 0 20px}
 .desk .field {display:grid;gap:7px;font-size:14px;font-weight:600;margin:0 0 17px;min-width:0}
 .desk :is(input:not([type=checkbox],[type=file]),textarea,select){display:block;width:100%;min-width:0;max-width:100%;padding:10px 12px;background:#181b19;border:1px solid #494f49;border-radius:3px;font:400 16px/1.5 var(--font-dm-sans,system-ui),sans-serif;min-height:46px;color:var(--ink);color-scheme:dark}
+.desk .field input[aria-invalid=true] {border-color:#ffad92}
+.desk .field input[aria-invalid=true]+.note {color:#ffad92}
 .desk input::placeholder,.desk textarea::placeholder {color:#a3aba3;opacity:1}
 .desk textarea {resize:vertical}
 .desk select {white-space:nowrap;text-overflow:ellipsis;cursor:pointer}

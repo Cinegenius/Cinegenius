@@ -171,6 +171,8 @@
     "expertise": "Que habilidades e experiências você traz?",
     "availableFor": "Para quais projetos você está disponível?",
     "intro": "Crie uma apresentação exclusiva para o Spotlight. Seu perfil profissional ou empresarial não será alterado.",
+    "vimeoDirect": "Cole o link direto para um único vídeo público no Vimeo. Você pode adicionar o link de um perfil em “{links}”.",
+    "vimeoOptional": "Você também pode deixar este campo em branco.",
     "videoRequired": "Envie um clipe ou adicione um link público do Vimeo."
   },
   "FocusLinks": {

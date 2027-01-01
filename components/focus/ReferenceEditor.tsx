@@ -124,7 +124,7 @@ function ExternalTarget({onAdd}: {onAdd:(item:FocusReference)=>void}) {
           // A partially entered address must not silently disappear on preview.
           element?.setCustomValidity(raw.trim() || label.trim() ? (url ? ui("BrowserWorkspace.addLink") : t("invalid")) : "");
         }}
-        onBlur={()=>setTouched(true)} onChange={e=>setRaw(e.target.value)}/>
+        onInvalid={()=>setTouched(true)} onChange={e=>setRaw(e.target.value)}/>
     </label>
     {touched && invalid && <p id={message} role="alert">{t("invalid")}</p>}
     <label className={s.field}>

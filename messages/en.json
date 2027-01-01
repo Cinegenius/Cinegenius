@@ -171,6 +171,8 @@
     "expertise": "What skills and experience do you bring?",
     "availableFor": "What projects are you available for?",
     "intro": "Create a separate introduction for Spotlight. Your crew or company profile stays unchanged.",
+    "vimeoDirect": "Paste a direct link to one public Vimeo video. You can add a profile link under “{links}”.",
+    "vimeoOptional": "You can also leave this field blank.",
     "videoRequired": "Upload a clip or add a public Vimeo link."
   },
   "FocusLinks": {

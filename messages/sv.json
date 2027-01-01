@@ -171,6 +171,8 @@
     "expertise": "Vilka kunskaper och erfarenheter har du?",
     "availableFor": "Vilka slags projekt kan du ta dig an?",
     "intro": "Skapa en separat presentation för Spotlight. Din personliga profil eller företagsprofil ändras inte.",
+    "vimeoDirect": "Klistra in en direktlänk till en enskild offentlig video på Vimeo. Du kan lägga till en profillänk under ”{links}”.",
+    "vimeoOptional": "Du kan också lämna fältet tomt.",
     "videoRequired": "Ladda upp ett klipp eller lägg till en offentlig Vimeo-länk."
   },
   "FocusLinks": {

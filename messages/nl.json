@@ -171,6 +171,8 @@
     "expertise": "Welke kennis en ervaring breng je mee?",
     "availableFor": "Voor welke projecten ben je beschikbaar?",
     "intro": "Maak een aparte presentatie voor Spotlight. Je crew- of bedrijfsprofiel blijft ongewijzigd.",
+    "vimeoDirect": "Plak de directe link naar één openbare Vimeo-video. Een link naar een profiel kun je toevoegen onder ‘{links}’.",
+    "vimeoOptional": "Je kunt dit veld ook leeg laten.",
     "videoRequired": "Upload een fragment of voeg een openbare Vimeo-link toe."
   },
   "FocusLinks": {

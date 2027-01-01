@@ -171,6 +171,8 @@
     "expertise": "你有哪些技能和经验？",
     "availableFor": "你可以参与哪些项目？",
     "intro": "为 Spotlight 单独创建一份介绍。你的剧组成员或公司资料将保持不变。",
+    "vimeoDirect": "请粘贴单个 Vimeo 公开视频的直接链接。个人主页链接可以添加到“{links}”中。",
+    "vimeoOptional": "此栏也可以留空。",
     "videoRequired": "请上传视频片段或添加公开的 Vimeo 链接。"
   },
   "FocusLinks": {

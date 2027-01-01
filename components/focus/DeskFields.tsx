@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Download, FolderOpen, X } from "lucide-react";
 import { CrewNeeds, EditKinds, Interview, draftRoles, storyDefaults } from "./StoryFields";
@@ -17,9 +17,8 @@ import {
   type FocusContent, type FocusFact, type FocusSources, type FocusScreenplayAudience,
 } from "@/lib/focus";
 import { focusCalendarDate, parseFocusFacts } from "@/lib/focus-facts";
-import { parseFocusContent } from "@/lib/focus-server-validation";
+import { parseFocusContent, publicFocusVideo } from "@/lib/focus-server-validation";
 import { focusCampaign, focusPayPal } from "@/lib/focus-links";
-import { vimeoShowreel } from "@/lib/profile-reels";
 import { ROLE_BY_ID } from "@/lib/filmRoles";
 import { taxonomyLabel } from "@/lib/departments";
 import s from "./Desk.module.css";
@@ -107,7 +106,7 @@ export function toContent(row: Proposal): FocusContent {
   if (answers.length) values.answers=Object.fromEntries(answers);
   if (row.references.length) values.references=parseFocusReferences(row.references) ?? row.references;
   if (row.photos.length) values.photos=row.photos;
-  if (values.vimeo) values.vimeo = vimeoShowreel(values.vimeo)?.href ?? values.vimeo;
+  if (values.vimeo) values.vimeo = publicFocusVideo(values.vimeo) ?? values.vimeo;
   if (values.paypal) values.paypal = focusPayPal(row.paypal) ?? values.paypal;
   if (values.campaign) values.campaign = focusCampaign(row.campaign) ?? values.campaign;
   return {...values, title:row.title.trim(), intro:row.intro.trim(), body:row.body.trim() || (row.videoFirst ? row.intro.trim() : "")} as FocusContent;
@@ -124,7 +123,7 @@ export function ListingPreview({content,author}:{content:FocusContent;author:str
   if(!content.kind) return null;
   // Form inputs can still be incomplete. Only project the fields a visitor would see.
   const item=focusCard({
-    ...content, id:"", author, highlight:false, title:content.title || t("profile.labelTitle"),
+    ...content, vimeo:publicFocusVideo(content.vimeo) ?? undefined, id:"", author, highlight:false, title:content.title || t("profile.labelTitle"),
     facts:content.facts?.filter(fact=>fact.type!=="screening" || focusCalendarDate(fact.date??"")),
     needs:content.needs?.filter(role=>role.need && role.pay),
   },need=>taxonomyLabel(ROLE_BY_ID[need]?.label??need,t));
@@ -140,6 +139,42 @@ export function ListingPreview({content,author}:{content:FocusContent;author:str
     <ListingCard key={item.image} item={item} tab={!general && item.kind==="funding"?"funding":"discover"}
       filters={general?undefined:{kind:item.kind}}/>
   </section>;
+}
+
+function VimeoField({value, required, change, videos}: {
+  value:string; required:boolean; change:Change; videos?:string[];
+}) {
+  const t=useTranslations();
+  const id=useId();
+  const [attempted,setAttempted]=useState(false);
+  const direct=t("FocusShow.vimeoDirect",{links:t("FocusLinks.title")});
+  const hint=required ? direct : direct+" "+t("FocusShow.vimeoOptional");
+  const missing=required && !value.trim();
+  const invalidLink=!!value.trim() && !publicFocusVideo(value.trim());
+  const error=missing ? t("FocusShow.videoRequired") : invalidLink ? hint : "";
+  const showError=invalidLink || (attempted && missing);
+  return <div className={s.field}>
+    <label htmlFor={id}>{t("Ui.text_a7a93fd1930a61")}{required && " *"}</label>
+    <input id={id} name="vimeo" dir="ltr" inputMode="url" maxLength={512} required={required}
+      list={id+"-videos"} placeholder="https://vimeo.com/123456789" value={value}
+      aria-invalid={showError} aria-describedby={id+"-hint"}
+      ref={input=>{input?.setCustomValidity(error);}}
+      onChange={event=>change({vimeo:event.target.value})}
+      onInvalid={event=>{
+        setAttempted(true);
+        const input=event.currentTarget;
+        if(input.form?.querySelector("input:invalid, textarea:invalid, select:invalid")!==input) return;
+        // Show the inline hint without a tooltip covering it. The browser may also focus a later error.
+        event.preventDefault();
+        requestAnimationFrame(()=>{
+          if(!input.isConnected || input.validity.valid) return;
+          input.focus({preventScroll:true});
+          input.scrollIntoView({block:"center",behavior:"instant"});
+        });
+      }}/>
+    <small id={id+"-hint"} className={s.note}>{showError ? error : hint}</small>
+    <datalist id={id+"-videos"}>{videos?.map(url=><option key={url} value={url}/>)}</datalist>
+  </div>;
 }
 
 function CoverChoices({row,change,images}:{row:Proposal;change:Change;images:string[]}) {
@@ -182,11 +217,11 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
   const equipmentSection=row.kinds.length>1 || !!row.sections.equipment;
   const shortPitch=row.kinds.every(kind=>kind==="script" || kind==="idea");
   const images = sources ? availableImages(sources,row.projectId) : originalImage ? [originalImage] : [];
-  function field(key: TextField, label: string, attrs: {rows?: number; type?: string; maxLength?: number; min?: number; max?: number; placeholder?: string; list?: string} = {}) {
+  function field(key: TextField, label: string, attrs: {rows?: number; type?: string; maxLength?: number; min?: number; max?: number; placeholder?: string} = {}) {
     const {rows, ...rest} = attrs;
     const props = {
       name:key, value:row[key], onChange:(event:React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => change({[key]:event.target.value}),
-      required:["title","intro"].includes(key) || (key==="body" && !shortPitch && !row.videoFirst) || (key==="vimeo" && needsVideo && !row.clip),
+      required:["title","intro"].includes(key) || (key==="body" && !shortPitch && !row.videoFirst),
       maxLength:120, ...rest,
     };
     return <label className={s.field}><span>{label}{props.required && " *"}</span>
@@ -250,8 +285,7 @@ export function DeskFields({row, change, sources, originalImage, accountId, onBu
       </div>}
       {row.clip && <><video className={s.mainimg} controls playsInline preload="none" src={row.clip}/><button type="button" className={s.link} onClick={()=>change({clip:""})}>{ui("Apps.delete")} · {ui("Schools.video")}</button></>}
     </>}
-    {field("vimeo","Vimeo",{type:"url",placeholder:"https://vimeo.com/…",maxLength:512,list:"focus-videos"})}
-    <datalist id="focus-videos">{sources?.videos?.map(url=><option key={url} value={url}/>)}</datalist>
+    <VimeoField value={row.vimeo} required={needsVideo && !row.clip} change={change} videos={sources?.videos}/>
     <Interview row={row} change={change}/>
     <StoryDetails facts={row.facts} onChange={facts=>change({facts})}/>
     {isProject && <>
@@ -314,7 +348,7 @@ function detailList(rows:[string,string | number | undefined][]) {
 export function Story({content:c, author, full=false}: {content:Partial<FocusContent>;author:string;full?:boolean}) {
   const focus = useTranslations("Focus"), t = useTranslations("FocusDesk"), ui = useTranslations();
   const locale = useLocale();
-  const reel = vimeoShowreel(c.vimeo);
+  const reel = publicFocusVideo(c.vimeo) ?? undefined;
   const campaign = c.campaign && focusCampaign(c.campaign);
   const paypal = c.paypal && focusPayPal(c.paypal);
   const story=useTranslations("FocusStory");
@@ -346,8 +380,8 @@ export function Story({content:c, author, full=false}: {content:Partial<FocusCon
         {(["application","videoFirst"] as const).map(key=>c[key] &&
           <span key={key}><Check size={15} aria-hidden/>{ui("FocusShow."+key)}</span>)}
       </div>}
-      {(c.image || c.photos?.length || c.clip || reel) ? <FocusMedia title={c.title || t("story")} image={c.image} photos={c.photos} clip={c.clip} vimeo={c.vimeo} videoFirst={c.videoFirst}/> : null}
-      {reel && <p className={s.note} dir="ltr">{reel.href}</p>}
+      {(c.image || c.photos?.length || c.clip || reel) ? <FocusMedia title={c.title || t("story")} image={c.image} photos={c.photos} clip={c.clip} vimeo={reel} videoFirst={c.videoFirst}/> : null}
+      {reel && <p className={s.note} dir="ltr">{reel}</p>}
       {c.body?.trim() && c.body.trim()!==c.intro?.trim() && <div className={s.text} dir="auto">{c.body}</div>}
       {c.application && (["expertise","availableFor"] as const).map(key=>c[key] &&
         <div key={key} className={s.answer}><h3>{ui("FocusShow."+key)}</h3><p dir="auto">{c[key]}</p></div>)}

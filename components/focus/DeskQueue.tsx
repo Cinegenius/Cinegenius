@@ -120,7 +120,8 @@ function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:F
     if(lock.current) return;
     const changingContent=editing && ["edit","review","sent"].includes(next);
     if(changingContent && !focusContentFits(toContent(draft))) return setError(sizeKey);
-    if(changingContent && (!validProposal(draft) || !form.current?.reportValidity())) return setError(invalidKey);
+    if(changingContent && !form.current?.reportValidity()) return;
+    if(changingContent && !validProposal(draft)) return setError(invalidKey);
     if(next==="planned" && options.scheduledAt && !(Date.parse(options.scheduledAt)>Date.now())) return setError(invalidKey);
     if(confirm && !window.confirm(confirm)) return;
     lock.current=true;
@@ -173,8 +174,9 @@ function Inspector({accountId,entry,admin,send,update}:{accountId:string;entry:F
           {editing && <button type="button" className={s.link}
             onClick={()=>{
               if(!preview && !focusContentFits(toContent(draft))) return setError(sizeKey);
-              if(preview || (form.current?.reportValidity() && validProposal(draft))) setPreview(!preview);
-              else setError(invalidKey);
+              if(!preview && !form.current?.reportValidity()) return;
+              if(!preview && !validProposal(draft)) return setError(invalidKey);
+              setPreview(!preview);
             }}>
             {ui(preview?"Apps.edit":"Apps.formatting.preview")}</button>}
           {canReview && <button type="button" className={s.btn} disabled={hasNote}

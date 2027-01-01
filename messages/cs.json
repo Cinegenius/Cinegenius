@@ -171,6 +171,8 @@
     "expertise": "Jaké máš dovednosti a zkušenosti?",
     "availableFor": "Pro jaké projekty jsi k dispozici?",
     "intro": "Vytvoř si samostatnou prezentaci pro Spotlight. Tvůj profil člena štábu nebo firmy zůstane beze změny.",
+    "vimeoDirect": "Vlož přímý odkaz na jedno veřejné video na Vimeu. Odkaz na profil můžeš přidat v části „{links}“.",
+    "vimeoOptional": "Toto pole můžeš také nechat prázdné.",
     "videoRequired": "Nahraj klip nebo přidej veřejný odkaz na Vimeo."
   },
   "FocusLinks": {

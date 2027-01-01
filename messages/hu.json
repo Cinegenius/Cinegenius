@@ -171,6 +171,8 @@
     "expertise": "Milyen készségeid és tapasztalataid vannak?",
     "availableFor": "Milyen projektekben tudsz részt venni?",
     "intro": "Készíts külön bemutatkozást a Spotlight számára. A stábtagi vagy céges profilod változatlan marad.",
+    "vimeoDirect": "Illeszd be egyetlen nyilvános Vimeo-videó közvetlen linkjét. A profilra mutató linket a „{links}” résznél adhatod meg.",
+    "vimeoOptional": "Ezt a mezőt üresen is hagyhatod.",
     "videoRequired": "Tölts fel egy videórészletet, vagy adj meg egy nyilvános Vimeo-linket."
   },
   "FocusLinks": {
