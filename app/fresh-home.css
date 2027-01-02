@@ -206,6 +206,11 @@
 .home-job-meta { flex-wrap: wrap; gap: 4px 22px; color: var(--color-text-muted); }
 .home-job:last-child { border-bottom: 1px solid var(--color-border-light); }
 .home-external-job, #home-external-jobs-title { overflow-wrap: anywhere; }
+.home-external-job .home-job-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
+  font-variant-numeric: tabular-nums;
+}
 .home-external-job .home-job-meta > span { min-width: 0; }
 @media (max-width: 359px) {
   #home-external-jobs-title > svg { display: none; }
