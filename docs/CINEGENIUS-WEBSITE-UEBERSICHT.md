@@ -1,3 +1,13 @@
+## Gleich große Locations in jeder Kategorie und Servicehinweise · 2. Januar 2027 · Website veröffentlicht
+
+Wer unter [Locations](/locations) eine Kategorie öffnet, sieht gleich große Kacheln mit einheitlicher Schrift für Titel, Ort und Preis. Das gilt auch für die Suche und nach dem Nachladen. Auf schmalen Bildschirmen stehen zwei, auf großen vier Kacheln nebeneinander. Die Kategorienübersicht behält ihr großes erstes Foto. Die Sortierung bleibt unverändert.
+
+Unter [Locations](/locations) und [Marktplatz](/props) steht jetzt, dass CineGenius auf Wunsch den Eintrag übernimmt. „E-Mail schreiben“ öffnet das Mailprogramm mit hello@cinegenius.co und dem Betreff „CineGenius Location Service“ oder „CineGenius Marktservice“. Der Link versendet keine Nachricht. Die Website übergibt weder Profildaten noch Angaben zum Angebot.
+
+Webstand `f8794868` über `dpl_2zjsjJzKnhiGzbGrcfh4Y4gcDAT7` auf beiden .co-Adressen bestätigt. 299 Fachtests, 49 zusätzliche Prüfungen zu Bildern und Rechtstexten, 22 Designprüfungen, 24 Sprachkataloge und beide vollständigen Bauten bestanden. Mit Testdaten in Chromium und WebKit wurden 216 Rasteransichten geprüft, darunter 313 Einträge nach 13 Nachladevorgängen bei 320 bis 1920 Pixeln. Beide Hinweise in 144 Ansichten geprüft. Die bestehende Warnung zur Umkreissuche blieb unverändert.
+
+Live wurden „Wohnen“ und „Sport & Freizeit“ auf beiden .co-Einstiegen bei 390 und 1440 Pixeln geprüft. In allen vier Gastabläufen waren die Kacheln innerhalb jeder Ansicht gleich groß. Öffnen und Zurück funktionierten. Beide Wohnmotive ließen sich bei 320 Pixeln auch über den direkten Kategorielink öffnen. Die Mail-Links wurden in zwölf deutschen und englischen Ansichten und die geladenen Seitenköpfe in sechs deutschen Ansichten geprüft. Beim Erstellen fehlten zeitweise Startseitenempfehlungen und lokal die Zugangsdaten der Projektübersicht. Beide Adressen lieferten live je zehn Locationlinks auf der Startseite und 133 Projektlinks in der Projektübersicht. Browsergrößen simuliert, keine echte E-Mail, physische Geräteprüfung oder native Veröffentlichung.
+
 ## Bündige Orte und Bewerbungsfristen auf der Startseite · 2. Januar 2027 · Website veröffentlicht
 
 Bei den externen Stellen auf der [Startseite](/) beginnen Ort und Bewerbungsfrist in jeder Zeile an derselben Stelle. Bei wenig Platz steht die Frist direkt unter dem Ort. Damit verschiebt ein langer Stadtname die Uhr nicht mehr. Angaben, Reihenfolge, Links und Mitgliederinserate bleiben unverändert.
