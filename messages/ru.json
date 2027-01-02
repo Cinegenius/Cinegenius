@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "Команда <name>{service}</name> может добавить твою локацию за тебя.",
+    "market": "Команда <name>{service}</name> может разместить твоё объявление на маркетплейсе за тебя.",
+    "email": "Написать письмо"
+  },
   "ServiceImport": {
     "marketplace": "Показывать и на маркетплейсе",
     "marketplaceAll": "Показывать все услуги и на маркетплейсе",

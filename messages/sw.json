@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name> inaweza kuorodhesha eneo lako la kurekodia kwa niaba yako.",
+    "market": "<name>{service}</name> inaweza kuchapisha tangazo lako sokoni kwa niaba yako.",
+    "email": "Tuma barua pepe"
+  },
   "ServiceImport": {
     "marketplace": "Onyesha pia sokoni",
     "marketplaceAll": "Onyesha huduma zote pia sokoni",

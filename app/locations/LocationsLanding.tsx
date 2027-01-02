@@ -29,6 +29,7 @@ import DirectoryViewControls, { type DirectoryView } from "@/components/Director
 import BrowseSelect from "@/components/BrowseSelect";
 import PageHeader from "@/components/PageHeader";
 import DirectoryPage from "@/components/DirectoryPage";
+import DirectoryServiceNotice from "@/components/DirectoryServiceNotice";
 import PlaceFilters,{ EMPTY_PLACE_FILTERS,type PlaceFilterValue } from "@/components/PlaceFilters";
 import { locationCategoryLabel } from "@/lib/location-category-labels";
 import MapResultSummary from "@/components/MapResultSummary";
@@ -236,7 +237,7 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
                       {location.image ? <ListingImage src={location.image} alt="" fill mediaSize="thumbnail" loading="lazy" ambient={effectiveView === "grid"}
                         sizes={effectiveView === "grid" ? "(min-width: 1200px) 17vw, (min-width: 1000px) 25vw, (min-width: 768px) 33vw, 50vw" : "64px"}
                         className="object-cover" style={location.focalPoint ? { objectPosition: `${location.focalPoint.x}% ${location.focalPoint.y}%` } : undefined} />
-                        : <div className="flex h-full items-center justify-center text-text-muted"><MapPin size={24} aria-hidden="true" /></div>}
+                        : <div className="directory-location-placeholder flex h-full items-center justify-center text-text-muted"><MapPin size={24} aria-hidden="true" /></div>}
                     </div>
                     <div className="directory-entry-body">
                       <h3 className="directory-entry-title" title={location.title}><TranslatedText kind="listing" id={location.id} field="title">{location.title}</TranslatedText></h3>
@@ -258,9 +259,8 @@ export default function LocationsLanding({ allLocations, totalCount, initialFilt
         titleHighlight={t("heroTitleHighlight")}
         description={totalCount > 0 ? uiText("Ui.text_7c639bc99b8569", { value1: String(t("results", { count: totalCount })), value2: String(t("directoryDescription")) }) : t("directoryDescription")}
         cta={{ label: t("heroCta"), href: "/inserat?group=drehorte" }}
-      >
-
-      </PageHeader>
+      />
+      <DirectoryServiceNotice service="location" />
 
       <MobileBrowseControls
         placeFilters={<PlaceFilters rows={facets.places} value={filters} onChange={value => { geography.setEnabled(false); clearLocation(); changePlaces(value); }} />}

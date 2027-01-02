@@ -97,6 +97,28 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
   & [data-page-header="actions"] > a:has([data-directory-add]) > svg { display: none; }
   & [data-page-header="actions"] > a > svg[data-directory-add] { display: block; flex: none; }
 
+  & .directory-service-notice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--directory-muted);
+    overflow-wrap: anywhere;
+  }
+  & .directory-service-notice strong { font-weight: 600; color: var(--directory-ink); }
+  & .directory-service-notice a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--frame-lime);
+  }
+  & .directory-service-notice a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
   /* Shared web directory search. */
   & .mobile-browse-controls {
     border: 0;
@@ -727,8 +749,6 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
   @media (width >= 1024px) { --directory-columns: 5; }
   @media (width >= 1320px) { --directory-columns: 6; }
 
-  /* Large lead location and a small mosaic. Price, favourite and original
-     focal point stay with each individual location. */
   &[data-frame-directory="locations"] {
     --directory-columns: 2;
     & .directory-cards { gap: var(--directory-gap); }
@@ -752,16 +772,31 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
     & .directory-cards .directory-entry-title { -webkit-line-clamp: 2; }
     & .directory-cards .directory-entry-place { color: #eceeea; }
     & .directory-cards .directory-entry-price { margin: 0; font-size: 12px; }
-    & .directory-cards > :first-child { grid-column: span 2; }
-    & .directory-cards > :first-child .directory-entry-title { font-size: clamp(18px, 1.6vw, 23px); }
-    & .directory-cards > :first-child .directory-entry-link { aspect-ratio: 1.95; }
-    & .directory-category-section .directory-cards > :nth-child(-n+5) { display: flex; }
-    & .directory-category-section .directory-cards > :nth-child(n+6) { display: none; }
     @media (width >= 900px) {
       --directory-columns: 4;
       & .directory-cards .directory-entry-link { aspect-ratio: 1.92; }
-      & .directory-cards > :first-child { grid-row: span 2; }
-      & .directory-cards > :first-child .directory-entry-link { aspect-ratio: 1.92; }
+    }
+
+    /* Keep space for the favourite above two title lines in every result row. */
+    & .directory-cards:not(.directory-category-section *) {
+      grid-auto-rows: 1fr;
+      & .directory-entry-link { min-height: auto; }
+      & .directory-entry-body { padding-top: 58px; }
+      & .directory-location-placeholder { align-items: flex-start; padding-top: 18px; }
+    }
+
+    /* Only the category overview has a lead photo and a five-card preview. */
+    & .directory-category-section .directory-cards {
+      & > :first-child { grid-column: span 2; }
+      & > :first-child .directory-entry-title { font-size: clamp(18px, 1.6vw, 23px); }
+      & > :nth-child(-n+5) { display: flex; }
+      & > :nth-child(n+6) { display: none; }
+      @media (width < 900px) {
+        & > :first-child .directory-entry-link { aspect-ratio: 1.95; }
+      }
+      @media (width >= 900px) {
+        & > :first-child { grid-row: span 2; }
+      }
     }
   }
 

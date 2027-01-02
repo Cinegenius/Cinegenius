@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name> za tebe může přidat tvoji lokaci.",
+    "market": "<name>{service}</name> za tebe může zveřejnit nabídku na tržišti.",
+    "email": "Napsat e-mail"
+  },
   "ServiceImport": {
     "marketplace": "Zobrazit také na tržišti",
     "marketplaceAll": "Zobrazit všechny služby také na tržišti",

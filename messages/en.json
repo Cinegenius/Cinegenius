@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "The <name>{service}</name> can list your location for you.",
+    "market": "The <name>{service}</name> can list your offer on the marketplace for you.",
+    "email": "Send email"
+  },
   "ServiceImport": {
     "marketplace": "Also show on the marketplace",
     "marketplaceAll": "Also show all services on the marketplace",

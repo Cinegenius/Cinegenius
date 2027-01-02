@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import DirectoryPage from "@/components/DirectoryPage";
+import DirectoryServiceNotice from "@/components/DirectoryServiceNotice";
 import { db } from "@/lib/db";
 import { marketplaceCardData } from "@/lib/marketplace-browse";
 import { marketplaceFacetRows } from "@/lib/marketplace-facets";
@@ -62,6 +63,7 @@ export default async function PropsPage() {
         description={t("heroDesc")}
         cta={{ label: t("heroCta"), href: "/inserat?group=marktplatz" }}
       />
+      <DirectoryServiceNotice service="market" />
       <PropsContent facetRows={facetRows} serverListings={serverListings} serverError={serverError} />
     </DirectoryPage>
   );

@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name> உங்கள் சார்பில் படப்பிடிப்பு இடத்தைப் பட்டியலிடும்.",
+    "market": "<name>{service}</name> உங்கள் சார்பில் சந்தையில் விளம்பரத்தைப் பதிவிடும்.",
+    "email": "மின்னஞ்சல் அனுப்பு"
+  },
   "ServiceImport": {
     "marketplace": "சந்தையிலும் காட்டு",
     "marketplaceAll": "அனைத்துச் சேவைகளையும் சந்தையிலும் காட்டு",

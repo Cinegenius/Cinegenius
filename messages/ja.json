@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name>がロケ地の登録を代行します。",
+    "market": "<name>{service}</name>がマーケットプレイスへの出品を代行します。",
+    "email": "メールを送る"
+  },
   "ServiceImport": {
     "marketplace": "マーケットプレイスにも掲載する",
     "marketplaceAll": "すべてのサービスをマーケットプレイスにも掲載する",

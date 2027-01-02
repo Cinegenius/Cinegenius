@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "De <name>{service}</name> kan je locatie voor je plaatsen.",
+    "market": "De <name>{service}</name> kan je aanbod voor je op de marktplaats zetten.",
+    "email": "E-mail sturen"
+  },
   "ServiceImport": {
     "marketplace": "Ook op de marktplaats tonen",
     "marketplaceAll": "Alle diensten ook op de marktplaats tonen",

@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "A <name>{service}</name> feltöltheti helyetted a forgatási helyszínedet.",
+    "market": "A <name>{service}</name> feladhatja helyetted a hirdetésedet a piacon.",
+    "email": "E-mail írása"
+  },
   "ServiceImport": {
     "marketplace": "Megjelenítés a piacon is",
     "marketplaceAll": "Az összes szolgáltatás megjelenítése a piacon is",

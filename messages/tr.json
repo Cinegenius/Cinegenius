@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name> çekim mekânını senin için listeleyebilir.",
+    "market": "<name>{service}</name> ilanını senin için pazar yerinde yayımlayabilir.",
+    "email": "E-posta gönder"
+  },
   "ServiceImport": {
     "marketplace": "Pazar yerinde de göster",
     "marketplaceAll": "Tüm hizmetleri pazar yerinde de göster",

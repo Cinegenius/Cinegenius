@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name>可以帮你发布拍摄场地信息。",
+    "market": "<name>{service}</name>可以帮你在市场上发布商品或服务信息。",
+    "email": "发送邮件"
+  },
   "ServiceImport": {
     "marketplace": "同时在市场展示",
     "marketplaceAll": "所有服务同时在市场展示",

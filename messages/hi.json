@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name> आपकी ओर से आपकी लोकेशन लिस्ट कर सकती है।",
+    "market": "<name>{service}</name> आपकी ओर से मार्केटप्लेस पर आपका ऑफ़र पोस्ट कर सकती है।",
+    "email": "ईमेल भेजें"
+  },
   "ServiceImport": {
     "marketplace": "मार्केटप्लेस पर भी दिखाएँ",
     "marketplaceAll": "सभी सेवाएँ मार्केटप्लेस पर भी दिखाएँ",

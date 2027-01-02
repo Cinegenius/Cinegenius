@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "Il team di <name>{service}</name> può inserire la tua location per te.",
+    "market": "Il team di <name>{service}</name> può pubblicare la tua offerta sul mercato per te.",
+    "email": "Invia un’email"
+  },
   "ServiceImport": {
     "marketplace": "Mostra anche sul mercato",
     "marketplaceAll": "Mostra tutti i servizi anche sul mercato",

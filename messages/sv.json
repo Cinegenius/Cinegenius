@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name> kan lägga upp din inspelningsplats åt dig.",
+    "market": "<name>{service}</name> kan lägga upp din annons på marknadsplatsen åt dig.",
+    "email": "Skicka mejl"
+  },
   "ServiceImport": {
     "marketplace": "Visa även på marknadsplatsen",
     "marketplaceAll": "Visa även alla tjänster på marknadsplatsen",

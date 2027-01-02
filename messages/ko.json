@@ -1,4 +1,9 @@
 {
+  "DirectoryService": {
+    "location": "<name>{service}</name>에서 촬영지를 대신 등록해 드려요.",
+    "market": "<name>{service}</name>에서 마켓플레이스에 상품이나 서비스를 대신 등록해 드려요.",
+    "email": "이메일 보내기"
+  },
   "ServiceImport": {
     "marketplace": "마켓플레이스에도 표시",
     "marketplaceAll": "모든 서비스를 마켓플레이스에도 표시",
