@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {Aperture, ArrowLeft, ArrowRight, Bookmark, Search, SlidersHorizontal, X} from "lucide-react";
+import {Aperture, ArrowLeft, ArrowRight, Bookmark, Plus, Search, SlidersHorizontal, X} from "lucide-react";
 import {useTranslations,useLocale} from "next-intl";
 import DirectoryChoices from "@/components/DirectoryChoices";
 import {useNativeAppAppearance} from "@/lib/use-native-app-appearance";
@@ -14,28 +14,36 @@ import s from "./Focus.module.css";
 type Marks = ReturnType<typeof useSavedFocus>;
 type CardContext={tab?:FocusTab;filters?:Facets};
 function Tiles({items,marks,tab,filters}:{items:FocusCard[];marks:Marks} & CardContext) {
-  return <div className={s.tiles}>{items.map(item=><Card key={item.id} item={item} marks={marks} tab={tab} filters={filters}/>)}</div>;
+  const compact=tab==="discover" && !filters?.kind;
+  return <div className={compact && items.length<=2 ? s.shortList : s.tiles}>
+    {items.map(item=><Card key={item.id} item={item} marks={marks} tab={tab} filters={filters} compact={compact}/>)}
+  </div>;
 }
 
 export function HomeSpotlight({items}:{items:FocusCard[]}) {
   const marks=useSavedFocus();
   const t=useTranslations();
-  const single=items.length===1;
+  const fillLastSlot=items.length%2===1;
   return <section className={"home-feed "+s.home} aria-labelledby="home-spotlight-title">
     <div className="home-row-heading">
       <h2 id="home-spotlight-title"><Aperture aria-hidden/><span>{t("Focus.title")}</span></h2>
       <Link prefetch={false} href="/spotlight">{t(items.length ? "common.viewAll" : "Focus.discover")}<ArrowRight aria-hidden size={17}/></Link>
     </div>
     {items.length>0 && <div className={s.tiles}>
-      {items.map(item=><Card key={item.id} item={item} marks={marks} showIntro={single}/>)}
+      {items.map(item=><Card key={item.id} item={item} marks={marks} compact/>)}
+      {fillLastSlot && <Link className={s.inviteTile} prefetch={false} href="/spotlight/einreichen">
+        <span className={s.photo}><Plus aria-hidden size={46} strokeWidth={1}/></span>
+        <strong>{t("FocusInvitation.title")}</strong>
+        <span className={s.submit}>{t("FocusInvitation.submit")} <ArrowRight aria-hidden size={16}/></span>
+      </Link>}
     </div>}
-    <div className={s.invite}>
+    {!fillLastSlot && <div className={s.invite}>
       <div>
         <p>{t("FocusInvitation.title")}</p>
         {!items.length && <p>{t("FocusInvitation.intro")}</p>}
       </div>
       <Link prefetch={false} href="/spotlight/einreichen">{t("FocusInvitation.submit")}<ArrowRight aria-hidden size={17}/></Link>
-    </div>
+    </div>}
     {marks.failed && <p role="status">{t("HomeNews.savedUnavailable")}</p>}
   </section>;
 }
