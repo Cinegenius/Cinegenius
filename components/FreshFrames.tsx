@@ -14,7 +14,7 @@ import type { DiscoverPhoto } from "./HomePhotoDiscovery";
 import ResilientPublicImage from "./ResilientPublicImage";
 import styles from "./FreshFrames.module.css";
 
-type Frame = HomeReel & { photo?: string; editorial?: boolean };
+type Frame = Omit<HomeReel, "href"> & { href?: string; photo?: string; editorial?: boolean };
 
 function FreshFramesHeading() {
   const t = useTranslations("home");
@@ -101,13 +101,13 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
     .filter(photo => photo.fit !== "contain")
     .map(photo => ({
       poster: photo.imageUrl, author: photo.author, title: photo.caption?.trim() || photo.author,
-      href: photo.authorHref || photo.sourceHref || photoHref(photo.profileId, photo.imageUrl),
+      href: photo.authorHref || photo.sourceHref,
       photo: photoHref(photo.profileId, photo.imageUrl),
     }));
   const works: Frame[] = [...reels, ...stills];
   works.splice(1, 0, ...vimeo);
   const active: Frame = works.find(work => work.poster === selection) ?? works[0] ?? {
-    poster: "/fresh-frames/editorial.webp", title: "", author: "", href: "/photo", editorial: true,
+    poster: "/fresh-frames/editorial.webp", title: "", author: "", editorial: true,
   };
   const isClip = !active.photo && !active.editorial;
   const featured = selectPortraitFrames(works, active, dimensions, screen);
@@ -185,12 +185,15 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
               {image(item)}{caption(item)}
             </Link>)}
           </div> :
-          <Link href={active.photo || active.href} prefetch={false} onClick={() => markPhotoNavigation()}
-            aria-label={active.title || gallery("gallery")}>{image(active)}{caption(active)}</Link>}
+          <Link href={active.photo || "/photo"} prefetch={false} onClick={() => markPhotoNavigation()}
+            aria-label={active.title || t("framesBrowse")}>{image(active)}{caption(active)}</Link>}
       </div>
       <div className={styles.links}>
-        {!active.editorial && <Link href={active.href} prefetch={false} className={styles.profile}>
-          <span>{t("framesProfile")}<small dir="auto">{active.author}</small></span><ArrowUpRight size={23} aria-hidden="true" />
+        <Link href="/photo" prefetch={false} className={styles.gallery}>
+          <span>{t("framesBrowse")}</span><ArrowRight size={20} aria-hidden="true" />
+        </Link>
+        {active.href && <Link href={active.href} prefetch={false} className={styles.profile}>
+          <span>{t("framesProfile")} · <bdi>{active.author}</bdi></span><ArrowUpRight size={18} aria-hidden="true" />
         </Link>}
         {active.vimeo && playing === active.poster && <div className={styles.playerLinks}>
           <button type="button" aria-label={ui("HomeNews.close")} onClick={() => select(active)}><X size={20} aria-hidden="true" /></button>
@@ -198,9 +201,6 @@ export default function FreshFrames({ photos, reels }: { photos: DiscoverPhoto[]
             {ui("CompanyVideos.watchOn", { provider })}<ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>}
-        <Link href="/photo" prefetch={false} className={active.editorial ? styles.profile : styles.gallery}>
-          {gallery("gallery")}<ArrowRight size={20} aria-hidden="true" />
-        </Link>
       </div>
     </div>
     {more.length > 0 && <div className={styles.more}>
