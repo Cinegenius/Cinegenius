@@ -1,3 +1,11 @@
+## Direkter Einstieg in Fresh Frames · 2. Januar 2027 · Website veröffentlicht
+
+Der grüne Button „Alle Fresh Frames ansehen“ auf der [Startseite](/) öffnet [Fotos und Videos](/photo) im Reiter „Alles“. Darunter führt „Zum Profil“ mit dem Namen zur Person oder Firma hinter der ausgewählten Arbeit. Fehlt ein öffentliches Ziel, entfällt dieser zweite Link. Auf dem Handy nutzt der Galeriebutton die ganze Inhaltsbreite. Beide Links haben einen sichtbaren Tastaturfokus. Die Fotolightbox und die eigenständige App-Ansicht bleiben unverändert.
+
+Webstand `b9d35fe0` über `dpl_3hm4H8gULN1m81UZbaKM6Jo2rezs` auf beiden .co-Adressen bestätigt. 170 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und beide vollständigen Bauten bestanden. 48 lokale Sprachansichten bei 320 und 1440 Pixeln, zusätzlich 72 Zustände bei 320, 390, 768 und 1440 Pixeln in Chromium und WebKit mit Testdaten. Im Sprachtest rückte der Folgeabschnitt beim Laden je nach Sprache um 15 bis 35 Pixel nach unten.
+
+Vier öffentliche Gasttests bei 390 und 1440 Pixeln zeigten jeweils acht Videos und 48 Fotos auf der ersten Seite. Galerie, Profil und acht Rückwege geprüft. Der erste Test hatte zwei Anfragen für die Videovorschau im Firmenprofil blockiert. Die Wiederholung ließ diese zu und prüfte, dass keine Wiedergabe startete. Keine Seiten- oder HTTP-Fehler. WebKit meldete beim Öffnen der Galerie einen Hinweis zu einer CSS-Datei, die bei der Nachprüfung erreichbar war. Beide Bauten meldeten vorübergehend fehlende Empfehlungen. Lokal fehlten Zugangsdaten für die Projektübersicht. Beide öffentlichen Einstiege lieferten je zehn Location- und 133 Projektlinks. Keine neuen Datenzugriffe, keine Änderung an Mitgliederdaten, keine native Veröffentlichung oder Prüfung an physischen Geräten.
+
 ## Die acht neuesten Videos in Fresh Frames · 2. Januar 2027 · Website veröffentlicht
 
 [Fresh Frames](/photo) zeigt unter „Alles“ bis zu acht öffentliche Videos vor den Fotos. Auf breiten Bildschirmen sind es zwei Reihen mit vier Videos. Bei mittlerer Breite passen drei, auf dem Handy zwei Videos nebeneinander. [Alle Videos](/photo?view=videos) zeigt weiterhin den vollständigen freigegebenen Bestand. [Alle Bilder](/photo?view=photos), die Arbeiten in den Profilen und die Auswahl auf der Startseite bleiben erhalten.
