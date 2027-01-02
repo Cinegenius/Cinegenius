@@ -1,3 +1,17 @@
+## Spotlight-Vorschauen im Crewprofil · 2. Januar 2027 · Website veröffentlicht
+
+Im öffentlichen Crewprofil führen Bild und Titel zum jeweiligen Spotlight. Die Vorschau zeigt die Hauptkategorie und ein freigegebenes Beitragsbild. Ohne Bild oder bei einem Ladefehler bleibt ein kompakter Textlink. Die bisherige Freigabe für Profilverweise und die Sichtbarkeit des Beitrags für den jeweiligen Besucher gelten weiterhin. Die kürzeren Kacheln auf der Startseite und unter dem Hauptbeitrag in [Spotlight](/spotlight) liegen separat als Entwurf vor.
+
+Webstand `d90dedbb` über `dpl_3Ff6WHSrsdqTSynPvwMy1JyLAqw6` auf beiden .co-Adressen bestätigt. 197 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und beide vollständigen Bauten bestanden. 16 öffentliche Profilabrufe in vier Sprachen und je 16 lokale und öffentliche Browseransichten in Chromium und WebKit bei 320, 390, 768 und 1440 Pixeln geprüft. Je 24 Links und alle drei Zielseiten bestanden. Lokal wurden die Antworten für die Profilvorschau nachgebildet. Die erste automatische Prüfung erwartete die Bildadresse ohne Versionsangabe. Nach Berücksichtigung der tatsächlichen Versionsangabe bestanden die Prüfungen ohne Websiteänderung. Live zusätzlich ein Bild angeklickt und bei absichtlich blockierten Vorschaubildern einen Beitrag per Tastatur geöffnet.
+
+Beide Bauten meldeten zeitweise fehlende Startseitenempfehlungen. Im isolierten lokalen Bau fehlten außerdem die Zugangsdaten für die Projektübersicht. Bei der Nachprüfung lieferten beide öffentlichen Einstiege jeweils zehn Locationlinks und die Projektübersichten jeweils 133 Projektlinks. Keine Änderung an Videofreigaben, Konten oder nativer App. Keine Prüfung auf einem physischen Gerät.
+
+## Alle veröffentlichten Spotlights unter „Entdecken“ · 2. Januar 2027 · Website veröffentlicht
+
+[Entdecken](/spotlight) enthält alle für den jeweiligen Besucher sichtbaren Beiträge. Der große Beitrag wechselt beim Blättern und steht jeweils nur einmal auf der Seite. Die frühere Ausnahme für die Finanzierungsanfrage entfällt. Zum Prüfzeitpunkt waren drei Beiträge sichtbar, davon einer unter „Finanzierung“ und zwei unter „Porträt“. Weitere Themen bleiben im Beitrag, die Merkliste bleibt persönlich.
+
+Webstand `9b5764c6` über `dpl_2pY2Tzp8tPtpNCub9EuAKpt2g3yW` auf beiden .co-Adressen bestätigt. 136 Fachtests, 22 Designprüfungen, 24 Sprachkataloge und beide vollständigen Bauten bestanden. Direkt beim Wechsel kam noch die alte Fassung zurück. Danach zeigten beide Adressen auf Deutsch, Englisch und Spanisch je drei verschiedene Beitragslinks. Je 78 Prüfschritte lokal und live in Chromium und WebKit bei 320, 390 und 1440 Pixeln mit Navigation, Suche und Kategorien bestanden. Die lokalen Kartentests nutzten Ersatzbilder. Keine Änderung an Freigaben, Videos oder nativer App.
+
 ## Vimeo bei der Spotlight-Vorschau · 1. Januar 2027 · Website veröffentlicht
 
 In der [Einreichung](/spotlight/einreichen) führt „Vorschau“ bei einer Vimeo-Profiladresse direkt zum Video-Feld. Der Hinweis erklärt den Unterschied zwischen einem einzelnen öffentlichen Video und einem Profil. Ein Profil lässt sich unter „Mitwirkende & Verlinkungen“ als externer Link hinzufügen. Ein ungültiger Videolink allein erzeugt kein Abspielsymbol mehr. Die Redaktion verwendet dieselbe Prüfung. Die Regeln für Pflichtvideos und private Entwürfe bleiben erhalten. [Anleitung](spotlight-medien.md)
