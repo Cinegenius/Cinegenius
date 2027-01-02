@@ -1,3 +1,11 @@
+## Bündige Orte und Bewerbungsfristen auf der Startseite · 2. Januar 2027 · Website veröffentlicht
+
+Bei den externen Stellen auf der [Startseite](/) beginnen Ort und Bewerbungsfrist in jeder Zeile an derselben Stelle. Bei wenig Platz steht die Frist direkt unter dem Ort. Damit verschiebt ein langer Stadtname die Uhr nicht mehr. Angaben, Reihenfolge, Links und Mitgliederinserate bleiben unverändert.
+
+Webstand `1311c0f6` über `dpl_5RPRn4KwmTcFyn3j1S7Q7DuxQMp9` auf beiden .co-Adressen bestätigt. 144 Ansichten in 24 Sprachen mit Beispieldaten und 40 Vorher-nachher-Vergleiche der fünf öffentlichen Stellen in Chromium und WebKit bei 320 bis 1440 Pixeln. In der deutschen Desktopansicht bei 1440 Pixeln sank der Versatz der Uhrsymbole von 64 auf 0 Pixel. Vier Gastprüfungen der veröffentlichten Liste bei 390 und 1440 Pixeln bestätigten die Ausrichtung, das Öffnen der ersten Anzeige und den Rückweg. Keine Prüfung auf physischen Geräten oder native Veröffentlichung.
+
+Beide Bauten, 22 Designprüfungen und 24 Sprachkataloge bestanden. 154 von 165 Fachtests bestanden vor und nach der Änderung. Elf Tests der Jobsuche scheiterten in beiden Fassungen am fehlenden Modul `job-desk-nrw` in der Testumgebung. Mit dem Modul in einer separaten Testkopie bestanden alle 165. Beim Erstellen der Website fehlten vorübergehend Empfehlungen, lokal auch die Zugangsdaten der Projektübersicht. Beide öffentlichen Einstiege lieferten je zehn Locationlinks und 133 Projektlinks.
+
 ## Direkter Einstieg in Fresh Frames · 2. Januar 2027 · Website veröffentlicht
 
 Der grüne Button „Alle Fresh Frames ansehen“ auf der [Startseite](/) öffnet [Fotos und Videos](/photo) im Reiter „Alles“. Darunter führt „Zum Profil“ mit dem Namen zur Person oder Firma hinter der ausgewählten Arbeit. Fehlt ein öffentliches Ziel, entfällt dieser zweite Link. Auf dem Handy nutzt der Galeriebutton die ganze Inhaltsbreite. Beide Links haben einen sichtbaren Tastaturfokus. Die Fotolightbox und die eigenständige App-Ansicht bleiben unverändert.
