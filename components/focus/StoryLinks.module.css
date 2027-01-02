@@ -8,3 +8,27 @@
 .links strong {font-size:16px; font-weight:650; line-height:1.35}
 .links small {font-size:13px; line-height:1.4; color:var(--color-text-secondary)}
 .links a:is(:hover,:focus-visible) strong {color:var(--color-gold); text-decoration:underline; text-underline-offset:3px}
+
+/* Profile panels range from a narrow sidebar to a full-width credits row. */
+.profile {min-width:0; margin-block:24px; overflow-wrap:anywhere; container-type:inline-size}
+.profile h2 {display:flex; align-items:center; gap:9px; font-size:16px; font-weight:650; line-height:1.35; margin:0 0 12px}
+.profile svg {flex:none; color:var(--color-gold)}
+.profile ul {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr)); gap:0 20px; margin:0; padding:0; list-style:none}
+.profile li {min-width:0; border-block-start:1px solid var(--color-border)}
+.profile a {min-height:52px; height:100%; display:flex; align-items:center; gap:14px; padding-block:12px}
+.profile a:focus-visible {outline:2px solid var(--color-gold); outline-offset:2px}
+.profile a:is(:hover,:focus-visible) strong {color:var(--color-gold); text-decoration:underline; text-underline-offset:3px}
+.cover {position:relative; flex:0 0 30%; max-width:104px; aspect-ratio:1; overflow:hidden; border-radius:3px}
+.cover img {object-fit:cover}
+.copy {display:grid; min-width:0; flex:1; gap:4px}
+.copy strong {font-size:17px; font-weight:650; line-height:1.25; text-wrap:pretty}
+.copy small {font-size:13px; line-height:1.4; color:var(--color-text-secondary)}
+.category {font:600 12px/1.4 var(--font-mono),monospace; letter-spacing:.075em; text-transform:uppercase; color:var(--color-gold)}
+@container (max-width: 300px) {
+  .profile a {gap:9px}
+  .copy strong {font-size:15px}
+}
+@container (max-width: 215px) {
+  .profile a {flex-wrap:wrap}
+  .cover {flex-basis:100%; max-width:none; aspect-ratio:16/9}
+}

@@ -342,6 +342,7 @@ html:not([data-cg-native-simple-app="v1"], [data-cg-native-community-appearance=
   /* Each row shares its remaining width, even when only one panel fits. */
   & [data-crew-information] > aside > *,
   & [data-crew-information] > div > div > * { flex: 1 1 18rem; }
+  & [data-crew-information] [data-profile-spotlight]:has(li:nth-child(2)),
   & [data-crew-information] [data-qualification-group]:has(li:nth-child(4)),
   & [data-crew-information] [data-qualification-group="certificates"]:has(li:nth-child(3)) {
     flex: 2 1 36rem;
