@@ -29,9 +29,9 @@ const views = [
 ] as const;
 
 async function GalleryVideos({ viewerId, standalone }: { viewerId: string | null; standalone: boolean }) {
-  // Keep the fast checked upload sample visible while the client pages through all sources.
-  const reels = await homeShowreels(viewerId, AbortSignal.timeout(3500)).catch(() => []);
-  return <GalleryReels reels={reels} standalone={standalone} />;
+  // A rotating sample would briefly put older uploads ahead of the latest eight.
+  const reels = standalone ? await homeShowreels(viewerId, AbortSignal.timeout(3500)).catch(() => []) : [];
+  return <GalleryReels key={standalone ? "videos" : "overview"} reels={reels} standalone={standalone} />;
 }
 
 function photoPageHref(page: number) {

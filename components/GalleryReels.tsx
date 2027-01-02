@@ -49,7 +49,8 @@ export default function GalleryReels({ reels, standalone = false }: { reels: Hom
     const controller = new AbortController();
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
     async function load(cursor: number, canWait = true): Promise<void> {
-      const response = await fetch("/api/home/vimeo?gallery=1&page=" + cursor, {
+      const url = standalone ? "/api/home/vimeo?gallery=1&page=" + cursor : "/api/home/vimeo?gallery=1&latest=8";
+      const response = await fetch(url, {
         cache: "no-store", signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]),
       });
       if (response.status === 429 && canWait) {
@@ -66,7 +67,8 @@ export default function GalleryReels({ reels, standalone = false }: { reels: Hom
       if (!Array.isArray(batch?.reels) || (batch.next !== null &&
           (!Number.isSafeInteger(batch.next) || batch.next <= cursor))) throw new Error();
       if (!controller.signal.aborted) {
-        setFeed({ ...feed, items: appendReels(feed.items, batch.reels), next: batch.next });
+        const items = appendReels(standalone ? feed.items : [], batch.reels);
+        setFeed({ ...feed, items: standalone ? items : items.slice(0, 8), next: standalone ? batch.next : null });
       }
     }
     function onError() {
@@ -77,7 +79,7 @@ export default function GalleryReels({ reels, standalone = false }: { reels: Hom
       controller.abort();
       clearTimeout(retryTimer);
     };
-  }, [feed]);
+  }, [feed, standalone]);
 
   // A refreshed server selection may belong to a different viewer.
   if (feed.source !== reels) {
@@ -88,6 +90,17 @@ export default function GalleryReels({ reels, standalone = false }: { reels: Hom
   }
   const { items } = feed;
   if (!items.length && !feed.failed) {
+    if (!standalone && feed.next !== null) {
+      return (
+        <div className={`site-container ${styles.reels}`} role="status">
+          <h2 id="gallery-videos">{t("Ui.text_c9a9639463c219")}</h2>
+          <span className="sr-only">{t("Ui.text_9767238939207a")}</span>
+          <div className={styles.row} aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => <span className={styles.placeholder} key={i} />)}
+          </div>
+        </div>
+      );
+    }
     return standalone ? (
       <p className="site-container" role="status">
         {feed.next === null ? t("home.framesNoVideos") : t("Ui.text_9767238939207a")}

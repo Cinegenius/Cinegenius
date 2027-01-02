@@ -26,7 +26,7 @@ export function publicVimeoId(href: string) {
 
 // Both the home gallery and profiles use the same public-only source check.
 // A hash-bearing Vimeo link remains click-to-play and never enters oEmbed.
-export async function publicVimeoPreview(reel: Pick<ProfileReel, "href" | "title">, signal: AbortSignal) {
+export async function publicVimeoMetadata(reel: Pick<ProfileReel, "href" | "title">, signal: AbortSignal) {
   const id = publicVimeoId(reel.href);
   if (!id) return null;
   signal.throwIfAborted();
@@ -45,9 +45,22 @@ export async function publicVimeoPreview(reel: Pick<ProfileReel, "href" | "title
       new URL(player.replaceAll("&amp;", "&")).searchParams.has("h") ||
       typeof data.thumbnail_url !== "string" || data.thumbnail_url.length > 2048 || !/^https:\/\/i\.vimeocdn\.com\/video\/[a-zA-Z0-9_-]+(?:\?[^\s#]*)?$/.test(data.thumbnail_url)) return null;
   signal.throwIfAborted();
-  const image = await thumbnail(data.thumbnail_url);
-  if (!image) return null;
-  return { href: reel.href, title: reel.title || data.title.trim().slice(0, 200), duration, image };
+  const title = reel.title || data.title.trim().slice(0, 200);
+  const urlForImage = data.thumbnail_url;
+  // Rank links before downloading thumbnails. Only the checked CDN URL may be used.
+  return {
+    uploadDate: typeof data.upload_date === "string" ? data.upload_date : null,
+    async preview(imageSignal = signal) {
+      imageSignal.throwIfAborted();
+      const image = await thumbnail(urlForImage);
+      return image ? { href: reel.href, title, duration, image } : null;
+    },
+  };
+}
+
+export async function publicVimeoPreview(reel: Pick<ProfileReel, "href" | "title">, signal: AbortSignal) {
+  const info = await publicVimeoMetadata(reel, signal);
+  return info?.preview() ?? null;
 }
 
 // Read metadata only for a video already present on a visible profile.

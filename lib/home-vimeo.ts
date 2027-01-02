@@ -1,5 +1,5 @@
 import "server-only";
-import { publicVimeoId, publicVimeoPreview } from "@/lib/video-preview";
+import { publicVimeoId, publicVimeoMetadata } from "@/lib/video-preview";
 import { db } from "@/lib/db";
 import { homeCompanyLogo } from "@/lib/home-company-selection";
 import { parseCompanyVideos } from "@/lib/company-video";
@@ -10,9 +10,26 @@ import { profileReels, vimeoShowreel, type ProfileReel } from "@/lib/profile-ree
 
 type Candidate = { id: string; author: string; href: string; title?: string };
 
-async function preview({ id, author, href, title }: Candidate, signal: AbortSignal): Promise<HomeReel | null> {
-  const info = await publicVimeoPreview({ href: "https://vimeo.com/" + id, title }, signal);
-  return info && { poster: "vimeo:" + id, title: info.title, author, href, vimeo: { id, image: info.image } };
+type DatedReel = { uploaded: number; load: () => Promise<HomeReel | null> };
+
+async function vimeoSource({ id, author, href, title }: Candidate, signal: AbortSignal, lookupSignal = signal): Promise<DatedReel | null> {
+  const info = await publicVimeoMetadata({ href: "https://vimeo.com/" + id, title }, lookupSignal);
+  if (!info) return null;
+  // Vimeo sends UTC without an offset. Missing dates sort after known uploads.
+  const date = info.uploadDate?.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2})$/, "$1T$2Z");
+  const time = date ? Date.parse(date) : NaN;
+  return {
+    uploaded: Number.isFinite(time) && new Date(time).toISOString().replace(".000Z", "Z") === date ? time : 0,
+    async load() {
+      const preview = await info.preview(signal);
+      return preview && { poster: "vimeo:" + id, title: preview.title, author, href, vimeo: { id, image: preview.image } };
+    },
+  };
+}
+
+async function preview(item: Candidate, signal: AbortSignal) {
+  const source = await vimeoSource(item, signal);
+  return source?.load() ?? null;
 }
 
 export async function homeVimeoReels(viewerId: string | null, signal: AbortSignal, gallery = false): Promise<HomeReel[]> {
@@ -69,10 +86,8 @@ const SOURCE_ROWS = 16;
 const PAGES_PER_BLOCK = 65_536;
 const REELS_PER_PAGE = 8;
 
-export async function galleryReelPage(viewerId: string | null, signal: AbortSignal, page: number) {
-  const block = Math.floor(page / PAGES_PER_BLOCK);
+async function gallerySources(viewerId: string | null, signal: AbortSignal, block: number) {
   const offset = block * SOURCE_ROWS;
-  const first = (page % PAGES_PER_BLOCK) * REELS_PER_PAGE;
   const [people, companies] = await Promise.all([
     db.from("profiles").select("user_id,slug,display_name,reel_url,showreel_url,video_links,video_reels,portfolio_videos")
       .or("portfolio_videos.neq.[],video_reels.neq.[],reel_url.ilike.*vimeo.com/*,showreel_url.ilike.*vimeo.com/*,video_links.neq.{}")
@@ -126,6 +141,13 @@ export async function galleryReelPage(viewerId: string | null, signal: AbortSign
       ? profileReels({ video_reels: row.video_reels, reel_url: vimeoShowreel(row.vimeo)?.href }) : [];
     add(row.name, "/companies/" + encodeURIComponent(row.slug || row.id), row.portfolio_videos, links);
   }
+  return { pool, more };
+}
+
+export async function galleryReelPage(viewerId: string | null, signal: AbortSignal, page: number) {
+  const block = Math.floor(page / PAGES_PER_BLOCK);
+  const first = (page % PAGES_PER_BLOCK) * REELS_PER_PAGE;
+  const { pool, more } = await gallerySources(viewerId, signal, block);
   if (pool.size > PAGES_PER_BLOCK * REELS_PER_PAGE) throw new Error("Gallery block overflow");
   const batch = [...pool.values()].slice(first, first + REELS_PER_PAGE);
   const reels: HomeReel[] = [];
@@ -138,4 +160,58 @@ export async function galleryReelPage(viewerId: string | null, signal: AbortSign
   signal.throwIfAborted();
   const next = first + REELS_PER_PAGE < pool.size ? page + 1 : more ? (block + 1) * PAGES_PER_BLOCK : null;
   return { reels, next };
+}
+
+const OVERVIEW_LIMIT = 8;
+
+/** Source cursors follow owner IDs, so the first page alone cannot identify the newest videos. */
+export async function latestGalleryReels(viewerId: string | null, signal: AbortSignal): Promise<HomeReel[]> {
+  const seen = new Set<string>();
+  const dated: DatedReel[] = [];
+  // Leave time for local grants and thumbnails even if Vimeo stops responding.
+  const metadataDeadline = AbortSignal.timeout(6000);
+  for (let block = 0; ; block++) {
+    signal.throwIfAborted();
+    const { pool, more } = await gallerySources(viewerId, signal, block);
+    const uploads: HomeReel[] = [];
+    const links: Candidate[] = [];
+    for (const [key, item] of pool) {
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if ("poster" in item) uploads.push(item);
+      else links.push(item);
+    }
+
+    // Bound the filter URL. Timestamps stay on the server and never grant media access.
+    for (let i = 0; i < uploads.length; i += 24) {
+      const batch = uploads.slice(i, i + 24);
+      const { data, error } = await db.from("media_assets").select("reference_url,created_at")
+        .in("reference_url", batch.map(item => item.poster)).abortSignal(signal);
+      if (error || !data) throw new Error("Gallery upload dates unavailable");
+      const dates = new Map(data.map(row => [row.reference_url, Date.parse(row.created_at)]));
+      for (const item of batch) {
+        dated.push({ uploaded: dates.get(item.poster) || 0, load: () => checkedPortfolioReel(item, signal) });
+      }
+    }
+    for (let i = 0; i < links.length && !metadataDeadline.aborted; i += 4) {
+      signal.throwIfAborted();
+      const lookup = AbortSignal.any([signal, metadataDeadline, AbortSignal.timeout(3200)]);
+      const sources = await Promise.all(links.slice(i, i + 4).map(item => vimeoSource(item, signal, lookup).catch(() => null)));
+      for (const source of sources) if (source) dated.push({ ...source, load: () => source.load().catch(() => null) });
+    }
+    if (!more) break;
+  }
+
+  // Stable source order breaks ties. Keep going past revoked clips and broken thumbnails.
+  dated.sort((a, b) => b.uploaded - a.uploaded);
+  const reels: HomeReel[] = [];
+  for (let i = 0; i < dated.length && reels.length < OVERVIEW_LIMIT;) {
+    signal.throwIfAborted();
+    const batch = dated.slice(i, i + Math.min(4, OVERVIEW_LIMIT - reels.length));
+    const checked = await Promise.all(batch.map(item => item.load()));
+    for (const reel of checked) if (reel) reels.push(reel);
+    i += batch.length;
+  }
+  signal.throwIfAborted();
+  return reels;
 }
